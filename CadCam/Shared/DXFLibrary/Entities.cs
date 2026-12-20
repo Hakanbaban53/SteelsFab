@@ -11,7 +11,7 @@ namespace DXFLibrary
 
         public void AddEntity(Entity entity_0)
         {
-            method_0(entity_0);
+            _ = method_0(entity_0);
         }
 
         public static Entities ReadEntities(Reader reader_0, Entities entities_0)

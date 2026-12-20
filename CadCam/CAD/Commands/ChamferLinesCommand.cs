@@ -14,44 +14,26 @@ namespace SteelsCAM.CadCam.Command
     {
         private ChamferInputValues chamferInputValues_0;
 
-        private int int_0;
+        private readonly int int_0;
 
-        private List<IDrawObject> list_0 = new();
+        private List<IDrawObject> list_0 = [];
 
-        private List<IDrawObject> list_1 = new();
+        private List<IDrawObject> list_1 = [];
 
-        [CompilerGenerated]
-        private List<IDrawObject> list_2;
-
-        [CompilerGenerated]
-        private ChamferLinesParam chamferLinesParam_0;
-
+        [field: CompilerGenerated]
         public List<IDrawObject> HitList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public ChamferLinesParam CommandLinesParam
         {
             [CompilerGenerated]
-            get
-            {
-                return chamferLinesParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                chamferLinesParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public ChamferLinesCommand()
@@ -113,9 +95,9 @@ namespace SteelsCAM.CadCam.Command
                     list_0.AddRange(list_3.ToList());
                     list_1.AddRange(list.ToList());
                 }
-                List<LineTool> list2 = (from lineTool_0 in LineHelper.GetLines(list)
+                List<LineTool> list2 = [.. from lineTool_0 in LineHelper.GetLines(list)
                                         where LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_1, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth)
-                                        select lineTool_0).ToList();
+                                        select lineTool_0];
                 if (list2.Count == 0)
                 {
                     list_3 = null;
@@ -151,7 +133,7 @@ namespace SteelsCAM.CadCam.Command
             }
             CommandLinesParam.SecondLine = lineTool_1;
             CommandLinesParam.SecondLinePoint = unitPoint_1;
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IDrawObject drawObject = CommandLinesParam.FirstLine.Clone();
             drawObject.Id = CommandLinesParam.FirstLine.Id;
             list.Add(drawObject);
@@ -159,22 +141,20 @@ namespace SteelsCAM.CadCam.Command
             drawObject2.Id = CommandLinesParam.SecondLine.Id;
             list.Add(drawObject2);
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-            await method_3();
+            _ = await method_3();
             if (CommandLinesParam.NewLine != null)
             {
                 CurrentCanvas.DataModel.AddObject(CommandLinesParam.NewLine);
-                List<IDrawObject> list2 = new();
-                list2.Add(CommandLinesParam.FirstLine);
-                list2.Add(CommandLinesParam.SecondLine);
+                List<IDrawObject> list2 = [CommandLinesParam.FirstLine, CommandLinesParam.SecondLine];
                 List<IDrawObject> list3 = list2;
                 UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list3);
-                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, new List<IDrawObject> { CommandLinesParam.NewLine }));
+                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [CommandLinesParam.NewLine]));
                 if (list_0.Any())
                 {
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1));
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list_0));
-                    list_0 = new List<IDrawObject>();
-                    list_1 = new List<IDrawObject>();
+                    list_0 = [];
+                    list_1 = [];
                 }
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(shapeChangesInUndoRedoBunch);
             }
@@ -216,9 +196,11 @@ namespace SteelsCAM.CadCam.Command
             if (chamferInputValues_0 == null)
             {
                 ChamferInputValues chamfer = CurrentCanvas.ConfigurationSettings.Chamfer;
-                DistanceInputParam distanceInputParam = new();
-                distanceInputParam.Distance1 = chamfer.XDim;
-                distanceInputParam.Distance2 = chamfer.YDim;
+                DistanceInputParam distanceInputParam = new()
+                {
+                    Distance1 = chamfer.XDim,
+                    Distance2 = chamfer.YDim
+                };
                 if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.Chamfer, distanceInputParam))
                 {
                     return false;

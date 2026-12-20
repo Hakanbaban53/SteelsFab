@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            txtCenterPointX.Focus();
+            _ = txtCenterPointX.Focus();
         }
 
         private void txtCenterPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
         {
-            if (commandStatus == CommandEnums.CommandStatusExtended.None || commandStatus == CommandEnums.CommandStatusExtended.Step1)
+            if (commandStatus is CommandEnums.CommandStatusExtended.None or CommandEnums.CommandStatusExtended.Step1)
             {
                 CenterPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                 mousePoint = CenterPoint.Point;
@@ -101,11 +101,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanStartOnKeyDown()
         {
-            if (CenterPoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && CenterPoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

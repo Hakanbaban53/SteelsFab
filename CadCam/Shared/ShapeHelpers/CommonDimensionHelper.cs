@@ -9,15 +9,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 {
     public class CommonDimensionHelper
     {
-        private static double double_0 = 2.5;
+        private static readonly double double_0 = 2.5;
 
         public static double ArrowAngle = 30.0;
 
-        private static double double_1 = 10.0;
+        private static readonly double double_1 = 10.0;
 
-        private static double double_2 = 10.0;
+        private static readonly double double_2 = 10.0;
 
-        private static double double_3 = 5.0;
+        private static readonly double double_3 = 5.0;
 
         public static bool GetMousePointDirection(LineTool lineTool_0, UnitPoint unitPoint_0)
         {
@@ -25,11 +25,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint startPoint = lineTool_0.LineParam.StartPoint;
             lineTool_0.RotateShape(degree, startPoint);
             unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, degree);
-            if (!(unitPoint_0.XWhole > startPoint.XWhole))
-            {
-                return false;
-            }
-            return true;
+            return unitPoint_0.XWhole > startPoint.XWhole;
         }
 
         public static UnitPoint GetDimensionLineEP(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_4, double double_5, CommonEnums.DimensionType dimensionType_0)
@@ -72,20 +68,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             using SKPath outline = TextHelper.GetOutline(text, CadFont.DefaultFamily, DipHelper.PtToDip(1.0), CadFontStyle.Regular);
             SKRect bounds = outline.TightBounds;
-            if (bounds.Height <= 0 || !double.IsFinite(height) || height <= 0)
-            {
-                return default;
-            }
-
-            return new Avalonia.Size(bounds.Width * (height / bounds.Height), height);
+            return bounds.Height <= 0 || !double.IsFinite(height) || height <= 0
+                ? default
+                : new Avalonia.Size(bounds.Width * (height / bounds.Height), height);
         }
 
         public static TextParameter GetTextParameter(UnitPoint StartPoint, string Text, double FontSize)
         {
-            TextParameter textParameter = new(StartPoint, Text);
-            textParameter.FillText = true;
-            textParameter.FontSize = FontSize;
-            textParameter.TextWidth = 0.0;
+            TextParameter textParameter = new(StartPoint, Text)
+            {
+                FillText = true,
+                FontSize = FontSize,
+                TextWidth = 0.0
+            };
             return textParameter;
         }
 
@@ -123,20 +118,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (unitPoint_0.YWhole > unitPoint_1.YWhole)
             {
-                UnitPoint unitPoint = unitPoint_0;
-                unitPoint_0 = unitPoint_1;
-                unitPoint_1 = unitPoint;
+                (unitPoint_1, unitPoint_0) = (unitPoint_0, unitPoint_1);
             }
         }
 
         public static List<IDrawObject> GetAssociatedDimensions(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0 = null)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             if (wpfcommonCanvas_0.DataModel.InactiveLayer.Objects != null && wpfcommonCanvas_0.DataModel.InactiveLayer.Objects.Count() != 0)
             {
-                List<IDrawObject> list2 = (list_0 == null) ? wpfcommonCanvas_0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList() : list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList();
+                List<IDrawObject> list2 = (list_0 == null) ? [.. wpfcommonCanvas_0.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)] : [.. list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
                 {
-                    foreach (DimensionTool dimensionTool_0 in wpfcommonCanvas_0.DataModel.InactiveLayer.Objects.ToList())
+                    foreach (DimensionTool dimensionTool_0 in wpfcommonCanvas_0.DataModel.InactiveLayer.Objects.ToList().Cast<DimensionTool>())
                     {
                         bool flag = true;
                         if (dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Count > 1)
@@ -146,7 +139,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 Predicate<IDrawObject> predicate = null;
                                 string string_0 = enumerator2.Current;
-                                predicate = (IDrawObject idrawObject_0) => idrawObject_0.Id == string_0;
+                                predicate = idrawObject_0 => idrawObject_0.Id == string_0;
                                 if (!list2.Exists(predicate))
                                 {
                                     flag = false;
@@ -161,7 +154,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 flag = false;
                                 continue;
                             }
-                            if (!list2.Exists((IDrawObject idrawObject_0) => idrawObject_0.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.FirstOrDefault()))
+                            if (!list2.Exists(idrawObject_0 => idrawObject_0.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.FirstOrDefault()))
                             {
                                 flag = false;
                                 continue;

@@ -10,15 +10,8 @@ namespace SteelsCAM.CadCam.Command
         public UnitPoint CornerConnectingPoint1
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_2 = value;
-            }
+            get => unitPoint_2; [CompilerGenerated]
+            set => unitPoint_2 = value;
         }
 
         public CornerToEdgeConnectionStrategyInput()

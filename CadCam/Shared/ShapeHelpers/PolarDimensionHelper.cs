@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
             double connectingLineMinLength = CommonDimensionHelper.GetConnectingLineMinLength();
             double dimensionTextGuideLineLength = CommonDimensionHelper.GetDimensionTextGuideLineLength();
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             CommonDimensionHelper.DecideLineStartPointEndPoint(ref unitPoint_0, ref unitPoint_1);
             LineTool line = LineTool.GetLine(new LineParameter(unitPoint_0, unitPoint_1));
             double num = PointHelper.Distance(unitPoint_2, unitPoint_0, bool_0: false);
@@ -37,9 +37,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num3 = textBoundingBox.Width / 2.0 + 1.0 * CommonConstants.MMScan;
             LineTool brokenConnectingLine = CommonDimensionHelper.GetBrokenConnectingLine(connectingLine.MidPoint, connectingLine.Line.LineParam.StartPoint, num3);
             LineTool brokenConnectingLine2 = CommonDimensionHelper.GetBrokenConnectingLine(connectingLine.MidPoint, connectingLine.Line.LineParam.EndPoint, num3);
-            if ((connectingLine.Line.LineParam.Length < textBoundingBox.Width + 2.0 * connectingLineMinLength) ? true : false)
+            if ((connectingLine.Line.LineParam.Length < textBoundingBox.Width + 2.0 * connectingLineMinLength))
             {
-                if ((PointHelper.Distance(connectingLine.MidPoint, connectingLine.Line.LineParam.StartPoint) > num3) ? true : false)
+                if ((PointHelper.Distance(connectingLine.MidPoint, connectingLine.Line.LineParam.StartPoint) > num3))
                 {
                     brokenConnectingLine.RotateShape(180.0, brokenConnectingLine.LineParam.StartPoint);
                     brokenConnectingLine2.RotateShape(180.0, brokenConnectingLine2.LineParam.StartPoint);
@@ -51,11 +51,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 arrowLine3.RotateShape(180.0, brokenConnectingLine2.LineParam.StartPoint);
                 arrowLine4.RotateShape(180.0, brokenConnectingLine2.LineParam.StartPoint);
                 double num4 = 0.0;
-                if (brokenConnectingLine.LineParam.Angle != 0.0 && brokenConnectingLine.LineParam.Angle != 180.0)
+                if (brokenConnectingLine.LineParam.Angle is not 0.0 and not 180.0)
                 {
-                    if (brokenConnectingLine.LineParam.Angle != 90.0 && brokenConnectingLine.LineParam.Angle != 270.0 && (!(brokenConnectingLine.LineParam.Angle > 0.0) || !(brokenConnectingLine.LineParam.Angle < 90.0)) && (!(brokenConnectingLine.LineParam.Angle > 270.0) || brokenConnectingLine.LineParam.Angle >= 360.0))
+                    if (brokenConnectingLine.LineParam.Angle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
                     {
-                        if ((brokenConnectingLine.LineParam.Angle > 90.0 && brokenConnectingLine.LineParam.Angle < 180.0) || (brokenConnectingLine.LineParam.Angle > 180.0 && brokenConnectingLine.LineParam.Angle < 270.0))
+                        if (brokenConnectingLine.LineParam.Angle is > 90.0 and < 180.0 or > 180.0 and < 270.0)
                         {
                             num4 = 180.0;
                         }

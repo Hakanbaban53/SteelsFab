@@ -10,23 +10,14 @@ namespace SteelsCAM.CadCam.Command
 {
     public class TrimExtendCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
         public TrimExtendParameter CommandParam { get; set; }
 
+        [field: CompilerGenerated]
         public List<IDrawObject> HitList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public override void Execute()
@@ -99,7 +90,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCanvas.InputModifiers == KeyModifiers.Shift)
             {
-                foreach (LineTool item2 in ilist_0.Where((LineTool lineTool_0) => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0)))
+                foreach (LineTool item2 in ilist_0.Where(lineTool_0 => !trimOperationArgs.Data.OriginalLines.ContainsKey(lineTool_0)))
                 {
                     trimOperationArgs.Data.OriginalLines.Add(item2, unitPoint_1);
                 }
@@ -111,7 +102,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     if (trimOperationArgs.Data.OriginalLines.ContainsKey(item3))
                     {
-                        trimOperationArgs.Data.OriginalLines.Remove(item3);
+                        _ = trimOperationArgs.Data.OriginalLines.Remove(item3);
                     }
                     else
                     {
@@ -126,7 +117,7 @@ namespace SteelsCAM.CadCam.Command
             }
             trimOperationArgs.Data.ReferenceShape = ilist_0[0];
             trimOperationArgs.Data.ReferencePoint = unitPoint_1;
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (LineTool key in trimOperationArgs.Data.OriginalLines.Keys)
             {
                 IDrawObject drawObject = key.Clone();
@@ -134,7 +125,7 @@ namespace SteelsCAM.CadCam.Command
                 list.Add(drawObject);
             }
             RunTrim(trimOperationArgs);
-            List<IDrawObject> list_ = trimOperationArgs.Data.OriginalLines.Keys.Select((LineTool lineTool_1) => lineTool_1.Clone()).ToList();
+            List<IDrawObject> list_ = [.. trimOperationArgs.Data.OriginalLines.Keys.Select(lineTool_1 => lineTool_1.Clone())];
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list_));
             CurrentCanvas.DeselectShapes();
             CurrentCanvas.SetCurrentOperationStatus(CommonEnums.eOperationStatus.TrimExtendStarted);

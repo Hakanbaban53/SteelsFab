@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam
 
         private static Configuration objConfiguration;
 
-        private static Configuration objCadConfiguration;
+        private static readonly Configuration objCadConfiguration;
 
         private static Configuration objPipeConfiguration;
 
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam
         private CommonEnums.eUITheme mUITheme;
 
         [ProtoMember(60, AsReference = true)]
-        private ConfigMeasurementUnitConverter mMUnitConverter = new();
+        private readonly ConfigMeasurementUnitConverter mMUnitConverter = new();
 
         [ProtoMember(61)]
         private long mExportFileNumber = 1L;
@@ -320,192 +320,85 @@ namespace SteelsCAM.CadCam
                 _markigOptionValueSetting = _markigOptionValueSetting.GetDefaultSettingValue(mMUnitConverter);
                 return _markigOptionValueSetting;
             }
-            set
-            {
-                _markigOptionValueSetting = value;
-            }
+
+            set => _markigOptionValueSetting = value;
         }
 
         public double PipeDiameter
         {
-            get
-            {
-                return mPipeDiameter;
-            }
-            set
-            {
-                mPipeDiameter = value;
-            }
+            get => mPipeDiameter; set => mPipeDiameter = value;
         }
 
         public double PipeCAxis
         {
-            get
-            {
-                return mPipeCAxis;
-            }
-            set
-            {
-                mPipeCAxis = value;
-            }
+            get => mPipeCAxis; set => mPipeCAxis = value;
         }
 
         public double PipeMinDAxis
         {
-            get
-            {
-                return mPipeMinDAxis;
-            }
-            set
-            {
-                mPipeMinDAxis = value;
-            }
+            get => mPipeMinDAxis; set => mPipeMinDAxis = value;
         }
 
         public double PipeMaxDAxis
         {
-            get
-            {
-                return mPipeMaxDAxis;
-            }
-            set
-            {
-                mPipeMaxDAxis = value;
-            }
+            get => mPipeMaxDAxis; set => mPipeMaxDAxis = value;
         }
 
         public bool PipeZeroLeadInOut
         {
-            get
-            {
-                return mZeroLeadInOut;
-            }
-            set
-            {
-                mZeroLeadInOut = value;
-            }
+            get => mZeroLeadInOut; set => mZeroLeadInOut = value;
         }
 
         public double PipeSegmentLength
         {
-            get
-            {
-                return mPipeSegmentLength;
-            }
-            set
-            {
-                mPipeSegmentLength = (value == 0.0) ? (3.0 * CommonConstants.MMScan) : value;
-            }
+            get => mPipeSegmentLength; set => mPipeSegmentLength = (value == 0.0) ? (3.0 * CommonConstants.MMScan) : value;
         }
 
         public double DAngleIncreaseByValue
         {
-            get
-            {
-                return mDaibValue;
-            }
-            set
-            {
-                mDaibValue = value;
-            }
+            get => mDaibValue; set => mDaibValue = value;
         }
 
         public bool MergeLinesHavingSameDAngle
         {
-            get
-            {
-                return mergeLinesHavingSameDAngle;
-            }
-            set
-            {
-                mergeLinesHavingSameDAngle = value;
-            }
+            get => mergeLinesHavingSameDAngle; set => mergeLinesHavingSameDAngle = value;
         }
 
         public int SelectedEssiFileMethodType { get; set; }
 
         public double MinCAxisInterpolationAngle
         {
-            get
-            {
-                return minCAxisInterpolation;
-            }
-            set
-            {
-                minCAxisInterpolation = value;
-            }
+            get => minCAxisInterpolation; set => minCAxisInterpolation = value;
         }
 
         public double MaxCAxisInterpolationAngle
         {
-            get
-            {
-                return maxCAxisInterpolation;
-            }
-            set
-            {
-                maxCAxisInterpolation = value;
-            }
+            get => maxCAxisInterpolation; set => maxCAxisInterpolation = value;
         }
 
         public bool IsNewTorch
         {
-            get
-            {
-                return isNewTorch;
-            }
-            set
-            {
-                isNewTorch = value;
-            }
+            get => isNewTorch; set => isNewTorch = value;
         }
 
         public double EssiCodeXYTolerance
         {
-            get
-            {
-                return essiCodeXYTolerance;
-            }
-            set
-            {
-                essiCodeXYTolerance = value;
-            }
+            get => essiCodeXYTolerance; set => essiCodeXYTolerance = value;
         }
 
         public CommonEnums.FileExtension DefaultSaveFileTypeExtension
         {
-            get
-            {
-                return defaultSaveFileTypeExtension;
-            }
-            set
-            {
-                defaultSaveFileTypeExtension = value;
-            }
+            get => defaultSaveFileTypeExtension; set => defaultSaveFileTypeExtension = value;
         }
 
         public bool? CADMouseRightClickTipShow
         {
-            get
-            {
-                return !mCADMouseRightClickTipShow.HasValue || mCADMouseRightClickTipShow.Value;
-            }
-            set
-            {
-                mCADMouseRightClickTipShow = value;
-            }
+            get => !mCADMouseRightClickTipShow.HasValue || mCADMouseRightClickTipShow.Value; set => mCADMouseRightClickTipShow = value;
         }
 
         public bool? CAMMouseRightClickTipShow
         {
-            get
-            {
-                return !mCAMMouseRightClickTipShow.HasValue || mCAMMouseRightClickTipShow.Value;
-            }
-            set
-            {
-                mCAMMouseRightClickTipShow = value;
-            }
+            get => !mCAMMouseRightClickTipShow.HasValue || mCAMMouseRightClickTipShow.Value; set => mCAMMouseRightClickTipShow = value;
         }
 
         public string OpenFileDialogFolderPath
@@ -518,198 +411,80 @@ namespace SteelsCAM.CadCam
                 }
                 return mOpenFileDialogFolderPath;
             }
-            set
-            {
-                mOpenFileDialogFolderPath = value;
-            }
+
+            set => mOpenFileDialogFolderPath = value;
         }
 
         public double PointRadius
-        {
-            get
-            {
-                if (mPointRadius != 0.0)
-                {
-                    return mPointRadius;
-                }
-                return 0.3;
-            }
-            set
-            {
-                mPointRadius = value;
-            }
+        { get => mPointRadius != 0.0 ? mPointRadius : 0.3; set => mPointRadius = value;
         }
 
         public int ZoomFactor
-        {
-            get
-            {
-                if (mZoomFactor != 0)
-                {
-                    return mZoomFactor;
-                }
-                return 20;
-            }
-            set
-            {
-                mZoomFactor = value;
-            }
+        { get => mZoomFactor != 0 ? mZoomFactor : 20; set => mZoomFactor = value;
         }
 
         public double MicroJointLength
-        {
-            get
-            {
-                if (mMicroJointLength != 0.0)
-                {
-                    return mMicroJointLength;
-                }
-                return 5.0;
-            }
-            set
-            {
-                mMicroJointLength = value;
-            }
+        { get => mMicroJointLength != 0.0 ? mMicroJointLength : 5.0; set => mMicroJointLength = value;
         }
 
         public bool IsAdminUseOnly
         {
-            get
-            {
-                return mIsAdminUseOnly;
-            }
-            set
-            {
-                mIsAdminUseOnly = value;
-            }
+            get => mIsAdminUseOnly; set => mIsAdminUseOnly = value;
         }
 
         public LeadSettings DefaultLeadSettings
         {
-            get
-            {
-                return mDefaultLeadSettings;
-            }
-            set
-            {
-                mDefaultLeadSettings = value;
-            }
+            get => mDefaultLeadSettings; set => mDefaultLeadSettings = value;
         }
 
         public LeadSettings AlternativeLeadSettings
         {
-            get
-            {
-                return mAlternativeLeadSettings;
-            }
-            set
-            {
-                mAlternativeLeadSettings = value;
-            }
+            get => mAlternativeLeadSettings; set => mAlternativeLeadSettings = value;
         }
 
         public double DistanceBetweenShapes
         {
-            get
-            {
-                return mDistanceBetweenShapes;
-            }
-            set
-            {
-                mDistanceBetweenShapes = value;
-            }
+            get => mDistanceBetweenShapes; set => mDistanceBetweenShapes = value;
         }
 
         public double SheetTopMargin
         {
-            get
-            {
-                return mSheetTopMargin;
-            }
-            set
-            {
-                mSheetTopMargin = value;
-            }
+            get => mSheetTopMargin; set => mSheetTopMargin = value;
         }
 
         public double SheetLeftMargin
         {
-            get
-            {
-                return mSheetLeftMargin;
-            }
-            set
-            {
-                mSheetLeftMargin = value;
-            }
+            get => mSheetLeftMargin; set => mSheetLeftMargin = value;
         }
 
         public double SheetBottomMargin
         {
-            get
-            {
-                return mSheetBottomMargin;
-            }
-            set
-            {
-                mSheetBottomMargin = value;
-            }
+            get => mSheetBottomMargin; set => mSheetBottomMargin = value;
         }
 
         public double SheetRightMargin
         {
-            get
-            {
-                return mSheetRightMargin;
-            }
-            set
-            {
-                mSheetRightMargin = value;
-            }
+            get => mSheetRightMargin; set => mSheetRightMargin = value;
         }
 
         public double SheetWidth
         {
-            get
-            {
-                return GetValidWidth(mSheetWidth);
-            }
-            set
-            {
-                mSheetWidth = GetValidWidth(value);
-            }
+            get => GetValidWidth(mSheetWidth); set => mSheetWidth = GetValidWidth(value);
         }
 
         public double SheetHeight
         {
-            get
-            {
-                return GetValidHeight(mSheetHeight);
-            }
-            set
-            {
-                mSheetHeight = GetValidHeight(value);
-            }
+            get => GetValidHeight(mSheetHeight); set => mSheetHeight = GetValidHeight(value);
         }
 
         public double LeadInOutThickness
         {
-            get
-            {
-                return mLeadInOutThickness;
-            }
-            set
-            {
-                mLeadInOutThickness = value;
-            }
+            get => mLeadInOutThickness; set => mLeadInOutThickness = value;
         }
 
         public double CuttingOffset
         {
-            get
-            {
-                return mCuttingOffset;
-            }
+            get => mCuttingOffset;
             set
             {
                 mCuttingOffset = value;
@@ -721,170 +496,72 @@ namespace SteelsCAM.CadCam
 
         public bool DoNotUseLeadCuttingOffsetFromDatabase
         {
-            get
-            {
-                return mDoNotUseLeadCuttingOffsetFromDatabase;
-            }
-            set
-            {
-                mDoNotUseLeadCuttingOffsetFromDatabase = value;
-            }
+            get => mDoNotUseLeadCuttingOffsetFromDatabase; set => mDoNotUseLeadCuttingOffsetFromDatabase = value;
         }
 
         public bool DoNotUseMicroJointThicknessFromDatabase
         {
-            get
-            {
-                return mDoNotUseMicroJointThicknessFromDatabase;
-            }
-            set
-            {
-                mDoNotUseMicroJointThicknessFromDatabase = value;
-            }
+            get => mDoNotUseMicroJointThicknessFromDatabase; set => mDoNotUseMicroJointThicknessFromDatabase = value;
         }
 
         public bool UseManualLeadInLeadOutSettings
         {
-            get
-            {
-                return mUseManualLeadInLeadOutSettings;
-            }
-            set
-            {
-                mUseManualLeadInLeadOutSettings = value;
-            }
+            get => mUseManualLeadInLeadOutSettings; set => mUseManualLeadInLeadOutSettings = value;
         }
 
         public bool DoNotShowUseManualLeadInLeadOutSettingsWarning
         {
-            get
-            {
-                return mDoNotShowUseManualLeadInLeadOutSettingsWarning;
-            }
-            set
-            {
-                mDoNotShowUseManualLeadInLeadOutSettingsWarning = value;
-            }
+            get => mDoNotShowUseManualLeadInLeadOutSettingsWarning; set => mDoNotShowUseManualLeadInLeadOutSettingsWarning = value;
         }
 
         public bool AllowLeadOutsideSheet
         {
-            get
-            {
-                return mAllowLeadOutsideSheet;
-            }
-            set
-            {
-                mAllowLeadOutsideSheet = value;
-            }
+            get => mAllowLeadOutsideSheet; set => mAllowLeadOutsideSheet = value;
         }
 
         public double ConnectPartOffset
         {
-            get
-            {
-                return mConnectPartOffset;
-            }
-            set
-            {
-                mConnectPartOffset = value;
-            }
+            get => mConnectPartOffset; set => mConnectPartOffset = value;
         }
 
         public CommonEnums.eLanguare CurrentLanguage
         {
-            get
-            {
-                return mCurrentLanguage;
-            }
-            set
-            {
-                mCurrentLanguage = value;
-            }
+            get => mCurrentLanguage; set => mCurrentLanguage = value;
         }
 
         public int NoOfRotations
         {
-            get
-            {
-                return mintNoOfRotations;
-            }
-            set
-            {
-                mintNoOfRotations = value;
-            }
+            get => mintNoOfRotations; set => mintNoOfRotations = value;
         }
 
         public float FirstRotation
         {
-            get
-            {
-                return mfltFirstRotation;
-            }
-            set
-            {
-                mfltFirstRotation = value;
-            }
+            get => mfltFirstRotation; set => mfltFirstRotation = value;
         }
 
         public float SecondRotation
         {
-            get
-            {
-                return mfltSecondRotation;
-            }
-            set
-            {
-                mfltSecondRotation = value;
-            }
+            get => mfltSecondRotation; set => mfltSecondRotation = value;
         }
 
         public float ThirdRotation
         {
-            get
-            {
-                return mfltThirdRotation;
-            }
-            set
-            {
-                mfltThirdRotation = value;
-            }
+            get => mfltThirdRotation; set => mfltThirdRotation = value;
         }
 
         public float FourthRotation
         {
-            get
-            {
-                return mfltFourthRotation;
-            }
-            set
-            {
-                mfltFourthRotation = value;
-            }
+            get => mfltFourthRotation; set => mfltFourthRotation = value;
         }
 
         public double HorizontalScanDistance
         {
-            get
-            {
-                return mdblHorizontalScanningDistance;
-            }
-            set
-            {
-                mdblHorizontalScanningDistance = value;
-            }
+            get => mdblHorizontalScanningDistance; set => mdblHorizontalScanningDistance = value;
         }
 
         public double VerticalScanDistance
         {
-            get
-            {
-                return mdblVerticalScanningDistance;
-            }
-            set
-            {
-                mdblVerticalScanningDistance = value;
-            }
+            get => mdblVerticalScanningDistance; set => mdblVerticalScanningDistance = value;
         }
 
         public static string ConfigurationFileName
@@ -945,94 +622,42 @@ namespace SteelsCAM.CadCam
                 }
                 return mExportDirectoryPath;
             }
-            set
-            {
-                mExportDirectoryPath = value;
-            }
+
+            set => mExportDirectoryPath = value;
         }
 
         public double EssiDistanceTolerance
         {
-            get
-            {
-                return mEssiDistanceTolerance;
-            }
-            set
-            {
-                mEssiDistanceTolerance = value;
-            }
+            get => mEssiDistanceTolerance; set => mEssiDistanceTolerance = value;
         }
 
         public double RotationAngle
         {
-            get
-            {
-                return mRotationAngle;
-            }
-            set
-            {
-                mRotationAngle = value;
-            }
+            get => mRotationAngle; set => mRotationAngle = value;
         }
 
         public double ToleranceValue
         {
-            get
-            {
-                return mToleranceValue;
-            }
-            set
-            {
-                mToleranceValue = value;
-            }
+            get => mToleranceValue; set => mToleranceValue = value;
         }
 
         public double ReduceNodesTolerance
         {
-            get
-            {
-                return mReduceNodesTolerance;
-            }
-            set
-            {
-                mReduceNodesTolerance = value;
-            }
+            get => mReduceNodesTolerance; set => mReduceNodesTolerance = value;
         }
 
         public double ConvertToArcsTolerance
         {
-            get
-            {
-                return mConvertToArcsTolerance;
-            }
-            set
-            {
-                mConvertToArcsTolerance = value;
-            }
+            get => mConvertToArcsTolerance; set => mConvertToArcsTolerance = value;
         }
 
         public bool GenerateLeadOppositeToCuttingStrategy
-        {
-            get
-            {
-                if (mGenerateLeadOppositeToCuttingStrategy.HasValue)
-                {
-                    return mGenerateLeadOppositeToCuttingStrategy.Value;
-                }
-                return false;
-            }
-            set
-            {
-                mGenerateLeadOppositeToCuttingStrategy = value;
-            }
+        { get => mGenerateLeadOppositeToCuttingStrategy.HasValue && mGenerateLeadOppositeToCuttingStrategy.Value; set => mGenerateLeadOppositeToCuttingStrategy = value;
         }
 
         public CommonEnums.eMeasurementUnit MeasurementUnit
         {
-            get
-            {
-                return mMeasurementUnit;
-            }
+            get => mMeasurementUnit;
             set
             {
                 if (mMeasurementUnit != value)
@@ -1046,131 +671,51 @@ namespace SteelsCAM.CadCam
 
         public CommonEnums.eUITheme UITheme
         {
-            get
-            {
-                return mUITheme;
-            }
-            set
-            {
-                mUITheme = value;
-            }
+            get => mUITheme; set => mUITheme = value;
         }
 
         public long ExportFileNumber
         {
-            get
-            {
-                return mExportFileNumber;
-            }
-            set
-            {
-                mExportFileNumber = value;
-            }
+            get => mExportFileNumber; set => mExportFileNumber = value;
         }
 
         public PdfExportSettings PdfExportSettings
         {
-            get
-            {
-                return mPdfExportSettings;
-            }
-            set
-            {
-                mPdfExportSettings = value;
-            }
+            get => mPdfExportSettings; set => mPdfExportSettings = value;
         }
 
         public PdfExportSettings ExcelExportSettings
         {
-            get
-            {
-                return mExcelExportSettings;
-            }
-            set
-            {
-                mExcelExportSettings = value;
-            }
+            get => mExcelExportSettings; set => mExcelExportSettings = value;
         }
 
         public SnapPointSettings SnapPointSettings
         {
-            get
-            {
-                return mSnapPointSettings;
-            }
-            set
-            {
-                mSnapPointSettings = value;
-            }
+            get => mSnapPointSettings; set => mSnapPointSettings = value;
         }
 
         public CommonEnums.RulerStyle RulerStyle
         {
-            get
-            {
-                return mRulerStyle;
-            }
-            set
-            {
-                mRulerStyle = value;
-            }
+            get => mRulerStyle; set => mRulerStyle = value;
         }
 
         [DefaultValue(true)]
         public bool IsRulerVisible
         {
-            get
-            {
-                return mIsRulerVisible;
-            }
-            set
-            {
-                mIsRulerVisible = value;
-            }
+            get => mIsRulerVisible; set => mIsRulerVisible = value;
         }
 
         public bool IsReverseZoom
         {
-            get
-            {
-                return mIsReverseZoom;
-            }
-            set
-            {
-                mIsReverseZoom = value;
-            }
+            get => mIsReverseZoom; set => mIsReverseZoom = value;
         }
 
         public bool IsFillPartsWithColor
-        {
-            get
-            {
-                if (mIsFillPartsWithColor.HasValue)
-                {
-                    return mIsFillPartsWithColor.Value;
-                }
-                return true;
-            }
-            set
-            {
-                mIsFillPartsWithColor = value;
-            }
+        { get => !mIsFillPartsWithColor.HasValue || mIsFillPartsWithColor.Value; set => mIsFillPartsWithColor = value;
         }
 
         public bool IsCrossHairLinesVisible
-        {
-            get
-            {
-                if (mIsCrossHairLinesVisible.HasValue)
-                {
-                    return mIsCrossHairLinesVisible.Value;
-                }
-                return true;
-            }
-            set
-            {
-                mIsCrossHairLinesVisible = value;
-            }
+        { get => !mIsCrossHairLinesVisible.HasValue || mIsCrossHairLinesVisible.Value; set => mIsCrossHairLinesVisible = value;
         }
 
         public string SheetStockHoldingDirectoryPath
@@ -1183,154 +728,86 @@ namespace SteelsCAM.CadCam
                 }
                 return sheetStockHoldingDirectoryPath;
             }
-            set
-            {
-                sheetStockHoldingDirectoryPath = value;
-            }
+
+            set => sheetStockHoldingDirectoryPath = value;
         }
 
         public LoopSetting LoopSetting
         {
             get
             {
-                if (mLoopSetting == null)
-                {
-                    mLoopSetting = LoopSetting.DefaultSetting();
-                }
+                mLoopSetting ??= LoopSetting.DefaultSetting();
                 return mLoopSetting;
             }
-            set
-            {
-                mLoopSetting = value;
-            }
+
+            set => mLoopSetting = value;
         }
 
         public bool ShowBevelTopObjects
-        {
-            get
-            {
-                if (mShowBevelTopObjects.HasValue)
-                {
-                    return mShowBevelTopObjects.Value;
-                }
-                return true;
-            }
-            set
-            {
-                mShowBevelTopObjects = value;
-            }
+        { get => !mShowBevelTopObjects.HasValue || mShowBevelTopObjects.Value; set => mShowBevelTopObjects = value;
         }
 
         public bool ShowBevelSideObjects
-        {
-            get
-            {
-                if (mShowBevelSideObjects.HasValue)
-                {
-                    return mShowBevelSideObjects.Value;
-                }
-                return true;
-            }
-            set
-            {
-                mShowBevelSideObjects = value;
-            }
+        { get => !mShowBevelSideObjects.HasValue || mShowBevelSideObjects.Value; set => mShowBevelSideObjects = value;
         }
 
         public bool ShowBevelBottomObjects
-        {
-            get
-            {
-                if (mShowBevelBottomObjects.HasValue)
-                {
-                    return mShowBevelBottomObjects.Value;
-                }
-                return true;
-            }
-            set
-            {
-                mShowBevelBottomObjects = value;
-            }
+        { get => !mShowBevelBottomObjects.HasValue || mShowBevelBottomObjects.Value; set => mShowBevelBottomObjects = value;
         }
 
         public OffsetShapeCadParam OffsetInputCadParam
         {
             get
             {
-                if (mOffsetInputCadParam == null)
-                {
-                    mOffsetInputCadParam = new OffsetShapeCadParam();
-                }
+                mOffsetInputCadParam ??= new OffsetShapeCadParam();
                 return mOffsetInputCadParam;
             }
-            set
-            {
-                mOffsetInputCadParam = value;
-            }
+
+            set => mOffsetInputCadParam = value;
         }
 
         public RoundCornerLinesInputValues RoundCorner
         {
             get
             {
-                if (mRoundCorner == null)
-                {
-                    mRoundCorner = RoundCornerLinesInputValues.DefaultSetting();
-                }
+                mRoundCorner ??= RoundCornerLinesInputValues.DefaultSetting();
                 return mRoundCorner;
             }
-            set
-            {
-                mRoundCorner = value;
-            }
+
+            set => mRoundCorner = value;
         }
 
         public ChamferInputValues Chamfer
         {
             get
             {
-                if (mChamfer == null)
-                {
-                    mChamfer = ChamferInputValues.DefaultSetting();
-                }
+                mChamfer ??= ChamferInputValues.DefaultSetting();
                 return mChamfer;
             }
-            set
-            {
-                mChamfer = value;
-            }
+
+            set => mChamfer = value;
         }
 
         public StepLinesInputValues StepLine
         {
             get
             {
-                if (mStepLine == null)
-                {
-                    mStepLine = StepLinesInputValues.DefaultSetting();
-                }
+                mStepLine ??= StepLinesInputValues.DefaultSetting();
                 return mStepLine;
             }
-            set
-            {
-                mStepLine = value;
-            }
+
+            set => mStepLine = value;
         }
 
         public ScaleInputParam ScaleInput
         {
             get
             {
-                if (mScaleInput == null)
-                {
-                    mScaleInput = new ScaleInputParam();
-                }
+                mScaleInput ??= new ScaleInputParam();
                 return mScaleInput;
             }
-            set
-            {
-                mScaleInput = value;
-            }
+
+            set => mScaleInput = value;
         }
 
         private Configuration()
@@ -1388,7 +865,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (configuration.LastNestingShapes != null && configuration.LastNestingShapes.Any())
                 {
-                    List<NestingShape> list = new();
+                    List<NestingShape> list = [];
                     foreach (NestingShape lastNestingShape in configuration.LastNestingShapes)
                     {
                         string shapeFilePath = lastNestingShape.ShapeFilePath;
@@ -1424,7 +901,7 @@ namespace SteelsCAM.CadCam
         public static void SetAllSheetStockDetails()
         {
             string text = ApplicationExtensions.SheetStockHoldingDirectory();
-            List<string> list = Directory.GetFiles(text, string.Format("*{0}", ".SSH".ToLower())).ToList();
+            List<string> list = [.. Directory.GetFiles(text, string.Format("*{0}", ".SSH".ToLower()))];
             foreach (string item in list)
             {
                 SheetStockDetails sheetStockDetails = SerializationHelper.ProtoDeserialize<SheetStockDetails>(item);
@@ -1440,7 +917,7 @@ namespace SteelsCAM.CadCam
                     if (!string.IsNullOrEmpty(fileName))
                     {
                         sheetStockDetails.SheetFilePath = Path.Combine(text, fileName);
-                        SerializationHelper.ProtoSerialize(sheetStockDetails, item);
+                        _ = SerializationHelper.ProtoSerialize(sheetStockDetails, item);
                     }
                 }
             }
@@ -1544,7 +1021,7 @@ namespace SteelsCAM.CadCam
             destination.IsRulerVisible = source.IsRulerVisible;
             if (!source.LastNestingShapes.IsNullOrEmpty())
             {
-                destination.LastNestingShapes = new List<NestingShape>(source.LastNestingShapes);
+                destination.LastNestingShapes = [.. source.LastNestingShapes];
             }
             destination.LastNestingShapes = source.LastNestingShapes;
             destination.LeadInColor = source.LeadInColor;
@@ -1734,7 +1211,7 @@ namespace SteelsCAM.CadCam
             destinationConfig.IsLaserMachine = sourcePipeConfig.IsLaserMachine;
             if (!sourcePipeConfig.LastNestingShapes.IsNullOrEmpty() && destinationConfig.LastNestingShapes.IsNullOrEmpty())
             {
-                destinationConfig.LastNestingShapes = new List<NestingShape>(sourcePipeConfig.LastNestingShapes);
+                destinationConfig.LastNestingShapes = [.. sourcePipeConfig.LastNestingShapes];
             }
             destinationConfig.LastNestingShapes = sourcePipeConfig.LastNestingShapes;
             destinationConfig.CuttingOffset = 0.0;
@@ -1767,7 +1244,7 @@ namespace SteelsCAM.CadCam
             destinationConfig.IsLaserMachine = sourceCAMConfig.IsLaserMachine;
             if (!sourceCAMConfig.LastNestingShapes.IsNullOrEmpty() && destinationConfig.LastNestingShapes.IsNullOrEmpty())
             {
-                destinationConfig.LastNestingShapes = new List<NestingShape>(sourceCAMConfig.LastNestingShapes);
+                destinationConfig.LastNestingShapes = [.. sourceCAMConfig.LastNestingShapes];
             }
             destinationConfig.LastNestingShapes = sourceCAMConfig.LastNestingShapes;
             destinationConfig.PipeZeroLeadInOut = false;
@@ -1863,7 +1340,10 @@ namespace SteelsCAM.CadCam
             CopyCommonConfigValues(config, destinationConfig);
         }
 
-        public static Configuration GetConfigurationCloned() => Clone();
+        public static Configuration GetConfigurationCloned()
+        {
+            return Clone();
+        }
 
         public static Configuration Clone()
         {
@@ -1871,8 +1351,10 @@ namespace SteelsCAM.CadCam
             return Serializer.DeepClone(current);
         }
 
-        private static Configuration CreateCadDefaults() =>
-            ReadPreferences(ConfigurationFileName, CreateApplicationDefaults);
+        private static Configuration CreateCadDefaults()
+        {
+            return ReadPreferences(ConfigurationFileName, CreateApplicationDefaults);
+        }
 
         private static Configuration CreatePipeDefaults()
         {
@@ -1907,9 +1389,20 @@ namespace SteelsCAM.CadCam
             return configuration;
         }
 
-        private static Configuration LoadConfiguration() => LoadSettings(ConfigurationFileName, CreateApplicationDefaults);
-        private static Configuration LoadPipeConfiguration() => LoadSettings(PipeConfigurationFileName, CreatePipeDefaults);
-        private static Configuration LoadCAMConfiguration() => LoadSettings(CAMConfigurationFileName, CreateCamDefaults);
+        private static Configuration LoadConfiguration()
+        {
+            return LoadSettings(ConfigurationFileName, CreateApplicationDefaults);
+        }
+
+        private static Configuration LoadPipeConfiguration()
+        {
+            return LoadSettings(PipeConfigurationFileName, CreatePipeDefaults);
+        }
+
+        private static Configuration LoadCAMConfiguration()
+        {
+            return LoadSettings(CAMConfigurationFileName, CreateCamDefaults);
+        }
 
         private static Configuration ReadPreferences(string path, Func<Configuration> defaults)
         {
@@ -1924,8 +1417,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static Configuration LoadSettings(string path, Func<Configuration> defaults) =>
-            InitializeLoadedSettings(ReadPreferences(path, defaults));
+        private static Configuration LoadSettings(string path, Func<Configuration> defaults)
+        {
+            return InitializeLoadedSettings(ReadPreferences(path, defaults));
+        }
 
         private static Configuration InitializeLoadedSettings(Configuration configuration)
         {
@@ -1937,14 +1432,8 @@ namespace SteelsCAM.CadCam
 
         private void Validate()
         {
-            if (mDefaultLeadSettings == null)
-            {
-                mDefaultLeadSettings = new LeadSettings();
-            }
-            if (mAlternativeLeadSettings == null)
-            {
-                mAlternativeLeadSettings = new LeadSettings();
-            }
+            mDefaultLeadSettings ??= new LeadSettings();
+            mAlternativeLeadSettings ??= new LeadSettings();
             if (mEssiDistanceTolerance == 0.0)
             {
                 mEssiDistanceTolerance = 0.1;
@@ -2111,14 +1600,11 @@ namespace SteelsCAM.CadCam
             {
                 foreach (NestingShape lastNestingShape in LastNestingShapes)
                 {
-                    if (lastNestingShape.Notes == null)
-                    {
-                        lastNestingShape.Notes = new ExtraInfo
+                    lastNestingShape.Notes ??= new ExtraInfo
                         {
                             Note = string.Empty,
                             Note1 = string.Empty
                         };
-                    }
                 }
             }
             if (defaultSaveFileTypeExtension == CommonEnums.FileExtension.DXF)
@@ -2129,14 +1615,9 @@ namespace SteelsCAM.CadCam
 
         private void SetLeadCuttingOffset(double cuttingOffset)
         {
-            if (cuttingOffset.EqualsInPrecision4(0.0))
-            {
-                mLeadCuttingOffset = new MaterialThickness().GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble();
-            }
-            else
-            {
-                mLeadCuttingOffset = cuttingOffset;
-            }
+            mLeadCuttingOffset = cuttingOffset.EqualsInPrecision4(0.0)
+                ? new MaterialThickness().GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble()
+                : cuttingOffset;
         }
 
         private double GetValidHeight(double height)
@@ -2155,11 +1636,7 @@ namespace SteelsCAM.CadCam
             {
                 return defaultValueInMM * CommonConstants.MMScan;
             }
-            if (ApplicationInfo.IsPipeCAM())
-            {
-                return RoundUp(input, 2);
-            }
-            return input.Round(2);
+            return ApplicationInfo.IsPipeCAM() ? RoundUp(input, 2) : input.Round(2);
         }
 
         private double RoundUp(double input, int places)

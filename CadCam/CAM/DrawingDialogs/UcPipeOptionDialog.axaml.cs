@@ -24,55 +24,28 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private class Class2374
         {
-            [CompilerGenerated]
-            private IDrawObject idrawObject_0;
-
-            [CompilerGenerated]
-            private string string_0;
-
-            [CompilerGenerated]
-            private ExtraInfo extraInfo_0;
-
+            [field: CompilerGenerated]
             public IDrawObject Part
             {
                 [CompilerGenerated]
-                get
-                {
-                    return idrawObject_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    idrawObject_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string Title
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public ExtraInfo ExtraInfo
             {
                 [CompilerGenerated]
-                get
-                {
-                    return extraInfo_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    extraInfo_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public Class2374()
@@ -81,9 +54,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private double double_0 = 800.0 * CommonConstants.MMScan;
+        private readonly double double_0 = 800.0 * CommonConstants.MMScan;
 
-        private double double_1 = 100.0;
+        private readonly double double_1 = 100.0;
 
         private double double_2;
 
@@ -103,24 +76,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         internal Func<string, Task> PresentRequiredMessage { get; set; }
 
         private EventHandler eventHandler_0;
-        [CompilerGenerated]
-        private List<CommonEnums.PipeOptionDialogTabs> list_0;
-
-        [CompilerGenerated]
-        private CamCanvas wpfcamCanvas_0;
-
-        [CompilerGenerated]
-        private bool bool_2;
-
-        [CompilerGenerated]
-        private List<Class2374> list_2;
 
         public double PipeLength
         {
-            get
-            {
-                return double_2;
-            }
+            get => double_2;
             set
             {
                 double_2 = value;
@@ -130,10 +89,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public double Diameter
         {
-            get
-            {
-                return double_3;
-            }
+            get => double_3;
             set
             {
                 double_3 = value;
@@ -143,10 +99,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public double ChunkMargin
         {
-            get
-            {
-                return double_4;
-            }
+            get => double_4;
             set
             {
                 double_4 = value;
@@ -156,10 +109,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public double PartSpacing
         {
-            get
-            {
-                return double_5;
-            }
+            get => double_5;
             set
             {
                 double_5 = value;
@@ -169,10 +119,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public double EdgeMargin
         {
-            get
-            {
-                return double_6;
-            }
+            get => double_6;
             set
             {
                 double_6 = value;
@@ -182,10 +129,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public double PipeCAxis
         {
-            get
-            {
-                return double_7;
-            }
+            get => double_7;
             set
             {
                 double_7 = value;
@@ -193,120 +137,57 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private int CurrentMachineId
-        {
-            get
-            {
-                if (cmbMachine.SelectedIndex != -1 && cmbMachine.SelectedItem != null)
-                {
-                    return ((KeyValuePair<int, string>)cmbMachine.SelectedItem).Key;
-                }
-                return -1;
-            }
-        }
+        private int CurrentMachineId => cmbMachine.SelectedIndex != -1 && cmbMachine.SelectedItem != null
+                    ? ((KeyValuePair<int, string>)cmbMachine.SelectedItem).Key
+                    : -1;
 
-        private int CurrentMaterialId
-        {
-            get
-            {
-                if (cmbMateril.SelectedIndex != -1 && cmbMateril.SelectedItem != null)
-                {
-                    return ((KeyValuePair<int, string>)cmbMateril.SelectedItem).Key;
-                }
-                return -1;
-            }
-        }
+        private int CurrentMaterialId => cmbMateril.SelectedIndex != -1 && cmbMateril.SelectedItem != null
+                    ? ((KeyValuePair<int, string>)cmbMateril.SelectedItem).Key
+                    : -1;
 
-        private int CurrentMaterialTypeId
-        {
-            get
-            {
-                if (cmbMaterilType.SelectedIndex != -1 && cmbMaterilType.SelectedItem != null)
-                {
-                    return ((KeyValuePair<int, string>)cmbMaterilType.SelectedItem).Key;
-                }
-                return -1;
-            }
-        }
+        private int CurrentMaterialTypeId => cmbMaterilType.SelectedIndex != -1 && cmbMaterilType.SelectedItem != null
+                    ? ((KeyValuePair<int, string>)cmbMaterilType.SelectedItem).Key
+                    : -1;
 
-        private int CurrentMaterialThicknessId
-        {
-            get
-            {
-                if (cmbThickness.SelectedIndex != -1 && cmbThickness.SelectedItem != null)
-                {
-                    return ((KeyValuePair<int, double>)cmbThickness.SelectedItem).Key;
-                }
-                return -1;
-            }
-        }
+        private int CurrentMaterialThicknessId => cmbThickness.SelectedIndex != -1 && cmbThickness.SelectedItem != null
+                    ? ((KeyValuePair<int, double>)cmbThickness.SelectedItem).Key
+                    : -1;
 
         public int SelectedTabIndex
         {
-            get
-            {
-                return tabControl.SelectedIndex;
-            }
-            set
-            {
-                tabControl.SelectedIndex = value;
-            }
+            get => tabControl.SelectedIndex; set => tabControl.SelectedIndex = value;
         }
 
+        [field: CompilerGenerated]
         private List<CommonEnums.PipeOptionDialogTabs> OptionDialogTabs
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CamCanvas CamCanvas
         {
             [CompilerGenerated]
-            get
-            {
-                return wpfcamCanvas_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                wpfcamCanvas_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool IsContinuous
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private List<Class2374> mPartInfosList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public new event PropertyChangedEventHandler PropertyChanged
@@ -413,7 +294,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             cmbMachine.SelectedValue = configuration_0.MachineId;
             cmbMateril.SelectedValue = configuration_0.MaterialId;
             cmbMaterilType.SelectedValue = configuration_0.MaterialTypeId;
-            if (cmbThickness.Items.OfType<KeyValuePair<int, double>>().Any((KeyValuePair<int, double> keyValuePair_0) => keyValuePair_0.Key == configuration_0.MaterialThicknessId))
+            if (cmbThickness.Items.OfType<KeyValuePair<int, double>>().Any(keyValuePair_0 => keyValuePair_0.Key == configuration_0.MaterialThicknessId))
             {
                 cmbThickness.SelectedValue = configuration_0.MaterialThicknessId;
             }
@@ -425,10 +306,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void OnPropertyChanged(string string_0)
         {
-            if (propertyChangedEventHandler_0 != null)
-            {
-                propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_0));
-            }
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }
 
         public void LoadTabs(List<CommonEnums.PipeOptionDialogTabs> list_3)
@@ -438,9 +316,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             method_2(false);
-            List<CommonEnums.PipeOptionDialogTabs> collection = list_3.OrderBy((CommonEnums.PipeOptionDialogTabs pipeOptionDialogTabs_0) => pipeOptionDialogTabs_0).ToList();
-            OptionDialogTabs = new List<CommonEnums.PipeOptionDialogTabs>();
-            OptionDialogTabs.AddRange(collection);
+            List<CommonEnums.PipeOptionDialogTabs> collection = [.. list_3.OrderBy(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0)];
+            OptionDialogTabs = [.. collection];
             foreach (CommonEnums.PipeOptionDialogTabs optionDialogTab in OptionDialogTabs)
             {
                 switch (optionDialogTab)
@@ -512,7 +389,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (!method_8())
             {
-                tabPipeSheetSize.Focus();
+                _ = tabPipeSheetSize.Focus();
                 return;
             }
             if (!IsContinuous)
@@ -523,14 +400,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 StockManager.RemoveSelection();
             }
-            if (CloseWindowHandler != null)
-            {
-                CloseWindowHandler();
-            }
-            if (eventHandler_0 != null)
-            {
-                eventHandler_0(sender, e);
-            }
+            CloseWindowHandler?.Invoke();
+            eventHandler_0?.Invoke(sender, e);
         }
 
         private void SavePipeJobSettings()
@@ -564,10 +435,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
-            if (CloseWindowHandler != null)
-            {
-                CloseWindowHandler();
-            }
+            CloseWindowHandler?.Invoke();
         }
 
         private void cmbMachine_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -623,7 +491,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     if (int_1 < tabControl.Items.Count)
                     {
-                        if (OptionDialogTabs.Exists((CommonEnums.PipeOptionDialogTabs pipeOptionDialogTabs_0) => pipeOptionDialogTabs_0 == (CommonEnums.PipeOptionDialogTabs)int_1))
+                        if (OptionDialogTabs.Exists(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0 == (CommonEnums.PipeOptionDialogTabs)int_1))
                         {
                             break;
                         }
@@ -641,7 +509,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (int_1 > -1)
                 {
-                    if (OptionDialogTabs.Exists((CommonEnums.PipeOptionDialogTabs pipeOptionDialogTabs_0) => pipeOptionDialogTabs_0 == (CommonEnums.PipeOptionDialogTabs)int_1))
+                    if (OptionDialogTabs.Exists(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0 == (CommonEnums.PipeOptionDialogTabs)int_1))
                     {
                         break;
                     }
@@ -661,11 +529,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return true;
             }
             object obj = tabControl.Items[int_0];
-            if (obj != null && obj == tabPipeSheetSize)
-            {
-                return method_8();
-            }
-            return true;
+            return obj == null || obj != tabPipeSheetSize || method_8();
         }
 
         private bool method_8()
@@ -706,7 +570,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else if (TopLevel.GetTopLevel(this) is Window owner)
             {
-                DialogHelper.ShowMessage(owner, message, CommonFunction.GetUIMessage("Warning"),
+                _ = DialogHelper.ShowMessage(owner, message, CommonFunction.GetUIMessage("Warning"),
                     MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
         }
@@ -714,7 +578,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void method_9()
         {
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineMastersMachineNames();
-            Dictionary<int, string> itemsSource = machineMastersMachineNames.Where((KeyValuePair<int, string> keyValuePair_0) => keyValuePair_0.Value.ToLower() == "PLASMA".ToLower()).ToDictionary((KeyValuePair<int, string> keyValuePair_0) => keyValuePair_0.Key, (KeyValuePair<int, string> keyValuePair_0) => keyValuePair_0.Value);
+            Dictionary<int, string> itemsSource = machineMastersMachineNames.Where(keyValuePair_0 => keyValuePair_0.Value.ToLower() == "PLASMA".ToLower()).ToDictionary(keyValuePair_0 => keyValuePair_0.Key, keyValuePair_0 => keyValuePair_0.Value);
             cmbMachine.ItemsSource = itemsSource;
         }
 
@@ -727,7 +591,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             btnUpdate.IsDefault = !btnNext.IsEnabled;
             if (IsLoaded && !btnNext.IsEnabled)
             {
-                btnUpdate.Focus();
+                _ = btnUpdate.Focus();
             }
         }
 

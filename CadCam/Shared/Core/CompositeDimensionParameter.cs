@@ -12,10 +12,10 @@ namespace SteelsCAM.CadCam
     public class CompositeDimensionParameter : IShapeParameter
     {
         [ProtoMember(1)]
-        private bool _FillDimensionText = true;
+        private readonly bool _FillDimensionText = true;
 
         [ProtoMember(6, AsReference = true)]
-        private List<IDrawObject> dimensionObjects = new();
+        private List<IDrawObject> dimensionObjects = [];
 
         [ProtoMember(2)]
         public UnitPoint MousePoint { get; set; }
@@ -31,10 +31,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return GetPoints();
-            }
+            get => GetPoints();
             set
             {
             }
@@ -42,10 +39,7 @@ namespace SteelsCAM.CadCam
 
         public List<IDrawObject> DimensionObjects
         {
-            get
-            {
-                return dimensionObjects;
-            }
+            get => dimensionObjects;
             set
             {
                 dimensionObjects = value;
@@ -119,8 +113,8 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            List<DimensionOwnerDetail> clonedDimensionOwnerDetails = new();
-            DimensionOwnerDetails.ForEach((DimensionOwnerDetail x) =>
+            List<DimensionOwnerDetail> clonedDimensionOwnerDetails = [];
+            DimensionOwnerDetails.ForEach(x =>
             {
                 clonedDimensionOwnerDetails.Add(x.Clone());
             });
@@ -141,9 +135,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Line:
                         {
                             LineParameter lineParameter = targetChildObject.ShapeParam as LineParameter;
-                            List<UnitPoint> list3 = new();
-                            list3.Add(lineParameter.StartPoint);
-                            list3.Add(lineParameter.EndPoint);
+                            List<UnitPoint> list3 = [lineParameter.StartPoint, lineParameter.EndPoint];
                             return list3;
                         }
                     case CommonEnums.eShape.Rectangle:
@@ -152,9 +144,7 @@ namespace SteelsCAM.CadCam
                         if (targetChildObject != null && targetChildObject.ObjectType == CommonEnums.eShape.Line)
                         {
                             LineParameter lineParameter = targetChildObject.ShapeParam as LineParameter;
-                            List<UnitPoint> list2 = new();
-                            list2.Add(lineParameter.StartPoint);
-                            list2.Add(lineParameter.EndPoint);
+                            List<UnitPoint> list2 = [lineParameter.StartPoint, lineParameter.EndPoint];
                             return list2;
                         }
                         return null;
@@ -164,23 +154,20 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Arc3:
                     case CommonEnums.eShape.Curve:
                         {
-                            List<UnitPoint> list = new();
-                            list.Add(ShapeHelper.smethod_88(targetChildObject));
+                            List<UnitPoint> list = [ShapeHelper.smethod_88(targetChildObject)];
                             return list;
                         }
                 }
             }
             else
             {
-                IDrawObject drawObject = (targetChildObject == null) ? targetParentObject : targetChildObject;
+                IDrawObject drawObject = targetChildObject ?? targetParentObject;
                 switch (drawObject.ObjectType)
                 {
                     case CommonEnums.eShape.Line:
                         {
                             LineParameter lineParameter2 = drawObject.ShapeParam as LineParameter;
-                            List<UnitPoint> list6 = new();
-                            list6.Add(lineParameter2.StartPoint);
-                            list6.Add(lineParameter2.EndPoint);
+                            List<UnitPoint> list6 = [lineParameter2.StartPoint, lineParameter2.EndPoint];
                             return list6;
                         }
                     case CommonEnums.eShape.Rectangle:
@@ -189,9 +176,7 @@ namespace SteelsCAM.CadCam
                         if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line)
                         {
                             LineParameter lineParameter2 = drawObject.ShapeParam as LineParameter;
-                            List<UnitPoint> list5 = new();
-                            list5.Add(lineParameter2.StartPoint);
-                            list5.Add(lineParameter2.EndPoint);
+                            List<UnitPoint> list5 = [lineParameter2.StartPoint, lineParameter2.EndPoint];
                             return list5;
                         }
                         return null;
@@ -201,8 +186,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Arc3:
                     case CommonEnums.eShape.Curve:
                         {
-                            List<UnitPoint> list4 = new();
-                            list4.Add(ShapeHelper.smethod_88(drawObject));
+                            List<UnitPoint> list4 = [ShapeHelper.smethod_88(drawObject)];
                             return list4;
                         }
                 }
@@ -214,7 +198,7 @@ namespace SteelsCAM.CadCam
         {
             if (ownerObject != null && !DimensionOwnerDetails.IsNullOrEmpty())
             {
-                int num = Enumerable.Count(DimensionOwnerDetails, (DimensionOwnerDetail x) => x.OwnerObject != null && x.OwnerObject != ownerObject);
+                int num = Enumerable.Count(DimensionOwnerDetails, x => x.OwnerObject != null && x.OwnerObject != ownerObject);
                 if (num == 0)
                 {
                     DimensionOwnerType = CommonEnums.DimensionOwnerType.SingleOwner;
@@ -231,15 +215,19 @@ namespace SteelsCAM.CadCam
             return string.Empty;
         }
 
-        protected Avalonia.Size GetDimensionTextBounds(string dimensionText) =>
-            CommonDimensionHelper.GetTextSize(dimensionText, GetDimensionTextSize());
+        protected Avalonia.Size GetDimensionTextBounds(string dimensionText)
+        {
+            return CommonDimensionHelper.GetTextSize(dimensionText, GetDimensionTextSize());
+        }
 
         protected IDrawObject GetDimensionText(UnitPoint startPoint, string dimensionText)
         {
-            TextParameter textParameter = new(startPoint, dimensionText);
-            textParameter.FillText = _FillDimensionText;
-            textParameter.FontSize = GetDimensionTextSize();
-            textParameter.TextWidth = 0.0;
+            TextParameter textParameter = new(startPoint, dimensionText)
+            {
+                FillText = _FillDimensionText,
+                FontSize = GetDimensionTextSize(),
+                TextWidth = 0.0
+            };
             TextParameter shapeParam = textParameter;
             return ShapeFactory.CreateShape(CommonEnums.eShape.Text, shapeParam);
         }
@@ -258,9 +246,7 @@ namespace SteelsCAM.CadCam
         {
             if (targetPoint1.YWhole > targetPoint2.YWhole)
             {
-                UnitPoint unitPoint = targetPoint1;
-                targetPoint1 = targetPoint2;
-                targetPoint2 = unitPoint;
+                (targetPoint2, targetPoint1) = (targetPoint1, targetPoint2);
             }
         }
 
@@ -280,11 +266,7 @@ namespace SteelsCAM.CadCam
             double num = LineHelper.LineAngle(targetPoint, anotherPoint);
             UnitPoint item = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num + 30.0), double_, bool_0: false);
             UnitPoint item2 = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num - 30.0), double_, bool_0: false);
-            List<UnitPoint> list = new();
-            list.Add(item);
-            list.Add(targetPoint);
-            list.Add(item2);
-            list.Add(item);
+            List<UnitPoint> list = [item, targetPoint, item2, item];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list));
             return CloseShapeTool.CreateCloseShapeFromDrawObject(polyLine);
         }
@@ -324,15 +306,15 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            List<UnitPoint> points = new();
-            DimensionOwnerDetails.ForEach((DimensionOwnerDetail x) =>
+            List<UnitPoint> points = [];
+            DimensionOwnerDetails.ForEach(x =>
             {
                 if (!x.Points.IsNullOrEmpty())
                 {
                     points.AddRange(x.Points);
                 }
             });
-            return points.ToArray();
+            return [.. points];
         }
 
         private double GetDimensionTextSize()
@@ -351,16 +333,14 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            IDrawObject drawObject = drawingObjects.FirstOrDefault((IDrawObject x) => x.ObjectType == CommonEnums.eShape.Text || x.ObjectType == CommonEnums.eShape.Insert);
+            IDrawObject drawObject = drawingObjects.FirstOrDefault(x => x.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert);
             if (drawObject == null)
             {
                 return null;
             }
-            if (drawObject.ObjectType == CommonEnums.eShape.Text)
-            {
-                return drawObject.ShapeParam as TextParameter;
-            }
-            return GetDimensionTextParameter((drawObject.ShapeParam as InsertParameter).InsertObjects);
+            return drawObject.ObjectType == CommonEnums.eShape.Text
+                ? drawObject.ShapeParam as TextParameter
+                : GetDimensionTextParameter((drawObject.ShapeParam as InsertParameter).InsertObjects);
         }
     }
 }

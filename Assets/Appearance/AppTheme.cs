@@ -29,7 +29,10 @@ namespace SteelsCAM.CadCam
         public static AppThemeMode Mode { get; private set; }
         public static bool IsDark { get; private set; }
 
-        public static AppThemeMode ReadMode() => ReadMode(UserSettingsPaths.ThemePreference, ApplicationPaths.HasProfileOverride);
+        public static AppThemeMode ReadMode()
+        {
+            return ReadMode(UserSettingsPaths.ThemePreference, ApplicationPaths.HasProfileOverride);
+        }
 
         internal static AppThemeMode ReadMode(string path, bool hasProfileOverride)
         {
@@ -49,12 +52,15 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static AppThemeMode ParseMode(object value) => value switch
+        private static AppThemeMode ParseMode(object value)
         {
-            "Light" => AppThemeMode.Light,
-            "Dark" => AppThemeMode.Dark,
-            _ => AppThemeMode.System
-        };
+            return value switch
+            {
+                "Light" => AppThemeMode.Light,
+                "Dark" => AppThemeMode.Dark,
+                _ => AppThemeMode.System
+            };
+        }
 
         internal static void SaveMode(string path, AppThemeMode mode, bool hasProfileOverride)
         {
@@ -88,7 +94,7 @@ namespace SteelsCAM.CadCam
             }
 
             application.ActualThemeVariantChanged -= OnThemeChanged;
-            application.Resources.MergedDictionaries.Remove(palette);
+            _ = application.Resources.MergedDictionaries.Remove(palette);
             application = null;
             palette = null;
         }
@@ -106,12 +112,16 @@ namespace SteelsCAM.CadCam
             application.RequestedThemeVariant = GetRequestedVariant(mode);
         }
 
-        internal static ThemeVariant GetRequestedVariant(AppThemeMode mode) => mode switch
+        internal static ThemeVariant GetRequestedVariant(AppThemeMode mode)
         {
-            AppThemeMode.Light => ThemeVariant.Light,
-            AppThemeMode.Dark => ThemeVariant.Dark,
-            _ => ThemeVariant.Default
-        };
+            return mode switch
+            {
+                AppThemeMode.Light => ThemeVariant.Light,
+                AppThemeMode.Dark => ThemeVariant.Dark,
+                AppThemeMode.System => throw new NotImplementedException(),
+                _ => ThemeVariant.Default
+            };
+        }
 
         internal static void ApplyResources(Control control)
         {
@@ -124,7 +134,7 @@ namespace SteelsCAM.CadCam
 
         private static ResourceDictionary CreatePalette(bool dark)
         {
-            ResourceDictionary resources = new();
+            ResourceDictionary resources = [];
             foreach ((string key, uint color) in new ThemeColors(dark).GetResources())
             {
                 resources[key] = new ImmutableSolidColorBrush(Color.FromUInt32(0xff000000u | color));

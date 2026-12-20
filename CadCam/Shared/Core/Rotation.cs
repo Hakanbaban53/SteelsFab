@@ -8,9 +8,7 @@ namespace SteelsCAM.CadCam
     [TypeConverter(typeof(RotationTypeConvertor))]
     public class Rotation
     {
-        [CompilerGenerated]
-        private double double_0;
-
+        [field: CompilerGenerated]
         [LocalizedDescription("degree_for_rotation")]
         [LocCategory("Rotation")]
         [LocalizedDisplayName("Degree")]
@@ -19,15 +17,8 @@ namespace SteelsCAM.CadCam
         public double Degree
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

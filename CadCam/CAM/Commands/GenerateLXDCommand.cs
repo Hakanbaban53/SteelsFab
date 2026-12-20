@@ -21,26 +21,17 @@ namespace SteelsCAM.CadCam.Command
 
         private int int_1 = 1000;
 
-        [CompilerGenerated]
-        private CamCanvas wpfcamCanvas_0;
-
+        [field: CompilerGenerated]
         private CamCanvas CamCanvas
         {
             [CompilerGenerated]
-            get
-            {
-                return wpfcamCanvas_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                wpfcamCanvas_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public GenerateLXDCommand()
         {
-            CurrentFileExtension = ".LXD".ToLower().Substring(1);
+            CurrentFileExtension = ".LXD".ToLower()[1..];
         }
 
         public override void Execute()
@@ -52,7 +43,7 @@ namespace SteelsCAM.CadCam.Command
                 if (CamCanvas.ToolPath.Count < 2)
                 {
                     Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
-                    DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                    _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 }
                 else if (ExportHelper.IsValidToExport(CamCanvas))
                 {
@@ -65,28 +56,24 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null && CurrentCanvas is CamCanvas)
-            {
-                return (CurrentCanvas as CamCanvas).ToolPath.Count > 1;
-            }
-            return false;
+            return CurrentCanvas != null && CurrentCanvas is CamCanvas && (CurrentCanvas as CamCanvas).ToolPath.Count > 1;
         }
 
         private void method_2()
         {
             CamCanvas.NewDrawingObject = null;
             CamCanvas.MCommandHelper.HandleCancelMove();
-            Configuration.GetConfiguration();
+            _ = Configuration.GetConfiguration();
             _ = ExportDirectory;
             string string_0 = ExportFileNameOnly;
-            SheetHelper.ExecuteOnSheets(CamCanvas, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0, bool bool_0) =>
+            SheetHelper.ExecuteOnSheets(CamCanvas, (wpfcamCanvas_0, sheetInfo_0, int_0, bool_0) =>
             {
                 if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
                 {
                     string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_0, CurrentFileExtension, sheetInfo_0);
                     method_3(string_1, sheetInfo_0.ToolPath);
                 }
-            }, (CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_0) =>
+            }, (wpfcamCanvas_0, sheetInfo_0, int_0) =>
             {
                 if (sheetInfo_0.ReplicationCount != 0 && !sheetInfo_0.ToolPath.IsNullOrEmpty())
                 {
@@ -96,7 +83,7 @@ namespace SteelsCAM.CadCam.Command
                 }
             }, bool_0: true);
             Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
-            DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+            _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
         private void method_3(string string_3, ToolPath toolPath_0)
@@ -114,11 +101,11 @@ namespace SteelsCAM.CadCam.Command
             using (StreamWriter streamWriter = new(fileStream))
             {
                 streamWriter.WriteLine("<?xml version=\"1.0\" encoding=\"utf-8\"?><LXDDocument><DocHeader ><ExtMin /><ExtMax /><InsertBase/></DocHeader><Technical ><Channels><Channel ParamFlag=\"256\"/><Channel ChannelPort=\"1\" ParamFlag=\"768\" DefPwmFreqFunc=\"true\" DefPwmRatioFunc=\"true\"><CamParams CutCurrent=\"100\" CutDefocus=\"0\" CutFreq=\"5000\" CutHeight=\"1\" CutLaserMode=\"-1\" CutPressure=\"5\" CutRatio=\"1\" DelayBeforeLaserOff=\"0\" ExplodeCurrent=\"100\" ExplodeDefocus=\"0\" ExplodeFreq=\"1000\" ExplodeHeight=\"15\" ExplodePressure=\"5\" ExplodeRatio=\"0.5\" ExplodeTime=\"500\" FollowerDownDelay=\"500\" LaserOnDelay=\"200\" LaserOffAndBlowTime1=\"500\" LaserOffAndBlowTime2=\"500\" LiftHeight=\"10\" PierceRatio=\"1\" PunchCurrent=\"100\" PunchDefocus=\"0\" PunchDelay=\"200\" PunchFreq=\"1000\" PunchHeight=\"5\" PunchLaserMode=\"-1\" PunchPressure=\"5\" PunchRatio=\"0.5\" PunchStopHeight=\"0\" SlowLeadSpeed=\"3\" SlowLeadLength=\"2\" StepPunchSpeed=\"5\" StepPunchSpeed2=\"5\" UseDynamicPwm=\"1\" UseShortMove=\"1\" Version=\"15070101\" WorkSpeed=\"100\"/><PwmFreqFunc/><PwmRatioFunc/></Channel><Channel ChannelPort=\"2\" ParamFlag=\"768\" DefPwmFreqFunc=\"true\" DefPwmRatioFunc=\"true\"><CamParams CutCurrent=\"20\" CutDefocus=\"0\" CutFreq=\"1000\" CutHeight=\"5\" CutLaserMode=\"-1\" CutPressure=\"1\" CutRatio=\"0.2\" DelayBeforeLaserOff=\"0\" ExplodeCurrent=\"100\" ExplodeDefocus=\"0\" ExplodeFreq=\"1000\" ExplodeHeight=\"15\" ExplodePressure=\"5\" ExplodeRatio=\"0.5\" ExplodeTime=\"500\" FollowerDownDelay=\"500\" LaserOnDelay=\"200\" LaserOffAndBlowTime1=\"500\" LaserOffAndBlowTime2=\"500\" LiftHeight=\"9\" PierceRatio=\"0.2\" PunchCurrent=\"100\" PunchDefocus=\"0\" PunchDelay=\"200\" PunchFreq=\"1000\" PunchHeight=\"5\" PunchLaserMode=\"-1\" PunchPressure=\"5\" PunchRatio=\"0.5\" PunchStopHeight=\"0\" SlowLeadSpeed=\"3\" SlowLeadLength=\"2\" StepPunchSpeed=\"5\" StepPunchSpeed2=\"5\" UseDynamicPwm=\"1\" UseShortMove=\"1\" Version=\"15070101\" WorkSpeed=\"100\"/><PwmFreqFunc/><PwmRatioFunc/></Channel><Channel ChannelPort=\"3\"/><Channel ChannelPort=\"4\"/><Channel ChannelPort=\"5\"/></Channels></Technical><Viewports ><VPort ><ViewCenter/><ViewHeight>100</ViewHeight><AspectRatio>1</AspectRatio><DisplayRect><Right>1024</Right><Bottom>768</Bottom></DisplayRect></VPort></Viewports><Entities>");
-                toolPath_0.FirstOrDefault();
+                _ = toolPath_0.FirstOrDefault();
                 string text = string.Empty;
                 double num = double.NaN;
                 List<LeadPoint> leadPointsForExport = LeadHelper.GetLeadPointsForExport(toolPath_0);
-                bool bool_ = leadPointsForExport.Any((LeadPoint leadPoint_0) => leadPoint_0 is BevelLeadPoint);
+                bool bool_ = leadPointsForExport.Any(leadPoint_0 => leadPoint_0 is BevelLeadPoint);
                 foreach (LeadPoint item in leadPointsForExport)
                 {
                     BevelCuttingType type = item.Type;
@@ -130,7 +117,7 @@ namespace SteelsCAM.CadCam.Command
                     if (item is RemnantLeadPoint)
                     {
                         RemnantTool remnantTool = item.DrawObjects.First() as RemnantTool;
-                        List<LXDEntity> list = new();
+                        List<LXDEntity> list = [];
                         method_5(list, item.LeadInPoint);
                         remnantTool.GetLXDEntity(list, unitPoint);
                         UnitPoint unitPoint_ = remnantTool.RemnantParam.Points.Last();
@@ -141,13 +128,13 @@ namespace SteelsCAM.CadCam.Command
                     }
                     if (item.OperationMode == CommonEnums.eOperationMode.Marking)
                     {
-                        List<LXDEntity> list2 = new();
+                        List<LXDEntity> list2 = [];
                         method_5(list2, item.LeadInPoint);
                         CloseShapeTool.CreateCloseShapeFromShapes(item.DrawObjects).GetLXDEntity(list2, unitPoint);
                         method_4(list2, streamWriter, bool_4: true);
                         continue;
                     }
-                    List<LXDEntity> list3 = new();
+                    List<LXDEntity> list3 = [];
                     if (item.LeadInObject != null && item.LeadInObject.ShapeParam.HasBevel())
                     {
                         double cAxisStartAngle = item.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
@@ -156,14 +143,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        if (!(num >= 0.0))
-                        {
-                            _ = "-" + Math.Abs(num);
-                        }
-                        else
-                        {
-                            _ = "+" + num;
-                        }
+                        _ = !(num >= 0.0) ? "-" + Math.Abs(num) : "+" + num;
                         text = smethod_0(text, bool_, type);
                     }
                     if (string.IsNullOrEmpty(text))
@@ -202,14 +182,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        if (!(num >= 0.0))
-                        {
-                            _ = "-" + Math.Abs(num);
-                        }
-                        else
-                        {
-                            _ = "+" + num;
-                        }
+                        _ = !(num >= 0.0) ? "-" + Math.Abs(num) : "+" + num;
                         text = smethod_0(text, bool_, type);
                     }
                     if (string.IsNullOrEmpty(text))
@@ -238,7 +211,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_4(List<LXDEntity> list_0, StreamWriter streamWriter_0, bool bool_4 = false)
         {
-            List<LXDCordinates> list = new();
+            List<LXDCordinates> list = [];
             int_1++;
             foreach (LXDEntity item in list_0)
             {

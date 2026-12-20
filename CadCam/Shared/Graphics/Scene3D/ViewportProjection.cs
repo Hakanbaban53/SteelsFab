@@ -15,7 +15,6 @@ namespace SteelsCAM.CadCam.Scene3D
         private readonly double unitsPerPixel;
         private readonly double nearPlane;
         private readonly double farPlane;
-        private readonly bool perspective;
 
         internal ViewportProjection(Vector3 position, Vector3 direction, Vector3 up, Size viewport,
             double horizontalFieldOfView, double orthographicWidth, double near, double far)
@@ -25,17 +24,17 @@ namespace SteelsCAM.CadCam.Scene3D
             right = Vector3.Normalize(Vector3.Cross(forward, up));
             this.up = Vector3.Cross(right, forward);
             center = new Point(viewport.Width / 2, viewport.Height / 2);
-            perspective = orthographicWidth <= 0;
-            unitsPerPixel = perspective
+            Perspective = orthographicWidth <= 0;
+            unitsPerPixel = Perspective
                 ? Math.Tan(horizontalFieldOfView * Math.PI / 360) / center.X
                 : orthographicWidth / viewport.Width;
             nearPlane = Math.Max(near, 1e-6);
-            farPlane = !perspective && double.IsPositiveInfinity(far) ? nearPlane * 100000 : far;
+            farPlane = !Perspective && double.IsPositiveInfinity(far) ? nearPlane * 100000 : far;
         }
 
         internal float NearPlane => (float)nearPlane;
         internal float FarPlane => (float)farPlane;
-        internal bool Perspective => perspective;
+        internal bool Perspective { get; }
         internal SceneProjection ToSceneProjection()
         {
             Matrix4x4 view = new(
@@ -46,17 +45,20 @@ namespace SteelsCAM.CadCam.Scene3D
             float x = (float)(1 / (center.X * unitsPerPixel));
             float y = (float)(1 / (center.Y * unitsPerPixel));
             double range = farPlane - nearPlane;
-            Matrix4x4 clip = perspective
+            Matrix4x4 clip = Perspective
                 ? new Matrix4x4(x, 0, 0, 0, 0, y, 0, 0, 0, 0,
                     double.IsPositiveInfinity(farPlane) ? 1 : (float)((farPlane + nearPlane) / range), 1,
                     0, 0, double.IsPositiveInfinity(farPlane) ? (float)(-2 * nearPlane) : (float)(-2 * farPlane * nearPlane / range), 0)
                 : new Matrix4x4(x, 0, 0, 0, 0, y, 0, 0, 0, 0, (float)(2 / range), 0,
                     0, 0, (float)(-(farPlane + nearPlane) / range), 1);
             float depthScale = (float)(double.IsPositiveInfinity(farPlane) ? nearPlane : nearPlane * farPlane / range);
-            return new SceneProjection(view * clip, perspective ? position : -forward, perspective, depthScale);
+            return new SceneProjection(view * clip, Perspective ? position : -forward, Perspective, depthScale);
         }
 
-        internal Vector3 DirectionToCamera(Vector3 point) => perspective ? position - point : -forward;
+        internal Vector3 DirectionToCamera(Vector3 point)
+        {
+            return Perspective ? position - point : -forward;
+        }
 
         internal Vector3 ViewPoint(Vector3 point)
         {
@@ -72,7 +74,7 @@ namespace SteelsCAM.CadCam.Scene3D
 
         internal (Vector3 Origin, Vector3 Direction) Ray(Point pixel)
         {
-            if (!perspective)
+            if (!Perspective)
             {
                 return (Unproject(pixel, nearPlane), forward);
             }
@@ -88,7 +90,7 @@ namespace SteelsCAM.CadCam.Scene3D
         {
             double depth = ViewDepth(point);
             screenPoint = Project(point, depth);
-            return (!perspective || depth > 0) && double.IsFinite(screenPoint.X) && double.IsFinite(screenPoint.Y);
+            return (!Perspective || depth > 0) && double.IsFinite(screenPoint.X) && double.IsFinite(screenPoint.Y);
         }
 
         internal bool TryStroke(Vector3 start, Vector3 end, double thickness, double depthOffset, Span<Vector3> vertices)
@@ -137,7 +139,10 @@ namespace SteelsCAM.CadCam.Scene3D
             return true;
         }
 
-        private double ViewDepth(Vector3 point) => Vector3.Dot(point - position, forward);
+        private double ViewDepth(Vector3 point)
+        {
+            return Vector3.Dot(point - position, forward);
+        }
 
         private Point Project(Vector3 point, double depth)
         {
@@ -153,12 +158,15 @@ namespace SteelsCAM.CadCam.Scene3D
                 + up * (float)((center.Y - point.Y) * scale);
         }
 
-        private double UnitsAtDepth(double depth) => perspective ? unitsPerPixel * depth : unitsPerPixel;
+        private double UnitsAtDepth(double depth)
+        {
+            return Perspective ? unitsPerPixel * depth : unitsPerPixel;
+        }
 
         // The offset is applied in clip space so paths retain their ordering against the sheet.
         private double ApplyDepthOffset(double depth, double offset)
         {
-            if (!perspective)
+            if (!Perspective)
             {
                 return depth - offset * (farPlane - nearPlane);
             }

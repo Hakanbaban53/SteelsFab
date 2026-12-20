@@ -11,33 +11,17 @@ namespace DXFLibrary
         internal EntityDisplayAttributes DisplayAttributes { get; private set; }
         internal int SourceLine { get; private set; }
 
-        [CompilerGenerated]
-        private string string_2;
-
+        [field: CompilerGenerated]
         public string Comment
         {
             [CompilerGenerated]
-            get
-            {
-                return string_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public string layer
         {
-            get
-            {
-                return (string)method_10(8).data;
-            }
-            set
-            {
-                AddReplace(8, string_0);
-            }
+            get => (string)method_10(8).data; set => AddReplace(8, string_0);
         }
 
         public Entity(string string_3, string string_4)
@@ -48,7 +32,7 @@ namespace DXFLibrary
                 62, 370, 48, 60, 92, 310, 999
             });
             data_0 = new Data(0, string_3);
-            method_5(new Data(8, string_4));
+            _ = method_5(new Data(8, string_4));
         }
 
         public Entity()
@@ -123,7 +107,9 @@ namespace DXFLibrary
     {
         internal string EntityType => entityType;
 
-        internal InvalidDataException ImportError() =>
-            new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.UnsupportedEntity"), entityType, line));
+        internal InvalidDataException ImportError()
+        {
+            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.UnsupportedEntity"), entityType, line));
+        }
     }
 }

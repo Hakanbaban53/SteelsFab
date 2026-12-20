@@ -16,11 +16,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static double GetFactorForMeasurementUnitConversion(CommonEnums.eMeasurementUnit eMeasurementUnit_0)
         {
-            if (eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.MM)
-            {
-                return 0.03937;
-            }
-            return 25.4;
+            return eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.MM ? 0.03937 : 25.4;
         }
 
         public static double CalculateBulge(bool bool_0, double double_0, double double_1)

@@ -32,10 +32,10 @@ namespace SteelsCAM.CadCam
 
         public RadiusDimensionParameter(UnitPoint mousePoint, IDrawObject targetObject)
         {
-            DimensionOwnerDetails = new List<DimensionOwnerDetail>
-            {
+            DimensionOwnerDetails =
+            [
                 new(targetObject, GetTargetPoints(targetObject))
-            };
+            ];
             SetDimensionOwnerType(targetObject);
             MousePoint = mousePoint;
             DimensionObjects = GetDimensionObjects();
@@ -43,10 +43,10 @@ namespace SteelsCAM.CadCam
 
         public RadiusDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject targetChildObject)
         {
-            DimensionOwnerDetails = new List<DimensionOwnerDetail>
-            {
+            DimensionOwnerDetails =
+            [
                 new(targetParentObject, GetTargetPoints(targetParentObject, targetChildObject))
-            };
+            ];
             _TargetChildObject = targetChildObject?.Clone();
             SetDimensionOwnerType(targetParentObject);
             MousePoint = mousePoint;
@@ -57,10 +57,10 @@ namespace SteelsCAM.CadCam
         {
             MousePoint = mousePoint;
             DimensionOwnerType = CommonEnums.DimensionOwnerType.NoOwner;
-            DimensionOwnerDetails = new List<DimensionOwnerDetail>
-            {
-                new(null, new List<UnitPoint> { targetPoint1, targetPoint2 })
-            };
+            DimensionOwnerDetails =
+            [
+                new(null, [targetPoint1, targetPoint2])
+            ];
             DimensionObjects = dimensionObjects;
             SetDimensionTextAndFillMode();
         }
@@ -83,11 +83,9 @@ namespace SteelsCAM.CadCam
             DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
             {
-                if (dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
-                {
-                    return GetRadiusDimensionObjects(dimensionOwnerDetail.Points.First(), dimensionOwnerDetail.OwnerObject);
-                }
-                return GetRadiusDimensionObjects(dimensionOwnerDetail.Points.First(), _TargetChildObject);
+                return dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool
+                    ? GetRadiusDimensionObjects(dimensionOwnerDetail.Points.First(), dimensionOwnerDetail.OwnerObject)
+                    : GetRadiusDimensionObjects(dimensionOwnerDetail.Points.First(), _TargetChildObject);
             }
             return null;
         }
@@ -128,7 +126,7 @@ namespace SteelsCAM.CadCam
                 MousePoint += offset;
                 Step1point += offset;
                 Step3point += offset;
-                if (dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+                if (dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool)
                 {
                     DimensionObjects = GetRadiusDimensionObjects(unitPoint, dimensionOwnerDetail.OwnerObject);
                     return;
@@ -162,7 +160,7 @@ namespace SteelsCAM.CadCam
                 MousePoint += offset;
                 Step1point += offset;
                 Step3point += offset;
-                if (dimensionOwnerDetail2.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail2.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+                if (dimensionOwnerDetail2.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool)
                 {
                     DimensionObjects = GetRadiusDimensionObjects(unitPoint, dimensionOwnerDetail2.OwnerObject);
                     return;
@@ -191,7 +189,7 @@ namespace SteelsCAM.CadCam
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                if (dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+                if (dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool)
                 {
                     DimensionObjects = GetRadiusDimensionObjects(unitPoint_, dimensionOwnerDetail.OwnerObject);
                     return;
@@ -225,7 +223,7 @@ namespace SteelsCAM.CadCam
                 MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                 Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                 Step3point = PointHelper.GetRotatedPoint(Step3point, referencePoint, degree);
-                if (dimensionOwnerDetail2.OwnerObject.ObjectType != CommonEnums.eShape.CAMShape && dimensionOwnerDetail2.OwnerObject.ObjectType != CommonEnums.eShape.JoinTool)
+                if (dimensionOwnerDetail2.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool)
                 {
                     DimensionObjects = GetRadiusDimensionObjects(unitPoint_, dimensionOwnerDetail2.OwnerObject);
                     return;
@@ -242,17 +240,17 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             double num = ShapeHelper.smethod_87(targetObject);
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             UnitPoint unitPoint = CircleHelper.PointOnCircle(centerPoint, num, ConversionHelper.DegressToRadians(LineHelper.LineAngle(centerPoint, MousePoint)));
             double num2 = LineHelper.LineAngle(MousePoint, unitPoint);
             double num3 = 0.0;
-            if (num2 != 0.0 && num2 != 180.0)
+            if (num2 is not 0.0 and not 180.0)
             {
-                if ((num2 > 0.0 && num2 < 90.0) || (num2 > 270.0 && num2 < 360.0))
+                if (num2 is > 0.0 and < 90.0 or > 270.0 and < 360.0)
                 {
                     num3 = 180.0;
                 }
-                else if (num2 == 90.0 || num2 == 270.0 || (num2 > 90.0 && num2 < 180.0) || (num2 > 180.0 && num2 < 270.0))
+                else if (num2 is 90.0 or 270.0 or > 90.0 and < 180.0 or > 180.0 and < 270.0)
                 {
                     num3 = 0.0;
                 }
@@ -263,10 +261,7 @@ namespace SteelsCAM.CadCam
             }
             double dimensionTailLineLength = GetDimensionTailLineLength();
             UnitPoint unitPoint2 = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(num3), dimensionTailLineLength, bool_0: false);
-            List<UnitPoint> list2 = new();
-            list2.Add(unitPoint2);
-            list2.Add(MousePoint);
-            list2.Add(unitPoint);
+            List<UnitPoint> list2 = [unitPoint2, MousePoint, unitPoint];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list2));
             list.Add(polyLine);
             IDrawObject arrow = GetArrow(unitPoint, MousePoint);
@@ -313,8 +308,10 @@ namespace SteelsCAM.CadCam
                     double num6 = Math.Abs(num4 - num5) % 360.0;
                     if (num6 != 0.0)
                     {
-                        CurveParameter curveParameter2 = new(centerPoint, num, num4, num5);
-                        curveParameter2.Direction = (eArc3PDirection != CommonEnums.eArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.eArc3PDirection.kCW;
+                        CurveParameter curveParameter2 = new(centerPoint, num, num4, num5)
+                        {
+                            Direction = (eArc3PDirection != CommonEnums.eArc3PDirection.kCCW) ? eArc3PDirection : CommonEnums.eArc3PDirection.kCW
+                        };
                         CurveTool curve = CurveTool.GetCurve(curveParameter2);
                         list.Add(curve);
                     }
@@ -356,10 +353,10 @@ namespace SteelsCAM.CadCam
 
         public void UpdatedParameterForImportedDimension(IDrawObject targetParentObject, IDrawObject targetChildObject)
         {
-            DimensionOwnerDetails = new List<DimensionOwnerDetail>
-            {
+            DimensionOwnerDetails =
+            [
                 new(targetParentObject, GetTargetPoints(targetParentObject, targetChildObject))
-            };
+            ];
             _TargetChildObject = targetChildObject?.Clone();
             SetDimensionOwnerType(targetParentObject);
             MousePoint = Step3point;

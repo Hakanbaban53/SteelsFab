@@ -5,13 +5,8 @@ using SteelsCAM.CommonResources;
 
 namespace SteelsCAM.CadCam
 {
-    public class LocCategoryAttribute : CategoryAttribute
+    public class LocCategoryAttribute(string string_0) : CategoryAttribute(string_0)
     {
-        public LocCategoryAttribute(string string_0)
-            : base(string_0)
-        {
-        }
-
         protected override string GetLocalizedString(string value)
         {
             ResourceManager resourceManager = Property.ResourceManager;

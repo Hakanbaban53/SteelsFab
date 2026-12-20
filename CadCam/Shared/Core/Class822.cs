@@ -16,7 +16,7 @@ internal class Class822
         {
             return list_0;
         }
-        List<IDrawObject> list = new();
+        List<IDrawObject> list = [];
         for (int i = 0; i < list_0.Count; i++)
         {
             IDrawObject drawObject = list_0[i];
@@ -34,20 +34,11 @@ internal class Class822
         {
             return false;
         }
-        switch (idrawObject_0.ObjectType)
+        return idrawObject_0.ObjectType switch
         {
-            default:
-                return false;
-            case CommonEnums.eShape.Line:
-            case CommonEnums.eShape.Arc:
-            case CommonEnums.eShape.PolyLine:
-            case CommonEnums.eShape.Arc2:
-            case CommonEnums.eShape.Arc3:
-            case CommonEnums.eShape.Curve:
-            case CommonEnums.eShape.Spline:
-            case CommonEnums.eShape.JoinTool:
-                return true;
-        }
+            CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Curve or CommonEnums.eShape.Spline or CommonEnums.eShape.JoinTool => true,
+            _ => false,
+        };
     }
 
     private static List<List<IDrawObject>> smethod_2(List<IDrawObject> list_0)
@@ -74,12 +65,12 @@ internal class Class822
             {
                 continue;
             }
-            List<List<IDrawObject>> list2 = ShapeHelper.ArrangeShapesInContinuousOrder(list[i].ToList(), num, bool_0: true);
+            List<List<IDrawObject>> list2 = ShapeHelper.ArrangeShapesInContinuousOrder([.. list[i]], num, bool_0: true);
             if (list2.IsNullOrEmpty())
             {
                 continue;
             }
-            list2.RemoveAll((List<IDrawObject> ienumerable_) => ienumerable_.IsNullOrEmpty());
+            _ = list2.RemoveAll(ienumerable_ => ienumerable_.IsNullOrEmpty());
             if (!list2.IsNullOrEmpty())
             {
                 list.RemoveAt(i);
@@ -98,7 +89,7 @@ internal class Class822
 
     private static List<List<IDrawObject>> smethod_3(double double_0, List<IDrawObject> list_0)
     {
-        List<List<IDrawObject>> list = new();
+        List<List<IDrawObject>> list = [];
         for (int i = 0; i < list_0.Count; i++)
         {
             IDrawObject drawObject = list_0[i];
@@ -106,8 +97,7 @@ internal class Class822
             {
                 continue;
             }
-            List<IDrawObject> list2 = new();
-            list2.Add(drawObject);
+            List<IDrawObject> list2 = [drawObject];
             list_0.RemoveAt(i);
             for (int j = 0; j < list_0.Count; j++)
             {
@@ -163,7 +153,7 @@ internal class Class822
                 {
                     i = -1;
                     list.AddRange(list2);
-                    list_0.Remove(list2);
+                    _ = list_0.Remove(list2);
                 }
             }
         }
@@ -198,7 +188,7 @@ internal class Class822
                     j = -1;
                     flag = false;
                     list3.AddRange(list4);
-                    list_0.Remove(list4);
+                    _ = list_0.Remove(list4);
                 }
             }
         }
@@ -211,7 +201,7 @@ internal class Class822
         {
             return list_0;
         }
-        List<IDrawObject> list = new();
+        List<IDrawObject> list = [];
         for (int i = 0; i < list_0.Count; i++)
         {
             IDrawObject drawObject = list_0[i];
@@ -237,7 +227,7 @@ internal class Class822
         {
             return null;
         }
-        List<JoinTool> list = new();
+        List<JoinTool> list = [];
         for (int i = 0; i < list_0.Count; i++)
         {
             List<IDrawObject> list2 = list_0[i];

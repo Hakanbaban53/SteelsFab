@@ -11,21 +11,12 @@ namespace SteelsCAM.CadCam
     {
         private static int int_0 = 1000;
 
-        [CompilerGenerated]
-        private static Avalonia.Controls.Window window_0;
-
+        [field: CompilerGenerated]
         public static Avalonia.Controls.Window BaseOwner
         {
             [CompilerGenerated]
-            get
-            {
-                return window_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                window_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public static string SheetStockHoldingDirectory()
@@ -72,14 +63,9 @@ namespace SteelsCAM.CadCam
             }
 
             string name = Path.GetFileNameWithoutExtension(path);
-            if (!name.StartsWith("Simulation-", StringComparison.Ordinal)
-                || !Guid.TryParseExact(name[(name.LastIndexOf('-') + 1)..], "N", out _)
-                || !Path.GetExtension(path).Equals(".CCA", StringComparison.OrdinalIgnoreCase))
-            {
-                return false;
-            }
-
-            return string.Equals(Path.GetDirectoryName(Path.GetFullPath(path)), ApplicationPaths.SimulationDirectory,
+            return name.StartsWith("Simulation-", StringComparison.Ordinal)
+                && Guid.TryParseExact(name[(name.LastIndexOf('-') + 1)..], "N", out _)
+                && Path.GetExtension(path).Equals(".CCA", StringComparison.OrdinalIgnoreCase) && string.Equals(Path.GetDirectoryName(Path.GetFullPath(path)), ApplicationPaths.SimulationDirectory,
                 OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
         }
 
@@ -134,7 +120,7 @@ namespace SteelsCAM.CadCam
                         string instance = ApplicationPaths.InstanceNameForTemporaryFile(shape.ShapeFilePath);
                         if (instance != null)
                         {
-                            retained.Add(instance);
+                            _ = retained.Add(instance);
                         }
                     }
                 }
@@ -148,7 +134,7 @@ namespace SteelsCAM.CadCam
 
         public static List<string> ToList(this StringBuilder stringBuilder_0)
         {
-            return stringBuilder_0.ToString().Split(new string[1] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries).ToList();
+            return [.. stringBuilder_0.ToString().Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries)];
         }
     }
 }

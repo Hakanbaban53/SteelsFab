@@ -5,62 +5,35 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 {
     public class MultipleLastCutEdgeClickOrder
     {
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_1;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_2;
-
+        [field: CompilerGenerated]
         public List<IDrawObject> SideLastCutEdges
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<IDrawObject> TopLastCutEdges
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<IDrawObject> BottomLastCutEdges
         {
             [CompilerGenerated]
-            get
-            {
-                return list_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public MultipleLastCutEdgeClickOrder()
         {
-            SideLastCutEdges = new List<IDrawObject>();
-            TopLastCutEdges = new List<IDrawObject>();
-            BottomLastCutEdges = new List<IDrawObject>();
+            SideLastCutEdges = [];
+            TopLastCutEdges = [];
+            BottomLastCutEdges = [];
         }
     }
 }

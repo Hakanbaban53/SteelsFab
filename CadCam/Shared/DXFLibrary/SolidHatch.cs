@@ -54,7 +54,7 @@ namespace DXFLibrary
 
                         for (int source = 0; source < sources; source++)
                         {
-                            ReadValue(330);
+                            _ = ReadValue(330);
                         }
                     }
                 }
@@ -154,14 +154,21 @@ namespace DXFLibrary
                 return edges;
             }
 
-            bool ReadFlag(int group) => ReadInt(group) switch
+            bool ReadFlag(int group)
             {
-                0 => false,
-                1 => true,
-                _ => throw new FormatException()
-            };
+                return ReadInt(group) switch
+                {
+                    0 => false,
+                    1 => true,
+                    _ => throw new FormatException()
+                };
+            }
 
-            Vector2 ReadPoint(int xCode, int yCode) => new(ReadDouble(xCode), ReadDouble(yCode));
+            Vector2 ReadPoint(int xCode, int yCode)
+            {
+                return new(ReadDouble(xCode), ReadDouble(yCode));
+            }
+
             int ReadCount(int group, int maximum)
             {
                 int count = ReadInt(group);
@@ -174,8 +181,12 @@ namespace DXFLibrary
                 return number > 0 && number <= maximum ? number : throw new FormatException();
             }
 
-            int ReadInt(int group) => int.TryParse(ReadValue(group), NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
+            int ReadInt(int group)
+            {
+                return int.TryParse(ReadValue(group), NumberStyles.Integer, CultureInfo.InvariantCulture, out int value)
                 ? value : throw new FormatException();
+            }
+
             double ReadDouble(int group)
             {
                 string value = ReadValue(group);

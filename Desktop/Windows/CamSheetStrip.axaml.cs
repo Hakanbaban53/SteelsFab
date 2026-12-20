@@ -1,3 +1,4 @@
+using System.Linq;
 using Avalonia.Controls;
 using SteelsCAM.CadCam.DrawingDialogs;
 
@@ -14,7 +15,7 @@ namespace SteelsCAM.Desktop
 
         internal void RefreshPreviews()
         {
-            foreach (UcSheetInfo card in pnlMultiSheet.Children)
+            foreach (UcSheetInfo card in pnlMultiSheet.Children.Cast<UcSheetInfo>())
             {
                 card.SetStaticSheetImage();
             }

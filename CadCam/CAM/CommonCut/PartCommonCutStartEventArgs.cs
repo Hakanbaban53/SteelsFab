@@ -5,21 +5,12 @@ namespace SteelsCAM.CadCam
 {
     public class PartCommonCutStartEventArgs : EventArgs
     {
-        [CompilerGenerated]
-        private CAMShapeTool camshapeTool_0;
-
+        [field: CompilerGenerated]
         public CAMShapeTool OriginalCAMShape
         {
             [CompilerGenerated]
-            get
-            {
-                return camshapeTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                camshapeTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

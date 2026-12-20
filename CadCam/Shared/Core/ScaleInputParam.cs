@@ -21,14 +21,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("SCALE")]
         public double ScalingFactor
         {
-            get
-            {
-                return _scalingFactor;
-            }
-            set
-            {
-                _scalingFactor = value;
-            }
+            get => _scalingFactor; set => _scalingFactor = value;
         }
 
         [IsUnsignedDouble(true)]
@@ -36,10 +29,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("CURRENT_DESIRED_DIMENSIONS")]
         public double CurrentScalingFactor
         {
-            get
-            {
-                return _currentScalingFactor;
-            }
+            get => _currentScalingFactor;
             set
             {
                 _currentScalingFactor = value;
@@ -52,10 +42,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("CURRENT_DESIRED_DIMENSIONS")]
         public double DesiredScalingFactor
         {
-            get
-            {
-                return _desiredScalingFactor;
-            }
+            get => _desiredScalingFactor;
             set
             {
                 _desiredScalingFactor = value;
@@ -72,14 +59,7 @@ namespace SteelsCAM.CadCam
 
         internal void UpdateScaleFromDimensions()
         {
-            if (_currentScalingFactor != 0.0 && _desiredScalingFactor != 0.0)
-            {
-                ScalingFactor = _desiredScalingFactor / _currentScalingFactor;
-            }
-            else
-            {
-                ScalingFactor = 1.0;
-            }
+            ScalingFactor = _currentScalingFactor != 0.0 && _desiredScalingFactor != 0.0 ? _desiredScalingFactor / _currentScalingFactor : 1.0;
         }
     }
 }

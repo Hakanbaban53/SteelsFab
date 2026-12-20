@@ -12,12 +12,24 @@ namespace SteelsCAM.CommonResources
         {
         }
 
-        public static ResourceManager CResourceManager() => MessageContainer.ResourceManager;
+        public static ResourceManager CResourceManager()
+        {
+            return MessageContainer.ResourceManager;
+        }
 
-        public static ResourceManager StatusBarMessagesResourceManager() => StatusBar;
+        public static ResourceManager StatusBarMessagesResourceManager()
+        {
+            return StatusBar;
+        }
 
-        public static string GetUIMessage(string key) => CResourceManager().GetString(key);
+        public static string GetUIMessage(string key)
+        {
+            return CResourceManager().GetString(key);
+        }
 
-        public static ResourceManager PDFResourceManager() => PDF.ResourceManager_0;
+        public static ResourceManager PDFResourceManager()
+        {
+            return PDF.ResourceManager_0;
+        }
     }
 }

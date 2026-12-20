@@ -78,10 +78,10 @@ namespace SteelsCAM.Pipe
                 }
                 if (materialChanged)
                 {
-                    meshFrame = meshes.ToArray();
+                    meshFrame = [.. meshes];
                 }
 
-                strokeFrame = strokes.ToArray();
+                strokeFrame = [.. strokes];
                 style = next;
                 lastDepthOffset = depthOffset;
             }
@@ -111,8 +111,8 @@ namespace SteelsCAM.Pipe
 
         private static (SceneMesh Exterior, SceneMesh Interior) MakeShell(PipePreviewPart part)
         {
-            List<PipeSurfaceQuad> exterior = new();
-            List<PipeSurfaceQuad> interior = new();
+            List<PipeSurfaceQuad> exterior = [];
+            List<PipeSurfaceQuad> interior = [];
             foreach (PipeSurfaceQuad quad in part.SurfaceQuads())
             {
                 (quad.Interior ? interior : exterior).Add(quad);
@@ -154,7 +154,7 @@ namespace SteelsCAM.Pipe
 
         private static SceneSegments RimsAndOpenings(PipePreviewPart part, bool includeRims)
         {
-            List<Vector3> endpoints = new();
+            List<Vector3> endpoints = [];
             foreach (Vector3[] loop in part.RimLoops(includeRims))
             {
                 Vector3 previous = loop[^1];
@@ -170,12 +170,12 @@ namespace SteelsCAM.Pipe
                 endpoints.Add(edge[0]);
                 endpoints.Add(edge[1]);
             }
-            return new SceneSegments(endpoints.ToArray());
+            return new SceneSegments([.. endpoints]);
         }
 
         private static SceneSegments MakeGuides(PipePreviewPart part, bool reference)
         {
-            List<Vector3> endpoints = new();
+            List<Vector3> endpoints = [];
             foreach (PipeSurfaceGuide guide in part.SurfaceGuides)
             {
                 if (guide.Reference == reference)
@@ -184,20 +184,23 @@ namespace SteelsCAM.Pipe
                     endpoints.Add(guide.End);
                 }
             }
-            return new SceneSegments(endpoints.ToArray());
+            return new SceneSegments([.. endpoints]);
         }
 
         private static Vector3[] Endpoints(IEnumerable<(Vector3 Start, Vector3 End)> segments)
         {
-            List<Vector3> endpoints = new();
+            List<Vector3> endpoints = [];
             foreach ((Vector3 start, Vector3 end) in segments)
             {
                 endpoints.Add(start);
                 endpoints.Add(end);
             }
-            return endpoints.ToArray();
+            return [.. endpoints];
         }
 
-        private static Vector3 Rgb(RasterColor color) => new Vector3(color.R, color.G, color.B) / 255;
+        private static Vector3 Rgb(RasterColor color)
+        {
+            return new Vector3(color.R, color.G, color.B) / 255;
+        }
     }
 }

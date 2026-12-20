@@ -3,15 +3,9 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Reflection;
 
-internal class Class775 : EnumConverter
+internal class Class775(Type type_1) : EnumConverter(type_1)
 {
-    private Type type_0;
-
-    public Class775(Type type_1)
-        : base(type_1)
-    {
-        type_0 = type_1;
-    }
+    private readonly Type type_0 = type_1;
 
     public override bool CanConvertTo(ITypeDescriptorContext context, Type destType)
     {
@@ -22,11 +16,7 @@ internal class Class775 : EnumConverter
     {
         FieldInfo field = type_0.GetField(Enum.GetName(type_0, value));
         DescriptionAttribute descriptionAttribute = (DescriptionAttribute)Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute));
-        if (descriptionAttribute != null)
-        {
-            return descriptionAttribute.Description;
-        }
-        return value.ToString();
+        return descriptionAttribute != null ? descriptionAttribute.Description : (object?)value.ToString();
     }
 
     public override bool CanConvertFrom(ITypeDescriptorContext context, Type srcType)

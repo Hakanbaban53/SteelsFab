@@ -12,9 +12,9 @@ namespace SteelsCAM.Desktop
     public sealed partial class MainWindowTopTools : UserControl
     {
         private readonly CommandToolButton[] menus;
-        private readonly List<CommandToolButton> commands = new();
+        private readonly List<CommandToolButton> commands = [];
         private readonly Dictionary<string, CommandToolButton> selectedCommands = new(StringComparer.Ordinal);
-        private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = new();
+        private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = [];
         private bool desktop = true;
         private bool phone;
         private bool isCam;
@@ -192,17 +192,17 @@ namespace SteelsCAM.Desktop
                     AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
                     AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
                 }
-                AddTouchCommand(btnSimulation, "Simulation", "simulation");
+                _ = AddTouchCommand(btnSimulation, "Simulation", "simulation");
             }
             else
             {
-                AddTouchCommand(btnLine, "Line", "line");
-                AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
-                AddTouchCommand(btnCircle, "Circle", "circle");
+                _ = AddTouchCommand(btnLine, "Line", "line");
+                _ = AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
+                _ = AddTouchCommand(btnCircle, "Circle", "circle");
                 if (!phone)
                 {
                     AddTouchMenu(TopArc, "Arc", "arc");
-                    AddTouchCommand(btnTrim, "Trim", "trim");
+                    _ = AddTouchCommand(btnTrim, "Trim", "trim");
                 }
             }
             CommandToolButton allTools = AddTouchButton("TopAllTools", "setting");
@@ -217,8 +217,8 @@ namespace SteelsCAM.Desktop
         private CommandToolButton AddTouchCommand(CommandToolButton command, string label, string icon)
         {
             CommandToolButton shortcut = AddTouchButton(label, icon);
-            shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = command });
-            shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(ToggleButton.IsChecked))
+            _ = shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = command });
+            _ = shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(ToggleButton.IsChecked))
             {
                 Source = command,
                 Mode = BindingMode.OneWay
@@ -230,8 +230,8 @@ namespace SteelsCAM.Desktop
         private void AddTouchMenu(CommandToolButton menu, string label, string icon)
         {
             CommandToolButton shortcut = AddTouchButton(label, icon);
-            shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = menu });
-            shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(CommandToolButton.IsActive))
+            _ = shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = menu });
+            _ = shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(CommandToolButton.IsActive))
             {
                 Source = menu,
                 Mode = BindingMode.OneWay

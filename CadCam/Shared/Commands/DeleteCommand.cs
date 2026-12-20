@@ -22,11 +22,7 @@ namespace SteelsCAM.CadCam.Command
 
                 public bool method_0(LeadPoint leadPoint_0)
                 {
-                    if (leadPoint_0.CamShape != null)
-                    {
-                        return leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
-                    }
-                    return false;
+                    return leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
                 }
             }
 
@@ -34,7 +30,7 @@ namespace SteelsCAM.CadCam.Command
 
             public void method_0(CAMShapeTool camshapeTool_0)
             {
-                camCanvas.ToolPath.RemoveAll((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
+                camCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
             }
         }
 
@@ -90,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (!method_1())
             {
-                Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
@@ -115,11 +111,7 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list = null;
             if (eventHandler_0 != null)
             {
-                list = new List<CAMShapeTool>();
-                foreach (CAMShapeTool drawingObject in CurrentCanvas.DataModel.DrawingObjects)
-                {
-                    list.Add(drawingObject);
-                }
+                list = [.. CurrentCanvas.DataModel.DrawingObjects.Cast<CAMShapeTool>()];
                 flag = true;
             }
             CurrentCanvas.DataModel.DeleteAllObject();
@@ -141,9 +133,9 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2()
         {
-            List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.ToList();
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            if (list.Exists((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Image))
+            if (list.Exists(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image))
             {
                 int num;
                 for (num = 0; num < list.Count; num++)
@@ -167,7 +159,7 @@ namespace SteelsCAM.CadCam.Command
                     method_4(DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject));
                 }
             }
-            list.ForEach((IDrawObject idrawObject_0) =>
+            list.ForEach(idrawObject_0 =>
             {
                 method_5(idrawObject_0);
                 method_6(idrawObject_0);
@@ -184,12 +176,12 @@ namespace SteelsCAM.CadCam.Command
         private void method_3()
         {
             CamCanvas camCanvas = CurrentCanvas as CamCanvas;
-            List<CAMShapeTool> list = CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList();
-            List<CompositeDimensionTool> list2 = CurrentCanvas.DataModel.SelectedObjects.OfType<CompositeDimensionTool>().ToList();
+            List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
+            List<CompositeDimensionTool> list2 = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CompositeDimensionTool>()];
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            list.ForEach((CAMShapeTool camshapeTool_0) =>
+            list.ForEach(camshapeTool_0 =>
             {
-                camCanvas.ToolPath.RemoveAll((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
+                camCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
             });
             if (camCanvas.ToolPath.Count == 1 && camCanvas.ToolPath[0] is OriginLeadPoint)
             {
@@ -208,10 +200,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 method_4(CurrentCanvas.GetAllDimensionShapes());
             }
-            if (eventHandler_0 != null)
-            {
-                eventHandler_0(list, null);
-            }
+            eventHandler_0?.Invoke(list, null);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
@@ -229,12 +218,12 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<ErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>().ToList();
+            List<ErrorTool> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
             if (list.IsNullOrEmpty())
             {
                 return;
             }
-            List<ErrorTool> list2 = list.Where((ErrorTool errorTool_0) => (errorTool_0.ShapeParam as ErrorParameter).ShapesToCheckError.Exists((IDrawObject drawObject) => drawObject == idrawObject_0)).ToList();
+            List<ErrorTool> list2 = [.. list.Where(errorTool_0 => (errorTool_0.ShapeParam as ErrorParameter).ShapesToCheckError.Exists(drawObject => drawObject == idrawObject_0))];
             if (!list2.IsNullOrEmpty())
             {
                 CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list2);
@@ -247,12 +236,12 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<ContourErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>().ToList();
+            List<ContourErrorTool> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>()];
             if (list.IsNullOrEmpty())
             {
                 return;
             }
-            List<ContourErrorTool> list2 = list.Where((ContourErrorTool errorToolV7_0) => (errorToolV7_0.ShapeParam as ContourErrorParameter).ErrorDrawingObjects.Exists((IDrawObject drawObject) => drawObject == idrawObject_0 || drawObject.ShapeParam.OriginalDrawing == idrawObject_0)).ToList();
+            List<ContourErrorTool> list2 = [.. list.Where(errorToolV7_0 => (errorToolV7_0.ShapeParam as ContourErrorParameter).ErrorDrawingObjects.Exists(drawObject => drawObject == idrawObject_0 || drawObject.ShapeParam.OriginalDrawing == idrawObject_0))];
             if (!list2.IsNullOrEmpty())
             {
                 CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list2);
@@ -263,12 +252,12 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCanvas.DataModel.ActiveDrawingObjects.IsNullOrEmpty())
             {
-                List<ErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>().ToList();
+                List<ErrorTool> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
                 if (!list.IsNullOrEmpty())
                 {
                     CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list);
                 }
-                List<ContourErrorTool> list2 = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>().ToList();
+                List<ContourErrorTool> list2 = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>()];
                 if (!list2.IsNullOrEmpty())
                 {
                     CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list2);
@@ -278,7 +267,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_8()
         {
-            CurrentCanvas.DataModel.AllCanvasLayers.ForEach((ICanvasLayer icanvasLayer_0) =>
+            CurrentCanvas.DataModel.AllCanvasLayers.ForEach(icanvasLayer_0 =>
             {
                 if (icanvasLayer_0.Objects.IsNullOrEmpty())
                 {

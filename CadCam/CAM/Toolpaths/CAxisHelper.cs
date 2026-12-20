@@ -49,10 +49,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             CommonEnums.eArc3PDirection eArc3PDirection = CommonEnums.eArc3PDirection.kCW;
             list_0 = smethod_25(bool_2, list_0);
             list_0 = smethod_26(list_0);
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             bool flag5 = true;
             list = smethod_6(list_0);
-            List<IDrawObject> list2 = new();
+            List<IDrawObject> list2 = [];
             IDrawObject drawObject = list_0[0];
             int num8 = 0;
             while (true)
@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num8 < list_0.Count)
                 {
                     IDrawObject edge = list_0[num8];
-                    if (!flag5 || list.IsNullOrEmpty() || !list.Exists((IDrawObject idrawObject_0) => idrawObject_0 == edge))
+                    if (!flag5 || list.IsNullOrEmpty() || !list.Exists(idrawObject_0 => idrawObject_0 == edge))
                     {
                         switch (edge.ObjectType)
                         {
@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num3 = num5;
                         }
                         bool flag6;
-                        if ((flag6 = smethod_2(num2, num3)) && !flag4 && !list2.Exists((IDrawObject idrawObject_0) => idrawObject_0 == edge) && edge.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)
+                        if ((flag6 = smethod_2(num2, num3)) && !flag4 && !list2.Exists(idrawObject_0 => idrawObject_0 == edge) && edge.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)
                         {
                             switch (edge.ObjectType)
                             {
@@ -217,7 +217,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         if (list4 != null)
                                         {
                                             list_0.InsertRange(num8, list4);
-                                            list_0.Remove(curveTool2);
+                                            _ = list_0.Remove(curveTool2);
                                             list2.AddRange(list4);
                                             num8 = -1;
                                             num = (num7 != 2) ? 0.0 : 360.0;
@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         if (list3 != null)
                                         {
                                             list_0.InsertRange(num8, list3);
-                                            list_0.Remove(arcTool2);
+                                            _ = list_0.Remove(arcTool2);
                                             list2.AddRange(list3);
                                             num8 = -1;
                                             num = (num7 != 2) ? 0.0 : 360.0;
@@ -299,14 +299,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             list_0 = smethod_25(bool_2, list_0);
             list_0 = smethod_26(list_0);
             bool flag = true;
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             list = smethod_6(list_0);
             IDrawObject drawObject = list_0[0];
             bool flag2 = false;
             bool flag3 = false;
             CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_2) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
             double double_1 = bool_2 ? 360.0 : 0.0;
-            List<IDrawObject> list2 = new();
+            List<IDrawObject> list2 = [];
             int num = 0;
             while (true)
             {
@@ -315,7 +315,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     bool bool_5 = false;
                     bool bool_6 = false;
                     IDrawObject edge = list_0[num];
-                    if (!flag || list.IsNullOrEmpty() || !list.Exists((IDrawObject idrawObject_0) => idrawObject_0 == edge))
+                    if (!flag || list.IsNullOrEmpty() || !list.Exists(idrawObject_0 => idrawObject_0 == edge))
                     {
                         CommonEnums.eArc3PDirection eArc3PDirection_2 = CommonEnums.eArc3PDirection.kCW;
                         switch (edge.ObjectType)
@@ -343,7 +343,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                             if (list4 != null)
                                             {
                                                 list_0.InsertRange(num, list4);
-                                                list_0.Remove(curveTool);
+                                                _ = list_0.Remove(curveTool);
                                                 list2.AddRange(list4);
                                             }
                                             break;
@@ -355,7 +355,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                             if (list3 != null)
                                             {
                                                 list_0.InsertRange(num, list3);
-                                                list_0.Remove(arcTool);
+                                                _ = list_0.Remove(arcTool);
                                                 list2.AddRange(list3);
                                             }
                                             break;
@@ -554,7 +554,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 bool_4 = false;
                 bool_3 = true;
-                if (!flag && !list_0.Exists((IDrawObject drawObject) => drawObject == idrawObject_0))
+                if (!flag && !list_0.Exists(drawObject => drawObject == idrawObject_0))
                 {
                     bool_4 = true;
                     bool_3 = false;
@@ -620,16 +620,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static bool smethod_3(double double_0, int int_0 = 1)
         {
-            if (!double_0.GreaterThanInPrecision(450.0, int_0))
-            {
-                return double_0.LessThanInPrecision(-90.0, int_0);
-            }
-            return true;
+            return double_0.GreaterThanInPrecision(450.0, int_0) || double_0.LessThanInPrecision(-90.0, int_0);
         }
 
         private static List<IDrawObject> smethod_4(List<IDrawObject> list_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             if (list_0.Count == 0)
             {
                 return list_0;
@@ -663,10 +659,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void SetInvalidShape(CAMShapeTool camshapeTool_1)
         {
-            if (camshapeTool_0 == null)
-            {
-                camshapeTool_0 = camshapeTool_1;
-            }
+            camshapeTool_0 ??= camshapeTool_1;
         }
 
         public static void ShowInvalidCAxisWarningMessage(CommonCanvas canvas)
@@ -682,7 +675,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             bool fillShape = canvas.ConfigurationSettings.IsFillPartsWithColor;
             if (canvas.PresentInvalidCAxisWarning is { } present)
             {
-                void DisplayWarning() => _ = present(new InvalidCAxisWarning(fillShape, shape));
+                void DisplayWarning()
+                {
+                    _ = present(new InvalidCAxisWarning(fillShape, shape));
+                }
+
                 if (canvas.Dispatcher.CheckAccess())
                 {
                     DisplayWarning();
@@ -729,7 +726,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static List<IDrawObject> smethod_6(List<IDrawObject> list_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             if (!LoopHelper.HasLoops(list_0))
             {
                 return list;
@@ -797,10 +794,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (bool_5)
                 {
-                    if (leadPoint_0.CuttingDrawingObjects == null)
-                    {
-                        leadPoint_0.CuttingDrawingObjects = new List<IDrawObject>();
-                    }
+                    leadPoint_0.CuttingDrawingObjects ??= [];
                     leadPoint_0.CuttingDrawingObjects.Clear();
                     leadPoint_0.CuttingDrawingObjects.AddRange(collection);
                 }
@@ -818,8 +812,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
-            bool flag = list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-            bool flag2 = list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+            bool flag = list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
+            bool flag2 = list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
             if (!flag && !flag2)
             {
                 return null;
@@ -834,13 +828,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
-            bool flag = list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-            bool flag2 = list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
-            if (!flag && !flag2)
-            {
-                return null;
-            }
-            return smethod_7(list_0, eRotationDirection_0, bool_2, flag, flag2, bool_3);
+            bool flag = list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
+            bool flag2 = list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+            return !flag && !flag2 ? null : smethod_7(list_0, eRotationDirection_0, bool_2, flag, flag2, bool_3);
         }
 
         public static List<IDrawObject> CalculateCAxisForTranistLeadPointObjectsV2(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
@@ -849,13 +839,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
-            bool flag = list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-            bool flag2 = list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
-            if (!flag && !flag2)
-            {
-                return null;
-            }
-            return smethod_8(list_0, eRotationDirection_0, bool_2, flag, flag2, bool_3);
+            bool flag = list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
+            bool flag2 = list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+            return !flag && !flag2 ? null : smethod_8(list_0, eRotationDirection_0, bool_2, flag, flag2, bool_3);
         }
 
         private static List<IDrawObject> smethod_7(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
@@ -887,11 +873,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return null;
                 }
             }
-            if (list != null && list2 != null)
-            {
-                return smethod_12(list_0, list, list2);
-            }
-            return null;
+            return list != null && list2 != null ? smethod_12(list_0, list, list2) : null;
         }
 
         private static List<IDrawObject> smethod_8(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
@@ -923,18 +905,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return null;
                 }
             }
-            if (list != null && list2 != null)
-            {
-                return smethod_13(list_0, list, list2);
-            }
-            return null;
+            return list != null && list2 != null ? smethod_13(list_0, list, list2) : null;
         }
 
         private static List<IDrawObject> smethod_9(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
         {
             List<IDrawObject> list = list_0.CloneWithSameId();
-            BevelVGroove bevelVGroove = new();
-            bevelVGroove.IsTemp = true;
+            BevelVGroove bevelVGroove = new()
+            {
+                IsTemp = true
+            };
             BevelVGroove currentBevel = bevelVGroove;
             foreach (IDrawObject item in list)
             {
@@ -977,8 +957,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             List<IDrawObject> list_1 = list_0.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_1);
-            BevelVGroove bevelVGroove = new();
-            bevelVGroove.IsTemp = true;
+            BevelVGroove bevelVGroove = new()
+            {
+                IsTemp = true
+            };
             BevelVGroove currentBevel = bevelVGroove;
             foreach (IDrawObject item in list_1)
             {
@@ -1022,8 +1004,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<List<IDrawObject>> list = smethod_14(list_1, smethod_15);
             List<List<IDrawObject>> list2 = smethod_14(list_2, smethod_15);
             List<IDrawObject> list_3 = list_0.CloneWithSameId();
-            BevelVGroove bevelVGroove = new();
-            bevelVGroove.IsTemp = true;
+            BevelVGroove bevelVGroove = new()
+            {
+                IsTemp = true
+            };
             BevelVGroove currentBevel = bevelVGroove;
             for (int i = 0; i < list_3.Count; i++)
             {
@@ -1054,7 +1038,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     for (int j = 0; j < list.Count; j++)
                     {
                         List<IDrawObject> list5 = list[j];
-                        if (list5 != null && list5.Exists((IDrawObject drawObject6) => drawObject6.FamilyId == idrawObject_0.FamilyId))
+                        if (list5 != null && list5.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_0.FamilyId))
                         {
                             list4 = list5;
                             break;
@@ -1062,7 +1046,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     if (list4 != null)
                     {
-                        List<IDrawObject> list6 = new();
+                        List<IDrawObject> list6 = [];
                         if (list4 != null)
                         {
                             for (int num3 = 0; num3 < list4.Count; num3++)
@@ -1070,7 +1054,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 IDrawObject idrawObject_1 = list4[num3];
                                 if (idrawObject_1 != null)
                                 {
-                                    IDrawObject drawObject2 = list_3.FirstOrDefault((IDrawObject drawObject6) => drawObject6.FamilyId == idrawObject_1.FamilyId);
+                                    IDrawObject drawObject2 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
                                     if (drawObject2 != null)
                                     {
                                         list6.Add(drawObject2);
@@ -1079,11 +1063,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             }
                         }
                         list_3.InsertRange(num2, list4);
-                        list6.ForEach((IDrawObject item) =>
+                        list6.ForEach(item =>
                         {
-                            list_3.Remove(item);
+                            _ = list_3.Remove(item);
                         });
-                        list.Remove(list4);
+                        _ = list.Remove(list4);
                     }
                     num++;
                     continue;
@@ -1109,7 +1093,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         for (int num6 = 0; num6 < list2.Count; num6++)
                         {
                             List<IDrawObject> list9 = list2[num6];
-                            if (list9 != null && list9.Exists((IDrawObject drawObject6) => drawObject6.FamilyId == idrawObject_2.FamilyId))
+                            if (list9 != null && list9.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_2.FamilyId))
                             {
                                 list8 = list9;
                                 break;
@@ -1117,7 +1101,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         if (list8 != null)
                         {
-                            List<IDrawObject> list10 = new();
+                            List<IDrawObject> list10 = [];
                             if (list8 != null)
                             {
                                 for (int num7 = 0; num7 < list8.Count; num7++)
@@ -1125,7 +1109,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     IDrawObject idrawObject_3 = list8[num7];
                                     if (idrawObject_3 != null)
                                     {
-                                        IDrawObject drawObject3 = list_3.FirstOrDefault((IDrawObject drawObject6) => drawObject6.FamilyId == idrawObject_3.FamilyId);
+                                        IDrawObject drawObject3 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
                                         if (drawObject3 != null)
                                         {
                                             list10.Add(drawObject3);
@@ -1134,11 +1118,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 }
                             }
                             list_3.InsertRange(num5, list8);
-                            list10.ForEach((IDrawObject item) =>
+                            list10.ForEach(item =>
                             {
-                                list_3.Remove(item);
+                                _ = list_3.Remove(item);
                             });
-                            list2.Remove(list8);
+                            _ = list2.Remove(list8);
                         }
                         num4++;
                         continue;
@@ -1149,11 +1133,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         {
                             continue;
                         }
-                        IDrawObject drawObject4 = list_1.FirstOrDefault((IDrawObject drawObject6) => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
-                        if (drawObject4 == null)
-                        {
-                            drawObject4 = list_2.FirstOrDefault((IDrawObject drawObject6) => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
-                        }
+                        IDrawObject drawObject4 = list_1.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
+                        drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
                             IDrawObject drawObject5 = ShapeHelper.smethod_64(idrawObject_4, list_3);
@@ -1191,8 +1172,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<List<IDrawObject>> list2 = smethod_14(list_4, smethod_15);
             List<IDrawObject> list_5 = list_0.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_5);
-            BevelVGroove bevelVGroove = new();
-            bevelVGroove.IsTemp = true;
+            BevelVGroove bevelVGroove = new()
+            {
+                IsTemp = true
+            };
             BevelVGroove currentBevel = bevelVGroove;
             for (int i = 0; i < list_5.Count; i++)
             {
@@ -1223,7 +1206,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     for (int j = 0; j < list.Count; j++)
                     {
                         List<IDrawObject> list5 = list[j];
-                        if (list5 != null && list5.Exists((IDrawObject drawObject6) => drawObject6.FamilyId == idrawObject_0.FamilyId))
+                        if (list5 != null && list5.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_0.FamilyId))
                         {
                             list4 = list5;
                             break;
@@ -1231,7 +1214,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     if (list4 != null)
                     {
-                        List<IDrawObject> list6 = new();
+                        List<IDrawObject> list6 = [];
                         if (list4 != null)
                         {
                             for (int num3 = 0; num3 < list4.Count; num3++)
@@ -1239,7 +1222,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 IDrawObject idrawObject_1 = list4[num3];
                                 if (idrawObject_1 != null)
                                 {
-                                    IDrawObject drawObject2 = list_5.FirstOrDefault((IDrawObject drawObject6) => drawObject6.FamilyId == idrawObject_1.FamilyId);
+                                    IDrawObject drawObject2 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
                                     if (drawObject2 != null)
                                     {
                                         list6.Add(drawObject2);
@@ -1248,11 +1231,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             }
                         }
                         list_5.InsertRange(num2, list4);
-                        list6.ForEach((IDrawObject item) =>
+                        list6.ForEach(item =>
                         {
-                            list_5.Remove(item);
+                            _ = list_5.Remove(item);
                         });
-                        list.Remove(list4);
+                        _ = list.Remove(list4);
                     }
                     num++;
                     continue;
@@ -1278,7 +1261,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         for (int num6 = 0; num6 < list2.Count; num6++)
                         {
                             List<IDrawObject> list9 = list2[num6];
-                            if (list9 != null && list9.Exists((IDrawObject drawObject6) => drawObject6.FamilyId == idrawObject_2.FamilyId))
+                            if (list9 != null && list9.Exists(drawObject6 => drawObject6.FamilyId == idrawObject_2.FamilyId))
                             {
                                 list8 = list9;
                                 break;
@@ -1286,7 +1269,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         if (list8 != null)
                         {
-                            List<IDrawObject> list10 = new();
+                            List<IDrawObject> list10 = [];
                             if (list8 != null)
                             {
                                 for (int num7 = 0; num7 < list8.Count; num7++)
@@ -1294,7 +1277,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     IDrawObject idrawObject_3 = list8[num7];
                                     if (idrawObject_3 != null)
                                     {
-                                        IDrawObject drawObject3 = list_5.FirstOrDefault((IDrawObject drawObject6) => drawObject6.FamilyId == idrawObject_3.FamilyId);
+                                        IDrawObject drawObject3 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
                                         if (drawObject3 != null)
                                         {
                                             list10.Add(drawObject3);
@@ -1303,11 +1286,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 }
                             }
                             list_5.InsertRange(num5, list8);
-                            list10.ForEach((IDrawObject item) =>
+                            list10.ForEach(item =>
                             {
-                                list_5.Remove(item);
+                                _ = list_5.Remove(item);
                             });
-                            list2.Remove(list8);
+                            _ = list2.Remove(list8);
                         }
                         num4++;
                         continue;
@@ -1318,11 +1301,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         {
                             continue;
                         }
-                        IDrawObject drawObject4 = list_1.FirstOrDefault((IDrawObject drawObject6) => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
-                        if (drawObject4 == null)
-                        {
-                            drawObject4 = list_2.FirstOrDefault((IDrawObject drawObject6) => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
-                        }
+                        IDrawObject drawObject4 = list_1.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
+                        drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
                             IDrawObject drawObject5 = ShapeHelper.smethod_64(idrawObject_4, list_5);
@@ -1358,13 +1338,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (list_0.Count == 1)
             {
-                List<List<IDrawObject>> list = new();
-                list.Add(list_0.ToList());
+                List<List<IDrawObject>> list = [[.. list_0]];
                 return list;
             }
-            new List<CloseShapeTool>();
-            List<List<IDrawObject>> list2 = new();
-            List<IDrawObject> list3 = new();
+            _ = new List<CloseShapeTool>();
+            List<List<IDrawObject>> list2 = [];
+            List<IDrawObject> list3 = [];
             foreach (IDrawObject item in list_0)
             {
                 if (func_21(item))
@@ -1373,13 +1352,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 else if (list3.Count > 0)
                 {
-                    list2.Add(list3.ToList());
+                    list2.Add([.. list3]);
                     list3.Clear();
                 }
             }
             if (list3.Count > 0)
             {
-                list2.Add(list3.ToList());
+                list2.Add([.. list3]);
                 list3.Clear();
             }
             return list2;
@@ -1387,29 +1366,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_15(IDrawObject idrawObject_0)
         {
-            if (!idrawObject_0.ShapeParam.Bevel.IsTemp)
-            {
-                return idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint;
-            }
-            return false;
+            return !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint;
         }
 
         private static bool smethod_16(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0.ShapeParam.Bevel != null && !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
-            {
-                return LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top;
-            }
-            return false;
+            return idrawObject_0.ShapeParam.Bevel != null && !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top;
         }
 
         private static bool smethod_17(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0.ShapeParam.Bevel != null && !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)
-            {
-                return LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom;
-            }
-            return false;
+            return idrawObject_0.ShapeParam.Bevel != null && !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom;
         }
 
         public static List<CloseShapeTool> GetSplittedCloseShapesAccordingToCAxis(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_2, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_3 = false)
@@ -1424,7 +1391,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<CloseShapeTool> list2 = smethod_23(list);
             if (list2 != null)
             {
-                list2.ForEach((CloseShapeTool closeShapeTool) =>
+                list2.ForEach(closeShapeTool =>
                 {
                     closeShapeTool.IsOuterShape = !bool_2;
                 });
@@ -1452,8 +1419,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
-            bool flag = list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
-            bool flag2 = list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
+            bool flag = list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
+            bool flag2 = list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
             if (!flag && !flag2)
             {
                 return null;
@@ -1487,7 +1454,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (!flag3)
                 {
                     List<CloseShapeTool> list5 = smethod_24(list3, list_0);
-                    list5?.ForEach((CloseShapeTool closeShapeTool) =>
+                    list5?.ForEach(closeShapeTool =>
                     {
                         closeShapeTool.IsOuterShape = !bool_2;
                     });
@@ -1509,7 +1476,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (!flag3)
                 {
                     List<CloseShapeTool> list6 = smethod_24(list4, list_0);
-                    list6?.ForEach((CloseShapeTool closeShapeTool) =>
+                    list6?.ForEach(closeShapeTool =>
                     {
                         closeShapeTool.IsOuterShape = !bool_2;
                     });
@@ -1524,7 +1491,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return null;
                 }
                 List<CloseShapeTool> list8 = smethod_24(list7, list_0);
-                list8?.ForEach((CloseShapeTool closeShapeTool) =>
+                list8?.ForEach(closeShapeTool =>
                 {
                     closeShapeTool.IsOuterShape = !bool_2;
                 });
@@ -1548,16 +1515,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool_0: true);
             if (bool_2)
             {
-                int num = list_1.IndexOf(list_1.FirstOrDefault((IDrawObject drawObject3) => drawObject3.FamilyId == list_0.First().FamilyId));
+                int num = list_1.IndexOf(list_1.FirstOrDefault(drawObject3 => drawObject3.FamilyId == list_0.First().FamilyId));
                 if (num >= 0)
                 {
-                    List<IDrawObject> list = list_1.Skip(num).ToList();
+                    List<IDrawObject> list = [.. list_1.Skip(num)];
                     list.AddRange(list_1.Take(num));
                     list_1 = list;
                 }
             }
-            BevelVGroove bevelVGroove = new();
-            bevelVGroove.IsTemp = true;
+            BevelVGroove bevelVGroove = new()
+            {
+                IsTemp = true
+            };
             BevelVGroove currentBevel = bevelVGroove;
             foreach (IDrawObject item in list_1)
             {
@@ -1582,12 +1551,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(list_0);
             if (!loops.IsNullOrEmpty())
             {
-                list_0.RemoveAll((IDrawObject drawObject3) => drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
+                _ = list_0.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
             }
             List<List<IDrawObject>> loops2 = LoopHelper.GetLoops(list_1);
             if (!loops2.IsNullOrEmpty())
             {
-                list_1.RemoveAll((IDrawObject drawObject3) => drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
+                _ = list_1.RemoveAll(drawObject3 => drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
             }
             for (int num2 = 0; num2 < list_1.Count; num2++)
             {
@@ -1608,7 +1577,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     num3--;
                 }
             }
-            IEnumerable<IDrawObject> enumerable = list_0.Where((IDrawObject drawObject3) => drawObject3.ShapeParam.IsGeneratedObject());
+            IEnumerable<IDrawObject> enumerable = list_0.Where(drawObject3 => drawObject3.ShapeParam.IsGeneratedObject());
             if (!enumerable.IsNullOrEmpty())
             {
                 foreach (IDrawObject item2 in enumerable)
@@ -1668,11 +1637,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_21(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
-            if (!(idrawObject_0.Id == idrawObject_1.Id))
-            {
-                return idrawObject_0.FamilyId == idrawObject_1.FamilyId;
-            }
-            return true;
+            return idrawObject_0.Id == idrawObject_1.Id || idrawObject_0.FamilyId == idrawObject_1.FamilyId;
         }
 
         private static List<IDrawObject> smethod_22(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_2 = false)
@@ -1686,7 +1651,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (bool_2)
             {
                 IDrawObject idrawObject_0 = null;
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     IDrawObject idrawObject_1 = list_0[i];
@@ -1694,7 +1659,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         continue;
                     }
-                    int num = list_1.IndexOf(list_1.FirstOrDefault((IDrawObject drawObject2) => drawObject2.FamilyId == idrawObject_1.FamilyId));
+                    int num = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == idrawObject_1.FamilyId));
                     if (num < 0)
                     {
                         list.Add(ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1));
@@ -1717,7 +1682,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 else if (list != null && list.Count > 0)
                 {
-                    int num2 = list_1.IndexOf(list_1.FirstOrDefault((IDrawObject drawObject2) => drawObject2.FamilyId == idrawObject_0.FamilyId));
+                    int num2 = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId));
                     if (num2 != -1)
                     {
                         int nextIndex = ShapeHelper.GetNextIndex(num2, list_1.Count);
@@ -1730,7 +1695,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (idrawObject_0 != null && list != null && list.Count > 0)
                 {
-                    int num3 = list_1.IndexOf(list_1.FirstOrDefault((IDrawObject drawObject2) => drawObject2.FamilyId == idrawObject_0.FamilyId));
+                    int num3 = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == idrawObject_0.FamilyId));
                     if (num3 != -1)
                     {
                         int nextIndex2 = ShapeHelper.GetNextIndex(num3, list_1.Count);
@@ -1741,10 +1706,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                     }
                 }
-                int num4 = list_1.IndexOf(list_1.FirstOrDefault((IDrawObject drawObject2) => drawObject2.FamilyId == list_0.First().FamilyId));
+                int num4 = list_1.IndexOf(list_1.FirstOrDefault(drawObject2 => drawObject2.FamilyId == list_0.First().FamilyId));
                 if (num4 != -1)
                 {
-                    List<IDrawObject> list2 = list_1.Skip(num4).ToList();
+                    List<IDrawObject> list2 = [.. list_1.Skip(num4)];
                     list2.AddRange(list_1.Take(num4));
                     list_1 = list2;
                 }
@@ -1755,8 +1720,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 list3 = LoopHelper.GetLoops(list_1);
             }
-            BevelVGroove bevelVGroove = new();
-            bevelVGroove.IsTemp = true;
+            BevelVGroove bevelVGroove = new()
+            {
+                IsTemp = true
+            };
             BevelVGroove currentBevel = bevelVGroove;
             foreach (IDrawObject item in list_1)
             {
@@ -1785,7 +1752,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     Func<IDrawObject, bool> func = null;
                     IDrawObject idrawObject_2 = enumerator2.Current;
                     List<IDrawObject> source = list_0;
-                    func = (IDrawObject drawObject2) => drawObject2.Id == idrawObject_2.Id || drawObject2.FamilyId == idrawObject_2.FamilyId;
+                    func = drawObject2 => drawObject2.Id == idrawObject_2.Id || drawObject2.FamilyId == idrawObject_2.FamilyId;
                     IDrawObject drawObject = source.FirstOrDefault(func);
                     if (drawObject == null)
                     {
@@ -1807,11 +1774,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     foreach (List<IDrawObject> item2 in list4)
                     {
-                        item2.ForEach((IDrawObject item) =>
+                        item2.ForEach(item =>
                         {
-                            list_1.Remove(item);
+                            _ = list_1.Remove(item);
                         });
-                        list3.Remove(item2);
+                        _ = list3.Remove(item2);
                     }
                 }
             }
@@ -1822,20 +1789,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (list_0.IsNullOrEmpty())
             {
-                return new List<CloseShapeTool>();
+                return [];
             }
             if (list_0.Count == 1)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes(list_0.ToList());
-                List<CloseShapeTool> list = new();
-                list.Add(item);
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0]);
+                List<CloseShapeTool> list = [item];
                 return list;
             }
             ShapeHelper.ConvertArcToCurve(list_0, bool_0: true);
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list_0);
-            List<CloseShapeTool> list2 = new();
-            List<List<IDrawObject>> list3 = new();
-            List<IDrawObject> list4 = new();
+            List<CloseShapeTool> list2 = [];
+            List<List<IDrawObject>> list3 = [];
+            List<IDrawObject> list4 = [];
             foreach (IDrawObject item3 in list_0)
             {
                 if (item3.ShapeParam.Bevel != null && !item3.ShapeParam.Bevel.IsTemp)
@@ -1844,13 +1810,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 else if (list4.Count > 0)
                 {
-                    list3.Add(list4.ToList());
+                    list3.Add([.. list4]);
                     list4.Clear();
                 }
             }
             if (list4.Count > 0)
             {
-                list3.Add(list4.ToList());
+                list3.Add([.. list4]);
                 list4.Clear();
             }
             for (int i = 0; i < list3.Count; i++)
@@ -1867,10 +1833,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     IDrawObject idrawObject_2 = list_1[nextIndex];
                     if (!ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, bool_0: false, bool_1: true))
                     {
-                        List<IDrawObject> list5 = list_1.Skip(nextIndex).ToList();
-                        list5.ForEach((IDrawObject item3) =>
+                        List<IDrawObject> list5 = [.. list_1.Skip(nextIndex)];
+                        list5.ForEach(item3 =>
                         {
-                            list_1.Remove(item3);
+                            _ = list_1.Remove(item3);
                         });
                         int num = list3.IndexOf(list_1);
                         int num2 = num + 1;
@@ -1915,7 +1881,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             foreach (List<IDrawObject> item4 in list3)
             {
-                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes(item4.ToList());
+                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. item4]);
                 list2.Add(item2);
             }
             return list2;
@@ -1925,22 +1891,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (list_0.IsNullOrEmpty())
             {
-                return new List<CloseShapeTool>();
+                return [];
             }
             if (list_0.Count == 1)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes(list_0.ToList());
-                List<CloseShapeTool> list = new();
-                list.Add(item);
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0]);
+                List<CloseShapeTool> list = [item];
                 return list;
             }
-            List<CloseShapeTool> list2 = new();
-            List<List<IDrawObject>> list3 = new();
-            List<IDrawObject> list4 = new();
+            List<CloseShapeTool> list2 = [];
+            List<List<IDrawObject>> list3 = [];
+            List<IDrawObject> list4 = [];
             foreach (IDrawObject idrawObject_0 in list_0)
             {
                 bool flag;
-                if (!(flag = !idrawObject_0.ShapeParam.Bevel.IsTemp) && idrawObject_0.ShapeParam.Bevel.IsTemp && list_1.Exists((IDrawObject drawObject) => drawObject.FamilyId == idrawObject_0.FamilyId))
+                if (!(flag = !idrawObject_0.ShapeParam.Bevel.IsTemp) && idrawObject_0.ShapeParam.Bevel.IsTemp && list_1.Exists(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId))
                 {
                     flag = true;
                 }
@@ -1950,13 +1915,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 else if (list4.Count > 0)
                 {
-                    list3.Add(list4.ToList());
+                    list3.Add([.. list4]);
                     list4.Clear();
                 }
             }
             if (list4.Count > 0)
             {
-                list3.Add(list4.ToList());
+                list3.Add([.. list4]);
                 list4.Clear();
             }
             for (int num = 0; num < list3.Count; num++)
@@ -1973,10 +1938,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     IDrawObject idrawObject_2 = list_2[nextIndex];
                     if (!ShapeHelper.IsObjectsConnected(idrawObject_1, idrawObject_2, bool_0: false, bool_1: true))
                     {
-                        List<IDrawObject> list5 = list_2.Skip(nextIndex).ToList();
-                        list5.ForEach((IDrawObject item3) =>
+                        List<IDrawObject> list5 = [.. list_2.Skip(nextIndex)];
+                        list5.ForEach(item3 =>
                         {
-                            list_2.Remove(item3);
+                            _ = list_2.Remove(item3);
                         });
                         int num3 = list3.IndexOf(list_2);
                         int num4 = num3 + 1;
@@ -1994,7 +1959,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             foreach (List<IDrawObject> item3 in list3)
             {
-                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes(item3.ToList());
+                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. item3]);
                 list2.Add(item2);
             }
             return list2;
@@ -2002,8 +1967,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static List<IDrawObject> smethod_25(bool bool_2, List<IDrawObject> list_0)
         {
-            List<IDrawObject> list = new();
-            if (list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Arc))
+            List<IDrawObject> list = [];
+            if (list_0.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Arc))
             {
                 for (int num = 0; num < list_0.Count; num++)
                 {
@@ -2042,7 +2007,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static List<IDrawObject> smethod_26(List<IDrawObject> list_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
                 IDrawObject drawObject = list_0[i];

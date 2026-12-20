@@ -23,11 +23,13 @@ namespace SteelsCAM.CadCam
         public static LWBoundingBox GetLWBoundingBox(RectangleF rectangleF_0)
         {
             rectangleF_0.Inflate(2.0, 2.0);
-            LWBoundingBox lWBoundingBox = new();
-            lWBoundingBox.Left = rectangleF_0.Left;
-            lWBoundingBox.Top = rectangleF_0.Top;
-            lWBoundingBox.Right = rectangleF_0.Right;
-            lWBoundingBox.Bottom = rectangleF_0.Bottom;
+            LWBoundingBox lWBoundingBox = new()
+            {
+                Left = rectangleF_0.Left,
+                Top = rectangleF_0.Top,
+                Right = rectangleF_0.Right,
+                Bottom = rectangleF_0.Bottom
+            };
             return lWBoundingBox;
         }
     }

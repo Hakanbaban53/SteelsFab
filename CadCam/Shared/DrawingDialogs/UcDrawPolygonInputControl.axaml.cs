@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            txtSides.Focus();
+            _ = txtSides.Focus();
         }
 
         private void txtCenterPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is PolygonParameter polygonParameter))
+                    if (drawingObject.ShapeParam is not PolygonParameter polygonParameter)
                     {
                         return mousePoint;
                     }
@@ -189,29 +189,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanStartOnMouseLeftButtonDown()
         {
-            if (Sides.Status == CommandEnums.InputPropertyStatus.Locked)
-            {
-                return true;
-            }
-            return false;
+            return Sides.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         public override bool CanStartOnKeyDown()
         {
-            if (Sides.Status == CommandEnums.InputPropertyStatus.Locked && (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked))
-            {
-                return true;
-            }
-            return false;
+            return Sides.Status == CommandEnums.InputPropertyStatus.Locked && (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked);
         }
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Radius.Status == CommandEnums.InputPropertyStatus.Locked)
-            {
-                return true;
-            }
-            return false;
+            return Radius.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

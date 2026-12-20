@@ -19,7 +19,10 @@ namespace SteelsCAM.Desktop
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         }
 
-        internal void FocusStrategy() => rbtnStrategy1.Focus();
+        internal void FocusStrategy()
+        {
+            _ = rbtnStrategy1.Focus();
+        }
 
         private void btnOk_Click(object sender, RoutedEventArgs e)
         {
@@ -27,6 +30,9 @@ namespace SteelsCAM.Desktop
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
     }
 }

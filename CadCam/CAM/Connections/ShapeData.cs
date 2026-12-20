@@ -34,46 +34,28 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             if (!ListOfRemovedObjects.IsNullOrEmpty())
             {
-                ListOfRemovedObjects.ForEach((IDrawObject idrawObject_0) =>
+                ListOfRemovedObjects.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.RotateShape(degree, referencePoint);
                 });
             }
-            if (EffectiveObject1 != null)
-            {
-                EffectiveObject1.RotateShape(degree, referencePoint);
-            }
-            if (EffectiveObject2 != null)
-            {
-                EffectiveObject2.RotateShape(degree, referencePoint);
-            }
-            if (RevertConnectionType != null)
-            {
-                RevertConnectionType.Rotate(degree, referencePoint);
-            }
+            EffectiveObject1?.RotateShape(degree, referencePoint);
+            EffectiveObject2?.RotateShape(degree, referencePoint);
+            RevertConnectionType?.Rotate(degree, referencePoint);
         }
 
         public void AddOffset(UnitPoint referencePoint)
         {
             if (!ListOfRemovedObjects.IsNullOrEmpty())
             {
-                ListOfRemovedObjects.ForEach((IDrawObject idrawObject_0) =>
+                ListOfRemovedObjects.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.ShapeParam.AddOffset(referencePoint);
                 });
             }
-            if (EffectiveObject1 != null)
-            {
-                EffectiveObject1.ShapeParam.AddOffset(referencePoint);
-            }
-            if (EffectiveObject2 != null)
-            {
-                EffectiveObject2.ShapeParam.AddOffset(referencePoint);
-            }
-            if (RevertConnectionType != null)
-            {
-                RevertConnectionType.AddOffset(referencePoint);
-            }
+            EffectiveObject1?.ShapeParam.AddOffset(referencePoint);
+            EffectiveObject2?.ShapeParam.AddOffset(referencePoint);
+            RevertConnectionType?.AddOffset(referencePoint);
         }
 
         public void Mirror(double axisForFlip, CommonEnums.eFlipType flipType)
@@ -90,16 +72,15 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 MirrorHelper.MirrorDrawingObject(axisForFlip, flipType, EffectiveObject2);
             }
-            if (RevertConnectionType != null)
-            {
-                RevertConnectionType.Mirror(axisForFlip, flipType);
-            }
+            RevertConnectionType?.Mirror(axisForFlip, flipType);
         }
 
         internal ShapeData method_0()
         {
-            ShapeData shapeData = new();
-            shapeData.ListOfRemovedObjects = ListOfRemovedObjects.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
+            ShapeData shapeData = new()
+            {
+                ListOfRemovedObjects = [.. ListOfRemovedObjects.Select(idrawObject_0 => idrawObject_0.Clone())]
+            };
             if (EffectiveObject1 != null)
             {
                 shapeData.EffectiveObject1 = EffectiveObject1.Clone();

@@ -30,13 +30,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 bool flag9 = false;
                 bool flag10 = false;
                 int num = int.MaxValue;
-                list = new List<CompareLineData>();
-                list3 = new List<CompareCurveData>();
-                list2 = new List<CompareCircleData>();
-                list4 = new List<CompareEllipseData>();
+                list = [];
+                list3 = [];
+                list2 = [];
+                list4 = [];
                 if (!smethod_10(closeShapeTool_0, ref list, ref list3, ref list2, ref list4))
                 {
-                    return new List<CloseShapeTool>();
+                    return [];
                 }
                 if (list != null)
                 {
@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     else if (list.Count > 1)
                     {
-                        list = list.OrderByDescending((CompareLineData compareLineData_0) => compareLineData_0.Length, precision4ComparerDescending).ThenByDescending((CompareLineData compareLineData_0) => compareLineData_0.Angle, precision4ComparerDescending).ToList();
+                        list = [.. list.OrderByDescending(compareLineData_0 => compareLineData_0.Length, precision4ComparerDescending).ThenByDescending(compareLineData_0 => compareLineData_0.Angle, precision4ComparerDescending)];
                         num = list.Count;
                         flag5 = true;
                     }
@@ -59,8 +59,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     else if (list3.Count > 1)
                     {
-                        list3 = list3.OrderByDescending((CompareCurveData compareCurveData_0) => compareCurveData_0.Radius, precision4ComparerDescending).ThenByDescending((CompareCurveData compareCurveData_0) => compareCurveData_0.Length, precision4ComparerDescending).ThenByDescending((CompareCurveData compareCurveData_0) => compareCurveData_0.StartAngle, precision4ComparerDescending)
-                            .ToList();
+                        list3 = [.. list3.OrderByDescending(compareCurveData_0 => compareCurveData_0.Radius, precision4ComparerDescending).ThenByDescending(compareCurveData_0 => compareCurveData_0.Length, precision4ComparerDescending).ThenByDescending(compareCurveData_0 => compareCurveData_0.StartAngle, precision4ComparerDescending)];
                         if (list3.Count < num)
                         {
                             num = list3.Count;
@@ -77,7 +76,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     else if (list2.Count > 1)
                     {
-                        list2 = list2.OrderByDescending((CompareCircleData compareCircleData_0) => compareCircleData_0.Radius, precision4ComparerDescending).ToList();
+                        list2 = [.. list2.OrderByDescending(compareCircleData_0 => compareCircleData_0.Radius, precision4ComparerDescending)];
                         if (list2.Count < num)
                         {
                             num = list2.Count;
@@ -95,7 +94,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     else if (list4.Count > 1)
                     {
-                        list4 = list4.OrderByDescending((CompareEllipseData compareEllipseData_0) => compareEllipseData_0.XRadius, precision4ComparerDescending).ThenByDescending((CompareEllipseData compareEllipseData_0) => compareEllipseData_0.YRadius, precision4ComparerDescending).ToList();
+                        list4 = [.. list4.OrderByDescending(compareEllipseData_0 => compareEllipseData_0.XRadius, precision4ComparerDescending).ThenByDescending(compareEllipseData_0 => compareEllipseData_0.YRadius, precision4ComparerDescending)];
                         if (list4.Count < num)
                         {
                             num = list4.Count;
@@ -108,7 +107,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 flag9 = flag || flag2 || flag3 || flag4;
                 flag10 = flag5 || flag6 || flag7 || flag8;
-                List<CloseShapeTool> list9 = new();
+                List<CloseShapeTool> list9 = [];
                 {
                     foreach (CloseShapeTool item in list_0)
                     {
@@ -122,10 +121,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 continue;
                             }
-                            list5 = new List<CompareLineData>();
-                            list7 = new List<CompareCurveData>();
-                            list6 = new List<CompareCircleData>();
-                            list8 = new List<CompareEllipseData>();
+                            list5 = [];
+                            list7 = [];
+                            list6 = [];
+                            list8 = [];
                             if (!smethod_10(item, ref list5, ref list7, ref list6, ref list8) || !smethod_1(precision4ComparerDescending, list, list3, list2, list4, ref list5, ref list7, ref list6, ref list8))
                             {
                                 continue;
@@ -191,7 +190,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return list9;
                 }
             }
-            return new List<CloseShapeTool>();
+            return [];
         }
 
         private static bool smethod_1(Precision4ComparerDescending precision4ComparerDescending_0, List<CompareLineData> list_0, List<CompareCurveData> list_1, List<CompareCircleData> list_2, List<CompareEllipseData> list_3, ref List<CompareLineData> list_4, ref List<CompareCurveData> list_5, ref List<CompareCircleData> list_6, ref List<CompareEllipseData> list_7)
@@ -202,7 +201,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return false;
                 }
-                list_4 = list_4.OrderByDescending((CompareLineData compareLineData_0) => compareLineData_0.Length, precision4ComparerDescending_0).ThenByDescending((CompareLineData compareLineData_0) => compareLineData_0.Angle, precision4ComparerDescending_0).ToList();
+                list_4 = [.. list_4.OrderByDescending(compareLineData_0 => compareLineData_0.Length, precision4ComparerDescending_0).ThenByDescending(compareLineData_0 => compareLineData_0.Angle, precision4ComparerDescending_0)];
                 for (int num = 0; num < list_0.Count; num++)
                 {
                     if (!list_0[num].Length.EqualsInPrecision4(list_4[num].Length))
@@ -217,8 +216,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return false;
                 }
-                list_5 = list_5.OrderByDescending((CompareCurveData compareCurveData_0) => compareCurveData_0.Radius, precision4ComparerDescending_0).ThenByDescending((CompareCurveData compareCurveData_0) => compareCurveData_0.Length, precision4ComparerDescending_0).ThenByDescending((CompareCurveData compareCurveData_0) => compareCurveData_0.StartAngle, precision4ComparerDescending_0)
-                    .ToList();
+                list_5 = [.. list_5.OrderByDescending(compareCurveData_0 => compareCurveData_0.Radius, precision4ComparerDescending_0).ThenByDescending(compareCurveData_0 => compareCurveData_0.Length, precision4ComparerDescending_0).ThenByDescending(compareCurveData_0 => compareCurveData_0.StartAngle, precision4ComparerDescending_0)];
                 for (int num2 = 0; num2 < list_1.Count; num2++)
                 {
                     if (list_1[num2].Radius.EqualsInPrecision4(list_5[num2].Radius))
@@ -238,7 +236,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return false;
                 }
-                list_6 = list_6.OrderByDescending((CompareCircleData compareCircleData_0) => compareCircleData_0.Radius, precision4ComparerDescending_0).ToList();
+                list_6 = [.. list_6.OrderByDescending(compareCircleData_0 => compareCircleData_0.Radius, precision4ComparerDescending_0)];
                 for (int num3 = 0; num3 < list_2.Count; num3++)
                 {
                     if (!list_2[num3].Radius.EqualsInPrecision4(list_6[num3].Radius))
@@ -253,7 +251,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return false;
                 }
-                list_7 = list_7.OrderByDescending((CompareEllipseData compareEllipseData_0) => compareEllipseData_0.XRadius, precision4ComparerDescending_0).ThenByDescending((CompareEllipseData compareEllipseData_0) => compareEllipseData_0.YRadius, precision4ComparerDescending_0).ToList();
+                list_7 = [.. list_7.OrderByDescending(compareEllipseData_0 => compareEllipseData_0.XRadius, precision4ComparerDescending_0).ThenByDescending(compareEllipseData_0 => compareEllipseData_0.YRadius, precision4ComparerDescending_0)];
                 for (int num4 = 0; num4 < list_3.Count; num4++)
                 {
                     if (list_3[num4].XRadius.EqualsInPrecision4(list_7[num4].XRadius))
@@ -473,10 +471,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             list_3.Add(compareEllipseData);
                             compareShapeDataBase = compareEllipseData;
                         }
-                        if (compareShapeDataBase3 == null)
-                        {
-                            compareShapeDataBase3 = compareShapeDataBase;
-                        }
+                        compareShapeDataBase3 ??= compareShapeDataBase;
                         if (compareShapeDataBase2 != null)
                         {
                             compareShapeDataBase2.Next = compareShapeDataBase;

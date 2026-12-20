@@ -72,7 +72,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void ThemeChanged(object sender, EventArgs args) => Invalidate();
+        private void ThemeChanged(object sender, EventArgs args)
+        {
+            Invalidate();
+        }
 
         public void Invalidate()
         {
@@ -107,6 +110,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> markings) => preview.GetRemnantTextTools(markings);
+        public List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> markings)
+        {
+            return preview.GetRemnantTextTools(markings);
+        }
     }
 }

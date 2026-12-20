@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 {
-    public class SplineInputParameter : ShapeEditInputParameters
+    public class SplineInputParameter(SplineParameter splineParam) : ShapeEditInputParameters
     {
         private int selectIndex = -1;
 
@@ -10,16 +10,13 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         private double y;
 
-        public SplineParameter SplineInputParamActual { get; set; }
+        public SplineParameter SplineInputParamActual { get; set; } = splineParam;
 
         [LocCategory("")]
         [LocalizedDisplayName("Points")]
         public int Select
         {
-            get
-            {
-                return selectIndex;
-            }
+            get => selectIndex;
             set
             {
                 if (!value.Equals(selectIndex))
@@ -36,10 +33,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double X
         {
-            get
-            {
-                return x;
-            }
+            get => x;
             set
             {
                 x = value;
@@ -51,21 +45,13 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double Y
         {
-            get
-            {
-                return y;
-            }
+            get => y;
             set
             {
                 y = value;
                 SplineInputParamActual.ControlPoints[selectIndex] = new UnitPoint(x, y);
                 OnChange("Y");
             }
-        }
-
-        public SplineInputParameter(SplineParameter splineParam)
-        {
-            SplineInputParamActual = splineParam;
         }
 
         public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)

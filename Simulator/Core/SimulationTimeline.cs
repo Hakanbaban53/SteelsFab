@@ -24,7 +24,10 @@ namespace SteelsCAM.Simulator
         internal double AzimuthTo;
         internal PlaybackSound Phase;
 
-        internal double ProgressAt(TimeSpan time) => Math.Max(0, Math.Min(1, (time - Start).Ticks / (double)(End - Start).Ticks));
+        internal double ProgressAt(TimeSpan time)
+        {
+            return Math.Max(0, Math.Min(1, (time - Start).Ticks / (double)(End - Start).Ticks));
+        }
     }
 
     internal readonly struct PlaybackMotion(UnitPoint from, UnitPoint to, double length, int line,
@@ -66,7 +69,7 @@ namespace SteelsCAM.Simulator
 
     internal sealed class SimulationTimeline
     {
-        internal List<TimelineStep> Steps { get; } = new();
+        internal List<TimelineStep> Steps { get; } = [];
         internal TimeSpan[] ContourEntryTimes { get; private set; }
         internal TimelineStep[][] MotionSteps { get; private set; }
         internal TimeSpan Duration { get; private set; }
@@ -110,9 +113,9 @@ namespace SteelsCAM.Simulator
                         lift.AzimuthFrom = lastMotion.AzimuthTo;
                         lift.AzimuthTo = lift.AzimuthFrom;
                     }
-                    result.AddStep(contour, -1, line, cursor, start, travelDepth, travelDepth,
+                    _ = result.AddStep(contour, -1, line, cursor, start, travelDepth, travelDepth,
                         TravelTime(PointHelper.Distance(cursor, start), parameters.TravelSpeed), PlaybackSound.Traverse);
-                    result.AddStep(contour, -1, line, start, start, travelDepth, cutDepth, parameters.Lower);
+                    _ = result.AddStep(contour, -1, line, start, start, travelDepth, cutDepth, parameters.Lower);
                 }
                 if (home)
                 {
@@ -209,8 +212,10 @@ namespace SteelsCAM.Simulator
                     }
                 }
 
-                void AddProcess(PlaybackSound phase, TimeSpan duration) =>
+                void AddProcess(PlaybackSound phase, TimeSpan duration)
+                {
                     result.AddStep(contour, -1, line, start, start, cutDepth, cutDepth, duration, phase);
+                }
             }
             return result;
         }
@@ -242,12 +247,9 @@ namespace SteelsCAM.Simulator
                 return TimeSpan.Zero;
             }
 
-            if (minutes >= TimeSpan.MaxValue.TotalMinutes)
-            {
-                throw new System.IO.InvalidDataException("The simulated travel time exceeds the supported duration.");
-            }
-
-            return TimeSpan.FromMinutes(minutes);
+            return minutes >= TimeSpan.MaxValue.TotalMinutes
+                ? throw new System.IO.InvalidDataException("The simulated travel time exceeds the supported duration.")
+                : TimeSpan.FromMinutes(minutes);
         }
 
         private TimelineStep AddStep(int contour, int segment, int line, UnitPoint from, UnitPoint to,

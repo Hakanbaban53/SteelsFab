@@ -4,21 +4,12 @@ namespace SteelsCAM.CadCam
 {
     public class CorrectContoursOperationEventArgs : CanvasOperationArgs
     {
-        [CompilerGenerated]
-        private CorrectContoursOperationData correctContoursOperationData_0;
-
+        [field: CompilerGenerated]
         public CorrectContoursOperationData Data
         {
             [CompilerGenerated]
-            get
-            {
-                return correctContoursOperationData_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                correctContoursOperationData_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public CorrectContoursOperationEventArgs()

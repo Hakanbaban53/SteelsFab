@@ -27,7 +27,7 @@ namespace SteelsCAM.Desktop
 {
     public partial class StandardPartGallery : UserControl
     {
-        private readonly List<AddPartDataGrid> addedParts = new();
+        private readonly List<AddPartDataGrid> addedParts = [];
         private readonly StandardPartWindowMode mode;
         internal IReadOnlyList<AddPartDataGrid> AddedParts => addedParts;
 
@@ -66,8 +66,10 @@ namespace SteelsCAM.Desktop
             await dialog.ShowDialog(owner);
         }
 
-        internal Task ShowInWindow(Window owner) =>
-            ShowPartWindow(owner, this, Title, new Size(840, 630), canResize: true, close => Finished += close);
+        internal Task ShowInWindow(Window owner)
+        {
+            return ShowPartWindow(owner, this, Title, new Size(840, 630), canResize: true, close => Finished += close);
+        }
 
         private static async Task ShowPartWindow(Window owner, Control view, string title, Size size, bool canResize,
             Action<Action> subscribeToFinish)
@@ -127,7 +129,7 @@ namespace SteelsCAM.Desktop
                     continue;
                 }
 
-                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                _ = Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 string temporaryPath = path + ".tmp";
                 using (Stream source = AssetLoader.Open(asset))
                 using (FileStream destination = File.Create(temporaryPath))
@@ -145,12 +147,15 @@ namespace SteelsCAM.Desktop
             return int.TryParse(name.Trim(), out int result) ? result : 0;
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private async void CardTapped(object sender, TappedEventArgs e)
         {
             UcStandardPartInfo card = (UcStandardPartInfo)sender;
-            card.Focus(NavigationMethod.Pointer);
+            _ = card.Focus(NavigationMethod.Pointer);
             await EditPart(card);
         }
 
@@ -173,7 +178,7 @@ namespace SteelsCAM.Desktop
             }
 
             editing = true;
-            foreach (UcStandardPartInfo child in mainPanel.Children)
+            foreach (UcStandardPartInfo child in mainPanel.Children.Cast<UcStandardPartInfo>())
             {
                 child.Classes.Set("selected", ReferenceEquals(child, card));
             }
@@ -260,7 +265,7 @@ namespace SteelsCAM.Desktop
         private static CAMShapeTool ReadPartShape(string path)
         {
             List<IDrawObject> list = StaticCanvas.OpenFile(path);
-            list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
+            _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension);
             for (int num = 0; num < list.Count; num++)
             {
                 IDrawObject drawObject = list[num];
@@ -275,7 +280,7 @@ namespace SteelsCAM.Desktop
 
         public void DisposeResources()
         {
-            foreach (UcStandardPartInfo card in mainPanel.Children)
+            foreach (UcStandardPartInfo card in mainPanel.Children.Cast<UcStandardPartInfo>())
             {
                 card.Tapped -= CardTapped;
                 card.KeyDown -= CardKeyDown;

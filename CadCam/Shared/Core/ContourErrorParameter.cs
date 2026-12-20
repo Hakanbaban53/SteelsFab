@@ -19,15 +19,7 @@ namespace SteelsCAM.CadCam
             OuterDrawingObject == null ? null : overlayGeometry ??= CanvasContour.CreateGeometry(OuterDrawingObject);
 
         public override UnitPoint[] Points
-        {
-            get
-            {
-                return ErrorDrawingObjects.SelectMany((IDrawObject x) => x.ShapeParam.Points).ToArray();
-            }
-            set
-            {
-                throw new NotImplementedException();
-            }
+        { get => [.. ErrorDrawingObjects.SelectMany(x => x.ShapeParam.Points)]; set => throw new NotImplementedException();
         }
 
         protected ContourErrorParameter()

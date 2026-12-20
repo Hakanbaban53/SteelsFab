@@ -81,11 +81,7 @@ namespace SteelsCAM.CadCam.ImportExport
             {
                 return true;
             }
-            if (double_0 >= -90.0)
-            {
-                return double_0 <= 450.0;
-            }
-            return false;
+            return double_0 >= -90.0 && double_0 <= 450.0;
         }
 
         public static List<CAngleData> ProcessBackward(List<CAngleData> list_0, out bool bool_0)

@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private string selectedDocument;
         internal event Action Finished;
 
-        public List<string> SelectedFiles { get; } = new();
+        public List<string> SelectedFiles { get; } = [];
         public int MaterialThicknessId { get; set; }
         public List<SheetStockDetails> SelectedSSHFilesStockInfo { get; private set; }
 
@@ -50,9 +50,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             fileExplorerHost.Child = wPFExplorerTree1;
             wPFExplorerTree1.CancelRequested += CancelSelection;
             wpfcamCanvas_0 = canvas;
-            List<FileTypeOption> filters = FileManager.GetFilters(extensions).Select(option => new FileTypeOption(option.Value,
+            List<FileTypeOption> filters = [.. FileManager.GetFilters(extensions).Select(option => new FileTypeOption(option.Value,
                 FileManager.GetSearchPattern(option.Key), !fileSystemOnly && option.Key == CommonEnums.FileExtension.CCA,
-                option.Key == CommonEnums.FileExtension.IMAGE)).ToList();
+                option.Key == CommonEnums.FileExtension.IMAGE))];
             if (fileSystemOnly && filters.Count > 1)
             {
                 filters.Insert(0, new FileTypeOption(LocalizedText.Get("FileDialog.SupportedFiles"),
@@ -84,11 +84,20 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             wPFExplorerTree1.PreviewDocument(path);
         }
 
-        internal void FocusCancel() => btnCancel.Focus();
+        internal void FocusCancel()
+        {
+            _ = btnCancel.Focus();
+        }
 
-        private async void btnOpen_Click(object sender, RoutedEventArgs e) => await ConfirmSelection();
+        private async void btnOpen_Click(object sender, RoutedEventArgs e)
+        {
+            await ConfirmSelection();
+        }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => CancelSelection();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            CancelSelection();
+        }
 
         private void CancelSelection()
         {
@@ -104,7 +113,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private async void ActivateSelection() => await ConfirmSelection();
+        private async void ActivateSelection()
+        {
+            await ConfirmSelection();
+        }
 
         private bool OpenTypedFile(string path)
         {
@@ -128,7 +140,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 .Any(pattern => string.Equals(pattern.TrimStart('*'), extension, StringComparison.OrdinalIgnoreCase)))
             {
                 Window owner = TopLevel.GetTopLevel(this) as Window;
-                DialogHelper.ShowMessage(owner, CommonFunction.GetUIMessage("INVALID_OPERATION"), owner?.Title,
+                _ = DialogHelper.ShowMessage(owner, CommonFunction.GetUIMessage("INVALID_OPERATION"), owner?.Title,
                     MessageBoxButtons.Ok, MessageBoxIcon.Warning);
                 return true;
             }
@@ -255,9 +267,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             wPFExplorerTree1.CancelTask();
         }
 
-        internal void Start() => AppTheme.Changed += ThemeChanged;
+        internal void Start()
+        {
+            AppTheme.Changed += ThemeChanged;
+        }
 
-        private void ThemeChanged(object sender, EventArgs e) => ucSheetStockHolding_0?.RenderPreview();
+        private void ThemeChanged(object sender, EventArgs e)
+        {
+            ucSheetStockHolding_0?.RenderPreview();
+        }
 
         public void Dispose()
         {

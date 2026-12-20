@@ -13,10 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public UnitPointProperty CenterPoint
         {
-            get
-            {
-                return unitPointProperty_0;
-            }
+            get => unitPointProperty_0;
             protected set
             {
                 unitPointProperty_0 = value;
@@ -26,10 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Radius
         {
-            get
-            {
-                return doubleProperty_0;
-            }
+            get => doubleProperty_0;
             protected set
             {
                 doubleProperty_0 = value;
@@ -39,10 +33,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Diameter
         {
-            get
-            {
-                return doubleProperty_1;
-            }
+            get => doubleProperty_1;
             protected set
             {
                 doubleProperty_1 = value;
@@ -56,11 +47,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox_0)
@@ -69,11 +56,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromRadius(TextBox textBox_0)
@@ -82,11 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromDiameter(TextBox textBox_0)
@@ -95,11 +74,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((Diameter.Status == CommandEnums.InputPropertyStatus.Unlocked || Diameter.Status == CommandEnums.InputPropertyStatus.Locked) && !Diameter.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (Diameter.Status == CommandEnums.InputPropertyStatus.Unlocked || Diameter.Status == CommandEnums.InputPropertyStatus.Locked) && !Diameter.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnCenterPointXLostFocus(TextBox textBox_0)

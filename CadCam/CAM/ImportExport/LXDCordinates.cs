@@ -5,55 +5,28 @@ namespace SteelsCAM.CadCam
 {
     public class LXDCordinates
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
+        [field: CompilerGenerated]
         public double X
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Y
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Bulge
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public LXDCordinates(UnitPoint unitPoint_0)
@@ -79,11 +52,7 @@ namespace SteelsCAM.CadCam
 
         public override string ToString()
         {
-            if (double.IsNaN(Bulge))
-            {
-                return $"<Point X=\"{X}\" Y=\"{Y}\" />";
-            }
-            return $"<Point X=\"{X}\" Y=\"{Y}\" Bulge=\"{Bulge}\" />";
+            return double.IsNaN(Bulge) ? $"<Point X=\"{X}\" Y=\"{Y}\" />" : $"<Point X=\"{X}\" Y=\"{Y}\" Bulge=\"{Bulge}\" />";
         }
     }
 }

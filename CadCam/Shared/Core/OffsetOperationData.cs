@@ -5,26 +5,17 @@ namespace SteelsCAM.CadCam
 {
     public class OffsetOperationData
     {
-        [CompilerGenerated]
-        private List<OffsetLineData> list_0;
-
+        [field: CompilerGenerated]
         public List<OffsetLineData> OffsetLines
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public OffsetOperationData()
         {
-            OffsetLines = new List<OffsetLineData>();
+            OffsetLines = [];
         }
     }
 }

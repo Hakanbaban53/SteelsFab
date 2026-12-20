@@ -6,46 +6,28 @@ namespace SteelsCAM.CadCam
     public class EllipseWithWidthHeight
     {
         [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
+        [field: CompilerGenerated]
         [LocalizedDescription("ENTER_THE_SIZE_OF_THE_ELLIPSE")]
         [LocCategory("Size")]
         [LocalizedDisplayName("Height")]
         public double Height
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDescription("ENTER_THE_SIZE_OF_THE_ELLIPSE")]
         [LocalizedDisplayName("Width")]
         [LocCategory("Size")]
         public double Width
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         [Browsable(false)]
@@ -53,15 +35,8 @@ namespace SteelsCAM.CadCam
         public UnitPoint StartPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
         public EllipseWithWidthHeight()

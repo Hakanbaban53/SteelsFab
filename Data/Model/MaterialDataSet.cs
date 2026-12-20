@@ -2213,7 +2213,7 @@ namespace SteelsCAM.Data.Model
 
         public class MachineMasterRow : DataRow
         {
-            private MachineMasterDataTable machineMasterDataTable_0;
+            private readonly MachineMasterDataTable machineMasterDataTable_0;
 
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
@@ -2321,7 +2321,7 @@ namespace SteelsCAM.Data.Model
 
         public class MaterialTypeRow : DataRow
         {
-            private MaterialTypeDataTable materialTypeDataTable_0;
+            private readonly MaterialTypeDataTable materialTypeDataTable_0;
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -2467,7 +2467,7 @@ namespace SteelsCAM.Data.Model
 
         public class MaterialAlternativeLeadSettingsRow : DataRow
         {
-            private MaterialAlternativeLeadSettingsDataTable materialAlternativeLeadSettingsDataTable_0;
+            private readonly MaterialAlternativeLeadSettingsDataTable materialAlternativeLeadSettingsDataTable_0;
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -3138,7 +3138,7 @@ namespace SteelsCAM.Data.Model
 
         public class MaterialLeadSettingsRow : DataRow
         {
-            private MaterialLeadSettingsDataTable materialLeadSettingsDataTable_0;
+            private readonly MaterialLeadSettingsDataTable materialLeadSettingsDataTable_0;
 
             [DebuggerNonUserCode]
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
@@ -3809,7 +3809,7 @@ namespace SteelsCAM.Data.Model
 
         public class MaterialMasterRow : DataRow
         {
-            private MaterialMasterDataTable materialMasterDataTable_0;
+            private readonly MaterialMasterDataTable materialMasterDataTable_0;
 
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]
@@ -3935,7 +3935,7 @@ namespace SteelsCAM.Data.Model
 
         public class MaterialThicknessRow : DataRow
         {
-            private MaterialThicknessDataTable materialThicknessDataTable_0;
+            private readonly MaterialThicknessDataTable materialThicknessDataTable_0;
 
             [GeneratedCode("System.Data.Design.TypedDataSetGenerator", "4.0.0.0")]
             [DebuggerNonUserCode]

@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RefreshLanguage();
             RenderingMode = SceneRenderingPreference.Read();
 
-            CanvasColorPicker[] pickers = canvasColors.Children.OfType<CanvasColorPicker>().ToArray();
+            CanvasColorPicker[] pickers = [.. canvasColors.Children.OfType<CanvasColorPicker>()];
             void RefreshColorPreviews()
             {
                 foreach (CanvasColorPicker picker in pickers)

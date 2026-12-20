@@ -1,13 +1,8 @@
 namespace SteelsCAM.CadCam.Command
 {
-    public abstract class MarkingCommand : BaseCommand
+    public abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs_0) : BaseCommand
     {
-        protected MarkingCommandArgs MarkingCommandArgs;
-
-        public MarkingCommand(MarkingCommandArgs markingCommandArgs_0)
-        {
-            MarkingCommandArgs = markingCommandArgs_0;
-        }
+        protected MarkingCommandArgs MarkingCommandArgs = markingCommandArgs_0;
 
         public static MarkingCommand CreateInstance(MarkingOptions markingOptions_0, MarkingCommandArgs markingCommandArgs_0)
         {

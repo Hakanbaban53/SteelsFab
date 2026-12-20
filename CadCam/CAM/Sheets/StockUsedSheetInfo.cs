@@ -10,88 +10,45 @@ namespace SteelsCAM.CadCam
     public class StockUsedSheetInfo : StockSheetInfo, ICloneable
     {
         [CompilerGenerated]
-        private StockUsedPortionInfo stockUsedPortionInfo_0;
-
-        [CompilerGenerated]
-        private double double_4;
-
-        [CompilerGenerated]
-        private double double_5;
-
-        [CompilerGenerated]
         private RectangleF rectangleF_0;
 
-        [CompilerGenerated]
-        private List<RemnantTextMarkInfo> list_0;
-
+        [field: CompilerGenerated]
         public StockUsedPortionInfo UsedPortionInfo
         {
             [CompilerGenerated]
-            get
-            {
-                return stockUsedPortionInfo_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                stockUsedPortionInfo_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double RemainingSheetWidth
         {
             [CompilerGenerated]
-            get
-            {
-                return double_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double RemainingSheetHeight
         {
             [CompilerGenerated]
-            get
-            {
-                return double_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_5 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public RectangleF RemainingSheetBoundingBox
         {
             [CompilerGenerated]
-            get
-            {
-                return rectangleF_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                rectangleF_0 = value;
-            }
+            get => rectangleF_0; [CompilerGenerated]
+            set => rectangleF_0 = value;
         }
 
+        [field: CompilerGenerated]
         public List<RemnantTextMarkInfo> RemnantMarkingTexts
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public StockUsedSheetInfo()
@@ -101,22 +58,24 @@ namespace SteelsCAM.CadCam
 
         public override object Clone()
         {
-            StockUsedSheetInfo stockUsedSheetInfo = new();
-            stockUsedSheetInfo.StockSheetInfoId = StockSheetInfoId;
-            stockUsedSheetInfo.Code = Code;
-            stockUsedSheetInfo.Date = Date;
-            stockUsedSheetInfo.Height = Height;
-            stockUsedSheetInfo.Width = Width;
-            stockUsedSheetInfo.MachineId = MachineId;
-            stockUsedSheetInfo.MachineName = MachineName;
-            stockUsedSheetInfo.MaterialId = MaterialId;
-            stockUsedSheetInfo.MaterialName = MaterialName;
-            stockUsedSheetInfo.MaterialThickness = MaterialThickness;
-            stockUsedSheetInfo.MaterialThicknessId = MaterialThicknessId;
-            stockUsedSheetInfo.Quantity = Quantity;
-            stockUsedSheetInfo.UserData = UserData;
-            stockUsedSheetInfo.IsBlocked = IsBlocked;
-            stockUsedSheetInfo.Cost = Cost;
+            StockUsedSheetInfo stockUsedSheetInfo = new()
+            {
+                StockSheetInfoId = StockSheetInfoId,
+                Code = Code,
+                Date = Date,
+                Height = Height,
+                Width = Width,
+                MachineId = MachineId,
+                MachineName = MachineName,
+                MaterialId = MaterialId,
+                MaterialName = MaterialName,
+                MaterialThickness = MaterialThickness,
+                MaterialThicknessId = MaterialThicknessId,
+                Quantity = Quantity,
+                UserData = UserData,
+                IsBlocked = IsBlocked,
+                Cost = Cost
+            };
             stockUsedSheetInfo.Date = Date;
             stockUsedSheetInfo.MeasurementUnit = MeasurementUnit;
             if (UsedPortionInfo != null)
@@ -139,7 +98,7 @@ namespace SteelsCAM.CadCam
         {
             if (UsedPortionInfo != null)
             {
-                UsedPortionInfo.Remove();
+                _ = UsedPortionInfo.Remove();
             }
             return base.Delete();
         }
@@ -153,8 +112,8 @@ namespace SteelsCAM.CadCam
             }
             MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
             double num = (MeasurementUnit != CommonEnums.eMeasurementUnit.INCH) ? materialMasterDataProvider.GetMaterialDensityMm(MaterialId) : materialMasterDataProvider.GetMaterialDensityInch(MaterialId);
-            List<IDrawObject> list = ((IEnumerable<IDrawObject>)UsedPortionInfo.UsedSheetPoints.Select((List<UnitPoint> list_1) => PolyLineTool.GetPolyLine(new PolyLineParameter(list_1.ToArray())))).ToList();
-            List<IDrawObject> list2 = new();
+            List<IDrawObject> list = [.. (IEnumerable<IDrawObject>)UsedPortionInfo.UsedSheetPoints.Select(list_1 => PolyLineTool.GetPolyLine(new PolyLineParameter([.. list_1])))];
+            List<IDrawObject> list2 = [];
             foreach (IDrawObject item in list)
             {
                 RectangleF boundingRect = item.GetBoundingRect();
@@ -171,8 +130,8 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
-            list = list.Except(list2).ToList();
-            double num2 = list.Sum((IDrawObject idrawObject_0) => idrawObject_0.Area());
+            list = [.. list.Except(list2)];
+            double num2 = list.Sum(idrawObject_0 => idrawObject_0.Area());
             double num3 = Math.Round(SheetHelper.CalculateWeight(num2, MaterialThickness, num, MeasurementUnit), 2);
             return weight - num3;
         }

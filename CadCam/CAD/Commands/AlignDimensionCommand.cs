@@ -50,7 +50,10 @@ namespace SteelsCAM.CadCam.Command
             method_3(mousePoint, commandSenderType);
         }
 
-        public override void Cancel() => CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step3);
+        public override void Cancel()
+        {
+            CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step3);
+        }
 
         public override void ShowCommandStatus()
         {
@@ -228,10 +231,12 @@ namespace SteelsCAM.CadCam.Command
         {
             if (!unitPoint_1.IsEmpty && !unitPoint_2.IsEmpty)
             {
-                AlignDimensionParameter alignDimensionParameter = new(unitPoint_4, unitPoint_1, unitPoint_2, idrawObject_0, idrawObject_1);
-                alignDimensionParameter.Step1point = unitPoint_1;
-                alignDimensionParameter.Step2point = unitPoint_2;
-                alignDimensionParameter.Step3point = unitPoint_3 = unitPoint_4;
+                AlignDimensionParameter alignDimensionParameter = new(unitPoint_4, unitPoint_1, unitPoint_2, idrawObject_0, idrawObject_1)
+                {
+                    Step1point = unitPoint_1,
+                    Step2point = unitPoint_2,
+                    Step3point = unitPoint_3 = unitPoint_4
+                };
                 CompositeDimensionTool dimesion = AlignDimensionTool.GetDimesion(alignDimensionParameter);
                 if (dimesion != null)
                 {
@@ -258,7 +263,7 @@ namespace SteelsCAM.CadCam.Command
                 method_12();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
             }
-            else if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimensionToolV))
+            else if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool dimensionToolV)
             {
                 method_12();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;

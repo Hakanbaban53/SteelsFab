@@ -74,206 +74,87 @@ namespace SteelsCAM.CadCam
 
         public double OuterLeadInLength
         {
-            get
-            {
-                return mOuterLeadInLength;
-            }
-            set
-            {
-                mOuterLeadInLength = value;
-            }
+            get => mOuterLeadInLength; set => mOuterLeadInLength = value;
         }
 
         public double OuterLeadInAngle
         {
-            get
-            {
-                return mOuterLeadInAngle;
-            }
-            set
-            {
-                mOuterLeadInAngle = value;
-            }
+            get => mOuterLeadInAngle; set => mOuterLeadInAngle = value;
         }
 
         public double OuterLeadOutLength
         {
-            get
-            {
-                return mOuterLeadOutLength;
-            }
-            set
-            {
-                mOuterLeadOutLength = value;
-            }
+            get => mOuterLeadOutLength; set => mOuterLeadOutLength = value;
         }
 
         public double OuterLeadOutAngle
         {
-            get
-            {
-                return mOuterLeadOutAngle;
-            }
-            set
-            {
-                mOuterLeadOutAngle = value;
-            }
+            get => mOuterLeadOutAngle; set => mOuterLeadOutAngle = value;
         }
 
         public double InnerLeadInAngle
         {
-            get
-            {
-                return mInnerLeadInAngle;
-            }
-            set
-            {
-                mInnerLeadInAngle = value;
-            }
+            get => mInnerLeadInAngle; set => mInnerLeadInAngle = value;
         }
 
         public double InnerLeadInLength
         {
-            get
-            {
-                return mInnerLeadInLength;
-            }
-            set
-            {
-                mInnerLeadInLength = value;
-            }
+            get => mInnerLeadInLength; set => mInnerLeadInLength = value;
         }
 
         public double InnerLeadOutAngle
         {
-            get
-            {
-                return mInnerLeadOutAngle;
-            }
-            set
-            {
-                mInnerLeadOutAngle = value;
-            }
+            get => mInnerLeadOutAngle; set => mInnerLeadOutAngle = value;
         }
 
         public double InnerLeadOutLength
         {
-            get
-            {
-                return mInnerLeadOutLength;
-            }
-            set
-            {
-                mInnerLeadOutLength = value;
-            }
+            get => mInnerLeadOutLength; set => mInnerLeadOutLength = value;
         }
 
         public double OuterLeadInArcLength
         {
-            get
-            {
-                return mOuterLeadInArcLength;
-            }
-            set
-            {
-                mOuterLeadInArcLength = value;
-            }
+            get => mOuterLeadInArcLength; set => mOuterLeadInArcLength = value;
         }
 
         public double OuterLeadInArcRadius
         {
-            get
-            {
-                return mOuterLeadInArcRadius;
-            }
-            set
-            {
-                mOuterLeadInArcRadius = value;
-            }
+            get => mOuterLeadInArcRadius; set => mOuterLeadInArcRadius = value;
         }
 
         public double OuterLeadOutArcLength
         {
-            get
-            {
-                return mOuterLeadOutArcLength;
-            }
-            set
-            {
-                mOuterLeadOutArcLength = value;
-            }
+            get => mOuterLeadOutArcLength; set => mOuterLeadOutArcLength = value;
         }
 
         public double OuterLeadOutArcRadius
         {
-            get
-            {
-                return mOuterLeadOutArcRadius;
-            }
-            set
-            {
-                mOuterLeadOutArcRadius = value;
-            }
+            get => mOuterLeadOutArcRadius; set => mOuterLeadOutArcRadius = value;
         }
 
         public double InnerLeadInArcRadius
         {
-            get
-            {
-                return mInnerLeadInArcRadius;
-            }
-            set
-            {
-                mInnerLeadInArcRadius = value;
-            }
+            get => mInnerLeadInArcRadius; set => mInnerLeadInArcRadius = value;
         }
 
         public double InnerLeadInArcLength
         {
-            get
-            {
-                return mInnerLeadInArcLength;
-            }
-            set
-            {
-                mInnerLeadInArcLength = value;
-            }
+            get => mInnerLeadInArcLength; set => mInnerLeadInArcLength = value;
         }
 
         public double InnerLeadOutArcRadius
         {
-            get
-            {
-                return mInnerLeadOutArcRadius;
-            }
-            set
-            {
-                mInnerLeadOutArcRadius = value;
-            }
+            get => mInnerLeadOutArcRadius; set => mInnerLeadOutArcRadius = value;
         }
 
         public double InnerLeadOutArcLength
         {
-            get
-            {
-                return mInnerLeadOutArcLength;
-            }
-            set
-            {
-                mInnerLeadOutArcLength = value;
-            }
+            get => mInnerLeadOutArcLength; set => mInnerLeadOutArcLength = value;
         }
 
         public CommonEnums.eRotationDirection DefaultDirectionEnum
         {
-            get
-            {
-                return menmDefaultDirection;
-            }
-            set
-            {
-                menmDefaultDirection = value;
-            }
+            get => menmDefaultDirection; set => menmDefaultDirection = value;
         }
 
         public void InitializeSettingsFromDB(int int_0, bool bool_0, bool bool_1)
@@ -382,27 +263,29 @@ namespace SteelsCAM.CadCam
 
         public LeadSettings Clone()
         {
-            LeadSettings leadSettings = new();
-            leadSettings.InnerLeadInAngle = InnerLeadInAngle;
-            leadSettings.InnerLeadInLength = InnerLeadInLength;
-            leadSettings.InnerLeadInArcLength = InnerLeadInArcLength;
-            leadSettings.InnerLeadInArcRadius = InnerLeadInArcRadius;
-            leadSettings.InnerLeadOutAngle = InnerLeadOutAngle;
-            leadSettings.InnerLeadOutLength = InnerLeadOutLength;
-            leadSettings.InnerLeadOutArcLength = InnerLeadOutArcLength;
-            leadSettings.InnerLeadOutArcRadius = InnerLeadOutArcRadius;
-            leadSettings.OuterLeadInAngle = OuterLeadInAngle;
-            leadSettings.OuterLeadInLength = OuterLeadInLength;
-            leadSettings.OuterLeadInArcLength = OuterLeadInArcLength;
-            leadSettings.OuterLeadInArcRadius = OuterLeadInArcRadius;
-            leadSettings.OuterLeadOutAngle = OuterLeadOutAngle;
-            leadSettings.OuterLeadOutLength = OuterLeadOutLength;
-            leadSettings.OuterLeadOutArcLength = OuterLeadOutArcLength;
-            leadSettings.OuterLeadOutArcRadius = OuterLeadOutArcRadius;
-            leadSettings.IsOuterLeadInAsArcSelected = IsOuterLeadInAsArcSelected;
-            leadSettings.IsOuterLeadOutAsArcSelected = IsOuterLeadOutAsArcSelected;
-            leadSettings.IsInnerLeadInAsArcSelected = IsInnerLeadInAsArcSelected;
-            leadSettings.IsInnerLeadOutAsArcSelected = IsInnerLeadOutAsArcSelected;
+            LeadSettings leadSettings = new()
+            {
+                InnerLeadInAngle = InnerLeadInAngle,
+                InnerLeadInLength = InnerLeadInLength,
+                InnerLeadInArcLength = InnerLeadInArcLength,
+                InnerLeadInArcRadius = InnerLeadInArcRadius,
+                InnerLeadOutAngle = InnerLeadOutAngle,
+                InnerLeadOutLength = InnerLeadOutLength,
+                InnerLeadOutArcLength = InnerLeadOutArcLength,
+                InnerLeadOutArcRadius = InnerLeadOutArcRadius,
+                OuterLeadInAngle = OuterLeadInAngle,
+                OuterLeadInLength = OuterLeadInLength,
+                OuterLeadInArcLength = OuterLeadInArcLength,
+                OuterLeadInArcRadius = OuterLeadInArcRadius,
+                OuterLeadOutAngle = OuterLeadOutAngle,
+                OuterLeadOutLength = OuterLeadOutLength,
+                OuterLeadOutArcLength = OuterLeadOutArcLength,
+                OuterLeadOutArcRadius = OuterLeadOutArcRadius,
+                IsOuterLeadInAsArcSelected = IsOuterLeadInAsArcSelected,
+                IsOuterLeadOutAsArcSelected = IsOuterLeadOutAsArcSelected,
+                IsInnerLeadInAsArcSelected = IsInnerLeadInAsArcSelected,
+                IsInnerLeadOutAsArcSelected = IsInnerLeadOutAsArcSelected
+            };
             return leadSettings;
         }
     }

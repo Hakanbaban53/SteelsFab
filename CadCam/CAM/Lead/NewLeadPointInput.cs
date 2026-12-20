@@ -6,72 +6,36 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public class NewLeadPointInput : LeadPointInput
     {
-        [CompilerGenerated]
-        private Configuration configuration_0;
-
-        [CompilerGenerated]
-        private bool bool_2;
-
-        [CompilerGenerated]
-        private CommonEnums.LeadLocationStrategy leadLocationStrategy_0;
-
-        [CompilerGenerated]
-        private bool bool_3;
-
+        [field: CompilerGenerated]
         public Configuration Configuration
         {
             [CompilerGenerated]
-            get
-            {
-                return configuration_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                configuration_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool CanGenerateLeadOppositeToCuttingStrategy
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CommonEnums.LeadLocationStrategy LeadLocationStrategy
         {
             [CompilerGenerated]
-            get
-            {
-                return leadLocationStrategy_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                leadLocationStrategy_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool CanUseAlternativeLeadSettings
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public NewLeadPointInput(IDrawObject idrawObject_1, CAMShapeTool camshapeTool_1, List<CAMShapeTool> list_1, LeadPointValidityInput leadPointValidityInput_1, Func<bool> func_1, Configuration configuration_1)
@@ -85,11 +49,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public LeadSettings GetLeadSettings()
         {
-            if (!CanUseAlternativeLeadSettings)
-            {
-                return Configuration.DefaultLeadSettings;
-            }
-            return Configuration.AlternativeLeadSettings;
+            return !CanUseAlternativeLeadSettings ? Configuration.DefaultLeadSettings : Configuration.AlternativeLeadSettings;
         }
     }
 }

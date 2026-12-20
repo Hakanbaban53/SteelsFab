@@ -13,40 +13,22 @@ namespace SteelsCAM.CadCam.Command
 {
     public class OffsetCadCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private bool bool_3;
-
+        [field: CompilerGenerated]
         public List<IDrawObject> HitList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public OffsetCadParameter CommandParam { get; set; }
 
+        [field: CompilerGenerated]
         public bool IsCloseShapeOffset
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public OffsetCadCommand()
@@ -61,7 +43,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<IDrawObject> list = CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Image).ToList();
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Image)];
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -144,11 +126,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null)
-            {
-                return CurrentCanvas is CadCanvas;
-            }
-            return false;
+            return CurrentCanvas != null && CurrentCanvas is CadCanvas;
         }
 
         private void RunOffset(OffsetCadParameter offsetParam)
@@ -171,37 +149,24 @@ namespace SteelsCAM.CadCam.Command
 
         private static IDrawObject smethod_0(IDrawObject idrawObject_0, double double_0, UnitPoint unitPoint_1, ICanvas icanvas_0)
         {
-            switch (idrawObject_0.ObjectType)
+            return idrawObject_0.ObjectType switch
             {
-                case CommonEnums.eShape.Point:
-                    return smethod_9(idrawObject_0 as PointTool, double_0, unitPoint_1);
-                case CommonEnums.eShape.Oval:
-                    return smethod_6(idrawObject_0 as OvalTool, double_0, unitPoint_1, icanvas_0);
-                case CommonEnums.eShape.Spline:
-                    return smethod_1(idrawObject_0 as SplineTool, double_0, unitPoint_1);
-                case CommonEnums.eShape.Line:
-                    return smethod_2(idrawObject_0 as LineTool, double_0, unitPoint_1);
-                case CommonEnums.eShape.Arc:
-                    return smethod_3(idrawObject_0 as ArcTool, double_0, unitPoint_1);
-                case CommonEnums.eShape.Rectangle:
-                    return smethod_5(idrawObject_0 as RectangleTool, double_0, unitPoint_1, icanvas_0);
-                case CommonEnums.eShape.PolyLine:
-                    return smethod_8(idrawObject_0 as PolyLineTool, double_0, unitPoint_1);
-                case CommonEnums.eShape.Circle:
-                case CommonEnums.eShape.Ellipse:
-                case CommonEnums.eShape.Polygon:
-                case CommonEnums.eShape.ClosedShape:
-                    return smethod_7(idrawObject_0, double_0, unitPoint_1);
-                default:
-                    return null;
-                case CommonEnums.eShape.Arc3:
-                    return smethod_4(idrawObject_0 as Arc3Tool, double_0, unitPoint_1);
-            }
+                CommonEnums.eShape.Point => smethod_9(idrawObject_0 as PointTool, double_0, unitPoint_1),
+                CommonEnums.eShape.Oval => smethod_6(idrawObject_0 as OvalTool, double_0, unitPoint_1, icanvas_0),
+                CommonEnums.eShape.Spline => smethod_1(idrawObject_0 as SplineTool, double_0, unitPoint_1),
+                CommonEnums.eShape.Line => smethod_2(idrawObject_0 as LineTool, double_0, unitPoint_1),
+                CommonEnums.eShape.Arc => smethod_3(idrawObject_0 as ArcTool, double_0, unitPoint_1),
+                CommonEnums.eShape.Rectangle => smethod_5(idrawObject_0 as RectangleTool, double_0, unitPoint_1, icanvas_0),
+                CommonEnums.eShape.PolyLine => smethod_8(idrawObject_0 as PolyLineTool, double_0, unitPoint_1),
+                CommonEnums.eShape.Circle or CommonEnums.eShape.Ellipse or CommonEnums.eShape.Polygon or CommonEnums.eShape.ClosedShape => smethod_7(idrawObject_0, double_0, unitPoint_1),
+                CommonEnums.eShape.Arc3 => smethod_4(idrawObject_0 as Arc3Tool, double_0, unitPoint_1),
+                _ => null,
+            };
         }
 
         private static SplineTool smethod_1(SplineTool splineTool_0, double double_0, UnitPoint unitPoint_1)
         {
-            List<LineTool> list = PolyLineTool.GetLines(splineTool_0.SplineParam.ControlPoints).Cast<LineTool>().ToList();
+            List<LineTool> list = [.. PolyLineTool.GetLines(splineTool_0.SplineParam.ControlPoints).Cast<LineTool>()];
             LineParameter lineParameter_ = new(unitPoint_1, new UnitPoint(unitPoint_1.XWhole, unitPoint_1.YWhole + 1.0));
             LineTool line = LineTool.GetLine(lineParameter_);
             double num = 0.0;
@@ -218,7 +183,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (num == 0.0)
             {
-                double num2 = splineTool_0.SplineParam.ControlPoints.Min((UnitPoint unitPoint4) => unitPoint4.XWhole);
+                double num2 = splineTool_0.SplineParam.ControlPoints.Min(unitPoint4 => unitPoint4.XWhole);
                 if (unitPoint_1.XWhole < num2)
                 {
                     LineTool lineTool2 = list[0];
@@ -242,9 +207,9 @@ namespace SteelsCAM.CadCam.Command
                     num = LineHelper.LineAngle(unitPoint3, unitPoint_3) - lineTool3.LineParam.Angle;
                 }
             }
-            List<LineTool> list_0 = new();
+            List<LineTool> list_0 = [];
             double double_1 = ConversionHelper.DegressToRadians(num);
-            list.ForEach((LineTool lineTool5) =>
+            list.ForEach(lineTool5 =>
             {
                 LineParameter lineParam = lineTool5.LineParam;
                 double double_2 = ConversionHelper.DegressToRadians(lineParam.Angle) + double_1;
@@ -255,8 +220,7 @@ namespace SteelsCAM.CadCam.Command
             });
             UnitPoint startPoint = list_0.First().LineParam.StartPoint;
             UnitPoint endPoint = list_0.Last().LineParam.EndPoint;
-            List<UnitPoint> list2 = new();
-            list2.Add(startPoint);
+            List<UnitPoint> list2 = [startPoint];
             List<UnitPoint> list3 = list2;
             for (int num3 = 0; num3 < list_0.Count - 1; num3++)
             {
@@ -267,7 +231,7 @@ namespace SteelsCAM.CadCam.Command
             }
             list3.Add(endPoint);
             IShapeParameter shapeParameter = splineTool_0.SplineParam.CloneParameter();
-            shapeParameter.Points = list3.ToArray();
+            shapeParameter.Points = [.. list3];
             return (SplineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Spline, shapeParameter);
         }
 
@@ -345,15 +309,12 @@ namespace SteelsCAM.CadCam.Command
                 bool isInsideOffset = closeShapeTool.IsPointOnOrInside(unitPoint_1);
                 return closeShapeTool.Offset(double_0, isInsideOffset, null);
             }
-            List<IDrawObject> list = new();
-            list.Add(idrawObject_0);
+            List<IDrawObject> list = [idrawObject_0];
             CloseShapeTool closeShapeTool2 = CloseShapeTool.GetClosedShapes(list).FirstOrDefault();
             bool isInsideOffset2 = closeShapeTool2.IsPointOnOrInside(unitPoint_1);
-            if (closeShapeTool2.Offset(double_0, isInsideOffset2, closeShapeTool2) is CloseShapeTool closeShapeTool3)
-            {
-                return closeShapeTool3.CloseShapeParam.DrawingObjects.FirstOrDefault();
-            }
-            return null;
+            return closeShapeTool2.Offset(double_0, isInsideOffset2, closeShapeTool2) is CloseShapeTool closeShapeTool3
+                ? closeShapeTool3.CloseShapeParam.DrawingObjects.FirstOrDefault()
+                : null;
         }
 
         private static PolyLineTool smethod_8(PolyLineTool polyLineTool_0, double double_0, UnitPoint unitPoint_1)
@@ -454,7 +415,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         else
                         {
-                            OffsetCadParameter.OffsetData offsetData2 = CommandParam.Data.OffsetDrawObjs.FirstOrDefault((OffsetCadParameter.OffsetData offsetData_0) => offsetData_0.DrawingObject == idrawObject_0);
+                            OffsetCadParameter.OffsetData offsetData2 = CommandParam.Data.OffsetDrawObjs.FirstOrDefault(offsetData_0 => offsetData_0.DrawingObject == idrawObject_0);
                             if (offsetData2 == null)
                             {
                                 CommandParam.Data.OffsetDrawObjs.Add(new OffsetCadParameter.OffsetData
@@ -466,7 +427,7 @@ namespace SteelsCAM.CadCam.Command
                             }
                             else
                             {
-                                CommandParam.Data.OffsetDrawObjs.Remove(offsetData2);
+                                _ = CommandParam.Data.OffsetDrawObjs.Remove(offsetData2);
                                 idrawObject_0.IsSelected = false;
                             }
                         }
@@ -515,7 +476,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         CommandParam.KeepOrigianlShape = offsetShapeCadParam.KeepOriginalShape;
                         CommandParam.OffsetBy = offsetShapeCadParam.OffsetBy;
-                        HitList.ForEach((IDrawObject idrawObject_0) =>
+                        HitList.ForEach(idrawObject_0 =>
                         {
                             idrawObject_0.IsSelected = true;
                         });
@@ -536,10 +497,12 @@ namespace SteelsCAM.CadCam.Command
                         }
                         bool offsetInside = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInsideContour(unitPoint_1);
                         CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                        OffsetShape offsetShape = new();
-                        offsetShape.KeepOriginalShape = CommandParam.KeepOrigianlShape;
-                        offsetShape.OffsetBy = CommandParam.OffsetBy;
-                        offsetShape.OffsetInside = offsetInside;
+                        OffsetShape offsetShape = new()
+                        {
+                            KeepOriginalShape = CommandParam.KeepOrigianlShape,
+                            OffsetBy = CommandParam.OffsetBy,
+                            OffsetInside = offsetInside
+                        };
                         OffsetShape offsetShape_ = offsetShape;
                         OffsetCAD.ProcessOffset_SharpCorner(CurrentCanvas, cAMShapeTool, offsetShape_);
                         CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();

@@ -36,13 +36,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        protected override AutomationPeer OnCreateAutomationPeer() => new ControlAutomationPeer(this);
+        protected override AutomationPeer OnCreateAutomationPeer()
+        {
+            return new ControlAutomationPeer(this);
+        }
 
         private void UpdatePreview()
         {
             Color background = CanvasTheme.Background(canvasBackground, ActualThemeVariant == ThemeVariant.Dark);
             Color color = IsCanvasBackground ? background : CanvasTheme.Ink(Color, background);
-            SetAndRaise(PreviewBrushProperty, ref previewBrush, new SolidColorBrush(color));
+            _ = SetAndRaise(PreviewBrushProperty, ref previewBrush, new SolidColorBrush(color));
         }
     }
 }

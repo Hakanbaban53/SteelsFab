@@ -11,38 +11,20 @@ namespace SteelsCAM.CadCam.Command
 {
     public class MeetLinesCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private MeetLinesParam meetLinesParam_0;
-
+        [field: CompilerGenerated]
         public List<IDrawObject> HitList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public MeetLinesParam CommandParam
         {
             [CompilerGenerated]
-            get
-            {
-                return meetLinesParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                meetLinesParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public MeetLinesCommand()
@@ -104,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
             }
             CommandParam.SecondLine = lineTool_1;
             CommandParam.SecondLinePoint = unitPoint_1;
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IDrawObject drawObject = CommandParam.FirstLine.Clone();
             drawObject.Id = CommandParam.FirstLine.Id;
             list.Add(drawObject);
@@ -112,9 +94,7 @@ namespace SteelsCAM.CadCam.Command
             drawObject2.Id = CommandParam.SecondLine.Id;
             list.Add(drawObject2);
             method_3();
-            List<IDrawObject> list2 = new();
-            list2.Add(CommandParam.FirstLine);
-            list2.Add(CommandParam.SecondLine);
+            List<IDrawObject> list2 = [CommandParam.FirstLine, CommandParam.SecondLine];
             CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list2));
             method_2();
             CurrentCanvas.SetCommand(new NoneCommand());
@@ -122,7 +102,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2()
         {
-            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected);
+            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsSelected);
             foreach (IDrawObject item in enumerable)
             {
                 item.IsSelected = false;
@@ -143,7 +123,7 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint unitPoint3 = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool_0: true, bool_1: true);
                 if (unitPoint3 == UnitPoint.Empty)
                 {
-                    Common.ShowMessage(Localization.LocalizedText.Get("Cad.ParallelLines"));
+                    _ = Common.ShowMessage(Localization.LocalizedText.Get("Cad.ParallelLines"));
                     return;
                 }
                 lineParameter.ExtendLineToPoint(unitPoint3);

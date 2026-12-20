@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(MachineCodes)));
         }
 
-        public List<MachineCode> MachineCodes { get; private set; } = new();
+        public List<MachineCode> MachineCodes { get; private set; } = [];
 
         public event PropertyChangedEventHandler PropertyChanged;
     }

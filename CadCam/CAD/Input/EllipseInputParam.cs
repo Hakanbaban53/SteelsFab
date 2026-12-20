@@ -2,17 +2,14 @@ using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms
 {
-    public class EllipseInputParam : BaseInputParam<EllipseParameter>, INotifyPropertyChanged
+    public class EllipseInputParam(EllipseParameter ellipseParam) : BaseInputParam<EllipseParameter>(ellipseParam), INotifyPropertyChanged
     {
         [LocCategory("")]
         [LocalizedDisplayName("Length")]
         [IsUnsignedDouble(true)]
         public double MajorDiameter
         {
-            get
-            {
-                return shapeParam.Width;
-            }
+            get => shapeParam.Width;
             set
             {
                 shapeParam.Width = value;
@@ -25,10 +22,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [NonZeroPositiveDoubleIndicator]
         public double MinorDiameter
         {
-            get
-            {
-                return shapeParam.Height;
-            }
+            get => shapeParam.Height;
             set
             {
                 shapeParam.Height = value;
@@ -40,10 +34,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Xs
         {
-            get
-            {
-                return shapeParam.CenterPoint.X;
-            }
+            get => shapeParam.CenterPoint.X;
             set
             {
                 shapeParam.CenterPoint = new UnitPoint(value, shapeParam.CenterPoint.YWhole);
@@ -55,20 +46,12 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("CenterPoint", "-Y")]
         public double Ys
         {
-            get
-            {
-                return shapeParam.CenterPoint.Y;
-            }
+            get => shapeParam.CenterPoint.Y;
             set
             {
                 shapeParam.CenterPoint = new UnitPoint(shapeParam.CenterPoint.XWhole, value);
                 NotifyAll();
             }
-        }
-
-        public EllipseInputParam(EllipseParameter ellipseParam)
-            : base(ellipseParam)
-        {
         }
     }
 }

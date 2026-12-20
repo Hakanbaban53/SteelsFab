@@ -14,10 +14,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint P1
         {
-            get
-            {
-                return mP1;
-            }
+            get => mP1;
             set
             {
                 mP1 = value;
@@ -28,10 +25,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint P2
         {
-            get
-            {
-                return mP2;
-            }
+            get => mP2;
             set
             {
                 mP2 = value;
@@ -42,10 +36,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint P3
         {
-            get
-            {
-                return mP3;
-            }
+            get => mP3;
             set
             {
                 mP3 = value;
@@ -69,10 +60,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Center")]
         public UnitPoint CenterPoint
         {
-            get
-            {
-                return mCenterPoint;
-            }
+            get => mCenterPoint;
             set
             {
                 mCenterPoint = value;
@@ -83,10 +71,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Radius")]
         public double Radius
         {
-            get
-            {
-                return mRadius;
-            }
+            get => mRadius;
             set
             {
                 mRadius = value;
@@ -97,10 +82,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("StartAngle")]
         public double StartAngle
         {
-            get
-            {
-                return mStartAngle;
-            }
+            get => mStartAngle;
             set
             {
                 mStartAngle = value;
@@ -112,10 +94,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("EndAngle")]
         public double EndAngle
         {
-            get
-            {
-                return mEndAngle;
-            }
+            get => mEndAngle;
             set
             {
                 mEndAngle = value;
@@ -127,10 +106,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Direction")]
         public CommonEnums.eArc3PDirection Direction
         {
-            get
-            {
-                return m_direction;
-            }
+            get => m_direction;
             set
             {
                 m_direction = value;
@@ -142,10 +118,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[3] { mP1, mP2, mP3 };
-            }
+            get => [mP1, mP2, mP3];
             set
             {
                 mP1 = value[0];
@@ -316,11 +289,9 @@ namespace SteelsCAM.CadCam
 
         public ArcParameter GetArcParameter()
         {
-            if (Direction == CommonEnums.eArc3PDirection.kCCW)
-            {
-                return new ArcParameter(CenterPoint, Radius, P1, P3, CommonEnums.eArc3PDirection.kCCW);
-            }
-            return new ArcParameter(CenterPoint, Radius, P3, P1, CommonEnums.eArc3PDirection.kCCW);
+            return Direction == CommonEnums.eArc3PDirection.kCCW
+                ? new ArcParameter(CenterPoint, Radius, P1, P3, CommonEnums.eArc3PDirection.kCCW)
+                : new ArcParameter(CenterPoint, Radius, P3, P1, CommonEnums.eArc3PDirection.kCCW);
         }
 
         public CurveParameter GetCurveParameter()

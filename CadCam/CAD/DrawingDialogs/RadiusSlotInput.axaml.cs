@@ -32,8 +32,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "frmradiusslotinputdialog");
         }
 
-        internal void FocusOuterRadius() => txtOuterRadius.Focus();
-        internal void FocusCancel() => btnNo.Focus();
+        internal void FocusOuterRadius()
+        {
+            _ = txtOuterRadius.Focus();
+        }
+
+        internal void FocusCancel()
+        {
+            _ = btnNo.Focus();
+        }
 
         private void UpdateLayout(object sender, SizeChangedEventArgs e)
         {
@@ -48,7 +55,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Grid.SetRow(radiusFields, compact ? 1 : 0);
             if (touch && e.HeightChanged && TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is PropertyInputBox field)
             {
-                Dispatcher.UIThread.Post(() => field.BringIntoView(), DispatcherPriority.Loaded);
+                Dispatcher.UIThread.Post(field.BringIntoView, DispatcherPriority.Loaded);
             }
         }
 
@@ -78,7 +85,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 else
                 {
-                    DialogHelper.ShowMessage(TopLevel.GetTopLevel(this) as Window, message, title,
+                    _ = DialogHelper.ShowMessage(TopLevel.GetTopLevel(this) as Window, message, title,
                         CommonEnums.MessageBoxButtons.Ok, CommonEnums.MessageBoxIcon.Warning);
                 }
 
@@ -110,15 +117,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return "BothRadiusAreSame";
             }
 
-            if (inner.GreaterThanInP4(outer))
-            {
-                return "InnerRadiusIsMore";
-            }
-
-            return ((start + 360.0) % 360.0).EqualsInPrecision((end + 360.0) % 360.0, 1.0)
+            return inner.GreaterThanInP4(outer)
+                ? "InnerRadiusIsMore"
+                : ((start + 360.0) % 360.0).EqualsInPrecision((end + 360.0) % 360.0, 1.0)
                 ? "BothAnglesAreSame" : null;
         }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
     }
 }

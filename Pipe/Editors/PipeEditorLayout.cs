@@ -18,7 +18,10 @@ namespace SteelsCAM.Pipe
 {
     internal static class PipeEditorLayout
     {
-        internal static bool ShouldUsePreviewSideTools(Size size) => size.Width >= 460 && size.Height < 230;
+        internal static bool ShouldUsePreviewSideTools(Size size)
+        {
+            return size.Width >= 460 && size.Height < 230;
+        }
 
         internal static void Add(Grid grid, Control control, int column, int row)
         {

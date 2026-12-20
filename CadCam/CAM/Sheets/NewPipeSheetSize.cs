@@ -6,46 +6,28 @@ namespace SteelsCAM.CadCam
 {
     public class NewPipeSheetSize
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
         private double Height => Diameter * Math.PI;
 
+        [field: CompilerGenerated]
         [LocCategory("")]
         [LocalizedDescription("ENTER_NEW_SHEET_SIZE")]
         [LocalizedDisplayName("Length")]
         public double Width
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDescription("ENTER_NEW_SHEET_SIZE")]
         [LocalizedDisplayName("Diameter")]
         [LocCategory("")]
         public double Diameter
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public SizeF GetSize()

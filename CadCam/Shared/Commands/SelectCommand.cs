@@ -13,18 +13,9 @@ namespace SteelsCAM.CadCam.Command
     {
         private CommonCanvas wpfcommonCanvas_1;
 
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private ICommand icommand_0;
-
         public override CommonCanvas CurrentCanvas
         {
-            get
-            {
-                return wpfcommonCanvas_1;
-            }
+            get => wpfcommonCanvas_1;
             set
             {
                 wpfcommonCanvas_1 = value;
@@ -32,32 +23,20 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
+        [field: CompilerGenerated]
         private List<IDrawObject> HitList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public ICommand ParentCommand
         {
             [CompilerGenerated]
-            get
-            {
-                return icommand_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                icommand_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public SelectCommand()
@@ -236,10 +215,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2()
         {
-            if (CurrentCanvas.SelectionRectangle != null)
-            {
-                CurrentCanvas.SelectionRectangle.SetMousePoint(new UnitPoint(MousePoint));
-            }
+            CurrentCanvas.SelectionRectangle?.SetMousePoint(new UnitPoint(MousePoint));
         }
 
         private void method_3()
@@ -267,7 +243,7 @@ namespace SteelsCAM.CadCam.Command
                             CurrentCanvas.CurrentCommand.Execute();
                         }
                     }
-                    else if (ParentCommand != null && ParentCommand is DeleteBevelCommand)
+                    else if (ParentCommand is not null and DeleteBevelCommand)
                     {
                         CurrentCanvas.DoInvalidate();
                         ParentCommand.CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
@@ -292,7 +268,7 @@ namespace SteelsCAM.CadCam.Command
             _ = HitList;
             if (CurrentCanvas.SelectionRectangle != null)
             {
-                CurrentCanvas.SelectionRectangle.ScreenRect();
+                _ = CurrentCanvas.SelectionRectangle.ScreenRect();
                 method_6();
             }
         }
@@ -303,7 +279,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 method_6();
             }
-            else if (ParentCommand != null && ParentCommand is SetEdgeCutModeCommand)
+            else if (ParentCommand is not null and SetEdgeCutModeCommand)
             {
                 if (CurrentCanvas.SelectionRectangle != null)
                 {
@@ -335,14 +311,14 @@ namespace SteelsCAM.CadCam.Command
                 }
                 method_18();
                 method_19();
-                method_12(HitList.Distinct().ToList());
+                method_12([.. HitList.Distinct()]);
             }
             HitList = null;
         }
 
         private void method_6()
         {
-            if (!(CurrentCanvas is CamCanvas wPFCamCanvas) || CurrentCanvas.SelectionRectangle == null || !wPFCamCanvas.IsBevelEdgeSelectionModeOn)
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas || CurrentCanvas.SelectionRectangle == null || !wPFCamCanvas.IsBevelEdgeSelectionModeOn)
             {
                 return;
             }
@@ -357,8 +333,8 @@ namespace SteelsCAM.CadCam.Command
                 if (!HitList.IsNullOrEmpty())
                 {
                     CommonEnums.SelectionRectangleType type = CurrentCanvas.SelectionRectangle.Type;
-                    List<CAMShapeTool> list = HitList.OfType<CAMShapeTool>().ToList();
-                    list_ = (type != CommonEnums.SelectionRectangleType.LeftToRight) ? CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>().ToList() : CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>().ToList();
+                    List<CAMShapeTool> list = [.. HitList.OfType<CAMShapeTool>()];
+                    list_ = (type != CommonEnums.SelectionRectangleType.LeftToRight) ? [.. CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()] : [.. CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
                     empty = CurrentCanvas.SelectionRectangle.ScreenRect();
                 }
                 else
@@ -374,10 +350,10 @@ namespace SteelsCAM.CadCam.Command
                         {
                             continue;
                         }
-                        method_7(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList(), empty);
+                        method_7([.. cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects], empty);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
-                            List<IDrawObject> list_2 = closedShapeInnerObject.CloseShapeParam.DrawingObjects.ToList();
+                            List<IDrawObject> list_2 = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
                             method_7(list_2, empty);
                         }
                         if (CurrentCanvas.DataModel.SelectedCount > 0 && wPFCamCanvas.CurrentBevelCamShapeId != cAMShapeTool.UniqueID)
@@ -411,7 +387,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         return;
                     }
-                    HitList = new List<IDrawObject> { class2.CAMShapeTool_0 };
+                    HitList = [class2.CAMShapeTool_0];
                 }
                 CAMShapeTool camshapeTool_ = HitList.First() as CAMShapeTool;
                 method_15(camshapeTool_);
@@ -455,16 +431,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 rectangleF_0 = CurrentCanvas.SelectionRectangle.ScreenRect();
                 CommonEnums.SelectionRectangleType type = CurrentCanvas.SelectionRectangle.Type;
-                list_1 = CurrentCanvas.DataModel.GetHitObjects(rectangleF_0, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true).ToList();
-                List<CAMShapeTool> list = list_1.OfType<CAMShapeTool>().ToList();
-                if (type == CommonEnums.SelectionRectangleType.LeftToRight)
-                {
-                    list_1 = CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>().ToList();
-                }
-                else
-                {
-                    list_1 = CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>().ToList();
-                }
+                list_1 = [.. CurrentCanvas.DataModel.GetHitObjects(rectangleF_0, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true)];
+                List<CAMShapeTool> list = [.. list_1.OfType<CAMShapeTool>()];
+                list_1 = type == CommonEnums.SelectionRectangleType.LeftToRight
+                    ? [.. CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()]
+                    : [.. CuttingOrderHelper.smethod_2(CommonEnums.CuttingStrategy.Strategy2, CommonEnums.AxisDirection.Negetive, CommonEnums.AxisDirection.Positive, list).OfType<IDrawObject>()];
             }
         }
 
@@ -474,7 +445,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 List<IDrawObject> list_ = null;
                 RectangleF rectangleF_ = RectangleF.Empty;
-                List<IDrawObject> list_2 = new();
+                List<IDrawObject> list_2 = [];
                 if (!HitList.IsNullOrEmpty())
                 {
                     if (CurrentCanvas.SelectionRectangle == null)
@@ -494,10 +465,10 @@ namespace SteelsCAM.CadCam.Command
                     foreach (IDrawObject item in list_)
                     {
                         CAMShapeTool cAMShapeTool = item as CAMShapeTool;
-                        PartSelectionHelper.HandleRectangleSelectionWithEdges(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList(), rectangleF_, ref list_2);
+                        PartSelectionHelper.HandleRectangleSelectionWithEdges([.. cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects], rectangleF_, ref list_2);
                         foreach (CloseShapeTool closedShapeInnerObject in cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects)
                         {
-                            List<IDrawObject> list = closedShapeInnerObject.CloseShapeParam.DrawingObjects.ToList();
+                            List<IDrawObject> list = [.. closedShapeInnerObject.CloseShapeParam.DrawingObjects];
                             PartSelectionHelper.HandleRectangleSelectionWithEdges(list, rectangleF_, ref list_2);
                         }
                         if (CurrentCanvas.DataModel.SelectedCount > 0 && wPFCamCanvas.CurrentBevelCamShapeId != cAMShapeTool.UniqueID)
@@ -529,7 +500,7 @@ namespace SteelsCAM.CadCam.Command
                 rectangleF_0 = CurrentCanvas.SelectionRectangle.ScreenRect();
                 _ = CurrentCanvas.SelectionRectangle.Type;
                 CurrentCanvas.SelectionRectangle = null;
-                list_1 = CurrentCanvas.DataModel.GetHitObjects(rectangleF_0, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true).ToList();
+                list_1 = [.. CurrentCanvas.DataModel.GetHitObjects(rectangleF_0, CommonEnums.SelectionRectangleType.RightToLeft, isSearchInnerEdgeInRange: true)];
             }
         }
 
@@ -587,15 +558,11 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_14()
         {
-            if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
             {
                 return false;
             }
-            if (!wPFCamCanvas.IsBevelEdgeSelectionModeOn)
-            {
-                return false;
-            }
-            return true;
+            return wPFCamCanvas.IsBevelEdgeSelectionModeOn;
         }
 
         private void method_15(CAMShapeTool camshapeTool_0)
@@ -649,24 +616,22 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_17(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop && (!LeadHelper.HasMicroJoint(idrawObject_0) || LeadHelper.IsBevelMicroJoint(idrawObject_0)))
-            {
-                return true;
-            }
-            return false;
+            return idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop && (!LeadHelper.HasMicroJoint(idrawObject_0) || LeadHelper.IsBevelMicroJoint(idrawObject_0));
         }
 
         private void method_18()
         {
-            if (CurrentCanvas == null || !(CurrentCanvas is CadCanvas))
+            if (CurrentCanvas is null or not CadCanvas)
             {
                 return;
             }
             CAMShapeTool cAMShapeTool = method_21();
             if (cAMShapeTool != null)
             {
-                ZoomWindowCommand zoomWindowCommand = new();
-                zoomWindowCommand.CurrentCanvas = CurrentCanvas;
+                ZoomWindowCommand zoomWindowCommand = new()
+                {
+                    CurrentCanvas = CurrentCanvas
+                };
                 ZoomWindowCommand zoomWindowCommand2 = zoomWindowCommand;
                 if (zoomWindowCommand2 != null)
                 {
@@ -679,15 +644,17 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_19()
         {
-            if (CurrentCanvas == null || !(CurrentCanvas is CadCanvas))
+            if (CurrentCanvas is null or not CadCanvas)
             {
                 return;
             }
             ContourErrorTool errorToolV = method_20();
             if (errorToolV != null)
             {
-                ZoomWindowCommand zoomWindowCommand = new();
-                zoomWindowCommand.CurrentCanvas = CurrentCanvas;
+                ZoomWindowCommand zoomWindowCommand = new()
+                {
+                    CurrentCanvas = CurrentCanvas
+                };
                 ZoomWindowCommand zoomWindowCommand2 = zoomWindowCommand;
                 if (zoomWindowCommand2 != null)
                 {
@@ -700,7 +667,7 @@ namespace SteelsCAM.CadCam.Command
 
         private ContourErrorTool method_20()
         {
-            List<ContourErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>().ToList();
+            List<ContourErrorTool> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ContourErrorTool>()];
             if (list.IsNullOrEmpty())
             {
                 return null;
@@ -726,7 +693,7 @@ namespace SteelsCAM.CadCam.Command
 
         private CAMShapeTool method_21()
         {
-            List<ErrorTool> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>().ToList();
+            List<ErrorTool> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.OfType<ErrorTool>()];
             if (list.IsNullOrEmpty())
             {
                 return null;
@@ -738,7 +705,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     continue;
                 }
-                List<CAMShapeTool> list2 = errorTool.ErrorParam.ShapesToDrawError.OfType<CAMShapeTool>().ToList();
+                List<CAMShapeTool> list2 = [.. errorTool.ErrorParam.ShapesToDrawError.OfType<CAMShapeTool>()];
                 if (list2.IsNullOrEmpty())
                 {
                     continue;
@@ -761,11 +728,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Dimension)
-            {
-                return false;
-            }
-            return true;
+            return idrawObject_0.ObjectType != CommonEnums.eShape.Dimension;
         }
     }
 }

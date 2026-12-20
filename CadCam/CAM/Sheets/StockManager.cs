@@ -10,57 +10,32 @@ namespace SteelsCAM.CadCam
     {
         [XmlIgnore]
         private static StockManager stockManager_0;
-
-        [XmlIgnore]
-        private static StockSheetInfo stockSheetInfo_0;
-
         [XmlIgnore]
         public static bool IsStable = true;
 
-        [CompilerGenerated]
-        private List<StockSheetInfo> list_0;
-
+        [field: CompilerGenerated]
         public List<StockSheetInfo> StockSheetInfos
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public static StockManager Current
         {
             get
             {
-                if (stockManager_0 == null)
-                {
-                    stockManager_0 = smethod_0();
-                }
+                stockManager_0 ??= smethod_0();
                 return stockManager_0;
             }
         }
 
-        public static StockSheetInfo SelectedSheetInfo
-        {
-            get
-            {
-                return stockSheetInfo_0;
-            }
-            set
-            {
-                stockSheetInfo_0 = value;
-            }
-        }
+        [field: XmlIgnore]
+        public static StockSheetInfo SelectedSheetInfo { get; set; }
 
         private StockManager()
         {
-            StockSheetInfos = new List<StockSheetInfo>();
+            StockSheetInfos = [];
         }
 
         private static StockManager smethod_0()
@@ -82,15 +57,15 @@ namespace SteelsCAM.CadCam
 
         public StockSheetInfo FindStockSheetInfo(int int_0)
         {
-            return StockSheetInfos.FirstOrDefault((StockSheetInfo stockSheetInfo_0) => stockSheetInfo_0.StockSheetInfoId == int_0);
+            return StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == int_0);
         }
 
         public void Save()
         {
             Validate();
-            StockSheetInfos.ForEach((StockSheetInfo stockSheetInfo_1) =>
+            StockSheetInfos.ForEach(stockSheetInfo_1 =>
             {
-                stockSheetInfo_1.Save();
+                _ = stockSheetInfo_1.Save();
             });
             StockHelper.SaveStockManager(this);
         }
@@ -167,9 +142,9 @@ namespace SteelsCAM.CadCam
 
         public void UpdateSheetInfo(List<SheetInfo> list_1)
         {
-            list_1.ForEach((SheetInfo sheetInfo_0) =>
+            list_1.ForEach(sheetInfo_0 =>
             {
-                StockSheetInfo stockSheetInfo = StockSheetInfos.Find((StockSheetInfo stockSheetInfo_0) => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
+                StockSheetInfo stockSheetInfo = StockSheetInfos.Find(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
                 if (stockSheetInfo != null)
                 {
                     stockSheetInfo.Quantity -= sheetInfo_0.ReplicationCount;

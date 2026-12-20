@@ -27,12 +27,7 @@ namespace SteelsCAM.Appearance
 
         internal static void SaveMode(string mode)
         {
-            using RegistryKey key = Registry.CurrentUser.CreateSubKey(PreferenceKey);
-            if (key == null)
-            {
-                throw new IOException("The appearance preference could not be opened.");
-            }
-
+            using RegistryKey key = Registry.CurrentUser.CreateSubKey(PreferenceKey) ?? throw new IOException("The appearance preference could not be opened.");
             key.SetValue("Mode", mode, RegistryValueKind.String);
         }
     }

@@ -11,8 +11,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcOptionDialog
     {
-        private readonly List<Action> translateWorkspaceLabels = new();
-        private Av.TextBlock numberingPreview;
+        private readonly List<Action> translateWorkspaceLabels = [];
+        private TextBlock numberingPreview;
 
         private void BuildWorkspacePages()
         {
@@ -52,8 +52,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             MoveWorkspaceControl(dgvExShapeDetails);
             dgvExShapeDetails.Height = 236;
-            dgvExShapeDetails.HeadersVisibility = Av.DataGridHeadersVisibility.Column;
-            dgvExShapeDetails.GridLinesVisibility = Av.DataGridGridLinesVisibility.Horizontal;
+            dgvExShapeDetails.HeadersVisibility = DataGridHeadersVisibility.Column;
+            dgvExShapeDetails.GridLinesVisibility = DataGridGridLinesVisibility.Horizontal;
             Border notesCard = WorkspaceCard(AvaloniaWorkspaceLabel("UserData"), dgvExShapeDetails);
             notesCard.IsVisible = mPartInfosList is { Count: > 0 };
 
@@ -78,7 +78,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             leadSettings.IsLineArcSelectionVisible = false;
             StackPanel geometry = new();
             TextBlock automaticHint = AvaloniaWorkspaceLabel("Settings.AutomaticValuesHint", muted: true);
-            void ShowAutomaticHint() => automaticHint.IsVisible = chkManualLeadInput.IsChecked != true;
+            void ShowAutomaticHint()
+            {
+                automaticHint.IsVisible = chkManualLeadInput.IsChecked != true;
+            }
+
             ShowAutomaticHint();
             chkManualLeadInput.IsCheckedChanged += (_, _) => ShowAutomaticHint();
             geometry.Children.Add(automaticHint);
@@ -124,7 +128,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 WorkspaceCard(AvaloniaWorkspaceLabel("Settings.CutWidth"), simulation),
                 WorkspaceCard(AvaloniaWorkspaceLabel("Settings.ESSIOutput"), essi)));
             if (CurrentApplicationMode == CommonEnums.eApplicationMode.PipeCam &&
-                new Av.Control[] { simulationSettings.lblCAxis, simulationSettings.lblDAxisMinValue,
+                new Control[] { simulationSettings.lblCAxis, simulationSettings.lblDAxisMinValue,
                     simulationSettings.lblDAxisMaxValue, simulationSettings.lblSegmentLength, simulationSettings.lblDAIBValue,
                     chkMergeLinesHavingSameDangle }.Any(field => field.IsVisible))
             {
@@ -154,7 +158,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             chkExcludeFirstfileFromCounting.Content = AvaloniaWorkspaceLabel("Settings.LeaveTheFirstFileUnnumbered");
             AddWorkspaceRow(controls, "StartCountingFileNameFromNumber", txtFileCounter);
             AddWorkspaceRow(controls, "AddSymbolBetweenFileNameandNumbers", txtSymbolBetweenFileNameAndNumber);
-            numberingPreview = new Av.TextBlock
+            numberingPreview = new TextBlock
             {
                 Name = "workspaceFilenamePreview",
                 FontFamily = new AvMedia.FontFamily("Consolas, monospace"),
@@ -182,11 +186,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 : stem + ".mpg";
         }
 
-        private Av.TextBlock AvaloniaWorkspaceLabel(string key, bool muted = false)
+        private TextBlock AvaloniaWorkspaceLabel(string key, bool muted = false)
         {
-            string Text() => key.StartsWith("Settings.", StringComparison.Ordinal)
+            string Text()
+            {
+                return key.StartsWith("Settings.", StringComparison.Ordinal)
                 ? SettingsText(key)
                 : Localization.LocalizedText.Get("Wpf.ucoptiondialog." + key);
+            }
+
             TextBlock label = new()
             {
                 Text = Text(),
@@ -198,13 +206,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return label;
         }
 
-        private static Av.Border WorkspaceCard(Av.TextBlock heading, Av.Control body)
+        private static Border WorkspaceCard(TextBlock heading, Control body)
         {
             heading.FontSize = 14;
             heading.FontWeight = AvMedia.FontWeight.SemiBold;
             heading.Margin = new Avalonia.Thickness(0, 0, 0, 9);
             DockPanel layout = new();
-            Av.DockPanel.SetDock(heading, Av.Dock.Top);
+            DockPanel.SetDock(heading, Dock.Top);
             layout.Children.Add(heading);
             layout.Children.Add(body);
             Border card = new() { Child = layout };
@@ -212,7 +220,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return card;
         }
 
-        private void AddWorkspaceRow(Av.Panel panel, string key, Av.Control editor)
+        private void AddWorkspaceRow(Panel panel, string key, Control editor)
         {
             MoveWorkspaceControl(editor);
             editor.Width = 114;
@@ -221,13 +229,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             TextBlock label = AvaloniaWorkspaceLabel(key);
             Avalonia.Automation.AutomationProperties.SetLabeledBy(editor, label);
             DockPanel row = new() { MinHeight = 32 };
-            Av.DockPanel.SetDock(editor, Av.Dock.Right);
+            DockPanel.SetDock(editor, Dock.Right);
             row.Children.Add(editor);
             row.Children.Add(label);
             panel.Children.Add(row);
         }
 
-        private static Av.StackPanel WorkspaceChecks(params Av.CheckBox[] checks)
+        private static StackPanel WorkspaceChecks(params CheckBox[] checks)
         {
             StackPanel panel = new();
             foreach (CheckBox check in checks)
@@ -240,16 +248,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return panel;
         }
 
-        private static Av.Grid WorkspaceColumns(Av.Control left, Av.Control right, double leftWeight = 1)
+        private static Grid WorkspaceColumns(Control left, Control right, double leftWeight = 1)
         {
             Grid grid = new();
-            grid.ColumnDefinitions.Add(new Av.ColumnDefinition(new Av.GridLength(leftWeight, Av.GridUnitType.Star)));
-            grid.ColumnDefinitions.Add(new Av.ColumnDefinition(new Av.GridLength(14)));
-            grid.ColumnDefinitions.Add(new Av.ColumnDefinition(new Av.GridLength(1, Av.GridUnitType.Star)));
-            Av.Grid.SetColumn(right, 2);
+            grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(leftWeight, GridUnitType.Star)));
+            grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(14)));
+            grid.ColumnDefinitions.Add(new ColumnDefinition(new GridLength(1, GridUnitType.Star)));
+            Grid.SetColumn(right, 2);
             grid.Children.Add(left);
             grid.Children.Add(right);
-            grid.RowDefinitions = new Av.RowDefinitions("Auto,Auto");
+            grid.RowDefinitions = new RowDefinitions("Auto,Auto");
             grid.SizeChanged += (_, e) =>
             {
                 if (!e.WidthChanged)
@@ -258,23 +266,23 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
 
                 bool stack = e.NewSize.Width < 560;
-                grid.ColumnDefinitions[0].Width = new Av.GridLength(stack ? 1 : leftWeight, Av.GridUnitType.Star);
-                grid.ColumnDefinitions[1].Width = new Av.GridLength(stack ? 0 : 14);
-                grid.ColumnDefinitions[2].Width = stack ? new Av.GridLength(0) : Av.GridLength.Star;
-                Av.Grid.SetRow(right, stack ? 1 : 0);
-                Av.Grid.SetColumn(right, stack ? 0 : 2);
+                grid.ColumnDefinitions[0].Width = new GridLength(stack ? 1 : leftWeight, GridUnitType.Star);
+                grid.ColumnDefinitions[1].Width = new GridLength(stack ? 0 : 14);
+                grid.ColumnDefinitions[2].Width = stack ? new GridLength(0) : GridLength.Star;
+                Grid.SetRow(right, stack ? 1 : 0);
+                Grid.SetColumn(right, stack ? 0 : 2);
             };
             return grid;
         }
 
-        private static void MoveWorkspaceControl(Av.Control editor)
+        private static void MoveWorkspaceControl(Control editor)
         {
-            ((Av.Panel)editor.Parent).Children.Remove(editor);
+            _ = ((Panel)editor.Parent).Children.Remove(editor);
             editor.HorizontalAlignment = AvLayout.HorizontalAlignment.Stretch;
             editor.VerticalAlignment = AvLayout.VerticalAlignment.Center;
         }
 
-        private static void SetWorkspacePage(Av.UserControl view, Av.Control page, bool fitWidth = false)
+        private static void SetWorkspacePage(UserControl view, Control page, bool fitWidth = false)
         {
             ScrollViewer scroll = new()
             {
@@ -284,7 +292,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             };
             if (fitWidth)
             {
-                page.Bind(WidthProperty, new Avalonia.Data.Binding("Viewport.Width") { Source = scroll });
+                _ = page.Bind(WidthProperty, new Avalonia.Data.Binding("Viewport.Width") { Source = scroll });
             }
 
             view.Content = scroll;

@@ -1015,7 +1015,7 @@ namespace SteelsCAM.CadCam
 
         public static bool AllowParallelOffset = true;
 
-        private static Dictionary<string, string> dictionary_0 = new();
+        private static readonly Dictionary<string, string> dictionary_0 = [];
 
         public static Version DXFExportFirstpointVersion = new("6.0.51.1675");
 
@@ -1106,8 +1106,10 @@ namespace SteelsCAM.CadCam
 
         public static CommonEnums.MessageBoxResult ShowMessage(string text, string title = null,
             CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
-            CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None) =>
-            DialogHelper.ShowMessage(null, text, title, buttons, icon);
+            CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None)
+        {
+            return DialogHelper.ShowMessage(null, text, title, buttons, icon);
+        }
 
         public static string DecodeEncodedNonAsciiCharacters(string string_1)
         {
@@ -1133,7 +1135,7 @@ namespace SteelsCAM.CadCam
                         i += 6;
                     }
                 }
-                stringBuilder.Append(c);
+                _ = stringBuilder.Append(c);
             }
             value = stringBuilder.ToString().Replace("%%d", '°'.ToString()).Replace("%%c", 'Ø'.ToString());
             dictionary_0.Add(string_1, value);

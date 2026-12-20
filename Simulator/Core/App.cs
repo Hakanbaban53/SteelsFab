@@ -34,7 +34,7 @@ namespace SteelsCAM.Simulator
                 AppBuilder builder = AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect();
                 if (OperatingSystem.IsMacOS() && SceneRenderingPreference.Read() != SceneRenderingMode.Cpu)
                 {
-                    builder.With(new AvaloniaNativePlatformOptions
+                    _ = builder.With(new AvaloniaNativePlatformOptions
                     {
                         RenderingMode = [AvaloniaNativeRenderingMode.OpenGl, AvaloniaNativeRenderingMode.Metal, AvaloniaNativeRenderingMode.Software]
                     });
@@ -98,7 +98,7 @@ namespace SteelsCAM.Simulator
                 string path = arguments.JobPath;
                 if (!File.Exists(path) || (arguments.IsTemporaryJob && !ApplicationExtensions.IsTemporarySimulationJob(path)))
                 {
-                    DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.InvalidArguments"));
+                    _ = DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.InvalidArguments"));
                     desktop.Shutdown(1);
                     return;
                 }
@@ -111,7 +111,7 @@ namespace SteelsCAM.Simulator
             catch (Exception exception)
             {
                 ExceptionHelper.LogError(exception);
-                DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message);
+                _ = DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message);
                 ShowFilePicker();
             }
             finally

@@ -11,61 +11,34 @@ namespace SteelsCAM.CadCam.ShapeHelpers
     {
         private class Class1253
         {
-            [CompilerGenerated]
-            private LineTool lineTool_0;
-
-            [CompilerGenerated]
-            private LineTool lineTool_1;
-
-            [CompilerGenerated]
-            private bool bool_0;
-
+            [field: CompilerGenerated]
             public LineTool Line
             {
                 [CompilerGenerated]
-                get
-                {
-                    return lineTool_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    lineTool_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public LineTool LineTool_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return lineTool_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    lineTool_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public bool Boolean_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return bool_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    bool_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
         public static List<IDrawObject> GetDimensionObjects(IDrawObject Object1, IDrawObject Object2, UnitPoint MousePoint, DimensionParameter dimensionParameter)
         {
-            List<IDrawObject> result = new();
+            List<IDrawObject> result = [];
             if (Object1 != null && Object2 != null)
             {
                 result = smethod_0(Object1 as LineTool, Object2 as LineTool, MousePoint, dimensionParameter);
@@ -79,7 +52,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
             double num2 = CommonDimensionHelper.GetConnectingLineMinLength();
             double double_ = CommonDimensionHelper.GetDimensionTextGuideLineLength();
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             UnitPoint unitPoint_1 = lineTool_0.LineParam.StartPoint;
             UnitPoint unitPoint_2 = lineTool_0.LineParam.EndPoint;
             CommonDimensionHelper.DecideLineStartPointEndPoint(ref unitPoint_1, ref unitPoint_2);
@@ -125,30 +98,38 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 lineTool_3 = LineTool.GetLine(new LineParameter(unitPoint, line2.LineParam.StartPoint));
             }
-            List<Class1253> list2 = new();
-            Class1253 @class = new();
-            @class.Line = line;
-            @class.Boolean_0 = false;
+            List<Class1253> list2 = [];
+            Class1253 @class = new()
+            {
+                Line = line,
+                Boolean_0 = false
+            };
             Class1253 item = @class;
             list2.Add(item);
-            Class1253 class2 = new();
-            class2.Line = lineTool;
-            class2.LineTool_0 = lineTool_2;
-            class2.Boolean_0 = true;
+            Class1253 class2 = new()
+            {
+                Line = lineTool,
+                LineTool_0 = lineTool_2,
+                Boolean_0 = true
+            };
             item = class2;
             list2.Add(item);
-            Class1253 class3 = new();
-            class3.Line = line2;
-            class3.Boolean_0 = false;
+            Class1253 class3 = new()
+            {
+                Line = line2,
+                Boolean_0 = false
+            };
             item = class3;
             list2.Add(item);
-            Class1253 class4 = new();
-            class4.Line = lineTool2;
-            class4.LineTool_0 = lineTool_3;
-            class4.Boolean_0 = true;
+            Class1253 class4 = new()
+            {
+                Line = lineTool2,
+                LineTool_0 = lineTool_3,
+                Boolean_0 = true
+            };
             item = class4;
             list2.Add(item);
-            list2 = list2.OrderBy((Class1253 class1253_0) => class1253_0.Line.LineParam.Angle).ToList();
+            list2 = [.. list2.OrderBy(class1253_0 => class1253_0.Line.LineParam.Angle)];
             double num7 = LineHelper.LineAngle(unitPoint, unitPoint_0);
             int num8 = -1;
             int num9 = -1;
@@ -173,8 +154,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double angle4 = list2[num9].Line.LineParam.Angle;
             angle4 = (angle4 < angle3) ? (angle4 + 360.0) : angle4;
             double num13 = Math.Round(Math.Abs(angle3 - angle4), 0);
-            CurveParameter curveParameter = new(unitPoint, num12, list2[num8].Line.LineParam.Angle, list2[num9].Line.LineParam.Angle);
-            curveParameter.Direction = CommonEnums.eArc3PDirection.kCCW;
+            CurveParameter curveParameter = new(unitPoint, num12, list2[num8].Line.LineParam.Angle, list2[num9].Line.LineParam.Angle)
+            {
+                Direction = CommonEnums.eArc3PDirection.kCCW
+            };
             CurveParameter curveParameter_ = curveParameter;
             CurveTool curve = CurveTool.GetCurve(curveParameter_);
             dimensionParameter_0.ArcCenterPoint = curve.CurveParam.ArcCenter;
@@ -252,19 +235,23 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             LineTool arrowLine2 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, CommonDimensionHelper.ArrowAngle, num);
             LineTool arrowLine3 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, CommonDimensionHelper.ArrowAngle, num);
             LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
-            string text = $"{num13.ToString()} {'°'}";
+            string text = $"{num13} {'°'}";
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(text, dimensionTextSize);
             UnitPoint unitPoint2 = new(curve.CurveParam.ArcCenter.X - textBoundingBox.Width / 2.0, curve.CurveParam.ArcCenter.Y + textBoundingBox.Height / 2.0);
             TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint2, text, dimensionTextSize);
             double arcSweepAngle = ArcHelper.GetArcSweepAngle(num12, textBoundingBox.Width + 4.0 * CommonConstants.MMScan);
             double num18 = LineHelper.LineAngle(unitPoint, curve.CurveParam.ArcCenter);
             double endAngle = num18 - arcSweepAngle / 2.0;
-            CurveParameter curveParameter2 = new(unitPoint, num12, curve.CurveParam.StartAngle, endAngle);
-            curveParameter2.Direction = CommonEnums.eArc3PDirection.kCCW;
+            CurveParameter curveParameter2 = new(unitPoint, num12, curve.CurveParam.StartAngle, endAngle)
+            {
+                Direction = CommonEnums.eArc3PDirection.kCCW
+            };
             CurveTool curve2 = CurveTool.GetCurve(curveParameter2);
             double endAngle2 = num18 + arcSweepAngle / 2.0;
-            CurveParameter curveParameter3 = new(unitPoint, num12, curve.CurveParam.EndAngle, endAngle2);
-            curveParameter3.Direction = CommonEnums.eArc3PDirection.kCW;
+            CurveParameter curveParameter3 = new(unitPoint, num12, curve.CurveParam.EndAngle, endAngle2)
+            {
+                Direction = CommonEnums.eArc3PDirection.kCW
+            };
             CurveTool curve3 = CurveTool.GetCurve(curveParameter3);
             double curveLenght = ArcHelper.GetCurveLenght(curve.CurveParam);
             if ((curveLenght < textBoundingBox.Width + 2.0 * num2) ? true : false)
@@ -279,27 +266,31 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(num12, num2);
                 double startAngle = curve2.CurveParam.StartAngle - arcSweepAngle2;
-                CurveParameter curveParameter4 = new(unitPoint, num12, startAngle, curve2.CurveParam.StartAngle);
-                curveParameter4.Direction = CommonEnums.eArc3PDirection.kCCW;
+                CurveParameter curveParameter4 = new(unitPoint, num12, startAngle, curve2.CurveParam.StartAngle)
+                {
+                    Direction = CommonEnums.eArc3PDirection.kCCW
+                };
                 curve2 = CurveTool.GetCurve(curveParameter4);
                 arrowLine.RotateShape(180.0, curve.CurveParam.StartPoint);
                 arrowLine.LineParam.Length = num;
                 arrowLine2.RotateShape(180.0, curve.CurveParam.StartPoint);
                 arrowLine2.LineParam.Length = num;
                 double startAngle2 = curve3.CurveParam.StartAngle + arcSweepAngle2;
-                CurveParameter curveParameter5 = new(unitPoint, num12, startAngle2, curve3.CurveParam.StartAngle);
-                curveParameter5.Direction = CommonEnums.eArc3PDirection.kCW;
+                CurveParameter curveParameter5 = new(unitPoint, num12, startAngle2, curve3.CurveParam.StartAngle)
+                {
+                    Direction = CommonEnums.eArc3PDirection.kCW
+                };
                 curve3 = CurveTool.GetCurve(curveParameter5);
                 arrowLine3.RotateShape(180.0, curve.CurveParam.EndPoint);
                 arrowLine3.LineParam.Length = num;
                 arrowLine4.RotateShape(180.0, curve.CurveParam.EndPoint);
                 arrowLine4.LineParam.Length = num;
                 double num21 = 0.0;
-                if (curve2.CurveParam.StartAngle != 0.0 && curve2.CurveParam.StartAngle != 180.0)
+                if (curve2.CurveParam.StartAngle is not 0.0 and not 180.0)
                 {
-                    if (curve2.CurveParam.StartAngle != 90.0 && curve2.CurveParam.StartAngle != 270.0 && (!(curve2.CurveParam.StartAngle > 0.0) || !(curve2.CurveParam.StartAngle < 90.0)) && (!(curve2.CurveParam.StartAngle > 270.0) || curve2.CurveParam.StartAngle >= 360.0))
+                    if (curve2.CurveParam.StartAngle is not 90.0 and not 270.0 and (<= 0.0 or >= 90.0) and (<= 270.0 or >= 360.0))
                     {
-                        if ((curve2.CurveParam.StartAngle > 90.0 && curve2.CurveParam.StartAngle < 180.0) || (curve2.CurveParam.StartAngle > 180.0 && curve2.CurveParam.StartAngle < 270.0))
+                        if (curve2.CurveParam.StartAngle is > 90.0 and < 180.0 or > 180.0 and < 270.0)
                         {
                             num21 = 180.0;
                         }
@@ -362,8 +353,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             else
             {
-                List<IDrawObject> list = new();
-                list.Add(idrawObject_0);
+                List<IDrawObject> list = [idrawObject_0];
                 List<IDrawObject> list2 = ExplodeHelper.ExplodeObjects(list);
                 if (list2 != null && list2.Count > 0)
                 {
@@ -376,7 +366,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private static LineTool smethod_2(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
         {
             LineTool result = null;
-            List<IDrawObject> list = list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line).ToList();
+            List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
             if (list != null && list.Count > 0)
             {
                 foreach (IDrawObject item in list)

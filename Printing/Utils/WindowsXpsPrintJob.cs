@@ -52,7 +52,7 @@ namespace SteelsCAM.Printing.Utils
 
             IPrintDocumentFactory factory = resources.Keep((IPrintDocumentFactory)Activator.CreateInstance(Type.GetTypeFromCLSID(DocumentTargetFactoryId)));
             factory.CreateDocumentPackageTargetForPrintJob(printer, title, output?.Value, ticketStream.Value, out IPrintDocumentTarget target);
-            resources.Keep(target);
+            _ = resources.Keep(target);
 
             IConnectionPoint connection = null;
             int cookie = 0;
@@ -63,14 +63,14 @@ namespace SteelsCAM.Printing.Utils
                 {
                     Guid eventId = typeof(IPrintJobStatusEvents).GUID;
                     ((IConnectionPointContainer)target).FindConnectionPoint(ref eventId, out connection);
-                    resources.Keep(connection);
+                    _ = resources.Keep(connection);
                     connection.Advise(sink, out cookie);
                 }
 
                 Guid interfaceId = typeof(IXpsDocumentTarget).GUID;
                 Guid targetType = FindTargetType(target);
                 target.GetPackageTarget(in targetType, in interfaceId, out IXpsDocumentTarget xpsTarget);
-                resources.Keep(xpsTarget);
+                _ = resources.Keep(xpsTarget);
                 IntPtr sequenceName = sequence.GetPartName();
                 IXpsPackageWriter writer;
                 try
@@ -79,7 +79,7 @@ namespace SteelsCAM.Printing.Utils
                 }
                 finally
                 {
-                    Marshal.Release(sequenceName);
+                    _ = Marshal.Release(sequenceName);
                 }
                 for (uint documentIndex = 0, documentCount = documents.GetCount(); documentIndex < documentCount; documentIndex++)
                 {
@@ -92,7 +92,7 @@ namespace SteelsCAM.Printing.Utils
                     }
                     finally
                     {
-                        Marshal.Release(docName);
+                        _ = Marshal.Release(docName);
                     }
                     IXpsPages pages = documentResources.Keep(document.GetPageReferences());
                     for (uint pageIndex = 0, pageCount = pages.GetCount(); pageIndex < pageCount; pageIndex++)
@@ -107,7 +107,7 @@ namespace SteelsCAM.Printing.Utils
                         }
                         finally
                         {
-                            Marshal.Release(pageObject);
+                            _ = Marshal.Release(pageObject);
                         }
                     }
                 }
@@ -131,7 +131,7 @@ namespace SteelsCAM.Printing.Utils
             }
             catch
             {
-                target.Cancel();
+                _ = target.Cancel();
                 throw;
             }
             finally
@@ -177,7 +177,7 @@ namespace SteelsCAM.Printing.Utils
             {
                 for (int i = values.Count - 1; i >= 0; i--)
                 {
-                    Marshal.ReleaseComObject(values[i]);
+                    _ = Marshal.ReleaseComObject(values[i]);
                 }
             }
         }
@@ -209,7 +209,7 @@ namespace SteelsCAM.Printing.Utils
             {
                 if (status.Completion != 0)
                 {
-                    Completion.TrySetResult(status);
+                    _ = Completion.TrySetResult(status);
                 }
             }
         }

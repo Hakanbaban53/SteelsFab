@@ -15,10 +15,7 @@ namespace SteelsCAM.Data.Providers
 
         public static MachineMasterDataProvider GetMachineMasterDataProvider()
         {
-            if (machineMasterDataProvider_0 == null)
-            {
-                machineMasterDataProvider_0 = new MachineMasterDataProvider();
-            }
+            machineMasterDataProvider_0 ??= new MachineMasterDataProvider();
             return machineMasterDataProvider_0;
         }
 
@@ -49,16 +46,12 @@ namespace SteelsCAM.Data.Providers
         public string GetMachineType(int int_0)
         {
             DataRow[] array = MaterialDataProvider.MaterialDataSet.MachineMaster.Select("MachineId =" + int_0);
-            if (array.Count() == 0)
-            {
-                return string.Empty;
-            }
-            return (array[0] as MaterialDataSet.MachineMasterRow).MachineType;
+            return array.Count() == 0 ? string.Empty : (array[0] as MaterialDataSet.MachineMasterRow).MachineType;
         }
 
         public Dictionary<int, string> GetMachineMastersMachineNames()
         {
-            Dictionary<int, string> dictionary = new();
+            Dictionary<int, string> dictionary = [];
             DataView machineMasters = GetMachineMasters();
             foreach (DataRowView item in machineMasters)
             {

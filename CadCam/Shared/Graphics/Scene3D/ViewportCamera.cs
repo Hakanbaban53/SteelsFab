@@ -11,8 +11,10 @@ namespace SteelsCAM.CadCam.Scene3D
     {
         internal Vector3 Target => Position + Look;
 
-        internal ViewportProjection Projection(Size viewport) =>
-            new(Position, Look, Up, viewport, FieldOfView, OrthographicWidth, Near, Far);
+        internal ViewportProjection Projection(Size viewport)
+        {
+            return new(Position, Look, Up, viewport, FieldOfView, OrthographicWidth, Near, Far);
+        }
 
         internal ViewportCamera Zoom(double delta, Vector3 anchor)
         {
@@ -130,7 +132,7 @@ namespace SteelsCAM.CadCam.Scene3D
 
                     Vector3 offset = localOrigin - a;
                     float u = Vector3.Dot(offset, p) / det;
-                    if (u < 0 || u > 1)
+                    if (u is < 0 or > 1)
                     {
                         continue;
                     }

@@ -15,12 +15,12 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public UndoRedoBunch()
         {
-            _lstUndoRedoCommands = new List<IUndoRedoBase>();
+            _lstUndoRedoCommands = [];
         }
 
         public UndoRedoBunch(IEnumerable<IUndoRedoBase> ienumerable_0)
         {
-            _lstUndoRedoCommands = new List<IUndoRedoBase>(ienumerable_0);
+            _lstUndoRedoCommands = [.. ienumerable_0];
         }
 
         internal IReadOnlyList<IUndoRedoBase> Commands => _lstUndoRedoCommands;
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _lstUndoRedoCommands.Reverse();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
             bool bool_0 = true;
-            _lstUndoRedoCommands.ForEach((IUndoRedoBase iundoRedoBase_0) =>
+            _lstUndoRedoCommands.ForEach(iundoRedoBase_0 =>
             {
                 bool_0 = (iundoRedoBase_0.DoUndo(canvas) && bool_0) ? true : false;
             });
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             bool bool_0 = true;
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
-            _lstUndoRedoCommands.ForEach((IUndoRedoBase iundoRedoBase_0) =>
+            _lstUndoRedoCommands.ForEach(iundoRedoBase_0 =>
             {
                 bool_0 = (iundoRedoBase_0.DoRedo(canvas) && bool_0) ? true : false;
             });
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public List<IUndoRedoBase> GetMarkingCommands()
         {
-            return _lstUndoRedoCommands.Where((IUndoRedoBase iundoRedoBase_0) => iundoRedoBase_0.GetType() == typeof(UndoRedoAddMarkingOption) || iundoRedoBase_0.GetType() == typeof(UndoRedoRemoveMarkingOption)).ToList();
+            return [.. _lstUndoRedoCommands.Where(iundoRedoBase_0 => iundoRedoBase_0.GetType() == typeof(UndoRedoAddMarkingOption) || iundoRedoBase_0.GetType() == typeof(UndoRedoRemoveMarkingOption))];
         }
 
     }

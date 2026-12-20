@@ -22,13 +22,17 @@ namespace SteelsCAM.Simulator
         }
 
         internal static SceneMesh BuildMesh(IEnumerable<UnitPoint[]> paths, Vector offset, double height, double width, double fraction = 1)
-            => ToMesh(BuildGeometry(paths, offset, width, fraction), height);
+        {
+            return ToMesh(BuildGeometry(paths, offset, width, fraction), height);
+        }
 
         // Slices of one motion share the same corner as the complete motion, even
         // when the preceding nonzero segment is outside the slice.
         internal static SceneMesh BuildPathSlice(UnitPoint[] path, Vector offset, double height, double width,
-            int firstSegment, double limit) =>
-            ToMesh(BuildGeometry([path], offset, width, 0, firstSegment, limit), height);
+            int firstSegment, double limit)
+        {
+            return ToMesh(BuildGeometry([path], offset, width, 0, firstSegment, limit), height);
+        }
 
         private static SceneMesh ToMesh((List<Point> Positions, List<int> Triangles) geometry, double height)
         {
@@ -39,18 +43,20 @@ namespace SteelsCAM.Simulator
                 vertices[i] = new Vector3((float)positions[i].X, (float)positions[i].Y, (float)height);
             }
 
-            return new SceneMesh(vertices, [], triangles.ToArray());
+            return new SceneMesh(vertices, [], [.. triangles]);
         }
 
         internal static (List<Point> Positions, List<int> Triangles) BuildGeometry(
-            IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction) =>
-            BuildGeometry(paths, offset, width, fraction, 0, null);
+            IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction)
+        {
+            return BuildGeometry(paths, offset, width, fraction, 0, null);
+        }
 
         private static (List<Point> Positions, List<int> Triangles) BuildGeometry(
             IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction, int firstSegment, double? sliceLimit)
         {
-            List<Point> positions = new();
-            List<int> triangles = new();
+            List<Point> positions = [];
+            List<int> triangles = [];
             Point previousEnd = default;
             int lastPair = -1;
             fraction = Math.Clamp(fraction, 0, 1);
@@ -120,9 +126,15 @@ namespace SteelsCAM.Simulator
             }
             return (positions, triangles);
 
-            Point Project(UnitPoint point) => new Point(point.X, point.Y) + offset;
+            Point Project(UnitPoint point)
+            {
+                return new Point(point.X, point.Y) + offset;
+            }
 
-            Vector Normal(Vector direction) => new Vector(-direction.Y, direction.X) * (width * 0.5 / direction.Length);
+            Vector Normal(Vector direction)
+            {
+                return new Vector(-direction.Y, direction.X) * (width * 0.5 / direction.Length);
+            }
 
             void AddQuad(int a, int b, int c, int d)
             {

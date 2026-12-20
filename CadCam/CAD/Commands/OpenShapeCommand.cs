@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using SteelsCAM.CadCam.UndoRedo;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
@@ -34,12 +33,12 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0()
         {
-            List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.ToList();
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             if (list.Count == 0)
             {
                 return;
             }
-            List<CommonEnums.eOperationMode> list2 = new();
+            List<CommonEnums.eOperationMode> list2 = [];
             foreach (IDrawObject item in list)
             {
                 list2.Add(item.OperationMode.Mode);

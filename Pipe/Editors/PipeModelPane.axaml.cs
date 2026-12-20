@@ -63,8 +63,11 @@ namespace SteelsCAM.Pipe
             ActualThemeVariantChanged += (_, _) => ApplyPalette();
             ApplyPalette();
 
-            void UpdateOrientation() => orientation.Text =
+            void UpdateOrientation()
+            {
+                orientation.Text =
                 $"{PipeEditorText.PipeText("Azimuth")} \u2066{preview.Azimuth:0}°\u2069  ·  {PipeEditorText.PipeText("Elevation")} \u2066{preview.Elevation:0}°\u2069";
+            }
         }
 
         private void ApplyPalette()
@@ -82,7 +85,7 @@ namespace SteelsCAM.Pipe
 
         internal void SetPartLegend(IEnumerable<(string Name, int Material)> parts)
         {
-            this.parts = parts.ToArray();
+            this.parts = [.. parts];
             UpdatePartLegend();
         }
 
@@ -115,7 +118,10 @@ namespace SteelsCAM.Pipe
 
         private sealed record ViewPreset(string Name, float Elevation, float Azimuth)
         {
-            public override string ToString() => Name;
+            public override string ToString()
+            {
+                return Name;
+            }
         }
     }
 }

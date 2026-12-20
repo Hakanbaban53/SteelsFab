@@ -11,7 +11,7 @@ namespace SteelsCAM.Pipe
     {
         internal static List<IDrawObject> CopyCutGeometry(PipeDevelopment drawing, double scale)
         {
-            List<IDrawObject> geometry = new();
+            List<IDrawObject> geometry = [];
             foreach (Line line in drawing.Lines)
             {
                 if (!PipeCalculations.IsCutLine(line))

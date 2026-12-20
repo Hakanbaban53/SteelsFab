@@ -20,9 +20,12 @@ namespace SteelsCAM.CadCam
             internal readonly Vector3[] Steps = new Vector3[3];
         }
 
-        private static readonly ConditionalWeakTable<EntityObject, EntityData> ExportData = new();
+        private static readonly ConditionalWeakTable<EntityObject, EntityData> ExportData = [];
 
-        internal static Block CreateDimensionBlock(string name) => new("STEELSCAM_" + name.TrimStart('*'));
+        internal static Block CreateDimensionBlock(string name)
+        {
+            return new("STEELSCAM_" + name.TrimStart('*'));
+        }
 
         internal static void AddEntity(this DxfDocument document, EntityObject entity)
         {
@@ -54,11 +57,15 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static string GetDxfComment(EntityObject entity) =>
-            ExportData.TryGetValue(entity, out EntityData data) ? data.Comment : null;
+        internal static string GetDxfComment(EntityObject entity)
+        {
+            return ExportData.TryGetValue(entity, out EntityData data) ? data.Comment : null;
+        }
 
-        internal static void SetDxfStep(this Dimension dimension, int step, Vector3 point) =>
+        internal static void SetDxfStep(this Dimension dimension, int step, Vector3 point)
+        {
             ExportData.GetOrCreateValue(dimension).Steps[step - 1] = point;
+        }
 
         internal static void SetDxfDefinitionPoint(this Dimension dimension, Vector3 point)
         {
@@ -75,14 +82,20 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static void SetDxfArcDefinitionPoint(this Angular2LineDimension dimension, Vector3 point) =>
+        internal static void SetDxfArcDefinitionPoint(this Angular2LineDimension dimension, Vector3 point)
+        {
             ExportData.GetOrCreateValue(dimension).ArcDefinitionPoint = point;
+        }
 
-        internal static void SetDxfCircumferencePoint(this RadialDimension dimension, Vector3 point) =>
+        internal static void SetDxfCircumferencePoint(this RadialDimension dimension, Vector3 point)
+        {
             dimension.ReferencePoint = new Vector2(point.X, point.Y);
+        }
 
-        internal static void SetDxfCircumferencePoint(this DiametricDimension dimension, Vector3 point) =>
+        internal static void SetDxfCircumferencePoint(this DiametricDimension dimension, Vector3 point)
+        {
             dimension.ReferencePoint = new Vector2(point.X, point.Y);
+        }
 
         internal static bool Save(DxfDocument document, string path)
         {
@@ -136,7 +149,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static void SaveR12(DXFLibrary.Document document, string path) => SaveFile(path, stream => DXFLibrary.Writer.Write(document, stream));
+        internal static void SaveR12(DXFLibrary.Document document, string path)
+        {
+            SaveFile(path, stream => DXFLibrary.Writer.Write(document, stream));
+        }
 
         internal static void SaveFile(string path, Action<Stream> write)
         {
@@ -192,7 +208,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (code == 5)
                     {
-                        records.TryGetValue(value.Trim(), out current);
+                        _ = records.TryGetValue(value.Trim(), out current);
                     }
                     else if (current != null)
                     {

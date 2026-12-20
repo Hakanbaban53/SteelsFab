@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
     {
         public static List<CloseShapeTool> GetMarkingShapes(List<IDrawObject> list_0)
         {
-            list_0 = list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking).ToList();
+            list_0 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking)];
             return GetMarkingCloseShapes(list_0);
         }
 
@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam
             List<CloseShapeTool> list = smethod_0(list_0, CommonConstants.CheckCloseShapeTolerance);
             if (!list.IsNullOrEmpty())
             {
-                list.ForEach((CloseShapeTool closeShapeTool_0) =>
+                list.ForEach(closeShapeTool_0 =>
                 {
                     closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
                 });
@@ -28,9 +28,9 @@ namespace SteelsCAM.CadCam
 
         private static List<CloseShapeTool> smethod_0(List<IDrawObject> list_0, double double_0)
         {
-            List<CloseShapeTool> list = new();
-            List<IDrawObject> list2 = new();
-            List<IDrawObject> list3 = new();
+            List<CloseShapeTool> list = [];
+            List<IDrawObject> list2 = [];
+            List<IDrawObject> list3 = [];
             if (list_0.IsNullOrEmpty())
             {
                 return list;
@@ -39,8 +39,7 @@ namespace SteelsCAM.CadCam
             {
                 if (item.IsCloseShape)
                 {
-                    List<IDrawObject> list4 = new();
-                    list4.Add(item);
+                    List<IDrawObject> list4 = [item];
                     CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list4);
                     if (closeShapeTool != null)
                     {
@@ -73,22 +72,22 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.PolyLine:
                         {
                             UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: true);
-                            if (polylinePoints[0] == polylinePoints[polylinePoints.Length - 1])
+                            if (polylinePoints[0] == polylinePoints[^1])
                             {
-                                List<UnitPoint> list5 = polylinePoints.Take(polylinePoints.Length - 1).Distinct().ToList();
+                                List<UnitPoint> list5 = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
                                 list5.Add(polylinePoints[0]);
-                                polylinePoints = list5.ToArray();
+                                polylinePoints = [.. list5];
                             }
                             else
                             {
-                                polylinePoints = polylinePoints.Distinct().ToArray();
+                                polylinePoints = [.. polylinePoints.Distinct()];
                             }
                             list3.Add(PolyLineTool.GetPolyLine(polylinePoints));
                             break;
                         }
                 }
             }
-            double num = list_0.Min((IDrawObject idrawObject_0) => Utils.CalculatePerimeter(idrawObject_0));
+            double num = list_0.Min(Utils.CalculatePerimeter);
             if (num < double_0)
             {
                 double_0 = num / 2.0;

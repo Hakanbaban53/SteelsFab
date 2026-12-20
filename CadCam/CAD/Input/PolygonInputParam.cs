@@ -2,17 +2,14 @@ using System.ComponentModel;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms
 {
-    public class PolygonInputParam : BaseInputParam<PolygonParameter>, INotifyPropertyChanged
+    public class PolygonInputParam(PolygonParameter polyParam) : BaseInputParam<PolygonParameter>(polyParam), INotifyPropertyChanged
     {
         [LocalizedDisplayName("Sides")]
         [LocCategory("")]
         [IsUnsignedDouble(true)]
         public int Sides
         {
-            get
-            {
-                return shapeParam.Sides;
-            }
+            get => shapeParam.Sides;
             set
             {
                 shapeParam.Sides = value;
@@ -25,10 +22,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [IsUnsignedDouble(true)]
         public double Radius
         {
-            get
-            {
-                return shapeParam.Radius;
-            }
+            get => shapeParam.Radius;
             set
             {
                 shapeParam.Radius = value;
@@ -40,10 +34,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("CenterPoint", "-X")]
         public double Xs
         {
-            get
-            {
-                return shapeParam.CenterPoint.X;
-            }
+            get => shapeParam.CenterPoint.X;
             set
             {
                 shapeParam.CenterPoint = new UnitPoint(value, shapeParam.CenterPoint.YWhole);
@@ -55,20 +46,12 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("CenterPoint", "-Y")]
         public double Ys
         {
-            get
-            {
-                return shapeParam.CenterPoint.Y;
-            }
+            get => shapeParam.CenterPoint.Y;
             set
             {
                 shapeParam.CenterPoint = new UnitPoint(shapeParam.CenterPoint.XWhole, value);
                 NotifyAll();
             }
-        }
-
-        public PolygonInputParam(PolygonParameter polyParam)
-            : base(polyParam)
-        {
         }
     }
 }

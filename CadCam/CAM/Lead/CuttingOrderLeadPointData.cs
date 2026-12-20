@@ -7,35 +7,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
         [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [CompilerGenerated]
-        private CloseShapeTool closeShapeTool_0;
-
         public UnitPoint LeadPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
+        [field: CompilerGenerated]
         public CloseShapeTool CloseShape
         {
             [CompilerGenerated]
-            get
-            {
-                return closeShapeTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                closeShapeTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public CuttingOrderLeadPointData(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_1)

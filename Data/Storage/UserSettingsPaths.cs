@@ -20,14 +20,17 @@ namespace SteelsCAM.Data.Storage
         public static string LegacyConsumableCosts => Path.Combine(ApplicationPaths.ProfileDataDirectory, "ConsumableCosts.xml");
         public static string LegacySheetStock => Path.Combine(ApplicationPaths.CreateProfileDataDirectory(), "StockManagment.xml");
 
-        public static string LegacyConfiguration(SettingsProfile profile) => Path.Combine(ApplicationPaths.ProfileRoot, profile switch
+        public static string LegacyConfiguration(SettingsProfile profile)
         {
-            SettingsProfile.Application => "AppConfigSetting.xml",
-            SettingsProfile.Cad => "CadConfigSetting.xml",
-            SettingsProfile.Cam => "CamConfigSetting.xml",
-            SettingsProfile.Pipe => "PipeConfigSetting.xml",
-            SettingsProfile.Simulator => "SimulatorConfigSetting.xml",
-            _ => throw new ArgumentOutOfRangeException(nameof(profile))
-        });
+            return Path.Combine(ApplicationPaths.ProfileRoot, profile switch
+            {
+                SettingsProfile.Application => "AppConfigSetting.xml",
+                SettingsProfile.Cad => "CadConfigSetting.xml",
+                SettingsProfile.Cam => "CamConfigSetting.xml",
+                SettingsProfile.Pipe => "PipeConfigSetting.xml",
+                SettingsProfile.Simulator => "SimulatorConfigSetting.xml",
+                _ => throw new ArgumentOutOfRangeException(nameof(profile))
+            });
+        }
     }
 }

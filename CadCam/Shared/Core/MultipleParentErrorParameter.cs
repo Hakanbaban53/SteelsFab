@@ -10,13 +10,12 @@ namespace SteelsCAM.CadCam
         public MultipleParentErrorParameter(List<IDrawObject> invalidDrawingObjects)
         {
             DrawingObjects = invalidDrawingObjects;
-            ErrorDrawingObjects = new List<IDrawObject>();
-            ErrorDrawingObjects.AddRange(invalidDrawingObjects.ToList());
+            ErrorDrawingObjects = [.. invalidDrawingObjects.ToList()];
         }
 
         public override IShapeParameter CloneParameter()
         {
-            MultipleParentErrorParameter multipleParentErrorParameter = new(DrawingObjects.IsNullOrEmpty() ? null : DrawingObjects.Select((IDrawObject x) => x.Clone()).ToList());
+            MultipleParentErrorParameter multipleParentErrorParameter = new(DrawingObjects.IsNullOrEmpty() ? null : [.. DrawingObjects.Select((IDrawObject x) => x.Clone())]);
             CloneExtraPropertiesTo(multipleParentErrorParameter);
             return multipleParentErrorParameter;
         }

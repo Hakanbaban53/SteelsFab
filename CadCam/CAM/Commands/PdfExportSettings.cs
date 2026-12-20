@@ -85,30 +85,11 @@ namespace SteelsCAM.CadCam.Command
 
         public Dictionary<IPartInfo, string> PartNotes
         {
-            get
-            {
-                return _partNotes;
-            }
-            set
-            {
-                _partNotes = value;
-            }
+            get => _partNotes; set => _partNotes = value;
         }
 
         public string CustomerLogo
-        {
-            get
-            {
-                if (!File.Exists(mCustomerLogo))
-                {
-                    return ApplicationPaths.ReportLogo;
-                }
-                return mCustomerLogo;
-            }
-            set
-            {
-                mCustomerLogo = value;
-            }
+        { get => !File.Exists(mCustomerLogo) ? ApplicationPaths.ReportLogo : mCustomerLogo; set => mCustomerLogo = value;
         }
 
         public string CustomerName
@@ -121,143 +102,64 @@ namespace SteelsCAM.CadCam.Command
                 }
                 return mCustomerName;
             }
-            set
-            {
-                mCustomerName = value;
-            }
+
+            set => mCustomerName = value;
         }
 
         public Color NumbersFillColor
         {
-            get
-            {
-                return Color.Parse((mNumbersFillColor ?? DefaultNumbersFillColor).Trim());
-            }
-            set
-            {
-                mNumbersFillColor = value.ToString("X", null);
-            }
+            get => Color.Parse((mNumbersFillColor ?? DefaultNumbersFillColor).Trim()); set => mNumbersFillColor = value.ToString("X", null);
         }
 
         public bool ShowCuttingCost
         {
-            get
-            {
-                return mShowCuttingCost;
-            }
-            set
-            {
-                mShowCuttingCost = value;
-            }
+            get => mShowCuttingCost; set => mShowCuttingCost = value;
         }
 
         public bool ShowTotalCutList
         {
-            get
-            {
-                return mShowTotalCutList;
-            }
-            set
-            {
-                mShowTotalCutList = value;
-            }
+            get => mShowTotalCutList; set => mShowTotalCutList = value;
         }
 
         public bool ShowExtraCutting
         {
-            get
-            {
-                return mShowExtraCutting;
-            }
-            set
-            {
-                mShowExtraCutting = value;
-            }
+            get => mShowExtraCutting; set => mShowExtraCutting = value;
         }
 
         public bool? ShowOnlyLeadGeneratedParts
         {
-            get
-            {
-                return !mShowOnlyLeadGeneratedParts.HasValue || mShowOnlyLeadGeneratedParts.Value;
-            }
-            set
-            {
-                mShowOnlyLeadGeneratedParts = value;
-            }
+            get => !mShowOnlyLeadGeneratedParts.HasValue || mShowOnlyLeadGeneratedParts.Value; set => mShowOnlyLeadGeneratedParts = value;
         }
 
         public bool? ShowPartCuttingTime
         {
-            get
-            {
-                return !mShowPartCuttingTime.HasValue || mShowPartCuttingTime.Value;
-            }
-            set
-            {
-                mShowPartCuttingTime = value;
-            }
+            get => !mShowPartCuttingTime.HasValue || mShowPartCuttingTime.Value; set => mShowPartCuttingTime = value;
         }
 
         public bool? ShowLeadInOutCuttingTime
         {
-            get
-            {
-                return !mShowLeadInOutCuttingTime.HasValue || mShowLeadInOutCuttingTime.Value;
-            }
-            set
-            {
-                mShowLeadInOutCuttingTime = value;
-            }
+            get => !mShowLeadInOutCuttingTime.HasValue || mShowLeadInOutCuttingTime.Value; set => mShowLeadInOutCuttingTime = value;
         }
 
         public bool? ShowRapidTraverseTime
         {
-            get
-            {
-                return !mShowRapidTraverseTime.HasValue || mShowRapidTraverseTime.Value;
-            }
-            set
-            {
-                mShowRapidTraverseTime = value;
-            }
+            get => !mShowRapidTraverseTime.HasValue || mShowRapidTraverseTime.Value; set => mShowRapidTraverseTime = value;
         }
 
         public string FileNamePrefix
         {
-            get
-            {
-                return "";
-            }
-            set
-            {
-                fileNamePrefix = value;
-            }
+            get => ""; set => fileNamePrefix = value;
         }
 
         [ProtoMember(21)]
         public int FileCounterV7
         {
-            get
-            {
-                return mFileCounterV7;
-            }
-            set
-            {
-                mFileCounterV7 = value;
-            }
+            get => mFileCounterV7; set => mFileCounterV7 = value;
         }
 
         public bool SavePdfSeparately
         {
-            get
-            {
-                return savePdfSeparately;
-            }
-            set
-            {
-                savePdfSeparately = value;
-            }
+            get => savePdfSeparately; set => savePdfSeparately = value;
         }
 
         [ProtoMember(22)]
@@ -265,19 +167,12 @@ namespace SteelsCAM.CadCam.Command
 
         public bool ShowTotalJobList
         {
-            get
-            {
-                return mShowTotalJobList;
-            }
-            set
-            {
-                mShowTotalJobList = value;
-            }
+            get => mShowTotalJobList; set => mShowTotalJobList = value;
         }
 
         private PdfExportSettings()
         {
-            PartNotes = new Dictionary<IPartInfo, string>();
+            PartNotes = [];
         }
 
         [OnDeserializing]
@@ -289,36 +184,25 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        [ProtoAfterDeserialization]
-        private void OnProtoDeserialized()
-        {
-            if (FileCounterV7.Equals(0))
-            {
-                FileCounterV7 = 1;
-            }
-            if (_partNotes == null)
-            {
-                _partNotes = new Dictionary<IPartInfo, string>();
-            }
-        }
-
         public static PdfExportSettings GetDefaultPdfExportSettings()
         {
-            PdfExportSettings pdfExportSettings = new();
-            pdfExportSettings.mShowExtraCutting = true;
-            pdfExportSettings.mShowCuttingCost = true;
-            pdfExportSettings.mShowTotalCutList = false;
-            pdfExportSettings.mShowPartCuttingTime = true;
-            pdfExportSettings.mShowLeadInOutCuttingTime = true;
-            pdfExportSettings.mShowRapidTraverseTime = true;
-            pdfExportSettings.mShowOnlyLeadGeneratedParts = true;
-            pdfExportSettings.IsAddNumbersAllowed = true;
-            pdfExportSettings.IsFillColorAllowed = true;
-            pdfExportSettings.IsDrawToolPathAllowed = true;
-            pdfExportSettings.mShowTotalJobList = false;
-            pdfExportSettings.IsAddNumberCounterForFileName = true;
-            pdfExportSettings.IsExcludeFirstFileFromCounting = false;
-            pdfExportSettings.FileNamePrefix = string.Empty;
+            PdfExportSettings pdfExportSettings = new()
+            {
+                mShowExtraCutting = true,
+                mShowCuttingCost = true,
+                mShowTotalCutList = false,
+                mShowPartCuttingTime = true,
+                mShowLeadInOutCuttingTime = true,
+                mShowRapidTraverseTime = true,
+                mShowOnlyLeadGeneratedParts = true,
+                IsAddNumbersAllowed = true,
+                IsFillColorAllowed = true,
+                IsDrawToolPathAllowed = true,
+                mShowTotalJobList = false,
+                IsAddNumberCounterForFileName = true,
+                IsExcludeFirstFileFromCounting = false,
+                FileNamePrefix = string.Empty
+            };
             return pdfExportSettings;
         }
 

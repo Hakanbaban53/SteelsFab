@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -14,27 +13,18 @@ namespace SteelsCAM.CadCam.Command
     [Obsolete]
     public class SaveFileCommand : BaseCommand
     {
-        private CommonEnums.eApplicationMode eApplicationMode_0;
+        private readonly CommonEnums.eApplicationMode eApplicationMode_0;
 
         private string string_0;
 
-        private bool bool_3;
+        private readonly bool bool_3;
 
-        [CompilerGenerated]
-        private CommonEnums.eApplicationMode eApplicationMode_1;
-
+        [field: CompilerGenerated]
         public CommonEnums.eApplicationMode ApplicationMode
         {
             [CompilerGenerated]
-            get
-            {
-                return eApplicationMode_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eApplicationMode_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public SaveFileCommand(CommonEnums.eApplicationMode eApplicationMode_2, string string_1, bool bool_4 = true)
@@ -96,9 +86,11 @@ namespace SteelsCAM.CadCam.Command
             }
             else if (bool_3)
             {
-                SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension_0);
-                saveFileDialogWithPreview.InitialDirectory = Path.GetDirectoryName(string_0);
-                saveFileDialogWithPreview.FileName = Path.GetFileNameWithoutExtension(string_0);
+                SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension_0)
+                {
+                    InitialDirectory = Path.GetDirectoryName(string_0),
+                    FileName = Path.GetFileNameWithoutExtension(string_0)
+                };
                 using SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview;
                 if (!saveFileDialogWithPreview2.ShowForSave())
                 {
@@ -110,7 +102,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (bool_4)
                 {
-                    List<IDrawObject> list = wpfcadCanvas_0.DataModel.SelectedObjects.ToList();
+                    List<IDrawObject> list = [.. wpfcadCanvas_0.DataModel.SelectedObjects];
                     if (list.Count == 0)
                     {
                         wpfcadCanvas_0.DataModel.Save(string_0);
@@ -131,7 +123,7 @@ namespace SteelsCAM.CadCam.Command
             catch (Exception ex)
             {
                 ExceptionHelper.LogError(ex);
-                Common.ShowMessage(ex.Message, "DXF_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(ex.Message, "DXF_FILE_EXPORT", MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
         }
 

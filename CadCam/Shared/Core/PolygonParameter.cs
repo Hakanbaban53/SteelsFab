@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam
         protected UnitPoint mCenterPoint;
 
         [ProtoMember(5)]
-        protected List<UnitPoint> mlstPolygonPoints = new();
+        protected List<UnitPoint> mlstPolygonPoints = [];
 
         [ProtoMember(6)]
         private double _InclinedAngle;
@@ -33,10 +33,7 @@ namespace SteelsCAM.CadCam
         [DisplayName("ANGLE")]
         public double InclinedAngle
         {
-            get
-            {
-                return _InclinedAngle % 360.0;
-            }
+            get => _InclinedAngle % 360.0;
             set
             {
                 _InclinedAngle = value;
@@ -50,10 +47,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("CenterPoint")]
         public UnitPoint CenterPoint
         {
-            get
-            {
-                return mCenterPoint;
-            }
+            get => mCenterPoint;
             set
             {
                 mCenterPoint = value;
@@ -66,10 +60,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Radius")]
         public double Radius
         {
-            get
-            {
-                return mRadius;
-            }
+            get => mRadius;
             set
             {
                 mRadius = value;
@@ -82,10 +73,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Sides")]
         public int Sides
         {
-            get
-            {
-                return mSides;
-            }
+            get => mSides;
             set
             {
                 mSides = value;
@@ -96,10 +84,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public int Status
         {
-            get
-            {
-                return mStatus;
-            }
+            get => mStatus;
             set
             {
                 mStatus = value;
@@ -110,10 +95,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public List<UnitPoint> PolygonPoints
         {
-            get
-            {
-                return mlstPolygonPoints;
-            }
+            get => mlstPolygonPoints;
             set
             {
                 mlstPolygonPoints = value;
@@ -124,10 +106,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public override UnitPoint[] Points
         {
-            get
-            {
-                return PolygonPoints.ToArray();
-            }
+            get => [.. PolygonPoints];
             set
             {
                 PolygonPoints.Clear();
@@ -161,17 +140,8 @@ namespace SteelsCAM.CadCam
         }
 
         public PolygonParameter(PolygonParameter P)
-            : this(P.PolygonPoints.ToArray(), P.CenterPoint, P.Radius, P.Sides, P.InclinedAngle)
+            : this([.. P.PolygonPoints], P.CenterPoint, P.Radius, P.Sides, P.InclinedAngle)
         {
-        }
-
-        [ProtoAfterDeserialization]
-        private void OnProtoDeserialized()
-        {
-            if (mlstPolygonPoints == null)
-            {
-                mlstPolygonPoints = new List<UnitPoint>();
-            }
         }
 
         public override void SetPoint(int pointtochange, UnitPoint point)

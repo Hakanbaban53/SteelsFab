@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                     return null;
                 }
 
-                List<IDrawObject> markings = outlines.Select(outline => outline.Clone()).ToList();
+                List<IDrawObject> markings = [.. outlines.Select(outline => outline.Clone())];
                 foreach (IDrawObject marking in markings)
                 {
                     marking.AssignProductionRole(ProductionRole.Marking);
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 return false;
             }
 
-            List<(IDrawObject Edge, Operation Operation)> output = parts.SelectMany(PartEdges).ToList();
+            List<(IDrawObject Edge, Operation Operation)> output = [.. parts.SelectMany(PartEdges)];
             double expectedLength = source.Sum(Utils.CalculatePerimeter);
             double actualLength = output.Sum(item => Utils.CalculatePerimeter(item.Edge));
             if (output.Count != source.Count || !double.IsFinite(expectedLength) || !double.IsFinite(actualLength)
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 index.Insert(SearchArea(ShapeHelper.GetMidPoint(source[i]), source[i]), i);
             }
 
-            HashSet<int> remaining = new(Enumerable.Range(0, source.Count));
+            HashSet<int> remaining = [.. Enumerable.Range(0, source.Count)];
 
             // Closed contour assembly can assign different object IDs while preserving geometry.
             foreach ((IDrawObject edge, Operation operation) in output)
@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                     return false;
                 }
 
-                remaining.Remove(match);
+                _ = remaining.Remove(match);
             }
             return HasValidContourNesting(parts);
         }
@@ -135,7 +135,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
             // The material boundaries are sampled for topology only. The transferred edges retain their analytic geometry.
             double samplingTolerance = 0.001 * CommonConstants.MMScan;
-            List<(Region Region, Region Boundary, int ExpectedParent)> contours = new();
+            List<(Region Region, Region Boundary, int ExpectedParent)> contours = [];
             STRtree<int> index = new();
             foreach (CAMShapeTool part in parts)
             {
@@ -226,8 +226,8 @@ namespace SteelsCAM.CadCam.CAM.Parts
             UnitPoint end = ShapeHelper.GetEndPoint(sourceEdge);
             UnitPoint outputStart = ShapeHelper.GetStartPoint(outputEdge);
             UnitPoint outputEnd = ShapeHelper.GetEndPoint(outputEdge);
-            bool matchesPath = (start.IsConnected(outputStart, connectionTolerance) && end.IsConnected(outputEnd, connectionTolerance) ||
-                    start.IsConnected(outputEnd, connectionTolerance) && end.IsConnected(outputStart, connectionTolerance)) &&
+            bool matchesPath = ((start.IsConnected(outputStart, connectionTolerance) && end.IsConnected(outputEnd, connectionTolerance)) ||
+                    (start.IsConnected(outputEnd, connectionTolerance) && end.IsConnected(outputStart, connectionTolerance))) &&
                 SamePoint(ShapeHelper.GetMidPoint(sourceEdge), ShapeHelper.GetMidPoint(outputEdge)) &&
                 Math.Abs(Utils.CalculatePerimeter(sourceEdge) - Utils.CalculatePerimeter(outputEdge)) <= connectionTolerance;
             if (!matchesPath)
@@ -235,23 +235,25 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 return false;
             }
 
-            if (circular)
-            {
-                return SamePoint(sourceArc.Value.Center, outputArc.Value.Center) &&
-                    Math.Abs(sourceArc.Value.Radius - outputArc.Value.Radius) <= connectionTolerance;
-            }
-
-            return SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum());
+            return circular
+                ? SamePoint(sourceArc.Value.Center, outputArc.Value.Center) &&
+                    Math.Abs(sourceArc.Value.Radius - outputArc.Value.Radius) <= connectionTolerance
+                : SamePoint(sourceEdge.Minimum(), outputEdge.Minimum()) && SamePoint(sourceEdge.Maximum(), outputEdge.Maximum());
         }
 
-        private static (UnitPoint Center, double Radius)? CircularArc(IDrawObject shape) => shape switch
+        private static (UnitPoint Center, double Radius)? CircularArc(IDrawObject shape)
         {
-            ArcTool arc => (arc.ArcParam.CenterPoint, arc.ArcParam.Radius),
-            CurveTool curve => (curve.CurveParam.CenterPoint, curve.CurveParam.Radius),
-            _ => null
-        };
+            return shape switch
+            {
+                ArcTool arc => (arc.ArcParam.CenterPoint, arc.ArcParam.Radius),
+                CurveTool curve => (curve.CurveParam.CenterPoint, curve.CurveParam.Radius),
+                _ => null
+            };
+        }
 
-        private bool SamePoint(UnitPoint first, UnitPoint second) =>
-            first.IsEmpty && second.IsEmpty || first.IsConnected(second, connectionTolerance);
+        private bool SamePoint(UnitPoint first, UnitPoint second)
+        {
+            return (first.IsEmpty && second.IsEmpty) || first.IsConnected(second, connectionTolerance);
+        }
     }
 }

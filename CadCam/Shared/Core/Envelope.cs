@@ -5,76 +5,40 @@ namespace SteelsCAM.CadCam
 {
     public class Envelope
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private double double_3;
-
         internal double Area => (X2 - X1) * (Y2 - Y1);
 
         internal double Margin => X2 - X1 + (Y2 - Y1);
 
+        [field: CompilerGenerated]
         public double X1
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
+        [field: CompilerGenerated]
         public double Y1
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
+        [field: CompilerGenerated]
         public double X2
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
+        [field: CompilerGenerated]
         public double Y2
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
         internal Envelope()
@@ -117,20 +81,12 @@ namespace SteelsCAM.CadCam
 
         internal bool method_0(Envelope envelope_0)
         {
-            if (envelope_0.X1 <= X2 && envelope_0.Y1 <= Y2 && envelope_0.X2 >= X1)
-            {
-                return envelope_0.Y2 >= Y1;
-            }
-            return false;
+            return envelope_0.X1 <= X2 && envelope_0.Y1 <= Y2 && envelope_0.X2 >= X1 && envelope_0.Y2 >= Y1;
         }
 
         internal bool method_1(Envelope envelope_0)
         {
-            if (X1 <= envelope_0.X1 && Y1 <= envelope_0.Y1 && envelope_0.X2 <= X2)
-            {
-                return envelope_0.Y2 <= Y2;
-            }
-            return false;
+            return X1 <= envelope_0.X1 && Y1 <= envelope_0.Y1 && envelope_0.X2 <= X2 && envelope_0.Y2 <= Y2;
         }
 
         internal bool method_3(double double_4, double double_5, double double_6)
@@ -143,11 +99,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (double_4 > X2 + double_6)
-            {
-                return false;
-            }
-            return double_5 <= Y2 + double_6;
+            return double_4 <= X2 + double_6 && double_5 <= Y2 + double_6;
         }
 
         public void Offset(double double_4, double double_5)

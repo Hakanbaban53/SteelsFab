@@ -12,37 +12,16 @@ namespace SteelsCAM.CadCam
 {
     public class ErrorTool : IDrawObject
     {
-        private bool bool_0;
-
-        [CompilerGenerated]
-        private ErrorToolType errorToolType_0;
-
         public ErrorParameter ErrorParam => (ErrorParameter)ShapeParam;
 
-        public bool IsFullOverlap
-        {
-            get
-            {
-                return bool_0;
-            }
-            set
-            {
-                bool_0 = value;
-            }
-        }
+        public bool IsFullOverlap { get; set; }
 
+        [field: CompilerGenerated]
         public ErrorToolType ErrorType
         {
             [CompilerGenerated]
-            get
-            {
-                return errorToolType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                errorToolType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public override bool IsCloseShape => false;
@@ -60,19 +39,28 @@ namespace SteelsCAM.CadCam
         public ErrorTool(ErrorParameter errorParameter_0, ErrorToolType errorToolType_1, bool bool_1)
             : this(errorParameter_0, errorToolType_1)
         {
-            bool_0 = bool_1;
+            IsFullOverlap = bool_1;
         }
 
-        public override List<EndPointsInfo> GetEndPointsInfo() => [];
+        public override List<EndPointsInfo> GetEndPointsInfo()
+        {
+            return [];
+        }
 
         protected override IDrawObject CloneMembers()
         {
             return new ErrorTool(ErrorParam, ErrorType);
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus() => CommonEnums.eDrawObjectMouseDown.Done;
+        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        {
+            return CommonEnums.eDrawObjectMouseDown.Done;
+        }
 
-        public override string GetInfoAsString() => string.Empty;
+        public override string GetInfoAsString()
+        {
+            return string.Empty;
+        }
 
         public override RectangleF GetRectangle()
         {
@@ -97,12 +85,9 @@ namespace SteelsCAM.CadCam
         public override UnitPoint GetCenterPoint()
         {
             List<UnitPoint> points = GetErrorPoints();
-            if (points.Count == 0)
-            {
-                return UnitPoint.Empty;
-            }
-
-            return new UnitPoint((Minimum().XWhole + Maximum().XWhole) / 2.0,
+            return points.Count == 0
+                ? UnitPoint.Empty
+                : new UnitPoint((Minimum().XWhole + Maximum().XWhole) / 2.0,
                 (Minimum().YWhole + Maximum().YWhole) / 2.0);
         }
 
@@ -117,7 +102,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            return new UnitPoint[0];
+            return [];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -163,7 +148,7 @@ namespace SteelsCAM.CadCam
 
         private List<UnitPoint> GetErrorPoints()
         {
-            List<UnitPoint> result = new();
+            List<UnitPoint> result = [];
             foreach (IDrawObject shape in ErrorParam?.ShapesToDrawError ?? [])
             {
                 if (shape?.ShapeParam?.Points is not { } points)

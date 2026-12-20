@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam
 
         public LineToArcOperationData()
         {
-            Lines = new List<LineTool>();
+            Lines = [];
         }
     }
 }

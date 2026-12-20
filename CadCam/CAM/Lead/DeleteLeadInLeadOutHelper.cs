@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (list_0 != null && leadPoint_0 != null)
             {
-                list_0.Remove(leadPoint_0);
+                _ = list_0.Remove(leadPoint_0);
                 return true;
             }
             return false;
@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            toolPath_0.Remove(leadPoint_0);
+            _ = toolPath_0.Remove(leadPoint_0);
             return true;
         }
 

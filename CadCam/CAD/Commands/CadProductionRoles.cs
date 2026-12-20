@@ -15,20 +15,19 @@ namespace SteelsCAM.CadCam.Command
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
             bool isMachining = role is ProductionRole.Cut or ProductionRole.Marking;
 
-            return Enumerate(roots)
+            return [.. Enumerate(roots)
                 .Where(entry => entry.Shape.CanEditInCad && (!byLayer || layers.Contains(entry.Layer)))
                 .Where(entry => !isMachining ||
-                    (CanMachine(entry.Shape) ||
-                     role == ProductionRole.Marking && !byLayer && selected.Contains(entry.Shape) && IsMarkableText(entry.Shape)) &&
-                    (entry.Shape.ProductionRole != ProductionRole.Excluded || !byLayer && selected.Contains(entry.Shape)))
+                    ((CanMachine(entry.Shape) ||
+                     (role == ProductionRole.Marking && !byLayer && selected.Contains(entry.Shape) && IsMarkableText(entry.Shape))) &&
+                    (entry.Shape.ProductionRole != ProductionRole.Excluded || (!byLayer && selected.Contains(entry.Shape)))))
                 .Select(entry => entry.Shape)
-                .Distinct()
-                .ToList();
+                .Distinct()];
         }
 
         internal static bool Assign(IModel model, IReadOnlyCollection<IDrawObject> selected, ProductionRole role, bool byLayer)
         {
-            List<IDrawObject> changed = Targets(model, selected, role, byLayer).Where(shape => shape.EffectiveProductionRole != role).ToList();
+            List<IDrawObject> changed = [.. Targets(model, selected, role, byLayer).Where(shape => shape.EffectiveProductionRole != role)];
             if (changed.Count == 0)
             {
                 return false;
@@ -40,13 +39,19 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private static bool CanMachine(IDrawObject shape) => !shape.IsDxfHatch && shape is not GuideTool && shape.ObjectType is not
+        private static bool CanMachine(IDrawObject shape)
+        {
+            return !shape.IsDxfHatch && shape is not GuideTool && shape.ObjectType is not
             (CommonEnums.eShape.Text or CommonEnums.eShape.MText or CommonEnums.eShape.Dimension or
              CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Remnant);
+        }
 
-        private static bool IsMarkableText(IDrawObject shape) => shape is
+        private static bool IsMarkableText(IDrawObject shape)
+        {
+            return shape is
             TextTool { TextParam.lstShapePolyLines.Count: > 0 } or
             MTextTool { MTextParam: { ContainsDxfFormatting: false, lstShapePolyLines.Count: > 0 } };
+        }
 
         private static IEnumerable<(IDrawObject Shape, string Layer)> Enumerate(IEnumerable<IDrawObject> shapes,
             string inheritedLayer = null)

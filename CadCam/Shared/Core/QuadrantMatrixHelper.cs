@@ -33,9 +33,9 @@ namespace SteelsCAM.CadCam
         {
             if (quadrantDrawingObject_0.Quadrants.Count < 2)
             {
-                return new List<QuadrantDrawingObject>();
+                return [];
             }
-            Dictionary<string, QuadrantDrawingObject> dictionary = new();
+            Dictionary<string, QuadrantDrawingObject> dictionary = [];
             foreach (Quadrant quadrant in quadrantDrawingObject_0.Quadrants)
             {
                 if (quadrant.IsProcessed || quadrant.QuadrantDrawingObjects.IsNullOrEmpty() || ReferenceEquals(quadrant, quadrant_0))
@@ -50,12 +50,12 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
-            return dictionary.Values.ToList();
+            return [.. dictionary.Values];
         }
 
         private static QuadrantMatrix smethod_0(RectangleF rectangleF_0)
         {
-            Dictionary<string, Quadrant> dictionary = new();
+            Dictionary<string, Quadrant> dictionary = [];
             SizeF sizeF_ = smethod_6(rectangleF_0);
             int num = Convert.ToInt32(Math.Ceiling(rectangleF_0.Height / sizeF_.Height));
             int num2 = Convert.ToInt32(Math.Ceiling(rectangleF_0.Width / sizeF_.Width));
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam
 
         private static void smethod_1(Dictionary<string, Quadrant> dictionary_0, List<QuadrantDrawingObject> list_0)
         {
-            List<Quadrant> list_1 = dictionary_0.Values.ToList();
+            List<Quadrant> list_1 = [.. dictionary_0.Values];
             foreach (QuadrantDrawingObject item in list_0)
             {
                 smethod_2(item, list_1);
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam
         private static void smethod_2(QuadrantDrawingObject quadrantDrawingObject_0, List<Quadrant> list_0)
         {
             Quadrant[] quadrant_0 = new Quadrant[list_0.Count];
-            Parallel.For(0, list_0.Count, (int int_0) =>
+            _ = Parallel.For(0, list_0.Count, int_0 =>
             {
                 Quadrant quadrant2 = list_0[int_0];
                 RectangleF boundingBox = quadrant2.GetBoundingBox();

@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.Command
                 };
                 if (!Directory.Exists(text))
                 {
-                    Directory.CreateDirectory(text);
+                    _ = Directory.CreateDirectory(text);
                 }
             }
             catch (Exception exception_)

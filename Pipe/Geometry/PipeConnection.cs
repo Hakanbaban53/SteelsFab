@@ -11,7 +11,10 @@ namespace SteelsCAM.Pipe
     {
         internal enum Template { Radial, Axial, Expert, Plane }
 
-        internal static bool HasSecondary(Template template) => template is Template.Expert or Template.Plane;
+        internal static bool HasSecondary(Template template)
+        {
+            return template is Template.Expert or Template.Plane;
+        }
 
         internal static int[] DefaultDimensions(Template template)
         {
@@ -42,25 +45,32 @@ namespace SteelsCAM.Pipe
             return dimensions;
         }
 
-        internal static PipePreviewPart[] BuildDefaultModel(Template template) =>
-            BuildModel(template, Array.ConvertAll(DefaultDimensions(template), value => (double)value));
-
-        internal static PipePreviewPart[] BuildDiagramModel(Template template) =>
-            BuildModel(template, Array.ConvertAll(DefaultDimensions(template), value => (double)value), seatBranches: true);
-
-        internal static string PartName(Template template, int key) => key switch
+        internal static PipePreviewPart[] BuildDefaultModel(Template template)
         {
-            0 => PipeText("AMainPipe"),
-            4 => template == Template.Plane ? PipeText("BPlate") : PipeText("BSecondPipe"),
-            _ => $"B{key} · {PipeText("Branch")} {key}"
-        };
+            return BuildModel(template, Array.ConvertAll(DefaultDimensions(template), value => (double)value));
+        }
+
+        internal static PipePreviewPart[] BuildDiagramModel(Template template)
+        {
+            return BuildModel(template, Array.ConvertAll(DefaultDimensions(template), value => (double)value), seatBranches: true);
+        }
+
+        internal static string PartName(Template template, int key)
+        {
+            return key switch
+            {
+                0 => PipeText("AMainPipe"),
+                4 => template == Template.Plane ? PipeText("BPlate") : PipeText("BSecondPipe"),
+                _ => $"B{key} · {PipeText("Branch")} {key}"
+            };
+        }
 
         internal static PipeDrawingResult Calculate(Template template, double[] values)
         {
             PipeDrawingResult failure = null;
-            int[] diameters = { 1, 10, 15, 20 };
-            int[] walls = { 2, 9, 14, 19 };
-            int[] lengths = { 3, 8, 13, 18 };
+            int[] diameters = [1, 10, 15, 20];
+            int[] walls = [2, 9, 14, 19];
+            int[] lengths = [3, 8, 13, 18];
             for (int i = 0; i < diameters.Length; i++)
             {
                 if (i > 0 && template == Template.Radial && values[diameters[i]] == 0)
@@ -125,8 +135,8 @@ namespace SteelsCAM.Pipe
             }
 
             PipeCalculations engine = new();
-            ArrayList[] lines = Enumerable.Range(0, 4).Select(_ => new ArrayList()).ToArray();
-            ArrayList[] indices = Enumerable.Range(0, 4).Select(_ => new ArrayList()).ToArray();
+            ArrayList[] lines = [.. Enumerable.Range(0, 4).Select(_ => new ArrayList())];
+            ArrayList[] indices = [.. Enumerable.Range(0, 4).Select(_ => new ArrayList())];
             switch (template)
             {
                 case Template.Radial:
@@ -150,20 +160,17 @@ namespace SteelsCAM.Pipe
     lines[0], indices[0], lines[1], indices[1], lines[2], indices[2], lines[3], indices[3]);
                     break;
             }
-            PipeDevelopment[] drawings = Enumerable.Range(0, lines.Length)
+            PipeDevelopment[] drawings = [.. Enumerable.Range(0, lines.Length)
                 .Where(i => template != Template.Radial || values[diameters[i]] > 0)
-                .Select(i => new PipeDevelopment(PartName(template, i), lines[i], indices[i], i)).ToArray();
+                .Select(i => new PipeDevelopment(PartName(template, i), lines[i], indices[i], i))];
             if (drawings.Any(drawing => !drawing.IsValid))
             {
                 return new PipeDrawingResult(0, PipeText("TheseDimensionsDidNotProduceA"));
             }
             PipePreviewPart[] assembly = BuildModel(template, values);
-            if (!PipeTemplateModel.TryGetBounds(assembly, out _, out _))
-            {
-                return new PipeDrawingResult(0, PipeText("TheseDimensionsDidNotProduceAValid3DAssembly"));
-            }
-            return new PipeDrawingResult(drawings, assembly);
-
+            return !PipeTemplateModel.TryGetBounds(assembly, out _, out _)
+                ? new PipeDrawingResult(0, PipeText("TheseDimensionsDidNotProduceAValid3DAssembly"))
+                : new PipeDrawingResult(drawings, assembly);
             bool Check(int id, bool valid, string error)
             {
                 if (!valid)
@@ -175,12 +182,15 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        private static Vector3 MainAxis(Template template) => template == Template.Radial ? -Vector3.UnitZ : Vector3.UnitX;
+        private static Vector3 MainAxis(Template template)
+        {
+            return template == Template.Radial ? -Vector3.UnitZ : Vector3.UnitX;
+        }
 
         private static PipePreviewPart[] BuildModel(Template template, double[] values, bool seatBranches = false)
         {
             Vector3 direction = MainAxis(template);
-            List<PipePreviewBranch> branches = new();
+            List<PipePreviewBranch> branches = [];
             AddBranch(7, 8, 10, 9, 1);
             AddBranch(12, 13, 15, 14, 2);
             AddBranch(17, 18, 20, 19, 3);
@@ -209,9 +219,9 @@ namespace SteelsCAM.Pipe
                     // The assembly view seats one end against the lower wall of B.
                     // Passing the branches to the middle of B cuts only the receiving side.
                     List<PipePreviewBranch> openings = seatBranches
-                        ? branches.Select(branch => new PipePreviewBranch(branch.Origin, branch.Axis,
+                        ? [.. branches.Select(branch => new PipePreviewBranch(branch.Origin, branch.Axis,
                             Math.Clamp(PlaneStation(branch, branch.Origin), 0, branch.Length), branch.Radius,
-                            branch.Wall, branch.Material, branch.Key)).ToList()
+                            branch.Wall, branch.Material, branch.Key))]
                         : branches;
                     secondary = PipeTemplateModel.CutTube(start, end, radius, (float)values[11], 4, openings, crossing: true);
                     if (seatBranches)
@@ -225,8 +235,10 @@ namespace SteelsCAM.Pipe
                     }
                 }
 
-                float PlaneStation(PipePreviewBranch branch, Vector3 point) =>
-                    Vector3.Dot(origin - point, planeNormal) / Vector3.Dot(branch.Axis, planeNormal);
+                float PlaneStation(PipePreviewBranch branch, Vector3 point)
+                {
+                    return Vector3.Dot(origin - point, planeNormal) / Vector3.Dot(branch.Axis, planeNormal);
+                }
             }
             return PipeTemplateModel.Assemble(direction * (float)-values[5], direction * (float)(values[3] - values[5]),
                 (float)values[1] * .5f, (float)values[2], branches, secondary, branchEnd);

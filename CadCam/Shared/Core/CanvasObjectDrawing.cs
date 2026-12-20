@@ -42,15 +42,15 @@ namespace SteelsCAM.CadCam
                 Transform = new MatrixTransform(Matrix.CreateScale(scale, scale) *
                     Matrix.CreateTranslation(-bounds.Left * scale, bounds.Bottom * scale))
             };
-            Action<IBrush, IPen, Geometry> addGeometry = (fill, pen, geometry) =>
+            void addGeometry(IBrush fill, IPen pen, Geometry geometry) =>
                 drawing.Children.Add(new GeometryDrawing { Brush = fill, Pen = pen, Geometry = geometry });
-            Action<ImageTool> addImage = image =>
+            void addImage(ImageTool image)
             {
                 if (image.RecordRaster() is { } raster)
                 {
                     drawing.Children.Add(raster);
                 }
-            };
+            }
             foreach (IDrawObject item in objects)
             {
                 if (item is not ImageTool && (item.ShapeParam.HasEmptyPoint || item.OperationMode.Mode == Operation.MicroJoint))
@@ -99,8 +99,10 @@ namespace SteelsCAM.CadCam
             return (drawing, size);
         }
 
-        internal static void Draw(DrawingContext context, IDrawObject item, IPen pen, bool fillCamParts = true) =>
+        internal static void Draw(DrawingContext context, IDrawObject item, IPen pen, bool fillCamParts = true)
+        {
             Draw(item, pen, context.DrawGeometry, image => image.DrawRaster(context, rotate: false), fillCamParts, retainFigures: false);
+        }
 
         private static void Draw(IDrawObject item, IPen pen, Action<IBrush, IPen, Geometry> drawGeometry,
             Action<ImageTool> drawImage, bool fillCamParts, bool retainFigures)
@@ -168,7 +170,7 @@ namespace SteelsCAM.CadCam
                 case MTextTool mtext:
                     DrawChildren(mtext.MTextParam?.lstShapePolyLines);
                     return;
-                case TextTool { TextParam.lstShapePolyLines: { Count: > 0 } } text:
+                case TextTool { TextParam.lstShapePolyLines.Count: > 0 } text:
                     DrawGeometry(drawGeometry, text, text.TextParam.FillText ? pen.Brush : null,
                         text.TextParam.FillText ? null : pen, retainFigures);
                     return;
@@ -204,8 +206,10 @@ namespace SteelsCAM.CadCam
         }
 
         internal static void DrawCamPart(DrawingContext context, CAMShapeTool part, IPen pen, bool fillCamParts,
-            DisplayColors operationColors = null, IBrush fillOverride = null) =>
+            DisplayColors operationColors = null, IBrush fillOverride = null)
+        {
             DrawCamPart(context.DrawGeometry, part, pen, fillCamParts, operationColors, fillOverride, retainFigures: false);
+        }
 
         private static void DrawCamPart(Action<IBrush, IPen, Geometry> drawGeometry, CAMShapeTool part, IPen pen,
             bool fillCamParts, DisplayColors operationColors, IBrush fillOverride, bool retainFigures)
@@ -220,7 +224,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    IBrush fill = fillCamParts ? fillOverride ?? CamGeometry.PartBrush(new Dictionary<string, IBrush>(), part.DrawingFillColor) : null;
+                    IBrush fill = fillCamParts ? fillOverride ?? CamGeometry.PartBrush([], part.DrawingFillColor) : null;
                     DrawGeometry(drawGeometry, part, fill, pen, retainFigures);
                 }
             }
@@ -275,8 +279,8 @@ namespace SteelsCAM.CadCam
             DisplayColors colors = new(settings, screen: true);
             float strokeWidth = 1f / scale;
             IEnumerable<IDrawObject> objects = sheet.ActiveLayer?.Objects;
-            List<UsedPortionTool> usedPortions = (sheet.InformerLayer?.Objects ?? []).OfType<UsedPortionTool>()
-                .Concat((objects ?? []).OfType<UsedPortionTool>()).Distinct().ToList();
+            List<UsedPortionTool> usedPortions = [.. (sheet.InformerLayer?.Objects ?? []).OfType<UsedPortionTool>()
+                .Concat((objects ?? []).OfType<UsedPortionTool>()).Distinct()];
             Matrix transform = Matrix.CreateTranslation(-bounds.Center.X, -bounds.Center.Y) * Matrix.CreateScale(scale, scale);
             if (rotated)
             {
@@ -298,7 +302,7 @@ namespace SteelsCAM.CadCam
                         Draw(context, dimension, dimensions);
                     }
 
-                    List<CamGeometry> shapes = new();
+                    List<CamGeometry> shapes = [];
                     foreach (IDrawObject item in objects ?? [])
                     {
                         if (item is UsedPortionTool)
@@ -323,6 +327,11 @@ namespace SteelsCAM.CadCam
                         {
                             Operation.Marking => colors.MarkingColor,
                             Operation.OpenShape => colors.OpenShapeColor,
+                            Operation.Cutting => throw new NotImplementedException(),
+                            Operation.Loop => throw new NotImplementedException(),
+                            Operation.MicroJoint => throw new NotImplementedException(),
+                            Operation.CommonCutConsider => throw new NotImplementedException(),
+                            Operation.CommoncutIgnore => throw new NotImplementedException(),
                             _ => colors.DrawingColor,
                         };
                         Draw(context, item, new Pen(colors.GetBrush(ink), strokeWidth));
@@ -397,6 +406,11 @@ namespace SteelsCAM.CadCam
                             Operation.OpenShape => operationColors ? Colors.Red : colors.OpenShapeColor,
                             _ when operationColors => Colors.Blue,
                             _ when item is CompositeDimensionTool => colors.DimensionColor,
+                            Operation.Cutting => throw new NotImplementedException(),
+                            Operation.Loop => throw new NotImplementedException(),
+                            Operation.MicroJoint => throw new NotImplementedException(),
+                            Operation.CommonCutConsider => throw new NotImplementedException(),
+                            Operation.CommoncutIgnore => throw new NotImplementedException(),
                             _ => colors.DrawingColor,
                         };
                         Draw(context, item, new Pen(colors.GetBrush(ink), 1 / scale), fillCamParts);

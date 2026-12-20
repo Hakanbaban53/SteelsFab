@@ -10,16 +10,16 @@ namespace SteelsCAM.CadCam.Command
 {
     public class CopyAsArrayByOptionCadCommand : BaseCommand
     {
-        private List<IDrawObject> list_0 = new();
+        private List<IDrawObject> list_0 = [];
 
-        private List<CompositeDimensionTool> list_1 = new();
+        private List<CompositeDimensionTool> list_1 = [];
 
         private CopyAsArrayByOptionCadInputParam copyAsArrayByOptionCadInputParam_0;
 
         private CopyArrayInput options;
         private bool optionsOpen;
 
-        private bool bool_3;
+        private readonly bool bool_3;
 
         public override void Execute()
         {
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null && CurrentCanvas is CadCanvas)
+            if (CurrentCanvas is not null and CadCanvas)
             {
                 if (CurrentCanvas.DataModel.SelectedCount == 0)
                 {
@@ -150,36 +150,36 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2()
         {
-            List<IDrawObject> list_ = CurrentCanvas.DataModel.GetSelectedObjects(method_6()).ToList();
+            List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_6())];
             method_5(list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_0);
             if (!list_1.IsNullOrEmpty())
             {
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, list_1.Cast<IDrawObject>().ToList());
+                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, [.. list_1.Cast<IDrawObject>()]);
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             list_0.Clear();
             list_1.Clear();
-            list_0 = new List<IDrawObject>();
-            list_1 = new List<CompositeDimensionTool>();
+            list_0 = [];
+            list_1 = [];
         }
 
         private void method_3()
         {
-            List<IDrawObject> list_ = CurrentCanvas.DataModel.GetSelectedObjects(method_6()).ToList();
+            List<IDrawObject> list_ = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_6())];
             method_4(list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_0);
             if (!list_1.IsNullOrEmpty())
             {
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, list_1.Cast<IDrawObject>().ToList());
+                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, [.. list_1.Cast<IDrawObject>()]);
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             list_0.Clear();
             list_1.Clear();
-            list_0 = new List<IDrawObject>();
-            list_1 = new List<CompositeDimensionTool>();
+            list_0 = [];
+            list_1 = [];
         }
 
         private void method_4(List<IDrawObject> list_2)
@@ -198,8 +198,8 @@ namespace SteelsCAM.CadCam.Command
                     {
                         continue;
                     }
-                    List<IDrawObject> list = new();
-                    List<CompositeDimensionTool> list2 = new();
+                    List<IDrawObject> list = [];
+                    List<CompositeDimensionTool> list2 = [];
                     for (int j = 0; j < list_2.Count; j++)
                     {
                         IDrawObject drawObject = list_2[j];
@@ -248,8 +248,8 @@ namespace SteelsCAM.CadCam.Command
                 {
                     continue;
                 }
-                List<IDrawObject> list4 = new();
-                List<CompositeDimensionTool> list5 = new();
+                List<IDrawObject> list4 = [];
+                List<CompositeDimensionTool> list5 = [];
                 UnitPoint unitPoint3 = new(unitPoint2.X, unitPoint2.Y);
                 UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint3, unitPoint, l * num2);
                 UnitPoint offSet = rotatedPoint - unitPoint2;
@@ -306,8 +306,8 @@ namespace SteelsCAM.CadCam.Command
                     {
                         continue;
                     }
-                    List<IDrawObject> list = new();
-                    List<CompositeDimensionTool> list2 = new();
+                    List<IDrawObject> list = [];
+                    List<CompositeDimensionTool> list2 = [];
                     for (int k = 0; k < list_2.Count; k++)
                     {
                         IDrawObject drawObject = list_2[k];
@@ -353,10 +353,8 @@ namespace SteelsCAM.CadCam.Command
 
         private CommonEnums.eShape[] method_6()
         {
-            List<CommonEnums.eShape> list = new();
-            list.Add(CommonEnums.eShape.Dimension);
-            list.Add(CommonEnums.eShape.Image);
-            return list.ToArray();
+            List<CommonEnums.eShape> list = [CommonEnums.eShape.Dimension, CommonEnums.eShape.Image];
+            return [.. list];
         }
     }
 }

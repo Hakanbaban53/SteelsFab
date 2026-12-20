@@ -10,16 +10,13 @@ namespace SteelsCAM.CadCam
     public abstract partial class IShapeParameter : IDisposable
     {
         [NonSerialized]
-        private Dictionary<CommonEnums.SnapPointType, List<ISnapPoint>> dicNonCalculativeSnapPoints = new();
+        private Dictionary<CommonEnums.SnapPointType, List<ISnapPoint>> dicNonCalculativeSnapPoints = [];
 
         private bool disposed;
 
         public ICanvasLayer Layer
         {
-            get
-            {
-                return _ICanvasLayer;
-            }
+            get => _ICanvasLayer;
             set
             {
                 _ICanvasLayer = value;
@@ -29,10 +26,7 @@ namespace SteelsCAM.CadCam
 
         public IBevel Bevel
         {
-            get
-            {
-                return _Bevel;
-            }
+            get => _Bevel;
             set
             {
                 _Bevel = value;
@@ -51,7 +45,7 @@ namespace SteelsCAM.CadCam
                 if (isEmptyPointSearched == -1)
                 {
                     isEmptyPointSearched = 0;
-                    hasEmptyPoint = Points.Any((UnitPoint p) => p.IsEmpty);
+                    hasEmptyPoint = Points.Any(p => p.IsEmpty);
                 }
                 return hasEmptyPoint;
             }
@@ -64,16 +58,11 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                if (mCutEdgeNotCutEdgeInfo == null)
-                {
-                    mCutEdgeNotCutEdgeInfo = new CutEdgeNotCutEdgeInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
-                }
+                mCutEdgeNotCutEdgeInfo ??= new CutEdgeNotCutEdgeInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
                 return mCutEdgeNotCutEdgeInfo;
             }
-            set
-            {
-                mCutEdgeNotCutEdgeInfo = value;
-            }
+
+            set => mCutEdgeNotCutEdgeInfo = value;
         }
 
         public void AddNonCalculativeSnapPoints(CommonEnums.SnapPointType type, List<ISnapPoint> snapPoints)
@@ -83,7 +72,7 @@ namespace SteelsCAM.CadCam
 
         public List<ISnapPoint> GetNonCalculativeSnapPoints(SnapPointSettings snapPointSettings)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             if (dicNonCalculativeSnapPoints.Count == 0)
             {
                 return list;
@@ -119,29 +108,17 @@ namespace SteelsCAM.CadCam
 
         public bool IsGeneratedOrReplacementObject()
         {
-            if (!IsGenerated)
-            {
-                return IsReplacementObject;
-            }
-            return true;
+            return IsGenerated || IsReplacementObject;
         }
 
         public bool IsGeneratedObject()
         {
-            if (!IsGenerated)
-            {
-                return IsConvertedToNormal;
-            }
-            return true;
+            return IsGenerated || IsConvertedToNormal;
         }
 
         public bool IsGeneratedOrReplacementObjectOrConvertedToNormal()
         {
-            if (!IsGenerated && !IsReplacementObject)
-            {
-                return IsConvertedToNormal;
-            }
-            return true;
+            return IsGenerated || IsReplacementObject || IsConvertedToNormal;
         }
 
         public abstract void SetPoint(int pointToChange, UnitPoint point);
@@ -174,11 +151,7 @@ namespace SteelsCAM.CadCam
             {
                 return true;
             }
-            if (Bevel.BottomHeight > 0.0)
-            {
-                return true;
-            }
-            return false;
+            return Bevel.BottomHeight > 0.0;
         }
 
         public bool HasBevel(BevelCuttingType bevelType)
@@ -211,7 +184,7 @@ namespace SteelsCAM.CadCam
             if (_IsDirty && Layer != null)
             {
                 Layer.IsDirty = _IsDirty;
-                dicNonCalculativeSnapPoints = new Dictionary<CommonEnums.SnapPointType, List<ISnapPoint>>();
+                dicNonCalculativeSnapPoints = [];
             }
         }
 

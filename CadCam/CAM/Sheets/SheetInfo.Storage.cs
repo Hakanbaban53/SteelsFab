@@ -61,26 +61,12 @@ namespace SteelsCAM.CadCam.CAM.Sheets
 
         public int StockSheetId
         {
-            get
-            {
-                return mStockSheetId;
-            }
-            set
-            {
-                mStockSheetId = value;
-            }
+            get => mStockSheetId; set => mStockSheetId = value;
         }
 
         public double DistanceBetweenShapes
         {
-            get
-            {
-                return mDistanceBetweenShapes;
-            }
-            set
-            {
-                mDistanceBetweenShapes = value;
-            }
+            get => mDistanceBetweenShapes; set => mDistanceBetweenShapes = value;
         }
     }
 }

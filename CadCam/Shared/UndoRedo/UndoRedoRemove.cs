@@ -11,10 +11,10 @@ namespace SteelsCAM.CadCam.UndoRedo
     public class UndoRedoRemove : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly Dictionary<ICanvasLayer, List<IDrawObject>> _drawObjs = new();
+        private readonly Dictionary<ICanvasLayer, List<IDrawObject>> _drawObjs = [];
 
         [ProtoMember(2, AsReference = true)]
-        private List<UndoRedoLeadPoint> _leadObjs = new();
+        private List<UndoRedoLeadPoint> _leadObjs = [];
 
         public UndoRedoRemove(ICanvasLayer icanvasLayer_0, List<IDrawObject> list_0)
         {
@@ -34,16 +34,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public UndoRedoRemove(ICanvasLayer icanvasLayer_0, IDrawObject idrawObject_0)
         {
-            _drawObjs.Add(icanvasLayer_0, new List<IDrawObject> { idrawObject_0 });
+            _drawObjs.Add(icanvasLayer_0, [idrawObject_0]);
         }
 
         [ProtoAfterDeserialization]
         private void method_0()
         {
-            if (_leadObjs == null)
-            {
-                _leadObjs = new List<UndoRedoLeadPoint>();
-            }
+            _leadObjs ??= [];
         }
 
         public bool DoUndo(ICanvas canvas)
@@ -54,7 +51,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     if (wPFCamCanvas.ToolPath.Count > 1)
                     {
-                        List<UndoRedoLeadPoint> list = _leadObjs.OrderBy((UndoRedoLeadPoint undoRedoLeadPoint_0) => undoRedoLeadPoint_0.LeadPointIndex).ToList();
+                        List<UndoRedoLeadPoint> list = [.. _leadObjs.OrderBy(undoRedoLeadPoint_0 => undoRedoLeadPoint_0.LeadPointIndex)];
                         foreach (UndoRedoLeadPoint item in list)
                         {
                             if (item.LeadPointIndex >= 0 && item.LeadPointIndex <= wPFCamCanvas.ToolPath.Count)
@@ -74,12 +71,11 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (method_2(canvas.DataModel))
             {
-                CamCanvas camCanvas = canvas as CamCanvas;
-                if (camCanvas != null)
+                if (canvas is CamCanvas camCanvas)
                 {
-                    _leadObjs.ForEach((UndoRedoLeadPoint undoRedoLeadPoint_0) =>
+                    _leadObjs.ForEach(undoRedoLeadPoint_0 =>
                     {
-                        camCanvas.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint);
+                        _ = camCanvas.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint);
                     });
                     camCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool_12: false);
                 }
@@ -96,7 +92,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 if (layer != null)
                 {
                     List<IDrawObject> value = drawObj.Value;
-                    value.ForEach((IDrawObject idrawObject_0) =>
+                    value.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.IsSelected = false;
                     });

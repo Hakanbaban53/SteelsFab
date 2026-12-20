@@ -12,12 +12,16 @@ namespace SteelsCAM.CadCam
 {
     public class ConsumableCostHelper
     {
-        public static ConsumableCostInfo GetConsumableCostInfo() =>
-            LoadPrices(UserSettingsPaths.LegacyConsumableCosts);
+        public static ConsumableCostInfo GetConsumableCostInfo()
+        {
+            return LoadPrices(UserSettingsPaths.LegacyConsumableCosts);
+        }
 
-        internal static ConsumableCostInfo LoadPrices(string path) =>
-            ConfigurationOverrides.Load(path, () => new ConsumableCostInfo(),
-                legacyPath => SerializationHelper.XmlDeserialize<ConsumableCostInfo>(legacyPath));
+        internal static ConsumableCostInfo LoadPrices(string path)
+        {
+            return ConfigurationOverrides.Load(path, () => new ConsumableCostInfo(),
+                SerializationHelper.XmlDeserialize<ConsumableCostInfo>);
+        }
 
         public static bool SaveConsumableCostInfo(ConsumableCostInfo prices)
         {
@@ -33,13 +37,15 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static void SavePrices(string path, ConsumableCostInfo prices) =>
+        internal static void SavePrices(string path, ConsumableCostInfo prices)
+        {
             ConfigurationOverrides.Save(path, prices, new ConsumableCostInfo());
+        }
 
         public static double GetCuttingCost(NestingReportSheet nestingReportSheet_0, CamCanvas wpfcamCanvas_0)
         {
             Configuration configuration = Configuration.GetConfiguration();
-            MaterialMasterDataProvider.GetMaterialMasterDataProvider();
+            _ = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
             MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
             MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.GetMaterialTypeDataProvider();
             MaterialDataSet.MaterialTypeRow materialTypeRow = materialTypeDataProvider.GetMaterialTypeRow(configuration.MaterialTypeId);
@@ -47,7 +53,7 @@ namespace SteelsCAM.CadCam
             {
                 return -1.0;
             }
-            int num = wpfcamCanvas_0.ToolPath.Count - 1 - Enumerable.Count(wpfcamCanvas_0.ToolPath, (LeadPoint leadPoint_0) => leadPoint_0.OperationMode == CommonEnums.eOperationMode.Marking);
+            int num = wpfcamCanvas_0.ToolPath.Count - 1 - Enumerable.Count(wpfcamCanvas_0.ToolPath, leadPoint_0 => leadPoint_0.OperationMode == CommonEnums.eOperationMode.Marking);
             TimeSpan timeSpan = TimeSpan.FromMinutes(nestingReportSheet_0.CuttingLength / nestingReportSheet_0.CuttingSpeed);
             TimeSpan timeSpan2 = timeSpan.Add(nestingReportSheet_0.RapidTraversingTime);
             double totalHours = timeSpan.TotalHours;
@@ -56,7 +62,7 @@ namespace SteelsCAM.CadCam
             {
                 double oxygen = materialThicknessDataProvider.GetOxygen(configuration.MaterialThicknessId);
                 double propane = materialThicknessDataProvider.GetPropane(configuration.MaterialThicknessId);
-                materialThicknessDataProvider.GetCuttingSpeed(configuration.MaterialThicknessId);
+                _ = materialThicknessDataProvider.GetCuttingSpeed(configuration.MaterialThicknessId);
                 double num2 = oxygen * totalHours2;
                 double num3 = propane * totalHours2;
                 return (num2 + num3) / 2000.0;
@@ -129,11 +135,7 @@ namespace SteelsCAM.CadCam
             try
             {
                 RegionInfo regionInfo = new(consumableCostInfo.Currency);
-                if (regionInfo == null)
-                {
-                    return result;
-                }
-                return consumableCostInfo.Currency;
+                return regionInfo == null ? result : consumableCostInfo.Currency;
             }
             catch (Exception)
             {
@@ -158,11 +160,7 @@ namespace SteelsCAM.CadCam
                     break;
                 }
             }
-            if (string.IsNullOrEmpty(text.Trim()))
-            {
-                return 0;
-            }
-            return int.Parse(text);
+            return string.IsNullOrEmpty(text.Trim()) ? 0 : int.Parse(text);
         }
 
     }

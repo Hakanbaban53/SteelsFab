@@ -74,11 +74,16 @@ namespace SteelsCAM.Pipe
                 }
             };
 
-            Color Tone(double exposure, double highlight = 0) => Color.FromRgb(
+            Color Tone(double exposure, double highlight = 0)
+            {
+                return Color.FromRgb(
                 Channel(metal.R, exposure, highlight), Channel(metal.G, exposure, highlight), Channel(metal.B, exposure, highlight));
+            }
 
-            static byte Channel(byte value, double exposure, double highlight) =>
-                (byte)Math.Round(value * exposure * (1 - highlight) + byte.MaxValue * highlight);
+            static byte Channel(byte value, double exposure, double highlight)
+            {
+                return (byte)Math.Round(value * exposure * (1 - highlight) + byte.MaxValue * highlight);
+            }
         }
     }
 }

@@ -32,7 +32,7 @@ namespace SteelsCAM.Pipe
             PipeTemplateFilter.ItemsSource = new[] { PipeText("AllTemplates"), PipeText("Bodies"), PipeText("Connections") };
             PipeTemplateFilter.SelectedIndex = 0;
 
-            cards = PipeCatalogTemplate.All.Select(AddTile).ToArray();
+            cards = [.. PipeCatalogTemplate.All.Select(AddTile)];
             PipeTemplateSearch.TextChanged += (_, _) => FilterCards();
             PipeTemplateSearch.KeyDown += (_, e) =>
             {
@@ -79,8 +79,8 @@ namespace SteelsCAM.Pipe
         private void FilterCards()
         {
             string query = (PipeTemplateSearch.Text ?? string.Empty).Trim();
-            results = cards.Where(card => PipeCatalogTemplate.Matches(card.CatalogTemplate.Title, card.CatalogTemplate.IsConnection,
-                query, PipeTemplateFilter.SelectedIndex)).ToArray();
+            results = [.. cards.Where(card => PipeCatalogTemplate.Matches(card.CatalogTemplate.Title, card.CatalogTemplate.IsConnection,
+                query, PipeTemplateFilter.SelectedIndex))];
             PipeTemplateCount.Text = $"{results.Length} / {cards.Length}";
             AutomationProperties.SetName(PipeTemplateCount, PipeTemplateCount.Text + " " + PipeText("Templates"));
             displayedColumns = 0;
@@ -193,7 +193,10 @@ namespace SteelsCAM.Pipe
             return image;
         }
 
-        internal static Color ColorFromRgb(uint rgb) => Color.FromUInt32(0xff000000 | rgb);
+        internal static Color ColorFromRgb(uint rgb)
+        {
+            return Color.FromUInt32(0xff000000 | rgb);
+        }
 
         public override void Render(DrawingContext context)
         {
@@ -216,11 +219,11 @@ namespace SteelsCAM.Pipe
             {
                 StartPoint = new RelativePoint(.37, 0, RelativeUnit.Relative),
                 EndPoint = new RelativePoint(.63, 1, RelativeUnit.Relative),
-                GradientStops = new GradientStops
-                {
+                GradientStops =
+                [
                     new(ColorFromRgb(darkTheme ? 0x213042u : 0xe5effau), 0),
                     new(ColorFromRgb(colors.Canvas), 1)
-                }
+                ]
             };
             using (context.PushClip(rounded))
             {

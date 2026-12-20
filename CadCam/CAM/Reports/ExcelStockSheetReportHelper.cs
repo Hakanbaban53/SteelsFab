@@ -10,9 +10,9 @@ namespace SteelsCAM.CadCam
     {
         private Class2230 class2230_0;
 
-        private DoubleValue doubleValue_0 = 24.0;
+        private readonly DoubleValue doubleValue_0 = 24.0;
 
-        private DoubleValue doubleValue_1 = 21.0;
+        private readonly DoubleValue doubleValue_1 = 21.0;
 
         public bool CreateSheetPlan(string string_0, List<StockSheetInfo> list_0, Dictionary<string, string> dictionary_0)
         {
@@ -52,18 +52,22 @@ namespace SteelsCAM.CadCam
             Workbook workbook = new();
             workbook.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             BookViews bookViews = new();
-            WorkbookView workbookView = new();
-            workbookView.XWindow = 240;
-            workbookView.YWindow = 105;
-            workbookView.WindowWidth = 14805u;
-            workbookView.WindowHeight = 8010u;
+            WorkbookView workbookView = new()
+            {
+                XWindow = 240,
+                YWindow = 105,
+                WindowWidth = 14805u,
+                WindowHeight = 8010u
+            };
             WorkbookView workbookView2 = workbookView;
             bookViews.Append(workbookView2);
             Sheets sheets = new();
-            Sheet sheet = new();
-            sheet.Name = "Sheet Stock";
-            sheet.SheetId = 1u;
-            sheet.Id = "rId1";
+            Sheet sheet = new()
+            {
+                Name = "Sheet Stock",
+                SheetId = 1u,
+                Id = "rId1"
+            };
             Sheet sheet2 = sheet;
             sheets.Append(sheet2);
             workbook.Append(bookViews);
@@ -74,17 +78,21 @@ namespace SteelsCAM.CadCam
         private void method_1(WorkbookPart workbookPart_0)
         {
             WorkbookStylesPart workbookStylesPart = workbookPart_0.AddNewPart<WorkbookStylesPart>("rId3");
-            Stylesheet stylesheet = new();
-            stylesheet.MCAttributes = new MarkupCompatibilityAttributes
+            Stylesheet stylesheet = new()
             {
-                Ignorable = "x14ac"
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
             };
             Stylesheet stylesheet2 = stylesheet;
             stylesheet2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             stylesheet2.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
-            Fonts fonts = new();
-            fonts.Count = 3u;
-            fonts.KnownFonts = true;
+            Fonts fonts = new()
+            {
+                Count = 3u,
+                KnownFonts = true
+            };
             Fonts fonts2 = fonts;
             Font font = new();
             font.Append(new FontSize
@@ -145,8 +153,10 @@ namespace SteelsCAM.CadCam
             fonts2.Append(font);
             fonts2.Append(font2);
             fonts2.Append(font3);
-            Fills fills = new();
-            fills.Count = 3u;
+            Fills fills = new()
+            {
+                Count = 3u
+            };
             Fills fills2 = fills;
             Fill fill = new();
             fill.Append(new PatternFill
@@ -159,8 +169,10 @@ namespace SteelsCAM.CadCam
                 PatternType = PatternValues.Gray125
             });
             Fill fill3 = new();
-            PatternFill patternFill = new();
-            patternFill.PatternType = PatternValues.Solid;
+            PatternFill patternFill = new()
+            {
+                PatternType = PatternValues.Solid
+            };
             PatternFill patternFill2 = patternFill;
             patternFill2.Append(new ForegroundColor
             {
@@ -172,8 +184,10 @@ namespace SteelsCAM.CadCam
             });
             fill3.Append(patternFill2);
             Fill fill4 = new();
-            PatternFill patternFill3 = new();
-            patternFill3.PatternType = PatternValues.Solid;
+            PatternFill patternFill3 = new()
+            {
+                PatternType = PatternValues.Solid
+            };
             PatternFill patternFill4 = patternFill3;
             patternFill4.Append(new ForegroundColor
             {
@@ -185,8 +199,10 @@ namespace SteelsCAM.CadCam
             });
             fill4.Append(patternFill4);
             Fill fill5 = new();
-            PatternFill patternFill5 = new();
-            patternFill5.PatternType = PatternValues.Solid;
+            PatternFill patternFill5 = new()
+            {
+                PatternType = PatternValues.Solid
+            };
             PatternFill patternFill6 = patternFill5;
             patternFill6.Append(new ForegroundColor
             {
@@ -202,8 +218,10 @@ namespace SteelsCAM.CadCam
             fills2.Append(fill3);
             fills2.Append(fill4);
             fills2.Append(fill5);
-            Borders borders = new();
-            borders.Count = 3u;
+            Borders borders = new()
+            {
+                Count = 3u
+            };
             Borders borders2 = borders;
             Border border = new();
             border.Append(new LeftBorder());
@@ -211,17 +229,25 @@ namespace SteelsCAM.CadCam
             border.Append(new TopBorder());
             border.Append(new BottomBorder());
             border.Append(new DiagonalBorder());
-            LeftBorder leftBorder = new();
-            leftBorder.Style = BorderStyleValues.Thin;
+            LeftBorder leftBorder = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             LeftBorder leftBorder2 = leftBorder;
-            RightBorder rightBorder = new();
-            rightBorder.Style = BorderStyleValues.Thin;
+            RightBorder rightBorder = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             RightBorder rightBorder2 = rightBorder;
-            TopBorder topBorder = new();
-            topBorder.Style = BorderStyleValues.Thin;
+            TopBorder topBorder = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             TopBorder topBorder2 = topBorder;
-            BottomBorder bottomBorder = new();
-            bottomBorder.Style = BorderStyleValues.Thin;
+            BottomBorder bottomBorder = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             BottomBorder bottomBorder2 = bottomBorder;
             leftBorder2.Append(new Color
             {
@@ -245,14 +271,20 @@ namespace SteelsCAM.CadCam
             border2.Append(topBorder2);
             border2.Append(bottomBorder2);
             border2.Append(new DiagonalBorder());
-            LeftBorder leftBorder3 = new();
-            leftBorder3.Style = BorderStyleValues.Thin;
+            LeftBorder leftBorder3 = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             LeftBorder leftBorder4 = leftBorder3;
-            TopBorder topBorder3 = new();
-            topBorder3.Style = BorderStyleValues.Thin;
+            TopBorder topBorder3 = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             TopBorder topBorder4 = topBorder3;
-            BottomBorder bottomBorder3 = new();
-            bottomBorder3.Style = BorderStyleValues.Thin;
+            BottomBorder bottomBorder3 = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             BottomBorder bottomBorder4 = bottomBorder3;
             leftBorder4.Append(new Color
             {
@@ -275,8 +307,10 @@ namespace SteelsCAM.CadCam
             borders2.Append(border);
             borders2.Append(border2);
             borders2.Append(border3);
-            CellStyleFormats cellStyleFormats = new();
-            cellStyleFormats.Count = 1u;
+            CellStyleFormats cellStyleFormats = new()
+            {
+                Count = 1u
+            };
             CellStyleFormats cellStyleFormats2 = cellStyleFormats;
             cellStyleFormats2.Append(new CellFormat
             {
@@ -285,19 +319,23 @@ namespace SteelsCAM.CadCam
                 FillId = 0u,
                 BorderId = 0u
             });
-            CellFormats cellFormats = new();
-            cellFormats.Count = 3u;
+            CellFormats cellFormats = new()
+            {
+                Count = 3u
+            };
             CellFormats cellFormats2 = cellFormats;
-            CellFormat cellFormat = new();
-            cellFormat.NumberFormatId = 0u;
-            cellFormat.FontId = 1u;
-            cellFormat.FillId = 2u;
-            cellFormat.BorderId = 1u;
-            cellFormat.FormatId = 0u;
-            cellFormat.ApplyFont = true;
-            cellFormat.ApplyFill = true;
-            cellFormat.ApplyBorder = true;
-            cellFormat.ApplyAlignment = true;
+            CellFormat cellFormat = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 2u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat2 = cellFormat;
             cellFormat2.Append(new Alignment
             {
@@ -305,15 +343,17 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat3 = new();
-            cellFormat3.NumberFormatId = 0u;
-            cellFormat3.FontId = 2u;
-            cellFormat3.FillId = 0u;
-            cellFormat3.BorderId = 1u;
-            cellFormat3.FormatId = 0u;
-            cellFormat3.ApplyFont = true;
-            cellFormat3.ApplyBorder = true;
-            cellFormat3.ApplyAlignment = true;
+            CellFormat cellFormat3 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 2u,
+                FillId = 0u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat4 = cellFormat3;
             cellFormat4.Append(new Alignment
             {
@@ -331,22 +371,30 @@ namespace SteelsCAM.CadCam
             });
             cellFormats2.Append(cellFormat2);
             cellFormats2.Append(cellFormat4);
-            CellStyles cellStyles = new();
-            cellStyles.Count = 1u;
+            CellStyles cellStyles = new()
+            {
+                Count = 1u
+            };
             CellStyles cellStyles2 = cellStyles;
-            CellStyle cellStyle = new();
-            cellStyle.Name = "Normal";
-            cellStyle.FormatId = 0u;
-            cellStyle.BuiltinId = 0u;
+            CellStyle cellStyle = new()
+            {
+                Name = "Normal",
+                FormatId = 0u,
+                BuiltinId = 0u
+            };
             CellStyle cellStyle2 = cellStyle;
             cellStyles2.Append(cellStyle2);
-            DifferentialFormats differentialFormats = new();
-            differentialFormats.Count = 0u;
+            DifferentialFormats differentialFormats = new()
+            {
+                Count = 0u
+            };
             DifferentialFormats differentialFormats2 = differentialFormats;
-            TableStyles tableStyles = new();
-            tableStyles.Count = 0u;
-            tableStyles.DefaultTableStyle = "TableStyleMedium2";
-            tableStyles.DefaultPivotStyle = "PivotStyleMedium9";
+            TableStyles tableStyles = new()
+            {
+                Count = 0u,
+                DefaultTableStyle = "TableStyleMedium2",
+                DefaultPivotStyle = "PivotStyleMedium9"
+            };
             TableStyles tableStyles2 = tableStyles;
             Colors colors = new();
             MruColors mruColors = new();
@@ -383,10 +431,12 @@ namespace SteelsCAM.CadCam
 
         private Worksheet method_2()
         {
-            Worksheet worksheet = new();
-            worksheet.MCAttributes = new MarkupCompatibilityAttributes
+            Worksheet worksheet = new()
             {
-                Ignorable = "x14ac"
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
             };
             Worksheet worksheet2 = worksheet;
             worksheet2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -401,89 +451,117 @@ namespace SteelsCAM.CadCam
                 WorkbookViewId = 0u
             });
             Columns columns = new();
-            Column column = new();
-            column.Min = 1u;
-            column.Max = 1u;
-            column.Width = 5.0;
-            column.CustomWidth = true;
+            Column column = new()
+            {
+                Min = 1u,
+                Max = 1u,
+                Width = 5.0,
+                CustomWidth = true
+            };
             Column column2 = column;
-            Column column3 = new();
-            column3.Min = 2u;
-            column3.Max = 2u;
-            column3.Width = 17.28515625;
-            column3.CustomWidth = true;
+            Column column3 = new()
+            {
+                Min = 2u,
+                Max = 2u,
+                Width = 17.28515625,
+                CustomWidth = true
+            };
             Column column4 = column3;
-            Column column5 = new();
-            column5.Min = 3u;
-            column5.Max = 3u;
-            column5.Width = 17.28515625;
-            column5.CustomWidth = true;
+            Column column5 = new()
+            {
+                Min = 3u,
+                Max = 3u,
+                Width = 17.28515625,
+                CustomWidth = true
+            };
             Column column6 = column5;
-            Column column7 = new();
-            column7.Min = 4u;
-            column7.Max = 4u;
-            column7.Width = 17.28515625;
-            column7.CustomWidth = true;
+            Column column7 = new()
+            {
+                Min = 4u,
+                Max = 4u,
+                Width = 17.28515625,
+                CustomWidth = true
+            };
             Column column8 = column7;
-            Column column9 = new();
-            column9.Min = 5u;
-            column9.Max = 5u;
-            column9.Width = 12.0;
-            column9.CustomWidth = true;
+            Column column9 = new()
+            {
+                Min = 5u,
+                Max = 5u,
+                Width = 12.0,
+                CustomWidth = true
+            };
             Column column10 = column9;
-            Column column11 = new();
-            column11.Min = 6u;
-            column11.Max = 6u;
-            column11.Width = 11.5703125;
-            column11.CustomWidth = true;
+            Column column11 = new()
+            {
+                Min = 6u,
+                Max = 6u,
+                Width = 11.5703125,
+                CustomWidth = true
+            };
             Column column12 = column11;
-            Column column13 = new();
-            column13.Min = 7u;
-            column13.Max = 7u;
-            column13.Width = 11.0;
-            column13.CustomWidth = true;
+            Column column13 = new()
+            {
+                Min = 7u,
+                Max = 7u,
+                Width = 11.0,
+                CustomWidth = true
+            };
             Column column14 = column13;
-            Column column15 = new();
-            column15.Min = 8u;
-            column15.Max = 8u;
-            column15.Width = 10.28515625;
-            column15.CustomWidth = true;
+            Column column15 = new()
+            {
+                Min = 8u,
+                Max = 8u,
+                Width = 10.28515625,
+                CustomWidth = true
+            };
             Column column16 = column15;
-            Column column17 = new();
-            column17.Min = 9u;
-            column17.Max = 9u;
-            column17.Width = 13.28515625;
-            column17.CustomWidth = true;
+            Column column17 = new()
+            {
+                Min = 9u,
+                Max = 9u,
+                Width = 13.28515625,
+                CustomWidth = true
+            };
             Column column18 = column17;
-            Column column19 = new();
-            column19.Min = 10u;
-            column19.Max = 10u;
-            column19.Width = 9.140625;
-            column19.CustomWidth = true;
+            Column column19 = new()
+            {
+                Min = 10u,
+                Max = 10u,
+                Width = 9.140625,
+                CustomWidth = true
+            };
             Column column20 = column19;
-            Column column21 = new();
-            column21.Min = 11u;
-            column21.Max = 11u;
-            column21.Width = 17.5703125;
-            column21.CustomWidth = true;
+            Column column21 = new()
+            {
+                Min = 11u,
+                Max = 11u,
+                Width = 17.5703125,
+                CustomWidth = true
+            };
             Column column22 = column21;
-            Column column23 = new();
-            column23.Min = 12u;
-            column23.Max = 12u;
-            column23.Width = 25.28515625;
-            column23.CustomWidth = true;
+            Column column23 = new()
+            {
+                Min = 12u,
+                Max = 12u,
+                Width = 25.28515625,
+                CustomWidth = true
+            };
             Column column24 = column23;
-            Column column25 = new();
-            column25.Min = 12u;
-            column25.Max = 12u;
-            column25.Width = 25.28515625;
-            column25.CustomWidth = true;
+            Column column25 = new()
+            {
+                Min = 12u,
+                Max = 12u,
+                Width = 25.28515625,
+                CustomWidth = true
+            };
             Column column26 = column25;
-            Column column27 = new();
-            column27.Min = 13u;
-            column27.Max = 13u;
-            column27.Width = 12.0;
-            column27.CustomWidth = true;
+            Column column27 = new()
+            {
+                Min = 13u,
+                Max = 13u,
+                Width = 12.0,
+                CustomWidth = true
+            };
             Column column28 = column27;
             columns.Append(column2);
             columns.Append(column4);
@@ -515,17 +593,19 @@ namespace SteelsCAM.CadCam
 
         private void method_3(List<StockSheetInfo> list_0, SheetData sheetData_0, Dictionary<string, string> dictionary_0)
         {
-            class2230_0.method_1(bool_0: true);
-            class2230_0.method_1(bool_0: true);
-            Row row = new();
-            row.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row.Spans = new ListValue<StringValue>
+            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
+            Row row = new()
             {
-                InnerText = "1:12"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:12"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row.Height = doubleValue_0;
-            row.CustomHeight = true;
-            row.DyDescent = 0.25;
             Row row2 = row;
             row2.Append(method_5(class2230_0.method_0(), 1, "#"));
             row2.Append(method_5(class2230_0.method_3(), 1, dictionary_0["Code"]));
@@ -544,16 +624,18 @@ namespace SteelsCAM.CadCam
             sheetData_0.Append(row2);
             for (int i = 0; i < list_0.Count; i++)
             {
-                class2230_0.method_1(bool_0: true);
-                Row row3 = new();
-                row3.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row3.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row3 = new()
                 {
-                    InnerText = "1:12"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:12"
+                    },
+                    Height = doubleValue_1,
+                    CustomHeight = true,
+                    DyDescent = 0.25
                 };
-                row3.Height = doubleValue_1;
-                row3.CustomHeight = true;
-                row3.DyDescent = 0.25;
                 Row row4 = row3;
                 row4.Append(method_6(class2230_0.method_0(), 2, CellValues.Number, (i + 1).ToString()));
                 row4.Append(method_5(class2230_0.method_3(), 2, list_0[i].Code));
@@ -580,11 +662,13 @@ namespace SteelsCAM.CadCam
 
         private Cell method_6(string string_0, int int_0, CellValues cellValues_0, string string_1)
         {
-            Cell cell = new();
-            cell.CellReference = string_0;
-            cell.StyleIndex = Convert.ToUInt32(int_0);
-            cell.DataType = cellValues_0;
-            cell.CellValue = new CellValue(string_1);
+            Cell cell = new()
+            {
+                CellReference = string_0,
+                StyleIndex = Convert.ToUInt32(int_0),
+                DataType = cellValues_0,
+                CellValue = new CellValue(string_1)
+            };
             return cell;
         }
     }

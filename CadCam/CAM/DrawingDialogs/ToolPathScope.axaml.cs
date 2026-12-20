@@ -35,8 +35,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        internal void FocusSelectedChoice() =>
-            (rbtnApplyForThisSheetOnly.IsChecked == true ? rbtnApplyForThisSheetOnly : rbtnApplyForAllSheets).Focus();
+        internal void FocusSelectedChoice()
+        {
+            _ = (rbtnApplyForThisSheetOnly.IsChecked == true ? rbtnApplyForThisSheetOnly : rbtnApplyForAllSheets).Focus();
+        }
 
         private void btnApply_Click(object sender, RoutedEventArgs e)
         {
@@ -46,6 +48,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
     }
 }

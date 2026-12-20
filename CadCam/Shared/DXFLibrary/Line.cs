@@ -6,97 +6,52 @@ namespace DXFLibrary
 {
     public class Line : Entity
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private short short_0;
-
+        [field: CompilerGenerated]
         public double StartX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double StartY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double EndX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double EndY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public short Color
         {
             [CompilerGenerated]
-            get
-            {
-                return short_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                short_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public Line(string string_3, double double_4, double double_5, double double_6, double double_7, short short_1, double double_8, double double_9, double double_10)
             : this(string_3, double_4, double_5, double_6, double_7, short_1)
         {
-            method_5(new Data(210, double_8));
-            method_5(new Data(220, double_9));
-            method_5(new Data(230, double_10));
+            _ = method_5(new Data(210, double_8));
+            _ = method_5(new Data(220, double_9));
+            _ = method_5(new Data(230, double_10));
         }
 
         public Line(string string_3, double double_4, double double_5, double double_6, double double_7, short short_1, string string_4 = "")

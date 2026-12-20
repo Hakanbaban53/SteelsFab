@@ -24,10 +24,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Insert;
 
-        public override int MaxDrawingPoints
-        {
-            get => 1;
-        }
+        public override int MaxDrawingPoints => 1;
 
         private InsertTool(InsertParameter insertParameter_0)
         {
@@ -46,7 +43,7 @@ namespace SteelsCAM.CadCam
                 return [];
             }
 
-            List<EndPointsInfo> endpoints = new();
+            List<EndPointsInfo> endpoints = [];
             foreach (IDrawObject insertObject in InsertParam.InsertObjects)
             {
                 if (insertObject?.GetEndPointsInfo() is { } childEndpoints)
@@ -97,24 +94,21 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            return InsertParam.InsertObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.GetPointInShape(canvas, point));
+            return InsertParam.InsertObjects.Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             int int_0 = -1;
-            InsertParam.InsertObjects.Any((IDrawObject idrawObject_0) => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
+            _ = InsertParam.InsertObjects.Any(idrawObject_0 => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
             return int_0;
         }
 
         public override UnitPoint GetCenterPoint()
         {
-            if (InsertParam.InsertObjects == null || InsertParam.InsertObjects.Count == 0)
-            {
-                return UnitPoint.Empty;
-            }
-
-            return RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangleLight(InsertParam.InsertObjects));
+            return InsertParam.InsertObjects == null || InsertParam.InsertObjects.Count == 0
+                ? UnitPoint.Empty
+                : RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangleLight(InsertParam.InsertObjects));
         }
 
         public Block GetDXFBlock()
@@ -125,7 +119,7 @@ namespace SteelsCAM.CadCam
             block.SetLayer("Insert");
             foreach (IDrawObject insertObject in InsertParam.InsertObjects)
             {
-                block.method_0(insertObject.GetDXFEntity());
+                _ = block.method_0(insertObject.GetDXFEntity());
             }
             block.data_1 = new DXFLibrary.Data(0, CommonEnums.eDXFSections.ENDBLK);
             return block;
@@ -153,15 +147,11 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            if (InsertParam.InsertObjects == null)
-            {
-                return [];
-            }
-
-            return InsertParam.InsertObjects
+            return InsertParam.InsertObjects == null
+                ? []
+                : [.. InsertParam.InsertObjects
                 .Where(insertObject => insertObject != null)
-                .SelectMany(insertObject => insertObject.GetPolylinePoints(isAllPoints) ?? [])
-                .ToArray();
+                .SelectMany(insertObject => insertObject.GetPolylinePoints(isAllPoints) ?? [])];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -203,8 +193,8 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                double double_ = InsertParam.InsertObjects.Min((IDrawObject idrawObject_0) => idrawObject_0.Minimum().XWhole);
-                double double_2 = InsertParam.InsertObjects.Min((IDrawObject idrawObject_0) => idrawObject_0.Minimum().YWhole);
+                double double_ = InsertParam.InsertObjects.Min(idrawObject_0 => idrawObject_0.Minimum().XWhole);
+                double double_2 = InsertParam.InsertObjects.Min(idrawObject_0 => idrawObject_0.Minimum().YWhole);
                 return new UnitPoint(double_, double_2);
             }
             catch
@@ -217,8 +207,8 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                double double_ = InsertParam.InsertObjects.Max((IDrawObject idrawObject_0) => idrawObject_0.Maximum().XWhole);
-                double double_2 = InsertParam.InsertObjects.Max((IDrawObject idrawObject_0) => idrawObject_0.Maximum().YWhole);
+                double double_ = InsertParam.InsertObjects.Max(idrawObject_0 => idrawObject_0.Maximum().XWhole);
+                double double_2 = InsertParam.InsertObjects.Max(idrawObject_0 => idrawObject_0.Maximum().YWhole);
                 return new UnitPoint(double_, double_2);
             }
             catch
@@ -229,7 +219,7 @@ namespace SteelsCAM.CadCam
 
         public override void Move(UnitPoint offSet)
         {
-            InsertParam.InsertObjects.ForEach((IDrawObject idrawObject_0) =>
+            InsertParam.InsertObjects.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.Move(offSet);
             });
@@ -238,7 +228,7 @@ namespace SteelsCAM.CadCam
 
         public override void RotateShape(double degree, UnitPoint referencePoint)
         {
-            InsertParam.InsertObjects.ForEach((IDrawObject idrawObject_0) =>
+            InsertParam.InsertObjects.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.RotateShape(degree, referencePoint);
             });

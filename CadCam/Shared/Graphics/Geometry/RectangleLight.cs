@@ -30,41 +30,11 @@ namespace SteelsCAM.DrawingGeometry
 
         public double Height => Bottom - Top;
 
-        public bool IsEmpty
-        {
-            get
-            {
-                if (double.IsNaN(Left) && double.IsNaN(Top) && double.IsNaN(Right))
-                {
-                    return double.IsNaN(Bottom);
-                }
-                return false;
-            }
-        }
+        public bool IsEmpty => double.IsNaN(Left) && double.IsNaN(Top) && double.IsNaN(Right) && double.IsNaN(Bottom);
 
-        public bool IsZero
-        {
-            get
-            {
-                if (Left == 0.0 && Top == 0.0 && Right == 0.0)
-                {
-                    return Bottom == 0.0;
-                }
-                return false;
-            }
-        }
+        public bool IsZero => Left == 0.0 && Top == 0.0 && Right == 0.0 && Bottom == 0.0;
 
-        public bool IsNull
-        {
-            get
-            {
-                if (double.IsPositiveInfinity(Left) && double.IsPositiveInfinity(Top) && double.IsPositiveInfinity(Right))
-                {
-                    return double.IsPositiveInfinity(Bottom);
-                }
-                return false;
-            }
-        }
+        public bool IsNull => double.IsPositiveInfinity(Left) && double.IsPositiveInfinity(Top) && double.IsPositiveInfinity(Right) && double.IsPositiveInfinity(Bottom);
 
         public RectangleLight(double double_0, double double_1, double double_2, double double_3)
         {
@@ -107,20 +77,12 @@ namespace SteelsCAM.DrawingGeometry
             {
                 return false;
             }
-            if (double_0 > Right)
-            {
-                return false;
-            }
-            return double_1 <= Bottom;
+            return double_0 <= Right && double_1 <= Bottom;
         }
 
         public bool Contains(RectangleLight rectangleLight_0)
         {
-            if (Contains(rectangleLight_0.Left, rectangleLight_0.Top))
-            {
-                return Contains(rectangleLight_0.Right, rectangleLight_0.Bottom);
-            }
-            return false;
+            return Contains(rectangleLight_0.Left, rectangleLight_0.Top) && Contains(rectangleLight_0.Right, rectangleLight_0.Bottom);
         }
 
         public bool Contains(ref double double_0, ref double double_1)
@@ -133,20 +95,12 @@ namespace SteelsCAM.DrawingGeometry
             {
                 return false;
             }
-            if (double_0 > Right)
-            {
-                return false;
-            }
-            return double_1 <= Bottom;
+            return double_0 <= Right && double_1 <= Bottom;
         }
 
         public bool Contains(ref RectangleLight rectangleLight_0)
         {
-            if (Contains(ref rectangleLight_0.Left, ref rectangleLight_0.Top))
-            {
-                return Contains(ref rectangleLight_0.Right, ref rectangleLight_0.Bottom);
-            }
-            return false;
+            return Contains(ref rectangleLight_0.Left, ref rectangleLight_0.Top) && Contains(ref rectangleLight_0.Right, ref rectangleLight_0.Bottom);
         }
 
         public bool ContainsIn4Precision(ref double double_0, ref double double_1)
@@ -161,38 +115,24 @@ namespace SteelsCAM.DrawingGeometry
             {
                 return false;
             }
-            if (num > Math.Round(Right, 4))
-            {
-                return false;
-            }
-            return num2 <= Math.Round(Bottom, 4);
+            return num > Math.Round(Right, 4) ? false : num2 <= Math.Round(Bottom, 4);
         }
 
         public bool ContainsIn4Precision(ref RectangleLight rectangleLight_0)
         {
-            if (ContainsIn4Precision(ref rectangleLight_0.Left, ref rectangleLight_0.Top))
-            {
-                return ContainsIn4Precision(ref rectangleLight_0.Right, ref rectangleLight_0.Bottom);
-            }
-            return false;
+            return ContainsIn4Precision(ref rectangleLight_0.Left, ref rectangleLight_0.Top) && ContainsIn4Precision(ref rectangleLight_0.Right, ref rectangleLight_0.Bottom);
         }
 
         public bool IntersectsWith(RectangleLight rectangleLight_0)
         {
-            if (rectangleLight_0.Left < Right && Left < rectangleLight_0.Right && rectangleLight_0.Top < Bottom)
-            {
-                return Top < rectangleLight_0.Bottom;
-            }
-            return false;
+            return rectangleLight_0.Left < Right && Left < rectangleLight_0.Right && rectangleLight_0.Top < Bottom && Top < rectangleLight_0.Bottom;
         }
 
         public static RectangleLight Intersect(RectangleLight rectangleLight_0, RectangleLight rectangleLight_1)
         {
-            if (rectangleLight_0.IntersectsWith(rectangleLight_1))
-            {
-                return FromLTRB(Math.Max(rectangleLight_0.Left, rectangleLight_1.Left), Math.Max(rectangleLight_0.Top, rectangleLight_1.Top), Math.Min(rectangleLight_0.Right, rectangleLight_1.Right), Math.Min(rectangleLight_0.Bottom, rectangleLight_1.Bottom));
-            }
-            return Empty;
+            return rectangleLight_0.IntersectsWith(rectangleLight_1)
+                ? FromLTRB(Math.Max(rectangleLight_0.Left, rectangleLight_1.Left), Math.Max(rectangleLight_0.Top, rectangleLight_1.Top), Math.Min(rectangleLight_0.Right, rectangleLight_1.Right), Math.Min(rectangleLight_0.Bottom, rectangleLight_1.Bottom))
+                : Empty;
         }
 
         public void Offset(double double_0, double double_1)

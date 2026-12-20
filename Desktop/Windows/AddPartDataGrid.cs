@@ -11,51 +11,18 @@ namespace SteelsCAM.Desktop
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
-        private List<IDrawObject> list_0 = new();
-
-        private string string_0 = ShapeHelper.TransparentColor;
-
-        private ExtraInfo extraInfo_0;
-
-        [CompilerGenerated]
-        private string string_1;
-
         [CompilerGenerated]
         private int int_0;
 
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_1;
-
-        [CompilerGenerated]
-        private string string_2;
-
-        public string ShapeName
-        {
-            [CompilerGenerated]
-            get
-            {
-                return string_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_1 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public string ShapeName { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
         public int Quantity
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
+            get => int_0;
             [CompilerGenerated]
             set
             {
@@ -67,94 +34,38 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        public double Height
-        {
-            [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public double Height { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        public double Width
-        {
-            [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public double Width { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        public List<IDrawObject> DrawingShapes
-        {
-            [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public List<IDrawObject> DrawingShapes { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        public List<IDrawObject> OffsetDrawingShapes => list_0;
+        public List<IDrawObject> OffsetDrawingShapes { get; private set; } = [];
 
-        public string FilePath
-        {
-            [CompilerGenerated]
-            get
-            {
-                return string_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_2 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public string FilePath { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
         internal string SourceFilePath { get; init; }
 
-        public string DrawingFillColor
-        {
-            get
-            {
-                return string_0;
-            }
-            set
-            {
-                string_0 = value;
-            }
-        }
+        public string DrawingFillColor { get; set; } = ShapeHelper.TransparentColor;
 
-        public ExtraInfo Notes
-        {
-            get
-            {
-                return extraInfo_0;
-            }
-            set
-            {
-                extraInfo_0 = value;
-            }
-        }
+        public ExtraInfo Notes { get; set; }
 
         public void Dispose()
         {
             DrawingShapes = null;
-            list_0 = null;
+            OffsetDrawingShapes = null;
         }
     }
 }

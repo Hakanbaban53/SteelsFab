@@ -26,14 +26,11 @@ namespace SteelsCAM.CadCam
         private double mAngle;
 
         [ProtoMember(5, AsReference = true, IsRequired = true)]
-        private List<IDrawObject> mDrawingObjects = new();
+        private List<IDrawObject> mDrawingObjects = [];
 
         public double Height
         {
-            get
-            {
-                return mHeight;
-            }
+            get => mHeight;
             set
             {
                 if (!mHeight.EqualsInPrecision4(value))
@@ -47,10 +44,7 @@ namespace SteelsCAM.CadCam
 
         public double Width
         {
-            get
-            {
-                return mWidth;
-            }
+            get => mWidth;
             set
             {
                 if (!mWidth.EqualsInPrecision4(value))
@@ -68,10 +62,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint StartPoint
         {
-            get
-            {
-                return mStartPoint;
-            }
+            get => mStartPoint;
             set
             {
                 if (!mStartPoint.IsEqual(value))
@@ -89,10 +80,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Angle")]
         public double Angle
         {
-            get
-            {
-                return mAngle;
-            }
+            get => mAngle;
             set
             {
                 mAngle = value;
@@ -116,12 +104,12 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                List<UnitPoint> unitPoints = new();
-                DrawingObjects.ForEach((IDrawObject p) =>
+                List<UnitPoint> unitPoints = [];
+                DrawingObjects.ForEach(p =>
                 {
                     unitPoints.AddRange(p.ShapeParam.Points);
                 });
-                return unitPoints.ToArray();
+                return [.. unitPoints];
             }
             set
             {
@@ -145,15 +133,6 @@ namespace SteelsCAM.CadCam
         public OvalParameter(UnitPoint centerPoint)
         {
             StartPoint = centerPoint;
-        }
-
-        [ProtoAfterDeserialization]
-        private void OnProtoDeserialized()
-        {
-            if (mDrawingObjects == null)
-            {
-                mDrawingObjects = new List<IDrawObject>();
-            }
         }
 
         public override void ChangeParameterOrder()
@@ -180,7 +159,7 @@ namespace SteelsCAM.CadCam
         public override void AddOffset(UnitPoint offset)
         {
             StartPoint += offset;
-            DrawingObjects.ForEach((IDrawObject drawing) =>
+            DrawingObjects.ForEach(drawing =>
             {
                 drawing.ShapeParam.AddOffset(offset);
             });
@@ -211,15 +190,11 @@ namespace SteelsCAM.CadCam
             double num4 = movingPoint.YWhole;
             if (num > num3)
             {
-                double num5 = num;
-                num = num3;
-                num3 = num5;
+                (num3, num) = (num, num3);
             }
             if (num2 > num4)
             {
-                double num6 = num2;
-                num2 = num4;
-                num4 = num6;
+                (num4, num2) = (num2, num4);
             }
             UnitPoint startPoint2 = new(num, num2);
             double num7 = num3 - num;
@@ -242,14 +217,16 @@ namespace SteelsCAM.CadCam
             ArcParameter arcParameter2 = new(c2, num, 270.0, 450.0);
             LineParameter shapeParam = new(arcParameter2.StartPoint, arcParameter.EndPoint);
             LineParameter shapeParam2 = new(arcParameter.StartPoint, arcParameter2.EndPoint);
-            List<IDrawObject> list = new();
-            list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam2));
-            list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter));
-            list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam));
-            list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter2));
+            List<IDrawObject> list =
+            [
+                ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam2),
+                ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter),
+                ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam),
+                ShapeFactory.CreateShape(CommonEnums.eShape.Arc, arcParameter2),
+            ];
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             UnitPoint refPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-            list.ForEach((IDrawObject p) =>
+            list.ForEach(p =>
             {
                 p.RotateShape(Angle, refPoint);
             });

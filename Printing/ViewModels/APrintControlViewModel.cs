@@ -168,16 +168,22 @@ namespace SteelsCAM.Printing.ViewModels
             return window;
         }
 
-        internal Task InitializePreviewAsync() => UpdatePreviewAsync(InitializePropertiesAsync);
+        internal Task InitializePreviewAsync()
+        {
+            return UpdatePreviewAsync(InitializePropertiesAsync);
+        }
 
         protected abstract void ResetScale();
         protected abstract void ReloadPreview();
 
-        protected Task UpdatePreviewAsync(Action update = null) => UpdatePreviewAsync(() =>
+        protected Task UpdatePreviewAsync(Action update = null)
+        {
+            return UpdatePreviewAsync(() =>
         {
             update?.Invoke();
             return Task.CompletedTask;
         });
+        }
 
         private async Task UpdatePreviewAsync(Func<Task> update)
         {

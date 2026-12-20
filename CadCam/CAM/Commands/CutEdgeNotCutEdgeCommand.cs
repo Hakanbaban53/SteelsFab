@@ -12,38 +12,20 @@ namespace SteelsCAM.CadCam.Command
 {
     public class CutEdgeNotCutEdgeCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private bool bool_3;
-
-        [CompilerGenerated]
-        private CommonEnums.SelectionMode selectionMode_0;
-
+        [field: CompilerGenerated]
         private bool _IsCutEdgeMode
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private CommonEnums.SelectionMode _SelectionMode
         {
             [CompilerGenerated]
-            get
-            {
-                return selectionMode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                selectionMode_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public CutEdgeNotCutEdgeCommand(bool bool_4)
@@ -88,15 +70,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 string_ = (!IsCutEdgeMode()) ? CurrentCanvas.GetStatusBarMessage("SELECT_AN_EDGE_NOT_TO_CUT") : CurrentCanvas.GetStatusBarMessage("SELECT_AN_EDGE_TO_CUT");
                 string statusBarMessage = CurrentCanvas.GetStatusBarMessage("SELECTION_MODE");
-                string empty2;
-                if (GetSelectionMode() != CommonEnums.SelectionMode.Part)
-                {
-                    empty2 = (GetSelectionMode() != CommonEnums.SelectionMode.Contour) ? CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_EDGE") : CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_CONTOUR");
-                }
-                else
-                {
-                    empty2 = CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_PART");
-                }
+                string empty2 = GetSelectionMode() != CommonEnums.SelectionMode.Part
+                    ? (GetSelectionMode() != CommonEnums.SelectionMode.Contour) ? CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_EDGE") : CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_CONTOUR")
+                    : CurrentCanvas.GetStatusBarMessage("SELECTION_MODE_PART");
                 statusBarMessage = $"{statusBarMessage}: {empty2}";
                 string_ = $"{string_} | {statusBarMessage}";
             }
@@ -122,12 +98,11 @@ namespace SteelsCAM.CadCam.Command
         {
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
             List<IDrawObject> hitObjects = wPFCamCanvas.DataModel.GetHitObjects(wPFCamCanvas, MousePoint);
-            if (hitObjects == null || hitObjects.Count == 0 || !(hitObjects.First() is CAMShapeTool))
+            if (hitObjects == null || hitObjects.Count == 0 || hitObjects.First() is not CAMShapeTool)
             {
                 return;
             }
-            CAMShapeTool camshapeTool_0 = hitObjects.First() as CAMShapeTool;
-            if (camshapeTool_0 == null)
+            if (hitObjects.First() is not CAMShapeTool camshapeTool_0)
             {
                 return;
             }
@@ -172,9 +147,9 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list = null;
             if (camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list = (from cAMShapeTool2 in wPFCamCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
+                list = [.. from cAMShapeTool2 in wPFCamCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                         where cAMShapeTool2.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && cAMShapeTool2 != camshapeTool_0
-                        select cAMShapeTool2).ToList();
+                        select cAMShapeTool2];
                 if (list != null && list.Count > 0)
                 {
                     for (int num = 0; num < list.Count; num++)
@@ -186,7 +161,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                         List<CloseShapeTool> closedShapeInnerObjects2 = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects;
-                        method_2(cAMShapeTool, closedShapeOuterLayer2);
+                        _ = method_2(cAMShapeTool, closedShapeOuterLayer2);
                         if (closedShapeInnerObjects2 == null || closedShapeInnerObjects2.Count <= 0)
                         {
                             continue;
@@ -196,7 +171,7 @@ namespace SteelsCAM.CadCam.Command
                             CloseShapeTool closeShapeTool2 = closedShapeInnerObjects2[num2];
                             if (closeShapeTool2 != null)
                             {
-                                method_2(cAMShapeTool, closeShapeTool2);
+                                _ = method_2(cAMShapeTool, closeShapeTool2);
                             }
                         }
                     }
@@ -208,7 +183,7 @@ namespace SteelsCAM.CadCam.Command
                 camshapeTool_0.InvalidateOverlayGeometry();
                 if (list != null && list.Count > 0)
                 {
-                    list.ForEach((CAMShapeTool cAMShapeTool2) =>
+                    list.ForEach(cAMShapeTool2 =>
                     {
                         cAMShapeTool2.InvalidateOverlayGeometry();
                     });
@@ -262,9 +237,9 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list = null;
             if (closeShapeTool_.IsOuterShape && class2133_0.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list = (from camshapeTool_0 in wPFCamCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
+                list = [.. from camshapeTool_0 in wPFCamCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                         where camshapeTool_0.CommoncutGroupId == class2133_0.CAMShapeTool_0.CommoncutGroupId && camshapeTool_0 != class2133_0.CAMShapeTool_0
-                        select camshapeTool_0).ToList();
+                        select camshapeTool_0];
             }
             if (list != null && list.Count > 0)
             {
@@ -293,7 +268,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                     class2133_0.CAMShapeTool_0.InvalidateOverlayGeometry();
-                    list.ForEach((CAMShapeTool camshapeTool_0) =>
+                    list.ForEach(camshapeTool_0 =>
                     {
                         camshapeTool_0.InvalidateOverlayGeometry();
                     });
@@ -375,15 +350,14 @@ namespace SteelsCAM.CadCam.Command
             }
             @class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
             CAMShapeTool camshapeTool_0 = class2.CAMShapeTool_0;
-            List<IUndoRedoBase> list2 = new();
-            list2.Add(new UndoRedoCutEdgeNotCutEdge(camshapeTool_0.UniqueID, closeShapeTool_.Id, list));
+            List<IUndoRedoBase> list2 = [new UndoRedoCutEdgeNotCutEdge(camshapeTool_0.UniqueID, closeShapeTool_.Id, list)];
             List<IUndoRedoBase> list3 = list2;
             List<CAMShapeTool> list4 = null;
             if (closeShapeTool_.IsOuterShape && camshapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list4 = (from cAMShapeTool2 in wPFCamCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
+                list4 = [.. from cAMShapeTool2 in wPFCamCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                          where cAMShapeTool2.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && cAMShapeTool2 != camshapeTool_0
-                         select cAMShapeTool2).ToList();
+                         select cAMShapeTool2];
                 if (list4 != null && list4.Count > 0)
                 {
                     for (int num2 = 0; num2 < list4.Count; num2++)
@@ -401,9 +375,9 @@ namespace SteelsCAM.CadCam.Command
                         List<IDrawObject> list5 = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId(bool_0: true);
                         if (drawObject.ObjectType == CommonEnums.eShape.Line && (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore || drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider))
                         {
-                            List<LineTool> list6 = (from lineTool_1 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>()
-                                                    where lineTool_1.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore || lineTool_1.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider
-                                                    select lineTool_1).ToList();
+                            List<LineTool> list6 = [.. from lineTool_1 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>()
+                                                    where lineTool_1.OperationMode.Mode is CommonEnums.eOperationMode.CommoncutIgnore or CommonEnums.eOperationMode.CommonCutConsider
+                                                       select lineTool_1];
                             if (list6 != null && list6.Count > 0)
                             {
                                 LineParameter line = drawObject.ShapeParam as LineParameter;
@@ -469,7 +443,7 @@ namespace SteelsCAM.CadCam.Command
             camshapeTool_0.InvalidateOverlayGeometry();
             if (list4 != null && list4.Count > 0)
             {
-                list4.ForEach((CAMShapeTool cAMShapeTool2) =>
+                list4.ForEach(cAMShapeTool2 =>
                 {
                     cAMShapeTool2.InvalidateOverlayGeometry();
                 });
@@ -479,8 +453,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_4(CAMShapeTool camshapeTool_0, ToolPath toolPath_0)
         {
-            List<CAMShapeTool> list = new();
-            list.Add(camshapeTool_0);
+            List<CAMShapeTool> list = [camshapeTool_0];
             if (!LoopHelper.IsToolPathExist(list, toolPath_0))
             {
                 return false;

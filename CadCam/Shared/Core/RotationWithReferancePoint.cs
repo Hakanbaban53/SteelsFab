@@ -8,12 +8,7 @@ namespace SteelsCAM.CadCam
     [Description("Expand to see the Rotation Degree")]
     public class RotationWithReferancePoint
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private UnitPoint unitPoint_0;
-
+        [field: CompilerGenerated]
         [DefaultValue(0)]
         [LocCategory("Rotation")]
         [LocalizedDisplayName("Degree")]
@@ -22,15 +17,8 @@ namespace SteelsCAM.CadCam
         public double Degree
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
     }

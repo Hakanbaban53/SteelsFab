@@ -24,21 +24,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : base(newLeadPointInput_0.GetLeadSettings(), bool_0)
         {
             IsLiloPointOnShapeDifferent = true;
-            if (bool_0)
-            {
-                CuttingDirection = CommonEnums.eRotationDirection.CCW;
-            }
-            else
-            {
-                CuttingDirection = CommonEnums.eRotationDirection.CW;
-            }
+            CuttingDirection = bool_0 ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
             CloseShapeTool closeShapeTool = newLeadPointInput_0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
             List<CAMShapeTool> nestedShapes = newLeadPointInput_0.NestedShapes;
             bool bool_2 = newLeadPointInput_0.IsAllowedToValidate;
             CamShape = targetCamShape;
-            DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
+            DrawObjects = [.. closeShapeTool.CloseShapeParam.DrawingObjects.Select(idrawObject_0 => idrawObject_0.Clone())];
             OriginalDrawObject = closeShapeTool;
             IsOuterLead = !bool_0;
             bool useManualLeadInLeadOutSettings = newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings;
@@ -97,8 +90,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         protected override LeadPoint CloneMember()
         {
-            MicroJointLeadPoint microJointLeadPoint = new(this);
-            microJointLeadPoint.CuttingDirection = CuttingDirection;
+            MicroJointLeadPoint microJointLeadPoint = new(this)
+            {
+                CuttingDirection = CuttingDirection
+            };
             return microJointLeadPoint;
         }
 
@@ -113,27 +108,24 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
             LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
-            UnitPoint liPointOnShape = LiPointOnShape;
-            LiPointOnShape = LoPointOnShape;
-            LoPointOnShape = liPointOnShape;
+            (LoPointOnShape, LiPointOnShape) = (LiPointOnShape, LoPointOnShape);
             return base.Mirror(axisForFlip, flipType);
         }
 
         private static bool smethod_25(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool> func_0)
         {
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
-            leadPoint_0.DrawObjects.Any((IDrawObject drawObject2) => drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
+            _ = leadPoint_0.DrawObjects.Any(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
             string id = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> list = new();
-            list.AddRange(drawingObjects);
+            List<IDrawObject> list = [.. drawingObjects];
             CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
             closeShapeTool2.Id = id;
             closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list);
             leadPoint_0.DrawObjects.Clear();
             leadPoint_0.DrawObjects.AddRange(list);
-            list = list.Where((IDrawObject idrawObject_2) => !LeadHelper.HasMicroJoint(idrawObject_2)).ToList();
+            list = [.. list.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list.First();
             IDrawObject drawObject = list.Last();
             UnitPoint unitPoint_ = smethod_28(idrawObject_);
@@ -141,7 +133,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag;
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
-                func_0();
+                _ = func_0();
                 if (Class206.bool_3)
                 {
                     flag = true;
@@ -169,7 +161,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 if (bool_0 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0) && func_0 != null)
                 {
-                    func_0();
+                    _ = func_0();
                     if (!Class206.bool_3)
                     {
                         return false;
@@ -192,7 +184,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             leadPoint_0.CuttingDrawingObjects.Clear();
             leadPoint_0.CuttingDrawingObjects.AddRange(list_1);
-            list_1 = list_1.Where((IDrawObject idrawObject_2) => !LeadHelper.HasMicroJoint(idrawObject_2)).ToList();
+            list_1 = [.. list_1.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list_1.First();
             IDrawObject drawObject = list_1.Last();
             UnitPoint unitPoint_ = smethod_28(idrawObject_);
@@ -211,7 +203,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag;
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
-                func_0();
+                _ = func_0();
                 if (Class206.bool_3)
                 {
                     flag = true;
@@ -239,7 +231,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 if (bool_0 && LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(leadPoint_0, list_0) && func_0 != null)
                 {
-                    func_0();
+                    _ = func_0();
                     if (!Class206.bool_3)
                     {
                         return false;
@@ -256,19 +248,18 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private static bool smethod_27(LeadPoint leadPoint_0, List<CAMShapeTool> list_0, ref bool bool_0, bool bool_1, CloseShapeTool closeShapeTool_0, Configuration configuration_0, bool bool_2, Func<bool> func_0)
         {
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
-            leadPoint_0.DrawObjects.Any((IDrawObject drawObject2) => drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
+            _ = leadPoint_0.DrawObjects.Any(drawObject2 => drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
             string id = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             leadPoint_0.IsOuterLead = !bool_1;
-            List<IDrawObject> list = new();
-            list.AddRange(drawingObjects);
+            List<IDrawObject> list = [.. drawingObjects];
             CloseShapeTool closeShapeTool2 = (CloseShapeTool)closeShapeTool.Clone();
             closeShapeTool2.Id = id;
             closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list);
             leadPoint_0.DrawObjects.Clear();
             leadPoint_0.DrawObjects.AddRange(list);
-            list = list.Where((IDrawObject idrawObject_2) => !LeadHelper.HasMicroJoint(idrawObject_2)).ToList();
+            list = [.. list.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list.First();
             IDrawObject drawObject = list.Last();
             UnitPoint unitPoint_ = smethod_28(idrawObject_);
@@ -276,7 +267,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag;
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
-                func_0();
+                _ = func_0();
                 if (Class206.bool_3)
                 {
                     flag = true;
@@ -309,7 +300,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 if (bool_0 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0))
                 {
-                    LeadHelper.WarnLeadIntersectsWithNestedShapes();
+                    _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                     if (!Class206.bool_3)
                     {
                         throw new NotImplementedException();
@@ -328,9 +319,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             _ = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             leadPoint_0.IsOuterLead = !bool_1;
-            List<IDrawObject> list = new();
-            list.AddRange(drawingObjects);
-            list = list.Where((IDrawObject idrawObject_2) => !LeadHelper.HasMicroJoint(idrawObject_2)).ToList();
+            List<IDrawObject> list = [.. drawingObjects];
+            list = [.. list.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list.First();
             IDrawObject drawObject = list.Last();
             UnitPoint unitPoint_ = smethod_28(idrawObject_);
@@ -338,7 +328,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag;
             if (!(flag = GetLeadInOut(idrawObject_, drawObject, closeShapeTool_0, leadPoint_0, unitPoint_, unitPoint_2, bool_1, configuration_0, bool_2)) && func_0 != null)
             {
-                func_0();
+                _ = func_0();
                 if (Class206.bool_3)
                 {
                     flag = true;
@@ -371,7 +361,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 if (bool_0 && LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, list_0))
                 {
-                    LeadHelper.WarnLeadIntersectsWithNestedShapes();
+                    _ = LeadHelper.WarnLeadIntersectsWithNestedShapes();
                     if (!Class206.bool_3)
                     {
                         throw new NotImplementedException();
@@ -388,13 +378,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             leadPoint_0.LiPointOnShape = unitPoint_0;
             leadPoint_0.IsOuterLead = !bool_0;
-            if (!(idrawObject_0 is LineTool) && !(idrawObject_0 is CurveTool))
+            if (idrawObject_0 is not LineTool and not CurveTool)
             {
                 throw new NotImplementedException();
             }
             smethod_31(idrawObject_0, leadPoint_0, bool_0, configuration_0, bool_1);
             leadPoint_0.LoPointOnShape = unitPoint_1;
-            if (!(idrawObject_1 is LineTool) && !(idrawObject_1 is CurveTool))
+            if (idrawObject_1 is not LineTool and not CurveTool)
             {
                 throw new NotImplementedException();
             }
@@ -416,11 +406,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return (idrawObject_0 as ArcTool).ArcParam.StartPoint;
             }
-            if (idrawObject_0 is CircleTool)
-            {
-                return (idrawObject_0 as CircleTool).CircleParam.CenterPoint;
-            }
-            return UnitPoint.Null;
+            return idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
         }
 
         private static UnitPoint smethod_29(IDrawObject idrawObject_0)
@@ -437,21 +423,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return (idrawObject_0 as ArcTool).ArcParam.EndPoint;
             }
-            if (idrawObject_0 is CircleTool)
-            {
-                return (idrawObject_0 as CircleTool).CircleParam.CenterPoint;
-            }
-            return UnitPoint.Null;
+            return idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
         }
 
         private static void smethod_30(LeadPoint leadPoint_0, Configuration configuration_0)
         {
             if (LeadHelper.smethod_108(leadPoint_0))
             {
-                if (configuration_0 == null)
-                {
-                    configuration_0 = Configuration.GetConfiguration();
-                }
+                configuration_0 ??= Configuration.GetConfiguration();
                 LeadHelper.smethod_110(leadPoint_0, Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }

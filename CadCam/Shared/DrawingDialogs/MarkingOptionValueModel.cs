@@ -21,10 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public string MarkDrillingPoint
         {
-            get
-            {
-                return string_1;
-            }
+            get => string_1;
             set
             {
                 string_1 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
@@ -34,10 +31,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public string PierceDrillingPoint
         {
-            get
-            {
-                return string_2;
-            }
+            get => string_2;
             set
             {
                 string_2 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
@@ -47,10 +41,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public string MarkCirclePoint
         {
-            get
-            {
-                return string_3;
-            }
+            get => string_3;
             set
             {
                 string_3 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
@@ -60,10 +51,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public string MarkCenterCross
         {
-            get
-            {
-                return string_4;
-            }
+            get => string_4;
             set
             {
                 string_4 = $"{GetValidValue(value)} {configuration_0.MeasurementUnit}";
@@ -101,19 +89,21 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public MarkingOptionValueModel(MarkigOptionSettingValue markigOptionSettingValue_0)
         {
-            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue_0.MarkDrillingPoint.ToString())} {configuration_0.MeasurementUnit.ToString()}";
-            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue_0.PierceDrillingPoint.ToString())} {configuration_0.MeasurementUnit.ToString()}";
-            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue_0.MarkCirclePoint.ToString())} {configuration_0.MeasurementUnit.ToString()}";
-            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue_0.MarkCenterCross.ToString())} {configuration_0.MeasurementUnit.ToString()}";
+            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue_0.MarkDrillingPoint.ToString())} {configuration_0.MeasurementUnit}";
+            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue_0.PierceDrillingPoint.ToString())} {configuration_0.MeasurementUnit}";
+            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue_0.MarkCirclePoint.ToString())} {configuration_0.MeasurementUnit}";
+            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue_0.MarkCenterCross.ToString())} {configuration_0.MeasurementUnit}";
         }
 
         public MarkigOptionSettingValue GetConfigurableValue()
         {
-            MarkigOptionSettingValue markigOptionSettingValue = new();
-            markigOptionSettingValue.MarkDrillingPoint = Convert.ToDouble(Regex.Replace(MarkDrillingPoint, "[^0-9.]", string.Empty));
-            markigOptionSettingValue.PierceDrillingPoint = Convert.ToDouble(Regex.Replace(PierceDrillingPoint, "[^0-9.]", string.Empty));
-            markigOptionSettingValue.MarkCirclePoint = Convert.ToDouble(Regex.Replace(MarkCirclePoint, "[^0-9.]", string.Empty));
-            markigOptionSettingValue.MarkCenterCross = Convert.ToDouble(Regex.Replace(MarkCenterCross, "[^0-9.]", string.Empty));
+            MarkigOptionSettingValue markigOptionSettingValue = new()
+            {
+                MarkDrillingPoint = Convert.ToDouble(Regex.Replace(MarkDrillingPoint, "[^0-9.]", string.Empty)),
+                PierceDrillingPoint = Convert.ToDouble(Regex.Replace(PierceDrillingPoint, "[^0-9.]", string.Empty)),
+                MarkCirclePoint = Convert.ToDouble(Regex.Replace(MarkCirclePoint, "[^0-9.]", string.Empty)),
+                MarkCenterCross = Convert.ToDouble(Regex.Replace(MarkCenterCross, "[^0-9.]", string.Empty))
+            };
             return markigOptionSettingValue;
         }
 
@@ -129,10 +119,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected void OnPropertyChanged(string string_5)
         {
-            if (propertyChangedEventHandler_0 != null)
-            {
-                propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_5));
-            }
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_5));
         }
     }
 }

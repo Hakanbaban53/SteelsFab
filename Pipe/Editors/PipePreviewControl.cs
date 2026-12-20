@@ -24,11 +24,9 @@ namespace SteelsCAM.Pipe
         private static readonly Cursor PanCursor = new(StandardCursorType.SizeAll);
         internal const float IsometricElevation = PipeCatalogArt.IsometricElevation;
         internal const float IsometricAzimuth = PipeCatalogArt.IsometricAzimuth;
-        internal IReadOnlyList<PipePreviewPart> Model { get; private set; } = Array.Empty<PipePreviewPart>();
+        internal IReadOnlyList<PipePreviewPart> Model { get; private set; } = [];
         private Vector3 center;
         private float radius = 1;
-        private float pitch = IsometricElevation;
-        private float yaw = IsometricAzimuth;
         private float zoom = 1;
         private readonly TwoFingerGesture touchGesture = new();
         private Vector2 pan;
@@ -36,7 +34,6 @@ namespace SteelsCAM.Pipe
         private IPointer dragPointer;
         private PointerUpdateKind dragButton;
         private bool wireframe;
-        private bool showOrientation = true;
         private WriteableBitmap frame;
         private PipeCatalogArt.Raster raster;
         private PipeGpuPreview gpuModel;
@@ -49,9 +46,9 @@ namespace SteelsCAM.Pipe
         internal event Action OrbitChanged;
         internal event Action ViewChanged;
 
-        internal float Elevation => pitch;
-        internal float Azimuth => yaw;
-        internal bool ShowOrientation => showOrientation;
+        internal float Elevation { get; private set; } = IsometricElevation;
+        internal float Azimuth { get; private set; } = IsometricAzimuth;
+        internal bool ShowOrientation { get; private set; } = true;
 
         internal PipePreviewControl()
         {
@@ -91,25 +88,25 @@ namespace SteelsCAM.Pipe
         {
             float nextPitch = (float)Math.IEEERemainder(elevation, 360);
             float nextYaw = (float)Math.IEEERemainder(azimuth, 360);
-            if (pitch == nextPitch && yaw == nextYaw)
+            if (Elevation == nextPitch && Azimuth == nextYaw)
             {
                 return;
             }
 
-            pitch = nextPitch;
-            yaw = nextYaw;
+            Elevation = nextPitch;
+            Azimuth = nextYaw;
             ViewChanged?.Invoke();
             InvalidatePreview();
         }
 
         internal void SetOrientation(bool value)
         {
-            if (showOrientation == value)
+            if (ShowOrientation == value)
             {
                 return;
             }
 
-            showOrientation = value;
+            ShowOrientation = value;
             InvalidatePreview();
         }
 
@@ -165,13 +162,13 @@ namespace SteelsCAM.Pipe
             double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
             float dpi = (float)scaling;
             PixelSize size = GlSceneControl.FramebufferSize(bounds.Size, scaling);
-            (Vector3 Right, Vector3 Up, Vector3 Eye) camera = PipeCatalogArt.Camera(pitch, yaw);
+            (Vector3 Right, Vector3 Up, Vector3 Eye) camera = PipeCatalogArt.Camera(Elevation, Azimuth);
             PipeCatalogArt.PreviewLines lines = new(
                 RasterColor.FromArgb(unchecked((int)(0xFF000000u | colors.Text))),
                 RasterColor.FromArgb(unchecked((int)(0xFF000000u | colors.Muted))),
                 dark ? RasterColor.FromArgb(80, 110, 135) : RasterColor.FromArgb(201, 219, 232),
                 RasterColor.FromArgb(255, 202, 119), RasterColor.FromArgb(62, 39, 18), dpi);
-            PreviewState state = new(size, dpi, pitch, yaw, zoom, pan, HighlightedPart, wireframe, showOrientation, dark);
+            PreviewState state = new(size, dpi, Elevation, Azimuth, zoom, pan, HighlightedPart, wireframe, ShowOrientation, dark);
             if (CanSubmitGpuFrame && submitted != state)
             {
                 Matrix4x4 transform = PipeCatalogArt.FitProjection(Model, camera, size.Width, size.Height,
@@ -182,7 +179,7 @@ namespace SteelsCAM.Pipe
                 Vector3 light = PipeCatalogArt.PreviewLight(camera);
                 gpuModel ??= new PipeGpuPreview(Model);
                 SubmitGpuFrame(gpuModel.Frame(projection, .35f / depthExtent, light, dark,
-                    wireframe, showOrientation, HighlightedPart, lines));
+                    wireframe, ShowOrientation, HighlightedPart, lines));
                 submitted = state;
             }
 
@@ -197,7 +194,7 @@ namespace SteelsCAM.Pipe
                 if (rasterized != state)
                 {
                     int[] pixels = PipeCatalogArt.Draw(raster, Model, dark, camera, zoom, pan.X * dpi, pan.Y * dpi,
-                        HighlightedPart, wireframe, showOrientation, (center, radius), lines);
+                        HighlightedPart, wireframe, ShowOrientation, (center, radius), lines);
                     using ILockedFramebuffer buffer = frame.Lock();
                     for (int y = 0; y < size.Height; y++)
                     {
@@ -213,10 +210,10 @@ namespace SteelsCAM.Pipe
 
         protected override void RenderSceneOverlay(DrawingContext context)
         {
-            if (showOrientation && Model.Count > 0)
+            if (ShowOrientation && Model.Count > 0)
             {
-                (Vector3 Right, Vector3 Up, Vector3 Eye) camera = PipeCatalogArt.Camera(pitch, yaw);
-                DrawOrientationAxes(context, camera.Right, camera.Up, new ThemeColors(ActualThemeVariant == ThemeVariant.Dark));
+                (Vector3 Right, Vector3 Up, Vector3 Eye) = PipeCatalogArt.Camera(Elevation, Azimuth);
+                DrawOrientationAxes(context, Right, Up, new ThemeColors(ActualThemeVariant == ThemeVariant.Dark));
             }
         }
 
@@ -277,7 +274,7 @@ namespace SteelsCAM.Pipe
                 Vector2 labelPosition = Vector2.Normalize(direction) * 7;
                 float tx = tipX + labelPosition.X;
                 double ty = tipY - labelPosition.Y;
-                if (Math.Abs(pitch) < 12 && label != 'Y')
+                if (Math.Abs(Elevation) < 12 && label != 'Y')
                 {
                     ty -= label == 'X' ? -6 : 6;
                 }
@@ -303,8 +300,10 @@ namespace SteelsCAM.Pipe
                         break;
                 }
 
-                void Stroke(float x0, float y0, float x1, float y1) =>
+                void Stroke(float x0, float y0, float x1, float y1)
+                {
                     context.DrawLine(pen, new Point(tx + x0, ty - y0), new Point(tx + x1, ty - y1));
+                }
             }
         }
 
@@ -313,7 +312,7 @@ namespace SteelsCAM.Pipe
             base.OnPointerEntered(e);
             if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not TextBox)
             {
-                Focus(NavigationMethod.Pointer);
+                _ = Focus(NavigationMethod.Pointer);
             }
         }
 
@@ -331,7 +330,7 @@ namespace SteelsCAM.Pipe
                     return;
                 }
             }
-            Focus(NavigationMethod.Pointer);
+            _ = Focus(NavigationMethod.Pointer);
             PointerPoint point = e.GetCurrentPoint(this);
             PointerUpdateKind button = point.Properties.PointerUpdateKind;
             if (button == PointerUpdateKind.LeftButtonPressed && e.ClickCount == 2)
@@ -354,15 +353,17 @@ namespace SteelsCAM.Pipe
             e.Handled = true;
         }
 
-        private bool IsOrbit(KeyModifiers modifiers) =>
-            dragButton == PointerUpdateKind.LeftButtonPressed && (modifiers & KeyModifiers.Shift) == 0;
+        private bool IsOrbit(KeyModifiers modifiers)
+        {
+            return dragButton == PointerUpdateKind.LeftButtonPressed && (modifiers & KeyModifiers.Shift) == 0;
+        }
 
         protected override void OnPointerMoved(PointerEventArgs e)
         {
             base.OnPointerMoved(e);
             if (e.Pointer.Type == PointerType.Touch && touchGesture.IsClaimed)
             {
-                touchGesture.Move(this, e, (_, point, factor) => ZoomAt(point, (float)factor));
+                _ = touchGesture.Move(this, e, (_, point, factor) => ZoomAt(point, (float)factor));
                 e.Handled = true;
                 return;
             }
@@ -376,7 +377,7 @@ namespace SteelsCAM.Pipe
             float dy = (float)(position.Y - dragFrom.Y);
             if (IsOrbit(e.KeyModifiers))
             {
-                SetView(pitch + dy * 0.55f, yaw + dx * 0.55f);
+                SetView(Elevation + dy * 0.55f, Azimuth + dx * 0.55f);
                 OrbitChanged?.Invoke();
             }
             else
@@ -445,7 +446,10 @@ namespace SteelsCAM.Pipe
             InvalidatePreview();
         }
 
-        internal void ZoomBy(float factor) => ZoomAt(new Rect(Bounds.Size).Center, factor);
+        internal void ZoomBy(float factor)
+        {
+            ZoomAt(new Rect(Bounds.Size).Center, factor);
+        }
 
         protected override void OnKeyDown(KeyEventArgs e)
         {
@@ -458,10 +462,10 @@ namespace SteelsCAM.Pipe
             switch (e.Key)
             {
                 case Key.Home: Fit(); break;
-                case Key.Left: SetView(pitch, yaw - 10); OrbitChanged?.Invoke(); break;
-                case Key.Right: SetView(pitch, yaw + 10); OrbitChanged?.Invoke(); break;
-                case Key.Up: SetView(pitch - 10, yaw); OrbitChanged?.Invoke(); break;
-                case Key.Down: SetView(pitch + 10, yaw); OrbitChanged?.Invoke(); break;
+                case Key.Left: SetView(Elevation, Azimuth - 10); OrbitChanged?.Invoke(); break;
+                case Key.Right: SetView(Elevation, Azimuth + 10); OrbitChanged?.Invoke(); break;
+                case Key.Up: SetView(Elevation - 10, Azimuth); OrbitChanged?.Invoke(); break;
+                case Key.Down: SetView(Elevation + 10, Azimuth); OrbitChanged?.Invoke(); break;
                 case Key.Add:
                 case Key.OemPlus: ZoomBy(1.18f); break;
                 case Key.Subtract:
@@ -471,11 +475,17 @@ namespace SteelsCAM.Pipe
             e.Handled = true;
         }
 
-        protected override AutomationPeer OnCreateAutomationPeer() => new PreviewPeer(this);
+        protected override AutomationPeer OnCreateAutomationPeer()
+        {
+            return new PreviewPeer(this);
+        }
 
         private sealed class PreviewPeer(PipePreviewControl view) : ControlAutomationPeer(view)
         {
-            protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Pane;
+            protected override AutomationControlType GetAutomationControlTypeCore()
+            {
+                return AutomationControlType.Pane;
+            }
         }
     }
 }

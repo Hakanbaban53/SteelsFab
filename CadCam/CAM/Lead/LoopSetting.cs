@@ -15,32 +15,20 @@ namespace SteelsCAM.CadCam
 
         public double Radius
         {
-            get
-            {
-                return _radius;
-            }
-            set
-            {
-                _radius = (value == 0.0) ? 5.0 : value;
-            }
+            get => _radius; set => _radius = (value == 0.0) ? 5.0 : value;
         }
 
         public bool IsArc
         {
-            get
-            {
-                return _isArc;
-            }
-            set
-            {
-                _isArc = value;
-            }
+            get => _isArc; set => _isArc = value;
         }
 
         public static LoopSetting DefaultSetting()
         {
-            LoopSetting loopSetting = new();
-            loopSetting.IsArc = false;
+            LoopSetting loopSetting = new()
+            {
+                IsArc = false
+            };
             return loopSetting;
         }
     }

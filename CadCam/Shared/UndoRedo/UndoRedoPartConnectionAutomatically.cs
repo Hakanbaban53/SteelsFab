@@ -8,29 +8,22 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoPartConnectionAutomatically : IUndoRedoBase
+    public class UndoRedoPartConnectionAutomatically(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private List<CAMShapeTool> _shapes;
+        private readonly List<CAMShapeTool> _shapes = list_0;
 
         [ProtoMember(2, AsReference = true)]
-        private CAMShapeTool _newConnectedShape;
+        private readonly CAMShapeTool _newConnectedShape = camshapeTool_0;
 
         [ProtoMember(3)]
-        private Dictionary<string, UndoRedoPartConnectionData> _dicShapeWithCommonCutGroupId;
-
-        public UndoRedoPartConnectionAutomatically(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
-        {
-            _shapes = list_0;
-            _newConnectedShape = camshapeTool_0;
-            _dicShapeWithCommonCutGroupId = dictionary_0;
-        }
+        private readonly Dictionary<string, UndoRedoPartConnectionData> _dicShapeWithCommonCutGroupId = dictionary_0;
 
         public bool DoUndo(ICanvas canvas)
         {
             canvas.DataModel.UndoRedoBuffer.CanCapture = false;
             canvas.DataModel.DeleteObject(_newConnectedShape);
-            canvas.DataModel.AddObjects(_shapes.Cast<IDrawObject>().ToList());
+            canvas.DataModel.AddObjects([.. _shapes.Cast<IDrawObject>()]);
             UndoRedoPartConnectionData.SwapDictionaryValue(_dicShapeWithCommonCutGroupId);
             (canvas as CamCanvas).ToolPath.Clear();
             canvas.DataModel.UndoRedoBuffer.CanCapture = true;

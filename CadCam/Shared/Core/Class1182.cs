@@ -2,55 +2,28 @@ using System.Runtime.CompilerServices;
 
 internal class Class1182
 {
-    [CompilerGenerated]
-    private string string_0;
-
-    [CompilerGenerated]
-    private string string_1;
-
-    [CompilerGenerated]
-    private bool bool_0;
-
+    [field: CompilerGenerated]
     public string String_0
     {
         [CompilerGenerated]
-        get
-        {
-            return string_0;
-        }
-        [CompilerGenerated]
-        private set
-        {
-            string_0 = value;
-        }
+        get; [CompilerGenerated]
+        private set;
     }
 
+    [field: CompilerGenerated]
     public string String_1
     {
         [CompilerGenerated]
-        get
-        {
-            return string_1;
-        }
-        [CompilerGenerated]
-        private set
-        {
-            string_1 = value;
-        }
+        get; [CompilerGenerated]
+        private set;
     }
 
+    [field: CompilerGenerated]
     public bool Boolean_0
     {
         [CompilerGenerated]
-        get
-        {
-            return bool_0;
-        }
-        [CompilerGenerated]
-        private set
-        {
-            bool_0 = value;
-        }
+        get; [CompilerGenerated]
+        private set;
     }
 
     public Class1182(string string_2)

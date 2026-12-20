@@ -32,10 +32,7 @@ namespace SteelsCAM.CadCam
         public List<IDrawObject> ToolPathGeometry
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
+            get => list_0;
             [CompilerGenerated]
             set
             {
@@ -47,10 +44,7 @@ namespace SteelsCAM.CadCam
         public List<IDrawObject> LeadInDrawObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
+            get => list_1;
             [CompilerGenerated]
             set
             {
@@ -62,10 +56,7 @@ namespace SteelsCAM.CadCam
         public List<IDrawObject> LeadOutDrawObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_2;
-            }
+            get => list_2;
             [CompilerGenerated]
             set
             {
@@ -77,10 +68,7 @@ namespace SteelsCAM.CadCam
         public List<IDrawObject> PiercingHoleDrawObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_3;
-            }
+            get => list_3;
             [CompilerGenerated]
             set
             {
@@ -92,10 +80,7 @@ namespace SteelsCAM.CadCam
         public List<IDrawObject> BevelPiercingHoleDrawObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_4;
-            }
+            get => list_4;
             [CompilerGenerated]
             set
             {
@@ -107,10 +92,7 @@ namespace SteelsCAM.CadCam
         public List<IDrawObject> ZeroLeadInPiercingHoleDrawObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_5;
-            }
+            get => list_5;
             [CompilerGenerated]
             set
             {
@@ -121,12 +103,12 @@ namespace SteelsCAM.CadCam
 
         public ToolPathGeometryDrawingObjects()
         {
-            ToolPathGeometry = new List<IDrawObject>();
-            LeadInDrawObjects = new List<IDrawObject>();
-            LeadOutDrawObjects = new List<IDrawObject>();
-            PiercingHoleDrawObjects = new List<IDrawObject>();
-            BevelPiercingHoleDrawObjects = new List<IDrawObject>();
-            ZeroLeadInPiercingHoleDrawObjects = new List<IDrawObject>();
+            ToolPathGeometry = [];
+            LeadInDrawObjects = [];
+            LeadOutDrawObjects = [];
+            PiercingHoleDrawObjects = [];
+            BevelPiercingHoleDrawObjects = [];
+            ZeroLeadInPiercingHoleDrawObjects = [];
         }
 
         private ScreenPaths screenPaths;
@@ -224,8 +206,10 @@ namespace SteelsCAM.CadCam
                 Bounds = bounds;
             }
 
-            private static Geometry[] HolesFor(List<IDrawObject> items) =>
-                items.Cast<CircleTool>().Select(hole => DescribeCircle(hole.CircleParam).CreateGeometry()).ToArray();
+            private static Geometry[] HolesFor(List<IDrawObject> items)
+            {
+                return [.. items.Cast<CircleTool>().Select(hole => DescribeCircle(hole.CircleParam).CreateGeometry())];
+            }
 
             private static GeometryGroup[] StrokesFor(List<IDrawObject> items)
             {
@@ -280,7 +264,7 @@ namespace SteelsCAM.CadCam
                     return;
                 }
 
-                Geometry[] paths = objects.Select(item => CreateToolPathGeometry(item, retainFigures)).ToArray();
+                Geometry[] paths = [.. objects.Select(item => CreateToolPathGeometry(item, retainFigures))];
                 if (colors.GetStrokeCasing(color) is { } casing)
                 {
                     width = Math.Max(width, 2f * strokeWidth);
@@ -297,18 +281,17 @@ namespace SteelsCAM.CadCam
                 }
             }
 
-            void AddGeometry(IBrush brush, IPen pen, Geometry geometry) =>
+            void AddGeometry(IBrush brush, IPen pen, Geometry geometry)
+            {
                 drawing.Children.Add(new GeometryDrawing { Brush = brush, Pen = pen, Geometry = geometry });
+            }
         }
 
         private static Geometry CreateToolPathGeometry(IDrawObject item, bool retainFigures)
         {
-            if (item is LineTool line)
-            {
-                return new LineGeometry(ToContourPoint(line.LineParam.StartPoint), ToContourPoint(line.LineParam.EndPoint));
-            }
-
-            return DescribeArc(((ArcTool)item).ArcParam).CreateGeometry(retainFigures);
+            return item is LineTool line
+                ? new LineGeometry(ToContourPoint(line.LineParam.StartPoint), ToContourPoint(line.LineParam.EndPoint))
+                : DescribeArc(((ArcTool)item).ArcParam).CreateGeometry(retainFigures);
         }
     }
 }

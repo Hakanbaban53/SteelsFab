@@ -19,11 +19,11 @@ namespace SteelsCAM.Pipe
                         Vector3 first = -Vector3.UnitX;
                         Vector3 second = Direction(180 - values[2]);
                         Vector3 joint = second - first;
-                        return new[] { Tube(Vector3.Zero, first * ((float)values[3] - setback), radius, 0, startPlane: joint),
-                        Tube(Vector3.Zero, second * ((float)values[4] - setback), radius, 1, startPlane: joint) };
+                        return [ Tube(Vector3.Zero, first * ((float)values[3] - setback), radius, 0, startPlane: joint),
+                        Tube(Vector3.Zero, second * ((float)values[4] - setback), radius, 1, startPlane: joint) ];
                     }
                 case 2:
-                    return new[] { Tube(Vector3.Zero, Vector3.UnitY * (float)values[2], radius, 0) };
+                    return [Tube(Vector3.Zero, Vector3.UnitY * (float)values[2], radius, 0)];
                 case 3:
                     return SegmentedElbow(radius, values[2], (int)values[3], values[4], values[5], values[6]);
                 case 4:
@@ -38,7 +38,7 @@ namespace SteelsCAM.Pipe
                         Vector3 plane = Direction(90 + values[3]);
                         Vector3 contact = Vector3.UnitY * length;
                         PipePreviewPart pipe = Tube(Vector3.Zero, contact, radius, 1, endPlane: plane);
-                        return new[] { PipePreviewPart.SurfaceAround(pipe, contact, plane), pipe };
+                        return [PipePreviewPart.SurfaceAround(pipe, contact, plane), pipe];
                     }
                 case 8:
                     return RadialAssembly(radius, values[8] + values[9], new[]
@@ -53,9 +53,9 @@ namespace SteelsCAM.Pipe
                     return RadialAssembly(radius, values[2], expert.Select(branch => (branch.pipediameter, branch.pipelength,
                         branch.offsetlengthK, branch.zaxisangleW, branch.radialangleVz)));
                 case 12:
-                    return new[] { new PipePreviewPart(Vector3.Zero, Vector3.UnitY * (float)values[3], (float)values[2] * .5f, radius, 0, 0) };
+                    return [new PipePreviewPart(Vector3.Zero, Vector3.UnitY * (float)values[3], (float)values[2] * .5f, radius, 0, 0)];
                 default:
-                    return Array.Empty<PipePreviewPart>();
+                    return [];
             }
         }
 
@@ -86,8 +86,8 @@ namespace SteelsCAM.Pipe
             Vector3 stem = Direction(-90);
             Vector3 branchB = Direction(-90 + angle1);
             Vector3 branchC = Direction(-90 - angle2);
-            return new[] { Branch(stem, branchB, branchC, lengthA, 0), Branch(branchB, stem, branchC, lengthB, 1),
-                Branch(branchC, stem, branchB, lengthC, 2) };
+            return [ Branch(stem, branchB, branchC, lengthA, 0), Branch(branchB, stem, branchC, lengthB, 1),
+                Branch(branchC, stem, branchB, lengthC, 2) ];
 
             PipePreviewPart Branch(Vector3 axis, Vector3 firstNeighbor, Vector3 secondNeighbor, double length, int color)
             {
@@ -113,15 +113,15 @@ namespace SteelsCAM.Pipe
         private static PipePreviewPart[] RadialAssembly(float radius, double length,
             IEnumerable<(double Diameter, double Length, double Station, double Angle, double Rotation)> branches)
         {
-            List<PipePreviewBranch> legs = new();
-            foreach ((double Diameter, double Length, double Station, double Angle, double Rotation) branch in branches)
+            List<PipePreviewBranch> legs = [];
+            foreach ((double Diameter, double Length, double Station, double Angle, double Rotation) in branches)
             {
-                double rotation = Radians(branch.Rotation);
+                double rotation = Radians(Rotation);
                 Vector3 radial = new(0, (float)Math.Cos(rotation), (float)Math.Sin(rotation));
-                double angle = Radians(branch.Angle);
+                double angle = Radians(Angle);
                 Vector3 axis = Vector3.UnitX * (float)Math.Cos(angle) + radial * (float)Math.Sin(angle);
-                Vector3 center = Vector3.UnitX * (float)branch.Station;
-                legs.Add(new PipePreviewBranch(center, axis, (float)branch.Length, (float)branch.Diameter * .5f,
+                Vector3 center = Vector3.UnitX * (float)Station;
+                legs.Add(new PipePreviewBranch(center, axis, (float)Length, (float)Diameter * .5f,
                     0, 1 + legs.Count % 3, legs.Count + 1));
             }
             return Assemble(Vector3.Zero, Vector3.UnitX * (float)length, radius, 0, legs);
@@ -129,14 +129,14 @@ namespace SteelsCAM.Pipe
 
         private static PipePreviewPart[] RadialVessel(double radius, double length, IEnumerable<VesselRadialPipes> branches)
         {
-            PipePreviewBranch[] legs = branches.Select((branch, index) =>
+            PipePreviewBranch[] legs = [.. branches.Select((branch, index) =>
             {
                 RadialVesselCut cut = new(radius, branch);
                 Vector3 radial = new(0, (float)Math.Cos(cut.Azimuth), (float)Math.Sin(cut.Azimuth));
                 Vector3 axis = -Vector3.UnitX * (float)Math.Cos(cut.Angle) + radial * (float)Math.Sin(cut.Angle);
                 Vector3 center = Vector3.UnitX * (float)cut.Station;
                 return new PipePreviewBranch(center, axis, (float)cut.FreeEnd, (float)cut.BranchRadius, 0, 1 + index % 3, index + 1);
-            }).ToArray();
+            })];
             return Assemble(Vector3.Zero, Vector3.UnitX * (float)length, (float)radius, 0, legs);
         }
 
@@ -145,7 +145,7 @@ namespace SteelsCAM.Pipe
             Func<PipePreviewBranch, Vector3, float> endStation = null)
         {
             Vector3 axis = Vector3.Normalize(end - start);
-            List<PipePreviewPart> model = new() { CutTube(start, end, radius, wall, 0, branches) };
+            List<PipePreviewPart> model = [CutTube(start, end, radius, wall, 0, branches)];
             if (secondary != null)
             {
                 model.Add(secondary);
@@ -153,12 +153,12 @@ namespace SteelsCAM.Pipe
 
             foreach (PipePreviewBranch branch in branches)
             {
-                PipePreviewBranch[] neighbours = branches.Where(other => other.Key != branch.Key && MayIntersect(branch, other)).ToArray();
+                PipePreviewBranch[] neighbours = [.. branches.Where(other => other.Key != branch.Key && MayIntersect(branch, other))];
                 Func<Vector3, float> branchEnd = endStation == null ? null : point => endStation(branch, point);
                 model.Add(Saddle(start, axis, radius, branch.Origin, branch.Axis, branch.Length,
                     branch.Radius, branch.Material, branch.Wall, branch.Key, neighbours, branchEnd));
             }
-            return model.ToArray();
+            return [.. model];
         }
 
         private static bool MayIntersect(PipePreviewBranch first, PipePreviewBranch second)
@@ -172,9 +172,11 @@ namespace SteelsCAM.Pipe
         }
 
         internal static PipePreviewPart CutTube(Vector3 start, Vector3 end, float radius, float wall, int material,
-            IReadOnlyList<PipePreviewBranch> branches, bool crossing = false) =>
-            new(start, end, radius, radius, wall, material,
+            IReadOnlyList<PipePreviewBranch> branches, bool crossing = false)
+        {
+            return new(start, end, radius, radius, wall, material,
                 shell: branches.Count == 0 ? null : new PipeCylinderShell(start, end, radius, wall, branches, crossing));
+        }
 
         internal static PipePreviewPart Saddle(Vector3 mainOrigin, Vector3 mainAxis, float mainRadius,
             Vector3 branchOrigin, Vector3 branchAxis, float length, float branchRadius, int color, float wall = 0,
@@ -203,8 +205,10 @@ namespace SteelsCAM.Pipe
                 attach: point => point + branchAxis * Contact(point), selectionKey: selectionKey, shell: shell, sharedJoint: sharedJoint,
                 adjustEnd: adjustEnd);
 
-            float Contact(Vector3 point) =>
-                Math.Min(ContactDistance(point, mainOrigin, mainAxis, direction, mainRadius), length);
+            float Contact(Vector3 point)
+            {
+                return Math.Min(ContactDistance(point, mainOrigin, mainAxis, direction, mainRadius), length);
+            }
         }
 
         internal static double MinimumBranchLength(double mainRadius, double branchRadius, Vector3 mainAxis,
@@ -242,8 +246,10 @@ namespace SteelsCAM.Pipe
         }
 
         private static PipePreviewPart Tube(Vector3 start, Vector3 end, float radius, int color, Vector3? startPlane = null,
-            Vector3? endPlane = null, Func<Vector3, Vector3> attach = null) =>
-            new(start, end, radius, radius, 0, color, startPlane: startPlane, endPlane: endPlane, attach: attach);
+            Vector3? endPlane = null, Func<Vector3, Vector3> attach = null)
+        {
+            return new(start, end, radius, radius, 0, color, startPlane: startPlane, endPlane: endPlane, attach: attach);
+        }
 
         internal static Vector3 Direction(double degrees)
         {
@@ -251,7 +257,10 @@ namespace SteelsCAM.Pipe
             return new Vector3((float)Math.Cos(radians), (float)Math.Sin(radians), 0);
         }
 
-        private static double Radians(double degrees) => degrees * Math.PI / 180;
+        private static double Radians(double degrees)
+        {
+            return degrees * Math.PI / 180;
+        }
 
         internal static bool TryGetBounds(IEnumerable<PipePreviewPart> parts, out Vector3 min, out Vector3 max)
         {

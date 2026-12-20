@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class DeleteLoopAllCommand : BaseCommand
     {
-        private bool bool_3 = true;
+        private readonly bool bool_3 = true;
 
         public override void Execute()
         {
@@ -61,8 +61,10 @@ namespace SteelsCAM.CadCam.Command
                 if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.ClosedShapeOuterLayer))
                 {
                     List<IDrawObject> list_ = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId();
-                    CommonCutBySelectionCommand commonCutBySelectionCommand = new();
-                    commonCutBySelectionCommand.CurrentCanvas = CurrentCanvas;
+                    CommonCutBySelectionCommand commonCutBySelectionCommand = new()
+                    {
+                        CurrentCanvas = CurrentCanvas
+                    };
                     GeneratedCurveAddRemoveHelper.AddGeneratedCurves(item, CurrentCanvas.ConfigurationSettings.CuttingOffset);
                     CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item.UniqueID, item.CAMShapeParam.ClosedShapeOuterLayer.Id, list_));
                 }
@@ -161,8 +163,10 @@ namespace SteelsCAM.CadCam.Command
                 if (item.CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId && !BevelShapeHelper.HasBevelParameters(item.CAMShapeParam.ClosedShapeOuterLayer))
                 {
                     List<IDrawObject> list_ = item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId();
-                    CommonCutBySelectionCommand commonCutBySelectionCommand = new();
-                    commonCutBySelectionCommand.CurrentCanvas = CurrentCanvas;
+                    CommonCutBySelectionCommand commonCutBySelectionCommand = new()
+                    {
+                        CurrentCanvas = CurrentCanvas
+                    };
                     GeneratedCurveAddRemoveHelper.AddGeneratedCurves(item, CurrentCanvas.ConfigurationSettings.CuttingOffset);
                     CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item.UniqueID, item.CAMShapeParam.ClosedShapeOuterLayer.Id, list_));
                 }
@@ -329,7 +333,7 @@ namespace SteelsCAM.CadCam.Command
                         bool flag13;
                         if ((flag13 = method_6(item, ref closeShapeTool_10)) && closeShapeTool_10.CloseShapeParam.DrawingObjects.IsNullOrEmpty())
                         {
-                            bevelCloseShapeLeadPoint.BevelLeadPoints.Remove(item);
+                            _ = bevelCloseShapeLeadPoint.BevelLeadPoints.Remove(item);
                             flag11 = true;
                         }
                         else if (flag13)
@@ -349,7 +353,7 @@ namespace SteelsCAM.CadCam.Command
                         bool flag14;
                         if ((flag14 = method_6(item2, ref closeShapeTool_11, item2.Type, closedShapeOuterLayer)) && closeShapeTool_11.CloseShapeParam.DrawingObjects.IsNullOrEmpty())
                         {
-                            bevelCloseShapeLeadPoint2.BevelLeadPoints.Remove(item2);
+                            _ = bevelCloseShapeLeadPoint2.BevelLeadPoints.Remove(item2);
                             flag12 = true;
                         }
                         else if (flag14)
@@ -408,11 +412,7 @@ namespace SteelsCAM.CadCam.Command
             }
             closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(leadPoint_0.DrawObjects);
-            if (!LoopHelper.HasLoops(leadPoint_0.DrawObjects))
-            {
-                return true;
-            }
-            return LoopHelper.DeleteLoopsAutomatic(closeShapeTool_0, bevelCuttingType_0, closeShapeTool_1);
+            return !LoopHelper.HasLoops(leadPoint_0.DrawObjects) || LoopHelper.DeleteLoopsAutomatic(closeShapeTool_0, bevelCuttingType_0, closeShapeTool_1);
         }
 
         private void method_7(CloseShapeTool closeShapeTool_0)

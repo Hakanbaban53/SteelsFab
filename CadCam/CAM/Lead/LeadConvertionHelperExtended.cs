@@ -7,9 +7,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public class LeadConvertionHelperExtended
     {
-        private static double double_0 = 90.0;
+        private static readonly double double_0 = 90.0;
 
-        private static double double_1 = 45.0;
+        private static readonly double double_1 = 45.0;
 
         public static bool ConvertBevelLead(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, BevelLeadPoint bevelLeadPoint_0, IDrawObject idrawObject_0, bool bool_0)
         {
@@ -22,11 +22,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            if (originalSideCloseShape.IsOuterShape)
-            {
-                return smethod_0(originalSideCloseShape, bevelLeadPoint_0, idrawObject_0, bool_0, bevelCloseShapeLeadPoint_0.Type);
-            }
-            return smethod_6(originalSideCloseShape, bevelLeadPoint_0, idrawObject_0, bool_0, bevelCloseShapeLeadPoint_0.Type);
+            return originalSideCloseShape.IsOuterShape
+                ? smethod_0(originalSideCloseShape, bevelLeadPoint_0, idrawObject_0, bool_0, bevelCloseShapeLeadPoint_0.Type)
+                : smethod_6(originalSideCloseShape, bevelLeadPoint_0, idrawObject_0, bool_0, bevelCloseShapeLeadPoint_0.Type);
         }
 
         public static bool ConvertLastCutLead(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0, IDrawObject idrawObject_0, bool bool_0)
@@ -45,11 +43,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 idrawObject_1 = lastCutEdgeLeadPoint_0.DrawObjects.Last();
             }
-            if (originalSideCloseShape.IsOuterShape)
-            {
-                return smethod_25(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1, bool_0);
-            }
-            return smethod_29(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1, bool_0);
+            return originalSideCloseShape.IsOuterShape
+                ? smethod_25(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1, bool_0)
+                : smethod_29(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1, bool_0);
         }
 
         private static bool smethod_0(CloseShapeTool closeShapeTool_0, LeadPoint leadPoint_0, IDrawObject idrawObject_0, bool bool_0, BevelCuttingType bevelCuttingType_0)
@@ -487,11 +483,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (idrawObject_1 != null && idrawObject_2 != null)
             {
                 Configuration configuration = Configuration.GetConfiguration();
-                if (bool_0)
-                {
-                    return smethod_8(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1, configuration);
-                }
-                return smethod_9(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_2, configuration);
+                return bool_0
+                    ? smethod_8(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_1, configuration)
+                    : smethod_9(closeShapeTool_0, leadPoint_0, idrawObject_0, idrawObject_2, configuration);
             }
             return false;
         }
@@ -733,6 +727,46 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 CommonEnums.eShape.Curve => smethod_21(bevelLeadPoint_0, idrawObject_0, idrawObject_1 as CurveTool, configuration, bool_0),
                 CommonEnums.eShape.Line => smethod_20(bevelLeadPoint_0, idrawObject_0, idrawObject_1 as LineTool, configuration, bool_0),
+                CommonEnums.eShape.Circle => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc => throw new NotImplementedException(),
+                CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                CommonEnums.eShape.Text => throw new NotImplementedException(),
+                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
+                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.Remnant => throw new NotImplementedException(),
+                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
+                CommonEnums.eShape.Insert => throw new NotImplementedException(),
+                CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                CommonEnums.eShape.MText => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Point => throw new NotImplementedException(),
+                CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Square => throw new NotImplementedException(),
+                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                CommonEnums.eShape.Image => throw new NotImplementedException(),
+                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
                 _ => false,
             };
         }
@@ -967,6 +1001,46 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 CommonEnums.eShape.Curve => smethod_24(bevelLeadPoint_0, idrawObject_0, idrawObject_1 as CurveTool, configuration, bool_0),
                 CommonEnums.eShape.Line => smethod_23(bevelCuttingType_0, bevelLeadPoint_0, idrawObject_0, idrawObject_1 as LineTool, configuration, bool_0),
+                CommonEnums.eShape.Circle => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc => throw new NotImplementedException(),
+                CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                CommonEnums.eShape.Text => throw new NotImplementedException(),
+                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
+                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.Remnant => throw new NotImplementedException(),
+                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
+                CommonEnums.eShape.Insert => throw new NotImplementedException(),
+                CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                CommonEnums.eShape.MText => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Point => throw new NotImplementedException(),
+                CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Square => throw new NotImplementedException(),
+                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                CommonEnums.eShape.Image => throw new NotImplementedException(),
+                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
                 _ => false,
             };
         }
@@ -1000,7 +1074,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     return true;
                 }
                 bevelLeadPoint_0.IsLeadOutAsArcSelected = false;
-                LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
+                _ = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
                 double leadOutLength = LeadConvertionHelper.smethod_42(idrawObject_0);
                 double shapeAngle2 = ShapeHelper.GetShapeAngle(lineTool_0);
                 double num2 = shapeAngle2 + 45.0;
@@ -1012,7 +1086,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (bool_0)
             {
                 bevelLeadPoint_0.IsLeadInAsArcSelected = true;
-                LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, bevelCuttingType_0);
+                _ = LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, bevelCuttingType_0);
                 double num3 = LeadConvertionHelper.smethod_42(idrawObject_0);
                 double num4 = num3 * 5.0 / 6.28;
                 double shapeAngle3 = ShapeHelper.GetShapeAngle(lineTool_0);
@@ -1029,7 +1103,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return true;
             }
             bevelLeadPoint_0.IsLeadOutAsArcSelected = true;
-            LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, bevelCuttingType_0);
+            _ = LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, bevelCuttingType_0);
             double num7 = LeadConvertionHelper.smethod_42(idrawObject_0);
             double num8 = num7 * 5.0 / 6.28;
             double shapeAngle4 = ShapeHelper.GetShapeAngle(lineTool_0);
@@ -1290,7 +1364,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             double num = Class208.smethod_1(configuration_0, bool_0: true);
             bool flag = true;
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc || idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
+            if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
                 flag = false;
             }
@@ -1299,7 +1373,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (bool_0)
                 {
                     lastCutEdgeLeadPoint_0.IsLeadInAsArcSelected = true;
-                    LeadStrategyHelper.GetExtraOffsetDistance(curveTool_0, lastCutEdgeLeadPoint_0.Type);
+                    _ = LeadStrategyHelper.GetExtraOffsetDistance(curveTool_0, lastCutEdgeLeadPoint_0.Type);
                     double num2 = LeadConvertionHelper.smethod_42(idrawObject_0);
                     double num3 = num2 * 5.0 / 6.28;
                     double num4 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, lastCutEdgeLeadPoint_0.LiPointOnShape);
@@ -1442,7 +1516,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (bool_0)
             {
                 lastCutEdgeLeadPoint_0.IsLeadInAsArcSelected = true;
-                LeadStrategyHelper.GetExtraOffsetDistance(curveTool_0, lastCutEdgeLeadPoint_0.Type);
+                _ = LeadStrategyHelper.GetExtraOffsetDistance(curveTool_0, lastCutEdgeLeadPoint_0.Type);
                 double num6 = LeadConvertionHelper.smethod_42(idrawObject_0);
                 double num7 = num6 * 5.0 / 6.28;
                 double num8 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, lastCutEdgeLeadPoint_0.LiPointOnShape);
@@ -1513,6 +1587,46 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     CommonEnums.eShape.Curve => smethod_31(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1 as CurveTool, configuration, bool_0),
                     CommonEnums.eShape.Line => smethod_30(lastCutEdgeLeadPoint_0, idrawObject_0, idrawObject_1 as LineTool, configuration, bool_0),
+                    CommonEnums.eShape.Circle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Arc => throw new NotImplementedException(),
+                    CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                    CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                    CommonEnums.eShape.Text => throw new NotImplementedException(),
+                    CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                    CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
+                    CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
+                    CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                    CommonEnums.eShape.Remnant => throw new NotImplementedException(),
+                    CommonEnums.eShape.Dimension => throw new NotImplementedException(),
+                    CommonEnums.eShape.Insert => throw new NotImplementedException(),
+                    CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                    CommonEnums.eShape.MText => throw new NotImplementedException(),
+                    CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                    CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Point => throw new NotImplementedException(),
+                    CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                    CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Square => throw new NotImplementedException(),
+                    CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.Image => throw new NotImplementedException(),
+                    CommonEnums.eShape.TextMark => throw new NotImplementedException(),
                     _ => false,
                 };
             }
@@ -1523,7 +1637,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             double num = Class208.smethod_1(configuration_0, bool_0: false);
             bool flag = true;
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc || idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
+            if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
                 flag = false;
             }
@@ -1575,7 +1689,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             double num = Class208.smethod_1(configuration_0, bool_0: false);
             bool flag = true;
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc || idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
+            if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
             {
                 flag = false;
             }
@@ -1620,7 +1734,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool_0: true);
                 lastCutEdgeLeadPoint_0.IsLeadInAsArcSelected = false;
                 double leadInLength = LeadConvertionHelper.smethod_42(idrawObject_0);
-                LineHelper.LineAngle(lastCutEdgeLeadPoint_0.LiPointOnShape, lastCutEdgeLeadPoint_0.LeadInPoint);
+                _ = LineHelper.LineAngle(lastCutEdgeLeadPoint_0.LiPointOnShape, lastCutEdgeLeadPoint_0.LeadInPoint);
                 double num6 = lineSegmentFragmentFromCurve.LineParam.Angle + 90.0;
                 lastCutEdgeLeadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(lastCutEdgeLeadPoint_0.LiPointOnShape, leadInLength, num6, bool_0: true);
                 lastCutEdgeLeadPoint_0.LeadInLength = leadInLength;

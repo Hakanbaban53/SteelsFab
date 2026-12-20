@@ -48,9 +48,15 @@ namespace SteelsCAM.CadCam.Scene3D
         internal bool CanSubmitGpuFrame => gpu != null;
         internal bool IsGpuActive { get; private set; }
 
-        internal void SubmitGpuFrame(SceneFrame frame) => gpu?.Submit(frame);
+        internal void SubmitGpuFrame(SceneFrame frame)
+        {
+            gpu?.Submit(frame);
+        }
 
-        protected void InvalidateSceneOverlay() => overlay.InvalidateVisual();
+        protected void InvalidateSceneOverlay()
+        {
+            overlay.InvalidateVisual();
+        }
 
         protected abstract void RenderSceneOverlay(DrawingContext context);
 
@@ -86,7 +92,10 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
-        private void RecordGpuDraw() => Interlocked.Increment(ref gpuDraws);
+        private void RecordGpuDraw()
+        {
+            _ = Interlocked.Increment(ref gpuDraws);
+        }
 
         private void UpdateDrawCounterTimer()
         {
@@ -100,7 +109,7 @@ namespace SteelsCAM.CadCam.Scene3D
             if (run)
             {
                 drawCounterTimer ??= new DispatcherTimer(TimeSpan.FromSeconds(1), DispatcherPriority.Background, SampleDrawCounter);
-                Interlocked.Exchange(ref gpuDraws, 0);
+                _ = Interlocked.Exchange(ref gpuDraws, 0);
                 cpuDraws = 0;
                 drawSampleStart = Stopwatch.GetTimestamp();
                 if (gpu != null)
@@ -241,12 +250,15 @@ namespace SteelsCAM.CadCam.Scene3D
 
             gpu.FrameDrawn -= RecordGpuDraw;
             gpu.RenderingChanged -= RenderingChanged;
-            VisualChildren.Remove(gpu);
+            _ = VisualChildren.Remove(gpu);
             gpu = null;
             IsGpuActive = false;
         }
 
-        private void OnScalingChanged(object sender, EventArgs e) => OnRenderingChanged();
+        private void OnScalingChanged(object sender, EventArgs e)
+        {
+            OnRenderingChanged();
+        }
 
         private void OnWindowStateChanged(object sender, AvaloniaPropertyChangedEventArgs e)
         {
@@ -310,8 +322,8 @@ namespace SteelsCAM.CadCam.Scene3D
 
             private void DrawLabel(DrawingContext context, string label, bool right)
             {
-                owner.TryFindResource("ThemeText", out object foreground);
-                owner.TryFindResource("ThemeSurface", out object background);
+                _ = owner.TryFindResource("ThemeText", out object foreground);
+                _ = owner.TryFindResource("ThemeSurface", out object background);
                 CultureInfo culture = CultureInfo.CurrentUICulture;
                 FormattedText text = new(label, culture,
                     culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,

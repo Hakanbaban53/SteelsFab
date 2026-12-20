@@ -5,72 +5,35 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ConnectingResult
     {
-        [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
+        [field: CompilerGenerated]
         public bool IsClickedOnSPorEP
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int ObjectIndex
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<IDrawObject> OuterCloseShapeDrawObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
-        public bool IsGeneratedObject
-        {
-            get
-            {
-                if (!ObjectIndex.Equals(-1))
-                {
-                    return OuterCloseShapeDrawObjects[ObjectIndex].ShapeParam.IsGenerated;
-                }
-                return false;
-            }
-        }
+        public bool IsGeneratedObject => !ObjectIndex.Equals(-1) && OuterCloseShapeDrawObjects[ObjectIndex].ShapeParam.IsGenerated;
 
         public ConnectingResult()
         {
-            OuterCloseShapeDrawObjects = new List<IDrawObject>();
+            OuterCloseShapeDrawObjects = [];
         }
     }
 }

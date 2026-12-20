@@ -21,54 +21,31 @@ namespace SteelsCAM.CadCam.Command
             [CompilerGenerated]
             private UnitPoint unitPoint_1;
 
-            [CompilerGenerated]
-            private bool bool_0;
-
             [ReadOnly(true)]
             [LocalizedDisplayName("LeadPointOnShape")]
             public UnitPoint UnitPoint_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return unitPoint_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    unitPoint_0 = value;
-                }
+                get => unitPoint_0; [CompilerGenerated]
+                set => unitPoint_0 = value;
             }
 
             [LocalizedDisplayName("OtherLeadPoint")]
             public UnitPoint UnitPoint_1
             {
                 [CompilerGenerated]
-                get
-                {
-                    return unitPoint_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    unitPoint_1 = value;
-                }
+                get => unitPoint_1; [CompilerGenerated]
+                set => unitPoint_1 = value;
             }
 
+            [field: CompilerGenerated]
             [ReadOnly(true)]
             [LocalizedDisplayName("IsLeadIn")]
             public bool Boolean_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return bool_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    bool_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
@@ -77,27 +54,17 @@ namespace SteelsCAM.CadCam.Command
             private double double_0;
 
             private double double_1;
-
-            [CompilerGenerated]
-            private bool bool_0;
-
             [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
+            [field: CompilerGenerated]
             [LocalizedDisplayName("IsLeadIn")]
             [ReadOnly(true)]
             public bool Boolean_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return bool_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    bool_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             [LocalizedDisplayName("LeadPointOnShape")]
@@ -105,41 +72,20 @@ namespace SteelsCAM.CadCam.Command
             public UnitPoint UnitPoint_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return unitPoint_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    unitPoint_0 = value;
-                }
+                get => unitPoint_0; [CompilerGenerated]
+                set => unitPoint_0 = value;
             }
 
             [LocalizedDisplayName("Radius")]
             public double Radius
             {
-                get
-                {
-                    return double_0;
-                }
-                set
-                {
-                    double_0 = value.ConvertToDoubleSafe().RoundToThreePrecision();
-                }
+                get => double_0; set => double_0 = value.ConvertToDoubleSafe().RoundToThreePrecision();
             }
 
             [LocalizedDisplayName("Length")]
             public double Double_0
             {
-                get
-                {
-                    return double_1;
-                }
-                set
-                {
-                    double_1 = value.ConvertToDoubleSafe().RoundToThreePrecision();
-                }
+                get => double_1; set => double_1 = value.ConvertToDoubleSafe().RoundToThreePrecision();
             }
         }
 
@@ -151,21 +97,12 @@ namespace SteelsCAM.CadCam.Command
 
         private bool bool_3 = true;
 
-        [CompilerGenerated]
-        private IDrawObject idrawObject_0;
-
+        [field: CompilerGenerated]
         private IDrawObject SelectedLead
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
@@ -198,7 +135,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_0()
         {
-            if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
             {
                 return false;
             }
@@ -266,12 +203,12 @@ namespace SteelsCAM.CadCam.Command
                 leadPoint_0.LeadInObject = SelectedLead;
             }
             CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint_0.DrawObjects);
-            bool bool_ = !(leadPoint_0 is OuterCloseShapeLeadPoint);
+            bool bool_ = leadPoint_0 is not OuterCloseShapeLeadPoint;
             if (smethod_0(closeShapeTool_, ref leadPoint_0, bool_))
             {
-                List<CAMShapeTool> ienumerable_ = (from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
+                List<CAMShapeTool> ienumerable_ = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
                                                    where camshapeTool_0.UniqueID != leadPoint_0.CamShape.UniqueID
-                                                   select camshapeTool_0).ToList();
+                                                   select camshapeTool_0];
                 if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(leadPoint_0, ienumerable_))
                 {
                     (CurrentCanvas as CamCanvas).ToolPath[int_0] = leadPoint_0;
@@ -313,11 +250,9 @@ namespace SteelsCAM.CadCam.Command
                     flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadOutPoint, leadPoint_2.IsOuterLead, bool_1: true);
                 }
             }
-            if (!flag5)
-            {
-                return false;
-            }
-            return !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_2, (CloseShapeTool)closeShapeTool_0.Clone());
+            return !flag5
+                ? false
+                : !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_2, (CloseShapeTool)closeShapeTool_0.Clone());
         }
 
         private void method_4()
@@ -330,10 +265,12 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (bool_3)
                 {
-                    Class2034 @class = new();
-                    @class.Boolean_0 = false;
-                    @class.UnitPoint_1 = leadPoint_0.LeadOutPoint;
-                    @class.UnitPoint_0 = leadPoint_0.LiloPointOnShape;
+                    Class2034 @class = new()
+                    {
+                        Boolean_0 = false,
+                        UnitPoint_1 = leadPoint_0.LeadOutPoint,
+                        UnitPoint_0 = leadPoint_0.LiloPointOnShape
+                    };
                     Class2034 dialogInput = DialogHelper.GetDialogInput(@class);
                     if (dialogInput == null)
                     {
@@ -343,10 +280,12 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    Class2034 class2 = new();
-                    class2.Boolean_0 = true;
-                    class2.UnitPoint_1 = leadPoint_0.LeadInPoint;
-                    class2.UnitPoint_0 = leadPoint_0.LiloPointOnShape;
+                    Class2034 class2 = new()
+                    {
+                        Boolean_0 = true,
+                        UnitPoint_1 = leadPoint_0.LeadInPoint,
+                        UnitPoint_0 = leadPoint_0.LiloPointOnShape
+                    };
                     Class2034 dialogInput2 = DialogHelper.GetDialogInput(class2);
                     if (dialogInput2 == null)
                     {
@@ -358,11 +297,13 @@ namespace SteelsCAM.CadCam.Command
             else if (bool_3)
             {
                 ArcTool arcTool = SelectedLead as ArcTool;
-                Class2035 class3 = new();
-                class3.Boolean_0 = !bool_3;
-                class3.Double_0 = ArcHelper.GetArcLenght(arcTool.ArcParam);
-                class3.Radius = arcTool.ArcParam.Radius;
-                class3.UnitPoint_0 = leadPoint_0.LiloPointOnShape;
+                Class2035 class3 = new()
+                {
+                    Boolean_0 = !bool_3,
+                    Double_0 = ArcHelper.GetArcLenght(arcTool.ArcParam),
+                    Radius = arcTool.ArcParam.Radius,
+                    UnitPoint_0 = leadPoint_0.LiloPointOnShape
+                };
                 Class2035 dialogInput3 = DialogHelper.GetDialogInput(class3);
                 if (dialogInput3 == null)
                 {
@@ -378,11 +319,13 @@ namespace SteelsCAM.CadCam.Command
             else
             {
                 ArcTool arcTool2 = SelectedLead as ArcTool;
-                Class2035 class4 = new();
-                class4.Boolean_0 = !bool_3;
-                class4.Double_0 = ArcHelper.GetArcLenght(arcTool2.ArcParam);
-                class4.Radius = arcTool2.ArcParam.Radius;
-                class4.UnitPoint_0 = leadPoint_0.LiloPointOnShape;
+                Class2035 class4 = new()
+                {
+                    Boolean_0 = !bool_3,
+                    Double_0 = ArcHelper.GetArcLenght(arcTool2.ArcParam),
+                    Radius = arcTool2.ArcParam.Radius,
+                    UnitPoint_0 = leadPoint_0.LiloPointOnShape
+                };
                 Class2035 dialogInput4 = DialogHelper.GetDialogInput(class4);
                 if (dialogInput4 == null)
                 {

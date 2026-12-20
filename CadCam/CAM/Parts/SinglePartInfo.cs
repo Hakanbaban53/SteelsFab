@@ -16,10 +16,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         [ProtoMember(2)]
         public new int TotalParts
         {
-            get
-            {
-                return base.TotalParts;
-            }
+            get => base.TotalParts;
             set
             {
                 base.TotalParts = value;
@@ -30,18 +27,13 @@ namespace SteelsCAM.CadCam.CAM.Parts
         [ProtoMember(3)]
         public ExtraInfo ExtraInfo
         {
-            get
-            {
-                return mExtraInfo;
-            }
-            set
-            {
-                mExtraInfo = value;
-            }
+            get => mExtraInfo; set => mExtraInfo = value;
         }
 
-        public bool ShouldSerializeExtraInfo() =>
-            !string.IsNullOrEmpty(ExtraInfo?.Note) || !string.IsNullOrEmpty(ExtraInfo?.Note1);
+        public bool ShouldSerializeExtraInfo()
+        {
+            return !string.IsNullOrEmpty(ExtraInfo?.Note) || !string.IsNullOrEmpty(ExtraInfo?.Note1);
+        }
 
         public SinglePartInfo()
         {

@@ -51,11 +51,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             OnChangeCuttingSequence?.Invoke(sequence);
         }
 
-        public List<BevelCuttingType> GetBevelCuttingSequence() =>
-            cmbBevelSequence1.SelectedItem is KeyValuePair<BevelCuttingType, string> first &&
+        public List<BevelCuttingType> GetBevelCuttingSequence()
+        {
+            return cmbBevelSequence1.SelectedItem is KeyValuePair<BevelCuttingType, string> first &&
             cmbBevelSequence2.SelectedItem is KeyValuePair<BevelCuttingType, string> second &&
             cmbBevelSequence3.SelectedItem is KeyValuePair<BevelCuttingType, string> third
                 ? [first.Key, second.Key, third.Key] : null;
+        }
 
         private void method_0()
         {
@@ -71,7 +73,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 cmbBevelSequence1.Items.Clear();
                 foreach (BevelCuttingType item in sequence)
                 {
-                    cmbBevelSequence1.Items.Add(new KeyValuePair<BevelCuttingType, string>(item, method_1(item.ToString())));
+                    _ = cmbBevelSequence1.Items.Add(new KeyValuePair<BevelCuttingType, string>(item, method_1(item.ToString())));
                 }
 
                 BevelCuttingType first = CuttingSequence?.First.Key ?? sequence[0];
@@ -88,9 +90,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private string method_1(string string_0) => Resources[string_0]?.ToString() ?? string_0;
+        private string method_1(string string_0)
+        {
+            return Resources[string_0]?.ToString() ?? string_0;
+        }
 
-        private void UserControl_Loaded(object sender, RoutedEventArgs e) => UpdateControl();
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            UpdateControl();
+        }
 
         private static void PopulateRemainingCuts(ComboBox source, ComboBox target)
         {
@@ -99,7 +107,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (!Equals(item, source.SelectedItem))
                 {
-                    target.Items.Add(item);
+                    _ = target.Items.Add(item);
                 }
             }
             target.SelectedIndex = 0;

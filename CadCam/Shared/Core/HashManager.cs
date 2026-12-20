@@ -9,30 +9,16 @@ namespace SteelsCAM.CadCam
     {
         private const ulong ulong_0 = 123456789uL;
 
-        private static readonly HashManager hashManager_0;
+        public static HashManager Instance { get; }
 
-        [CompilerGenerated]
-        private IxxHash xxHash_0;
-
-        public static HashManager Instance => hashManager_0;
-
-        public IxxHash Hash
-        {
-            [CompilerGenerated]
-            get
-            {
-                return xxHash_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                xxHash_0 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public IxxHash Hash { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
         static HashManager()
         {
-            hashManager_0 = new HashManager();
+            Instance = new HashManager();
         }
 
         private HashManager()
@@ -47,11 +33,7 @@ namespace SteelsCAM.CadCam
                 byte[] bytes = Encoding.Unicode.GetBytes(string_0);
                 byte[] inArray = Hash.ComputeHash(bytes).Hash;
                 string text = Convert.ToBase64String(inArray);
-                if (text.Length > 2)
-                {
-                    return text.Substring(0, text.Length - 2);
-                }
-                return text;
+                return text.Length > 2 ? text[..^2] : text;
             }
             catch
             {

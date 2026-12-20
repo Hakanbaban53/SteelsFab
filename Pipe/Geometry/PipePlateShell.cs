@@ -7,8 +7,8 @@ namespace SteelsCAM.Pipe
 {
     internal sealed class PipePlateShell
     {
-        private readonly List<PipeSurfaceQuad> surface = new();
-        private readonly List<Vector3[]> edges = new();
+        private readonly List<PipeSurfaceQuad> surface = [];
+        private readonly List<Vector3[]> edges = [];
         internal Vector3[] Perimeter { get; }
         internal IReadOnlyList<PipeSurfaceQuad> SurfaceQuads => surface;
         internal IReadOnlyList<Vector3[]> OpeningEdges => edges;
@@ -20,8 +20,8 @@ namespace SteelsCAM.Pipe
             double length = (end - start).Length();
             Vector3 along = Vector3.Normalize(end - start);
             Vector3 normal = Vector3.Cross(Vector3.UnitZ, along);
-            Perimeter = new[] { Point(0, -halfWidth), Point(length, -halfWidth), Point(length, halfWidth), Point(0, halfWidth) };
-            List<Opening> openings = new();
+            Perimeter = [Point(0, -halfWidth), Point(length, -halfWidth), Point(length, halfWidth), Point(0, halfWidth)];
+            List<Opening> openings = [];
             foreach (PipePreviewBranch branch in branches)
             {
                 float incidence = Vector3.Dot(branch.Axis, normal);
@@ -38,7 +38,7 @@ namespace SteelsCAM.Pipe
             }
 
             openings.Sort((first, second) => first.Station.CompareTo(second.Station));
-            double[] slices = openings.SelectMany(OpeningSamples).Append(-halfWidth).Append(halfWidth).Distinct().OrderBy(value => value).ToArray();
+            double[] slices = [.. openings.SelectMany(OpeningSamples).Append(-halfWidth).Append(halfWidth).Distinct().OrderBy(value => value)];
             for (int i = 1; i < slices.Length; i++)
             {
                 double before = slices[i - 1];
@@ -53,10 +53,10 @@ namespace SteelsCAM.Pipe
                         continue;
                     }
 
-                    (double Start, double End) a = opening.SpanAt(before, length);
+                    (double Start, double End) = opening.SpanAt(before, length);
                     (double Start, double End) b = opening.SpanAt(after, length);
-                    AddStrip(a.Start, b.Start);
-                    startBefore = Math.Max(startBefore, a.End);
+                    AddStrip(Start, b.Start);
+                    startBefore = Math.Max(startBefore, End);
                     startAfter = Math.Max(startAfter, b.End);
                 }
                 AddStrip(length, length);
@@ -77,12 +77,12 @@ namespace SteelsCAM.Pipe
                     surface.Add(new PipeSurfaceQuad(b, a, d, c, normal, normal));
                     if (startBefore > 0 || startAfter > 0)
                     {
-                        edges.Add(new[] { a, d });
+                        edges.Add([a, d]);
                     }
 
                     if (endBefore < length || endAfter < length)
                     {
-                        edges.Add(new[] { b, c });
+                        edges.Add([b, c]);
                     }
                 }
             }
@@ -100,7 +100,10 @@ namespace SteelsCAM.Pipe
                 }
             }
 
-            Vector3 Point(double x, double z) => start + along * (float)x + Vector3.UnitZ * (float)z;
+            Vector3 Point(double x, double z)
+            {
+                return start + along * (float)x + Vector3.UnitZ * (float)z;
+            }
         }
 
         private sealed class Opening(double station, double side, double incidence, double alignment, double radius,
@@ -117,8 +120,8 @@ namespace SteelsCAM.Pipe
                     return false;
                 }
 
-                (double Start, double End) span = SpanAt(slice, plateLength);
-                return span.Start < span.End;
+                (double Start, double End) = SpanAt(slice, plateLength);
+                return Start < End;
             }
 
             internal (double Start, double End) SpanAt(double slice, double plateLength)

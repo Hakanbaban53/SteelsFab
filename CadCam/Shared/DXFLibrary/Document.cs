@@ -14,21 +14,12 @@ namespace DXFLibrary
 
         internal Tables tables_0;
 
-        [CompilerGenerated]
-        private string string_0;
-
+        [field: CompilerGenerated]
         public string CreatedBy
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public Document()

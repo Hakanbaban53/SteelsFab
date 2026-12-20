@@ -5,9 +5,9 @@ using SteelsCAM.CommonResources;
 
 namespace SteelsCAM.CadCam
 {
-    public class LocalizedDescriptionAttribute : DescriptionAttribute
+    public class LocalizedDescriptionAttribute(string string_1) : DescriptionAttribute
     {
-        private readonly string string_0;
+        private readonly string string_0 = string_1;
 
         public override string Description
         {
@@ -16,11 +16,6 @@ namespace SteelsCAM.CadCam
                 ResourceManager resourceManager = Property.ResourceManager;
                 return resourceManager.GetString(string_0, Thread.CurrentThread.CurrentUICulture);
             }
-        }
-
-        public LocalizedDescriptionAttribute(string string_1)
-        {
-            string_0 = string_1;
         }
     }
 }

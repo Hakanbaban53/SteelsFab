@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Control label = (Control)option.Content;
                 Control preview = row.Children[1];
                 option.Content = null;
-                row.Children.Remove(preview);
+                _ = row.Children.Remove(preview);
                 row.ColumnDefinitions.Clear();
                 option.Content = new Grid
                 {
@@ -67,18 +67,32 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             option3.Child = new BevelScopePreview(operation, ApplyMode.AllIdenticalParts);
         }
 
-        internal void FocusSelection() => GetOption(Selection).Focus();
-
-        private RadioButton GetOption(ApplyMode mode) => mode switch
+        internal void FocusSelection()
         {
-            ApplyMode.SamePositionParts => rbtnApplyForSamePositionParts,
-            ApplyMode.AllIdenticalParts => rbtnApplyForAllIdenticalParts,
-            _ => rbtnApplyForThisPartOnly
-        };
+            _ = GetOption(Selection).Focus();
+        }
 
-        private void Apply(object sender, RoutedEventArgs e) => Finish(apply: true);
+        private RadioButton GetOption(ApplyMode mode)
+        {
+            return mode switch
+            {
+                ApplyMode.SamePositionParts => rbtnApplyForSamePositionParts,
+                ApplyMode.AllIdenticalParts => rbtnApplyForAllIdenticalParts,
+                ApplyMode.Cancel => throw new NotImplementedException(),
+                ApplyMode.OnlyCurrentPart => throw new NotImplementedException(),
+                _ => rbtnApplyForThisPartOnly
+            };
+        }
 
-        private void Cancel(object sender, RoutedEventArgs e) => Finish(apply: false);
+        private void Apply(object sender, RoutedEventArgs e)
+        {
+            Finish(apply: true);
+        }
+
+        private void Cancel(object sender, RoutedEventArgs e)
+        {
+            Finish(apply: false);
+        }
 
         private void Finish(bool apply)
         {

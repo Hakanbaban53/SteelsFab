@@ -9,33 +9,19 @@ namespace SteelsCAM.CadCam.CAM.Parts
     public class ConnectedPartInfo : CommonCutPartInfo
     {
         [ProtoMember(1, AsReference = true)]
-        private List<LineTool> _lines = new();
+        private List<LineTool> _lines = [];
 
         [ProtoMember(2, AsReference = true)]
-        private List<CAMShapeTool> _realCamShapes = new();
+        private List<CAMShapeTool> _realCamShapes = [];
 
         public List<LineTool> Lines
         {
-            get
-            {
-                return _lines;
-            }
-            set
-            {
-                _lines = value;
-            }
+            get => _lines; set => _lines = value;
         }
 
         public List<CAMShapeTool> RealCamShapes
         {
-            get
-            {
-                return _realCamShapes;
-            }
-            set
-            {
-                _realCamShapes = value;
-            }
+            get => _realCamShapes; set => _realCamShapes = value;
         }
 
         public ConnectedPartInfo()
@@ -52,10 +38,8 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public override object Clone()
         {
             ConnectedPartInfo connectedPartInfo = base.Clone() as ConnectedPartInfo;
-            connectedPartInfo.RealCamShapes = new List<CAMShapeTool>();
-            connectedPartInfo.RealCamShapes.AddRange(_realCamShapes);
-            connectedPartInfo.Lines = new List<LineTool>();
-            connectedPartInfo.Lines.AddRange(_lines);
+            connectedPartInfo.RealCamShapes = [.. _realCamShapes];
+            connectedPartInfo.Lines = [.. _lines];
             return connectedPartInfo;
         }
     }

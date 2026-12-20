@@ -4,38 +4,20 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public class LeadFormulaOutput
     {
-        [CompilerGenerated]
-        private LeadMeasurement leadMeasurement_0;
-
-        [CompilerGenerated]
-        private LeadMeasurement leadMeasurement_1;
-
+        [field: CompilerGenerated]
         public LeadMeasurement LeadIn
         {
             [CompilerGenerated]
-            get
-            {
-                return leadMeasurement_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                leadMeasurement_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public LeadMeasurement LeadOut
         {
             [CompilerGenerated]
-            get
-            {
-                return leadMeasurement_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                leadMeasurement_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

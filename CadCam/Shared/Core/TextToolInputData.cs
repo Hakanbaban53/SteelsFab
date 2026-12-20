@@ -9,54 +9,7 @@ namespace SteelsCAM.CadCam
     [TypeConverter(typeof(OrderedPropertyObjectConverter))]
     public class TextToolInputData
     {
-        [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private CadFontStyle fontStyle_0;
-
-        [CompilerGenerated]
-        private CommonEnums.eMeasurementUnit eMeasurementUnit_0;
-
-        [CompilerGenerated]
-        private CadFont font_0;
-
-        [CompilerGenerated]
-        private string fontFamily_0;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private VectorTextParam.VectorType vectorType_0;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
-        private bool bool_1;
-
-        [CompilerGenerated]
-        private double double_4;
-
-        [CompilerGenerated]
-        private double double_5;
-
-        [CompilerGenerated]
-        private bool bool_2;
-
-        [CompilerGenerated]
-        private bool bool_3;
-
+        [field: CompilerGenerated]
         [Attribute0(0)]
         [TypeConverter(typeof(TextStringConvertor))]
         [LocalizedDisplayName("EnterText")]
@@ -65,85 +18,55 @@ namespace SteelsCAM.CadCam
         public string Text
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDisplayName("TEXT_HEIGHT")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [Attribute0(1)]
         public double FontSize
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [Attribute0(2)]
         [LocalizedDisplayName("TEXT_WIDTH")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public double TextWidth
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDisplayName("SLANT")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [Attribute0(3)]
         public double SkewAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocalizedDisplayName("TEXT_STYLE")]
         [Attribute0(4)]
         public CadFontStyle FontStyle
         {
             [CompilerGenerated]
-            get
-            {
-                return fontStyle_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                fontStyle_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [ReadOnly(true)]
         [Attribute0(5)]
@@ -151,160 +74,93 @@ namespace SteelsCAM.CadCam
         public CommonEnums.eMeasurementUnit Units
         {
             [CompilerGenerated]
-            get
-            {
-                return eMeasurementUnit_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eMeasurementUnit_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [Attribute0(6)]
         [LocalizedDisplayName("TEXT_FONT")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public CadFont Font
         {
             [CompilerGenerated]
-            get
-            {
-                return font_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                font_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string FontFamily
         {
             [CompilerGenerated]
-            get
-            {
-                return fontFamily_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                fontFamily_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double FontAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public VectorTextParam.VectorType VectorTextType
         {
             [CompilerGenerated]
-            get
-            {
-                return vectorType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                vectorType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public bool IsContinuousDrawing => VectorTextType == VectorTextParam.VectorType.Continue;
 
+        [field: CompilerGenerated]
         public bool IsVector
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool IsForCam
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double XLocation
         {
             [CompilerGenerated]
-            get
-            {
-                return double_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double YLocation
         {
             [CompilerGenerated]
-            get
-            {
-                return double_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_5 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool IsPickLocationPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool IsForRemnantMarking
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public TextToolInputData()

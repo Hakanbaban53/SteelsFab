@@ -69,11 +69,11 @@ namespace SteelsCAM.Tests
         [Fact]
         public void OpenOrDegeneratePolylineHasAFiniteCenterOfGravity()
         {
-            PolyLineTool polyline = PolyLineTool.GetPolyLine(new[]
-            {
+            PolyLineTool polyline = PolyLineTool.GetPolyLine(
+            [
                 new UnitPoint(10, 20),
                 new UnitPoint(40, 20)
-            });
+            ]);
 
             UnitPoint center = polyline.CenterOfGravity();
 
@@ -85,7 +85,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void EmptyPolylineAndSplineReturnSafeBounds()
         {
-            PolyLineTool polyline = PolyLineTool.GetPolyLine(Array.Empty<UnitPoint>());
+            PolyLineTool polyline = PolyLineTool.GetPolyLine([]);
             SplineParameter splineParameter = new([], [], 3, 1e-10, 1e-10, []);
             SplineTool spline = SplineTool.GetSpline(splineParameter);
 
@@ -108,7 +108,7 @@ namespace SteelsCAM.Tests
             LineToolExtended line = LineToolExtended.GetLine(new LineExtendedParameter(new UnitPoint(4, 9), new UnitPoint(-2, 3)));
             Assert.Equal(new UnitPoint(-2, 3), line.Minimum());
             Assert.Equal(new UnitPoint(4, 9), line.Maximum());
-            Assert.Single(line.GetEndPointsInfo());
+            _ = Assert.Single(line.GetEndPointsInfo());
         }
 
         [Fact]
@@ -138,18 +138,18 @@ namespace SteelsCAM.Tests
             Assert.Equal(new UnitPoint(5, 7.5), curve.GetCenterPoint());
             Assert.Equal(new UnitPoint(0, 0), curve.Minimum());
             Assert.Equal(new UnitPoint(10, 7.5), curve.Maximum());
-            Assert.IsType<SplineEntity>(curve.GetNetDXFEntity());
+            _ = Assert.IsType<SplineEntity>(curve.GetNetDXFEntity());
             DXFLibrary.SpLine legacy = Assert.IsType<DXFLibrary.SpLine>(curve.GetDXFEntity());
             Assert.Equal(4, legacy.ControlPoints.Count);
             SplineTool reopened = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(legacy));
-            Assert.Equal(curve.BezierCurveParam.Points, reopened.SplineParam.ControlPoints.ToArray());
+            Assert.Equal(curve.BezierCurveParam.Points, [.. reopened.SplineParam.ControlPoints]);
             Assert.Equal(curve.GetInfoAsString(), curve.Clone().GetInfoAsString());
         }
 
         [Fact]
         public void EmptyPolyBezierHasSafeBoundsAndEndpoints()
         {
-            PolyBezierCurve curve = PolyBezierCurve.GetPolyBezierCurve(Array.Empty<UnitPoint>());
+            PolyBezierCurve curve = PolyBezierCurve.GetPolyBezierCurve([]);
 
             Assert.Empty(curve.GetEndPointsInfo());
             Assert.Empty(curve.GetPolylinePoints(isAllPoints: false));
@@ -161,11 +161,11 @@ namespace SteelsCAM.Tests
         [Fact]
         public void HighDegreePolyBezierFallsBackToAValidPolylineExport()
         {
-            UnitPoint[] controls = Enumerable.Range(0, 12).Select(index => new UnitPoint(index, index % 3)).ToArray();
+            UnitPoint[] controls = [.. Enumerable.Range(0, 12).Select(index => new UnitPoint(index, index % 3))];
             PolyBezierCurve curve = PolyBezierCurve.GetPolyBezierCurve(controls);
 
-            Assert.IsType<DXFLibrary.PolyLine>(curve.GetDXFEntity());
-            Assert.IsType<netDxf.Entities.Polyline3D>(curve.GetNetDXFEntity());
+            _ = Assert.IsType<DXFLibrary.PolyLine>(curve.GetDXFEntity());
+            _ = Assert.IsType<netDxf.Entities.Polyline3D>(curve.GetNetDXFEntity());
         }
 
         [Fact]
@@ -186,12 +186,12 @@ namespace SteelsCAM.Tests
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
             JointToolParameter joined = new() { DrawingObjects = [line] };
             JointToolParameter joinedClone = Assert.IsType<JointToolParameter>(joined.CloneParameter());
-            Assert.Single(joinedClone.DrawingObjects);
+            _ = Assert.Single(joinedClone.DrawingObjects);
             Assert.NotSame(line, joinedClone.DrawingObjects[0]);
 
             CloseShapeParameter closed = new(line);
             CloseShapeParameter closedClone = Assert.IsType<CloseShapeParameter>(closed.CloneParameter());
-            Assert.Single(closedClone.DrawingObjects);
+            _ = Assert.Single(closedClone.DrawingObjects);
             Assert.NotSame(line, closedClone.DrawingObjects[0]);
         }
 
@@ -200,11 +200,11 @@ namespace SteelsCAM.Tests
         {
             LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
             JoinTool joined = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = [line] });
-            Assert.Single(joined.GetEndPointsInfo());
+            _ = Assert.Single(joined.GetEndPointsInfo());
             Assert.Equal(new UnitPoint(5, 0), joined.GetNearestPointOnShape(new UnitPoint(5, 4), CommonEnums.eNearestPointType.NearestMidPoint));
 
             CloseShapeTool closed = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
-            Assert.Single(closed.GetEndPointsInfo());
+            _ = Assert.Single(closed.GetEndPointsInfo());
         }
 
         [Fact]
@@ -254,7 +254,7 @@ namespace SteelsCAM.Tests
             TextMarkTool mark = TextMarkTool.GetTextmarkShape(new TextMarkParameters([closeShape], input, new UnitPoint(0, 0)));
 
             Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, mark.GetMouseDownDrawingStatus());
-            Assert.Single(mark.GetEndPointsInfo());
+            _ = Assert.Single(mark.GetEndPointsInfo());
             Assert.NotEmpty(mark.GetPolylinePoints(isAllPoints: false));
             Assert.Equal("MARK", mark.GetInfoAsString());
             Assert.False(mark.GetNearestPointOnShape(new UnitPoint(5, 2), CommonEnums.eNearestPointType.NearestMidPoint).IsEmpty);
@@ -294,22 +294,22 @@ namespace SteelsCAM.Tests
             RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), 40, 20));
             CloseShapeTool closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(rectangle));
 
-            Assert.IsType<DXFLibrary.PolyLine>(closeShape.GetDXFEntity());
-            Assert.IsType<netDxf.Entities.Polyline2D>(closeShape.GetNetDXFEntity());
+            _ = Assert.IsType<DXFLibrary.PolyLine>(closeShape.GetDXFEntity());
+            _ = Assert.IsType<netDxf.Entities.Polyline2D>(closeShape.GetNetDXFEntity());
         }
 
         [Fact]
         public void ClosedShapesExposeSafeEndpointSegments()
         {
             RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), 40, 20));
-            UnitPoint[] polygonPoints = new[]
-            {
+            UnitPoint[] polygonPoints =
+            [
                 new UnitPoint(10, 0),
                 new UnitPoint(0, 10),
                 new UnitPoint(-10, 0),
                 new UnitPoint(0, -10),
                 new UnitPoint(0, 0)
-            };
+            ];
             PolygonTool polygon = PolygonTool.GetPolygon(new PolygonParameter(polygonPoints, new UnitPoint(0, 0), 10, 4, 0));
 
             Assert.Equal(4, rectangle.GetEndPointsInfo().Count);
@@ -325,7 +325,7 @@ namespace SteelsCAM.Tests
             RadiusSlotTool radiusSlot = RadiusSlotTool.GetRadiusSlot(new RadiusSlotParameter(new UnitPoint(0, 0), 20, 10, 0, 90));
             OvalTool oval = OvalTool.GetOval(new OvalParameter(new UnitPoint(0, 0), 40, 10, 0));
 
-            Assert.Single(ellipse.GetEndPointsInfo());
+            _ = Assert.Single(ellipse.GetEndPointsInfo());
             Assert.Equal(4, radiusSlot.GetEndPointsInfo().Count);
             Assert.Equal(4, oval.GetEndPointsInfo().Count);
             Assert.NotNull(oval.GetNetDXFEntity());
@@ -335,11 +335,11 @@ namespace SteelsCAM.Tests
         [Fact]
         public void InsertBoundsUseMaximumCoordinatesAndBoundingCenter()
         {
-            List<IDrawObject> objects = new()
-            {
+            List<IDrawObject> objects =
+            [
                 LineTool.GetLine(new LineParameter(new UnitPoint(10, 20), new UnitPoint(30, 40))),
                 LineTool.GetLine(new LineParameter(new UnitPoint(-5, 15), new UnitPoint(5, 25)))
-            };
+            ];
             InsertTool insert = InsertTool.GetInsert(new InsertParameter(0, 0, objects, moveObjects: false));
 
             Assert.Equal(new UnitPoint(-5, 15), insert.Minimum());
@@ -371,8 +371,10 @@ namespace SteelsCAM.Tests
         [Fact]
         public void CamTransferChecksClosurePositionAndOperationRoles()
         {
-            static LineTool Line(double x1, double y1, double x2, double y2) =>
-                LineTool.GetLine(new LineParameter(new UnitPoint(x1, y1), new UnitPoint(x2, y2)));
+            static LineTool Line(double x1, double y1, double x2, double y2)
+            {
+                return LineTool.GetLine(new LineParameter(new UnitPoint(x1, y1), new UnitPoint(x2, y2)));
+            }
 
             LineTool mark = Line(31, 31, 52, 31);
             mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
@@ -387,8 +389,8 @@ namespace SteelsCAM.Tests
 
             CAMShapeTool part = new(source.CloneWithSameId());
             Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
-            Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
-            Assert.Single(part.CAMShapeParam.MarkingShapes);
+            _ = Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
+            _ = Assert.Single(part.CAMShapeParam.MarkingShapes);
             Assert.True(validated.Matches([part], 0.1));
 
             IDrawObject markInPart = Assert.Single(Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects);
@@ -483,8 +485,8 @@ namespace SteelsCAM.Tests
         [Fact]
         public void BevelSurfaceHolePointLiesInsideAConcaveContourInEitherWinding()
         {
-            List<Point> contour = new[] { new Point(0, 0), new Point(5, 0), new Point(5, 1),
-                new Point(1, 1), new Point(1, 5), new Point(0, 5) }.ToList();
+            List<Point> contour = [ new Point(0, 0), new Point(5, 0), new Point(5, 1),
+                new Point(1, 1), new Point(1, 5), new Point(0, 5) ];
 
             Assert.Equal(new Point(2.5, 0.004), GeometryHelper.GetAnyPointInside(contour));
 
@@ -532,11 +534,11 @@ namespace SteelsCAM.Tests
         [Fact]
         public void OrientedBoundsPreserveTheAreaOfARotatedRectangle()
         {
-            List<UnitPoint> points = new[] { (0, 0), (8, 0), (8, 3), (0, 3), (4, 1) }.Select(point =>
+            List<UnitPoint> points = [.. new[] { (0, 0), (8, 0), (8, 3), (0, 3), (4, 1) }.Select(point =>
             {
                 (int x, int y) = point;
                 return new UnitPoint((x - y) / Math.Sqrt(2), (x + y) / Math.Sqrt(2));
-            }).ToList();
+            })];
             OBBData result = CCOMBBGenerator.CreateOrientedBoundingBox(points);
             Assert.NotNull(result);
             Assert.Equal(4, result.OBB.Count);
@@ -570,8 +572,10 @@ namespace SteelsCAM.Tests
                 (start, end) => (start.XWhole - originX) * end.YWhole - (end.XWhole - originX) * start.YWhole).Sum()) / 2));
             Assert.All(contours.SelectMany(contour => contour), point => Assert.InRange(point.YWhole, -20, -10));
 
-            static UnitPoint[] Rectangle(double x) =>
-                [new(x, -20), new(x + 10, -20), new(x + 10, -10), new(x, -10), new(x, -20)];
+            static UnitPoint[] Rectangle(double x)
+            {
+                return [new(x, -20), new(x + 10, -20), new(x + 10, -10), new(x, -10), new(x, -20)];
+            }
         }
 
         [Fact]
@@ -616,8 +620,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(new SKRect(3.75f, -11, 4.25f, 1), kerf.TightBounds);
             ShapeClippingHelper.Exclude(sheet, kerf);
 
-            List<UnitPoint>[] pieces = ShapeClippingHelper.GetStockContours(sheet)
-                .OrderBy(contour => contour.Min(point => point.XWhole)).ToArray();
+            List<UnitPoint>[] pieces = [.. ShapeClippingHelper.GetStockContours(sheet).OrderBy(contour => contour.Min(point => point.XWhole))];
             Assert.Equal(2, pieces.Length);
             Assert.Equal(3.75, pieces[0].Max(point => point.XWhole));
             Assert.Equal(4.25, pieces[1].Min(point => point.XWhole));
@@ -638,8 +641,10 @@ namespace SteelsCAM.Tests
             Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(30, 50, 70, 50)));
             Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(42, 50, 58, 50)));
 
-            static CanvasContour Line(double x1, double y1, double x2, double y2) =>
-                new(new Point(x1, y1), [new(new Point(x2, y2))]);
+            static CanvasContour Line(double x1, double y1, double x2, double y2)
+            {
+                return new(new Point(x1, y1), [new(new Point(x2, y2))]);
+            }
         }
 
         [Fact]

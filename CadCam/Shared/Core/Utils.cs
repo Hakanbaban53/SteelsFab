@@ -7,7 +7,6 @@ using System.Text;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
-using SteelsCAM.CadCam.ExceptionHandling;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
@@ -18,81 +17,45 @@ namespace SteelsCAM.CadCam
     {
         public class PerimeterDetail
         {
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private double double_1;
-
-            [CompilerGenerated]
-            private double double_2;
-
-            [CompilerGenerated]
-            private double double_3;
-
+            [field: CompilerGenerated]
             public double CuttingPerimeter
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double MarkingPerimeter
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double OpenPerimeter
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double ExtraPerimeter
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_3;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_3 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
-        private static long long_0 = DateTime.Now.Ticks;
+        private static readonly long long_0 = DateTime.Now.Ticks;
 
         public static void CheckInsterSectionAndSetParentQuick(List<CloseShapeTool> list_0, CAMShapeToolOptions camshapeToolOptions_0 = null)
         {
-            list_0 = list_0.OrderByDescending((CloseShapeTool closeShapeTool) => closeShapeTool.BoundingBox.Area()).ToList();
-            list_0.ForEach((CloseShapeTool closeShapeTool) =>
+            list_0 = [.. list_0.OrderByDescending(closeShapeTool => closeShapeTool.BoundingBox.Area())];
+            list_0.ForEach(closeShapeTool =>
             {
                 closeShapeTool.ClearParentObjects();
             });
@@ -100,7 +63,7 @@ namespace SteelsCAM.CadCam
             for (int num = 0; num < count; num++)
             {
                 CloseShapeTool closeShapeTool_0 = list_0[num];
-                Parallel.For(num + 1, count, (int int_0, ParallelLoopState parallelLoopState_0) =>
+                _ = Parallel.For(num + 1, count, (int_0, parallelLoopState_0) =>
                 {
                     CloseShapeTool closeShapeTool = list_0[int_0];
                     if (!closeShapeTool_0.CurrentLocation.IntersectsWith(closeShapeTool.CurrentLocation))
@@ -213,20 +176,24 @@ namespace SteelsCAM.CadCam
 
         private static void smethod_2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
         {
-            List<LeadPoint> source = wpfcamCanvas_0.ToolPath.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint)).ToList();
-            List<LeadPoint> list_0 = source.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).ToList();
-            List<LeadPoint> source2 = source.Where((LeadPoint leadPoint_0) => !list_0.Contains(leadPoint_0) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == camshapeTool_0.Id).ToList();
-            CAMShapeTool cAMShapeTool = (wpfcamCanvas_0.PartsCollection.First((IPartInfo ipartInfo_0) => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString())) as SinglePartInfo).RealPart as CAMShapeTool;
-            List<CloseShapeTool> list = new();
-            list.Add(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
-            list.AddRange(cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects);
-            list.AddRange(cAMShapeTool.CAMShapeParam.OpenShapes);
-            list.AddRange(cAMShapeTool.CAMShapeParam.MarkingShapes);
-            List<CloseShapeTool> list2 = new();
-            list2.Add(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
-            list2.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects);
-            list2.AddRange(camshapeTool_0.CAMShapeParam.OpenShapes);
-            list2.AddRange(camshapeTool_0.CAMShapeParam.MarkingShapes);
+            List<LeadPoint> source = [.. wpfcamCanvas_0.ToolPath.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint)];
+            List<LeadPoint> list_0 = [.. source.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut)];
+            List<LeadPoint> source2 = [.. source.Where(leadPoint_0 => !list_0.Contains(leadPoint_0) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == camshapeTool_0.Id)];
+            CAMShapeTool cAMShapeTool = (wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString())) as SinglePartInfo).RealPart as CAMShapeTool;
+            List<CloseShapeTool> list =
+            [
+                cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer,
+                .. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects,
+                .. cAMShapeTool.CAMShapeParam.OpenShapes,
+                .. cAMShapeTool.CAMShapeParam.MarkingShapes,
+            ];
+            List<CloseShapeTool> list2 =
+            [
+                camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer,
+                .. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects,
+                .. camshapeTool_0.CAMShapeParam.OpenShapes,
+                .. camshapeTool_0.CAMShapeParam.MarkingShapes,
+            ];
             double num = 0.0;
             double num2 = 0.0;
             double num3 = 0.0;
@@ -237,26 +204,26 @@ namespace SteelsCAM.CadCam
                 {
                     Func<LeadPoint, bool> func = null;
                     CloseShapeTool closeShapeTool_0 = enumerator.Current;
-                    func = (LeadPoint leadPoint_0) => leadPoint_0.OriginalDrawObject.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture);
-                    List<LeadPoint> list3 = source2.Where(func).ToList();
+                    func = leadPoint_0 => leadPoint_0.OriginalDrawObject.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture);
+                    List<LeadPoint> list3 = [.. source2.Where(func)];
                     if (list3.Count == 0)
                     {
                         continue;
                     }
                     if (list3.First() is OpenShapeLeadPoint)
                     {
-                        num4 += list3.Sum((LeadPoint leadPoint_0) => leadPoint_0.DrawObjects.Sum((IDrawObject idrawObject_0) => CalculatePerimeter(idrawObject_0)));
+                        num4 += list3.Sum(leadPoint_0 => leadPoint_0.DrawObjects.Sum(idrawObject_0 => CalculatePerimeter(idrawObject_0)));
                         continue;
                     }
                     if (list3.First() is MarkingShapeLeadPoint)
                     {
-                        num3 += list3.Sum((LeadPoint leadPoint_0) => leadPoint_0.DrawObjects.Sum((IDrawObject idrawObject_0) => CalculatePerimeter(idrawObject_0)));
+                        num3 += list3.Sum(leadPoint_0 => leadPoint_0.DrawObjects.Sum(idrawObject_0 => CalculatePerimeter(idrawObject_0)));
                         continue;
                     }
-                    IEnumerable<string> source3 = list3.Select((LeadPoint leadPoint_0) => leadPoint_0.OriginalDrawObject.Id).Distinct();
+                    IEnumerable<string> source3 = list3.Select(leadPoint_0 => leadPoint_0.OriginalDrawObject.Id).Distinct();
                     double num5 = CalculatePerimeter(closeShapeTool_0) * source3.Count();
                     num += num5;
-                    IEnumerable<IDrawObject> ienumerable_ = list3.Where((LeadPoint leadPoint_0) => !leadPoint_0.DrawObjects.IsNullOrEmpty()).SelectMany((LeadPoint leadPoint_0) => leadPoint_0.DrawObjects);
+                    IEnumerable<IDrawObject> ienumerable_ = list3.Where(leadPoint_0 => !leadPoint_0.DrawObjects.IsNullOrEmpty()).SelectMany(leadPoint_0 => leadPoint_0.DrawObjects);
                     num2 += CalculateExtraPerimeter(ienumerable_);
                 }
             }
@@ -265,12 +232,12 @@ namespace SteelsCAM.CadCam
                 IEnumerable<CAMShapeTool> camShapes = wpfcamCanvas_0.GetCamShapes();
                 foreach (LeadPoint item in list_0)
                 {
-                    if (!(item is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint) || (autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails != null && !autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails.Any((KeyValuePair<string, int> keyValuePair_0) => keyValuePair_0.Key == camshapeTool_0.Id)))
+                    if (item is not AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint || (autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails != null && !autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails.Any(keyValuePair_0 => keyValuePair_0.Key == camshapeTool_0.Id)))
                     {
                         continue;
                     }
                     int int_0 = autoOrderedCommonCutCloseShapeLeadPoint.CamShape.CommoncutGroupId;
-                    List<CAMShapeTool> list4 = camShapes.Where((CAMShapeTool cAMShapeTool2) => cAMShapeTool2.CommoncutGroupId == int_0).ToList();
+                    List<CAMShapeTool> list4 = [.. camShapes.Where(cAMShapeTool2 => cAMShapeTool2.CommoncutGroupId == int_0)];
                     if (list4 == null || list4.Count == 0)
                     {
                         continue;
@@ -287,7 +254,7 @@ namespace SteelsCAM.CadCam
                             {
                                 double num6 = CalculatePerimeter(closedShapeOuterLayer2);
                                 num += num6;
-                                List<IDrawObject> ienumerable_2 = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList();
+                                List<IDrawObject> ienumerable_2 = [.. closedShapeOuterLayer.CloseShapeParam.DrawingObjects];
                                 num2 += CalculateExtraPerimeter(ienumerable_2);
                             }
                         }
@@ -314,7 +281,7 @@ namespace SteelsCAM.CadCam
                 {
                     case CommonEnums.eOperationMode.Loop:
                         {
-                            List<IDrawObject> list = new();
+                            List<IDrawObject> list = [];
                             for (int j = i; j < ienumerable_0.Count(); j++)
                             {
                                 IDrawObject drawObject = ienumerable_0.ElementAt(j);
@@ -327,10 +294,10 @@ namespace SteelsCAM.CadCam
                             }
                             if (list.Count == 5)
                             {
-                                list.Remove(list.Last());
-                                list.Remove(list.First());
+                                _ = list.Remove(list.Last());
+                                _ = list.Remove(list.First());
                             }
-                            list.ForEach((IDrawObject drawObject2) =>
+                            list.ForEach(drawObject2 =>
                             {
                                 double_0 += CalculatePerimeter(idrawObject_0);
                             });
@@ -351,32 +318,32 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            List<IPartInfo> source = wpfcamCanvas_0.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0 is ConnectedPartInfo).ToList();
+            List<IPartInfo> source = [.. wpfcamCanvas_0.PartsCollection.Where(ipartInfo_0 => ipartInfo_0 is ConnectedPartInfo)];
             using List<CAMShapeTool>.Enumerator enumerator = list_0.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Func<CAMShapeTool, bool> func = null;
                 CAMShapeTool camshapeTool_1 = enumerator.Current;
                 List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
-                func = (CAMShapeTool cAMShapeTool2) => cAMShapeTool2.Id == camshapeTool_1.Id;
-                List<CAMShapeTool> list = currentCamShapes.Where(func).ToList();
+                func = cAMShapeTool2 => cAMShapeTool2.Id == camshapeTool_1.Id;
+                List<CAMShapeTool> list = [.. currentCamShapes.Where(func)];
                 using List<CAMShapeTool>.Enumerator enumerator2 = list.GetEnumerator();
                 while (enumerator2.MoveNext())
                 {
                     Func<LeadPoint, bool> func2 = null;
                     CAMShapeTool camshapeTool_2 = enumerator2.Current;
                     ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-                    func2 = (LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_2.UniqueID;
+                    func2 = leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_2.UniqueID;
                     if (!toolPath.Any(func2))
                     {
                         continue;
                     }
-                    IPartInfo partInfo = source.Where((IPartInfo ipartInfo_0) => ipartInfo_0.Part.Id == camshapeTool_2.Id).FirstOrDefault();
+                    IPartInfo partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.Part.Id == camshapeTool_2.Id);
                     if (partInfo == null || partInfo.ParentParts == null)
                     {
                         continue;
                     }
-                    List<CAMShapeTool> list2 = new();
+                    List<CAMShapeTool> list2 = [];
                     foreach (KeyValuePair<IPartInfo, int> parentPart in partInfo.ParentParts)
                     {
                         if (parentPart.Key is SinglePartInfo)
@@ -384,14 +351,14 @@ namespace SteelsCAM.CadCam
                             list2.Add(parentPart.Key.Part as CAMShapeTool);
                         }
                     }
-                    List<CAMShapeTool> list3 = new();
+                    List<CAMShapeTool> list3 = [];
                     using (List<CAMShapeTool>.Enumerator enumerator4 = list2.GetEnumerator())
                     {
                         while (enumerator4.MoveNext())
                         {
                             Predicate<CAMShapeTool> predicate = null;
                             CAMShapeTool camshapeTool_3 = enumerator4.Current;
-                            predicate = (CAMShapeTool cAMShapeTool2) => cAMShapeTool2.Id == camshapeTool_3.Id;
+                            predicate = cAMShapeTool2 => cAMShapeTool2.Id == camshapeTool_3.Id;
                             if (!list3.Exists(predicate) && camshapeTool_3.Id == camshapeTool_0.Id)
                             {
                                 list3.Add(camshapeTool_3);
@@ -401,18 +368,22 @@ namespace SteelsCAM.CadCam
                     foreach (CAMShapeTool camshapeTool_4 in list3)
                     {
                         ToolPath toolPath2 = wpfcamCanvas_0.ToolPath;
-                        List<LeadPoint> source2 = toolPath2.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_2.UniqueID).ToList();
-                        CAMShapeTool cAMShapeTool = (wpfcamCanvas_0.PartsCollection.First((IPartInfo ipartInfo_0) => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString())) as SinglePartInfo).RealPart as CAMShapeTool;
-                        List<CloseShapeTool> list4 = new();
-                        list4.Add(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
-                        list4.AddRange(cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects);
-                        list4.AddRange(cAMShapeTool.CAMShapeParam.OpenShapes);
-                        list4.AddRange(cAMShapeTool.CAMShapeParam.MarkingShapes);
-                        List<CloseShapeTool> list5 = new();
-                        list5.Add(camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer);
-                        list5.AddRange(camshapeTool_4.CAMShapeParam.ClosedShapeInnerObjects);
-                        list5.AddRange(camshapeTool_4.CAMShapeParam.OpenShapes);
-                        list5.AddRange(camshapeTool_4.CAMShapeParam.MarkingShapes);
+                        List<LeadPoint> source2 = [.. toolPath2.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_2.UniqueID)];
+                        CAMShapeTool cAMShapeTool = (wpfcamCanvas_0.PartsCollection.First(ipartInfo_0 => ipartInfo_0 is SinglePartInfo && ipartInfo_0.Part.FamilyId.ToString().Equals(camshapeTool_0.FamilyId.ToString())) as SinglePartInfo).RealPart as CAMShapeTool;
+                        List<CloseShapeTool> list4 =
+                        [
+                            cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer,
+                            .. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects,
+                            .. cAMShapeTool.CAMShapeParam.OpenShapes,
+                            .. cAMShapeTool.CAMShapeParam.MarkingShapes,
+                        ];
+                        List<CloseShapeTool> list5 =
+                        [
+                            camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer,
+                            .. camshapeTool_4.CAMShapeParam.ClosedShapeInnerObjects,
+                            .. camshapeTool_4.CAMShapeParam.OpenShapes,
+                            .. camshapeTool_4.CAMShapeParam.MarkingShapes,
+                        ];
                         double num = 0.0;
                         double num2 = 0.0;
                         double num3 = 0.0;
@@ -423,35 +394,35 @@ namespace SteelsCAM.CadCam
                             {
                                 Func<LeadPoint, bool> func3 = null;
                                 CloseShapeTool closeShapeTool_0 = enumerator6.Current;
-                                func3 = (LeadPoint leadPoint_0) => leadPoint_0.OriginalDrawObject.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture);
-                                List<LeadPoint> list6 = source2.Where(func3).ToList();
+                                func3 = leadPoint_0 => leadPoint_0.OriginalDrawObject.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture);
+                                List<LeadPoint> list6 = [.. source2.Where(func3)];
                                 if (list6.Count == 0)
                                 {
                                     continue;
                                 }
                                 if (list6.First() is MarkingShapeLeadPoint)
                                 {
-                                    num3 += list6.Sum((LeadPoint leadPoint_0) => leadPoint_0.DrawObjects.Sum((IDrawObject idrawObject_0) => CalculatePerimeter(idrawObject_0)));
+                                    num3 += list6.Sum(leadPoint_0 => leadPoint_0.DrawObjects.Sum(idrawObject_0 => CalculatePerimeter(idrawObject_0)));
                                     continue;
                                 }
                                 if (list6.First() is OpenShapeLeadPoint)
                                 {
-                                    num4 += list6.Sum((LeadPoint leadPoint_0) => leadPoint_0.DrawObjects.Sum((IDrawObject idrawObject_0) => CalculatePerimeter(idrawObject_0)));
+                                    num4 += list6.Sum(leadPoint_0 => leadPoint_0.DrawObjects.Sum(idrawObject_0 => CalculatePerimeter(idrawObject_0)));
                                     continue;
                                 }
-                                IEnumerable<string> source3 = list6.Select((LeadPoint leadPoint_0) => leadPoint_0.OriginalDrawObject.Id).Distinct();
+                                IEnumerable<string> source3 = list6.Select(leadPoint_0 => leadPoint_0.OriginalDrawObject.Id).Distinct();
                                 double num5 = CalculatePerimeter(closeShapeTool_0) * source3.Count();
                                 num += num5;
-                                CloseShapeTool closeShapeTool = list5.Find((CloseShapeTool closeShapeTool2) => closeShapeTool2.FamilyId.Equals(closeShapeTool_0.FamilyId));
+                                CloseShapeTool closeShapeTool = list5.Find(closeShapeTool2 => closeShapeTool2.FamilyId.Equals(closeShapeTool_0.FamilyId));
                                 num2 += CalculateExtraPerimeter(closeShapeTool.CloseShapeParam.DrawingObjects);
                             }
                         }
-                        KeyValuePair<IPartInfo, int> keyValuePair = partInfo.ParentParts.FirstOrDefault((KeyValuePair<IPartInfo, int> keyValuePair_0) => keyValuePair_0.Key.Part == camshapeTool_4);
+                        KeyValuePair<IPartInfo, int> keyValuePair = partInfo.ParentParts.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.Part == camshapeTool_4);
                         if (keyValuePair.Key != null)
                         {
                             int value = keyValuePair.Value;
                             num += CalculatePerimeter(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) * value;
-                            IEnumerable<IDrawObject> ienumerable_ = list2.Where((CAMShapeTool cAMShapeTool2) => cAMShapeTool2.Id == camshapeTool_4.Id).SelectMany((CAMShapeTool cAMShapeTool2) => cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
+                            IEnumerable<IDrawObject> ienumerable_ = list2.Where(cAMShapeTool2 => cAMShapeTool2.Id == camshapeTool_4.Id).SelectMany(cAMShapeTool2 => cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
                             num2 += CalculateExtraPerimeter(ienumerable_);
                             perimeterDetail_0.CuttingPerimeter += num;
                             perimeterDetail_0.ExtraPerimeter += num2;
@@ -465,24 +436,26 @@ namespace SteelsCAM.CadCam
 
         public static PerimeterDetail GetCamShapePerimeter(CAMShapeTool camshapeTool_0)
         {
-            PerimeterDetail perimeterDetail = new();
-            perimeterDetail.MarkingPerimeter = camshapeTool_0.CAMShapeParam.MarkingShapes.Sum((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloseShapeParam.DrawingObjects.Sum((IDrawObject idrawObject_0) => CalculatePerimeter(idrawObject_0)));
-            perimeterDetail.OpenPerimeter = camshapeTool_0.CAMShapeParam.OpenShapes.Sum((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloseShapeParam.DrawingObjects.Sum((IDrawObject idrawObject_0) => CalculatePerimeter(idrawObject_0)));
-            perimeterDetail.CuttingPerimeter = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Sum((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloseShapeParam.DrawingObjects.Sum((IDrawObject idrawObject_0) => CalculatePerimeter(idrawObject_0)));
-            perimeterDetail.CuttingPerimeter += camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Sum((IDrawObject idrawObject_0) => CalculatePerimeter(idrawObject_0));
+            PerimeterDetail perimeterDetail = new()
+            {
+                MarkingPerimeter = camshapeTool_0.CAMShapeParam.MarkingShapes.Sum(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Sum(idrawObject_0 => CalculatePerimeter(idrawObject_0))),
+                OpenPerimeter = camshapeTool_0.CAMShapeParam.OpenShapes.Sum(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Sum(idrawObject_0 => CalculatePerimeter(idrawObject_0))),
+                CuttingPerimeter = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Sum(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects.Sum(idrawObject_0 => CalculatePerimeter(idrawObject_0)))
+            };
+            perimeterDetail.CuttingPerimeter += camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Sum(CalculatePerimeter);
             return perimeterDetail;
         }
 
         private static void smethod_4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref PerimeterDetail perimeterDetail_0)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-            List<LeadPoint> list = toolPath.Where((LeadPoint leadPoint) => !(leadPoint is OriginLeadPoint) && leadPoint.CamShape != null && leadPoint.CamShape.UniqueID == camshapeTool_0.UniqueID).ToList();
+            List<LeadPoint> list = [.. toolPath.Where(leadPoint => leadPoint is not OriginLeadPoint && leadPoint.CamShape != null && leadPoint.CamShape.UniqueID == camshapeTool_0.UniqueID)];
             foreach (LeadPoint leadPoint_0 in list)
             {
                 if (leadPoint_0 is OuterCloseShapeLeadPoint && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.FamilyId == leadPoint_0.OriginalDrawObject.FamilyId)
                 {
                     double double_0 = 0.0;
-                    leadPoint_0.DrawObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop).ToList().ForEach((IDrawObject idrawObject_0) =>
+                    leadPoint_0.DrawObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop).ToList().ForEach(idrawObject_0 =>
                     {
                         double_0 += CalculatePerimeter(idrawObject_0);
                     });
@@ -490,16 +463,16 @@ namespace SteelsCAM.CadCam
                 }
                 if (leadPoint_0 is InnerCloseShapeLeadPoint)
                 {
-                    CloseShapeTool closeShapeTool = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.FamilyId == leadPoint_0.OriginalDrawObject.FamilyId).FirstOrDefault();
+                    CloseShapeTool closeShapeTool = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool_0 => closeShapeTool_0.FamilyId == leadPoint_0.OriginalDrawObject.FamilyId);
                     if (closeShapeTool == null)
                     {
                         continue;
                     }
                     perimeterDetail_0.CuttingPerimeter += CalculatePerimeter(closeShapeTool);
                 }
-                if (leadPoint_0 is MarkingShapeLeadPoint && !(leadPoint_0 is OpenShapeLeadPoint))
+                if (leadPoint_0 is MarkingShapeLeadPoint and not OpenShapeLeadPoint)
                 {
-                    CloseShapeTool closeShapeTool2 = camshapeTool_0.CAMShapeParam.MarkingShapes.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.FamilyId == leadPoint_0.OriginalDrawObject.FamilyId).FirstOrDefault();
+                    CloseShapeTool closeShapeTool2 = camshapeTool_0.CAMShapeParam.MarkingShapes.FirstOrDefault(closeShapeTool_0 => closeShapeTool_0.FamilyId == leadPoint_0.OriginalDrawObject.FamilyId);
                     if (closeShapeTool2 == null)
                     {
                         continue;
@@ -508,7 +481,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (leadPoint_0 is OpenShapeLeadPoint)
                 {
-                    CloseShapeTool closeShapeTool3 = camshapeTool_0.CAMShapeParam.OpenShapes.Where((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.FamilyId == leadPoint_0.OriginalDrawObject.FamilyId).FirstOrDefault();
+                    CloseShapeTool closeShapeTool3 = camshapeTool_0.CAMShapeParam.OpenShapes.FirstOrDefault(closeShapeTool_0 => closeShapeTool_0.FamilyId == leadPoint_0.OriginalDrawObject.FamilyId);
                     if (closeShapeTool3 == null)
                     {
                         continue;
@@ -517,7 +490,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (leadPoint_0 is MicroJointCloseShapeLeadPoint)
                 {
-                    List<IDrawObject> list2 = new();
+                    List<IDrawObject> list2 = [];
                     if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.FamilyId == leadPoint_0.OriginalDrawObject.FamilyId)
                     {
                         list2.AddRange(leadPoint_0.DrawObjects);
@@ -538,7 +511,7 @@ namespace SteelsCAM.CadCam
                         continue;
                     }
                     double double_1 = 0.0;
-                    list2.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop).ToList().ForEach((IDrawObject idrawObject_0) =>
+                    list2.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop).ToList().ForEach(idrawObject_0 =>
                     {
                         double_1 += CalculatePerimeter(idrawObject_0);
                     });
@@ -547,7 +520,7 @@ namespace SteelsCAM.CadCam
                 if (leadPoint_0 is AutoOrderedCommonCutLeadPoint)
                 {
                     double double_2 = 0.0;
-                    leadPoint_0.DrawObjects.ForEach((IDrawObject idrawObject_0) =>
+                    leadPoint_0.DrawObjects.ForEach(idrawObject_0 =>
                     {
                         double_2 += CalculatePerimeter(idrawObject_0);
                     });
@@ -556,7 +529,7 @@ namespace SteelsCAM.CadCam
                 if (leadPoint_0 is ManualCommonCutLeadPoint)
                 {
                     double double_3 = 0.0;
-                    leadPoint_0.DrawObjects.ForEach((IDrawObject idrawObject_0) =>
+                    leadPoint_0.DrawObjects.ForEach(idrawObject_0 =>
                     {
                         double_3 += CalculatePerimeter(idrawObject_0);
                     });
@@ -567,10 +540,10 @@ namespace SteelsCAM.CadCam
 
         private static List<CAMShapeTool> smethod_5(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
         {
-            List<IPartInfo> list = wpfcamCanvas_0.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0 is ConnectedPartInfo).ToList();
+            List<IPartInfo> list = [.. wpfcamCanvas_0.PartsCollection.Where(ipartInfo_0 => ipartInfo_0 is ConnectedPartInfo)];
             if (list != null && list.Count != 0)
             {
-                List<CAMShapeTool> list2 = new();
+                List<CAMShapeTool> list2 = [];
                 {
                     foreach (IPartInfo item in list)
                     {
@@ -600,24 +573,24 @@ namespace SteelsCAM.CadCam
 
         private static void smethod_6(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, ref int int_0)
         {
-            List<CAMShapeTool> list = (from cAMShapeTool in wpfcamCanvas_0.GetCurrentCamShapes()
+            List<CAMShapeTool> list = [.. from cAMShapeTool in wpfcamCanvas_0.GetCurrentCamShapes()
                                        where cAMShapeTool.Id == camshapeTool_0.Id
-                                       select cAMShapeTool).ToList();
-            IEnumerable<LeadPoint> source = wpfcamCanvas_0.ToolPath.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint));
-            List<AutoOrderedCommonCutCloseShapeLeadPoint> list_0 = source.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>().ToList();
-            List<LeadPoint> source2 = source.Where((LeadPoint leadPoint_0) => !list_0.Contains(leadPoint_0)).ToList();
+                                       select cAMShapeTool];
+            IEnumerable<LeadPoint> source = wpfcamCanvas_0.ToolPath.Where(leadPoint_0 => leadPoint_0 is not OriginLeadPoint);
+            List<AutoOrderedCommonCutCloseShapeLeadPoint> list_0 = [.. source.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>()];
+            List<LeadPoint> source2 = [.. source.Where(leadPoint_0 => !list_0.Contains(leadPoint_0))];
             using List<CAMShapeTool>.Enumerator enumerator = list.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Func<LeadPoint, bool> func = null;
                 CAMShapeTool camshapeTool_1 = enumerator.Current;
-                func = (LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_1.UniqueID;
+                func = leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_1.UniqueID;
                 bool flag;
                 if (flag = source2.Any(func))
                 {
                     int_0++;
                 }
-                if (!flag && (flag = list_0.Any((AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0) => autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds != null && autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(camshapeTool_1.UniqueID))))
+                if (!flag && (flag = list_0.Any(autoOrderedCommonCutCloseShapeLeadPoint_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds != null && autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(camshapeTool_1.UniqueID))))
                 {
                     int_0++;
                 }
@@ -630,17 +603,17 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            List<IPartInfo> source = wpfcamCanvas_0.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0 is CommonCutPartInfo).ToList();
+            List<IPartInfo> source = [.. wpfcamCanvas_0.PartsCollection.Where(ipartInfo_0 => ipartInfo_0 is CommonCutPartInfo)];
             using List<CAMShapeTool>.Enumerator enumerator = list_0.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Func<LeadPoint, bool> func = null;
                 CAMShapeTool camshapeTool_0 = enumerator.Current;
                 ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-                func = (LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
+                func = leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
                 if (toolPath.Any(func))
                 {
-                    IPartInfo partInfo = source.Where((IPartInfo ipartInfo_0) => ipartInfo_0.Part.Id == camshapeTool_0.Id).FirstOrDefault();
+                    IPartInfo partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.Part.Id == camshapeTool_0.Id);
                     if (partInfo != null && partInfo.ParentParts != null && partInfo.ParentParts.Count > 0)
                     {
                         int_0 += partInfo.ParentParts.FirstOrDefault().Value;
@@ -655,27 +628,27 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            List<IPartInfo> source = wpfcamCanvas_0.PartsCollection.Where((IPartInfo ipartInfo_0) => ipartInfo_0 is CommonCutPartInfo).ToList();
+            List<IPartInfo> source = [.. wpfcamCanvas_0.PartsCollection.Where(ipartInfo_0 => ipartInfo_0 is CommonCutPartInfo)];
             using List<CAMShapeTool>.Enumerator enumerator = list_0.GetEnumerator();
             while (enumerator.MoveNext())
             {
                 Func<CAMShapeTool, bool> func = null;
                 CAMShapeTool camshapeTool_1 = enumerator.Current;
                 List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
-                func = (CAMShapeTool cAMShapeTool) => cAMShapeTool.Id == camshapeTool_1.Id;
-                List<CAMShapeTool> list = currentCamShapes.Where(func).ToList();
+                func = cAMShapeTool => cAMShapeTool.Id == camshapeTool_1.Id;
+                List<CAMShapeTool> list = [.. currentCamShapes.Where(func)];
                 using List<CAMShapeTool>.Enumerator enumerator2 = list.GetEnumerator();
                 while (enumerator2.MoveNext())
                 {
                     Func<LeadPoint, bool> func2 = null;
                     CAMShapeTool camshapeTool_2 = enumerator2.Current;
                     ToolPath toolPath = wpfcamCanvas_0.ToolPath;
-                    func2 = (LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_2.UniqueID;
+                    func2 = leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_2.UniqueID;
                     if (!toolPath.Any(func2))
                     {
                         continue;
                     }
-                    IPartInfo partInfo = source.Where((IPartInfo ipartInfo_0) => ipartInfo_0.Part.Id == camshapeTool_2.Id).FirstOrDefault();
+                    IPartInfo partInfo = source.FirstOrDefault(ipartInfo_0 => ipartInfo_0.Part.Id == camshapeTool_2.Id);
                     if (partInfo == null || partInfo.ParentParts == null)
                     {
                         continue;
@@ -749,7 +722,7 @@ namespace SteelsCAM.CadCam
                     }
                     if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
                     {
-                        List<IDrawObject> list = new();
+                        List<IDrawObject> list = [];
                         for (int j = i; j < list_0.Count && list_0[j].OperationMode.Mode == CommonEnums.eOperationMode.Loop; j++)
                         {
                             list.Add(list_0[j]);
@@ -757,10 +730,10 @@ namespace SteelsCAM.CadCam
                         }
                         if (list.Count == 5)
                         {
-                            list.Remove(list.Last());
-                            list.Remove(list.First());
+                            _ = list.Remove(list.Last());
+                            _ = list.Remove(list.First());
                         }
-                        list.ForEach((IDrawObject idrawObject_0) =>
+                        list.ForEach(idrawObject_0 =>
                         {
                             double_0 += CalculatePerimeter(idrawObject_0);
                         });
@@ -836,8 +809,8 @@ namespace SteelsCAM.CadCam
                         {
                             num3 = smethod_9(string_0, i, int_0);
                         }
-                        stringBuilder.Append(string_0, i, num3);
-                        stringBuilder.Append(Environment.NewLine);
+                        _ = stringBuilder.Append(string_0, i, num3);
+                        _ = stringBuilder.Append(Environment.NewLine);
                         for (i += num3; i < num && char.IsWhiteSpace(string_0[i]); i++)
                         {
                         }
@@ -846,7 +819,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    stringBuilder.Append(Environment.NewLine);
+                    _ = stringBuilder.Append(Environment.NewLine);
                 }
                 i = num2;
             }

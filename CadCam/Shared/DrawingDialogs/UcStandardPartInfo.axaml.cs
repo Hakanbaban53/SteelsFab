@@ -35,6 +35,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             FileName = Path.GetFileName(filePath);
         }
 
-        public void DisposeResources() => imgPart.DrawingShapes = null;
+        public void DisposeResources()
+        {
+            imgPart.DrawingShapes = null;
+        }
     }
 }

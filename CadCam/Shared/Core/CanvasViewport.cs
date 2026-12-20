@@ -10,7 +10,10 @@ namespace SteelsCAM.CadCam
         private const float MinScale = 0.001f;
         internal const float MaxScale = 25000f;
 
-        internal static bool IsValidScale(float scale) => scale > 0f && !float.IsInfinity(scale) && !float.IsInfinity(1f / scale);
+        internal static bool IsValidScale(float scale)
+        {
+            return scale > 0f && !float.IsInfinity(scale) && !float.IsInfinity(1f / scale);
+        }
 
         internal static Matrix3x2 Zoom(Matrix3x2 view, Vector2 pointer, float percent)
         {
@@ -51,7 +54,10 @@ namespace SteelsCAM.CadCam
             return new Vector2(drawingPoint.X, -drawingPoint.Y);
         }
 
-        internal static Vector2 ToScreenPoint(Matrix3x2 view, Vector2 point) => Vector2.Transform(new Vector2(point.X, -point.Y), view);
+        internal static Vector2 ToScreenPoint(Matrix3x2 view, Vector2 point)
+        {
+            return Vector2.Transform(new Vector2(point.X, -point.Y), view);
+        }
 
         internal static RectangleF VisibleBounds(Matrix3x2 view, int width, int height)
         {
@@ -60,6 +66,9 @@ namespace SteelsCAM.CadCam
             return new RectangleF(lowerLeft.X, lowerLeft.Y, Math.Abs(upperRight.X - lowerLeft.X), Math.Abs(upperRight.Y - lowerLeft.Y));
         }
 
-        private static float ClampScale(float scale) => Math.Clamp(scale, MinScale, MaxScale);
+        private static float ClampScale(float scale)
+        {
+            return Math.Clamp(scale, MinScale, MaxScale);
+        }
     }
 }

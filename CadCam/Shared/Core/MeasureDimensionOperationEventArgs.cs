@@ -4,21 +4,12 @@ namespace SteelsCAM.CadCam
 {
     public class MeasureDimensionOperationEventArgs : CanvasOperationArgs
     {
-        [CompilerGenerated]
-        private MeasureDimensionOperationData measureDimensionOperationData_0;
-
+        [field: CompilerGenerated]
         public MeasureDimensionOperationData Data
         {
             [CompilerGenerated]
-            get
-            {
-                return measureDimensionOperationData_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                measureDimensionOperationData_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public MeasureDimensionOperationEventArgs()

@@ -8,7 +8,6 @@ using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
 using DXFLibrary;
-using ProtoBuf;
 
 namespace SteelsCAM.CadCam
 {
@@ -25,23 +24,16 @@ namespace SteelsCAM.CadCam
         private double mArea = double.PositiveInfinity;
 
         [NonSerialized]
-        private List<UnitPoint> mPolylinePoints = new();
+        private List<UnitPoint> mPolylinePoints = [];
 
         [NonSerialized]
-        private List<UnitPoint> _mPolylinePointsAll = new();
+        private List<UnitPoint> _mPolylinePointsAll = [];
 
         public JointToolParameter JointToolParameter => (JointToolParameter)ShapeParam;
 
         public UnitPoint DistanceOffset
         {
-            get
-            {
-                return mOffset;
-            }
-            set
-            {
-                mOffset = value;
-            }
+            get => mOffset; set => mOffset = value;
         }
 
         public UnitPoint FirstShapePoint
@@ -52,16 +44,10 @@ namespace SteelsCAM.CadCam
                 {
                     mFirstShapePoint = JointToolParameter.DrawingObjects[0].ShapeParam.Points[0];
                 }
-                if (!_geometryOffset.IsZero)
-                {
-                    return mFirstShapePoint + _geometryOffset;
-                }
-                return mFirstShapePoint;
+                return !_geometryOffset.IsZero ? mFirstShapePoint + _geometryOffset : mFirstShapePoint;
             }
-            set
-            {
-                mFirstShapePoint = value;
-            }
+
+            set => mFirstShapePoint = value;
         }
 
         public override CommonEnums.eShape ObjectType => CommonEnums.eShape.JoinTool;
@@ -78,16 +64,12 @@ namespace SteelsCAM.CadCam
                 {
                     SetBoundingBox();
                 }
-                if (!_geometryOffset.IsNaN && !_geometryOffset.IsZero)
-                {
-                    return new RectangleF(mBoundingBox.X + _geometryOffset.XWhole, mBoundingBox.Y + _geometryOffset.YWhole, mBoundingBox.Width, mBoundingBox.Height);
-                }
-                return mBoundingBox;
+                return !_geometryOffset.IsNaN && !_geometryOffset.IsZero
+                    ? new RectangleF(mBoundingBox.X + _geometryOffset.XWhole, mBoundingBox.Y + _geometryOffset.YWhole, mBoundingBox.Width, mBoundingBox.Height)
+                    : mBoundingBox;
             }
-            set
-            {
-                mBoundingBox = value;
-            }
+
+            set => mBoundingBox = value;
         }
 
         public UnitPoint CenterOfGravityPoint
@@ -98,16 +80,10 @@ namespace SteelsCAM.CadCam
                 {
                     SetCenterOfGravity();
                 }
-                if (!_geometryOffset.IsZero)
-                {
-                    return mCenter + _geometryOffset;
-                }
-                return mCenter;
+                return !_geometryOffset.IsZero ? mCenter + _geometryOffset : mCenter;
             }
-            set
-            {
-                mCenter = value;
-            }
+
+            set => mCenter = value;
         }
 
         public double BoundingArea
@@ -120,10 +96,8 @@ namespace SteelsCAM.CadCam
                 }
                 return mArea;
             }
-            set
-            {
-                mArea = value;
-            }
+
+            set => mArea = value;
         }
 
         public List<UnitPoint> PolylinePoints
@@ -134,11 +108,9 @@ namespace SteelsCAM.CadCam
                 {
                     mPolylinePoints.AddRange(GetPolylinePoints(isAllPoints: false));
                 }
-                if (!_geometryOffset.IsZero)
-                {
-                    return mPolylinePoints.Select((UnitPoint unitPoint_0) => unitPoint_0 + _geometryOffset).ToList();
-                }
-                return mPolylinePoints;
+                return !_geometryOffset.IsZero
+                    ? [.. mPolylinePoints.Select(unitPoint_0 => unitPoint_0 + _geometryOffset)]
+                    : mPolylinePoints;
             }
             set
             {
@@ -161,14 +133,7 @@ namespace SteelsCAM.CadCam
 
         public List<UnitPoint> PolylinePointsAll
         {
-            get
-            {
-                return _mPolylinePointsAll;
-            }
-            set
-            {
-                _mPolylinePointsAll = value;
-            }
+            get => _mPolylinePointsAll; set => _mPolylinePointsAll = value;
         }
 
         public RectangleF CurrentLocation => BoundingBox;
@@ -176,19 +141,6 @@ namespace SteelsCAM.CadCam
         private JoinTool(JointToolParameter jointToolParameter_0)
         {
             ShapeParam = jointToolParameter_0;
-        }
-
-        [ProtoAfterDeserialization]
-        private void method_0()
-        {
-            if (mPolylinePoints == null)
-            {
-                mPolylinePoints = new List<UnitPoint>();
-            }
-            if (_mPolylinePointsAll == null)
-            {
-                _mPolylinePointsAll = new List<UnitPoint>();
-            }
         }
 
         public static JoinTool GetJoinTool(JointToolParameter jointToolParameter_0)
@@ -199,17 +151,19 @@ namespace SteelsCAM.CadCam
         protected override IDrawObject CloneMembers()
         {
             JointToolParameter jointToolParameter_0 = new();
-            JointToolParameter.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+            JointToolParameter.DrawingObjects.ForEach(idrawObject_0 =>
             {
                 IDrawObject item = idrawObject_0.Clone();
                 jointToolParameter_0.DrawingObjects.Add(item);
             });
-            JoinTool joinTool = new(jointToolParameter_0);
-            joinTool.FamilyId = FamilyId;
-            joinTool.BoundingArea = BoundingArea;
-            joinTool.CenterOfGravityPoint = CenterOfGravityPoint - GeometryOffset;
-            joinTool.GeometryOffset = GeometryOffset;
-            joinTool.OperationMode = OperationMode;
+            JoinTool joinTool = new(jointToolParameter_0)
+            {
+                FamilyId = FamilyId,
+                BoundingArea = BoundingArea,
+                CenterOfGravityPoint = CenterOfGravityPoint - GeometryOffset,
+                GeometryOffset = GeometryOffset,
+                OperationMode = OperationMode
+            };
             return joinTool;
         }
 
@@ -220,7 +174,7 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            JointToolParameter.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+            JointToolParameter.DrawingObjects.ForEach(idrawObject_0 =>
             {
                 IDrawObject drawObject = idrawObject_0.Clone();
                 if (!GeometryOffset.IsZero)
@@ -322,21 +276,21 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             for (int i = 0; i < JointToolParameter.DrawingObjects.Count; i++)
             {
-                List<UnitPoint> list2 = new(JointToolParameter.DrawingObjects[i].GetPolylinePoints(isAllPoints));
+                List<UnitPoint> list2 = [.. JointToolParameter.DrawingObjects[i].GetPolylinePoints(isAllPoints)];
                 if (i == 0)
                 {
                     list.AddRange(list2);
                     continue;
                 }
                 bool flag = false;
-                if (smethod_0(list[list.Count - 1], list2[0]))
+                if (smethod_0(list[^1], list2[0]))
                 {
                     flag = true;
                 }
-                else if (smethod_0(list[list.Count - 1], list2[list2.Count - 1]))
+                else if (smethod_0(list[^1], list2[^1]))
                 {
                     list2.Reverse();
                     flag = true;
@@ -346,7 +300,7 @@ namespace SteelsCAM.CadCam
                     list.Reverse();
                     flag = true;
                 }
-                else if (smethod_0(list[0], list2[list2.Count - 1]))
+                else if (smethod_0(list[0], list2[^1]))
                 {
                     list.Reverse();
                     list2.Reverse();
@@ -359,26 +313,26 @@ namespace SteelsCAM.CadCam
                 list.AddRange(list2);
             }
             list.Reverse();
-            return list.ToArray();
+            return [.. list];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             for (int i = 0; i < JointToolParameter.DrawingObjects.Count; i++)
             {
-                List<UnitPoint> list2 = new(JointToolParameter.DrawingObjects[i].GetPolyLinePointsForDirection());
+                List<UnitPoint> list2 = [.. JointToolParameter.DrawingObjects[i].GetPolyLinePointsForDirection()];
                 if (i == 0)
                 {
                     list.AddRange(list2);
                     continue;
                 }
                 bool flag = false;
-                if (smethod_0(list[list.Count - 1], list2[0]))
+                if (smethod_0(list[^1], list2[0]))
                 {
                     flag = true;
                 }
-                else if (smethod_0(list[list.Count - 1], list2[list2.Count - 1]))
+                else if (smethod_0(list[^1], list2[^1]))
                 {
                     list2.Reverse();
                     flag = true;
@@ -388,7 +342,7 @@ namespace SteelsCAM.CadCam
                     list.Reverse();
                     flag = true;
                 }
-                else if (smethod_0(list[0], list2[list2.Count - 1]))
+                else if (smethod_0(list[0], list2[^1]))
                 {
                     list.Reverse();
                     list2.Reverse();
@@ -401,16 +355,12 @@ namespace SteelsCAM.CadCam
                 list.AddRange(list2);
             }
             list.Reverse();
-            return list.ToArray();
+            return [.. list];
         }
 
         private static bool smethod_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
-            if (Convert.ToInt32(unitPoint_0.X) == Convert.ToInt32(unitPoint_1.X))
-            {
-                return Convert.ToInt32(unitPoint_0.Y) == Convert.ToInt32(unitPoint_1.Y);
-            }
-            return false;
+            return Convert.ToInt32(unitPoint_0.X) == Convert.ToInt32(unitPoint_1.X) && Convert.ToInt32(unitPoint_0.Y) == Convert.ToInt32(unitPoint_1.Y);
         }
 
         public override void RotateShape(double degree, UnitPoint referencePoint)
@@ -449,7 +399,7 @@ namespace SteelsCAM.CadCam
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
-            JointToolParameter.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+            JointToolParameter.DrawingObjects.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.GetGCodeEntity(sr, hasBevelLead);
             });
@@ -457,38 +407,12 @@ namespace SteelsCAM.CadCam
 
         public List<IDrawObject> GetDrawingObjects()
         {
-            return JointToolParameter.DrawingObjects.ToList();
+            return [.. JointToolParameter.DrawingObjects];
         }
 
         public override double Area()
         {
-            if (JointToolParameter.DrawingObjects.Count != 1)
-            {
-                return method_2();
-            }
-            return JointToolParameter.DrawingObjects[0].Area();
-        }
-
-        private double method_1()
-        {
-            List<IDrawObject> drawingObjects = JointToolParameter.DrawingObjects;
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
-            ShapeHelper.ConnectShapes(ref list_);
-            IEnumerable<UnitPoint> enumerable = ShapeHelper.GetShapePoints(list_);
-            IEnumerable<UnitPoint> ienumerable_ = enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable;
-            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
-            if (direction == CommonEnums.eArc3PDirection.kCCW)
-            {
-                enumerable = enumerable.Reverse();
-            }
-            List<UnitPoint> list = enumerable.ToList();
-            list.Add(enumerable.First());
-            double num = 0.0;
-            for (int i = 1; i < list.Count; i++)
-            {
-                num += (list[i].X - list[i - 1].X) * (list[i - 1].Y + list[i].Y);
-            }
-            return Math.Abs(num * 0.5);
+            return JointToolParameter.DrawingObjects.Count != 1 ? method_2() : JointToolParameter.DrawingObjects[0].Area();
         }
 
         private double method_2()
@@ -503,11 +427,7 @@ namespace SteelsCAM.CadCam
             }
             num /= 2.0;
             mIsCogAreaPositive = num >= 0.0;
-            if (!(num < 0.0))
-            {
-                return num;
-            }
-            return 0.0 - num;
+            return !(num < 0.0) ? num : 0.0 - num;
         }
 
         private UnitPoint method_3()
@@ -534,11 +454,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint CenterOfGravity()
         {
-            if (JointToolParameter.DrawingObjects.Count != 1)
-            {
-                return method_3();
-            }
-            return JointToolParameter.DrawingObjects[0].CenterOfGravity();
+            return JointToolParameter.DrawingObjects.Count != 1 ? method_3() : JointToolParameter.DrawingObjects[0].CenterOfGravity();
         }
 
         public static JoinTool CreateJoinToolFromShapes(List<IDrawObject> list_0)
@@ -548,7 +464,7 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             JointToolParameter jointToolParameter_0 = new();
-            list_0.ForEach((IDrawObject idrawObject_0) =>
+            list_0.ForEach(idrawObject_0 =>
             {
                 IDrawObject item = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_0);
                 jointToolParameter_0.DrawingObjects.Add(item);
@@ -566,11 +482,10 @@ namespace SteelsCAM.CadCam
                 return UnitPoint.Empty;
             }
 
-            List<UnitPoint> candidates = JointToolParameter.DrawingObjects
+            List<UnitPoint> candidates = [.. JointToolParameter.DrawingObjects
                 .Where(drawingObject => drawingObject != null)
                 .Select(drawingObject => drawingObject.GetNearestPointOnShape(referencePoint, type))
-                .Where(point => !point.IsEmpty && !point.IsNull)
-                .ToList();
+                .Where(point => !point.IsEmpty && !point.IsNull)];
             return candidates.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, candidates);
         }
 
@@ -581,7 +496,7 @@ namespace SteelsCAM.CadCam
                 return [];
             }
 
-            List<EndPointsInfo> endpoints = new();
+            List<EndPointsInfo> endpoints = [];
             foreach (IDrawObject drawingObject in JointToolParameter.DrawingObjects)
             {
                 if (drawingObject?.GetEndPointsInfo() is { } childEndpoints)
@@ -595,18 +510,18 @@ namespace SteelsCAM.CadCam
         public override UnitPoint Minimum()
         {
             UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: false);
-            return new UnitPoint(polylinePoints.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), polylinePoints.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(polylinePoints.Min(unitPoint_0 => unitPoint_0.XWhole), polylinePoints.Min(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
             UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: false);
-            return new UnitPoint(polylinePoints.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), polylinePoints.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(polylinePoints.Max(unitPoint_0 => unitPoint_0.XWhole), polylinePoints.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             List<IDrawObject> drawingObjects = JointToolParameter.DrawingObjects;
             for (int i = 0; i < drawingObjects.Count; i++)
             {
@@ -623,7 +538,7 @@ namespace SteelsCAM.CadCam
                 for (int j = 0; j < snapPoints.Count; j++)
                 {
                     ISnapPoint isnapPoint_0 = snapPoints[j];
-                    if (!list.Exists((ISnapPoint snapPoint) => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
+                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
                     {
                         list.Add(isnapPoint_0);
                     }
@@ -634,7 +549,7 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             List<IDrawObject> drawingObjects = JointToolParameter.DrawingObjects;
             for (int i = 0; i < drawingObjects.Count; i++)
             {
@@ -651,7 +566,7 @@ namespace SteelsCAM.CadCam
                 for (int j = 0; j < snapPoints.Count; j++)
                 {
                     ISnapPoint isnapPoint_0 = snapPoints[j];
-                    if (!list.Exists((ISnapPoint snapPoint) => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
+                    if (!list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
                     {
                         list.Add(isnapPoint_0);
                     }
@@ -698,14 +613,16 @@ namespace SteelsCAM.CadCam
 
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list_1);
             bool closed = ShapeHelper.GetStartPoint(list_1[0]).IsConnected(ShapeHelper.GetEndPoint(list_1[^1]), 1e-9);
-            List<Polyline2DVertex> list = list_1.Select((IDrawObject idrawObject_0) => method_8(idrawObject_0, bool_0: true)).ToList();
+            List<Polyline2DVertex> list = [.. list_1.Select(idrawObject_0 => method_8(idrawObject_0, bool_0: true))];
             if (!closed)
             {
                 list.Add(method_8(list_1[^1], bool_0: false));
             }
 
-            Polyline2D lwPolyline = new(list, closed);
-            lwPolyline.Color = new AciColor(OperationMode.ToColorCode());
+            Polyline2D lwPolyline = new(list, closed)
+            {
+                Color = new AciColor(OperationMode.ToColorCode())
+            };
             lwPolyline.SetDxfComment(markgroupIdInCommentFormat);
             return lwPolyline;
         }

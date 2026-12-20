@@ -21,18 +21,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public string SelectedFilePath => lstFiles.SelectedItem is KeyValuePair<string, string> file
             ? file.Key : string.Empty;
 
-        public List<string> SelectedFilePaths
-        {
-            get
-            {
-                if (lstFiles.SelectedItems.Count <= 0)
-                {
-                    return null;
-                }
-                return (from item in lstFiles.SelectedItems.OfType<KeyValuePair<string, string>>()
-                        select item.Key).ToList();
-            }
-        }
+        public List<string> SelectedFilePaths => lstFiles.SelectedItems.Count <= 0
+                    ? null
+                    : [.. from item in lstFiles.SelectedItems.OfType<KeyValuePair<string, string>>()
+                          select item.Key];
 
         public event delOnFileDoubleClick OnFileDoubleClick;
 
@@ -69,7 +61,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     MatchCasing = MatchCasing.CaseInsensitive,
                     MatchType = MatchType.Win32
                 };
-                string[] files = searchPattern.Split('|').SelectMany(pattern => Directory.GetFiles(path, pattern, options)).ToArray();
+                string[] files = [.. searchPattern.Split('|').SelectMany(pattern => Directory.GetFiles(path, pattern, options))];
                 Array.Sort(files);
                 return files;
             }

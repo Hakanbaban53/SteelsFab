@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (!sheet.RemnantMarkingTexts.IsNullOrEmpty() && RemnantTextTools.IsNullOrEmpty())
                 {
-                    CloneRemnantMarkingInfo = new List<RemnantTextMarkInfo>();
+                    CloneRemnantMarkingInfo = [];
                     PointF origin = sheet.RemainingSheetBoundingBox.Location;
                     UnitPoint offset = new(-origin.X, -origin.Y);
                     foreach (RemnantTextMarkInfo marking in sheet.RemnantMarkingTexts)
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return transform * Matrix.CreateTranslation(viewport.Width / 2, viewport.Height / 2);
         }
 
-        private static void DrawSheetSize(DrawingContext context, IBrush brush, SkiaSharp.SKPath remaining,
+        private static void DrawSheetSize(DrawingContext context, IBrush brush, SKPath remaining,
             double width, double height, double scale)
         {
             TextTool label = RemnantHelper.CreateStockSizeLabel(remaining, new RectangleF(0, 0, width, height), scale);
@@ -128,29 +128,31 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return null;
             }
-            List<TextMarkTool> list = new();
+            List<TextMarkTool> list = [];
             foreach (RemnantTextMarkInfo item in list_2)
             {
-                List<CloseShapeTool> list2 = new();
+                List<CloseShapeTool> list2 = [];
                 try
                 {
-                    List<IDrawObject> list3 = new();
+                    List<IDrawObject> list3 = [];
                     UnitPoint location = item.Location;
-                    VectorTextParam vectorTextParam = new();
-                    vectorTextParam.FontAngle = item.TextInputParameter.FontAngle;
-                    vectorTextParam.FontHeight = item.TextInputParameter.FontHeight;
-                    vectorTextParam.SkewAngle = item.TextInputParameter.SkewAngle;
-                    vectorTextParam.Text = item.TextInputParameter.Text;
-                    vectorTextParam.TextWidth = item.TextInputParameter.TextWidth;
-                    vectorTextParam.Units = item.TextInputParameter.Units;
-                    vectorTextParam.VectorTextType = item.TextInputParameter.VectorTextType;
+                    VectorTextParam vectorTextParam = new()
+                    {
+                        FontAngle = item.TextInputParameter.FontAngle,
+                        FontHeight = item.TextInputParameter.FontHeight,
+                        SkewAngle = item.TextInputParameter.SkewAngle,
+                        Text = item.TextInputParameter.Text,
+                        TextWidth = item.TextInputParameter.TextWidth,
+                        Units = item.TextInputParameter.Units,
+                        VectorTextType = item.TextInputParameter.VectorTextType
+                    };
                     VectorTextParam vectorTextParam_ = vectorTextParam;
                     list3 = method_0(location, vectorTextParam_);
                     if (list3.IsNullOrEmpty())
                     {
                         return null;
                     }
-                    list3.ForEach((IDrawObject idrawObject_0) =>
+                    list3.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
                     });
@@ -175,11 +177,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private List<IDrawObject> method_0(UnitPoint unitPoint_0, VectorTextParam vectorTextParam_0)
         {
             List<IDrawObject> vectorTextDrawObjs = VectorTextCommand.GetVectorTextDrawObjs(unitPoint_0, vectorTextParam_0);
-            if (!vectorTextDrawObjs.Any())
-            {
-                return null;
-            }
-            return vectorTextDrawObjs;
+            return !vectorTextDrawObjs.Any() ? null : vectorTextDrawObjs;
         }
     }
 }

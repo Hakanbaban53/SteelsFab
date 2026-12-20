@@ -4,9 +4,6 @@ namespace SteelsCAM.CadCam.Command.CommandParameter
 {
     public class RoundCornerParam : ICommandParameter
     {
-        [CompilerGenerated]
-        private ArcTool arcTool_0;
-
         public string StatusBarMessage { get; set; }
 
         public IDrawObject FirstObject { get; set; }
@@ -17,18 +14,12 @@ namespace SteelsCAM.CadCam.Command.CommandParameter
 
         public UnitPoint SecondLinePoint { get; set; }
 
+        [field: CompilerGenerated]
         public ArcTool RoundCornerArc
         {
             [CompilerGenerated]
-            get
-            {
-                return arcTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                arcTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

@@ -9,21 +9,12 @@ namespace SteelsCAM.CadCam
 {
     public class CCAImportExport : Interface0
     {
-        [CompilerGenerated]
-        private CancellationToken cancellationToken_0;
-
+        [field: CompilerGenerated]
         public CancellationToken CancellationToken_0
         {
             [CompilerGenerated]
-            get
-            {
-                return cancellationToken_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                cancellationToken_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public bool Save(List<IDrawObject> lstObjects, string FileName)
@@ -48,7 +39,7 @@ namespace SteelsCAM.CadCam
                 return result;
             }
             result = SerializationHelper.ProtoDeserialize<List<IDrawObject>>(FileName);
-            result?.ForEach((IDrawObject idrawObject_0) =>
+            result?.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.IsSelected = false;
             });
@@ -87,7 +78,7 @@ namespace SteelsCAM.CadCam
         public List<CAMShapeTool> OpenCamShapes(string string_0)
         {
             List<CAMShapeTool> list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(string_0);
-            list?.ForEach((CAMShapeTool camshapeTool_0) =>
+            list?.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.IsSelected = false;
             });

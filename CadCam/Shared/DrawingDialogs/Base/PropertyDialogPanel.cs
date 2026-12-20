@@ -12,13 +12,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
 {
     public class PropertyDialogPanel : UserControl
     {
-        protected void LoadText() => DialogHelper.ApplyLocalizedResources(this, GetType().Name.ToLowerInvariant());
+        protected void LoadText()
+        {
+            DialogHelper.ApplyLocalizedResources(this, GetType().Name.ToLowerInvariant());
+        }
 
         public void FrameworkElement_MouseDown(object sender, PointerPressedEventArgs e)
         {
             if (sender is Control { Tag: string fieldName } && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             {
-                this.FindControl<Control>(fieldName)?.Focus();
+                _ = (this.FindControl<Control>(fieldName)?.Focus());
             }
         }
 
@@ -39,12 +42,20 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             }
         }
 
-        public virtual void SetPropertyNameAndDescription(string controlName) => SetDescription(null, null);
+        public virtual void SetPropertyNameAndDescription(string controlName)
+        {
+            SetDescription(null, null);
+        }
 
-        protected void SetDescription(string name, string description) =>
+        protected void SetDescription(string name, string description)
+        {
             this.FindAncestorOfType<PropertyGridForm>()?.SetDescription(name, description);
+        }
 
-        protected bool AcceptDialog() => this.FindAncestorOfType<PropertyGridForm>()?.Accept() == true;
+        protected bool AcceptDialog()
+        {
+            return this.FindAncestorOfType<PropertyGridForm>()?.Accept() == true;
+        }
 
         protected static void FocusControl(Control control)
         {
@@ -62,8 +73,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             }, DispatcherPriority.Input);
         }
 
-        private TextBlock FindLabel(Control field) => this.GetVisualDescendants().OfType<TextBlock>()
+        private TextBlock FindLabel(Control field)
+        {
+            return this.GetVisualDescendants().OfType<TextBlock>()
             .FirstOrDefault(label => label.Tag is string target && target == field.Name);
+        }
     }
 
     public enum PropertyInputRule
@@ -105,15 +119,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
                 return !string.IsNullOrWhiteSpace(Text);
             }
 
-            if (!double.TryParse(Text, out double value) || !double.IsFinite(value) || (!AllowNegative && value < 0))
-            {
-                return false;
-            }
-
-            return Rule switch
+            return double.TryParse(Text, out double value) && double.IsFinite(value) && (AllowNegative || value >= 0) && Rule switch
             {
                 PropertyInputRule.NonZero => value != 0,
                 PropertyInputRule.Positive => value > 0,
+                PropertyInputRule.Number => throw new NotImplementedException(),
+                PropertyInputRule.RequiredText => throw new NotImplementedException(),
                 _ => true
             };
         }
@@ -136,7 +147,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
                     SetCurrentValue(TextProperty, DefaultToOne ? "1" : "0");
                 }
 
-                TryCommit();
+                _ = TryCommit();
             }
             base.OnLostFocus(e);
         }

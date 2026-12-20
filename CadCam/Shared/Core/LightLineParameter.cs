@@ -6,47 +6,31 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class LightLineParameter : IShapeParameter
+    public class LightLineParameter(double x1, double y1, double x2, double y2) : IShapeParameter
     {
         [ProtoMember(1)]
-        public double X1;
+        public double X1 = x1;
 
         [ProtoMember(2)]
-        public double Y1;
+        public double Y1 = y1;
 
         [ProtoMember(3)]
-        public double X2;
+        public double X2 = x2;
 
         [ProtoMember(4)]
-        public double Y2;
+        public double Y2 = y2;
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[2]
-                {
-                    new(X1, Y1),
+            get => [
+                  new(X1, Y1),
                     new(X2, Y2)
-                };
-            }
-            set
-            {
-                throw new NotImplementedException();
-            }
+              ]; set => throw new NotImplementedException();
         }
 
         public LightLineParameter(UnitPoint p1, UnitPoint p2)
             : this(p1.XWhole, p1.YWhole, p2.XWhole, p2.YWhole)
         {
-        }
-
-        public LightLineParameter(double x1, double y1, double x2, double y2)
-        {
-            X1 = x1;
-            Y1 = y1;
-            X2 = x2;
-            Y2 = y2;
         }
 
         public LightLineParameter(LineParameter p1)
@@ -79,7 +63,7 @@ namespace SteelsCAM.CadCam
 
         public static IEnumerable<LightLineParameter> GetLines(IList<UnitPoint> unitPoints)
         {
-            List<LightLineParameter> list = new();
+            List<LightLineParameter> list = [];
             if (unitPoints.Count < 2)
             {
                 return list;
@@ -103,20 +87,12 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint GetLowerPoint()
         {
-            if (!(Y1 < Y2))
-            {
-                return new UnitPoint(X2, Y2);
-            }
-            return new UnitPoint(X1, Y1);
+            return !(Y1 < Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
         }
 
         public UnitPoint GetUpperPoint()
         {
-            if (!(Y1 > Y2))
-            {
-                return new UnitPoint(X2, Y2);
-            }
-            return new UnitPoint(X1, Y1);
+            return !(Y1 > Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
         }
     }
 }

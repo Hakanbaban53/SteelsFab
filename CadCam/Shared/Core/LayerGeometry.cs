@@ -10,19 +10,14 @@ using OperationMode = SteelsCAM.CadCam.CommonEnums.eOperationMode;
 
 namespace SteelsCAM.CadCam
 {
-    public class LayerGeometry : LayerGeometryBase
+    public class LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
-        private readonly Dictionary<IDrawObject, Geometry> geometries = new();
+        private readonly Dictionary<IDrawObject, Geometry> geometries = [];
         private readonly CanvasOperationPaths paths = new();
-        private readonly Dictionary<DxfStroke, GeometryGroup> dxfPaths = new();
+        private readonly Dictionary<DxfStroke, GeometryGroup> dxfPaths = [];
 
         private readonly record struct DxfStroke(DxfColor? Color, OperationMode Operation, bool Filled, DxfLinePattern Pattern, double Scale, IDrawObject Hatch);
-        private readonly List<(OperationMode Mode, Geometry Geometry)> filledPoints = new();
-
-        public LayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
-            : base(target, canvas, layer)
-        {
-        }
+        private readonly List<(OperationMode Mode, Geometry Geometry)> filledPoints = [];
 
         public override void Draw()
         {
@@ -53,12 +48,12 @@ namespace SteelsCAM.CadCam
         {
             lock (insertRemoveLock)
             {
-                geometries.Remove(objectToDelete);
-                if (drawingCanvas is CadCanvas && objectToDelete is (InsertTool or JoinTool))
+                _ = geometries.Remove(objectToDelete);
+                if (drawingCanvas is CadCanvas && objectToDelete is InsertTool or JoinTool)
                 {
                     foreach (IDrawObject child in objectToDelete.VisibleDxfObjects())
                     {
-                        geometries.Remove(child);
+                        _ = geometries.Remove(child);
                     }
                 }
             }
@@ -95,9 +90,9 @@ namespace SteelsCAM.CadCam
 
                 try
                 {
-                    if (cad && item is (InsertTool or JoinTool))
+                    if (cad && item is InsertTool or JoinTool)
                     {
-                        OperationMode? groupMode = item is JoinTool ? item.OperationMode.Mode : (OperationMode?)null;
+                        OperationMode? groupMode = item is JoinTool ? item.OperationMode.Mode : null;
                         foreach (IDrawObject child in item.VisibleDxfObjects())
                         {
                             AddPath(child, groupMode);
@@ -202,6 +197,11 @@ namespace SteelsCAM.CadCam
                 {
                     OperationMode.Marking => colors.MarkingColor,
                     OperationMode.OpenShape => colors.OpenShapeColor,
+                    OperationMode.Cutting => throw new NotImplementedException(),
+                    OperationMode.Loop => throw new NotImplementedException(),
+                    OperationMode.MicroJoint => throw new NotImplementedException(),
+                    OperationMode.CommonCutConsider => throw new NotImplementedException(),
+                    OperationMode.CommoncutIgnore => throw new NotImplementedException(),
                     _ => colors.DrawingColor
                 };
                 target.DrawAvaloniaLayer(bounds, context => context.DrawGeometry(colors.GetBrush(color), null, point),
@@ -220,6 +220,11 @@ namespace SteelsCAM.CadCam
                 {
                     OperationMode.Marking => colors.MarkingColor,
                     OperationMode.OpenShape => colors.OpenShapeColor,
+                    OperationMode.Cutting => throw new NotImplementedException(),
+                    OperationMode.Loop => throw new NotImplementedException(),
+                    OperationMode.MicroJoint => throw new NotImplementedException(),
+                    OperationMode.CommonCutConsider => throw new NotImplementedException(),
+                    OperationMode.CommoncutIgnore => throw new NotImplementedException(),
                     _ => colors.DrawingColor
                 }
             };
@@ -235,7 +240,7 @@ namespace SteelsCAM.CadCam
 
             static Color IndexedColor(short index)
             {
-                AciColor aci = netDxf.AciColor.FromCadIndex(index);
+                AciColor aci = AciColor.FromCadIndex(index);
                 return Color.FromRgb(aci.R, aci.G, aci.B);
             }
         }

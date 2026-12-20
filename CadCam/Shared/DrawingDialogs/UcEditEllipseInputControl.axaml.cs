@@ -9,21 +9,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcEditEllipseInputControl : UcEllipseInputControlBase
     {
-        [CompilerGenerated]
-        private CommandEnums.CommandStatusExtended commandStatusExtended_0;
-
+        [field: CompilerGenerated]
         private CommandEnums.CommandStatusExtended _CommandStatus
         {
             [CompilerGenerated]
-            get
-            {
-                return commandStatusExtended_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                commandStatusExtended_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcEditEllipseInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
@@ -42,11 +33,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DataContext = this;
             if (_CommandStatus == CommandEnums.CommandStatusExtended.Step2)
             {
-                txtYRadius.Focus();
+                _ = txtYRadius.Focus();
             }
             else if (_CommandStatus == CommandEnums.CommandStatusExtended.Step3)
             {
-                txtXRadius.Focus();
+                _ = txtXRadius.Focus();
             }
         }
 
@@ -149,7 +140,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is EllipseParameter ellipseParameter2))
+                    if (drawingObject.ShapeParam is not EllipseParameter ellipseParameter2)
                     {
                         return mousePoint;
                     }
@@ -168,7 +159,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is EllipseParameter ellipseParameter))
+                    if (drawingObject.ShapeParam is not EllipseParameter ellipseParameter)
                     {
                         return mousePoint;
                     }
@@ -188,11 +179,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (XRadius.Status != CommandEnums.InputPropertyStatus.Locked && YRadius.Status != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return XRadius.Status == CommandEnums.InputPropertyStatus.Locked || YRadius.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

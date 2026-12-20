@@ -4,140 +4,68 @@ namespace SteelsCAM.CadCam
 {
     public class ConvertToArcsInputParam
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private double double_4;
-
-        [CompilerGenerated]
-        private double double_5;
-
-        [CompilerGenerated]
-        private double double_6;
-
-        [CompilerGenerated]
-        private double double_7;
-
+        [field: CompilerGenerated]
         public double NodesCount
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ContoursCount
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Tolerance
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double LinesCount
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ArcCount
         {
             [CompilerGenerated]
-            get
-            {
-                return double_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double PolyLinesCount
         {
             [CompilerGenerated]
-            get
-            {
-                return double_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_5 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double SplineCount
         {
             [CompilerGenerated]
-            get
-            {
-                return double_6;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_6 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double TotalVectorNumber
         {
             [CompilerGenerated]
-            get
-            {
-                return double_7;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_7 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

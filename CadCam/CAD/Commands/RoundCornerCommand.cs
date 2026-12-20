@@ -16,44 +16,26 @@ namespace SteelsCAM.CadCam.Command
     {
         private RoundCornerLinesInputValues roundCornerLinesInputValues_0;
 
-        private int int_0;
+        private readonly int int_0;
 
-        private List<IDrawObject> list_0 = new();
+        private List<IDrawObject> list_0 = [];
 
-        private List<IDrawObject> list_1 = new();
+        private List<IDrawObject> list_1 = [];
 
-        [CompilerGenerated]
-        private List<IDrawObject> list_2;
-
-        [CompilerGenerated]
-        private RoundCornerParam roundCornerParam_0;
-
+        [field: CompilerGenerated]
         public List<IDrawObject> HitList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public RoundCornerParam CommandParam
         {
             [CompilerGenerated]
-            get
-            {
-                return roundCornerParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                roundCornerParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public RoundCornerCommand()
@@ -115,10 +97,10 @@ namespace SteelsCAM.CadCam.Command
                     list_0.AddRange(list_3.ToList());
                     list_1.AddRange(list.ToList());
                 }
-                List<IDrawObject> list2 = (from idrawObject_0 in list
+                List<IDrawObject> list2 = [.. from idrawObject_0 in list
                                            where method_1(idrawObject_0)
                                            where idrawObject_0.PointInObject(CurrentCanvas, unitPoint_1)
-                                           select idrawObject_0).ToList();
+                                           select idrawObject_0];
                 if (list2.Count == 0)
                 {
                     list_3 = null;
@@ -136,11 +118,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_1(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0.ObjectType != CommonEnums.eShape.Line && idrawObject_0.ObjectType != CommonEnums.eShape.Arc && idrawObject_0.ObjectType != CommonEnums.eShape.Arc2)
-            {
-                return idrawObject_0.ObjectType == CommonEnums.eShape.Arc3;
-            }
-            return true;
+            return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3;
         }
 
         private async Task method_2(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
@@ -150,7 +128,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IDrawObject item = CommandParam.FirstObject.CloneDrawingObjectWithSameId();
             list.Add(item);
             IDrawObject item2 = CommandParam.SecondObject.CloneDrawingObjectWithSameId();
@@ -158,18 +136,16 @@ namespace SteelsCAM.CadCam.Command
             if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await method_8() : await method_7()) && CommandParam.RoundCornerArc != null)
             {
                 CurrentCanvas.DataModel.AddObject(CommandParam.RoundCornerArc);
-                List<IDrawObject> list2 = new();
-                list2.Add(CommandParam.FirstObject);
-                list2.Add(CommandParam.SecondObject);
+                List<IDrawObject> list2 = [CommandParam.FirstObject, CommandParam.SecondObject];
                 List<IDrawObject> list3 = list2;
                 UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list3);
-                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, new List<IDrawObject> { CommandParam.RoundCornerArc }));
+                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [CommandParam.RoundCornerArc]));
                 if (list_0.Any())
                 {
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1));
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list_0));
-                    list_0 = new List<IDrawObject>();
-                    list_1 = new List<IDrawObject>();
+                    list_0 = [];
+                    list_1 = [];
                 }
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(shapeChangesInUndoRedoBunch);
             }
@@ -215,8 +191,10 @@ namespace SteelsCAM.CadCam.Command
         private async Task<RoundCornerLinesInputValues> ReadRadius()
         {
             RoundCornerLinesInputValues roundCorner = CurrentCanvas.ConfigurationSettings.RoundCorner;
-            DistanceInputParam distanceInputParam = new();
-            distanceInputParam.Distance1 = roundCorner.Radius;
+            DistanceInputParam distanceInputParam = new()
+            {
+                Distance1 = roundCorner.Radius
+            };
             if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RoundCorner, distanceInputParam))
             {
                 return null;
@@ -272,10 +250,7 @@ namespace SteelsCAM.CadCam.Command
             }
             bool flag = PointHelper.Distance(unitPoint2, unitPoint4) > PointHelper.Distance(unitPoint, unitPoint4);
             bool flag2 = PointHelper.Distance(unitPoint3, unitPoint4) > PointHelper.Distance(unitPoint_, unitPoint4);
-            if (roundCornerLinesInputValues_0 == null)
-            {
-                roundCornerLinesInputValues_0 = await ReadRadius();
-            }
+            roundCornerLinesInputValues_0 ??= await ReadRadius();
             if (roundCornerLinesInputValues_0 == null)
             {
                 return false;
@@ -373,10 +348,7 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task<bool> method_8()
         {
-            if (roundCornerLinesInputValues_0 == null)
-            {
-                roundCornerLinesInputValues_0 = await ReadRadius();
-            }
+            roundCornerLinesInputValues_0 ??= await ReadRadius();
             if (roundCornerLinesInputValues_0 == null)
             {
                 return false;

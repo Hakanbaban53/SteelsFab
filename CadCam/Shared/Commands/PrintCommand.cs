@@ -26,41 +26,28 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null)
-            {
-                return CurrentCanvas.DataModel.DrawingObjects.Count > 0;
-            }
-            return false;
+            return CurrentCanvas != null && CurrentCanvas.DataModel.DrawingObjects.Count > 0;
         }
 
         private void method_0()
         {
             CurrentCanvas.SetCommand(new NoneCommand());
             RectangleF rectangleF = default;
-            List<IDrawObject> list_0 = new();
+            List<IDrawObject> list_0 = [];
             if (CurrentCanvas is CamCanvas)
             {
                 CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
                 list_0.AddRange(CurrentCanvas.DataModel.DrawingObjects);
-                bool flag = list_0.Any((IDrawObject idrawObject_0) => BevelShapeHelper.HasAnyBevelCloseShape(idrawObject_0 as CAMShapeTool));
+                bool flag = list_0.Any(idrawObject_0 => BevelShapeHelper.HasAnyBevelCloseShape(idrawObject_0 as CAMShapeTool));
                 IEnumerable<IDrawObject> objects = CurrentCanvas.DataModel.DimensionLayer.Objects;
                 if (!objects.IsNullOrEmpty())
                 {
                     list_0.AddRange(objects);
                 }
-                if (wPFCamCanvas.RemnantShapes != null)
-                {
-                    wPFCamCanvas.RemnantShapes.ForEach((RemnantTool remnantTool_0) =>
-                    {
-                        list_0.Add(remnantTool_0);
-                    });
-                }
+                wPFCamCanvas.RemnantShapes?.ForEach(list_0.Add);
                 if (!wPFCamCanvas.RemanantMarkingTexts.IsNullOrEmpty())
                 {
-                    wPFCamCanvas.RemanantMarkingTexts.ForEach((TextMarkTool textMarkTool_0) =>
-                    {
-                        list_0.Add(textMarkTool_0);
-                    });
+                    wPFCamCanvas.RemanantMarkingTexts.ForEach(list_0.Add);
                 }
                 if (flag)
                 {
@@ -122,14 +109,13 @@ namespace SteelsCAM.CadCam.Command
             RectangleF rectangleF = RectangleHelper.GetFullBoundingRectangle(list_0);
             try
             {
-                List<CAMShapeTool> list = list_0.OfType<CAMShapeTool>().ToList();
+                List<CAMShapeTool> list = [.. list_0.OfType<CAMShapeTool>()];
                 foreach (CAMShapeTool item in list)
                 {
                     CAMShapeTool cAMShapeTool = item;
                     if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
                     {
-                        List<IDrawObject> list2 = new();
-                        list2.Add(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape);
+                        List<IDrawObject> list2 = [cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape];
                         RectangleF fullBoundingRectangle = RectangleHelper.GetFullBoundingRectangle(list2);
                         rectangleF = RectangleF.Union(rectangleF, fullBoundingRectangle);
                     }

@@ -36,8 +36,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CloseShapeTool closedShapeOuterLayer = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer;
             IDrawObject drawObject = targetShape.Clone();
             drawObject.Id = targetShape.Id;
-            List<IDrawObject> list = new();
-            list.Add(drawObject);
+            List<IDrawObject> list = [drawObject];
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list);
             UnitPoint[] polylinePoints = targetShape.GetPolylinePoints(isAllPoints: true);
             if (bool_0)
@@ -46,7 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 polylinePoints = closeShapeTool.CloseShapeParam.DrawingObjects.First().GetPolylinePoints(isAllPoints: true);
             }
             closeShapeTool.Id = targetShape.Id;
-            DrawObjects = new List<IDrawObject> { targetShape.Clone() };
+            DrawObjects = [targetShape.Clone()];
             OriginalDrawObject = targetShape;
             if (!GetCommonCutLeadPoint(polylinePoints, this))
             {

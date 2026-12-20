@@ -18,10 +18,7 @@ namespace SteelsCAM.CadCam
 
         public IShapeParameter ShapeParam
         {
-            get
-            {
-                return mShapeParam;
-            }
+            get => mShapeParam;
             set
             {
                 mShapeParam = value;
@@ -57,7 +54,7 @@ namespace SteelsCAM.CadCam
         private OperationInfo mOperationMode;
 
         [ProtoMember(13, AsReference = true)]
-        public List<IDrawObject> mlstParentObjects = new();
+        public List<IDrawObject> mlstParentObjects = [];
 
         [ProtoMember(22)]
         private CommonEnums.eShape _objectTypePresentingFor;
@@ -295,7 +292,7 @@ namespace SteelsCAM.CadCam
     public partial class Arc3Parameter : IShapeParameter
     {
         [ProtoMember(1)]
-        private CommonEnums.eArc3Type mType;
+        private readonly CommonEnums.eArc3Type mType;
 
         [ProtoMember(2)]
         private UnitPoint mP1 = UnitPoint.Empty;
@@ -375,7 +372,7 @@ namespace SteelsCAM.CadCam
     public partial class PolyLineParameter : IShapeParameter
     {
         [ProtoMember(1)]
-        protected List<UnitPoint> mlstPolyLinePoints = new();
+        protected List<UnitPoint> mlstPolyLinePoints = [];
     }
 
     [ProtoContract(SkipConstructor = true)]
@@ -401,13 +398,13 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class DrawingLayer : ICanvasLayer
+    public partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers_0, bool bool_0) : ICanvasLayer
     {
         [ProtoMember(1)]
-        private string mstrId = Guid.NewGuid().ToString();
+        private readonly string mstrId = Guid.NewGuid().ToString();
 
         [ProtoMember(2, AsReference = true)]
-        private List<IDrawObject> mlstIdrawObjects = new();
+        private List<IDrawObject> mlstIdrawObjects = [];
 
         [ProtoMember(3)]
         private bool mblnEnabled = true;
@@ -416,28 +413,28 @@ namespace SteelsCAM.CadCam
         private bool mblnVisible = true;
 
         [ProtoMember(5)]
-        private string mstrName = string.Empty;
+        private readonly string mstrName = string.Empty;
 
         [ProtoMember(6)]
         private bool _IsDirty;
 
         [ProtoMember(7, AsReference = true)]
-        private HashSet<IDrawObject> _SelectedObjects = new();
+        private HashSet<IDrawObject> _SelectedObjects = [];
 
         [ProtoMember(8)]
-        private bool _CanSuspendResumeRTreeUpdate;
+        private readonly bool _CanSuspendResumeRTreeUpdate = bool_0;
 
         [ProtoMember(9)]
-        private bool _CanUpdate = true;
+        private bool _CanUpdate = bool_0;
 
         [ProtoMember(10)]
         private bool _isSelectionDirty;
 
         [ProtoMember(11)]
-        private CommonEnums.CanvasLayers _Type;
+        private readonly CommonEnums.CanvasLayers _Type = canvasLayers_0;
 
         [ProtoMember(12, AsReference = true)]
-        private List<IDrawObject> _guideObjects;
+        private List<IDrawObject> _guideObjects = [];
 
         public string Id => mstrId;
 
@@ -447,66 +444,27 @@ namespace SteelsCAM.CadCam
 
         public IEnumerable<IDrawObject> Objects => mlstIdrawObjects;
 
-        public DrawingLayer(CommonEnums.CanvasLayers canvasLayers_0, bool bool_0)
-        {
-            _Type = canvasLayers_0;
-            _CanUpdate = bool_0;
-            _CanSuspendResumeRTreeUpdate = bool_0;
-            _guideObjects = new List<IDrawObject>();
-            _RTree = new RTree();
-        }
-
         public bool Enabled
         {
-            get
-            {
-                return mblnEnabled;
-            }
-            set
-            {
-                mblnEnabled = value;
-            }
+            get => mblnEnabled; set => mblnEnabled = value;
         }
 
         public bool Visible
         {
-            get
-            {
-                return mblnVisible;
-            }
-            set
-            {
-                mblnVisible = value;
-            }
+            get => mblnVisible; set => mblnVisible = value;
         }
 
         public bool IsDirty
         {
-            get
-            {
-                return _IsDirty;
-            }
-            set
-            {
-                _IsDirty = value;
-            }
+            get => _IsDirty; set => _IsDirty = value;
         }
 
         [ProtoAfterDeserialization]
         private void method_0()
         {
-            if (_guideObjects == null)
-            {
-                _guideObjects = new List<IDrawObject>();
-            }
-            if (_SelectedObjects == null)
-            {
-                _SelectedObjects = new HashSet<IDrawObject>();
-            }
-            if (mlstIdrawObjects == null)
-            {
-                mlstIdrawObjects = new List<IDrawObject>();
-            }
+            _guideObjects ??= [];
+            _SelectedObjects ??= [];
+            mlstIdrawObjects ??= [];
         }
     }
 

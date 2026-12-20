@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
     {
         public static List<IDrawObject> ExplodeObjects(List<IDrawObject> list_0, bool bool_0 = false)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
                 IDrawObject drawObject = list_0[i];
@@ -36,9 +36,8 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 else if (drawObject is SplineTool)
                 {
                     SplineTool splineTool = drawObject as SplineTool;
-                    PolyLineTool polyLine = PolyLineTool.GetPolyLine(splineTool.SplineParam.SplinePoints.ToArray());
-                    List<IDrawObject> list2 = new();
-                    list2.Add(polyLine);
+                    PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. splineTool.SplineParam.SplinePoints]);
+                    List<IDrawObject> list2 = [polyLine];
                     List<IDrawObject> list_1 = CorrectContourCommand.CorrectShapesForCam(list2);
                     list.AddRange(ExplodeObjects(list_1));
                 }
@@ -68,7 +67,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
 
         private static IEnumerable<LineTool> smethod_0(IEnumerable<UnitPoint> ienumerable_0, bool bool_0)
         {
-            List<LineTool> list = new();
+            List<LineTool> list = [];
             if (ienumerable_0.Count() == 0)
             {
                 return list;
@@ -82,12 +81,12 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             if (bool_0)
             {
                 list.Add(LineTool.GetLine(new LineParameter(p, ienumerable_0.First())));
-                List<IDrawObject> list_ = list.Cast<IDrawObject>().ToList();
+                List<IDrawObject> list_ = [.. list.Cast<IDrawObject>()];
                 CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_);
                 if (direction == CommonEnums.eArc3PDirection.kCCW)
                 {
                     list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.eArc3PDirection.kCW);
-                    list = list_.Cast<LineTool>().ToList();
+                    list = [.. list_.Cast<LineTool>()];
                 }
             }
             return list;
@@ -111,7 +110,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
 
         private static List<IDrawObject> smethod_1(List<IDrawObject> list_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
                 IDrawObject drawObject = list_0[i];
@@ -142,9 +141,8 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 else if (drawObject is SplineTool)
                 {
                     SplineTool splineTool = drawObject as SplineTool;
-                    PolyLineTool polyLine = PolyLineTool.GetPolyLine(splineTool.SplineParam.SplinePoints.ToArray());
-                    List<IDrawObject> list2 = new();
-                    list2.Add(polyLine);
+                    PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. splineTool.SplineParam.SplinePoints]);
+                    List<IDrawObject> list2 = [polyLine];
                     List<IDrawObject> collection = CorrectContourCommand.CorrectShapesForCam(list2);
                     list.AddRange(collection);
                 }

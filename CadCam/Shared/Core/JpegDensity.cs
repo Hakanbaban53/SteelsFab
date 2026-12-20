@@ -66,12 +66,9 @@ namespace SteelsCAM.CadCam
 
             int x = BinaryPrimitives.ReadUInt16BigEndian(data[8..]);
             int y = BinaryPrimitives.ReadUInt16BigEndian(data[10..]);
-            if (x == 0 || y == 0)
-            {
-                return null;
-            }
-
-            return data[7] switch
+            return x == 0 || y == 0
+                ? null
+                : data[7] switch
             {
                 1 => (x, y),
                 2 => (x * 2.54, y * 2.54),
@@ -143,12 +140,9 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
-            if (x <= 0 || y <= 0)
-            {
-                return null;
-            }
-
-            return unit switch
+            return x <= 0 || y <= 0
+                ? null
+                : unit switch
             {
                 2 => (x, y),
                 3 => (x * 2.54, y * 2.54),
@@ -156,10 +150,16 @@ namespace SteelsCAM.CadCam
             };
         }
 
-        private static ushort Read16(ReadOnlySpan<byte> data, bool littleEndian) => littleEndian
+        private static ushort Read16(ReadOnlySpan<byte> data, bool littleEndian)
+        {
+            return littleEndian
             ? BinaryPrimitives.ReadUInt16LittleEndian(data) : BinaryPrimitives.ReadUInt16BigEndian(data);
+        }
 
-        private static uint Read32(ReadOnlySpan<byte> data, bool littleEndian) => littleEndian
+        private static uint Read32(ReadOnlySpan<byte> data, bool littleEndian)
+        {
+            return littleEndian
             ? BinaryPrimitives.ReadUInt32LittleEndian(data) : BinaryPrimitives.ReadUInt32BigEndian(data);
+        }
     }
 }

@@ -19,10 +19,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[0];
-            }
+            get => [];
             set
             {
             }
@@ -35,8 +32,8 @@ namespace SteelsCAM.CadCam
             Action<IDrawObject> action = null;
             StartX = x;
             StartY = y;
-            InsertObjects = new List<IDrawObject>();
-            action = (IDrawObject s) =>
+            InsertObjects = [];
+            action = s =>
             {
                 InsertObjects.Add(s.Clone());
             };
@@ -46,7 +43,7 @@ namespace SteelsCAM.CadCam
             reference = new UnitPoint(StartX, StartY);
             if (moveObjects)
             {
-                InsertObjects.ForEach((IDrawObject p) =>
+                InsertObjects.ForEach(p =>
                 {
                     p.Move(offset);
                 });
@@ -82,7 +79,7 @@ namespace SteelsCAM.CadCam
 
         public override void AddOffset(UnitPoint offset)
         {
-            InsertObjects.ForEach((IDrawObject drawing) =>
+            InsertObjects.ForEach(drawing =>
             {
                 drawing.ShapeParam.AddOffset(offset);
             });

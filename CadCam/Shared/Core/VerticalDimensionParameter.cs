@@ -22,10 +22,10 @@ namespace SteelsCAM.CadCam
 
         public VerticalDimensionParameter(UnitPoint mousePoint, IDrawObject targetParentObject, IDrawObject targetChildObject)
         {
-            DimensionOwnerDetails = new List<DimensionOwnerDetail>
-            {
+            DimensionOwnerDetails =
+            [
                 new(targetParentObject, GetTargetPoints(targetParentObject, targetChildObject))
-            };
+            ];
             SetDimensionOwnerType(targetParentObject);
             MousePoint = mousePoint;
             DimensionObjects = GetDimensionObjects();
@@ -35,20 +35,20 @@ namespace SteelsCAM.CadCam
         {
             if (targetObject1 != null && targetObject1 == targetObject2)
             {
-                DimensionOwnerDetails = new List<DimensionOwnerDetail>
-                {
-                    new(targetObject1, new List<UnitPoint> { targetPoint1, targetPoint2 })
-                };
+                DimensionOwnerDetails =
+                [
+                    new(targetObject1, [targetPoint1, targetPoint2])
+                ];
                 SetDimensionOwnerType(targetObject1);
                 SetDimensionOwnerType(targetObject2);
             }
             else
             {
-                DimensionOwnerDetails = new List<DimensionOwnerDetail>
-                {
-                    new(targetObject1, new List<UnitPoint> { targetPoint1 }),
-                    new(targetObject2, new List<UnitPoint> { targetPoint2 })
-                };
+                DimensionOwnerDetails =
+                [
+                    new(targetObject1, [targetPoint1]),
+                    new(targetObject2, [targetPoint2])
+                ];
                 SetDimensionOwnerType(targetObject1);
                 SetDimensionOwnerType(targetObject2);
             }
@@ -60,10 +60,10 @@ namespace SteelsCAM.CadCam
         {
             MousePoint = mousePoint;
             DimensionOwnerType = CommonEnums.DimensionOwnerType.NoOwner;
-            DimensionOwnerDetails = new List<DimensionOwnerDetail>
-            {
-                new(null, new List<UnitPoint> { targetPoint1, targetPoint2 })
-            };
+            DimensionOwnerDetails =
+            [
+                new(null, [targetPoint1, targetPoint2])
+            ];
             DimensionObjects = dimensionObjects;
             SetDimensionTextAndFillMode();
         }
@@ -96,11 +96,7 @@ namespace SteelsCAM.CadCam
                             return null;
                         }
                         UnitPoint endPoint = dimensionOwnerDetail2.Points.First();
-                        if (endPoint.IsEmpty)
-                        {
-                            return null;
-                        }
-                        return GetVerticalDimensionObjects(startPoint, endPoint);
+                        return endPoint.IsEmpty ? null : GetVerticalDimensionObjects(startPoint, endPoint);
                     }
                     return null;
                 }
@@ -165,11 +161,7 @@ namespace SteelsCAM.CadCam
                         return null;
                     }
                     UnitPoint endPoint3 = dimensionOwnerDetail7.Points.First();
-                    if (endPoint3.IsEmpty)
-                    {
-                        return null;
-                    }
-                    return GetVerticalDimensionObjects(startPoint3, endPoint3);
+                    return endPoint3.IsEmpty ? null : GetVerticalDimensionObjects(startPoint3, endPoint3);
                 }
                 return null;
             }
@@ -223,7 +215,7 @@ namespace SteelsCAM.CadCam
                         empty += offset;
                         dimensionOwnerDetail.Points[0] = empty;
                         empty2 += offset;
-                        dimensionOwnerDetail.Points[dimensionOwnerDetail.Points.Count - 1] = empty2;
+                        dimensionOwnerDetail.Points[^1] = empty2;
                         MousePoint += offset;
                         Step1point += offset;
                         Step2point += offset;
@@ -312,7 +304,7 @@ namespace SteelsCAM.CadCam
                     unitPoint += offset;
                     dimensionOwnerDetail2.Points[0] = unitPoint;
                     unitPoint2 += offset;
-                    dimensionOwnerDetail2.Points[dimensionOwnerDetail2.Points.Count - 1] = unitPoint2;
+                    dimensionOwnerDetail2.Points[^1] = unitPoint2;
                     if (!IsNullOrEmpty(dimensionOwnerDetail))
                     {
                         dimensionOwnerDetail.Points[0] = unitPoint;
@@ -350,7 +342,7 @@ namespace SteelsCAM.CadCam
                             dimensionOwnerDetail3.Points[0] = unitPoint;
                         }
                     }
-                    DimensionOwnerDetails.LastOrDefault();
+                    _ = DimensionOwnerDetails.LastOrDefault();
                     DimensionOwnerDetail dimensionOwnerDetail5 = participatedOwnerDetails.LastOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail5))
                     {
@@ -488,7 +480,7 @@ namespace SteelsCAM.CadCam
                         empty = PointHelper.GetRotatedPoint(empty, referencePoint, degree);
                         dimensionOwnerDetail.Points[0] = empty;
                         empty2 = PointHelper.GetRotatedPoint(empty2, referencePoint, degree);
-                        dimensionOwnerDetail.Points[dimensionOwnerDetail.Points.Count - 1] = empty2;
+                        dimensionOwnerDetail.Points[^1] = empty2;
                         MousePoint = PointHelper.GetRotatedPoint(MousePoint, referencePoint, degree);
                         Step1point = PointHelper.GetRotatedPoint(Step1point, referencePoint, degree);
                         Step2point = PointHelper.GetRotatedPoint(Step2point, referencePoint, degree);
@@ -571,7 +563,7 @@ namespace SteelsCAM.CadCam
                     unitPoint = PointHelper.GetRotatedPoint(unitPoint, referencePoint, degree);
                     dimensionOwnerDetail2.Points[0] = unitPoint;
                     unitPoint2 = PointHelper.GetRotatedPoint(unitPoint2, referencePoint, degree);
-                    dimensionOwnerDetail2.Points[dimensionOwnerDetail2.Points.Count - 1] = unitPoint2;
+                    dimensionOwnerDetail2.Points[^1] = unitPoint2;
                     if (!IsNullOrEmpty(dimensionOwnerDetail))
                     {
                         dimensionOwnerDetail.Points[0] = unitPoint;
@@ -731,20 +723,20 @@ namespace SteelsCAM.CadCam
         {
             if (targetObject1 != null && targetObject1 == targetObject2)
             {
-                DimensionOwnerDetails = new List<DimensionOwnerDetail>
-                {
-                    new(targetObject1, new List<UnitPoint> { Step1point, Step2point })
-                };
+                DimensionOwnerDetails =
+                [
+                    new(targetObject1, [Step1point, Step2point])
+                ];
                 SetDimensionOwnerType(targetObject1);
                 SetDimensionOwnerType(targetObject2);
             }
             else
             {
-                DimensionOwnerDetails = new List<DimensionOwnerDetail>
-                {
-                    new(targetObject1, new List<UnitPoint> { Step1point }),
-                    new(targetObject2, new List<UnitPoint> { Step2point })
-                };
+                DimensionOwnerDetails =
+                [
+                    new(targetObject1, [Step1point]),
+                    new(targetObject2, [Step2point])
+                ];
                 SetDimensionOwnerType(targetObject1);
                 SetDimensionOwnerType(targetObject2);
             }
@@ -754,7 +746,7 @@ namespace SteelsCAM.CadCam
 
         private List<IDrawObject> GetVerticalDimensionObjects(UnitPoint startPoint, UnitPoint endPoint)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             OrderPointsAccordingToYValues(ref startPoint, ref endPoint);
             UnitPoint unitPoint = new(MousePoint.X, startPoint.Y);
             UnitPoint unitPoint2 = new(MousePoint.X, endPoint.Y);
@@ -767,7 +759,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num + 180.0), num2, bool_0: false);
             UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num), num2, bool_0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
-            if ((PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Height + 2.0 * minBirdgeLineLength) ? true : false)
+            if ((PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Height + 2.0 * minBirdgeLineLength))
             {
                 unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num + 180.0), minBirdgeLineLength, bool_0: false);
                 unitPoint4 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num), minBirdgeLineLength, bool_0: false);
@@ -781,15 +773,9 @@ namespace SteelsCAM.CadCam
                     startPoint2 = new UnitPoint(unitPoint3.X - dimensionTextBoundingBox.Width / 2.0, unitPoint3.Y - num2 / 2.0);
                 }
             }
-            List<UnitPoint> list2 = new();
-            list2.Add(startPoint);
-            list2.Add(unitPoint);
-            list2.Add(unitPoint3);
+            List<UnitPoint> list2 = [startPoint, unitPoint, unitPoint3];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list2));
-            List<UnitPoint> list3 = new();
-            list3.Add(endPoint);
-            list3.Add(unitPoint2);
-            list3.Add(unitPoint4);
+            List<UnitPoint> list3 = [endPoint, unitPoint2, unitPoint4];
             PolyLineTool polyLine2 = PolyLineTool.GetPolyLine(new PolyLineParameter(list3));
             list.Add(polyLine);
             list.Add(polyLine2);

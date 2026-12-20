@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
 {
     public class OverrideCursor : IDisposable
     {
-        private readonly List<IDisposable> cursorValues = new();
+        private readonly List<IDisposable> cursorValues = [];
         private Cursor cursor;
 
         public OverrideCursor(CommonCanvas canvas, StandardCursorType type = StandardCursorType.Wait)

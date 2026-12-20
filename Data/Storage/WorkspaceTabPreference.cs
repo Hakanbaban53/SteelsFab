@@ -10,7 +10,10 @@ namespace SteelsCAM.Data.Storage
         private const int FirstTab = 0;
         private const int LastTab = 2;
 
-        public static int Read() => Read(UserSettingsPaths.WorkspaceTabPreference);
+        public static int Read()
+        {
+            return Read(UserSettingsPaths.WorkspaceTabPreference);
+        }
 
         internal static int Read(string path)
         {
@@ -30,7 +33,10 @@ namespace SteelsCAM.Data.Storage
             }
         }
 
-        public static void Save(int selectedTab) => Save(UserSettingsPaths.WorkspaceTabPreference, selectedTab);
+        public static void Save(int selectedTab)
+        {
+            Save(UserSettingsPaths.WorkspaceTabPreference, selectedTab);
+        }
 
         internal static void Save(string path, int selectedTab)
         {
@@ -41,6 +47,9 @@ namespace SteelsCAM.Data.Storage
             }));
         }
 
-        private static int Normalize(int selectedTab) => Math.Clamp(selectedTab, FirstTab, LastTab);
+        private static int Normalize(int selectedTab)
+        {
+            return Math.Clamp(selectedTab, FirstTab, LastTab);
+        }
     }
 }

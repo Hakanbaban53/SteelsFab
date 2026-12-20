@@ -7,10 +7,6 @@ namespace SteelsCAM.CadCam
 {
     public abstract class IModel
     {
-        private List<ICanvasLayer> list_0 = new();
-
-        private List<ICanvasLayer> list_1 = new();
-
         private ICanvasLayer icanvasLayer_0;
 
         private ICanvasLayer icanvasLayer_1;
@@ -28,28 +24,15 @@ namespace SteelsCAM.CadCam
         private ICanvasLayer icanvasLayer_7;
 
         private ICanvasLayer icanvasLayer_8;
-
-        private IDrawObject idrawObject_0;
-
         protected UndoRedoBuffer _undoBuffer = new();
 
-        public IDrawObject ObjectToEdit
-        {
-            get
-            {
-                return idrawObject_0;
-            }
-            set
-            {
-                idrawObject_0 = value;
-            }
-        }
+        public IDrawObject ObjectToEdit { get; set; }
 
         public List<IDrawObject> DrawingObjects
         {
             get
             {
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 foreach (ICanvasLayer canvasLayer in CanvasLayers)
                 {
                     list.AddRange(canvasLayer.Objects);
@@ -58,22 +41,19 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public List<IDrawObject> ActiveDrawingObjects => ActiveLayer.Objects.ToList();
+        public List<IDrawObject> ActiveDrawingObjects => [.. ActiveLayer.Objects];
 
-        public List<IDrawObject> InformerDrawingObjects => InformerLayer.Objects.ToList();
+        public List<IDrawObject> InformerDrawingObjects => [.. InformerLayer.Objects];
 
-        public List<ICanvasLayer> CanvasLayers => list_0;
+        public List<ICanvasLayer> CanvasLayers { get; } = [];
 
-        public List<ICanvasLayer> AllCanvasLayers => list_1;
+        public List<ICanvasLayer> AllCanvasLayers { get; } = [];
 
         public List<ICanvasLayer> HitObjectLayers
         {
             get
             {
-                List<ICanvasLayer> list = new();
-                list.Add(InactiveLayer);
-                list.AddRange(list_0.Take(1));
-                list.Add(BackgroundLayer);
+                List<ICanvasLayer> list = [InactiveLayer, .. CanvasLayers.Take(1), BackgroundLayer];
                 return list;
             }
         }
@@ -92,15 +72,13 @@ namespace SteelsCAM.CadCam
                     {
                         icanvasLayer_0 = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool_0: true);
                         CanvasLayers.Add(icanvasLayer_0);
-                        list_1.Add(icanvasLayer_0);
+                        AllCanvasLayers.Add(icanvasLayer_0);
                     }
                 }
                 return icanvasLayer_0;
             }
-            set
-            {
-                icanvasLayer_0 = value;
-            }
+
+            set => icanvasLayer_0 = value;
         }
 
         public ICanvasLayer InformerLayer
@@ -120,15 +98,13 @@ namespace SteelsCAM.CadCam
                         {
                             CanvasLayers.Insert(1, icanvasLayer_1);
                         }
-                        list_1.Add(icanvasLayer_1);
+                        AllCanvasLayers.Add(icanvasLayer_1);
                     }
                 }
                 return icanvasLayer_1;
             }
-            set
-            {
-                icanvasLayer_1 = value;
-            }
+
+            set => icanvasLayer_1 = value;
         }
 
         public ICanvasLayer BackgroundLayer
@@ -138,14 +114,12 @@ namespace SteelsCAM.CadCam
                 if (icanvasLayer_2 == null)
                 {
                     icanvasLayer_2 = new DrawingLayer(CommonEnums.CanvasLayers.BackgroundLayer, bool_0: false);
-                    list_1.Add(icanvasLayer_2);
+                    AllCanvasLayers.Add(icanvasLayer_2);
                 }
                 return icanvasLayer_2;
             }
-            set
-            {
-                icanvasLayer_2 = value;
-            }
+
+            set => icanvasLayer_2 = value;
         }
 
         public ICanvasLayer InactiveLayer
@@ -155,14 +129,12 @@ namespace SteelsCAM.CadCam
                 if (icanvasLayer_3 == null)
                 {
                     icanvasLayer_3 = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, bool_0: false);
-                    list_1.Add(icanvasLayer_3);
+                    AllCanvasLayers.Add(icanvasLayer_3);
                 }
                 return icanvasLayer_3;
             }
-            set
-            {
-                icanvasLayer_3 = value;
-            }
+
+            set => icanvasLayer_3 = value;
         }
 
         public ICanvasLayer DimensionLayer
@@ -172,14 +144,12 @@ namespace SteelsCAM.CadCam
                 if (icanvasLayer_7 == null)
                 {
                     icanvasLayer_7 = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, bool_0: true);
-                    list_1.Add(icanvasLayer_7);
+                    AllCanvasLayers.Add(icanvasLayer_7);
                 }
                 return icanvasLayer_7;
             }
-            set
-            {
-                icanvasLayer_7 = value;
-            }
+
+            set => icanvasLayer_7 = value;
         }
 
         public ICanvasLayer ImageLayer
@@ -189,14 +159,12 @@ namespace SteelsCAM.CadCam
                 if (icanvasLayer_8 == null)
                 {
                     icanvasLayer_8 = new DrawingLayer(CommonEnums.CanvasLayers.ImageLayer, bool_0: false);
-                    list_1.Add(icanvasLayer_8);
+                    AllCanvasLayers.Add(icanvasLayer_8);
                 }
                 return icanvasLayer_8;
             }
-            set
-            {
-                icanvasLayer_8 = value;
-            }
+
+            set => icanvasLayer_8 = value;
         }
 
         public ICanvasLayer SnapPointLayer
@@ -206,14 +174,12 @@ namespace SteelsCAM.CadCam
                 if (icanvasLayer_4 == null)
                 {
                     icanvasLayer_4 = new DrawingLayer(CommonEnums.CanvasLayers.SnapPointLayer, bool_0: true);
-                    list_1.Add(icanvasLayer_4);
+                    AllCanvasLayers.Add(icanvasLayer_4);
                 }
                 return icanvasLayer_4;
             }
-            set
-            {
-                icanvasLayer_4 = value;
-            }
+
+            set => icanvasLayer_4 = value;
         }
 
         public ICanvasLayer CrossHairLinesLayer
@@ -226,14 +192,12 @@ namespace SteelsCAM.CadCam
                     {
                         Visible = false
                     };
-                    list_1.Add(icanvasLayer_5);
+                    AllCanvasLayers.Add(icanvasLayer_5);
                 }
                 return icanvasLayer_5;
             }
-            set
-            {
-                icanvasLayer_5 = value;
-            }
+
+            set => icanvasLayer_5 = value;
         }
 
         public ICanvasLayer TemporaryLayer
@@ -243,14 +207,12 @@ namespace SteelsCAM.CadCam
                 if (icanvasLayer_6 == null)
                 {
                     icanvasLayer_6 = new DrawingLayer(CommonEnums.CanvasLayers.TemporaryLayer, bool_0: false);
-                    list_1.Add(icanvasLayer_6);
+                    AllCanvasLayers.Add(icanvasLayer_6);
                 }
                 return icanvasLayer_6;
             }
-            set
-            {
-                icanvasLayer_6 = value;
-            }
+
+            set => icanvasLayer_6 = value;
         }
 
         public UndoRedoBuffer UndoRedoBuffer => _undoBuffer;
@@ -263,7 +225,7 @@ namespace SteelsCAM.CadCam
 
         public void Clear()
         {
-            CanvasLayers.ForEach((ICanvasLayer icanvasLayer_9) =>
+            CanvasLayers.ForEach(icanvasLayer_9 =>
             {
                 icanvasLayer_9.DeleteAll();
             });

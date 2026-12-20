@@ -6,21 +6,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcSheetMarginsInputDialog : PropertyDialogPanel
     {
-        [CompilerGenerated]
-        private SheetMargins sheetMargins_0;
-
+        [field: CompilerGenerated]
         private SheetMargins _SheetMargins
         {
             [CompilerGenerated]
-            get
-            {
-                return sheetMargins_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                sheetMargins_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcSheetMarginsInputDialog()

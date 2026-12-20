@@ -12,10 +12,7 @@ namespace SteelsCAM.Data.Providers
 
         public static MaterialLeadSettingsDataProvider GetMaterialLeadSettingsDataProvider()
         {
-            if (materialLeadSettingsDataProvider_0 == null)
-            {
-                materialLeadSettingsDataProvider_0 = new MaterialLeadSettingsDataProvider();
-            }
+            materialLeadSettingsDataProvider_0 ??= new MaterialLeadSettingsDataProvider();
             return materialLeadSettingsDataProvider_0;
         }
 
@@ -84,7 +81,7 @@ namespace SteelsCAM.Data.Providers
         {
             try
             {
-                MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialLeadSettings);
+                _ = MaterialDataProvider.Save(MaterialDataProvider.MaterialDataSet.MaterialLeadSettings);
             }
             catch (DBConcurrencyException exception_)
             {

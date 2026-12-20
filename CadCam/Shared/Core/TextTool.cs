@@ -33,11 +33,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new TextParameter(textParameter_0);
         }
 
-        private TextTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new TextParameter(unitPoint_0);
-        }
-
         public static TextTool GetText(TextParameter textParameter_0)
         {
             return new TextTool(textParameter_0);
@@ -101,10 +96,10 @@ namespace SteelsCAM.CadCam
             return PointToEdit;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
             DrawingGroup drawing = CanvasObjectDrawing.Record([this], lineBrush, strokeWidth);
-            target.DrawAvaloniaLayer(drawing, strokeWidth, Avalonia.Media.EdgeMode.Antialias);
+            target.DrawAvaloniaLayer(drawing, strokeWidth, EdgeMode.Antialias);
         }
 
         public override void RotateShape(double degree, UnitPoint referencePoint)
@@ -125,12 +120,12 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(TextParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), TextParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(TextParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), TextParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(TextParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), TextParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(TextParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), TextParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)
@@ -167,12 +162,12 @@ namespace SteelsCAM.CadCam
                 CalculatePoints();
             }
             List<IDrawObject> lstShapePolyLines = TextParam.lstShapePolyLines;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             foreach (IDrawObject item in lstShapePolyLines)
             {
                 list.AddRange(item.ShapeParam.Points);
             }
-            return list.ToArray();
+            return [.. list];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -196,18 +191,20 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            return new List<EndPointsInfo>();
+            return [];
         }
 
         public override EntityObject GetNetDXFEntity()
         {
-            netDxf.Entities.Text text = new();
-            text.Value = TextParam.Text;
-            text.Position = new Vector3(TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, 0.0);
-            text.Rotation = TextParam.Angle;
-            text.Layer = new netDxf.Tables.Layer("0");
-            text.Height = TextParam.FontSize;
-            text.Color = new AciColor(OperationMode.ToColorCode());
+            netDxf.Entities.Text text = new()
+            {
+                Value = TextParam.Text,
+                Position = new Vector3(TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, 0.0),
+                Rotation = TextParam.Angle,
+                Layer = new netDxf.Tables.Layer("0"),
+                Height = TextParam.FontSize,
+                Color = new AciColor(OperationMode.ToColorCode())
+            };
             return text;
         }
 
@@ -219,14 +216,16 @@ namespace SteelsCAM.CadCam
         public EntityObject GetNetDimensionDXFEntity()
         {
             TextStyle style = new("SerifStyle", "Microsoft Sans Serif.ttf");
-            netDxf.Entities.Text text = new();
-            text.Value = TextParam.Text;
-            text.Position = new Vector3(TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, 0.0);
-            text.Rotation = TextParam.Angle;
-            text.Layer = new netDxf.Tables.Layer("0");
-            text.Height = TextParam.FontSize;
-            text.Color = new AciColor(OperationMode.ToColorCode());
-            text.Style = style;
+            netDxf.Entities.Text text = new()
+            {
+                Value = TextParam.Text,
+                Position = new Vector3(TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, 0.0),
+                Rotation = TextParam.Angle,
+                Layer = new netDxf.Tables.Layer("0"),
+                Height = TextParam.FontSize,
+                Color = new AciColor(OperationMode.ToColorCode()),
+                Style = style
+            };
             return text;
         }
 

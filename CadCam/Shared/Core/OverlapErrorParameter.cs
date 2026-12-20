@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
@@ -20,7 +19,7 @@ namespace SteelsCAM.CadCam
             OverlappingPoint = overlappingPoint;
             DrawingObject = drawingObject;
             OverlappingDrawingObject = overlappingDrawingObject;
-            ErrorDrawingObjects = new List<IDrawObject> { DrawingObject, OverlappingDrawingObject };
+            ErrorDrawingObjects = [DrawingObject, OverlappingDrawingObject];
             CreateErrorIndicatorDrawingObjects();
         }
 
@@ -31,7 +30,7 @@ namespace SteelsCAM.CadCam
             DrawingObject = drawingObject;
             OverlappingDrawingObject = overlappingDrawingObject;
             OuterDrawingObject = outerDrawingObject;
-            ErrorDrawingObjects = new List<IDrawObject> { DrawingObject, OverlappingDrawingObject };
+            ErrorDrawingObjects = [DrawingObject, OverlappingDrawingObject];
         }
 
         public override IShapeParameter CloneParameter()
@@ -64,7 +63,7 @@ namespace SteelsCAM.CadCam
                 ref UnitPoint reference = ref array[i];
                 reference = new UnitPoint(double_2, double_3);
             }
-            polygonParameter.PolygonPoints = array.ToList();
+            polygonParameter.PolygonPoints = [.. array];
             polygonParameter.PolygonPoints.Add(polygonParameter.CenterPoint);
         }
     }

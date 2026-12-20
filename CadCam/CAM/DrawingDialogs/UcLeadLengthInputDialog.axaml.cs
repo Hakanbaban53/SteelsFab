@@ -6,21 +6,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcLeadLengthInputDialog : PropertyDialogPanel
     {
-        [CompilerGenerated]
-        private LeadLengthInputParam leadLengthInputParam_0;
-
+        [field: CompilerGenerated]
         private LeadLengthInputParam _LeadLengthInputParam
         {
             [CompilerGenerated]
-            get
-            {
-                return leadLengthInputParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                leadLengthInputParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcLeadLengthInputDialog()

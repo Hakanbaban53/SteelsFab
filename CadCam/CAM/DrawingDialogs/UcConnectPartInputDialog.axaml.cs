@@ -7,21 +7,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcConnectPartInputDialog : PropertyDialogPanel
     {
-        [CompilerGenerated]
-        private ConnectPartCommandHelper connectPartCommandHelper_0;
-
+        [field: CompilerGenerated]
         private ConnectPartCommandHelper _ConnectPartCommandHelper
         {
             [CompilerGenerated]
-            get
-            {
-                return connectPartCommandHelper_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                connectPartCommandHelper_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcConnectPartInputDialog()

@@ -9,182 +9,92 @@ namespace DXFLibrary
 {
     public class MText : Entity
     {
-        [CompilerGenerated]
-        private short short_0;
-
-        [CompilerGenerated]
-        private short short_1;
-
-        [CompilerGenerated]
-        private string string_3;
-
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private double double_4;
-
-        [CompilerGenerated]
-        private double double_5;
-
-        [CompilerGenerated]
-        private double double_6;
-
+        [field: CompilerGenerated]
         public short Color
         {
             [CompilerGenerated]
-            get
-            {
-                return short_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                short_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public short AttachmentPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return short_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                short_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string TextString
         {
             [CompilerGenerated]
-            get
-            {
-                return string_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double X
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Y
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Height
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Angle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_5 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionZ
         {
             [CompilerGenerated]
-            get
-            {
-                return double_6;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_6 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public MText(string string_4, double double_7, double double_8, double double_9, short short_2, double double_10, string string_5, short short_3, double double_11, double double_12, double double_13)
             : this(string_4, double_7, double_8, double_9, short_2, double_10, string_5, short_3)
         {
-            method_5(new Data(210, double_11));
-            method_5(new Data(220, double_12));
-            method_5(new Data(230, double_13));
+            _ = method_5(new Data(210, double_11));
+            _ = method_5(new Data(220, double_12));
+            _ = method_5(new Data(230, double_13));
         }
 
         public MText(string string_4, double double_7, double double_8, double double_9, short short_2, double double_10, string string_5, short short_3)
@@ -254,7 +164,7 @@ namespace DXFLibrary
 
                 if (current != '\\')
                 {
-                    decoded.Append(current);
+                    _ = decoded.Append(current);
                     continue;
                 }
                 if (++index == raw.Length)
@@ -265,17 +175,17 @@ namespace DXFLibrary
                 switch (raw[index])
                 {
                     case 'P':
-                        decoded.Append('\n');
+                        _ = decoded.Append('\n');
                         break;
                     case '~':
-                        decoded.Append('\u00A0');
+                        _ = decoded.Append('\u00A0');
                         break;
                     case '\\' or '{' or '}':
-                        decoded.Append(raw[index]);
+                        _ = decoded.Append(raw[index]);
                         break;
                     case 'U' or 'u' when index + 5 < raw.Length && raw[index + 1] == '+' &&
                     ushort.TryParse(raw.AsSpan(index + 2, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out ushort code):
-                        decoded.Append((char)code);
+                        _ = decoded.Append((char)code);
                         index += 5;
                         break;
                     default:
@@ -286,11 +196,14 @@ namespace DXFLibrary
             return true;
         }
 
-        internal static string EncodePlainText(string text) => text.ReplaceLineEndings("\n")
+        internal static string EncodePlainText(string text)
+        {
+            return text.ReplaceLineEndings("\n")
             .Replace("\\", "\\\\", StringComparison.Ordinal)
             .Replace("{", "\\{", StringComparison.Ordinal)
             .Replace("}", "\\}", StringComparison.Ordinal)
             .Replace("\n", "\\P", StringComparison.Ordinal);
+        }
 
         public static MText DxfTextRead(Reader reader_0)
         {
@@ -311,8 +224,7 @@ namespace DXFLibrary
             {
                 if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
                 {
-                    int result;
-                    if (int.TryParse(reader_0.CurrentLineString, out result) && result >= 1000 && result <= 1071)
+                    if (int.TryParse(reader_0.CurrentLineString, out int result) && result >= 1000 && result <= 1071)
                     {
                         reader_0.IncreaseCurrentLineNumberBy2();
                         continue;
@@ -344,12 +256,12 @@ namespace DXFLibrary
                         break;
                     case CommonEnums.eDXFCodes.X_11:
                         reader_0.IncreaseCurrentLineNumberBy1();
-                        Reader.TryReadDouble(reader_0.CurrentLineString, out directionX);
+                        _ = Reader.TryReadDouble(reader_0.CurrentLineString, out directionX);
                         useDirection = true;
                         break;
                     case CommonEnums.eDXFCodes.Y_21:
                         reader_0.IncreaseCurrentLineNumberBy1();
-                        Reader.TryReadDouble(reader_0.CurrentLineString, out directionY);
+                        _ = Reader.TryReadDouble(reader_0.CurrentLineString, out directionY);
                         useDirection = true;
                         break;
                     case CommonEnums.eDXFCodes.START_ANGLE_50:
@@ -367,7 +279,7 @@ namespace DXFLibrary
                         break;
                     case CommonEnums.eDXFCodes.STYLE_FONT_FILE:
                         reader_0.IncreaseCurrentLineNumberBy1();
-                        content.Append(reader_0.CurrentLineString);
+                        _ = content.Append(reader_0.CurrentLineString);
                         break;
                     case CommonEnums.eDXFCodes.HANDLE_5:
                     case CommonEnums.eDXFCodes.TEXT_STYLE_NAME_7:

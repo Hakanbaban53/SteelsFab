@@ -22,11 +22,11 @@ namespace SteelsCAM.CadCam.Rendering
 {
     public partial class CadCanvasControl : DrawingCanvasControl
     {
-        private Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = new();
+        private readonly Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> dictionary_0 = [];
 
         private IModel renderedModel;
 
-        private float float_0 = 1f;
+        private readonly float float_0 = 1f;
 
         public UcImageOpacity ImageOpacityControl => ucImageOpacity;
         internal UcDrawingInputControlBase DrawingInputControl => drawingInputHost.Content as UcDrawingInputControlBase;
@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.Rendering
             CanvasD2D.FocusOnPointerEntry = control == null;
             if (restoreCanvasFocus)
             {
-                CanvasD2D.Focus();
+                _ = CanvasD2D.Focus();
             }
         }
 
@@ -126,8 +126,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             try
             {
-                RectangleF panRect = default;
-                RectangleF rectangleF = CalculateViewportForPan(MousePoint, out panRect, allowRotation: false);
+                RectangleF rectangleF = CalculateViewportForPan(MousePoint, out RectangleF panRect, allowRotation: false);
                 CanvasD2D.PanRect = panRect;
                 if (CurrentCanvas.CurrentCommand is DrawCommand)
                 {
@@ -213,7 +212,7 @@ namespace SteelsCAM.CadCam.Rendering
                 }
                 if (CurrentCanvas.CurrentCommand is DrawCommand)
                 {
-                    (CurrentCanvas.CurrentCommand as DrawCommand).NewAddedObjects.ForEach((IDrawObject idrawObject_0) =>
+                    (CurrentCanvas.CurrentCommand as DrawCommand).NewAddedObjects.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.DrawDx(CanvasD2D.CanvasRenderTarget, CurrentCanvas);
                     });
@@ -232,11 +231,11 @@ namespace SteelsCAM.CadCam.Rendering
                 {
                     cadCanvas.DrawSnapPoints(point => Display.DrawSnapPoint(renderTarget, point));
                 }
-                if (!(CurrentCanvas is CadCanvas { TemporaryTrackPointData: not null } wPFCadCanvas))
+                if (CurrentCanvas is not CadCanvas { TemporaryTrackPointData: not null } wPFCadCanvas)
                 {
                     return;
                 }
-                List<ISnapPoint> list = new();
+                List<ISnapPoint> list = [];
                 for (int num2 = 0; num2 < wPFCadCanvas.TemporaryTrackPointData.Count; num2++)
                 {
                     TemporaryTrackPointData temporaryTrackPointData = wPFCadCanvas.TemporaryTrackPointData[num2];
@@ -248,7 +247,7 @@ namespace SteelsCAM.CadCam.Rendering
                     for (int num3 = 0; num3 < temporaryTrackPoints.Count; num3++)
                     {
                         ISnapPoint isnapPoint_0 = temporaryTrackPoints[num3];
-                        if (isnapPoint_0 != null && !list.Exists((ISnapPoint snapPoint) => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
+                        if (isnapPoint_0 != null && !list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
                         {
                             isnapPoint_0.IsAcquired = false;
                             if (wPFCadCanvas.SnapPoint != null && isnapPoint_0.SnapPoint.EqualsInPrecision4(wPFCadCanvas.SnapPoint.SnapPoint))
@@ -290,7 +289,7 @@ namespace SteelsCAM.CadCam.Rendering
                 return;
             }
 
-            Color color = target.UsesScreenColors ? target.DisplayBrush.DisplayColor.SnapPointColor : Avalonia.Media.Colors.Blue;
+            Color color = target.UsesScreenColors ? target.DisplayBrush.DisplayColor.SnapPointColor : Colors.Blue;
             target.DrawMarker(CanvasMarkerGeometry.OrientationIndicator, color, false, inset, size.Height - inset);
         }
 
@@ -341,11 +340,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         private bool method_9(Vector2 vector2_3, Vector2 vector2_4)
         {
-            if (vector2_3.X == vector2_4.X)
-            {
-                return vector2_3.Y != vector2_4.Y;
-            }
-            return true;
+            return vector2_3.X != vector2_4.X || vector2_3.Y != vector2_4.Y;
         }
 
         private void method_10(List<ICanvasLayer> list_0)
@@ -370,10 +365,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         private void method_11(ICanvasLayer icanvasLayer_0)
         {
-            if (icanvasLayer_0.LayerGeometry == null)
-            {
-                icanvasLayer_0.LayerGeometry = LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, icanvasLayer_0);
-            }
+            icanvasLayer_0.LayerGeometry ??= LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, icanvasLayer_0);
             if (!dictionary_0.TryGetValue(icanvasLayer_0.Type, out LayerGeometryBase value))
             {
                 dictionary_0.Add(icanvasLayer_0.Type, icanvasLayer_0.LayerGeometry);
@@ -416,11 +408,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             if (icanvasLayer_0 != null)
             {
-                if (!icanvasLayer_0.IsDirty)
-                {
-                    return icanvasLayer_0.IsSelectionDirty;
-                }
-                return true;
+                return icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty;
             }
             return false;
         }
@@ -442,10 +430,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
             foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in dictionary_0)
             {
-                if (item.Value != null)
-                {
-                    item.Value.Draw();
-                }
+                item.Value?.Draw();
             }
         }
 
@@ -453,10 +438,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in dictionary_0)
             {
-                if (item.Value != null)
-                {
-                    item.Value.Clear();
-                }
+                item.Value?.Clear();
             }
             dictionary_0.Clear();
         }

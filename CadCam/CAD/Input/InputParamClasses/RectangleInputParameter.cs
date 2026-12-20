@@ -41,10 +41,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDescription("Start_Point_of_Rectangle")]
         public UnitPoint StartPoint
         {
-            get
-            {
-                return mStartPoint;
-            }
+            get => mStartPoint;
             set
             {
                 mStartPoint = value;
@@ -58,10 +55,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("EndPoint")]
         public UnitPoint EndPoint
         {
-            get
-            {
-                return mEndPoint;
-            }
+            get => mEndPoint;
             set
             {
                 mEndPoint = value;
@@ -72,26 +66,12 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public UnitPoint FirstPoint
         {
-            get
-            {
-                return mFirstPoint;
-            }
-            set
-            {
-                mFirstPoint = value;
-            }
+            get => mFirstPoint; set => mFirstPoint = value;
         }
 
         public UnitPoint SecondPoint
         {
-            get
-            {
-                return mSecondPoint;
-            }
-            set
-            {
-                mSecondPoint = value;
-            }
+            get => mSecondPoint; set => mSecondPoint = value;
         }
 
         [LocalizedDisplayName("Length")]
@@ -139,14 +119,9 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double BrowsableWidth
         {
-            get
-            {
-                if (ParameterHelper.IsValidUnitPoint(mFirstPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint))
-                {
-                    return PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision();
-                }
-                return _browsableWidth;
-            }
+            get => ParameterHelper.IsValidUnitPoint(mFirstPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint)
+                    ? PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision()
+                    : _browsableWidth;
             set
             {
                 _browsableWidth = Math.Abs(value);
@@ -158,18 +133,14 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                     mStartPoint = PointHelper.GetRotatedPoint(mStartPoint, mStartPoint, 0.0 - _angle);
                     if (mEndPoint.YWhole < mStartPoint.YWhole)
                     {
-                        UnitPoint unitPoint = mEndPoint;
-                        mEndPoint = mStartPoint;
-                        mStartPoint = unitPoint;
+                        (mStartPoint, mEndPoint) = (mEndPoint, mStartPoint);
                         unitPoint = mSecondPoint;
                         mSecondPoint = mFirstPoint;
                         mFirstPoint = unitPoint;
                     }
                     if (mStartPoint.XWhole > mFirstPoint.XWhole)
                     {
-                        UnitPoint unitPoint2 = mFirstPoint;
-                        mFirstPoint = mStartPoint;
-                        mStartPoint = unitPoint2;
+                        (mStartPoint, mFirstPoint) = (mFirstPoint, mStartPoint);
                         unitPoint2 = mSecondPoint;
                         mSecondPoint = mEndPoint;
                         mEndPoint = unitPoint2;
@@ -191,14 +162,9 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [IsUnsignedDouble(true)]
         public double BrowsableHeight
         {
-            get
-            {
-                if (ParameterHelper.IsValidUnitPoint(mSecondPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint))
-                {
-                    return PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision();
-                }
-                return _browsableHeight;
-            }
+            get => ParameterHelper.IsValidUnitPoint(mSecondPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint)
+                    ? PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision()
+                    : _browsableHeight;
             set
             {
                 _browsableHeight = Math.Abs(value);
@@ -210,18 +176,14 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                     mStartPoint = PointHelper.GetRotatedPoint(mStartPoint, mStartPoint, 0.0 - _angle);
                     if (mEndPoint.YWhole < mStartPoint.YWhole)
                     {
-                        UnitPoint unitPoint = mEndPoint;
-                        mEndPoint = mStartPoint;
-                        mStartPoint = unitPoint;
+                        (mStartPoint, mEndPoint) = (mEndPoint, mStartPoint);
                         unitPoint = mSecondPoint;
                         mSecondPoint = mFirstPoint;
                         mFirstPoint = unitPoint;
                     }
                     if (mStartPoint.XWhole > mFirstPoint.XWhole)
                     {
-                        UnitPoint unitPoint2 = mFirstPoint;
-                        mFirstPoint = mStartPoint;
-                        mStartPoint = unitPoint2;
+                        (mStartPoint, mFirstPoint) = (mFirstPoint, mStartPoint);
                         unitPoint2 = mSecondPoint;
                         mSecondPoint = mEndPoint;
                         mEndPoint = unitPoint2;
@@ -242,10 +204,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("Angle")]
         public double Angle
         {
-            get
-            {
-                return _angle;
-            }
+            get => _angle;
             set
             {
                 double angle = _angle;
@@ -262,10 +221,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double Xs
         {
-            get
-            {
-                return _Xs;
-            }
+            get => _Xs;
             set
             {
                 _Xs = value;
@@ -278,10 +234,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("StartPoint", "-Y")]
         public double Ys
         {
-            get
-            {
-                return _Ys;
-            }
+            get => _Ys;
             set
             {
                 _Ys = value;
@@ -294,10 +247,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("EndPoint", "-X")]
         public double Xe
         {
-            get
-            {
-                return _Xe;
-            }
+            get => _Xe;
             set
             {
                 _Xe = value;
@@ -310,10 +260,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("EndPoint", "-Y")]
         public double Ye
         {
-            get
-            {
-                return _Ye;
-            }
+            get => _Ye;
             set
             {
                 _Ye = value;

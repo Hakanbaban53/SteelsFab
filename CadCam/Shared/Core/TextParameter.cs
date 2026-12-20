@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam
         private CadFont cadFont = new(CadFont.DefaultFamily, 10f, CadFontStyle.Regular);
 
         [ProtoMember(18, AsReference = true)]
-        public List<IDrawObject> lstShapePolyLines = new();
+        public List<IDrawObject> lstShapePolyLines = [];
 
         [ProtoMember(20)]
         private UnitPoint PreviousPS = UnitPoint.Empty;
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam
         private UnitPoint PreviousPC = UnitPoint.Empty;
 
         [ProtoMember(24)]
-        private bool isManualTextWidth;
+        private readonly bool isManualTextWidth;
 
         [Browsable(false)]
         [ProtoMember(19)]
@@ -96,10 +96,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint FirstPoint
         {
-            get
-            {
-                return mFirstPoint;
-            }
+            get => mFirstPoint;
             set
             {
                 mFirstPoint = value;
@@ -110,10 +107,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint ThirdPoint
         {
-            get
-            {
-                return mThirdPoint;
-            }
+            get => mThirdPoint;
             set
             {
                 mThirdPoint = value;
@@ -124,10 +118,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint SecondPoint
         {
-            get
-            {
-                return mSecondPoint;
-            }
+            get => mSecondPoint;
             set
             {
                 mSecondPoint = value;
@@ -138,10 +129,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint FourthPoint
         {
-            get
-            {
-                return mFourthPoint;
-            }
+            get => mFourthPoint;
             set
             {
                 mFourthPoint = value;
@@ -152,10 +140,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint MidPoint12
         {
-            get
-            {
-                return mMidPoint12;
-            }
+            get => mMidPoint12;
             set
             {
                 mMidPoint12 = value;
@@ -166,10 +151,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint MidPoint23
         {
-            get
-            {
-                return mMidPoint23;
-            }
+            get => mMidPoint23;
             set
             {
                 mMidPoint23 = value;
@@ -180,10 +162,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint MidPoint34
         {
-            get
-            {
-                return mMidPoint34;
-            }
+            get => mMidPoint34;
             set
             {
                 mMidPoint34 = value;
@@ -194,10 +173,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint MidPoint41
         {
-            get
-            {
-                return mMidPoint41;
-            }
+            get => mMidPoint41;
             set
             {
                 mMidPoint41 = value;
@@ -208,10 +184,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public DrawingGeometry.PointF ScalePoint
         {
-            get
-            {
-                return mScalePoint;
-            }
+            get => mScalePoint;
             set
             {
                 mScalePoint = value;
@@ -222,10 +195,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Text")]
         public string Text
         {
-            get
-            {
-                return mText;
-            }
+            get => mText;
             set
             {
                 mText = value;
@@ -239,10 +209,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public double Angle
         {
-            get
-            {
-                return mAngle;
-            }
+            get => mAngle;
             set
             {
                 mAngle = value;
@@ -252,10 +219,7 @@ namespace SteelsCAM.CadCam
 
         public double ObliqueAngle
         {
-            get
-            {
-                return mObliqueAngle;
-            }
+            get => mObliqueAngle;
             set
             {
                 mObliqueAngle = value;
@@ -265,10 +229,7 @@ namespace SteelsCAM.CadCam
 
         public double XScaleFactor
         {
-            get
-            {
-                return mXScaleFactor;
-            }
+            get => mXScaleFactor;
             set
             {
                 if (value > 0.0)
@@ -281,10 +242,7 @@ namespace SteelsCAM.CadCam
 
         public double TextWidth
         {
-            get
-            {
-                return mTextWidth;
-            }
+            get => mTextWidth;
             set
             {
                 mTextWidth = value;
@@ -295,10 +253,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("TEXT_STYLE")]
         public CadFontStyle FontStyle
         {
-            get
-            {
-                return cadFontStyle;
-            }
+            get => cadFontStyle;
             set
             {
                 cadFontStyle = value;
@@ -310,10 +265,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("TextFont")]
         public CadFont TextFont
         {
-            get
-            {
-                return cadFont;
-            }
+            get => cadFont;
             set
             {
                 cadFont = value;
@@ -327,10 +279,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("FontSize")]
         public double FontSize
         {
-            get
-            {
-                return mFontSize;
-            }
+            get => mFontSize;
             set
             {
                 if (!(value <= 0.0))
@@ -349,10 +298,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[4] { FirstPoint, SecondPoint, ThirdPoint, FourthPoint };
-            }
+            get => [FirstPoint, SecondPoint, ThirdPoint, FourthPoint];
             set
             {
                 FirstPoint = value[0];
@@ -422,7 +368,7 @@ namespace SteelsCAM.CadCam
             mObliqueAngle = P.ObliqueAngle;
             mTextWidth = P.TextWidth;
             isManualTextWidth = P.TextWidth > 0.0;
-            lstShapePolyLines = P.lstShapePolyLines.Select((IDrawObject x) => x.Clone()).ToList();
+            lstShapePolyLines = [.. P.lstShapePolyLines.Select(x => x.Clone())];
             mSecondPoint = P.SecondPoint;
             mThirdPoint = P.ThirdPoint;
             mFourthPoint = P.FourthPoint;
@@ -433,7 +379,7 @@ namespace SteelsCAM.CadCam
         private LegacyDrawingFont mFont;
 
         [OptionalField]
-        private CadFontStyle mFontStyle;
+        private readonly CadFontStyle mFontStyle;
 
         [ProtoAfterDeserialization]
         [OnDeserialized]
@@ -446,10 +392,7 @@ namespace SteelsCAM.CadCam
                 mFont = null;
             }
             cadFont ??= new CadFont(CadFont.DefaultFamily, (float)mFontSize, cadFontStyle);
-            if (lstShapePolyLines == null)
-            {
-                lstShapePolyLines = new List<IDrawObject>();
-            }
+            lstShapePolyLines ??= [];
         }
 
         private void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
@@ -522,7 +465,7 @@ namespace SteelsCAM.CadCam
             MidPoint23 += offset;
             MidPoint34 += offset;
             MidPoint41 += offset;
-            lstShapePolyLines.ForEach((IDrawObject polyLine) =>
+            lstShapePolyLines.ForEach(polyLine =>
             {
                 polyLine.Move(offset);
             });
@@ -591,7 +534,7 @@ namespace SteelsCAM.CadCam
             FourthPoint = new UnitPoint(firstPoint.XWhole, firstPoint.YWhole - bounds.Height);
             foreach (List<Avalonia.Point> contour in TextHelper.FlattenOutline(outline, transform))
             {
-                UnitPoint[] points = contour.Select(point => new UnitPoint(point.X, -point.Y)).ToArray();
+                UnitPoint[] points = [.. contour.Select(point => new UnitPoint(point.X, -point.Y))];
                 IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(points));
                 if (Angle != 0.0)
                 {

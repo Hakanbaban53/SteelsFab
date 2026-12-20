@@ -16,50 +16,22 @@ namespace SteelsCAM.Pipe
 
         public override Color AccessContourColor
         {
-            get
-            {
-                return contourColor;
-            }
-            set
-            {
-                contourColor = value;
-            }
+            get => contourColor; set => contourColor = value;
         }
 
         public override Color AccessFillColor
         {
-            get
-            {
-                return fillColor;
-            }
-            set
-            {
-                fillColor = value;
-            }
+            get => fillColor; set => fillColor = value;
         }
 
         public override int AccessLineWidth
         {
-            get
-            {
-                return lineWidth;
-            }
-            set
-            {
-                lineWidth = value;
-            }
+            get => lineWidth; set => lineWidth = value;
         }
 
         public override int AccessRotation
         {
-            get
-            {
-                return rotation;
-            }
-            set
-            {
-                rotation = value;
-            }
+            get => rotation; set => rotation = value;
         }
 
         public virtual int GetRenk => Renk;

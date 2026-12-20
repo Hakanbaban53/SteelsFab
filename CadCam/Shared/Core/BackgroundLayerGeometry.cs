@@ -5,14 +5,10 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam
 {
-    public class BackgroundLayerGeometry : LayerGeometryBase
+    public class BackgroundLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
         private readonly GeometryGroup markers = new() { FillRule = FillRule.EvenOdd };
         private readonly GeometryGroup outlines = new();
-
-        public BackgroundLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : base(target, canvas, layer)
-        {
-        }
 
         public override void Draw()
         {
@@ -67,7 +63,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void CreateOrUpdateGeometry() => Rebuild(null);
+        public override void CreateOrUpdateGeometry()
+        {
+            Rebuild(null);
+        }
 
         private void Rebuild(ContourErrorTool removed)
         {

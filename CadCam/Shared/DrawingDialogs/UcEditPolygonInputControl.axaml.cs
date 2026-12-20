@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            txtRadius.Focus();
+            _ = txtRadius.Focus();
         }
 
         private void txtCenterPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is PolygonParameter polygonParameter))
+                    if (drawingObject.ShapeParam is not PolygonParameter polygonParameter)
                     {
                         return mousePoint;
                     }
@@ -132,11 +132,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Radius.Status == CommandEnums.InputPropertyStatus.Locked)
-            {
-                return true;
-            }
-            return false;
+            return Radius.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

@@ -43,9 +43,15 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        internal void FocusCheckButton() => CheckButton.Focus();
+        internal void FocusCheckButton()
+        {
+            _ = CheckButton.Focus();
+        }
 
-        private string Text(string key) => Resources[key] as string ?? key;
+        private string Text(string key)
+        {
+            return Resources[key] as string ?? key;
+        }
 
         private void SetStatus(string titleKey, string details = null)
         {
@@ -151,7 +157,7 @@ namespace SteelsCAM.Desktop
 
             try
             {
-                Process.Start(UpdateInstaller.CreateStartInfo(downloadedPackage, availableUpdate.Artifact.Target));
+                _ = Process.Start(UpdateInstaller.CreateStartInfo(downloadedPackage, availableUpdate.Artifact.Target));
                 InstallRequested?.Invoke();
             }
             catch (Exception error)
@@ -161,14 +167,20 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void CloseDialog(object sender, RoutedEventArgs e) => Finished?.Invoke();
-
-        private static string FormatSize(ulong bytes) => bytes switch
+        private void CloseDialog(object sender, RoutedEventArgs e)
         {
-            >= 1024 * 1024 => $"{bytes / 1024d / 1024d:0.0} MB",
-            >= 1024 => $"{bytes / 1024d:0.0} KB",
-            _ => $"{bytes} B"
-        };
+            Finished?.Invoke();
+        }
+
+        private static string FormatSize(ulong bytes)
+        {
+            return bytes switch
+            {
+                >= 1024 * 1024 => $"{bytes / 1024d / 1024d:0.0} MB",
+                >= 1024 => $"{bytes / 1024d:0.0} KB",
+                _ => $"{bytes} B"
+            };
+        }
 
         protected override void OnDetachedFromVisualTree(Avalonia.VisualTreeAttachmentEventArgs e)
         {

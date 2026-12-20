@@ -27,10 +27,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eShape ObjectType => method_0();
 
-        public override int MaxDrawingPoints
-        {
-            get => -1;
-        }
+        public override int MaxDrawingPoints => -1;
 
         private GuideTool(GuideParameter guideParameter_0)
         {
@@ -40,11 +37,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsExistOnCanvas(CommonCanvas wpfcommonCanvas_0, CommonEnums.eShape eShape_0)
         {
-            if (wpfcommonCanvas_0.DataModel.TemporaryLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == eShape_0).FirstOrDefault() == null)
-            {
-                return false;
-            }
-            return true;
+            return wpfcommonCanvas_0.DataModel.TemporaryLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == eShape_0) != null;
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -54,7 +47,7 @@ namespace SteelsCAM.CadCam
                 return [];
             }
 
-            List<EndPointsInfo> endpoints = new();
+            List<EndPointsInfo> endpoints = [];
             foreach (IDrawObject guideObject in GuideParam.GuideObjects)
             {
                 if (guideObject?.GetEndPointsInfo() is { } childEndpoints)
@@ -83,7 +76,7 @@ namespace SteelsCAM.CadCam
             return CommonEnums.eDrawObjectMouseDown.Done;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
             if (GuideParam.GuideObjects == null)
             {
@@ -91,7 +84,7 @@ namespace SteelsCAM.CadCam
             }
 
             Pen pen = new(lineBrush, strokeWidth);
-            ImmutableSolidColorBrush fill = new(((Avalonia.Media.ISolidColorBrush)lineBrush).Color, 0.5);
+            ImmutableSolidColorBrush fill = new(((ISolidColorBrush)lineBrush).Color, 0.5);
             foreach (IDrawObject guideObject in GuideParam.GuideObjects)
             {
                 if (guideObject is not (CAMShapeTool or CloseShapeTool))
@@ -108,7 +101,7 @@ namespace SteelsCAM.CadCam
                 {
                     context.DrawGeometry(null, pen, geometry);
                     context.DrawGeometry(fill, null, geometry);
-                }, Avalonia.Media.EdgeMode.Antialias);
+                }, EdgeMode.Antialias);
             }
         }
 
@@ -169,15 +162,11 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            if (GuideParam?.GuideObjects.IsNullOrEmpty() != false)
-            {
-                return [];
-            }
-
-            return GuideParam.GuideObjects
+            return GuideParam?.GuideObjects.IsNullOrEmpty() != false
+                ? []
+                : [.. GuideParam.GuideObjects
                 .Where(guideObject => guideObject != null)
-                .SelectMany(guideObject => guideObject.GetPolylinePoints(isAllPoints) ?? [])
-                .ToArray();
+                .SelectMany(guideObject => guideObject.GetPolylinePoints(isAllPoints) ?? [])];
         }
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
@@ -187,11 +176,10 @@ namespace SteelsCAM.CadCam
                 return UnitPoint.Empty;
             }
 
-            List<UnitPoint> candidates = GuideParam.GuideObjects
+            List<UnitPoint> candidates = [.. GuideParam.GuideObjects
                 .Where(guideObject => guideObject != null)
                 .Select(guideObject => guideObject.GetNearestPointOnShape(referencePoint, type))
-                .Where(point => !point.IsEmpty && !point.IsNull)
-                .ToList();
+                .Where(point => !point.IsEmpty && !point.IsNull)];
             return candidates.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, candidates);
         }
 
@@ -218,10 +206,7 @@ namespace SteelsCAM.CadCam
 
         public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas_0, CommonEnums.eShape eShape_0)
         {
-            wpfcommonCanvas_0.DataModel.TemporaryLayer.GuideObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == eShape_0 || idrawObject_0 is GuideLineTool).ToList().ForEach((IDrawObject idrawObject_0) =>
-            {
-                wpfcommonCanvas_0.DataModel.TemporaryLayer.DeleteGuideObject(idrawObject_0);
-            });
+            wpfcommonCanvas_0.DataModel.TemporaryLayer.GuideObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape_0 || idrawObject_0 is GuideLineTool).ToList().ForEach(wpfcommonCanvas_0.DataModel.TemporaryLayer.DeleteGuideObject);
         }
 
         public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas_0, GuideTool guideTool_0)

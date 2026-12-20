@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Command
     {
         private double double_0;
 
-        private double double_1;
+        private readonly double double_1;
 
         private int int_0;
 
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool bool_3;
 
-        private int int_5 = 300;
+        private readonly int int_5 = 300;
 
         private int int_6;
 
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static readonly object object_1 = new();
 
-        private IBusyIndicator ibusyIndicator_0;
+        private readonly IBusyIndicator ibusyIndicator_0;
 
         private NestingTaskContext nestingTaskContext_0;
 
@@ -48,13 +48,13 @@ namespace SteelsCAM.CadCam.Command
 
         private Dictionary<CommonEnums.eOperationMode, List<List<IDrawObject>>> dictionary_0;
 
-        private string string_0 = CommonFunction.GetUIMessage("CONVERT_TO_ARCS");
+        private readonly string string_0 = CommonFunction.GetUIMessage("CONVERT_TO_ARCS");
 
-        private string string_1 = CommonFunction.GetUIMessage("COUNTING_NODES_AND_CONTOURS");
+        private readonly string string_1 = CommonFunction.GetUIMessage("COUNTING_NODES_AND_CONTOURS");
 
-        private string string_2 = CommonFunction.GetUIMessage("CONVERSION_IN_PROGRESS");
+        private readonly string string_2 = CommonFunction.GetUIMessage("CONVERSION_IN_PROGRESS");
 
-        private string string_3 = CommonFunction.GetUIMessage("THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION");
+        private readonly string string_3 = CommonFunction.GetUIMessage("THERE_ARE_NO_ELIGIBLE_OBJECTS_FOUND_FOR_CONVERSION");
 
         private Dictionary<CommonEnums.eShape, int> dictionary_1;
 
@@ -69,11 +69,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null && CurrentCanvas is CadCanvas)
-            {
-                return CurrentCanvas.DataModel.SelectedCount > 0;
-            }
-            return false;
+            return CurrentCanvas is not null and CadCanvas && CurrentCanvas.DataModel.SelectedCount > 0;
         }
 
         public override async void Execute()
@@ -152,10 +148,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void ibusyIndicator_0_OnCancel(object sender, EventArgs e)
         {
-            if (nestingTaskContext_0 != null)
-            {
-                nestingTaskContext_0.CancelTask();
-            }
+            nestingTaskContext_0?.CancelTask();
         }
 
         private async Task StartConversion()
@@ -256,11 +249,11 @@ namespace SteelsCAM.CadCam.Command
             list_1.Clear();
             Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> source = method_12(list);
             list.Clear();
-            List<List<IDrawObject>> list_2 = new();
-            List<List<IDrawObject>> list_3 = new();
-            List<List<IDrawObject>> list_4 = new();
-            dictionary_0 = new Dictionary<CommonEnums.eOperationMode, List<List<IDrawObject>>>();
-            Parallel.ForEach(source, (KeyValuePair<CommonEnums.eOperationMode, List<IDrawObject>> keyValuePair_0) =>
+            List<List<IDrawObject>> list_2 = [];
+            List<List<IDrawObject>> list_3 = [];
+            List<List<IDrawObject>> list_4 = [];
+            dictionary_0 = [];
+            _ = Parallel.ForEach(source, keyValuePair_0 =>
             {
                 IsCancellationRequested(nestingTaskContext_0);
                 if (!keyValuePair_0.Value.IsNullOrEmpty())
@@ -308,11 +301,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            list_0 = new List<IDrawObject>();
+            list_0 = [];
             int_7 = method_11();
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DateTime dateTime_0 = DateTime.Now;
-            Task.Factory.StartNew(() =>
+            _ = Task.Factory.StartNew(() =>
             {
                 bool_3 = true;
                 while (bool_3)
@@ -325,7 +318,7 @@ namespace SteelsCAM.CadCam.Command
                     Thread.Sleep(100);
                 }
             });
-            Parallel.ForEach(dictionary_0, (KeyValuePair<CommonEnums.eOperationMode, List<List<IDrawObject>>> keyValuePair_0) =>
+            _ = Parallel.ForEach(dictionary_0, keyValuePair_0 =>
             {
                 ConvertToArcs(keyValuePair_0.Key, keyValuePair_0.Value);
             });
@@ -357,7 +350,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void ConvertToArcs(CommonEnums.eOperationMode eOperationMode_0, List<List<IDrawObject>> list_1)
         {
-            Parallel.ForEach(list_1, (List<IDrawObject> list_2) =>
+            _ = Parallel.ForEach(list_1, list_2 =>
             {
                 IsCancellationRequested(nestingTaskContext_0);
                 ConvertToArcs(eOperationMode_0, list_2);
@@ -375,8 +368,8 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             UnitPoint item = UnitPoint.Empty;
-            List<UnitPoint> list = new();
-            List<IDrawObject> list2 = new();
+            List<UnitPoint> list = [];
+            List<IDrawObject> list2 = [];
             list_1 = method_14(list_1);
             int num;
             for (num = 0; num < list_1.Count; num++)
@@ -402,14 +395,14 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    List<UnitPoint> list4 = drawObject.GetPolylinePoints(isAllPoints: true).ToList();
+                    List<UnitPoint> list4 = [.. drawObject.GetPolylinePoints(isAllPoints: true)];
                     if (list.IsNullOrEmpty())
                     {
                         list.AddRange(list4);
                     }
                     else
                     {
-                        item = list4[list4.Count - 1];
+                        item = list4[^1];
                         list4.RemoveAt(list4.Count - 1);
                         list.AddRange(list4);
                     }
@@ -449,7 +442,7 @@ namespace SteelsCAM.CadCam.Command
 
         private List<IDrawObject> method_10(List<UnitPoint> list_1)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             if (list_1.IsNullOrEmpty())
             {
                 return list;
@@ -489,7 +482,7 @@ namespace SteelsCAM.CadCam.Command
             IDrawObject[] idrawObject_0 = new IDrawObject[list_1.Count];
             IDrawObject[] idrawObject_1 = new IDrawObject[list_1.Count];
             IDrawObject[] idrawObject_2 = new IDrawObject[list_1.Count];
-            Parallel.For(0, list_1.Count, (int int_0) =>
+            _ = Parallel.For(0, list_1.Count, int_0 =>
             {
                 IDrawObject drawObject = list_1[int_0];
                 switch (drawObject.OperationMode.Mode)
@@ -505,19 +498,21 @@ namespace SteelsCAM.CadCam.Command
                         break;
                 }
             });
-            Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> dictionary = new();
-            dictionary.Add(CommonEnums.eOperationMode.Cutting, idrawObject_0.ToList());
+            Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> dictionary = new()
+            {
+                { CommonEnums.eOperationMode.Cutting, idrawObject_0.ToList() }
+            };
             idrawObject_0 = null;
-            dictionary.Add(CommonEnums.eOperationMode.OpenShape, idrawObject_1.ToList());
+            dictionary.Add(CommonEnums.eOperationMode.OpenShape, [.. idrawObject_1]);
             idrawObject_1 = null;
-            dictionary.Add(CommonEnums.eOperationMode.Marking, idrawObject_2.ToList());
+            dictionary.Add(CommonEnums.eOperationMode.Marking, [.. idrawObject_2]);
             idrawObject_2 = null;
             return dictionary;
         }
 
         private List<IDrawObject> method_13(List<IDrawObject> list_1)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (IDrawObject idrawObject_0 in list_1)
             {
                 switch (idrawObject_0.ObjectType)
@@ -558,18 +553,18 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: true);
                 if (polylinePoints.Length > 0)
                 {
-                    if (polylinePoints[0] == polylinePoints[polylinePoints.Length - 1])
+                    if (polylinePoints[0] == polylinePoints[^1])
                     {
-                        List<UnitPoint> list3 = polylinePoints.Take(polylinePoints.Length - 1).Distinct().ToList();
+                        List<UnitPoint> list3 = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
                         list3.Add(polylinePoints[0]);
-                        polylinePoints = list3.ToArray();
+                        polylinePoints = [.. list3];
                     }
                     else
                     {
-                        polylinePoints = polylinePoints.Distinct().ToArray();
+                        polylinePoints = [.. polylinePoints.Distinct()];
                     }
                     List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints);
-                    lines.ForEach((IDrawObject drawObject) =>
+                    lines.ForEach(drawObject =>
                     {
                         drawObject.OperationMode = idrawObject_0.OperationMode;
                     });
@@ -585,7 +580,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return list_1;
             }
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IDrawObject drawObject = list_1[0];
             list.Add(drawObject);
             list_1.RemoveAt(0);
@@ -625,8 +620,8 @@ namespace SteelsCAM.CadCam.Command
 
         private List<IDrawObject> method_15(IEnumerable<IDrawObject> ienumerable_0)
         {
-            List<IDrawObject> list = new();
-            List<IDrawObject> list2 = new();
+            List<IDrawObject> list = [];
+            List<IDrawObject> list2 = [];
             foreach (IDrawObject item in ienumerable_0)
             {
                 if (!method_16(item))
@@ -647,23 +642,11 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_16(IDrawObject idrawObject_0)
         {
-            switch (idrawObject_0.ObjectType)
+            return idrawObject_0.ObjectType switch
             {
-                default:
-                    return true;
-                case CommonEnums.eShape.Circle:
-                case CommonEnums.eShape.Rectangle:
-                case CommonEnums.eShape.Ellipse:
-                case CommonEnums.eShape.Polygon:
-                case CommonEnums.eShape.Text:
-                case CommonEnums.eShape.Remnant:
-                case CommonEnums.eShape.Dimension:
-                case CommonEnums.eShape.Insert:
-                case CommonEnums.eShape.MText:
-                case CommonEnums.eShape.ErrorTool:
-                case CommonEnums.eShape.Image:
-                    return false;
-            }
+                CommonEnums.eShape.Circle or CommonEnums.eShape.Rectangle or CommonEnums.eShape.Ellipse or CommonEnums.eShape.Polygon or CommonEnums.eShape.Text or CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.MText or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Image => false,
+                _ => true,
+            };
         }
 
         private void method_17()
@@ -692,7 +675,7 @@ namespace SteelsCAM.CadCam.Command
         {
             CurrentCanvas.Dispatcher.Post(() =>
             {
-                Common.ShowMessage(string_4);
+                _ = Common.ShowMessage(string_4);
             });
         }
 
@@ -703,18 +686,18 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_22(List<IDrawObject> list_1)
         {
-            dictionary_1 = new Dictionary<CommonEnums.eShape, int>();
+            dictionary_1 = [];
             foreach (IDrawObject item in list_1)
             {
                 try
                 {
-                    CommonEnums.eShape key = (item.ObjectType == CommonEnums.eShape.Arc || item.ObjectType == CommonEnums.eShape.Arc3 || item.ObjectType == CommonEnums.eShape.Arc2) ? CommonEnums.eShape.Arc : item.ObjectType;
+                    CommonEnums.eShape key = (item.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Arc2) ? CommonEnums.eShape.Arc : item.ObjectType;
                     if (!dictionary_1.ContainsKey(key))
                     {
                         dictionary_1.Add(key, 1);
                         continue;
                     }
-                    dictionary_1.TryGetValue(key, out int value);
+                    _ = dictionary_1.TryGetValue(key, out int value);
                     value++;
                     dictionary_1[key] = value;
                 }

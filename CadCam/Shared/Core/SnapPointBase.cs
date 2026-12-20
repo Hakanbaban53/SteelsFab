@@ -30,43 +30,22 @@ namespace SteelsCAM.CadCam
         public virtual string Text
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get => string_0; [CompilerGenerated]
+            set => string_0 = value;
         }
 
         public virtual CommonEnums.SnapPointType Type
         {
             [CompilerGenerated]
-            get
-            {
-                return snapPointType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                snapPointType_0 = value;
-            }
+            get => snapPointType_0; [CompilerGenerated]
+            set => snapPointType_0 = value;
         }
 
         public virtual bool IsAcquired
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get => bool_0; [CompilerGenerated]
+            set => bool_0 = value;
         }
 
         public SnapPointBase(IDrawObject idrawObject_0, UnitPoint unitPoint_0)

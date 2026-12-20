@@ -2,13 +2,8 @@ using System;
 
 namespace SteelsCAM.CadCam
 {
-    public class IsUnsignedDoubleAttribute : Attribute
+    public class IsUnsignedDoubleAttribute(bool bool_0) : Attribute
     {
-        public readonly bool IsUnsignedDouble;
-
-        public IsUnsignedDoubleAttribute(bool bool_0)
-        {
-            IsUnsignedDouble = bool_0;
-        }
+        public readonly bool IsUnsignedDouble = bool_0;
     }
 }

@@ -26,25 +26,25 @@ namespace SteelsCAM.CadCam
         private double mdblY;
 
         [NonSerialized]
-        private static object IsEmptyLocker;
+        private static readonly object IsEmptyLocker;
 
         [NonSerialized]
         private bool? localisEmpty;
 
         [NonSerialized]
-        private static object IsNaNLocker;
+        private static readonly object IsNaNLocker;
 
         [NonSerialized]
         private bool? localisNaN;
 
         [NonSerialized]
-        private static object IsNullLocker;
+        private static readonly object IsNullLocker;
 
         [NonSerialized]
         private bool? localisNull;
 
         [NonSerialized]
-        private static object IsZeroLocker;
+        private static readonly object IsZeroLocker;
 
         [NonSerialized]
         private bool? localisZero;
@@ -124,10 +124,7 @@ namespace SteelsCAM.CadCam
         [TypeConverter(typeof(DecimalValueConverter))]
         public double X
         {
-            get
-            {
-                return Math.Round(mdblX, 6);
-            }
+            readonly get => Math.Round(mdblX, 6);
             set
             {
                 mdblX = value;
@@ -142,10 +139,7 @@ namespace SteelsCAM.CadCam
         [Browsable(true)]
         public double Y
         {
-            get
-            {
-                return Math.Round(mdblY, 6);
-            }
+            readonly get => Math.Round(mdblY, 6);
             set
             {
                 mdblY = value;
@@ -160,10 +154,7 @@ namespace SteelsCAM.CadCam
         [TypeConverter(typeof(DecimalValueConverter))]
         public double XWhole
         {
-            get
-            {
-                return mdblX;
-            }
+            readonly get => mdblX;
             set
             {
                 mdblX = value;
@@ -178,10 +169,7 @@ namespace SteelsCAM.CadCam
         [Bindable(true)]
         public double YWhole
         {
-            get
-            {
-                return mdblY;
-            }
+            readonly get => mdblY;
             set
             {
                 mdblY = value;
@@ -190,7 +178,7 @@ namespace SteelsCAM.CadCam
         }
 
         [Browsable(false)]
-        public PointF Point => new(Math.Round(mdblX, 6), Math.Round(0.0 - mdblY, 6));
+        public readonly PointF Point => new(Math.Round(mdblX, 6), Math.Round(0.0 - mdblY, 6));
 
         [ProtoAfterDeserialization]
         private void method_0()
@@ -222,11 +210,7 @@ namespace SteelsCAM.CadCam
             {
                 return unitPoint_0.Y == unitPoint_1.Y;
             }
-            if (unitPoint_0.IsEmpty && unitPoint_1.IsEmpty)
-            {
-                return true;
-            }
-            return false;
+            return unitPoint_0.IsEmpty && unitPoint_1.IsEmpty;
         }
 
         public static UnitPoint operator +(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
@@ -313,21 +297,17 @@ namespace SteelsCAM.CadCam
             return $"{{X={XmlConvert.ToString(Math.Round(X, 6))}, Y={XmlConvert.ToString(Math.Round(Y, 6))}}}";
         }
 
-        public override bool Equals(object obj)
+        public override readonly bool Equals(object obj)
         {
-            if (obj is UnitPoint)
-            {
-                return this == (UnitPoint)obj;
-            }
-            return false;
+            return obj is UnitPoint && this == (UnitPoint)obj;
         }
 
-        public bool IsEqual(UnitPoint unitPoint_0)
+        public readonly bool IsEqual(UnitPoint unitPoint_0)
         {
             return this.EqualsInPrecision4(unitPoint_0);
         }
 
-        public override int GetHashCode()
+        public override readonly int GetHashCode()
         {
             return base.GetHashCode();
         }
@@ -339,11 +319,7 @@ namespace SteelsCAM.CadCam
 
         public bool IsConnected(UnitPoint unitPoint_0)
         {
-            if (unitPoint_0.XWhole == XWhole)
-            {
-                return unitPoint_0.YWhole == YWhole;
-            }
-            return false;
+            return unitPoint_0.XWhole == XWhole && unitPoint_0.YWhole == YWhole;
         }
 
         public bool IsConnected(UnitPoint unitPoint_0, double double_0)
@@ -359,11 +335,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsConnected(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
         {
-            if (Math.Abs(unitPoint_0.X - unitPoint_1.X) <= double_0)
-            {
-                return Math.Abs(unitPoint_0.Y - unitPoint_1.Y) <= double_0;
-            }
-            return false;
+            return Math.Abs(unitPoint_0.X - unitPoint_1.X) <= double_0 && Math.Abs(unitPoint_0.Y - unitPoint_1.Y) <= double_0;
         }
 
         public UnitPoint Add(UnitPoint unitPoint_0)
@@ -382,14 +354,10 @@ namespace SteelsCAM.CadCam
 
         public bool IsNullOrEmpty()
         {
-            if (!IsEmpty && !IsNull)
-            {
-                return false;
-            }
-            return true;
+            return IsEmpty || IsNull;
         }
 
-        public UnitPoint clone()
+        public readonly UnitPoint clone()
         {
             return this;
         }

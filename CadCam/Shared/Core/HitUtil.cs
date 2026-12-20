@@ -248,7 +248,7 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        if (!(shapeParameter is LightCurveParameter))
+                        if (shapeParameter is not LightCurveParameter)
                         {
                             continue;
                         }

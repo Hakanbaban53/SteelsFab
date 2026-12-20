@@ -7,15 +7,9 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam
 {
-    public class CamLayerGeometry : CamLayerGeometryBase
+    public class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0) : CamLayerGeometryBase(target, canvas, icanvasLayer_0)
     {
-        private HashSet<IDrawObject> hashSet_0;
-
-        public CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
-            : base(target, canvas, icanvasLayer_0)
-        {
-            hashSet_0 = new HashSet<IDrawObject>();
-        }
+        private HashSet<IDrawObject> hashSet_0 = [];
 
         public override void Draw()
         {
@@ -49,14 +43,14 @@ namespace SteelsCAM.CadCam
                 return;
             }
             RemoveGeometry(objectToDelete);
-            hashSet_0.Remove(objectToDelete);
+            _ = hashSet_0.Remove(objectToDelete);
         }
 
         public override void Clear()
         {
             ClearGeometry();
             layerToDraw.ClearSelectedObjects();
-            hashSet_0 = new HashSet<IDrawObject>();
+            hashSet_0 = [];
         }
 
         private void method_2(ICanvasLayer icanvasLayer_0)
@@ -79,7 +73,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    hashSet_0.Add(item);
+                    _ = hashSet_0.Add(item);
                 }
             }
         }
@@ -121,7 +115,7 @@ namespace SteelsCAM.CadCam
         internal static void DrawParts(DrawingContext context, IReadOnlyList<CamGeometry> shapes, Configuration settings,
             DisplayColors colors, float strokeWidth)
         {
-            Dictionary<string, IBrush> palette = new();
+            Dictionary<string, IBrush> palette = [];
             bool screen = colors.UsesScreenColors;
             foreach (CamGeometry shape in shapes)
             {
@@ -139,12 +133,16 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static DrawingGroup CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth) =>
-            canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth, Configuration.GetConfiguration().LeadInOutThickness);
+        private static DrawingGroup CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth)
+        {
+            return canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth, Configuration.GetConfiguration().LeadInOutThickness);
+        }
 
         private static void DrawAnnotations(DrawingContext context, CamCanvas canvas, DisplayColors colors,
-            float strokeWidth, float scale) =>
+            float strokeWidth, float scale)
+        {
             DrawAnnotations(context, canvas.RemnantShapes, canvas.RemanantMarkingTexts, colors, strokeWidth, scale);
+        }
 
         internal static void DrawAnnotations(DrawingContext context, IEnumerable<RemnantTool> remnants,
             IEnumerable<TextMarkTool> markings, DisplayColors colors, float strokeWidth, float scale)

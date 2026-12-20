@@ -102,8 +102,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void RefreshScene()
         {
-            Resources.TryGetResource("ThemePreviewSheet", ActualThemeVariant, out object fill);
-            Resources.TryGetResource("ThemeText", ActualThemeVariant, out object text);
+            _ = Resources.TryGetResource("ThemePreviewSheet", ActualThemeVariant, out object fill);
+            _ = Resources.TryGetResource("ThemeText", ActualThemeVariant, out object text);
             Color color = (fill as ISolidColorBrush)?.Color ?? Colors.LightSlateGray;
             viewPort.CoordinateSystemLabelForeground = (text as ISolidColorBrush)?.Color ?? Colors.Black;
             viewPort.Meshes.Clear();
@@ -117,9 +117,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static bool method_4(BevelOffsetInput input, double thickness)
         {
-            if (!(input.TopAngle < 0.0) && input.TopAngle <= 45.0)
+            if (input.TopAngle is >= 0.0 and <= 45.0)
             {
-                if (!(input.BottomAngle < 0.0) && input.BottomAngle <= 45.0)
+                if (input.BottomAngle is >= 0.0 and <= 45.0)
                 {
                     input.TopAngle %= 360.0;
                     input.BottomAngle %= 360.0;

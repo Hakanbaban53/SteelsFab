@@ -14,8 +14,8 @@ namespace SteelsCAM.Data.Providers
         private static MaterialDataSet data;
         private static bool useInch;
         private static readonly object catalogLock = new();
-        private static string userCatalogDirectory = ApplicationPaths.MaterialDirectory;
-        private static readonly ConditionalWeakTable<MaterialDataSet, MaterialCatalogStore> catalogOwners = new();
+        private static readonly string userCatalogDirectory = ApplicationPaths.MaterialDirectory;
+        private static readonly ConditionalWeakTable<MaterialDataSet, MaterialCatalogStore> catalogOwners = [];
 
         private static MaterialCatalogStore metric;
         private static MaterialCatalogStore inch;
@@ -38,9 +38,12 @@ namespace SteelsCAM.Data.Providers
             }
         }
 
-        private static MaterialCatalogStore Store(bool isInch) => isInch
+        private static MaterialCatalogStore Store(bool isInch)
+        {
+            return isInch
             ? inch ??= new MaterialCatalogStore(true, Path.Combine(userCatalogDirectory, "Inch.json"))
             : metric ??= new MaterialCatalogStore(false, Path.Combine(userCatalogDirectory, "Metric.json"));
+        }
 
         internal static double ReadMaterialDensity(bool isInch, int id)
         {
@@ -58,8 +61,8 @@ namespace SteelsCAM.Data.Providers
 
         internal static int Save(DataTable table)
         {
-            DataRow[] changed = table.Rows.Cast<DataRow>().Where(row => row.RowState != DataRowState.Unchanged).ToArray();
-            StoreFor(table.DataSet).Save(changed);
+            DataRow[] changed = [.. table.Rows.Cast<DataRow>().Where(row => row.RowState != DataRowState.Unchanged)];
+            _ = StoreFor(table.DataSet).Save(changed);
             return changed.Length;
         }
 
@@ -89,7 +92,7 @@ namespace SteelsCAM.Data.Providers
             }
             edit["IsCalculatedUsingFormulas"] = true;
             edit[column] = value;
-            store.Save(new[] { edit });
+            _ = store.Save(new[] { edit });
             PublishLeadDraft(row, edit);
         }
 
@@ -104,7 +107,7 @@ namespace SteelsCAM.Data.Providers
             }
             using DataTable standardDraft = CreateLeadDraft(standard, thicknessId);
             using DataTable alternativeDraft = CreateLeadDraft(alternative, thicknessId);
-            DataRow[] edits = new[] { standardDraft.Rows[0], alternativeDraft.Rows[0] };
+            DataRow[] edits = [standardDraft.Rows[0], alternativeDraft.Rows[0]];
             foreach (KeyValuePair<string, double> field in standardValues)
             {
                 edits[0][field.Key] = field.Value;
@@ -120,21 +123,21 @@ namespace SteelsCAM.Data.Providers
                 edit["IsCalculatedUsingFormulas"] = true;
             }
 
-            store.Save(edits);
+            _ = store.Save(edits);
             PublishLeadDraft(standard, edits[0]);
             PublishLeadDraft(alternative, edits[1]);
         }
 
         private static DataTable CreateLeadDraft(DataRow row, long thicknessId)
         {
-            if (row is not MaterialDataSet.MaterialLeadSettingsRow && row is not MaterialDataSet.MaterialAlternativeLeadSettingsRow)
+            if (row is not MaterialDataSet.MaterialLeadSettingsRow and not MaterialDataSet.MaterialAlternativeLeadSettingsRow)
             {
                 throw new ArgumentException("Expected an application lead settings row.", nameof(row));
             }
             DataTable draft = row.Table.Clone();
             if (row.RowState == DataRowState.Detached)
             {
-                draft.Rows.Add(row.ItemArray);
+                _ = draft.Rows.Add(row.ItemArray);
             }
             else
             {
@@ -164,10 +167,12 @@ namespace SteelsCAM.Data.Providers
                 ? savedId : selectedThicknessId;
         }
 
-        private static MaterialCatalogStore StoreFor(DataSet dataSet) =>
-            dataSet is MaterialDataSet catalog && catalogOwners.TryGetValue(catalog, out MaterialCatalogStore store)
+        private static MaterialCatalogStore StoreFor(DataSet dataSet)
+        {
+            return dataSet is MaterialDataSet catalog && catalogOwners.TryGetValue(catalog, out MaterialCatalogStore store)
                 ? store
                 : throw new InvalidOperationException("The material rows do not belong to an application catalog.");
+        }
 
         public static void FlushDataSet()
         {
@@ -185,11 +190,20 @@ namespace SteelsCAM.Data.Providers
             }
         }
 
-        public static void ResetDataSet() => FlushDataSet();
+        public static void ResetDataSet()
+        {
+            FlushDataSet();
+        }
 
-        public static void SetDbForInch() => SelectUnit(true);
+        public static void SetDbForInch()
+        {
+            SelectUnit(true);
+        }
 
-        public static void SetDbForMm() => SelectUnit(false);
+        public static void SetDbForMm()
+        {
+            SelectUnit(false);
+        }
 
         private static void SelectUnit(bool inch)
         {

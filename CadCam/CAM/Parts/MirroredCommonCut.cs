@@ -24,10 +24,12 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public override object Clone()
         {
-            MirroredCommonCut mirroredCommonCut = new();
-            mirroredCommonCut.ModifiedShape = ModifiedShape.Clone() as CAMShapeTool;
-            mirroredCommonCut.OriginalShape = OriginalShape.Clone() as CAMShapeTool;
-            mirroredCommonCut.RefLine = RefLine.Clone() as LineTool;
+            MirroredCommonCut mirroredCommonCut = new()
+            {
+                ModifiedShape = ModifiedShape.Clone() as CAMShapeTool,
+                OriginalShape = OriginalShape.Clone() as CAMShapeTool,
+                RefLine = RefLine.Clone() as LineTool
+            };
             return mirroredCommonCut;
         }
     }

@@ -55,7 +55,7 @@ namespace DXFLibrary
             }
             supported &= count == segments.Count && (segments.Count == 0 ||
                 (segments.Exists(length => length >= 0) && segments.Sum(double.Abs) is > 0 and < double.PositiveInfinity));
-            return new LineType(name, supported ? new DxfLinePattern(name, segments.ToArray()) : null);
+            return new LineType(name, supported ? new DxfLinePattern(name, [.. segments]) : null);
         }
     }
 }

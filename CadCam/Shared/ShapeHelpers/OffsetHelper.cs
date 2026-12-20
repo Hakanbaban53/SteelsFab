@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(unitPoint_0, unitPoint_1);
             double num = LineHelper.LineAngleR(unitPoint_0, unitPoint_1, 0.0);
-            PointHelper.Distance(unitPoint_0, unitPoint_1);
+            _ = PointHelper.Distance(unitPoint_0, unitPoint_1);
             double double_1 = num + Math.PI / 2.0;
             double double_2 = num + 4.71238898038469;
             UnitPoint unitPoint_3 = HitUtil.LineEndpoint(unitPoint_2, double_1, CommonConstants.InsideTestDistance, bool_0: false);
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (flag && flag2)
                 {
                     unitPoint_3 = HitUtil.LineEndpoint(unitPoint_2, double_1, CommonConstants.InsideTestDistancePointFive, bool_0: false);
-                    HitUtil.LineEndpoint(unitPoint_2, double_2, CommonConstants.InsideTestDistancePointFive, bool_0: false);
+                    _ = HitUtil.LineEndpoint(unitPoint_2, double_2, CommonConstants.InsideTestDistancePointFive, bool_0: false);
                 }
                 if (!closeShapeTool_0.IsPointInside(unitPoint_3))
                 {
@@ -73,26 +73,22 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             arcParameter2.Radius -= double_0;
             if (bool_0)
             {
-                if (closeShapeTool_0.IsPointOnOrInside(arcParameter2.ArcCenter))
-                {
-                    return arcParameter2;
-                }
-                return arcParameter;
+                return closeShapeTool_0.IsPointOnOrInside(arcParameter2.ArcCenter) ? arcParameter2 : arcParameter;
             }
-            if (!closeShapeTool_0.IsPointOnOrInside(arcParameter.ArcCenter))
-            {
-                return arcParameter;
-            }
-            return arcParameter2;
+            return !closeShapeTool_0.IsPointOnOrInside(arcParameter.ArcCenter) ? arcParameter : arcParameter2;
         }
 
         public static CurveParameter OffsetCurve(CurveParameter curveParameter_0, double double_0, bool bool_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
         {
-            CurveParameter curveParameter = new(curveParameter_0.CenterPoint, curveParameter_0.Radius, curveParameter_0.StartAngle, curveParameter_0.EndAngle);
-            curveParameter.Direction = curveParameter_0.Direction;
+            CurveParameter curveParameter = new(curveParameter_0.CenterPoint, curveParameter_0.Radius, curveParameter_0.StartAngle, curveParameter_0.EndAngle)
+            {
+                Direction = curveParameter_0.Direction
+            };
             CurveParameter curveParameter2 = curveParameter;
-            CurveParameter curveParameter3 = new(curveParameter_0.CenterPoint, curveParameter_0.Radius, curveParameter_0.StartAngle, curveParameter_0.EndAngle);
-            curveParameter3.Direction = curveParameter_0.Direction;
+            CurveParameter curveParameter3 = new(curveParameter_0.CenterPoint, curveParameter_0.Radius, curveParameter_0.StartAngle, curveParameter_0.EndAngle)
+            {
+                Direction = curveParameter_0.Direction
+            };
             CurveParameter curveParameter4 = curveParameter3;
             curveParameter2.Radius += double_0;
             curveParameter2.UpdatePointFromRAndPoints();
@@ -101,26 +97,22 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             bool flag = eArc3PDirection_0 == curveParameter_0.Direction;
             if (bool_0)
             {
-                if (flag)
-                {
-                    return curveParameter4;
-                }
-                return curveParameter2;
+                return flag ? curveParameter4 : curveParameter2;
             }
-            if (flag)
-            {
-                return curveParameter2;
-            }
-            return curveParameter4;
+            return flag ? curveParameter2 : curveParameter4;
         }
 
         public static CurveParameter OffsetCurve(CurveParameter curveParameter_0, double double_0, bool bool_0, CloseShapeTool closeShapeTool_0)
         {
-            CurveParameter curveParameter = new(curveParameter_0.CenterPoint, curveParameter_0.Radius, curveParameter_0.StartAngle, curveParameter_0.EndAngle);
-            curveParameter.Direction = curveParameter_0.Direction;
+            CurveParameter curveParameter = new(curveParameter_0.CenterPoint, curveParameter_0.Radius, curveParameter_0.StartAngle, curveParameter_0.EndAngle)
+            {
+                Direction = curveParameter_0.Direction
+            };
             CurveParameter curveParameter2 = curveParameter;
-            CurveParameter curveParameter3 = new(curveParameter_0.CenterPoint, curveParameter_0.Radius, curveParameter_0.StartAngle, curveParameter_0.EndAngle);
-            curveParameter3.Direction = curveParameter_0.Direction;
+            CurveParameter curveParameter3 = new(curveParameter_0.CenterPoint, curveParameter_0.Radius, curveParameter_0.StartAngle, curveParameter_0.EndAngle)
+            {
+                Direction = curveParameter_0.Direction
+            };
             CurveParameter curveParameter4 = curveParameter3;
             curveParameter2.Radius += double_0;
             curveParameter2.UpdatePointFromRAndPoints();
@@ -128,17 +120,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             curveParameter4.UpdatePointFromRAndPoints();
             if (bool_0)
             {
-                if (closeShapeTool_0.IsPointOnOrInside(curveParameter4.ArcCenter))
-                {
-                    return curveParameter4;
-                }
-                return curveParameter2;
+                return closeShapeTool_0.IsPointOnOrInside(curveParameter4.ArcCenter) ? curveParameter4 : curveParameter2;
             }
-            if (!closeShapeTool_0.IsPointOnOrInside(curveParameter2.ArcCenter))
-            {
-                return curveParameter2;
-            }
-            return curveParameter4;
+            return !closeShapeTool_0.IsPointOnOrInside(curveParameter2.ArcCenter) ? curveParameter2 : curveParameter4;
         }
 
         public static CircleParameter OffsetCircle(CircleParameter circleParam, double offsetBy, bool isInsideOffset)
@@ -170,7 +154,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 ref UnitPoint reference = ref array[i];
                 reference = new UnitPoint(double_2, double_3);
             }
-            polygonParameter.PolygonPoints = array.ToList();
+            polygonParameter.PolygonPoints = [.. array];
             polygonParameter.PolygonPoints.Add(polygonParameter.CenterPoint);
             return polygonParameter;
         }
@@ -199,11 +183,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 rectangleF.Inflate(offsetBy, offsetBy);
             }
-            if (!(rectangleF.Height <= 0.0) && rectangleF.Width > 0.0)
-            {
-                return new RectangleParameter(new UnitPoint(rectangleF.X, rectangleF.Y), new UnitPoint(rectangleF.Right, rectangleF.Bottom));
-            }
-            return null;
+            return !(rectangleF.Height <= 0.0) && rectangleF.Width > 0.0
+                ? new RectangleParameter(new UnitPoint(rectangleF.X, rectangleF.Y), new UnitPoint(rectangleF.Right, rectangleF.Bottom))
+                : null;
         }
 
         public static OvalParameter OffsetOval(OvalParameter ovalParam, double offsetBy, bool isInsideOffset)

@@ -6,21 +6,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcRotateByAngleInputDialog : PropertyDialogPanel
     {
-        [CompilerGenerated]
-        private Rotation rotation_0;
-
+        [field: CompilerGenerated]
         private Rotation _Rotation
         {
             [CompilerGenerated]
-            get
-            {
-                return rotation_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                rotation_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcRotateByAngleInputDialog()

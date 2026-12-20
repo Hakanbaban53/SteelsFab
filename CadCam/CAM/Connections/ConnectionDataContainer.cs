@@ -13,21 +13,11 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         [ProtoMember(1)]
         public List<ConnectionData> ConnectionsList { get; set; }
 
-        public List<CAMShapeTool> ParticipantCamShapes
-        {
-            get
-            {
-                if (!ConnectionsList.IsNullOrEmpty())
-                {
-                    return ConnectionsList.Last().ParticipantCamShapes;
-                }
-                return null;
-            }
-        }
+        public List<CAMShapeTool> ParticipantCamShapes => !ConnectionsList.IsNullOrEmpty() ? ConnectionsList.Last().ParticipantCamShapes : null;
 
         public ConnectionDataContainer()
         {
-            ConnectionsList = new List<ConnectionData>();
+            ConnectionsList = [];
         }
 
         public ConnectionDataContainer(List<ConnectionData> list_0)
@@ -39,15 +29,15 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             if (!ParticipantCamShapes.IsNullOrEmpty())
             {
-                ParticipantCamShapes.ForEach((CAMShapeTool camshapeTool_0) =>
+                ParticipantCamShapes.ForEach(camshapeTool_0 =>
                 {
                     camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.RotateShape(degree, referencePoint);
                 });
-                ParticipantCamShapes.ForEach((CAMShapeTool camshapeTool_0) =>
+                ParticipantCamShapes.ForEach(camshapeTool_0 =>
                 {
                     camshapeTool_0.RotationAngle += degree;
                 });
-                ConnectionsList.ForEach((ConnectionData connectionData_0) =>
+                ConnectionsList.ForEach(connectionData_0 =>
                 {
                     connectionData_0.Rotate(degree, referencePoint);
                 });
@@ -58,12 +48,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             if (!(referencePoint == new UnitPoint(0.0, 0.0)) && !ParticipantCamShapes.IsNullOrEmpty())
             {
-                ParticipantCamShapes.ForEach((CAMShapeTool camshapeTool_0) =>
+                ParticipantCamShapes.ForEach(camshapeTool_0 =>
                 {
                     camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.AddOffset(referencePoint);
                     camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.ForceUpdate();
                 });
-                ConnectionsList.ForEach((ConnectionData connectionData_0) =>
+                ConnectionsList.ForEach(connectionData_0 =>
                 {
                     connectionData_0.AddOffset(referencePoint);
                 });
@@ -74,11 +64,11 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             if (!ParticipantCamShapes.IsNullOrEmpty())
             {
-                ParticipantCamShapes.ForEach((CAMShapeTool camshapeTool_0) =>
+                ParticipantCamShapes.ForEach(camshapeTool_0 =>
                 {
                     MirrorHelper.MirrorCloseShape(axisForFlip, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, flipType);
                 });
-                ConnectionsList.ForEach((ConnectionData connectionData_0) =>
+                ConnectionsList.ForEach(connectionData_0 =>
                 {
                     connectionData_0.Mirror(axisForFlip, flipType);
                 });
@@ -90,12 +80,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             ConnectionDataContainer connectionDataContainer_0 = new();
             if (ParticipantCamShapes != null)
             {
-                List<List<int>> list = new();
+                List<List<int>> list = [];
                 for (int i = 0; i < ConnectionsList.Count; i++)
                 {
-                    List<int> list2 = new();
+                    List<int> list2 = [];
                     ConnectionData connectionData_0 = ConnectionsList[i];
-                    List<CAMShapeTool> list3 = ParticipantCamShapes.Where((CAMShapeTool camshapeTool_0) => connectionData_0.ParticipantCamShapes.Contains(camshapeTool_0)).ToList();
+                    List<CAMShapeTool> list3 = [.. ParticipantCamShapes.Where(connectionData_0.ParticipantCamShapes.Contains)];
                     foreach (CAMShapeTool item2 in list3)
                     {
                         int item = ParticipantCamShapes.IndexOf(item2);
@@ -103,17 +93,17 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                     }
                     list.Add(list2);
                 }
-                List<CAMShapeTool> list_0 = ParticipantCamShapes.Select((CAMShapeTool camshapeTool_0) => camshapeTool_0.Clone() as CAMShapeTool).ToList();
-                connectionDataContainer_0.ConnectionsList = ConnectionsList.Select((ConnectionData connectionData) => connectionData.Clone()).ToList();
+                List<CAMShapeTool> list_0 = [.. ParticipantCamShapes.Select(camshapeTool_0 => camshapeTool_0.Clone() as CAMShapeTool)];
+                connectionDataContainer_0.ConnectionsList = [.. ConnectionsList.Select(connectionData => connectionData.Clone())];
                 int int_0;
                 for (int_0 = 0; int_0 < connectionDataContainer_0.ConnectionsList.Count; int_0++)
                 {
                     List<int> list4 = list[int_0];
                     if (connectionDataContainer_0.ConnectionsList[int_0].ParticipantCamShapes.IsNullOrEmpty())
                     {
-                        connectionDataContainer_0.ConnectionsList[int_0].ParticipantCamShapes = new List<CAMShapeTool>();
+                        connectionDataContainer_0.ConnectionsList[int_0].ParticipantCamShapes = [];
                     }
-                    list4.ForEach((int index) =>
+                    list4.ForEach(index =>
                     {
                         connectionDataContainer_0.ConnectionsList[int_0].ParticipantCamShapes.Add(list_0[index]);
                     });

@@ -39,9 +39,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             LiPointOnShape = GetMirroredPoint(LiPointOnShape, axisForFlip, flipType);
             LoPointOnShape = GetMirroredPoint(LoPointOnShape, axisForFlip, flipType);
-            UnitPoint liPointOnShape = LiPointOnShape;
-            LiPointOnShape = LoPointOnShape;
-            LoPointOnShape = liPointOnShape;
+            (LoPointOnShape, LiPointOnShape) = (LiPointOnShape, LoPointOnShape);
             return base.Mirror(axisForFlip, flipType);
         }
 

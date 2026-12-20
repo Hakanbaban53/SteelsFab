@@ -3,23 +3,16 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam
 {
-    public abstract class LayerGeometryBase
+    public abstract class LayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
     {
         protected object insertRemoveLock = new();
 
-        protected readonly CanvasRenderTarget renderTarget;
-        protected readonly ICanvas drawingCanvas;
+        protected readonly CanvasRenderTarget renderTarget = target;
+        protected readonly ICanvas drawingCanvas = canvas;
 
-        protected ICanvasLayer layerToDraw;
+        protected ICanvasLayer layerToDraw = layer;
 
         protected bool LayerGeometryUpdateRequired = true;
-
-        public LayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
-        {
-            layerToDraw = layer;
-            renderTarget = target;
-            drawingCanvas = canvas;
-        }
 
         public abstract void Draw();
 

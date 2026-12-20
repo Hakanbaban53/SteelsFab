@@ -38,10 +38,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public override int MaxDrawingPoints
-        {
-            get => 3;
-        }
+        public override int MaxDrawingPoints => 3;
 
         private DimensionTool(DimensionParameter dimensionParameter_0)
         {
@@ -83,7 +80,7 @@ namespace SteelsCAM.CadCam
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
             // Dimensions are annotations and do not expose a machinable endpoint path.
-            return new List<EndPointsInfo>();
+            return [];
         }
 
         protected override IDrawObject CloneMembers()
@@ -113,13 +110,13 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            return DimensionParam.DimensionObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.GetPointInShape(canvas, point));
+            return DimensionParam.DimensionObjects.Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             int int_0 = -1;
-            DimensionParam.DimensionObjects.Any((IDrawObject idrawObject_0) => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
+            _ = DimensionParam.DimensionObjects.Any(idrawObject_0 => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
             return int_0;
         }
 
@@ -141,26 +138,25 @@ namespace SteelsCAM.CadCam
             block.AddData(20, 0.0);
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
             {
-                if (dimensionObject is TextTool)
+                if (dimensionObject is TextTool textTool)
                 {
-                    TextTool textTool = (TextTool)dimensionObject;
-                    block.method_0(textTool.GetDimensionDXFEntity());
+                    _ = block.method_0(textTool.GetDimensionDXFEntity());
                 }
                 else
                 {
-                    block.method_0(dimensionObject.GetDXFEntity());
+                    _ = block.method_0(dimensionObject.GetDXFEntity());
                 }
             }
             StringBuilder stringBuilder = new();
-            stringBuilder.Append("ENDBLK\n");
-            stringBuilder.Append("5\n");
-            stringBuilder.Append(blockID.ToString());
-            stringBuilder.Append("\n100\n");
-            stringBuilder.Append("AcDbEntity\n");
-            stringBuilder.Append("8\n");
-            stringBuilder.Append("0\n");
-            stringBuilder.Append("100\n");
-            stringBuilder.Append("AcDbBlockEnd");
+            _ = stringBuilder.Append("ENDBLK\n");
+            _ = stringBuilder.Append("5\n");
+            _ = stringBuilder.Append(blockID.ToString());
+            _ = stringBuilder.Append("\n100\n");
+            _ = stringBuilder.Append("AcDbEntity\n");
+            _ = stringBuilder.Append("8\n");
+            _ = stringBuilder.Append("0\n");
+            _ = stringBuilder.Append("100\n");
+            _ = stringBuilder.Append("AcDbBlockEnd");
             block.data_1 = new DXFLibrary.Data(0, stringBuilder.ToString());
             return block;
         }
@@ -199,31 +195,29 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    if (!(DimensionParam.DimensionObjects[1] is LineTool))
+                    if (DimensionParam.DimensionObjects[1] is not LineTool)
                     {
                         return null;
                     }
                     lineTool = (LineTool)DimensionParam.DimensionObjects[1];
                 }
 
-                new UnitPoint(0.0, 0.0);
+                _ = new UnitPoint(0.0, 0.0);
                 double num;
                 UnitPoint unitPoint;
-                if (DimensionParam.Object1 is CircleTool)
+                if (DimensionParam.Object1 is CircleTool circleTool)
                 {
-                    CircleTool circleTool = (CircleTool)DimensionParam.Object1;
                     unitPoint = circleTool.CircleParam.CenterPoint;
                     num = circleTool.CircleParam.Radius;
                 }
-                else if (DimensionParam.Object1 is ArcTool)
+                else if (DimensionParam.Object1 is ArcTool arcTool)
                 {
-                    ArcTool arcTool = (ArcTool)DimensionParam.Object1;
                     unitPoint = arcTool.ArcParam.CenterPoint;
                     num = arcTool.ArcParam.Radius;
                 }
                 else
                 {
-                    if (!(DimensionParam.Object1 is CurveTool))
+                    if (DimensionParam.Object1 is not CurveTool)
                     {
                         return null;
                     }
@@ -245,7 +239,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            return new UnitPoint[0];
+            return [];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -278,9 +272,8 @@ namespace SteelsCAM.CadCam
             netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string_0);
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
             {
-                if (dimensionObject is TextTool)
+                if (dimensionObject is TextTool textTool)
                 {
-                    TextTool textTool = (TextTool)dimensionObject;
                     block.Entities.Add(textTool.GetNetDimensionDXFEntity());
                 }
                 else
@@ -293,9 +286,11 @@ namespace SteelsCAM.CadCam
                 case CommonEnums.DimensionType.Horizontal:
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        LinearDimension linearDimension = new();
-                        linearDimension.FirstReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint1.XWhole, DimensionParam.DimensionReferencePoint1.YWhole);
-                        linearDimension.SecondReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint2.XWhole, DimensionParam.DimensionReferencePoint2.YWhole);
+                        LinearDimension linearDimension = new()
+                        {
+                            FirstReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint1.XWhole, DimensionParam.DimensionReferencePoint1.YWhole),
+                            SecondReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint2.XWhole, DimensionParam.DimensionReferencePoint2.YWhole)
+                        };
                         linearDimension.SetDxfDefinitionPoint(new Vector3(DimensionParam.DimensionLocationPoint.XWhole, DimensionParam.DimensionLocationPoint.YWhole, 0.0));
                         linearDimension.Rotation = (DimensionParam.DimensionType == CommonEnums.DimensionType.Vertical) ? 90 : 0;
                         linearDimension.Block = block;
@@ -303,9 +298,11 @@ namespace SteelsCAM.CadCam
                     }
                 case CommonEnums.DimensionType.Align:
                     {
-                        AlignedDimension alignedDimension = new();
-                        alignedDimension.FirstReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint1.XWhole, DimensionParam.DimensionReferencePoint1.YWhole);
-                        alignedDimension.SecondReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint2.XWhole, DimensionParam.DimensionReferencePoint2.YWhole);
+                        AlignedDimension alignedDimension = new()
+                        {
+                            FirstReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint1.XWhole, DimensionParam.DimensionReferencePoint1.YWhole),
+                            SecondReferencePoint = new Vector2(DimensionParam.DimensionReferencePoint2.XWhole, DimensionParam.DimensionReferencePoint2.YWhole)
+                        };
                         alignedDimension.SetDxfDefinitionPoint(new Vector3(DimensionParam.DimensionLocationPoint.XWhole, DimensionParam.DimensionLocationPoint.YWhole, 0.0));
                         alignedDimension.Block = block;
                         return alignedDimension;
@@ -334,31 +331,29 @@ namespace SteelsCAM.CadCam
                         }
                         else
                         {
-                            if (!(DimensionParam.DimensionObjects[1] is LineTool))
+                            if (DimensionParam.DimensionObjects[1] is not LineTool)
                             {
                                 return null;
                             }
                             lineTool = (LineTool)DimensionParam.DimensionObjects[1];
                         }
 
-                        new UnitPoint(0.0, 0.0);
+                        _ = new UnitPoint(0.0, 0.0);
                         double num;
                         UnitPoint unitPoint;
-                        if (DimensionParam.Object1 is CircleTool)
+                        if (DimensionParam.Object1 is CircleTool circleTool)
                         {
-                            CircleTool circleTool = (CircleTool)DimensionParam.Object1;
                             unitPoint = circleTool.CircleParam.CenterPoint;
                             num = circleTool.CircleParam.Radius;
                         }
-                        else if (DimensionParam.Object1 is ArcTool)
+                        else if (DimensionParam.Object1 is ArcTool arcTool)
                         {
-                            ArcTool arcTool = (ArcTool)DimensionParam.Object1;
                             unitPoint = arcTool.ArcParam.CenterPoint;
                             num = arcTool.ArcParam.Radius;
                         }
                         else
                         {
-                            if (!(DimensionParam.Object1 is CurveTool))
+                            if (DimensionParam.Object1 is not CurveTool)
                             {
                                 return null;
                             }
@@ -379,13 +374,13 @@ namespace SteelsCAM.CadCam
 
         private UnitPoint method_1()
         {
-            if (DimensionParam.DimensionObjects.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Text) is TextTool textTool && !string.IsNullOrEmpty(textTool.TextParam.Text.Trim()))
+            if (DimensionParam.DimensionObjects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Text) is TextTool textTool && !string.IsNullOrEmpty(textTool.TextParam.Text.Trim()))
             {
                 TextParameter textParam = textTool.TextParam;
                 double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
                 Size textBoundingBox = DimensionParam.GetTextSize(textParam.Text, dimensionTextSize);
                 UnitPoint unitPoint = new(textParam.FirstPoint.X + textBoundingBox.Width / 2.0, textParam.FirstPoint.Y - textBoundingBox.Height / 2.0);
-                if (!(DimensionParam.DimensionObjects.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Curve) is CurveTool curveTool))
+                if (DimensionParam.DimensionObjects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Curve) is not CurveTool curveTool)
                 {
                     return unitPoint;
                 }
@@ -399,8 +394,8 @@ namespace SteelsCAM.CadCam
         {
             if (DimensionParam != null && DimensionParam.DimensionObjects != null)
             {
-                List<ISnapPoint> list = new();
-                List<UnitPoint> list2 = new();
+                List<ISnapPoint> list = [];
+                List<UnitPoint> list2 = [];
                 foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
                 {
                     if (dimensionObject.ObjectType != CommonEnums.eShape.Text)
@@ -409,7 +404,7 @@ namespace SteelsCAM.CadCam
                         list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
                     }
                 }
-                list2 = list2.Distinct().ToList();
+                list2 = [.. list2.Distinct()];
                 {
                     foreach (UnitPoint item in list2)
                     {
@@ -427,8 +422,8 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            List<ISnapPoint> list = new();
-            List<UnitPoint> list2 = new();
+            List<ISnapPoint> list = [];
+            List<UnitPoint> list2 = [];
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
             {
                 if (dimensionObject.ObjectType != CommonEnums.eShape.Text)
@@ -437,7 +432,7 @@ namespace SteelsCAM.CadCam
                     list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
                 }
             }
-            list2 = list2.Distinct().ToList();
+            list2 = [.. list2.Distinct()];
             foreach (UnitPoint item in list2)
             {
                 list.Add(new VertextSnapPoint(this, item));

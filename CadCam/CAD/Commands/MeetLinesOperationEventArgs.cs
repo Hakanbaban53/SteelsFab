@@ -4,21 +4,12 @@ namespace SteelsCAM.CadCam.Command
 {
     public class MeetLinesOperationEventArgs : CanvasOperationArgs
     {
-        [CompilerGenerated]
-        private MeetLinesOperationData meetLinesOperationData_0;
-
+        [field: CompilerGenerated]
         public MeetLinesOperationData Data
         {
             [CompilerGenerated]
-            get
-            {
-                return meetLinesOperationData_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                meetLinesOperationData_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public MeetLinesOperationEventArgs()

@@ -14,7 +14,11 @@ namespace SteelsCAM.Tests
 {
     public sealed class UpdateManifestTests
     {
-        private static string FixturePath(string name) => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Updates", name);
+        private static string FixturePath(string name)
+        {
+            return Path.Combine(AppContext.BaseDirectory, "Fixtures", "Updates", name);
+        }
+
         private static string FixturePublicKey => File.ReadAllText(FixturePath("public.pem"));
 
         [Fact]
@@ -46,7 +50,7 @@ namespace SteelsCAM.Tests
             byte[] payload = File.ReadAllBytes(FixturePath("fixture.deb"));
             payload[0] ^= 1;
 
-            Assert.ThrowsAny<CryptographicException>(() => catalog.VerifyPayload(artifact, payload));
+            _ = Assert.ThrowsAny<CryptographicException>(() => catalog.VerifyPayload(artifact, payload));
         }
 
         [Fact]
@@ -92,7 +96,7 @@ namespace SteelsCAM.Tests
             UpdateClient client = new(new Uri("https://github.example/owner/repository"), http,
                 FixturePublicKey, new Uri("http://127.0.0.1:8765/repos/test/steelscam/releases"));
             Assert.Equal("http://127.0.0.1:8765/repos/test/steelscam/releases", client.ReleasesUri.ToString());
-            Assert.Throws<ArgumentException>(() => new UpdateClient(new Uri("https://github.example/owner/repository"), http,
+            _ = Assert.Throws<ArgumentException>(() => new UpdateClient(new Uri("https://github.example/owner/repository"), http,
                 FixturePublicKey, new Uri("http://updates.example/releases")));
         }
 
@@ -107,7 +111,7 @@ namespace SteelsCAM.Tests
                 ProcessStartInfo startInfo = UpdateInstaller.CreateStartInfo(deb, "linux-x64");
                 Assert.Equal("pkexec", startInfo.FileName);
                 Assert.Equal(new[] { "dpkg", "--install", deb }, startInfo.ArgumentList);
-                Assert.Throws<ArgumentException>(() => UpdateInstaller.CreateStartInfo(deb, "android-arm64"));
+                _ = Assert.Throws<ArgumentException>(() => UpdateInstaller.CreateStartInfo(deb, "android-arm64"));
             }
             finally
             {
@@ -151,7 +155,7 @@ namespace SteelsCAM.Tests
                 string contentType = "application/json";
                 if (request.RequestUri.AbsolutePath.EndsWith("/releases", StringComparison.Ordinal))
                 {
-                    body = "[{\"tag_name\":\"v9.9.9\",\"draft\":false,\"prerelease\":false,\"html_url\":\"https://github.example/release\",\"assets\":[{\"name\":\"updater.json\",\"browser_download_url\":\"https://github.example/updater.json\"},{\"name\":\"fixture.deb\",\"browser_download_url\":\"https://github.example/fixture.deb\"}]}]";
+                    body = /*lang=json,strict*/ "[{\"tag_name\":\"v9.9.9\",\"draft\":false,\"prerelease\":false,\"html_url\":\"https://github.example/release\",\"assets\":[{\"name\":\"updater.json\",\"browser_download_url\":\"https://github.example/updater.json\"},{\"name\":\"fixture.deb\",\"browser_download_url\":\"https://github.example/fixture.deb\"}]}]";
                 }
                 else if (request.RequestUri.AbsolutePath.EndsWith("updater.json", StringComparison.Ordinal))
                 {
@@ -159,7 +163,6 @@ namespace SteelsCAM.Tests
                 }
                 else
                 {
-                    contentType = "application/octet-stream";
                     return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(payload) });
                 }
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)

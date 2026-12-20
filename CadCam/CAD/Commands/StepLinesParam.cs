@@ -5,40 +5,22 @@ namespace SteelsCAM.CadCam.Command.CommandParameter
 {
     public class StepLinesParam : ICommandParameter
     {
-        [CompilerGenerated]
-        private LineTool lineTool_0;
-
-        [CompilerGenerated]
-        private LineTool lineTool_1;
-
         public string StatusBarMessage { get; set; }
 
+        [field: CompilerGenerated]
         public LineTool FirstLine
         {
             [CompilerGenerated]
-            get
-            {
-                return lineTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                lineTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public LineTool SecondLine
         {
             [CompilerGenerated]
-            get
-            {
-                return lineTool_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                lineTool_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UnitPoint FirstLinePoint { get; set; }

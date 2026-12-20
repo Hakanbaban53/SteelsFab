@@ -74,10 +74,12 @@ namespace SteelsCAM.Printing.ViewModels
             }
         }
 
-        public static Size GetPrintSize(PrintPaper paper, PageOrientation orientation) =>
-            orientation == PageOrientation.Landscape
+        public static Size GetPrintSize(PrintPaper paper, PageOrientation orientation)
+        {
+            return orientation == PageOrientation.Landscape
                 ? new Size(paper.PortraitSize.Height, paper.PortraitSize.Width)
                 : paper.PortraitSize;
+        }
 
         private async void ExecuteFitToScaleRatio()
         {

@@ -27,12 +27,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         public IDrawObject PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
         {
-            List<IDrawObject> list_ = selectedCamshapeToDisconnect.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList();
+            List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
             ShapeHelper.ConvertArcToCurve(list_, bool_0: true);
             list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.eArc3PDirection.kCW);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
             UnitPoint unitPoint_2 = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             int num = -1;
             int num2 = -1;
             for (int i = 0; i < list_.Count; i++)
@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 int index = list_0.IndexOf(drawObject);
                 list_0.RemoveAt(index);
                 list_0.InsertRange(index, list);
-                list_0.Remove(drawObject2);
+                _ = list_0.Remove(drawObject2);
                 return list_0;
             }
             return null;
@@ -153,14 +153,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 if (idrawObject_0 == idrawObject_1)
                 {
                     CircleTool circle = CircleTool.GetCircle(new CircleParameter(centerPoint, radius));
-                    List<IDrawObject> list = new();
-                    list.Add(circle);
+                    List<IDrawObject> list = [circle];
                     return list;
                 }
                 CurveParameter curveParameter_ = new(centerPoint, radius, curveTool2.CurveParam.StartPoint, curveTool.CurveParam.EndPoint, curveTool.CurveParam.Direction);
                 CurveTool curve = CurveTool.GetCurve(curveParameter_);
-                List<IDrawObject> list2 = new();
-                list2.Add(curve);
+                List<IDrawObject> list2 = [curve];
                 return list2;
             }
             if (idrawObject_0 is ArcTool && idrawObject_1 is ArcTool)
@@ -172,22 +170,20 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 if (idrawObject_0 == idrawObject_1)
                 {
                     CircleTool circle2 = CircleTool.GetCircle(new CircleParameter(centerPoint2, radius2));
-                    List<IDrawObject> list3 = new();
-                    list3.Add(circle2);
+                    List<IDrawObject> list3 = [circle2];
                     return list3;
                 }
                 ArcParameter arcParameter_ = new(centerPoint2, radius2, arcTool2.ArcParam.StartPoint, arcTool.ArcParam.EndPoint, arcTool.ArcParam.Direction);
                 ArcTool arc = ArcTool.GetArc(arcParameter_);
-                List<IDrawObject> list4 = new();
-                list4.Add(arc);
+                List<IDrawObject> list4 = [arc];
                 return list4;
             }
             if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
             {
                 LineTool lineTool = idrawObject_0 as LineTool;
                 LineTool lineTool2 = idrawObject_1 as LineTool;
-                ShapeHelper.GetStartPoint(idrawObject_0);
-                ShapeHelper.GetEndPoint(idrawObject_1);
+                _ = ShapeHelper.GetStartPoint(idrawObject_0);
+                _ = ShapeHelper.GetEndPoint(idrawObject_1);
                 UnitPoint startPoint;
                 UnitPoint endPoint;
                 if (LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool2.LineParam.StartPoint).RoundToThreePrecision() == lineTool.LineParam.Angle.RoundToThreePrecision())
@@ -202,22 +198,15 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 }
                 LineParameter lineParameter_ = new(startPoint, endPoint);
                 LineTool line = LineTool.GetLine(lineParameter_);
-                List<IDrawObject> list5 = new();
-                list5.Add(line);
+                List<IDrawObject> list5 = [line];
                 return list5;
             }
             if ((idrawObject_0 is LineTool && idrawObject_1 is CurveTool) || (idrawObject_1 is LineTool && idrawObject_0 is CurveTool))
             {
                 LineTool lineTool3 = idrawObject_0 as LineTool;
                 CurveTool curveTool3 = idrawObject_1 as CurveTool;
-                if (lineTool3 == null)
-                {
-                    lineTool3 = idrawObject_1 as LineTool;
-                }
-                if (curveTool3 == null)
-                {
-                    curveTool3 = idrawObject_0 as CurveTool;
-                }
+                lineTool3 ??= idrawObject_1 as LineTool;
+                curveTool3 ??= idrawObject_0 as CurveTool;
                 double double_ = 0.0;
                 double double_2 = 0.0;
                 double double_3 = 0.0;
@@ -248,10 +237,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         public IRevertConnectionType Clone()
         {
-            Merge merge = new();
-            merge.ConnectionPoint1 = ConnectionPoint1.clone();
-            merge.ConnectionPoint2 = ConnectionPoint2.clone();
-            merge.RevertConnectionType = RevertConnectionType;
+            Merge merge = new()
+            {
+                ConnectionPoint1 = ConnectionPoint1.clone(),
+                ConnectionPoint2 = ConnectionPoint2.clone(),
+                RevertConnectionType = RevertConnectionType
+            };
             return merge;
         }
 

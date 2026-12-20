@@ -20,8 +20,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     internal partial class DrawingInputForm : UserControl
     {
-        private readonly List<Field> fields = new();
-        private readonly List<Expander> groups = new();
+        private readonly List<Field> fields = [];
+        private readonly List<Expander> groups = [];
         private TextBox lastEditor;
 
         public object SelectedObject { get; }
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 .Where(DrawingInputFormHelper.IsValidMember);
             foreach (IGrouping<string, MemberInfo> category in members.GroupBy(DrawingInputFormHelper.GetMemberCategory))
             {
-                MemberInfo[] membersInGroup = category.ToArray();
+                MemberInfo[] membersInGroup = [.. category];
                 if (inlineActions && membersInGroup is [MethodInfo action])
                 {
                     pnlMain.Children.Add(CreateActionButton(action));
@@ -222,11 +222,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             field.Editor.Text = field.DisplayedValue;
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private void btnOk_Click(object sender, RoutedEventArgs e)
         {
-            btnOk.Focus();
+            _ = btnOk.Focus();
             foreach (Field field in fields)
             {
                 if (!Commit(field))
@@ -235,7 +238,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
             }
-            List<ValidationResult> results = new();
+            List<ValidationResult> results = [];
             if (!Validator.TryValidateObject(SelectedObject, new ValidationContext(SelectedObject), results, validateAllProperties: true))
             {
                 Field field = fields.Find(candidate => results.Any(result => result.MemberNames.Contains(candidate.Property.Name)));
@@ -304,12 +307,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             if (!editor.IsFocused)
             {
-                editor.Focus();
+                _ = editor.Focus();
             }
 
             if (key == "Tab")
             {
-                TopLevel.GetTopLevel(this)?.FocusManager?.TryMoveFocus(NavigationDirection.Next);
+                _ = (TopLevel.GetTopLevel(this)?.FocusManager?.TryMoveFocus(NavigationDirection.Next));
                 return;
             }
             if (key is "Del" or "Backspace")
@@ -335,7 +338,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             });
         }
 
-        internal void FocusConfirmation() => btnOk.Focus();
+        internal void FocusConfirmation()
+        {
+            _ = btnOk.Focus();
+        }
 
         private void InputFields_SizeChanged(object sender, SizeChangedEventArgs e)
         {
@@ -345,8 +351,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        internal void FocusFirstField() =>
-            fields.Find(field => field.Editor.IsEffectivelyVisible)?.Editor.Focus();
+        internal void FocusFirstField()
+        {
+            _ = (fields.Find(field => field.Editor.IsEffectivelyVisible)?.Editor.Focus());
+        }
 
         private sealed record Field(PropertyInfo Property, TextBox Editor)
         {

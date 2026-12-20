@@ -7,111 +7,54 @@ namespace DXFLibrary
 {
     public class PolyLine : Entity
     {
-        private int int_0;
-
-        [CompilerGenerated]
-        private short short_0;
-
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private List<Vertex> list_0;
-
+        [field: CompilerGenerated]
         public short Color
         {
             [CompilerGenerated]
-            get
-            {
-                return short_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                short_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionZ
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<Vertex> Vertices
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
-        public int PolyLineFlag
-        {
-            get
-            {
-                return int_0;
-            }
-            set
-            {
-                int_0 = value;
-            }
-        }
+        public int PolyLineFlag { get; set; }
 
         public PolyLine(string string_3, short short_1, double double_3, double double_4, double double_5)
             : this(string_3, short_1)
         {
-            method_5(new Data(210, double_3));
-            method_5(new Data(220, double_4));
-            method_5(new Data(230, double_5));
+            _ = method_5(new Data(210, double_3));
+            _ = method_5(new Data(220, double_4));
+            _ = method_5(new Data(230, double_5));
         }
 
         public PolyLine(string string_3, short short_1)
@@ -122,7 +65,7 @@ namespace DXFLibrary
                 66, 10, 20, 30, 39, 70, 40, 41, 71, 72,
                 73, 74, 75, 210, 220, 230, 66
             });
-            method_0(new SeqEnd(string_3));
+            _ = method_0(new SeqEnd(string_3));
             AddReplace(62, short_1);
             AddReplace(66, (short)1);
         }

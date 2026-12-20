@@ -14,122 +14,61 @@ namespace SteelsCAM.CadCam
         public class EssiHeaderDetail
         {
             [CompilerGenerated]
-            private double? nullable_0;
-
-            [CompilerGenerated]
-            private double? nullable_1;
-
-            [CompilerGenerated]
-            private string string_0;
-
-            [CompilerGenerated]
-            private string string_1;
-
-            [CompilerGenerated]
-            private double? nullable_2;
-
-            [CompilerGenerated]
-            private double? nullable_3;
-
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
+            [field: CompilerGenerated]
             public double? SheetWidth
             {
                 [CompilerGenerated]
-                get
-                {
-                    return nullable_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    nullable_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double? SheetHeight
             {
                 [CompilerGenerated]
-                get
-                {
-                    return nullable_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    nullable_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string MaterialName
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string MaterialType
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double? MaterialThickness
             {
                 [CompilerGenerated]
-                get
-                {
-                    return nullable_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    nullable_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double? CuttingOffset
             {
                 [CompilerGenerated]
-                get
-                {
-                    return nullable_3;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    nullable_3 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public UnitPoint OriginPoint
             {
                 [CompilerGenerated]
-                get
-                {
-                    return unitPoint_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    unitPoint_0 = value;
-                }
+                get => unitPoint_0; [CompilerGenerated]
+                set => unitPoint_0 = value;
             }
 
             public static bool TryParse(List<string> list_0, out EssiHeaderDetail essiHeaderDetail_0)
@@ -160,7 +99,7 @@ namespace SteelsCAM.CadCam
                     {
                         essiHeaderDetail_0.CuttingOffset = smethod_0(list_0[5]);
                     }
-                    string string_2 = list_0.FirstOrDefault((string text) => text.Contains("Origin"));
+                    string string_2 = list_0.FirstOrDefault(text => text.Contains("Origin"));
                     essiHeaderDetail_0.OriginPoint = smethod_1(string_2);
                     return true;
                 }
@@ -173,11 +112,7 @@ namespace SteelsCAM.CadCam
 
             private static double? smethod_0(string string_2)
             {
-                if (!TryReadNumber(string_2, out double result))
-                {
-                    return null;
-                }
-                return result;
+                return !TryReadNumber(string_2, out double result) ? null : result;
             }
 
             private static UnitPoint smethod_1(string string_2)
@@ -188,8 +123,8 @@ namespace SteelsCAM.CadCam
                     string[] coordinates = string_2.Split('|');
                     if (coordinates.Length == 2)
                     {
-                        TryReadNumber(coordinates[0], out double x);
-                        TryReadNumber(coordinates[1], out double y);
+                        _ = TryReadNumber(coordinates[0], out double x);
+                        _ = TryReadNumber(coordinates[1], out double y);
                         return new UnitPoint(x, y);
                     }
                 }
@@ -201,7 +136,7 @@ namespace SteelsCAM.CadCam
                 string pattern = "^" + Regex.Replace(string_2, "\\{[0-9]+\\}", "(.*?)") + "$";
                 Regex regex = new(pattern);
                 Match match = regex.Match(string_3);
-                List<string> list = new();
+                List<string> list = [];
                 for (int i = 1; i < match.Groups.Count; i++)
                 {
                     list.Add(match.Groups[i].Value);
@@ -213,7 +148,7 @@ namespace SteelsCAM.CadCam
 
         internal static EssiHeaderDetail ReadEssiComment(TextReader reader, ref string line, ref int lineNumber, ref string shapeId)
         {
-            List<string> lines = new();
+            List<string> lines = [];
             while ((line = reader.ReadLine()) != null)
             {
                 lineNumber++;
@@ -234,11 +169,11 @@ namespace SteelsCAM.CadCam
                 || (lines.Count > 1 && lines[1].StartsWith("Sheet ", StringComparison.Ordinal));
             if (isJobHeader)
             {
-                EssiHeaderDetail.TryParse(lines, out EssiHeaderDetail header);
+                _ = EssiHeaderDetail.TryParse(lines, out EssiHeaderDetail header);
                 return header;
             }
 
-            shapeId = lines[lines.Count - 1];
+            shapeId = lines[^1];
             return null;
         }
 
@@ -262,7 +197,7 @@ namespace SteelsCAM.CadCam
 
         public static List<string> ReadLine(string string_3)
         {
-            List<string> list = new();
+            List<string> list = [];
             if (string_3.Length == 0)
             {
                 return list;
@@ -275,7 +210,7 @@ namespace SteelsCAM.CadCam
                 if (i < length - 1)
                 {
                     char c2 = string_3[i + 1];
-                    if (c2 == '+' || c2 == '-')
+                    if (c2 is '+' or '-')
                     {
                         if (!string.IsNullOrEmpty(text))
                         {
@@ -298,11 +233,11 @@ namespace SteelsCAM.CadCam
         internal static List<UnitPoint> ReadMove(string string_3, ref UnitPoint unitPoint_0, out UnitPoint unitPoint_1)
         {
             UnitPoint unitPoint_2 = new(unitPoint_0.XWhole, unitPoint_0.YWhole);
-            string[] array = string_3.Split(new char[1] { '#' }, StringSplitOptions.RemoveEmptyEntries);
+            string[] array = string_3.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
             unitPoint_1 = UnitPoint.Empty;
             if (array.Length == 0)
             {
-                return new List<UnitPoint>();
+                return [];
             }
 
             if (array.Length == 2)
@@ -310,8 +245,8 @@ namespace SteelsCAM.CadCam
                 List<string> list = ReadLine(array[1]);
                 if (list.Count == 2)
                 {
-                    TryReadNumber(list[0], out double result);
-                    TryReadNumber(list[1], out double result2);
+                    _ = TryReadNumber(list[0], out double result);
+                    _ = TryReadNumber(list[1], out double result2);
                     unitPoint_1 = new UnitPoint(result, result2);
                 }
             }
@@ -326,7 +261,7 @@ namespace SteelsCAM.CadCam
         private static List<UnitPoint> ReadOffsets(ref UnitPoint unitPoint_0, UnitPoint unitPoint_1, string string_3)
         {
             List<string> list = ReadLine(string_3);
-            List<UnitPoint> list2 = new();
+            List<UnitPoint> list2 = [];
             if (list.Count < 2)
             {
                 return list2;

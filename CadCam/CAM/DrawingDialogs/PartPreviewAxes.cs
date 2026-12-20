@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Triangle(shoulder + radial, shoulder + next, shoulder + 2 * radial);
                 Triangle(shoulder + 2 * radial, shoulder + next, shoulder + 2 * next);
             }
-            return new SceneMesh(positions.ToArray(), [], Enumerable.Range(0, positions.Count).ToArray());
+            return new SceneMesh([.. positions], [], [.. Enumerable.Range(0, positions.Count)]);
 
             void Triangle(Vector3 a, Vector3 b, Vector3 c)
             {

@@ -28,11 +28,20 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             txtRadius.AddHandler(TextInputEvent, txtRadius_PreviewTextInput, RoutingStrategies.Tunnel);
         }
 
-        internal void FocusRadius() => txtRadius.Focus();
+        internal void FocusRadius()
+        {
+            _ = txtRadius.Focus();
+        }
 
-        internal void FocusCancel() => btnCancel.Focus();
+        internal void FocusCancel()
+        {
+            _ = btnCancel.Focus();
+        }
 
-        internal void SetShortLayout(bool isShort) => Classes.Set("short", isShort);
+        internal void SetShortLayout(bool isShort)
+        {
+            Classes.Set("short", isShort);
+        }
 
         private void btnOk_Click(object sender, RoutedEventArgs e)
         {
@@ -48,7 +57,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private void txtRadius_PreviewTextInput(object sender, TextInputEventArgs e)
         {
@@ -76,6 +88,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void Radius_TextChanged(object sender, TextChangedEventArgs e) => DialogHelper.ClearInvalidNumber((TextBox)sender);
+        private void Radius_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            DialogHelper.ClearInvalidNumber((TextBox)sender);
+        }
     }
 }

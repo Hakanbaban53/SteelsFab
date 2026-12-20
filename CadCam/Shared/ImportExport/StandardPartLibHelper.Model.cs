@@ -24,26 +24,19 @@ namespace SteelsCAM.CadCam
         public class PartLibObject
         {
             [ProtoMember(1, AsReference = true)]
-            private List<PartLibParameter> _parameters = new();
+            private List<PartLibParameter> _parameters = [];
 
             [ProtoMember(2)]
             public string Type { get; set; }
 
             public List<PartLibParameter> Parameters
             {
-                get
-                {
-                    return _parameters;
-                }
-                set
-                {
-                    _parameters = value;
-                }
+                get => _parameters; set => _parameters = value;
             }
 
             public PartLibParameter GetParamByName(string name)
             {
-                return Parameters.First((PartLibParameter p) => p.Name.ToLowerInvariant() == name.ToLowerInvariant());
+                return Parameters.First(p => p.Name.ToLowerInvariant() == name.ToLowerInvariant());
             }
         }
 
@@ -107,14 +100,14 @@ namespace SteelsCAM.CadCam
         public static PartLibShape ReadPart(Stream input)
         {
             PartLibShape template = ProtobufDrawingFile.Read<PartLibShape>(input);
-            if (template?.LibObjects is not { Count: > 0 } || template.Inputs == null || template.Blocks == null)
-            {
-                throw new InvalidDataException("The standard part template is incomplete.");
-            }
-
-            return template;
+            return template?.LibObjects is not { Count: > 0 } || template.Inputs == null || template.Blocks == null
+                ? throw new InvalidDataException("The standard part template is incomplete.")
+                : template;
         }
 
-        public static void WritePart(Stream output, PartLibShape template) => ProtobufDrawingFile.Write(output, template);
+        public static void WritePart(Stream output, PartLibShape template)
+        {
+            ProtobufDrawingFile.Write(output, template);
+        }
     }
 }

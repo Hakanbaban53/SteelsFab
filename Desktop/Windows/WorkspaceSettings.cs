@@ -76,7 +76,11 @@ namespace SteelsCAM.Desktop
                 return warning.Confirmed;
             };
             Action finish = null;
-            void Close() => finish?.Invoke();
+            void Close()
+            {
+                finish?.Invoke();
+            }
+
             options.CloseWindowHandler += Close;
             try
             {

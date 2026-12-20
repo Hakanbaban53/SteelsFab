@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 bool affected = IncludesPart(index);
                 using DrawingContext.PushedState placement = context.PushTransform(PartPlacement(index));
                 context.DrawGeometry(face, outline, Part);
-                bool addBothEdges = operation == Operation.LastCutEdge || affected && operation == Operation.AllEdges;
+                bool addBothEdges = operation == Operation.LastCutEdge || (affected && operation == Operation.AllEdges);
                 bool keepTopEdge = removing && (!affected || operation == Operation.RemoveBottom);
                 bool keepBottomEdge = removing && (!affected || operation == Operation.RemoveTop);
                 if (addBothEdges || keepTopEdge)
@@ -121,8 +121,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private bool IncludesPart(int index) => index == 0 || scope == ApplyMode.AllIdenticalParts ||
+        private bool IncludesPart(int index)
+        {
+            return index == 0 || scope == ApplyMode.AllIdenticalParts ||
             (scope == ApplyMode.SamePositionParts && index % 2 == 0);
+        }
 
         private static Matrix PartPlacement(int index)
         {
@@ -132,17 +135,23 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 : new Matrix(-1, 0, 0, -1, left + 98, 142);
         }
 
-        private static SolidColorBrush Brush(uint color) => new(Color.FromUInt32(color));
-
-        private static RadialGradientBrush Metal(uint highlight, uint shade) => new()
+        private static SolidColorBrush Brush(uint color)
         {
-            Center = new RelativePoint(.48, .48, RelativeUnit.Relative),
-            GradientOrigin = new RelativePoint(.39, .42, RelativeUnit.Relative),
-            GradientStops =
+            return new(Color.FromUInt32(color));
+        }
+
+        private static RadialGradientBrush Metal(uint highlight, uint shade)
+        {
+            return new()
+            {
+                Center = new RelativePoint(.48, .48, RelativeUnit.Relative),
+                GradientOrigin = new RelativePoint(.39, .42, RelativeUnit.Relative),
+                GradientStops =
             {
                 new GradientStop(Color.FromUInt32(highlight), .17),
                 new GradientStop(Color.FromUInt32(shade), 1)
             }
-        };
+            };
+        }
     }
 }

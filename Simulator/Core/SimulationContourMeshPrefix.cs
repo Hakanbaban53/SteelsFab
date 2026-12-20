@@ -33,8 +33,14 @@ namespace SteelsCAM.Simulator
             meshes.Advance(1);
         }
 
-        internal void EndBlock() => blockEnds.Add(meshes.WrittenCount);
+        internal void EndBlock()
+        {
+            blockEnds.Add(meshes.WrittenCount);
+        }
 
-        internal ReadOnlyMemory<SceneMeshInstance> Prefix(int blocks) => meshes.WrittenMemory[..blockEnds[blocks]];
+        internal ReadOnlyMemory<SceneMeshInstance> Prefix(int blocks)
+        {
+            return meshes.WrittenMemory[..blockEnds[blocks]];
+        }
     }
 }

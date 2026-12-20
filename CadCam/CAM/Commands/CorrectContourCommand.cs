@@ -21,47 +21,21 @@ namespace SteelsCAM.CadCam.Command
 
         private Avalonia.Controls.Window window_0;
 
-        private IBusyIndicator ibusyIndicator_0;
+        private readonly IBusyIndicator ibusyIndicator_0;
+        private List<List<IDrawObject>> list_0 = [];
 
-        private int int_0;
-
-        private int int_1;
-
-        private List<List<IDrawObject>> list_0 = new();
-
-        [CompilerGenerated]
-        private NestingTaskContext nestingTaskContext_0;
-
-        [CompilerGenerated]
-        private double double_0;
-
+        [field: CompilerGenerated]
         public NestingTaskContext CorrectContourTaskContext
         {
             [CompilerGenerated]
-            get
-            {
-                return nestingTaskContext_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                nestingTaskContext_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
-        public double Tolerance
-        {
-            [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public double Tolerance { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
         private Avalonia.Controls.Window ParentWindow
         {
@@ -80,9 +54,9 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public int ContourCount => int_0;
+        public int ContourCount { get; private set; }
 
-        public int NodesCount => int_1;
+        public int NodesCount { get; private set; }
 
         public CorrectContourCommand(IBusyIndicator ibusyIndicator_1)
         {
@@ -111,7 +85,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     CorrectContourTaskContext.StartNestingTask(() =>
                     {
-                        method_1(CurrentCanvas.DataModel.SelectedObjects.ToList());
+                        method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
                     });
                 }
             }
@@ -121,7 +95,7 @@ namespace SteelsCAM.CadCam.Command
                 CorrectContourTaskContext.ReportProgress(0.0, null, null);
                 CorrectContourTaskContext.StartNestingTask(() =>
                 {
-                    method_0();
+                    _ = method_0();
                 });
                 CurrentCanvas.SetCommand(new NoneCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
@@ -155,7 +129,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCanvas.DataModel.DrawingObjects.Count == 0)
             {
-                DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
                 return false;
@@ -171,7 +145,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                method_1(CurrentCanvas.DataModel.SelectedObjects.ToList());
+                method_1([.. CurrentCanvas.DataModel.SelectedObjects]);
             }
         }
 
@@ -182,20 +156,19 @@ namespace SteelsCAM.CadCam.Command
 
         private static List<IDrawObject> smethod_0(List<IDrawObject> list_1)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (IDrawObject idrawObject_0 in list_1)
             {
                 if (idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine)
                 {
-                    List<IDrawObject> list2 = new();
-                    list2.Add(idrawObject_0);
+                    List<IDrawObject> list2 = [idrawObject_0];
                     List<IDrawObject> list3 = smethod_2(list2, CommonConstants.CamCorrectCountourTolerance, null, null);
                     if (list3.IsNullOrEmpty())
                     {
                         list.Add(idrawObject_0);
                         continue;
                     }
-                    list3.ForEach((IDrawObject drawObject) =>
+                    list3.ForEach(drawObject =>
                     {
                         drawObject.OperationMode.Mode = idrawObject_0.OperationMode.Mode;
                         drawObject.IsSelected = false;
@@ -212,15 +185,15 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_0()
         {
-            int int_0 = int_1;
+            int int_0 = NodesCount;
             try
             {
-                List<IDrawObject> list = (CurrentCanvas.DataModel.SelectedCount != 0) ? CurrentCanvas.DataModel.SelectedObjects.ToList() : CurrentCanvas.DataModel.DrawingObjects;
+                List<IDrawObject> list = (CurrentCanvas.DataModel.SelectedCount != 0) ? [.. CurrentCanvas.DataModel.SelectedObjects] : CurrentCanvas.DataModel.DrawingObjects;
                 if (list.Count == 0)
                 {
                     return false;
                 }
-                List<IDrawObject> list2 = list.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape).ToList();
+                List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)];
                 list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
                 List<IDrawObject> list3 = smethod_2(list, Tolerance, list_0, CorrectContourTaskContext);
                 method_1(list3);
@@ -234,7 +207,7 @@ namespace SteelsCAM.CadCam.Command
                 ExceptionHelper.LogError(exception_);
                 CurrentCanvas.Dispatcher.EnsureUIThread(() =>
                 {
-                    DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                    _ = DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 });
                 return false;
             }
@@ -242,7 +215,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
             CurrentCanvas.Dispatcher.EnsureUIThread(() =>
             {
-                DialogHelper.ShowMessage(ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, int_1), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                _ = DialogHelper.ShowMessage(ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, NodesCount), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
             });
             return true;
         }
@@ -267,7 +240,7 @@ namespace SteelsCAM.CadCam.Command
         private static List<IDrawObject> smethod_3(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>> list_2, NestingTaskContext nestingTaskContext_1)
         {
             list_1 = list_1.ExcludeDrawingObjects(CommonEnums.eShape.Text, CommonEnums.eShape.Insert, CommonEnums.eShape.Dimension, CommonEnums.eShape.MText, CommonEnums.eShape.ErrorTool);
-            List<IDrawObject> list_3 = new();
+            List<IDrawObject> list_3 = [];
             float float_0 = (float)double_1;
             double double_2 = 0.1 * CommonConstants.MMScan;
             float float_1 = Convert.ToSingle(0.1 * CommonConstants.MMScan);
@@ -279,15 +252,15 @@ namespace SteelsCAM.CadCam.Command
             {
                 list_2 = smethod_11(list_1, nestingTaskContext_1);
             }
-            list_2.ForEach((List<IDrawObject> list) =>
+            list_2.ForEach(list =>
             {
                 list_3.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_1));
             });
             list_3 = smethod_6(list_3, nestingTaskContext_1);
             list_2 = smethod_4(list_3, double_2, nestingTaskContext_1);
             list_3.Clear();
-            list_3 = new List<IDrawObject>();
-            list_2.ForEach((List<IDrawObject> list) =>
+            list_3 = [];
+            list_2.ForEach(list =>
             {
                 list_3.AddRange(DouglasPeucker.DouglasPeuckerSimplify(list, float_0));
             });
@@ -303,12 +276,12 @@ namespace SteelsCAM.CadCam.Command
         {
             string uIMessage = CommonFunction.GetUIMessage("ContourAndNodeCount");
             string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
-            List<List<IDrawObject>> list = new();
+            List<List<IDrawObject>> list = [];
             int count = list_1.Count;
             while (list_1.Count > 0)
             {
                 smethod_1(nestingTaskContext_1, new Class2047((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
-                List<IDrawObject> list2 = new();
+                List<IDrawObject> list2 = [];
                 IDrawObject drawObject = list_1[0];
                 UnitPoint unitPoint = drawObject.ShapeParam.Points.First();
                 UnitPoint unitPoint2 = drawObject.ShapeParam.Points.Last();
@@ -381,10 +354,10 @@ namespace SteelsCAM.CadCam.Command
             int count = list_1.Count;
             string uIMessage = CommonFunction.GetUIMessage("RemovingOverlappingObjects");
             string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
-            List<List<UnitPoint>> list = new();
+            List<List<UnitPoint>> list = [];
             foreach (IDrawObject item in list_1)
             {
-                list.Add(item.GetPolylinePoints(isAllPoints: false).ToList());
+                list.Add([.. item.GetPolylinePoints(isAllPoints: false)]);
             }
             for (int i = 0; i < list_1.Count; i++)
             {
@@ -402,7 +375,7 @@ namespace SteelsCAM.CadCam.Command
                             continue;
                         }
                         IDrawObject idrawObject_0 = list_1[k];
-                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && list2.All((UnitPoint unitPoint_3) => smethod_8(idrawObject_0, unitPoint_3, double_0)))
+                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && list2.All(unitPoint_3 => smethod_8(idrawObject_0, unitPoint_3, double_0)))
                         {
                             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(list2[0], list2[1]);
                             if (smethod_8(idrawObject_0, unitPoint_2, double_0))
@@ -468,10 +441,10 @@ namespace SteelsCAM.CadCam.Command
 
         private static List<IDrawObject> smethod_9(IEnumerable<IDrawObject> ienumerable_0)
         {
-            Dictionary<IDrawObject, double> source = ienumerable_0.ToDictionary((IDrawObject idrawObject_0) => idrawObject_0, smethod_10);
-            return (from keyValuePair_0 in source
+            Dictionary<IDrawObject, double> source = ienumerable_0.ToDictionary(idrawObject_0 => idrawObject_0, smethod_10);
+            return [.. from keyValuePair_0 in source
                     orderby keyValuePair_0.Value
-                    select keyValuePair_0.Key).ToList();
+                    select keyValuePair_0.Key];
         }
 
         private static double smethod_10(IDrawObject idrawObject_0)
@@ -487,21 +460,18 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_1(List<IDrawObject> list_1 = null)
         {
-            List<IDrawObject> list = (list_1 != null) ? list_1 : CurrentCanvas.DataModel.DrawingObjects.ToList();
+            List<IDrawObject> list = list_1 ?? [.. CurrentCanvas.DataModel.DrawingObjects];
             if (list.Count != 0)
             {
-                List<IDrawObject> list2 = list.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool || idrawObject_0.ObjectType == CommonEnums.eShape.MText).ToList();
+                List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.MText)];
                 list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
-                list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool);
-                List<List<IDrawObject>> list3 = smethod_11(list.ToList(), CorrectContourTaskContext);
-                int_0 = list3.Count;
-                int_1 = smethod_12(list);
+                _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.MText or CommonEnums.eShape.ErrorTool);
+                List<List<IDrawObject>> list3 = smethod_11([.. list], CorrectContourTaskContext);
+                ContourCount = list3.Count;
+                NodesCount = smethod_12(list);
                 _ = $"Contour = {ContourCount},  Nodes = {NodesCount}";
                 list_0 = list3;
-                if (HandleAssignContourNodes != null)
-                {
-                    HandleAssignContourNodes(ContourCount, NodesCount);
-                }
+                HandleAssignContourNodes?.Invoke(ContourCount, NodesCount);
             }
         }
 

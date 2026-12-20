@@ -9,18 +9,24 @@ namespace SteelsCAM.Printing.Utils
 {
     public static class PrintControlFactory
     {
-        public static Window Create(Drawing drawing, Size size, Func<Window, string, string> selectOutputFile) =>
-            CreateViewModel(drawing, size, selectOutputFile).CreatePrintPreviewWindow();
+        public static Window Create(Drawing drawing, Size size, Func<Window, string, string> selectOutputFile)
+        {
+            return CreateViewModel(drawing, size, selectOutputFile).CreatePrintPreviewWindow();
+        }
 
-        public static PrintControlView CreatePreview(Drawing drawing, Size size) =>
-            CreateViewModel(drawing, size, null).CreatePreview();
+        public static PrintControlView CreatePreview(Drawing drawing, Size size)
+        {
+            return CreateViewModel(drawing, size, null).CreatePreview();
+        }
 
-        private static PrintControlViewModel CreateViewModel(Drawing drawing, Size size, Func<Window, string, string> selectOutputFile) =>
-            new(new PrintControlView())
+        private static PrintControlViewModel CreateViewModel(Drawing drawing, Size size, Func<Window, string, string> selectOutputFile)
+        {
+            return new(new PrintControlView())
             {
                 Drawing = drawing,
                 SelectOutputFile = selectOutputFile,
                 DrawingBounds = new Rect(size).Union(drawing.GetBounds())
             };
+        }
     }
 }

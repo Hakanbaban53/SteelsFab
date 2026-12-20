@@ -13,23 +13,14 @@ namespace SteelsCAM.CadCam.Command
     {
         private class Class1959
         {
-            [CompilerGenerated]
-            private int int_0;
-
+            [field: CompilerGenerated]
             [LocCategory("")]
             [LocalizedDisplayName("ENTER_QUNATITY")]
             public int Int32_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public Class1959()
@@ -49,14 +40,7 @@ namespace SteelsCAM.CadCam.Command
             [LocCategory("")]
             public double Double_0
             {
-                get
-                {
-                    return double_0;
-                }
-                set
-                {
-                    double_0 = value.RoundToThreePrecision();
-                }
+                get => double_0; set => double_0 = value.RoundToThreePrecision();
             }
 
             [LocalizedDescription("Angle")]
@@ -64,14 +48,7 @@ namespace SteelsCAM.CadCam.Command
             [LocCategory("")]
             public double Angle
             {
-                get
-                {
-                    return double_1;
-                }
-                set
-                {
-                    double_1 = value.RoundToThreePrecision();
-                }
+                get => double_1; set => double_1 = value.RoundToThreePrecision();
             }
         }
 
@@ -79,7 +56,7 @@ namespace SteelsCAM.CadCam.Command
 
         private UnitPoint unitPoint_1;
 
-        private List<List<IDrawObject>> list_0 = new();
+        private readonly List<List<IDrawObject>> list_0 = [];
 
         private UnitPoint unitPoint_2;
 
@@ -140,12 +117,9 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Cancel()
         {
-            CurrentCanvas.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
-            CurrentCanvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsCopyAsArrayObject).ToList().ForEach((IDrawObject idrawObject_0) =>
-            {
-                CurrentCanvas.DataModel.DeleteObject(idrawObject_0);
-            });
-            CurrentCanvas.DataModel.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+            CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
+            CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject).ToList().ForEach(CurrentCanvas.DataModel.DeleteObject);
+            CurrentCanvas.DataModel.DrawingObjects.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.IsCopyAsArrayOriginal = false;
             });
@@ -153,7 +127,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null && CurrentCanvas is CadCanvas)
+            if (CurrentCanvas is not null and CadCanvas)
             {
                 if (CurrentCanvas.DataModel.SelectedCount == 0)
                 {
@@ -176,7 +150,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentOperationStatus = CommandEnums.CommandStatus.CopyAsArrayCadInit;
             for (int i = 0; i < int_0; i++)
             {
-                List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
+                List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => idrawObject_0.Clone())];
                 CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.BackgroundLayer, list);
                 list_0.Add(list);
             }
@@ -201,7 +175,7 @@ namespace SteelsCAM.CadCam.Command
                     return;
                 }
                 CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(lineTool_1);
-                List<IDrawObject> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsCopyAsArrayObject).ToList();
+                List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject)];
                 list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 foreach (IDrawObject item in list)
@@ -237,8 +211,10 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool smethod_0(ref int int_1)
         {
-            Class1959 @class = new();
-            @class.Int32_0 = int_1;
+            Class1959 @class = new()
+            {
+                Int32_0 = int_1
+            };
             Class1959 gparam_ = @class;
             Class1959 dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
             if (dialogInputV != null)
@@ -269,16 +245,18 @@ namespace SteelsCAM.CadCam.Command
         private void method_4(UnitPoint unitPoint_3)
         {
             MousePoint = unitPoint_3;
-            Class1960 @class = new();
-            @class.Double_0 = 0.0;
-            @class.Angle = 0.0;
+            Class1960 @class = new()
+            {
+                Double_0 = 0.0,
+                Angle = 0.0
+            };
             Class1960 gparam_ = @class;
             Class1960 dialogInputV = DialogHelper.GetDialogInputV2(gparam_);
             if (dialogInputV != null)
             {
                 UnitPoint unitPoint = MousePoint = new UnitPoint(0.0, 0.0);
                 CurrentCanvas.DataModel.BackgroundLayer.DeleteObject(lineTool_1);
-                List<IDrawObject> list = CurrentCanvas.DataModel.BackgroundLayer.Objects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsCopyAsArrayObject).ToList();
+                List<IDrawObject> list = [.. CurrentCanvas.DataModel.BackgroundLayer.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject)];
                 list.ForEach(CurrentCanvas.DataModel.BackgroundLayer.DeleteObject);
                 list_0.Clear();
                 method_0();

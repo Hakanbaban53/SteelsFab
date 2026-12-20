@@ -10,72 +10,36 @@ namespace SteelsCAM.CadCam.Command
 {
     public class AutomaticCommonCut : BaseCommand
     {
-        [CompilerGenerated]
-        private CommonEnums.CommonCutType commonCutType_0;
-
-        [CompilerGenerated]
-        private CAMShapeTool camshapeTool_0;
-
-        [CompilerGenerated]
-        private CAMShapeTool camshapeTool_1;
-
-        [CompilerGenerated]
-        private List<CommonCutType> list_0;
-
+        [field: CompilerGenerated]
         public CommonEnums.CommonCutType SelectedCommonCutType
         {
             [CompilerGenerated]
-            get
-            {
-                return commonCutType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                commonCutType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CAMShapeTool ShapeToCommonCut
         {
             [CompilerGenerated]
-            get
-            {
-                return camshapeTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                camshapeTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CAMShapeTool CommonCutShape
         {
             [CompilerGenerated]
-            get
-            {
-                return camshapeTool_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                camshapeTool_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<CommonCutType> CommonCutTypes
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public override void Execute()
@@ -94,12 +58,12 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            CAMShapeTool cAMShapeTool = autoCommonCutShapes.Keys.OrderByDescending((CAMShapeTool camshapeTool_2) => camshapeTool_2.CAMShapeParam.CommonCutObjects.Sum((IDrawObject idrawObject_0) => PolylineHelper.GetLength((idrawObject_0 as PolyLineTool).PolyLineParam.Points))).First();
+            CAMShapeTool cAMShapeTool = autoCommonCutShapes.Keys.OrderByDescending(camshapeTool_2 => camshapeTool_2.CAMShapeParam.CommonCutObjects.Sum(idrawObject_0 => PolylineHelper.GetLength((idrawObject_0 as PolyLineTool).PolyLineParam.Points))).First();
             Tuple<CAMShapeTool, List<CommonCutType>> tuple = method_1(cAMShapeTool, autoCommonCutShapes[cAMShapeTool]);
             CAMShapeTool item = tuple.Item1;
             item.UniqueID = IDrawObject.GenerateNewID("UID");
             string fileName = (string)(item.Data = ApplicationExtensions.GetUniqueGroupPartFileName());
-            new CCAImportExport().Save(new List<IDrawObject> { item }, fileName);
+            _ = new CCAImportExport().Save([item], fileName);
             UnitPoint offSet = new(wPFCamCanvas.ConfigurationSettings.SheetLeftMargin - item.BoundingBox.X, wPFCamCanvas.ConfigurationSettings.SheetTopMargin - item.BoundingBox.Y);
             item.Move(offSet);
             item.UpdateMeasurementsAndLocation();
@@ -128,7 +92,7 @@ namespace SteelsCAM.CadCam.Command
                 num2 += 5;
                 num++;
             }
-            list_1.ForEach((CommonCutType commonCutType_0) =>
+            list_1.ForEach(commonCutType_0 =>
             {
                 commonCutType_0.Rotate(unitPoint_0, int_0);
             });

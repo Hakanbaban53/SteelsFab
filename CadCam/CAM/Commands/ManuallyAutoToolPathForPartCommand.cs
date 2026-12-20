@@ -55,11 +55,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            wPFCamCanvas.GetCurrentCamShapes();
+            _ = wPFCamCanvas.GetCurrentCamShapes();
             CAMShapeTool cAMShapeTool = ienumerable_0.First() as CAMShapeTool;
             if (LeadHelper.IsSlicingCommoncut(wPFCamCanvas.ConfigurationSettings))
             {
-                foreach (CAMShapeTool item in ienumerable_0)
+                foreach (CAMShapeTool item in ienumerable_0.Cast<CAMShapeTool>())
                 {
                     UnitPoint unitPoint = smethod_0(item.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
                     if (!(unitPoint == UnitPoint.Empty))
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.Command
                 if (!(unitPoint2 == UnitPoint.Empty))
                 {
                     wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    LeadHelper.SetLeadPointsForPartManually(cAMShapeTool, unitPoint2, wPFCamCanvas);
+                    _ = LeadHelper.SetLeadPointsForPartManually(cAMShapeTool, unitPoint2, wPFCamCanvas);
                     wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                     CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
                     LeadHelper.smethod_5();
@@ -95,17 +95,15 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_1, num + Math.PI, double_, bool_0: true);
             LightLineParameter lightLineParameter_ = new(p, p2);
             IEnumerable<UnitPoint> source = smethod_1(closeShapeTool_0, lightLineParameter_);
-            if (source.Count() == 0)
-            {
-                return UnitPoint.Empty;
-            }
-            return source.OrderBy((UnitPoint unitPoint) => PointHelper.Distance(unitPoint, unitPoint_1)).First();
+            return source.Count() == 0
+                ? UnitPoint.Empty
+                : source.OrderBy(unitPoint => PointHelper.Distance(unitPoint, unitPoint_1)).First();
         }
 
         private static IEnumerable<UnitPoint> smethod_1(CloseShapeTool closeShapeTool_0, LightLineParameter lightLineParameter_0)
         {
             double tolerance = CommonConstants.LineIntersectionTolerance;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = default;
             UnitPoint iP2 = default;
             if (closeShapeTool_0.IsCircle)

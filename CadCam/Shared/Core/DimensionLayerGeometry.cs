@@ -4,15 +4,11 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam
 {
-    public class DimensionLayerGeometry : LayerGeometryBase
+    public class DimensionLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
         private readonly GeometryGroup lines = new();
         private readonly GeometryGroup lettering = new() { FillRule = FillRule.EvenOdd };
         private readonly GeometryGroup arrows = new() { FillRule = FillRule.EvenOdd };
-
-        public DimensionLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : base(target, canvas, layer)
-        {
-        }
 
         public override void Draw()
         {
@@ -78,7 +74,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void CreateOrUpdateGeometry() => Rebuild(null);
+        public override void CreateOrUpdateGeometry()
+        {
+            Rebuild(null);
+        }
 
         private void Rebuild(CompositeDimensionTool removed)
         {

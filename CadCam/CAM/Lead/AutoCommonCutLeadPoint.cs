@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             closeShapeTool.Id = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Id;
             CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(targetCamShape.CAMShapeParam.CommonCutObjects);
             closeShapeTool2.Id = targetShape.Id;
-            DrawObjects = new List<IDrawObject> { targetShape.Clone() };
+            DrawObjects = [targetShape.Clone()];
             OriginalDrawObject = targetShape;
             if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? smethod_24(this, closeShapeTool) : smethod_26(this, closeShapeTool)))
             {
@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else if (drawObject.ShapeParam is LineParameter)
             {
-                list = ((LineParameter)drawObject.ShapeParam).Points.ToList();
+                list = [.. ((LineParameter)drawObject.ShapeParam).Points];
             }
             LineParameter lineParameter = null;
             for (int i = 0; i < list.Count - 1; i++)
@@ -143,8 +143,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     num3 = num3 - list_.Count - 1;
                 }
             }
-            List<IDrawObject> list2 = new();
-            List<IDrawObject> list3 = new();
+            List<IDrawObject> list2 = [];
+            List<IDrawObject> list3 = [];
             if (num2 > num3)
             {
                 list2.AddRange(list_.Skip(num2).ToList());
@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else if (drawObject.ShapeParam is LineParameter)
             {
-                list = ((LineParameter)drawObject.ShapeParam).Points.ToList();
+                list = [.. ((LineParameter)drawObject.ShapeParam).Points];
             }
             LineParameter lineParameter = null;
             for (int i = 0; i < list.Count - 1; i++)
@@ -326,8 +326,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            List<IDrawObject> list2 = new();
-            List<IDrawObject> source = list_.ToList();
+            List<IDrawObject> list2 = [];
+            List<IDrawObject> source = [.. list_];
             num3++;
             if (num3 <= list_.Count)
             {
@@ -369,7 +369,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                list2[0].ShapeParam.Points.First();
+                _ = list2[0].ShapeParam.Points.First();
                 IDrawObject drawObject5 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint));
                 list2.Insert(0, drawObject5);
                 leadPoint_0.LiPointOnShape = drawObject5.ShapeParam.Points.Last();

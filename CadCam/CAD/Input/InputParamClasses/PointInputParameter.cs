@@ -11,10 +11,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double X
         {
-            get
-            {
-                return _X;
-            }
+            get => _X;
             set
             {
                 _X = value;
@@ -25,10 +22,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double Y
         {
-            get
-            {
-                return _Y;
-            }
+            get => _Y;
             set
             {
                 _Y = value;

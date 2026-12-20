@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam
                 return [];
             }
 
-            List<EndPointsInfo> endpoints = new();
+            List<EndPointsInfo> endpoints = [];
             foreach (CloseShapeTool shape in TextMarkToolParam.TextMarkCloseShapes)
             {
                 if (shape?.GetEndPointsInfo() is { } shapeEndpoints)
@@ -108,11 +108,9 @@ namespace SteelsCAM.CadCam
         public override RectangleF GetBoundingRectWOThreshold()
         {
             RectangleF result = default;
-            if (TextMarkToolParam != null && !TextMarkToolParam.TextMarkCloseShapes.IsNullOrEmpty())
-            {
-                return RectangleHelper.GetBoundingRectangle(TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
-            }
-            return result;
+            return TextMarkToolParam != null && !TextMarkToolParam.TextMarkCloseShapes.IsNullOrEmpty()
+                ? RectangleHelper.GetBoundingRectangle(TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList())
+                : result;
         }
 
         public override Envelope GetEnvelope()
@@ -160,15 +158,11 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            if (TextMarkToolParam?.TextMarkCloseShapes.IsNullOrEmpty() != false)
-            {
-                return [];
-            }
-
-            return TextMarkToolParam.TextMarkCloseShapes
+            return TextMarkToolParam?.TextMarkCloseShapes.IsNullOrEmpty() != false
+                ? []
+                : [.. TextMarkToolParam.TextMarkCloseShapes
                 .Where(shape => shape != null)
-                .SelectMany(shape => shape.GetPolylinePoints(isAllPoints) ?? [])
-                .ToArray();
+                .SelectMany(shape => shape.GetPolylinePoints(isAllPoints) ?? [])];
         }
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
@@ -178,11 +172,10 @@ namespace SteelsCAM.CadCam
                 return UnitPoint.Empty;
             }
 
-            List<UnitPoint> candidates = TextMarkToolParam.TextMarkCloseShapes
+            List<UnitPoint> candidates = [.. TextMarkToolParam.TextMarkCloseShapes
                 .Where(shape => shape != null)
                 .Select(shape => shape.GetNearestPointOnShape(referencePoint, type))
-                .Where(point => !point.IsEmpty && !point.IsNull)
-                .ToList();
+                .Where(point => !point.IsEmpty && !point.IsNull)];
             return candidates.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, candidates);
         }
 

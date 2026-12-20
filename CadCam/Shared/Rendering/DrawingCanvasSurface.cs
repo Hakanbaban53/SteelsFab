@@ -35,7 +35,6 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private readonly CanvasRenderTarget renderTarget = new(screen: true);
         private Matrix3x2 viewTransform = Matrix3x2.Identity;
         private Vector2 panTranslation;
         private Vector2 lastPointer;
@@ -58,7 +57,7 @@ namespace SteelsCAM.CadCam.Rendering
         public Vector2 MousePoint { get; private set; }
         public Bitmaps bitmaps { get; } = new();
         public RectangleF ViewPort { get; set; }
-        public CanvasRenderTarget CanvasRenderTarget => renderTarget;
+        public CanvasRenderTarget CanvasRenderTarget { get; } = new(screen: true);
         public bool IsReverseZoom { get; set; }
         internal Color BackgroundColor
         {
@@ -163,11 +162,11 @@ namespace SteelsCAM.CadCam.Rendering
                 return;
             }
 
-            PixelSize size = renderTarget.Size;
+            PixelSize size = CanvasRenderTarget.Size;
             using DrawingContext.PushedState transform = context.PushTransform(Matrix.CreateScale(bounds.Width / size.Width, bounds.Height / size.Height));
             try
             {
-                renderTarget.RenderFrame(context, DrawScene);
+                CanvasRenderTarget.RenderFrame(context, DrawScene);
             }
             catch (Exception error)
             {
@@ -186,7 +185,10 @@ namespace SteelsCAM.CadCam.Rendering
             ClientSize = new System.Drawing.Size((int)Math.Ceiling(size.Width * scale), (int)Math.Ceiling(size.Height * scale));
         }
 
-        private void DrawScene() => RenderFrame?.Invoke(renderTarget, bitmaps);
+        private void DrawScene()
+        {
+            RenderFrame?.Invoke(CanvasRenderTarget, bitmaps);
+        }
 
         private bool PrepareFrame()
         {
@@ -207,31 +209,31 @@ namespace SteelsCAM.CadCam.Rendering
             }
 
             PixelSize pixelSize = new(size.Width, size.Height);
-            if (renderTarget.Size == pixelSize || (renderTarget.IsReady && DisableResize))
+            if (CanvasRenderTarget.Size == pixelSize || (CanvasRenderTarget.IsReady && DisableResize))
             {
                 return true;
             }
 
             ReleaseFrameBuffers();
-            renderTarget.Resize(pixelSize);
+            CanvasRenderTarget.Resize(pixelSize);
             if (!hasInitialView)
             {
                 SetDefaultTransform();
             }
 
-            UpdateViewPort();
-            OnRenderTargetChanged?.Invoke(renderTarget);
+            _ = UpdateViewPort();
+            OnRenderTargetChanged?.Invoke(CanvasRenderTarget);
             return true;
         }
 
         private void ReleaseFrameBuffers()
         {
-            OnFrameBuffersReleased?.Invoke(renderTarget);
-            renderTarget.DisplayBrush?.DisplayColor.PartFillBrushes.Clear();
+            OnFrameBuffersReleased?.Invoke(CanvasRenderTarget);
+            CanvasRenderTarget.DisplayBrush?.DisplayColor.PartFillBrushes.Clear();
             bitmaps.method_0();
             PanImage?.Dispose();
             PanImage = null;
-            renderTarget.Resize(default);
+            CanvasRenderTarget.Resize(default);
         }
 
         protected override void OnPointerEntered(PointerEventArgs e)
@@ -240,7 +242,7 @@ namespace SteelsCAM.CadCam.Rendering
             InputModifiers = e.KeyModifiers;
             if (FocusOnPointerEntry && !IsFocused)
             {
-                Focus();
+                _ = Focus();
             }
         }
 
@@ -260,7 +262,7 @@ namespace SteelsCAM.CadCam.Rendering
                 if (touchGesture.IsClaimed)
                 {
                     CancelTouchLongPress();
-                    touchGesture.Move(this, e, TransformTouchViewport);
+                    _ = touchGesture.Move(this, e, TransformTouchViewport);
                 }
                 else
                 {
@@ -270,7 +272,7 @@ namespace SteelsCAM.CadCam.Rendering
                         CancelTouchLongPress();
                     }
 
-                    MovePointer(pointer, false);
+                    _ = MovePointer(pointer, false);
                 }
                 e.Handled = true;
                 return;
@@ -314,6 +316,14 @@ namespace SteelsCAM.CadCam.Rendering
                 PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
                 PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
                 PointerUpdateKind.RightButtonPressed => MouseButton.Right,
+                PointerUpdateKind.XButton1Pressed => throw new NotImplementedException(),
+                PointerUpdateKind.XButton2Pressed => throw new NotImplementedException(),
+                PointerUpdateKind.LeftButtonReleased => throw new NotImplementedException(),
+                PointerUpdateKind.MiddleButtonReleased => throw new NotImplementedException(),
+                PointerUpdateKind.RightButtonReleased => throw new NotImplementedException(),
+                PointerUpdateKind.XButton1Released => throw new NotImplementedException(),
+                PointerUpdateKind.XButton2Released => throw new NotImplementedException(),
+                PointerUpdateKind.Other => throw new NotImplementedException(),
                 _ => MouseButton.None,
             };
             PointerPressedEventArgs previous = CurrentPointerPress;
@@ -351,8 +361,8 @@ namespace SteelsCAM.CadCam.Rendering
                     CurrentPointerPress = null;
                     try
                     {
-                        PressPointer(pendingTouchPosition, MouseButton.Left, pendingTouchClickCount, () => { });
-                        ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
+                        _ = PressPointer(pendingTouchPosition, MouseButton.Left, pendingTouchClickCount, () => { });
+                        _ = ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
                     }
                     finally
                     {
@@ -369,6 +379,14 @@ namespace SteelsCAM.CadCam.Rendering
                 PointerUpdateKind.LeftButtonReleased => MouseButton.Left,
                 PointerUpdateKind.MiddleButtonReleased => MouseButton.Middle,
                 PointerUpdateKind.RightButtonReleased => MouseButton.Right,
+                PointerUpdateKind.LeftButtonPressed => throw new NotImplementedException(),
+                PointerUpdateKind.MiddleButtonPressed => throw new NotImplementedException(),
+                PointerUpdateKind.RightButtonPressed => throw new NotImplementedException(),
+                PointerUpdateKind.XButton1Pressed => throw new NotImplementedException(),
+                PointerUpdateKind.XButton2Pressed => throw new NotImplementedException(),
+                PointerUpdateKind.XButton1Released => throw new NotImplementedException(),
+                PointerUpdateKind.XButton2Released => throw new NotImplementedException(),
+                PointerUpdateKind.Other => throw new NotImplementedException(),
                 _ => MouseButton.None,
             };
             if (ReleasePointer(GetPointer(e), button, () =>
@@ -402,13 +420,13 @@ namespace SteelsCAM.CadCam.Rendering
 
         private void TransformTouchViewport(Point from, Point to, double factor)
         {
-            if (!IsReadyForRendering || !renderTarget.IsReady)
+            if (!IsReadyForRendering || !CanvasRenderTarget.IsReady)
             {
                 return;
             }
 
             float scale = (float)(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
-            SetViewTransform(CanvasViewport.ScaleAt(renderTarget.Transform,
+            SetViewTransform(CanvasViewport.ScaleAt(CanvasRenderTarget.Transform,
                 new Vector2((float)from.X, (float)from.Y) * scale,
                 new Vector2((float)to.X, (float)to.Y) * scale, (float)factor));
             MousePoint = GetCanvasPointFromScreenPoint(new Vector2((float)to.X, (float)to.Y) * scale);
@@ -427,17 +445,17 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal bool MovePointer(Vector2 position, bool middlePressed)
         {
-            if (!IsReadyForRendering || !renderTarget.IsReady || (hasPointer && position == lastPointer))
+            if (!IsReadyForRendering || !CanvasRenderTarget.IsReady || (hasPointer && position == lastPointer))
             {
                 return false;
             }
 
             if (IsPanning && middlePressed)
             {
-                Matrix3x2 transform = renderTarget.Transform;
+                Matrix3x2 transform = CanvasRenderTarget.Transform;
                 panTranslation += position - lastPointer;
                 transform.Translation = panTranslation;
-                renderTarget.Transform = transform;
+                CanvasRenderTarget.Transform = transform;
                 DoInvalidate();
             }
             lastPointer = position;
@@ -449,7 +467,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal bool PressPointer(Vector2 position, MouseButton button, int clickCount, Action capture)
         {
-            if (!IsReadyForRendering || !renderTarget.IsReady)
+            if (!IsReadyForRendering || !CanvasRenderTarget.IsReady)
             {
                 return false;
             }
@@ -513,7 +531,7 @@ namespace SteelsCAM.CadCam.Rendering
         private void FinishPan()
         {
             IsPanning = false;
-            viewTransform = renderTarget.Transform;
+            viewTransform = CanvasRenderTarget.Transform;
             PanImage?.Dispose();
             PanImage = null;
             bool changed = UpdateViewPort();
@@ -523,7 +541,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal bool ScrollPointer(Vector2 position, double delta)
         {
-            if (!IsReadyForRendering || IsPanning || !renderTarget.IsReady)
+            if (!IsReadyForRendering || IsPanning || !CanvasRenderTarget.IsReady)
             {
                 return false;
             }
@@ -547,9 +565,15 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        public void InitializeRendering() => DoInvalidate();
+        public void InitializeRendering()
+        {
+            DoInvalidate();
+        }
 
-        public void DoInvalidate() => InvalidateVisual();
+        public void DoInvalidate()
+        {
+            InvalidateVisual();
+        }
 
         public void ForceRenderTargetUpdate()
         {
@@ -559,16 +583,16 @@ namespace SteelsCAM.CadCam.Rendering
 
         public void Zoom(float float_2, float float_3, float float_4 = 40f)
         {
-            if (renderTarget is { IsReady: true } target)
+            if (CanvasRenderTarget is { IsReady: true } target)
             {
                 SetViewTransform(CanvasViewport.Zoom(target.Transform, new Vector2(float_2, float_3), float_4));
-                UpdateViewPort();
+                _ = UpdateViewPort();
             }
         }
 
         public bool UpdateViewPort()
         {
-            DrawingGeometry.RectangleF bounds = renderTarget is { IsReady: true } target
+            DrawingGeometry.RectangleF bounds = CanvasRenderTarget is { IsReady: true } target
                 ? CanvasViewport.VisibleBounds(target.Transform, ClientSize.Width, ClientSize.Height)
                 : default;
             bool result = ViewPort.Location.X != bounds.X || ViewPort.Location.Y != bounds.Y;
@@ -587,7 +611,7 @@ namespace SteelsCAM.CadCam.Rendering
             if (CanvasViewport.Fit(rectangleF_1, ClientSize.Width, ClientSize.Height) is { } transform)
             {
                 SetViewTransform(transform);
-                UpdateViewPort();
+                _ = UpdateViewPort();
             }
         }
 
@@ -607,12 +631,12 @@ namespace SteelsCAM.CadCam.Rendering
             viewTransform = transform;
             hasInitialView = true;
             panTranslation = new Vector2(transform.M31, transform.M32);
-            renderTarget.Transform = transform;
+            CanvasRenderTarget.Transform = transform;
         }
 
         public Vector2 GetCanvasPointFromScreenPoint(Vector2 vector2_3)
         {
-            if (renderTarget is { IsReady: true } target)
+            if (CanvasRenderTarget is { IsReady: true } target)
             {
                 Vector2 point = CanvasViewport.ToDrawingPoint(target.Transform, new Vector2(vector2_3.X, vector2_3.Y));
                 return new Vector2(point.X, point.Y);
@@ -622,7 +646,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         public Vector2 GetScreenPointFromCanvasPoint(Vector2 vector2_3)
         {
-            if (renderTarget is { IsReady: true } target)
+            if (CanvasRenderTarget is { IsReady: true } target)
             {
                 Vector2 point = CanvasViewport.ToScreenPoint(target.Transform, new Vector2(vector2_3.X, vector2_3.Y));
                 return new Vector2(point.X, point.Y);
@@ -650,6 +674,8 @@ namespace SteelsCAM.CadCam.Rendering
                 CommonEnums.CursorType.Move => new Cursor(StandardCursorType.SizeAll),
                 CommonEnums.CursorType.Hand => new Cursor(StandardCursorType.Hand),
                 CommonEnums.CursorType.Rotate => LoadCursor("Rotate32x32.png", new PixelPoint(16, 16)),
+                CommonEnums.CursorType.HourGlass => throw new NotImplementedException(),
+                CommonEnums.CursorType.DefaultArrow => throw new NotImplementedException(),
                 _ => new Cursor(StandardCursorType.Arrow),
             };
             Cursor previous = canvasCursor;

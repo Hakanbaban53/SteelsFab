@@ -21,11 +21,7 @@ namespace SteelsCAM.CadCam
             {
                 return 1;
             }
-            if (rectangleF.Height > rectangleF2.Height)
-            {
-                return -1;
-            }
-            return 0;
+            return rectangleF.Height > rectangleF2.Height ? -1 : 0;
         }
     }
 }

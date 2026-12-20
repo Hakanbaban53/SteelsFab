@@ -43,8 +43,8 @@ namespace SteelsCAM.Tests
             string path = Path.Combine(directory, "invalid.pipejob");
             try
             {
-                File.WriteAllText(path, "{\"Version\":1,\"Editor\":99,\"Values\":[]}");
-                Assert.Throws<InvalidDataException>(() => PipeDraftFile.Load(path));
+                File.WriteAllText(path, /*lang=json,strict*/ "{\"Version\":1,\"Editor\":99,\"Values\":[]}");
+                _ = Assert.Throws<InvalidDataException>(() => PipeDraftFile.Load(path));
             }
             finally
             {
@@ -59,8 +59,8 @@ namespace SteelsCAM.Tests
             string path = Path.Combine(directory, "invalid.pipe");
             try
             {
-                File.WriteAllText(path, "{\"Version\":1,\"Editor\":2,\"Values\":[0,\"NaN\"]}");
-                Assert.Throws<InvalidDataException>(() => PipeDraftFile.Load(path));
+                File.WriteAllText(path, /*lang=json,strict*/ "{\"Version\":1,\"Editor\":2,\"Values\":[0,\"NaN\"]}");
+                _ = Assert.Throws<InvalidDataException>(() => PipeDraftFile.Load(path));
             }
             finally
             {

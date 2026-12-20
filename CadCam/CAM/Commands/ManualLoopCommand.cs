@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ManualLoopCommand : BaseCommand
     {
-        private bool bool_3 = true;
+        private readonly bool bool_3 = true;
 
         public ManualLoopCommand()
         {
@@ -98,8 +98,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (!bool_3)
             {
-                List<CAMShapeTool> list = new();
-                list.Add(@class.CAMShapeTool_0);
+                List<CAMShapeTool> list = [@class.CAMShapeTool_0];
                 if (LoopHelper.IsToolPathExist(list, wPFCamCanvas.ToolPath))
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CurrentCanvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), CurrentCanvas.GetUIMessage("INVALID_OPERATION"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -129,9 +128,9 @@ namespace SteelsCAM.CadCam.Command
             closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(collection);
             int int32_ = class2.Int32_0;
             CAMShapeTool camshapeTool_0 = class2.CAMShapeTool_0;
-            List<CAMShapeTool> list_ = (from cAMShapeTool in wPFCamCanvas.GetCamShapes()
+            List<CAMShapeTool> list_ = [.. from cAMShapeTool in wPFCamCanvas.GetCamShapes()
                                         where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
-                                        select cAMShapeTool).ToList();
+                                        select cAMShapeTool];
             int32_ = smethod_0(closeShapeTool_, int32_, MousePoint);
             bool flag = LoopHelper.CreateLoopsManually(@class.BevelCuttingType_0, closeShapeTool_, loopSetting, int32_, list_);
             ShapeHelper.ConvertCurveToArc(closeShapeTool_.CloseShapeParam.DrawingObjects, bool_0: true);
@@ -204,9 +203,9 @@ namespace SteelsCAM.CadCam.Command
                     closeShapeTool = class2.CloseShapeTool_0;
                     flag2 = true;
                 }
-                List<CAMShapeTool> list_ = (from cAMShapeTool in wPFCamCanvas.GetCamShapes()
+                List<CAMShapeTool> list_ = [.. from cAMShapeTool in wPFCamCanvas.GetCamShapes()
                                             where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
-                                            select cAMShapeTool).ToList();
+                                            select cAMShapeTool];
                 if (flag && flag2)
                 {
                     bool flag3;
@@ -277,7 +276,7 @@ namespace SteelsCAM.CadCam.Command
 
             bool flag = false;
             BevelCuttingType bevelCuttingType;
-            if (!(selectedLeadPoint_0.LeadPoint is BevelCloseShapeLeadPoint) && !(selectedLeadPoint_0.LeadPoint is LastCutCloseShapeLeadPoint) && !(selectedLeadPoint_0.LeadPoint is MicroJointCloseShapeLeadPoint) && !(selectedLeadPoint_0.LeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint) && !(selectedLeadPoint_0.LeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint))
+            if (selectedLeadPoint_0.LeadPoint is not BevelCloseShapeLeadPoint and not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)
             {
                 bevelCuttingType = selectedLeadPoint_0.LeadPoint.Type;
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
@@ -338,16 +337,12 @@ namespace SteelsCAM.CadCam.Command
             if (num2 < num3)
             {
                 IDrawObject idrawObject_2 = drawingObjects[num];
-                smethod_1(idrawObject_2);
+                _ = smethod_1(idrawObject_2);
                 return num;
             }
             int nextIndex = ShapeHelper.GetNextIndex(int_0, drawingObjects.Count);
             IDrawObject idrawObject_3 = drawingObjects[nextIndex];
-            if (smethod_1(idrawObject_3))
-            {
-                return nextIndex;
-            }
-            return int_0;
+            return smethod_1(idrawObject_3) ? nextIndex : int_0;
         }
 
         private static bool smethod_1(IDrawObject idrawObject_0)
@@ -356,11 +351,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (!(idrawObject_0 is CurveTool))
-            {
-                return idrawObject_0 is ArcTool;
-            }
-            return true;
+            return idrawObject_0 is CurveTool || idrawObject_0 is ArcTool;
         }
 
         private static bool smethod_2(CloseShapeTool closeShapeTool_0, int int_0)

@@ -13,8 +13,8 @@ namespace SteelsCAM.CadCam.RotatingCalipers
 
         private static List<UnitPoint> smethod_1(List<IDrawObject> list_0)
         {
-            List<UnitPoint> list = new();
-            foreach (UnitPoint[] item in list_0.Select((IDrawObject idrawObject_0) => idrawObject_0.GetPolylinePoints(isAllPoints: false)))
+            List<UnitPoint> list = [];
+            foreach (UnitPoint[] item in list_0.Select(idrawObject_0 => idrawObject_0.GetPolylinePoints(isAllPoints: false)))
             {
                 if (list.Count > 0)
                 {

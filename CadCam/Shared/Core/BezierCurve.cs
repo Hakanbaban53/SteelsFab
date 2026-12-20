@@ -37,8 +37,7 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            List<EndPointsInfo> list = new();
-            list.Add(new EndPointsInfo(BezierCurveParam.StartPoint, BezierCurveParam.EndPoint, CommonEnums.eShape.BezierCurve));
+            List<EndPointsInfo> list = [new EndPointsInfo(BezierCurveParam.StartPoint, BezierCurveParam.EndPoint, CommonEnums.eShape.BezierCurve)];
             return list;
         }
 
@@ -49,11 +48,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw < 4)
-            {
-                return CommonEnums.eDrawObjectMouseDown.Continue;
-            }
-            return CommonEnums.eDrawObjectMouseDown.Done;
+            return PointToDraw < 4 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.Done;
         }
 
         public override string GetInfoAsString()
@@ -106,8 +101,8 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint[] controls = BezierCurveParam.Points;
             List<double> knots = GeometryMath.CreateClampedUnitKnots(controls.Length);
-            List<PointF> controlPoints = controls.Select(point => new PointF(point.XWhole, point.YWhole)).ToList();
-            SpLine legacySpline = new(3, knots.ConvertAll(value => (float)value), controlPoints, "0", Enumerable.Repeat(1f, controlPoints.Count).ToList())
+            List<PointF> controlPoints = [.. controls.Select(point => new PointF(point.XWhole, point.YWhole))];
+            SpLine legacySpline = new(3, knots.ConvertAll(value => (float)value), controlPoints, "0", [.. Enumerable.Repeat(1f, controlPoints.Count)])
             {
                 Degree = 3,
                 KnotPointCount = knots.Count,
@@ -157,23 +152,13 @@ namespace SteelsCAM.CadCam
         public override UnitPoint Minimum()
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
-            if (points.Length == 0)
-            {
-                return UnitPoint.Empty;
-            }
-
-            return new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
+            return points.Length == 0 ? UnitPoint.Empty : new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
-            if (points.Length == 0)
-            {
-                return UnitPoint.Empty;
-            }
-
-            return new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
+            return points.Length == 0 ? UnitPoint.Empty : new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()

@@ -4,21 +4,12 @@ namespace SteelsCAM.CadCam
 {
     public class LineToArcOperationEventArgs : CanvasOperationArgs
     {
-        [CompilerGenerated]
-        private LineToArcOperationData lineToArcOperationData_0;
-
+        [field: CompilerGenerated]
         public LineToArcOperationData Data
         {
             [CompilerGenerated]
-            get
-            {
-                return lineToArcOperationData_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                lineToArcOperationData_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public LineToArcOperationEventArgs()

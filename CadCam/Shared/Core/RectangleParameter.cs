@@ -15,10 +15,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Rectangle")]
         public double BrowsableHeight
         {
-            get
-            {
-                return PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision();
-            }
+            get => PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision();
             set
             {
                 _browsableHeight = Math.Abs(value);
@@ -28,18 +25,14 @@ namespace SteelsCAM.CadCam
                 mStartPoint = PointHelper.GetRotatedPoint(mStartPoint, mStartPoint, 0.0 - _angle);
                 if (mEndPoint.YWhole < mStartPoint.YWhole)
                 {
-                    UnitPoint unitPoint = mEndPoint;
-                    mEndPoint = mStartPoint;
-                    mStartPoint = unitPoint;
+                    (mStartPoint, mEndPoint) = (mEndPoint, mStartPoint);
                     unitPoint = mSecondPoint;
                     mSecondPoint = mFirstPoint;
                     mFirstPoint = unitPoint;
                 }
                 if (mStartPoint.XWhole > mFirstPoint.XWhole)
                 {
-                    UnitPoint unitPoint2 = mFirstPoint;
-                    mFirstPoint = mStartPoint;
-                    mStartPoint = unitPoint2;
+                    (mStartPoint, mFirstPoint) = (mFirstPoint, mStartPoint);
                     unitPoint2 = mSecondPoint;
                     mSecondPoint = mEndPoint;
                     mEndPoint = unitPoint2;
@@ -60,10 +53,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("Width")]
         public double BrowsableWidth
         {
-            get
-            {
-                return PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision();
-            }
+            get => PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision();
             set
             {
                 _browsableWidth = Math.Abs(value);
@@ -73,18 +63,14 @@ namespace SteelsCAM.CadCam
                 mStartPoint = PointHelper.GetRotatedPoint(mStartPoint, mStartPoint, 0.0 - _angle);
                 if (mEndPoint.YWhole < mStartPoint.YWhole)
                 {
-                    UnitPoint unitPoint = mEndPoint;
-                    mEndPoint = mStartPoint;
-                    mStartPoint = unitPoint;
+                    (mStartPoint, mEndPoint) = (mEndPoint, mStartPoint);
                     unitPoint = mSecondPoint;
                     mSecondPoint = mFirstPoint;
                     mFirstPoint = unitPoint;
                 }
                 if (mStartPoint.XWhole > mFirstPoint.XWhole)
                 {
-                    UnitPoint unitPoint2 = mFirstPoint;
-                    mFirstPoint = mStartPoint;
-                    mStartPoint = unitPoint2;
+                    (mStartPoint, mFirstPoint) = (mFirstPoint, mStartPoint);
                     unitPoint2 = mSecondPoint;
                     mSecondPoint = mEndPoint;
                     mEndPoint = unitPoint2;
@@ -103,10 +89,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public int Status
         {
-            get
-            {
-                return mStatus;
-            }
+            get => mStatus;
             set
             {
                 mStatus = value;
@@ -119,10 +102,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Rectangle")]
         public double Angle
         {
-            get
-            {
-                return _angle;
-            }
+            get => _angle;
             set
             {
                 double angle = _angle;
@@ -173,10 +153,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Points")]
         public UnitPoint StartPoint
         {
-            get
-            {
-                return mStartPoint;
-            }
+            get => mStartPoint;
             set
             {
                 mStartPoint = value;
@@ -195,10 +172,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Points")]
         public UnitPoint EndPoint
         {
-            get
-            {
-                return mEndPoint;
-            }
+            get => mEndPoint;
             set
             {
                 mEndPoint = value;
@@ -214,10 +188,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint FirstPoint
         {
-            get
-            {
-                return mFirstPoint;
-            }
+            get => mFirstPoint;
             set
             {
                 mFirstPoint = value;
@@ -228,10 +199,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint SecondPoint
         {
-            get
-            {
-                return mSecondPoint;
-            }
+            get => mSecondPoint;
             set
             {
                 mSecondPoint = value;
@@ -242,10 +210,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[4] { StartPoint, FirstPoint, EndPoint, SecondPoint };
-            }
+            get => [StartPoint, FirstPoint, EndPoint, SecondPoint];
             set
             {
                 StartPoint = value[0];
@@ -377,16 +342,14 @@ namespace SteelsCAM.CadCam
 
         public override void ChangeParameterOrder()
         {
-            UnitPoint endPoint = EndPoint;
-            EndPoint = StartPoint;
-            StartPoint = endPoint;
+            (StartPoint, EndPoint) = (EndPoint, StartPoint);
         }
 
         public List<LineParameter> GetLineParameters()
         {
             if (_LineParameters.IsNullOrEmpty())
             {
-                _LineParameters = new List<LineParameter>();
+                _LineParameters = [];
             }
             _LineParameters.Add(new LineParameter(StartPoint, FirstPoint));
             _LineParameters.Add(new LineParameter(FirstPoint, EndPoint));

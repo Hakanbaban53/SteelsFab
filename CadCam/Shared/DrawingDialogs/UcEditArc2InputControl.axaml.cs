@@ -11,21 +11,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcEditArc2InputControl : UcArc2InputControlBase
     {
-        [CompilerGenerated]
-        private CommandEnums.CommandStatusExtended commandStatusExtended_0;
-
+        [field: CompilerGenerated]
         private CommandEnums.CommandStatusExtended _CommandStatus
         {
             [CompilerGenerated]
-            get
-            {
-                return commandStatusExtended_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                commandStatusExtended_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcEditArc2InputControl() : this(CommandEnums.CommandStatusExtended.Step1)
@@ -42,18 +33,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            switch (_CommandStatus)
+            _ = _CommandStatus switch
             {
-                default:
-                    txtStartPointX.Focus();
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    txtLength.Focus();
-                    break;
-                case CommandEnums.CommandStatusExtended.Step3:
-                    txtRadius.Focus();
-                    break;
-            }
+                CommandEnums.CommandStatusExtended.Step2 => txtLength.Focus(),
+                CommandEnums.CommandStatusExtended.Step3 => txtRadius.Focus(),
+                _ => txtStartPointX.Focus(),
+            };
         }
 
         private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -211,7 +196,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return mousePoint;
             }
-            if (!(drawingObject.ShapeParam is Arc3Parameter arc3Parameter))
+            if (drawingObject.ShapeParam is not Arc3Parameter arc3Parameter)
             {
                 return mousePoint;
             }
@@ -249,11 +234,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint_, ConversionHelper.DegressToRadians(num - 90.0), double_, bool_0: false);
                         UnitPoint unitPoint = HitUtil.LineEndpointFloating(unitPoint_2, ConversionHelper.DegressToRadians(num + 90.0), Radius.Value, bool_0: false);
                         UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_3, ConversionHelper.DegressToRadians(num - 90.0), Radius.Value, bool_0: false);
-                        List<UnitPoint> list = new();
-                        list.Add(arc3Parameter.P1);
-                        list.Add(unitPoint);
-                        list.Add(arc3Parameter.P3);
-                        list.Add(arc3Parameter.P1);
+                        List<UnitPoint> list = [arc3Parameter.P1, unitPoint, arc3Parameter.P3, arc3Parameter.P1];
                         CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list);
                         if (direction == arc3Parameter.Direction)
                         {
@@ -261,11 +242,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         }
                         else
                         {
-                            List<UnitPoint> list2 = new();
-                            list2.Add(arc3Parameter.P1);
-                            list2.Add(unitPoint2);
-                            list2.Add(arc3Parameter.P3);
-                            list2.Add(arc3Parameter.P1);
+                            List<UnitPoint> list2 = [arc3Parameter.P1, unitPoint2, arc3Parameter.P3, arc3Parameter.P1];
                             direction = ShapeHelper.GetDirection(list2);
                             mousePoint = (direction != arc3Parameter.Direction) ? unitPoint : unitPoint2;
                         }
@@ -283,11 +260,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Length.Status != CommandEnums.InputPropertyStatus.Locked && Angle.Status != CommandEnums.InputPropertyStatus.Locked && (Radius.Status != CommandEnums.InputPropertyStatus.Locked || !IsValidRadius(Radius.Value)))
-            {
-                return false;
-            }
-            return true;
+            return Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked || (Radius.Status == CommandEnums.InputPropertyStatus.Locked && IsValidRadius(Radius.Value));
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

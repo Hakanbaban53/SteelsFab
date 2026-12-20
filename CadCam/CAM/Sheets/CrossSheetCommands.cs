@@ -15,72 +15,36 @@ namespace SteelsCAM.CadCam
             Completed
         }
 
-        [CompilerGenerated]
-        private Status status_0;
-
-        [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
-        private List<CAMShapeTool> list_0;
-
+        [field: CompilerGenerated]
         public Status OperationStatus
         {
             [CompilerGenerated]
-            get
-            {
-                return status_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                status_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string OriginSheetName
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int ReplicationCount
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<CAMShapeTool> Shapes
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

@@ -6,21 +6,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcOffsetInputDialog : PropertyDialogPanel
     {
-        [CompilerGenerated]
-        private OffsetShapeCadParam offsetShapeCadParam_0;
-
+        [field: CompilerGenerated]
         private OffsetShapeCadParam _OffsetShapeCadParam
         {
             [CompilerGenerated]
-            get
-            {
-                return offsetShapeCadParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                offsetShapeCadParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcOffsetInputDialog()
@@ -54,7 +45,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = _OffsetShapeCadParam;
-            chkKeepOriginalShape.Focus();
+            _ = chkKeepOriginalShape.Focus();
         }
     }
 }

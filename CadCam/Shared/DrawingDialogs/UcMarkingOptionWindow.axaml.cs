@@ -30,7 +30,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DialogHelper.ApplyDialogResources(this, "ucmarkingoptionwindow");
         }
 
-        private void UcMarkingOptionWindow_OnLoaded(object sender, RoutedEventArgs e) => RbtMarkDrilling.IsChecked = true;
+        private void UcMarkingOptionWindow_OnLoaded(object sender, RoutedEventArgs e)
+        {
+            RbtMarkDrilling.IsChecked = true;
+        }
 
         private void MarkingOption_Checked(object sender, RoutedEventArgs e)
         {
@@ -40,11 +43,20 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void Apply_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Apply);
+        private void Apply_Click(object sender, RoutedEventArgs e)
+        {
+            Complete(OperationType.Apply);
+        }
 
-        private void Revert_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Revert);
+        private void Revert_Click(object sender, RoutedEventArgs e)
+        {
+            Complete(OperationType.Revert);
+        }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
 
         private void Complete(OperationType operation)
         {

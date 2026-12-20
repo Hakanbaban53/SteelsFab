@@ -9,23 +9,15 @@ namespace SteelsCAM.CadCam.Command
 {
     public class DeleteMicroJointCommand : BaseCommand
     {
-        private class Class1132
+        private class Class1132(CAMShapeTool camshapeTool_1, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, List<IDrawObject> list_3)
         {
-            public CAMShapeTool camshapeTool_0;
+            public CAMShapeTool camshapeTool_0 = camshapeTool_1;
 
-            public CloseShapeTool closeShapeTool_0;
+            public CloseShapeTool closeShapeTool_0 = closeShapeTool_1;
 
-            public List<IDrawObject> list_0;
+            public List<IDrawObject> list_0 = list_2;
 
-            public List<IDrawObject> list_1;
-
-            public Class1132(CAMShapeTool camshapeTool_1, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, List<IDrawObject> list_3)
-            {
-                camshapeTool_0 = camshapeTool_1;
-                closeShapeTool_0 = closeShapeTool_1;
-                list_0 = list_2;
-                list_1 = list_3;
-            }
+            public List<IDrawObject> list_1 = list_3;
         }
 
         public override void Execute()
@@ -56,7 +48,7 @@ namespace SteelsCAM.CadCam.Command
         private void method_1()
         {
             CamCanvas camCanvas = CurrentCanvas as CamCanvas;
-            ShapeFinder.Class2134 class2134_0 = ShapeFinder.smethod_3(MousePoint, camCanvas, null, (IDrawObject idrawObject_0) => LeadHelper.HasMicroJoint(idrawObject_0));
+            ShapeFinder.Class2134 class2134_0 = ShapeFinder.smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
             if (class2134_0 == null)
             {
                 return;
@@ -64,20 +56,19 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list = null;
             if (class2134_0.CAMShapeTool_0.CommoncutGroupId > 0)
             {
-                list = (from CAMShapeTool camshapeTool_0 in camCanvas.DataModel.DrawingObjects
+                list = [.. from CAMShapeTool camshapeTool_0 in camCanvas.DataModel.DrawingObjects
                         where camshapeTool_0.CommoncutGroupId == class2134_0.CAMShapeTool_0.CommoncutGroupId
-                        select camshapeTool_0).ToList();
+                        select camshapeTool_0];
             }
             else
             {
-                List<CAMShapeTool> list2 = new();
-                list2.Add(class2134_0.CAMShapeTool_0);
+                List<CAMShapeTool> list2 = [class2134_0.CAMShapeTool_0];
                 list = list2;
             }
-            List<Class1132> list3 = new();
+            List<Class1132> list3 = [];
             foreach (CAMShapeTool item in list)
             {
-                class2134_0 = ShapeFinder.smethod_4(MousePoint, item, camCanvas, null, (IDrawObject idrawObject_0) => LeadHelper.HasMicroJoint(idrawObject_0));
+                class2134_0 = ShapeFinder.smethod_4(MousePoint, item, camCanvas, null, LeadHelper.HasMicroJoint);
                 if (class2134_0 == null)
                 {
                     continue;
@@ -90,7 +81,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     continue;
                 }
-                List<IDrawObject> list5 = new();
+                List<IDrawObject> list5 = [];
                 int num2 = num;
                 IDrawObject drawObject = list4[num];
                 if (MicroJointHelper.IsMicroJointUsedForBevel(drawObject))
@@ -141,7 +132,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     }
                 }
-                list5.RemoveAll((IDrawObject idrawObject_0) => MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0));
+                _ = list5.RemoveAll(MicroJointHelper.IsMicroJointUsedForBevel);
                 if (list5.Count > 0 && !MicroJointHelper.HasMicroJoint(list5))
                 {
                     list5.Clear();
@@ -159,7 +150,7 @@ namespace SteelsCAM.CadCam.Command
                 }
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            list3.ForEach((Class1132 class1132_0) =>
+            list3.ForEach(class1132_0 =>
             {
                 MicroJointHelper.smethod_3(class1132_0.closeShapeTool_0, camCanvas.ToolPath);
                 UndoRedoMicroJoint iundoRedoBase_ = new(class1132_0.camshapeTool_0.UniqueID, class1132_0.closeShapeTool_0.Id, class1132_0.list_0, class1132_0.list_1);

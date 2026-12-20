@@ -13,8 +13,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
         }
 
-        private void ReportSettingsSizeChanged(object sender, SizeChangedEventArgs e) =>
+        private void ReportSettingsSizeChanged(object sender, SizeChangedEventArgs e)
+        {
             Classes.Set("narrow", e.NewSize.Width < 600);
+        }
     }
 
     public sealed class ReportPartPreview : Image

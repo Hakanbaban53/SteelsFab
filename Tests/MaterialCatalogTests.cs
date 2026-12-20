@@ -28,7 +28,7 @@ namespace SteelsCAM.Tests
                 using JsonDocument edits = JsonDocument.Parse(File.ReadAllText(path));
                 JsonElement fields = edits.RootElement.GetProperty("Tables").GetProperty("MaterialThickness")
                     .GetProperty("51").GetProperty("Fields");
-                Assert.Single(fields.EnumerateObject());
+                _ = Assert.Single(fields.EnumerateObject());
                 Assert.Equal(expectedSpeed + 17, fields.GetProperty("CuttingSpeed").GetInt64());
 
                 using MaterialCatalog original = new(inch, Path.Combine(directory.FullName, "fresh.json"));

@@ -13,20 +13,19 @@ namespace SteelsCAM.CadCam
         private const string LegacyStringType = "System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089";
         private static readonly RuntimeTypeModel Model = CreateModel();
 
-        internal static List<IDrawObject> Read(Stream stream, CancellationToken token) =>
-            Read<List<IDrawObject>>(stream, token) ?? new List<IDrawObject>();
+        internal static List<IDrawObject> Read(Stream stream, CancellationToken token)
+        {
+            return Read<List<IDrawObject>>(stream, token) ?? [];
+        }
 
         internal static SheetInfo ReadSheet(Stream stream, CancellationToken token)
         {
             SheetInfo sheet = Read<SheetInfo>(stream, token);
-            if (sheet == null || !float.IsFinite(sheet.SheetSize.Width)
+            return sheet == null || !float.IsFinite(sheet.SheetSize.Width)
                 || !float.IsFinite(sheet.SheetSize.Height) || sheet.SheetSize.Width <= 0 || sheet.SheetSize.Height <= 0
-                || !double.IsFinite(sheet.OriginPoint.X) || !double.IsFinite(sheet.OriginPoint.Y))
-            {
-                throw new InvalidDataException("The NEST file does not contain a valid sheet.");
-            }
-
-            return sheet;
+                || !double.IsFinite(sheet.OriginPoint.X) || !double.IsFinite(sheet.OriginPoint.Y)
+                ? throw new InvalidDataException("The NEST file does not contain a valid sheet.")
+                : sheet;
         }
 
         private static T Read<T>(Stream stream, CancellationToken token) where T : class
@@ -76,15 +75,24 @@ namespace SteelsCAM.CadCam
                 || text.Contains("UndoRedoPropertyEditV2", StringComparison.Ordinal);
         }
 
-        internal static void Save(string path, List<IDrawObject> shapes) => SaveRecord(path, shapes);
+        internal static void Save(string path, List<IDrawObject> shapes)
+        {
+            SaveRecord(path, shapes);
+        }
 
-        internal static void SaveSheet(string path, SheetInfo sheet) => SaveRecord(path, sheet);
+        internal static void SaveSheet(string path, SheetInfo sheet)
+        {
+            SaveRecord(path, sheet);
+        }
 
-        private static void SaveRecord(string path, object record) => DxfExportCompatibility.SaveFile(path, output =>
+        private static void SaveRecord(string path, object record)
+        {
+            DxfExportCompatibility.SaveFile(path, output =>
         {
             ProtobufDrawingFile.WriteHeader(output);
             Model.Serialize(output, record);
         });
+        }
 
         private static RuntimeTypeModel CreateModel()
         {
@@ -99,13 +107,11 @@ namespace SteelsCAM.CadCam
                 {
                     type.FormattedName = LegacyStringType;
                 }
-                else if (type.FormattedName == LegacyStringType)
-                {
-                    type.Type = typeof(string);
-                }
                 else
                 {
-                    throw new InvalidDataException("The drawing contains an unsupported part identifier.");
+                    type.Type = type.FormattedName == LegacyStringType
+                        ? typeof(string)
+                        : throw new InvalidDataException("The drawing contains an unsupported part identifier.");
                 }
             };
             return model;

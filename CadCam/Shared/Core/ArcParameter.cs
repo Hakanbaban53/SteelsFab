@@ -16,10 +16,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint CenterPoint
         {
-            get
-            {
-                return mCenterPoint;
-            }
+            get => mCenterPoint;
             set
             {
                 mCenterPoint = value;
@@ -31,10 +28,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint StartPoint
         {
-            get
-            {
-                return mStartPoint;
-            }
+            get => mStartPoint;
             set
             {
                 mStartPoint = value;
@@ -47,10 +41,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint EndPoint
         {
-            get
-            {
-                return mEndPoint;
-            }
+            get => mEndPoint;
             set
             {
                 mEndPoint = value;
@@ -64,10 +55,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Radius")]
         public double Radius
         {
-            get
-            {
-                return mRadius;
-            }
+            get => mRadius;
             set
             {
                 mRadius = value;
@@ -81,10 +69,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Direction")]
         public CommonEnums.eArc3PDirection Direction
         {
-            get
-            {
-                return mDirection;
-            }
+            get => mDirection;
             set
             {
                 mDirection = value;
@@ -96,14 +81,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Points")]
         public override UnitPoint[] Points
         {
-            get
-            {
-                if (!ClockWise)
-                {
-                    return new UnitPoint[3] { StartPoint, CenterPoint, EndPoint };
-                }
-                return new UnitPoint[3] { EndPoint, CenterPoint, StartPoint };
-            }
+            get => !ClockWise ? [StartPoint, CenterPoint, EndPoint] : [EndPoint, CenterPoint, StartPoint];
             set
             {
                 mStartPoint = value[0];
@@ -130,10 +108,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("StartAngle")]
         public double StartAngle
         {
-            get
-            {
-                return mStartAngle;
-            }
+            get => mStartAngle;
             set
             {
                 mStartAngle = value;
@@ -144,10 +119,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("EndAngle")]
         public double EndAngle
         {
-            get
-            {
-                return mEndAngle;
-            }
+            get => mEndAngle;
             set
             {
                 mEndAngle = value;
@@ -296,14 +268,7 @@ namespace SteelsCAM.CadCam
         {
             StartPoint = AnglePoint(startAngle);
             EndPoint = AnglePoint(endAngle);
-            if (mStartAngle > mEndAngle)
-            {
-                Direction = CommonEnums.eArc3PDirection.kCW;
-            }
-            else
-            {
-                Direction = CommonEnums.eArc3PDirection.kCCW;
-            }
+            Direction = mStartAngle > mEndAngle ? CommonEnums.eArc3PDirection.kCW : CommonEnums.eArc3PDirection.kCCW;
         }
 
         public void UpdateStartPoint(double startAngle)
@@ -391,7 +356,7 @@ namespace SteelsCAM.CadCam
             double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(m_p1, m_p2, 0.0));
             double num3 = num - num2;
             CommonEnums.eArc3PDirection eArc3PDirection = CommonEnums.eArc3PDirection.kCCW;
-            if (num3 < 0.0 || num3 > 180.0)
+            if (num3 is < 0.0 or > 180.0)
             {
                 eArc3PDirection = CommonEnums.eArc3PDirection.kCW;
             }
@@ -405,9 +370,7 @@ namespace SteelsCAM.CadCam
             }
             if (eArc3PDirection == CommonEnums.eArc3PDirection.kCW)
             {
-                double endAngle = EndAngle;
-                EndAngle = StartAngle;
-                StartAngle = endAngle;
+                (StartAngle, EndAngle) = (EndAngle, StartAngle);
             }
         }
 

@@ -48,12 +48,12 @@ namespace SteelsCAM.CadCam
 
             public bool method_0(IDrawObject idrawObject_0)
             {
-                return list_0.Any((IDrawObject drawObject) => drawObject.Id == idrawObject_0.Id);
+                return list_0.Any(drawObject => drawObject.Id == idrawObject_0.Id);
             }
 
             public bool method_1(IDrawObject idrawObject_0)
             {
-                return list_0.Any((IDrawObject drawObject) => drawObject.FamilyId == idrawObject_0.FamilyId);
+                return list_0.Any(drawObject => drawObject.FamilyId == idrawObject_0.FamilyId);
             }
         }
 
@@ -63,19 +63,15 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (idrawObject_0.ObjectType != CommonEnums.eShape.Line && idrawObject_0.ObjectType != CommonEnums.eShape.Arc && idrawObject_0.ObjectType != CommonEnums.eShape.Arc2 && idrawObject_0.ObjectType != CommonEnums.eShape.Arc3 && idrawObject_0.ObjectType != CommonEnums.eShape.Curve && idrawObject_0.ObjectType != CommonEnums.eShape.Circle)
+            if (idrawObject_0.ObjectType is not CommonEnums.eShape.Line and not CommonEnums.eShape.Arc and not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3 and not CommonEnums.eShape.Curve and not CommonEnums.eShape.Circle)
             {
                 return false;
             }
-            if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
+            if (idrawObject_0.OperationMode.Mode is not CommonEnums.eOperationMode.Cutting and not CommonEnums.eOperationMode.CommonCutConsider and not CommonEnums.eOperationMode.CommoncutIgnore)
             {
                 return false;
             }
-            if (idrawObject_0.ShapeParam.IsGenerated)
-            {
-                return false;
-            }
-            return true;
+            return !idrawObject_0.ShapeParam.IsGenerated;
         }
 
         internal static bool smethod_1(CloseShapeTool closeShapeTool_0)
@@ -84,10 +80,10 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore).ToList();
+            List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore)];
             if (list != null && list.Count != 0)
             {
-                list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsGenerated);
+                _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ShapeParam.IsGenerated);
                 if (list != null && list.Count != 0)
                 {
                     bool flag = false;
@@ -109,38 +105,22 @@ namespace SteelsCAM.CadCam
 
         internal static bool smethod_2(CloseShapeTool closeShapeTool_0)
         {
-            if (closeShapeTool_0 == null)
-            {
-                return false;
-            }
-            return smethod_5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 != null && smethod_5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
         internal static bool smethod_3(CloseShapeTool closeShapeTool_0)
         {
-            if (closeShapeTool_0 == null)
-            {
-                return false;
-            }
-            return smethod_6(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 != null && smethod_6(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
         internal static bool smethod_5(List<IDrawObject> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
-            {
-                return list_0.Exists((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge || idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
-            }
-            return false;
+            return list_0 != null && list_0.Count != 0 && list_0.Exists(idrawObject_0 => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode is CommonEnums.CutEdgeNotCutEdgeMode.CutEdge or CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
         }
 
         internal static bool smethod_6(List<IDrawObject> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
-            {
-                return list_0.Exists((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
-            }
-            return false;
+            return list_0 != null && list_0.Count != 0 && list_0.Exists(idrawObject_0 => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
         }
 
         internal static bool smethod_8(params IDrawObject[] idrawObject_0)
@@ -192,11 +172,7 @@ namespace SteelsCAM.CadCam
 
         internal static bool smethod_13(bool bool_0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_0, CloseShapeTool closeShapeTool_0)
         {
-            if (closeShapeTool_0 == null)
-            {
-                return false;
-            }
-            return smethod_23(bool_0, cutEdgeNotCutEdgeMode_0, closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 != null && smethod_23(bool_0, cutEdgeNotCutEdgeMode_0, closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
         internal static void smethod_14(IDrawObject idrawObject_0, IDrawObject idrawObject_1, List<IDrawObject> list_0)
@@ -217,7 +193,7 @@ namespace SteelsCAM.CadCam
                     cutEdgeNotCutEdgeMode_0 = idrawObject_1.ShapeParam.CutEdgeNotCutEdgeInfo.Mode;
                 }
             }
-            list_0.ForEach((IDrawObject drawObject) =>
+            list_0.ForEach(drawObject =>
             {
                 drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, cutEdgeNotCutEdgeMode_0);
             });
@@ -227,7 +203,7 @@ namespace SteelsCAM.CadCam
         {
             if (closeShapeTool_0 != null && smethod_2(closeShapeTool_0))
             {
-                List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsGenerated).ToList();
+                List<IDrawObject> list_ = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ShapeParam.IsGenerated)];
                 smethod_24(list_, closeShapeTool_0.CloseShapeParam.DrawingObjects);
             }
         }
@@ -283,30 +259,27 @@ namespace SteelsCAM.CadCam
         {
             if (list_0 != null && list_0.Count != 0)
             {
-                List<List<IDrawObject>> list = new();
-                List<IDrawObject> list2 = new();
-                List<List<IDrawObject>> list3 = new();
-                List<List<IDrawObject>> list_1 = new();
+                List<List<IDrawObject>> list = [];
+                List<IDrawObject> list2 = [];
+                List<List<IDrawObject>> list3 = [];
+                List<List<IDrawObject>> list_1 = [];
                 if (bool_0)
                 {
-                    list2 = list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint).ToList();
+                    list2 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)];
                     if (list2 != null && list2.Count > 0)
                     {
-                        List<List<IDrawObject>> list_2 = new();
-                        list2.ForEach((IDrawObject idrawObject_0) =>
+                        List<List<IDrawObject>> list_2 = [];
+                        list2.ForEach(idrawObject_0 =>
                         {
-                            list_2.Add(new List<IDrawObject> { idrawObject_0 });
+                            list_2.Add([idrawObject_0]);
                         });
                         list_2 = ShapeHelper.MergeShapesAccordingToConnection(list_2, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
                         if (list_2 != null && list_2.Count > 0)
                         {
-                            list_2.ForEach((List<IDrawObject> item) =>
-                            {
-                                list_1.Add(item);
-                            });
+                            list_2.ForEach(list_1.Add);
                         }
                     }
-                    List<List<IDrawObject>> list4 = MicroJointHelper.smethod_13(list_0.ToList());
+                    List<List<IDrawObject>> list4 = MicroJointHelper.smethod_13([.. list_0]);
                     if (list4 != null && list4.Count > 0)
                     {
                         list.AddRange(list4);
@@ -314,7 +287,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    list.Add(list_0.ToList());
+                    list.Add([.. list_0]);
                 }
                 for (int num = 0; num < list.Count; num++)
                 {
@@ -343,10 +316,7 @@ namespace SteelsCAM.CadCam
                     List<List<IDrawObject>> list6 = ShapeHelper.MergeShapesAccordingToConnection(tuple.Item2, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
                     if (list6 != null && list6.Count > 0)
                     {
-                        list6.ForEach((List<IDrawObject> item) =>
-                        {
-                            list_1.Add(item);
-                        });
+                        list6.ForEach(list_1.Add);
                     }
                 }
                 return new Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>>(list3, list_1);
@@ -370,7 +340,7 @@ namespace SteelsCAM.CadCam
         {
             if (closeShapeTool_0 != null && closeShapeTool_0.CloseShapeParam.DrawingObjects != null)
             {
-                List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.ToList();
+                List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];
                 for (int i = 0; i < list.Count; i++)
                 {
                     IDrawObject drawObject = list[i];
@@ -389,18 +359,18 @@ namespace SteelsCAM.CadCam
         {
             if (idrawObject_0 != null && closeShapeTool_0 != null)
             {
-                List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.ToList();
-                IDrawObject drawObject = list.FirstOrDefault((IDrawObject drawObject2) => drawObject2.Id == idrawObject_0.Id);
+                List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];
+                IDrawObject drawObject = list.FirstOrDefault(drawObject2 => drawObject2.Id == idrawObject_0.Id);
                 if (drawObject == null)
                 {
                     return false;
                 }
                 drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: false, cutEdgeNotCutEdgeMode_0);
-                List<IDrawObject> list2 = list.Where((IDrawObject drawObject2) => drawObject2.Id != idrawObject_0.Id).ToList();
+                List<IDrawObject> list2 = [.. list.Where(drawObject2 => drawObject2.Id != idrawObject_0.Id)];
                 if (list2 != null && list2.Count > 0)
                 {
-                    bool flag = list2.Exists((IDrawObject drawObject2) => drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
-                    bool flag2 = list2.Exists((IDrawObject drawObject2) => drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                    bool flag = list2.Exists(drawObject2 => drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
+                    bool flag2 = list2.Exists(drawObject2 => drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                     CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_1 = CommonEnums.CutEdgeNotCutEdgeMode.None;
                     switch (cutEdgeNotCutEdgeMode_0)
                     {
@@ -425,7 +395,7 @@ namespace SteelsCAM.CadCam
                     }
                     if (flag3)
                     {
-                        List<IDrawObject> list3 = list2.Where((IDrawObject drawObject2) => !drawObject2.ShapeParam.IsGenerated && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.Loop).ToList();
+                        List<IDrawObject> list3 = [.. list2.Where(drawObject2 => !drawObject2.ShapeParam.IsGenerated && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
                         for (int num = 0; num < list3.Count; num++)
                         {
                             smethod_26(bool_0: true, cutEdgeNotCutEdgeMode_1, list3[num]);
@@ -433,10 +403,10 @@ namespace SteelsCAM.CadCam
                     }
                     else if (cutEdgeNotCutEdgeMode_1 == CommonEnums.CutEdgeNotCutEdgeMode.None)
                     {
-                        List<IDrawObject> list4 = list2.Where((IDrawObject drawObject2) => drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge || drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge).ToList();
-                        if (list4 != null && list4.Count > 0 && !list4.Exists((IDrawObject drawObject2) => drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint))
+                        List<IDrawObject> list4 = [.. list2.Where(drawObject2 => drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.Mode is CommonEnums.CutEdgeNotCutEdgeMode.CutEdge or CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)];
+                        if (list4 != null && list4.Count > 0 && !list4.Exists(drawObject2 => drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint))
                         {
-                            list4.ForEach((IDrawObject drawObject2) =>
+                            list4.ForEach(drawObject2 =>
                             {
                                 drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, cutEdgeNotCutEdgeMode_1);
                             });
@@ -444,7 +414,7 @@ namespace SteelsCAM.CadCam
                     }
                     List<List<IDrawObject>> list_ = LoopHelper.HasLoops(list) ? LoopHelper.GetLoops(list) : null;
                     smethod_25(list_, list);
-                    List<IDrawObject> list_2 = list2.Where((IDrawObject drawObject2) => drawObject2.ShapeParam.IsGenerated).ToList();
+                    List<IDrawObject> list_2 = [.. list2.Where(drawObject2 => drawObject2.ShapeParam.IsGenerated)];
                     smethod_24(list_2, list);
                 }
                 return true;
@@ -456,7 +426,7 @@ namespace SteelsCAM.CadCam
         {
             if (list_0 != null && list_0.Count != 0)
             {
-                List<IDrawObject> list = list_0.Where((IDrawObject idrawObject_0) => !idrawObject_0.ShapeParam.IsGenerated && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop).ToList();
+                List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGenerated && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)];
                 if (list != null && list.Count > 0)
                 {
                     for (int num = 0; num < list.Count; num++)
@@ -466,7 +436,7 @@ namespace SteelsCAM.CadCam
                 }
                 List<List<IDrawObject>> list_1 = LoopHelper.HasLoops(list_0) ? LoopHelper.GetLoops(list_0) : null;
                 smethod_25(list_1, list_0);
-                List<IDrawObject> list_2 = list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsGenerated).ToList();
+                List<IDrawObject> list_2 = [.. list_0.Where(idrawObject_0 => idrawObject_0.ShapeParam.IsGenerated)];
                 smethod_24(list_2, list_0);
                 return true;
             }
@@ -557,17 +527,17 @@ namespace SteelsCAM.CadCam
         {
             if (list_0 != null && list_0.Count != 0)
             {
-                List<List<IDrawObject>> list = new();
-                List<IDrawObject> list2 = new();
-                List<List<IDrawObject>> list3 = new();
-                List<IDrawObject> list4 = new();
+                List<List<IDrawObject>> list = [];
+                List<IDrawObject> list2 = [];
+                List<List<IDrawObject>> list3 = [];
+                List<IDrawObject> list4 = [];
                 bool flag = LoopHelper.HasLoops(list_0);
                 bool flag2 = CommonCutHelper.HasCommonCut(list_0);
                 bool flag3 = false;
                 if (flag2 && flag3)
                 {
                     bool flag4 = false;
-                    List<IDrawObject> list5 = list_0.Where((IDrawObject drawObject8) => drawObject8.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider || drawObject8.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore).ToList();
+                    List<IDrawObject> list5 = [.. list_0.Where(drawObject8 => drawObject8.OperationMode.Mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore)];
                     if (list5 != null && list5.Count > 0)
                     {
                         for (int num = 0; num < list5.Count; num++)
@@ -609,7 +579,7 @@ namespace SteelsCAM.CadCam
                                     smethod_14(drawObject2, drawObject3, list6);
                                     continue;
                                 }
-                                list6.ForEach((IDrawObject drawObject8) =>
+                                list6.ForEach(drawObject8 =>
                                 {
                                     drawObject8.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                                 });
@@ -618,7 +588,7 @@ namespace SteelsCAM.CadCam
                     }
                     if (flag4)
                     {
-                        List<IDrawObject> list7 = list_0.Where((IDrawObject drawObject8) => drawObject8.ShapeParam.IsGenerated).ToList();
+                        List<IDrawObject> list7 = [.. list_0.Where(drawObject8 => drawObject8.ShapeParam.IsGenerated)];
                         if (list7 != null && list7.Count > 0)
                         {
                             for (int num3 = 0; num3 < list7.Count; num3++)
@@ -652,7 +622,7 @@ namespace SteelsCAM.CadCam
                     {
                         if (list2.Count > 0)
                         {
-                            list.Add(list2.ToList());
+                            list.Add([.. list2]);
                             list2.Clear();
                         }
                         list4.Add(drawObject7);
@@ -661,7 +631,7 @@ namespace SteelsCAM.CadCam
                     {
                         if (list4.Count > 0)
                         {
-                            list3.Add(list4.ToList());
+                            list3.Add([.. list4]);
                             list4.Clear();
                         }
                         list2.Add(drawObject7);
@@ -669,12 +639,12 @@ namespace SteelsCAM.CadCam
                 }
                 if (list4.Count > 0)
                 {
-                    list3.Add(list4.ToList());
+                    list3.Add([.. list4]);
                     list4.Clear();
                 }
                 if (list2.Count > 0)
                 {
-                    list.Add(list2.ToList());
+                    list.Add([.. list2]);
                     list2.Clear();
                 }
                 if (list != null && list.Count != 0)
@@ -683,7 +653,7 @@ namespace SteelsCAM.CadCam
                     if (list8 != null && list8.Count != 0)
                     {
                         List<List<IDrawObject>> list9 = list3;
-                        list9?.RemoveAll((List<IDrawObject> list10) => list10 == null || list10.Count == 0);
+                        _ = (list9?.RemoveAll(list10 => list10 == null || list10.Count == 0));
                         return new Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>>(list8, list9);
                     }
                     return null;

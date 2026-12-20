@@ -12,15 +12,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public UnitPoint MousePoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
         public NewLeadPointManuallyInput(IDrawObject idrawObject_1, CAMShapeTool camshapeTool_1, List<CAMShapeTool> list_1, LeadPointValidityInput leadPointValidityInput_1, Func<bool> func_1, Configuration configuration_1, UnitPoint unitPoint_1)

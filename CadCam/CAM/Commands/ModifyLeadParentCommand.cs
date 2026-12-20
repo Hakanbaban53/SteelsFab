@@ -8,38 +8,20 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ModifyLeadParentCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private ICommand icommand_0;
-
-        [CompilerGenerated]
-        private CommonEnums.ApplyOperationMode applyOperationMode_0;
-
+        [field: CompilerGenerated]
         public ICommand RunningCommand
         {
             [CompilerGenerated]
-            get
-            {
-                return icommand_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                icommand_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private CommonEnums.ApplyOperationMode mApplyOperationMode
         {
             [CompilerGenerated]
-            get
-            {
-                return applyOperationMode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                applyOperationMode_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public ModifyLeadParentCommand()
@@ -81,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Cancel()
         {
-            if (RunningCommand != null && RunningCommand is ModifyLeadOnCanvasCommand)
+            if (RunningCommand is not null and ModifyLeadOnCanvasCommand)
             {
                 RunningCommand.Cancel();
             }
@@ -123,12 +105,15 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private ModifyLeadOnCanvasCommand CreateLeadEditor() => new(mApplyOperationMode)
+        private ModifyLeadOnCanvasCommand CreateLeadEditor()
         {
-            CurrentCanvas = CurrentCanvas,
-            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1,
-            CurrentOperationStatus = CommandEnums.CommandStatus.ModifyLeadCommandStartSelection
-        };
+            return new(mApplyOperationMode)
+            {
+                CurrentCanvas = CurrentCanvas,
+                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1,
+                CurrentOperationStatus = CommandEnums.CommandStatus.ModifyLeadCommandStartSelection
+            };
+        }
 
         private async Task HandleClick(UnitPoint point)
         {

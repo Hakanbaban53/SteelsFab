@@ -10,15 +10,11 @@ internal class Class1276
     public static bool smethod_0(string string_0)
     {
         string_0 = string_0.ToLowerInvariant();
-        switch (string_0)
+        return string_0 switch
         {
-            default:
-                return string_0 == ".gif";
-            case ".jpg":
-            case ".png":
-            case ".bmp":
-                return true;
-        }
+            ".jpg" or ".png" or ".bmp" => true,
+            _ => string_0 == ".gif",
+        };
     }
 
     public static bool smethod_1(string string_0)
@@ -27,16 +23,11 @@ internal class Class1276
         {
             return false;
         }
-        switch (Path.GetExtension(string_0).ToLowerInvariant())
+        return Path.GetExtension(string_0).ToLowerInvariant() switch
         {
-            case ".jpg":
-            case ".gif":
-            case ".png":
-            case ".bmp":
-                return true;
-            default:
-                return false;
-        }
+            ".jpg" or ".gif" or ".png" or ".bmp" => true,
+            _ => false,
+        };
     }
 
     internal static Size GetCadImageSize(string path)

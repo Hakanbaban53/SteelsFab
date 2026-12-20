@@ -20,8 +20,8 @@ namespace SteelsCAM.Pipe
         private readonly TextBox[] inputs = new TextBox[23];
         private readonly int[] defaults;
         private readonly Grid measurements = new() { ColumnDefinitions = new ColumnDefinitions("101,*,*,*,*") };
-        private readonly List<TextBlock> tableHeadings = new();
-        private readonly List<MeasurementRow> measurementRows = new();
+        private readonly List<TextBlock> tableHeadings = [];
+        private readonly List<MeasurementRow> measurementRows = [];
         private readonly string[] headings = new string[5];
         private bool compactMeasurements;
         private readonly PipeDevelopmentPane development;
@@ -244,8 +244,10 @@ namespace SteelsCAM.Pipe
             PipeEditorLayout.Add(options, Input(id, title), 1, row);
         }
 
-        private TextBox Input(int id, string title) =>
-            inputs[id] = PipeEditorLayout.Input($"textBox{id}", title, defaults[id].ToString());
+        private TextBox Input(int id, string title)
+        {
+            return inputs[id] = PipeEditorLayout.Input($"textBox{id}", title, defaults[id].ToString());
+        }
 
         private void Calculate()
         {
@@ -279,7 +281,7 @@ namespace SteelsCAM.Pipe
             development.SetOutdated(true);
             TextBox field = inputs[id];
             message.Text = field == null ? error : $"{AutomationProperties.GetName(field)} — {error}";
-            field?.Focus();
+            _ = (field?.Focus());
             field?.SelectAll();
         }
 
@@ -316,12 +318,16 @@ namespace SteelsCAM.Pipe
             return !development.IsOutdated;
         }
 
-        private Task ShowDiagram() => PipeEditorLayout.ShowDiagram(this, template switch
+        private Task ShowDiagram()
         {
-            ConnectionTemplate.Radial => "RadialConnection",
-            ConnectionTemplate.Axial => "AxialConnection",
-            ConnectionTemplate.Plane => "PlaneConnection",
-            _ => "ExpertConnection"
-        });
+            return PipeEditorLayout.ShowDiagram(this, template switch
+            {
+                ConnectionTemplate.Radial => "RadialConnection",
+                ConnectionTemplate.Axial => "AxialConnection",
+                ConnectionTemplate.Plane => "PlaneConnection",
+                ConnectionTemplate.Expert => throw new NotImplementedException(),
+                _ => "ExpertConnection"
+            });
+        }
     }
 }

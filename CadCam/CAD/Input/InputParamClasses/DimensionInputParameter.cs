@@ -26,10 +26,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double Xs
         {
-            get
-            {
-                return _Xs;
-            }
+            get => _Xs;
             set
             {
                 _Xs = value;
@@ -41,10 +38,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("StartPoint", "-Y")]
         public double Ys
         {
-            get
-            {
-                return _Ys;
-            }
+            get => _Ys;
             set
             {
                 _Ys = value;
@@ -56,10 +50,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("EndPoint", "-X")]
         public double Xe
         {
-            get
-            {
-                return _Xe;
-            }
+            get => _Xe;
             set
             {
                 _Xe = value;
@@ -73,10 +64,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double Ye
         {
-            get
-            {
-                return _Ye;
-            }
+            get => _Ye;
             set
             {
                 _Ye = value;
@@ -90,10 +78,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double XLocationPoint
         {
-            get
-            {
-                return _XLocationPoint;
-            }
+            get => _XLocationPoint;
             set
             {
                 _XLocationPoint = value;
@@ -105,10 +90,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double YLocationPoint
         {
-            get
-            {
-                return _YLocationPoint;
-            }
+            get => _YLocationPoint;
             set
             {
                 _YLocationPoint = value;
@@ -251,7 +233,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                             CadCanvas wPFCadCanvas = iCurrentCanvas as CadCanvas;
                             if (wPFCadCanvas.NewDrawingObject is CompositeDimensionTool drawobject)
                             {
-                                IDrawObject drawObject = wPFCadCanvas.DataModel.DimensionLayer.Objects.FirstOrDefault((IDrawObject d) => d.Id == idrawObject.Id);
+                                IDrawObject drawObject = wPFCadCanvas.DataModel.DimensionLayer.Objects.FirstOrDefault(d => d.Id == idrawObject.Id);
                                 if (drawObject != null)
                                 {
                                     wPFCadCanvas.DataModel.DeleteObject(wPFCadCanvas.DataModel.DimensionLayer, drawObject);

@@ -14,10 +14,7 @@ namespace SteelsCAM.Data.Providers
 
         public static MaterialMasterDataProvider GetMaterialMasterDataProvider()
         {
-            if (materialMasterDataProvider_0 == null)
-            {
-                materialMasterDataProvider_0 = new MaterialMasterDataProvider();
-            }
+            materialMasterDataProvider_0 ??= new MaterialMasterDataProvider();
             return materialMasterDataProvider_0;
         }
 
@@ -63,27 +60,19 @@ namespace SteelsCAM.Data.Providers
         public string GetMaterialName(int int_1)
         {
             DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialMaster.Select("MaterialId =" + int_1);
-            if (array.Count() == 0)
-            {
-                return string.Empty;
-            }
-            return (array[0] as MaterialDataSet.MaterialMasterRow).MaterialName;
+            return array.Count() == 0 ? string.Empty : (array[0] as MaterialDataSet.MaterialMasterRow).MaterialName;
         }
 
         public string GetMachineId(int int_1)
         {
             string filterExpression = "MaterialId = " + int_1;
             DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialMaster.Select(filterExpression);
-            if (array.Count() == 0)
-            {
-                return string.Empty;
-            }
-            return (array[0] as MaterialDataSet.MaterialMasterRow).MachineId.ToString();
+            return array.Count() == 0 ? string.Empty : (array[0] as MaterialDataSet.MaterialMasterRow).MachineId.ToString();
         }
 
         public Dictionary<int, string> GetMaterialMastersMaterialNames()
         {
-            Dictionary<int, string> dictionary = new();
+            Dictionary<int, string> dictionary = [];
             DataView materialMasters = GetMaterialMasters(-1);
             if (materialMasters != null)
             {
@@ -97,7 +86,7 @@ namespace SteelsCAM.Data.Providers
 
         public Dictionary<int, string> GetMaterialMasterByMachineId(int int_1)
         {
-            Dictionary<int, string> dictionary = new();
+            Dictionary<int, string> dictionary = [];
             DataView materialMasters = GetMaterialMasters(int_1);
             if (materialMasters != null)
             {

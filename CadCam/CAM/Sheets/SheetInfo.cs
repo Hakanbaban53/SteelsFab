@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Parts;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.CAM.Sheets
@@ -25,49 +24,13 @@ namespace SteelsCAM.CadCam.CAM.Sheets
 
         public ToolPath ToolPath { get; set; }
 
-        [ProtoBeforeSerialization]
-        private void method_0()
-        {
-            if (ToolPath == null)
-            {
-                return;
-            }
-            Proto_ToolPath = new Collection<LeadPoint>();
-            foreach (LeadPoint item in ToolPath)
-            {
-                Proto_ToolPath.Add(item);
-            }
-        }
-
-        [ProtoAfterDeserialization]
-        private void method_1()
-        {
-            if (ToolPath == null)
-            {
-                ToolPath = new ToolPath();
-            }
-            if (PartsColletion == null)
-            {
-                PartsColletion = new List<IPartInfo>();
-            }
-            if (Proto_ToolPath != null && Proto_ToolPath.Count > 0)
-            {
-                ToolPath.AddRange(Proto_ToolPath);
-                ToolPath.SetGeometryNull();
-            }
-        }
-
         public List<CAMShapeTool> GetAllCamShapes()
         {
             if (ActiveLayer != null && InformerLayer != null)
             {
-                return ActiveLayer.Objects.Union(InformerLayer.Objects).OfType<CAMShapeTool>().ToList();
+                return [.. ActiveLayer.Objects.Union(InformerLayer.Objects).OfType<CAMShapeTool>()];
             }
-            if (ActiveLayer != null)
-            {
-                return ActiveLayer.Objects.OfType<CAMShapeTool>().ToList();
-            }
-            return null;
+            return ActiveLayer != null ? [.. ActiveLayer.Objects.OfType<CAMShapeTool>()] : null;
         }
 
         internal void ApplyStoredContourOffsets()
@@ -85,21 +48,14 @@ namespace SteelsCAM.CadCam.CAM.Sheets
 
         public List<CompositeDimensionTool> GetAllDimensionShapes()
         {
-            if (DimensionLayer != null)
-            {
-                return DimensionLayer.Objects.OfType<CompositeDimensionTool>().ToList();
-            }
-            return null;
+            return DimensionLayer != null ? [.. DimensionLayer.Objects.OfType<CompositeDimensionTool>()] : null;
         }
 
         public void AddRemnants(List<RemnantTool> list_0)
         {
             if (list_0 != null)
             {
-                if (RemnantTools == null)
-                {
-                    RemnantTools = new List<RemnantTool>();
-                }
+                RemnantTools ??= [];
                 RemnantTools.AddRange(list_0);
             }
         }

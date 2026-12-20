@@ -11,27 +11,18 @@ namespace SteelsCAM.CadCam.Command.CommandParameter
 
             public OffsetOperationData()
             {
-                OffsetDrawObjs = new List<OffsetData>();
+                OffsetDrawObjs = [];
             }
         }
 
         public class OffsetLineData
         {
-            [CompilerGenerated]
-            private LineTool lineTool_0;
-
+            [field: CompilerGenerated]
             public LineTool Line
             {
                 [CompilerGenerated]
-                get
-                {
-                    return lineTool_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    lineTool_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public double OffsetBy { get; set; }

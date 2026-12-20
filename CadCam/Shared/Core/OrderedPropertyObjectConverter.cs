@@ -9,13 +9,9 @@ namespace SteelsCAM.CadCam
     {
         public override PropertyDescriptorCollection GetProperties(ITypeDescriptorContext context, object value, Attribute[] attributes)
         {
-            List<PropertyDescriptor> list = new();
-            foreach (PropertyDescriptor property in base.GetProperties(context, value, attributes))
-            {
-                list.Add(property);
-            }
-            list = list.OrderBy((PropertyDescriptor propertyDescriptor_0) => propertyDescriptor_0.Attributes.OfType<Attribute0>().FirstOrDefault()?.Int32_0 ?? int.MaxValue).ToList();
-            return new NoneSortingPropertyDescriptorCollection(list.ToArray());
+            List<PropertyDescriptor> list = [.. base.GetProperties(context, value, attributes).Cast<PropertyDescriptor>()];
+            list = [.. list.OrderBy(propertyDescriptor_0 => propertyDescriptor_0.Attributes.OfType<Attribute0>().FirstOrDefault()?.Int32_0 ?? int.MaxValue)];
+            return new NoneSortingPropertyDescriptorCollection([.. list]);
         }
 
     }

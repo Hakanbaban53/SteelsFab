@@ -21,8 +21,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static List<string> SystemFontNames(string selectedFamily)
         {
-            List<string> names = FontManager.Current.SystemFonts.Select(family => family.Name)
-                .Where(name => !string.IsNullOrWhiteSpace(name)).ToList();
+            List<string> names = [.. FontManager.Current.SystemFonts.Select(family => family.Name).Where(name => !string.IsNullOrWhiteSpace(name))];
             if (!string.IsNullOrWhiteSpace(selectedFamily) && !names.Contains(selectedFamily))
             {
                 names.Add(selectedFamily);
@@ -133,7 +132,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static List<List<Point>> FlattenOutline(SKPath path, Matrix transform, double tolerance = 0.001)
         {
-            List<List<Point>> contours = new();
+            List<List<Point>> contours = [];
             List<Point> contour = null;
             using SKPath.RawIterator iterator = path.CreateRawIterator();
             Span<SKPoint> points = stackalloc SKPoint[4];
@@ -171,7 +170,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             FinishContour();
             return contours;
 
-            Point Convert(SKPoint point) => transform.Transform(new Point(point.X, point.Y));
+            Point Convert(SKPoint point)
+            {
+                return transform.Transform(new Point(point.X, point.Y));
+            }
 
             void FinishContour()
             {

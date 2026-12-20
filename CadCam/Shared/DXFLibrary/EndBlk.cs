@@ -15,11 +15,11 @@ namespace DXFLibrary
         {
             if (block_0.method_9(5) != -1)
             {
-                method_5(block_0.method_10(5));
+                _ = method_5(block_0.method_10(5));
             }
             if (block_0.method_9(8) != -1)
             {
-                method_5(block_0.method_10(8));
+                _ = method_5(block_0.method_10(8));
             }
         }
     }

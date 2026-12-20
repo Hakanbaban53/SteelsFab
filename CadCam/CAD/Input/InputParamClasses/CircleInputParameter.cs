@@ -21,10 +21,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("Radius")]
         public double Radius
         {
-            get
-            {
-                return _Radius;
-            }
+            get => _Radius;
             set
             {
                 if (!ParameterHelper.IsNegative(value))

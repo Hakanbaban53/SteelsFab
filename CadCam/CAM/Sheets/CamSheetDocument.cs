@@ -45,21 +45,27 @@ namespace SteelsCAM.CadCam
         internal IReadOnlyList<EntityObject> Entities { get; private set; }
         private IEnumerable<CAMShapeTool> PlacedParts => (sheet.ActiveLayer?.Objects ?? []).OfType<CAMShapeTool>();
 
-        public SheetMargins GetMargins() => CopyMargins(Margins);
-
-        private static SheetMargins CopyMargins(SheetMargins margins) => new()
+        public SheetMargins GetMargins()
         {
-            Left = margins?.Left ?? SheetInfo.DefaultMargin,
-            Top = margins?.Top ?? SheetInfo.DefaultMargin,
-            Right = margins?.Right ?? SheetInfo.DefaultMargin,
-            Bottom = margins?.Bottom ?? SheetInfo.DefaultMargin
-        };
+            return CopyMargins(Margins);
+        }
+
+        private static SheetMargins CopyMargins(SheetMargins margins)
+        {
+            return new()
+            {
+                Left = margins?.Left ?? SheetInfo.DefaultMargin,
+                Top = margins?.Top ?? SheetInfo.DefaultMargin,
+                Right = margins?.Right ?? SheetInfo.DefaultMargin,
+                Bottom = margins?.Bottom ?? SheetInfo.DefaultMargin
+            };
+        }
 
         public UnitPoint GetUsedSize()
         {
-            CloseShapeTool[] outlines = PlacedParts
+            CloseShapeTool[] outlines = [.. PlacedParts
                 .Select(part => part.CAMShapeParam.ClosedShapeOuterLayer)
-                .Where(contour => contour != null).ToArray();
+                .Where(contour => contour != null)];
             if (outlines.Length == 0)
             {
                 return new UnitPoint(0, 0);
@@ -74,17 +80,16 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(Math.Round(maxX, 3) + (Margins?.Right ?? 0), Math.Round(maxY, 3) + (Margins?.Top ?? 0));
         }
 
-        public static CamSheetDocument Read(Stream stream, CancellationToken cancellationToken = default) =>
-            new(NativeDrawingFile.ReadSheet(stream, cancellationToken));
+        public static CamSheetDocument Read(Stream stream, CancellationToken cancellationToken = default)
+        {
+            return new(NativeDrawingFile.ReadSheet(stream, cancellationToken));
+        }
 
         public static CamSheetDocument Create(string name, double width, double height, CamSheetDocument template = null)
         {
-            if (!TrySize(width, height, out SizeF size))
-            {
-                throw new ArgumentOutOfRangeException(nameof(width), "Sheet dimensions must be finite and positive.");
-            }
-
-            return new CamSheetDocument(new SheetInfo
+            return !TrySize(width, height, out SizeF size)
+                ? throw new ArgumentOutOfRangeException(nameof(width), "Sheet dimensions must be finite and positive.")
+                : new CamSheetDocument(new SheetInfo
             {
                 FileName = name,
                 SheetSize = size,
@@ -114,11 +119,17 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static bool AreValidMargins(SheetMargins margins) => margins != null
+        public static bool AreValidMargins(SheetMargins margins)
+        {
+            return margins != null
             && IsValidMargin(margins.Top) && IsValidMargin(margins.Bottom)
             && IsValidMargin(margins.Left) && IsValidMargin(margins.Right);
+        }
 
-        private static bool IsValidMargin(double value) => value >= 0 && value <= float.MaxValue;
+        private static bool IsValidMargin(double value)
+        {
+            return value is >= 0 and <= float.MaxValue;
+        }
 
         public bool FitsWithMargins(SheetMargins margins)
         {
@@ -178,8 +189,8 @@ namespace SteelsCAM.CadCam
                 return false;
             }
 
-            List<IUndoRedoBase> commands = new();
-            CAMShapeTool[] parts = PlacedParts.Distinct().ToArray();
+            List<IUndoRedoBase> commands = [];
+            CAMShapeTool[] parts = [.. PlacedParts.Distinct()];
             UnitPoint shift = MarginOffset(previous, margins);
             if (parts.Length != 0 && (shift.XWhole != 0 || shift.YWhole != 0))
             {
@@ -188,20 +199,32 @@ namespace SteelsCAM.CadCam
 
             commands.AddRange(UndoRedoSheetMargin.Changes(previous, margins));
             UndoRedoBunch edit = new(commands);
-            Apply(edit, undo: false);
+            _ = Apply(edit, undo: false);
             (sheet.UndoRedoBuffer ??= new UndoRedoBuffer()).AddCommand(edit);
             return true;
         }
 
-        private static UnitPoint MarginOffset(SheetMargins previous, SheetMargins next) =>
-            new(next.Left - previous.Left, next.Top - previous.Top);
+        private static UnitPoint MarginOffset(SheetMargins previous, SheetMargins next)
+        {
+            return new(next.Left - previous.Left, next.Top - previous.Top);
+        }
 
-        public bool Undo() => sheet.UndoRedoBuffer?.TryApply(true, command => Apply(command, undo: true)) == true;
-        public bool Redo() => sheet.UndoRedoBuffer?.TryApply(false, command => Apply(command, undo: false)) == true;
+        public bool Undo()
+        {
+            return sheet.UndoRedoBuffer?.TryApply(true, command => Apply(command, undo: true)) == true;
+        }
 
-        private static bool CanApply(IUndoRedoBase command) => command is UndoRedoSheetMargin or UndoRedoMove
-            || command is UndoRedoBunch group && group.Commands.Count > 0
-                && group.Commands.All(item => item is UndoRedoSheetMargin or UndoRedoMove);
+        public bool Redo()
+        {
+            return sheet.UndoRedoBuffer?.TryApply(false, command => Apply(command, undo: false)) == true;
+        }
+
+        private static bool CanApply(IUndoRedoBase command)
+        {
+            return command is UndoRedoSheetMargin or UndoRedoMove
+            || (command is UndoRedoBunch group && group.Commands.Count > 0
+                && group.Commands.All(item => item is UndoRedoSheetMargin or UndoRedoMove));
+        }
 
         private bool Apply(IUndoRedoBase command, bool undo)
         {
@@ -242,6 +265,9 @@ namespace SteelsCAM.CadCam
             return float.IsFinite(size.Width) && float.IsFinite(size.Height) && size.Width > 0 && size.Height > 0;
         }
 
-        public static bool IsSheetPath(string path) => string.Equals(Path.GetExtension(path), ".nest", StringComparison.OrdinalIgnoreCase);
+        public static bool IsSheetPath(string path)
+        {
+            return string.Equals(Path.GetExtension(path), ".nest", StringComparison.OrdinalIgnoreCase);
+        }
     }
 }

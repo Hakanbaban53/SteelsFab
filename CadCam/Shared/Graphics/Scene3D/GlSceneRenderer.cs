@@ -12,8 +12,8 @@ namespace SteelsCAM.CadCam.Scene3D
     internal sealed class GlSceneRenderer(GL gl) : IDisposable
     {
         private const int MaxLights = 16;
-        private readonly Dictionary<object, Buffers> meshes = new();
-        private readonly Dictionary<object, Buffers> segments = new();
+        private readonly Dictionary<object, Buffers> meshes = [];
+        private readonly Dictionary<object, Buffers> segments = [];
         private readonly List<object> unusedMeshes = [];
         private readonly List<object> unusedSegments = [];
         private int frameNumber;
@@ -24,12 +24,11 @@ namespace SteelsCAM.CadCam.Scene3D
         private uint colorBuffer;
         private uint depthBuffer;
         private PixelSize size;
-        private int samples;
         private Matrix4x4? transform;
         private (SceneMaterial? Front, SceneMaterial? Back)? materials;
         private SceneLight[] uploadedLights;
         private Vector3? uploadedAmbient;
-        internal int SampleCount => samples;
+        internal int SampleCount { get; private set; }
 
         private sealed class Buffers(uint vao, uint vertices, uint indices, int vectors)
         {
@@ -125,7 +124,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 depthBuffer = gl.GenRenderbuffer();
                 if (source.GetProcAddress("glRenderbufferStorageMultisample") != IntPtr.Zero)
                 {
-                    samples = Math.Min(4, gl.GetInteger(GLEnum.MaxSamples));
+                    SampleCount = Math.Min(4, gl.GetInteger(GLEnum.MaxSamples));
                 }
 
                 CheckError("creating the scene resources");
@@ -156,12 +155,9 @@ namespace SteelsCAM.CadCam.Scene3D
                 gl.ShaderSource(shader, source);
                 gl.CompileShader(shader);
                 gl.GetShader(shader, ShaderParameterName.CompileStatus, out int compiled);
-                if (compiled == 0)
-                {
-                    throw new InvalidOperationException($"OpenGL scene {stage} shader failed: {gl.GetShaderInfoLog(shader)}");
-                }
-
-                return shader;
+                return compiled == 0
+                    ? throw new InvalidOperationException($"OpenGL scene {stage} shader failed: {gl.GetShaderInfoLog(shader)}")
+                    : shader;
             }
             catch
             {
@@ -176,10 +172,10 @@ namespace SteelsCAM.CadCam.Scene3D
             {
                 DrawFrame(target, pixels, frame);
             }
-            catch (InvalidOperationException error) when (samples > 0)
+            catch (InvalidOperationException error) when (SampleCount > 0)
             {
                 Trace.TraceWarning($"OpenGL scene MSAA disabled: {error.Message}");
-                samples = 0;
+                SampleCount = 0;
                 size = default;
                 DrawFrame(target, pixels, frame);
             }
@@ -308,9 +304,9 @@ namespace SteelsCAM.CadCam.Scene3D
         private void Allocate(uint buffer, InternalFormat format, FramebufferAttachment attachment, PixelSize pixels)
         {
             gl.BindRenderbuffer(RenderbufferTarget.Renderbuffer, buffer);
-            if (samples > 0)
+            if (SampleCount > 0)
             {
-                gl.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, (uint)samples, format,
+                gl.RenderbufferStorageMultisample(RenderbufferTarget.Renderbuffer, (uint)SampleCount, format,
                     (uint)pixels.Width, (uint)pixels.Height);
             }
             else
@@ -492,7 +488,7 @@ namespace SteelsCAM.CadCam.Scene3D
         private unsafe Buffers UploadVertices(Buffers buffers, Vector3[] data, int vectors, bool indexed,
             bool instanced, bool dynamic)
         {
-            if (buffers != null && (buffers.Vectors != vectors || (buffers.Indices != 0) != indexed))
+            if (buffers != null && (buffers.Vectors != vectors || buffers.Indices != 0 != indexed))
             {
                 Delete(buffers);
                 buffers = null;
@@ -523,9 +519,15 @@ namespace SteelsCAM.CadCam.Scene3D
             return buffers;
         }
 
-        private unsafe void Matrix(int location, Matrix4x4 matrix) => gl.UniformMatrix4(location, 1, false, &matrix.M11);
+        private unsafe void Matrix(int location, Matrix4x4 matrix)
+        {
+            gl.UniformMatrix4(location, 1, false, &matrix.M11);
+        }
 
-        private void Vector(int location, Vector3 value) => gl.Uniform3(location, value.X, value.Y, value.Z);
+        private void Vector(int location, Vector3 value)
+        {
+            gl.Uniform3(location, value.X, value.Y, value.Z);
+        }
 
         private void Material(MaterialUniforms locations, SceneMaterial material)
         {
@@ -546,7 +548,7 @@ namespace SteelsCAM.CadCam.Scene3D
             foreach (object key in unused)
             {
                 Delete(cache[key]);
-                cache.Remove(key);
+                _ = cache.Remove(key);
             }
             unused.Clear();
         }
@@ -596,6 +598,9 @@ namespace SteelsCAM.CadCam.Scene3D
             gl.Dispose();
         }
 
-        internal void Abandon() => gl.Dispose();
+        internal void Abandon()
+        {
+            gl.Dispose();
+        }
     }
 }

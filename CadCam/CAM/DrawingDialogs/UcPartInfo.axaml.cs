@@ -38,7 +38,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             };
         }
 
-        private void UserControl_Loaded(object sender, RoutedEventArgs e) => method_0();
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            method_0();
+        }
 
         private void UserControl_MouseLeftButtonDown(object sender, PointerPressedEventArgs e)
         {
@@ -48,7 +51,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnPlace_Click(object sender, RoutedEventArgs e) => PartSelected?.Invoke(GenericPartInfo);
+        private void btnPlace_Click(object sender, RoutedEventArgs e)
+        {
+            PartSelected?.Invoke(GenericPartInfo);
+        }
 
         private void method_0()
         {

@@ -46,11 +46,9 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw != 1 && PointToDraw != 2)
-            {
-                return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
-            }
-            return CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw is not 1 and not 2
+                ? CommonEnums.eDrawObjectMouseDown.DoneRepeatNew
+                : CommonEnums.eDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
@@ -70,10 +68,10 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            EllipseParam.AnglePoint(Angle, EllipseParam.XRadius);
-            EllipseParam.AnglePoint(90 + Angle, EllipseParam.YRadius);
-            EllipseParam.AnglePoint(180 + Angle, EllipseParam.XRadius);
-            EllipseParam.AnglePoint(270 + Angle, EllipseParam.YRadius);
+            _ = EllipseParam.AnglePoint(Angle, EllipseParam.XRadius);
+            _ = EllipseParam.AnglePoint(90 + Angle, EllipseParam.YRadius);
+            _ = EllipseParam.AnglePoint(180 + Angle, EllipseParam.XRadius);
+            _ = EllipseParam.AnglePoint(270 + Angle, EllipseParam.YRadius);
             return string.Format(CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} : {3} ", EllipseParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.XRadius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.YRadius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
@@ -93,11 +91,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (CircleHelper.PointInPoint(EllipseParam.CenterPoint, point, canvas.CoOrdinateSys.GetHitWidth()))
-            {
-                return true;
-            }
-            return EllipseHelper.IsPointOnEllipse(EllipseParam, point, canvas.CoOrdinateSys.GetHitWidth());
+            return CircleHelper.PointInPoint(EllipseParam.CenterPoint, point, canvas.CoOrdinateSys.GetHitWidth()) || EllipseHelper.IsPointOnEllipse(EllipseParam, point, canvas.CoOrdinateSys.GetHitWidth());
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointtocheck)
@@ -108,7 +102,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
-                    if (num != 1 && num != 3)
+                    if (num is not 1 and not 3)
                     {
                         if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointtocheck))
                         {
@@ -189,8 +183,10 @@ namespace SteelsCAM.CadCam
 
             return points;
 
-            double ParametricAngle(double polarAngle) =>
-                Math.Atan2(parameter.XRadius * Math.Sin(polarAngle), parameter.YRadius * Math.Cos(polarAngle));
+            double ParametricAngle(double polarAngle)
+            {
+                return Math.Atan2(parameter.XRadius * Math.Sin(polarAngle), parameter.YRadius * Math.Cos(polarAngle));
+            }
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -207,24 +203,21 @@ namespace SteelsCAM.CadCam
                 num3 = num + num2;
                 num5 = Convert.ToInt32(num + (num4 - num % num4));
             }
-            List<UnitPoint> list = new();
-            list.Add(EllipseHelper.GetPointOnEllipse(this, num));
+            List<UnitPoint> list = [EllipseHelper.GetPointOnEllipse(this, num)];
             for (double num6 = num5; num6 < num3; num6 += num4)
             {
                 list.Add(EllipseHelper.GetPointOnEllipse(this, num6));
             }
             list.Add(EllipseHelper.GetPointOnEllipse(this, num3));
-            return list.ToArray();
+            return [.. list];
         }
 
         public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             EllipseParameter ellipseParameter = OffsetHelper.OffsetEllipse(EllipseParam, offsetBy, isInsideOffset);
-            if (!(ellipseParameter.XRadius <= 0.0) && ellipseParameter.YRadius > 0.0)
-            {
-                return ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, ellipseParameter);
-            }
-            return null;
+            return !(ellipseParameter.XRadius <= 0.0) && ellipseParameter.YRadius > 0.0
+                ? ShapeFactory.CreateShape(CommonEnums.eShape.Ellipse, ellipseParameter)
+                : null;
         }
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
@@ -246,15 +239,11 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            if (EllipseParam.IsFullEllipse)
-            {
-                return new List<EndPointsInfo>();
-            }
-
-            return new List<EndPointsInfo>
-            {
+            return EllipseParam.IsFullEllipse
+                ? []
+                : [
                 new(EllipseParam.StartPoint, EllipseParam.EndPoint, ObjectType)
-            };
+            ];
         }
 
         public override UnitPoint CenterOfGravity()
@@ -316,7 +305,10 @@ namespace SteelsCAM.CadCam
             return new DXFLibrary.Ellipse(EllipseParam.CenterPoint.XWhole, EllipseParam.CenterPoint.YWhole,
                 major * cos, major * sin, minor / major, start, end, "0", OperationMode.ToColorCode());
 
-            double ToCurveParameter(double angleR) => Math.Atan2(major * Math.Sin(angleR), minor * Math.Cos(angleR));
+            double ToCurveParameter(double angleR)
+            {
+                return Math.Atan2(major * Math.Sin(angleR), minor * Math.Cos(angleR));
+            }
         }
 
         public override EntityObject GetNetDXFEntity()
@@ -335,14 +327,16 @@ namespace SteelsCAM.CadCam
             return ellipse;
         }
 
-        private (double Major, double Minor, double Angle, double Shift) DxfAxes() =>
-            EllipseParam.XRadius >= EllipseParam.YRadius
+        private (double Major, double Minor, double Angle, double Shift) DxfAxes()
+        {
+            return EllipseParam.XRadius >= EllipseParam.YRadius
                 ? (EllipseParam.XRadius, EllipseParam.YRadius, EllipseParam.Angle, 0)
                 : (EllipseParam.YRadius, EllipseParam.XRadius, EllipseParam.Angle + 90, Math.PI / 2);
+        }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             UnitPoint unitPoint_ = EllipseParam.Points[1];
             double num = LineHelper.LineAngle(EllipseParam.CenterPoint, unitPoint_);
             double num2 = num + 359.0;
@@ -429,7 +423,7 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             UnitPoint unitPoint_ = EllipseParam.Points[1];
             double num = LineHelper.LineAngle(EllipseParam.CenterPoint, unitPoint_);
             double num2 = num + 359.0;
@@ -457,7 +451,7 @@ namespace SteelsCAM.CadCam
             }
             if (!EllipseParam.IsFullEllipse)
             {
-                list = new List<ISnapPoint>();
+                list = [];
                 UnitPoint pointOnEllipseUsingLinearEqn2 = EllipseHelper.GetPointOnEllipseUsingLinearEqn(EllipseParam, ConversionHelper.DegressToRadians(num));
                 VertextSnapPoint item2 = new(this, pointOnEllipseUsingLinearEqn2);
                 list.Add(item2);
@@ -466,7 +460,7 @@ namespace SteelsCAM.CadCam
                 list.Add(item2);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
-            list = new List<ISnapPoint>();
+            list = [];
             CenterSnapPoint item3 = new(this, EllipseParam.CenterPoint);
             list.Add(item3);
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);

@@ -1,4 +1,3 @@
-#nullable enable
 
 using System;
 using System.Globalization;
@@ -18,7 +17,7 @@ namespace SteelsCAM.Appearance
         private CommandIconSvg(XElement root)
         {
             ViewBox = Numbers((string?)root.Attribute("viewBox") ?? throw new InvalidDataException("SVG viewBox is missing"));
-            Layers = root.Elements(Svg + "path").Select(path => new Layer(root, path)).ToArray();
+            Layers = [.. root.Elements(Svg + "path").Select(path => new Layer(root, path))];
         }
 
         internal static CommandIconSvg Read(Stream stream)
@@ -26,9 +25,12 @@ namespace SteelsCAM.Appearance
             return new CommandIconSvg(XElement.Load(stream));
         }
 
-        private static double[] Numbers(string text) => text
-            .Split(new[] { ' ', ',', '\t', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
-            .Select(value => double.Parse(value, CultureInfo.InvariantCulture)).ToArray();
+        private static double[] Numbers(string text)
+        {
+            return [.. text
+            .Split([' ', ',', '\t', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
+            .Select(value => double.Parse(value, CultureInfo.InvariantCulture))];
+        }
 
         internal sealed class Layer
         {
@@ -56,9 +58,9 @@ namespace SteelsCAM.Appearance
                 StrokeColor = stroke?.StartsWith("#", StringComparison.Ordinal) == true ? stroke : null;
                 Width = stroke is null or "none" ? 0 : (double?)path.Attribute("stroke-width") ?? 1;
                 Opacity = (double?)path.Attribute("opacity") ?? 1;
-                Transform = transform == null ? null : Numbers(transform.Substring(7, transform.Length - 8));
-                Dashes = dash == null || dash == "none" || Width == 0 ? Array.Empty<double>() :
-                    Numbers(dash).Select(length => length / Width).ToArray();
+                Transform = transform == null ? null : Numbers(transform[7..^1]);
+                Dashes = dash == null || dash == "none" || Width == 0 ? [] :
+                    [.. Numbers(dash).Select(length => length / Width)];
                 DashOffset = Width > 0 ? ((double?)path.Attribute("stroke-dashoffset") ?? 0) / Width : 0;
                 LineCap = (string?)path.Attribute("stroke-linecap");
                 LineJoin = (string?)path.Attribute("stroke-linejoin");

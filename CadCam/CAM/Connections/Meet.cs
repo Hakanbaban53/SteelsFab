@@ -27,12 +27,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         public IDrawObject PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
         {
-            List<IDrawObject> list_ = selectedCamshapeToDisconnect.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList();
+            List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
             ShapeHelper.ConvertArcToCurve(list_, bool_0: true);
             list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.eArc3PDirection.kCW);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
             UnitPoint unitPoint_2 = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             int num = -1;
             int num2 = -1;
             for (int i = 0; i < list_.Count; i++)
@@ -59,8 +59,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             }
             if (!num.Equals(-1) && !num2.Equals(-1))
             {
-                List<IDrawObject> list2 = ShapeHelper.GetObjectsBetweenIndexes(list_, num, num2).ToList();
-                List<IDrawObject> list3 = ShapeHelper.GetObjectsBetweenIndexes(list_, num2, num).ToList();
+                List<IDrawObject> list2 = [.. ShapeHelper.GetObjectsBetweenIndexes(list_, num, num2)];
+                List<IDrawObject> list3 = [.. ShapeHelper.GetObjectsBetweenIndexes(list_, num2, num)];
                 if (!list2.IsNullOrEmpty() && !list3.IsNullOrEmpty())
                 {
                     if (shapeData.EffectiveObject1 != null && shapeData.EffectiveObject2 != null)
@@ -198,10 +198,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         public IRevertConnectionType Clone()
         {
-            Meet meet = new();
-            meet.MeetingPoint1 = MeetingPoint1.clone();
-            meet.MeetingPoint2 = MeetingPoint2.clone();
-            meet.RevertConnectionType = RevertConnectionType;
+            Meet meet = new()
+            {
+                MeetingPoint1 = MeetingPoint1.clone(),
+                MeetingPoint2 = MeetingPoint2.clone(),
+                RevertConnectionType = RevertConnectionType
+            };
             return meet;
         }
 
@@ -260,14 +262,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             {
                 LineTool lineTool3 = idrawObject_0 as LineTool;
                 CurveTool curveTool = idrawObject_1 as CurveTool;
-                if (lineTool3 == null)
-                {
-                    lineTool3 = idrawObject_1 as LineTool;
-                }
-                if (curveTool == null)
-                {
-                    curveTool = idrawObject_0 as CurveTool;
-                }
+                lineTool3 ??= idrawObject_1 as LineTool;
+                curveTool ??= idrawObject_0 as CurveTool;
                 CurveParameter curveParam = curveTool.CurveParam;
                 LineParameter lineParam3 = lineTool3.LineParam;
                 if (idrawObject_0 is LineTool && idrawObject_1 is CurveTool)

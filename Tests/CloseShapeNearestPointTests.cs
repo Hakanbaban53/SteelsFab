@@ -25,7 +25,7 @@ namespace SteelsCAM.Tests
             List<CloseShapeTool> closed = CloseShapeTool.GetClosedShape(lines, 0.5, false, false);
 
             string[] actual = Describe(closed);
-            string[] expected = rectangles.Select(DescribeRectangle).OrderBy(text => text, StringComparer.Ordinal).ToArray();
+            string[] expected = [.. rectangles.Select(DescribeRectangle).OrderBy(text => text, StringComparer.Ordinal)];
             Assert.Equal(expected, actual);
         }
 
@@ -60,11 +60,11 @@ namespace SteelsCAM.Tests
                     rectangles.Add(new RectangleSpec(column * 200, row * 200, 20 + random.Next(120), 20 + random.Next(120)));
                 }
             }
-            List<IDrawObject> lines = CreateShuffledLines(rectangles.ToArray(), random);
+            List<IDrawObject> lines = CreateShuffledLines([.. rectangles], random);
 
             List<CloseShapeTool> closed = CloseShapeTool.GetClosedShape(lines, 0.5, false, false);
 
-            string[] expected = rectangles.Select(DescribeRectangle).OrderBy(text => text, StringComparer.Ordinal).ToArray();
+            string[] expected = [.. rectangles.Select(DescribeRectangle).OrderBy(text => text, StringComparer.Ordinal)];
             Assert.Equal(expected, Describe(closed));
         }
 
@@ -86,14 +86,13 @@ namespace SteelsCAM.Tests
                 double x = (random.NextDouble() * 110) - 5;
                 double y = (random.NextDouble() * 110) - 5;
 
-                int[] expected = points
+                int[] expected = [.. points
                     .OrderBy(point => Math.Pow(point.PointOfObject.XWhole - x, 2) + Math.Pow(point.PointOfObject.YWhole - y, 2))
                     .ThenBy(point => point.Id)
                     .Take(10)
-                    .Select(point => point.Id)
-                    .ToArray();
+                    .Select(point => point.Id)];
 
-                int[] actual = index.Nearest(x, y, 10).Select(point => point.Id).ToArray();
+                int[] actual = [.. index.Nearest(x, y, 10).Select(point => point.Id)];
 
                 Assert.Equal(expected, actual);
             }
@@ -109,7 +108,7 @@ namespace SteelsCAM.Tests
                 new PointOfShape { Id = 3, PointOfObject = new UnitPoint(5, 0) }
             ];
 
-            int[] ids = new PointOfShapeIndex(points).Nearest(0, 0, 10).Select(point => point.Id).ToArray();
+            int[] ids = [.. new PointOfShapeIndex(points).Nearest(0, 0, 10).Select(point => point.Id)];
 
             Assert.Equal([2, 3, 1], ids);
         }
@@ -141,15 +140,14 @@ namespace SteelsCAM.Tests
 
         private static string[] Describe(List<CloseShapeTool> shapes)
         {
-            return shapes
+            return [.. shapes
                 .Select(shape => string.Join(
                     ";",
                     shape.CloseShapeParam.DrawingObjects
                         .Cast<LineTool>()
                         .Select(line => DescribeSegment(line.LineParam.StartPoint, line.LineParam.EndPoint))
                         .OrderBy(text => text, StringComparer.Ordinal)))
-                .OrderBy(text => text, StringComparer.Ordinal)
-                .ToArray();
+                .OrderBy(text => text, StringComparer.Ordinal)];
         }
 
         private static string DescribeRectangle(RectangleSpec r)

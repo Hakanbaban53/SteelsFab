@@ -30,43 +30,22 @@ namespace SteelsCAM.CadCam.Command
         private UnitPoint Step1Point
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_1 = value;
-            }
+            get => unitPoint_1; [CompilerGenerated]
+            set => unitPoint_1 = value;
         }
 
         private UnitPoint Step2Point
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_2 = value;
-            }
+            get => unitPoint_2; [CompilerGenerated]
+            set => unitPoint_2 = value;
         }
 
         private UnitPoint Step3Point
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_3 = value;
-            }
+            get => unitPoint_3; [CompilerGenerated]
+            set => unitPoint_3 = value;
         }
 
         public AngularDimensionCommand()
@@ -386,8 +365,8 @@ namespace SteelsCAM.CadCam.Command
         {
             if (idrawObject_4 != null && idrawObject_6 != null)
             {
-                IDrawObject drawObject = (idrawObject_5 == null) ? idrawObject_4 : idrawObject_5;
-                IDrawObject drawObject2 = (idrawObject_7 == null) ? idrawObject_6 : idrawObject_7;
+                IDrawObject drawObject = idrawObject_5 ?? idrawObject_4;
+                IDrawObject drawObject2 = idrawObject_7 ?? idrawObject_6;
                 if (drawObject.ObjectType != CommonEnums.eShape.Line)
                 {
                     return false;
@@ -439,11 +418,7 @@ namespace SteelsCAM.CadCam.Command
         private CompositeDimensionTool method_13(UnitPoint unitPoint_4)
         {
             CompositeDimensionTool dimesion = AngularDimensionTool.GetDimesion(new AngularDimensionParameter(unitPoint_4, idrawObject_0, idrawObject_2, idrawObject_1, idrawObject_3));
-            if (dimesion == null)
-            {
-                return null;
-            }
-            return dimesion;
+            return dimesion ?? null;
         }
 
         private bool method_14()
@@ -458,7 +433,7 @@ namespace SteelsCAM.CadCam.Command
                 method_17();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
             }
-            else if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool dimensionToolV))
+            else if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool dimensionToolV)
             {
                 method_17();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -553,7 +528,7 @@ namespace SteelsCAM.CadCam.Command
         public void UpdateDimensionToolAndParameter()
         {
             LocalDimensionInputParameter = GetDataFromPropertyDialog();
-            UpdateLocalMemberIfParameterChanged(Step1Point, Step2Point, Step3Point, LocalDimensionInputParameter);
+            _ = UpdateLocalMemberIfParameterChanged(Step1Point, Step2Point, Step3Point, LocalDimensionInputParameter);
             if (method_14())
             {
                 newDimensionTool = method_13(Step3Point);

@@ -13,104 +13,49 @@ namespace SteelsCAM.CadCam
 
         private static RectangleLight rectangleLight_0;
 
-        [CompilerGenerated]
-        private static CAMShapeTool camshapeTool_0;
-
-        [CompilerGenerated]
-        private static CAMShapeTool camshapeTool_1;
-
-        [CompilerGenerated]
-        private static CloseShapeTool closeShapeTool_0;
-
-        [CompilerGenerated]
-        private static List<CAMShapeTool> list_0;
-
-        [CompilerGenerated]
-        private static string string_0;
-
-        [CompilerGenerated]
-        private static double double_0;
-
+        [field: CompilerGenerated]
         public static CAMShapeTool CurrentShape
         {
             [CompilerGenerated]
-            get
-            {
-                return camshapeTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                camshapeTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public static CAMShapeTool CurrentShapeShadow
         {
             [CompilerGenerated]
-            get
-            {
-                return camshapeTool_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                camshapeTool_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public static CloseShapeTool CurrentShapeOffsetted
         {
             [CompilerGenerated]
-            get
-            {
-                return closeShapeTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                closeShapeTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public static List<CAMShapeTool> SheetShapes
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public static string PartFile
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public static UnitPoint ShapeLastPosition
         {
-            get
-            {
-                return unitPoint_0;
-            }
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; set => unitPoint_0 = value;
         }
 
         public static RectangleLight SheetRectangle
@@ -125,18 +70,12 @@ namespace SteelsCAM.CadCam
             }
         }
 
+        [field: CompilerGenerated]
         public static double DistanceBetweenShapes
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public static void SetCommand(CommonCanvas wpfcommonCanvas_1)

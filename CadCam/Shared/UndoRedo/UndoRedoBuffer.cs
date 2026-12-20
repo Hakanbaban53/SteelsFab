@@ -26,15 +26,15 @@ namespace SteelsCAM.CadCam.UndoRedo
         private bool _canRedo;
 
         [ProtoMember(6, AsReference = true)]
-        private List<IUndoRedoBase> _undoBuffer = new();
+        private List<IUndoRedoBase> _undoBuffer = [];
 
         [ProtoMember(7, AsReference = true)]
-        private List<IUndoRedoBase> _redoBuffer = new();
+        private List<IUndoRedoBase> _redoBuffer = [];
 
         [ProtoMember(8, AsReference = true)]
-        private List<IUndoRedoBase> _commandBunchBuffer = new();
+        private List<IUndoRedoBase> _commandBunchBuffer = [];
 
-        private object syncObj = new();
+        private readonly object syncObj = new();
 
         [field: NonSerialized]
         private long geometryRevision;
@@ -43,36 +43,19 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool CanCapture
         {
-            get
-            {
-                return _canCapture;
-            }
-            set
-            {
-                _canCapture = value;
-            }
+            get => _canCapture; set => _canCapture = value;
         }
 
         public bool Dirty
         {
-            get
-            {
-                return _dirty;
-            }
-            set
-            {
-                _dirty = value;
-            }
+            get => _dirty; set => _dirty = value;
         }
 
         public bool IsCommandBunchStarted => _isCommandBunchStarted;
 
         public bool CanUndo
         {
-            get
-            {
-                return _canUndo;
-            }
+            get => _canUndo;
             set
             {
                 _canUndo = value;
@@ -82,10 +65,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool CanRedo
         {
-            get
-            {
-                return _canRedo;
-            }
+            get => _canRedo;
             set
             {
                 _canRedo = value;
@@ -103,8 +83,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public void Clear()
         {
-            _undoBuffer = new List<IUndoRedoBase>();
-            _redoBuffer = new List<IUndoRedoBase>();
+            _undoBuffer = [];
+            _redoBuffer = [];
             geometryRevision++;
             method_2();
         }
@@ -125,7 +105,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 else
                 {
                     _undoBuffer.Add(iundoRedoBase_0);
-                    _redoBuffer = new List<IUndoRedoBase>();
+                    _redoBuffer = [];
                     method_2();
                 }
                 Dirty = true;
@@ -204,8 +184,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public IList<IUndoRedoBase> GetAllMarkingCommandsFromUndoRedoBunch()
         {
-            List<UndoRedoBunch> list = _undoBuffer.OfType<UndoRedoBunch>().ToList();
-            List<IUndoRedoBase> list2 = new();
+            List<UndoRedoBunch> list = [.. _undoBuffer.OfType<UndoRedoBunch>()];
+            List<IUndoRedoBase> list2 = [];
             foreach (UndoRedoBunch item in list)
             {
                 List<IUndoRedoBase> markingCommands = item.GetMarkingCommands();
@@ -275,7 +255,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             if (_canCapture)
             {
                 _isCommandBunchStarted = true;
-                _commandBunchBuffer = new List<IUndoRedoBase>();
+                _commandBunchBuffer = [];
             }
         }
 
@@ -308,7 +288,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private void method_1()
         {
-            _commandBunchBuffer = new List<IUndoRedoBase>();
+            _commandBunchBuffer = [];
         }
 
         public void ExecuteUnnotifiable(Action action_0)
@@ -329,10 +309,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private void method_3(string string_0)
         {
-            if (PropertyChanged != null)
-            {
-                PropertyChanged(this, new PropertyChangedEventArgs(string_0));
-            }
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }
 
         private void RecordGeometryChange(IUndoRedoBase command)
@@ -343,11 +320,14 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
         }
 
-        private static bool IsToolPathOnly(IUndoRedoBase command) => command switch
+        private static bool IsToolPathOnly(IUndoRedoBase command)
         {
-            UndoRedoLeadAdd or UndoRedoLeadUpdate or UndoRedoLeadRemove => true,
-            UndoRedoBunch bunch when bunch.Commands.Count > 0 => bunch.Commands.All(IsToolPathOnly),
-            _ => false
-        };
+            return command switch
+            {
+                UndoRedoLeadAdd or UndoRedoLeadUpdate or UndoRedoLeadRemove => true,
+                UndoRedoBunch bunch when bunch.Commands.Count > 0 => bunch.Commands.All(IsToolPathOnly),
+                _ => false
+            };
+        }
     }
 }

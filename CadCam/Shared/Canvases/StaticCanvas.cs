@@ -14,9 +14,6 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
-using Av = Avalonia;
-using AvImaging = Avalonia.Media.Imaging;
-using AvMedia = Avalonia.Media;
 
 namespace SteelsCAM.CadCam.Canvases
 {
@@ -36,7 +33,7 @@ namespace SteelsCAM.CadCam.Canvases
         {
             List<IDrawObject> list_ = OpenFile(string_0);
             list_ = list_.FilterIdrawObjectsForInsertTool();
-            list_.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool);
+            _ = list_.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool);
             list_ = ShapeHelper.ConvertSplinesToPolylines(list_);
             if (Path.GetExtension(string_0).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
             {
@@ -50,10 +47,10 @@ namespace SteelsCAM.CadCam.Canvases
             return new CAMShapeTool(list_);
         }
 
-        internal static AvImaging.Bitmap GetBitmapImageFromCamShapesForPdf(CamCanvas canvas,
-            Av.Size imageSize, SizeF sheetSize, PdfExportSettings settings, bool showDimensions)
+        internal static Bitmap GetBitmapImageFromCamShapesForPdf(CamCanvas canvas,
+            Size imageSize, SizeF sheetSize, PdfExportSettings settings, bool showDimensions)
         {
-            AvImaging.RenderTargetBitmap bitmap = null;
+            RenderTargetBitmap bitmap = null;
             try
             {
                 double margin = showDimensions ? 100 * CommonConstants.MMScan : 0;
@@ -63,25 +60,25 @@ namespace SteelsCAM.CadCam.Canvases
                 double bottom = height * scale;
                 PixelSize pixels = new((int)imageSize.Width,
                     (int)(bottom > 0 && bottom < imageSize.Height ? bottom + 1 : imageSize.Height));
-                bitmap = new AvImaging.RenderTargetBitmap(pixels, new Av.Vector(96, 96));
-                Matrix transform = Av.Matrix.CreateScale(scale, scale) *
-                    Av.Matrix.CreateTranslation(margin * scale, bottom - margin * scale);
+                bitmap = new RenderTargetBitmap(pixels, new Vector(96, 96));
+                Matrix transform = Matrix.CreateScale(scale, scale) *
+                    Matrix.CreateTranslation(margin * scale, bottom - margin * scale);
                 float strokeWidth = (float)(1 / scale);
                 DisplayColors colors = new(canvas.ConfigurationSettings);
                 Pen partPen = new(colors.GetBrush(colors.DrawingColor), strokeWidth);
-                Pen sheetPen = new(AvMedia.Brushes.Black, strokeWidth);
+                Pen sheetPen = new(Brushes.Black, strokeWidth);
                 ToolPath toolPath = canvas.ToolPath;
-                List<CAMShapeTool> parts = canvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().ToList();
-                List<SinglePartInfo> partIndices = PartPanelHelper.GetSinglePartInfosFromCamShapes(
-                    parts.Distinct(new CAMShapeToolDataComparer()).ToList(), toolPath?.ParentCamCanvas ?? canvas).Keys.ToList();
-                List<UsedPortionTool> usedPortions = (canvas.DataModel.InformerDrawingObjects ?? []).OfType<UsedPortionTool>().ToList();
+                List<CAMShapeTool> parts = [.. canvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()];
+                List<SinglePartInfo> partIndices = [.. PartPanelHelper.GetSinglePartInfosFromCamShapes(
+                    [.. parts.Distinct(new CAMShapeToolDataComparer())], toolPath?.ParentCamCanvas ?? canvas).Keys];
+                List<UsedPortionTool> usedPortions = [.. (canvas.DataModel.InformerDrawingObjects ?? []).OfType<UsedPortionTool>()];
                 Rect sheet = new(0, -sheetSize.Height, sheetSize.Width, sheetSize.Height);
 
                 using DrawingContext context = bitmap.CreateDrawingContext();
-                context.FillRectangle(AvMedia.Brushes.White, new Av.Rect(pixels.ToSizeWithDpi(bitmap.Dpi)));
+                context.FillRectangle(Brushes.White, new Rect(pixels.ToSizeWithDpi(bitmap.Dpi)));
                 using (context.PushTransform(transform))
                 {
-                    context.DrawGeometry(AvMedia.Brushes.White, sheetPen,
+                    context.DrawGeometry(Brushes.White, sheetPen,
                         Display.CreateCamSheetGeometry(sheet, usedPortions));
                     context.DrawRectangle(sheetPen, sheet);
 
@@ -99,7 +96,7 @@ namespace SteelsCAM.CadCam.Canvases
                     List<RemnantHelper.Class2260> regions = RemnantHelper.smethod_19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
                         parts, canvas.RemnantShapes, usedPortions);
                     DrawingBrush hatch = CreateReportHatch();
-                    Pen hatchOutline = new(AvMedia.Brushes.Black, 1);
+                    Pen hatchOutline = new(Brushes.Black, 1);
                     foreach (RemnantHelper.Class2260 region in regions ?? [])
                     {
                         using SKPath outline = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(region.CloseShapeTool_0));
@@ -113,12 +110,12 @@ namespace SteelsCAM.CadCam.Canvases
                         }
 
                         Geometry regionPath = ShapeClippingHelper.ToGeometry(outline);
-                        regionPath.Transform = new AvMedia.MatrixTransform(transform);
+                        regionPath.Transform = new MatrixTransform(transform);
                         context.DrawGeometry(hatch, hatchOutline, regionPath);
                     }
                 }
 
-                HashSet<string> drawnSliceParts = new();
+                HashSet<string> drawnSliceParts = [];
                 foreach (CAMShapeTool part in parts)
                 {
                     if (drawnSliceParts.Contains(part.UniqueID))
@@ -138,7 +135,7 @@ namespace SteelsCAM.CadCam.Canvases
                     {
                         foreach (CAMShapeTool slicePart in parts.Where(item => item.CommoncutGroupId == slice.CommoncutGroupId))
                         {
-                            drawnSliceParts.Add(slicePart.UniqueID);
+                            _ = drawnSliceParts.Add(slicePart.UniqueID);
                             DrawPart(slicePart, hasLead: true);
                         }
                     }
@@ -156,10 +153,10 @@ namespace SteelsCAM.CadCam.Canvases
                 }
 
                 Point origin = CanvasContour.ToContourPoint(canvas.OriginPoint).Transform(transform);
-                using (context.PushTransform(Av.Matrix.CreateTranslation(origin.X, origin.Y)))
+                using (context.PushTransform(Matrix.CreateTranslation(origin.X, origin.Y)))
                 {
                     IBrush ink = colors.GetBrush(colors.OriginPointColor);
-                    context.DrawGeometry(ink, new AvMedia.Pen(ink),
+                    context.DrawGeometry(ink, new Pen(ink),
                         CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
                 }
                 if (showDimensions)
@@ -173,7 +170,7 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     using (context.PushTransform(transform))
                     {
-                        SolidColorBrush uncutFill = hasLead ? null : new AvMedia.SolidColorBrush(AvMedia.Color.FromRgb(244, 247, 252));
+                        SolidColorBrush uncutFill = hasLead ? null : new SolidColorBrush(Color.FromRgb(244, 247, 252));
                         CanvasObjectDrawing.DrawCamPart(context, part, partPen, settings.IsFillColorAllowed, colors, uncutFill);
                     }
                     if (!settings.IsAddNumbersAllowed)
@@ -228,28 +225,28 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        private static AvMedia.DrawingBrush CreateReportHatch()
+        private static DrawingBrush CreateReportHatch()
         {
             const int tileSize = 8;
             DrawingGroup drawing = new();
             using (DrawingContext context = drawing.Open())
             {
-                context.FillRectangle(AvMedia.Brushes.White, new Av.Rect(0, 0, tileSize, tileSize));
+                context.FillRectangle(Brushes.White, new Rect(0, 0, tileSize, tileSize));
                 for (int y = 0; y < tileSize; y++)
                 {
-                    context.FillRectangle(AvMedia.Brushes.Lime, new Av.Rect((tileSize - y) % tileSize, y, 1, 1));
+                    context.FillRectangle(Brushes.Lime, new Rect((tileSize - y) % tileSize, y, 1, 1));
                 }
             }
-            return new AvMedia.DrawingBrush
+            return new DrawingBrush
             {
                 Drawing = drawing,
-                TileMode = AvMedia.TileMode.Tile,
-                DestinationRect = new Av.RelativeRect(new Av.Rect(0, 0, tileSize, tileSize), Av.RelativeUnit.Absolute)
+                TileMode = TileMode.Tile,
+                DestinationRect = new RelativeRect(new Rect(0, 0, tileSize, tileSize), RelativeUnit.Absolute)
             };
         }
 
-        private static void DrawReportPartNumber(AvMedia.DrawingContext context, RectangleF bounds, UnitPoint point,
-            int partNumber, PdfExportSettings settings, double scale, Av.Matrix transform, bool centerFits)
+        private static void DrawReportPartNumber(DrawingContext context, RectangleF bounds, UnitPoint point,
+            int partNumber, PdfExportSettings settings, double scale, Matrix transform, bool centerFits)
         {
             double width = bounds.Width * scale;
             double height = bounds.Height * scale;
@@ -263,10 +260,10 @@ namespace SteelsCAM.CadCam.Canvases
             }
 
             Point anchor = CanvasContour.ToContourPoint(point).Transform(transform);
-            context.DrawText(label, new Av.Point(anchor.X - label.Width / 2, anchor.Y - label.Height / 2));
+            context.DrawText(label, new Point(anchor.X - label.Width / 2, anchor.Y - label.Height / 2));
         }
 
-        private static void DrawReportDimensions(AvMedia.DrawingContext context, CamCanvas canvas,
+        private static void DrawReportDimensions(DrawingContext context, CamCanvas canvas,
             double width, double height, double margin, double scale, double bottom)
         {
             // The report measures from the boundary of the first remnant.
@@ -276,36 +273,36 @@ namespace SteelsCAM.CadCam.Canvases
             double top = remnant == null ? 0 : extent.Bottom + margin;
             double arrowOrigin = margin * scale / 2;
             double arrowTip = arrowOrigin / 2;
-            Pen pen = new(AvMedia.Brushes.Black, 2);
-            using DrawingContext.PushedState offset = context.PushTransform(Av.Matrix.CreateTranslation(0, bottom));
+            Pen pen = new(Brushes.Black, 2);
+            using DrawingContext.PushedState offset = context.PushTransform(Matrix.CreateTranslation(0, bottom));
             FormattedText lengthLabel = FormatReportDimension(right, margin, width, height, scale, vertical: false, out Point lengthPoint);
             if (lengthPoint.X > arrowOrigin)
             {
-                context.DrawLine(pen, new Av.Point(arrowOrigin, -arrowOrigin), new Av.Point(lengthPoint.X, -arrowOrigin));
-                context.DrawLine(pen, new Av.Point(lengthPoint.X - arrowTip, -arrowOrigin + arrowTip), new Av.Point(lengthPoint.X, -arrowOrigin));
-                context.DrawLine(pen, new Av.Point(lengthPoint.X - arrowTip, -arrowOrigin - arrowTip), new Av.Point(lengthPoint.X, -arrowOrigin));
+                context.DrawLine(pen, new Point(arrowOrigin, -arrowOrigin), new Point(lengthPoint.X, -arrowOrigin));
+                context.DrawLine(pen, new Point(lengthPoint.X - arrowTip, -arrowOrigin + arrowTip), new Point(lengthPoint.X, -arrowOrigin));
+                context.DrawLine(pen, new Point(lengthPoint.X - arrowTip, -arrowOrigin - arrowTip), new Point(lengthPoint.X, -arrowOrigin));
             }
             context.DrawText(lengthLabel, lengthPoint);
 
             FormattedText widthLabel = FormatReportDimension(top, margin, width, height, scale, vertical: true, out Point widthPoint);
             if (widthPoint.Y < -arrowOrigin)
             {
-                context.DrawLine(pen, new Av.Point(arrowOrigin, -arrowOrigin), new Av.Point(arrowOrigin, widthPoint.Y));
-                context.DrawLine(pen, new Av.Point(arrowOrigin - arrowTip, widthPoint.Y + arrowTip), new Av.Point(arrowOrigin, widthPoint.Y));
-                context.DrawLine(pen, new Av.Point(arrowOrigin + arrowTip, widthPoint.Y + arrowTip), new Av.Point(arrowOrigin, widthPoint.Y));
+                context.DrawLine(pen, new Point(arrowOrigin, -arrowOrigin), new Point(arrowOrigin, widthPoint.Y));
+                context.DrawLine(pen, new Point(arrowOrigin - arrowTip, widthPoint.Y + arrowTip), new Point(arrowOrigin, widthPoint.Y));
+                context.DrawLine(pen, new Point(arrowOrigin + arrowTip, widthPoint.Y + arrowTip), new Point(arrowOrigin, widthPoint.Y));
             }
-            using DrawingContext.PushedState rotation = context.PushTransform(Av.Matrix.CreateRotation(-Math.PI / 2, widthPoint));
+            using DrawingContext.PushedState rotation = context.PushTransform(Matrix.CreateRotation(-Math.PI / 2, widthPoint));
             context.DrawText(widthLabel, widthPoint);
         }
 
-        private static AvMedia.FormattedText FormatReportDimension(double extent, double margin, double width,
-            double height, double scale, bool vertical, out Av.Point origin)
+        private static FormattedText FormatReportDimension(double extent, double margin, double width,
+            double height, double scale, bool vertical, out Point origin)
         {
             int digits = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 2;
             string measurement = ReportHelper.AppendUnit(Math.Round(extent - margin, digits).ToString());
             string text = $" {CommonFunction.GetUIMessage(vertical ? "WIDTH" : "LENGTH")} : {measurement}";
             double fontSize = margin / 2 * scale;
-            FormattedText label = FormatReportText(text, fontSize, AvMedia.Brushes.Black);
+            FormattedText label = FormatReportText(text, fontSize, Brushes.Black);
             double availableWidth = width - 1.2 * margin;
             if (availableWidth < 0)
             {
@@ -321,7 +318,7 @@ namespace SteelsCAM.CadCam.Canvases
             double fit = vertical && availableHeight * scale < label.Width ? availableHeight : availableWidth;
             if (fit * scale < label.Width)
             {
-                label = FormatReportText(text, fontSize * fit * scale / label.Width, AvMedia.Brushes.Black);
+                label = FormatReportText(text, fontSize * fit * scale / label.Width, Brushes.Black);
             }
 
             double midMargin = margin * scale / 2;
@@ -337,31 +334,33 @@ namespace SteelsCAM.CadCam.Canvases
                 y = midMargin * 3;
             }
 
-            origin = new Av.Point(x, -y);
+            origin = new Point(x, -y);
             return label;
         }
 
-        private static AvMedia.FormattedText FormatReportText(string text, double size, AvMedia.IBrush ink) =>
-            new(text, Thread.CurrentThread.CurrentUICulture, AvMedia.FlowDirection.LeftToRight,
-                new AvMedia.Typeface("Verdana"), Math.Max(0.01, size), ink);
-
-        internal static AvImaging.Bitmap GetBitmapImageFromCamShapeForPdf(CAMShapeTool part, Av.PixelSize pixels, bool fill)
+        private static FormattedText FormatReportText(string text, double size, IBrush ink)
         {
-            AvImaging.RenderTargetBitmap bitmap = null;
+            return new(text, Thread.CurrentThread.CurrentUICulture, FlowDirection.LeftToRight,
+                new Typeface("Verdana"), Math.Max(0.01, size), ink);
+        }
+
+        internal static Bitmap GetBitmapImageFromCamShapeForPdf(CAMShapeTool part, PixelSize pixels, bool fill)
+        {
+            RenderTargetBitmap bitmap = null;
             try
             {
                 RectangleF bounds = RectangleHelper.GetBoundingRectangle(part);
                 double scale = Math.Min(pixels.Width / (bounds.Width + 10), pixels.Height / (bounds.Height + 10));
                 UnitPoint center = RectangleHelper.RectangleCenterPoint(bounds);
-                Matrix transform = Av.Matrix.CreateScale(scale, scale) * Av.Matrix.CreateTranslation(
+                Matrix transform = Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(
                     pixels.Width / 2.0 - center.X * scale, pixels.Height / 2.0 + center.Y * scale);
                 DisplayColors colors = new(Configuration.GetConfiguration());
-                bitmap = new AvImaging.RenderTargetBitmap(pixels, new Av.Vector(96, 96));
+                bitmap = new RenderTargetBitmap(pixels, new Vector(96, 96));
                 using DrawingContext context = bitmap.CreateDrawingContext();
-                context.FillRectangle(AvMedia.Brushes.White, new Av.Rect(pixels.ToSizeWithDpi(bitmap.Dpi)));
+                context.FillRectangle(Brushes.White, new Rect(pixels.ToSizeWithDpi(bitmap.Dpi)));
                 using DrawingContext.PushedState view = context.PushTransform(transform);
                 CanvasObjectDrawing.DrawCamPart(context, part,
-                    new AvMedia.Pen(colors.GetBrush(colors.DrawingColor), 1 / scale), fill, colors);
+                    new Pen(colors.GetBrush(colors.DrawingColor), 1 / scale), fill, colors);
                 return bitmap;
             }
             catch (Exception error)
@@ -372,11 +371,11 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        private static AvImaging.Bitmap CreateEmptyReportImage()
+        private static Bitmap CreateEmptyReportImage()
         {
-            RenderTargetBitmap bitmap = new(new Av.PixelSize(1, 1), new Av.Vector(96, 96));
+            RenderTargetBitmap bitmap = new(new PixelSize(1, 1), new Vector(96, 96));
             using DrawingContext context = bitmap.CreateDrawingContext();
-            context.FillRectangle(AvMedia.Brushes.White, new Av.Rect(0, 0, 1, 1));
+            context.FillRectangle(Brushes.White, new Rect(0, 0, 1, 1));
             return bitmap;
         }
     }

@@ -13,10 +13,15 @@ namespace SteelsCAM.CadCam
             "M -3,-3 H 3 V 3 H -3 Z M 3,0 H 37 M 32,-5 L 37,0 M 32,5 L 37,0 M 43,-4 L 51,4 M 43,4 L 51,-4 " +
             "M 0,-3 V -37 M -5,-32 L 0,-37 M 5,-32 L 0,-37 M -4,-51 L 0,-47 M 4,-51 L 0,-47 M 0,-47 V -42");
 
-        internal static Geometry GetSnapPoint(SnapPointType type) => SnapPoints.GetValueOrDefault(type);
+        internal static Geometry GetSnapPoint(SnapPointType type)
+        {
+            return SnapPoints.GetValueOrDefault(type);
+        }
 
-        internal static bool IsSnapPointFilled(SnapPointType type) =>
-            type is SnapPointType.OriginSnapPoint or SnapPointType.AcquiredSnapPoint;
+        internal static bool IsSnapPointFilled(SnapPointType type)
+        {
+            return type is SnapPointType.OriginSnapPoint or SnapPointType.AcquiredSnapPoint;
+        }
 
         private static Dictionary<SnapPointType, Geometry> CreateSnapPoints()
         {

@@ -73,7 +73,11 @@ namespace SteelsCAM.Pipe
             if (template == 4)
             {
                 double thirdAngle = 360 - values[5] - values[6];
-                double Minimum(double angle) => values[1] / (2 * Math.Tan(angle * Math.PI / 360));
+                double Minimum(double angle)
+                {
+                    return values[1] / (2 * Math.Tan(angle * Math.PI / 360));
+                }
+
                 double first = Minimum(values[5]);
                 double second = Minimum(values[6]);
                 double between = Minimum(thirdAngle);
@@ -115,13 +119,13 @@ namespace SteelsCAM.Pipe
                 10 => expertBranches.Count + 1,
                 _ => 0
             };
-            ArrayList[] geometry = Enumerable.Range(0, count).Select(_ => new ArrayList()).ToArray();
-            ArrayList[] indices = Enumerable.Range(0, count).Select(_ => new ArrayList()).ToArray();
+            ArrayList[] geometry = [.. Enumerable.Range(0, count).Select(_ => new ArrayList())];
+            ArrayList[] indices = [.. Enumerable.Range(0, count).Select(_ => new ArrayList())];
             switch (template)
             {
                 case 1:
                     {
-                        if (values[2] <= 0 || values[2] >= 180)
+                        if (values[2] is <= 0 or >= 180)
                         {
                             return new PipeDrawingResult(2, PipeText("TheAngleMustBeBetween0"));
                         }
@@ -191,10 +195,9 @@ namespace SteelsCAM.Pipe
                     break;
             }
 
-            PipeDevelopment[] drawings = Enumerable.Range(0, count)
+            PipeDevelopment[] drawings = [.. Enumerable.Range(0, count)
                 .Where(i => indices[i]?.Count > 0)
-                .Select(i => new PipeDevelopment(PartName(template, i), geometry[i], indices[i], i))
-                .ToArray();
+                .Select(i => new PipeDevelopment(PartName(template, i), geometry[i], indices[i], i))];
             if (drawings.Length == 0 || drawings.Any(drawing => !drawing.IsValid))
             {
                 return new PipeDrawingResult(0, PipeText("TheseDimensionsDidNotProduceA"));
@@ -212,69 +215,77 @@ namespace SteelsCAM.Pipe
             return new PipeDrawingResult(drawings, assembly, detail);
         }
 
-        private static PipeDrawingResult ShortPipe(int field, double minimum) =>
-            new(field, $"{PipeText("PipeLengthMustExtendBeyondThe")} ({Format(minimum)} mm).");
-
-        internal static string PartName(int template, int index) => (template, index) switch
+        private static PipeDrawingResult ShortPipe(int field, double minimum)
         {
-            (1 or 3, 0) => PipeText("L1FirstSection"),
-            (1, 1) or (3, 2) => PipeText("L2LastSection"),
-            (3, 1) => PipeText("MiddleSections"),
-            (2, _) => PipeText("Cylinder"),
-            (4, 0) => PipeText("L1Stem"),
-            (4, 1) => PipeText("L2Branch1"),
-            (4, 2) => PipeText("L3Branch2"),
-            (5 or 6, 0) => PipeText("AMainPipe"),
-            (5 or 6, 1) => PipeText("BBranchPipe"),
-            (7, 0) => PipeText("FlatSurface"),
-            (7, 1) => PipeText("AngledPipe"),
-            (9 or 10, 0) => PipeText("AMainVessel"),
-            (9 or 10, _) => $"{PipeText("Branch")} {index}",
-            (12, _) => PipeText("Cone"),
-            _ => $"{PipeText("Part")} {index + 1}"
-        };
+            return new(field, $"{PipeText("PipeLengthMustExtendBeyondThe")} ({Format(minimum)} mm).");
+        }
 
-        internal static (string Label, int Part) FieldCaption(int template, int field, string original = "") => (template, field) switch
+        internal static string PartName(int template, int index)
         {
-            (_, 16) => (PipeText("SamplesPerTurn"), -1),
-            (2, 1) => (PipeText("PipeDiameterMm"), 0),
-            (2, 2) => (PipeText("PipeLengthMm"), 0),
-            (1 or 3 or 4, 1) => (PipeText("SharedDiameterMm"), -1),
-            (1 or 3, 2) => (PipeText("ElbowAngle"), -1),
-            (1, 3) or (3, 4) => (PipeText("L1FirstLengthMm"), 0),
-            (1, 4) => (PipeText("L2LastLengthMm"), 1),
-            (3, 3) => (PipeText("MiddleSectionCount"), 1),
-            (3, 5) => (PipeText("L2LastLengthMm"), 2),
-            (3, 6) => (PipeText("ElbowRadiusMm"), -1),
-            (4, 2) => (PipeText("L1StemLengthMm"), 0),
-            (4, 3) => (PipeText("L2Branch1LengthMm"), 1),
-            (4, 4) => (PipeText("L3Branch2LengthMm"), 2),
-            (4, 5) => (PipeText("W1Branch1Angle"), 1),
-            (4, 6) => (PipeText("W2Branch2Angle"), 2),
-            (5 or 6, 1) => (PipeText("AMainPipeMm"), 0),
-            (5 or 6, 2) => (PipeText("BBranchMm"), 1),
-            (5 or 6, 3) => (PipeText("BBranchLengthMm"), 1),
-            (5 or 6, 4) => (PipeText("K1BeforeJointMm"), 0),
-            (5 or 6, 5) => (PipeText("K2AfterJointMm"), 0),
-            (5, 6) => (PipeText("BBranchAngle"), 1),
-            (5, 7) => (PipeText("BAxisOffsetMm"), 1),
-            (7, 1) => (PipeText("PipeDiameterMm"), 1),
-            (7, 2) => (PipeText("PipeLengthMm"), 1),
-            (7, 3) => (PipeText("SurfaceAngle"), 0),
-            (9 or 10, 1) => (PipeText("AVesselDiameterMm"), 0),
-            (9 or 10, 2) => (PipeText("AVesselLengthMm"), 0),
-            (12, 1) => (PipeText("D1TopDiameterMm"), 0),
-            (12, 2) => (PipeText("D2BaseDiameterMm"), 0),
-            (12, 3) => (PipeText("HHeightMm"), 0),
-            _ => (original switch
+            return (template, index) switch
             {
-                "A" or "B" => original + " Ø (mm)",
-                "H" or "R" or "L" or "L1" or "L2" or "L3" or "K1" or "K2" => original + " (mm)",
-                "W" or "W1" or "W2" or "W3" => original + " (°)",
-                "Offset" => PipeText("OffsetMm"),
-                "C" => PipeText("CCount"),
-                _ => original
-            }, -1)
-        };
+                (1 or 3, 0) => PipeText("L1FirstSection"),
+                (1, 1) or (3, 2) => PipeText("L2LastSection"),
+                (3, 1) => PipeText("MiddleSections"),
+                (2, _) => PipeText("Cylinder"),
+                (4, 0) => PipeText("L1Stem"),
+                (4, 1) => PipeText("L2Branch1"),
+                (4, 2) => PipeText("L3Branch2"),
+                (5 or 6, 0) => PipeText("AMainPipe"),
+                (5 or 6, 1) => PipeText("BBranchPipe"),
+                (7, 0) => PipeText("FlatSurface"),
+                (7, 1) => PipeText("AngledPipe"),
+                (9 or 10, 0) => PipeText("AMainVessel"),
+                (9 or 10, _) => $"{PipeText("Branch")} {index}",
+                (12, _) => PipeText("Cone"),
+                _ => $"{PipeText("Part")} {index + 1}"
+            };
+        }
+
+        internal static (string Label, int Part) FieldCaption(int template, int field, string original = "")
+        {
+            return (template, field) switch
+            {
+                (_, 16) => (PipeText("SamplesPerTurn"), -1),
+                (2, 1) => (PipeText("PipeDiameterMm"), 0),
+                (2, 2) => (PipeText("PipeLengthMm"), 0),
+                (1 or 3 or 4, 1) => (PipeText("SharedDiameterMm"), -1),
+                (1 or 3, 2) => (PipeText("ElbowAngle"), -1),
+                (1, 3) or (3, 4) => (PipeText("L1FirstLengthMm"), 0),
+                (1, 4) => (PipeText("L2LastLengthMm"), 1),
+                (3, 3) => (PipeText("MiddleSectionCount"), 1),
+                (3, 5) => (PipeText("L2LastLengthMm"), 2),
+                (3, 6) => (PipeText("ElbowRadiusMm"), -1),
+                (4, 2) => (PipeText("L1StemLengthMm"), 0),
+                (4, 3) => (PipeText("L2Branch1LengthMm"), 1),
+                (4, 4) => (PipeText("L3Branch2LengthMm"), 2),
+                (4, 5) => (PipeText("W1Branch1Angle"), 1),
+                (4, 6) => (PipeText("W2Branch2Angle"), 2),
+                (5 or 6, 1) => (PipeText("AMainPipeMm"), 0),
+                (5 or 6, 2) => (PipeText("BBranchMm"), 1),
+                (5 or 6, 3) => (PipeText("BBranchLengthMm"), 1),
+                (5 or 6, 4) => (PipeText("K1BeforeJointMm"), 0),
+                (5 or 6, 5) => (PipeText("K2AfterJointMm"), 0),
+                (5, 6) => (PipeText("BBranchAngle"), 1),
+                (5, 7) => (PipeText("BAxisOffsetMm"), 1),
+                (7, 1) => (PipeText("PipeDiameterMm"), 1),
+                (7, 2) => (PipeText("PipeLengthMm"), 1),
+                (7, 3) => (PipeText("SurfaceAngle"), 0),
+                (9 or 10, 1) => (PipeText("AVesselDiameterMm"), 0),
+                (9 or 10, 2) => (PipeText("AVesselLengthMm"), 0),
+                (12, 1) => (PipeText("D1TopDiameterMm"), 0),
+                (12, 2) => (PipeText("D2BaseDiameterMm"), 0),
+                (12, 3) => (PipeText("HHeightMm"), 0),
+                _ => (original switch
+                {
+                    "A" or "B" => original + " Ø (mm)",
+                    "H" or "R" or "L" or "L1" or "L2" or "L3" or "K1" or "K2" => original + " (mm)",
+                    "W" or "W1" or "W2" or "W3" => original + " (°)",
+                    "Offset" => PipeText("OffsetMm"),
+                    "C" => PipeText("CCount"),
+                    _ => original
+                }, -1)
+            };
+        }
     }
 }

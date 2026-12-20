@@ -8,34 +8,21 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoWholeSheet : IUndoRedoBase
+    public class UndoRedoWholeSheet(string string_0) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private string _OldSheetInfoPath { get; set; }
+        private string _OldSheetInfoPath { get; set; } = string_0;
 
         public string OldSheetInfoPath => _OldSheetInfoPath;
 
-        public UndoRedoWholeSheet(string string_0)
-        {
-            _OldSheetInfoPath = string_0;
-        }
-
         public bool DoUndo(ICanvas canvas)
         {
-            if (!method_0(canvas))
-            {
-                return false;
-            }
-            return method_1(canvas as CamCanvas);
+            return method_0(canvas) && method_1(canvas as CamCanvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            if (!method_0(canvas))
-            {
-                return false;
-            }
-            return method_2(canvas as CamCanvas);
+            return method_0(canvas) && method_2(canvas as CamCanvas);
         }
 
         private bool method_0(ICanvas icanvas_0)
@@ -44,11 +31,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 return false;
             }
-            if (!(icanvas_0 is CamCanvas))
-            {
-                return false;
-            }
-            return true;
+            return icanvas_0 is CamCanvas;
         }
 
         private bool method_1(CamCanvas wpfcamCanvas_0)
@@ -74,7 +57,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                     }
                     string currentSheetName = wpfcamCanvas_0.CurrentSheetName;
                     string fileName = SheetHelper.GetFileName();
-                    SheetHelper.SaveSheet(wpfcamCanvas_0, fileName);
+                    _ = SheetHelper.SaveSheet(wpfcamCanvas_0, fileName);
                     SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, wpfcamCanvas_0, bool_0: true);
                     ManualNesting.SetSheetRectange(wpfcamCanvas_0);
                     _OldSheetInfoPath = string.Empty;

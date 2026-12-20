@@ -21,6 +21,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPart.SetPreview(filePath);
         }
 
-        internal void SetSelected(bool selected) => partBorder.Classes.Set("selected", selected);
+        internal void SetSelected(bool selected)
+        {
+            partBorder.Classes.Set("selected", selected);
+        }
     }
 }

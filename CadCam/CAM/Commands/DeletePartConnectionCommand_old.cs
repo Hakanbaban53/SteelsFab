@@ -51,8 +51,8 @@ namespace SteelsCAM.CadCam.Command
             }
             double double_0 = cAMShapeTool.RotationAngle;
             _ = cAMShapeTool.BoundingBox;
-            List<CAMShapeTool> list_0 = new();
-            connectedPartInfo.RealCamShapes.ForEach((CAMShapeTool camshapeTool_0) =>
+            List<CAMShapeTool> list_0 = [];
+            connectedPartInfo.RealCamShapes.ForEach(camshapeTool_0 =>
             {
                 list_0.Add(camshapeTool_0.Clone() as CAMShapeTool);
             });
@@ -60,11 +60,11 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint unitPoint_2 = default;
             ref UnitPoint reference = ref unitPoint_2;
             reference = new UnitPoint(boundingRectangle.Left + boundingRectangle.Width / 2.0, boundingRectangle.Top + boundingRectangle.Height / 2.0);
-            list_0.ForEach((CAMShapeTool camshapeTool_0) =>
+            list_0.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.RotateShape(double_0, unitPoint_2);
             });
-            list_0.ForEach((CAMShapeTool camshapeTool_0) =>
+            list_0.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.UpdateMeasurementsAndLocation();
             });
@@ -72,29 +72,29 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint unitPoint_3 = default;
             ref UnitPoint reference2 = ref unitPoint_3;
             reference2 = new UnitPoint(cAMShapeTool.BoundingBox.Left - boundingRectangle.Left, cAMShapeTool.BoundingBox.Top - boundingRectangle.Top);
-            list_0.ForEach((CAMShapeTool camshapeTool_0) =>
+            list_0.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.MoveShape(unitPoint_3);
             });
-            list_0.ForEach((CAMShapeTool camshapeTool_0) =>
+            list_0.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.UpdateMeasurementsAndLocation();
             });
             List<LineTool> lines = connectedPartInfo.Lines;
-            List<LineTool> list_1 = new();
-            lines.ForEach((LineTool lineTool_0) =>
+            List<LineTool> list_1 = [];
+            lines.ForEach(lineTool_0 =>
             {
                 list_1.Add(lineTool_0.Clone() as LineTool);
             });
-            list_1.ForEach((LineTool lineTool_0) =>
+            list_1.ForEach(lineTool_0 =>
             {
                 lineTool_0.RotateShape(double_0, unitPoint_2);
             });
-            list_1.ForEach((LineTool lineTool_0) =>
+            list_1.ForEach(lineTool_0 =>
             {
                 lineTool_0.Move(unitPoint_3);
             });
-            LineTool lineTool = list_1.FirstOrDefault((LineTool lineTool_0) => lineTool_0.PointInObject(CurrentCanvas, unitPoint_1));
+            LineTool lineTool = list_1.FirstOrDefault(lineTool_0 => lineTool_0.PointInObject(CurrentCanvas, unitPoint_1));
             if (lineTool == null)
             {
                 return;
@@ -127,8 +127,8 @@ namespace SteelsCAM.CadCam.Command
                 toolPath.RemoveAt(num3);
             }
             CurrentCanvas.DataModel.DeleteObject(cAMShapeTool);
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, ((IEnumerable<IDrawObject>)list2).ToList());
-            list2.ForEach((CAMShapeTool camshapeTool_0) =>
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. (IEnumerable<IDrawObject>)list2]);
+            list2.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.IsSelected = false;
             });
@@ -139,13 +139,13 @@ namespace SteelsCAM.CadCam.Command
 
         private CAMShapeTool method_2(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1)
         {
-            if (!(wpfcommonCanvas_1 is CamCanvas wPFCamCanvas))
+            if (wpfcommonCanvas_1 is not CamCanvas wPFCamCanvas)
             {
                 return null;
             }
             for (int i = 0; i < wPFCamCanvas.DataModel.DrawingObjects.Count; i++)
             {
-                if (!(wPFCamCanvas.DataModel.DrawingObjects[i] is CAMShapeTool cAMShapeTool))
+                if (wPFCamCanvas.DataModel.DrawingObjects[i] is not CAMShapeTool cAMShapeTool)
                 {
                     continue;
                 }
@@ -188,21 +188,20 @@ namespace SteelsCAM.CadCam.Command
         private ConnectedPartInfo method_4(object object_0)
         {
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
-            IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault((IPartInfo ipartInfo_0) => ipartInfo_0.Data.Equals(object_0));
+            IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault(ipartInfo_0 => ipartInfo_0.Data.Equals(object_0));
             return partInfo as ConnectedPartInfo;
         }
 
         private List<CAMShapeTool> method_5(List<CAMShapeTool> list_0, List<LineTool> list_1)
         {
-            List<CAMShapeTool> list = new();
+            List<CAMShapeTool> list = [];
             CamCanvas camCanvas = CurrentCanvas as CamCanvas;
             while (list_0.Count > 0)
             {
                 CAMShapeTool camshapeTool_0 = list_0[0];
                 list_0.RemoveAt(0);
-                List<CAMShapeTool> list2 = new();
-                list2.Add(camshapeTool_0.Clone() as CAMShapeTool);
-                List<LineTool> list3 = new();
+                List<CAMShapeTool> list2 = [camshapeTool_0.Clone() as CAMShapeTool];
+                List<LineTool> list3 = [];
                 for (int i = 0; i < list_1.Count; i += 2)
                 {
                     if (i + 1 > list_1.Count)
@@ -241,9 +240,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             if (!camshapeTool_0.PointInObject(camCanvas, lineTool.LineParam.StartPoint))
                             {
-                                LineTool lineTool3 = lineTool;
-                                lineTool = lineTool2;
-                                lineTool2 = lineTool3;
+                                (lineTool2, lineTool) = (lineTool, lineTool2);
                             }
                             CAMShapeTool cAMShapeTool2 = method_6(camshapeTool_0, cAMShapeTool, lineTool, lineTool2, unitPoint_, unitPoint_2);
                             if (cAMShapeTool2 != null)
@@ -263,7 +260,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 }
                 list.Add(camshapeTool_0);
-                if (!camCanvas.PartsCollection.Any((IPartInfo ipartInfo_0) => Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
+                if (!camCanvas.PartsCollection.Any(ipartInfo_0 => Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
                 {
                     ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(camshapeTool_0.Clone() as CAMShapeTool, list2, list3, camCanvas);
                     connectedPartInfo_0.NestedParts = 1;
@@ -283,12 +280,12 @@ namespace SteelsCAM.CadCam.Command
             if (drawObject != null && drawObject2 != null)
             {
                 List<IDrawObject> list_0 = ConnectPartCommandHelper.UpdateShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, drawObject, lineTool_1, lineTool_2);
-                camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
+                camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
                 {
                     list_0.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
                 });
                 List<IDrawObject> list_1 = ConnectPartCommandHelper.UpdateShape(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer, drawObject2, lineTool_2, lineTool_1);
-                camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
+                camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
                 {
                     list_1.AddRange(closeShapeTool_0.CloseShapeParam.DrawingObjects);
                 });
@@ -311,7 +308,7 @@ namespace SteelsCAM.CadCam.Command
                 cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
                 cAMShapeTool.DrawingFillColor = camshapeTool_0.DrawingFillColor;
                 string fileName = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueGroupPartFileName());
-                new CCAImportExport().Save(new List<IDrawObject> { cAMShapeTool }, fileName);
+                _ = new CCAImportExport().Save([cAMShapeTool], fileName);
                 return cAMShapeTool;
             }
             return null;

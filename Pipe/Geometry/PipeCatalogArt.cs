@@ -8,18 +8,22 @@ namespace SteelsCAM.Pipe
 {
     internal static class PipeCatalogArt
     {
-        internal static PipePreviewPart[] Drawing(int template) =>
-            PipeTemplateModel.Build(template, PipeDrawingDefaults.Dimensions(template),
-                template == 9 ? PipeDrawingDefaults.VesselBranches() : Array.Empty<VesselRadialPipes>(),
-                Array.Empty<ExpertPipes>());
+        internal static PipePreviewPart[] Drawing(int template)
+        {
+            return PipeTemplateModel.Build(template, PipeDrawingDefaults.Dimensions(template),
+                template == 9 ? PipeDrawingDefaults.VesselBranches() : [],
+                []);
+        }
 
         internal const int Width = 480;
         internal const int Height = 248;
         internal const float IsometricElevation = 24;
         internal const float IsometricAzimuth = 32;
 
-        internal static int[] Render(PipePreviewPart[] model, bool dark) =>
-            Draw(new Raster(Width, Height), model, dark, Camera(IsometricElevation, IsometricAzimuth));
+        internal static int[] Render(PipePreviewPart[] model, bool dark)
+        {
+            return Draw(new Raster(Width, Height), model, dark, Camera(IsometricElevation, IsometricAzimuth));
+        }
 
         internal static (Vector3 Right, Vector3 Up, Vector3 Eye) Camera(double inclination, double rotation)
         {
@@ -33,13 +37,18 @@ namespace SteelsCAM.Pipe
                 new Vector3(-sinA * cosE, sinE, cosA * cosE));
         }
 
-        internal static Vector3 PreviewLight((Vector3 Right, Vector3 Up, Vector3 Eye) camera) =>
-            Vector3.Normalize(-.45f * camera.Right + .75f * camera.Up + camera.Eye);
+        internal static Vector3 PreviewLight((Vector3 Right, Vector3 Up, Vector3 Eye) camera)
+        {
+            return Vector3.Normalize(-.45f * camera.Right + .75f * camera.Up + camera.Eye);
+        }
 
         internal readonly record struct PreviewLines(Color Outline, Color Edge, Color Guide, Color Reference, Color ReferenceOutline, float Dpi)
         {
             internal float GuideWidth => Dpi;
-            internal float EdgeWidth(bool highlighted) => (highlighted ? 2.5f : 1.35f) * Dpi;
+            internal float EdgeWidth(bool highlighted)
+            {
+                return (highlighted ? 2.5f : 1.35f) * Dpi;
+            }
         }
 
         internal static Matrix4x4 FitProjection(IReadOnlyList<PipePreviewPart> model,
@@ -58,7 +67,7 @@ namespace SteelsCAM.Pipe
             }
             else
             {
-                Vector2[] points = model.SelectMany(part => part.Vertices).Select(ToView).ToArray();
+                Vector2[] points = [.. model.SelectMany(part => part.Vertices).Select(ToView)];
                 float minX = points.Min(point => point.X);
                 float maxX = points.Max(point => point.X);
                 float minY = points.Min(point => point.Y);
@@ -74,7 +83,10 @@ namespace SteelsCAM.Pipe
                 right.Z * scale, -up.Z * scale, eye.Z * scale, 0,
                 width * .5f + panX - center.X * scale, height * .5f + panY + center.Y * scale, 0, 1);
 
-            Vector2 ToView(Vector3 point) => new(Vector3.Dot(right, point), Vector3.Dot(up, point));
+            Vector2 ToView(Vector3 point)
+            {
+                return new(Vector3.Dot(right, point), Vector3.Dot(up, point));
+            }
         }
 
         internal static int[] Draw(Raster renderer, IReadOnlyList<PipePreviewPart> model, bool dark,
@@ -129,7 +141,7 @@ namespace SteelsCAM.Pipe
                 float thickness = preview?.EdgeWidth(highlighted) ?? (highlighted ? 2.5f : 1.35f);
                 foreach (Vector3[] loop in part.RimLoops(!preview.HasValue || wireframe || highlighted))
                 {
-                    Vector3 previous = Project(loop[loop.Length - 1]);
+                    Vector3 previous = Project(loop[^1]);
                     foreach (Vector3 point in loop)
                     {
                         Vector3 next = Project(point);
@@ -170,7 +182,10 @@ namespace SteelsCAM.Pipe
             }
             return renderer.Pixels;
 
-            Vector3 Project(Vector3 point) => Vector3.Transform(point, transform);
+            Vector3 Project(Vector3 point)
+            {
+                return Vector3.Transform(point, transform);
+            }
 
             Vector3 Shade(Vector3 material, Vector3 normal, float brightness)
             {
@@ -180,43 +195,48 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        internal static Color Metal(int index, bool dark) => index switch
+        internal static Color Metal(int index, bool dark)
         {
-            1 => dark ? Color.FromArgb(105, 177, 220) : Color.FromArgb(60, 125, 172),
-            2 => dark ? Color.FromArgb(111, 189, 171) : Color.FromArgb(53, 132, 118),
-            3 => dark ? Color.FromArgb(226, 171, 118) : Color.FromArgb(169, 107, 56),
-            4 => dark ? Color.FromArgb(177, 160, 209) : Color.FromArgb(119, 102, 158),
-            _ => dark ? Color.FromArgb(163, 188, 213) : Color.FromArgb(99, 133, 161)
-        };
+            return index switch
+            {
+                1 => dark ? Color.FromArgb(105, 177, 220) : Color.FromArgb(60, 125, 172),
+                2 => dark ? Color.FromArgb(111, 189, 171) : Color.FromArgb(53, 132, 118),
+                3 => dark ? Color.FromArgb(226, 171, 118) : Color.FromArgb(169, 107, 56),
+                4 => dark ? Color.FromArgb(177, 160, 209) : Color.FromArgb(119, 102, 158),
+                _ => dark ? Color.FromArgb(163, 188, 213) : Color.FromArgb(99, 133, 161)
+            };
+        }
 
-        private static int Pack(Vector3 color) =>
-            unchecked((int)0xff000000) | (Channel(color.X) << 16) | (Channel(color.Y) << 8) | Channel(color.Z);
+        private static int Pack(Vector3 color)
+        {
+            return unchecked((int)0xff000000) | (Channel(color.X) << 16) | (Channel(color.Y) << 8) | Channel(color.Z);
+        }
 
-        private static int Channel(float value) => Math.Min(255, Math.Max(0, (int)value));
+        private static int Channel(float value)
+        {
+            return Math.Min(255, Math.Max(0, (int)value));
+        }
 
         internal sealed class Raster
         {
-            private readonly int width;
-            private readonly int height;
             private readonly float[] depth;
-            private readonly int[] pixels;
 
             internal Raster(int width, int height)
             {
-                this.width = width;
-                this.height = height;
+                Width = width;
+                Height = height;
                 depth = new float[checked(width * height)];
-                pixels = new int[depth.Length];
+                Pixels = new int[depth.Length];
             }
 
-            internal int Width => width;
-            internal int Height => height;
-            internal int[] Pixels => pixels;
+            internal int Width { get; }
+            internal int Height { get; }
+            internal int[] Pixels { get; }
 
             internal void Clear()
             {
                 Array.Fill(depth, float.NegativeInfinity);
-                Array.Clear(pixels);
+                Array.Clear(Pixels);
             }
 
             internal void Fill(Vector3 a, Vector3 b, Vector3 c, Vector3 shadeA, Vector3 shadeB, Vector3 shadeC)
@@ -230,16 +250,16 @@ namespace SteelsCAM.Pipe
                 }
 
                 int left = Math.Max(0, (int)Math.Floor(Math.Min(a.X, Math.Min(b.X, c.X))));
-                int right = Math.Min(width - 1, (int)Math.Ceiling(Math.Max(a.X, Math.Max(b.X, c.X))));
+                int right = Math.Min(Width - 1, (int)Math.Ceiling(Math.Max(a.X, Math.Max(b.X, c.X))));
                 int top = Math.Max(0, (int)Math.Floor(Math.Min(a.Y, Math.Min(b.Y, c.Y))));
-                int bottom = Math.Min(height - 1, (int)Math.Ceiling(Math.Max(a.Y, Math.Max(b.Y, c.Y))));
+                int bottom = Math.Min(Height - 1, (int)Math.Ceiling(Math.Max(a.Y, Math.Max(b.Y, c.Y))));
                 float invArea = 1 / area;
                 Vector3 shadeAB = shadeB - shadeA;
                 Vector3 shadeAC = shadeC - shadeA;
                 for (int y = top; y <= bottom; y++)
                 {
                     float dy = y + .5f - a.Y;
-                    int index = y * width + left;
+                    int index = y * Width + left;
                     for (int x = left; x <= right; x++, index++)
                     {
                         float dx = x + .5f - a.X;
@@ -257,7 +277,7 @@ namespace SteelsCAM.Pipe
                         }
 
                         depth[index] = z;
-                        pixels[index] = Pack(shadeA + u * shadeAB + v * shadeAC);
+                        Pixels[index] = Pack(shadeA + u * shadeAB + v * shadeAC);
                     }
                 }
             }
@@ -269,7 +289,7 @@ namespace SteelsCAM.Pipe
                 int steps = Math.Max(1, (int)Math.Ceiling(horizontal ? Math.Abs(delta.X) : Math.Abs(delta.Y)));
                 float first = 0;
                 float last = 1;
-                if (!Clip(a.X, delta.X, width, ref first, ref last) || !Clip(a.Y, delta.Y, height, ref first, ref last))
+                if (!Clip(a.X, delta.X, Width, ref first, ref last) || !Clip(a.Y, delta.Y, Height, ref first, ref last))
                 {
                     return;
                 }
@@ -290,15 +310,15 @@ namespace SteelsCAM.Pipe
                     {
                         int px = horizontal ? x : x + offset;
                         int py = horizontal ? y + offset : y;
-                        if ((uint)px >= (uint)width || (uint)py >= (uint)height)
+                        if ((uint)px >= (uint)Width || (uint)py >= (uint)Height)
                         {
                             continue;
                         }
 
-                        int index = py * width + px;
+                        int index = py * Width + px;
                         if (point.Z + .7f >= depth[index])
                         {
-                            pixels[index] = color;
+                            Pixels[index] = color;
                         }
                     }
                 }

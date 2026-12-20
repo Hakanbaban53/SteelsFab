@@ -2,55 +2,28 @@ using System.Runtime.CompilerServices;
 
 internal class Class2047
 {
-    [CompilerGenerated]
-    private double double_0;
-
-    [CompilerGenerated]
-    private string string_0;
-
-    [CompilerGenerated]
-    private string string_1;
-
+    [field: CompilerGenerated]
     public double Double_0
     {
         [CompilerGenerated]
-        get
-        {
-            return double_0;
-        }
-        [CompilerGenerated]
-        set
-        {
-            double_0 = value;
-        }
+        get; [CompilerGenerated]
+        set;
     }
 
+    [field: CompilerGenerated]
     public string String_0
     {
         [CompilerGenerated]
-        get
-        {
-            return string_0;
-        }
-        [CompilerGenerated]
-        set
-        {
-            string_0 = value;
-        }
+        get; [CompilerGenerated]
+        set;
     }
 
+    [field: CompilerGenerated]
     public string String_1
     {
         [CompilerGenerated]
-        get
-        {
-            return string_1;
-        }
-        [CompilerGenerated]
-        set
-        {
-            string_1 = value;
-        }
+        get; [CompilerGenerated]
+        set;
     }
 
     public Class2047(double double_1, string string_2, string string_3)

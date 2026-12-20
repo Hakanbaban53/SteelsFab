@@ -8,9 +8,9 @@ namespace SteelsCAM.CadCam
     {
         public static List<CloseShapeTool> GetOpenShapes(List<IDrawObject> list_0)
         {
-            list_0 = list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape).ToList();
+            list_0 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)];
             List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list_0, CommonConstants.CheckCloseShapeTolerance);
-            connectedShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
+            connectedShapes.ForEach(closeShapeTool_0 =>
             {
                 closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
             });
@@ -22,9 +22,9 @@ namespace SteelsCAM.CadCam
             List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list_0, CommonConstants.CheckCloseShapeTolerance);
             if (connectedShapes.IsNullOrEmpty())
             {
-                return new List<CloseShapeTool>();
+                return [];
             }
-            connectedShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
+            connectedShapes.ForEach(closeShapeTool_0 =>
             {
                 closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
             });
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            List<CloseShapeTool> list = new();
+            List<CloseShapeTool> list = [];
             foreach (CloseShapeTool item in list_0)
             {
                 if (item.CloseShapeParam.DrawingObjects.Count == 1)
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            List<CloseShapeTool> list = list_0.ToList();
+            List<CloseShapeTool> list = [.. list_0];
             for (int i = 0; i < list.Count; i++)
             {
                 CloseShapeTool closeShapeTool = list[i];
@@ -77,11 +77,7 @@ namespace SteelsCAM.CadCam
 
         private static bool smethod_0(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0.ObjectTypePresentingFor == CommonEnums.eShape.Point)
-            {
-                return idrawObject_0.ObjectType == CommonEnums.eShape.Circle;
-            }
-            return false;
+            return idrawObject_0.ObjectTypePresentingFor == CommonEnums.eShape.Point && idrawObject_0.ObjectType == CommonEnums.eShape.Circle;
         }
 
     }

@@ -16,10 +16,7 @@ namespace SteelsCAM.CadCam
 
         public double X
         {
-            get
-            {
-                return mX;
-            }
+            get => mX;
             set
             {
                 mX = value.RoundToThreePrecision();
@@ -29,10 +26,7 @@ namespace SteelsCAM.CadCam
 
         public double Y
         {
-            get
-            {
-                return mY;
-            }
+            get => mY;
             set
             {
                 mY = value.RoundToThreePrecision();
@@ -43,10 +37,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public double Thickness
         {
-            get
-            {
-                return mThickness;
-            }
+            get => mThickness;
             set
             {
                 mThickness = value;
@@ -57,10 +48,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint Point
         {
-            get
-            {
-                return new UnitPoint(mX, mY);
-            }
+            get => new UnitPoint(mX, mY);
             set
             {
                 mX = value.XWhole;
@@ -71,14 +59,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[1] { Point };
-            }
-            set
-            {
-                Point = value[0];
-            }
+            get => [Point]; set => Point = value[0];
         }
 
         public PointParameter()

@@ -4,10 +4,15 @@ namespace SteelsCAM.Pipe
 {
     internal static class PipeEditorText
     {
-        internal static string PipeText(string key) =>
-            Localization.LocalizedText.Get("Pipe." + key);
+        internal static string PipeText(string key)
+        {
+            return Localization.LocalizedText.Get("Pipe." + key);
+        }
 
-        internal static bool IsFinite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
+        internal static bool IsFinite(double value)
+        {
+            return !double.IsNaN(value) && !double.IsInfinity(value);
+        }
 
         internal static bool TryNumber(string text, out double value)
         {
@@ -24,6 +29,9 @@ namespace SteelsCAM.Pipe
             return false;
         }
 
-        internal static string Format(double value) => value.ToString("0.###", CultureInfo.CurrentUICulture);
+        internal static string Format(double value)
+        {
+            return value.ToString("0.###", CultureInfo.CurrentUICulture);
+        }
     }
 }

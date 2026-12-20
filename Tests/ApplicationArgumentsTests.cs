@@ -33,7 +33,7 @@ namespace SteelsCAM.Tests
             SimulatorArguments requested = new(path, "tr-TR", temporary, OpenFilePicker: false);
             ProcessStartInfo start = requested.CreateStartInfo();
             Assert.Equal(ApplicationPaths.SimulatorExecutable, start.FileName);
-            Assert.Equal(requested, SimulatorArguments.Parse(start.ArgumentList.ToArray()));
+            Assert.Equal(requested, SimulatorArguments.Parse([.. start.ArgumentList]));
         }
 
         [Fact]

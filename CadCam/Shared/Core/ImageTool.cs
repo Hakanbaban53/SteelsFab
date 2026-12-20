@@ -9,8 +9,6 @@ using SteelsCAM.CommonResources;
 using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
-using Av = Avalonia;
-using AvMedia = Avalonia.Media;
 using Avalonia;
 using Avalonia.Media;
 using SteelsCAM.DrawingGeometry;
@@ -47,7 +45,7 @@ namespace SteelsCAM.CadCam
                 return [];
             }
 
-            List<EndPointsInfo> endpoints = new();
+            List<EndPointsInfo> endpoints = [];
             for (int index = 0; index < points.Length; index++)
             {
                 endpoints.Add(new EndPointsInfo(points[index], points[(index + 1) % points.Length], ObjectType));
@@ -76,7 +74,7 @@ namespace SteelsCAM.CadCam
             method_0(target, canvas, target.StrokeWidth);
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, AvMedia.IBrush lineBrush, AvMedia.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
             method_0(target, canvas, strokeWidth);
         }
@@ -86,7 +84,7 @@ namespace SteelsCAM.CadCam
             return string.Format("{0}: {1}={2} | {3}={4} | {5}={6} | {7}={8}%", CustomResourceManager.GetUIMessage("IMAGE"), CustomResourceManager.GetUIMessage("NAME"), ImageParameter.FileName, CustomResourceManager.GetUIMessage("HEIGHT"), ImageParameter.FixedBoundingRectangle.Height, CustomResourceManager.GetUIMessage("WIDTH"), ImageParameter.FixedBoundingRectangle.Width, CustomResourceManager.GetUIMessage("TRANSPARENCY"), ImageParameter.Opacity.ToPercentage(2));
         }
 
-        public override DrawingGeometry.RectangleF GetRectangle()
+        public override RectangleF GetRectangle()
         {
             return ImageParameter.DisplayBoundingRectangle.GetRectangle();
         }
@@ -98,11 +96,7 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            if (ImageParameter == null)
-            {
-                return false;
-            }
-            return RectangleHelper.IsPointInsideRectangle(ImageParameter.DisplayBoundingRectangle, point);
+            return ImageParameter != null && RectangleHelper.IsPointInsideRectangle(ImageParameter.DisplayBoundingRectangle, point);
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
@@ -151,30 +145,30 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
         {
-            List<UnitPoint> points = GetPolylinePoints(isAllPoints: false).ToList();
+            List<UnitPoint> points = [.. GetPolylinePoints(isAllPoints: false)];
             return points.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, points);
         }
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(ImageParameter.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), ImageParameter.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(ImageParameter.Points.Min(unitPoint_0 => unitPoint_0.XWhole), ImageParameter.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(ImageParameter.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), ImageParameter.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(ImageParameter.Points.Max(unitPoint_0 => unitPoint_0.XWhole), ImageParameter.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
             {
-                List<UnitPoint> list2 = ShapeParam.Points.ToList();
+                List<UnitPoint> list2 = [.. ShapeParam.Points];
                 for (int i = 0; i < list2.Count; i++)
                 {
                     UnitPoint unitPoint_0 = list2[i];
-                    if (!list.Exists((ISnapPoint isnapPoint_0) => isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0)))
+                    if (!list.Exists(isnapPoint_0 => isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0)))
                     {
                         list.Add(new VertextSnapPoint(this, unitPoint_0));
                     }
@@ -189,19 +183,18 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
-            List<UnitPoint> list2 = ShapeParam.Points.ToList();
+            List<ISnapPoint> list = [];
+            List<UnitPoint> list2 = [.. ShapeParam.Points];
             for (int i = 0; i < list2.Count; i++)
             {
                 UnitPoint unitPoint_0 = list2[i];
-                if (!list.Exists((ISnapPoint isnapPoint_0) => isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0)))
+                if (!list.Exists(isnapPoint_0 => isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0)))
                 {
                     list.Add(new VertextSnapPoint(this, unitPoint_0));
                 }
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
-            list = new List<ISnapPoint>();
-            list.Add(new CenterSnapPoint(this, ImageParameter.DisplayBoundingRectangle.GetCenterPoint()));
+            list = [new CenterSnapPoint(this, ImageParameter.DisplayBoundingRectangle.GetCenterPoint())];
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
         }
 
@@ -226,7 +219,7 @@ namespace SteelsCAM.CadCam
             ImageParameter.CommitOpacity();
         }
 
-        internal void DrawRaster(AvMedia.DrawingContext context, AvMedia.IPen outline = null, bool rotate = true)
+        internal void DrawRaster(DrawingContext context, IPen outline = null, bool rotate = true)
         {
             if (GetRaster(rotate) is not { } raster)
             {
@@ -245,21 +238,18 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal AvMedia.Drawing RecordRaster()
+        internal Drawing RecordRaster()
         {
-            if (GetRaster(rotate: true) is not { Fill: not null } raster)
-            {
-                return null;
-            }
-
-            return new AvMedia.DrawingGroup
-            {
-                Transform = new AvMedia.MatrixTransform(raster.Rotation),
-                Children = { new AvMedia.GeometryDrawing { Brush = raster.Fill, Geometry = new AvMedia.RectangleGeometry(raster.Bounds) } }
+            return GetRaster(rotate: true) is not { Fill: not null } raster
+                ? null
+                : (Drawing)new DrawingGroup
+                {
+                Transform = new MatrixTransform(raster.Rotation),
+                Children = { new GeometryDrawing { Brush = raster.Fill, Geometry = new RectangleGeometry(raster.Bounds) } }
             };
         }
 
-        private (Av.Rect Bounds, Av.Matrix Rotation, AvMedia.ImageBrush Fill)? GetRaster(bool rotate)
+        private (Rect Bounds, Matrix Rotation, ImageBrush Fill)? GetRaster(bool rotate)
         {
             ImageParameter parameter = ImageParameter;
             if (parameter?.CanvasImage is not { } bitmap)
@@ -276,11 +266,11 @@ namespace SteelsCAM.CadCam
 
             double angle = parameter.RotationAngle;
             Matrix rotation = rotate && !double.IsNaN(angle)
-                ? Av.Matrix.CreateRotation(ConversionHelper.DegressToRadians(angle),
+                ? Matrix.CreateRotation(ConversionHelper.DegressToRadians(angle),
                     CanvasContour.ToContourPoint(parameter.DisplayBoundingRectangle.GetCenterPoint()))
-                : Av.Matrix.Identity;
+                : Matrix.Identity;
             ImageBrush fill = parameter.Opacity.GreaterOrEqualsInPrecision4(0.05)
-                ? new AvMedia.ImageBrush(bitmap) { Stretch = AvMedia.Stretch.Fill, Opacity = parameter.Opacity }
+                ? new ImageBrush(bitmap) { Stretch = Stretch.Fill, Opacity = parameter.Opacity }
                 : null;
             return (bounds, rotation, fill);
         }
@@ -293,7 +283,7 @@ namespace SteelsCAM.CadCam
             }
             SetMouseHover(isTrue: false);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
-            Pen outline = IsSelected || IsMouseHover ? new AvMedia.Pen(colors.GetBrush(colors.SelectedObjectColor), float_0) : null;
+            Pen outline = IsSelected || IsMouseHover ? new Pen(colors.GetBrush(colors.SelectedObjectColor), float_0) : null;
             DrawingGroup drawing = new();
             using (DrawingContext context = drawing.Open())
             {

@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ClearAllCommand : BaseCommand
     {
-        private DeleteCommand deleteCommand_0 = new();
+        private readonly DeleteCommand deleteCommand_0 = new();
 
         public ClearAllCommand(EventHandler eventHandler_0)
         {

@@ -10,7 +10,10 @@ namespace SteelsCAM.CadCam
 {
     public abstract partial class IDrawObject
     {
-        internal IEnumerable<EntityObject> GetSheetGeometry() => GetSheetGeometry(new HashSet<IDrawObject>(ReferenceEqualityComparer.Instance), new UnitPoint(0, 0), null);
+        internal IEnumerable<EntityObject> GetSheetGeometry()
+        {
+            return GetSheetGeometry(new HashSet<IDrawObject>(ReferenceEqualityComparer.Instance), new UnitPoint(0, 0), null);
+        }
 
         private IEnumerable<EntityObject> GetSheetGeometry(HashSet<IDrawObject> path, UnitPoint offset, short? color)
         {
@@ -66,12 +69,14 @@ namespace SteelsCAM.CadCam
             }
             finally
             {
-                path.Remove(this);
+                _ = path.Remove(this);
             }
 
-            IEnumerable<EntityObject> Expand(IEnumerable<IDrawObject> shapes, UnitPoint translation, short? operationColor) =>
-                shapes.SelectMany(shape => (shape ?? throw new InvalidDataException("The NEST sheet contains an empty contour."))
+            IEnumerable<EntityObject> Expand(IEnumerable<IDrawObject> shapes, UnitPoint translation, short? operationColor)
+            {
+                return shapes.SelectMany(shape => (shape ?? throw new InvalidDataException("The NEST sheet contains an empty contour."))
                     .GetSheetGeometry(path, translation, operationColor));
+            }
         }
 
         internal EntityObject ToDxf()
@@ -124,46 +129,73 @@ namespace SteelsCAM.CadCam
             string comment = DxfExportCompatibility.GetDxfComment(entity);
             if (comment != null && comment.StartsWith(markingPrefix, StringComparison.OrdinalIgnoreCase))
             {
-                shape.markingGroupId = comment.Substring(markingPrefix.Length);
+                shape.markingGroupId = comment[markingPrefix.Length..];
             }
 
             return shape;
         }
 
-        internal static UnitPoint Point(Vector3 value) => new(value.X, value.Y);
+        internal static UnitPoint Point(Vector3 value)
+        {
+            return new(value.X, value.Y);
+        }
     }
 
     public partial class LineParameter
     {
-        internal Line ToDxf() => DxfGeometry.CreateLine(mStartPoint, mEndPoint);
-        internal static LineParameter FromDxf(Line line) =>
-            new(IDrawObject.Point(line.StartPoint), IDrawObject.Point(line.EndPoint));
+        internal Line ToDxf()
+        {
+            return DxfGeometry.CreateLine(mStartPoint, mEndPoint);
+        }
+
+        internal static LineParameter FromDxf(Line line)
+        {
+            return new(IDrawObject.Point(line.StartPoint), IDrawObject.Point(line.EndPoint));
+        }
     }
 
     public partial class CircleParameter
     {
-        internal Circle ToDxf() => DxfGeometry.CreateCircle(mCenterPoint, mRadius);
-        internal static CircleParameter FromDxf(Circle circle) =>
-            new(IDrawObject.Point(circle.Center), circle.Radius);
+        internal Circle ToDxf()
+        {
+            return DxfGeometry.CreateCircle(mCenterPoint, mRadius);
+        }
+
+        internal static CircleParameter FromDxf(Circle circle)
+        {
+            return new(IDrawObject.Point(circle.Center), circle.Radius);
+        }
     }
 
     public partial class ArcParameter
     {
-        internal Arc ToDxf() => DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
-        internal static ArcParameter FromDxf(Arc arc) =>
-            new(IDrawObject.Point(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle);
+        internal Arc ToDxf()
+        {
+            return DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
+        }
+
+        internal static ArcParameter FromDxf(Arc arc)
+        {
+            return new(IDrawObject.Point(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle);
+        }
     }
 
     public partial class Arc3Parameter
     {
-        internal Arc ToDxf() => m_direction == CommonEnums.eArc3PDirection.kCW
+        internal Arc ToDxf()
+        {
+            return m_direction == CommonEnums.eArc3PDirection.kCW
             ? DxfGeometry.CreateArc(mCenterPoint, mRadius, mEndAngle, mStartAngle)
             : DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
+        }
     }
 
     public partial class RectangleParameter
     {
-        internal Polyline2D ToDxf() => new(new[] { mStartPoint, mFirstPoint, mEndPoint, mSecondPoint }.Select(DxfGeometry.ToVector), true);
+        internal Polyline2D ToDxf()
+        {
+            return new(new[] { mStartPoint, mFirstPoint, mEndPoint, mSecondPoint }.Select(DxfGeometry.ToVector), true);
+        }
     }
 
     public partial class PolyLineParameter
@@ -182,7 +214,7 @@ namespace SteelsCAM.CadCam
 
         internal static PolyLineParameter FromDxf(Polyline2D polyline)
         {
-            List<UnitPoint> points = polyline.Vertexes.Select(vertex => new UnitPoint(vertex.Position.X, vertex.Position.Y)).ToList();
+            List<UnitPoint> points = [.. polyline.Vertexes.Select(vertex => new UnitPoint(vertex.Position.X, vertex.Position.Y))];
             if (polyline.IsClosed && points.Count > 0)
             {
                 points.Add(points[0]);
@@ -209,9 +241,11 @@ namespace SteelsCAM.CadCam
             return ellipse;
         }
 
-        internal static EllipseParameter FromDxf(Ellipse ellipse) =>
-            new(IDrawObject.Point(ellipse.Center), ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
+        internal static EllipseParameter FromDxf(Ellipse ellipse)
+        {
+            return new(IDrawObject.Point(ellipse.Center), ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
                 ConversionHelper.DegressToRadians(ellipse.StartAngle),
                 ellipse.IsFullEllipse ? Math.PI * 2 : ConversionHelper.DegressToRadians(ellipse.EndAngle));
+        }
     }
 }

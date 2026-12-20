@@ -93,11 +93,16 @@ namespace SteelsCAM.CadCam.Scene3D
             Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-0.1f, -0.1f, -1)), LightColor(50)));
             AmbientLight = LightColor(30);
 
-            static Vector3 LightColor(byte level) => SceneMaterial.LinearRgb(Color.FromRgb(level, level, level));
+            static Vector3 LightColor(byte level)
+            {
+                return SceneMaterial.LinearRgb(Color.FromRgb(level, level, level));
+            }
         }
 
-        internal void AddMesh(SceneMesh mesh, SceneMaterial material) =>
+        internal void AddMesh(SceneMesh mesh, SceneMaterial material)
+        {
             Meshes.Add(new SceneMeshInstance(mesh, Matrix4x4.Identity, material, material));
+        }
 
         internal ViewportCamera Pose
         {
@@ -165,9 +170,15 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
-        internal void Zoom(double delta) => Pose = Pose.Zoom(delta, Pose.Target);
+        internal void Zoom(double delta)
+        {
+            Pose = Pose.Zoom(delta, Pose.Target);
+        }
 
-        internal void RememberInitialPose() => interaction.RememberInitialPose();
+        internal void RememberInitialPose()
+        {
+            interaction.RememberInitialPose();
+        }
 
         protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
         {
@@ -179,13 +190,21 @@ namespace SteelsCAM.CadCam.Scene3D
         protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
             base.OnPointerPressed(e);
-            Focus(NavigationMethod.Pointer);
+            _ = Focus(NavigationMethod.Pointer);
             MouseButton? button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
             {
                 PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
                 PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
                 PointerUpdateKind.RightButtonPressed => MouseButton.Right,
-                _ => (MouseButton?)null
+                PointerUpdateKind.XButton1Pressed => throw new NotImplementedException(),
+                PointerUpdateKind.XButton2Pressed => throw new NotImplementedException(),
+                PointerUpdateKind.LeftButtonReleased => throw new NotImplementedException(),
+                PointerUpdateKind.MiddleButtonReleased => throw new NotImplementedException(),
+                PointerUpdateKind.RightButtonReleased => throw new NotImplementedException(),
+                PointerUpdateKind.XButton1Released => throw new NotImplementedException(),
+                PointerUpdateKind.XButton2Released => throw new NotImplementedException(),
+                PointerUpdateKind.Other => throw new NotImplementedException(),
+                _ => null
             };
             if (button == null || !interaction.Press(e.GetPosition(this), button.Value, e.KeyModifiers, e.ClickCount))
             {
@@ -236,11 +255,17 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
-        protected override AutomationPeer OnCreateAutomationPeer() => new SceneSurfaceAutomationPeer(this);
+        protected override AutomationPeer OnCreateAutomationPeer()
+        {
+            return new SceneSurfaceAutomationPeer(this);
+        }
 
         private sealed class SceneSurfaceAutomationPeer(SceneSurface owner) : ControlAutomationPeer(owner)
         {
-            protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Pane;
+            protected override AutomationControlType GetAutomationControlTypeCore()
+            {
+                return AutomationControlType.Pane;
+            }
         }
 
         internal WriteableBitmap Frame { get; private set; }
@@ -270,27 +295,27 @@ namespace SteelsCAM.CadCam.Scene3D
             {
                 lastMeshes.Clear();
                 lastMeshes.AddRange(Meshes);
-                gpuMeshes = CanSubmitGpuFrame ? Meshes.ToArray() : [];
+                gpuMeshes = CanSubmitGpuFrame ? [.. Meshes] : [];
             }
             if (lightsChanged)
             {
                 lastLights.Clear();
                 lastLights.AddRange(Lights);
-                gpuLights = CanSubmitGpuFrame ? Lights.ToArray() : [];
+                gpuLights = CanSubmitGpuFrame ? [.. Lights] : [];
             }
             if (strokesChanged)
             {
                 lastStrokes.Clear();
                 lastStrokes.AddRange(Strokes);
-                gpuStrokes = CanSubmitGpuFrame ? Strokes.ToArray() : [];
+                gpuStrokes = CanSubmitGpuFrame ? [.. Strokes] : [];
             }
             if (CanSubmitGpuFrame && (changed || backendChanged))
             {
                 if (backendChanged)
                 {
-                    gpuMeshes = Meshes.ToArray();
-                    gpuLights = Lights.ToArray();
-                    gpuStrokes = Strokes.ToArray();
+                    gpuMeshes = [.. Meshes];
+                    gpuLights = [.. Lights];
+                    gpuStrokes = [.. Strokes];
                 }
                 SubmitGpuFrame(new SceneFrame(projection.ToSceneProjection(), gpuMeshes, gpuLights, AmbientLight,
                     gpuStrokes, StrokeInsertionIndex, (float)scale, BufferScope, CompletedMeshes, ContourMeshes));
@@ -361,8 +386,10 @@ namespace SteelsCAM.CadCam.Scene3D
         }
 
         private static IReadOnlyList<SceneMeshInstance> InsertTraceMeshes(IReadOnlyList<SceneMeshInstance> meshes, int index,
-            ReadOnlyMemory<SceneMeshInstance> completed, ReadOnlyMemory<SceneMeshInstance> contour) =>
-            completed.IsEmpty && contour.IsEmpty ? meshes : new SceneMeshSequence(meshes, index, completed, contour);
+            ReadOnlyMemory<SceneMeshInstance> completed, ReadOnlyMemory<SceneMeshInstance> contour)
+        {
+            return completed.IsEmpty && contour.IsEmpty ? meshes : new SceneMeshSequence(meshes, index, completed, contour);
+        }
 
         internal static SceneMeshInstance? BuildCpuStroke(ViewportProjection projection, SceneStroke stroke, float scale = 1)
         {
@@ -398,7 +425,7 @@ namespace SteelsCAM.CadCam.Scene3D
             Color color = Color.FromRgb((byte)MathF.Round(stroke.Color.X * 255), (byte)MathF.Round(stroke.Color.Y * 255),
                 (byte)MathF.Round(stroke.Color.Z * 255));
             SceneMaterial material = SceneMaterial.Emissive(color);
-            return new SceneMeshInstance(new SceneMesh(vertices.ToArray(), [], indices.ToArray()),
+            return new SceneMeshInstance(new SceneMesh([.. vertices], [], [.. indices]),
                 Matrix4x4.Identity, material, material, IncludeInFit: false);
         }
 

@@ -8,31 +8,22 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoMicroJoint : IUndoRedoBase
+    public class UndoRedoMicroJoint(string string_0, string string_1, List<IDrawObject> list_0, List<IDrawObject> list_1) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly string _camShapeUniqeId;
+        private readonly string _camShapeUniqeId = string_0;
 
         [ProtoMember(2)]
-        private readonly string _closeShapeId;
+        private readonly string _closeShapeId = string_1;
 
         [ProtoMember(3, AsReference = true)]
-        private List<IDrawObject> mWorking;
+        private readonly List<IDrawObject> mWorking = list_0;
 
         [ProtoMember(4, AsReference = true)]
-        private List<IDrawObject> mClone;
+        private readonly List<IDrawObject> mClone = list_1;
 
         [ProtoMember(5, AsReference = true)]
-        private List<IDrawObject> mUpdated;
-
-        public UndoRedoMicroJoint(string string_0, string string_1, List<IDrawObject> list_0, List<IDrawObject> list_1)
-        {
-            _camShapeUniqeId = string_0;
-            _closeShapeId = string_1;
-            mWorking = list_0;
-            mClone = list_1;
-            mUpdated = list_0.CloneWithSameId();
-        }
+        private readonly List<IDrawObject> mUpdated = list_0.CloneWithSameId();
 
         public bool DoUndo(ICanvas canvas)
         {

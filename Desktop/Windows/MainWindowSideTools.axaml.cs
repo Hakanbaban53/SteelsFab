@@ -13,8 +13,8 @@ namespace SteelsCAM.Desktop
     {
         private readonly CommandToolButton[] menus;
         private readonly (CommandToolButton Tool, Panel Origin, int Index, ContentControl Slot)[] bottomCommands;
-        private readonly List<CommandToolButton> commands = new();
-        private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = new();
+        private readonly List<CommandToolButton> commands = [];
+        private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = [];
         private CommandToolButton selectedCommand;
         private bool phone;
         private bool desktop = true;
@@ -210,7 +210,7 @@ namespace SteelsCAM.Desktop
             {
                 if (phone)
                 {
-                    origin.Children.Remove(tool);
+                    _ = origin.Children.Remove(tool);
                     slot.Content = tool;
                 }
                 else
@@ -241,10 +241,25 @@ namespace SteelsCAM.Desktop
             BottomGlobalTools.IsVisible = !desktop;
         }
 
-        private void BottomUpdates_Click(object sender, RoutedEventArgs e) => UpdateRequested?.Invoke(this, e);
-        private void BottomReportError_Click(object sender, RoutedEventArgs e) => ReportErrorRequested?.Invoke(this, e);
-        private void BottomAbout_Click(object sender, RoutedEventArgs e) => AboutRequested?.Invoke(this, e);
-        private void BottomTheme_Click(object sender, RoutedEventArgs e) => ThemeSelected?.Invoke((string)((Control)sender).Tag);
+        private void BottomUpdates_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateRequested?.Invoke(this, e);
+        }
+
+        private void BottomReportError_Click(object sender, RoutedEventArgs e)
+        {
+            ReportErrorRequested?.Invoke(this, e);
+        }
+
+        private void BottomAbout_Click(object sender, RoutedEventArgs e)
+        {
+            AboutRequested?.Invoke(this, e);
+        }
+
+        private void BottomTheme_Click(object sender, RoutedEventArgs e)
+        {
+            ThemeSelected?.Invoke((string)((Control)sender).Tag);
+        }
 
         internal void CloseMenus()
         {
@@ -318,6 +333,9 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        internal void InvokeClick() => OnClick();
+        internal void InvokeClick()
+        {
+            OnClick();
+        }
     }
 }

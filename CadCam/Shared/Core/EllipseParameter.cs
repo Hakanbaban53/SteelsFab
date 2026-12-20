@@ -23,10 +23,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("CenterPoint")]
         public UnitPoint CenterPoint
         {
-            get
-            {
-                return mCenterPoint;
-            }
+            get => mCenterPoint;
             set
             {
                 mCenterPoint = value;
@@ -40,10 +37,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("X_Radius_of_Ellipse")]
         public double XRadius
         {
-            get
-            {
-                return mXRadius;
-            }
+            get => mXRadius;
             set
             {
                 mXRadius = value;
@@ -57,10 +51,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("Y_Radius_of_Ellipse")]
         public double YRadius
         {
-            get
-            {
-                return mYRadius;
-            }
+            get => mYRadius;
             set
             {
                 mYRadius = value;
@@ -74,10 +65,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("Angle_of_Ellipse")]
         public double Angle
         {
-            get
-            {
-                return mAngle;
-            }
+            get => mAngle;
             set
             {
                 mAngle = value;
@@ -87,10 +75,7 @@ namespace SteelsCAM.CadCam
 
         public double StartAngleR
         {
-            get
-            {
-                return mStartAngleR;
-            }
+            get => mStartAngleR;
             set
             {
                 mStartAngleR = value;
@@ -100,10 +85,7 @@ namespace SteelsCAM.CadCam
 
         public double EndAngleR
         {
-            get
-            {
-                return mEndAngleR;
-            }
+            get => mEndAngleR;
             set
             {
                 mEndAngleR = value;
@@ -156,7 +138,7 @@ namespace SteelsCAM.CadCam
                 UnitPoint unitPoint2 = AnglePoint(90.0 + Angle, YRadius);
                 UnitPoint unitPoint3 = AnglePoint(180.0 + Angle, XRadius);
                 UnitPoint unitPoint4 = AnglePoint(270.0 + Angle, YRadius);
-                return new UnitPoint[5] { CenterPoint, unitPoint, unitPoint2, unitPoint3, unitPoint4 };
+                return [CenterPoint, unitPoint, unitPoint2, unitPoint3, unitPoint4];
             }
             set
             {
@@ -170,14 +152,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Ellipse")]
         public double Width
         {
-            get
-            {
-                return (mXRadius * 2.0).RoundToSmallPrecision();
-            }
-            set
-            {
-                XRadius = (value / 2.0).RoundToSmallPrecision();
-            }
+            get => (mXRadius * 2.0).RoundToSmallPrecision(); set => XRadius = (value / 2.0).RoundToSmallPrecision();
         }
 
         [LocalizedDescription("Height")]
@@ -185,14 +160,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Height")]
         public double Height
         {
-            get
-            {
-                return (mYRadius * 2.0).RoundToSmallPrecision();
-            }
-            set
-            {
-                YRadius = (value / 2.0).RoundToSmallPrecision();
-            }
+            get => (mYRadius * 2.0).RoundToSmallPrecision(); set => YRadius = (value / 2.0).RoundToSmallPrecision();
         }
 
         public UnitPoint GetRotatedStartPoint()

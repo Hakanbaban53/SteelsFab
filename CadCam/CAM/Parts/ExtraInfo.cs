@@ -12,18 +12,5 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         [ProtoMember(2)]
         public string Note1 { get; set; }
-
-        [ProtoAfterDeserialization]
-        private void method_0()
-        {
-            if (string.IsNullOrEmpty(Note))
-            {
-                Note = string.Empty;
-            }
-            if (string.IsNullOrEmpty(Note1))
-            {
-                Note1 = string.Empty;
-            }
-        }
     }
 }

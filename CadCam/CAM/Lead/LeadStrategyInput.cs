@@ -4,55 +4,28 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public class LeadStrategyInput
     {
-        [CompilerGenerated]
-        private CommonEnums.CuttingStrategy cuttingStrategy_0;
-
-        [CompilerGenerated]
-        private CommonEnums.AxisDirection axisDirection_0;
-
-        [CompilerGenerated]
-        private CommonEnums.AxisDirection axisDirection_1;
-
+        [field: CompilerGenerated]
         public CommonEnums.CuttingStrategy CuttingStrategy
         {
             [CompilerGenerated]
-            get
-            {
-                return cuttingStrategy_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                cuttingStrategy_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CommonEnums.AxisDirection XAxisDirection
         {
             [CompilerGenerated]
-            get
-            {
-                return axisDirection_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                axisDirection_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CommonEnums.AxisDirection YAxisDirection
         {
             [CompilerGenerated]
-            get
-            {
-                return axisDirection_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                axisDirection_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public LeadStrategyInput(CommonEnums.CuttingStrategy cuttingStrategy_1, CommonEnums.AxisDirection axisDirection_2, CommonEnums.AxisDirection axisDirection_3)

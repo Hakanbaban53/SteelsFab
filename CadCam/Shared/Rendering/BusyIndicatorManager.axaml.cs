@@ -80,16 +80,35 @@ namespace SteelsCAM.CadCam.Rendering
                 EventHandler current = Volatile.Read(ref cancelHandler);
                 if (current == value)
                 {
-                    Interlocked.CompareExchange(ref cancelHandler, null, current);
+                    _ = Interlocked.CompareExchange(ref cancelHandler, null, current);
                 }
             }
         }
 
-        public void SetTitle(string text) => Volatile.Write(ref title, text);
-        public void SetMessage(string text) => Volatile.Write(ref message, text);
-        public void SetProgress(int percentCompleted) => Volatile.Write(ref progress, percentCompleted);
-        public void Reset() => SetProgress(0);
-        public void Cancel() => Volatile.Read(ref cancelHandler)?.Invoke(this, EventArgs.Empty);
+        public void SetTitle(string text)
+        {
+            Volatile.Write(ref title, text);
+        }
+
+        public void SetMessage(string text)
+        {
+            Volatile.Write(ref message, text);
+        }
+
+        public void SetProgress(int percentCompleted)
+        {
+            Volatile.Write(ref progress, percentCompleted);
+        }
+
+        public void Reset()
+        {
+            SetProgress(0);
+        }
+
+        public void Cancel()
+        {
+            Volatile.Read(ref cancelHandler)?.Invoke(this, EventArgs.Empty);
+        }
 
         internal void RefreshText()
         {
@@ -149,7 +168,7 @@ namespace SteelsCAM.CadCam.Rendering
         private void ProgressCard_PointerPressed(object sender, PointerPressedEventArgs e)
         {
             if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed ||
-                e.Source is Visual origin && origin.FindAncestorOfType<Button>(includeSelf: true) != null)
+                (e.Source is Visual origin && origin.FindAncestorOfType<Button>(includeSelf: true) != null))
             {
                 return;
             }
@@ -180,6 +199,9 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private void CancelOperation_Click(object sender, RoutedEventArgs e) => Cancel();
+        private void CancelOperation_Click(object sender, RoutedEventArgs e)
+        {
+            Cancel();
+        }
     }
 }

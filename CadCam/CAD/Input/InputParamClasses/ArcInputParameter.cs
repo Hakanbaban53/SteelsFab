@@ -10,9 +10,6 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         protected UnitPoint mStartPoint = new(0.0, 0.0);
 
         protected UnitPoint mEndPoint = new(0.0, 0.0);
-
-        private CommonEnums.eArc3PDirection mDirection = CommonEnums.eArc3PDirection.kCCW;
-
         private double mStartAngle;
 
         private double mEndAngle;
@@ -25,14 +22,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public UnitPoint CenterPoint
         {
-            get
-            {
-                return mCenterPoint;
-            }
-            set
-            {
-                mCenterPoint = value;
-            }
+            get => mCenterPoint; set => mCenterPoint = value;
         }
 
         public UnitPoint StartPoint { get; set; }
@@ -40,17 +30,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         public UnitPoint EndPoint { get; set; }
 
         [LocalizedDisplayName("Direction")]
-        public CommonEnums.eArc3PDirection Direction
-        {
-            get
-            {
-                return mDirection;
-            }
-            set
-            {
-                mDirection = value;
-            }
-        }
+        public CommonEnums.eArc3PDirection Direction { get; set; } = CommonEnums.eArc3PDirection.kCCW;
 
         [LocalizedDisplayName("SweepAngle")]
         public double SweepAngle => GetSweep(StartAngle, EndAngle, Direction);
@@ -59,10 +39,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("StartAngle")]
         public double StartAngle
         {
-            get
-            {
-                return mStartAngle;
-            }
+            get => mStartAngle;
             set
             {
                 mStartAngle = value;
@@ -75,10 +52,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double EndAngle
         {
-            get
-            {
-                return mEndAngle;
-            }
+            get => mEndAngle;
             set
             {
                 mEndAngle = value;
@@ -91,10 +65,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("CenterPoint", "-X")]
         public double Xc
         {
-            get
-            {
-                return _Xc;
-            }
+            get => _Xc;
             set
             {
                 _Xc = value;
@@ -112,10 +83,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double Yc
         {
-            get
-            {
-                return _Yc;
-            }
+            get => _Yc;
             set
             {
                 _Yc = value;
@@ -134,10 +102,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("Radius")]
         public double Radius
         {
-            get
-            {
-                return _Radius;
-            }
+            get => _Radius;
             set
             {
                 if (!ParameterHelper.IsNegative(value))
@@ -153,10 +118,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("StartPoint", "-X")]
         public double Xs
         {
-            get
-            {
-                return mStartPoint.X;
-            }
+            get => mStartPoint.X;
             set
             {
                 mStartPoint = new UnitPoint(value, mStartPoint.YWhole);
@@ -168,10 +130,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double Ys
         {
-            get
-            {
-                return mStartPoint.Y;
-            }
+            get => mStartPoint.Y;
             set
             {
                 mStartPoint = new UnitPoint(mStartPoint.XWhole, value);
@@ -183,10 +142,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("EndPoint", "-X")]
         public double Xe
         {
-            get
-            {
-                return mEndPoint.X;
-            }
+            get => mEndPoint.X;
             set
             {
                 mEndPoint = new UnitPoint(value, mEndPoint.YWhole);
@@ -198,10 +154,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("EndPoint", "-Y")]
         public double Ye
         {
-            get
-            {
-                return mEndPoint.Y;
-            }
+            get => mEndPoint.Y;
             set
             {
                 mEndPoint = new UnitPoint(mEndPoint.XWhole, value);
@@ -293,11 +246,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             {
                 double num = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint2, ConversionHelper.DegressToRadians(0.0)));
                 double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint, unitPoint3, ConversionHelper.DegressToRadians(0.0)));
-                if (Direction == CommonEnums.eArc3PDirection.kCW && num2 <= num)
-                {
-                    return num2;
-                }
-                return num;
+                return Direction == CommonEnums.eArc3PDirection.kCW && num2 <= num ? num2 : num;
             }
             return mStartAngle;
         }
@@ -315,11 +264,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                 {
                     if (num2 < num)
                     {
-                        if (num - num2 > 0.1)
-                        {
-                            return num2 + 360.0;
-                        }
-                        return num2;
+                        return num - num2 > 0.1 ? num2 + 360.0 : num2;
                     }
                 }
                 else if (num2 <= num)
@@ -367,23 +312,15 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             mStartPoint = AnglePoint(startAngle);
             mEndPoint = AnglePoint(endAngle);
             UpdateStartEndPointLocal();
-            if (mStartAngle > mEndAngle)
-            {
-                Direction = CommonEnums.eArc3PDirection.kCW;
-            }
-            else
-            {
-                Direction = CommonEnums.eArc3PDirection.kCCW;
-            }
+            Direction = mStartAngle > mEndAngle ? CommonEnums.eArc3PDirection.kCW : CommonEnums.eArc3PDirection.kCCW;
         }
 
         public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
         {
             foreach (IDrawObject item in shapesToUpdate)
             {
-                if (item.ShapeParam is ArcParameter)
+                if (item.ShapeParam is ArcParameter arcParameter)
                 {
-                    ArcParameter arcParameter = (ArcParameter)item.ShapeParam;
                     UnitPoint centerPoint = arcParameter.CenterPoint;
                     double double_ = ParameterHelper.IsValidValue(Xc) ? Xc : arcParameter.CenterPoint.XWhole;
                     double double_2 = ParameterHelper.IsValidValue(Yc) ? Yc : arcParameter.CenterPoint.YWhole;
@@ -407,9 +344,8 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                     }
                     item.ShapeParam = arcParameter;
                 }
-                else if (item.ShapeParam is Arc3Parameter)
+                else if (item.ShapeParam is Arc3Parameter arc3Parameter)
                 {
-                    Arc3Parameter arc3Parameter = (Arc3Parameter)item.ShapeParam;
                     double double_3 = ParameterHelper.IsValidValue(Xc) ? Xc : arc3Parameter.CenterPoint.XWhole;
                     double double_4 = ParameterHelper.IsValidValue(Yc) ? Yc : arc3Parameter.CenterPoint.YWhole;
                     arc3Parameter.CenterPoint = new UnitPoint(double_3, double_4);

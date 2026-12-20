@@ -74,22 +74,25 @@ namespace DXFLibrary
             }
         }
 
-        private string ReadValue(int code, long position) => code switch
+        private string ReadValue(int code, long position)
         {
-            >= 0 and <= 9 or >= 100 and <= 102 or 105 or >= 300 and <= 309 or >= 320 and <= 369
-                or >= 390 and <= 399 or >= 410 and <= 419 or >= 430 and <= 439 or >= 470 and <= 481
-                or >= 1000 and <= 1003 or >= 1005 and <= 1009 => ReadText(position),
-            >= 10 and <= 59 or >= 110 and <= 149 or >= 210 and <= 239 or >= 460 and <= 469 or >= 1010 and <= 1059
-                => reader.ReadDouble().ToString("R", CultureInfo.InvariantCulture),
-            >= 60 and <= 79 or >= 170 and <= 179 or >= 270 and <= 289 or >= 370 and <= 389
-                or >= 400 and <= 409 or >= 1060 and <= 1070 => reader.ReadInt16().ToString(CultureInfo.InvariantCulture),
-            >= 90 and <= 99 or >= 420 and <= 429 or >= 440 and <= 459 or 1071
-                => reader.ReadInt32().ToString(CultureInfo.InvariantCulture),
-            >= 160 and <= 169 => reader.ReadInt64().ToString(CultureInfo.InvariantCulture),
-            >= 290 and <= 299 => reader.ReadByte().ToString(CultureInfo.InvariantCulture),
-            >= 310 and <= 319 or 1004 => ReadChunk(),
-            _ => throw ReadError(position)
-        };
+            return code switch
+            {
+                (>= 0 and <= 9) or (>= 100 and <= 102) or 105 or (>= 300 and <= 309) or (>= 320 and <= 369)
+                    or (>= 390 and <= 399) or (>= 410 and <= 419) or (>= 430 and <= 439) or (>= 470 and <= 481)
+                    or (>= 1000 and <= 1003) or (>= 1005 and <= 1009) => ReadText(position),
+                (>= 10 and <= 59) or (>= 110 and <= 149) or (>= 210 and <= 239) or (>= 460 and <= 469) or (>= 1010 and <= 1059)
+                    => reader.ReadDouble().ToString("R", CultureInfo.InvariantCulture),
+                (>= 60 and <= 79) or (>= 170 and <= 179) or (>= 270 and <= 289) or (>= 370 and <= 389)
+                    or (>= 400 and <= 409) or (>= 1060 and <= 1070) => reader.ReadInt16().ToString(CultureInfo.InvariantCulture),
+                (>= 90 and <= 99) or (>= 420 and <= 429) or (>= 440 and <= 459) or 1071
+                    => reader.ReadInt32().ToString(CultureInfo.InvariantCulture),
+                >= 160 and <= 169 => reader.ReadInt64().ToString(CultureInfo.InvariantCulture),
+                >= 290 and <= 299 => reader.ReadByte().ToString(CultureInfo.InvariantCulture),
+                (>= 310 and <= 319) or 1004 => ReadChunk(),
+                _ => throw ReadError(position)
+            };
+        }
 
         private string ReadText(long position)
         {
@@ -113,8 +116,10 @@ namespace DXFLibrary
             return Convert.ToHexString(chunk);
         }
 
-        private static InvalidDataException ReadError(long position, Exception inner = null) =>
-            new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidBinary"), position), inner);
+        private static InvalidDataException ReadError(long position, Exception inner = null)
+        {
+            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidBinary"), position), inner);
+        }
 
         protected override void Dispose(bool disposing)
         {

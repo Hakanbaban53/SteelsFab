@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam
                 string message = GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey
                     ? "Ayarlar kaydedilemedi. Girilen değerleri ve profil dosyasına erişimi kontrol edin."
                     : "Settings could not be saved. Check the entered values and access to the profile file.";
-                Common.ShowMessage(message, CommonFunction.GetUIMessage("ERROR"),
+                _ = Common.ShowMessage(message, CommonFunction.GetUIMessage("ERROR"),
                     MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return false;
             }

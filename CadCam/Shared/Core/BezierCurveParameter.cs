@@ -1,21 +1,18 @@
 namespace SteelsCAM.CadCam
 {
-    public class BezierCurveParameter : IShapeParameter
+    public class BezierCurveParameter(UnitPoint startPoint, UnitPoint controlPoint1, UnitPoint controlPoint2, UnitPoint endPoint) : IShapeParameter
     {
-        private UnitPoint mStartPoint;
+        private UnitPoint mStartPoint = startPoint;
 
-        private UnitPoint mEndPoint;
+        private UnitPoint mEndPoint = endPoint;
 
-        private UnitPoint mCtrlPoint1;
+        private UnitPoint mCtrlPoint1 = controlPoint1;
 
-        private UnitPoint mCtrlPoint2;
+        private UnitPoint mCtrlPoint2 = controlPoint2;
 
         public UnitPoint StartPoint
         {
-            get
-            {
-                return mStartPoint;
-            }
+            get => mStartPoint;
             set
             {
                 mStartPoint = value;
@@ -25,10 +22,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint EndPoint
         {
-            get
-            {
-                return mEndPoint;
-            }
+            get => mEndPoint;
             set
             {
                 mEndPoint = value;
@@ -38,10 +32,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint ControlPoint1
         {
-            get
-            {
-                return mCtrlPoint1;
-            }
+            get => mCtrlPoint1;
             set
             {
                 mCtrlPoint1 = value;
@@ -51,10 +42,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint ControlPoint2
         {
-            get
-            {
-                return mCtrlPoint2;
-            }
+            get => mCtrlPoint2;
             set
             {
                 mCtrlPoint2 = value;
@@ -64,10 +52,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[4] { mStartPoint, mCtrlPoint1, mCtrlPoint2, mEndPoint };
-            }
+            get => [mStartPoint, mCtrlPoint1, mCtrlPoint2, mEndPoint];
             set
             {
                 mStartPoint = value[0];
@@ -78,14 +63,6 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public BezierCurveParameter(UnitPoint startPoint, UnitPoint controlPoint1, UnitPoint controlPoint2, UnitPoint endPoint)
-        {
-            mStartPoint = startPoint;
-            mEndPoint = endPoint;
-            mCtrlPoint1 = controlPoint1;
-            mCtrlPoint2 = controlPoint2;
-        }
-
         public BezierCurveParameter(BezierCurveParameter bezierCurveParam)
             : this(bezierCurveParam.StartPoint, bezierCurveParam.mCtrlPoint1, bezierCurveParam.mCtrlPoint2, bezierCurveParam.mEndPoint)
         {
@@ -93,9 +70,7 @@ namespace SteelsCAM.CadCam
 
         public override void ChangeParameterOrder()
         {
-            UnitPoint startPoint = StartPoint;
-            StartPoint = EndPoint;
-            EndPoint = startPoint;
+            (EndPoint, StartPoint) = (StartPoint, EndPoint);
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)

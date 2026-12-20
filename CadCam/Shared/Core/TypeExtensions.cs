@@ -24,12 +24,12 @@ namespace SteelsCAM.CadCam
 
             public IEnumerable<int?> method_0(T gparam_0)
             {
-                return regex_0.Matches(func_0(gparam_0)).Cast<Match>().Select((Func<Match, int?>)((Match match_0) => match_0.Value.Length));
+                return regex_0.Matches(func_0(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length));
             }
 
             public string method_1(T gparam_0)
             {
-                return regex_0.Replace(func_0(gparam_0), (Match match_0) => match_0.Value.PadLeft(int_0, '0'));
+                return regex_0.Replace(func_0(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0'));
             }
         }
 
@@ -44,25 +44,24 @@ namespace SteelsCAM.CadCam
 
             public IEnumerable<int?> method_0(T gparam_0)
             {
-                return regex_0.Matches(func_0(gparam_0)).Cast<Match>().Select((Func<Match, int?>)((Match match_0) => match_0.Value.Length));
+                return regex_0.Matches(func_0(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length));
             }
 
             public string method_1(T gparam_0)
             {
-                return regex_0.Replace(func_0(gparam_0), (Match match_0) => match_0.Value.PadLeft(int_0, '0'));
+                return regex_0.Replace(func_0(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0'));
             }
         }
 
         public static List<T> ToListExtended<T>(this T[] gparam_0)
         {
-            List<T> list = new();
-            list.AddRange(gparam_0.Select((T result) => result));
+            List<T> list = [.. gparam_0.Select(result => result)];
             return list;
         }
 
         private static List<IDrawObject> smethod_1(List<IDrawObject> list_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (IDrawObject item in list_0)
             {
                 CommonEnums.eShape objectType = item.ObjectType;
@@ -95,13 +94,13 @@ namespace SteelsCAM.CadCam
 
         public static List<IDrawObject> GetFilterCloseShapeIDrawObjects(this List<IDrawObject> list_0)
         {
-            return list_0.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.eShape.Remnant && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape).ToList();
+            return [.. list_0.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.MText && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.ErrorTool && idrawObject_0.ObjectType != CommonEnums.eShape.Remnant && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape)];
         }
 
         private static List<IDrawObject> smethod_2(List<IDrawObject> list_0, bool preserveOperations = false)
         {
-            List<IDrawObject> list = new();
-            List<IDrawObject> list2 = new();
+            List<IDrawObject> list = [];
+            List<IDrawObject> list2 = [];
             foreach (IDrawObject item in list_0)
             {
                 if (!item.IsProductionGeometry)
@@ -118,7 +117,7 @@ namespace SteelsCAM.CadCam
                     list2.Add(item);
                 }
             }
-            List<IDrawObject> list3 = preserveOperations ? list.SelectMany(smethod_4).ToList() : smethod_3(list);
+            List<IDrawObject> list3 = preserveOperations ? [.. list.SelectMany(smethod_4)] : smethod_3(list);
             if (!list3.IsNullOrEmpty())
             {
                 list2.AddRange(list3);
@@ -128,7 +127,7 @@ namespace SteelsCAM.CadCam
 
         private static List<IDrawObject> smethod_3(List<IDrawObject> list_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (IDrawObject item in list_0)
             {
                 List<IDrawObject> list2 = smethod_4(item);
@@ -142,8 +141,8 @@ namespace SteelsCAM.CadCam
 
         private static List<IDrawObject> smethod_4(IDrawObject idrawObject_0)
         {
-            List<IDrawObject> list = new();
-            if (!(idrawObject_0.ShapeParam is InsertParameter { InsertObjects: var insertObjects }))
+            List<IDrawObject> list = [];
+            if (idrawObject_0.ShapeParam is not InsertParameter { InsertObjects: var insertObjects })
             {
                 return list;
             }
@@ -171,17 +170,19 @@ namespace SteelsCAM.CadCam
             return smethod_2(list_0);
         }
 
-        internal static List<IDrawObject> ExpandInsertsForTransfer(this List<IDrawObject> drawing) =>
-            smethod_2(drawing, preserveOperations: true);
+        internal static List<IDrawObject> ExpandInsertsForTransfer(this List<IDrawObject> drawing)
+        {
+            return smethod_2(drawing, preserveOperations: true);
+        }
 
         public static List<IDrawObject> CloneWithSameId(this List<IDrawObject> list_0)
         {
-            return list_0.Select((IDrawObject idrawObject_0) =>
+            return [.. list_0.Select(idrawObject_0 =>
             {
                 IDrawObject drawObject = idrawObject_0.Clone();
                 drawObject.Id = idrawObject_0.Id;
                 return drawObject;
-            }).ToList();
+            })];
         }
 
         public static void WriteGcodeLine(this StreamWriter streamWriter_0, string string_0)
@@ -191,11 +192,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsNullOrEmpty(this StringBuilder stringBuilder_0)
         {
-            if (stringBuilder_0 == null)
-            {
-                return true;
-            }
-            return stringBuilder_0.Length <= 0;
+            return stringBuilder_0 == null || stringBuilder_0.Length <= 0;
         }
 
         public static double ToPercentage(this double double_1, int int_0)
@@ -224,7 +221,7 @@ namespace SteelsCAM.CadCam
             {
                 return list_0.CloneWithSameId();
             }
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (IDrawObject item in list_0)
             {
                 IDrawObject drawObject = item.Clone();
@@ -322,15 +319,15 @@ namespace SteelsCAM.CadCam
         public static IEnumerable<T> OrderByNatural<T>(this IEnumerable<T> ienumerable_0, Func<T, string> func_3, StringComparer stringComparer_0 = null)
         {
             Regex regex_0 = new("\\d+", RegexOptions.Compiled);
-            int int_0 = ienumerable_0.SelectMany((T gparam_0) => regex_0.Matches(func_3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)((Match match_0) => match_0.Value.Length))).Max() ?? 0;
-            return ienumerable_0.OrderBy((T gparam_0) => regex_0.Replace(func_3(gparam_0), (Match match_0) => match_0.Value.PadLeft(int_0, '0')), stringComparer_0 ?? StringComparer.CurrentCulture);
+            int int_0 = ienumerable_0.SelectMany(gparam_0 => regex_0.Matches(func_3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length))).Max() ?? 0;
+            return ienumerable_0.OrderBy(gparam_0 => regex_0.Replace(func_3(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0')), stringComparer_0 ?? StringComparer.CurrentCulture);
         }
 
         public static IEnumerable<T> OrderByNaturalDescending<T>(this IEnumerable<T> ienumerable_0, Func<T, string> func_3, StringComparer stringComparer_0 = null)
         {
             Regex regex_0 = new("\\d+", RegexOptions.Compiled);
-            int int_0 = ienumerable_0.SelectMany((T gparam_0) => regex_0.Matches(func_3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)((Match match_0) => match_0.Value.Length))).Max() ?? 0;
-            return ienumerable_0.OrderByDescending((T gparam_0) => regex_0.Replace(func_3(gparam_0), (Match match_0) => match_0.Value.PadLeft(int_0, '0')), stringComparer_0 ?? StringComparer.CurrentCulture);
+            int int_0 = ienumerable_0.SelectMany(gparam_0 => regex_0.Matches(func_3(gparam_0)).Cast<Match>().Select((Func<Match, int?>)(match_0 => match_0.Value.Length))).Max() ?? 0;
+            return ienumerable_0.OrderByDescending(gparam_0 => regex_0.Replace(func_3(gparam_0), match_0 => match_0.Value.PadLeft(int_0, '0')), stringComparer_0 ?? StringComparer.CurrentCulture);
         }
 
         public static bool IsNullOrEmpty(this ConnectionDataContainer connectionDataContainer_0)
@@ -340,16 +337,12 @@ namespace SteelsCAM.CadCam
 
         public static bool IsNullOrEmpty<T>(this IEnumerable<T> ienumerable_0)
         {
-            if (ienumerable_0 == null)
-            {
-                return true;
-            }
-            return !ienumerable_0.Any();
+            return ienumerable_0 == null || !ienumerable_0.Any();
         }
 
         public static List<T> ToList<T>(this T[] gparam_0)
         {
-            List<T> list = new();
+            List<T> list = [];
             foreach (T val in gparam_0)
             {
                 if (val != null)
@@ -362,11 +355,7 @@ namespace SteelsCAM.CadCam
 
         public static HashSet<T> ToHashSet<T>(this IEnumerable<T> ienumerable_0)
         {
-            HashSet<T> hashSet = new();
-            foreach (T item in ienumerable_0)
-            {
-                hashSet.Add(item);
-            }
+            HashSet<T> hashSet = [.. ienumerable_0];
             return hashSet;
         }
 
@@ -377,21 +366,17 @@ namespace SteelsCAM.CadCam
 
         public static bool IsCancelled(this CancellationToken cancellationToken_0)
         {
-            if (!cancellationToken_0.CanBeCanceled)
-            {
-                return false;
-            }
-            return cancellationToken_0.IsCancellationRequested;
+            return cancellationToken_0.CanBeCanceled && cancellationToken_0.IsCancellationRequested;
         }
 
         public static List<IDrawObject> ExcludeDrawingObjects(this List<IDrawObject> list_0, params CommonEnums.eShape[] eShape_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             if (list_0.IsNullOrEmpty())
             {
                 return list;
             }
-            HashSet<CommonEnums.eShape> hashSet = eShape_0.ToHashSet();
+            HashSet<CommonEnums.eShape> hashSet = [.. eShape_0];
             foreach (IDrawObject item in list_0)
             {
                 if (!hashSet.Contains(item.ObjectType))
@@ -404,12 +389,12 @@ namespace SteelsCAM.CadCam
 
         public static List<IDrawObject> ExcludeDrawingObjects(this List<IDrawObject> list_0, params CommonEnums.eOperationMode[] eOperationMode_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             if (list_0.IsNullOrEmpty())
             {
                 return list;
             }
-            HashSet<CommonEnums.eOperationMode> hashSet = eOperationMode_0.ToHashSet();
+            HashSet<CommonEnums.eOperationMode> hashSet = [.. eOperationMode_0];
             foreach (IDrawObject item in list_0)
             {
                 if (!hashSet.Contains(item.OperationMode.Mode))
@@ -422,9 +407,9 @@ namespace SteelsCAM.CadCam
 
         public static void FilterShapes(this List<IDrawObject> list_0, out List<IDrawObject> list_1, out List<IDrawObject> list_2, out List<IDrawObject> list_3)
         {
-            list_1 = new List<IDrawObject>();
-            list_2 = new List<IDrawObject>();
-            list_3 = new List<IDrawObject>();
+            list_1 = [];
+            list_2 = [];
+            list_3 = [];
             foreach (IDrawObject item in list_0)
             {
                 switch (item.OperationMode.Mode)
@@ -444,9 +429,9 @@ namespace SteelsCAM.CadCam
 
         public static void FilterShapes(this List<CloseShapeTool> list_0, out List<CloseShapeTool> list_1, out List<CloseShapeTool> list_2, out List<CloseShapeTool> list_3)
         {
-            list_1 = new List<CloseShapeTool>();
-            list_2 = new List<CloseShapeTool>();
-            list_3 = new List<CloseShapeTool>();
+            list_1 = [];
+            list_2 = [];
+            list_3 = [];
             foreach (CloseShapeTool item in list_0)
             {
                 switch (item.OperationMode.Mode)
@@ -477,7 +462,7 @@ namespace SteelsCAM.CadCam
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     IDrawObject idrawObject_0 = list_0[i];
-                    IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault((IDrawObject d) => d.Id.Equals(idrawObject_0.Id));
+                    IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(d => d.Id.Equals(idrawObject_0.Id));
                     if (!drawObject.ShapeParam.HasBevel() || drawObject.BevelObjects == null)
                     {
                         continue;

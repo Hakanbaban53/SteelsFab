@@ -48,7 +48,7 @@ namespace SteelsCAM.Desktop
                 return false;
             }
 
-            AddPart parts = new(camCanvas, camCanvas.PartsCollection.ToList())
+            AddPart parts = new(camCanvas, [.. camCanvas.PartsCollection])
             {
                 JobSettings = draft,
                 JobStock = options.PreparedStock
@@ -181,14 +181,9 @@ namespace SteelsCAM.Desktop
 
         private async Task ShowCamJobMessage(string text, string title, IconKind icon)
         {
-            if (OwnerWindow is { } owner)
-            {
-                DialogHelper.ShowMessage(owner, text, title, Buttons.Ok, icon);
-            }
-            else
-            {
-                await ShowWorkspaceMessage(text, title, Buttons.Ok, icon);
-            }
+            _ = OwnerWindow is { } owner
+                ? DialogHelper.ShowMessage(owner, text, title, Buttons.Ok, icon)
+                : await ShowWorkspaceMessage(text, title, Buttons.Ok, icon);
         }
 
         private bool openingCamDocument;
@@ -222,7 +217,7 @@ namespace SteelsCAM.Desktop
                 finally
                 {
                     workspace.IsEnabled = true;
-                    previousFocus?.Focus();
+                    _ = (previousFocus?.Focus());
                 }
                 if (files.Count == 0)
                 {
@@ -368,7 +363,7 @@ namespace SteelsCAM.Desktop
                         string name = Path.GetFileName(file.Name);
                         if (!FileManager.HasSupportedExtension(name, AddPart.SupportedPartFileTypes()))
                         {
-                            await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning);
+                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning);
                             continue;
                         }
                         if (await PreviewImportedFile(form, file, name, AddPart.SupportedPartFileTypes(), "ImportedParts") is { } path)
@@ -381,7 +376,7 @@ namespace SteelsCAM.Desktop
                         ExceptionHelper.LogError(error);
                         if (form.IsAttachedToVisualTree())
                         {
-                            await ShowWorkspaceMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), form.Title, Buttons.Ok, IconKind.Error);
+                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), form.Title, Buttons.Ok, IconKind.Error);
                         }
                     }
                 }
@@ -429,7 +424,7 @@ namespace SteelsCAM.Desktop
                 }
 
                 string destination = Path.Combine(ApplicationPaths.ProfileRoot, profileFolder, Convert.ToHexString(hash));
-                Directory.CreateDirectory(destination);
+                _ = Directory.CreateDirectory(destination);
                 string path = Path.Combine(destination, name);
                 if (!File.Exists(path))
                 {

@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 CommonCanvas wPFCommonCanvas = canvas as CommonCanvas;
                 double double_ = (360.0 - _degree) % 360.0;
-                wPFCommonCanvas.MCommandHelper.HandleRotate(double_, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _lstshapeIds.Contains(idrawObject_0.Id) : _lstshapeIds.Contains((idrawObject_0 as CAMShapeTool).UniqueID)));
+                wPFCommonCanvas.MCommandHelper.HandleRotate(double_, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _lstshapeIds.Contains(idrawObject_0.Id) : _lstshapeIds.Contains((idrawObject_0 as CAMShapeTool).UniqueID)));
                 return true;
             }
             return method_0(canvas.DataModel);
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             if (canvas is CommonCanvas)
             {
                 CommonCanvas wPFCommonCanvas = canvas as CommonCanvas;
-                wPFCommonCanvas.MCommandHelper.HandleRotate(_degree, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _lstshapeIds.Contains(idrawObject_0.Id) : _lstshapeIds.Contains((idrawObject_0 as CAMShapeTool).UniqueID)));
+                wPFCommonCanvas.MCommandHelper.HandleRotate(_degree, _referencePoint, wPFCommonCanvas.DataModel.DrawingObjects.FindAll(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _lstshapeIds.Contains(idrawObject_0.Id) : _lstshapeIds.Contains((idrawObject_0 as CAMShapeTool).UniqueID)));
                 return true;
             }
             return method_1(canvas.DataModel);
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 Predicate<IDrawObject> predicate = null;
                 string string_0 = enumerator.Current;
                 List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
-                predicate = (IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? idrawObject_0.Id.Equals(string_0) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
+                predicate = idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
                 IDrawObject drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 Predicate<IDrawObject> predicate = null;
                 string string_0 = enumerator.Current;
                 List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
-                predicate = (IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? idrawObject_0.Id.Equals(string_0) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
+                predicate = idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
                 IDrawObject drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {

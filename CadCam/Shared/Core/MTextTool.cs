@@ -31,11 +31,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new MTextParameter(mtextParameter_0);
         }
 
-        private MTextTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new MTextParameter(unitPoint_0);
-        }
-
         public static MTextTool GetMText(MTextParameter mtextParameter_0)
         {
             return new MTextTool(mtextParameter_0);
@@ -103,7 +98,7 @@ namespace SteelsCAM.CadCam
         {
             if (MTextParam.lstShapePolyLines.Count > 0)
             {
-                MTextParam.lstShapePolyLines.ForEach((IDrawObject idrawObject_0) =>
+                MTextParam.lstShapePolyLines.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
                 });
@@ -128,12 +123,12 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(MTextParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), MTextParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(MTextParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), MTextParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(MTextParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), MTextParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(MTextParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), MTextParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)
@@ -171,12 +166,12 @@ namespace SteelsCAM.CadCam
                 CalculatePoints();
             }
             List<IDrawObject> lstShapePolyLines = MTextParam.lstShapePolyLines;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             foreach (IDrawObject item in lstShapePolyLines)
             {
                 list.AddRange(item.ShapeParam.Points);
             }
-            return list.ToArray();
+            return [.. list];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -200,20 +195,22 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            return new List<EndPointsInfo>();
+            return [];
         }
 
         private string DxfContent => MTextParam.ContainsDxfFormatting ? MTextParam.Text : DXFLibrary.MText.EncodePlainText(MTextParam.Text ?? string.Empty);
 
-        public override EntityObject GetNetDXFEntity() => new netDxf.Entities.MText
+        public override EntityObject GetNetDXFEntity()
         {
-            Position = new Vector3(MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole, 0),
-            Rotation = MTextParam.Angle,
-            Height = MTextParam.FontSize,
-            Color = new AciColor(OperationMode.ToColorCode()),
-            AttachmentPoint = MTextAttachmentPoint.TopLeft,
-            Value = DxfContent
-        };
-
+            return new netDxf.Entities.MText
+            {
+                Position = new Vector3(MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole, 0),
+                Rotation = MTextParam.Angle,
+                Height = MTextParam.FontSize,
+                Color = new AciColor(OperationMode.ToColorCode()),
+                AttachmentPoint = MTextAttachmentPoint.TopLeft,
+                Value = DxfContent
+            };
+        }
     }
 }

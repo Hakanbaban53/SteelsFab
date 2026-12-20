@@ -9,16 +9,12 @@ namespace SteelsCAM.CadCam
     {
         public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
         {
-            if (!(sourceType == typeof(string)))
-            {
-                return base.CanConvertFrom(context, sourceType);
-            }
-            return true;
+            return sourceType == typeof(string) || base.CanConvertFrom(context, sourceType);
         }
 
         public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
         {
-            if (!(value is string))
+            if (value is not string)
             {
                 return base.ConvertFrom(context, Thread.CurrentThread.CurrentUICulture, value);
             }
@@ -31,11 +27,7 @@ namespace SteelsCAM.CadCam
             {
                 throw new FormatException("ROTATION_VALUE_MESSAGE", innerException);
             }
-            if (num < -36000.0 || num > 36000.0)
-            {
-                throw new FormatException("ROTATION_VALUE_MESSAGE");
-            }
-            return num;
+            return num is < -36000.0 or > 36000.0 ? throw new FormatException("ROTATION_VALUE_MESSAGE") : (object)num;
         }
 
         public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
@@ -44,11 +36,9 @@ namespace SteelsCAM.CadCam
             {
                 throw new ArgumentNullException("destinationType");
             }
-            if (destinationType == typeof(string))
-            {
-                return ((double)Convert.ToSingle(value, Thread.CurrentThread.CurrentUICulture)).ToString();
-            }
-            return base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
+            return destinationType == typeof(string)
+                ? ((double)Convert.ToSingle(value, Thread.CurrentThread.CurrentUICulture)).ToString()
+                : base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
         }
     }
 }

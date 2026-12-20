@@ -4,50 +4,22 @@ namespace SteelsCAM.CadCam
 {
     public class ConnectionStatus
     {
-        [CompilerGenerated]
-        private bool bool_0;
+        public bool IsConnected => IsFirstPointConnected && IsLastPointConnected;
 
-        [CompilerGenerated]
-        private bool bool_1;
-
-        public bool IsConnected
-        {
-            get
-            {
-                if (IsFirstPointConnected)
-                {
-                    return IsLastPointConnected;
-                }
-                return false;
-            }
-        }
-
+        [field: CompilerGenerated]
         public bool IsFirstPointConnected
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool IsLastPointConnected
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

@@ -10,55 +10,28 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ExtendBevelCommand : BaseCommand
     {
-
-        [CompilerGenerated]
-        private CAMShapeTool camshapeTool_0;
-        [CompilerGenerated]
-        private ExtendBevelObjectDetail extendBevelObjectDetail_0;
-
-        [CompilerGenerated]
-        private ExtendBevelObjectDetail extendBevelObjectDetail_1;
-
+        [field: CompilerGenerated]
         private CAMShapeTool CamShape
         {
             [CompilerGenerated]
-            get
-            {
-                return camshapeTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                camshapeTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private ExtendBevelObjectDetail FirstObject
         {
             [CompilerGenerated]
-            get
-            {
-                return extendBevelObjectDetail_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                extendBevelObjectDetail_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private ExtendBevelObjectDetail SecondObject
         {
             [CompilerGenerated]
-            get
-            {
-                return extendBevelObjectDetail_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                extendBevelObjectDetail_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public ExtendBevelCommand()
@@ -73,7 +46,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (commandSenderType != CommandEnums.CommandSenderType.MouseUp || hitList == null || hitList.Count == 0 || !(hitList.First() is CAMShapeTool cAMShapeTool) || !method_1())
+            if (commandSenderType != CommandEnums.CommandSenderType.MouseUp || hitList == null || hitList.Count == 0 || hitList.First() is not CAMShapeTool cAMShapeTool || !method_1())
             {
                 return;
             }
@@ -124,11 +97,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_1()
         {
-            if (FirstObject != null && SecondObject != null)
-            {
-                return false;
-            }
-            return true;
+            return FirstObject == null || SecondObject == null;
         }
 
         private bool method_2()

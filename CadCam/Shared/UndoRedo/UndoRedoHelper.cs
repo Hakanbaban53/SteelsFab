@@ -81,39 +81,29 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private static UnitPoint GetRectangleEditPoint(RectangleParameter rectParameter, int pointtochange)
         {
-            switch (pointtochange)
+            return pointtochange switch
             {
-                default:
-                    return UnitPoint.Empty;
-                case 0:
-                    return rectParameter.StartPoint;
-                case 1:
-                case 2:
-                    return rectParameter.EndPoint;
-                case 3:
-                    return rectParameter.SecondPoint;
-                case 4:
-                    return rectParameter.FirstPoint;
-            }
+                0 => rectParameter.StartPoint,
+                1 or 2 => rectParameter.EndPoint,
+                3 => rectParameter.SecondPoint,
+                4 => rectParameter.FirstPoint,
+                _ => UnitPoint.Empty,
+            };
         }
 
         private static UnitPoint GetEllipseEditPoint(EllipseParameter ellipseParameter, int pointToChange)
         {
-            switch (pointToChange)
+            return pointToChange switch
             {
-                default:
-                    return UnitPoint.Empty;
-                case 2:
-                case 3:
-                    return ellipseParameter.Points[1];
-                case 4:
-                    return ellipseParameter.Points[2];
-            }
+                2 or 3 => ellipseParameter.Points[1],
+                4 => ellipseParameter.Points[2],
+                _ => UnitPoint.Empty,
+            };
         }
 
         public static UndoRedoBunch GetShapeChangesInUndoRedoBunch(List<IDrawObject> list_0, List<IDrawObject> list_1)
         {
-            List<IUndoRedoBase> list = new();
+            List<IUndoRedoBase> list = [];
             if (list_0.Count != list_1.Count)
             {
                 return null;
@@ -122,9 +112,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 if (list_0[i] is LineTool && list_1[i] is LineTool)
                 {
-                    LineTool lineTool = list_0[i] as LineTool;
-                    LineTool lineTool2 = list_1[i] as LineTool;
-                    if (lineTool != null && lineTool2 != null)
+                    if (list_0[i] is LineTool lineTool && list_1[i] is LineTool lineTool2)
                     {
                         if (!lineTool.LineParam.StartPoint.Equals(lineTool2.LineParam.StartPoint))
                         {
@@ -138,9 +126,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 else if (list_0[i] is ArcTool && list_1[i] is ArcTool)
                 {
-                    ArcTool arcTool = list_0[i] as ArcTool;
-                    ArcTool arcTool2 = list_1[i] as ArcTool;
-                    if (arcTool != null && arcTool2 != null)
+                    if (list_0[i] is ArcTool arcTool && list_1[i] is ArcTool arcTool2)
                     {
                         if (!arcTool.ArcParam.StartPoint.Equals(arcTool2.ArcParam.StartPoint))
                         {
@@ -154,13 +140,11 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 else
                 {
-                    if (!(list_0[i] is Arc3Tool) || !(list_1[i] is Arc3Tool))
+                    if (list_0[i] is not Arc3Tool || list_1[i] is not Arc3Tool)
                     {
                         continue;
                     }
-                    Arc3Tool arc3Tool = list_0[i] as Arc3Tool;
-                    Arc3Tool arc3Tool2 = list_1[i] as Arc3Tool;
-                    if (arc3Tool != null && arc3Tool2 != null)
+                    if (list_0[i] is Arc3Tool arc3Tool && list_1[i] is Arc3Tool arc3Tool2)
                     {
                         if (!arc3Tool.Arc3Param.P1.Equals(arc3Tool2.Arc3Param.P1))
                         {
@@ -179,11 +163,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                     }
                 }
             }
-            if (list.Count <= 0)
-            {
-                return null;
-            }
-            return new UndoRedoBunch(list);
+            return list.Count <= 0 ? null : new UndoRedoBunch(list);
         }
 
     }

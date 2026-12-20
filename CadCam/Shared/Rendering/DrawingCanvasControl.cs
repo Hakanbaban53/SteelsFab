@@ -40,10 +40,6 @@ namespace SteelsCAM.CadCam.Rendering
 
         [CompilerGenerated]
         private UnitPoint unitPoint_1;
-
-        [CompilerGenerated]
-        private DrawingCanvasSurface canvasDirect2D_0;
-
         [CompilerGenerated]
         private Vector2 vector2_0;
 
@@ -55,108 +51,53 @@ namespace SteelsCAM.CadCam.Rendering
 
         public CommonCanvas CurrentCanvas
         {
-            get
-            {
-                return GetValue(CurrentCanvasProperty);
-            }
-            set
-            {
-                SetValue(CurrentCanvasProperty, value);
-            }
+            get => GetValue(CurrentCanvasProperty); set => _ = SetValue(CurrentCanvasProperty, value);
         }
 
         public UnitPoint MousePoint
         {
-            get
-            {
-                return GetValue(MousePointProperty);
-            }
-            set
-            {
-                SetValue(MousePointProperty, value);
-            }
+            get => GetValue(MousePointProperty); set => _ = SetValue(MousePointProperty, value);
         }
 
         public UnitPoint LastMouseWheelPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_1;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                unitPoint_1 = value;
-            }
+            get => unitPoint_1; [CompilerGenerated]
+            private set => unitPoint_1 = value;
         }
 
         public UnitPoint SheetOriginPointOffset
         {
-            get
-            {
-                return unitPoint_0;
-            }
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; set => unitPoint_0 = value;
         }
 
+        [field: CompilerGenerated]
         public DrawingCanvasSurface CanvasD2D
         {
             [CompilerGenerated]
-            get
-            {
-                return canvasDirect2D_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                canvasDirect2D_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
         public Vector2 BitmapTranslation
         {
             [CompilerGenerated]
-            get
-            {
-                return vector2_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                vector2_0 = value;
-            }
+            get => vector2_0; [CompilerGenerated]
+            set => vector2_0 = value;
         }
 
         public Vector2 BitmapScaling
         {
             [CompilerGenerated]
-            get
-            {
-                return vector2_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                vector2_1 = value;
-            }
+            get => vector2_1; [CompilerGenerated]
+            set => vector2_1 = value;
         }
 
         public Vector2 TempLayerBitmapTranslation
         {
             [CompilerGenerated]
-            get
-            {
-                return vector2_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                vector2_2 = value;
-            }
+            get => vector2_2; [CompilerGenerated]
+            set => vector2_2 = value;
         }
 
         public float StrokeWidth => 1f / GetZoomValue();
@@ -221,9 +162,11 @@ namespace SteelsCAM.CadCam.Rendering
 
         public DrawingCanvasControl()
         {
-            CanvasD2D = new DrawingCanvasSurface();
-            CanvasD2D.TouchContextMenuAllowed = () => CurrentCanvas?.CurrentCommand is NoneCommand or SelectCommand;
-            CanvasD2D.TouchContextMenuRequested = OpenContextMenuAtPointer;
+            CanvasD2D = new DrawingCanvasSurface
+            {
+                TouchContextMenuAllowed = () => CurrentCanvas?.CurrentCommand is NoneCommand or SelectCommand,
+                TouchContextMenuRequested = OpenContextMenuAtPointer
+            };
             Loaded -= DrawingCanvasControl_Loaded;
             Loaded += DrawingCanvasControl_Loaded;
         }
@@ -250,7 +193,10 @@ namespace SteelsCAM.CadCam.Rendering
             cursorToolTipOverlay = toolTip;
         }
 
-        internal void SetCursorImage(CommonEnums.CursorType type) => cursorOverlay?.SetCursorImage(type);
+        internal void SetCursorImage(CommonEnums.CursorType type)
+        {
+            cursorOverlay?.SetCursorImage(type);
+        }
 
         internal void ShowCursorImage(UnitPoint position, string text)
         {
@@ -393,11 +339,8 @@ namespace SteelsCAM.CadCam.Rendering
 
         protected virtual void CanvasD2D_OnFrameBuffersReleased(CanvasRenderTarget renderTarget)
         {
-            if (CanvasD2D.PanImage != null)
-            {
-                CanvasD2D.PanImage.Dispose();
-                CanvasD2D.PanImage = null;
-            }
+            CanvasD2D.PanImage?.Dispose();
+            CanvasD2D.PanImage = null;
         }
 
         protected virtual void CanvasD2D_OnRenderTargetChanged(CanvasRenderTarget renderTarget)
@@ -410,19 +353,13 @@ namespace SteelsCAM.CadCam.Rendering
             MousePoint = new UnitPoint(CanvasD2D.MousePoint.X, CanvasD2D.MousePoint.Y);
             LastMouseWheelPoint = MousePoint;
             UpdateViewPort();
-            if (delegateOnMeasurementChange_0 != null)
-            {
-                delegateOnMeasurementChange_0();
-            }
+            delegateOnMeasurementChange_0?.Invoke();
         }
 
         protected virtual void CanvasD2D_OnMouseMiddleDownDoubleClick(object sender, EventArgs e)
         {
             FitSurface(CurrentCanvas.GetObjectsForFitToWindow());
-            if (delegateOnMeasurementChange_0 != null)
-            {
-                delegateOnMeasurementChange_0();
-            }
+            delegateOnMeasurementChange_0?.Invoke();
             DoInvalidate();
         }
 
@@ -441,20 +378,14 @@ namespace SteelsCAM.CadCam.Rendering
                 return;
             }
             CurrentCanvas.OnMouseMove(UpdatePointerPosition());
-            if (delOnMouseMoveHanldle_0 != null)
-            {
-                delOnMouseMoveHanldle_0(sender, e);
-            }
+            delOnMouseMoveHanldle_0?.Invoke(sender, e);
         }
 
         protected virtual void CanvasD2D_OnMouseMiddleUp(object sender, bool viewChanged)
         {
             UpdateViewPort();
             _IsBitmapRefreshRequired = viewChanged;
-            if (delegateOnMeasurementChange_0 != null)
-            {
-                delegateOnMeasurementChange_0();
-            }
+            delegateOnMeasurementChange_0?.Invoke();
         }
 
         protected virtual void CanvasD2D_OnMouseLeftUp(object sender, EventArgs e)
@@ -468,7 +399,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             if (CurrentCanvas?.CurrentCommand is ZoomCommand zoom)
             {
-                UpdatePointerPosition();
+                _ = UpdatePointerPosition();
                 zoom.Execute(MousePoint, CommandEnums.CommandSenderType.MouseDownRight);
             }
         }
@@ -593,17 +524,14 @@ namespace SteelsCAM.CadCam.Rendering
         {
             FitSurface(list_0);
             UpdateViewPort();
-            if (delegateOnMeasurementChange_0 != null)
-            {
-                delegateOnMeasurementChange_0();
-            }
+            delegateOnMeasurementChange_0?.Invoke();
         }
 
         private void FitSurface(List<IDrawObject> objects)
         {
             if (CurrentCanvas is CadCanvas)
             {
-                objects = objects.SelectMany(shape => shape.VisibleDxfObjects()).ToList();
+                objects = [.. objects.SelectMany(shape => shape.VisibleDxfObjects())];
             }
 
             if (objects.Count == 0)
@@ -620,10 +548,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             CanvasD2D.SetFitToWindow(rectangleF_0);
             UpdateViewPort();
-            if (delegateOnMeasurementChange_0 != null)
-            {
-                delegateOnMeasurementChange_0();
-            }
+            delegateOnMeasurementChange_0?.Invoke();
         }
 
         public virtual void UpdateFromConfigurationSettings(Configuration configuration_0)
@@ -643,7 +568,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             CanvasD2D.IsReverseZoom = configuration.IsReverseZoom;
             Color background = CanvasTheme.Background(configuration.BackgroundColor, AppTheme.IsDark);
-            CanvasD2D.BackgroundColor = Avalonia.Media.Color.FromRgb(background.R, background.G, background.B);
+            CanvasD2D.BackgroundColor = Color.FromRgb(background.R, background.G, background.B);
         }
 
         private void InitializeDisplayBrushes(Configuration configuration)
@@ -693,10 +618,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             CanvasD2D.Zoom(float_0, float_1, float_2);
             UpdateViewPort();
-            if (delegateOnMeasurementChange_0 != null)
-            {
-                delegateOnMeasurementChange_0();
-            }
+            delegateOnMeasurementChange_0?.Invoke();
             DoInvalidate();
         }
 
@@ -708,7 +630,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         protected RectangleF CalculateViewportForPan(UnitPoint unitPoint_2, out RectangleF rectangleF_0, bool allowRotation = true)
         {
-            CanvasD2D.UpdateViewPort();
+            _ = CanvasD2D.UpdateViewPort();
             RectangleF viewPort = CanvasD2D.ViewPort;
             Vector2 vector = new((float)unitPoint_2.XWhole, (float)unitPoint_2.YWhole);
             float num = vector.X - viewPort.Width;
@@ -733,7 +655,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         protected virtual void UpdateViewPort()
         {
-            CanvasD2D.UpdateViewPort();
+            _ = CanvasD2D.UpdateViewPort();
             CurrentCanvas.ViewPort = GetViewPort();
         }
 
@@ -747,7 +669,7 @@ namespace SteelsCAM.CadCam.Rendering
             DisplayColors colors = target.DisplayBrush.DisplayColor;
             IBrush brush = colors.GetBrush(colors.SelectedObjectColor);
             target.DrawAvaloniaLayer(selection.DrawingBounds.Inflate(strokeWidth),
-                context => selection.Draw(context, brush, strokeWidth), Avalonia.Media.EdgeMode.Antialias);
+                context => selection.Draw(context, brush, strokeWidth), EdgeMode.Antialias);
         }
 
         public void SetCursor(CommonEnums.CursorType cursorType_0)

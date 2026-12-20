@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam
         {
             RuntimeTypeModel runtimeTypeModel = RuntimeTypeModel.Default;
             NativeDrawingModel.RegisterSheetSize(runtimeTypeModel);
-            runtimeTypeModel.Add(typeof(ColorSurrogate), applyDefaultBehaviour: true);
+            _ = runtimeTypeModel.Add(typeof(ColorSurrogate), applyDefaultBehaviour: true);
             runtimeTypeModel.Add(typeof(Color), applyDefaultBehaviour: true).SetSurrogate(typeof(ColorSurrogate));
             NativeDrawingModel.RegisterGeometry(runtimeTypeModel);
             MetaType metaType = runtimeTypeModel.Add<CompositeDimensionParameter>().AddSubType(201, runtimeTypeModel.Add<AlignDimensionParameter>().Type).AddSubType(202, runtimeTypeModel.Add<AngularDimensionParameter>().Type)
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
                 .AddSubType(204, runtimeTypeModel.Add<HorizontalDimensionParameter>().Type)
                 .AddSubType(205, runtimeTypeModel.Add<RadiusDimensionParameter>().Type)
                 .AddSubType(206, runtimeTypeModel.Add<VerticalDimensionParameter>().Type);
-            runtimeTypeModel.Add<IShapeParameter>().AddSubType(206, runtimeTypeModel.Add<CurveParameter>().Type)
+            _ = runtimeTypeModel.Add<IShapeParameter>().AddSubType(206, runtimeTypeModel.Add<CurveParameter>().Type)
                 .AddSubType(207, runtimeTypeModel.Add<CuttingToolParameter>().Type)
                 .AddSubType(208, runtimeTypeModel.Add<DimensionParameter>().Type)
                 .AddSubType(210, runtimeTypeModel.Add<GuideParameter>().Type)
@@ -54,13 +54,13 @@ namespace SteelsCAM.CadCam
                 .AddSubType(225, runtimeTypeModel.Add<RadiusSlotParameter>().Type)
                 .AddSubType(226, runtimeTypeModel.Add<ImageParameter>().Type);
             MetaType metaType2 = runtimeTypeModel.Add<IDrawObject>();
-            runtimeTypeModel.Add<CAMShapeTool>().AddSubType(201, runtimeTypeModel.Add<UsedPortionTool>().Type);
+            _ = runtimeTypeModel.Add<CAMShapeTool>().AddSubType(201, runtimeTypeModel.Add<UsedPortionTool>().Type);
             MetaType metaType7 = runtimeTypeModel.Add<CompositeDimensionTool>().AddSubType(201, runtimeTypeModel.Add<AlignDimensionTool>().Type).AddSubType(202, runtimeTypeModel.Add<AngularDimensionTool>().Type)
                 .AddSubType(203, runtimeTypeModel.Add<DiameterDimensionTool>().Type)
                 .AddSubType(204, runtimeTypeModel.Add<HorizontalDimensionTool>().Type)
                 .AddSubType(205, runtimeTypeModel.Add<RadiusDimensionTool>().Type)
                 .AddSubType(206, runtimeTypeModel.Add<VerticalDimensionTool>().Type);
-            metaType2.AddSubType(205, runtimeTypeModel.Add<CurveTool>().Type)
+            _ = metaType2.AddSubType(205, runtimeTypeModel.Add<CurveTool>().Type)
                 .AddSubType(206, runtimeTypeModel.Add<CuttingTool>().Type)
                 .AddSubType(207, runtimeTypeModel.Add<DimensionTool>().Type)
                 .AddSubType(209, runtimeTypeModel.Add<GuideTool>().Type)
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam
             MetaType metaType12 = runtimeTypeModel.Add<CommonCutLeadPoint>().AddSubType(201, runtimeTypeModel.Add<AutoCommonCutLeadPoint>().Type).AddSubType(202, runtimeTypeModel.Add<ManualCommonCutLeadPoint>().Type);
             MetaType metaType13 = runtimeTypeModel.Add<OpenShapeLeadPoint>().AddSubType(201, runtimeTypeModel.Add<GroupedCommonCutLeadPoint>().Type);
             MetaType metaType14 = runtimeTypeModel.Add<MarkingShapeLeadPoint>().AddSubType(201, metaType13.Type);
-            metaType10.AddSubType(201, runtimeTypeModel.Add<BevelLeadPoint>().Type).AddSubType(202, runtimeTypeModel.Add<BevelCloseShapeLeadPoint>().Type).AddSubType(203, metaType11.Type)
+            _ = metaType10.AddSubType(201, runtimeTypeModel.Add<BevelLeadPoint>().Type).AddSubType(202, runtimeTypeModel.Add<BevelCloseShapeLeadPoint>().Type).AddSubType(203, metaType11.Type)
                 .AddSubType(204, metaType12.Type)
                 .AddSubType(205, runtimeTypeModel.Add<AutoOrderedCommonCutCloseShapeLeadPoint>().Type)
                 .AddSubType(206, runtimeTypeModel.Add<AutoOrderedCommonCutLeadPoint>().Type)
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam
                 .AddSubType(203, runtimeTypeModel.Add<UndoRedoLeadUpdate>().Type)
                 .AddSubType(204, runtimeTypeModel.Add<UndoRedoRemnantAdd>().Type)
                 .AddSubType(205, runtimeTypeModel.Add<UndoRedoRemnantRemove>().Type);
-            runtimeTypeModel.Add<IUndoRedoBase>().AddSubType(201, metaType15.Type)
+            _ = runtimeTypeModel.Add<IUndoRedoBase>().AddSubType(201, metaType15.Type)
                 .AddSubType(203, runtimeTypeModel.Add<UndoRedoBevelOffset>().Type)
                 .AddSubType(204, runtimeTypeModel.Add<UndoRedoBevelOffsetExtended>().Type)
                 .AddSubType(207, runtimeTypeModel.Add<UndoRedoCommonCut>().Type)
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam
                 .AddSubType(238, runtimeTypeModel.Add<UnDoRedoTextMarkAdd>().Type)
                 .AddSubType(239, runtimeTypeModel.Add<UndoRedoTextMark>().Type)
                 .AddSubType(240, runtimeTypeModel.Add<UnDoRedoTextMarkRemove>().Type);
-            runtimeTypeModel.Add<IRevertConnectionType>().AddSubType(238, runtimeTypeModel.Add<Meet>().Type).AddSubType(239, runtimeTypeModel.Add<Merge>().Type);
+            _ = runtimeTypeModel.Add<IRevertConnectionType>().AddSubType(238, runtimeTypeModel.Add<Meet>().Type).AddSubType(239, runtimeTypeModel.Add<Merge>().Type);
         }
     }
 }

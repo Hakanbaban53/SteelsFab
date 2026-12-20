@@ -4,14 +4,11 @@ namespace SteelsCAM.CadCam
 {
     public class PolyBezierCurveParameter : IShapeParameter
     {
-        private List<UnitPoint> mlstPolyBezierPoints = new();
+        private List<UnitPoint> mlstPolyBezierPoints = [];
 
         public List<UnitPoint> PolyBezierPoints
         {
-            get
-            {
-                return mlstPolyBezierPoints;
-            }
+            get => mlstPolyBezierPoints;
             set
             {
                 mlstPolyBezierPoints = value;
@@ -21,10 +18,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return PolyBezierPoints.ToArray();
-            }
+            get => [.. PolyBezierPoints];
             set
             {
                 PolyBezierPoints.Clear();
@@ -39,7 +33,7 @@ namespace SteelsCAM.CadCam
         }
 
         public PolyBezierCurveParameter(PolyBezierCurveParameter polyBezierCurveParam)
-            : this(polyBezierCurveParam.PolyBezierPoints.ToArray())
+            : this([.. polyBezierCurveParam.PolyBezierPoints])
         {
         }
 

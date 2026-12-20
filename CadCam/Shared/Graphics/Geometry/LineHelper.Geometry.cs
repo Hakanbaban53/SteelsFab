@@ -10,11 +10,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (!(unitPoint_0.Y > unitPoint_1.Y))
                 {
-                    if (!(unitPoint_0.Y < unitPoint_1.Y))
-                    {
-                        return 0.0;
-                    }
-                    return ConversionHelper.RadiansToDegrees(Math.PI / 2.0);
+                    return !(unitPoint_0.Y < unitPoint_1.Y) ? 0.0 : ConversionHelper.RadiansToDegrees(Math.PI / 2.0);
                 }
                 return ConversionHelper.RadiansToDegrees(4.71238898038469);
             }
@@ -82,11 +78,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (!(double_1 > double_3))
                 {
-                    if (!(double_1 < double_3))
-                    {
-                        return 0.0;
-                    }
-                    return Math.PI / 2.0;
+                    return !(double_1 < double_3) ? 0.0 : Math.PI / 2.0;
                 }
                 return 4.71238898038469;
             }
@@ -158,11 +150,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             double double_ = 0.0;
             double double_2 = 0.0;
-            if (!smethod_0(unitPoint_0.XWhole, unitPoint_0.YWhole, unitPoint_1.XWhole, unitPoint_1.YWhole, unitPoint_2.XWhole, unitPoint_2.YWhole, unitPoint_3.XWhole, unitPoint_3.YWhole, ref double_, ref double_2, bool_0: true, bool_0, bool_1))
-            {
-                return UnitPoint.Empty;
-            }
-            return new UnitPoint(double_, double_2);
+            return !smethod_0(unitPoint_0.XWhole, unitPoint_0.YWhole, unitPoint_1.XWhole, unitPoint_1.YWhole, unitPoint_2.XWhole, unitPoint_2.YWhole, unitPoint_3.XWhole, unitPoint_3.YWhole, ref double_, ref double_2, bool_0: true, bool_0, bool_1)
+                ? UnitPoint.Empty
+                : new UnitPoint(double_, double_2);
         }
 
         private static bool smethod_0(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, ref double double_8, ref double double_9, bool bool_0, bool bool_1, bool bool_2)

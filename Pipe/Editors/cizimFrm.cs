@@ -20,10 +20,10 @@ namespace SteelsCAM.Pipe
         private readonly PipeDevelopmentPane development;
         private readonly PipePreviewControl model;
         private readonly PipeModelPane modelPane;
-        private readonly Dictionary<int, TextBox> parameterFields = new();
+        private readonly Dictionary<int, TextBox> parameterFields = [];
         private readonly TextBlock feedback;
-        private ArrayList radialPipeList = new();
-        private readonly ArrayList expertPipeList = new();
+        private ArrayList radialPipeList = [];
+        private readonly ArrayList expertPipeList = [];
 
         internal cizimFrm(int sec, Func<PipeBranchEditor, Task> editBranches)
         {
@@ -146,14 +146,14 @@ namespace SteelsCAM.Pipe
             feedback.Text = string.Empty;
             model.SetModel(result.Model);
             development.SetDrawings(result.Drawings, result.Detail);
-            PipePreviewPart[] distinctParts = model.Model.GroupBy(part => part.SelectionKey).Select(group => group.First()).ToArray();
+            PipePreviewPart[] distinctParts = [.. model.Model.GroupBy(part => part.SelectionKey).Select(group => group.First())];
             if (distinctParts.Length <= 5)
             {
                 modelPane.SetPartLegend(distinctParts.Select(part => (PipeDrawing.PartName(secim, part.SelectionKey), part.MaterialIndex)));
             }
             else
             {
-                modelPane.SetPartLegend(Array.Empty<(string, int)>());
+                modelPane.SetPartLegend([]);
             }
         }
 
@@ -172,7 +172,7 @@ namespace SteelsCAM.Pipe
             {
                 Editor = secim,
                 Values = values,
-                Branches = radialPipeList.Cast<VesselRadialPipes>().Select(CloneBranch).ToList()
+                Branches = [.. radialPipeList.Cast<VesselRadialPipes>().Select(CloneBranch)]
             };
         }
 
@@ -197,14 +197,16 @@ namespace SteelsCAM.Pipe
             return !development.IsOutdated;
         }
 
-        private static VesselRadialPipes CloneBranch(VesselRadialPipes branch) =>
-            new(branch.B, branch.C, branch.D, branch.Vz, branch.Ang) { indexNo = branch.indexNo };
+        private static VesselRadialPipes CloneBranch(VesselRadialPipes branch)
+        {
+            return new(branch.B, branch.C, branch.D, branch.Vz, branch.Ang) { indexNo = branch.indexNo };
+        }
 
         private void ShowInputError(TextBox field, string message)
         {
             development.SetOutdated(true);
             feedback.Text = message.Trim();
-            field?.Focus();
+            _ = (field?.Focus());
             field?.SelectAll();
         }
 

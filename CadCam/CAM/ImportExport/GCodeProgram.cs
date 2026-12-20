@@ -20,8 +20,10 @@ namespace SteelsCAM.CadCam
         internal static readonly CommonEnums.FileExtension[] FileTypes =
             [CommonEnums.FileExtension.ESSI, CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC];
 
-        internal static bool IsProgramExtension(string path) =>
-            Path.GetExtension(path).ToLowerInvariant() is ".mpg" or ".nc" or ".cam" or ".gcode";
+        internal static bool IsProgramExtension(string path)
+        {
+            return Path.GetExtension(path).ToLowerInvariant() is ".mpg" or ".nc" or ".cam" or ".gcode";
+        }
 
         internal static EssiSimulationJob ReadFile(string name, string contents)
         {
@@ -98,12 +100,9 @@ namespace SteelsCAM.CadCam
 
             using StringReader input = new(contents);
             EssiSimulationJob job = EssiSimulationJob.Read(input);
-            if (job.IsIncomplete || job.Contours.Count == 0)
-            {
-                throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat"));
-            }
-
-            return job;
+            return job.IsIncomplete || job.Contours.Count == 0
+                ? throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat"))
+                : job;
         }
 
         internal static EssiSimulationJob Read(string contents, bool ajan)
@@ -302,25 +301,19 @@ namespace SteelsCAM.CadCam
                 {
                     double coordinate = values.TryGetValue(letter, out double word)
                         ? word * units + (relative ? previous : 0) : previous;
-                    if (!double.IsFinite(coordinate))
-                    {
-                        throw Error(block, "Program.InvalidWord");
-                    }
-
-                    return coordinate;
+                    return !double.IsFinite(coordinate) ? throw Error(block, "Program.InvalidWord") : coordinate;
                 }
             }
 
-            if ((!ajan && !ended) || process != ProgramMotionKind.Feed || !job.Contours.Any(row =>
-                ajan ? row.ProgramMotion is ProgramMotionKind.Cut or ProgramMotionKind.Mark : row.ProgramMotion == ProgramMotionKind.Feed))
+            return (!ajan && !ended) || process != ProgramMotionKind.Feed || !job.Contours.Any(row =>
+                ajan ? row.ProgramMotion is ProgramMotionKind.Cut or ProgramMotionKind.Mark : row.ProgramMotion == ProgramMotionKind.Feed)
+                ? throw Error("", "Program.Incomplete")
+                : job;
+            InvalidDataException Error(string command, string reason)
             {
-                throw Error("", "Program.Incomplete");
-            }
-
-            return job;
-
-            InvalidDataException Error(string command, string reason) => new(string.Format(CultureInfo.CurrentCulture,
+                return new(string.Format(CultureInfo.CurrentCulture,
                 LocalizedText.Get("Program.LineError"), lineNumber, command, LocalizedText.Get(reason)));
+            }
         }
     }
 }

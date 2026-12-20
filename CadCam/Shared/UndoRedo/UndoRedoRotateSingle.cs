@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -46,19 +45,19 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             double double_ = (360.0 - _degree) % 360.0;
-            IDrawObject drawObject = canvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID)).FirstOrDefault();
+            IDrawObject drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID));
             if (drawObject == null)
             {
                 return false;
             }
-            RotationHelper.RotateShapeExtended(double_, _referencePoint, drawObject);
+            _ = RotationHelper.RotateShapeExtended(double_, _referencePoint, drawObject);
             if (canvas is CamCanvas)
             {
                 CamCanvas wPFCamCanvas = canvas as CamCanvas;
                 if (_rotateLeadPoint)
                 {
                     CAMShapeTool camshapeTool_ = drawObject as CAMShapeTool;
-                    wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool_, double_, _referencePoint);
+                    _ = wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool_, double_, _referencePoint);
                 }
                 if (_rotateDimension)
                 {
@@ -71,19 +70,19 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            IDrawObject drawObject = canvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID)).FirstOrDefault();
+            IDrawObject drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID));
             if (drawObject == null)
             {
                 return false;
             }
-            RotationHelper.RotateShapeExtended(_degree, _referencePoint, drawObject);
+            _ = RotationHelper.RotateShapeExtended(_degree, _referencePoint, drawObject);
             if (canvas is CamCanvas)
             {
                 CamCanvas wPFCamCanvas = canvas as CamCanvas;
                 if (_rotateLeadPoint)
                 {
                     CAMShapeTool camshapeTool_ = drawObject as CAMShapeTool;
-                    wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool_, _degree, _referencePoint);
+                    _ = wPFCamCanvas.ToolPath.RotateLeadPoint(camshapeTool_, _degree, _referencePoint);
                 }
                 if (_rotateDimension)
                 {
@@ -98,7 +97,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             DimensionUpdateHelper.RotationAngle = double_0;
             DimensionUpdateHelper.ReferencePoint = _referencePoint;
-            DimensionUpdateHelper.UpdateDimensions(wpfcamCanvas_0, new List<IDrawObject> { idrawObject_0 }, CommonEnums.eCommandType.Rotate, bool_3: false);
+            DimensionUpdateHelper.UpdateDimensions(wpfcamCanvas_0, [idrawObject_0], CommonEnums.eCommandType.Rotate, bool_3: false);
         }
 
     }

@@ -1,17 +1,12 @@
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadPointValidityInput
+    public class LeadPointValidityInput(bool bool_0)
     {
-        public bool IsCheckIntersectionWithOtherShapes = true;
+        public bool IsCheckIntersectionWithOtherShapes = bool_0;
 
         public bool? IsValid;
 
         public bool IsAllowedToContinue = true;
-
-        public LeadPointValidityInput(bool bool_0)
-        {
-            IsCheckIntersectionWithOtherShapes = bool_0;
-        }
 
         public static LeadPointValidityInput DisableValidationConditions()
         {

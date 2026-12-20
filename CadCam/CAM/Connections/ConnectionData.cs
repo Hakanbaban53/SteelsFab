@@ -31,29 +31,27 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             ShapeData1 = new ShapeData
             {
-                ListOfRemovedObjects = new List<IDrawObject>()
+                ListOfRemovedObjects = []
             };
             ShapeData2 = new ShapeData
             {
-                ListOfRemovedObjects = new List<IDrawObject>()
+                ListOfRemovedObjects = []
             };
-            ParticipantCamShapes = new List<CAMShapeTool>();
+            ParticipantCamShapes = [];
         }
 
         public List<CloseShapeTool> RemoveConnection(CAMShapeTool camshapeTool_0)
         {
             List<CAMShapeTool> participantCamShapes = camshapeTool_0.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
-            if (!(ShapeData1.PeformRevertFor(camshapeTool_0, participantCamShapes, ConnectionLine1, ConnectionLine2) is CloseShapeTool item))
+            if (ShapeData1.PeformRevertFor(camshapeTool_0, participantCamShapes, ConnectionLine1, ConnectionLine2) is not CloseShapeTool item)
             {
                 return null;
             }
-            if (!(ShapeData2.PeformRevertFor(camshapeTool_0, participantCamShapes, ConnectionLine1, ConnectionLine2) is CloseShapeTool item2))
+            if (ShapeData2.PeformRevertFor(camshapeTool_0, participantCamShapes, ConnectionLine1, ConnectionLine2) is not CloseShapeTool item2)
             {
                 return null;
             }
-            List<CloseShapeTool> list = new();
-            list.Add(item);
-            list.Add(item2);
+            List<CloseShapeTool> list = [item, item2];
             return list;
         }
 
@@ -86,11 +84,13 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         public ConnectionData Clone()
         {
-            ConnectionData connectionData = new();
-            connectionData.ConnectionLine1 = ConnectionLine1.Clone() as LineTool;
-            connectionData.ConnectionLine2 = ConnectionLine2.Clone() as LineTool;
-            connectionData.ShapeData1 = ShapeData1.method_0();
-            connectionData.ShapeData2 = ShapeData2.method_0();
+            ConnectionData connectionData = new()
+            {
+                ConnectionLine1 = ConnectionLine1.Clone() as LineTool,
+                ConnectionLine2 = ConnectionLine2.Clone() as LineTool,
+                ShapeData1 = ShapeData1.method_0(),
+                ShapeData2 = ShapeData2.method_0()
+            };
             return connectionData;
         }
     }

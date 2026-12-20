@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
 
         private List<UnitPoint> list_1;
 
-        private int int_0 = 15;
+        private readonly int int_0 = 15;
 
         public UnitPoint IntersectLines(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3)
         {
@@ -25,8 +25,8 @@ namespace SteelsCAM.CadCam.RotatingCalipers
         public List<UnitPoint> CalcOmbb(List<UnitPoint> list_2)
         {
             double_0 = double.MaxValue;
-            list_0 = new List<UnitPoint>();
-            list_1 = new List<UnitPoint>();
+            list_0 = [];
+            list_1 = [];
             for (int i = 0; i < list_2.Count; i++)
             {
                 list_1.Add(list_2[(i + 1) % list_2.Count].diff(list_2[i]));
@@ -160,7 +160,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
             double num3 = num * num2;
             if (num3 < double_0)
             {
-                list_0 = new List<UnitPoint> { item, unitPoint2, item2, unitPoint };
+                list_0 = [item, unitPoint2, item2, unitPoint];
                 double_0 = num3;
             }
         }

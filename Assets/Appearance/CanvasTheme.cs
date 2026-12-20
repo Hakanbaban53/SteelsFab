@@ -16,11 +16,16 @@ namespace SteelsCAM.CadCam
         [ThreadStatic]
         private static Dictionary<(Color Ink, Color Background), Color> inkCache;
 
-        public static Color Background(Color configured, bool dark) =>
-            configured == LegacyBackground ? (dark ? DarkBackground : LightBackground) : configured;
+        public static Color Background(Color configured, bool dark)
+        {
+            return configured == LegacyBackground ? (dark ? DarkBackground : LightBackground) : configured;
+        }
 
-        public static Color Sheet(Color background) => background == DarkBackground ? FromRgb(Dark.Sheet)
+        public static Color Sheet(Color background)
+        {
+            return background == DarkBackground ? FromRgb(Dark.Sheet)
             : background == LightBackground ? FromRgb(Light.Sheet) : background;
+        }
 
         internal static Color Grid(Color background)
         {
@@ -39,11 +44,14 @@ namespace SteelsCAM.CadCam
             return Mix(background, neutral, 38);
         }
 
-        private static Color FromRgb(uint value) => Color.FromRgb((byte)(value >> 16), (byte)(value >> 8), (byte)value);
+        private static Color FromRgb(uint value)
+        {
+            return Color.FromRgb((byte)(value >> 16), (byte)(value >> 8), (byte)value);
+        }
 
         public static Color Ink(Color configured, Color background)
         {
-            Dictionary<(Color Ink, Color Background), Color> cache = inkCache ??= new Dictionary<(Color, Color), Color>();
+            Dictionary<(Color Ink, Color Background), Color> cache = inkCache ??= [];
             if (!cache.TryGetValue((configured, background), out Color adjusted))
             {
                 adjusted = ImproveContrast(configured, background);
@@ -103,13 +111,17 @@ namespace SteelsCAM.CadCam
 
         private static Color Mix(Color color, byte neutral, int amount)
         {
-            byte Channel(byte value) => (byte)((value * (256 - amount) + neutral * amount) / 256);
+            byte Channel(byte value)
+            {
+                return (byte)((value * (256 - amount) + neutral * amount) / 256);
+            }
+
             return Color.FromArgb(color.A, Channel(color.R), Channel(color.G), Channel(color.B));
         }
 
         private static double Luminance(Color color)
         {
-            double Linear(byte channel)
+            static double Linear(byte channel)
             {
                 double value = channel / 255d;
                 return value <= 0.04045 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4);

@@ -6,38 +6,20 @@ namespace DXFLibrary
 {
     public partial class Dimension
     {
-        [CompilerGenerated]
-        private IDrawObject idrawObject_0;
-
-        [CompilerGenerated]
-        private IDrawObject idrawObject_1;
-
+        [field: CompilerGenerated]
         public IDrawObject Object1
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public IDrawObject Object2
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public Dimension(string string_5, List<IShapeParameter> list_0, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, CommonEnums.DimensionType dimensionType_1, short short_1)

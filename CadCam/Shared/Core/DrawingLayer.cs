@@ -10,21 +10,14 @@ namespace SteelsCAM.CadCam
     public partial class DrawingLayer : ICanvasLayer
     {
         [NonSerialized]
-        private RTree _RTree;
+        private RTree _RTree = new RTree();
 
         [NonSerialized]
         private LayerGeometryBase _LayerGeometry;
 
         public bool IsSelectionDirty
         {
-            get
-            {
-                return _isSelectionDirty;
-            }
-            set
-            {
-                _isSelectionDirty = value;
-            }
+            get => _isSelectionDirty; set => _isSelectionDirty = value;
         }
 
         public List<IDrawObject> GuideObjects => _guideObjects;
@@ -33,14 +26,7 @@ namespace SteelsCAM.CadCam
 
         public LayerGeometryBase LayerGeometry
         {
-            get
-            {
-                return _LayerGeometry;
-            }
-            set
-            {
-                _LayerGeometry = value;
-            }
+            get => _LayerGeometry; set => _LayerGeometry = value;
         }
 
         public HashSet<IDrawObject> SelectedObjects => _SelectedObjects;
@@ -52,7 +38,7 @@ namespace SteelsCAM.CadCam
 
         public void DeleteGuideObject(IDrawObject guideObject)
         {
-            _guideObjects.Remove(guideObject);
+            _ = _guideObjects.Remove(guideObject);
         }
 
         public void Insert(int index, IDrawObject drawObject)
@@ -71,7 +57,7 @@ namespace SteelsCAM.CadCam
             method_3(drawObject);
             method_7(drawObject);
             ClearDrawingObjectLayerReference(drawObject);
-            _SelectedObjects.Remove(drawObject);
+            _ = _SelectedObjects.Remove(drawObject);
             _IsDirty = true;
         }
 
@@ -107,8 +93,8 @@ namespace SteelsCAM.CadCam
                 method_7(drawobject);
                 method_3(drawobject);
                 ClearDrawingObjectLayerReference(drawobject);
-                mlstIdrawObjects.Remove(drawobject);
-                _SelectedObjects.Remove(drawobject);
+                _ = mlstIdrawObjects.Remove(drawobject);
+                _ = _SelectedObjects.Remove(drawobject);
                 _IsDirty = true;
             }
         }
@@ -123,10 +109,10 @@ namespace SteelsCAM.CadCam
                     return;
                 }
                 method_8(drawobjects);
-                method_4(drawobjects.ToList());
+                method_4([.. drawobjects]);
                 ClearDrawingObjectsLayerReference(drawobjects);
-                mlstIdrawObjects = mlstIdrawObjects.Except(drawobjects).ToList();
-                _SelectedObjects = _SelectedObjects.Except(drawobjects).ToHashSet();
+                mlstIdrawObjects = [.. mlstIdrawObjects.Except(drawobjects)];
+                _SelectedObjects = [.. _SelectedObjects.Except(drawobjects)];
                 _IsDirty = true;
             }
         }
@@ -138,20 +124,20 @@ namespace SteelsCAM.CadCam
                 return;
             }
             method_8(_SelectedObjects);
-            method_4(_SelectedObjects.ToList());
+            method_4([.. _SelectedObjects]);
             ClearDrawingObjectsLayerReference(_SelectedObjects);
-            mlstIdrawObjects.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.IsSelected);
+            _ = mlstIdrawObjects.RemoveAll(idrawObject_0 => idrawObject_0.IsSelected);
             if (undoRedoBuffer.CanCapture)
             {
                 switch (Type)
                 {
                     case CommonEnums.CanvasLayers.ImageLayer:
-                        undoRedoBuffer.AddCommand(new UndoRedoRemoveImage(this, _SelectedObjects.ToList()));
+                        undoRedoBuffer.AddCommand(new UndoRedoRemoveImage(this, [.. _SelectedObjects]));
                         break;
                     case CommonEnums.CanvasLayers.ActiveLayer:
                     case CommonEnums.CanvasLayers.InActiveLayer:
                     case CommonEnums.CanvasLayers.DimensionLayer:
-                        undoRedoBuffer.AddCommand(new UndoRedoRemove(this, _SelectedObjects.ToList()));
+                        undoRedoBuffer.AddCommand(new UndoRedoRemove(this, [.. _SelectedObjects]));
                         break;
                 }
             }
@@ -167,8 +153,8 @@ namespace SteelsCAM.CadCam
         {
             ClearRTree();
             method_9();
-            mlstIdrawObjects = new List<IDrawObject>();
-            _guideObjects = new List<IDrawObject>();
+            mlstIdrawObjects = [];
+            _guideObjects = [];
             ClearSelectedObjects();
             _IsDirty = true;
         }
@@ -222,8 +208,8 @@ namespace SteelsCAM.CadCam
 
         public void ClearSelectedObjects()
         {
-            _SelectedObjects = new HashSet<IDrawObject>();
-            _guideObjects = new List<IDrawObject>();
+            _SelectedObjects = [];
+            _guideObjects = [];
         }
 
         private void method_1(IDrawObject idrawObject_0)
@@ -240,7 +226,7 @@ namespace SteelsCAM.CadCam
             {
                 int count = list_0.Count;
                 RTreeNode[] rtreeNode_0 = new RTreeNode[count];
-                Parallel.For(0, count, (int int_0) =>
+                _ = Parallel.For(0, count, int_0 =>
                 {
                     IDrawObject drawObject = list_0[int_0];
                     Envelope envelope = drawObject.GetEnvelope();
@@ -278,16 +264,13 @@ namespace SteelsCAM.CadCam
         {
             if (idrawObject_0.IsSelected && !_SelectedObjects.Contains(idrawObject_0))
             {
-                _SelectedObjects.Add(idrawObject_0);
+                _ = _SelectedObjects.Add(idrawObject_0);
             }
         }
 
         private void method_7(IDrawObject idrawObject_0)
         {
-            if (LayerGeometry != null)
-            {
-                LayerGeometry.DeleteDrawObject(idrawObject_0);
-            }
+            LayerGeometry?.DeleteDrawObject(idrawObject_0);
         }
 
         private void method_8(IEnumerable<IDrawObject> ienumerable_0)
@@ -305,10 +288,7 @@ namespace SteelsCAM.CadCam
 
         private void method_9()
         {
-            if (LayerGeometry != null)
-            {
-                LayerGeometry.Clear();
-            }
+            LayerGeometry?.Clear();
         }
 
     }

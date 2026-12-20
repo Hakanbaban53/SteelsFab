@@ -15,40 +15,22 @@ namespace SteelsCAM.CadCam.Command
     {
         private RoundCornerLinesInputValues roundCornerLinesInputValues_0;
 
-        private int int_0;
+        private readonly int int_0;
 
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private RoundCornerLinesParam roundCornerLinesParam_0;
-
+        [field: CompilerGenerated]
         public List<IDrawObject> HitList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public RoundCornerLinesParam CommandParam
         {
             [CompilerGenerated]
-            get
-            {
-                return roundCornerLinesParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                roundCornerLinesParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public RoundCornerLinesCommand()
@@ -105,9 +87,9 @@ namespace SteelsCAM.CadCam.Command
             if (list_1 != null && list_1.Count != 0)
             {
                 List<IDrawObject> ienumerable_ = ExplodeHelper.ExplodeComplexToSimple(CurrentCanvas, list_1);
-                List<LineTool> list = (from lineTool_0 in LineHelper.GetLines(ienumerable_)
+                List<LineTool> list = [.. from lineTool_0 in LineHelper.GetLines(ienumerable_)
                                        where LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_1, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth)
-                                       select lineTool_0).ToList();
+                                       select lineTool_0];
                 if (list.Count == 0)
                 {
                     list_1 = null;
@@ -142,7 +124,7 @@ namespace SteelsCAM.CadCam.Command
             }
             CommandParam.SecondLine = lineTool_1;
             CommandParam.SecondLinePoint = unitPoint_1;
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IDrawObject drawObject = CommandParam.FirstLine.Clone();
             drawObject.Id = CommandParam.FirstLine.Id;
             list.Add(drawObject);
@@ -150,16 +132,14 @@ namespace SteelsCAM.CadCam.Command
             drawObject2.Id = CommandParam.SecondLine.Id;
             list.Add(drawObject2);
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-            await method_3();
+            _ = await method_3();
             if (CommandParam.RoundCorner != null)
             {
                 CurrentCanvas.DataModel.AddObject(CommandParam.RoundCorner);
-                List<IDrawObject> list2 = new();
-                list2.Add(CommandParam.FirstLine);
-                list2.Add(CommandParam.SecondLine);
+                List<IDrawObject> list2 = [CommandParam.FirstLine, CommandParam.SecondLine];
                 List<IDrawObject> list_ = list2;
                 UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list_);
-                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, new List<IDrawObject> { CommandParam.RoundCorner }));
+                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [CommandParam.RoundCorner]));
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(shapeChangesInUndoRedoBunch);
             }
             method_2();
@@ -169,7 +149,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2()
         {
-            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected);
+            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsSelected);
             foreach (IDrawObject item in enumerable)
             {
                 item.IsSelected = false;
@@ -221,8 +201,10 @@ namespace SteelsCAM.CadCam.Command
             if (roundCornerLinesInputValues_0 == null)
             {
                 RoundCornerLinesInputValues roundCorner = CurrentCanvas.ConfigurationSettings.RoundCorner;
-                DistanceInputParam distanceInputParam = new();
-                distanceInputParam.Distance1 = roundCorner.Radius;
+                DistanceInputParam distanceInputParam = new()
+                {
+                    Distance1 = roundCorner.Radius
+                };
                 if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RoundCorner, distanceInputParam))
                 {
                     return false;

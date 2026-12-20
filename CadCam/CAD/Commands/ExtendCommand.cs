@@ -13,38 +13,20 @@ namespace SteelsCAM.CadCam.Command
 
         private IDrawObject idrawObject_1;
 
-        [CompilerGenerated]
-        private IDrawObject idrawObject_2;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
+        [field: CompilerGenerated]
         public IDrawObject SelectedObjectToTrim
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<IDrawObject> CuttingObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public override void Execute()
@@ -92,7 +74,7 @@ namespace SteelsCAM.CadCam.Command
 
         public ExtendCommand()
         {
-            CuttingObjects = new List<IDrawObject>();
+            CuttingObjects = [];
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
@@ -129,7 +111,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IDrawObject drawObject = SelectedObjectToTrim.Clone();
             drawObject.Id = SelectedObjectToTrim.Id;
             list.Add(drawObject);
@@ -162,20 +144,18 @@ namespace SteelsCAM.CadCam.Command
             if (flag)
             {
                 SelectedObjectToTrim.UpdateInRTreeDirect();
-                List<IDrawObject> list2 = new();
+                List<IDrawObject> list2 = [];
                 IDrawObject drawObject2 = SelectedObjectToTrim.Clone();
                 drawObject2.Id = SelectedObjectToTrim.Id;
                 list2.Add(drawObject2);
                 UndoRedoAdd item = new(CurrentCanvas.DataModel.ActiveLayer, list2);
                 UndoRedoRemove item2 = new(CurrentCanvas.DataModel.ActiveLayer, list);
-                List<IUndoRedoBase> list3 = new();
-                list3.Add(item);
-                list3.Add(item2);
+                List<IUndoRedoBase> list3 = [item, item2];
                 List<IUndoRedoBase> list4 = list3;
                 if (idrawObject_1 != null && idrawObject_0 != null)
                 {
-                    UndoRedoAdd item3 = new(CurrentCanvas.DataModel.ActiveLayer, new List<IDrawObject> { idrawObject_0 });
-                    UndoRedoRemove item4 = new(CurrentCanvas.DataModel.ActiveLayer, new List<IDrawObject> { idrawObject_1 });
+                    UndoRedoAdd item3 = new(CurrentCanvas.DataModel.ActiveLayer, [idrawObject_0]);
+                    UndoRedoRemove item4 = new(CurrentCanvas.DataModel.ActiveLayer, [idrawObject_1]);
                     list4.Add(item3);
                     list4.Add(item4);
                 }
@@ -187,8 +167,8 @@ namespace SteelsCAM.CadCam.Command
 
         private List<IDrawObject> method_2(IEnumerable<IDrawObject> ienumerable_0)
         {
-            List<IDrawObject> list_0 = new();
-            List<IDrawObject> list = ienumerable_0.ToList();
+            List<IDrawObject> list_0 = [];
+            List<IDrawObject> list = [.. ienumerable_0];
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
@@ -224,36 +204,30 @@ namespace SteelsCAM.CadCam.Command
                     case CommonEnums.eShape.Polygon:
                         {
                             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(drawObject.GetPolyLine());
-                            list2.ForEach((LineTool lineTool_0) =>
-                            {
-                                list_0.Add(lineTool_0);
-                            });
+                            list2.ForEach(list_0.Add);
                             continue;
                         }
                 }
                 UnitPoint[] polylinePoints = drawObject.GetPolylinePoints(isAllPoints: true);
                 List<UnitPoint> list3;
-                if (polylinePoints[0].IsConnected(polylinePoints[polylinePoints.Length - 1]))
+                if (polylinePoints[0].IsConnected(polylinePoints[^1]))
                 {
-                    list3 = polylinePoints.Take(polylinePoints.Length - 1).Distinct().ToList();
+                    list3 = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
                     list3.Add(polylinePoints[0]);
                 }
                 else
                 {
-                    list3 = polylinePoints.Distinct().ToList();
+                    list3 = [.. polylinePoints.Distinct()];
                 }
                 List<IDrawObject> lines = PolyLineTool.GetLines(list3);
-                lines.ForEach((IDrawObject idrawObject_0) =>
-                {
-                    list_0.Add(idrawObject_0);
-                });
+                lines.ForEach(list_0.Add);
             }
             return list_0;
         }
 
         private void method_3(Dictionary<LineTool, UnitPoint> dictionary_0, UnitPoint unitPoint_1)
         {
-            LineTool key = dictionary_0.FirstOrDefault((KeyValuePair<LineTool, UnitPoint> keyValuePair_0) => keyValuePair_0.Value.EqualsInPrecision4(unitPoint_1)).Key;
+            LineTool key = dictionary_0.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Value.EqualsInPrecision4(unitPoint_1)).Key;
             if (key != null && !LineHelper.IsFloatingPointInLine(key.LineParam, unitPoint_1, CurrentCanvas.MCoOrdinateSystem.GetHitWidth()))
             {
                 if (CurrentCanvas.DataModel.ActiveDrawingObjects.IndexOf(key) != -1)
@@ -275,10 +249,10 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_4(LineTool lineTool_1)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             LineParameter lineParam = lineTool_1.LineParam;
             double double_0 = CommonConstants.IntersectionTestTolerance;
-            Dictionary<LineTool, UnitPoint> dictionary = new();
+            Dictionary<LineTool, UnitPoint> dictionary = [];
             foreach (IDrawObject cuttingObject in CuttingObjects)
             {
                 int num = 0;
@@ -315,7 +289,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     case CommonEnums.eShape.Ellipse:
                         {
-                            List<UnitPoint> list_ = new();
+                            List<UnitPoint> list_ = [];
                             num = method_11(cuttingObject as EllipseTool, lineTool_1, ref list_);
                             if (num > 0)
                             {
@@ -334,15 +308,15 @@ namespace SteelsCAM.CadCam.Command
                     }
                 }
             }
-            list.RemoveAll((UnitPoint unitPoint_0) => LineHelper.IsFloatingPointInLine(lineParam, unitPoint_0, double_0));
+            _ = list.RemoveAll(unitPoint_0 => LineHelper.IsFloatingPointInLine(lineParam, unitPoint_0, double_0));
             if (list.Count == 0)
             {
                 return false;
             }
             if (PointHelper.Distance(lineParam.StartPoint, MousePoint) > PointHelper.Distance(MousePoint, lineParam.EndPoint))
             {
-                list.RemoveAll((UnitPoint unitPoint_0) => LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, unitPoint_0).Round() != LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).Round());
-                list = list.OrderBy((UnitPoint unitPoint_0) => PointHelper.Distance(lineTool_1.LineParam.EndPoint, unitPoint_0)).ToList();
+                _ = list.RemoveAll(unitPoint_0 => LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, unitPoint_0).Round() != LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint).Round());
+                list = [.. list.OrderBy(unitPoint_0 => PointHelper.Distance(lineTool_1.LineParam.EndPoint, unitPoint_0))];
                 for (int num2 = 0; num2 < list.Count; num2++)
                 {
                     UnitPoint unitPoint = list[num2];
@@ -356,8 +330,8 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                list.RemoveAll((UnitPoint unitPoint_0) => LineHelper.LineAngle(lineTool_1.LineParam.EndPoint, unitPoint_0).Round() != LineHelper.LineAngle(lineTool_1.LineParam.EndPoint, lineTool_1.LineParam.StartPoint).Round());
-                list = list.OrderBy((UnitPoint unitPoint_0) => PointHelper.Distance(lineTool_1.LineParam.StartPoint, unitPoint_0)).ToList();
+                _ = list.RemoveAll(unitPoint_0 => LineHelper.LineAngle(lineTool_1.LineParam.EndPoint, unitPoint_0).Round() != LineHelper.LineAngle(lineTool_1.LineParam.EndPoint, lineTool_1.LineParam.StartPoint).Round());
+                list = [.. list.OrderBy(unitPoint_0 => PointHelper.Distance(lineTool_1.LineParam.StartPoint, unitPoint_0))];
                 for (int num3 = 0; num3 < list.Count; num3++)
                 {
                     UnitPoint unitPoint2 = list[num3];
@@ -414,7 +388,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_7(CurveTool curveTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             CurveParameter selectedCurveParam = curveTool_0.CurveParam;
             double double_0 = CommonConstants.IntersectionTestTolerance;
             foreach (IDrawObject cuttingObject in CuttingObjects)
@@ -445,7 +419,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     case CommonEnums.eShape.Ellipse:
                         {
-                            List<UnitPoint> list_ = new();
+                            List<UnitPoint> list_ = [];
                             num = method_11(cuttingObject as EllipseTool, curveTool_0, ref list_);
                             if (num > 0)
                             {
@@ -473,13 +447,13 @@ namespace SteelsCAM.CadCam.Command
                     }
                 }
             }
-            list.RemoveAll((UnitPoint unitPoint_0) => ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_0));
+            _ = list.RemoveAll(unitPoint_0 => ArcHelper.IsPointOnCurve(curveTool_0.CurveParam, unitPoint_0));
             if (list.Count == 0)
             {
                 return false;
             }
-            List<double> list2 = list.Select((UnitPoint unitPoint_0) => LineHelper.LineAngle(selectedCurveParam.CenterPoint, unitPoint_0)).ToList();
-            list2.RemoveAll((double angle) => curveTool_0.CurveParam.IsAngleOnCurve(angle, double_0));
+            List<double> list2 = [.. list.Select(unitPoint_0 => LineHelper.LineAngle(selectedCurveParam.CenterPoint, unitPoint_0))];
+            _ = list2.RemoveAll(angle => curveTool_0.CurveParam.IsAngleOnCurve(angle, double_0));
             if (list2.Count == 0)
             {
                 return false;
@@ -550,8 +524,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_8(PolyLineTool polyLineTool_0)
         {
-            List<IDrawObject> list = new();
-            list.Add(polyLineTool_0);
+            List<IDrawObject> list = [polyLineTool_0];
             List<IDrawObject> objectInLineCurveForm = TrimCommand.GetObjectInLineCurveForm(list);
             LineTool lineTool = objectInLineCurveForm[0] as LineTool;
             if (method_4(lineTool))
@@ -577,7 +550,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     unitPoint4 = startPoint;
                 }
-                polyLineTool_0.PolyLineParam.Points[polyLineTool_0.PolyLineParam.Points.Length - 1] = unitPoint4;
+                polyLineTool_0.PolyLineParam.Points[^1] = unitPoint4;
                 polyLineTool_0.PolyLineParam.SetPoint(polyLineTool_0.PolyLineParam.PolylinePoints.Count - 1, unitPoint4);
                 return true;
             }
@@ -589,11 +562,11 @@ namespace SteelsCAM.CadCam.Command
             EllipseTool ellipseTool = ellipseTool_0.Clone() as EllipseTool;
             ellipseTool.EllipseParam.StartAngleR = 0.0;
             ellipseTool.EllipseParam.EndAngleR = Math.PI * 2.0;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             foreach (IDrawObject cuttingObject in CuttingObjects)
             {
                 List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool, cuttingObject, bool_0: true, bool_1: true);
-                intersectionPoint.RemoveAll((UnitPoint unitPoint_0) => EllipseHelper.IsPointOnEllipse(ellipseTool_0.EllipseParam, unitPoint_0));
+                _ = intersectionPoint.RemoveAll(unitPoint_0 => EllipseHelper.IsPointOnEllipse(ellipseTool_0.EllipseParam, unitPoint_0));
                 list.AddRange(intersectionPoint);
             }
             if (list.Count == 0)
@@ -608,7 +581,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 flag = true;
             }
-            List<double> list2 = list.Select((UnitPoint unitPoint_0) => EllipseHelper.GetAngleOnEllipse(ellipseTool_0.EllipseParam, unitPoint_0)).ToList();
+            List<double> list2 = [.. list.Select(unitPoint_0 => EllipseHelper.GetAngleOnEllipse(ellipseTool_0.EllipseParam, unitPoint_0))];
             if (flag)
             {
                 for (int num = 0; num < list2.Count; num++)
@@ -619,8 +592,8 @@ namespace SteelsCAM.CadCam.Command
                         num2 += 360.0;
                     }
                 }
-                double double_2 = list2.Min((double num7) => Math.Abs(num7 - double_1));
-                double num3 = list2.First((double num7) => Math.Abs(num7 - double_1).EqualsInPrecision4(double_2));
+                double double_2 = list2.Min(num7 => Math.Abs(num7 - double_1));
+                double num3 = list2.First(num7 => Math.Abs(num7 - double_1).EqualsInPrecision4(double_2));
                 ellipseTool_0.EllipseParam.EndAngleR = num3 * (Math.PI / 180.0);
             }
             else
@@ -633,8 +606,8 @@ namespace SteelsCAM.CadCam.Command
                         num5 -= 360.0;
                     }
                 }
-                double double_3 = list2.Min((double num7) => Math.Abs(double_0 - num7));
-                double num6 = list2.First((double num7) => Math.Abs(double_0 - num7).EqualsInPrecision4(double_3));
+                double double_3 = list2.Min(num7 => Math.Abs(double_0 - num7));
+                double num6 = list2.First(num7 => Math.Abs(double_0 - num7).EqualsInPrecision4(double_3));
                 ellipseTool_0.EllipseParam.StartAngleR = num6 * (Math.PI / 180.0);
             }
             return true;
@@ -662,11 +635,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (num == 1)
                 {
-                    if (!ArcHelper.IsPointOnCurve(arc, iP1, tolerance))
-                    {
-                        return 0;
-                    }
-                    return 1;
+                    return !ArcHelper.IsPointOnCurve(arc, iP1, tolerance) ? 0 : 1;
                 }
                 int num2 = 0;
                 if (ArcHelper.IsPointOnCurve(arc, iP1, tolerance))
@@ -681,11 +650,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (num == 1)
             {
-                if (!LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP1, 0.0))
-                {
-                    return 0;
-                }
-                return 1;
+                return !LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP1, 0.0) ? 0 : 1;
             }
             int num3 = 0;
             if (LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP1, 0.0))

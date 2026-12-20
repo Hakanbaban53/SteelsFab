@@ -55,7 +55,10 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public override void Cancel() => CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step2);
+        public override void Cancel()
+        {
+            CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step2);
+        }
 
         public override void ShowCommandStatus()
         {
@@ -200,7 +203,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_8(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
         {
-            IDrawObject drawObject = (idrawObject_3 == null) ? idrawObject_2 : idrawObject_3;
+            IDrawObject drawObject = idrawObject_3 ?? idrawObject_2;
             idrawObject_0 = idrawObject_2;
             idrawObject_1 = idrawObject_3;
             switch (drawObject.ObjectType)
@@ -246,27 +249,33 @@ namespace SteelsCAM.CadCam.Command
             {
                 case CommonEnums.DimensionType.Horizontal:
                     {
-                        HorizontalDimensionParameter horizontalDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
-                        horizontalDimensionParameter.Step1point = unitPoint_1;
-                        horizontalDimensionParameter.Step2point = unitPoint_2;
+                        HorizontalDimensionParameter horizontalDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3)
+                        {
+                            Step1point = unitPoint_1,
+                            Step2point = unitPoint_2
+                        };
                         dimensionToolV = HorizontalDimensionTool.GetDimesion(horizontalDimensionParameter);
                         break;
                     }
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        VerticalDimensionParameter verticalDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
-                        verticalDimensionParameter.Step1point = unitPoint_1;
-                        verticalDimensionParameter.Step2point = unitPoint_2;
-                        verticalDimensionParameter.Step3point = unitPoint_4;
+                        VerticalDimensionParameter verticalDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3)
+                        {
+                            Step1point = unitPoint_1,
+                            Step2point = unitPoint_2,
+                            Step3point = unitPoint_4
+                        };
                         dimensionToolV = VerticalDimensionTool.GetDimesion(verticalDimensionParameter);
                         break;
                     }
                 case CommonEnums.DimensionType.Align:
                     {
-                        AlignDimensionParameter alignDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
-                        alignDimensionParameter.Step1point = unitPoint_1;
-                        alignDimensionParameter.Step2point = unitPoint_2;
-                        alignDimensionParameter.Step3point = unitPoint_4;
+                        AlignDimensionParameter alignDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3)
+                        {
+                            Step1point = unitPoint_1,
+                            Step2point = unitPoint_2,
+                            Step3point = unitPoint_4
+                        };
                         dimensionToolV = AlignDimensionTool.GetDimesion(alignDimensionParameter);
                         break;
                     }
@@ -280,9 +289,11 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_10(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3 = null)
         {
-            RadiusDimensionParameter radiusDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
-            radiusDimensionParameter.Step1point = unitPoint_4;
-            radiusDimensionParameter.Step3point = unitPoint_4;
+            RadiusDimensionParameter radiusDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3)
+            {
+                Step1point = unitPoint_4,
+                Step3point = unitPoint_4
+            };
             CompositeDimensionTool dimesion = RadiusDimensionTool.GetDimesion(radiusDimensionParameter);
             if (dimesion != null)
             {
@@ -311,7 +322,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                 return;
             }
-            if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV))
+            if (CurrentCanvas.NewDrawingObject is not CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV)
             {
                 method_17();
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
@@ -334,7 +345,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return dimensionType_0;
             }
-            if (dimensionType_0 != CommonEnums.DimensionType.Radius && dimensionType_0 != CommonEnums.DimensionType.Diameter)
+            if (dimensionType_0 is not CommonEnums.DimensionType.Radius and not CommonEnums.DimensionType.Diameter)
             {
                 bool flag;
                 if (!(flag = unitPoint_4.X.GreaterThanInP4(unitPoint_5.X) && unitPoint_4.X.LessThanInP4(unitPoint_6.X)))
@@ -362,11 +373,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return CommonEnums.DimensionType.Horizontal;
                 }
-                if (flag2)
-                {
-                    return CommonEnums.DimensionType.Vertical;
-                }
-                return CommonEnums.DimensionType.Align;
+                return flag2 ? CommonEnums.DimensionType.Vertical : CommonEnums.DimensionType.Align;
             }
             return dimensionType_0;
         }
@@ -391,11 +398,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 flag2 = LineHelper.IsAngleInBetween(double_6, num2, double_4);
             }
-            if (flag && flag2)
-            {
-                return true;
-            }
-            return false;
+            return flag && flag2;
         }
 
         private bool method_15(IDrawObject idrawObject_2)
@@ -404,32 +407,18 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            switch (idrawObject_2.ObjectType)
+            return idrawObject_2.ObjectType switch
             {
-                default:
-                    return false;
-                case CommonEnums.eShape.Line:
-                case CommonEnums.eShape.Circle:
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Rectangle:
-                case CommonEnums.eShape.PolyLine:
-                case CommonEnums.eShape.Polygon:
-                case CommonEnums.eShape.CAMShape:
-                case CommonEnums.eShape.Arc2:
-                case CommonEnums.eShape.Arc3:
-                case CommonEnums.eShape.Curve:
-                case CommonEnums.eShape.JoinTool:
-                    return true;
-            }
+                CommonEnums.eShape.Line or CommonEnums.eShape.Circle or CommonEnums.eShape.Arc or CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon or CommonEnums.eShape.CAMShape or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Curve or CommonEnums.eShape.JoinTool => true,
+                _ => false,
+            };
         }
 
         private void method_16(ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5)
         {
             if (unitPoint_4.YWhole > unitPoint_5.YWhole)
             {
-                UnitPoint unitPoint = unitPoint_4;
-                unitPoint_4 = unitPoint_5;
-                unitPoint_5 = unitPoint;
+                (unitPoint_5, unitPoint_4) = (unitPoint_4, unitPoint_5);
             }
         }
 
@@ -447,14 +436,9 @@ namespace SteelsCAM.CadCam.Command
         {
             try
             {
-                if (ExistingObject.ShapeParam is DiameterDimensionParameter)
-                {
-                    LocalDimensionInputParameter = new DimensionInputParameter(ExistingObject.ShapeParam as DiameterDimensionParameter);
-                }
-                else
-                {
-                    LocalDimensionInputParameter = new DimensionInputParameter(ExistingObject.ShapeParam as RadiusDimensionParameter);
-                }
+                LocalDimensionInputParameter = ExistingObject.ShapeParam is DiameterDimensionParameter
+                    ? new DimensionInputParameter(ExistingObject.ShapeParam as DiameterDimensionParameter)
+                    : new DimensionInputParameter(ExistingObject.ShapeParam as RadiusDimensionParameter);
                 SetLocalMembers(LocalDimensionInputParameter);
             }
             catch (Exception exception_)
@@ -472,7 +456,7 @@ namespace SteelsCAM.CadCam.Command
             unitPoint_2 = unitPoint2;
             unitPoint_3 = unitPoint3;
             IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_1, CurrentCanvas);
-            method_15(drawingObjectToMeasure);
+            _ = method_15(drawingObjectToMeasure);
         }
 
         private void method_19(UnitPoint unitPoint_4)

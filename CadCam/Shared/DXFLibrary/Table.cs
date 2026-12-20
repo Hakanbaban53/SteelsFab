@@ -15,7 +15,7 @@ namespace DXFLibrary
 
         public void AddTableEntry(TableEntry tableEntry_0)
         {
-            method_0(tableEntry_0);
+            _ = method_0(tableEntry_0);
         }
 
         public static Table ReadTable(Reader reader_0)
@@ -146,13 +146,13 @@ namespace DXFLibrary
                 else if (reader_0.CurrentLineString == "40")
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
-                    Reader.TryReadDouble(reader_0.CurrentLineString, out result);
+                    _ = Reader.TryReadDouble(reader_0.CurrentLineString, out result);
                 }
                 else if (reader_0.CurrentLineString == "41")
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
-                    Reader.TryReadDouble(reader_0.CurrentLineString, out result2);
-                    if (result2 < 0.01 || result2 > 100.0)
+                    _ = Reader.TryReadDouble(reader_0.CurrentLineString, out result2);
+                    if (result2 is < 0.01 or > 100.0)
                     {
                         result2 = 1.0;
                     }
@@ -160,8 +160,8 @@ namespace DXFLibrary
                 else if (reader_0.CurrentLineString == "50")
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
-                    Reader.TryReadDouble(reader_0.CurrentLineString, out result3);
-                    if (result3 < -85.0 || result3 > 85.0)
+                    _ = Reader.TryReadDouble(reader_0.CurrentLineString, out result3);
+                    if (result3 is < -85.0 or > 85.0)
                     {
                         result3 = 0.0;
                     }
@@ -216,7 +216,7 @@ namespace DXFLibrary
                     else if (reader_0.CurrentLineString == "70")
                     {
                         reader_0.IncreaseCurrentLineNumberBy1();
-                        Convert.ToInt16(reader_0.CurrentLineString);
+                        _ = Convert.ToInt16(reader_0.CurrentLineString);
                     }
                     else if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.COLOR_62)))
                     {

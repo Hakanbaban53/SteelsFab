@@ -46,8 +46,10 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            RemnantTool remnantTool = new(new RemnantParameter(RemnantParam.Remnant.ShapeParam.Points));
-            remnantTool.IsValidRemnant = IsValidRemnant;
+            RemnantTool remnantTool = new(new RemnantParameter(RemnantParam.Remnant.ShapeParam.Points))
+            {
+                IsValidRemnant = IsValidRemnant
+            };
             return remnantTool;
         }
 
@@ -56,14 +58,14 @@ namespace SteelsCAM.CadCam
             return RemnantParam.Remnant.GetMouseDownDrawingStatus();
         }
 
-        internal void DrawOverview(Avalonia.Media.DrawingContext context, DisplayColors colors, float strokeWidth, float viewScale)
+        internal void DrawOverview(DrawingContext context, DisplayColors colors, float strokeWidth, float viewScale)
         {
             PolyLineTool polyline = RemnantParam.Remnant;
             if (polyline.PolyLineParam.PolylinePoints is { Count: >= 2 } &&
                 CanvasContour.CreateGeometry(polyline) is { } contour)
             {
                 Color color = IsValidRemnant ? colors.RemnantColor : colors.InvalidRemnantColor;
-                context.DrawGeometry(null, new Avalonia.Media.Pen(colors.GetBrush(color), strokeWidth), contour);
+                context.DrawGeometry(null, new Pen(colors.GetBrush(color), strokeWidth), contour);
             }
             if (!ShowNodePoint || !CanvasViewport.IsValidScale(viewScale))
             {
@@ -79,7 +81,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
             RemnantParam.Remnant.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
         }
@@ -178,12 +180,12 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(RemnantParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), RemnantParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(RemnantParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), RemnantParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(RemnantParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), RemnantParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(RemnantParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), RemnantParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()

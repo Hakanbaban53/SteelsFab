@@ -31,17 +31,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void frmMain_Loaded(object sender, RoutedEventArgs e)
         {
-            if (Classes.Contains("touch"))
-            {
-                btnCancel.Focus();
-            }
-            else
-            {
-                txtSheetCode.Focus();
-            }
+            _ = Classes.Contains("touch") ? btnCancel.Focus() : txtSheetCode.Focus();
         }
 
-        internal void FocusSave() => btnOK.Focus();
+        internal void FocusSave()
+        {
+            _ = btnOK.Focus();
+        }
 
         private void EditorSizeChanged(object sender, SizeChangedEventArgs e)
         {
@@ -99,9 +95,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             int num = -90;
             UnitPoint unitPoint_ = new(0.0, _SelectedStockSheetInfo.Width);
-            double width = _SelectedStockSheetInfo.Width;
-            _SelectedStockSheetInfo.Width = _SelectedStockSheetInfo.Height;
-            _SelectedStockSheetInfo.Height = width;
+            (_SelectedStockSheetInfo.Height, _SelectedStockSheetInfo.Width) = (_SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
             method_3(_SelectedStockSheetInfo.UsedPortionInfo, -90.0, unitPoint_);
             if (!_SelectedStockSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
             {
@@ -114,9 +108,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             int num = 90;
             UnitPoint unitPoint_ = new(_SelectedStockSheetInfo.Height, 0.0);
-            double width = _SelectedStockSheetInfo.Width;
-            _SelectedStockSheetInfo.Width = _SelectedStockSheetInfo.Height;
-            _SelectedStockSheetInfo.Height = width;
+            (_SelectedStockSheetInfo.Height, _SelectedStockSheetInfo.Width) = (_SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
             method_3(_SelectedStockSheetInfo.UsedPortionInfo, 90.0, unitPoint_);
             if (!_SelectedStockSheetInfo.RemnantMarkingTexts.IsNullOrEmpty())
             {
@@ -169,8 +161,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
                     UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(boundingRectangle);
-                    List<CloseShapeTool> list_1 = new();
-                    item.TextMarkToolParam.TextMarkCloseShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
+                    List<CloseShapeTool> list_1 = [];
+                    item.TextMarkToolParam.TextMarkCloseShapes.ForEach(closeShapeTool_0 =>
                     {
                         list_1.Add(closeShapeTool_0.Clone() as CloseShapeTool);
                     });
@@ -189,7 +181,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         textMarkCloseShape2.UpdateMeasurementsAndLocation();
                     }
                     RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(item.TextMarkToolParam.TextMarkCloseShapes.Cast<IDrawObject>().ToList());
-                    RectangleHelper.RectangleCenterPoint(boundingRectangle3);
+                    _ = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
                     continue;
                 }
                 foreach (CloseShapeTool textMarkCloseShape3 in item.TextMarkToolParam.TextMarkCloseShapes)
@@ -204,19 +196,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void method_2(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo_0.GetUsedSheetDrawObjs(), eFlipType_0, rectangleF_0);
-            stockUsedPortionInfo_0.UsedSheetPoints = stockUsedPortionInfo_0.UsedSheetPoints.Select((List<UnitPoint> list_0) => MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0)).ToList();
+            stockUsedPortionInfo_0.UsedSheetPoints = [.. stockUsedPortionInfo_0.UsedSheetPoints.Select(list_0 => MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0))];
         }
 
         private void method_3(StockUsedPortionInfo stockUsedPortionInfo_0, double double_0, UnitPoint unitPoint_0)
         {
             List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo_0.UsedSheetPoints;
-            usedSheetPoints = usedSheetPoints.Select((List<UnitPoint> list_0) => list_0.Select((UnitPoint unitPoint_1) =>
+            usedSheetPoints = [.. usedSheetPoints.Select(list_0 => list_0.Select(unitPoint_1 =>
             {
                 UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint_1, new UnitPoint(0.0, 0.0), double_0);
                 return unitPoint_0 + rotatedPoint;
-            }).ToList()).ToList();
+            }).ToList())];
             stockUsedPortionInfo_0.UsedSheetPoints = usedSheetPoints;
-            stockUsedPortionInfo_0.GetUsedSheetDrawObjs().ForEach((IDrawObject idrawObject_0) =>
+            stockUsedPortionInfo_0.GetUsedSheetDrawObjs().ForEach(idrawObject_0 =>
             {
                 idrawObject_0.RotateShape(double_0, new UnitPoint(0.0, 0.0));
                 idrawObject_0.Move(unitPoint_0);

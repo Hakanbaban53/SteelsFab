@@ -6,44 +6,26 @@ namespace SteelsCAM.CadCam
 {
     public class SheetShapes
     {
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
-        private List<RectangleF> list_0;
-
+        [field: CompilerGenerated]
         public int SheetID
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<RectangleF> Shapes
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public SheetShapes(int int_1)
         {
             SheetID = int_1;
-            Shapes = new List<RectangleF>();
+            Shapes = [];
         }
 
         public SheetShapes(int int_1, List<RectangleF> list_1)
@@ -55,8 +37,7 @@ namespace SteelsCAM.CadCam
         public SheetShapes(int int_1, RectangleF rectangleF_0)
         {
             SheetID = int_1;
-            Shapes = new List<RectangleF>();
-            Shapes.Add(rectangleF_0);
+            Shapes = [rectangleF_0];
         }
 
         public void Add(RectangleF rectangleF_0)

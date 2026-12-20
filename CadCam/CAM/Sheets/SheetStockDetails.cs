@@ -12,14 +12,7 @@ namespace SteelsCAM.CadCam
 
         public int StockSheetId
         {
-            get
-            {
-                return mStockSheetId;
-            }
-            set
-            {
-                mStockSheetId = value;
-            }
+            get => mStockSheetId; set => mStockSheetId = value;
         }
 
         [ProtoMember(2)]
@@ -69,16 +62,6 @@ namespace SteelsCAM.CadCam
 
         public string Dimension => Width + "X" + Height;
 
-        public string Remnant
-        {
-            get
-            {
-                if (!IsRemnant)
-                {
-                    return "";
-                }
-                return "X";
-            }
-        }
+        public string Remnant => !IsRemnant ? "" : "X";
     }
 }

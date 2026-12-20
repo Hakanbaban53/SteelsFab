@@ -20,13 +20,13 @@ namespace SteelsCAM.CadCam
             DrawingFillColor = Avalonia.Media.Colors.LightGray.ToString("X", null);
             ShapeParam = new CAMShapeParameter();
             UniqueID = GenerateNewID("UsedPortion");
-            UsedIDrawObjs = new List<IDrawObject>();
+            UsedIDrawObjs = [];
             IsSelected = false;
         }
 
         public override void Move(UnitPoint offSet)
         {
-            UsedIDrawObjs.ForEach((IDrawObject idrawObject_0) =>
+            UsedIDrawObjs.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.Move(offSet);
             });
@@ -61,8 +61,10 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            UsedPortionTool usedPortionTool_0 = new();
-            usedPortionTool_0.UsedIDrawObjs = UsedIDrawObjs.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
+            UsedPortionTool usedPortionTool_0 = new()
+            {
+                UsedIDrawObjs = [.. UsedIDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone())]
+            };
             usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = (CloseShapeTool)CAMShapeParam.ClosedShapeOuterLayer.Clone();
             usedPortionTool_0.ShowNodePoint = ShowNodePoint;
             usedPortionTool_0.Data = Data;

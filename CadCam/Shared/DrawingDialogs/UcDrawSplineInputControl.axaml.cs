@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            txtStartPointX.Focus();
+            _ = txtStartPointX.Focus();
         }
 
         private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is SplineParameter splineParameter))
+                    if (drawingObject.ShapeParam is not SplineParameter splineParameter)
                     {
                         return mousePoint;
                     }
@@ -211,29 +211,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanStartOnKeyDown()
         {
-            if (StartPoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && StartPoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked;
         }
 
         public override bool CanContinueOnKeyDown(CommandEnums.CommandStatusExtended commandStatus)
         {
-            if (commandStatus == CommandEnums.CommandStatusExtended.Step2 && (Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked))
-            {
-                return true;
-            }
-            return false;
+            return commandStatus == CommandEnums.CommandStatusExtended.Step2 && (Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked);
         }
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Length.Status == CommandEnums.InputPropertyStatus.Unlocked && Angle.Status == CommandEnums.InputPropertyStatus.Unlocked)
-            {
-                return true;
-            }
-            return false;
+            return Length.Status == CommandEnums.InputPropertyStatus.Unlocked && Angle.Status == CommandEnums.InputPropertyStatus.Unlocked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

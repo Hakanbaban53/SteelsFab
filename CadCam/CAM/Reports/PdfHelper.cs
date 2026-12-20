@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam
             {
                 using Bitmap bitmap = new(path);
                 using MemoryStream png = new();
-                bitmap.Save(png, Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
+                bitmap.Save(png, PngBitmapEncoderOptions.Default);
                 return "base64:" + Convert.ToBase64String(png.ToArray());
             }
             catch (Exception exception)
@@ -47,483 +47,231 @@ namespace SteelsCAM.CadCam
 
         public class PartSummary
         {
-            [CompilerGenerated]
-            private string string_0;
-
-            [CompilerGenerated]
-            private string string_1;
-
-            [CompilerGenerated]
-            private string string_2;
-
-            [CompilerGenerated]
-            private string string_3;
-
-            [CompilerGenerated]
-            private int int_0;
-
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_0;
-
-            [CompilerGenerated]
-            private double double_1;
-
-            [CompilerGenerated]
-            private string string_4;
-
-            [CompilerGenerated]
-            private string string_5;
-
-            [CompilerGenerated]
-            private CommonEnums.eMeasurementUnit eMeasurementUnit_0;
-
+            [field: CompilerGenerated]
             public string Page
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string Picture
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string PartName
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string Rectangle
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_3;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_3 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public int Quantity
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double NetWeight
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan CuttingTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double Perimeter
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string UserData
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_4;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_4 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string UserData2
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_5;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_5 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public CommonEnums.eMeasurementUnit MeasurementUnit
             {
                 [CompilerGenerated]
-                get
-                {
-                    return eMeasurementUnit_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    eMeasurementUnit_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
         public class NestedSheetSummary
         {
-            [CompilerGenerated]
-            private int int_0;
-
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private double double_1;
-
-            [CompilerGenerated]
-            private double double_2;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_0;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_1;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_2;
-
-            [CompilerGenerated]
-            private double double_3;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_3;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_4;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_5;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_6;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_7;
-
-            [CompilerGenerated]
-            private TimeSpan timeSpan_8;
-
-            [CompilerGenerated]
-            private int int_1;
-
-            [CompilerGenerated]
-            private double double_4;
-
-            [CompilerGenerated]
-            private double double_5;
-
+            [field: CompilerGenerated]
             public int TotalSheetsPiericing
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double TotalReusableSheetsWeight
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double TotalWasteSheetsWeight
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double TotalSheetsWeight
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalPiercingTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalLeadInOutTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalRapidTraverseTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double TotalCuttingPathLength
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_3;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_3 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalExraCuttingLoopTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_3;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_3 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalExraCuttingMicroJointTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_4;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_4 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalExraCuttingCommonLinesTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_5;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_5 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalExraCuttingMarkingTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_6;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_6 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalPartCuttingTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_7;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_7 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public TimeSpan TotalCuttingTime
             {
                 [CompilerGenerated]
-                get
-                {
-                    return timeSpan_8;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    timeSpan_8 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public int TotalUsedSheets
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double TotalPartsWeight
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_4;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_4 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double TotalMarkingCuttingLength
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_5;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_5 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
@@ -536,7 +284,7 @@ namespace SteelsCAM.CadCam
 
         private static Color color_2 = new(192, 192, 192);
 
-        private static ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();
+        private static readonly ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();
 
         public static bool SavePdfSheetBySheet(string string_5, NestingReport nestingReport_0, PdfExportSettings pdfExportSettings_0, bool bool_0, Func<int, string> func_3)
         {
@@ -548,7 +296,7 @@ namespace SteelsCAM.CadCam
             {
                 string directoryName = Path.GetDirectoryName(string_5);
                 string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_5);
-                int num = nestingReport_0.Content.Select((NestingReportSheet nestingReportSheet_0) => nestingReportSheet_0.EssiFileName).Distinct().Count();
+                int num = nestingReport_0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
                 bool flag = num == 1;
                 for (int num2 = 0; num2 < nestingReport_0.Content.Count; num2++)
                 {
@@ -589,8 +337,10 @@ namespace SteelsCAM.CadCam
                     smethod_6(nestingReportSheet, pdfExportSettings_0, section_);
                     smethod_1(section_);
                     smethod_11(!pdfExportSettings_0.SavePdfSeparately, section_);
-                    PdfDocumentRenderer pdfDocumentRenderer = new();
-                    pdfDocumentRenderer.Document = document;
+                    PdfDocumentRenderer pdfDocumentRenderer = new()
+                    {
+                        Document = document
+                    };
                     PdfDocumentRenderer pdfDocumentRenderer2 = pdfDocumentRenderer;
                     pdfDocumentRenderer2.RenderDocument();
                     pdfDocumentRenderer2.PdfDocument.Save(empty);
@@ -599,8 +349,10 @@ namespace SteelsCAM.CadCam
                 {
                     Document document2 = new();
                     smethod_10(nestingReport_0, nestingReport_0.Headers.First().LogoPath, document2, pdfExportSettings_0);
-                    PdfDocumentRenderer pdfDocumentRenderer3 = new();
-                    pdfDocumentRenderer3.Document = document2;
+                    PdfDocumentRenderer pdfDocumentRenderer3 = new()
+                    {
+                        Document = document2
+                    };
                     PdfDocumentRenderer pdfDocumentRenderer4 = pdfDocumentRenderer3;
                     pdfDocumentRenderer4.RenderDocument();
                     string path = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings_0.SymbolBetweenFileNameAndNumber}JobSummary.pdf");
@@ -610,8 +362,10 @@ namespace SteelsCAM.CadCam
                 {
                     Document document3 = new();
                     smethod_9(nestingReport_0, nestingReport_0.Headers.First().LogoPath, document3, pdfExportSettings_0);
-                    PdfDocumentRenderer pdfDocumentRenderer5 = new();
-                    pdfDocumentRenderer5.Document = document3;
+                    PdfDocumentRenderer pdfDocumentRenderer5 = new()
+                    {
+                        Document = document3
+                    };
                     PdfDocumentRenderer pdfDocumentRenderer6 = pdfDocumentRenderer5;
                     pdfDocumentRenderer6.RenderDocument();
                     string path2 = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings_0.SymbolBetweenFileNameAndNumber}BevelSummary.pdf");
@@ -622,7 +376,7 @@ namespace SteelsCAM.CadCam
                     for (int num3 = 0; num3 < nestingReport_0.Content.Count; num3++)
                     {
                         File.Delete(nestingReport_0.Content[num3].Nesting);
-                        nestingReport_0.Content.ForEach((NestingReportSheet nestingReportSheet_0) =>
+                        nestingReport_0.Content.ForEach(nestingReportSheet_0 =>
                         {
                             nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
                         });
@@ -686,8 +440,10 @@ namespace SteelsCAM.CadCam
                     smethod_13(section);
                 }
                 smethod_9(nestingReport_0, nestingReport_0.Headers.First().LogoPath, document, pdfExportSettings_0);
-                PdfDocumentRenderer pdfDocumentRenderer = new();
-                pdfDocumentRenderer.Document = document;
+                PdfDocumentRenderer pdfDocumentRenderer = new()
+                {
+                    Document = document
+                };
                 PdfDocumentRenderer pdfDocumentRenderer2 = pdfDocumentRenderer;
                 pdfDocumentRenderer2.RenderDocument();
                 pdfDocumentRenderer2.PdfDocument.Save(string_5);
@@ -696,7 +452,7 @@ namespace SteelsCAM.CadCam
                     for (int j = 0; j < nestingReport_0.Content.Count; j++)
                     {
                         File.Delete(nestingReport_0.Content[j].Nesting);
-                        nestingReport_0.Content.ForEach((NestingReportSheet nestingReportSheet_0) =>
+                        nestingReport_0.Content.ForEach(nestingReportSheet_0 =>
                         {
                             nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
                         });
@@ -734,9 +490,9 @@ namespace SteelsCAM.CadCam
         private static void smethod_2(NestingReportHeader nestingReportHeader_0, NestingReportSheet nestingReportSheet_0, Section section_0)
         {
             Table table = section_0.AddTable();
-            table.AddColumn("105mm");
-            table.AddColumn("103mm");
-            table.AddRow();
+            _ = table.AddColumn("105mm");
+            _ = table.AddColumn("103mm");
+            _ = table.AddRow();
             Cell cell = table.Rows[0].Cells[0];
             cell.VerticalAlignment = VerticalAlignment.Center;
             Paragraph paragraph = cell.AddParagraph();
@@ -751,16 +507,16 @@ namespace SteelsCAM.CadCam
             table2.LeftPadding = 0;
             table2.RightPadding = 0;
             table2.TopPadding = 0;
-            table2.AddColumn(60);
-            table2.AddColumn(83);
-            table2.AddColumn(76);
-            table2.AddColumn(27);
-            table2.AddColumn(52);
-            table2.AddColumn(44);
-            table2.AddColumn(61);
-            table2.AddColumn(61);
-            table2.AddColumn(61);
-            table2.AddColumn(59);
+            _ = table2.AddColumn(60);
+            _ = table2.AddColumn(83);
+            _ = table2.AddColumn(76);
+            _ = table2.AddColumn(27);
+            _ = table2.AddColumn(52);
+            _ = table2.AddColumn(44);
+            _ = table2.AddColumn(61);
+            _ = table2.AddColumn(61);
+            _ = table2.AddColumn(61);
+            _ = table2.AddColumn(59);
             Row row = table2.AddRow();
             row.Height = 13;
             smethod_19(smethod_14("CUSTOMER_NAME"), row.Cells[0], bool_0: true);
@@ -804,13 +560,13 @@ namespace SteelsCAM.CadCam
             Table table = section_0.AddTable();
             table.LeftPadding = 0;
             string text = "0.75mm";
-            table.AddColumn("40mm");
-            table.AddColumn(text);
-            table.AddColumn("30mm");
-            table.AddColumn("54.5mm");
-            table.AddColumn("40mm");
-            table.AddColumn(text);
-            table.AddColumn("40mm");
+            _ = table.AddColumn("40mm");
+            _ = table.AddColumn(text);
+            _ = table.AddColumn("30mm");
+            _ = table.AddColumn("54.5mm");
+            _ = table.AddColumn("40mm");
+            _ = table.AddColumn(text);
+            _ = table.AddColumn("40mm");
             return table;
         }
 
@@ -819,13 +575,13 @@ namespace SteelsCAM.CadCam
             Table table = section_0.AddTable();
             table.LeftPadding = 0;
             string text = "0.75mm";
-            table.AddColumn("40mm");
-            table.AddColumn(text);
-            table.AddColumn("30mm");
-            table.AddColumn("54.5mm");
-            table.AddColumn("45mm");
-            table.AddColumn(text);
-            table.AddColumn("35mm");
+            _ = table.AddColumn("40mm");
+            _ = table.AddColumn(text);
+            _ = table.AddColumn("30mm");
+            _ = table.AddColumn("54.5mm");
+            _ = table.AddColumn("45mm");
+            _ = table.AddColumn(text);
+            _ = table.AddColumn("35mm");
             return table;
         }
 
@@ -840,7 +596,7 @@ namespace SteelsCAM.CadCam
             smethod_5(section_0, 10);
             Table table = section_0.AddTable();
             table.LeftPadding = 0;
-            table.AddColumn("206mm");
+            _ = table.AddColumn("206mm");
             Row row = table.AddRow();
             Cell cell = row.Cells[0];
             cell.VerticalAlignment = VerticalAlignment.Bottom;
@@ -851,8 +607,8 @@ namespace SteelsCAM.CadCam
             Image image = paragraph.AddImage(nestingReportSheet_0.Nesting);
             image.Width = "206mm";
             smethod_5(section_0, 8);
-            new Dictionary<string, string>();
-            Math.Round(nestingReportSheet_0.SheetWeight, 4);
+            _ = new Dictionary<string, string>();
+            _ = Math.Round(nestingReportSheet_0.SheetWeight, 4);
             _ = nestingReportSheet_0.TotalPartsWeight;
             double value = nestingReportSheet_0.TotalCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.MicroJointCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
             TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
@@ -933,9 +689,9 @@ namespace SteelsCAM.CadCam
             table6.LeftPadding = 0;
             table6.TopPadding = 0;
             string text = "0.75mm";
-            table6.AddColumn("70.75mm");
-            table6.AddColumn("55.7mm");
-            table6.AddColumn("80.75mm");
+            _ = table6.AddColumn("70.75mm");
+            _ = table6.AddColumn("55.7mm");
+            _ = table6.AddColumn("80.75mm");
             Row row6 = table6.AddRow();
             if (pdfExportSettings_0.ShowExtraCutting)
             {
@@ -946,10 +702,10 @@ namespace SteelsCAM.CadCam
                 Table table7 = textFrame.AddTable();
                 table7.LeftPadding = 0;
                 table7.TopPadding = 0;
-                table7.AddColumn("12mm");
-                table7.AddColumn("28mm");
-                table7.AddColumn(text);
-                table7.AddColumn("30mm");
+                _ = table7.AddColumn("12mm");
+                _ = table7.AddColumn("28mm");
+                _ = table7.AddColumn(text);
+                _ = table7.AddColumn("30mm");
                 Row row7 = table7.AddRow();
                 row7.Height = num2;
                 row7.Cells[0].Format.LeftIndent = "1mm";
@@ -990,9 +746,9 @@ namespace SteelsCAM.CadCam
                 Table table8 = textFrame2.AddTable();
                 table8.LeftPadding = 0;
                 table8.TopPadding = 0;
-                table8.AddColumn("40mm");
-                table8.AddColumn(text);
-                table8.AddColumn("30mm");
+                _ = table8.AddColumn("40mm");
+                _ = table8.AddColumn(text);
+                _ = table8.AddColumn("30mm");
                 Row row11 = table8.AddRow();
                 row11.Height = num2;
                 row11.Cells[0].Format.LeftIndent = "1mm";
@@ -1004,43 +760,43 @@ namespace SteelsCAM.CadCam
             textFrame3.Height = row6.Cells[2].Row.Height;
             textFrame3.Width = row6.Cells[2].Column.Width;
             Table table9 = textFrame3.AddTable();
-            table9.AddColumn("40mm");
-            table9.AddColumn(text);
-            table9.AddColumn("40mm");
+            _ = table9.AddColumn("40mm");
+            _ = table9.AddColumn(text);
+            _ = table9.AddColumn("40mm");
             Row row12 = table9.AddRow();
             row12.Height = num2;
             smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("TOTAL_SHEET_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), row12.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
             smethod_22(num8.ToString("0.00"), row12.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             Table table10 = textFrame3.AddTable();
             table10.Rows.HeightRule = RowHeightRule.Exactly;
-            table10.AddColumn("40mm");
-            table10.AddColumn(text);
-            table10.AddColumn("40mm");
+            _ = table10.AddColumn("40mm");
+            _ = table10.AddColumn(text);
+            _ = table10.AddColumn("40mm");
             Row row13 = table10.AddRow();
             row13.Height = 2;
             smethod_22($"{string.Empty}", row13.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
             smethod_22(string.Empty, row13.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
             Table table11 = textFrame3.AddTable();
-            table11.AddColumn("40mm");
-            table11.AddColumn(text);
-            table11.AddColumn("40mm");
+            _ = table11.AddColumn("40mm");
+            _ = table11.AddColumn(text);
+            _ = table11.AddColumn("40mm");
             Row row14 = table11.AddRow();
             row14.Height = num2;
             smethod_22(string.Format("{0} ({1}) {2}", smethod_14("CUTTING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit.ToString().ToLowerInvariant(), "="), row14.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
             smethod_22(nestingReportSheet_0.CuttingLength.ToString("0.00"), row14.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             Table table12 = textFrame3.AddTable();
             table12.Rows.HeightRule = RowHeightRule.Exactly;
-            table12.AddColumn("40mm");
-            table12.AddColumn(text);
-            table12.AddColumn("40mm");
+            _ = table12.AddColumn("40mm");
+            _ = table12.AddColumn(text);
+            _ = table12.AddColumn("40mm");
             Row row15 = table12.AddRow();
             row15.Height = 2;
             smethod_22($"{string.Empty}", row15.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
             smethod_22(string.Empty, row15.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
             Table table13 = textFrame3.AddTable();
-            table13.AddColumn("40mm");
-            table13.AddColumn(text);
-            table13.AddColumn("40mm");
+            _ = table13.AddColumn("40mm");
+            _ = table13.AddColumn(text);
+            _ = table13.AddColumn("40mm");
             Row row16 = table13.AddRow();
             row16.Height = num2;
             smethod_22(string.Format("{0} ({1}) {2}", smethod_14("MARKING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit.ToString().ToLowerInvariant(), "="), row16.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
@@ -1064,16 +820,16 @@ namespace SteelsCAM.CadCam
             smethod_5(section_0, 10);
             Table table15 = section_0.AddTable();
             table15.LeftPadding = 0;
-            table15.AddColumn("35");
-            table15.AddColumn("30");
-            table15.AddColumn("100");
-            table15.AddColumn("64");
-            table15.AddColumn("35");
-            table15.AddColumn("65");
-            table15.AddColumn("40");
-            table15.AddColumn("85");
-            table15.AddColumn("65");
-            table15.AddColumn("65");
+            _ = table15.AddColumn("35");
+            _ = table15.AddColumn("30");
+            _ = table15.AddColumn("100");
+            _ = table15.AddColumn("64");
+            _ = table15.AddColumn("35");
+            _ = table15.AddColumn("65");
+            _ = table15.AddColumn("40");
+            _ = table15.AddColumn("85");
+            _ = table15.AddColumn("65");
+            _ = table15.AddColumn("65");
             Row row18 = table15.AddRow();
             row18.Height = 13;
             smethod_20(smethod_14("PART_NO"), bool_0: true, 5, row18.Cells[0], Colors.Black, color_1, bool_1: true);
@@ -1088,7 +844,7 @@ namespace SteelsCAM.CadCam
             smethod_21(smethod_14("PART_NOTE_1"), row18.Cells[9], Colors.Black, color_1, bool_0: true);
             if (pdfExportSettings_0.ShowPartBarcodeCode)
             {
-                nestingReportSheet_0.BarcodeImgFilePaths = new List<string>();
+                nestingReportSheet_0.BarcodeImgFilePaths = [];
             }
             for (int i = 0; i < nestingReportSheet_0.Parts.Count; i++)
             {
@@ -1114,7 +870,7 @@ namespace SteelsCAM.CadCam
                     row20.Cells[9].Borders.Right.Width = float_0;
                     row20.Cells[5].MergeRight = 2;
                     string text2 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
-                    BarcodeHelper.GenerateBarcode((name.Length > 15) ? name.Substring(0, 15) : name, text2);
+                    BarcodeHelper.GenerateBarcode((name.Length > 15) ? name[..15] : name, text2);
                     smethod_26(text2, 18, row20.Cells[5]);
                     nestingReportSheet_0.BarcodeImgFilePaths.Add(text2);
                 }
@@ -1152,9 +908,9 @@ namespace SteelsCAM.CadCam
                 smethod_5(section_0, 2);
                 Table table16 = section_0.AddTable();
                 table16.LeftPadding = 1;
-                table16.AddColumn("370");
-                table16.AddColumn("150");
-                table16.AddColumn("65");
+                _ = table16.AddColumn("370");
+                _ = table16.AddColumn("150");
+                _ = table16.AddColumn("65");
                 string arg = smethod_14("CUTTING_COST");
                 string arg2 = smethod_14("METAL_COST");
                 string arg3 = smethod_14("SCRAP_METAL_COST");
@@ -1197,9 +953,9 @@ namespace SteelsCAM.CadCam
         private static Table smethod_8()
         {
             Table table = new();
-            table.AddColumn("35");
-            table.AddColumn("514");
-            table.AddColumn("35");
+            _ = table.AddColumn("35");
+            _ = table.AddColumn("514");
+            _ = table.AddColumn("35");
             Row row = table.AddRow();
             row.Height = 26;
             Cell cell = row.Cells[0];
@@ -1229,7 +985,7 @@ namespace SteelsCAM.CadCam
                 if (num < nestingReport_0.Content.Count)
                 {
                     NestingReportSheet nestingReportSheet = nestingReport_0.Content[num];
-                    if (!nestingReportSheet.BevelSummary.IsNullOrEmpty() && nestingReportSheet.BevelSummary.Any((PartInfo partInfo_0) => !partInfo_0.BevelParts.IsNullOrEmpty() && partInfo_0.BevelParts.Any()))
+                    if (!nestingReportSheet.BevelSummary.IsNullOrEmpty() && nestingReportSheet.BevelSummary.Any(partInfo_0 => !partInfo_0.BevelParts.IsNullOrEmpty() && partInfo_0.BevelParts.Any()))
                     {
                         break;
                     }
@@ -1250,9 +1006,9 @@ namespace SteelsCAM.CadCam
             Section section = document_0.AddSection();
             smethod_1(section);
             Table table = section.AddTable();
-            table.AddColumn("52mm");
-            table.AddColumn("53mm");
-            table.AddColumn("103mm");
+            _ = table.AddColumn("52mm");
+            _ = table.AddColumn("53mm");
+            _ = table.AddColumn("103mm");
             Row row = table.AddRow();
             Cell cell = table.Rows[0].Cells[0];
             cell.VerticalAlignment = VerticalAlignment.Center;
@@ -1269,10 +1025,10 @@ namespace SteelsCAM.CadCam
             cell3.Format.Borders.DistanceFromTop = 1;
             Table table2 = section.AddTable();
             table2.LeftPadding = 0;
-            table2.AddColumn("35");
-            table2.AddColumn("30");
-            table2.AddColumn("100");
-            table2.AddColumn("420");
+            _ = table2.AddColumn("35");
+            _ = table2.AddColumn("30");
+            _ = table2.AddColumn("100");
+            _ = table2.AddColumn("420");
             Row row2 = table2.AddRow();
             row2.Height = 13;
             smethod_20(smethod_14("PART_NO"), bool_0: true, 5, row2.Cells[0], Colors.Black, color_1, bool_1: true);
@@ -1341,9 +1097,9 @@ namespace SteelsCAM.CadCam
             Section section = document_0.AddSection();
             smethod_1(section);
             Table table = section.AddTable();
-            table.AddColumn("52mm");
-            table.AddColumn("53mm");
-            table.AddColumn("103mm");
+            _ = table.AddColumn("52mm");
+            _ = table.AddColumn("53mm");
+            _ = table.AddColumn("103mm");
             Row row = table.AddRow();
             Cell cell = table.Rows[0].Cells[0];
             cell.VerticalAlignment = VerticalAlignment.Center;
@@ -1438,9 +1194,9 @@ namespace SteelsCAM.CadCam
                     table7.LeftPadding = 0;
                     table7.TopPadding = 0;
                     string text = "0.75mm";
-                    table7.AddColumn("70.75mm");
-                    table7.AddColumn("55.7mm");
-                    table7.AddColumn("80.75mm");
+                    _ = table7.AddColumn("70.75mm");
+                    _ = table7.AddColumn("55.7mm");
+                    _ = table7.AddColumn("80.75mm");
                     Row row7 = table7.AddRow();
                     if (pdfExportSettings_0.ShowExtraCutting)
                     {
@@ -1451,10 +1207,10 @@ namespace SteelsCAM.CadCam
                         Table table8 = textFrame.AddTable();
                         table8.LeftPadding = 0;
                         table8.TopPadding = 0;
-                        table8.AddColumn("12mm");
-                        table8.AddColumn("28mm");
-                        table8.AddColumn(text);
-                        table8.AddColumn("30mm");
+                        _ = table8.AddColumn("12mm");
+                        _ = table8.AddColumn("28mm");
+                        _ = table8.AddColumn(text);
+                        _ = table8.AddColumn("30mm");
                         Row row8 = table8.AddRow();
                         row8.Height = num;
                         row8.Cells[0].Format.LeftIndent = "1mm";
@@ -1495,9 +1251,9 @@ namespace SteelsCAM.CadCam
                         Table table9 = textFrame2.AddTable();
                         table9.LeftPadding = 0;
                         table9.TopPadding = 0;
-                        table9.AddColumn("40mm");
-                        table9.AddColumn(text);
-                        table9.AddColumn("30mm");
+                        _ = table9.AddColumn("40mm");
+                        _ = table9.AddColumn(text);
+                        _ = table9.AddColumn("30mm");
                         Row row12 = table9.AddRow();
                         row12.Height = num;
                         row12.Cells[0].Format.LeftIndent = "1mm";
@@ -1509,43 +1265,43 @@ namespace SteelsCAM.CadCam
                     textFrame3.Height = row7.Cells[2].Row.Height;
                     textFrame3.Width = row7.Cells[2].Column.Width;
                     Table table10 = textFrame3.AddTable();
-                    table10.AddColumn("45mm");
-                    table10.AddColumn(text);
-                    table10.AddColumn("35mm");
+                    _ = table10.AddColumn("45mm");
+                    _ = table10.AddColumn(text);
+                    _ = table10.AddColumn("35mm");
                     Row row13 = table10.AddRow();
                     row13.Height = num;
                     smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "="), row13.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
                     smethod_22(jobSummary.TotalSheetsWeight.ToString("0.00"), row13.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     Table table11 = textFrame3.AddTable();
                     table11.Rows.HeightRule = RowHeightRule.Exactly;
-                    table11.AddColumn("40mm");
-                    table11.AddColumn(text);
-                    table11.AddColumn("40mm");
+                    _ = table11.AddColumn("40mm");
+                    _ = table11.AddColumn(text);
+                    _ = table11.AddColumn("40mm");
                     Row row14 = table11.AddRow();
                     row14.Height = 2;
                     smethod_22($"{string.Empty}", row14.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
                     smethod_22(string.Empty, row14.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
                     Table table12 = textFrame3.AddTable();
-                    table12.AddColumn("45mm");
-                    table12.AddColumn(text);
-                    table12.AddColumn("35mm");
+                    _ = table12.AddColumn("45mm");
+                    _ = table12.AddColumn(text);
+                    _ = table12.AddColumn("35mm");
                     Row row15 = table12.AddRow();
                     row15.Height = num;
                     smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), ReportHelper.AppendUnitV2(smethod_14("CUTTING_PATH_LENGTH")), "="), row15.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
                     smethod_22(jobSummary.TotalCuttingPathLength.ToString("0.00"), row15.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     Table table13 = textFrame3.AddTable();
                     table13.Rows.HeightRule = RowHeightRule.Exactly;
-                    table13.AddColumn("40mm");
-                    table13.AddColumn(text);
-                    table13.AddColumn("40mm");
+                    _ = table13.AddColumn("40mm");
+                    _ = table13.AddColumn(text);
+                    _ = table13.AddColumn("40mm");
                     Row row16 = table13.AddRow();
                     row16.Height = 2;
                     smethod_22($"{string.Empty}", row16.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
                     smethod_22(string.Empty, row16.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
                     Table table14 = textFrame3.AddTable();
-                    table14.AddColumn("45mm");
-                    table14.AddColumn(text);
-                    table14.AddColumn("35mm");
+                    _ = table14.AddColumn("45mm");
+                    _ = table14.AddColumn(text);
+                    _ = table14.AddColumn("35mm");
                     Row row17 = table14.AddRow();
                     row17.Height = num;
                     smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), ReportHelper.AppendUnitV2(smethod_14("MARKING_PATH_LENGTH")), "="), row17.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
@@ -1573,9 +1329,9 @@ namespace SteelsCAM.CadCam
             if (pdfExportSettings_0.ShowTotalCutList)
             {
                 Table table16 = section.AddTable();
-                table16.AddColumn("52mm");
-                table16.AddColumn("53mm");
-                table16.AddColumn("103mm");
+                _ = table16.AddColumn("52mm");
+                _ = table16.AddColumn("53mm");
+                _ = table16.AddColumn("103mm");
                 Row row19 = table16.AddRow();
                 Cell cell4 = row19.Cells[1];
                 smethod_21(smethod_14("Total_Cut_List"), cell4, Colors.White);
@@ -1583,16 +1339,16 @@ namespace SteelsCAM.CadCam
                 smethod_5(section, 10);
                 Table table17 = section.AddTable();
                 table17.LeftPadding = 0;
-                table17.AddColumn("35");
-                table17.AddColumn("30");
-                table17.AddColumn("100");
-                table17.AddColumn("64");
-                table17.AddColumn("35");
-                table17.AddColumn("65");
-                table17.AddColumn("40");
-                table17.AddColumn("85");
-                table17.AddColumn("65");
-                table17.AddColumn("65");
+                _ = table17.AddColumn("35");
+                _ = table17.AddColumn("30");
+                _ = table17.AddColumn("100");
+                _ = table17.AddColumn("64");
+                _ = table17.AddColumn("35");
+                _ = table17.AddColumn("65");
+                _ = table17.AddColumn("40");
+                _ = table17.AddColumn("85");
+                _ = table17.AddColumn("65");
+                _ = table17.AddColumn("65");
                 Row row20 = table17.AddRow();
                 row20.Height = 20;
                 smethod_20(smethod_14("PAGE"), bool_0: true, 5, row20.Cells[0], Colors.Black, color_1, bool_1: true);
@@ -1605,7 +1361,7 @@ namespace SteelsCAM.CadCam
                 smethod_21(ReportHelper.AppendUnitV2(smethod_14("PART_PERIMETER")), row20.Cells[7], Colors.Black, color_1, bool_0: true);
                 smethod_21(smethod_14("PART_NOTE"), row20.Cells[8], Colors.Black, color_1, bool_0: true);
                 smethod_21(smethod_14("PART_NOTE_1"), row20.Cells[9], Colors.Black, color_1, bool_0: true);
-                List<PartSummary> list = new();
+                List<PartSummary> list = [];
                 NestedSheetSummary nestedSheetSummary = new();
                 double num5 = 0.0;
                 TimeSpan timeSpan = default;
@@ -1634,7 +1390,7 @@ namespace SteelsCAM.CadCam
                     for (int_0 = 0; int_0 < content.Parts.Count; int_0++)
                     {
                         PartInfo partInfo = content.Parts[int_0];
-                        PartSummary partSummary = list.FirstOrDefault((PartSummary partSummary_0) => Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0])));
+                        PartSummary partSummary = list.FirstOrDefault(partSummary_0 => Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0])));
                         bool flag = false;
                         if (partSummary == null)
                         {
@@ -1691,11 +1447,11 @@ namespace SteelsCAM.CadCam
                             row22.Cells[5].Borders.Bottom.Width = float_0;
                         }
                         string text3 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
-                        BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName.Substring(0, 15) : partSummary2.PartName, text3);
+                        BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, text3);
                         smethod_26(text3, 18, row22.Cells[5]);
                         if (nestingReport_0.Content[0].BarcodeImgFilePaths == null)
                         {
-                            nestingReport_0.Content[0].BarcodeImgFilePaths = new List<string>();
+                            nestingReport_0.Content[0].BarcodeImgFilePaths = [];
                         }
                         nestingReport_0.Content[0].BarcodeImgFilePaths.Add(text3);
                     }
@@ -1736,8 +1492,8 @@ namespace SteelsCAM.CadCam
         {
             Paragraph paragraph = new();
             string text = string.Format("{0} : ", smethod_14("PAGE"));
-            paragraph.AddText(text);
-            paragraph.AddPageField();
+            _ = paragraph.AddText(text);
+            _ = paragraph.AddPageField();
             paragraph.Format.RightIndent = "1mm";
             paragraph.Format.Font.Name = "Arial MT";
             paragraph.Format.Font.Bold = true;
@@ -1795,7 +1551,7 @@ namespace SteelsCAM.CadCam
             try
             {
                 Paragraph paragraph = cell_0.AddParagraph();
-                paragraph.AddFormattedText(Convert.ToString(string_5), bool_0 ? TextFormat.Bold : TextFormat.NotBold);
+                _ = paragraph.AddFormattedText(Convert.ToString(string_5), bool_0 ? TextFormat.Bold : TextFormat.NotBold);
                 paragraph.Format.Font.Name = "Arial MT";
                 paragraph.Format.Font.Size = 7;
                 cell_0.Format.Alignment = ParagraphAlignment.Center;
@@ -1822,7 +1578,7 @@ namespace SteelsCAM.CadCam
             try
             {
                 Paragraph paragraph = cell_0.AddParagraph();
-                paragraph.AddFormattedText(Convert.ToString(string_5), bool_0 ? TextFormat.Bold : TextFormat.NotBold);
+                _ = paragraph.AddFormattedText(Convert.ToString(string_5), bool_0 ? TextFormat.Bold : TextFormat.NotBold);
                 paragraph.Format.Font.Name = "Arial MT";
                 paragraph.Format.Font.Size = double_0;
                 cell_0.Format.Alignment = paragraphAlignment_0;
@@ -1846,8 +1602,8 @@ namespace SteelsCAM.CadCam
             {
                 string text = string.Format("{0} : ", smethod_14("PAGE"));
                 Paragraph paragraph = cell_0.AddParagraph();
-                paragraph.AddText(text);
-                paragraph.AddPageField();
+                _ = paragraph.AddText(text);
+                _ = paragraph.AddPageField();
                 paragraph.Format.RightIndent = "1mm";
                 paragraph.Format.Font.Name = "Arial MT";
                 paragraph.Format.Font.Bold = true;
@@ -1883,7 +1639,7 @@ namespace SteelsCAM.CadCam
                 textFrame.MarginLeft = unit_1.Point / 2 - 7;
                 textFrame.Orientation = TextOrientation.Upward;
                 Paragraph paragraph = textFrame.AddParagraph();
-                paragraph.AddFormattedText(Convert.ToString(string_5), bool_0 ? TextFormat.Bold : TextFormat.NotBold);
+                _ = paragraph.AddFormattedText(Convert.ToString(string_5), bool_0 ? TextFormat.Bold : TextFormat.NotBold);
                 paragraph.Format.Font.Name = "Arial MT";
                 paragraph.Format.Font.Size = num;
                 paragraph.Format.Alignment = paragraphAlignment_0;

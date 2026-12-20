@@ -15,15 +15,18 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
         private readonly Pen majorMark = new(Brushes.Gray, 0.6);
         private readonly Pen minorMark = new(new SolidColorBrush(foreground), 0.6);
 
-        internal static int MajorIntervalAtZoom(double zoom) => zoom switch
+        internal static int MajorIntervalAtZoom(double zoom)
         {
-            < 0.1 => 5000,
-            < 0.4 => 500,
-            > 40.0 => 1,
-            > 3.0 => 10,
-            > 1.0 => 50,
-            _ => 100,
-        };
+            return zoom switch
+            {
+                < 0.1 => 5000,
+                < 0.4 => 500,
+                > 40.0 => 1,
+                > 3.0 => 10,
+                > 1.0 => 50,
+                _ => 100,
+            };
+        }
 
         internal void Draw(DrawingContext context, RectangleF viewport)
         {
@@ -150,7 +153,9 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             context.DrawLine(majorMark, new Point((int)markLeft, y), new Point((int)markRight, y));
         }
 
-        private FormattedText FormatLabel(int tick) =>
-            new(tick.ToString(), LabelCulture, FlowDirection.LeftToRight, typeface, fontSize, ink);
+        private FormattedText FormatLabel(int tick)
+        {
+            return new(tick.ToString(), LabelCulture, FlowDirection.LeftToRight, typeface, fontSize, ink);
+        }
     }
 }

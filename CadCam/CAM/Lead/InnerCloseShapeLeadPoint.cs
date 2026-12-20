@@ -139,7 +139,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ToolPath toolPath = camCanvas.ToolPath;
             if (deleteLeadIn)
             {
-                DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath, this);
+                _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath, this);
                 return;
             }
             int int_ = toolPath.IndexOf(this);

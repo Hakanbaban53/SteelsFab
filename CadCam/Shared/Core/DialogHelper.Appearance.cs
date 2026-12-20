@@ -31,7 +31,10 @@ namespace SteelsCAM.CadCam
             window.Closed += (_, _) => AppTheme.Changed -= ApplyTheme;
         }
 
-        internal static void ApplyThemeResources(Control control) => AppTheme.ApplyResources(control);
+        internal static void ApplyThemeResources(Control control)
+        {
+            AppTheme.ApplyResources(control);
+        }
 
         internal static CommonEnums.MessageBoxResult ShowMessage(Window owner, string text, string title = null,
             CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
@@ -83,7 +86,11 @@ namespace SteelsCAM.CadCam
             }
 
             DispatcherFrame frame = new();
-            void EndFrameOnClose(object sender, EventArgs e) => frame.Continue = false;
+            void EndFrameOnClose(object sender, EventArgs e)
+            {
+                frame.Continue = false;
+            }
+
             void EndFrameOnHide(object sender, AvaloniaPropertyChangedEventArgs e)
             {
                 if (e.Property == Visual.IsVisibleProperty && !dialog.IsVisible)
@@ -134,7 +141,7 @@ namespace SteelsCAM.CadCam
 
         internal static void FitToWorkingArea(Window owner, Window dialog)
         {
-            Screen screen = (owner == null ? null : owner.Screens.ScreenFromWindow(owner))
+            Screen screen = (owner?.Screens.ScreenFromWindow(owner))
                 ?? dialog.Screens.Primary ?? dialog.Screens.All.FirstOrDefault();
             if (screen == null)
             {

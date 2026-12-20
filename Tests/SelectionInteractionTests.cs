@@ -17,7 +17,7 @@ namespace SteelsCAM.Tests
         public async Task ClickingTheOnlySelectedShapeAgainClearsSelection()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await session.Dispatch(() =>
+            _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
                 canvas.Initialize();
@@ -26,7 +26,7 @@ namespace SteelsCAM.Tests
                 canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, line);
                 SelectCommand select = new();
                 canvas.SetCommand(select);
-                List<IDrawObject> hit = new() { line };
+                List<IDrawObject> hit = [line];
 
                 select.Execute(new UnitPoint(50, 0), CommandEnums.CommandSenderType.MouseDown);
                 select.Execute(new UnitPoint(50, 0), hit, CommandEnums.CommandSenderType.MouseUp);
@@ -43,7 +43,7 @@ namespace SteelsCAM.Tests
         public async Task CanvasCommandChangesNotifyBothCommandApis()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await session.Dispatch(() =>
+            _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
                 canvas.Initialize();

@@ -4,123 +4,60 @@ namespace SteelsCAM.CadCam
 {
     public class ExtraPerimeter
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private double double_4;
-
-        [CompilerGenerated]
-        private double double_5;
-
-        [CompilerGenerated]
-        private double double_6;
-
+        [field: CompilerGenerated]
         public double CutEdgeCommonCutConsiderLinesPerimeter
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double NotCutEdgesPerimeter
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double LoopsPerimeter
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double MicroJointPerimeter
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double CommonIgnoreLinesPerimeter
         {
             [CompilerGenerated]
-            get
-            {
-                return double_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double CommonConsiderLinesPerimeter
         {
             [CompilerGenerated]
-            get
-            {
-                return double_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_5 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double MarkingPerimeter
         {
             [CompilerGenerated]
-            get
-            {
-                return double_6;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_6 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

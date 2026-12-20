@@ -21,10 +21,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadCuttingDirection.SetDirection(CuttingDirection);
             if (ShapeHelper.GetDirection(remnantTool_0.RemnantParam.Points) == CommonEnums.eArc3PDirection.kCW)
             {
-                remnantTool_0.RemnantParam.Points = remnantTool_0.RemnantParam.Points.Reverse().ToArray();
+                remnantTool_0.RemnantParam.Points = [.. remnantTool_0.RemnantParam.Points.Reverse()];
             }
             IsLiloPointOnShapeDifferent = true;
-            DrawObjects = new List<IDrawObject> { remnantTool_0.Clone() };
+            DrawObjects = [remnantTool_0.Clone()];
             OriginalDrawObject = remnantTool_0;
             RemnantParameter remnantParam = remnantTool_0.RemnantParam;
             int num = remnantTool_0.RemnantParam.Points.Length;
@@ -45,10 +45,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             RemnantTool remnantTool = source.FirstOrDefault() as RemnantTool;
             if (ShapeHelper.GetDirection(remnantTool.RemnantParam.Points) != CommonEnums.eArc3PDirection.kCW || LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CW)
             {
-                remnantTool.RemnantParam.Points = remnantTool.RemnantParam.Points.Reverse().ToArray();
+                remnantTool.RemnantParam.Points = [.. remnantTool.RemnantParam.Points.Reverse()];
             }
             IsLiloPointOnShapeDifferent = true;
-            DrawObjects = new List<IDrawObject> { remnantTool };
+            DrawObjects = [remnantTool];
             OriginalDrawObject = remnantTool_0;
             RemnantParameter remnantParam = remnantTool.RemnantParam;
             int num = remnantTool.RemnantParam.Points.Length;
@@ -80,18 +80,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LeadOutArcCenterPoint += offset;
             }
-            DrawObjects.ForEach((IDrawObject idrawObject_0) =>
+            DrawObjects.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.Move(offset);
             });
-            if (LeadInObject != null)
-            {
-                LeadInObject.Move(offset);
-            }
-            if (LeadOutObject != null)
-            {
-                LeadOutObject.Move(offset);
-            }
+            LeadInObject?.Move(offset);
+            LeadOutObject?.Move(offset);
             return true;
         }
 

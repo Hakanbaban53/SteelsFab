@@ -16,14 +16,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("Radius")]
         public double XRadius
         {
-            get
-            {
-                return mXRadius;
-            }
-            set
-            {
-                mXRadius = value;
-            }
+            get => mXRadius; set => mXRadius = value;
         }
 
         [LocCategory("Radius")]
@@ -31,14 +24,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("YRadius")]
         public double YRadius
         {
-            get
-            {
-                return mYRadius;
-            }
-            set
-            {
-                mYRadius = value;
-            }
+            get => mYRadius; set => mYRadius = value;
         }
 
         [LocalizedDisplayName("Length")]
@@ -46,14 +32,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [IsUnsignedDouble(true)]
         public double MajorDiameter
         {
-            get
-            {
-                return (mXRadius * 2.0).RoundToSmallPrecision();
-            }
-            set
-            {
-                XRadius = (value / 2.0).RoundToSmallPrecision();
-            }
+            get => (mXRadius * 2.0).RoundToSmallPrecision(); set => XRadius = (value / 2.0).RoundToSmallPrecision();
         }
 
         [NonZeroPositiveDoubleIndicator]
@@ -61,14 +40,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("")]
         public double MinorDiameter
         {
-            get
-            {
-                return (mYRadius * 2.0).RoundToSmallPrecision();
-            }
-            set
-            {
-                YRadius = (value / 2.0).RoundToSmallPrecision();
-            }
+            get => (mYRadius * 2.0).RoundToSmallPrecision(); set => YRadius = (value / 2.0).RoundToSmallPrecision();
         }
 
         [LocalizedDescription("Angle_of_Ellipse")]
@@ -76,14 +48,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("Angle")]
         public double Angle
         {
-            get
-            {
-                return mAngle;
-            }
-            set
-            {
-                mAngle = value;
-            }
+            get => mAngle; set => mAngle = value;
         }
 
         [LocCategory("")]

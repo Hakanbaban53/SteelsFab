@@ -32,12 +32,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             sheetPreview.Height = stack ? 128 : double.NaN;
             if (stack)
             {
-                sheetLayout.Children.Remove(sheetPreview);
+                _ = sheetLayout.Children.Remove(sheetPreview);
                 sheetInputs.Children.Add(sheetPreview);
             }
             else
             {
-                sheetInputs.Children.Remove(sheetPreview);
+                _ = sheetInputs.Children.Remove(sheetPreview);
                 sheetLayout.Children.Insert(0, sheetPreview);
             }
         }

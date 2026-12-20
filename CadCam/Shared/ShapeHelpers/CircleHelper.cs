@@ -14,11 +14,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num3 = unitPoint_0.Y - double_0;
                 double num4 = unitPoint_0.Y + double_0;
-                if (unitPoint_1.Y >= num3)
-                {
-                    return unitPoint_1.Y <= num4;
-                }
-                return false;
+                return unitPoint_1.Y >= num3 ? unitPoint_1.Y <= num4 : false;
             }
             return false;
         }
@@ -31,11 +27,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num3 = unitPoint_0.YWhole - double_0;
                 double num4 = unitPoint_0.YWhole + double_0;
-                if (unitPoint_1.YWhole >= num3)
-                {
-                    return unitPoint_1.YWhole <= num4;
-                }
-                return false;
+                return unitPoint_1.YWhole >= num3 ? unitPoint_1.YWhole <= num4 : false;
             }
             return false;
         }
@@ -48,11 +40,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num3 = double_1 - double_2;
                 double num4 = double_1 + double_2;
-                if (unitPoint_0.YWhole >= num3)
-                {
-                    return unitPoint_0.YWhole <= num4;
-                }
-                return false;
+                return unitPoint_0.YWhole >= num3 ? unitPoint_0.YWhole <= num4 : false;
             }
             return false;
         }
@@ -65,11 +53,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num3 = double_1 - double_2;
                 double num4 = double_1 + double_2;
-                if (double_4 >= num3)
-                {
-                    return double_4 <= num4;
-                }
-                return false;
+                return double_4 >= num3 ? double_4 <= num4 : false;
             }
             return false;
         }
@@ -77,21 +61,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static bool IsPointInCircle(ref double double_0, ref double double_1, ref double double_2, ref UnitPoint unitPoint_0, double double_3)
         {
             double num = PointHelper.Distance(ref double_0, ref double_1, ref unitPoint_0);
-            if (num >= double_2 - double_3)
-            {
-                return num <= double_2 + double_3;
-            }
-            return false;
+            return num >= double_2 - double_3 && num <= double_2 + double_3;
         }
 
         public static bool IsPointInCircle(UnitPoint unitPoint_0, double double_0, UnitPoint unitPoint_1, double double_1)
         {
             double num = PointHelper.Distance(unitPoint_0, unitPoint_1);
-            if (num >= double_0 - double_1)
-            {
-                return num <= double_0 + double_1;
-            }
-            return false;
+            return num >= double_0 - double_1 && num <= double_0 + double_1;
         }
 
         public static bool IsPointInsideCircle(UnitPoint unitPoint_0, double double_0, UnitPoint unitPoint_1)
@@ -117,11 +93,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (unitPoint_0.X >= unitPoint_1.X - double_0 && unitPoint_0.X <= unitPoint_1.X + double_0)
                 {
-                    if (unitPoint_0.Y >= unitPoint_1.Y - double_0)
-                    {
-                        return unitPoint_0.Y <= unitPoint_1.Y + double_0;
-                    }
-                    return false;
+                    return unitPoint_0.Y >= unitPoint_1.Y - double_0 && unitPoint_0.Y <= unitPoint_1.Y + double_0;
                 }
                 return false;
             }
@@ -153,11 +125,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return 2;
                 }
-                if (num3.RoundToThreePrecision() < Math.Abs(double_2 - double_5).RoundToThreePrecision())
-                {
-                    return -1;
-                }
-                return 0;
+                return num3.RoundToThreePrecision() < Math.Abs(double_2 - double_5).RoundToThreePrecision() ? -1 : 0;
             }
             if (num3 > double_2 + double_5)
             {
@@ -260,7 +228,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (circleTool_0 != null && !(circleTool_0.CircleParam.Radius <= 0.0) && int_0 != 0)
             {
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
                 int num = 360 / int_0;
                 if (num <= 0)
@@ -273,10 +241,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 for (int i = 0; i < int_0; i++)
                 {
                     UnitPoint unitPoint = PointOnCircle(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, ConversionHelper.DegressToRadians(double_));
-                    ArcParameter arcParameter = new(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, a, unitPoint, CommonEnums.eArc3PDirection.kCCW);
-                    arcParameter.Bevel = BevelShapeHelper.CloneBevelParameters(circleTool_0.CircleParam.Bevel);
-                    arcParameter.IsLastCut = circleTool_0.CircleParam.IsLastCut;
-                    arcParameter.CutEdgeNotCutEdgeInfo = circleTool_0.CircleParam.CutEdgeNotCutEdgeInfo.Clone();
+                    ArcParameter arcParameter = new(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, a, unitPoint, CommonEnums.eArc3PDirection.kCCW)
+                    {
+                        Bevel = BevelShapeHelper.CloneBevelParameters(circleTool_0.CircleParam.Bevel),
+                        IsLastCut = circleTool_0.CircleParam.IsLastCut,
+                        CutEdgeNotCutEdgeInfo = circleTool_0.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
+                    };
                     ArcTool arc = ArcTool.GetArc(arcParameter);
                     arc.BevelOperationMode = circleTool_0.BevelOperationMode;
                     ShapeHelper.smethod_83(circleTool_0, arc);
@@ -294,7 +264,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (circleTool_0 != null && !(circleTool_0.CircleParam.Radius <= 0.0) && int_0 != 0)
             {
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
                 int num = 360 / int_0;
                 if (num <= 0)
@@ -307,11 +277,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 for (int i = 0; i < int_0; i++)
                 {
                     UnitPoint unitPoint = PointOnCircle(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, ConversionHelper.DegressToRadians(num3));
-                    CurveParameter curveParameter = new(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
-                    curveParameter.IsGenerated = circleTool_0.CircleParam.IsGenerated;
-                    curveParameter.Bevel = BevelShapeHelper.CloneBevelParameters(circleTool_0.CircleParam.Bevel);
-                    curveParameter.IsLastCut = circleTool_0.CircleParam.IsLastCut;
-                    curveParameter.CutEdgeNotCutEdgeInfo = circleTool_0.CircleParam.CutEdgeNotCutEdgeInfo.Clone();
+                    CurveParameter curveParameter = new(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW)
+                    {
+                        IsGenerated = circleTool_0.CircleParam.IsGenerated,
+                        Bevel = BevelShapeHelper.CloneBevelParameters(circleTool_0.CircleParam.Bevel),
+                        IsLastCut = circleTool_0.CircleParam.IsLastCut,
+                        CutEdgeNotCutEdgeInfo = circleTool_0.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
+                    };
                     CurveTool curve = CurveTool.GetCurve(curveParameter);
                     curve.BevelOperationMode = circleTool_0.BevelOperationMode;
                     ShapeHelper.smethod_83(circleTool_0, curve);
@@ -329,7 +301,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (circleTool_0 != null && !(circleTool_0.CircleParam.Radius <= 0.0) && int_0 != 0)
             {
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 CommonEnums.eArc3PDirection eArc3PDirection_ = (!bool_0) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
                 int num = 360 / int_0;
                 if (num <= 0)
@@ -342,11 +314,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 for (int i = 0; i < int_0; i++)
                 {
                     UnitPoint unitPoint = PointOnCircle(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, ConversionHelper.DegressToRadians(num3));
-                    CurveParameter curveParameter = new(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW);
-                    curveParameter.IsGenerated = circleTool_0.CircleParam.IsGenerated;
-                    curveParameter.Bevel = BevelShapeHelper.CloneBevelParameters(circleTool_0.CircleParam.Bevel);
-                    curveParameter.IsLastCut = circleTool_0.CircleParam.IsLastCut;
-                    curveParameter.CutEdgeNotCutEdgeInfo = circleTool_0.CircleParam.CutEdgeNotCutEdgeInfo.Clone();
+                    CurveParameter curveParameter = new(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, startPoint, unitPoint, CommonEnums.eArc3PDirection.kCCW)
+                    {
+                        IsGenerated = circleTool_0.CircleParam.IsGenerated,
+                        Bevel = BevelShapeHelper.CloneBevelParameters(circleTool_0.CircleParam.Bevel),
+                        IsLastCut = circleTool_0.CircleParam.IsLastCut,
+                        CutEdgeNotCutEdgeInfo = circleTool_0.CircleParam.CutEdgeNotCutEdgeInfo.Clone()
+                    };
                     CurveTool curve = CurveTool.GetCurve(curveParameter);
                     curve.BevelOperationMode = circleTool_0.BevelOperationMode;
                     ShapeHelper.smethod_83(circleTool_0, curve);
@@ -360,7 +334,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        public static UnitPoint[] GetPolylinePoints(CircleTool circleTool_0, int int_0) =>
-            SampleCircle(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, int_0);
+        public static UnitPoint[] GetPolylinePoints(CircleTool circleTool_0, int int_0)
+        {
+            return SampleCircle(circleTool_0.CircleParam.CenterPoint, circleTool_0.CircleParam.Radius, int_0);
+        }
     }
 }

@@ -39,11 +39,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new CurveParameter(curveParameter_0);
         }
 
-        private CurveTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new CurveParameter(unitPoint_0, 0.0);
-        }
-
         protected override IDrawObject CloneMembers()
         {
             CurveTool curve = GetCurve(CurveParam);
@@ -53,11 +48,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw >= 4)
-            {
-                return CommonEnums.eDrawObjectMouseDown.Done;
-            }
-            return CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw >= 4 ? CommonEnums.eDrawObjectMouseDown.Done : CommonEnums.eDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
@@ -121,10 +112,10 @@ namespace SteelsCAM.CadCam
         public override void RotateShape(double degree, UnitPoint referencePoint)
         {
             UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
-            UnitPoint[] array2 = ShapeParam.Points.ToArray();
+            UnitPoint[] array2 = [.. ShapeParam.Points];
             if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
             {
-                array2 = array2.Reverse().ToArray();
+                array2 = [.. array2.Reverse()];
             }
             for (int i = 0; i < array2.Length; i++)
             {
@@ -168,7 +159,7 @@ namespace SteelsCAM.CadCam
             }
             num %= 360.0;
             num2 %= 360.0;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             double num3 = Math.Abs(CurveParam.SweepAngle);
             double num4 = num3 / 10.0;
             if (num3 < 10.0)
@@ -272,12 +263,12 @@ namespace SteelsCAM.CadCam
             list.Add(item);
             if (list.Count <= 2)
             {
-                return list.ToArray();
+                return [.. list];
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
             double num16 = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
             double num17 = CurveParam.Radius * CurveParam.Radius / num16 - CurveParam.Radius;
-            List<UnitPoint> list2 = new();
+            List<UnitPoint> list2 = [];
             int num18 = list.Count - 1;
             for (int i = 1; i < num18; i++)
             {
@@ -288,7 +279,7 @@ namespace SteelsCAM.CadCam
             }
             list2.Insert(0, list.First());
             list2.Add(list.Last());
-            return list2.ToArray();
+            return [.. list2];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -308,7 +299,7 @@ namespace SteelsCAM.CadCam
             }
             num %= 360.0;
             num2 %= 360.0;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             double a = Math.Abs(CurveParam.SweepAngle);
             int num3 = 4;
             double num4 = Math.Round(a);
@@ -403,12 +394,12 @@ namespace SteelsCAM.CadCam
             list.Add(item);
             if (list.Count <= 2)
             {
-                return list.ToArray();
+                return [.. list];
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
             double num14 = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
             double num15 = CurveParam.Radius * CurveParam.Radius / num14 - CurveParam.Radius;
-            List<UnitPoint> list2 = new();
+            List<UnitPoint> list2 = [];
             int num16 = list.Count - 1;
             for (int i = 1; i < num16; i++)
             {
@@ -419,17 +410,13 @@ namespace SteelsCAM.CadCam
             }
             list2.Insert(0, list.First());
             list2.Add(list.Last());
-            return list2.ToArray();
+            return [.. list2];
         }
 
         public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             CurveParameter curveParameter = OffsetHelper.OffsetCurve(CurveParam, offsetBy, isInsideOffset, closeShape);
-            if (!(curveParameter.Radius < CommonConstants.MMScan))
-            {
-                return ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter);
-            }
-            return null;
+            return !(curveParameter.Radius < CommonConstants.MMScan) ? ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter) : null;
         }
 
         public override UnitPoint[] OffsetEndPoints(double offsetBy)
@@ -437,20 +424,18 @@ namespace SteelsCAM.CadCam
             CurveTool curveTool = (CurveTool)Clone();
             double newRadius = curveTool.CurveParam.Radius + offsetBy;
             curveTool.CurveParam.ChangeRadius(newRadius);
-            return new UnitPoint[2]
-            {
+            return
+            [
                 curveTool.CurveParam.StartPoint,
                 curveTool.CurveParam.EndPoint
-            };
+            ];
         }
 
         public override Entity GetDXFEntity()
         {
-            if (CurveParam.Direction != CommonEnums.eArc3PDirection.kCW)
-            {
-                return new DXFLibrary.Arc(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole, CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle, "0", OperationMode.ToColorCode());
-            }
-            return new DXFLibrary.Arc(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole, CurveParam.Radius, CurveParam.EndAngle, CurveParam.StartAngle, "0", OperationMode.ToColorCode());
+            return CurveParam.Direction != CommonEnums.eArc3PDirection.kCW
+                ? new DXFLibrary.Arc(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole, CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle, "0", OperationMode.ToColorCode())
+                : new DXFLibrary.Arc(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole, CurveParam.Radius, CurveParam.EndAngle, CurveParam.StartAngle, "0", OperationMode.ToColorCode());
         }
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead, BevelCuttingType bevelCutting = BevelCuttingType.Side)
@@ -461,7 +446,6 @@ namespace SteelsCAM.CadCam
             {
             }
             string text = string.Empty;
-            string empty = string.Empty;
             double num3 = ShapeParam.HasBevel() ? ShapeParam.Bevel.CAxisEndAngle : double.NaN;
             if (ShapeParam.HasBevel())
             {
@@ -474,7 +458,7 @@ namespace SteelsCAM.CadCam
             }
             string text2 = (CurveParam.Direction == CommonEnums.eArc3PDirection.kCCW) ? "G03 X" : "G02 X";
             UnitPoint unitPoint = CurveParam.CenterPoint.Subtract(CurveParam.StartPoint);
-            empty = (text2 + Math.Round(CurveParam.EndPoint.X, 1) + " Y" + Math.Round(CurveParam.EndPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1) + text).Trim();
+            string empty = (text2 + Math.Round(CurveParam.EndPoint.X, 1) + " Y" + Math.Round(CurveParam.EndPoint.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1) + text).Trim();
             sr.WriteGcodeLine(empty);
         }
 
@@ -486,8 +470,7 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            List<EndPointsInfo> list = new();
-            list.Add(new EndPointsInfo(CurveParam.StartPoint, CurveParam.EndPoint, CommonEnums.eShape.Curve));
+            List<EndPointsInfo> list = [new EndPointsInfo(CurveParam.StartPoint, CurveParam.EndPoint, CommonEnums.eShape.Curve)];
             return list;
         }
 
@@ -505,47 +488,23 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint Minimum()
         {
-            double double_;
-            if (CurveParam.IsAngleOnCurve(180.0, CommonConstants.IntersectionTestTolerance))
-            {
-                double_ = CurveParam.CenterPoint.XWhole - CurveParam.Radius;
-            }
-            else
-            {
-                double_ = (CurveParam.StartPoint.XWhole < CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole;
-            }
-            double double_2;
-            if (CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance))
-            {
-                double_2 = CurveParam.CenterPoint.YWhole - CurveParam.Radius;
-            }
-            else
-            {
-                double_2 = (CurveParam.StartPoint.YWhole < CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole;
-            }
+            double double_ = CurveParam.IsAngleOnCurve(180.0, CommonConstants.IntersectionTestTolerance)
+                ? CurveParam.CenterPoint.XWhole - CurveParam.Radius
+                : (CurveParam.StartPoint.XWhole < CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole;
+            double double_2 = CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance)
+                ? CurveParam.CenterPoint.YWhole - CurveParam.Radius
+                : (CurveParam.StartPoint.YWhole < CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole;
             return new UnitPoint(double_, double_2);
         }
 
         public override UnitPoint Maximum()
         {
-            double double_;
-            if (CurveParam.IsAngleOnCurve(180.0, CommonConstants.IntersectionTestTolerance))
-            {
-                double_ = CurveParam.CenterPoint.XWhole + CurveParam.Radius;
-            }
-            else
-            {
-                double_ = (CurveParam.StartPoint.XWhole > CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole;
-            }
-            double double_2;
-            if (CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance))
-            {
-                double_2 = CurveParam.CenterPoint.YWhole + CurveParam.Radius;
-            }
-            else
-            {
-                double_2 = (CurveParam.StartPoint.YWhole > CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole;
-            }
+            double double_ = CurveParam.IsAngleOnCurve(180.0, CommonConstants.IntersectionTestTolerance)
+                ? CurveParam.CenterPoint.XWhole + CurveParam.Radius
+                : (CurveParam.StartPoint.XWhole > CurveParam.EndPoint.XWhole) ? CurveParam.StartPoint.XWhole : CurveParam.EndPoint.XWhole;
+            double double_2 = CurveParam.IsAngleOnCurve(270.0, CommonConstants.IntersectionTestTolerance)
+                ? CurveParam.CenterPoint.YWhole + CurveParam.Radius
+                : (CurveParam.StartPoint.YWhole > CurveParam.EndPoint.YWhole) ? CurveParam.StartPoint.YWhole : CurveParam.EndPoint.YWhole;
             return new UnitPoint(double_, double_2);
         }
 
@@ -562,12 +521,16 @@ namespace SteelsCAM.CadCam
         {
             if (CurveParam.Direction != CommonEnums.eArc3PDirection.kCW)
             {
-                netDxf.Entities.Arc arc = new(new Vector2(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole), CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle);
-                arc.Color = new AciColor(OperationMode.ToColorCode());
+                netDxf.Entities.Arc arc = new(new Vector2(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole), CurveParam.Radius, CurveParam.StartAngle, CurveParam.EndAngle)
+                {
+                    Color = new AciColor(OperationMode.ToColorCode())
+                };
                 return arc;
             }
-            netDxf.Entities.Arc arc2 = new(new Vector2(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole), CurveParam.Radius, CurveParam.EndAngle, CurveParam.StartAngle);
-            arc2.Color = new AciColor(OperationMode.ToColorCode());
+            netDxf.Entities.Arc arc2 = new(new Vector2(CurveParam.CenterPoint.XWhole, CurveParam.CenterPoint.YWhole), CurveParam.Radius, CurveParam.EndAngle, CurveParam.StartAngle)
+            {
+                Color = new AciColor(OperationMode.ToColorCode())
+            };
             return arc2;
         }
     }

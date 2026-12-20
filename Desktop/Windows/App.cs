@@ -53,7 +53,7 @@ namespace SteelsCAM.Desktop
                 AppBuilder builder = AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect();
                 if (OperatingSystem.IsMacOS() && SceneRenderingPreference.Read() != SceneRenderingMode.Cpu)
                 {
-                    builder.With(new AvaloniaNativePlatformOptions
+                    _ = builder.With(new AvaloniaNativePlatformOptions
                     {
                         RenderingMode = [AvaloniaNativeRenderingMode.OpenGl, AvaloniaNativeRenderingMode.Metal, AvaloniaNativeRenderingMode.Software]
                     });
@@ -200,6 +200,9 @@ namespace SteelsCAM.Desktop
                 CommonEnums.eLanguare.Hungarian => "hu-HU",
                 CommonEnums.eLanguare.Polish => "pl-PL",
                 CommonEnums.eLanguare.Arabic => "ar-AE",
+                CommonEnums.eLanguare.Portugese => throw new NotImplementedException(),
+                CommonEnums.eLanguare.Spanish => throw new NotImplementedException(),
+                CommonEnums.eLanguare.German => throw new NotImplementedException(),
                 _ => null
             };
             if (language != null)

@@ -23,10 +23,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("CenterPoint")]
         public UnitPoint CenterPoint
         {
-            get
-            {
-                return mCenterPoint;
-            }
+            get => mCenterPoint;
             set
             {
                 mCenterPoint = value;
@@ -39,10 +36,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("Radius")]
         public double Radius
         {
-            get
-            {
-                return mRadius;
-            }
+            get => mRadius;
             set
             {
                 mRadius = value;
@@ -53,14 +47,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[1] { CenterPoint };
-            }
-            set
-            {
-                CenterPoint = value[0];
-            }
+            get => [CenterPoint]; set => CenterPoint = value[0];
         }
 
         [LocalizedDisplayName("FitInside")]
@@ -68,10 +55,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("FitInside")]
         public bool FitInside
         {
-            get
-            {
-                return mFitInside;
-            }
+            get => mFitInside;
             set
             {
                 mFitInside = value;

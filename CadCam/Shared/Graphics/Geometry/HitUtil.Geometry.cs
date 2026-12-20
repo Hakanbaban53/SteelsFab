@@ -46,11 +46,7 @@ namespace SteelsCAM.CadCam
                 double y2 = unitPoint_0[num3].Y;
                 num += x * y2 - y * x2;
             }
-            if (!(num < 0.0))
-            {
-                return CommonEnums.eRotationDirection.CCW;
-            }
-            return CommonEnums.eRotationDirection.CW;
+            return !(num < 0.0) ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
         }
     }
 }

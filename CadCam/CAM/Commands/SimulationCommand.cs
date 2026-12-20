@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -21,7 +20,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCanvas is CamCanvas canvas && !canvas.IsToolPathCurrent)
             {
-                DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_SIMULATION"),
+                _ = DialogHelper.ShowMessage(GetParentWindow(), CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_SIMULATION"),
                     CommonFunction.GetUIMessage("ERROR"), CommonEnums.MessageBoxButtons.Ok, CommonEnums.MessageBoxIcon.Error);
                 return;
             }
@@ -53,8 +52,10 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_1(string string_0)
         {
-            ExportEssiCommand generateEssiCommandV = new();
-            generateEssiCommandV.CurrentCanvas = CurrentCanvas;
+            ExportEssiCommand generateEssiCommandV = new()
+            {
+                CurrentCanvas = CurrentCanvas
+            };
             ExportEssiCommand generateEssiCommandV2 = generateEssiCommandV;
             generateEssiCommandV2.GenerateEssiCodeAsPerV6OrV7(string_0);
         }

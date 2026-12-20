@@ -6,21 +6,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcSheetSizeInputDialog : PropertyDialogPanel
     {
-        [CompilerGenerated]
-        private NewSheetSize newSheetSize_0;
-
+        [field: CompilerGenerated]
         private NewSheetSize _NewSheetSize
         {
             [CompilerGenerated]
-            get
-            {
-                return newSheetSize_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                newSheetSize_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcSheetSizeInputDialog()

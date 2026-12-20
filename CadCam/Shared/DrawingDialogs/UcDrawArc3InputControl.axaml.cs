@@ -16,10 +16,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public UnitPointProperty StartPoint
         {
-            get
-            {
-                return unitPointProperty_0;
-            }
+            get => unitPointProperty_0;
             private set
             {
                 unitPointProperty_0 = value;
@@ -29,10 +26,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public DoubleProperty Length
         {
-            get
-            {
-                return doubleProperty_0;
-            }
+            get => doubleProperty_0;
             private set
             {
                 doubleProperty_0 = value;
@@ -42,10 +36,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public DoubleProperty Angle
         {
-            get
-            {
-                return doubleProperty_1;
-            }
+            get => doubleProperty_1;
             private set
             {
                 doubleProperty_1 = value;
@@ -67,7 +58,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            txtStartPointX.Focus();
+            _ = txtStartPointX.Focus();
         }
 
         private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -178,7 +169,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is Arc3Parameter))
+                    if (drawingObject.ShapeParam is not Arc3Parameter)
                     {
                         return mousePoint;
                     }
@@ -214,20 +205,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanStartOnKeyDown()
         {
-            if (StartPoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && StartPoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked;
         }
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Length.Status != CommandEnums.InputPropertyStatus.Locked && Angle.Status != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
@@ -301,11 +284,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return false;
             }
             double double_ = txtStartPointX.Text.ConvertToDoubleSafe();
-            if ((StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(double_))
-            {
-                return true;
-            }
-            return false;
+            return (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(double_);
         }
 
         private bool method_4()
@@ -315,11 +294,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return false;
             }
             double double_ = txtStartPointY.Text.ConvertToDoubleSafe();
-            if ((StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(double_))
-            {
-                return true;
-            }
-            return false;
+            return (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(double_);
         }
 
         private bool method_5()
@@ -329,11 +304,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return false;
             }
             double double_ = txtLength.Text.ConvertToDoubleSafe();
-            if ((Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(double_))
-            {
-                return true;
-            }
-            return false;
+            return (Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(double_);
         }
 
         private void method_7()

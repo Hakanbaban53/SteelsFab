@@ -20,93 +20,30 @@ namespace SteelsCAM.CadCam
         private double double_0;
 
         private double double_1;
-
-        private int int_1;
-
         private double double_2;
 
-        [CompilerGenerated]
-        private int int_2;
-
-        [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private int int_3;
-
-        [CompilerGenerated]
-        private string string_1;
-
-        [CompilerGenerated]
-        private int int_4;
-
-        [CompilerGenerated]
-        private string string_2;
-
-        [CompilerGenerated]
-        private int int_5;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private string string_3;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
-        private DateTime dateTime_0;
-
-        [CompilerGenerated]
-        private CommonEnums.eMeasurementUnit eMeasurementUnit_0;
-
-        [CompilerGenerated]
-        private Dictionary<int, string> dictionary_0;
-
-        [CompilerGenerated]
-        private Dictionary<int, string> dictionary_1;
-
+        [field: CompilerGenerated]
         public int StockSheetInfoId
         {
             [CompilerGenerated]
-            get
-            {
-                return int_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string Code
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private int mMachineId
         {
             [CompilerGenerated]
-            get
-            {
-                return int_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public int MachineId
@@ -119,24 +56,16 @@ namespace SteelsCAM.CadCam
                 }
                 return mMachineId;
             }
-            set
-            {
-                mMachineId = value;
-            }
+
+            set => mMachineId = value;
         }
 
+        [field: CompilerGenerated]
         private string mMachineName
         {
             [CompilerGenerated]
-            get
-            {
-                return string_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public string MachineName
@@ -149,74 +78,45 @@ namespace SteelsCAM.CadCam
                 }
                 return mMachineName;
             }
-            set
-            {
-                mMachineName = value;
-            }
+
+            set => mMachineName = value;
         }
 
+        [field: CompilerGenerated]
         public int MaterialId
         {
             [CompilerGenerated]
-            get
-            {
-                return int_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string MaterialName
         {
             [CompilerGenerated]
-            get
-            {
-                return string_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int MaterialThicknessId
         {
             [CompilerGenerated]
-            get
-            {
-                return int_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_5 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double MaterialThickness
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public double Height
         {
-            get
-            {
-                return double_0;
-            }
+            get => double_0;
             set
             {
                 double height = value.Round(2);
@@ -232,10 +132,7 @@ namespace SteelsCAM.CadCam
 
         public double Width
         {
-            get
-            {
-                return double_1;
-            }
+            get => double_1;
             set
             {
                 double width = value.Round(2);
@@ -249,45 +146,20 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public int Quantity
-        {
-            get
-            {
-                return int_1;
-            }
-            set
-            {
-                int_1 = value;
-            }
-        }
+        public int Quantity { get; set; }
 
+        [field: CompilerGenerated]
         public string UserData
         {
             [CompilerGenerated]
-            get
-            {
-                return string_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
-        public bool IsBlocked
-        {
-            [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public bool IsBlocked { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
         [XmlIgnore]
         public double Weight
@@ -304,82 +176,33 @@ namespace SteelsCAM.CadCam
 
         public double Cost
         {
-            get
-            {
-                return double_2;
-            }
-            set
-            {
-                double_2 = value.Round(2);
-            }
+            get => double_2; set => double_2 = value.Round(2);
         }
 
         [XmlIgnore]
         public double TotalCost => (Cost * Weight).Round(2);
 
-        public DateTime Date
-        {
-            [CompilerGenerated]
-            get
-            {
-                return dateTime_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dateTime_0 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public DateTime Date { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        public CommonEnums.eMeasurementUnit MeasurementUnit
-        {
-            [CompilerGenerated]
-            get
-            {
-                return eMeasurementUnit_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eMeasurementUnit_0 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public CommonEnums.eMeasurementUnit MeasurementUnit { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        private Dictionary<int, string> materials
-        {
-            [CompilerGenerated]
-            get
-            {
-                return dictionary_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dictionary_0 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        private Dictionary<int, string> materials { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        private Dictionary<int, string> materialTypes
-        {
-            [CompilerGenerated]
-            get
-            {
-                return dictionary_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dictionary_1 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        private Dictionary<int, string> materialTypes { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        public string Error
-        {
-            get
-            {
-                throw new NotImplementedException();
-            }
-        }
+        public string Error => throw new NotImplementedException();
 
         public string this[string columnName]
         {
@@ -427,21 +250,23 @@ namespace SteelsCAM.CadCam
 
         public virtual object Clone()
         {
-            StockSheetInfo stockSheetInfo = new();
-            stockSheetInfo.StockSheetInfoId = StockSheetInfoId;
-            stockSheetInfo.Code = Code;
-            stockSheetInfo.Date = Date;
-            stockSheetInfo.Height = Height;
-            stockSheetInfo.Width = Width;
-            stockSheetInfo.MachineId = MachineId;
-            stockSheetInfo.MachineName = MachineName;
-            stockSheetInfo.MaterialId = MaterialId;
-            stockSheetInfo.MaterialName = MaterialName;
-            stockSheetInfo.MaterialThickness = MaterialThickness;
-            stockSheetInfo.MaterialThicknessId = MaterialThicknessId;
-            stockSheetInfo.Quantity = Quantity;
-            stockSheetInfo.UserData = UserData;
-            stockSheetInfo.Cost = Cost;
+            StockSheetInfo stockSheetInfo = new()
+            {
+                StockSheetInfoId = StockSheetInfoId,
+                Code = Code,
+                Date = Date,
+                Height = Height,
+                Width = Width,
+                MachineId = MachineId,
+                MachineName = MachineName,
+                MaterialId = MaterialId,
+                MaterialName = MaterialName,
+                MaterialThickness = MaterialThickness,
+                MaterialThicknessId = MaterialThicknessId,
+                Quantity = Quantity,
+                UserData = UserData,
+                Cost = Cost
+            };
             stockSheetInfo.Date = Date;
             stockSheetInfo.IsBlocked = IsBlocked;
             stockSheetInfo.MeasurementUnit = MeasurementUnit;
@@ -484,7 +309,7 @@ namespace SteelsCAM.CadCam
             {
                 MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
                 Dictionary<int, string> machineMastersMachineNames = machineMasterDataProvider.GetMachineMastersMachineNames();
-                KeyValuePair<int, string> keyValuePair = (mMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault((KeyValuePair<int, string> keyValuePair_0) => keyValuePair_0.Key == mMachineId);
+                KeyValuePair<int, string> keyValuePair = (mMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key == mMachineId);
                 _ = keyValuePair.Key;
                 if (keyValuePair.Key != 0)
                 {

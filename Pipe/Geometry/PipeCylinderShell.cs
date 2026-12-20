@@ -18,10 +18,10 @@ namespace SteelsCAM.Pipe
 
     internal sealed class PipeCylinderShell
     {
-        private readonly List<PipeSurfaceQuad> surfaces = new();
-        private readonly List<Vector3[]> openingEdges = new();
-        private readonly List<Vector3[]> wireLines = new();
-        private readonly List<PipeSurfaceGuide> surfaceGuides = new();
+        private readonly List<PipeSurfaceQuad> surfaces = [];
+        private readonly List<Vector3[]> openingEdges = [];
+        private readonly List<Vector3[]> wireLines = [];
+        private readonly List<PipeSurfaceGuide> surfaceGuides = [];
         internal IReadOnlyList<PipeSurfaceGuide> SurfaceGuides => surfaceGuides;
         internal IReadOnlyList<PipeSurfaceQuad> SurfaceQuads => surfaces;
         internal IReadOnlyList<Vector3[]> OpeningEdges => openingEdges;
@@ -43,7 +43,7 @@ namespace SteelsCAM.Pipe
 
             void AddLayer(double layerRadius, bool interior)
             {
-                List<Opening> cuts = new();
+                List<Opening> cuts = [];
                 foreach (PipePreviewBranch branch in branches)
                 {
                     Vector3 direction = Vector3.Normalize(branch.Axis);
@@ -64,9 +64,9 @@ namespace SteelsCAM.Pipe
                 }
 
                 const int subdivisions = 360;
-                double[] divisions = Enumerable.Range(0, subdivisions + 1).Select(i => RadialVesselCut.Revolution * i / subdivisions)
+                double[] divisions = [.. Enumerable.Range(0, subdivisions + 1).Select(i => RadialVesselCut.Revolution * i / subdivisions)
                     .Concat(cuts.SelectMany(cut => cut.AngularSamples()))
-                    .Distinct().OrderBy(angle => angle).ToArray();
+                    .Distinct().OrderBy(angle => angle)];
                 List<(Opening Cut, double Start)> active = new(cuts.Count);
                 for (int i = 1; i < divisions.Length; i++)
                 {
@@ -95,10 +95,10 @@ namespace SteelsCAM.Pipe
                     double limitAfter = lastStation?.Invoke(start + radialAfter * (float)layerRadius) ?? length;
                     foreach ((Opening cut, double _) in active)
                     {
-                        (double Start, double End) left = cut.SpanAt(before, length);
+                        (double Start, double End) = cut.SpanAt(before, length);
                         (double Start, double End) right = cut.SpanAt(after, length);
-                        AddStrip(left.Start, right.Start);
-                        previousBefore = Math.Max(previousBefore, left.End);
+                        AddStrip(Start, right.Start);
+                        previousBefore = Math.Max(previousBefore, End);
                         previousAfter = Math.Max(previousAfter, right.End);
                     }
                     AddStrip(limitBefore, limitAfter);
@@ -127,7 +127,7 @@ namespace SteelsCAM.Pipe
 
                         if (!interior && Math.Abs(Math.IEEERemainder(before, Math.PI / 4)) < 1e-9 && endBefore > previousBefore)
                         {
-                            wireLines.Add(new[] { a, b });
+                            wireLines.Add([a, b]);
                             if (Math.Abs(Math.IEEERemainder(before, Math.PI / 2)) < 1e-9)
                             {
                                 surfaceGuides.Add(new PipeSurfaceGuide(a, b, Math.Abs(before - Math.PI * 1.5) < 1e-9));
@@ -135,17 +135,20 @@ namespace SteelsCAM.Pipe
                         }
                         if (previousBefore > 0 || previousAfter > 0)
                         {
-                            openingEdges.Add(new[] { b, c });
+                            openingEdges.Add([b, c]);
                         }
 
                         if (endBefore < limitBefore || endAfter < limitAfter)
                         {
-                            openingEdges.Add(new[] { a, d });
+                            openingEdges.Add([a, d]);
                         }
                     }
                 }
 
-                Vector3 Point(double station, Vector3 radial) => start + axis * (float)station + radial * (float)layerRadius;
+                Vector3 Point(double station, Vector3 radial)
+                {
+                    return start + axis * (float)station + radial * (float)layerRadius;
+                }
             }
         }
 
@@ -209,9 +212,9 @@ namespace SteelsCAM.Pipe
                     return false;
                 }
 
-                (double Start, double End) span = SpanAt(angle, bodyLength);
-                start = span.Start;
-                return span.End > span.Start;
+                (double Start, double End) = SpanAt(angle, bodyLength);
+                start = Start;
+                return End > Start;
             }
 
             internal (double Start, double End) SpanAt(double angle, double bodyLength)
@@ -243,9 +246,15 @@ namespace SteelsCAM.Pipe
                 return (low, Math.Max(low, high));
             }
 
-            private double RelativeAngle(double angle) => Math.IEEERemainder(angle - azimuth, RadialVesselCut.Revolution);
+            private double RelativeAngle(double angle)
+            {
+                return Math.IEEERemainder(angle - azimuth, RadialVesselCut.Revolution);
+            }
         }
 
-        private static double Clamp(double value, double minimum, double maximum) => Math.Min(maximum, Math.Max(minimum, value));
+        private static double Clamp(double value, double minimum, double maximum)
+        {
+            return Math.Min(maximum, Math.Max(minimum, value));
+        }
     }
 }

@@ -43,29 +43,17 @@ namespace SteelsCAM.CadCam
 
         public static bool GreaterOrEqualsInPrecision(this double double_1, double double_2, double double_3)
         {
-            if (!(double_1 > double_2))
-            {
-                return double_1.EqualsInPrecision(double_2, double_3);
-            }
-            return true;
+            return double_1 > double_2 || double_1.EqualsInPrecision(double_2, double_3);
         }
 
         public static bool LessOrEqualsInPrecision(this double double_1, double double_2, double double_3)
         {
-            if (!(double_1 < double_2))
-            {
-                return double_1.EqualsInPrecision(double_2, double_3);
-            }
-            return true;
+            return double_1 < double_2 || double_1.EqualsInPrecision(double_2, double_3);
         }
 
         public static bool GreaterOrEqualsInPrecision4(this double double_1, double double_2)
         {
-            if (!(double_1 > double_2))
-            {
-                return double_1.EqualsInPrecision4(double_2);
-            }
-            return true;
+            return double_1 > double_2 || double_1.EqualsInPrecision4(double_2);
         }
 
         public static bool GreaterThanInP4(this double double_1, double double_2)
@@ -90,11 +78,7 @@ namespace SteelsCAM.CadCam
 
         public static bool LessOrEqualsInPrecision4(this double double_1, double double_2)
         {
-            if (!(double_1 < double_2))
-            {
-                return double_1.EqualsInPrecision4(double_2);
-            }
-            return true;
+            return double_1 < double_2 || double_1.EqualsInPrecision4(double_2);
         }
 
         public static bool AbsoluteEqualsInPrecision(this double double_1, double double_2, double double_3)
@@ -118,11 +102,7 @@ namespace SteelsCAM.CadCam
             {
                 return 0.0.EqualsInPrecision4(double_2);
             }
-            if (double_2.EqualsInPrecision4(360.0))
-            {
-                return 0.0.EqualsInPrecision4(double_1);
-            }
-            return false;
+            return double_2.EqualsInPrecision4(360.0) ? 0.0.EqualsInPrecision4(double_1) : false;
         }
 
         public static double ConvertToDouble(this float float_0)
@@ -132,11 +112,9 @@ namespace SteelsCAM.CadCam
 
         private static double smethod_0(string string_0)
         {
-            if (double.TryParse(string_0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result))
-            {
-                return result;
-            }
-            return Convert.ToDouble(string_0, CultureInfo.CurrentUICulture);
+            return double.TryParse(string_0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
+                ? result
+                : Convert.ToDouble(string_0, CultureInfo.CurrentUICulture);
         }
 
         public static double ConvertToDoubleSafe(this string string_0)

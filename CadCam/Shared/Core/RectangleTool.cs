@@ -29,11 +29,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new RectangleParameter(rectangleParameter_0);
         }
 
-        private RectangleTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new RectangleParameter(unitPoint_0, UnitPoint.Empty);
-        }
-
         public static RectangleTool GetRectangle(RectangleParameter rectangleParameter_0)
         {
             return new RectangleTool(rectangleParameter_0);
@@ -47,16 +42,12 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw == 0)
-            {
-                return CommonEnums.eDrawObjectMouseDown.Continue;
-            }
-            return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
+            return PointToDraw == 0 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, ShapeParam.Points.ToList(), closed: true);
+            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. ShapeParam.Points], closed: true);
         }
 
         public override string GetInfoAsString()
@@ -170,21 +161,21 @@ namespace SteelsCAM.CadCam
                 sr.WriteGcodeLine("G00 X" + RectangleParam.Points[i - 1].X + " Y" + RectangleParam.Points[i - 1].Y);
                 sr.WriteGcodeLine("G01 X" + RectangleParam.Points[i].X + " Y" + RectangleParam.Points[i].Y);
             }
-            sr.WriteGcodeLine("G00 X" + RectangleParam.Points[RectangleParam.Points.Length - 1].X + " Y" + RectangleParam.Points[RectangleParam.Points.Length - 1].Y);
+            sr.WriteGcodeLine("G00 X" + RectangleParam.Points[^1].X + " Y" + RectangleParam.Points[^1].Y);
             sr.WriteGcodeLine("G01 X" + RectangleParam.Points[0].X + " Y" + RectangleParam.Points[0].Y);
         }
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
             UnitPoint[] points = RectangleParam.Points;
-            return new UnitPoint[5]
-            {
+            return
+            [
                 points[0],
                 points[1],
                 points[2],
                 points[3],
                 points[0]
-            };
+            ];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -195,11 +186,7 @@ namespace SteelsCAM.CadCam
         public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             RectangleParameter rectangleParameter = OffsetHelper.OffsetRectangle(RectangleParam, offsetBy, isInsideOffset);
-            if (rectangleParameter == null)
-            {
-                return null;
-            }
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Rectangle, rectangleParameter);
+            return rectangleParameter == null ? null : ShapeFactory.CreateShape(CommonEnums.eShape.Rectangle, rectangleParameter);
         }
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
@@ -210,7 +197,7 @@ namespace SteelsCAM.CadCam
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
             UnitPoint[] points = RectangleParam.Points;
-            List<EndPointsInfo> result = new();
+            List<EndPointsInfo> result = [];
             if (points == null || points.Length < 2)
             {
                 return result;
@@ -238,12 +225,12 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(RectangleParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), RectangleParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(RectangleParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), RectangleParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(RectangleParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), RectangleParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(RectangleParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), RectangleParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()
@@ -262,7 +249,7 @@ namespace SteelsCAM.CadCam
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 UnitPoint[] points = RectangleParam.Points;
@@ -278,7 +265,7 @@ namespace SteelsCAM.CadCam
             }
             if (snapPointSettings.MidPointSnapPointEnable)
             {
-                List<UnitPoint> list2 = GetPolylinePoints(isAllPoints: true).Distinct().ToList();
+                List<UnitPoint> list2 = [.. GetPolylinePoints(isAllPoints: true).Distinct()];
                 for (int j = 0; j < list2.Count; j++)
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(j, list2.Count);
@@ -323,19 +310,19 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             UnitPoint[] points = RectangleParam.Points;
             foreach (UnitPoint unitPoint_ in points)
             {
                 list.Add(new VertextSnapPoint(this, unitPoint_));
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
-            list = new List<ISnapPoint>();
+            list = [];
             UnitPoint centerPoint = GetCenterPoint();
             list.Add(new CenterSnapPoint(this, centerPoint));
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
-            List<UnitPoint> list2 = GetPolylinePoints(isAllPoints: true).Distinct().ToList();
-            list = new List<ISnapPoint>();
+            List<UnitPoint> list2 = [.. GetPolylinePoints(isAllPoints: true).Distinct()];
+            list = [];
             for (int j = 0; j < list2.Count; j++)
             {
                 int nextIndex = ShapeHelper.GetNextIndex(j, list2.Count);

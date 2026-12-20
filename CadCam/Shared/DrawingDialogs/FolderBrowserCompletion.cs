@@ -16,30 +16,29 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (string.IsNullOrEmpty(text) || !Path.IsPathFullyQualified(text))
             {
-                return Array.Empty<string>();
+                return [];
             }
 
             int separator = Math.Max(text.LastIndexOf(Path.DirectorySeparatorChar), text.LastIndexOf(Path.AltDirectorySeparatorChar));
             if (separator < 0)
             {
-                return Array.Empty<string>();
+                return [];
             }
 
-            string directory = text.Substring(0, separator + 1);
-            string prefix = text.Substring(separator + 1);
+            string directory = text[..(separator + 1)];
+            string prefix = text[(separator + 1)..];
             try
             {
-                return new DirectoryInfo(directory).EnumerateDirectories()
+                return [.. new DirectoryInfo(directory).EnumerateDirectories()
                     .Where(folder => !folder.Name.StartsWith(".", StringComparison.Ordinal)
                         && folder.Name.StartsWith(prefix, PathComparison)
                         && (folder.Attributes & FileAttributes.Hidden) == 0)
-                    .Select(folder => directory + folder.Name)
-                    .ToArray();
+                    .Select(folder => directory + folder.Name)];
             }
-            catch (Exception error) when (error is IOException || error is UnauthorizedAccessException
-                || error is ArgumentException || error is NotSupportedException)
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException
+                or ArgumentException or NotSupportedException)
             {
-                return Array.Empty<string>();
+                return [];
             }
         }
     }

@@ -13,6 +13,41 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             {
                 CommonEnums.eCommandType.EditNode => smethod_1(eShape_0, commandStatusExtended_0),
                 CommonEnums.eCommandType.Draw => smethod_0(eShape_0, commandStatusExtended_0),
+                CommonEnums.eCommandType.None => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Select => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Pan => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Move => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Edit => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Copy => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Rotate => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Scale => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Trim => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Offset => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.MeetLines => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.LineToArc => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.ZoomWindow => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.OffsetShape => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.CorrectContours => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.DrawRemnant => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.DeleteLeadAndAutoGenerate => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.ManualCuttingOrder => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.RotateWithMouse => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.ManualNesting => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.CopyAsArray => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.GroupObjects => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.HorizontalDimension => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.VerticalDimension => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.DiagonalDimension => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.ManualCuttingRepeatOnIdenticalParts => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Undo => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Redo => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.ConnectObjects => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.AngularDimension => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.DiameterDimension => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Delete => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Mirror => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.Bevel => throw new System.NotImplementedException(),
+                CommonEnums.eCommandType.DeleteBevel => throw new System.NotImplementedException(),
                 _ => null,
             };
         }
@@ -34,11 +69,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         public static bool CanShowDrawingInputControl(ICommand icommand_0)
         {
-            if (!(icommand_0 is DrawCommand) && !(icommand_0 is EditDrawingNodesCommand) && !(icommand_0 is MoveCommand) && !(icommand_0 is RotateCadCommand))
-            {
-                return false;
-            }
-            return true;
+            return icommand_0 is DrawCommand or EditDrawingNodesCommand or MoveCommand or RotateCadCommand;
         }
 
         private static UcDrawingInputControlBase smethod_0(CommonEnums.eShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
@@ -57,107 +88,99 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                 CommonEnums.eShape.Polygon => new UcDrawPolygonInputControl(commandStatusExtended_0),
                 CommonEnums.eShape.Arc2 => new UcDrawArc2InputControl(commandStatusExtended_0),
                 CommonEnums.eShape.Arc3 => new UcDrawArc3InputControl(commandStatusExtended_0),
+                CommonEnums.eShape.PolyLine => throw new System.NotImplementedException(),
+                CommonEnums.eShape.Text => throw new System.NotImplementedException(),
+                CommonEnums.eShape.ClosedShape => throw new System.NotImplementedException(),
+                CommonEnums.eShape.LeadInLeadOut => throw new System.NotImplementedException(),
+                CommonEnums.eShape.CAMShape => throw new System.NotImplementedException(),
+                CommonEnums.eShape.CuttingTool => throw new System.NotImplementedException(),
+                CommonEnums.eShape.BezierCurve => throw new System.NotImplementedException(),
+                CommonEnums.eShape.PolyBezierCurve => throw new System.NotImplementedException(),
+                CommonEnums.eShape.Remnant => throw new System.NotImplementedException(),
+                CommonEnums.eShape.Curve => throw new System.NotImplementedException(),
+                CommonEnums.eShape.Dimension => throw new System.NotImplementedException(),
+                CommonEnums.eShape.Insert => throw new System.NotImplementedException(),
+                CommonEnums.eShape.MText => throw new System.NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingHeightWidth => throw new System.NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new System.NotImplementedException(),
+                CommonEnums.eShape.LineUsingInputDialog => throw new System.NotImplementedException(),
+                CommonEnums.eShape.CircleUsingInputDialog => throw new System.NotImplementedException(),
+                CommonEnums.eShape.PolygonUsingInputDialog => throw new System.NotImplementedException(),
+                CommonEnums.eShape.EllipseUsingInputDialog => throw new System.NotImplementedException(),
+                CommonEnums.eShape.ErrorTool => throw new System.NotImplementedException(),
+                CommonEnums.eShape.CommonCutGuide => throw new System.NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadGuide => throw new System.NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new System.NotImplementedException(),
+                CommonEnums.eShape.JoinTool => throw new System.NotImplementedException(),
+                CommonEnums.eShape.Square => throw new System.NotImplementedException(),
+                CommonEnums.eShape.EquilateralTriangle => throw new System.NotImplementedException(),
+                CommonEnums.eShape.Triangle => throw new System.NotImplementedException(),
+                CommonEnums.eShape.IrregularShape => throw new System.NotImplementedException(),
+                CommonEnums.eShape.Image => throw new System.NotImplementedException(),
+                CommonEnums.eShape.TextMark => throw new System.NotImplementedException(),
                 _ => null,
             };
         }
 
         private static UcDrawingInputControlBase smethod_1(CommonEnums.eShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
         {
-            switch (eShape_0)
+            return eShape_0 switch
             {
-                case CommonEnums.eShape.Spline:
-                    return new UcEditSplineInputControl(commandStatusExtended_0);
-                case CommonEnums.eShape.Circle:
-                    return new UcEditCircleInputControl(commandStatusExtended_0);
-                case CommonEnums.eShape.Arc:
-                    return new UcEditArcInputControl(commandStatusExtended_0);
-                case CommonEnums.eShape.Rectangle:
-                    return new UcEditRectangleInputControl(commandStatusExtended_0);
-                case CommonEnums.eShape.Ellipse:
-                    return new UcEditEllipseInputControl(commandStatusExtended_0);
-                case CommonEnums.eShape.Line:
-                case CommonEnums.eShape.PolyLine:
-                    return new UcEditLineInputControl(commandStatusExtended_0);
-                case CommonEnums.eShape.Polygon:
-                    return new UcEditPolygonInputControl(commandStatusExtended_0);
-                case CommonEnums.eShape.Arc3:
-                    return new UcEditArc2InputControl(commandStatusExtended_0);
-                default:
-                    return null;
-                case CommonEnums.eShape.JoinTool:
-                    return new UcEditMultipleDrawingObjectInputControl(commandStatusExtended_0);
-                case CommonEnums.eShape.Point:
-                    return new UcEditPointInputControl(commandStatusExtended_0);
-            }
+                CommonEnums.eShape.Spline => new UcEditSplineInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Circle => new UcEditCircleInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Arc => new UcEditArcInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Rectangle => new UcEditRectangleInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Ellipse => new UcEditEllipseInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Line or CommonEnums.eShape.PolyLine => new UcEditLineInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Polygon => new UcEditPolygonInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Arc3 => new UcEditArc2InputControl(commandStatusExtended_0),
+                CommonEnums.eShape.JoinTool => new UcEditMultipleDrawingObjectInputControl(commandStatusExtended_0),
+                CommonEnums.eShape.Point => new UcEditPointInputControl(commandStatusExtended_0),
+                _ => null,
+            };
         }
 
         private static UcDrawingInputControlBase smethod_2(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
         {
-            switch (eCommandType_0)
+            return eCommandType_0 switch
             {
-                default:
-                    return null;
-                case CommonEnums.eCommandType.Rotate:
-                    return new UcRotateInputControl(commandStatusExtended_0);
-                case CommonEnums.eCommandType.Move:
-                case CommonEnums.eCommandType.Copy:
-                    return new UcMoveCopyInputControl(commandStatusExtended_0);
-            }
+                CommonEnums.eCommandType.Rotate => new UcRotateInputControl(commandStatusExtended_0),
+                CommonEnums.eCommandType.Move or CommonEnums.eCommandType.Copy => new UcMoveCopyInputControl(commandStatusExtended_0),
+                _ => null,
+            };
         }
 
         private static UcDrawingPropertyInputControlBase GetPropertyCommandInputControl(CommonEnums.eShape drawingObjectType, IShapeParameter drawingObjectParameter)
         {
-            switch (drawingObjectType)
+            return drawingObjectType switch
             {
-                case CommonEnums.eShape.Line:
-                    return new UcLinePropertyInputControl(drawingObjectParameter);
-                case CommonEnums.eShape.Circle:
-                    return new UcCirclePropertyInputControl(drawingObjectParameter);
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc3:
-                    return new UcArcPropertyInputControl(drawingObjectParameter);
-                case CommonEnums.eShape.Rectangle:
-                    return new UcRectanglePropertyInputControl(drawingObjectParameter);
-                case CommonEnums.eShape.Ellipse:
-                    return new UcEllipsePropertyInputControl(drawingObjectParameter);
-                case CommonEnums.eShape.Polygon:
-                    return new UcPolygonPropertyInputControl(drawingObjectParameter);
-                default:
-                    return null;
-                case CommonEnums.eShape.Point:
-                    return new UcPointPropertyInputControl(drawingObjectParameter);
-                case CommonEnums.eShape.Spline:
-                    return new UcSplinePropertyInputControl(drawingObjectParameter);
-            }
+                CommonEnums.eShape.Line => new UcLinePropertyInputControl(drawingObjectParameter),
+                CommonEnums.eShape.Circle => new UcCirclePropertyInputControl(drawingObjectParameter),
+                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc3 => new UcArcPropertyInputControl(drawingObjectParameter),
+                CommonEnums.eShape.Rectangle => new UcRectanglePropertyInputControl(drawingObjectParameter),
+                CommonEnums.eShape.Ellipse => new UcEllipsePropertyInputControl(drawingObjectParameter),
+                CommonEnums.eShape.Polygon => new UcPolygonPropertyInputControl(drawingObjectParameter),
+                CommonEnums.eShape.Point => new UcPointPropertyInputControl(drawingObjectParameter),
+                CommonEnums.eShape.Spline => new UcSplinePropertyInputControl(drawingObjectParameter),
+                _ => null,
+            };
         }
 
         private static UcDrawingPropertyInputControlBase GetPropertyCommandInputControlV2(CommonEnums.eShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
         {
-            switch (drawingObjectType)
+            return drawingObjectType switch
             {
-                case CommonEnums.eShape.Point:
-                    return new UcPointInputControl(drawingObjectParameter as PointInputParameter);
-                case CommonEnums.eShape.Dimension:
-                    return new UcDimensionInputControl(drawingObjectParameter as DimensionInputParameter);
-                case CommonEnums.eShape.Spline:
-                    return new UcSplineInputControl(drawingObjectParameter as SplineInputParameter);
-                case CommonEnums.eShape.Line:
-                    return new UcLineInputControl(drawingObjectParameter as LineInputParameter);
-                case CommonEnums.eShape.Circle:
-                    return new UcCircleInputControl(drawingObjectParameter as CircleInputParameter);
-                case CommonEnums.eShape.Rectangle:
-                    return new UcRectangleInputControl(drawingObjectParameter as RectangleInputParameter);
-                case CommonEnums.eShape.Ellipse:
-                    return new UcEllipseInputControl(drawingObjectParameter as EllipseInputParameter);
-                case CommonEnums.eShape.Polygon:
-                    return new UcPolygonInputControl(drawingObjectParameter as PolygonInputParameter);
-                default:
-                    return null;
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc2:
-                case CommonEnums.eShape.Arc3:
-                    return new UcArcInputControl(drawingObjectParameter as ArcInputParameter, drawingObjectType);
-            }
+                CommonEnums.eShape.Point => new UcPointInputControl(drawingObjectParameter as PointInputParameter),
+                CommonEnums.eShape.Dimension => new UcDimensionInputControl(drawingObjectParameter as DimensionInputParameter),
+                CommonEnums.eShape.Spline => new UcSplineInputControl(drawingObjectParameter as SplineInputParameter),
+                CommonEnums.eShape.Line => new UcLineInputControl(drawingObjectParameter as LineInputParameter),
+                CommonEnums.eShape.Circle => new UcCircleInputControl(drawingObjectParameter as CircleInputParameter),
+                CommonEnums.eShape.Rectangle => new UcRectangleInputControl(drawingObjectParameter as RectangleInputParameter),
+                CommonEnums.eShape.Ellipse => new UcEllipseInputControl(drawingObjectParameter as EllipseInputParameter),
+                CommonEnums.eShape.Polygon => new UcPolygonInputControl(drawingObjectParameter as PolygonInputParameter),
+                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 => new UcArcInputControl(drawingObjectParameter as ArcInputParameter, drawingObjectType),
+                _ => null,
+            };
         }
     }
 }

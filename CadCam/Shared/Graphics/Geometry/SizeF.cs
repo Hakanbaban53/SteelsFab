@@ -17,29 +17,26 @@ namespace SteelsCAM.DrawingGeometry
         private double height;
 
         [NonSerialized]
-        private static object IsEmptyLocker;
+        private static readonly object IsEmptyLocker;
 
         [NonSerialized]
         private bool? localisEmpty;
 
         [NonSerialized]
-        private static object IsNaNLocker;
+        private static readonly object IsNaNLocker;
 
         [NonSerialized]
         private bool? localisNaN;
 
         [NonSerialized]
-        private static object IsNullLocker;
+        private static readonly object IsNullLocker;
 
         [NonSerialized]
         private bool? localisNull;
 
         public double Width
         {
-            get
-            {
-                return width;
-            }
+            readonly get => width;
             set
             {
                 width = value;
@@ -49,10 +46,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public double Height
         {
-            get
-            {
-                return height;
-            }
+            readonly get => height;
             set
             {
                 height = value;
@@ -169,32 +163,24 @@ namespace SteelsCAM.DrawingGeometry
             return !sizeF_0.Equals(sizeF_1);
         }
 
-        public override string ToString()
+        public override readonly string ToString()
         {
             return $"{{Width={width}, Height={height}}}";
         }
 
-        public override int GetHashCode()
+        public override readonly int GetHashCode()
         {
             return width.GetHashCode() + height.GetHashCode();
         }
 
         public override bool Equals(object obj)
         {
-            if (obj is SizeF)
-            {
-                return Equals((SizeF)obj);
-            }
-            return base.Equals(obj);
+            return obj is SizeF ? Equals((SizeF)obj) : base.Equals(obj);
         }
 
-        public bool Equals(SizeF sizeF_0)
+        public readonly bool Equals(SizeF sizeF_0)
         {
-            if (width == sizeF_0.width && height == sizeF_0.height)
-            {
-                return true;
-            }
-            return false;
+            return width == sizeF_0.width && height == sizeF_0.height;
         }
     }
 }

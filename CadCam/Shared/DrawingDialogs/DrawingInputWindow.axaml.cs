@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     else
                     {
-                        await ImportDxfHelper.ShowFailedToLoadDXFSheetAsync(this);
+                        _ = await ImportDxfHelper.ShowFailedToLoadDXFSheetAsync(this);
                     }
                 };
             }

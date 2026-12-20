@@ -12,22 +12,24 @@ namespace SteelsCAM.CadCam
 
         public override IBevel Clone()
         {
-            BevelVGroove bevelVGroove = new();
-            bevelVGroove.TopAngle = TopAngle;
-            bevelVGroove.TopHeight = TopHeight;
-            bevelVGroove.BottomAngle = BottomAngle;
-            bevelVGroove.BottomHeight = BottomHeight;
-            bevelVGroove.SideHeight = SideHeight;
-            bevelVGroove.OffsetFailed = OffsetFailed;
-            bevelVGroove.AppliedOn = AppliedOn;
-            bevelVGroove.OffsetTopBevel = OffsetTopBevel;
-            bevelVGroove.OffsetBottomBevel = OffsetBottomBevel;
-            bevelVGroove.CAxisStartAngle = CAxisStartAngle;
-            bevelVGroove.CAxisEndAngle = CAxisEndAngle;
-            bevelVGroove.FeedRate = FeedRate;
-            bevelVGroove.TopOffsetValue = TopOffsetValue;
-            bevelVGroove.BottomOffsetValue = BottomOffsetValue;
-            bevelVGroove.IsTemp = IsTemp;
+            BevelVGroove bevelVGroove = new()
+            {
+                TopAngle = TopAngle,
+                TopHeight = TopHeight,
+                BottomAngle = BottomAngle,
+                BottomHeight = BottomHeight,
+                SideHeight = SideHeight,
+                OffsetFailed = OffsetFailed,
+                AppliedOn = AppliedOn,
+                OffsetTopBevel = OffsetTopBevel,
+                OffsetBottomBevel = OffsetBottomBevel,
+                CAxisStartAngle = CAxisStartAngle,
+                CAxisEndAngle = CAxisEndAngle,
+                FeedRate = FeedRate,
+                TopOffsetValue = TopOffsetValue,
+                BottomOffsetValue = BottomOffsetValue,
+                IsTemp = IsTemp
+            };
             return bevelVGroove;
         }
 
@@ -124,7 +126,7 @@ namespace SteelsCAM.CadCam
         {
             double result = 0.0;
             double num = ConversionHelper.DegressToRadians(double_0);
-            if (double_1 == 200.0 || double_1 == 260.0)
+            if (double_1 is 200.0 or 260.0)
             {
                 result = (!(double_0 < 48.0)) ? (Math.Cos(num) * (17.72 * double_2) - Math.Sin(num) * (14.46 * double_2)) : (Math.Cos(num) * (5.5 * double_2) - Math.Sin(num) * (3.5 * double_2));
             }

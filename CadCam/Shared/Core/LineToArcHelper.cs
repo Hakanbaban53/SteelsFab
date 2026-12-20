@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam
             {
                 if (!(lineParameter_0.EndPoint == lineParameter_1.EndPoint))
                 {
-                    Common.ShowMessage(lineParameter_0.ToString() + "\n" + lineParameter_1.ToString() + "\nLine 1 and Line 2 above are not connected lines");
+                    _ = Common.ShowMessage(lineParameter_0.ToString() + "\n" + lineParameter_1.ToString() + "\nLine 1 and Line 2 above are not connected lines");
                     return result;
                 }
                 unitPoint_ = lineParameter_0.StartPoint;
@@ -55,15 +55,13 @@ namespace SteelsCAM.CadCam
             {
                 int num = 0;
                 int num2 = list_0.Count - 1;
-                List<int> list_1 = new();
-                list_1.Add(0);
-                list_1.Add(num2);
+                List<int> list_1 = [0, num2];
                 while (list_0[num].Equals(list_0[num2]))
                 {
                     num2--;
                 }
                 smethod_1(list_0, num, num2, double_0, ref list_1);
-                List<PointF> list = new();
+                List<PointF> list = [];
                 list_1.Sort();
                 {
                     foreach (int item in list_1)

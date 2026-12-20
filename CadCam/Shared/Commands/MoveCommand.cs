@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Key = Avalonia.Input.Key;
@@ -31,10 +30,7 @@ namespace SteelsCAM.CadCam.Command
 
             public UnitPoint UnitPoint_0
             {
-                get
-                {
-                    return unitPoint_0;
-                }
+                get => unitPoint_0;
                 set
                 {
                     unitPoint_0 = value;
@@ -45,26 +41,12 @@ namespace SteelsCAM.CadCam.Command
 
             public double Double_0
             {
-                get
-                {
-                    return unitPoint_0.X;
-                }
-                set
-                {
-                    unitPoint_0 = new UnitPoint(value.RoundToThreePrecision(), unitPoint_0.YWhole.RoundToThreePrecision());
-                }
+                get => unitPoint_0.X; set => unitPoint_0 = new UnitPoint(value.RoundToThreePrecision(), unitPoint_0.YWhole.RoundToThreePrecision());
             }
 
             public double Double_1
             {
-                get
-                {
-                    return unitPoint_0.Y;
-                }
-                set
-                {
-                    unitPoint_0 = new UnitPoint(unitPoint_0.XWhole.RoundToThreePrecision(), value.RoundToThreePrecision());
-                }
+                get => unitPoint_0.Y; set => unitPoint_0 = new UnitPoint(unitPoint_0.XWhole.RoundToThreePrecision(), value.RoundToThreePrecision());
             }
 
             [LocalizedDescription("Distance_Between")]
@@ -72,14 +54,7 @@ namespace SteelsCAM.CadCam.Command
             [LocalizedDisplayName("Distance_Between")]
             public double Double_2
             {
-                get
-                {
-                    return double_0;
-                }
-                set
-                {
-                    double_0 = value.RoundToThreePrecision();
-                }
+                get => double_0; set => double_0 = value.RoundToThreePrecision();
             }
 
             [LocalizedDisplayName("Angle")]
@@ -87,14 +62,7 @@ namespace SteelsCAM.CadCam.Command
             [LocCategory("")]
             public double Angle
             {
-                get
-                {
-                    return double_1;
-                }
-                set
-                {
-                    double_1 = value.RoundToThreePrecision();
-                }
+                get => double_1; set => double_1 = value.RoundToThreePrecision();
             }
 
             public Class2078()
@@ -125,25 +93,15 @@ namespace SteelsCAM.CadCam.Command
 
         private EventHandler eventHandler_1;
 
-        private EventHandler eventHandler_2;
+        private readonly EventHandler eventHandler_2;
 
         private EventHandler eventHandler_3;
 
-        private BackgroundWorker backgroundWorker_0 = new();
+        private readonly BackgroundWorker backgroundWorker_0 = new();
 
         private UnitPoint unitPoint_3 = new(0.0, 0.0);
 
         private UnitPoint unitPoint_4 = new(0.0, 0.0);
-
-        [CompilerGenerated]
-        private bool bool_4;
-
-        [CompilerGenerated]
-        private CommonEnums.eCommandType eCommandType_0;
-
-        [CompilerGenerated]
-        private double double_2;
-
         [CompilerGenerated]
         private UnitPoint unitPoint_5;
 
@@ -153,42 +111,27 @@ namespace SteelsCAM.CadCam.Command
         [CompilerGenerated]
         private UnitPoint unitPoint_7;
 
+        [field: CompilerGenerated]
         private bool mCanShowMoveCursor
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CommonEnums.eCommandType ParentCommandType
         {
             [CompilerGenerated]
-            get
-            {
-                return eCommandType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eCommandType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public MoveParameter CommandParam { get; set; }
 
         public override CommonCanvas CurrentCanvas
         {
-            get
-            {
-                return wpfcommonCanvas_1;
-            }
+            get => wpfcommonCanvas_1;
             set
             {
                 wpfcommonCanvas_1 = value;
@@ -196,60 +139,33 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
+        [field: CompilerGenerated]
         public double RotationAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UnitPoint RotationReferencePoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_5 = value;
-            }
+            get => unitPoint_5; [CompilerGenerated]
+            set => unitPoint_5 = value;
         }
 
         public UnitPoint MousePointAtTypeOfRotation
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_6;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_6 = value;
-            }
+            get => unitPoint_6; [CompilerGenerated]
+            set => unitPoint_6 = value;
         }
 
         public UnitPoint OffsetToMaintainReferencePointLocation
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_7;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_7 = value;
-            }
+            get => unitPoint_7; [CompilerGenerated]
+            set => unitPoint_7 = value;
         }
 
         public event EventHandler OnManualNestingPartCopied
@@ -362,7 +278,7 @@ namespace SteelsCAM.CadCam.Command
             ShowCommandStatus();
             if (!method_9())
             {
-                Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
@@ -386,7 +302,7 @@ namespace SteelsCAM.CadCam.Command
             ShowCommandStatus();
             if (!method_9())
             {
-                Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
@@ -417,7 +333,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (!method_9())
             {
-                Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
@@ -525,12 +441,12 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             MovingCamShapeData movingCamShapeData_0 = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData;
-            CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach((CAMShapeTool camshapeTool_0) =>
+            CurrentCanvas.MCommandHelper.CopyOfCAMShapes.ForEach(camshapeTool_0 =>
             {
                 CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.Offset);
                 camshapeTool_0.UpdateMeasurementsAndLocation();
             });
-            CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach((CAMShapeTool camshapeTool_0) =>
+            CurrentCanvas.MCommandHelper.ShadowCopyOfCAMShapes.ForEach(camshapeTool_0 =>
             {
                 CanvasCommandHelper.MoveExceptOuter(camshapeTool_0, movingCamShapeData_0.ShadowOffset);
                 camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -582,10 +498,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     CreateGuideLine(CommandParam.MousePoint);
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                    if (ucDrawingInputControlBase_0 != null)
-                    {
-                        ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, CommandParam.MousePoint, null);
-                    }
+                    ucDrawingInputControlBase_0?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, CommandParam.MousePoint, null);
                 }
             }
             else if ((CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 || CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3) && CurrentCanvas is CadCanvas)
@@ -595,10 +508,7 @@ namespace SteelsCAM.CadCam.Command
                     DeleteGuideLine();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 }
-                if (ucDrawingInputControlBase_0 != null)
-                {
-                    ucDrawingInputControlBase_0.OnCompleteAndRepeate(CurrentCommandStatusExtended);
-                }
+                ucDrawingInputControlBase_0?.OnCompleteAndRepeate(CurrentCommandStatusExtended);
             }
         }
 
@@ -614,7 +524,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 unitPoint_8 = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, unitPoint_8, null);
             }
-            CurrentCanvas.MCommandHelper.HandleMouseMoveForMoveQuick(unitPoint_8);
+            _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMoveQuick(unitPoint_8);
             UpdateGuideLine(bool_3: false, unitPoint_8);
         }
 
@@ -639,7 +549,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_3(UnitPoint unitPoint_8)
         {
-            if ((ParentCommandType != CommonEnums.eCommandType.Copy && ParentCommandType != CommonEnums.eCommandType.Move) || !(CurrentCanvas is CadCanvas))
+            if ((ParentCommandType != CommonEnums.eCommandType.Copy && ParentCommandType != CommonEnums.eCommandType.Move) || CurrentCanvas is not CadCanvas)
             {
                 return;
             }
@@ -680,7 +590,7 @@ namespace SteelsCAM.CadCam.Command
             unitPoint_9 = HitUtil.LineEndpointFloating(originPoint, num2, num, bool_0: false);
             RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(CurrentCanvas.MCommandHelper.LstCopy);
             UnitPoint unitPoint_10 = unitPoint_9 - new UnitPoint(boundingRectangle2.Left, boundingRectangle2.Top);
-            CurrentCanvas.MCommandHelper.LstCopy.ForEach((IDrawObject idrawObject_0) =>
+            CurrentCanvas.MCommandHelper.LstCopy.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.Move(unitPoint_10);
             });
@@ -727,15 +637,15 @@ namespace SteelsCAM.CadCam.Command
                 try
                 {
                     Avalonia.Input.DataTransfer data = new();
-                    data.Add(Avalonia.Input.DataTransferItem.Create(CrossSheetCommands.DragFormat, new byte[] { 1 }));
+                    data.Add(Avalonia.Input.DataTransferItem.Create(CrossSheetCommands.DragFormat, [1]));
                     Task<Avalonia.Input.DragDropEffects> drag = Avalonia.Input.DragDrop.DoDragDropAsync(press, data, Avalonia.Input.DragDropEffects.Link);
                     if (!drag.IsCompleted)
                     {
                         DispatcherFrame frame = new();
                         drag.GetAwaiter().OnCompleted(() => frame.Continue = false);
-                        Avalonia.Threading.Dispatcher.UIThread.PushFrame(frame);
+                        Dispatcher.UIThread.PushFrame(frame);
                     }
-                    drag.GetAwaiter().GetResult();
+                    _ = drag.GetAwaiter().GetResult();
                 }
                 finally
                 {
@@ -755,18 +665,12 @@ namespace SteelsCAM.CadCam.Command
                     List<CAMShapeTool> allCamShapes = sheetInfo_0.GetAllCamShapes();
                     foreach (CAMShapeTool camshapeTool_0 in CrossSheetCommandHelper.Shapes)
                     {
-                        allCamShapes.RemoveAll((CAMShapeTool cAMShapeTool) => cAMShapeTool.UniqueID == camshapeTool_0.UniqueID);
+                        _ = allCamShapes.RemoveAll(cAMShapeTool => cAMShapeTool.UniqueID == camshapeTool_0.UniqueID);
                     }
                     sheetInfo_0.ActiveLayer.DeleteAll();
-                    allCamShapes.ForEach((CAMShapeTool drawobject) =>
-                    {
-                        sheetInfo_0.ActiveLayer.AddObject(drawobject);
-                    });
-                    SheetHelper.SaveSheet(sheetInfo_0);
-                    if (eventHandler_2 != null)
-                    {
-                        eventHandler_2(CrossSheetCommandHelper, null);
-                    }
+                    allCamShapes.ForEach(sheetInfo_0.ActiveLayer.AddObject);
+                    _ = SheetHelper.SaveSheet(sheetInfo_0);
+                    eventHandler_2?.Invoke(CrossSheetCommandHelper, null);
                     CrossSheetCommandHelper = null;
                 }
             }
@@ -777,7 +681,7 @@ namespace SteelsCAM.CadCam.Command
                     ToggleRotation();
                 }
                 bool flag;
-                if (!(flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended(wPFCamCanvas.DataModel.SelectedObjects.ToList(), ref unitPoint_8, ParentCommandType)))
+                if (!(flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([.. wPFCamCanvas.DataModel.SelectedObjects], ref unitPoint_8, ParentCommandType)))
                 {
                     mCanShowMoveCursor = true;
                     wPFCamCanvas.SetCursor(CommonEnums.CursorType.Move);
@@ -797,27 +701,18 @@ namespace SteelsCAM.CadCam.Command
                             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.method_1();
                             tempCamLayerGeometry.UpdateGeometry();
                         }
-                        if (eventHandler_0 != null)
-                        {
-                            eventHandler_0(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
-                        }
+                        eventHandler_0?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
                     }
                     else
                     {
                         if (ParentCommandType == CommonEnums.eCommandType.GroupObjects)
                         {
-                            if (eventHandler_1 != null)
-                            {
-                                eventHandler_1(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
-                            }
+                            eventHandler_1?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
                             return;
                         }
                         if (ParentCommandType == CommonEnums.eCommandType.ConnectObjects)
                         {
-                            if (eventHandler_3 != null)
-                            {
-                                eventHandler_3(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
-                            }
+                            eventHandler_3?.Invoke(CurrentCanvas.MCommandHelper.CopyOfCAMShapes, null);
                             return;
                         }
                         if (ParentCommandType == CommonEnums.eCommandType.Move)
@@ -834,7 +729,7 @@ namespace SteelsCAM.CadCam.Command
                                 CAMShapeTool camshapeTool_1 = (CAMShapeTool)selectedObject;
                                 if (camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.IsSelected)
                                 {
-                                    wPFCamCanvas.ToolPath.RemoveAll((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer.IsSelected && leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer.Id == camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.Id);
+                                    wPFCamCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer.IsSelected && leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer.Id == camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer.Id);
                                 }
                             }
                             catch (Exception exception_)
@@ -857,7 +752,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (!bool_3)
             {
-                CurrentCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(double_3, ref unitPoint_8);
+                _ = CurrentCanvas.MCommandHelper.HandleMouseMoveCAMShapeForMoveExtended(double_3, ref unitPoint_8);
             }
             else
             {

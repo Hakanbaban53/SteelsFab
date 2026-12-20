@@ -13,6 +13,10 @@ namespace SteelsCAM.CadCam
                 CommonEnums.CanvasLayers.SnapPointLayer => new TemporaryTrackingPointLayerGeometry(target, canvas, layer),
                 CommonEnums.CanvasLayers.DimensionLayer => new DimensionLayerGeometry(target, canvas, layer),
                 CommonEnums.CanvasLayers.TemporaryLayer => new TempCamLayerGeometry(target, canvas, layer),
+                CommonEnums.CanvasLayers.ActiveLayer => throw new System.NotImplementedException(),
+                CommonEnums.CanvasLayers.InActiveLayer => throw new System.NotImplementedException(),
+                CommonEnums.CanvasLayers.CrossHairLinesLayer => throw new System.NotImplementedException(),
+                CommonEnums.CanvasLayers.ImageLayer => throw new System.NotImplementedException(),
                 _ => new CamLayerGeometry(target, canvas, layer),
             };
         }

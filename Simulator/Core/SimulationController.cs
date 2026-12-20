@@ -275,8 +275,10 @@ namespace SteelsCAM.Simulator
             RequestSceneFrame();
         }
 
-        internal static SimulationDocument ReadDocument(string name, string contents) =>
-            new(name, contents, fallbackSheet: configuration_0.SimulationSheet);
+        internal static SimulationDocument ReadDocument(string name, string contents)
+        {
+            return new(name, contents, fallbackSheet: configuration_0.SimulationSheet);
+        }
 
         private Rect SheetTopBounds => new(-rectangleF_0.Width / 2, -rectangleF_0.Height / 2, rectangleF_0.Width, rectangleF_0.Height);
 
@@ -312,13 +314,15 @@ namespace SteelsCAM.Simulator
 
         private void method_63()
         {
-            Dictionary<double, string> dictionary = new();
-            dictionary.Add(0.5, "200%");
-            dictionary.Add(1.0, "100%");
-            dictionary.Add(2.0, "50%");
-            dictionary.Add(2.5, "40%");
-            dictionary.Add(3.5, "25%");
-            dictionary.Add(5.0, "10%");
+            Dictionary<double, string> dictionary = new()
+            {
+                { 0.5, "200%" },
+                { 1.0, "100%" },
+                { 2.0, "50%" },
+                { 2.5, "40%" },
+                { 3.5, "25%" },
+                { 5.0, "10%" }
+            };
             inspector.cmbSmoothnessFactor.ItemsSource = dictionary.Select(option =>
                 new ComboBoxItem { Content = option.Value, Tag = option.Key }).ToArray();
             inspector.cmbSmoothnessFactor.SelectedIndex = 1;
@@ -443,7 +447,7 @@ namespace SteelsCAM.Simulator
 
         private void method_72(Configuration configuration_1)
         {
-            List<string> options = new() { workspace.Resources["Real"].ToString() };
+            List<string> options = [workspace.Resources["Real"].ToString()];
             CommonEnums.eMeasurementUnit measurementUnit = configuration_1.SimulationMeasurementUnit;
             for (int i = 1; i < 6; i++)
             {
@@ -459,21 +463,14 @@ namespace SteelsCAM.Simulator
             ComboBox cmbSimulationKurf = inspector.cmbSimulationKurf;
             if (configuration_1.SimulationKerf < 0.0)
             {
-                if (configuration_1.IsLaserMachine)
-                {
-                    cmbSimulationKurf.SelectedIndex = 3;
-                }
-                else
-                {
-                    cmbSimulationKurf.SelectedIndex = 0;
-                }
+                cmbSimulationKurf.SelectedIndex = configuration_1.IsLaserMachine ? 3 : 0;
             }
             if (configuration_1.SimulationKerfIsReal)
             {
                 cmbSimulationKurf.SelectedIndex = 0;
                 return;
             }
-            foreach (string item in cmbSimulationKurf.Items)
+            foreach (string item in cmbSimulationKurf.Items.Cast<string>())
             {
                 if (item == configuration_1.SimulationKerf.ToString())
                 {
@@ -621,9 +618,15 @@ namespace SteelsCAM.Simulator
             inspector.txtCurrentCuttingSpeed.Text = previewCuttingSpeed.ToString();
         }
 
-        private void UpdatePlaybackSpeed() => playbackClock.SetSpeed(PlaybackSpeed);
+        private void UpdatePlaybackSpeed()
+        {
+            playbackClock.SetSpeed(PlaybackSpeed);
+        }
 
-        private void UpdateAudioVolume() => audioMixer.Volume = inspector.sliderVolume.Value / 100.0;
+        private void UpdateAudioVolume()
+        {
+            audioMixer.Volume = inspector.sliderVolume.Value / 100.0;
+        }
 
         private void btnChangeTorchRotation_Click()
         {
@@ -654,8 +657,7 @@ namespace SteelsCAM.Simulator
             {
                 return;
             }
-            double result;
-            bool flag2 = double.TryParse(kerfOption, out result);
+            bool flag2 = double.TryParse(kerfOption, out double result);
             configuration_0.SimulationKerf = flag2 ? result : num2;
             configuration_0.SimulationKerfIsReal = !flag2;
             if (flag || !simulationKerf.EqualsInPrecision4(configuration_0.SimulationKerf) || simulationKerfIsReal != configuration_0.SimulationKerfIsReal)
@@ -688,16 +690,26 @@ namespace SteelsCAM.Simulator
 
         internal SceneMaterial Sheet { get; private set; }
 
-        internal static SceneColor OutlineFor(bool dark) =>
-            dark ? SceneColor.FromRgb(149, 177, 208) : SceneColor.FromRgb(61, 83, 111);
-
-        internal SceneMaterial TraceFor(CommonEnums.eOperationMode? operation) => operation switch
+        internal static SceneColor OutlineFor(bool dark)
         {
-            null => piercing,
-            CommonEnums.eOperationMode.Marking => marking,
-            CommonEnums.eOperationMode.OpenShape => openShape,
-            _ => cut
-        };
+            return dark ? SceneColor.FromRgb(149, 177, 208) : SceneColor.FromRgb(61, 83, 111);
+        }
+
+        internal SceneMaterial TraceFor(CommonEnums.eOperationMode? operation)
+        {
+            return operation switch
+            {
+                null => piercing,
+                CommonEnums.eOperationMode.Marking => marking,
+                CommonEnums.eOperationMode.OpenShape => openShape,
+                CommonEnums.eOperationMode.Cutting => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.Loop => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.MicroJoint => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
+                _ => cut
+            };
+        }
 
         internal void Update(bool dark)
         {

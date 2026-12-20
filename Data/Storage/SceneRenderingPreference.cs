@@ -14,7 +14,10 @@ namespace SteelsCAM.Data.Storage
 
     public static class SceneRenderingPreference
     {
-        public static SceneRenderingMode Read() => Read(UserSettingsPaths.SceneRenderingPreference);
+        public static SceneRenderingMode Read()
+        {
+            return Read(UserSettingsPaths.SceneRenderingPreference);
+        }
 
         internal static SceneRenderingMode Read(string path)
         {
@@ -39,7 +42,10 @@ namespace SteelsCAM.Data.Storage
             }
         }
 
-        public static void Save(SceneRenderingMode mode) => Save(UserSettingsPaths.SceneRenderingPreference, mode);
+        public static void Save(SceneRenderingMode mode)
+        {
+            Save(UserSettingsPaths.SceneRenderingPreference, mode);
+        }
 
         internal static void Save(string path, SceneRenderingMode mode)
         {

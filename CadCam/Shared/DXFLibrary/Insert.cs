@@ -8,186 +8,96 @@ namespace DXFLibrary
         internal double Elevation { get; private set; }
         internal bool IsArray { get; private set; }
 
-        [CompilerGenerated]
-        private string string_3;
-
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private double double_4;
-
-        [CompilerGenerated]
-        private double double_5;
-
-        [CompilerGenerated]
-        private double double_6;
-
-        [CompilerGenerated]
-        private double double_7;
-
-        [CompilerGenerated]
-        private double double_8;
-
+        [field: CompilerGenerated]
         public string Block
         {
             [CompilerGenerated]
-            get
-            {
-                return string_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double X
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Y
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionZ
         {
             [CompilerGenerated]
-            get
-            {
-                return double_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double XScale
         {
             [CompilerGenerated]
-            get
-            {
-                return double_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_5 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double YScale
         {
             [CompilerGenerated]
-            get
-            {
-                return double_6;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_6 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ZScale
         {
             [CompilerGenerated]
-            get
-            {
-                return double_7;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_7 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double RotationAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_8;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_8 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public Insert(string string_4, double double_9, double double_10, string string_5, double double_11, double double_12, double double_13, double double_14, double double_15, double double_16, double double_17)
             : this(string_4, double_9, double_10, string_5)
         {
-            method_5(new Data(210, double_11));
-            method_5(new Data(220, double_12));
-            method_5(new Data(230, double_13));
-            method_5(new Data(41, double_14));
-            method_5(new Data(42, double_15));
-            method_5(new Data(43, double_16));
-            method_5(new Data(50, double_17));
+            _ = method_5(new Data(210, double_11));
+            _ = method_5(new Data(220, double_12));
+            _ = method_5(new Data(230, double_13));
+            _ = method_5(new Data(41, double_14));
+            _ = method_5(new Data(42, double_15));
+            _ = method_5(new Data(43, double_16));
+            _ = method_5(new Data(50, double_17));
         }
 
         public Insert(string string_4, double double_9, double double_10, string string_5)
@@ -198,9 +108,9 @@ namespace DXFLibrary
                 66, 2, 10, 20, 30, 41, 42, 43, 50, 70,
                 71, 44, 45, 210, 220, 230
             });
-            method_5(new Data(2, string_4));
-            method_5(new Data(10, double_9));
-            method_5(new Data(20, double_10));
+            _ = method_5(new Data(2, string_4));
+            _ = method_5(new Data(10, double_9));
+            _ = method_5(new Data(20, double_10));
         }
 
         public Insert(string string_4, double double_9, double double_10, double double_11, double double_12, double double_13, double double_14, double double_15, double double_16, double double_17)
@@ -255,7 +165,10 @@ namespace DXFLibrary
                 IsArray = isArray
             };
 
-            double ReadNumber(string value) => reader.ReadFiniteCoordinate("INSERT", value);
+            double ReadNumber(string value)
+            {
+                return reader.ReadFiniteCoordinate("INSERT", value);
+            }
         }
 
     }

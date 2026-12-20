@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
     {
         internal static void smethod_0(CommonCanvas wpfcommonCanvas_0)
         {
-            if (wpfcommonCanvas_0 is CadCanvas && wpfcommonCanvas_0 is CadCanvas wPFCadCanvas)
+            if (wpfcommonCanvas_0 is CadCanvas and CadCanvas wPFCadCanvas)
             {
                 if (wPFCadCanvas.CurrentCommand is DrawCommand)
                 {
@@ -71,16 +71,10 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            if (wpfcadCanvas_0.TemporaryTrackPointData != null)
-            {
-                wpfcadCanvas_0.TemporaryTrackPointData.Clear();
-            }
+            wpfcadCanvas_0.TemporaryTrackPointData?.Clear();
             if (wpfcadCanvas_0.DataModel.SnapPointLayer != null)
             {
-                wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-                {
-                    wpfcadCanvas_0.DataModel.SnapPointLayer.DeleteAll();
-                });
+                wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(wpfcadCanvas_0.DataModel.SnapPointLayer.DeleteAll);
             }
         }
 
@@ -130,7 +124,7 @@ namespace SteelsCAM.CadCam
             {
                 foreach (IDrawObject item in wpfcadCanvas_0.DataModel.SnapPointLayer.Objects.ToList())
                 {
-                    if ((!(item is TrackLineTool) || (item as TrackLineTool).TrackingType == CommonEnums.TrackingTypes.TemporaryTracking) && (!(item is TrackArcTool) || (item as TrackArcTool).TrackingType == CommonEnums.TrackingTypes.TemporaryTracking))
+                    if ((item is not TrackLineTool || (item as TrackLineTool).TrackingType == CommonEnums.TrackingTypes.TemporaryTracking) && (item is not TrackArcTool || (item as TrackArcTool).TrackingType == CommonEnums.TrackingTypes.TemporaryTracking))
                     {
                         wpfcadCanvas_0.DataModel.SnapPointLayer.DeleteObject(item);
                     }
@@ -206,23 +200,23 @@ namespace SteelsCAM.CadCam
 
         internal static List<UnitPoint> smethod_6(CommonCanvas wpfcommonCanvas_0, bool bool_0)
         {
-            if (!(wpfcommonCanvas_0 is CadCanvas))
+            if (wpfcommonCanvas_0 is not CadCanvas)
             {
                 return null;
             }
-            if (!(wpfcommonCanvas_0 is CadCanvas wPFCadCanvas))
+            if (wpfcommonCanvas_0 is not CadCanvas wPFCadCanvas)
             {
                 return null;
             }
             if (wPFCadCanvas.TemporaryTrackPointData != null && wPFCadCanvas.TemporaryTrackPointData.Count != 0)
             {
                 List<UnitPoint> list = null;
-                list = (!bool_0) ? wPFCadCanvas.TemporaryTrackPointData.Select((TemporaryTrackPointData temporaryTrackPointData_0) => temporaryTrackPointData_0.PointOnTrackObject).ToList() : (from temporaryTrackPointData_0 in wPFCadCanvas.TemporaryTrackPointData
+                list = (!bool_0) ? [.. wPFCadCanvas.TemporaryTrackPointData.Select((TemporaryTrackPointData temporaryTrackPointData_0) => temporaryTrackPointData_0.PointOnTrackObject)] : [.. from temporaryTrackPointData_0 in wPFCadCanvas.TemporaryTrackPointData
                                                                                                                                                                                                 where temporaryTrackPointData_0.TrackObject.IsMouseHover
-                                                                                                                                                                                                select temporaryTrackPointData_0.PointOnTrackObject).ToList();
+                                                                                                                                                                                                select temporaryTrackPointData_0.PointOnTrackObject];
                 if (list != null && list.Count != 0)
                 {
-                    list.RemoveAll((UnitPoint unitPoint_0) => unitPoint_0 == UnitPoint.Empty || unitPoint_0 == UnitPoint.Null);
+                    _ = list.RemoveAll(unitPoint_0 => unitPoint_0 == UnitPoint.Empty || unitPoint_0 == UnitPoint.Null);
                     return list;
                 }
                 return null;
@@ -258,7 +252,7 @@ namespace SteelsCAM.CadCam
                 return;
             }
             wpfcadCanvas_0.UpdateViewPort();
-            List<IDrawObject> list = smethod_14(wpfcadCanvas_0.ViewPort, new List<double> { 180.0, 270.0 }, wpfcadCanvas_0.MousePoint, bool_0: true);
+            List<IDrawObject> list = smethod_14(wpfcadCanvas_0.ViewPort, [180.0, 270.0], wpfcadCanvas_0.MousePoint, bool_0: true);
             if (list == null || list.Count == 0)
             {
                 return;
@@ -295,23 +289,17 @@ namespace SteelsCAM.CadCam
         {
             if (wpfcadCanvas_0 != null && wpfcadCanvas_0.DataModel.CrossHairLinesLayer != null)
             {
-                wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-                {
-                    wpfcadCanvas_0.DataModel.CrossHairLinesLayer.DeleteAll();
-                });
+                wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(wpfcadCanvas_0.DataModel.CrossHairLinesLayer.DeleteAll);
             }
         }
 
         private static void smethod_10(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
         {
-            if (wpfcadCanvas_0 == null || !(wpfcadCanvas_0.CurrentCommand is DrawCommand))
+            if (wpfcadCanvas_0 == null || wpfcadCanvas_0.CurrentCommand is not DrawCommand)
             {
                 return;
             }
-            if (wpfcadCanvas_0.TemporaryTrackPointData == null)
-            {
-                wpfcadCanvas_0.TemporaryTrackPointData = new List<TemporaryTrackPointData>();
-            }
+            wpfcadCanvas_0.TemporaryTrackPointData ??= [];
             bool flag = false;
             for (int i = 0; i < wpfcadCanvas_0.TemporaryTrackPointData.Count; i++)
             {
@@ -362,16 +350,11 @@ namespace SteelsCAM.CadCam
 
         private static void smethod_11(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
         {
-            if (wpfcadCanvas_0.TemporaryTrackPointData == null)
-            {
-                wpfcadCanvas_0.TemporaryTrackPointData = new List<TemporaryTrackPointData>();
-            }
+            wpfcadCanvas_0.TemporaryTrackPointData ??= [];
             List<double> list = null;
             if (wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.TrackOrthogonallyOnly)
             {
-                List<double> list2 = new();
-                list2.Add(0.0);
-                list2.Add(90.0);
+                List<double> list2 = [0.0, 90.0];
                 list = list2;
             }
             else
@@ -381,7 +364,7 @@ namespace SteelsCAM.CadCam
                 {
                     return;
                 }
-                list = new List<double>();
+                list = [];
                 for (int i = 0; i < incrementAngles.Count; i++)
                 {
                     if (incrementAngles[i].EqualsInPrecision4(0.0))
@@ -399,7 +382,7 @@ namespace SteelsCAM.CadCam
                         }
                     }
                 }
-                list = list.Distinct().ToList();
+                list = [.. list.Distinct()];
             }
             double halfLineWidth = 0.001;
             for (int k = 0; k < wpfcadCanvas_0.TemporaryTrackPointData.Count; k++)
@@ -433,14 +416,16 @@ namespace SteelsCAM.CadCam
                 IDrawObject idrawObject_0 = list3[m];
                 if (idrawObject_0 != null)
                 {
-                    TemporaryTrackPointData temporaryTrackPointData2 = new();
-                    temporaryTrackPointData2.TrackObject = idrawObject_0;
-                    temporaryTrackPointData2.TemporaryTrackPoints = new List<ISnapPoint>
+                    TemporaryTrackPointData temporaryTrackPointData2 = new()
                     {
-                        new TemporaryTrackingSnapPoint(isnapPoint_0.Owner, new UnitPoint(isnapPoint_0.SnapPoint.X, isnapPoint_0.SnapPoint.Y))
-                        {
-                            Text = isnapPoint_0.Text
-                        }
+                        TrackObject = idrawObject_0,
+                        TemporaryTrackPoints =
+                        [
+                            new TemporaryTrackingSnapPoint(isnapPoint_0.Owner, new UnitPoint(isnapPoint_0.SnapPoint.X, isnapPoint_0.SnapPoint.Y))
+                            {
+                                Text = isnapPoint_0.Text
+                            }
+                        ]
                     };
                     TemporaryTrackPointData item = temporaryTrackPointData2;
                     wpfcadCanvas_0.TemporaryTrackPointData.Add(item);
@@ -454,16 +439,13 @@ namespace SteelsCAM.CadCam
 
         private static void smethod_12(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
         {
-            if (wpfcadCanvas_0.TemporaryTrackPointData == null)
-            {
-                wpfcadCanvas_0.TemporaryTrackPointData = new List<TemporaryTrackPointData>();
-            }
+            wpfcadCanvas_0.TemporaryTrackPointData ??= [];
             List<IDrawObject> list = ShapeFinder.smethod_22(wpfcadCanvas_0, wpfcadCanvas_0.DataModel.ActiveDrawingObjects, isnapPoint_0.SnapPoint);
             if (list == null || list.Count == 0)
             {
                 return;
             }
-            List<Tuple<IDrawObject, bool>> list2 = new();
+            List<Tuple<IDrawObject, bool>> list2 = [];
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
@@ -508,14 +490,16 @@ namespace SteelsCAM.CadCam
                 IDrawObject idrawObject_0 = smethod_15(wpfcadCanvas_0.ViewPort, item, item2);
                 if (idrawObject_0 != null)
                 {
-                    TemporaryTrackPointData temporaryTrackPointData = new();
-                    temporaryTrackPointData.TrackObject = idrawObject_0;
-                    temporaryTrackPointData.TemporaryTrackPoints = new List<ISnapPoint>
+                    TemporaryTrackPointData temporaryTrackPointData = new()
                     {
-                        new TemporaryTrackingSnapPoint(isnapPoint_0.Owner, new UnitPoint(isnapPoint_0.SnapPoint.X, isnapPoint_0.SnapPoint.Y), CommonEnums.SnapPointType.ExtensionSnapPoint)
-                        {
-                            Text = isnapPoint_0.Text
-                        }
+                        TrackObject = idrawObject_0,
+                        TemporaryTrackPoints =
+                        [
+                            new TemporaryTrackingSnapPoint(isnapPoint_0.Owner, new UnitPoint(isnapPoint_0.SnapPoint.X, isnapPoint_0.SnapPoint.Y), CommonEnums.SnapPointType.ExtensionSnapPoint)
+                            {
+                                Text = isnapPoint_0.Text
+                            }
+                        ]
                     };
                     TemporaryTrackPointData item3 = temporaryTrackPointData;
                     wpfcadCanvas_0.TemporaryTrackPointData.Add(item3);
@@ -537,7 +521,7 @@ namespace SteelsCAM.CadCam
                     return null;
                 }
                 double double_ = (viewPort.Height > viewPort.Width) ? viewPort.Height : viewPort.Width;
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     UnitPoint p = CircleHelper.PointOnCircle(unitPoint_0, double_, ConversionHelper.DegressToRadians(list_0[i]));
@@ -563,7 +547,7 @@ namespace SteelsCAM.CadCam
                     return null;
                 }
                 double double_ = (rectangleF.Height > rectangleF.Width) ? rectangleF.Height : rectangleF.Width;
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     List<UnitPoint> list2 = smethod_16(list_0[i], double_, unitPoint_0, bool_0);
@@ -607,7 +591,7 @@ namespace SteelsCAM.CadCam
                 UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num), double_, bool_0: false);
                 return TrackLineTool.GetExtensionTrackLine(new LineParameter(unitPoint, p));
             }
-            if (idrawObject_0.ObjectType != CommonEnums.eShape.Arc && idrawObject_0.ObjectType != CommonEnums.eShape.Arc2 && idrawObject_0.ObjectType != CommonEnums.eShape.Arc3)
+            if (idrawObject_0.ObjectType is not CommonEnums.eShape.Arc and not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3)
             {
                 return null;
             }
@@ -657,26 +641,20 @@ namespace SteelsCAM.CadCam
                 empty = unitPoint_0;
                 empty2 = CircleHelper.PointOnCircle(unitPoint_0, double_1, ConversionHelper.DegressToRadians(double_0));
             }
-            List<UnitPoint> list = new();
-            list.Add(empty);
-            list.Add(empty2);
+            List<UnitPoint> list = [empty, empty2];
             return list;
         }
 
         private static bool smethod_18(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0.ObjectType != CommonEnums.eShape.Line && idrawObject_0.ObjectType != CommonEnums.eShape.Arc && idrawObject_0.ObjectType != CommonEnums.eShape.Arc2 && idrawObject_0.ObjectType != CommonEnums.eShape.Arc3 && idrawObject_0.ObjectType != CommonEnums.eShape.Rectangle && idrawObject_0.ObjectType != CommonEnums.eShape.PolyLine && idrawObject_0.ObjectType != CommonEnums.eShape.Polygon)
-            {
-                return false;
-            }
-            return true;
+            return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon;
         }
 
         private static bool smethod_19(IDrawObject idrawObject_0, List<TemporaryTrackPointData> list_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {
-                if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc || idrawObject_0.ObjectType == CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3)
+                if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3)
                 {
                     for (int i = 0; i < list_0.Count; i++)
                     {
@@ -685,7 +663,7 @@ namespace SteelsCAM.CadCam
                         {
                             continue;
                         }
-                        List<ISnapPoint> list = temporaryTrackPointData.TemporaryTrackPoints.Where((ISnapPoint isnapPoint_0) => isnapPoint_0.Type == CommonEnums.SnapPointType.ExtensionSnapPoint).ToList();
+                        List<ISnapPoint> list = [.. temporaryTrackPointData.TemporaryTrackPoints.Where(isnapPoint_0 => isnapPoint_0.Type == CommonEnums.SnapPointType.ExtensionSnapPoint)];
                         if (list == null || list.Count == 0)
                         {
                             continue;

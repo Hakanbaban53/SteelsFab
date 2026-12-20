@@ -19,8 +19,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         internal static void Update(Image image, bool inner, RadioButton[] strategies, RadioButton[] directions, bool dark)
         {
             int strategy = Array.FindIndex(strategies, button => button.IsChecked == true) + 1;
-            string corner = directions.FirstOrDefault(button => button.IsChecked == true)?.Tag as string;
-            if (strategy == 0 || corner == null)
+            if (strategy == 0 || directions.FirstOrDefault(button => button.IsChecked == true)?.Tag is not string corner)
             {
                 return;
             }
@@ -43,7 +42,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Matrix direction = new(right ? -1 : 1, 0, 0, fromTop ? -1 : 1,
                     right ? width : 0, fromTop ? height : 0);
                 using DrawingContext.PushedState orientation = context.PushTransform(direction);
-                List<Point> holes = new();
+                List<Point> holes = [];
                 if (inner)
                 {
                     Point center = new(71, 67);
@@ -97,13 +96,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Pen route = new(path, inner ? 1.1 : 1.75);
             Pen turnPen = new(path, inner ? 1.6 : 1.9);
             Vector offset = vertical ? new Vector(inner ? 1.2 : -6.55, 0) : new Vector(inner ? 0 : -6.55, 1.2);
-            (Point Start, Point End)[] lanes = holes.GroupBy(point => vertical ? point.X : point.Y)
+            (Point Start, Point End)[] lanes = [.. holes.GroupBy(point => vertical ? point.X : point.Y)
                 .OrderBy(group => vertical ? group.Key : -group.Key)
                 .Take(inner ? 4 : 5)
                 .Select(group => vertical
                     ? (Start: group.Last() + offset, End: group.First() + offset)
-                    : (Start: group.First() + offset, End: group.Last() + offset))
-                .ToArray();
+                    : (Start: group.First() + offset, End: group.Last() + offset))];
             double turnInset = inner ? 3.5 : vertical ? 9 : 5.5;
             double turnReach = inner ? 10.5 : vertical ? 10 : 7.5;
             Point previousEnd = default;
@@ -150,7 +148,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private static void DrawNearestNeighborOrder(DrawingContext context, Point center, Matrix orientation,
             bool right, bool fromTop, IBrush surface, Pen outline, IBrush path)
         {
-            Dictionary<CloseShapeTool, Point> locations = new();
+            Dictionary<CloseShapeTool, Point> locations = [];
             foreach ((double radius, int holeCount, double holeRadius) in HoleRings)
             {
                 for (int index = 0; index < holeCount; index++)
@@ -165,7 +163,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             List<CloseShapeTool> order = CuttingOrderHelper.OrderShapesAccordingToNearestNeighborAlgorithm(
                 right ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive,
-                fromTop ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive, locations.Keys.ToList());
+                fromTop ? CommonEnums.AxisDirection.Negetive : CommonEnums.AxisDirection.Positive, [.. locations.Keys]);
             Pen route = new(path, 0.95);
             Pen arrow = new(path, 1.35);
             Point first = locations[order[0]];
@@ -207,6 +205,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             context.DrawGeometry(brush, null, head);
         }
 
-        private static SolidColorBrush Brush(uint color) => new(Color.FromUInt32(color));
+        private static SolidColorBrush Brush(uint color)
+        {
+            return new(Color.FromUInt32(color));
+        }
     }
 }

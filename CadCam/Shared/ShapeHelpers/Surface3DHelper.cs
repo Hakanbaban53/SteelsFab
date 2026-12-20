@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using Point = Avalonia.Point;
 using System.Numerics;
@@ -16,60 +15,33 @@ namespace SteelsCAM.CadCam.ShapeHelpers
     {
         public class Surface3DHelperData
         {
-            [CompilerGenerated]
-            private Surface surface_0;
-
-            [CompilerGenerated]
-            private List<Surface> list_0;
-
-            [CompilerGenerated]
-            private double double_0;
-
+            [field: CompilerGenerated]
             public Surface OuterSurface
             {
                 [CompilerGenerated]
-                get
-                {
-                    return surface_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    surface_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public List<Surface> InnerSurfaces
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double ZValue
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public Surface3DHelperData()
             {
-                InnerSurfaces = new List<Surface>();
+                InnerSurfaces = [];
                 OuterSurface = new Surface();
                 ZValue = 0.0;
             }
@@ -77,10 +49,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             public Surface3DHelperData(List<Point> list_1, List<List<Point>> list_2, double double_1)
             {
                 Action<List<Point>> action = null;
-                InnerSurfaces = new List<Surface>();
+                InnerSurfaces = [];
                 OuterSurface = new Surface();
                 OuterSurface.SetPoints(list_1);
-                action = (List<Point> list_3) =>
+                action = list_3 =>
                 {
                     InnerSurfaces.Add(Surface.Create(list_3));
                 };
@@ -91,26 +63,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public class Surface
         {
-            [CompilerGenerated]
-            private List<Point> list_0;
-
+            [field: CompilerGenerated]
             public List<Point> Points
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public Surface()
             {
-                Points = new List<Point>();
+                Points = [];
             }
 
             public Surface(List<Point> list_1)
@@ -135,7 +98,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 GeometryFactory factory = NtsGeometryServices.Instance.CreateGeometryFactory();
                 LinearRing shell = CreateRing(factory, surface3DHelperData_0.OuterSurface.Points);
-                List<LinearRing> holes = new();
+                List<LinearRing> holes = [];
                 foreach (Surface innerSurface in surface3DHelperData_0.InnerSurfaces)
                 {
                     if (innerSurface.Points.Count == 0)
@@ -144,12 +107,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     holes.Add(CreateRing(factory, innerSurface.Points));
                 }
-                Polygon polygon = factory.CreatePolygon(shell, holes.ToArray());
+                Polygon polygon = factory.CreatePolygon(shell, [.. holes]);
                 Geometry triangles = ConstrainedDelaunayTriangulator.Triangulate(polygon);
 
                 float z = (float)surface3DHelperData_0.ZValue;
-                List<Vector3> positions = new();
-                Dictionary<(double X, double Y), int> vertexIndices = new();
+                List<Vector3> positions = [];
+                Dictionary<(double X, double Y), int> vertexIndices = [];
                 List<int> indices = new(triangles.NumGeometries * 3);
                 for (int i = 0; i < triangles.NumGeometries; i++)
                 {
@@ -170,7 +133,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         indices.Add(index);
                     }
                 }
-                return new SceneMesh(positions.ToArray(), [], indices.ToArray());
+                return new SceneMesh([.. positions], [], [.. indices]);
             }
             catch (Exception exception_)
             {

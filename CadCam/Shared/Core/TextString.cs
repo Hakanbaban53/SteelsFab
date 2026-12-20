@@ -7,9 +7,7 @@ namespace SteelsCAM.CadCam
     [Description("Expand to see the Text String")]
     public class TextString
     {
-        [CompilerGenerated]
-        private string string_0;
-
+        [field: CompilerGenerated]
         [LocalizedDescription("Specify_Text_To_Display")]
         [TypeConverter(typeof(TextStringConvertor))]
         [LocCategory("EnterText")]
@@ -18,15 +16,8 @@ namespace SteelsCAM.CadCam
         public string Text
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

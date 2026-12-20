@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            txtLength.Focus();
+            _ = txtLength.Focus();
         }
 
         private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -146,11 +146,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Length.Status != CommandEnums.InputPropertyStatus.Locked && Angle.Status != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

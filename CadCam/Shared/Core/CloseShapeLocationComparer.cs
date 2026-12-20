@@ -18,11 +18,7 @@ namespace SteelsCAM.CadCam
             {
                 return -1;
             }
-            if (x.BoundingBox.Top > y.BoundingBox.Top)
-            {
-                return 1;
-            }
-            return 0;
+            return x.BoundingBox.Top > y.BoundingBox.Top ? 1 : 0;
         }
     }
 }

@@ -69,6 +69,9 @@ namespace SteelsCAM.Appearance
             }
         }
 
-        private IBrush Paint(string color) => color == null ? Foreground : new SolidColorBrush(Color.Parse(color));
+        private IBrush Paint(string color)
+        {
+            return color == null ? Foreground : new SolidColorBrush(Color.Parse(color));
+        }
     }
 }

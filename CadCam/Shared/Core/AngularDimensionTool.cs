@@ -36,56 +36,41 @@ namespace SteelsCAM.CadCam
         public override string GetInfoAsString()
         {
             StringBuilder stringBuilder = new();
-            stringBuilder.Append($"{DimensionType}: ");
+            _ = stringBuilder.Append($"{DimensionType}: ");
             if (!AngularDimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 UnitPoint roundToThreePrecisionUnitPoint = PointHelper.GetRoundToThreePrecisionUnitPoint(AngularDimensionParameter.Step1point);
                 UnitPoint roundToThreePrecisionUnitPoint2 = PointHelper.GetRoundToThreePrecisionUnitPoint(AngularDimensionParameter.Step2point);
-                stringBuilder.Append($" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
-                stringBuilder.Append($" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
+                _ = stringBuilder.Append($" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
+                _ = stringBuilder.Append($" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
             }
-            stringBuilder.Append($" Dimension Value= {AngularDimensionParameter.DimensionText}");
+            _ = stringBuilder.Append($" Dimension Value= {AngularDimensionParameter.DimensionText}");
             return stringBuilder.ToString();
         }
 
         public override void UpdateDimensionTool(UnitPoint mousePoint)
         {
-            if (AngularDimensionParameter != null)
-            {
-                AngularDimensionParameter.UpdateDimensionParameter(mousePoint);
-            }
+            AngularDimensionParameter?.UpdateDimensionParameter(mousePoint);
         }
 
         public override void MoveDimension(UnitPoint offSet, bool moveForcefully = false)
         {
-            if (AngularDimensionParameter != null)
-            {
-                AngularDimensionParameter.MoveDimensionParameter(offSet, moveForcefully);
-            }
+            AngularDimensionParameter?.MoveDimensionParameter(offSet, moveForcefully);
         }
 
         public override void MoveDimension(UnitPoint offSet, List<DimensionOwnerDetail> participatedOwnerDetails)
         {
-            if (AngularDimensionParameter != null)
-            {
-                AngularDimensionParameter.MoveDimensionParameter(offSet, participatedOwnerDetails);
-            }
+            AngularDimensionParameter?.MoveDimensionParameter(offSet, participatedOwnerDetails);
         }
 
         public override void RotateDimension(double degree, UnitPoint referencePoint)
         {
-            if (AngularDimensionParameter != null)
-            {
-                AngularDimensionParameter.RotateDimensionParameter(degree, referencePoint);
-            }
+            AngularDimensionParameter?.RotateDimensionParameter(degree, referencePoint);
         }
 
         public override void RotateDimension(double degree, UnitPoint referencePoint, List<DimensionOwnerDetail> participatedOwnerDetails)
         {
-            if (AngularDimensionParameter != null)
-            {
-                AngularDimensionParameter.RotateDimensionParameter(degree, referencePoint, participatedOwnerDetails);
-            }
+            AngularDimensionParameter?.RotateDimensionParameter(degree, referencePoint, participatedOwnerDetails);
         }
 
         public override void ScaleDimension(double xFactor, double yFactor)
@@ -104,8 +89,8 @@ namespace SteelsCAM.CadCam
                 return null;
             }
 
-            AngularDimensionParameter.GetArcCenterPoint();
-            AngularDimensionParameter.GetIntersectionPoint();
+            _ = AngularDimensionParameter.GetArcCenterPoint();
+            _ = AngularDimensionParameter.GetIntersectionPoint();
             AngularDimensionParameter angularDimensionParameter = DimensionParameter as AngularDimensionParameter;
             if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.NoOwner)
             {
@@ -125,7 +110,7 @@ namespace SteelsCAM.CadCam
                 }
                 return null;
             }
-            if (DimensionParameter.DimensionOwnerType != CommonEnums.DimensionOwnerType.SingleOwner && DimensionParameter.DimensionOwnerType != CommonEnums.DimensionOwnerType.MultipleOwner)
+            if (DimensionParameter.DimensionOwnerType is not CommonEnums.DimensionOwnerType.SingleOwner and not CommonEnums.DimensionOwnerType.MultipleOwner)
             {
                 return null;
             }

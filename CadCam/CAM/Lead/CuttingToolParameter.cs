@@ -12,26 +12,12 @@ namespace SteelsCAM.CadCam
 
         public CAMShapeTool CAMShape
         {
-            get
-            {
-                return mCAMShape;
-            }
-            set
-            {
-                mCAMShape = value;
-            }
+            get => mCAMShape; set => mCAMShape = value;
         }
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return CAMShape.CAMShapeParam.Points;
-            }
-            set
-            {
-                throw new Exception("The method or operation is not implemented.");
-            }
+            get => CAMShape.CAMShapeParam.Points; set => throw new Exception("The method or operation is not implemented.");
         }
 
         public override void ChangeParameterOrder()
@@ -49,9 +35,11 @@ namespace SteelsCAM.CadCam
 
         public override IShapeParameter CloneParameter()
         {
-            CuttingToolParameter cuttingToolParameter = new();
-            cuttingToolParameter.CAMShape = mCAMShape;
-            cuttingToolParameter.Points = Points;
+            CuttingToolParameter cuttingToolParameter = new()
+            {
+                CAMShape = mCAMShape,
+                Points = Points
+            };
             return cuttingToolParameter;
         }
     }

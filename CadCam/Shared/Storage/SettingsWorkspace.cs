@@ -26,13 +26,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private Action saveAngleList;
         private Action saveExportDirectory;
         private Action saveNestDirectory;
-        private readonly Dictionary<Av.Control, Action> refreshSettings = new();
-        private readonly List<Action> refreshLeadEditors = new();
+        private readonly Dictionary<Av.Control, Action> refreshSettings = [];
+        private readonly List<Action> refreshLeadEditors = [];
         public event EventHandler WorkspaceLanguageChanged;
 
         private bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey;
-        private string SettingsText(string key) => Localization.LocalizedText.Get(key,
+        private string SettingsText(string key)
+        {
+            return Localization.LocalizedText.Get(key,
             SettingsInTurkish ? CultureInfo.GetCultureInfo("tr-TR") : null);
+        }
 
         public void EnableAutosaveWorkspace()
         {
@@ -57,11 +60,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             finishTextEdit?.Invoke();
             if (tabPdfSettings.IsSelected)
             {
-                dgvShapeDetails.CommitEdit();
+                _ = dgvShapeDetails.CommitEdit();
             }
             else if (tabExcelSettings.IsSelected)
             {
-                dgvExShapeDetails.CommitEdit();
+                _ = dgvExShapeDetails.CommitEdit();
             }
 
             if (workspaceChanged)
@@ -81,7 +84,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            TrySaveSetting(() => preferenceSession = new Configuration.PreferenceSession());
+            _ = TrySaveSetting(() => preferenceSession = new Configuration.PreferenceSession());
             if (preferenceSession == null)
             {
                 tabControl.IsEnabled = false;
@@ -89,7 +92,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             SetSettingsStatus(SettingsText("Settings.ChangesSaveAutomatically"));
             UpdateWorkspaceResetHint();
-            if (CurrentApplicationMode == CommonEnums.eApplicationMode.CAM || CurrentApplicationMode == CommonEnums.eApplicationMode.PipeCam)
+            if (CurrentApplicationMode is CommonEnums.eApplicationMode.CAM or CommonEnums.eApplicationMode.PipeCam)
             {
                 if (!TrySaveSetting(() => cuttingPreferenceSession = new Configuration.PreferenceSession(CurrentApplicationMode)))
                 {
@@ -171,14 +174,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return false;
         }
 
-        private void ShowInvalidSetting() =>
+        private void ShowInvalidSetting()
+        {
             SetSettingsStatus(SettingsText("Settings.InvalidValue"), error: true);
+        }
 
         private void Connect<T>(Av.Control editor, Func<T> readEditor, Action<T> writeEditor, Action<Action> onEdited,
             Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
-            Configuration.PreferenceSession scope = null, Action onCommitted = null) =>
+            Configuration.PreferenceSession scope = null, Action onCommitted = null)
+        {
             ConnectValidated(editor, () => (true, readEditor()), writeEditor, onEdited, read, write,
                 defaultValue, commit, scope, onCommitted);
+        }
 
         private void ConnectValidated<T>(Av.Control editor, Func<(bool Valid, T Value)> readEditor,
             Action<T> writeEditor, Action<Action> onEdited,
@@ -227,7 +234,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 setResetEnabled(!comparer.Equals(saved, defaultValue()));
             }
 
-            void Reset() => Save(() => (true, defaultValue()), resetting: true);
+            void Reset()
+            {
+                Save(() => (true, defaultValue()), resetting: true);
+            }
+
             setResetEnabled = AddResetMenu(editor, Reset);
             setResetEnabled(!comparer.Equals(saved, defaultValue()));
             onEdited(() => Save(readEditor));
@@ -258,12 +269,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             if (menu.Items.Count > 0)
             {
-                menu.Items.Add(new Av.Separator());
+                _ = menu.Items.Add(new Av.Separator());
             }
 
             menu.Opened += (_, _) => reset.Header = SettingsText("Settings.ResetToDefault");
             reset.Click += (_, _) => onReset();
-            menu.Items.Add(reset);
+            _ = menu.Items.Add(reset);
             editor.ContextMenu = menu;
             return enabled => reset.IsEnabled = enabled;
 
@@ -272,14 +283,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Av.MenuItem item = new() { Header = SettingsText(label) };
                 menu.Opened += (_, _) => item.IsEnabled = canInvoke();
                 item.Click += (_, _) => invoke();
-                menu.Items.Add(item);
+                _ = menu.Items.Add(item);
             }
         }
 
         private void Check(Av.CheckBox editor, Func<Configuration, bool> read, Action<Configuration, bool> write,
-            Configuration.PreferenceSession scope = null, Action onCommitted = null) =>
+            Configuration.PreferenceSession scope = null, Action onCommitted = null)
+        {
             Connect(editor, () => editor.IsChecked == true, value => editor.IsChecked = value,
                 save => editor.IsCheckedChanged += (_, _) => save(), read, write, scope: scope, onCommitted: onCommitted);
+        }
 
         private void Text<T>(Av.TextBox editor, Func<string, (bool Valid, T Value)> parse, Func<Configuration, T> read,
             Action<Configuration, T> write, Configuration.PreferenceSession scope = null, Func<T> defaultValue = null, Action onCommitted = null, Action<Action> onExternalEdit = null)
@@ -310,10 +323,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return (valid, value);
         }
 
-        private static bool TryReadNumber(string text, out double value) =>
-            double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value) ||
+        private static bool TryReadNumber(string text, out double value)
+        {
+            return double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value) ||
             double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture, out value) ||
             double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+        }
 
         private void Number(Av.TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
             double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null)
@@ -413,8 +428,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             ConnectCanvasColors();
         }
 
-        private static (bool Valid, int Value) ReadPositiveInteger(string text) =>
-            (int.TryParse(text, out int value) && value > 0, value);
+        private static (bool Valid, int Value) ReadPositiveInteger(string text)
+        {
+            return (int.TryParse(text, out int value) && value > 0, value);
+        }
 
         private static (bool Valid, string Value) ReadDirectory(string value)
         {
@@ -442,7 +459,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void SaveWorkspaceLogo(AvImaging.Bitmap image)
         {
             commitLogo ??= preferenceSession.Edit(s => s.PdfExportSettings.GetCustomerLogoLocalValue(), (s, v) => s.PdfExportSettings.CustomerLogo = v);
-            TrySaveSetting(() =>
+            _ = TrySaveSetting(() =>
             {
                 string path = string.Empty;
                 if (image != null)
@@ -480,17 +497,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 lbIncrementTrackAngles.Items.Clear();
                 foreach (double value in DecodeAngles(encoded))
                 {
-                    lbIncrementTrackAngles.Items.Add(value);
+                    _ = lbIncrementTrackAngles.Items.Add(value);
                 }
             }, save => saveAngleList = save, s => EncodeAngles(s.SnapPointSettings.IncrementAngles),
                 (s, v) => s.SnapPointSettings.IncrementAngles = DecodeAngles(v));
         }
 
-        private static string EncodeAngles(IEnumerable<double> angles) => string.Join(";", (angles ?? Enumerable.Empty<double>())
+        private static string EncodeAngles(IEnumerable<double> angles)
+        {
+            return string.Join(";", (angles ?? [])
             .Select(value => value.ToString("R", CultureInfo.InvariantCulture)));
+        }
 
-        private static List<double> DecodeAngles(string angles) => angles.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
-            .Select(value => double.Parse(value, CultureInfo.InvariantCulture)).ToList();
+        private static List<double> DecodeAngles(string angles)
+        {
+            return [.. angles.Split([';'], StringSplitOptions.RemoveEmptyEntries).Select(value => double.Parse(value, CultureInfo.InvariantCulture))];
+        }
 
         private void RadioPair(Av.RadioButton first, Av.RadioButton second, Func<Configuration, bool> read, Action<Configuration, bool> write)
         {
@@ -556,8 +578,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }, scope: cuttingPreferenceSession);
         }
 
-        private static double CatalogKerf(Configuration settings) =>
-            new MaterialThickness().GetOffSetValueforSelectedThicknessId(settings.MaterialThicknessId);
+        private static double CatalogKerf(Configuration settings)
+        {
+            return new MaterialThickness().GetOffSetValueforSelectedThicknessId(settings.MaterialThicknessId);
+        }
 
         private void ConnectLeadSettings(bool alternative)
         {
@@ -634,10 +658,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private Dictionary<string, Av.TextBox> WorkspaceLeadEditors(DataRow row, bool alternative) => row.Table.Columns.Cast<DataColumn>()
+        private Dictionary<string, Av.TextBox> WorkspaceLeadEditors(DataRow row, bool alternative)
+        {
+            return row.Table.Columns.Cast<DataColumn>()
             .Where(column => column.DataType == typeof(double))
             .ToDictionary(column => column.ColumnName,
                 column => Av.ControlExtensions.FindControl<Av.TextBox>(leadSettings, (alternative ? "txtAlter" : "txtDefault") + column.ColumnName));
+        }
 
         private async void RestoreWorkspaceLeadFormulas()
         {
@@ -688,8 +715,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private static (bool Valid, double Value) ReadLeadNumber(string key, string text) =>
-            ReadNumber(text, key.EndsWith("Angle", StringComparison.Ordinal) ? -360 : 0);
+        private static (bool Valid, double Value) ReadLeadNumber(string key, string text)
+        {
+            return ReadNumber(text, key.EndsWith("Angle", StringComparison.Ordinal) ? -360 : 0);
+        }
 
         private static bool TryReadLeadValues(Dictionary<string, Av.TextBox> editors, out Dictionary<string, double> values)
         {
@@ -740,7 +769,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SetSimulationKerfInEditor(double value)
         {
-            foreach (Av.ComboBoxItem item in cmbSimulationKurf.Items)
+            foreach (Av.ComboBoxItem item in cmbSimulationKurf.Items.Cast<Av.ComboBoxItem>())
             {
                 bool numeric = double.TryParse(item.Content.ToString(), out double width);
                 if (numeric ? width.Equals(value) : value < 0)

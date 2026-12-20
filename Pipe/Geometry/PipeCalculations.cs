@@ -20,13 +20,13 @@ namespace SteelsCAM.Pipe
         public void CalculateCylinder(double Diameter, double alength, ArrayList drwList, ArrayList objIdentifier)
         {
             int ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * (Diameter / 2.0)));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * (Diameter / 2.0), 0.0 - alength, Math.PI * 2.0 * (Diameter / 2.0), 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - alength, Math.PI * 2.0 * (Diameter / 2.0), 0.0 - alength, 0.0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - alength, 0.0, 0.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
         }
 
         public void CalculatePipeOnFlatSurface(double Diameter, double clength, double Angle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
@@ -59,17 +59,16 @@ namespace SteelsCAM.Pipe
                 if (num2 != 0.0)
                 {
                     ix = drwList.Add(new Line(num4 - num, num3 + num10, num6 - num, num5 + num10, 0));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 num4 = num6;
                 num3 = num5;
             }
             num3 = 0.0;
-            num4 = 0.0;
             ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - clength + num9, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             double curveScale = num * Math.Abs(Math.Tan(angleRadians));
             // Chord error for R*cos(theta)*tan(angle) is bounded by R*|tan(angle)|*h^2/8.
             // Keep the development within the 0.05 mm geometric budget used by this path.
@@ -83,12 +82,12 @@ namespace SteelsCAM.Pipe
                 num5 = -num * Math.Cos(num7) * Math.Tan(angleRadians);
                 ix = drwList2.Add(new Line(0.0 - num4 - (clength - num9 / 2.0), num3,
                     0.0 - num5 - (clength - num9 / 2.0), num7 * num, 0));
-                objIdentifier2.Add(new DrawingObject(2, ix));
+                _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 num4 = num5;
                 num3 = num7 * num;
             }
             ix = drwList2.Add(new Line(0.0 - clength + num9, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateCone(double BuyukR, double R1, double H, ArrayList drwList, ArrayList objIdentifier)
@@ -117,10 +116,10 @@ namespace SteelsCAM.Pipe
 
             for (int i = 0; i < outline.Length; i++)
             {
-                (double X, double Y) from = outline[i];
+                (double X, double Y) = outline[i];
                 (double X, double Y) to = outline[(i + 1) % outline.Length];
-                int index = drwList.Add(new Line(from.X, from.Y, to.X, to.Y));
-                objIdentifier.Add(new DrawingObject(2, index));
+                int index = drwList.Add(new Line(X, Y, to.X, to.Y));
+                _ = objIdentifier.Add(new DrawingObject(2, index));
             }
         }
 
@@ -140,13 +139,13 @@ namespace SteelsCAM.Pipe
             num3 = 0.0;
             num4 = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0 - alength + num8, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - blength + num8, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             for (num2 = 0.0; num2 <= 360.0; num2++)
             {
                 num6 = num2 * 0.0174532925;
@@ -154,17 +153,17 @@ namespace SteelsCAM.Pipe
                 if (num2 != 0.0)
                 {
                     ix = drwList.Add(new Line(0.0 - num4 - (alength - num8 / 2.0), num3, 0.0 - num5 - (alength - num8 / 2.0), num2 * num7, 0));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                     ix = drwList2.Add(new Line(0.0 - num4 - (blength - num8 / 2.0), num3, 0.0 - num5 - (blength - num8 / 2.0), num2 * num7, 0));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 num4 = num5;
                 num3 = num2 * num7;
             }
             ix = drwList.Add(new Line(0.0 - alength + num8, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - blength + num8, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateMultiPieceElbow(double Diameter, double Angle, double ParcaSayisi, double dlength, double elength, double rlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
@@ -184,13 +183,13 @@ namespace SteelsCAM.Pipe
             num3 = 0.0;
             num4 = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0 - num8 + num10, 0.0, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0, 0.0, 0.0 - num9 + num10, 0.0, 0));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             for (num2 = 0.0; num2 <= 360.0; num2++)
             {
                 num6 = num2 * 0.0174532925;
@@ -198,13 +197,13 @@ namespace SteelsCAM.Pipe
                 if (num2 != 0.0)
                 {
                     ix = drwList2.Add(new Line(0.0 - num4 - num10 / 2.0, num3, 0.0 - num5 - num10 / 2.0, num2 * num7, 0));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 num4 = num5;
                 num3 = num2 * num7;
             }
             ix = drwList2.Add(new Line(0.0 - num10, Math.PI * 2.0 * num, (0.0 - rlength) * 2.0 + num10, Math.PI * 2.0 * num, 0));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             num3 = 0.0;
             num4 = 0.0;
             for (num2 = 0.0; num2 <= 360.0; num2++)
@@ -214,21 +213,21 @@ namespace SteelsCAM.Pipe
                 if (num2 != 0.0)
                 {
                     ix = drwList.Add(new Line(0.0 - num4 - (num8 - num10 / 2.0), num3, 0.0 - num5 - (num8 - num10 / 2.0), num2 * num7, 0));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                     ix = drwList2.Add(new Line(0.0 - num4 - (rlength * 2.0 - num10 / 2.0), num3, 0.0 - num5 - (rlength * 2.0 - num10 / 2.0), num2 * num7, 0));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                     ix = drwList3.Add(new Line(0.0 - num4 - (num9 - num10 / 2.0), num3, 0.0 - num5 - (num9 - num10 / 2.0), num2 * num7, 0));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 num4 = num5;
                 num3 = num2 * num7;
             }
             ix = drwList.Add(new Line(0.0 - num8 + num10, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line((0.0 - rlength) * 2.0 + num10, 0.0, 0.0 - num10, 0.0, 0));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - num9 + num10, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 0));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateYConnection(double Diameter, double Blength, double Clength, double Dlength, double EAngle, double FAngle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
@@ -256,21 +255,21 @@ namespace SteelsCAM.Pipe
             num3 = 0.0;
             num4 = 0.0;
             int ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0 - Blength + num15 / 2.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0, 0.0, 0.0 - Dlength + num17 / 2.0, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0, 0.0));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0, 0.0, 0.0 - Clength + num16 / 2.0, 0.0, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             for (num2 = 0.0; num2 <= 360.0; num2++)
             {
                 num10 = num2 * 0.0174532925;
-                if (num2 < 90.0 || num2 > 270.0)
+                if (num2 is < 90.0 or > 270.0)
                 {
                     num7 = -1.0 * (num * Math.Cos(num10)) * Math.Tan(num12 * 0.0174532925);
                     num8 = -1.0 * (num * Math.Cos(num10)) * Math.Tan(num13 * 0.0174532925);
@@ -278,11 +277,11 @@ namespace SteelsCAM.Pipe
                     if (num2 != 0.0)
                     {
                         ix = drwList.Add(new Line(0.0 - num4 - Blength, num3, 0.0 - num7 - Blength, num2 * num11, 0));
-                        objIdentifier.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier.Add(new DrawingObject(2, ix));
                         ix = drwList2.Add(new Line(0.0 - num6 - Dlength, num3, 0.0 - num9 - Dlength, num2 * num11, 0));
-                        objIdentifier2.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier2.Add(new DrawingObject(2, ix));
                         ix = drwList3.Add(new Line(0.0 - num5 - Clength, num3, 0.0 - num8 - Clength, num2 * num11, 0));
-                        objIdentifier3.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier3.Add(new DrawingObject(2, ix));
                     }
                 }
                 else
@@ -291,11 +290,11 @@ namespace SteelsCAM.Pipe
                     num8 = num * Math.Cos(num10) * Math.Tan(num12 * 0.0174532925);
                     num9 = num * Math.Cos(num10) * Math.Tan(num14 * 0.0174532925);
                     ix = drwList.Add(new Line(0.0 - num4 - Blength, num3, 0.0 - num7 - Blength, num2 * num11, 0));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                     ix = drwList2.Add(new Line(0.0 - num5 - Dlength, num3, 0.0 - num8 - Dlength, num2 * num11, 0));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                     ix = drwList3.Add(new Line(0.0 - num6 - Clength, num3, 0.0 - num9 - Clength, num2 * num11, 0));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 num4 = num7;
                 num3 = num2 * num11;
@@ -303,11 +302,11 @@ namespace SteelsCAM.Pipe
                 num6 = num9;
             }
             ix = drwList.Add(new Line(0.0 - Blength + num15 / 2.0, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - Dlength + num17 / 2.0, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - Clength + num16 / 2.0, Math.PI * 2.0 * num, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateRightAngleConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
@@ -339,7 +338,7 @@ namespace SteelsCAM.Pipe
                 num8 = num3 * Math.Sin(num5 / num3) - num;
                 num17 = Math.Sqrt(Math.Abs(num4 * num4 - num8 * num8));
                 num6 = num3 * Math.Cos(num5 / num3) * Math.Tan(num2 * num7) + num17 * (1.0 / Math.Cos(num2 * num7));
-                if (num5 > 0.0 && num5 < 1.0)
+                if (num5 is > 0.0 and < 1.0)
                 {
                     PipeLength = num6;
                     Circumference = num6;
@@ -347,7 +346,7 @@ namespace SteelsCAM.Pipe
                 if (num5 != -1.0 * num15)
                 {
                     ix = drwList.Add(new Line(startX, startY, num6 - dlength, num5 + num18));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num6 - dlength;
                 startY = num5 + num18;
@@ -358,7 +357,7 @@ namespace SteelsCAM.Pipe
                 num17 = Math.Sqrt(Math.Abs(num4 * num4 - num8 * num8));
                 num6 = num3 * Math.Cos(num5 / num3) * Math.Tan(num2 * num7) - 1.0 / Math.Cos(num2 * num7) * num17;
                 ix = drwList.Add(new Line(startX, startY, num6 - dlength, num5 + num18));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num6 - dlength;
                 startY = num5 + num18;
             }
@@ -367,15 +366,15 @@ namespace SteelsCAM.Pipe
             num17 = Math.Sqrt(Math.Abs(num4 * num4 - num8 * num8));
             num6 = num3 * Math.Cos(num5 / num3) * Math.Tan(num2 * num7) - 1.0 / Math.Cos(num2 * num7) * num17;
             ix = drwList.Add(new Line(startX, startY, num6 - dlength, num5 + num18));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num3, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num3, 0.0 - hlength - dlength, Math.PI * 2.0 * num3, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - hlength - dlength, Math.PI * 2.0 * num3, 0.0 - hlength - dlength, 0.0, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             num6 = 0.0;
             double num21 = Math.PI * 2.0 * num4;
             int num22 = (int)num21;
@@ -415,17 +414,17 @@ namespace SteelsCAM.Pipe
                 if (num5 != 0.0 + Math.PI * num)
                 {
                     ix = drwList2.Add(new Line(startX, startY, 0.0 - num6 + num24, num5 - Math.PI * num));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 startY = num5 - Math.PI * num;
                 startX = 0.0 - num6 + num24;
             }
             ix = drwList2.Add(new Line(0.0 - num26 + num24, Math.PI * 2.0 * num4, 0.0 - clength + num24, Math.PI * 2.0 * num4, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - clength + num24, Math.PI * 2.0 * num4, 0.0 - clength + num24, 0.0, 0));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - clength + num24, 0.0, 0.0 - num25 + num24, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateAngledOffsetConnection(double diameterA, double diameterB, double clength, double dlength, double hlength, double angle, double offset, double hassasiyet, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2)
@@ -455,7 +454,7 @@ namespace SteelsCAM.Pipe
                 num6 = num * Math.Sin(num3 / num) - offset;
                 num15 = Math.Sqrt(Math.Abs(num2 * num2 - num6 * num6));
                 num4 = num * Math.Cos(num3 / num) * Math.Tan(angle * num5) + num15 * (1.0 / Math.Cos(angle * num5));
-                if (num3 > 0.0 && num3 < 1.0)
+                if (num3 is > 0.0 and < 1.0)
                 {
                     PipeLength = num4;
                     Circumference = num4;
@@ -463,7 +462,7 @@ namespace SteelsCAM.Pipe
                 if (num3 != -1.0 * num13)
                 {
                     ix = drwList.Add(new Line(startX, startY, num4 - dlength, num3 + num16));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num4 - dlength;
                 startY = num3 + num16;
@@ -474,7 +473,7 @@ namespace SteelsCAM.Pipe
                 num15 = Math.Sqrt(Math.Abs(num2 * num2 - num6 * num6));
                 num4 = num * Math.Cos(num3 / num) * Math.Tan(angle * num5) - 1.0 / Math.Cos(angle * num5) * num15;
                 ix = drwList.Add(new Line(startX, startY, num4 - dlength, num3 + num16));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num4 - dlength;
                 startY = num3 + num16;
             }
@@ -483,15 +482,15 @@ namespace SteelsCAM.Pipe
             num15 = Math.Sqrt(Math.Abs(num2 * num2 - num6 * num6));
             num4 = num * Math.Cos(num3 / num) * Math.Tan(angle * num5) - 1.0 / Math.Cos(angle * num5) * num15;
             ix = drwList.Add(new Line(startX, startY, num4 - dlength, num3 + num16));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength - dlength, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - hlength - dlength, Math.PI * 2.0 * num, 0.0 - hlength - dlength, 0.0, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - hlength - dlength, 0.0, 0.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             num4 = 0.0;
             double num19 = Math.PI * 2.0 * num2;
             int num20 = (int)num19;
@@ -531,31 +530,31 @@ namespace SteelsCAM.Pipe
                 if (num3 != 0.0 + Math.PI * offset)
                 {
                     ix = drwList2.Add(new Line(startX, startY, 0.0 - num4 + num22, num3 - Math.PI * offset));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 startY = num3 - Math.PI * offset;
                 startX = 0.0 - num4 + num22;
             }
             ix = drwList2.Add(new Line(0.0 - num24 + num22, Math.PI * 2.0 * num2, 0.0 - clength + num22, Math.PI * 2.0 * num2, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - clength + num22, Math.PI * 2.0 * num2, 0.0 - clength + num22, 0.0, 0));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - clength + num22, 0.0, 0.0 - num23 + num22, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateVesselWithRadialBranches(double diameterA, double hlength, double hassasiyet, ArrayList PipesArray,
             ArrayList[] drwList, ArrayList[] objIdentifier)
         {
             double radius = diameterA * .5;
-            RadialVesselCut[] cuts = PipesArray.Cast<VesselRadialPipes>().Select(branch => new RadialVesselCut(radius, branch)).ToArray();
+            RadialVesselCut[] cuts = [.. PipesArray.Cast<VesselRadialPipes>().Select(branch => new RadialVesselCut(radius, branch))];
             double seam = RadialVesselCut.SheetSeam(cuts);
-            drwList[0] = new ArrayList();
-            objIdentifier[0] = new ArrayList();
+            drwList[0] = [];
+            objIdentifier[0] = [];
             for (int i = 0; i < cuts.Length; i++)
             {
-                drwList[i + 1] = new ArrayList();
-                objIdentifier[i + 1] = new ArrayList();
+                drwList[i + 1] = [];
+                objIdentifier[i + 1] = [];
                 cuts[i].Develop(seam, Math.Max(12, Math.Min(1440, (int)hassasiyet)),
                     drwList[0], objIdentifier[0], drwList[i + 1], objIdentifier[i + 1]);
             }
@@ -606,7 +605,7 @@ namespace SteelsCAM.Pipe
                 if (num20 != -1.0 * num30)
                 {
                     ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num21 - k1;
                 startY = num20 + num30;
@@ -617,7 +616,7 @@ namespace SteelsCAM.Pipe
                 num29 = Math.Sqrt(Math.Abs(num3 * num3 - num27 * num27));
                 num21 = num * Math.Cos(num20 / num) * Math.Tan(num4 * num26) - 1.0 / Math.Cos(num4 * num26) * num29;
                 ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num21 - k1;
                 startY = num20 + num30;
             }
@@ -626,7 +625,7 @@ namespace SteelsCAM.Pipe
             num29 = Math.Sqrt(Math.Abs(num3 * num3 - num27 * num27));
             num21 = num * Math.Cos(num20 / num) * Math.Tan(num4 * num26) - 1.0 / Math.Cos(num4 * num26) * num29;
             ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             for (num20 = -1.0 * num30; num20 <= num30; num20 += num19)
             {
                 num27 = num * Math.Sin(num20 / num);
@@ -635,7 +634,7 @@ namespace SteelsCAM.Pipe
                 if (num20 != -1.0 * num30)
                 {
                     ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 2));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num21 - k1;
                 startY = num20 + num30;
@@ -646,7 +645,7 @@ namespace SteelsCAM.Pipe
                 num29 = Math.Sqrt(Math.Abs(num3 * num3 - num27 * num27));
                 num21 = num * Math.Cos(num20 / num) * Math.Tan(num5 * num26) - 1.0 / Math.Cos(num5 * num26) * num29;
                 ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 2));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num21 - k1;
                 startY = num20 + num30;
             }
@@ -655,7 +654,7 @@ namespace SteelsCAM.Pipe
             num29 = Math.Sqrt(Math.Abs(num3 * num3 - num27 * num27));
             num21 = num * Math.Cos(num20 / num) * Math.Tan(num5 * num26) - 1.0 / Math.Cos(num5 * num26) * num29;
             ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 2));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             for (num20 = -1.0 * num30; num20 <= num30; num20 += num19)
             {
                 num27 = num * Math.Sin(num20 / num);
@@ -664,7 +663,7 @@ namespace SteelsCAM.Pipe
                 if (num20 != -1.0 * num30)
                 {
                     ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 3));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num21 - k1;
                 startY = num20 + num30;
@@ -675,7 +674,7 @@ namespace SteelsCAM.Pipe
                 num29 = Math.Sqrt(Math.Abs(num3 * num3 - num27 * num27));
                 num21 = num * Math.Cos(num20 / num) * Math.Tan(num6 * num26) - 1.0 / Math.Cos(num6 * num26) * num29;
                 ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 3));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num21 - k1;
                 startY = num20 + num30;
             }
@@ -684,15 +683,15 @@ namespace SteelsCAM.Pipe
             num29 = Math.Sqrt(Math.Abs(num3 * num3 - num27 * num27));
             num21 = num * Math.Cos(num20 / num) * Math.Tan(num6 * num26) - 1.0 / Math.Cos(num6 * num26) * num29;
             ix = drwList.Add(new Line(startX, startY, num21 - k1, num20 + num30, 3));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - k2, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - k2, Math.PI * 2.0 * num, 0.0 - k1 - k2, 0.0, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - k2, 0.0, 0.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             startY = 0.0;
             num24 = 0.0;
             num25 = 0.0;
@@ -825,11 +824,11 @@ namespace SteelsCAM.Pipe
                 if (num20 != 0.0)
                 {
                     ix = drwList2.Add(new Line(startY, startX, 0.0 - num7 + num31, num20, 2));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                     ix = drwList3.Add(new Line(num24, startX, 0.0 - num9 + num32, num20, 3));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                     ix = drwList4.Add(new Line(num25, startX, 0.0 - num11 + num33, num20, 4));
-                    objIdentifier4.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 startX = num20;
                 startY = 0.0 - num7 + num31;
@@ -863,11 +862,11 @@ namespace SteelsCAM.Pipe
                 if (num20 != 0.0)
                 {
                     ix = drwList2.Add(new Line(startY, startX, 0.0 - num7 + num31, num20, 2));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                     ix = drwList3.Add(new Line(num24, startX, 0.0 - num9 + num32, num20, 3));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                     ix = drwList4.Add(new Line(num25, startX, 0.0 - num11 + num33, num20, 4));
-                    objIdentifier4.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 startX = num20;
                 startY = 0.0 - num7 + num31;
@@ -875,23 +874,23 @@ namespace SteelsCAM.Pipe
                 num25 = 0.0 - num11 + num33;
             }
             ix = drwList2.Add(new Line(0.0 - num37 + num31, Math.PI * 2.0 * num2, 0.0 - l1 + num31, Math.PI * 2.0 * num2, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - l1 + num31, Math.PI * 2.0 * num2, 0.0 - l1 + num31, 0.0, 0));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - l1 + num31, 0.0, 0.0 - num34 + num31, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - num38 + num32, Math.PI * 2.0 * num2, 0.0 - l2 + num32, Math.PI * 2.0 * num2, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - l2 + num32, Math.PI * 2.0 * num2, 0.0 - l2 + num32, 0.0, 0));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - l2 + num32, 0.0, 0.0 - num35 + num32, 0.0, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList4.Add(new Line(0.0 - num39 + num33, Math.PI * 2.0 * num2, 0.0 - l3 + num33, Math.PI * 2.0 * num2, 1));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
             ix = drwList4.Add(new Line(0.0 - l3 + num33, Math.PI * 2.0 * num2, 0.0 - l3 + num33, 0.0, 0));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
             ix = drwList4.Add(new Line(0.0 - l3 + num33, 0.0, 0.0 - num36 + num33, 0.0, 1));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateAxialConnection(double A_Diamater, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
@@ -937,7 +936,7 @@ namespace SteelsCAM.Pipe
                 if (num30 != -1.0 * num41)
                 {
                     ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 2));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num31 - k1;
                 startY = num30 + Math.PI * 2.0 * num / 2.0;
@@ -948,7 +947,7 @@ namespace SteelsCAM.Pipe
                 num39 = Math.Sqrt(Math.Abs(num3 * num3 - num37 * num37));
                 num31 = num * Math.Cos(num30 / num) * Math.Tan(num9 * num36) - 1.0 / Math.Cos(num9 * num36) * num39;
                 ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 2));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num31 - k1;
                 startY = num30 + Math.PI * 2.0 * num / 2.0;
             }
@@ -957,7 +956,7 @@ namespace SteelsCAM.Pipe
             num39 = Math.Sqrt(Math.Abs(num3 * num3 - num37 * num37));
             num31 = num * Math.Cos(num30 / num) * Math.Tan(num9 * num36) - 1.0 / Math.Cos(num9 * num36) * num39;
             ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 2));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             num41 = num * Math.Atan(num5 / num / Math.Sqrt(1.0 - num5 / num * (num5 / num)));
             num37 = num * Math.Sin(0.0 / num);
             num39 = Math.Sqrt(Math.Abs(num5 * num5 - num37 * num37));
@@ -971,7 +970,7 @@ namespace SteelsCAM.Pipe
                 if (num30 != -1.0 * num41)
                 {
                     ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 3));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num31 - k1;
                 startY = num30 + Math.PI * 2.0 * num / 2.0;
@@ -986,7 +985,7 @@ namespace SteelsCAM.Pipe
                     num27 = num31;
                 }
                 ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 3));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num31 - k1;
                 startY = num30 + Math.PI * 2.0 * num / 2.0;
             }
@@ -995,7 +994,7 @@ namespace SteelsCAM.Pipe
             num39 = Math.Sqrt(Math.Abs(num5 * num5 - num37 * num37));
             num31 = num * Math.Cos(num30 / num) * Math.Tan(num10 * num36) - 1.0 / Math.Cos(num10 * num36) * num39;
             ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 3));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             num41 = num * Math.Atan(num7 / num / Math.Sqrt(1.0 - num7 / num * (num7 / num)));
             num37 = num * Math.Sin(0.0 / num);
             num39 = Math.Sqrt(Math.Abs(num7 * num7 - num37 * num37));
@@ -1008,7 +1007,7 @@ namespace SteelsCAM.Pipe
                 if (num30 != -1.0 * num41)
                 {
                     ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 4));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num31 - k1;
                 startY = num30 + Math.PI * 2.0 * num / 2.0;
@@ -1022,7 +1021,7 @@ namespace SteelsCAM.Pipe
                 {
                 }
                 ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 4));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num31 - k1;
                 startY = num30 + Math.PI * 2.0 * num / 2.0;
             }
@@ -1031,15 +1030,15 @@ namespace SteelsCAM.Pipe
             num39 = Math.Sqrt(Math.Abs(num7 * num7 - num37 * num37));
             num31 = num * Math.Cos(num30 / num) * Math.Tan(num11 * num36) - 1.0 / Math.Cos(num11 * num36) * num39;
             ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0, 4));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - num8, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - num8, Math.PI * 2.0 * num, 0.0 - k1 - num8, 0.0, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             startY = 0.0;
             startX = 0.0;
             double num42 = 0.0;
@@ -1047,7 +1046,6 @@ namespace SteelsCAM.Pipe
             double num48;
             double num51;
             double num53 = Math.PI * 2.0 * num2;
-            int num54 = (int)num53;
             double num55;
             double num57 = Math.PI * 2.0 * num2;
             double num58 = Math.PI * 2.0 * num4;
@@ -1213,17 +1211,17 @@ namespace SteelsCAM.Pipe
                 if (num30 != 0.0)
                 {
                     ix = drwList2.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 2));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 startX = num30;
                 startY = 0.0 - num12 + num42;
             }
             ix = drwList2.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B1_Length + num42, num53, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - B1_Length + num42, num53, 0.0 - B1_Length + num42, 0.0, 2));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - B1_Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             num71 = A_Diamater / 2.0;
             num72 = B2_Diameter / 2.0;
             num53 = 2.0 * num72 * Math.PI;
@@ -1384,17 +1382,17 @@ namespace SteelsCAM.Pipe
                 if (num30 != 0.0)
                 {
                     ix = drwList3.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 3));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 startX = num30;
                 startY = 0.0 - num12 + num42;
             }
             ix = drwList3.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B2_Length + num42, num53, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - B2_Length + num42, num53, 0.0 - B2_Length + num42, 0.0, 3));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - B2_Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             num71 = A_Diamater / 2.0;
             num72 = B3_Diameter / 2.0;
             num53 = 2.0 * num72 * Math.PI;
@@ -1555,17 +1553,17 @@ namespace SteelsCAM.Pipe
                 if (num30 != 0.0)
                 {
                     ix = drwList4.Add(new Line(startY, startX, 0.0 - num12 + num42, num30, 4));
-                    objIdentifier4.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 startX = num30;
                 startY = 0.0 - num12 + num42;
             }
             ix = drwList4.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B3_Length + num42, num53, 1));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
             ix = drwList4.Add(new Line(0.0 - B3_Length + num42, num53, 0.0 - B3_Length + num42, 0.0, 4));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
             ix = drwList4.Add(new Line(0.0 - B3_Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateExpertPipeConnection(double diameterA, double hlength, ArrayList PipesArray, ArrayList[] drwList, ArrayList[] objIdentifier)
@@ -1597,11 +1595,11 @@ namespace SteelsCAM.Pipe
                 ExpertPipes expertPipes2 = (ExpertPipes)PipesArray[i + 1];
                 if (i == 0)
                 {
-                    drwList[0] = new ArrayList();
-                    objIdentifier[0] = new ArrayList();
+                    drwList[0] = [];
+                    objIdentifier[0] = [];
                 }
-                drwList[i + 1] = new ArrayList();
-                objIdentifier[i + 1] = new ArrayList();
+                drwList[i + 1] = [];
+                objIdentifier[i + 1] = [];
                 num2 = expertPipes.pipediameter / 2.0;
                 double num21 = expertPipes2.pipediameter / 2.0;
                 num3 = 90.0 - expertPipes.zaxisangleW;
@@ -1638,7 +1636,7 @@ namespace SteelsCAM.Pipe
                     if (num5 != -1.0 * num20 && num12 == 0)
                     {
                         num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 1));
-                        objIdentifier[0].Add(new DrawingObject(2, num10));
+                        _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                     }
                     startX = num6 - expertPipes.offsetlengthK;
                     startY = num9;
@@ -1674,7 +1672,7 @@ namespace SteelsCAM.Pipe
                     if (num12 == 0)
                     {
                         num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 1));
-                        objIdentifier[0].Add(new DrawingObject(2, num10));
+                        _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                     }
                     startX = num6 - expertPipes.offsetlengthK;
                     startY = num9;
@@ -1685,7 +1683,7 @@ namespace SteelsCAM.Pipe
                 num6 = num * Math.Cos(num5 / num) * Math.Tan(num3 * num13) - 1.0 / Math.Cos(num3 * num13) * num18;
                 num9 = (!(num5 + num15 + num14 > Math.PI * 2.0 * num)) ? (num5 + num15 + num14) : (num5 + num15 + num14 - Math.PI * 2.0 * num);
                 num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 1));
-                objIdentifier[0].Add(new DrawingObject(2, num10));
+                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                 num20 = num * Math.Atan(num21 / num / Math.Sqrt(1.0 - num21 / num * (num21 / num)));
                 for (num5 = -1.0 * num20; num5 <= num20; num5++)
                 {
@@ -1717,7 +1715,7 @@ namespace SteelsCAM.Pipe
                     if (num5 != -1.0 * num20 && num12 == 0)
                     {
                         num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 2));
-                        objIdentifier[0].Add(new DrawingObject(2, num10));
+                        _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                     }
                     startX = num6 - expertPipes.offsetlengthK;
                     startY = num9;
@@ -1753,7 +1751,7 @@ namespace SteelsCAM.Pipe
                     if (num12 == 0)
                     {
                         num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 2));
-                        objIdentifier[0].Add(new DrawingObject(2, num10));
+                        _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                     }
                     startX = num6 - expertPipes.offsetlengthK;
                     startY = num9;
@@ -1764,16 +1762,15 @@ namespace SteelsCAM.Pipe
                 num6 = num * Math.Cos(num5 / num) * Math.Tan(num4 * num13) - 1.0 / Math.Cos(num4 * num13) * num18;
                 num9 = (!(num5 + num15 + num14 > Math.PI * 2.0 * num)) ? (num5 + num15 + num14) : (num5 + num15 + num14 - Math.PI * 2.0 * num);
                 num10 = drwList[0].Add(new Line(startX, startY, num6 - expertPipes.offsetlengthK, num9, 2));
-                objIdentifier[0].Add(new DrawingObject(2, num10));
+                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                 num10 = drwList[0].Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-                objIdentifier[0].Add(new DrawingObject(2, num10));
+                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                 num10 = drwList[0].Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - hlength, Math.PI * 2.0 * num, 1));
-                objIdentifier[0].Add(new DrawingObject(2, num10));
+                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                 num10 = drwList[0].Add(new Line(0.0 - hlength, Math.PI * 2.0 * num, 0.0 - hlength, 0.0, 0));
-                objIdentifier[0].Add(new DrawingObject(2, num10));
+                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                 num10 = drwList[0].Add(new Line(0.0 - hlength, 0.0, 0.0, 0.0, 1));
-                objIdentifier[0].Add(new DrawingObject(2, num10));
-                num6 = 0.0;
+                _ = objIdentifier[0].Add(new DrawingObject(2, num10));
                 double num22 = (int)(Math.PI * 2.0 * num2);
                 int num23 = (int)num22;
                 double num24;
@@ -1814,7 +1811,7 @@ namespace SteelsCAM.Pipe
                     if (num5 != 0.0)
                     {
                         num10 = drwList[i + 1].Add(new Line(startX, startY, num6, num5));
-                        objIdentifier[i + 1].Add(new DrawingObject(2, num10));
+                        _ = objIdentifier[i + 1].Add(new DrawingObject(2, num10));
                     }
                     startY = num5;
                     startX = num6;
@@ -1864,7 +1861,7 @@ namespace SteelsCAM.Pipe
                     if (num31 - k1 < 0.0 && num30 != -1.0 * num41 && num31 - k1 < 0.0)
                     {
                         ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci), 2));
-                        objIdentifier.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier.Add(new DrawingObject(2, ix));
                     }
                     startX = num31 - k1;
                     startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci);
@@ -1877,7 +1874,7 @@ namespace SteelsCAM.Pipe
                     if (num31 - k1 < 0.0)
                     {
                         ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci), 2));
-                        objIdentifier.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier.Add(new DrawingObject(2, ix));
                     }
                     startX = num31 - k1;
                     startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci);
@@ -1887,7 +1884,7 @@ namespace SteelsCAM.Pipe
                 num39 = Math.Sqrt(Math.Abs(num3 * num3 - num37 * num37));
                 num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) - 1.0 / Math.Cos(0.0 * num36) * num39;
                 ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci), 2));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
             }
             if (B2_Diameter > 0.0)
             {
@@ -1903,7 +1900,7 @@ namespace SteelsCAM.Pipe
                     if (num30 != -1.0 * num41)
                     {
                         ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci), 3));
-                        objIdentifier.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier.Add(new DrawingObject(2, ix));
                     }
                     startX = num31 - k1;
                     startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci);
@@ -1917,7 +1914,7 @@ namespace SteelsCAM.Pipe
                     {
                     }
                     ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci), 3));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                     startX = num31 - k1;
                     startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci);
                 }
@@ -1926,7 +1923,7 @@ namespace SteelsCAM.Pipe
                 num39 = Math.Sqrt(Math.Abs(num5 * num5 - num37 * num37));
                 num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) - 1.0 / Math.Cos(0.0 * num36) * num39;
                 ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci), 3));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
             }
             if (B3_Diameter > 0.0)
             {
@@ -1942,7 +1939,7 @@ namespace SteelsCAM.Pipe
                     if (num30 != -1.0 * num41)
                     {
                         ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci), 4));
-                        objIdentifier.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier.Add(new DrawingObject(2, ix));
                     }
                     startX = num31 - k1;
                     startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci);
@@ -1956,7 +1953,7 @@ namespace SteelsCAM.Pipe
                     {
                     }
                     ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci), 4));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                     startX = num31 - k1;
                     startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci);
                 }
@@ -1965,22 +1962,21 @@ namespace SteelsCAM.Pipe
                 num39 = Math.Sqrt(Math.Abs(num7 * num7 - num37 * num37));
                 num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) - 1.0 / Math.Cos(0.0 * num36) * num39;
                 ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci), 4));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
             }
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - num8, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - num8, Math.PI * 2.0 * num, 0.0 - k1 - num8, 0.0, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             startY = 0.0;
             startX = 0.0;
             num31 = 0.0;
             double num51;
             double num53 = Math.PI * 2.0 * num2;
-            int num54 = (int)num53;
             double num55;
             double num57 = Math.PI * 2.0 * num2;
             double num58 = Math.PI * 2.0 * num4;
@@ -2057,14 +2053,7 @@ namespace SteelsCAM.Pipe
                     num38 = num72 * Math.Sin((num30 + num53 / 4.0) / num72);
                     num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                     num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                    if (array[num84] <= 0.0)
-                    {
-                        array4[num84] = num12;
-                    }
-                    else
-                    {
-                        array4[num84] = -1.0;
-                    }
+                    array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                     num84++;
                 }
                 if (B2_Diameter > 0.0)
@@ -2217,14 +2206,7 @@ namespace SteelsCAM.Pipe
                             num38 = num79 * Math.Sin(num30 / num79);
                             num39 = Math.Sqrt(num78 * num78 - num51 * num51);
                             num12 = num38 * Math.Tan(num80 * num36) + 1.0 / Math.Cos(num80 * num36) * num39;
-                            if (array3[num84] <= 0.0)
-                            {
-                                array5[num84] = num12;
-                            }
-                            else
-                            {
-                                array5[num84] = -1.0;
-                            }
+                            array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
                             num84++;
                         }
                         num84 = 0;
@@ -2249,18 +2231,18 @@ namespace SteelsCAM.Pipe
                     if (num30 != 0.0 && array4[num84] > -1.0)
                     {
                         ix = drwList2.Add(new Line(startY, startX, 0.0 - array4[num84], num30, 2));
-                        objIdentifier2.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier2.Add(new DrawingObject(2, ix));
                     }
                     startX = num30;
                     startY = 0.0 - array4[num84];
                     num84++;
                 }
                 ix = drwList2.Add(new Line(0.0 - array4[719], B1_Diameter * Math.PI, 0.0 - B1_Length, B1_Diameter * Math.PI, 1));
-                objIdentifier2.Add(new DrawingObject(2, ix));
+                _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 ix = drwList2.Add(new Line(0.0 - B1_Length, B1_Diameter * Math.PI, 0.0 - B1_Length, 0.0, 2));
-                objIdentifier2.Add(new DrawingObject(2, ix));
+                _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 ix = drwList2.Add(new Line(0.0 - B1_Length, 0.0, 0.0 - array4[0], 0.0, 1));
-                objIdentifier2.Add(new DrawingObject(2, ix));
+                _ = objIdentifier2.Add(new DrawingObject(2, ix));
             }
             if (B3_Diameter > 0.0)
             {
@@ -2390,14 +2372,7 @@ namespace SteelsCAM.Pipe
                     num38 = num72 * Math.Sin((num30 + num53 / 4.0) / num72);
                     num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                     num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                    if (array[num84] <= 0.0)
-                    {
-                        array4[num84] = num12;
-                    }
-                    else
-                    {
-                        array4[num84] = -1.0;
-                    }
+                    array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                     num84++;
                 }
                 if (B2_Diameter > 0.0)
@@ -2434,14 +2409,7 @@ namespace SteelsCAM.Pipe
                             num38 = num75 * Math.Sin(num30 / num75);
                             num39 = Math.Sqrt(num74 * num74 - num51 * num51);
                             num12 = num38 * Math.Tan((0.0 - num76) * num36) + 1.0 / Math.Cos((0.0 - num76) * num36) * num39;
-                            if (array2[num84] <= 0.0)
-                            {
-                                array5[num84] = num12;
-                            }
-                            else
-                            {
-                                array5[num84] = -1.0;
-                            }
+                            array5[num84] = array2[num84] <= 0.0 ? num12 : -1.0;
                             num84++;
                         }
                         num84 = 0;
@@ -2489,14 +2457,7 @@ namespace SteelsCAM.Pipe
                             num38 = num79 * Math.Sin(num30 / num79);
                             num39 = Math.Sqrt(num78 * num78 - num51 * num51);
                             num12 = num38 * Math.Tan(num80 * num36) + 1.0 / Math.Cos(num80 * num36) * num39;
-                            if (array3[num84] <= 0.0)
-                            {
-                                array5[num84] = num12;
-                            }
-                            else
-                            {
-                                array5[num84] = -1.0;
-                            }
+                            array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
                             num84++;
                         }
                         num84 = 0;
@@ -2517,18 +2478,18 @@ namespace SteelsCAM.Pipe
                     if (num30 != 0.0 && array4[num84] > -1.0)
                     {
                         ix = drwList4.Add(new Line(startY, startX, 0.0 - array4[num84], num30, 4));
-                        objIdentifier4.Add(new DrawingObject(2, ix));
+                        _ = objIdentifier4.Add(new DrawingObject(2, ix));
                     }
                     startX = num30;
                     startY = 0.0 - array4[num84];
                     num84++;
                 }
                 ix = drwList4.Add(new Line(0.0 - array4[719], B3_Diameter * Math.PI, 0.0 - B3_Length, B3_Diameter * Math.PI, 1));
-                objIdentifier4.Add(new DrawingObject(2, ix));
+                _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 ix = drwList4.Add(new Line(0.0 - B3_Length, B3_Diameter * Math.PI, 0.0 - B3_Length, 0.0, 4));
-                objIdentifier4.Add(new DrawingObject(2, ix));
+                _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 ix = drwList4.Add(new Line(0.0 - B3_Length, 0.0, 0.0 - array4[0], 0.0, 1));
-                objIdentifier4.Add(new DrawingObject(2, ix));
+                _ = objIdentifier4.Add(new DrawingObject(2, ix));
             }
             if (!(B2_Diameter > 0.0))
             {
@@ -2660,14 +2621,7 @@ namespace SteelsCAM.Pipe
                 num38 = num72 * Math.Sin((num30 + num53 / 4.0) / num72);
                 num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                 num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                if (array[num84] <= 0.0)
-                {
-                    array4[num84] = num12;
-                }
-                else
-                {
-                    array4[num84] = -1.0;
-                }
+                array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                 num84++;
             }
             if (B1_Diameter > 0.0)
@@ -2704,14 +2658,7 @@ namespace SteelsCAM.Pipe
                         num38 = num75 * Math.Sin(num30 / num75);
                         num39 = Math.Sqrt(num74 * num74 - num51 * num51);
                         num12 = num38 * Math.Tan((0.0 - num76) * num36) + 1.0 / Math.Cos((0.0 - num76) * num36) * num39;
-                        if (array2[num84] <= 0.0)
-                        {
-                            array5[num84] = num12;
-                        }
-                        else
-                        {
-                            array5[num84] = -1.0;
-                        }
+                        array5[num84] = array2[num84] <= 0.0 ? num12 : -1.0;
                         num84++;
                     }
                     num84 = 0;
@@ -2759,14 +2706,7 @@ namespace SteelsCAM.Pipe
                         num38 = num79 * Math.Sin(num30 / num79);
                         num39 = Math.Sqrt(num78 * num78 - num51 * num51);
                         num12 = num38 * Math.Tan(num80 * num36) + 1.0 / Math.Cos(num80 * num36) * num39;
-                        if (array3[num84] <= 0.0)
-                        {
-                            array5[num84] = num12;
-                        }
-                        else
-                        {
-                            array5[num84] = -1.0;
-                        }
+                        array5[num84] = array3[num84] <= 0.0 ? num12 : -1.0;
                         num84++;
                     }
                     num84 = 0;
@@ -2787,18 +2727,18 @@ namespace SteelsCAM.Pipe
                 if (num30 != 0.0 && array4[num84] > -1.0)
                 {
                     ix = drwList3.Add(new Line(startY, startX, 0.0 - array4[num84], num30, 3));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 startX = num30;
                 startY = 0.0 - array4[num84];
                 num84++;
             }
             ix = drwList3.Add(new Line(0.0 - array4[719], B2_Diameter * Math.PI, 0.0 - B2_Length, B2_Diameter * Math.PI, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - B2_Length, B2_Diameter * Math.PI, 0.0 - B2_Length, 0.0, 3));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - B2_Length, 0.0, 0.0 - array4[0], 0.0, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
         }
 
         public void CalculateMultiPipeConnection(double A_Diamater, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerCap, double digerAcigelen, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
@@ -2844,7 +2784,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != -1.0 * num42)
                 {
                     ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 2));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
@@ -2855,7 +2795,7 @@ namespace SteelsCAM.Pipe
                 num40 = Math.Sqrt(Math.Abs(num3 * num3 - num38 * num38));
                 num32 = num * Math.Cos(num31 / num) * Math.Tan(num10 * num37) - 1.0 / Math.Cos(num10 * num37) * num40;
                 ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 2));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
             }
@@ -2864,7 +2804,7 @@ namespace SteelsCAM.Pipe
             num40 = Math.Sqrt(Math.Abs(num3 * num3 - num38 * num38));
             num32 = num * Math.Cos(num31 / num) * Math.Tan(num10 * num37) - 1.0 / Math.Cos(num10 * num37) * num40;
             ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 2));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             num42 = num * Math.Atan(num5 / num / Math.Sqrt(1.0 - num5 / num * (num5 / num)));
             num38 = num * Math.Sin(0.0 / num);
             num40 = Math.Sqrt(Math.Abs(num5 * num5 - num38 * num38));
@@ -2878,7 +2818,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != -1.0 * num42)
                 {
                     ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 3));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
@@ -2893,7 +2833,7 @@ namespace SteelsCAM.Pipe
                     num28 = num32;
                 }
                 ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 3));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
             }
@@ -2902,7 +2842,7 @@ namespace SteelsCAM.Pipe
             num40 = Math.Sqrt(Math.Abs(num5 * num5 - num38 * num38));
             num32 = num * Math.Cos(num31 / num) * Math.Tan(num11 * num37) - 1.0 / Math.Cos(num11 * num37) * num40;
             ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 3));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             num42 = num * Math.Atan(num7 / num / Math.Sqrt(1.0 - num7 / num * (num7 / num)));
             num38 = num * Math.Sin(0.0 / num);
             num40 = Math.Sqrt(Math.Abs(num7 * num7 - num38 * num38));
@@ -2915,7 +2855,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != -1.0 * num42)
                 {
                     ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 4));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
@@ -2929,7 +2869,7 @@ namespace SteelsCAM.Pipe
                 {
                 }
                 ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 4));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
             }
@@ -2938,15 +2878,15 @@ namespace SteelsCAM.Pipe
             num40 = Math.Sqrt(Math.Abs(num7 * num7 - num38 * num38));
             num32 = num * Math.Cos(num31 / num) * Math.Tan(num12 * num37) - 1.0 / Math.Cos(num12 * num37) * num40;
             ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 4));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - num8, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - num8, Math.PI * 2.0 * num, 0.0 - k1 - num8, 0.0, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             startY = 0.0;
             startX = 0.0;
             double num43 = 0.0;
@@ -2954,7 +2894,6 @@ namespace SteelsCAM.Pipe
             double num49;
             double num52;
             double num54 = Math.PI * 2.0 * num2;
-            int num55 = (int)num54;
             double num56;
             double num58 = Math.PI * 2.0 * num2;
             double num59 = Math.PI * 2.0 * num4;
@@ -3122,7 +3061,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList2.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 2));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 startX = num31;
                 startY = 0.0 - num13 + num43;
@@ -3138,7 +3077,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList2.Add(new Line(startY, startX, num13 - B1_Length + num43, num31, 2));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 else
                 {
@@ -3149,9 +3088,9 @@ namespace SteelsCAM.Pipe
             }
             num92 = num13;
             ix = drwList2.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B1_Length - num43 - num92), num54, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - (B1_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             num73 = A_Diamater / 2.0;
             num74 = B2_Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
@@ -3313,7 +3252,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList3.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 3));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 startX = num31;
                 startY = 0.0 - num13 + num43;
@@ -3328,7 +3267,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList3.Add(new Line(startY, startX, num13 - B2_Length + num43, num31, 3));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 else
                 {
@@ -3339,9 +3278,9 @@ namespace SteelsCAM.Pipe
             }
             num92 = num13;
             ix = drwList3.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B2_Length - num43 - num92), num54, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - (B2_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             num73 = A_Diamater / 2.0;
             num74 = B3_Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
@@ -3503,7 +3442,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList4.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 4));
-                    objIdentifier4.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 startX = num31;
                 startY = 0.0 - num13 + num43;
@@ -3518,7 +3457,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList4.Add(new Line(startY, startX, num13 - B3_Length + num43, num31, 4));
-                    objIdentifier4.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 else
                 {
@@ -3529,9 +3468,9 @@ namespace SteelsCAM.Pipe
             }
             num92 = num13;
             ix = drwList4.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B3_Length - num43 - num92), num54, 1));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
             ix = drwList4.Add(new Line(0.0 - (B3_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
         public void CalculatePlaneConnection(double A_Diamater, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerAcigelen, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
@@ -3577,7 +3516,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != -1.0 * num42)
                 {
                     ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 2));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
@@ -3588,7 +3527,7 @@ namespace SteelsCAM.Pipe
                 num40 = Math.Sqrt(Math.Abs(num3 * num3 - num38 * num38));
                 num32 = num * Math.Cos(num31 / num) * Math.Tan(num10 * num37) - 1.0 / Math.Cos(num10 * num37) * num40;
                 ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 2));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
             }
@@ -3597,7 +3536,7 @@ namespace SteelsCAM.Pipe
             num40 = Math.Sqrt(Math.Abs(num3 * num3 - num38 * num38));
             num32 = num * Math.Cos(num31 / num) * Math.Tan(num10 * num37) - 1.0 / Math.Cos(num10 * num37) * num40;
             ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 2));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             num42 = num * Math.Atan(num5 / num / Math.Sqrt(1.0 - num5 / num * (num5 / num)));
             num38 = num * Math.Sin(0.0 / num);
             num40 = Math.Sqrt(Math.Abs(num5 * num5 - num38 * num38));
@@ -3611,7 +3550,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != -1.0 * num42)
                 {
                     ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 3));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
@@ -3626,7 +3565,7 @@ namespace SteelsCAM.Pipe
                     num28 = num32;
                 }
                 ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 3));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
             }
@@ -3635,7 +3574,7 @@ namespace SteelsCAM.Pipe
             num40 = Math.Sqrt(Math.Abs(num5 * num5 - num38 * num38));
             num32 = num * Math.Cos(num31 / num) * Math.Tan(num11 * num37) - 1.0 / Math.Cos(num11 * num37) * num40;
             ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 3));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             num42 = num * Math.Atan(num7 / num / Math.Sqrt(1.0 - num7 / num * (num7 / num)));
             num38 = num * Math.Sin(0.0 / num);
             num40 = Math.Sqrt(Math.Abs(num7 * num7 - num38 * num38));
@@ -3648,7 +3587,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != -1.0 * num42)
                 {
                     ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 4));
-                    objIdentifier.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier.Add(new DrawingObject(2, ix));
                 }
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
@@ -3662,7 +3601,7 @@ namespace SteelsCAM.Pipe
                 {
                 }
                 ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 4));
-                objIdentifier.Add(new DrawingObject(2, ix));
+                _ = objIdentifier.Add(new DrawingObject(2, ix));
                 startX = num32 - k1;
                 startY = num31 + Math.PI * 2.0 * num / 2.0;
             }
@@ -3671,15 +3610,15 @@ namespace SteelsCAM.Pipe
             num40 = Math.Sqrt(Math.Abs(num7 * num7 - num38 * num38));
             num32 = num * Math.Cos(num31 / num) * Math.Tan(num12 * num37) - 1.0 / Math.Cos(num12 * num37) * num40;
             ix = drwList.Add(new Line(startX, startY, num32 - k1, num31 + Math.PI * 2.0 * num / 2.0, 4));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0, Math.PI * 2.0 * num, 0.0 - k1 - num8, Math.PI * 2.0 * num, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - num8, Math.PI * 2.0 * num, 0.0 - k1 - num8, 0.0, 0));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             ix = drwList.Add(new Line(0.0 - k1 - num8, 0.0, 0.0, 0.0, 1));
-            objIdentifier.Add(new DrawingObject(2, ix));
+            _ = objIdentifier.Add(new DrawingObject(2, ix));
             startY = 0.0;
             startX = 0.0;
             double num43 = 0.0;
@@ -3687,7 +3626,6 @@ namespace SteelsCAM.Pipe
             double num49;
             double num52;
             double num54 = Math.PI * 2.0 * num2;
-            int num55 = (int)num54;
             double num56;
             double num58 = Math.PI * 2.0 * num2;
             double num59 = Math.PI * 2.0 * num4;
@@ -3855,7 +3793,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList2.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 2));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 startX = num31;
                 startY = 0.0 - num13 + num43;
@@ -3872,7 +3810,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 90.0)
                 {
                     ix = drwList2.Add(new Line(startY, startX, num13 - B1_Length + num43, num69 * num86, 2));
-                    objIdentifier2.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 else
                 {
@@ -3884,9 +3822,9 @@ namespace SteelsCAM.Pipe
             }
             num92 = num13;
             ix = drwList2.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B1_Length - num43 - num92), num54, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             ix = drwList2.Add(new Line(0.0 - (B1_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            objIdentifier2.Add(new DrawingObject(2, ix));
+            _ = objIdentifier2.Add(new DrawingObject(2, ix));
             num73 = A_Diamater / 2.0;
             num74 = B2_Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
@@ -4048,7 +3986,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList3.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 3));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 startX = num31;
                 startY = 0.0 - num13 + num43;
@@ -4063,7 +4001,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 90.0)
                 {
                     ix = drwList3.Add(new Line(startY, startX, num13 - B2_Length + num43, num69 * num86, 2));
-                    objIdentifier3.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 else
                 {
@@ -4075,9 +4013,9 @@ namespace SteelsCAM.Pipe
             }
             num92 = num13;
             ix = drwList3.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B2_Length - num43 - num92), num54, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             ix = drwList3.Add(new Line(0.0 - (B2_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            objIdentifier3.Add(new DrawingObject(2, ix));
+            _ = objIdentifier3.Add(new DrawingObject(2, ix));
             num73 = A_Diamater / 2.0;
             num74 = B3_Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
@@ -4239,7 +4177,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 0.0)
                 {
                     ix = drwList4.Add(new Line(startY, startX, 0.0 - num13 + num43, num31, 4));
-                    objIdentifier4.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 startX = num31;
                 startY = 0.0 - num13 + num43;
@@ -4254,7 +4192,7 @@ namespace SteelsCAM.Pipe
                 if (num31 != 90.0)
                 {
                     ix = drwList4.Add(new Line(startY, startX, num13 - B3_Length + num43, num69 * num86, 2));
-                    objIdentifier4.Add(new DrawingObject(2, ix));
+                    _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 else
                 {
@@ -4266,13 +4204,15 @@ namespace SteelsCAM.Pipe
             }
             num92 = num13;
             ix = drwList4.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B3_Length - num43 - num92), num54, 1));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
             ix = drwList4.Add(new Line(0.0 - (B3_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
-            objIdentifier4.Add(new DrawingObject(2, ix));
+            _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
-        internal static bool IsCutLine(Line line) =>
-            line.GetRenk != 1 && (line.GetStartPointX != line.GetEndPointX || line.GetStartPointY != line.GetEndPointY);
+        internal static bool IsCutLine(Line line)
+        {
+            return line.GetRenk != 1 && (line.GetStartPointX != line.GetEndPointX || line.GetStartPointY != line.GetEndPointY);
+        }
 
         internal static void WriteDxf(Stream stream, IEnumerable<Line> lines)
         {

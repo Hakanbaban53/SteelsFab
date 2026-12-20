@@ -10,7 +10,6 @@ using Avalonia.Interactivity;
 using SkiaSharp;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.Rendering;
-using AvMedia = Avalonia.Media;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 using Avalonia.Media;
@@ -46,7 +45,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             source = sheets;
             InitializeComponent();
-            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? AvMedia.FlowDirection.RightToLeft : AvMedia.FlowDirection.LeftToRight;
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "frmstocksheetsavedialognew");
         }
 
@@ -64,7 +63,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (await SaveStock(draft) && editor == activeEditor)
                 {
-                    selectedRegion.Shape.DrawingFillColor = AvMedia.Colors.LightYellow.ToString("X", null);
+                    selectedRegion.Shape.DrawingFillColor = Colors.LightYellow.ToString("X", null);
                     CloseEditor();
                     RefreshPreview();
                 }
@@ -80,7 +79,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnCancel_Click(object sender, EventArgs e) => CloseEditor();
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            CloseEditor();
+        }
 
         private void LoadPreview(object sender, RoutedEventArgs e)
         {
@@ -91,13 +93,25 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             AppTheme.Changed += ThemeChanged;
         }
 
-        internal void FocusClose() => btnClose.Focus();
+        internal void FocusClose()
+        {
+            _ = btnClose.Focus();
+        }
 
-        private void btnClose_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnClose_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
-        private void PreviewSizeChanged(object sender, SizeChangedEventArgs e) => RefreshPreview();
+        private void PreviewSizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            RefreshPreview();
+        }
 
-        private void ThemeChanged(object sender, EventArgs e) => RefreshPreview();
+        private void ThemeChanged(object sender, EventArgs e)
+        {
+            RefreshPreview();
+        }
 
         public void Dispose()
         {
@@ -152,7 +166,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            regions = new List<RemnantRegion>();
+            regions = [];
             StockUsedSheetInfo oldStockUsedSheetInfo = dummyUsedSheetInfo_1.OldStockUsedSheetInfo;
             List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo_1.LatestStockUsedSheetInfos;
             List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo_1.ReusableCloseShapes;
@@ -191,7 +205,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 if (closeShapeTool_0 != null)
                 {
-                    List<CloseShapeTool> list3 = reusableCloseShapes.Where((CloseShapeTool closeShapeTool2) => closeShapeTool2 != closeShapeTool_0).ToList();
+                    List<CloseShapeTool> list3 = [.. reusableCloseShapes.Where(closeShapeTool2 => closeShapeTool2 != closeShapeTool_0)];
                     if (!list3.IsNullOrEmpty())
                     {
                         foreach (CloseShapeTool item3 in list3)
@@ -310,13 +324,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DisplayColors colors = new(configuration, screen: true);
             Pen outline = new(colors.GetBrush(colors.DrawingColor), 1 / scale);
             Pen marking = new(colors.GetBrush(colors.MarkingColor), 1 / scale);
-            Dictionary<string, IBrush> partBrushes = new();
+            Dictionary<string, IBrush> partBrushes = [];
             string defaultFill = configuration.BackgroundColor.ToString("X", null);
             DrawingGroup drawing = new();
             using (DrawingContext context = drawing.Open())
             {
                 Rect bounds = new(viewport);
-                context.FillRectangle(AvMedia.Brushes.Transparent, bounds);
+                context.FillRectangle(Brushes.Transparent, bounds);
                 using DrawingContext.PushedState clip = context.PushClip(bounds);
                 using DrawingContext.PushedState world = context.PushTransform(previewTransform);
                 context.DrawRectangle(null, outline, sheet);
@@ -333,10 +347,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
                     if (stockSheetDetail.Label is { } label)
                     {
-                        Color ink = fill is AvMedia.ISolidColorBrush solid
+                        Color ink = fill is ISolidColorBrush solid
                             ? CanvasTheme.Ink(colors.DrawingColor, solid.Color)
                             : colors.DrawingColor;
-                        CanvasObjectDrawing.Draw(context, label, new AvMedia.Pen(colors.GetBrush(ink), 1 / scale));
+                        CanvasObjectDrawing.Draw(context, label, new Pen(colors.GetBrush(ink), 1 / scale));
                     }
                 }
                 foreach (TextMarkTool text in source.RemnantMarkingTextInfos ?? [])
@@ -347,7 +361,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 }
             }
-            previewCamCanvas.Source = new AvMedia.DrawingImage { Drawing = drawing };
+            previewCamCanvas.Source = new DrawingImage { Drawing = drawing };
         }
 
         private StockUsedSheetInfo MoveUsedPortionsToLocalOrigin(StockUsedSheetInfo stockUsedSheetInfo_0)
@@ -369,7 +383,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return null;
             }
-            List<UsedPortionTool> list = new();
+            List<UsedPortionTool> list = [];
             foreach (UsedPortionTool item in list_1)
             {
                 RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(item.BoundingBox.Left, item.BoundingBox.Top), item.BoundingBox.Width, item.BoundingBox.Height));
@@ -398,7 +412,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void OpenEditor(RemnantRegion region)
         {
             StockUsedPortionInfo stockUsedPortionInfo = null;
-            CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(region.Stock.RemainingSheetBoundingBox, AvMedia.Colors.White);
+            CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(region.Stock.RemainingSheetBoundingBox, Colors.White);
             if (cAMShapeTool != null)
             {
                 using SKPath pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));

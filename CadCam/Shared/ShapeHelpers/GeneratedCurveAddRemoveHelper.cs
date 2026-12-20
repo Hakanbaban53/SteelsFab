@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void AddGeneratedCurves(CloseShapeTool closeShapeTool_0, double double_1)
         {
-            if (closeShapeTool_0.CloseShapeParam.DrawingObjects.All((IDrawObject drawObject9) => drawObject9.ShapeParam.SpExtendedDistance == 0.0 && drawObject9.ShapeParam.EpExtendedDistance == 0.0))
+            if (closeShapeTool_0.CloseShapeParam.DrawingObjects.All(drawObject9 => drawObject9.ShapeParam.SpExtendedDistance == 0.0 && drawObject9.ShapeParam.EpExtendedDistance == 0.0))
             {
                 return;
             }
@@ -60,8 +60,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     UnitPoint unitPoint = smethod_22(LineHelper.LineAngle(lineTool.LineParam.EndPoint, lineTool.LineParam.StartPoint), lineTool.LineParam.EpExtendedDistance, lineTool.LineParam.EndPoint);
                     UnitPoint unitPoint2 = smethod_22(LineHelper.LineAngle(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint), lineTool2.LineParam.SpExtendedDistance, lineTool2.LineParam.StartPoint);
                     CurveTool item = smethod_25(eArc3PDirection, iP, unitPoint, unitPoint2, double_1);
-                    IDrawObject drawObject = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_0.Id).FirstOrDefault();
-                    IDrawObject drawObject2 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_1.Id).FirstOrDefault();
+                    IDrawObject drawObject = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_0.Id);
+                    IDrawObject drawObject2 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_1.Id);
                     (drawObject as LineTool).LineParam.EndPoint = unitPoint;
                     (drawObject2 as LineTool).LineParam.StartPoint = unitPoint2;
                     drawObject.ShapeParam.EpExtendedDistance = 0.0;
@@ -91,8 +91,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     UnitPoint unitPoint3 = smethod_22(LineHelper.LineAngle(lineTool5.LineParam.EndPoint, lineTool5.LineParam.StartPoint), lineTool5.LineParam.EpExtendedDistance, lineTool5.LineParam.EndPoint);
                     UnitPoint unitPoint4 = smethod_23(curveTool, CommonEnums.eArc3PDirection.kCW);
                     CurveTool item2 = smethod_24(eArc3PDirection, unitPoint_, unitPoint3, unitPoint4, double_1);
-                    IDrawObject drawObject3 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_0.Id).FirstOrDefault();
-                    IDrawObject drawObject4 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_1.Id).FirstOrDefault();
+                    IDrawObject drawObject3 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_0.Id);
+                    IDrawObject drawObject4 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_1.Id);
                     (drawObject3 as LineTool).LineParam.EndPoint = unitPoint3;
                     (drawObject4 as CurveTool).CurveParam.StartPoint = unitPoint4;
                     drawObject3.ShapeParam.EpExtendedDistance = 0.0;
@@ -122,8 +122,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     UnitPoint unitPoint5 = smethod_23(curveTool3, CommonEnums.eArc3PDirection.kCCW);
                     UnitPoint unitPoint6 = smethod_22(LineHelper.LineAngle(lineTool7.LineParam.StartPoint, lineTool7.LineParam.EndPoint), lineTool7.LineParam.SpExtendedDistance, lineTool7.LineParam.StartPoint);
                     CurveTool item3 = smethod_24(eArc3PDirection, unitPoint_2, unitPoint5, unitPoint6, double_1);
-                    IDrawObject drawObject5 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_0.Id).FirstOrDefault();
-                    IDrawObject drawObject6 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_1.Id).FirstOrDefault();
+                    IDrawObject drawObject5 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_0.Id);
+                    IDrawObject drawObject6 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_1.Id);
                     (drawObject5 as CurveTool).CurveParam.EndPoint = unitPoint5;
                     (drawObject6 as LineTool).LineParam.StartPoint = unitPoint6;
                     drawObject5.ShapeParam.EpExtendedDistance = 0.0;
@@ -153,8 +153,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     UnitPoint unitPoint7 = smethod_23(curveTool5, CommonEnums.eArc3PDirection.kCCW);
                     UnitPoint unitPoint8 = smethod_23(curveTool6, CommonEnums.eArc3PDirection.kCW);
                     CurveTool item4 = smethod_24(eArc3PDirection, unitPoint_3, unitPoint7, unitPoint8, double_1);
-                    IDrawObject drawObject7 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_0.Id).FirstOrDefault();
-                    IDrawObject drawObject8 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_1.Id).FirstOrDefault();
+                    IDrawObject drawObject7 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_0.Id);
+                    IDrawObject drawObject8 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_1.Id);
                     (drawObject7 as CurveTool).CurveParam.EndPoint = unitPoint7;
                     (drawObject8 as CurveTool).CurveParam.StartPoint = unitPoint8;
                     drawObject7.ShapeParam.EpExtendedDistance = 0.0;
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            List<IDrawObject> list2 = new();
+            List<IDrawObject> list2 = [];
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection);
             foreach (IDrawObject item6 in list)
             {
@@ -190,7 +190,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void AddGeneratedCurvesExtended(CloseShapeTool closeShapeTool_0, double double_1)
         {
-            if (closeShapeTool_0.CloseShapeParam.DrawingObjects.All((IDrawObject drawObject9) => drawObject9.ShapeParam.SpExtendedDistance == 0.0 && drawObject9.ShapeParam.EpExtendedDistance == 0.0))
+            if (closeShapeTool_0.CloseShapeParam.DrawingObjects.All(drawObject9 => drawObject9.ShapeParam.SpExtendedDistance == 0.0 && drawObject9.ShapeParam.EpExtendedDistance == 0.0))
             {
                 return;
             }
@@ -210,8 +210,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             CloseShapeTool closeShapeTool_1 = CloseShapeTool.CreateCloseShapeFromShapes(list_2);
             List<IDrawObject> list = list_.CloneWithSameId();
             List<IDrawObject> collection = list_.CloneWithSameId();
-            list_.RemoveAll((IDrawObject drawObject9) => drawObject9.ShapeParam.IsReplacementObject);
-            list.RemoveAll((IDrawObject drawObject9) => drawObject9.ShapeParam.IsReplacementObject);
+            _ = list_.RemoveAll(drawObject9 => drawObject9.ShapeParam.IsReplacementObject);
+            _ = list.RemoveAll(drawObject9 => drawObject9.ShapeParam.IsReplacementObject);
             IDrawObject idrawObject_0;
             IDrawObject idrawObject_1;
             for (int num = 0; num < list_.Count; num++)
@@ -237,8 +237,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     UnitPoint unitPoint = smethod_22(LineHelper.LineAngle(lineTool.LineParam.EndPoint, lineTool.LineParam.StartPoint), lineTool.LineParam.EpExtendedDistance, lineTool.LineParam.EndPoint);
                     UnitPoint unitPoint2 = smethod_22(LineHelper.LineAngle(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint), lineTool2.LineParam.SpExtendedDistance, lineTool2.LineParam.StartPoint);
                     CurveTool item = smethod_25(eArc3PDirection, iP, unitPoint, unitPoint2, double_1);
-                    IDrawObject drawObject = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_0.Id).FirstOrDefault();
-                    IDrawObject drawObject2 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_1.Id).FirstOrDefault();
+                    IDrawObject drawObject = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_0.Id);
+                    IDrawObject drawObject2 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_1.Id);
                     (drawObject as LineTool).LineParam.EndPoint = unitPoint;
                     (drawObject2 as LineTool).LineParam.StartPoint = unitPoint2;
                     drawObject.ShapeParam.EpExtendedDistance = 0.0;
@@ -268,8 +268,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     UnitPoint unitPoint3 = smethod_22(LineHelper.LineAngle(lineTool5.LineParam.EndPoint, lineTool5.LineParam.StartPoint), lineTool5.LineParam.EpExtendedDistance, lineTool5.LineParam.EndPoint);
                     UnitPoint unitPoint4 = smethod_23(curveTool, CommonEnums.eArc3PDirection.kCW);
                     CurveTool item2 = smethod_24(eArc3PDirection, unitPoint_, unitPoint3, unitPoint4, double_1);
-                    IDrawObject drawObject3 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_0.Id).FirstOrDefault();
-                    IDrawObject drawObject4 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_1.Id).FirstOrDefault();
+                    IDrawObject drawObject3 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_0.Id);
+                    IDrawObject drawObject4 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_1.Id);
                     (drawObject3 as LineTool).LineParam.EndPoint = unitPoint3;
                     (drawObject4 as CurveTool).CurveParam.StartPoint = unitPoint4;
                     drawObject3.ShapeParam.EpExtendedDistance = 0.0;
@@ -299,8 +299,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     UnitPoint unitPoint5 = smethod_23(curveTool3, CommonEnums.eArc3PDirection.kCCW);
                     UnitPoint unitPoint6 = smethod_22(LineHelper.LineAngle(lineTool7.LineParam.StartPoint, lineTool7.LineParam.EndPoint), lineTool7.LineParam.SpExtendedDistance, lineTool7.LineParam.StartPoint);
                     CurveTool item3 = smethod_24(eArc3PDirection, unitPoint_2, unitPoint5, unitPoint6, double_1);
-                    IDrawObject drawObject5 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_0.Id).FirstOrDefault();
-                    IDrawObject drawObject6 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_1.Id).FirstOrDefault();
+                    IDrawObject drawObject5 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_0.Id);
+                    IDrawObject drawObject6 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_1.Id);
                     (drawObject5 as CurveTool).CurveParam.EndPoint = unitPoint5;
                     (drawObject6 as LineTool).LineParam.StartPoint = unitPoint6;
                     drawObject5.ShapeParam.EpExtendedDistance = 0.0;
@@ -330,8 +330,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     UnitPoint unitPoint7 = smethod_23(curveTool5, CommonEnums.eArc3PDirection.kCCW);
                     UnitPoint unitPoint8 = smethod_23(curveTool6, CommonEnums.eArc3PDirection.kCW);
                     CurveTool item4 = smethod_24(eArc3PDirection, unitPoint_3, unitPoint7, unitPoint8, double_1);
-                    IDrawObject drawObject7 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_0.Id).FirstOrDefault();
-                    IDrawObject drawObject8 = list.Where((IDrawObject drawObject9) => drawObject9.Id == idrawObject_1.Id).FirstOrDefault();
+                    IDrawObject drawObject7 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_0.Id);
+                    IDrawObject drawObject8 = list.FirstOrDefault(drawObject9 => drawObject9.Id == idrawObject_1.Id);
                     (drawObject7 as CurveTool).CurveParam.EndPoint = unitPoint7;
                     (drawObject8 as CurveTool).CurveParam.StartPoint = unitPoint8;
                     drawObject7.ShapeParam.EpExtendedDistance = 0.0;
@@ -344,7 +344,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (list != null && list.Count > 0)
             {
-                List<IDrawObject> list2 = new();
+                List<IDrawObject> list2 = [];
                 list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection);
                 foreach (IDrawObject item6 in list)
                 {
@@ -400,8 +400,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_0(List<IDrawObject> list_0)
         {
-            new List<IDrawObject>();
-            List<IDrawObject> list = new();
+            _ = new List<IDrawObject>();
+            List<IDrawObject> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
                 if (!list_0[i].ShapeParam.IsGeneratedObject() || (list_0[i].ObjectType != CommonEnums.eShape.Curve && list_0[i].ObjectType != CommonEnums.eShape.Arc))
@@ -756,9 +756,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (list.Count > 0)
             {
-                list.ForEach((IDrawObject item) =>
+                list.ForEach(item =>
                 {
-                    list_0.Remove(item);
+                    _ = list_0.Remove(item);
                 });
                 list_0 = ShapeHelper.RemoveVerySmallObjects(list_0);
                 return true;
@@ -772,8 +772,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            new List<IDrawObject>();
-            new List<IDrawObject>();
+            _ = new List<IDrawObject>();
+            _ = new List<IDrawObject>();
             if (bool_0)
             {
                 CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
@@ -800,8 +800,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            new List<IDrawObject>();
-            new List<IDrawObject>();
+            _ = new List<IDrawObject>();
+            _ = new List<IDrawObject>();
             if (bool_0)
             {
                 CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
@@ -833,7 +833,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 IDrawObject idrawObject_ = null;
                 IDrawObject idrawObject_2 = null;
-                List<IDrawObject> list_1 = new();
+                List<IDrawObject> list_1 = [];
                 if (!smethod_20(item, list_0, ref idrawObject_, ref list_1, ref idrawObject_2) || list_1 == null || list_1.Count == 0 || (func_2 != null && func_2(idrawObject_) && func_2(idrawObject_2)) || (func_2 == null && !smethod_2(idrawObject_, idrawObject_2)))
                 {
                     continue;
@@ -859,11 +859,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return true;
             }
-            if (idrawObject_1 != null)
-            {
-                return smethod_3(idrawObject_1);
-            }
-            return false;
+            return idrawObject_1 != null && smethod_3(idrawObject_1);
         }
 
         private static bool smethod_3(IDrawObject idrawObject_0)
@@ -878,11 +874,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return false;
                 }
-                if (idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0)
-                {
-                    return idrawObject_0.ShapeParam.Bevel.BottomHeight != 0.0;
-                }
-                return idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0;
+                return idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
+                    ? idrawObject_0.ShapeParam.Bevel.BottomHeight != 0.0
+                    : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0;
             }
             return false;
         }
@@ -903,7 +897,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return;
                 }
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 List<IDrawObject> list_0 = closeShapeTool_0.CloseShapeParam.DrawingObjects;
                 foreach (IDrawObject item in list_0)
                 {
@@ -914,9 +908,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (list.Count > 0)
                 {
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
-                        list_0.Remove(idrawObject_0);
+                        _ = list_0.Remove(idrawObject_0);
                     });
                     closeShapeTool_0.InvalidateContourRegion();
                 }
@@ -955,10 +949,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            List<IDrawObject> list = new();
-            list.Add(drawObject);
-            list.Add(curveTool);
-            list.Add(drawObject2);
+            List<IDrawObject> list = [drawObject, curveTool, drawObject2];
             if (drawObject.ObjectType == CommonEnums.eShape.Line && drawObject2.ObjectType == CommonEnums.eShape.Line)
             {
                 LineTool lineTool = drawObject as LineTool;
@@ -1016,7 +1007,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             lineTool4.LineParam.EndPoint = unitPoint2;
                         }
                     }
-                    list_0.Remove(idrawObject_0);
+                    _ = list_0.Remove(idrawObject_0);
                     return true;
                 }
                 List<IDrawObject> list_2 = smethod_13(curveTool, num2, lineTool, num3, lineTool2, list_0);
@@ -1104,7 +1095,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             lineTool6.LineParam.EndPoint = unitPoint3;
                         }
                     }
-                    list_0.Remove(idrawObject_0);
+                    _ = list_0.Remove(idrawObject_0);
                     return true;
                 }
                 List<IDrawObject> list_4 = smethod_15(curveTool, num2, curveTool2, num3, lineTool5, list_0);
@@ -1192,7 +1183,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             }
                         }
                     }
-                    list_0.Remove(idrawObject_0);
+                    _ = list_0.Remove(idrawObject_0);
                     return true;
                 }
                 List<IDrawObject> list_6 = smethod_14(curveTool, num2, lineTool7, num3, curveTool4, list_0);
@@ -1325,7 +1316,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             }
                         }
                     }
-                    list_0.Remove(idrawObject_0);
+                    _ = list_0.Remove(idrawObject_0);
                     return true;
                 }
                 List<IDrawObject> list_8 = smethod_16(curveTool, num2, curveTool6, num3, curveTool7, list_0);
@@ -1349,7 +1340,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (IDrawObject item in list_0)
             {
                 CurveTool curveTool = (item.ObjectType == CommonEnums.eShape.Curve) ? (item.Clone() as CurveTool) : ArcHelper.ConvertArcToCurve(item.Clone() as ArcTool);
@@ -1368,13 +1359,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            List<List<IDrawObject>> list2 = new();
+            List<List<IDrawObject>> list2 = [];
             foreach (IDrawObject item2 in list)
             {
                 List<LineTool> list3 = smethod_12(item2 as CurveTool);
                 if (list3 != null)
                 {
-                    list2.Add(list3.OfType<IDrawObject>().ToList());
+                    list2.Add([.. list3.OfType<IDrawObject>()]);
                 }
             }
             list2 = smethod_18(list2);
@@ -1426,7 +1417,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         (drawObject3 as LineTool).LineParam.StartPoint = unitPoint;
                     }
-                    else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc || idrawObject_0.ObjectType == CommonEnums.eShape.Curve)
+                    else if (idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
                     {
                         UnitPoint unitPoint_3 = UnitPoint.Empty;
                         UnitPoint unitPoint_4 = UnitPoint.Empty;
@@ -1502,7 +1493,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         (drawObject4 as LineTool).LineParam.EndPoint = unitPoint3;
                     }
-                    else if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc || idrawObject_1.ObjectType == CommonEnums.eShape.Curve)
+                    else if (idrawObject_1.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Curve)
                     {
                         UnitPoint unitPoint_11 = UnitPoint.Empty;
                         UnitPoint unitPoint_12 = UnitPoint.Empty;
@@ -1557,15 +1548,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         return false;
                     }
-                    List<IDrawObject> list6 = new();
+                    List<IDrawObject> list6 = [];
                     foreach (List<IDrawObject> item3 in list2)
                     {
                         list6.AddRange(item3);
                     }
                     list_1.InsertRange(num5, list6);
-                    list_0.ForEach((IDrawObject item) =>
+                    list_0.ForEach(item =>
                     {
-                        list_1.Remove(item);
+                        _ = list_1.Remove(item);
                     });
                     return false;
                 }
@@ -1579,7 +1570,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (list_0 != null && list_0.Count != 0)
             {
                 list_1.InsertRange(int_0, list_0);
-                list_1.Remove(idrawObject_0);
+                _ = list_1.Remove(idrawObject_0);
                 return true;
             }
             return false;
@@ -1634,9 +1625,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     tangentLineAtBisectorAngle.LineParam.EndPoint = unitPoint;
                     tangentLineAtBisectorAngle2.LineParam.StartPoint = unitPoint;
-                    List<LineTool> list2 = new();
-                    list2.Add(tangentLineAtBisectorAngle);
-                    list2.Add(tangentLineAtBisectorAngle2);
+                    List<LineTool> list2 = [tangentLineAtBisectorAngle, tangentLineAtBisectorAngle2];
                     return list2;
                 }
 
@@ -1695,9 +1684,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         lineTool2.LineParam.EndPoint = unitPoint;
                     }
-                    List<IDrawObject> list2 = new();
-                    list2.Add(lineTool);
-                    list2.Add(lineTool2);
+                    List<IDrawObject> list2 = [lineTool, lineTool2];
                     result = list2;
                 }
             }
@@ -1778,9 +1765,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         lineTool2.LineParam.EndPoint = unitPoint;
                     }
-                    List<IDrawObject> list2 = new();
-                    list2.Add(lineTool);
-                    list2.Add(lineTool2);
+                    List<IDrawObject> list2 = [lineTool, lineTool2];
                     result = list2;
                 }
             }
@@ -1861,9 +1846,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         lineTool2.LineParam.EndPoint = unitPoint;
                     }
-                    List<IDrawObject> list2 = new();
-                    list2.Add(lineTool);
-                    list2.Add(lineTool2);
+                    List<IDrawObject> list2 = [lineTool, lineTool2];
                     result = list2;
                 }
             }
@@ -1968,9 +1951,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         lineTool2.LineParam.EndPoint = unitPoint;
                     }
-                    List<IDrawObject> list2 = new();
-                    list2.Add(lineTool);
-                    list2.Add(lineTool2);
+                    List<IDrawObject> list2 = [lineTool, lineTool2];
                     result = list2;
                 }
             }
@@ -2048,7 +2029,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            list_1 = new List<IDrawObject> { idrawObject_0 };
+            list_1 = [idrawObject_0];
             bool flag = false;
             while (drawObject2.ShapeParam.IsGeneratedObject())
             {
@@ -2119,16 +2100,20 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static CurveTool smethod_24(CommonEnums.eArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1)
         {
-            CurveParameter curveParameter = new(unitPoint_0, double_1 / 2.0, unitPoint_1, unitPoint_2, eArc3PDirection_0);
-            curveParameter.IsGenerated = true;
+            CurveParameter curveParameter = new(unitPoint_0, double_1 / 2.0, unitPoint_1, unitPoint_2, eArc3PDirection_0)
+            {
+                IsGenerated = true
+            };
             CurveParameter curveParameter_ = curveParameter;
             return CurveTool.GetCurve(curveParameter_);
         }
 
         private static CurveTool smethod_25(CommonEnums.eArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1)
         {
-            CurveParameter curveParameter = new(unitPoint_0, double_1 / 2.0, unitPoint_1, unitPoint_2, eArc3PDirection_0);
-            curveParameter.IsGenerated = true;
+            CurveParameter curveParameter = new(unitPoint_0, double_1 / 2.0, unitPoint_1, unitPoint_2, eArc3PDirection_0)
+            {
+                IsGenerated = true
+            };
             CurveParameter curveParameter_ = curveParameter;
             return CurveTool.GetCurve(curveParameter_);
         }
@@ -2147,10 +2132,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static void smethod_28(IDrawObject idrawObject_0, IDrawObject idrawObject_1, IDrawObject idrawObject_2)
         {
-            List<IDrawObject> list = new();
-            list.Add(idrawObject_0);
-            list.Add(idrawObject_1);
-            list.Add(idrawObject_2);
+            List<IDrawObject> list = [idrawObject_0, idrawObject_1, idrawObject_2];
             List<IDrawObject> list_ = list;
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list_);
         }
@@ -2187,11 +2169,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 flag = ArcHelper.IsPointOnCurve(curveTool3.CurveParam, unitPoint_0, CommonConstants.LineIntersectionTolerance);
                 flag2 = ArcHelper.IsPointOnCurve(curveTool4.CurveParam, unitPoint_0, CommonConstants.LineIntersectionTolerance);
             }
-            if (!flag && !flag2)
-            {
-                return false;
-            }
-            return true;
+            return flag || flag2;
         }
 
         internal static bool smethod_30(BevelCuttingType bevelCuttingType_0, bool bool_0)

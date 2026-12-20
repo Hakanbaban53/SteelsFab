@@ -10,38 +10,20 @@ namespace SteelsCAM.CadCam.Command
 {
     public class MarkingOptionCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private bool bool_3;
-
-        [CompilerGenerated]
-        private CommonEnums.eApplicationMode eApplicationMode_0;
-
+        [field: CompilerGenerated]
         public bool IsCAD
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CommonEnums.eApplicationMode ApplicationMode
         {
             [CompilerGenerated]
-            get
-            {
-                return eApplicationMode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eApplicationMode_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public MarkingOptionCommand(CommonEnums.eApplicationMode eApplicationMode_1)
@@ -56,10 +38,10 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<IDrawObject> list = (CurrentCanvas.DataModel.SelectedCount > 0) ? CurrentCanvas.DataModel.SelectedObjects.ToList() : CurrentCanvas.DataModel.ActiveDrawingObjects.ToList();
+            List<IDrawObject> list = (CurrentCanvas.DataModel.SelectedCount > 0) ? [.. CurrentCanvas.DataModel.SelectedObjects] : [.. CurrentCanvas.DataModel.ActiveDrawingObjects];
             if (list.Count == 0)
             {
-                Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
@@ -86,13 +68,15 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
-            MarkingCommandArgs markingCommandArgs = new();
-            markingCommandArgs.IsCAD = IsCAD;
-            markingCommandArgs.CurrentOperationType = dialog.CurrentOperationType;
-            markingCommandArgs.SelectedMarkingValue = dialog.SelectedMarkingValue;
-            markingCommandArgs.SelectedMarkingOption = dialog.SelectedMarkingOption;
-            markingCommandArgs.IsOverWrite = dialog.IsOverWrite;
-            markingCommandArgs.ShapesToPerformMarking = list_0;
+            MarkingCommandArgs markingCommandArgs = new()
+            {
+                IsCAD = IsCAD,
+                CurrentOperationType = dialog.CurrentOperationType,
+                SelectedMarkingValue = dialog.SelectedMarkingValue,
+                SelectedMarkingOption = dialog.SelectedMarkingOption,
+                IsOverWrite = dialog.IsOverWrite,
+                ShapesToPerformMarking = list_0
+            };
             MarkingCommandArgs markingCommandArgs_ = markingCommandArgs;
             MarkingCommand markingCommand = MarkingCommand.CreateInstance(dialog.SelectedMarkingOption, markingCommandArgs_);
             if (markingCommand == null)

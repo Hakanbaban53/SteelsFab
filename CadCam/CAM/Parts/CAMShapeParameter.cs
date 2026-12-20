@@ -14,13 +14,12 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                List<UnitPoint> lstPoints = new();
-                lstPoints.AddRange(ClosedShapeOuterLayer.ShapeParam.Points);
-                ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
+                List<UnitPoint> lstPoints = [.. ClosedShapeOuterLayer.ShapeParam.Points];
+                ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
                 {
                     lstPoints.AddRange(closeShapeTool_0.ShapeParam.Points);
                 });
-                return lstPoints.ToArray();
+                return [.. lstPoints];
             }
             set
             {
@@ -46,15 +45,15 @@ namespace SteelsCAM.CadCam
         public override void AddOffset(UnitPoint offset)
         {
             ClosedShapeOuterLayer.CloseShapeParam.AddOffset(offset);
-            ClosedShapeInnerObjects.ForEach((CloseShapeTool closeShapeTool_0) =>
+            ClosedShapeInnerObjects.ForEach(closeShapeTool_0 =>
             {
                 closeShapeTool_0.CloseShapeParam.AddOffset(offset);
             });
-            MarkingShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
+            MarkingShapes.ForEach(closeShapeTool_0 =>
             {
                 closeShapeTool_0.CloseShapeParam.AddOffset(offset);
             });
-            OpenShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
+            OpenShapes.ForEach(closeShapeTool_0 =>
             {
                 closeShapeTool_0.CloseShapeParam.AddOffset(offset);
             });
@@ -62,14 +61,16 @@ namespace SteelsCAM.CadCam
 
         public override IShapeParameter CloneParameter()
         {
-            CAMShapeParameter cloneParameter = new();
-            cloneParameter.ClosedShapeOuterLayer = ClosedShapeOuterLayer.Clone() as CloseShapeTool;
+            CAMShapeParameter cloneParameter = new()
+            {
+                ClosedShapeOuterLayer = ClosedShapeOuterLayer.Clone() as CloseShapeTool
+            };
             if (ConnectionDataContainer.IsNullOrEmpty())
             {
                 cloneParameter.ClosedShapeInnerObjects.AddRange(GetClonedCloseShapes(ClosedShapeInnerObjects));
                 cloneParameter.MarkingShapes.AddRange(GetClonedCloseShapes(MarkingShapes));
                 cloneParameter.OpenShapes.AddRange(GetClonedCloseShapes(OpenShapes));
-                CommonCutObjects.ForEach((IDrawObject shape) =>
+                CommonCutObjects.ForEach(shape =>
                 {
                     cloneParameter.CommonCutObjects.Add(shape.Clone());
                 });
@@ -94,17 +95,17 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
                 CloseShapeTool closeShapeTool2 = cloneParameter.ClosedShapeInnerObjects[num];
-                List<CloseShapeTool> list = new();
+                List<CloseShapeTool> list = [];
                 for (int num2 = 0; num2 < closeShapeTool.CloseShapeParam.MarkingMappingShapes.Count; num2++)
                 {
                     CloseShapeTool closeShapeTool_0 = closeShapeTool.CloseShapeParam.MarkingMappingShapes[num2];
                     if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
                     {
-                        list.AddRange(cloneParameter.OpenShapes.Where((CloseShapeTool closeShapeTool4) => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture)).ToList());
+                        list.AddRange(cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture)).ToList());
                     }
                     else if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking)
                     {
-                        list.AddRange(cloneParameter.MarkingShapes.Where((CloseShapeTool closeShapeTool4) => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture)).ToList());
+                        list.AddRange(cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture)).ToList());
                     }
                 }
                 closeShapeTool2.CloseShapeParam.MarkingMappingShapes = list;
@@ -151,7 +152,7 @@ namespace SteelsCAM.CadCam
 
         private List<CloseShapeTool> GetClonedCloseShapes(List<CloseShapeTool> closeShapes)
         {
-            List<CloseShapeTool> list = new();
+            List<CloseShapeTool> list = [];
             if (closeShapes.IsNullOrEmpty())
             {
                 return list;

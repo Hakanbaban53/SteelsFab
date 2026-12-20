@@ -12,31 +12,12 @@ namespace SteelsCAM.CadCam
 
         public PolyLineTool Remnant
         {
-            get
-            {
-                return mRemnant;
-            }
-            set
-            {
-                mRemnant = value;
-            }
+            get => mRemnant; set => mRemnant = value;
         }
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return Remnant.ShapeParam.Points;
-            }
-            set
-            {
-                Remnant.ShapeParam.Points = value;
-            }
-        }
-
-        private RemnantParameter(PolyLineTool polyLineTool_0)
-        {
-            mRemnant = polyLineTool_0;
+            get => Remnant.ShapeParam.Points; set => Remnant.ShapeParam.Points = value;
         }
 
         public RemnantParameter(UnitPoint[] points)

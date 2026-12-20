@@ -13,10 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public UnitPointProperty ReferencePoint
         {
-            get
-            {
-                return unitPointProperty_0;
-            }
+            get => unitPointProperty_0;
             protected set
             {
                 unitPointProperty_0 = value;
@@ -26,10 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Length
         {
-            get
-            {
-                return doubleProperty_0;
-            }
+            get => doubleProperty_0;
             protected set
             {
                 doubleProperty_0 = value;
@@ -39,10 +33,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Angle
         {
-            get
-            {
-                return doubleProperty_1;
-            }
+            get => doubleProperty_1;
             protected set
             {
                 doubleProperty_1 = value;
@@ -56,11 +47,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromReferencePointY(TextBox textBox_0)
@@ -69,11 +56,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromLength(TextBox textBox_0)
@@ -82,11 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromAngle(TextBox textBox_0)
@@ -95,11 +74,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnReferencePointXLostFocus(TextBox textBox_0)

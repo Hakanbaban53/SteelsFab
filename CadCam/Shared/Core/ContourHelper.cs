@@ -23,11 +23,13 @@ namespace SteelsCAM.CadCam
 
             public static ObjectForCorrectContour Create(IDrawObject idrawObject_0, bool bool_0)
             {
-                ObjectForCorrectContour objectForCorrectContour = new();
-                objectForCorrectContour.ChangeStartPoint = bool_0;
-                objectForCorrectContour.Shape = idrawObject_0;
-                objectForCorrectContour.StartPoint = idrawObject_0.ShapeParam.Points[0];
-                objectForCorrectContour.EndPoint = idrawObject_0.ShapeParam.Points[idrawObject_0.ShapeParam.Points.Length - 1];
+                ObjectForCorrectContour objectForCorrectContour = new()
+                {
+                    ChangeStartPoint = bool_0,
+                    Shape = idrawObject_0,
+                    StartPoint = idrawObject_0.ShapeParam.Points[0],
+                    EndPoint = idrawObject_0.ShapeParam.Points[^1]
+                };
                 return objectForCorrectContour;
             }
         }
@@ -40,17 +42,21 @@ namespace SteelsCAM.CadCam
 
             public static MeetShapesPair Create(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
             {
-                MeetShapesPair meetShapesPair = new();
-                meetShapesPair.First = objectForCorrectContour_0;
-                meetShapesPair.Second = objectForCorrectContour_1;
+                MeetShapesPair meetShapesPair = new()
+                {
+                    First = objectForCorrectContour_0,
+                    Second = objectForCorrectContour_1
+                };
                 return meetShapesPair;
             }
 
             public static MeetShapesPair Create(IDrawObject idrawObject_0, IDrawObject idrawObject_1, bool bool_0, bool bool_1)
             {
-                MeetShapesPair meetShapesPair = new();
-                meetShapesPair.First = ObjectForCorrectContour.Create(idrawObject_0, bool_0);
-                meetShapesPair.Second = ObjectForCorrectContour.Create(idrawObject_1, bool_1);
+                MeetShapesPair meetShapesPair = new()
+                {
+                    First = ObjectForCorrectContour.Create(idrawObject_0, bool_0),
+                    Second = ObjectForCorrectContour.Create(idrawObject_1, bool_1)
+                };
                 return meetShapesPair;
             }
         }

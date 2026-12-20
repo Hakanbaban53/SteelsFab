@@ -15,11 +15,10 @@ namespace SteelsCAM.Pipe
 {
     internal sealed partial class PipeDevelopmentPane : UserControl
     {
-        private IReadOnlyList<PipeDevelopment> drawings = Array.Empty<PipeDevelopment>();
+        private IReadOnlyList<PipeDevelopment> drawings = [];
         private string detail;
         private string unavailablePart;
         private bool updatingPieces;
-        private bool outdated;
         private bool exporting;
 
         internal PipeDevelopmentPane()
@@ -37,7 +36,7 @@ namespace SteelsCAM.Pipe
             export.Content = PipeEditorText.PipeText("ExportDXF");
             export.Click += (_, _) =>
             {
-                if (exporting || outdated || View.Drawing is not { IsValid: true } drawing)
+                if (exporting || IsOutdated || View.Drawing is not { IsValid: true } drawing)
                 {
                     return;
                 }
@@ -81,7 +80,7 @@ namespace SteelsCAM.Pipe
 
         internal event Action<int> SelectedPartChanged;
 
-        internal bool IsOutdated => outdated;
+        internal bool IsOutdated { get; private set; }
 
         internal void SelectPart(int key, string unavailableName = null)
         {
@@ -148,7 +147,7 @@ namespace SteelsCAM.Pipe
             fit.IsEnabled = zoomIn.IsEnabled = zoomOut.IsEnabled = View.Drawing != null;
             pieces.IsEnabled = drawings.Count > 1 || (drawings.Count == 1 && View.Drawing == null);
             UpdateActions();
-            if (outdated)
+            if (IsOutdated)
             {
                 MarkOutdated();
                 return;
@@ -164,13 +163,13 @@ namespace SteelsCAM.Pipe
             copyToCad.IsVisible = sendToCam.IsVisible =
                 this.FindAncestorOfType<PipeWorkspace>()?.TransferDevelopment != null;
             export.IsEnabled = copyToCad.IsEnabled = sendToCam.IsEnabled =
-                !outdated && !exporting && View.Drawing is { IsValid: true } drawing &&
+                !IsOutdated && !exporting && View.Drawing is { IsValid: true } drawing &&
                 drawing.Lines.Any(PipeCalculations.IsCutLine);
         }
 
         private async System.Threading.Tasks.Task Transfer(bool toCam)
         {
-            if (exporting || outdated || View.Drawing is not { IsValid: true } drawing ||
+            if (exporting || IsOutdated || View.Drawing is not { IsValid: true } drawing ||
                 drawing != pieces.SelectedItem ||
                 this.FindAncestorOfType<PipeWorkspace>()?.TransferDevelopment is not { } transfer)
             {
@@ -199,12 +198,12 @@ namespace SteelsCAM.Pipe
         internal event Action<bool> DraftStateChanged;
         internal void SetOutdated(bool value)
         {
-            if (outdated == value)
+            if (IsOutdated == value)
             {
                 return;
             }
 
-            outdated = value;
+            IsOutdated = value;
             if (value)
             {
                 MarkOutdated();

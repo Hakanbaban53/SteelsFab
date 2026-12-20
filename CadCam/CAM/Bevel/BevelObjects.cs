@@ -13,14 +13,7 @@ namespace SteelsCAM.CadCam
 
         public IDrawObject TopBevelObject
         {
-            get
-            {
-                return topBevel;
-            }
-            set
-            {
-                topBevel = value;
-            }
+            get => topBevel; set => topBevel = value;
         }
 
         [ProtoMember(2, AsReference = true)]

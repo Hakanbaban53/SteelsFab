@@ -5,37 +5,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
     public class ConnectingLineDetails
     {
         [CompilerGenerated]
-        private LineTool lineTool_0;
-
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
+        [field: CompilerGenerated]
         public LineTool Line
         {
             [CompilerGenerated]
-            get
-            {
-                return lineTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                lineTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UnitPoint MidPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
     }
 }

@@ -19,9 +19,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         }
 
-        internal void FocusCancel() => btnNo.Focus();
+        internal void FocusCancel()
+        {
+            _ = btnNo.Focus();
+        }
 
-        private void btnNo_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnNo_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private void btnYes_Click(object sender, RoutedEventArgs e)
         {

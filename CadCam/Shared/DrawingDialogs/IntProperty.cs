@@ -11,17 +11,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private int int_0;
 
         private CommandEnums.InputPropertyStatus inputPropertyStatus_0;
-
-        private TextBox textBox_0;
-
         private PropertyChangedEventHandler propertyChangedEventHandler_0;
 
         public int Value
         {
-            get
-            {
-                return int_0;
-            }
+            get => int_0;
             private set
             {
                 int_0 = value;
@@ -31,10 +25,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public CommandEnums.InputPropertyStatus Status
         {
-            get
-            {
-                return inputPropertyStatus_0;
-            }
+            get => inputPropertyStatus_0;
             private set
             {
                 inputPropertyStatus_0 = value;
@@ -42,17 +33,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public TextBox TextBox
-        {
-            get
-            {
-                return textBox_0;
-            }
-            private set
-            {
-                textBox_0 = value;
-            }
-        }
+        public TextBox TextBox { get; private set; }
 
         public event PropertyChangedEventHandler PropertyChanged
         {
@@ -90,10 +71,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected void OnPropertyChanged(string string_0)
         {
-            if (propertyChangedEventHandler_0 != null)
-            {
-                propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_0));
-            }
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }
 
         public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus_1)

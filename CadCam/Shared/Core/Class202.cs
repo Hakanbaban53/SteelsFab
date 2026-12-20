@@ -8,12 +8,12 @@ internal class Class202
 {
     internal static List<IDrawObject> smethod_0(List<IDrawObject> list_0)
     {
-        List<IDrawObject> list = new();
-        List<UnitPoint> list2 = new();
-        List<IDrawObject> list3 = new();
+        List<IDrawObject> list = [];
+        List<UnitPoint> list2 = [];
+        List<IDrawObject> list3 = [];
         foreach (IDrawObject item in list_0)
         {
-            if (item.ObjectType != CommonEnums.eShape.PolyLine && item.ObjectType != CommonEnums.eShape.Spline && item.ObjectType != CommonEnums.eShape.Ellipse)
+            if (item.ObjectType is not CommonEnums.eShape.PolyLine and not CommonEnums.eShape.Spline and not CommonEnums.eShape.Ellipse)
             {
                 list2.AddRange(item.GetPolylinePoints(isAllPoints: false));
             }
@@ -25,7 +25,7 @@ internal class Class202
         list.AddRange(smethod_1(list2));
         foreach (IDrawObject item2 in list3)
         {
-            list2 = item2.GetPolylinePoints(isAllPoints: false).ToList();
+            list2 = [.. item2.GetPolylinePoints(isAllPoints: false)];
             list.AddRange(smethod_1(list2));
         }
         return list;
@@ -34,11 +34,7 @@ internal class Class202
     internal static List<IDrawObject> smethod_1(List<UnitPoint> list_0)
     {
         List<IDrawObject> list = smethod_4(list_0);
-        if (list.IsNullOrEmpty())
-        {
-            return list;
-        }
-        return smethod_5(list);
+        return list.IsNullOrEmpty() ? list : smethod_5(list);
     }
 
     internal static List<IDrawObject> smethod_2(bool bool_0, List<UnitPoint> list_0)
@@ -48,11 +44,7 @@ internal class Class202
         {
             return list;
         }
-        if (!bool_0)
-        {
-            return list;
-        }
-        return smethod_5(list);
+        return !bool_0 ? list : smethod_5(list);
     }
 
     internal static List<IDrawObject> smethod_3(List<IDrawObject> list_0)
@@ -62,7 +54,7 @@ internal class Class202
 
     private static List<IDrawObject> smethod_4(List<UnitPoint> list_0)
     {
-        List<IDrawObject> list = new();
+        List<IDrawObject> list = [];
         if (list_0.Count < 2)
         {
             return list;
@@ -156,7 +148,7 @@ internal class Class202
 
     private static List<IDrawObject> smethod_5(List<IDrawObject> list_0)
     {
-        List<IDrawObject> list = new();
+        List<IDrawObject> list = [];
         IDrawObject drawObject = null;
         foreach (IDrawObject item in list_0)
         {
@@ -167,7 +159,7 @@ internal class Class202
             }
             else if (item.ObjectType == CommonEnums.eShape.Line)
             {
-                if (drawObject.ObjectType != CommonEnums.eShape.Line && drawObject.ObjectType != CommonEnums.eShape.PolyLine)
+                if (drawObject.ObjectType is not CommonEnums.eShape.Line and not CommonEnums.eShape.PolyLine)
                 {
                     drawObject = item;
                     list.Add(item);
@@ -178,7 +170,7 @@ internal class Class202
                 polyLine.IsSelected = false;
                 polyLine.PolyLineParam.PolylinePoints.AddRange(polyLine2.PolyLineParam.PolylinePoints.Skip(1).ToList());
                 drawObject = polyLine;
-                list[list.Count - 1] = drawObject;
+                list[^1] = drawObject;
             }
             else if (item.ObjectType == CommonEnums.eShape.Arc && drawObject.ObjectType == CommonEnums.eShape.Arc)
             {
@@ -242,12 +234,7 @@ internal class Class202
         double r = PointHelper.Distance(unitPoint2, p3);
         double sAngle = LineHelper.LineAngle(unitPoint2, p1);
         double eAngle = LineHelper.LineAngle(unitPoint2, p3);
-        List<UnitPoint> list = new();
-        list.Add(p1);
-        list.Add(p2);
-        list.Add(p3);
-        list.Add(unitPoint2);
-        list.Add(p1);
+        List<UnitPoint> list = [p1, p2, p3, unitPoint2, p1];
         List<UnitPoint> ienumerable_ = list;
         if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.eArc3PDirection.kCW)
         {
@@ -298,11 +285,9 @@ internal class Class202
         {
             unitPoint_ = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p1, p2, bool_0: true, bool_1: true);
         }
-        if (!(Math.Abs(arcParameter.SweepAngle.Round() % 360.0) >= 90.0) && !PointHelper.Distance(unitPoint_, arcCenter).GreaterThanInP4(num3))
-        {
-            return arcParameter;
-        }
-        return null;
+        return !(Math.Abs(arcParameter.SweepAngle.Round() % 360.0) >= 90.0) && !PointHelper.Distance(unitPoint_, arcCenter).GreaterThanInP4(num3)
+            ? arcParameter
+            : null;
     }
 
     private static ArcParameter GetValidArcParamFromPreviousPoints(UnitPoint p1, UnitPoint p2, UnitPoint p3)
@@ -310,12 +295,7 @@ internal class Class202
         ArcParameter validArcParamFromThreePoints = GetValidArcParamFromThreePoints(p1, p2, p3, checkStraightLine: false);
         if (validArcParamFromThreePoints != null && ArcHelper.IsPointOnArc(validArcParamFromThreePoints, p2))
         {
-            List<UnitPoint> list = new();
-            list.Add(p1);
-            list.Add(p2);
-            list.Add(p3);
-            list.Add(validArcParamFromThreePoints.CenterPoint);
-            list.Add(p1);
+            List<UnitPoint> list = [p1, p2, p3, validArcParamFromThreePoints.CenterPoint, p1];
             List<UnitPoint> ienumerable_ = list;
             if (ShapeHelper.GetDirection(ienumerable_) == CommonEnums.eArc3PDirection.kCW)
             {

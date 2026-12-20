@@ -38,7 +38,7 @@ namespace SteelsCAM.Simulator
             XElement body = model.Element("Body");
             XElement headElement = model.Element("Head");
             XElement mountElement = body.Element("Mount");
-            float[] matrix = Values(mountElement.Attribute("transform").Value).Select(Number).ToArray();
+            float[] matrix = [.. Values(mountElement.Attribute("transform").Value).Select(Number)];
             Matrix4x4 mountTransform = new(matrix[0], matrix[1], matrix[2], matrix[3],
                 matrix[4], matrix[5], matrix[6], matrix[7], matrix[8], matrix[9], matrix[10], matrix[11],
                 matrix[12], matrix[13], matrix[14], matrix[15]);
@@ -56,16 +56,25 @@ namespace SteelsCAM.Simulator
             beam = new SceneMesh(positions, [], triangles);
         }
 
-        internal static Matrix4x4 HeadRotation(double angle) =>
-            Matrix4x4.CreateTranslation(-HeadPivot) * Matrix4x4.CreateFromAxisAngle(HeadAxis, Radians(angle)) * Matrix4x4.CreateTranslation(HeadPivot);
+        internal static Matrix4x4 HeadRotation(double angle)
+        {
+            return Matrix4x4.CreateTranslation(-HeadPivot) * Matrix4x4.CreateFromAxisAngle(HeadAxis, Radians(angle)) * Matrix4x4.CreateTranslation(HeadPivot);
+        }
 
-        internal static Matrix4x4 AzimuthRotation(double angle) => Matrix4x4.CreateRotationZ(Radians(angle));
+        internal static Matrix4x4 AzimuthRotation(double angle)
+        {
+            return Matrix4x4.CreateRotationZ(Radians(angle));
+        }
 
-        private static Matrix4x4 BodyOrientation(double scale, double azimuth) =>
-            DefaultRotation * AzimuthRotation(azimuth) * Matrix4x4.CreateScale((float)scale);
+        private static Matrix4x4 BodyOrientation(double scale, double azimuth)
+        {
+            return DefaultRotation * AzimuthRotation(azimuth) * Matrix4x4.CreateScale((float)scale);
+        }
 
-        internal static Vector3 CutDirection(double azimuth, double tilt) =>
-            Vector3.TransformNormal(-Vector3.UnitY, HeadRotation(tilt) * BodyOrientation(1, azimuth));
+        internal static Vector3 CutDirection(double azimuth, double tilt)
+        {
+            return Vector3.TransformNormal(-Vector3.UnitY, HeadRotation(tilt) * BodyOrientation(1, azimuth));
+        }
 
         internal static Vector BodyOffsetAtContact(double height, double scale, double azimuth, double tilt)
         {
@@ -128,26 +137,33 @@ namespace SteelsCAM.Simulator
             }
         }
 
-        private static SceneMeshInstance[] ReadMeshes(XElement group, Matrix4x4 transform) =>
-            group.Elements("Mesh").Select(part =>
+        private static SceneMeshInstance[] ReadMeshes(XElement group, Matrix4x4 transform)
+        {
+            return [.. group.Elements("Mesh").Select(part =>
             {
-                SceneMesh mesh = new(Values(part.Attribute("positions").Value).Select(Vector).ToArray(),
-                    Values(part.Attribute("normals").Value).Select(Vector).ToArray(),
-                    Values(part.Attribute("indices").Value).Select(value => int.Parse(value, CultureInfo.InvariantCulture)).ToArray());
+                SceneMesh mesh = new([.. Values(part.Attribute("positions").Value).Select(Vector)],
+                    [.. Values(part.Attribute("normals").Value).Select(Vector)],
+                    [.. Values(part.Attribute("indices").Value).Select(value => int.Parse(value, CultureInfo.InvariantCulture))]);
                 SceneMaterial material = new(ReadColor(part, "diffuse"), default, ReadColor(part, "specular"),
                     Number(part.Attribute("shininess").Value));
                 return new SceneMeshInstance(mesh, transform, material, null);
-            }).ToArray();
+            })];
+        }
 
-        private static SceneLight[] ReadLights(XElement group) =>
-            group.Elements("Light").Where(light => light.Attribute("direction") != null)
-                .Select(light => new SceneLight(Vector3.Normalize(-Vector(light.Attribute("direction").Value)), ReadColor(light, "color")))
-                .ToArray();
+        private static SceneLight[] ReadLights(XElement group)
+        {
+            return [.. group.Elements("Light").Where(light => light.Attribute("direction") != null).Select(light => new SceneLight(Vector3.Normalize(-Vector(light.Attribute("direction").Value)), ReadColor(light, "color")))];
+        }
 
-        private static Vector3 ReadColor(XElement element, string attribute) =>
-            SceneMaterial.LinearRgb(Color.Parse(element.Attribute(attribute).Value));
+        private static Vector3 ReadColor(XElement element, string attribute)
+        {
+            return SceneMaterial.LinearRgb(Color.Parse(element.Attribute(attribute).Value));
+        }
 
-        private static string[] Values(string value) => value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        private static string[] Values(string value)
+        {
+            return value.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        }
 
         private static Vector3 Vector(string value)
         {
@@ -155,8 +171,14 @@ namespace SteelsCAM.Simulator
             return new Vector3(Number(components[0]), Number(components[1]), Number(components[2]));
         }
 
-        private static float Number(string value) => float.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
+        private static float Number(string value)
+        {
+            return float.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
+        }
 
-        private static float Radians(double angle) => (float)(angle * (Math.PI / 180));
+        private static float Radians(double angle)
+        {
+            return (float)(angle * (Math.PI / 180));
+        }
     }
 }

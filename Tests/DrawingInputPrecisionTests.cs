@@ -47,7 +47,7 @@ namespace SteelsCAM.Tests
         public async Task LineInputSynchronizesUnlockedMeasurementsFromPreviewGeometry()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await session.Dispatch(() =>
+            _ = await session.Dispatch(() =>
             {
                 UcDrawLineInputControl input = new();
                 LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(341, 655), new UnitPoint(1416, 710)));
@@ -64,7 +64,7 @@ namespace SteelsCAM.Tests
         public async Task DrawCommandKeepsLineInputAndPreviewGeometryInSync()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await session.Dispatch(() =>
+            _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
                 canvas.Initialize();

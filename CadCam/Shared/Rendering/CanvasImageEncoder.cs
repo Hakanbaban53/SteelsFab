@@ -11,25 +11,31 @@ namespace SteelsCAM.CadCam.Rendering
     {
         internal static AvaloniaBitmap CreateCamPanBitmap(CanvasRenderTarget target, RectangleF sheet,
             List<UsedPortionTool> usedPortions, Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers,
-            List<IDrawObject> newObjects, ICanvasLayer imageLayer, RectangleF viewport) =>
-            RenderViewport(target, viewport, (context, colors, strokeWidth) =>
+            List<IDrawObject> newObjects, ICanvasLayer imageLayer, RectangleF viewport)
+        {
+            return RenderViewport(target, viewport, (context, colors, strokeWidth) =>
             {
                 Rect bounds = new(sheet.X, sheet.Y, sheet.Width, sheet.Height);
                 Display.DrawCamSheet(context, Display.CreateCamSheetGeometry(bounds, usedPortions), colors, strokeWidth);
                 DrawLayers(context, colors, strokeWidth, layers, newObjects, imageLayer);
             });
+        }
 
         internal static AvaloniaBitmap CreatePanBitmap(CanvasRenderTarget target,
             Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers, List<IDrawObject> newObjects,
-            ICanvasLayer imageLayer, RectangleF viewport) =>
-            RenderViewport(target, viewport, (context, colors, strokeWidth) =>
+            ICanvasLayer imageLayer, RectangleF viewport)
+        {
+            return RenderViewport(target, viewport, (context, colors, strokeWidth) =>
                 DrawLayers(context, colors, strokeWidth, layers, newObjects, imageLayer));
+        }
 
         internal static AvaloniaBitmap CreateShadowBitmap(CanvasRenderTarget target,
-            TempCamLayerGeometry temporaryLayer, RectangleF viewport) =>
-            RenderViewport(target, viewport, temporaryLayer.DrawShadowOnBitmap);
+            TempCamLayerGeometry temporaryLayer, RectangleF viewport)
+        {
+            return RenderViewport(target, viewport, temporaryLayer.DrawShadowOnBitmap);
+        }
 
-        private static void DrawLayers(Avalonia.Media.DrawingContext context, DisplayColors colors, float strokeWidth,
+        private static void DrawLayers(DrawingContext context, DisplayColors colors, float strokeWidth,
             Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers, List<IDrawObject> newObjects, ICanvasLayer imageLayer)
         {
             Pen pen = new(colors.GetBrush(colors.DrawingColor), strokeWidth);
@@ -57,7 +63,7 @@ namespace SteelsCAM.CadCam.Rendering
         }
 
         private static AvaloniaBitmap RenderViewport(CanvasRenderTarget target, RectangleF viewport,
-            Action<Avalonia.Media.DrawingContext, DisplayColors, float> draw)
+            Action<DrawingContext, DisplayColors, float> draw)
         {
             float scale = target.Transform.M11;
             if (!CanvasViewport.IsValidScale(scale) || !float.IsFinite(viewport.Width) || !float.IsFinite(viewport.Height) ||
@@ -70,10 +76,10 @@ namespace SteelsCAM.CadCam.Rendering
             try
             {
                 PixelSize size = new(checked((int)viewport.Width), checked((int)viewport.Height));
-                bitmap = new Avalonia.Media.Imaging.RenderTargetBitmap(size, new Avalonia.Vector(96, 96));
-                Matrix view = target.ViewTransform * Avalonia.Matrix.CreateTranslation(-viewport.Left, -viewport.Top);
+                bitmap = new Avalonia.Media.Imaging.RenderTargetBitmap(size, new Vector(96, 96));
+                Matrix view = target.ViewTransform * Matrix.CreateTranslation(-viewport.Left, -viewport.Top);
                 using (DrawingContext context = bitmap.CreateDrawingContext())
-                using (context.PushRenderOptions(new Avalonia.Media.RenderOptions { EdgeMode = Avalonia.Media.EdgeMode.Aliased }))
+                using (context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Aliased }))
                 using (context.PushTransform(view))
                 {
                     draw(context, target.DisplayBrush.DisplayColor, 1f / scale);

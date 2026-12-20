@@ -8,88 +8,44 @@ namespace SteelsCAM.CadCam.Command
 {
     public class CommonCutLeadPatternRemoveCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private List<CAMShapeTool> list_0;
-
-        [CompilerGenerated]
-        private List<CloseShapeTool> list_1;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_2;
-
-        [CompilerGenerated]
-        private CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail commonCutLeadDetail_0;
-        [CompilerGenerated]
-        private bool bool_3;
-
+        [field: CompilerGenerated]
         private List<CAMShapeTool> mCommonCutShape
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private List<CloseShapeTool> mCommonCutOuterCloseShapes
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private List<IDrawObject> mAllDrawingObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail mCommonCutLeadDetail
         {
             [CompilerGenerated]
-            get
-            {
-                return commonCutLeadDetail_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                commonCutLeadDetail_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private bool mRemoveAllPattern
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public CommonCutLeadPatternRemoveCommand(bool bool_4)
@@ -108,13 +64,13 @@ namespace SteelsCAM.CadCam.Command
                 if (method_1() && method_5())
                 {
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                    method_3();
+                    _ = method_3();
                 }
             }
             else
             {
                 GuideTool.RemoveGuideFromCanvas(CurrentCanvas, CommonEnums.eShape.CommonCutLeadGuide);
-                CommonCutLeadPatternSelectionHelper.DeleteCommonCutPattern(CurrentCanvas, CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().ToList());
+                CommonCutLeadPatternSelectionHelper.DeleteCommonCutPattern(CurrentCanvas, [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()]);
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
             }
         }
@@ -125,7 +81,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseUp && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && hitList != null && hitList.Count != 0)
                 {
-                    method_7(mousePoint);
+                    _ = method_7(mousePoint);
                 }
             }
         }
@@ -149,18 +105,18 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_1()
         {
-            if (CurrentCanvas.DataModel.SelectedObjects.Any((IDrawObject idrawObject_0) => (idrawObject_0 as CAMShapeTool).CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId))
+            if (CurrentCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => (idrawObject_0 as CAMShapeTool).CommoncutGroupId == CommonConstants.DefaultCommonCutGroupId))
             {
                 return false;
             }
             if (CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList != null && CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Count != 0)
             {
-                if (CurrentCanvas.DataModel.SelectedObjects.Select((IDrawObject idrawObject_0) => (idrawObject_0 as CAMShapeTool).CommoncutGroupId).Distinct().ToList()
+                if (CurrentCanvas.DataModel.SelectedObjects.Select(idrawObject_0 => (idrawObject_0 as CAMShapeTool).CommoncutGroupId).Distinct().ToList()
                     .Count > 1)
                 {
                     return false;
                 }
-                mCommonCutShape = new List<CAMShapeTool>();
+                mCommonCutShape = [];
                 foreach (IDrawObject selectedObject in CurrentCanvas.DataModel.SelectedObjects)
                 {
                     CAMShapeTool cAMShapeTool = selectedObject as CAMShapeTool;
@@ -185,11 +141,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 return null;
             }
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (CAMShapeTool item in mCommonCutShape)
             {
                 list.AddRange(item.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
-                list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_0.OperationMode.Mode == eOperationMode_0);
+                _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line && idrawObject_0.OperationMode.Mode == eOperationMode_0);
             }
             return list;
         }
@@ -198,12 +154,8 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList != null && CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Count != 0)
             {
-                mCommonCutLeadDetail = CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Where((CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail commonCutLeadDetail_1) => commonCutLeadDetail_1.CommonCutGroupId == mCommonCutShape.First().CommoncutGroupId).FirstOrDefault();
-                if (mCommonCutLeadDetail == null)
-                {
-                    return false;
-                }
-                return true;
+                mCommonCutLeadDetail = CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.FirstOrDefault(commonCutLeadDetail_1 => commonCutLeadDetail_1.CommonCutGroupId == mCommonCutShape.First().CommoncutGroupId);
+                return mCommonCutLeadDetail != null;
             }
             return false;
         }
@@ -216,7 +168,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (mCommonCutOuterCloseShapes == null)
             {
-                mCommonCutOuterCloseShapes = new List<CloseShapeTool>();
+                mCommonCutOuterCloseShapes = [];
             }
             else
             {
@@ -226,11 +178,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 mCommonCutOuterCloseShapes.Add(item.CAMShapeParam.ClosedShapeOuterLayer);
             }
-            if (mCommonCutOuterCloseShapes != null && mCommonCutOuterCloseShapes.Count != 0)
-            {
-                return true;
-            }
-            return false;
+            return mCommonCutOuterCloseShapes != null && mCommonCutOuterCloseShapes.Count != 0;
         }
 
         private bool method_6(UnitPoint unitPoint_1)
@@ -280,17 +228,17 @@ namespace SteelsCAM.CadCam.Command
                     {
                         return false;
                     }
-                    List<CommonCutLeadPatternSelectionHelper.LeadObjectDetail> source = mCommonCutLeadDetail.LeadObjects.Where((CommonCutLeadPatternSelectionHelper.LeadObjectDetail leadObjectDetail_0) => leadObjectDetail_0.LeadGroupId == guid_0).ToList();
+                    List<CommonCutLeadPatternSelectionHelper.LeadObjectDetail> source = [.. mCommonCutLeadDetail.LeadObjects.Where(leadObjectDetail_0 => leadObjectDetail_0.LeadGroupId == guid_0)];
                     foreach (CommonCutLeadPatternSelectionHelper.LeadObjectDetail item in source.ToList())
                     {
                         GuideTool.RemoveGuideFromCanvas(CurrentCanvas, item.LeadDirectionGuideArrow);
                     }
-                    CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Where((CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail commonCutLeadDetail_1) => commonCutLeadDetail_1.CommonCutGroupId == mCommonCutLeadDetail.CommonCutGroupId).FirstOrDefault().LeadObjects.RemoveAll((CommonCutLeadPatternSelectionHelper.LeadObjectDetail leadObjectDetail_0) => leadObjectDetail_0.LeadGroupId == guid_0);
+                    _ = CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.FirstOrDefault(commonCutLeadDetail_1 => commonCutLeadDetail_1.CommonCutGroupId == mCommonCutLeadDetail.CommonCutGroupId).LeadObjects.RemoveAll(leadObjectDetail_0 => leadObjectDetail_0.LeadGroupId == guid_0);
                     foreach (CommonCutLeadPatternSelectionHelper.CommonCutLeadDetail item2 in CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.ToList())
                     {
                         if (item2.LeadObjects.Count == 0)
                         {
-                            CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Remove(item2);
+                            _ = CommonCutLeadPatternSelectionHelper.CommonCutLeadDetailList.Remove(item2);
                         }
                     }
                     return true;

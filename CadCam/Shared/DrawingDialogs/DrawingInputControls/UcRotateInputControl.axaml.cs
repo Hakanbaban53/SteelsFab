@@ -180,20 +180,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         public override bool CanStartOnKeyDown()
         {
-            if (ReferencePoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && ReferencePoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked;
         }
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-            {
-                return true;
-            }
-            return false;
+            return Angle.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

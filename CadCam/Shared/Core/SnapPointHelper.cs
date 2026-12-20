@@ -14,11 +14,7 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint browsableStartPoint = new(unitPoint_0.X - double_2 / 2.0, unitPoint_0.Y - double_2 / 2.0);
             RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(browsableStartPoint, double_2, double_2));
-            if (RectangleHelper.IsPointInsideRectangle(rectangle, unitPoint_1))
-            {
-                return true;
-            }
-            return false;
+            return RectangleHelper.IsPointInsideRectangle(rectangle, unitPoint_1);
         }
 
         internal static UnitPoint smethod_2(ICanvas icanvas_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0)
@@ -30,14 +26,12 @@ namespace SteelsCAM.CadCam
                 if (icanvas_0 is CommonCanvas wPFCommonCanvas)
                 {
                     ICommand currentCommand = wPFCommonCanvas.GetCurrentCommand();
-                    if (currentCommand != null && (currentCommand is EditNodeCommand || currentCommand is EditDrawingNodesCommand))
+                    if (currentCommand is not null and (EditNodeCommand or EditDrawingNodesCommand))
                     {
                         UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit);
                         if (pointToEdit != UnitPoint.Empty && pointToEdit != UnitPoint.Null && unitPoint.EqualsInPrecision4(pointToEdit))
                         {
-                            UnitPoint unitPoint3 = unitPoint;
-                            unitPoint = unitPoint2;
-                            unitPoint2 = unitPoint3;
+                            (unitPoint2, unitPoint) = (unitPoint, unitPoint2);
                         }
                     }
                 }
@@ -45,24 +39,16 @@ namespace SteelsCAM.CadCam
                 {
                     LineTool lineTool = idrawObject_1 as LineTool;
                     UnitPoint unitPoint4 = LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, bool_0: false);
-                    if (!lineTool.PointInObject(icanvas_0, unitPoint4))
-                    {
-                        return UnitPoint.Empty;
-                    }
-                    return unitPoint4;
+                    return !lineTool.PointInObject(icanvas_0, unitPoint4) ? UnitPoint.Empty : unitPoint4;
                 }
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc)
                 {
                     ArcTool arcTool = idrawObject_1 as ArcTool;
                     double double_ = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, unitPoint);
                     UnitPoint unitPoint5 = smethod_9(double_, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, unitPoint2);
-                    if (!arcTool.PointInObject(icanvas_0, unitPoint5))
-                    {
-                        return UnitPoint.Empty;
-                    }
-                    return unitPoint5;
+                    return !arcTool.PointInObject(icanvas_0, unitPoint5) ? UnitPoint.Empty : unitPoint5;
                 }
-                if (idrawObject_1.ObjectType != CommonEnums.eShape.Arc2 && idrawObject_1.ObjectType != CommonEnums.eShape.Arc3)
+                if (idrawObject_1.ObjectType is not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3)
                 {
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Circle)
                     {
@@ -73,19 +59,19 @@ namespace SteelsCAM.CadCam
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Polygon)
                     {
                         PolygonTool polygonTool = idrawObject_1 as PolygonTool;
-                        List<UnitPoint> list_ = polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Count() - 1).ToList();
+                        List<UnitPoint> list_ = [.. polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Count() - 1)];
                         return smethod_25(list_, unitPoint, unitPoint2, icanvas_0.CoOrdinateSys.GetHitWidth());
                     }
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Rectangle)
                     {
                         RectangleTool rectangleTool = idrawObject_1 as RectangleTool;
-                        List<UnitPoint> list_2 = rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct().ToList();
+                        List<UnitPoint> list_2 = [.. rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct()];
                         return smethod_25(list_2, unitPoint, unitPoint2, icanvas_0.CoOrdinateSys.GetHitWidth());
                     }
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.PolyLine)
                     {
                         PolyLineTool polyLineTool = idrawObject_1 as PolyLineTool;
-                        List<UnitPoint> list_3 = polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct().ToList();
+                        List<UnitPoint> list_3 = [.. polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct()];
                         return smethod_25(list_3, unitPoint, unitPoint2, icanvas_0.CoOrdinateSys.GetHitWidth());
                     }
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Ellipse)
@@ -99,11 +85,7 @@ namespace SteelsCAM.CadCam
                 Arc3Tool arc3Tool = idrawObject_1 as Arc3Tool;
                 double double_3 = LineHelper.LineAngle(arc3Tool.Arc3Param.CenterPoint, unitPoint);
                 UnitPoint unitPoint6 = smethod_9(double_3, arc3Tool.Arc3Param.Radius, arc3Tool.Arc3Param.CenterPoint, unitPoint2);
-                if (!arc3Tool.PointInObject(icanvas_0, unitPoint6))
-                {
-                    return UnitPoint.Empty;
-                }
-                return unitPoint6;
+                return !arc3Tool.PointInObject(icanvas_0, unitPoint6) ? UnitPoint.Empty : unitPoint6;
             }
             return UnitPoint.Empty;
         }
@@ -116,7 +98,7 @@ namespace SteelsCAM.CadCam
                 if (icanvas_0 is CommonCanvas wPFCommonCanvas)
                 {
                     ICommand currentCommand = wPFCommonCanvas.GetCurrentCommand();
-                    if (currentCommand != null && (currentCommand is EditNodeCommand || currentCommand is EditDrawingNodesCommand))
+                    if (currentCommand is not null and (EditNodeCommand or EditDrawingNodesCommand))
                     {
                         UnitPoint pointToEdit = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit);
                         if (pointToEdit != UnitPoint.Empty && pointToEdit != UnitPoint.Null && unitPoint.EqualsInPrecision4(pointToEdit))
@@ -130,24 +112,20 @@ namespace SteelsCAM.CadCam
                     ArcTool arcTool = idrawObject_1 as ArcTool;
                     UnitPoint unitPoint2 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool_0: false);
                     UnitPoint unitPoint3 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool_0: true);
-                    if (PointHelper.Distance(unitPoint_0, unitPoint2).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint3)))
-                    {
-                        return unitPoint2;
-                    }
-                    return unitPoint3;
+                    return PointHelper.Distance(unitPoint_0, unitPoint2).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint3))
+                        ? unitPoint2
+                        : unitPoint3;
                 }
-                if (idrawObject_1.ObjectType != CommonEnums.eShape.Arc2 && idrawObject_1.ObjectType != CommonEnums.eShape.Arc3)
+                if (idrawObject_1.ObjectType is not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3)
                 {
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Circle)
                     {
                         CircleTool circleTool = idrawObject_1 as CircleTool;
                         UnitPoint unitPoint4 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool_0: false);
                         UnitPoint unitPoint5 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool_0: true);
-                        if (PointHelper.Distance(unitPoint_0, unitPoint4).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint5)))
-                        {
-                            return unitPoint4;
-                        }
-                        return unitPoint5;
+                        return PointHelper.Distance(unitPoint_0, unitPoint4).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint5))
+                            ? unitPoint4
+                            : unitPoint5;
                     }
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Ellipse)
                     {
@@ -160,11 +138,9 @@ namespace SteelsCAM.CadCam
                 Arc3Tool arc3Tool = idrawObject_1 as Arc3Tool;
                 UnitPoint unitPoint6 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool_0: false);
                 UnitPoint unitPoint7 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool_0: true);
-                if (PointHelper.Distance(unitPoint_0, unitPoint6).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint7)))
-                {
-                    return unitPoint6;
-                }
-                return unitPoint7;
+                return PointHelper.Distance(unitPoint_0, unitPoint6).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint7))
+                    ? unitPoint6
+                    : unitPoint7;
             }
             return UnitPoint.Empty;
         }
@@ -175,30 +151,22 @@ namespace SteelsCAM.CadCam
             {
                 return UnitPoint.Empty;
             }
-            ShapeHelper.GetStartPoint(idrawObject_0);
+            _ = ShapeHelper.GetStartPoint(idrawObject_0);
             UnitPoint endPoint = ShapeHelper.GetEndPoint(idrawObject_0);
             if (idrawObject_1.ObjectType == CommonEnums.eShape.Line)
             {
                 LineTool lineTool = idrawObject_1 as LineTool;
                 UnitPoint unitPoint = LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, endPoint, bool_0: false);
-                if (!lineTool.PointInObject(icanvas_0, unitPoint))
-                {
-                    return UnitPoint.Empty;
-                }
-                return unitPoint;
+                return !lineTool.PointInObject(icanvas_0, unitPoint) ? UnitPoint.Empty : unitPoint;
             }
             if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc)
             {
                 ArcTool arcTool = idrawObject_1 as ArcTool;
                 double double_ = LineHelper.LineAngle(arcTool.ArcParam.CenterPoint, endPoint);
                 UnitPoint unitPoint2 = smethod_9(double_, arcTool.ArcParam.Radius, arcTool.ArcParam.CenterPoint, endPoint);
-                if (!arcTool.PointInObject(icanvas_0, unitPoint2))
-                {
-                    return UnitPoint.Empty;
-                }
-                return unitPoint2;
+                return !arcTool.PointInObject(icanvas_0, unitPoint2) ? UnitPoint.Empty : unitPoint2;
             }
-            if (idrawObject_1.ObjectType != CommonEnums.eShape.Arc2 && idrawObject_1.ObjectType != CommonEnums.eShape.Arc3)
+            if (idrawObject_1.ObjectType is not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3)
             {
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Circle)
                 {
@@ -209,19 +177,19 @@ namespace SteelsCAM.CadCam
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Polygon)
                 {
                     PolygonTool polygonTool = idrawObject_1 as PolygonTool;
-                    List<UnitPoint> list_ = polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Count() - 1).ToList();
+                    List<UnitPoint> list_ = [.. polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Count() - 1)];
                     return smethod_25(list_, endPoint, endPoint, icanvas_0.CoOrdinateSys.GetHitWidth());
                 }
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Rectangle)
                 {
                     RectangleTool rectangleTool = idrawObject_1 as RectangleTool;
-                    List<UnitPoint> list_2 = rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct().ToList();
+                    List<UnitPoint> list_2 = [.. rectangleTool.GetPolylinePoints(isAllPoints: true).Distinct()];
                     return smethod_25(list_2, endPoint, endPoint, icanvas_0.CoOrdinateSys.GetHitWidth());
                 }
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.PolyLine)
                 {
                     PolyLineTool polyLineTool = idrawObject_1 as PolyLineTool;
-                    List<UnitPoint> list_3 = polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct().ToList();
+                    List<UnitPoint> list_3 = [.. polyLineTool.GetPolylinePoints(isAllPoints: true).Distinct()];
                     return smethod_25(list_3, endPoint, endPoint, icanvas_0.CoOrdinateSys.GetHitWidth());
                 }
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Ellipse)
@@ -235,22 +203,18 @@ namespace SteelsCAM.CadCam
             Arc3Tool arc3Tool = idrawObject_1 as Arc3Tool;
             double double_3 = LineHelper.LineAngle(arc3Tool.Arc3Param.CenterPoint, endPoint);
             UnitPoint unitPoint3 = smethod_9(double_3, arc3Tool.Arc3Param.Radius, arc3Tool.Arc3Param.CenterPoint, endPoint);
-            if (!arc3Tool.PointInObject(icanvas_0, unitPoint3))
-            {
-                return UnitPoint.Empty;
-            }
-            return unitPoint3;
+            return !arc3Tool.PointInObject(icanvas_0, unitPoint3) ? UnitPoint.Empty : unitPoint3;
         }
 
         internal static UnitPoint smethod_5(ICanvas icanvas_0, IDrawObject idrawObject_0, IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_0, double double_2)
         {
             if (idrawObject_0 != null && !ienumerable_0.IsNullOrEmpty())
             {
-                List<UnitPoint> list = new();
-                idrawObject_0.GetBoundingRect();
+                List<UnitPoint> list = [];
+                _ = idrawObject_0.GetBoundingRect();
                 foreach (IDrawObject item in ienumerable_0)
                 {
-                    item.GetBoundingRect();
+                    _ = item.GetBoundingRect();
                     if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && item.ObjectType == CommonEnums.eShape.Line)
                     {
                         UnitPoint unitPoint = smethod_26(idrawObject_0 as LineTool, item as LineTool);
@@ -673,7 +637,7 @@ namespace SteelsCAM.CadCam
 
         internal static UnitPoint smethod_9(double double_2, double double_3, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint unitPoint = CircleHelper.PointOnCircle(unitPoint_0, double_3, double_2, bool_0: true);
             if (unitPoint != UnitPoint.Empty)
             {
@@ -688,11 +652,9 @@ namespace SteelsCAM.CadCam
             {
                 return UnitPoint.Empty;
             }
-            if (PointHelper.Distance(unitPoint_1, list.First()).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_1, list.Last())))
-            {
-                return list.First();
-            }
-            return list.Last();
+            return PointHelper.Distance(unitPoint_1, list.First()).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_1, list.Last()))
+                ? list.First()
+                : list.Last();
         }
 
         private static UnitPoint smethod_25(List<UnitPoint> list_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_2)
@@ -701,7 +663,7 @@ namespace SteelsCAM.CadCam
             {
                 return UnitPoint.Empty;
             }
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
                 int nextIndex = ShapeHelper.GetNextIndex(i, list_0.Count);
@@ -720,16 +682,12 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint iP = UnitPoint.Empty;
             int num = IntersectionHelper.LineLineIntersection(lineTool_0.LineParam, lineTool_1.LineParam, CommonConstants.IntersectionTestTolerance, ref iP);
-            if (num != 1)
-            {
-                return UnitPoint.Empty;
-            }
-            return iP;
+            return num != 1 ? UnitPoint.Empty : iP;
         }
 
         private static List<UnitPoint> smethod_27(LineTool lineTool_0, ArcTool arcTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             if (IntersectionHelper.ArcLineIntersection(arcTool_0.ArcParam, lineTool_0.LineParam, ref iP, ref iP2) == 0)
@@ -743,7 +701,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_28(LineTool lineTool_0, Arc3Tool arc3Tool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             ArcParameter arcParameter = arc3Tool_0.Arc3Param.GetArcParameter();
@@ -758,7 +716,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_29(LineTool lineTool_0, CircleTool circleTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             UnitPoint ciP = UnitPoint.Empty;
@@ -771,13 +729,13 @@ namespace SteelsCAM.CadCam
             list.Add(iP2);
             list.Add(ciP);
             list.Add(ciP2);
-            list.RemoveAll((UnitPoint unitPoint_0) => unitPoint_0 == UnitPoint.Empty);
+            _ = list.RemoveAll(unitPoint_0 => unitPoint_0 == UnitPoint.Empty);
             return list;
         }
 
         private static List<UnitPoint> smethod_30(LineTool lineTool_0, PolyLineTool polyLineTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(polyLineTool_0);
             foreach (LineTool item in list2)
             {
@@ -793,7 +751,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_31(ArcTool arcTool_0, ArcTool arcTool_1)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             if (IntersectionHelper.ArcArcIntersection(arcTool_0.ArcParam, arcTool_1.ArcParam, ref iP, ref iP2) == 0)
@@ -807,7 +765,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_32(ArcTool arcTool_0, Arc3Tool arc3Tool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             ArcParameter arcParam = arcTool_0.ArcParam;
@@ -823,7 +781,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_33(Arc3Tool arc3Tool_0, Arc3Tool arc3Tool_1)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             ArcParameter arcParameter = arc3Tool_0.Arc3Param.GetArcParameter();
@@ -839,7 +797,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_34(ArcTool arcTool_0, CircleTool circleTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             if (IntersectionHelper.CurveCircleIntersection(arcTool_0.ArcParam.GetCurveParameter(), circleTool_0.CircleParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2) == 0)
@@ -853,7 +811,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_35(Arc3Tool arc3Tool_0, CircleTool circleTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint iP = UnitPoint.Empty;
             UnitPoint iP2 = UnitPoint.Empty;
             if (IntersectionHelper.CurveCircleIntersection(arc3Tool_0.Arc3Param.GetArcParameter().GetCurveParameter(), circleTool_0.CircleParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2) == 0)
@@ -867,7 +825,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_36(ArcTool arcTool_0, PolyLineTool polyLineTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(polyLineTool_0);
             foreach (LineTool item in list2)
             {
@@ -884,7 +842,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_37(Arc3Tool arc3Tool_0, PolyLineTool polyLineTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(polyLineTool_0);
             foreach (LineTool item in list2)
             {
@@ -901,7 +859,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_38(CircleTool circleTool_0, PolyLineTool polyLineTool_0)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(polyLineTool_0);
             foreach (LineTool item in list2)
             {
@@ -922,7 +880,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_39(EllipseTool ellipseTool_0, PolyLineTool polyLineTool_0, bool bool_0, bool bool_1)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(polyLineTool_0);
             foreach (LineTool item in list2)
             {
@@ -937,7 +895,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_40(CircleTool circleTool_0, CircleTool circleTool_1)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             UnitPoint p = UnitPoint.Empty;
             UnitPoint p2 = UnitPoint.Empty;
             if (IntersectionHelper.CircleCircleIntersection(circleTool_0.CircleParam, circleTool_1.CircleParam, ref p, ref p2) == 0)
@@ -951,7 +909,7 @@ namespace SteelsCAM.CadCam
 
         private static List<UnitPoint> smethod_41(PolyLineTool polyLineTool_0, PolyLineTool polyLineTool_1)
         {
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             List<LineTool> list2 = PolylineHelper.DividePolyLineToLines(polyLineTool_0);
             List<LineTool> list3 = PolylineHelper.DividePolyLineToLines(polyLineTool_1);
             foreach (LineTool item in list2)
@@ -975,12 +933,12 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            list_0 = list_0.Distinct().ToList();
+            list_0 = [.. list_0.Distinct()];
             foreach (UnitPoint item in list_0.ToList())
             {
                 if (!idrawObject_0.PointInObject(icanvas_0, item))
                 {
-                    list_0.Remove(item);
+                    _ = list_0.Remove(item);
                 }
             }
             return list_0;

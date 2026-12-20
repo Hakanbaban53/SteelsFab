@@ -12,21 +12,12 @@ namespace SteelsCAM.CadCam.Command
     {
         private List<CloseShapeTool> list_0;
 
-        [CompilerGenerated]
-        private OriginDetails originDetails_0;
-
+        [field: CompilerGenerated]
         private OriginDetails _OriginDetails
         {
             [CompilerGenerated]
-            get
-            {
-                return originDetails_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                originDetails_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public MoveOriginCommand()
@@ -95,10 +86,7 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task EditOrigin()
         {
-            if (_OriginDetails == null)
-            {
-                _OriginDetails = new OriginDetails(CurrentCanvas.OriginPoint);
-            }
+            _OriginDetails ??= new OriginDetails(CurrentCanvas.OriginPoint);
             while (await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.MoveOrigin, _OriginDetails))
             {
                 if (_OriginDetails.PickOriginPoint)
@@ -123,7 +111,7 @@ namespace SteelsCAM.CadCam.Command
 
         private List<CloseShapeTool> method_1()
         {
-            List<UsedPortionTool> list = CurrentCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>().ToList();
+            List<UsedPortionTool> list = [.. CurrentCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
             return RemnantHelper.smethod_37(CurrentCanvas.CanvasRect, list);
         }
 
@@ -133,11 +121,7 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint newOriginPoint = _OriginDetails.NewOriginPoint;
             if (!(newOriginPoint.X < canvasRect.Left) && newOriginPoint.X <= canvasRect.Right)
             {
-                if (!(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom)
-                {
-                    return true;
-                }
-                return false;
+                return !(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom;
             }
             return false;
         }
@@ -146,10 +130,7 @@ namespace SteelsCAM.CadCam.Command
         {
             _OriginDetails = null;
             list_0 = null;
-            if (CurrentCanvas != null)
-            {
-                CurrentCanvas.ClearSuggestedSnapPoint();
-            }
+            CurrentCanvas?.ClearSuggestedSnapPoint();
         }
     }
 }

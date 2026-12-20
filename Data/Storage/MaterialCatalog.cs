@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Data;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
@@ -18,7 +17,10 @@ namespace SteelsCAM.Data.Providers
             data = store.Read();
         }
 
-        public MaterialDataSet.MaterialThicknessRow GetThickness(long id) => data.MaterialThickness.FindByMaterialThicknessId(id);
+        public MaterialDataSet.MaterialThicknessRow GetThickness(long id)
+        {
+            return data.MaterialThickness.FindByMaterialThicknessId(id);
+        }
 
         public void SaveThickness(long id, double? thickness, double? offset, long cuttingSpeed)
         {
@@ -33,7 +35,7 @@ namespace SteelsCAM.Data.Providers
             row.CuttingSpeed = cuttingSpeed;
             try
             {
-                store.Save(new[] { row });
+                _ = store.Save(new[] { row });
             }
             catch
             {
@@ -42,6 +44,9 @@ namespace SteelsCAM.Data.Providers
             }
         }
 
-        public void Dispose() => data.Dispose();
+        public void Dispose()
+        {
+            data.Dispose();
+        }
     }
 }

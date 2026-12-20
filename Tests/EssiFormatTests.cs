@@ -15,13 +15,13 @@ namespace SteelsCAM.Tests
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", "standard-reference.mpg");
             ESSIImportExport importer = new();
-            IGrouping<string, EssiCloseShape>[] groups = importer.OpenAllEssiShapes(path).GroupBy(shape => shape.CamShapeId).ToArray();
+            IGrouping<string, EssiCloseShape>[] groups = [.. importer.OpenAllEssiShapes(path).GroupBy(shape => shape.CamShapeId)];
             Assert.Contains(groups, group => string.IsNullOrEmpty(group.Key));
             Assert.Contains(groups, group => group.Key?.Contains('|') == true);
 
             foreach (IGrouping<string, EssiCloseShape> group in groups)
             {
-                Assert.NotNull(importer.ProcessEssiCloseShapeToCreateCamShapes(group.ToList(), true, out _));
+                Assert.NotNull(importer.ProcessEssiCloseShapeToCreateCamShapes([.. group], true, out _));
             }
         }
 

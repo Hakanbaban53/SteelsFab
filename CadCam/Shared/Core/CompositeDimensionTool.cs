@@ -27,14 +27,11 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Dimension;
 
-        public override int MaxDrawingPoints
-        {
-            get => 1;
-        }
+        public override int MaxDrawingPoints => 1;
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            return new List<EndPointsInfo>();
+            return [];
         }
 
         public override EntityObject GetNetDXFEntity()
@@ -46,9 +43,9 @@ namespace SteelsCAM.CadCam
         {
             CompositeDimensionTool clone = new()
             {
-                ShapeParam = DimensionParameter?.CloneParameter() as CompositeDimensionParameter
+                ShapeParam = DimensionParameter?.CloneParameter() as CompositeDimensionParameter,
+                _DimensionType = _DimensionType
             };
-            clone._DimensionType = _DimensionType;
             return clone;
         }
 
@@ -57,11 +54,11 @@ namespace SteelsCAM.CadCam
             return CommonEnums.eDrawObjectMouseDown.Done;
         }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
             DisplayColors colors = target.DisplayBrush.DisplayColor;
             DrawingGroup drawing = CanvasObjectDrawing.Record([this], colors.GetBrush(colors.DimensionColor), strokeWidth);
-            target.DrawAvaloniaLayer(drawing, strokeWidth, Avalonia.Media.EdgeMode.Antialias);
+            target.DrawAvaloniaLayer(drawing, strokeWidth, EdgeMode.Antialias);
         }
 
         public override string GetInfoAsString()
@@ -81,11 +78,7 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            if (DimensionParameter.DimensionObjects.IsNullOrEmpty())
-            {
-                return false;
-            }
-            return DimensionParameter.DimensionObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.GetPointInShape(canvas, point));
+            return !DimensionParameter.DimensionObjects.IsNullOrEmpty() && DimensionParameter.DimensionObjects.Any(idrawObject_0 => idrawObject_0.GetPointInShape(canvas, point));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
@@ -95,7 +88,7 @@ namespace SteelsCAM.CadCam
             {
                 return int_0;
             }
-            DimensionParameter.DimensionObjects.Any((IDrawObject idrawObject_0) => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
+            _ = DimensionParameter.DimensionObjects.Any(idrawObject_0 => (int_0 = idrawObject_0.IsHitPoint(canvas, pointToCheck)) != -1);
             return int_0;
         }
 
@@ -110,7 +103,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            return new UnitPoint[0];
+            return [];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -137,8 +130,8 @@ namespace SteelsCAM.CadCam
         {
             if (DimensionParameter != null && !DimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
-                List<ISnapPoint> list = new();
-                List<UnitPoint> list2 = new();
+                List<ISnapPoint> list = [];
+                List<UnitPoint> list2 = [];
                 foreach (IDrawObject dimensionObject in DimensionParameter.DimensionObjects)
                 {
                     if (dimensionObject.ObjectType != CommonEnums.eShape.Text)
@@ -147,7 +140,7 @@ namespace SteelsCAM.CadCam
                         list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
                     }
                 }
-                list2 = list2.Distinct().ToList();
+                list2 = [.. list2.Distinct()];
                 {
                     foreach (UnitPoint item in list2)
                     {
@@ -165,8 +158,8 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            List<ISnapPoint> list = new();
-            List<UnitPoint> list2 = new();
+            List<ISnapPoint> list = [];
+            List<UnitPoint> list2 = [];
             foreach (IDrawObject dimensionObject in DimensionParameter.DimensionObjects)
             {
                 if (dimensionObject.ObjectType != CommonEnums.eShape.Text)
@@ -175,7 +168,7 @@ namespace SteelsCAM.CadCam
                     list2.Add(ShapeHelper.GetEndPoint(dimensionObject));
                 }
             }
-            list2 = list2.Distinct().ToList();
+            list2 = [.. list2.Distinct()];
             foreach (UnitPoint item in list2)
             {
                 list.Add(new VertextSnapPoint(this, item));
@@ -195,11 +188,7 @@ namespace SteelsCAM.CadCam
         public bool IsAssociated(IDrawObject idrawObject_0)
         {
             DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject_0);
-            if (dimensionOwnerDetail == null)
-            {
-                return false;
-            }
-            return true;
+            return dimensionOwnerDetail != null;
         }
 
         public void UpdateOwnerObject(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
@@ -225,7 +214,7 @@ namespace SteelsCAM.CadCam
                 List<DimensionOwnerDetail> list = method_1(idrawObject_0);
                 if (!list.IsNullOrEmpty())
                 {
-                    list.ForEach((DimensionOwnerDetail dimensionOwnerDetail_0) =>
+                    list.ForEach(dimensionOwnerDetail_0 =>
                     {
                         dimensionOwnerDetail_0.OwnerObject = idrawObject_1;
                     });
@@ -278,7 +267,7 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string_0);
-            List<IDrawObject> list = DimensionParameter.DimensionObjects.ToList();
+            List<IDrawObject> list = [.. DimensionParameter.DimensionObjects];
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
@@ -334,11 +323,9 @@ namespace SteelsCAM.CadCam
 
         private List<DimensionOwnerDetail> method_1(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0 != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
-            {
-                return DimensionParameter.DimensionOwnerDetails.Where((DimensionOwnerDetail dimensionOwnerDetail_0) => dimensionOwnerDetail_0.OwnerObject == idrawObject_0).ToList();
-            }
-            return null;
+            return idrawObject_0 != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty()
+                ? [.. DimensionParameter.DimensionOwnerDetails.Where((DimensionOwnerDetail dimensionOwnerDetail_0) => dimensionOwnerDetail_0.OwnerObject == idrawObject_0)]
+                : null;
         }
     }
 }

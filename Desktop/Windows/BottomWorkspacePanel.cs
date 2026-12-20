@@ -50,7 +50,11 @@ namespace SteelsCAM.Desktop
             });
             camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
 
-            void Run(EventHandler<RoutedEventArgs> command) => Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
+            void Run(EventHandler<RoutedEventArgs> command)
+            {
+                Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
+            }
+
             camWorkspacePanel.AddPartRequested += () => Run(btnAddPart_Click);
             camWorkspacePanel.AddSheetRequested += () => Run(CamAddSheet_Click);
             camWorkspacePanel.DeleteSheetRequested += () => Run(async (_, _) => await DeleteSelectedCamSheets());
@@ -84,21 +88,20 @@ namespace SteelsCAM.Desktop
                     return [];
                 }
 
-                List<string> paths = files.Select(file => file.TryGetLocalPath()).ToList();
-                if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
-                {
-                    return !IsCamBusy && paths.All(path => File.Exists(path) &&
-                        FileManager.HasSupportedExtension(path, AddPart.SupportedPartFileTypes())) ? paths : [];
-                }
-
-                return paths.Count == 1 && File.Exists(paths[0]) &&
+                List<string> paths = [.. files.Select(file => file.TryGetLocalPath())];
+                return CurrentAppMode == CommonEnums.eApplicationMode.CAM
+                    ? !IsCamBusy && paths.All(path => File.Exists(path) &&
+                        FileManager.HasSupportedExtension(path, AddPart.SupportedPartFileTypes())) ? paths : []
+                    : paths.Count == 1 && File.Exists(paths[0]) &&
                     (GCodeProgram.IsProgramExtension(paths[0]) || Path.GetExtension(paths[0]).ToLowerInvariant()
                         is ".dxf" or ".jpeg" or ".jpg" or ".gif" or ".png" or ".bmp")
                     ? paths : [];
             }
 
-            void OnDragOver(object sender, DragEventArgs e) =>
+            void OnDragOver(object sender, DragEventArgs e)
+            {
                 e.DragEffects = SupportedPaths(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+            }
 
             AvaloniaDragDrop.SetAllowDrop(workspace, true);
             AvaloniaDragDrop.AddDragEnterHandler(workspace, OnDragOver);
@@ -185,7 +188,7 @@ namespace SteelsCAM.Desktop
         private void ToggleOrthogonalMode()
         {
             CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
-            canvas.HandleDrawingKeyDown(DrawingKey.F8, DrawingModifiers.None);
+            _ = canvas.HandleDrawingKeyDown(DrawingKey.F8, DrawingModifiers.None);
             UpdateInteractionModes();
         }
 
@@ -250,7 +253,7 @@ namespace SteelsCAM.Desktop
         private void ResetBottomCoordinates()
         {
             CommonCanvas drawing = CurrentAppMode == CommonEnums.eApplicationMode.CAD
-                ? (CommonCanvas)cadCanvas : camCanvas;
+                ? cadCanvas : camCanvas;
             if (drawingStatusBar != null && drawing?.ConfigurationSettings != null)
             {
                 method_14(0.0, 0.0, drawing.ConfigurationSettings.MeasurementUnit);
@@ -308,7 +311,7 @@ namespace SteelsCAM.Desktop
             }
 
             DrawingCanvasControl canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
-                ? (CadCam.Rendering.DrawingCanvasControl)cadCanvasDx : camCanvasDx;
+                ? cadCanvasDx : camCanvasDx;
             double scale = canvas?.GetZoomValue() ?? 1.0;
             drawingStatusBar.SetZoomText((scale * 100).ToString("0.##", CultureInfo.CurrentUICulture) + "%");
         }

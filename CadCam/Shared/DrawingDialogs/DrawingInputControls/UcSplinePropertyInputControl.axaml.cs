@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         private void method_3(int int_0)
         {
-            List<int> list = new();
+            List<int> list = [];
             for (int i = 0; i < int_0; i++)
             {
                 list.Add(i + 1);

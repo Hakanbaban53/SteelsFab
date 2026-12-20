@@ -29,9 +29,15 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        internal void FocusCloseButton() => CloseButton.Focus();
+        internal void FocusCloseButton()
+        {
+            _ = CloseButton.Focus();
+        }
 
-        private void CloseDialog(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void CloseDialog(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private void ShowHardwareInformation(object sender, RoutedEventArgs e)
         {

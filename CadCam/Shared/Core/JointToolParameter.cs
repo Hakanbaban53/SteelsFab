@@ -11,12 +11,12 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                List<UnitPoint> list = new();
+                List<UnitPoint> list = [];
                 for (int i = 0; i < mDrawingObjects.Count; i++)
                 {
                     list.AddRange(mDrawingObjects[i].ShapeParam.Points);
                 }
-                return list.ToArray();
+                return [.. list];
             }
             set
             {
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
 
         public override void AddOffset(UnitPoint offset)
         {
-            Parallel.ForEach(mDrawingObjects, (IDrawObject idrawObject_0) =>
+            _ = Parallel.ForEach(mDrawingObjects, idrawObject_0 =>
             {
                 idrawObject_0.ShapeParam.AddOffset(offset);
             });

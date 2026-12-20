@@ -9,21 +9,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcEditArcInputControl : UcArcInputControlBase
     {
-        [CompilerGenerated]
-        private CommandEnums.CommandStatusExtended commandStatusExtended_0;
-
+        [field: CompilerGenerated]
         private CommandEnums.CommandStatusExtended _CommandStatus
         {
             [CompilerGenerated]
-            get
-            {
-                return commandStatusExtended_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                commandStatusExtended_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcEditArcInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
@@ -40,21 +31,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            switch (_CommandStatus)
+            _ = _CommandStatus switch
             {
-                default:
-                    txtCenterPointX.Focus();
-                    break;
-                case CommandEnums.CommandStatusExtended.Step2:
-                    txtRadius.Focus();
-                    break;
-                case CommandEnums.CommandStatusExtended.Step3:
-                    txtStartAngle.Focus();
-                    break;
-                case CommandEnums.CommandStatusExtended.Step4:
-                    txtEndAngle.Focus();
-                    break;
-            }
+                CommandEnums.CommandStatusExtended.Step2 => txtRadius.Focus(),
+                CommandEnums.CommandStatusExtended.Step3 => txtStartAngle.Focus(),
+                CommandEnums.CommandStatusExtended.Step4 => txtEndAngle.Focus(),
+                _ => txtCenterPointX.Focus(),
+            };
         }
 
         private void txtCenterPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -175,7 +158,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return mousePoint;
             }
-            if (!(drawingObject.ShapeParam is ArcParameter arcParameter))
+            if (drawingObject.ShapeParam is not ArcParameter arcParameter)
             {
                 return mousePoint;
             }
@@ -218,11 +201,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Radius.Status != CommandEnums.InputPropertyStatus.Locked && StartAngle.Status != CommandEnums.InputPropertyStatus.Locked && EndAngle.Status != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return Radius.Status == CommandEnums.InputPropertyStatus.Locked || StartAngle.Status == CommandEnums.InputPropertyStatus.Locked || EndAngle.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

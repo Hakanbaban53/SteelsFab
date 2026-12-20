@@ -4,47 +4,27 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
     {
         public static bool IsValidStartEndPoint(double xs, double ys, double xe, double ye)
         {
-            if (IsValidStartPoint(xs, ys))
-            {
-                return IsValidEndPoint(xe, ye);
-            }
-            return false;
+            return IsValidStartPoint(xs, ys) && IsValidEndPoint(xe, ye);
         }
 
         public static bool IsValidStartPoint(double xs, double ys)
         {
-            if (IsValidValue(xs))
-            {
-                return IsValidValue(ys);
-            }
-            return false;
+            return IsValidValue(xs) && IsValidValue(ys);
         }
 
         public static bool IsValidUnitPoint(UnitPoint up)
         {
-            if (IsValidValue(up.X) && IsValidValue(up.Y))
-            {
-                return !up.IsNullOrEmpty();
-            }
-            return false;
+            return IsValidValue(up.X) && IsValidValue(up.Y) && !up.IsNullOrEmpty();
         }
 
         public static bool IsValidEndPoint(double xe, double ye)
         {
-            if (IsValidValue(xe))
-            {
-                return IsValidValue(ye);
-            }
-            return false;
+            return IsValidValue(xe) && IsValidValue(ye);
         }
 
         public static bool IsValidValue(double valueTocheck)
         {
-            if (!double.IsNaN(valueTocheck))
-            {
-                return !double.IsInfinity(valueTocheck);
-            }
-            return false;
+            return !double.IsNaN(valueTocheck) && !double.IsInfinity(valueTocheck);
         }
 
         public static bool IsNegative(double number)

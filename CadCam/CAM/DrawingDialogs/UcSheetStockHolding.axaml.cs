@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcSheetStockHolding : UserControl, IDisposable
     {
         private readonly CamCanvas wpfcamCanvas_0;
-        private ObservableCollection<SheetStockDetails> observableCollection_0 = new();
+        private ObservableCollection<SheetStockDetails> observableCollection_0 = [];
         private CancellationTokenSource archiveCancellation;
         private SheetStockDetails sheetStockDetails_0;
         private SheetInfo previewSheet;
@@ -50,14 +50,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucsheetstockholding");
             Resources["NoDataFound"] = LocalizedText.Get("Wpf.ucdesktopfolderbrowser.NoDataFound");
-            string[] headers = new[] { "Name", "Material", "MaterialType", "Thickness", "Dimension", "Quantity", "Remnant" };
+            string[] headers = ["Name", "Material", "MaterialType", "Thickness", "Dimension", "Quantity", "Remnant"];
             for (int i = 0; i < headers.Length; i++)
             {
                 dgSheetStock.Columns[i + 1].Header = ResourceText(headers[i]);
             }
         }
 
-        private string ResourceText(string key) => (string)Resources[key];
+        private string ResourceText(string key)
+        {
+            return (string)Resources[key];
+        }
 
         public List<string> GetSelectedSheets()
         {
@@ -67,12 +70,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             sheetStockDetails_0 = selected;
-            SelectedSheetStockList = dgSheetStock.SelectedItems.OfType<SheetStockDetails>().ToList();
+            SelectedSheetStockList = [.. dgSheetStock.SelectedItems.OfType<SheetStockDetails>()];
             string directory = ApplicationExtensions.SheetStockHoldingDirectory();
-            return SelectedSheetStockList.Select(sheet => Path.Combine(directory, Path.GetFileName(sheet.SheetFilePath))).ToList();
+            return [.. SelectedSheetStockList.Select(sheet => Path.Combine(directory, Path.GetFileName(sheet.SheetFilePath)))];
         }
 
-        public int GetMaterialThicknessId() => sheetStockDetails_0?.MaterialThicknessId ?? -1;
+        public int GetMaterialThicknessId()
+        {
+            return sheetStockDetails_0?.MaterialThicknessId ?? -1;
+        }
 
         private async Task method_0()
         {
@@ -139,7 +145,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             string directory = ApplicationExtensions.SheetStockHoldingDirectory();
             File.Delete(Path.Combine(directory, Path.GetFileName(selected.SheetFilePath)));
             File.Delete(Path.Combine(directory, selected.Code + ".ssh"));
-            observableCollection_0.Remove(selected);
+            _ = observableCollection_0.Remove(selected);
             dgSheetStock.SelectedIndex = Math.Min(index, observableCollection_0.Count - 1);
         }
 
@@ -172,7 +178,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void Preview_SizeChanged(object sender, SizeChangedEventArgs e) => RenderPreview();
+        private void Preview_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            RenderPreview();
+        }
 
         internal void RenderPreview()
         {
@@ -205,12 +214,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private static List<SheetStockDetails> smethod_0()
         {
             DirectoryInfo directory = new(ApplicationExtensions.SheetStockHoldingDirectory());
-            return directory.GetFiles("*.ssh").OrderBy(file => file.LastWriteTime)
+            return [.. directory.GetFiles("*.ssh").OrderBy(file => file.LastWriteTime)
                 .Where(file => File.Exists(file.FullName))
-                .Select(file => smethod_1(file.FullName)).Where(sheet => sheet != null).ToList();
+                .Select(file => smethod_1(file.FullName)).Where(sheet => sheet != null)];
         }
 
-        private static SheetStockDetails smethod_1(string path) => SerializationHelper.ProtoDeserialize<SheetStockDetails>(path);
+        private static SheetStockDetails smethod_1(string path)
+        {
+            return SerializationHelper.ProtoDeserialize<SheetStockDetails>(path);
+        }
 
         private async void btnImport_Click(object sender, RoutedEventArgs e)
         {
@@ -303,7 +315,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             FileInfo[] files = new DirectoryInfo(ApplicationExtensions.SheetStockHoldingDirectory()).GetFiles();
             if (files.Length == 0)
             {
-                ShowMessage(ResourceText("NoSheetStocksFound"), title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+                _ = ShowMessage(ResourceText("NoSheetStocksFound"), title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -408,7 +420,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     await afterOperation();
                 }
 
-                ShowMessage(completed, title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                _ = ShowMessage(completed, title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 if (refresh)
                 {
                     await method_0();
@@ -422,7 +434,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ExceptionHelper.LogError(error);
                 if (!disposed)
                 {
-                    ShowMessage(CommonFunction.GetUIMessage("OperationCancelled"), title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+                    _ = ShowMessage(CommonFunction.GetUIMessage("OperationCancelled"), title, MessageBoxButtons.Ok, MessageBoxIcon.Warning);
                 }
             }
             finally
@@ -451,7 +463,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             dgSheetStock.IsEnabled = btnImport.IsEnabled = btnExport.IsEnabled = true;
         }
 
-        private void ReportProgress(double progress, string fileName) => Dispatcher.UIThread.Post(() =>
+        private void ReportProgress(double progress, string fileName)
+        {
+            Dispatcher.UIThread.Post(() =>
         {
             if (!disposed)
             {
@@ -460,10 +474,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 busyMessage.Text = fileName;
             }
         });
+        }
 
-        private MessageBoxResult ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon) =>
-            TopLevel.GetTopLevel(this) is Window owner ? DialogHelper.ShowMessage(owner, message, title, buttons, icon)
+        private MessageBoxResult ShowMessage(string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
+        {
+            return TopLevel.GetTopLevel(this) is Window owner ? DialogHelper.ShowMessage(owner, message, title, buttons, icon)
                 : Common.ShowMessage(message, title, buttons, icon);
+        }
 
         public void Dispose()
         {
@@ -482,7 +499,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             string text = ApplicationExtensions.SheetStockHoldingDirectory();
             DirectoryInfo directoryInfo = new(string_1);
-            List<FileInfo> list = directoryInfo.GetFiles(string.Format("*{0}", ".SSH".ToLower())).ToList();
+            List<FileInfo> list = [.. directoryInfo.GetFiles(string.Format("*{0}", ".SSH".ToLower()))];
             int num = 0;
             int count = list.Count;
             foreach (FileInfo item in list)
@@ -516,7 +533,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 sheetStockDetails.SheetFilePath = text3;
                 string text5 = Path.Combine(text, text2);
-                SerializationHelper.ProtoSerialize(sheetStockDetails, text5);
+                _ = SerializationHelper.ProtoSerialize(sheetStockDetails, text5);
                 num++;
             }
         }

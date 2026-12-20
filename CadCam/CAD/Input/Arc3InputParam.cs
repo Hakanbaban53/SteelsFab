@@ -3,16 +3,13 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms
 {
-    public class Arc3InputParam : BaseInputParam<Arc3Parameter>, INotifyPropertyChanged
+    public class Arc3InputParam(Arc3Parameter arcParam) : BaseInputParam<Arc3Parameter>(arcParam), INotifyPropertyChanged
     {
         [LocCategory("")]
         [LocalizedDisplayName("StartAngle")]
         public double StartAngle
         {
-            get
-            {
-                return shapeParam.StartAngle;
-            }
+            get => shapeParam.StartAngle;
             set
             {
                 shapeParam.StartAngle = value;
@@ -25,10 +22,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double EndAngle
         {
-            get
-            {
-                return shapeParam.EndAngle;
-            }
+            get => shapeParam.EndAngle;
             set
             {
                 shapeParam.EndAngle = value;
@@ -41,10 +35,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("CenterPoint", "-X")]
         public double Xc
         {
-            get
-            {
-                return shapeParam.CenterPoint.X;
-            }
+            get => shapeParam.CenterPoint.X;
             set
             {
                 UnitPoint centerPoint = shapeParam.CenterPoint;
@@ -59,10 +50,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Yc
         {
-            get
-            {
-                return shapeParam.CenterPoint.Y;
-            }
+            get => shapeParam.CenterPoint.Y;
             set
             {
                 UnitPoint centerPoint = shapeParam.CenterPoint;
@@ -78,10 +66,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocalizedDisplayName("Radius")]
         public double Radius
         {
-            get
-            {
-                return shapeParam.Radius;
-            }
+            get => shapeParam.Radius;
             set
             {
                 shapeParam.Radius = value;
@@ -91,7 +76,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
                 UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_2, value, bool_0: false);
                 double double_3 = LineHelper.LineAngleR(shapeParam.CenterPoint, shapeParam.P3, 0.0);
                 UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_3, value, bool_0: false);
-                shapeParam.Points = new UnitPoint[3] { unitPoint, unitPoint2, unitPoint3 };
+                shapeParam.Points = [unitPoint, unitPoint2, unitPoint3];
                 NotifyAll();
             }
         }
@@ -111,10 +96,5 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("COORDINATES")]
         [LocalizedDisplayName("EndPoint", "-Y")]
         public double Ye => shapeParam.P3.Y;
-
-        public Arc3InputParam(Arc3Parameter arcParam)
-            : base(arcParam)
-        {
-        }
     }
 }

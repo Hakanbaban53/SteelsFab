@@ -13,29 +13,15 @@ namespace SteelsCAM.CadCam
         public UnitPoint StartPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
         public UnitPoint EndPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_1 = value;
-            }
+            get => unitPoint_1; [CompilerGenerated]
+            set => unitPoint_1 = value;
         }
 
         public RectangleWithStartAndEndPoint(UnitPoint unitPoint_2, UnitPoint unitPoint_3)

@@ -29,13 +29,18 @@ namespace SteelsCAM.Pipe
         internal int Drawing => drawing;
         internal PipeConnection.Template? ConnectionTemplate => connectionTemplate;
 
-        internal PipePreviewPart[] BuildModel() => ConnectionTemplate is { } connection
+        internal PipePreviewPart[] BuildModel()
+        {
+            return ConnectionTemplate is { } connection
             ? PipeConnection.BuildDefaultModel(connection)
             : PipeCatalogArt.Drawing(Drawing);
+        }
 
-        internal static bool Matches(string title, bool connection, string query, int category) =>
-            (category <= 0 || connection == (category == 2)) &&
+        internal static bool Matches(string title, bool connection, string query, int category)
+        {
+            return (category <= 0 || connection == (category == 2)) &&
             (query.Length == 0 || CultureInfo.CurrentUICulture.CompareInfo.IndexOf(title, query,
                 CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0);
+        }
     }
 }

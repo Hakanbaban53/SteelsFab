@@ -14,66 +14,40 @@ namespace SteelsCAM.CadCam.Command
 {
     public class RotateCadCommand : BaseCommand
     {
-        private List<IDrawObject> list_0 = new();
+        private List<IDrawObject> list_0 = [];
 
-        private List<CompositeDimensionTool> list_1 = new();
+        private List<CompositeDimensionTool> list_1 = [];
 
-        private List<IDrawObject> list_2 = new();
+        private List<IDrawObject> list_2 = [];
 
         private double double_0 = double.NaN;
 
         private UcDrawingInputControlBase ucDrawingInputControlBase_0;
         private bool enteringAngle;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
         [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
+        [field: CompilerGenerated]
         private double _ReferenceLineAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private double _RotationAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         private UnitPoint _ReferencePoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_1 = value;
-            }
+            get => unitPoint_1; [CompilerGenerated]
+            set => unitPoint_1 = value;
         }
 
         public RotateCadCommand()
@@ -183,13 +157,13 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_1()
         {
-            List<IDrawObject> list = CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension).ToList();
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension)];
             if (list.IsNullOrEmpty())
             {
                 return;
             }
             List<CompositeDimensionTool> allDimensionShapes = CurrentCanvas.GetAllDimensionShapes();
-            Dictionary<CompositeDimensionTool, object> dictionary = new();
+            Dictionary<CompositeDimensionTool, object> dictionary = [];
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
@@ -230,10 +204,7 @@ namespace SteelsCAM.CadCam.Command
                     double_0 = LineHelper.LineAngle(GuideLine.LineParam.StartPoint, GuideLine.LineParam.EndPoint);
                 }
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                if (ucDrawingInputControlBase_0 != null)
-                {
-                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, null);
-                }
+                ucDrawingInputControlBase_0?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, null);
             }
             else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
@@ -254,16 +225,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                 Rotation rotation = new() { Degree = Math.Round(double_0, 0) };
-                bool accepted;
-                if (CurrentCanvas.PresentPropertyGrid != null)
-                {
-                    accepted = await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RotateWithAngle, rotation);
-                }
-                else
-                {
-                    accepted = new FrmInputDialog { SelectedObject = rotation }.ShowModal();
-                }
-
+                bool accepted = CurrentCanvas.PresentPropertyGrid != null
+                    ? await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RotateWithAngle, rotation)
+                    : new FrmInputDialog { SelectedObject = rotation }.ShowModal();
                 if (CurrentCanvas.CurrentCommand != this)
                 {
                     return false;
@@ -371,8 +335,8 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UpdateRTree();
             CurrentCanvas.SetCommand(new NoneCommand());
             CurrentCanvas.DoInvalidate();
-            list_0 = new List<IDrawObject>();
-            list_1 = new List<CompositeDimensionTool>();
+            list_0 = [];
+            list_1 = [];
         }
 
         private void method_15()
@@ -380,13 +344,13 @@ namespace SteelsCAM.CadCam.Command
             DeleteGuideLine();
             ucDrawingInputControlBase_0 = null;
             CurrentCanvas.DataModel.ClearTemporaryLayer();
-            CurrentCanvas.DataModel.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+            CurrentCanvas.DataModel.DrawingObjects.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.IsRotateObject = false;
             });
-            list_0 = new List<IDrawObject>();
-            list_1 = new List<CompositeDimensionTool>();
-            list_2 = new List<IDrawObject>();
+            list_0 = [];
+            list_1 = [];
+            list_2 = [];
         }
 
     }

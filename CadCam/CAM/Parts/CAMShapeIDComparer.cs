@@ -10,20 +10,12 @@ namespace SteelsCAM.CadCam
             {
                 return true;
             }
-            if (!ReferenceEquals(x, null) && !ReferenceEquals(y, null))
-            {
-                return x.Id == y.Id;
-            }
-            return false;
+            return !ReferenceEquals(x, null) && !ReferenceEquals(y, null) && x.Id == y.Id;
         }
 
         public int GetHashCode(CAMShapeTool obj)
         {
-            if (!ReferenceEquals(obj, null))
-            {
-                return obj.Id.GetHashCode();
-            }
-            return 0;
+            return !ReferenceEquals(obj, null) ? obj.Id.GetHashCode() : 0;
         }
     }
 }

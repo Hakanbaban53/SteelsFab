@@ -16,9 +16,9 @@ namespace DXFLibrary
         private const int HeaderProbeBytes = 64 * 1024;
         private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252);
 
-        private List<string> list_0 = new();
+        private readonly List<string> list_0 = [];
         // Retain the common groups even when an entity-specific reader has no use for them.
-        private readonly Dictionary<int, EntityDisplayAttributes> entityAttributes = new();
+        private readonly Dictionary<int, EntityDisplayAttributes> entityAttributes = [];
         private EntityDisplayAttributes currentEntityAttributes;
         private int entityAttributeOffset;
         private bool readingProductionRole;
@@ -27,7 +27,7 @@ namespace DXFLibrary
 
         private bool bool_0;
 
-        private int int_0 = 100000;
+        private readonly int int_0 = 100000;
 
         private int int_1;
 
@@ -46,10 +46,7 @@ namespace DXFLibrary
         public int CurrentLineNumber
         {
             [CompilerGenerated]
-            get
-            {
-                return int_2;
-            }
+            get => int_2;
             [CompilerGenerated]
             set
             {
@@ -84,7 +81,7 @@ namespace DXFLibrary
                 if (num >= list_0.Count)
                 {
                     CurrentLineNumber = list_0.Count - CurrentLineNumber - 1;
-                    string item = list_0[list_0.Count - 1];
+                    string item = list_0[^1];
                     if (bool_0 || !ReadLines())
                     {
                         throw new InvalidDataException("The DXF file ended before its EOF marker.");
@@ -95,11 +92,9 @@ namespace DXFLibrary
                         entityAttributeOffset = 1;
                     }
                 }
-                if (CurrentLineNumber + 1 >= list_0.Count)
-                {
-                    throw new InvalidDataException("The DXF file ended before its EOF marker.");
-                }
-                return list_0[CurrentLineNumber + 1];
+                return CurrentLineNumber + 1 >= list_0.Count
+                    ? throw new InvalidDataException("The DXF file ended before its EOF marker.")
+                    : list_0[CurrentLineNumber + 1];
             }
         }
 
@@ -111,7 +106,7 @@ namespace DXFLibrary
             readCancellation = cancellationToken;
             readCancellation.ThrowIfCancellationRequested();
             stream_0 = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
-            ReadLines();
+            _ = ReadLines();
         }
 
         public static Document Read(Stream stream, CancellationToken cancellationToken = default)
@@ -124,15 +119,10 @@ namespace DXFLibrary
             Reader reader = new() { stream_0 = stream, leaveOpen = true, readCancellation = cancellationToken };
             try
             {
-                reader.ReadLines();
+                _ = reader.ReadLines();
                 bool valid = reader.ReadDrawing();
                 cancellationToken.ThrowIfCancellationRequested();
-                if (!valid)
-                {
-                    throw new InvalidDataException("The file is not a supported DXF drawing.");
-                }
-
-                return reader.D;
+                return !valid ? throw new InvalidDataException("The file is not a supported DXF drawing.") : reader.D;
             }
             finally
             {
@@ -147,10 +137,7 @@ namespace DXFLibrary
             {
                 return false;
             }
-            if (streamReader_0 == null)
-            {
-                streamReader_0 = OpenGroupReader(stream_0);
-            }
+            streamReader_0 ??= OpenGroupReader(stream_0);
             list_0.Clear();
             entityAttributes.Clear();
             entityAttributeOffset = 0;
@@ -238,22 +225,19 @@ namespace DXFLibrary
                     readingProductionRole = value.SequenceEqual(EntityDisplayAttributes.ProductionRoleApplication);
                     break;
                 case "1070" when currentEntityAttributes != null && readingProductionRole:
-                    if (short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short role)
-                        && Enum.IsDefined((ProductionRole)role))
-                    {
-                        currentEntityAttributes.ProductionRole = (ProductionRole)role;
-                    }
-                    else
-                    {
-                        currentEntityAttributes.ProductionRole = ProductionRole.Excluded;
-                    }
+                    currentEntityAttributes.ProductionRole = short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out short role)
+                        && Enum.IsDefined((ProductionRole)role)
+                        ? (ProductionRole)role
+                        : ProductionRole.Excluded;
 
                     readingProductionRole = false;
                     break;
             }
 
-            static bool IsNonzero(ReadOnlySpan<char> flag) =>
-                short.TryParse(flag, NumberStyles.Integer, CultureInfo.InvariantCulture, out short number) && number != 0;
+            static bool IsNonzero(ReadOnlySpan<char> flag)
+            {
+                return short.TryParse(flag, NumberStyles.Integer, CultureInfo.InvariantCulture, out short number) && number != 0;
+            }
         }
 
         internal static bool TryReadTrueColor(ReadOnlySpan<char> value, out int rgb)
@@ -370,11 +354,8 @@ namespace DXFLibrary
 
         public void CloseFile()
         {
-            if (streamReader_0 != null)
-            {
-                streamReader_0.Dispose();
-                streamReader_0 = null;
-            }
+            streamReader_0?.Dispose();
+            streamReader_0 = null;
             if (stream_0 != null)
             {
                 if (!leaveOpen)
@@ -452,22 +433,27 @@ namespace DXFLibrary
         partial void ReportInvalidFormat();
         partial void ReportReadError(Exception error);
 
-        internal static float ReadSingle(string value) => float.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
-        internal static bool TryReadDouble(string value, out double number) =>
-            double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+        internal static float ReadSingle(string value)
+        {
+            return float.Parse(value, NumberStyles.Float, CultureInfo.InvariantCulture);
+        }
+
+        internal static bool TryReadDouble(string value, out double number)
+        {
+            return double.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+        }
 
         internal double ReadFiniteCoordinate(string entity, string value)
         {
-            if (!TryReadDouble(value, out double coordinate) || !double.IsFinite(coordinate))
-            {
-                throw InvalidCoordinate(entity, FileLineNumber, value);
-            }
-
-            return coordinate;
+            return !TryReadDouble(value, out double coordinate) || !double.IsFinite(coordinate)
+                ? throw InvalidCoordinate(entity, FileLineNumber, value)
+                : coordinate;
         }
 
-        internal static InvalidDataException InvalidCoordinate(string entity, int line, string value) =>
-            new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidCoordinate"), entity, line, value));
+        internal static InvalidDataException InvalidCoordinate(string entity, int line, string value)
+        {
+            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidCoordinate"), entity, line, value));
+        }
 
         internal void RequireZeroDepth(string entity, string value)
         {
@@ -487,8 +473,10 @@ namespace DXFLibrary
             }
         }
 
-        internal static InvalidDataException InvalidPolyline(string entity, int line) =>
-            new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.PolylineDefinition"), entity, line));
+        internal static InvalidDataException InvalidPolyline(string entity, int line)
+        {
+            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.PolylineDefinition"), entity, line));
+        }
 
         private bool method_1()
         {
@@ -503,11 +491,7 @@ namespace DXFLibrary
         public bool IsSectionByCurrentLine(CommonEnums.eDXFSections eDXFSections_0)
         {
             string text = eDXFSections_0.ToString();
-            if (CurrentLineString.Length == text.Length)
-            {
-                return CurrentLineString == text;
-            }
-            return false;
+            return CurrentLineString.Length == text.Length && CurrentLineString == text;
         }
 
         public bool IsElementNumberOnCurrentLine(CommonEnums.eDXFSections eDXFSections_0)
@@ -543,7 +527,7 @@ namespace DXFLibrary
                 {
                     return false;
                 }
-                if (result > 999 && result < 1072)
+                if (result is > 999 and < 1072)
                 {
                     return true;
                 }
@@ -568,10 +552,10 @@ namespace DXFLibrary
             {
                 return;
             }
-            char[] char_ = new char[2] { ':', ',' };
+            char[] char_ = [':', ','];
             try
             {
-                string[] array = string_1.Split(new char[1] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+                string[] array = string_1.Split(['|'], StringSplitOptions.RemoveEmptyEntries);
                 if (array.Length <= 0)
                 {
                     return;
@@ -615,11 +599,7 @@ namespace DXFLibrary
 
         private string[] method_2(string string_1, char[] char_0)
         {
-            if (!string.IsNullOrEmpty(string_1))
-            {
-                return string_1.Split(char_0, StringSplitOptions.RemoveEmptyEntries);
-            }
-            return null;
+            return !string.IsNullOrEmpty(string_1) ? string_1.Split(char_0, StringSplitOptions.RemoveEmptyEntries) : null;
         }
 
     }

@@ -96,8 +96,8 @@ namespace SteelsCAM.CadCam
                 }
                 return smethod_8(collisionStatus2, closeShapeTool_1.CenterOfGravityPoint.Y, circleParameter4.Radius, closeShapeTool_1.DistanceOffset.Y);
             }
-            List<Edge> list = new();
-            List<Edge> list2 = new();
+            List<Edge> list = [];
+            List<Edge> list2 = [];
             List<Edge> edges = closeShapeTool_0.Edges;
             List<Edge> edges2 = closeShapeTool_1.Edges;
             int count = edges.Count;
@@ -297,12 +297,12 @@ namespace SteelsCAM.CadCam
             rectangleF_0.Inflate(double_0, double_0);
             RectangleF rectangleF_1 = closeShapeTool_0.BoundingBox;
             rectangleF_1.Inflate(double_0, double_0);
-            IEnumerable<Edge> enumerable = closeShapeTool_1.Edges.Where((Edge edge_0) => smethod_1(rectangleF_1, edge_0));
-            IEnumerable<Edge> source = closeShapeTool_0.Edges.Where((Edge edge_0) => smethod_1(rectangleF_0, edge_0));
+            IEnumerable<Edge> enumerable = closeShapeTool_1.Edges.Where(edge_0 => smethod_1(rectangleF_1, edge_0));
+            IEnumerable<Edge> source = closeShapeTool_0.Edges.Where(edge_0 => smethod_1(rectangleF_0, edge_0));
             foreach (Edge item in enumerable)
             {
                 RectangleF rectangleF_2 = ScreenUtils.GetRectInflated(item.StartPoint, item.EndPoint, double_0);
-                IEnumerable<Edge> enumerable2 = source.Where((Edge edge_0) => smethod_1(rectangleF_2, edge_0));
+                IEnumerable<Edge> enumerable2 = source.Where(edge_0 => smethod_1(rectangleF_2, edge_0));
                 foreach (Edge item2 in enumerable2)
                 {
                     if (!(LineHelper.FindDistanceBetweenSegments(item.StartPoint, item.EndPoint, item2.StartPoint, item2.EndPoint) >= double_0))
@@ -316,9 +316,11 @@ namespace SteelsCAM.CadCam
 
         private static PolygonCollisionResult smethod_7(CollisionStatus collisionStatus_0)
         {
-            PolygonCollisionResult result = new(bool_0: true);
-            result.WillIntersect = false;
-            result.Intersect = false;
+            PolygonCollisionResult result = new(bool_0: true)
+            {
+                WillIntersect = false,
+                Intersect = false
+            };
             switch (collisionStatus_0.Intersection)
             {
                 case CollisionStatus.IntersectionStatus.NoIntersection:
@@ -339,9 +341,11 @@ namespace SteelsCAM.CadCam
 
         private static PolygonCollisionResult smethod_8(CollisionStatus collisionStatus_0, double double_0, double double_1, double double_2)
         {
-            PolygonCollisionResult result = new(bool_0: true);
-            result.WillIntersect = false;
-            result.Intersect = false;
+            PolygonCollisionResult result = new(bool_0: true)
+            {
+                WillIntersect = false,
+                Intersect = false
+            };
             switch (collisionStatus_0.Intersection)
             {
                 case CollisionStatus.IntersectionStatus.NoIntersection:

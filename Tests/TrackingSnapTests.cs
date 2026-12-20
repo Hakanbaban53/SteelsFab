@@ -17,7 +17,7 @@ namespace SteelsCAM.Tests
         public async Task TemporaryTrackingProjectsTheCurrentCursorPoint()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await session.Dispatch(() =>
+            _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
                 canvas.Initialize();
@@ -56,7 +56,7 @@ namespace SteelsCAM.Tests
         public async Task MousePointUsesTheCurrentPointerWhenMouseUpSkipsMove()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await session.Dispatch(() =>
+            _ = await session.Dispatch(() =>
             {
                 TestCadCanvas canvas = new();
                 canvas.Initialize();
@@ -75,7 +75,7 @@ namespace SteelsCAM.Tests
         public async Task MouseUpDoesNotReacquireStaleTemporaryTrackPoint()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await session.Dispatch(() =>
+            _ = await session.Dispatch(() =>
             {
                 CadCanvas canvas = new();
                 canvas.Initialize();
@@ -112,7 +112,7 @@ namespace SteelsCAM.Tests
         public async Task MissingSuggestedSnapPointDoesNotBreakMousePointResolution()
         {
             await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-            await session.Dispatch(() =>
+            _ = await session.Dispatch(() =>
             {
                 MissingSuggestedSnapCanvas canvas = new();
                 canvas.Initialize();
@@ -131,11 +131,17 @@ namespace SteelsCAM.Tests
 
         private class TestCadCanvas : CadCanvas
         {
-            public UnitPoint ResolveMousePoint(PointF point) => GetMousePoint(point);
+            public UnitPoint ResolveMousePoint(PointF point)
+            {
+                return GetMousePoint(point);
+            }
         }
         private sealed class MissingSuggestedSnapCanvas : TestCadCanvas
         {
-            public override SnapPointData GetSnapPoint(UnitPoint mousePoint) => new();
+            public override SnapPointData GetSnapPoint(UnitPoint mousePoint)
+            {
+                return new();
+            }
         }
     }
 }

@@ -35,56 +35,41 @@ namespace SteelsCAM.CadCam
         public override string GetInfoAsString()
         {
             StringBuilder stringBuilder = new();
-            stringBuilder.Append($"{DimensionType}: ");
+            _ = stringBuilder.Append($"{DimensionType}: ");
             if (!VerticalDimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 UnitPoint roundToThreePrecisionUnitPoint = PointHelper.GetRoundToThreePrecisionUnitPoint(VerticalDimensionParameter.Step1point);
                 UnitPoint roundToThreePrecisionUnitPoint2 = PointHelper.GetRoundToThreePrecisionUnitPoint(VerticalDimensionParameter.Step2point);
-                stringBuilder.Append($" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
-                stringBuilder.Append($" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
+                _ = stringBuilder.Append($" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
+                _ = stringBuilder.Append($" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
             }
-            stringBuilder.Append($" Dimension Value= {VerticalDimensionParameter.DimensionText}");
+            _ = stringBuilder.Append($" Dimension Value= {VerticalDimensionParameter.DimensionText}");
             return stringBuilder.ToString();
         }
 
         public override void UpdateDimensionTool(UnitPoint mousePoint)
         {
-            if (VerticalDimensionParameter != null)
-            {
-                VerticalDimensionParameter.UpdateDimensionParameter(mousePoint);
-            }
+            VerticalDimensionParameter?.UpdateDimensionParameter(mousePoint);
         }
 
         public override void MoveDimension(UnitPoint offSet, bool moveForcefully = false)
         {
-            if (VerticalDimensionParameter != null)
-            {
-                VerticalDimensionParameter.MoveDimensionParameter(offSet, moveForcefully);
-            }
+            VerticalDimensionParameter?.MoveDimensionParameter(offSet, moveForcefully);
         }
 
         public override void MoveDimension(UnitPoint offSet, List<DimensionOwnerDetail> participatedOwnerDetails)
         {
-            if (VerticalDimensionParameter != null)
-            {
-                VerticalDimensionParameter.MoveDimensionParameter(offSet, participatedOwnerDetails);
-            }
+            VerticalDimensionParameter?.MoveDimensionParameter(offSet, participatedOwnerDetails);
         }
 
         public override void RotateDimension(double degree, UnitPoint referencePoint)
         {
-            if (VerticalDimensionParameter != null)
-            {
-                VerticalDimensionParameter.RotateDimensionParameter(degree, referencePoint);
-            }
+            VerticalDimensionParameter?.RotateDimensionParameter(degree, referencePoint);
         }
 
         public override void RotateDimension(double degree, UnitPoint referencePoint, List<DimensionOwnerDetail> participatedOwnerDetails)
         {
-            if (VerticalDimensionParameter != null)
-            {
-                VerticalDimensionParameter.RotateDimensionParameter(degree, referencePoint, participatedOwnerDetails);
-            }
+            VerticalDimensionParameter?.RotateDimensionParameter(degree, referencePoint, participatedOwnerDetails);
         }
 
         public override void ScaleDimension(double xFactor, double yFactor)
@@ -106,7 +91,7 @@ namespace SteelsCAM.CadCam
             UnitPoint empty;
             UnitPoint empty2;
             UnitPoint empty3;
-            if (DimensionParameter.DimensionOwnerType != CommonEnums.DimensionOwnerType.NoOwner && DimensionParameter.DimensionOwnerType != CommonEnums.DimensionOwnerType.SingleOwner)
+            if (DimensionParameter.DimensionOwnerType is not CommonEnums.DimensionOwnerType.NoOwner and not CommonEnums.DimensionOwnerType.SingleOwner)
             {
                 DimensionOwnerDetail dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
                 if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
@@ -117,9 +102,11 @@ namespace SteelsCAM.CadCam
                         empty = dimensionOwnerDetail.Points.First();
                         empty2 = dimensionOwnerDetail2.Points.First();
                         empty3 = DimensionParameter.MousePoint;
-                        LinearDimension linearDimension = new();
-                        linearDimension.FirstReferencePoint = new Vector2(empty.XWhole, empty.YWhole);
-                        linearDimension.SecondReferencePoint = new Vector2(empty2.XWhole, empty2.YWhole);
+                        LinearDimension linearDimension = new()
+                        {
+                            FirstReferencePoint = new Vector2(empty.XWhole, empty.YWhole),
+                            SecondReferencePoint = new Vector2(empty2.XWhole, empty2.YWhole)
+                        };
                         linearDimension.SetDxfDefinitionPoint(new Vector3(empty3.XWhole, empty3.YWhole, 0.0));
                         linearDimension.Rotation = 90.0;
                         linearDimension.Block = dimensionBlock;
@@ -138,9 +125,11 @@ namespace SteelsCAM.CadCam
                 empty = dimensionOwnerDetail3.Points.First();
                 empty2 = dimensionOwnerDetail3.Points.Last();
                 empty3 = DimensionParameter.MousePoint;
-                LinearDimension linearDimension2 = new();
-                linearDimension2.FirstReferencePoint = new Vector2(empty.XWhole, empty.YWhole);
-                linearDimension2.SecondReferencePoint = new Vector2(empty2.XWhole, empty2.YWhole);
+                LinearDimension linearDimension2 = new()
+                {
+                    FirstReferencePoint = new Vector2(empty.XWhole, empty.YWhole),
+                    SecondReferencePoint = new Vector2(empty2.XWhole, empty2.YWhole)
+                };
                 linearDimension2.SetDxfDefinitionPoint(new Vector3(empty3.XWhole, empty3.YWhole, 0.0));
                 linearDimension2.Rotation = 90.0;
                 linearDimension2.Block = dimensionBlock;

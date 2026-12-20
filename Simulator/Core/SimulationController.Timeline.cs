@@ -9,7 +9,7 @@ namespace SteelsCAM.Simulator
 {
     public partial class SimulationController
     {
-        private readonly List<TimelineStep> timeline = new();
+        private readonly List<TimelineStep> timeline = [];
         private TimeSpan[] contourEntryTimes;
         private TimelineStep[][] motionSteps;
         private TimeSpan jobDuration;
@@ -34,9 +34,11 @@ namespace SteelsCAM.Simulator
             audioMixer.SetTimeline(schedule.Steps);
         }
 
-        private TimelineStep StepAt(TimeSpan time) =>
-            renderedStep != null && time >= renderedStep.Start && time < renderedStep.End
+        private TimelineStep StepAt(TimeSpan time)
+        {
+            return renderedStep != null && time >= renderedStep.Start && time < renderedStep.End
                 ? renderedStep : SimulationTimeline.StepAt(timeline, time);
+        }
 
         private void RenderPlaybackFrame(TimeSpan time)
         {

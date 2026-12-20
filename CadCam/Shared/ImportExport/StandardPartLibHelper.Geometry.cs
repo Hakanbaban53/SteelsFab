@@ -21,11 +21,19 @@ namespace SteelsCAM.CadCam
 
         internal static List<PartContour> Evaluate(PartLibShape template)
         {
-            List<PartContour> contours = new();
+            List<PartContour> contours = [];
             foreach (PartLibObject item in template.LibObjects)
             {
-                double Value(string name) => Resolve(template, item.GetParamByName(name).Value);
-                UnitPoint Point(string x, string y) => new(Value(x), Value(y));
+                double Value(string name)
+                {
+                    return Resolve(template, item.GetParamByName(name).Value);
+                }
+
+                UnitPoint Point(string x, string y)
+                {
+                    return new(Value(x), Value(y));
+                }
+
                 switch (item.Type.ToLowerInvariant())
                 {
                     case "line":
@@ -84,19 +92,21 @@ namespace SteelsCAM.CadCam
                 }
             }
 
-            if (contours.Count == 0 || contours.Any(contour => contour.Points.Any(point => !IsFinite(point.XWhole) || !IsFinite(point.YWhole))
-                || !IsFinite(contour.Radius) || contour.Radius < 0))
-            {
-                throw new InvalidDataException("The standard part dimensions do not define valid geometry.");
-            }
-
-            return contours;
+            return contours.Count == 0 || contours.Any(contour => contour.Points.Any(point => !IsFinite(point.XWhole) || !IsFinite(point.YWhole))
+                || !IsFinite(contour.Radius) || contour.Radius < 0)
+                ? throw new InvalidDataException("The standard part dimensions do not define valid geometry.")
+                : contours;
         }
 
-        private static PartContour Line(UnitPoint start, UnitPoint end) => new(CommonEnums.eShape.Line, [start, end]);
+        private static PartContour Line(UnitPoint start, UnitPoint end)
+        {
+            return new(CommonEnums.eShape.Line, [start, end]);
+        }
 
-        private static PartContour Arc(UnitPoint center, double radius, double start, double end) =>
-            new(CommonEnums.eShape.Arc, [center], radius, start, end);
+        private static PartContour Arc(UnitPoint center, double radius, double start, double end)
+        {
+            return new(CommonEnums.eShape.Arc, [center], radius, start, end);
+        }
 
         private static void AddCircle(List<PartContour> contours, UnitPoint center, double radius)
         {
@@ -113,7 +123,7 @@ namespace SteelsCAM.CadCam
                 throw new InvalidDataException("The standard part polyline has incomplete coordinates.");
             }
 
-            List<UnitPoint> points = new();
+            List<UnitPoint> points = [];
             UnitPoint position = new(0, 0);
             for (int i = 0; i < item.Parameters.Count; i += 2)
             {
@@ -121,7 +131,7 @@ namespace SteelsCAM.CadCam
                 points.Add(position);
             }
             points.Add(points[0]);
-            return new PartContour(CommonEnums.eShape.PolyLine, points.ToArray());
+            return new PartContour(CommonEnums.eShape.PolyLine, [.. points]);
         }
 
         private static void AddOrbit(List<PartContour> contours, UnitPoint center, double orbit, double radius, int count)
@@ -242,7 +252,7 @@ namespace SteelsCAM.CadCam
             double offset = Math.Sqrt(Math.Pow(radius, 2) - Math.Pow(halfChord, 2));
             UnitPoint midpoint = LineHelper.LineMidpoint(start, end);
             UnitPoint candidate = Endpoint(Endpoint(midpoint, angle + 90, offset), angle + 90, radius);
-            if (HitUtil.GetDirection(new[] { start, candidate, end }) != CommonEnums.eRotationDirection.CCW)
+            if (HitUtil.GetDirection([start, candidate, end]) != CommonEnums.eRotationDirection.CCW)
             {
                 candidate = Endpoint(Endpoint(midpoint, angle - 90, offset), angle - 90, radius);
             }
@@ -258,8 +268,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static UnitPoint Endpoint(UnitPoint from, double angle, double length) =>
-            HitUtil.LineEndpointFloating(from, ConversionHelper.DegressToRadians(angle), length, false);
+        private static UnitPoint Endpoint(UnitPoint from, double angle, double length)
+        {
+            return HitUtil.LineEndpointFloating(from, ConversionHelper.DegressToRadians(angle), length, false);
+        }
 
         private static double Resolve(PartLibShape template, string name, int depth = 0)
         {
@@ -268,15 +280,18 @@ namespace SteelsCAM.CadCam
                 throw new InvalidDataException("The standard part template contains a circular dimension formula.");
             }
 
-            PartLibShapeBlock block = template.Blocks.FirstOrDefault(value => string.Equals(value.BlockName, name, StringComparison.OrdinalIgnoreCase));
-            if (block == null)
+            PartLibShapeBlock block = template.Blocks.FirstOrDefault(value => string.Equals(value.BlockName, name, StringComparison.OrdinalIgnoreCase)) ?? throw new InvalidDataException($"Missing standard part formula: {name}.");
+            List<string> parameters = block.BlockParameters;
+            double At(int index)
             {
-                throw new InvalidDataException($"Missing standard part formula: {name}.");
+                return Resolve(template, parameters[index], depth + 1);
             }
 
-            List<string> parameters = block.BlockParameters;
-            double At(int index) => Resolve(template, parameters[index], depth + 1);
-            UnitPoint Center() => new(At(0), At(1));
+            UnitPoint Center()
+            {
+                return new(At(0), At(1));
+            }
+
             return block.BlockFunction.ToLowerInvariant() switch
             {
                 "" => ReadNumber(parameters[0]),
@@ -306,10 +321,16 @@ namespace SteelsCAM.CadCam
             return double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out number) && IsFinite(number);
         }
 
-        private static double ReadNumber(string text) => TryReadDimension(text, out double value) ? value
+        private static double ReadNumber(string text)
+        {
+            return TryReadDimension(text, out double value) ? value
             : throw new FormatException($"Invalid standard part dimension: {text}.");
+        }
 
-        private static bool IsFinite(double number) => !double.IsNaN(number) && !double.IsInfinity(number);
+        private static bool IsFinite(double number)
+        {
+            return !double.IsNaN(number) && !double.IsInfinity(number);
+        }
 
         private static UnitPoint Tangent(UnitPoint center, double radius, UnitPoint point)
         {

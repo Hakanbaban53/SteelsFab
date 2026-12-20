@@ -6,59 +6,34 @@ namespace SteelsCAM.CadCam
     public class TrimOperationData
     {
         [CompilerGenerated]
-        private LineTool lineTool_0;
-
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [CompilerGenerated]
-        private Dictionary<LineTool, UnitPoint> dictionary_0;
-
+        [field: CompilerGenerated]
         public LineTool ReferenceShape
         {
             [CompilerGenerated]
-            get
-            {
-                return lineTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                lineTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UnitPoint ReferencePoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
+        [field: CompilerGenerated]
         public Dictionary<LineTool, UnitPoint> OriginalLines
         {
             [CompilerGenerated]
-            get
-            {
-                return dictionary_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dictionary_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public TrimOperationData()
         {
-            OriginalLines = new Dictionary<LineTool, UnitPoint>();
+            OriginalLines = [];
         }
     }
 }

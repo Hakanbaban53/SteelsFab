@@ -3,9 +3,7 @@ using System;
 [AttributeUsage(AttributeTargets.Property, Inherited = false, AllowMultiple = false)]
 internal sealed class Attribute0 : Attribute
 {
-    private readonly int int_0;
-
-    public int Int32_0 => int_0;
+    public int Int32_0 { get; }
 
     public Attribute0(int int_1)
     {
@@ -13,6 +11,6 @@ internal sealed class Attribute0 : Attribute
         {
             throw new ArgumentException("Invalid argument Order");
         }
-        int_0 = int_1;
+        Int32_0 = int_1;
     }
 }

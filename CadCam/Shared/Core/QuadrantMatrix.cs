@@ -5,55 +5,28 @@ namespace SteelsCAM.CadCam
 {
     public class QuadrantMatrix
     {
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
-        private int int_1;
-
-        [CompilerGenerated]
-        private Dictionary<string, Quadrant> dictionary_0;
-
+        [field: CompilerGenerated]
         public int TotalRows
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
+        [field: CompilerGenerated]
         public int TotalColumns
         {
             [CompilerGenerated]
-            get
-            {
-                return int_1;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                int_1 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
+        [field: CompilerGenerated]
         public Dictionary<string, Quadrant> Quadrants
         {
             [CompilerGenerated]
-            get
-            {
-                return dictionary_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                dictionary_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
         public QuadrantMatrix(int int_2, int int_3, Dictionary<string, Quadrant> dictionary_1)

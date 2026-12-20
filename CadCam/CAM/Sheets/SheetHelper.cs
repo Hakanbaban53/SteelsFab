@@ -5,7 +5,6 @@ using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.UndoRedo;
@@ -20,38 +19,20 @@ namespace SteelsCAM.CadCam
     {
         private class Class2574
         {
-            [CompilerGenerated]
-            private string string_0;
-
-            [CompilerGenerated]
-            private int int_0;
-
+            [field: CompilerGenerated]
             public string String_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public int NestedParts
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
@@ -62,25 +43,27 @@ namespace SteelsCAM.CadCam
 
         public static SheetInfo GetSheet(CamCanvas wpfcamCanvas_0)
         {
-            SheetInfo sheetInfo = new();
-            sheetInfo.OriginPoint = wpfcamCanvas_0.OriginPoint;
-            sheetInfo.NestingGroupId = wpfcamCanvas_0.NestingGroupId;
-            sheetInfo.ActiveLayer = wpfcamCanvas_0.DataModel.ActiveLayer;
-            sheetInfo.InformerLayer = wpfcamCanvas_0.DataModel.InformerLayer;
-            sheetInfo.InactiveLayer = wpfcamCanvas_0.DataModel.InactiveLayer;
-            sheetInfo.DimensionLayer = wpfcamCanvas_0.DataModel.DimensionLayer;
-            sheetInfo.PartsColletion = new List<IPartInfo>(wpfcamCanvas_0.PartsCollection);
-            sheetInfo.RemnantTools = wpfcamCanvas_0.RemnantShapes;
-            sheetInfo.ReplicationCount = wpfcamCanvas_0.CurrentSheetReplicateCount;
-            sheetInfo.SheetSize = wpfcamCanvas_0.GetMCanvasSizeInSizeF();
-            sheetInfo.StockSheetId = wpfcamCanvas_0.StockSheetId;
-            sheetInfo.IsStockSheetQtyUpdated = wpfcamCanvas_0.IsStockSheetQtyUpdated;
-            sheetInfo.ToolPath = wpfcamCanvas_0.ToolPath;
-            sheetInfo.FileName = wpfcamCanvas_0.CurrentSheetName;
-            sheetInfo.SheetMargins = GetSheetMarginsFromCanvas(wpfcamCanvas_0);
-            sheetInfo.DistanceBetweenShapes = GetPartSpacingFromCanvas(wpfcamCanvas_0);
-            sheetInfo.UndoRedoBuffer = GetUndoRedoBufferFromCanvas(wpfcamCanvas_0);
-            sheetInfo.RemnantTextMarkTools = wpfcamCanvas_0.RemanantMarkingTexts;
+            SheetInfo sheetInfo = new()
+            {
+                OriginPoint = wpfcamCanvas_0.OriginPoint,
+                NestingGroupId = wpfcamCanvas_0.NestingGroupId,
+                ActiveLayer = wpfcamCanvas_0.DataModel.ActiveLayer,
+                InformerLayer = wpfcamCanvas_0.DataModel.InformerLayer,
+                InactiveLayer = wpfcamCanvas_0.DataModel.InactiveLayer,
+                DimensionLayer = wpfcamCanvas_0.DataModel.DimensionLayer,
+                PartsColletion = [.. wpfcamCanvas_0.PartsCollection],
+                RemnantTools = wpfcamCanvas_0.RemnantShapes,
+                ReplicationCount = wpfcamCanvas_0.CurrentSheetReplicateCount,
+                SheetSize = wpfcamCanvas_0.GetMCanvasSizeInSizeF(),
+                StockSheetId = wpfcamCanvas_0.StockSheetId,
+                IsStockSheetQtyUpdated = wpfcamCanvas_0.IsStockSheetQtyUpdated,
+                ToolPath = wpfcamCanvas_0.ToolPath,
+                FileName = wpfcamCanvas_0.CurrentSheetName,
+                SheetMargins = GetSheetMarginsFromCanvas(wpfcamCanvas_0),
+                DistanceBetweenShapes = GetPartSpacingFromCanvas(wpfcamCanvas_0),
+                UndoRedoBuffer = GetUndoRedoBufferFromCanvas(wpfcamCanvas_0),
+                RemnantTextMarkTools = wpfcamCanvas_0.RemanantMarkingTexts
+            };
             return sheetInfo;
         }
 
@@ -111,14 +94,16 @@ namespace SteelsCAM.CadCam
             }
             SheetInfo sheetInfo_ = GetSheet(wpfcamCanvas_0);
             sheetInfo_.FileName = string_0;
-            List<Class2574> list = new();
+            List<Class2574> list = [];
             foreach (IPartInfo item2 in sheetInfo_.PartsColletion)
             {
-                if (!(item2 is GroupedPartInfo))
+                if (item2 is not GroupedPartInfo)
                 {
-                    Class2574 @class = new();
-                    @class.String_0 = item2.Part.Id;
-                    @class.NestedParts = item2.NestedParts;
+                    Class2574 @class = new()
+                    {
+                        String_0 = item2.Part.Id,
+                        NestedParts = item2.NestedParts
+                    };
                     Class2574 item = @class;
                     list.Add(item);
                 }
@@ -127,9 +112,9 @@ namespace SteelsCAM.CadCam
             bool result = SaveSheet(sheetInfo_);
             foreach (IPartInfo part in sheetInfo_.PartsColletion)
             {
-                if (!(part is GroupedPartInfo))
+                if (part is not GroupedPartInfo)
                 {
-                    Class2574 class2 = list.Where((Class2574 class2574_0) => class2574_0.String_0.Equals(part.Part.Id)).FirstOrDefault();
+                    Class2574 class2 = list.FirstOrDefault(class2574_0 => class2574_0.String_0.Equals(part.Part.Id));
                     if (class2 != null)
                     {
                         part.NestedParts = class2.NestedParts;
@@ -145,7 +130,7 @@ namespace SteelsCAM.CadCam
             Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(currentCamShapes, wpfcamCanvas_0);
             if (singlePartInfosFromCamShapes != null && singlePartInfosFromCamShapes.Count > 0)
             {
-                sheetInfo_0.PartsColletion.Where((IPartInfo ipartInfo_0) => !(ipartInfo_0 is GroupedPartInfo)).ToList().ForEach((IPartInfo ipartInfo_0) =>
+                sheetInfo_0.PartsColletion.Where(ipartInfo_0 => ipartInfo_0 is not GroupedPartInfo).ToList().ForEach(ipartInfo_0 =>
                 {
                     ipartInfo_0.NestedParts = 0;
                 });
@@ -155,7 +140,7 @@ namespace SteelsCAM.CadCam
                 string id = item.Key.Part.Id;
                 foreach (IPartInfo item2 in sheetInfo_0.PartsColletion)
                 {
-                    if (!(item2 is GroupedPartInfo) && item2.Part.Id.Equals(id))
+                    if (item2 is not GroupedPartInfo && item2.Part.Id.Equals(id))
                     {
                         item2.NestedParts = item.Value;
                     }
@@ -231,7 +216,7 @@ namespace SteelsCAM.CadCam
 
         public static SheetInfo LoadSheet(string string_0)
         {
-            LoadSheet(string_0, out SheetInfo sheet);
+            _ = LoadSheet(string_0, out SheetInfo sheet);
             return sheet;
         }
 
@@ -262,15 +247,15 @@ namespace SteelsCAM.CadCam
                 wpfcamCanvas_0.ToolPath = sheetInfo_0.ToolPath;
                 if (sheetInfo_0.ActiveLayer != null)
                 {
-                    wpfcamCanvas_0.DataModel.ActiveLayer.AddObject(sheetInfo_0.ActiveLayer.Objects.ToList());
+                    wpfcamCanvas_0.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
                 }
                 if (sheetInfo_0.InformerLayer != null)
                 {
-                    wpfcamCanvas_0.DataModel.InformerLayer.AddObject(sheetInfo_0.InformerLayer.Objects.ToList());
+                    wpfcamCanvas_0.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
                 }
                 if (sheetInfo_0.DimensionLayer != null)
                 {
-                    wpfcamCanvas_0.DataModel.DimensionLayer.AddObject(sheetInfo_0.DimensionLayer.Objects.ToList());
+                    wpfcamCanvas_0.DataModel.DimensionLayer.AddObject([.. sheetInfo_0.DimensionLayer.Objects]);
                 }
                 wpfcamCanvas_0.StockSheetId = sheetInfo_0.StockSheetId;
                 wpfcamCanvas_0.IsStockSheetQtyUpdated = sheetInfo_0.IsStockSheetQtyUpdated;
@@ -305,7 +290,7 @@ namespace SteelsCAM.CadCam
                         action_2(wpfcamCanvas_0, sheetInfo_, i);
                         if (!bool_0)
                         {
-                            SaveSheet(sheetInfo_);
+                            _ = SaveSheet(sheetInfo_);
                         }
                         wpfcamCanvas_0.UpdateSheetPreview(i);
                     }
@@ -320,7 +305,7 @@ namespace SteelsCAM.CadCam
                     action_1(wpfcamCanvas_0, sheetInfo_, num, arg4: true);
                     if (!bool_0)
                     {
-                        SaveSheet(sheetInfo_);
+                        _ = SaveSheet(sheetInfo_);
                     }
                     RefreshSheetRulers(wpfcamCanvas_0);
                 }
@@ -335,7 +320,7 @@ namespace SteelsCAM.CadCam
                 action_1(wpfcamCanvas_0, sheet, 0, arg4: false);
                 if (!bool_0)
                 {
-                    SaveSheet(sheet);
+                    _ = SaveSheet(sheet);
                 }
             }
         }
@@ -365,7 +350,7 @@ namespace SteelsCAM.CadCam
                         action_1(wpfcamCanvas_0, sheetInfo_, i, arg4: true);
                         if (!bool_0)
                         {
-                            SaveSheet(sheetInfo_);
+                            _ = SaveSheet(sheetInfo_);
                         }
                     }
                 }
@@ -379,7 +364,7 @@ namespace SteelsCAM.CadCam
                     action_2(wpfcamCanvas_0, sheetInfo_, num);
                     if (!bool_0)
                     {
-                        SaveSheet(sheetInfo_);
+                        _ = SaveSheet(sheetInfo_);
                     }
                     RefreshSheetRulers(wpfcamCanvas_0);
                 }
@@ -395,7 +380,7 @@ namespace SteelsCAM.CadCam
                 action_1(wpfcamCanvas_0, sheet, 0, arg4: false);
                 if (!bool_0)
                 {
-                    SaveSheet(sheet);
+                    _ = SaveSheet(sheet);
                 }
             }
         }
@@ -416,15 +401,17 @@ namespace SteelsCAM.CadCam
         {
             Configuration configuration = Configuration.GetConfiguration();
             FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
-            SheetInfo sheetInfo = new();
-            sheetInfo.FileName = string_0;
-            sheetInfo.ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool_0: true);
-            sheetInfo.InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool_0: false);
-            sheetInfo.ToolPath = new ToolPath();
-            sheetInfo.SheetSize = nullable_0 ?? new SizeF((float)configuration.SheetWidth, (float)configuration.SheetHeight);
-            sheetInfo.ReplicationCount = 1;
+            SheetInfo sheetInfo = new()
+            {
+                FileName = string_0,
+                ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool_0: true),
+                InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool_0: false),
+                ToolPath = [],
+                SheetSize = nullable_0 ?? new SizeF((float)configuration.SheetWidth, (float)configuration.SheetHeight),
+                ReplicationCount = 1
+            };
             SheetInfo sheetInfo_ = sheetInfo;
-            SaveSheet(sheetInfo_);
+            _ = SaveSheet(sheetInfo_);
         }
 
         public static void SaveEmptyObjectsToFile(string string_0, CamCanvas wpfcamCanvas_0)
@@ -432,18 +419,20 @@ namespace SteelsCAM.CadCam
             _ = wpfcamCanvas_0.ConfigurationSettings;
             FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
             wpfcamCanvas_0.CreateRemnantMarkingTexts();
-            SheetInfo sheetInfo = new();
-            sheetInfo.FileName = string_0;
-            sheetInfo.ActiveLayer = wpfcamCanvas_0.DataModel.ActiveLayer;
-            sheetInfo.InformerLayer = wpfcamCanvas_0.DataModel.InformerLayer;
-            sheetInfo.ToolPath = wpfcamCanvas_0.ToolPath;
-            sheetInfo.SheetSize = new SizeF((float)wpfcamCanvas_0.Width, (float)wpfcamCanvas_0.Height);
-            sheetInfo.ReplicationCount = wpfcamCanvas_0.CurrentSheetReplicateCount;
-            sheetInfo.StockSheetId = wpfcamCanvas_0.StockSheetId;
-            sheetInfo.IsStockSheetQtyUpdated = wpfcamCanvas_0.IsStockSheetQtyUpdated;
-            sheetInfo.RemnantTextMarkTools = wpfcamCanvas_0.RemanantMarkingTexts;
+            SheetInfo sheetInfo = new()
+            {
+                FileName = string_0,
+                ActiveLayer = wpfcamCanvas_0.DataModel.ActiveLayer,
+                InformerLayer = wpfcamCanvas_0.DataModel.InformerLayer,
+                ToolPath = wpfcamCanvas_0.ToolPath,
+                SheetSize = new SizeF((float)wpfcamCanvas_0.Width, (float)wpfcamCanvas_0.Height),
+                ReplicationCount = wpfcamCanvas_0.CurrentSheetReplicateCount,
+                StockSheetId = wpfcamCanvas_0.StockSheetId,
+                IsStockSheetQtyUpdated = wpfcamCanvas_0.IsStockSheetQtyUpdated,
+                RemnantTextMarkTools = wpfcamCanvas_0.RemanantMarkingTexts
+            };
             SheetInfo sheetInfo_ = sheetInfo;
-            SaveSheet(sheetInfo_);
+            _ = SaveSheet(sheetInfo_);
         }
 
         public static double CalculateWeight(double double_0, double double_1, double double_2, double double_3, CommonEnums.eMeasurementUnit eMeasurementUnit_0)
@@ -454,11 +443,7 @@ namespace SteelsCAM.CadCam
         public static double CalculateWeight(double double_0, double double_1, double double_2, CommonEnums.eMeasurementUnit eMeasurementUnit_0)
         {
             double num = double_0 * double_1 * double_2;
-            if (eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.MM)
-            {
-                return num / 1000.0 / 1000.0;
-            }
-            return num;
+            return eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.MM ? num / 1000.0 / 1000.0 : num;
         }
 
         public static void LoadSheetMarginsToCanvas(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0)
@@ -495,11 +480,13 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
-            SheetMargins sheetMargins = new();
-            sheetMargins.Left = configurationSettings.SheetLeftMargin;
-            sheetMargins.Top = configurationSettings.SheetTopMargin;
-            sheetMargins.Right = configurationSettings.SheetRightMargin;
-            sheetMargins.Bottom = configurationSettings.SheetBottomMargin;
+            SheetMargins sheetMargins = new()
+            {
+                Left = configurationSettings.SheetLeftMargin,
+                Top = configurationSettings.SheetTopMargin,
+                Right = configurationSettings.SheetRightMargin,
+                Bottom = configurationSettings.SheetBottomMargin
+            };
             return sheetMargins;
         }
 
@@ -528,10 +515,7 @@ namespace SteelsCAM.CadCam
         {
             if (wpfcamCanvas_0 != null && sheetInfo_0 != null)
             {
-                if (sheetInfo_0.UndoRedoBuffer == null)
-                {
-                    sheetInfo_0.UndoRedoBuffer = new UndoRedoBuffer();
-                }
+                sheetInfo_0.UndoRedoBuffer ??= new UndoRedoBuffer();
                 wpfcamCanvas_0.DataModel.SetUndoRedoBuffer(sheetInfo_0.UndoRedoBuffer);
                 wpfcamCanvas_0.MarkToolPathCurrent();
             }
@@ -568,7 +552,7 @@ namespace SteelsCAM.CadCam
                 return empty;
             }
             sheetInfo_.FileName = empty;
-            SaveSheet(sheetInfo_);
+            _ = SaveSheet(sheetInfo_);
             return empty;
         }
 

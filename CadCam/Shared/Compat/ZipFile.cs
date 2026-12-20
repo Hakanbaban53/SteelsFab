@@ -19,9 +19,9 @@ namespace SteelsCAM.CadCam.Compat
     {
         private readonly string _existingPath;
 
-        private readonly List<KeyValuePair<string, string>> _toAdd = new();
+        private readonly List<KeyValuePair<string, string>> _toAdd = [];
 
-        private readonly List<KeyValuePair<string, byte[]>> _inMemory = new();
+        private readonly List<KeyValuePair<string, byte[]>> _inMemory = [];
 
         public ZipFile()
         {
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Compat
             using ZipArchive archive = new(stream, ZipArchiveMode.Create);
             foreach (KeyValuePair<string, string> item in _toAdd)
             {
-                archive.CreateEntryFromFile(item.Key, item.Value, CompressionLevel.Optimal);
+                _ = archive.CreateEntryFromFile(item.Key, item.Value, CompressionLevel.Optimal);
             }
             foreach (KeyValuePair<string, byte[]> item in _inMemory)
             {
@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.Compat
         public void ExtractAll(string directory, ExtractExistingFileAction extractExistingFile)
         {
             string root = Path.GetFullPath(directory).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-            Directory.CreateDirectory(root);
+            _ = Directory.CreateDirectory(root);
             using ZipArchive archive = ZipFile_Open(_existingPath);
             foreach (ZipArchiveEntry entry in archive.Entries)
             {
@@ -73,10 +73,10 @@ namespace SteelsCAM.CadCam.Compat
                 }
                 if (entry.FullName.EndsWith("/", StringComparison.Ordinal) || entry.FullName.EndsWith("\\", StringComparison.Ordinal))
                 {
-                    Directory.CreateDirectory(target);
+                    _ = Directory.CreateDirectory(target);
                     continue;
                 }
-                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                _ = Directory.CreateDirectory(Path.GetDirectoryName(target));
                 if (File.Exists(target))
                 {
                     if (extractExistingFile == ExtractExistingFileAction.DoNotOverwrite)

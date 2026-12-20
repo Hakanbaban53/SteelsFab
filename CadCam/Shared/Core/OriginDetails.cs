@@ -15,57 +15,31 @@ namespace SteelsCAM.CadCam
         [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
-        [CompilerGenerated]
-        private bool bool_0;
-
         private UnitPoint _CurrentOriginPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
         private UnitPoint _NewOriginPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_1 = value;
-            }
+            get => unitPoint_1; [CompilerGenerated]
+            set => unitPoint_1 = value;
         }
 
+        [field: CompilerGenerated]
         public bool PickOriginPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UnitPoint CurrentOriginPoint
         {
-            get
-            {
-                return _CurrentOriginPoint;
-            }
+            get => _CurrentOriginPoint;
             set
             {
                 _CurrentOriginPoint = value;
@@ -75,10 +49,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint NewOriginPoint
         {
-            get
-            {
-                return _NewOriginPoint;
-            }
+            get => _NewOriginPoint;
             set
             {
                 _NewOriginPoint = value;
@@ -122,10 +93,7 @@ namespace SteelsCAM.CadCam
 
         protected void OnPropertyChanged(string string_0)
         {
-            if (propertyChangedEventHandler_0 != null)
-            {
-                propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_0));
-            }
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }
     }
 }

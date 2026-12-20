@@ -5,44 +5,26 @@ namespace SteelsCAM.CadCam.RotatingCalipers
 {
     public class OBBData
     {
-        [CompilerGenerated]
-        private List<UnitPoint> list_0;
-
-        [CompilerGenerated]
-        private List<UnitPoint> list_1;
-
+        [field: CompilerGenerated]
         public List<UnitPoint> OBB
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<UnitPoint> ConvexHULL
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public OBBData()
         {
-            OBB = new List<UnitPoint>();
-            ConvexHULL = new List<UnitPoint>();
+            OBB = [];
+            ConvexHULL = [];
         }
     }
 }

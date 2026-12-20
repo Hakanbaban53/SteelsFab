@@ -5,38 +5,20 @@ namespace SteelsCAM.CadCam
 {
     public class IntersectionResultData
     {
-        [CompilerGenerated]
-        private CollisionStatus collisionStatus_0;
-
-        [CompilerGenerated]
-        private List<UnitPoint> list_0;
-
+        [field: CompilerGenerated]
         public CollisionStatus CollisionStatus
         {
             [CompilerGenerated]
-            get
-            {
-                return collisionStatus_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                collisionStatus_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
+        [field: CompilerGenerated]
         public List<UnitPoint> IntersectionPoints
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
         public IntersectionResultData(CollisionStatus collisionStatus_1, List<UnitPoint> list_1)

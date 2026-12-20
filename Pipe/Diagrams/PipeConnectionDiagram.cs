@@ -52,6 +52,7 @@ namespace SteelsCAM.Pipe
                 {
                     PipeConnection.Template.Radial => 4,
                     PipeConnection.Template.Plane or PipeConnection.Template.Expert => -15,
+                    PipeConnection.Template.Axial => throw new NotImplementedException(),
                     _ => 6
                 };
                 camera = PipeCatalogArt.Camera(elevation, radial ? 0 : 10);
@@ -196,7 +197,10 @@ namespace SteelsCAM.Pipe
             AddPath("arrow", [tip, root + cross, root - cross], closed: true);
         }
 
-        private void AddStroke(string style, Point start, Point end) => AddPath(style, [start, end]);
+        private void AddStroke(string style, Point start, Point end)
+        {
+            AddPath(style, [start, end]);
+        }
 
         private void AddPath(string style, Point[] points, bool closed = false)
         {

@@ -25,24 +25,24 @@ internal class Class1329
 
     internal static List<CloseShapeTool> smethod_1(List<Class1335> list_0)
     {
-        return list_0?.Select((Class1335 class1335_0) => class1335_0.CloseShapeTool_0).ToList();
+        return list_0?.Select(class1335_0 => class1335_0.CloseShapeTool_0).ToList();
     }
 
     internal static List<Class1335> smethod_2(CloseShapeTool closeShapeTool_0, List<Class1335> list_0)
     {
-        return list_0.FirstOrDefault((Class1335 class1335_0) => class1335_0.CloseShapeTool_0 == closeShapeTool_0)?.List_0;
+        return list_0.FirstOrDefault(class1335_0 => class1335_0.CloseShapeTool_0 == closeShapeTool_0)?.List_0;
     }
 
     private static List<Class1335> smethod_3(List<Class1335> list_0)
     {
-        list_0 = list_0.OrderByDescending((Class1335 @class) => @class.CloseShapeTool_0.BoundingBox.Area()).ToList();
+        list_0 = [.. list_0.OrderByDescending(@class => @class.CloseShapeTool_0.BoundingBox.Area())];
         foreach (Class1335 class1335_0 in list_0.ToList())
         {
             if (list_0.Count == 1)
             {
                 break;
             }
-            List<CloseShapeTool> list = smethod_4(class1335_0.CloseShapeTool_0, list_0.Select((Class1335 @class) => @class.CloseShapeTool_0).ToList());
+            List<CloseShapeTool> list = smethod_4(class1335_0.CloseShapeTool_0, [.. list_0.Select(@class => @class.CloseShapeTool_0)]);
             if (list.Count == 0)
             {
                 continue;
@@ -55,10 +55,7 @@ internal class Class1329
                     list2 = smethod_3(list2);
                 }
                 smethod_5(list2, list_0);
-                list2.ForEach((Class1335 item) =>
-                {
-                    class1335_0.List_0.Add(item);
-                });
+                list2.ForEach(class1335_0.List_0.Add);
             }
         }
         return list_0;
@@ -67,7 +64,7 @@ internal class Class1329
     private static List<CloseShapeTool> smethod_4(CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0)
     {
         double tolerance = 0.1;
-        List<CloseShapeTool> list = new();
+        List<CloseShapeTool> list = [];
         foreach (CloseShapeTool item in list_0)
         {
             if (closeShapeTool_0 != item && closeShapeTool_0.GetBoundingRect().IntersectsWith(item.GetBoundingRect()))
@@ -90,7 +87,7 @@ internal class Class1329
             {
                 smethod_5(class1335_0.List_0, list_1);
             }
-            list_1.Remove(list_1.FirstOrDefault((Class1335 @class) => @class.CloseShapeTool_0 == class1335_0.CloseShapeTool_0));
+            _ = list_1.Remove(list_1.FirstOrDefault(@class => @class.CloseShapeTool_0 == class1335_0.CloseShapeTool_0));
         }
     }
 
@@ -98,7 +95,7 @@ internal class Class1329
     {
         if (list_0 != null && list_0.Count != 0)
         {
-            List<Class1335> list = new();
+            List<Class1335> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
                 list.Add(new Class1335(list_0[i]));

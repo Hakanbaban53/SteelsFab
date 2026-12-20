@@ -16,11 +16,7 @@ namespace SteelsCAM.CadCam.Converters
             {
                 return Enum.Parse(targetType, value.ToString(), ignoreCase: true);
             }
-            if (value.GetType().IsEnum)
-            {
-                return value.ToString();
-            }
-            return null;
+            return value.GetType().IsEnum ? value.ToString() : (object?)null;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)

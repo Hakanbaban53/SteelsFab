@@ -7,27 +7,19 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoPartConnection : IUndoRedoBase
+    public class UndoRedoPartConnection(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, CAMShapeTool camshapeTool_2, Dictionary<string, UndoRedoPartConnectionData> dictionary_0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private CAMShapeTool _shape1;
+        private readonly CAMShapeTool _shape1 = camshapeTool_0;
 
         [ProtoMember(2, AsReference = true)]
-        private CAMShapeTool _shape2;
+        private readonly CAMShapeTool _shape2 = camshapeTool_1;
 
         [ProtoMember(3, AsReference = true)]
-        private CAMShapeTool _newConnectedShape;
+        private readonly CAMShapeTool _newConnectedShape = camshapeTool_2;
 
         [ProtoMember(4)]
-        private Dictionary<string, UndoRedoPartConnectionData> _dicShapeWithCommonCutGroupId;
-
-        public UndoRedoPartConnection(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, CAMShapeTool camshapeTool_2, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
-        {
-            _shape1 = camshapeTool_0;
-            _shape2 = camshapeTool_1;
-            _newConnectedShape = camshapeTool_2;
-            _dicShapeWithCommonCutGroupId = dictionary_0;
-        }
+        private readonly Dictionary<string, UndoRedoPartConnectionData> _dicShapeWithCommonCutGroupId = dictionary_0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -35,7 +27,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             canvas.DataModel.DeleteObject(_newConnectedShape);
             _shape1.UpdateMeasurementsAndLocation();
             _shape2.UpdateMeasurementsAndLocation();
-            canvas.DataModel.AddObjects(new List<IDrawObject> { _shape1, _shape2 });
+            canvas.DataModel.AddObjects([_shape1, _shape2]);
             UndoRedoPartConnectionData.SwapDictionaryValue(_dicShapeWithCommonCutGroupId);
             (canvas as CamCanvas).ToolPath.Clear();
             canvas.DataModel.UndoRedoBuffer.CanCapture = true;

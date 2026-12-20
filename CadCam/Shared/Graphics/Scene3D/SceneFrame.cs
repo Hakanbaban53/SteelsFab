@@ -45,12 +45,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 }
 
                 index -= completed.Length;
-                if (index - insertionIndex < contour.Length)
-                {
-                    return contour.Span[index - insertionIndex];
-                }
-
-                return meshes[index - contour.Length];
+                return index - insertionIndex < contour.Length ? contour.Span[index - insertionIndex] : meshes[index - contour.Length];
             }
         }
 
@@ -62,6 +57,9 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
-        IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+        IEnumerator IEnumerable.GetEnumerator()
+        {
+            return GetEnumerator();
+        }
     }
 }

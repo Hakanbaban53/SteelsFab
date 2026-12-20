@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
                         continue;
                     }
                     string faceName = $"{face.FamilyName}:{face.Weight}:{face.Style}:{face.FontSimulations}";
-                    fontFiles.TryAdd(faceName, fontFile);
+                    _ = fontFiles.TryAdd(faceName, fontFile);
                     return new FontResolverInfo(faceName,
                         face.FontSimulations.HasFlag(FontSimulations.Bold),
                         face.FontSimulations.HasFlag(FontSimulations.Oblique));
@@ -50,6 +50,9 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public byte[] GetFont(string faceName) => fontFiles[faceName];
+        public byte[] GetFont(string faceName)
+        {
+            return fontFiles[faceName];
+        }
     }
 }

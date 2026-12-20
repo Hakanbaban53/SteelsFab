@@ -127,12 +127,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 return "UnsupportedProfile";
             }
 
-            if (IsSoftwareRenderer(renderer))
-            {
-                return "SoftwareContext";
-            }
-
-            return null;
+            return IsSoftwareRenderer(renderer) ? "SoftwareContext" : null;
         }
 
         private static bool SupportsShaderVersion(bool embedded, string version)
@@ -154,8 +149,10 @@ namespace SteelsCAM.CadCam.Scene3D
         }
 
         // OpenGlControlBase uses truncation when allocating the compositor framebuffer.
-        internal static PixelSize FramebufferSize(Size bounds, double scaling) =>
-            new(Math.Max(1, (int)(bounds.Width * scaling)), Math.Max(1, (int)(bounds.Height * scaling)));
+        internal static PixelSize FramebufferSize(Size bounds, double scaling)
+        {
+            return new(Math.Max(1, (int)(bounds.Width * scaling)), Math.Max(1, (int)(bounds.Height * scaling)));
+        }
 
         private static bool IsSoftwareRenderer(string renderer)
         {
@@ -213,8 +210,10 @@ namespace SteelsCAM.CadCam.Scene3D
             Report(false, reason);
         }
 
-        private void Report(bool gpu, string reason) =>
+        private void Report(bool gpu, string reason)
+        {
             Dispatcher.UIThread.Post(() => RenderingChanged?.Invoke(gpu, reason));
+        }
 
         protected override void OnOpenGlDeinit(GlInterface gl)
         {

@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam
 
             // A common weight scale leaves the curve unchanged and keeps blends out of the subnormal range.
             double largestWeight = sourceWeights.Max();
-            double[] weights = sourceWeights.Select(weight => weight / largestWeight).ToArray();
+            double[] weights = [.. sourceWeights.Select(weight => weight / largestWeight)];
             if (weights.Any(weight => weight < 1e-150) || !double.IsFinite(knots[^1] - knots[0]))
             {
                 return null;
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
             // Budget for the floating-point calculations and reuse of a shared span endpoint.
             double chordTolerance = maxDeviation * 0.95;
             double joinTolerance = maxDeviation * 0.01;
-            List<UnitPoint> points = new();
+            List<UnitPoint> points = [];
             Span<WeightedPoint> controls = stackalloc WeightedPoint[mDegree + 1];
             Span<WeightedPoint> work = stackalloc WeightedPoint[mDegree + 1];
             for (int span = mDegree; span <= lastSpan; span++)
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam
                     return null;
                 }
             }
-            return points.Count > 1 ? points.ToArray() : null;
+            return points.Count > 1 ? [.. points] : null;
         }
 
         private static bool AppendCamChords(ReadOnlySpan<WeightedPoint> controls, UnitPoint start, UnitPoint end,
@@ -178,7 +178,9 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        private static double Distance(UnitPoint a, UnitPoint b) =>
-            double.Hypot(a.XWhole - b.XWhole, a.YWhole - b.YWhole);
+        private static double Distance(UnitPoint a, UnitPoint b)
+        {
+            return double.Hypot(a.XWhole - b.XWhole, a.YWhole - b.YWhole);
+        }
     }
 }

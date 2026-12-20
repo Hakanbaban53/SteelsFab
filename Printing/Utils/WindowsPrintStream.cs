@@ -42,15 +42,13 @@ namespace SteelsCAM.Printing.Utils
             Value.Seek(0, (int)System.IO.SeekOrigin.Begin, 0);
             int read = 0;
             Value.Read(bytes, bytes.Length, (nint)(&read));
-            if (read != bytes.Length)
-            {
-                throw new System.IO.EndOfStreamException();
-            }
-
-            return bytes;
+            return read != bytes.Length ? throw new System.IO.EndOfStreamException() : bytes;
         }
 
-        public void Dispose() => Marshal.ReleaseComObject(Value);
+        public void Dispose()
+        {
+            _ = Marshal.ReleaseComObject(Value);
+        }
 
         [DllImport("ole32.dll", ExactSpelling = true)]
         private static extern int CreateStreamOnHGlobal(nint memory, [MarshalAs(UnmanagedType.Bool)] bool freeOnRelease, out IStream stream);

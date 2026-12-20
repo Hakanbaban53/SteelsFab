@@ -6,21 +6,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcRoundedCornerInputDialog : PropertyDialogPanel
     {
-        [CompilerGenerated]
-        private DistanceInputParam distanceInputParam_0;
-
+        [field: CompilerGenerated]
         private DistanceInputParam _DistanceInputParam
         {
             [CompilerGenerated]
-            get
-            {
-                return distanceInputParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                distanceInputParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcRoundedCornerInputDialog()

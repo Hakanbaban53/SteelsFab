@@ -8,11 +8,9 @@ namespace SteelsCAM.CadCam.Converters
         {
             if (value is CAMShapeTool cAMShapeTool && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
             {
-                if (brackets)
-                {
-                    return $"[{Math.Round(cAMShapeTool.BoundingBox.Width, 2).ToString()} X {Math.Round(cAMShapeTool.BoundingBox.Height, 2).ToString()}]";
-                }
-                return $"{Math.Round(cAMShapeTool.BoundingBox.Width, 2).ToString()} X {Math.Round(cAMShapeTool.BoundingBox.Height, 2).ToString()}";
+                return brackets
+                    ? $"[{Math.Round(cAMShapeTool.BoundingBox.Width, 2)} X {Math.Round(cAMShapeTool.BoundingBox.Height, 2)}]"
+                    : $"{Math.Round(cAMShapeTool.BoundingBox.Width, 2)} X {Math.Round(cAMShapeTool.BoundingBox.Height, 2)}";
             }
             return string.Empty;
         }

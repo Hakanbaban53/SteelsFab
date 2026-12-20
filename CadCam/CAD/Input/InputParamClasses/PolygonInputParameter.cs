@@ -15,10 +15,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("Sides")]
         public int Sides
         {
-            get
-            {
-                return _sides;
-            }
+            get => _sides;
             set
             {
                 if (value > 2)
@@ -33,10 +30,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [IsUnsignedDouble(true)]
         public double Radius
         {
-            get
-            {
-                return _Radius;
-            }
+            get => _Radius;
             set
             {
                 if (!ParameterHelper.IsNegative(value))
@@ -100,7 +94,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                 ref UnitPoint reference = ref array[i];
                 reference = new UnitPoint(double_2, double_3);
             }
-            polygonParameter.PolygonPoints = array.ToList();
+            polygonParameter.PolygonPoints = [.. array];
             polygonParameter.PolygonPoints.Add(polygonParameter.CenterPoint);
         }
     }

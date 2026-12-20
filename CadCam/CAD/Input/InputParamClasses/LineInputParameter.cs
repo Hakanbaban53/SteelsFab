@@ -71,10 +71,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double Xs
         {
-            get
-            {
-                return _Xs;
-            }
+            get => _Xs;
             set
             {
                 _Xs = value;
@@ -86,10 +83,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocalizedDisplayName("StartPoint", "-Y")]
         public double Ys
         {
-            get
-            {
-                return _Ys;
-            }
+            get => _Ys;
             set
             {
                 _Ys = value;
@@ -101,10 +95,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double Xe
         {
-            get
-            {
-                return _Xe;
-            }
+            get => _Xe;
             set
             {
                 _Xe = value;
@@ -118,10 +109,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         [LocCategory("COORDINATES")]
         public double Ye
         {
-            get
-            {
-                return _Ye;
-            }
+            get => _Ye;
             set
             {
                 _Ye = value;

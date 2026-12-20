@@ -15,72 +15,36 @@ namespace SteelsCAM.CadCam.Command
 
         }
 
-        [CompilerGenerated]
-        private bool bool_3;
-
-        [CompilerGenerated]
-        private bool bool_4;
-
-        [CompilerGenerated]
-        private Enum18 enum18_0;
-
-        [CompilerGenerated]
-        private List<SelectedLeadPoint> list_0;
-
+        [field: CompilerGenerated]
         private bool mApplyOnSamePositionParts
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private bool mOperationCompleted
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private Enum18 mOperationMode
         {
             [CompilerGenerated]
-            get
-            {
-                return enum18_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                enum18_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private List<SelectedLeadPoint> mSelectedLeadPoints
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public RepeatLeadOnIdenticalPartsCommand()
@@ -182,7 +146,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
         {
-            mSelectedLeadPoints = new List<SelectedLeadPoint> { selectedLeadPoint_0 };
+            mSelectedLeadPoints = [selectedLeadPoint_0];
             CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;
             if (camShape == null)
             {
@@ -220,27 +184,31 @@ namespace SteelsCAM.CadCam.Command
             if (selectedLeadPoint_0.Type == BevelCuttingType.Side)
             {
                 LeadPoint leadPoint = leadPoint_0.Clone() as LeadPoint;
-                SelectedLeadPoint selectedLeadPoint2 = new();
-                selectedLeadPoint2.OriginalLeadPoint = leadPoint_0;
-                selectedLeadPoint2.LeadPoint = leadPoint;
-                selectedLeadPoint2.LeadObject = selectedLeadPoint_0.IsLeadOutSelected ? leadPoint.LeadOutObject : leadPoint.LeadInObject;
-                selectedLeadPoint2.IsLeadOutSelected = selectedLeadPoint_0.IsLeadOutSelected;
-                selectedLeadPoint2.LeadPointIndex = toolPath_0.IndexOf(leadPoint_0);
-                selectedLeadPoint2.Type = leadPoint.Type;
+                SelectedLeadPoint selectedLeadPoint2 = new()
+                {
+                    OriginalLeadPoint = leadPoint_0,
+                    LeadPoint = leadPoint,
+                    LeadObject = selectedLeadPoint_0.IsLeadOutSelected ? leadPoint.LeadOutObject : leadPoint.LeadInObject,
+                    IsLeadOutSelected = selectedLeadPoint_0.IsLeadOutSelected,
+                    LeadPointIndex = toolPath_0.IndexOf(leadPoint_0),
+                    Type = leadPoint.Type
+                };
                 return selectedLeadPoint2;
             }
             BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint_0 as BevelCloseShapeLeadPoint;
             BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint2 = bevelCloseShapeLeadPoint.Clone() as LeadPoint as BevelCloseShapeLeadPoint;
-            SelectedLeadPoint selectedLeadPoint3 = new();
-            selectedLeadPoint3.OriginalLeadPoint = bevelCloseShapeLeadPoint;
-            selectedLeadPoint3.OriginalChildLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex];
-            selectedLeadPoint3.LeadPoint = bevelCloseShapeLeadPoint2;
-            selectedLeadPoint3.ChildLeadPoint = bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex];
-            selectedLeadPoint3.LeadObject = selectedLeadPoint_0.IsLeadOutSelected ? bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex].LeadOutObject : bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex].LeadInObject;
-            selectedLeadPoint3.IsLeadOutSelected = selectedLeadPoint_0.IsLeadOutSelected;
-            selectedLeadPoint3.LeadPointIndex = toolPath_0.IndexOf(bevelCloseShapeLeadPoint);
-            selectedLeadPoint3.ChildLeadPointIndex = selectedLeadPoint_0.ChildLeadPointIndex;
-            selectedLeadPoint3.Type = bevelCloseShapeLeadPoint2.Type;
+            SelectedLeadPoint selectedLeadPoint3 = new()
+            {
+                OriginalLeadPoint = bevelCloseShapeLeadPoint,
+                OriginalChildLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex],
+                LeadPoint = bevelCloseShapeLeadPoint2,
+                ChildLeadPoint = bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex],
+                LeadObject = selectedLeadPoint_0.IsLeadOutSelected ? bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex].LeadOutObject : bevelCloseShapeLeadPoint2.BevelLeadPoints[selectedLeadPoint_0.ChildLeadPointIndex].LeadInObject,
+                IsLeadOutSelected = selectedLeadPoint_0.IsLeadOutSelected,
+                LeadPointIndex = toolPath_0.IndexOf(bevelCloseShapeLeadPoint),
+                ChildLeadPointIndex = selectedLeadPoint_0.ChildLeadPointIndex,
+                Type = bevelCloseShapeLeadPoint2.Type
+            };
             return selectedLeadPoint3;
         }
 
@@ -372,7 +340,7 @@ namespace SteelsCAM.CadCam.Command
                 selectedLeadPoint_0.LeadObject.PointToEdit = 2;
             }
             selectedLeadPoint_0.LeadObject.OnMouseMove(CurrentCanvas, unitPoint_1);
-            if (selectedLeadPoint_0.LeadObject is ArcTool && selectedLeadPoint_0.LeadObject is ArcTool { ArcParam: var arcParam })
+            if (selectedLeadPoint_0.LeadObject is ArcTool and ArcTool { ArcParam: var arcParam })
             {
                 UnitPoint unitPoint = selectedLeadPoint_0.IsLeadOutSelected ? arcParam.StartPoint : arcParam.EndPoint;
                 double num = PointHelper.Distance(arcParam.CenterPoint, unitPoint_1);
@@ -427,14 +395,14 @@ namespace SteelsCAM.CadCam.Command
                 if (selectedLeadPoint_0.Type == BevelCuttingType.Side)
                 {
                     CloseShapeTool closeShapeTool_ = CloseShapeTool.CreateCloseShapeFromShapes(selectedLeadPoint_0.LeadPoint.DrawObjects);
-                    bool bool_ = !(selectedLeadPoint_0.LeadPoint is OuterCloseShapeLeadPoint);
+                    bool bool_ = selectedLeadPoint_0.LeadPoint is not OuterCloseShapeLeadPoint;
                     LeadPoint leadPoint_ = selectedLeadPoint_0.LeadPoint;
                     bool flag;
                     if (flag = method_7(closeShapeTool_, selectedLeadPoint_0.IsLeadOutSelected, ref leadPoint_, bool_))
                     {
-                        List<CAMShapeTool> ienumerable_ = (from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
+                        List<CAMShapeTool> ienumerable_ = [.. from CAMShapeTool camshapeTool_0 in CurrentCanvas.DataModel.DrawingObjects
                                                            where camshapeTool_0.UniqueID != selectedLeadPoint_0.LeadPoint.CamShape.UniqueID
-                                                           select camshapeTool_0).ToList();
+                                                           select camshapeTool_0];
                         if (!LeadValidationHelper.CheckLeadPointCamShapeIntersection(selectedLeadPoint_0.LeadPoint, ienumerable_))
                         {
                             camCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
@@ -520,11 +488,9 @@ namespace SteelsCAM.CadCam.Command
                 CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!bool_5) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
                 flag5 = LeadHelper.CheckLeadPointInsideCanvasForModifyLead(leadPoint_0, checkLeadPointValidation_);
             }
-            if (!flag5)
-            {
-                return false;
-            }
-            return !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone());
+            return !flag5
+                ? false
+                : !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone());
         }
 
         private void method_8(CamCanvas wpfcamCanvas_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_1)
@@ -541,10 +507,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (LeadHelper.smethod_108(leadPoint_0))
             {
-                if (configuration_0 == null)
-                {
-                    configuration_0 = Configuration.GetConfiguration();
-                }
+                configuration_0 ??= Configuration.GetConfiguration();
                 LeadHelper.smethod_110(leadPoint_0, Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }

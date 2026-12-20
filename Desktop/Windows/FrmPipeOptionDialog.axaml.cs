@@ -12,40 +12,22 @@ namespace SteelsCAM.Desktop
 {
     public partial class FrmPipeOptionDialog : Window
     {
-        private List<EventHandler> list_0 = new();
+        private readonly List<EventHandler> list_0 = [];
 
-        [CompilerGenerated]
-        private CamCanvas wpfcamCanvas_0;
-
-        [CompilerGenerated]
-        private Mode mode_0;
-
+        [field: CompilerGenerated]
         public CamCanvas CamCanvas
         {
             [CompilerGenerated]
-            get
-            {
-                return wpfcamCanvas_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                wpfcamCanvas_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public Mode DialogMode
         {
             [CompilerGenerated]
-            get
-            {
-                return mode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                mode_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public event EventHandler SettingsChanged
@@ -57,17 +39,17 @@ namespace SteelsCAM.Desktop
             }
             remove
             {
-                list_0.Remove(value);
+                _ = list_0.Remove(value);
                 ucPipesOptionDialog.SettingsChanged -= value;
             }
         }
 
-        public FrmPipeOptionDialog() : this(new List<CommonEnums.PipeOptionDialogTabs>
-        {
+        public FrmPipeOptionDialog() : this(
+        [
             CommonEnums.PipeOptionDialogTabs.PipeSheetSize,
             CommonEnums.PipeOptionDialogTabs.PipeSheetMargins,
             CommonEnums.PipeOptionDialogTabs.PipeCuttingPathStrategy
-        })
+        ])
         {
         }
 

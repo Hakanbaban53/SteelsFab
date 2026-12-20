@@ -9,11 +9,13 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                List<IDrawObject> list = new();
-                list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y1))));
-                list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y2))));
-                list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y2))));
-                list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y1))));
+                List<IDrawObject> list =
+                [
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y1))),
+                ];
                 List<IDrawObject> list2;
                 if (idrawObject_0 is CAMShapeTool)
                 {
@@ -30,8 +32,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    List<IDrawObject> list3 = new();
-                    list3.Add(idrawObject_0);
+                    List<IDrawObject> list3 = [idrawObject_0];
                     list2 = ShapeHelper.ConvertShapesToLinesAndCurves(list3);
                 }
                 foreach (IDrawObject item2 in list)
@@ -62,11 +63,13 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                List<IDrawObject> list = new();
-                list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y1))));
-                list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y2))));
-                list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y2))));
-                list.Add(LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y1))));
+                List<IDrawObject> list =
+                [
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y1))),
+                ];
                 List<IDrawObject> list2;
                 if (idrawObject_0 is CAMShapeTool)
                 {
@@ -83,8 +86,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    List<IDrawObject> list3 = new();
-                    list3.Add(idrawObject_0);
+                    List<IDrawObject> list3 = [idrawObject_0];
                     list2 = ShapeHelper.ConvertShapesToLinesAndCurves(list3, bool_0: true);
                 }
                 foreach (IDrawObject item2 in list)

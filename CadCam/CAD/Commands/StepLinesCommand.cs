@@ -14,44 +14,26 @@ namespace SteelsCAM.CadCam.Command
     {
         private StepLinesInputValues stepLinesInputValues_0;
 
-        private int int_0;
+        private readonly int int_0;
 
-        private List<IDrawObject> list_0 = new();
+        private List<IDrawObject> list_0 = [];
 
-        private List<IDrawObject> list_1 = new();
+        private List<IDrawObject> list_1 = [];
 
-        [CompilerGenerated]
-        private List<IDrawObject> list_2;
-
-        [CompilerGenerated]
-        private StepLinesParam stepLinesParam_0;
-
+        [field: CompilerGenerated]
         public List<IDrawObject> HitList
         {
             [CompilerGenerated]
-            get
-            {
-                return list_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public StepLinesParam CommandParam
         {
             [CompilerGenerated]
-            get
-            {
-                return stepLinesParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                stepLinesParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public StepLinesCommand()
@@ -113,9 +95,9 @@ namespace SteelsCAM.CadCam.Command
                     list_0.AddRange(list_3.ToList());
                     list_1.AddRange(list.ToList());
                 }
-                List<LineTool> list2 = (from lineTool_0 in LineHelper.GetLines(list)
+                List<LineTool> list2 = [.. from lineTool_0 in LineHelper.GetLines(list)
                                         where LineHelper.IsPointInLine(lineTool_0.LineParam, unitPoint_1, CurrentCanvas.MCoOrdinateSystem.CurrentHitWidth)
-                                        select lineTool_0).ToList();
+                                        select lineTool_0];
                 if (list2.Count == 0)
                 {
                     list_3 = null;
@@ -151,7 +133,7 @@ namespace SteelsCAM.CadCam.Command
             }
             CommandParam.SecondLine = lineTool_1;
             CommandParam.SecondLinePoint = unitPoint_1;
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IDrawObject drawObject = CommandParam.FirstLine.Clone();
             drawObject.Id = CommandParam.FirstLine.Id;
             list.Add(drawObject);
@@ -159,22 +141,20 @@ namespace SteelsCAM.CadCam.Command
             drawObject2.Id = CommandParam.SecondLine.Id;
             list.Add(drawObject2);
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-            await method_3();
+            _ = await method_3();
             if (CommandParam.NewLines != null && CommandParam.NewLines.Count > 0)
             {
                 CommandParam.NewLines.ForEach(CurrentCanvas.DataModel.AddObject);
-                List<IDrawObject> list2 = new();
-                list2.Add(CommandParam.FirstLine);
-                list2.Add(CommandParam.SecondLine);
+                List<IDrawObject> list2 = [CommandParam.FirstLine, CommandParam.SecondLine];
                 List<IDrawObject> list3 = list2;
                 UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list3);
-                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, CommandParam.NewLines.OfType<IDrawObject>().ToList()));
+                shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [.. CommandParam.NewLines.OfType<IDrawObject>()]));
                 if (list_0.Any())
                 {
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1));
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list_0));
-                    list_0 = new List<IDrawObject>();
-                    list_1 = new List<IDrawObject>();
+                    list_0 = [];
+                    list_1 = [];
                 }
                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(shapeChangesInUndoRedoBunch);
             }
@@ -233,9 +213,11 @@ namespace SteelsCAM.CadCam.Command
             if (stepLinesInputValues_0 == null)
             {
                 StepLinesInputValues stepLine = CurrentCanvas.ConfigurationSettings.StepLine;
-                DistanceInputParam distanceInputParam = new();
-                distanceInputParam.Distance1 = stepLine.XDim;
-                distanceInputParam.Distance2 = stepLine.YDim;
+                DistanceInputParam distanceInputParam = new()
+                {
+                    Distance1 = stepLine.XDim,
+                    Distance2 = stepLine.YDim
+                };
                 if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.StepLine, distanceInputParam))
                 {
                     return false;
@@ -279,9 +261,11 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return false;
                 }
-                CommandParam.NewLines = new List<LineTool>();
-                CommandParam.NewLines.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, unitPoint5)) as LineTool);
-                CommandParam.NewLines.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint, unitPoint5)) as LineTool);
+                CommandParam.NewLines =
+                [
+                    ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, unitPoint5)) as LineTool,
+                    ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint, unitPoint5)) as LineTool,
+                ];
                 return true;
             }
             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error);

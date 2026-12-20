@@ -26,21 +26,12 @@ namespace SteelsCAM.CadCam.Command
 
         public Func<string, bool> SaveNesting { get; set; }
 
-        [CompilerGenerated]
-        private CommonEnums.eApplicationMode eApplicationMode_0;
-
+        [field: CompilerGenerated]
         public CommonEnums.eApplicationMode ApplicationMode
         {
             [CompilerGenerated]
-            get
-            {
-                return eApplicationMode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eApplicationMode_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         internal bool GCodeOnly { get; init; }
@@ -67,7 +58,7 @@ namespace SteelsCAM.CadCam.Command
                 ((ExportCurrentSheetOnly || wpfcamCanvas_0.MultiSheetFileNames.Count <= 1) &&
                     wpfcamCanvas_0.ToolPath.Count < 2)))
             {
-                Common.ShowMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE", "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE", "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;
             }
             if (wpfcamCanvas_0.SelectedPanel == null)
@@ -105,9 +96,11 @@ namespace SteelsCAM.CadCam.Command
                 ? [CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC]
                 : WorkspaceOnly ? GetSaveFormats(hasToolPath: false, blankSheet: true)
                 : GetSaveFormats(wpfcamCanvas_0.ToolPath.Count > 1, blankSheet);
-            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, formats.ToArray());
-            saveFileDialogWithPreview.FileName = "";
-            saveFileDialogWithPreview.InitialDirectory = initialDirectory;
+            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, [.. formats])
+            {
+                FileName = "",
+                InitialDirectory = initialDirectory
+            };
             using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
             {
                 if (!ExportCurrentSheetOnly && CurrentCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
@@ -143,10 +136,12 @@ namespace SteelsCAM.CadCam.Command
                 {
                     case ".DXF":
                         {
-                            ExportDxfCommand generateDXFCommandV = new();
-                            generateDXFCommandV.IsQuickExport = true;
-                            generateDXFCommandV.ExportDirectory = Path.GetDirectoryName(path);
-                            generateDXFCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            ExportDxfCommand generateDXFCommandV = new()
+                            {
+                                IsQuickExport = true,
+                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
+                            };
                             generateDXFCommandV.SetFileNameUsingDialogMethod(method_7);
                             generateDXFCommandV.ExistingCounter = int_0;
                             wpfcamCanvas_0.SetCommand(generateDXFCommandV);
@@ -155,11 +150,13 @@ namespace SteelsCAM.CadCam.Command
                         }
                     case ".MPG":
                         {
-                            ExportEssiCommand generateEssiCommandV = new();
-                            generateEssiCommandV.IsQuickExport = false;
-                            generateEssiCommandV.ExportEssiOnly = exportEssiOnly;
-                            generateEssiCommandV.ExportDirectory = string_0;
-                            generateEssiCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            ExportEssiCommand generateEssiCommandV = new()
+                            {
+                                IsQuickExport = false,
+                                ExportEssiOnly = exportEssiOnly,
+                                ExportDirectory = string_0,
+                                ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
+                            };
                             generateEssiCommandV.SetFileNameUsingDialogMethod(method_7);
                             generateEssiCommandV.ExistingCounter = int_0;
                             wpfcamCanvas_0.SetCommand(generateEssiCommandV);
@@ -168,20 +165,24 @@ namespace SteelsCAM.CadCam.Command
                         }
                     case ".PDF":
                         {
-                            ExportCamReportCommand generatePDFCommandV2 = new(ApplicationMode);
-                            generatePDFCommandV2.IsQuickExport = true;
-                            generatePDFCommandV2.ExportDirectory = Path.GetDirectoryName(path);
-                            generatePDFCommandV2.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            ExportCamReportCommand generatePDFCommandV2 = new(ApplicationMode)
+                            {
+                                IsQuickExport = true,
+                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
+                            };
                             wpfcamCanvas_0.SetCommand(generatePDFCommandV2);
                             wpfcamCanvas_0.CurrentCommand.Execute();
                             break;
                         }
                     case ".XLSX":
                         {
-                            ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, bool_5: true);
-                            generatePDFCommandV.IsQuickExport = true;
-                            generatePDFCommandV.ExportDirectory = Path.GetDirectoryName(path);
-                            generatePDFCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, bool_5: true)
+                            {
+                                IsQuickExport = true,
+                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
+                            };
                             wpfcamCanvas_0.SetCommand(generatePDFCommandV);
                             wpfcamCanvas_0.CurrentCommand.Execute();
                             break;
@@ -194,11 +195,11 @@ namespace SteelsCAM.CadCam.Command
                             {
                                 IsXyPreview = selectedFormat == CommonEnums.FileExtension.XyGCode,
                                 OutputWritten = GCodeWritten,
-                                CurrentSheetOnly = ExportCurrentSheetOnly
+                                CurrentSheetOnly = ExportCurrentSheetOnly,
+                                IsQuickExport = true,
+                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportFileNameOnly = Path.GetFileNameWithoutExtension(path)
                             };
-                            generateGCodeCommandV.IsQuickExport = true;
-                            generateGCodeCommandV.ExportDirectory = Path.GetDirectoryName(path);
-                            generateGCodeCommandV.ExportFileNameOnly = Path.GetFileNameWithoutExtension(path);
                             generateGCodeCommandV.SetFileNameUsingDialogMethod(method_7);
                             generateGCodeCommandV.ExistingCounter = int_0;
                             generateGCodeCommandV.CurrentFileExtension = Path.GetExtension(path)[1..];
@@ -216,10 +217,12 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case ".LXD":
                         {
-                            GenerateLXDCommand generateLXDCommand = new();
-                            generateLXDCommand.IsQuickExport = true;
-                            generateLXDCommand.ExportDirectory = Path.GetDirectoryName(path);
-                            generateLXDCommand.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            GenerateLXDCommand generateLXDCommand = new()
+                            {
+                                IsQuickExport = true,
+                                ExportDirectory = Path.GetDirectoryName(path),
+                                ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path)
+                            };
                             generateLXDCommand.SetFileNameUsingDialogMethod(method_7);
                             generateLXDCommand.ExistingCounter = int_0;
                             generateLXDCommand.CurrentFileExtension = text;
@@ -234,12 +237,12 @@ namespace SteelsCAM.CadCam.Command
             }
             catch (IOException ex)
             {
-                Common.ShowMessage(ex.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(ex.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
             catch (Exception ex2)
             {
                 ExceptionHelper.LogError(ex2);
-                Common.ShowMessage(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
         }
 
@@ -249,12 +252,9 @@ namespace SteelsCAM.CadCam.Command
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
             string filePath = saveFileDialogWithPreview_0.GetFilePath();
             string extension = Path.GetExtension(filePath).ToUpperInvariant();
-            if (extension is ".PDF" or ".XLSX")
-            {
-                return ConfirmReportSave(saveFileDialogWithPreview_0, wPFCamCanvas, filePath, extension == ".XLSX");
-            }
-
-            return method_2(saveFileDialogWithPreview_0, wPFCamCanvas.MultiSheetFileNames.Count, filePath, wPFCamCanvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
+            return extension is ".PDF" or ".XLSX"
+                ? ConfirmReportSave(saveFileDialogWithPreview_0, wPFCamCanvas, filePath, extension == ".XLSX")
+                : method_2(saveFileDialogWithPreview_0, wPFCamCanvas.MultiSheetFileNames.Count, filePath, wPFCamCanvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
         }
 
         private static bool ConfirmReportSave(SaveFileDialogWithPreview dialog, CamCanvas canvas, string path, bool excel)
@@ -381,14 +381,9 @@ namespace SteelsCAM.CadCam.Command
             string path = string.Empty;
             for (int i = fileCounterV; i <= fileCounterV + int_1; i++)
             {
-                if (!flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting)
-                {
-                    path = Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
-                }
-                else
-                {
-                    path = (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString())) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
-                }
+                path = !flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting
+                    ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}")
+                    : (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString())) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
                 if (pdfExportSettings.IsAddNumberCounterForFileName && pdfExportSettings.IsExcludeFirstFileFromCounting)
                 {
                     path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
@@ -430,9 +425,11 @@ namespace SteelsCAM.CadCam.Command
         }
 
         private static bool AskForNumberedName(SaveFileDialogWithPreview dialog)
-            => DialogHelper.ShowMessage(dialog, dialog.ResourceText("AddNumberCounterForFileName"),
-                dialog.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, noIsCancel: true)
-                == MessageBoxResult.Yes;
+        {
+            return DialogHelper.ShowMessage(dialog, dialog.ResourceText("AddNumberCounterForFileName"),
+                        dialog.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, noIsCancel: true)
+                        == MessageBoxResult.Yes;
+        }
 
         private int method_3(string string_1, string string_2)
         {
@@ -442,20 +439,20 @@ namespace SteelsCAM.CadCam.Command
             string text = Regex.IsMatch(fileNameWithoutExtension, "^\\d+") ? $"{string_2}*" : $"{fileNameWithoutExtension}{string_2}*";
             bool flag = Regex.IsMatch(fileNameWithoutExtension, "^\\d+");
             DirectoryInfo directoryInfo = new(directoryName);
-            IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending((FileInfo fileInfo_0) => fileInfo_0.Name);
+            IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending(fileInfo_0 => fileInfo_0.Name);
             if (flag)
             {
-                source = source.Where((FileInfo fileInfo_0) => Regex.IsMatch(Path.GetFileName(fileInfo_0.Name), "^[0-9]+"));
+                source = source.Where(fileInfo_0 => Regex.IsMatch(Path.GetFileName(fileInfo_0.Name), "^[0-9]+"));
             }
-            IEnumerable<string> source2 = source.Select((FileInfo fileInfo_0) => fileInfo_0.FullName);
+            IEnumerable<string> source2 = source.Select(fileInfo_0 => fileInfo_0.FullName);
             IEnumerable<string> source3 = source2.Select(Path.GetFileNameWithoutExtension).Where(method_5);
             if (!source3.Any())
             {
                 return -1;
             }
             int int_0 = source3.ElementAt(0).Length;
-            IEnumerable<string> source4 = source3.Where((string text2) => text2.Length == int_0);
-            string string_3 = source4.OrderBy((string result) => result).Last();
+            IEnumerable<string> source4 = source3.Where(text2 => text2.Length == int_0);
+            string string_3 = source4.OrderBy(result => result).Last();
             return method_4(string_3, string_2);
         }
 
@@ -464,11 +461,11 @@ namespace SteelsCAM.CadCam.Command
             int result;
             if (!string.IsNullOrEmpty(string_2))
             {
-                string s = string_1.Split(string_2.ToArray()).Last();
-                int.TryParse(s, out result);
+                string s = string_1.Split([.. string_2]).Last();
+                _ = int.TryParse(s, out result);
                 return result;
             }
-            List<char> list = string_1.ToCharArray().ToList();
+            List<char> list = [.. string_1.ToCharArray()];
             string text = string.Empty;
             while (int.TryParse(list.Last().ToString(), out result))
             {
@@ -482,7 +479,7 @@ namespace SteelsCAM.CadCam.Command
             if (!text.IsNullOrEmpty())
             {
                 text = Reverse(text);
-                int.TryParse(text, out result);
+                _ = int.TryParse(text, out result);
             }
             return result;
         }
@@ -505,24 +502,26 @@ namespace SteelsCAM.CadCam.Command
         {
             if (blankSheet)
             {
-                return new List<CommonEnums.FileExtension> { CommonEnums.FileExtension.CCA };
+                return [CommonEnums.FileExtension.CCA];
             }
             if (hasToolPath)
             {
-                List<CommonEnums.FileExtension> list = new();
-                list.Add(CommonEnums.FileExtension.ESSI_PDF);
-                list.Add(CommonEnums.FileExtension.ESSI);
-                list.Add(CommonEnums.FileExtension.DXF);
-                list.Add(CommonEnums.FileExtension.PDF);
-                list.Add(CommonEnums.FileExtension.XyGCode);
-                list.Add(CommonEnums.FileExtension.GCODE);
-                list.Add(CommonEnums.FileExtension.EXCEL);
-                list.Add(CommonEnums.FileExtension.CCA);
-                list.Add(CommonEnums.FileExtension.NC);
-                list.Add(CommonEnums.FileExtension.LXD);
+                List<CommonEnums.FileExtension> list =
+                [
+                    CommonEnums.FileExtension.ESSI_PDF,
+                    CommonEnums.FileExtension.ESSI,
+                    CommonEnums.FileExtension.DXF,
+                    CommonEnums.FileExtension.PDF,
+                    CommonEnums.FileExtension.XyGCode,
+                    CommonEnums.FileExtension.GCODE,
+                    CommonEnums.FileExtension.EXCEL,
+                    CommonEnums.FileExtension.CCA,
+                    CommonEnums.FileExtension.NC,
+                    CommonEnums.FileExtension.LXD,
+                ];
                 return list;
             }
-            return new List<CommonEnums.FileExtension> { CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.DXF };
+            return [CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.DXF];
         }
 
         private string method_7(CamCanvas wpfcamCanvas_0, CommonEnums.FileExtension fileExtension_0, SheetInfo sheetInfo_0)
@@ -530,9 +529,11 @@ namespace SteelsCAM.CadCam.Command
             string initialDirectory = string_0;
             using OverrideCursor cursor = new(wpfcamCanvas_0, Avalonia.Input.StandardCursorType.Arrow);
             string result = string.Empty;
-            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension_0);
-            saveFileDialogWithPreview.FileName = "";
-            saveFileDialogWithPreview.InitialDirectory = initialDirectory;
+            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension_0)
+            {
+                FileName = "",
+                InitialDirectory = initialDirectory
+            };
             using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
             {
                 saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;

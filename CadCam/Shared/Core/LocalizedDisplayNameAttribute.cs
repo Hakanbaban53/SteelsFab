@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
     {
         private readonly string string_0;
 
-        private string string_1 = string.Empty;
+        private readonly string string_1 = string.Empty;
 
         public override string DisplayName
         {

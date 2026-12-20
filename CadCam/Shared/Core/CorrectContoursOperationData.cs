@@ -4,22 +4,13 @@ namespace SteelsCAM.CadCam
 {
     public class CorrectContoursOperationData
     {
-        [CompilerGenerated]
-        private double double_0;
-
+        [field: CompilerGenerated]
         [LocalizedDisplayName("CorrectionTolerance")]
         public double CorrectionTolerance
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public CorrectContoursOperationData()

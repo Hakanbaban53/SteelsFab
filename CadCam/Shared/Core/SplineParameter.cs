@@ -15,13 +15,13 @@ namespace SteelsCAM.CadCam
         private readonly int mPointsPerControlPoint = 30;
 
         [ProtoMember(2)]
-        private bool calculateKnotVector;
+        private readonly bool calculateKnotVector;
 
         [ProtoMember(3)]
         private List<UnitPoint> mControlPoints;
 
         [ProtoMember(4)]
-        private List<UnitPoint> mSplinePoints = new();
+        private List<UnitPoint> mSplinePoints = [];
 
         [ProtoMember(5, AsReference = true)]
         private List<float> mKnotVector;
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam
         private List<float> mWeights;
 
         [ProtoMember(7)]
-        private int mDegree = 3;
+        private readonly int mDegree = 3;
 
         [ProtoMember(8)]
         private double mKnotPointTolerance = 1E-10;
@@ -52,10 +52,7 @@ namespace SteelsCAM.CadCam
 
         public List<UnitPoint> ControlPoints
         {
-            get
-            {
-                return mControlPoints;
-            }
+            get => mControlPoints;
             set
             {
                 mControlPoints = value;
@@ -65,10 +62,7 @@ namespace SteelsCAM.CadCam
 
         public List<UnitPoint> SplinePoints
         {
-            get
-            {
-                return mSplinePoints;
-            }
+            get => mSplinePoints;
             set
             {
                 mSplinePoints = value;
@@ -78,10 +72,7 @@ namespace SteelsCAM.CadCam
 
         public List<float> KnotVector
         {
-            get
-            {
-                return mKnotVector;
-            }
+            get => mKnotVector;
             set
             {
                 mKnotVector = value;
@@ -92,10 +83,7 @@ namespace SteelsCAM.CadCam
 
         public List<float> Weights
         {
-            get
-            {
-                return mWeights;
-            }
+            get => mWeights;
             set
             {
                 mWeights = value;
@@ -112,34 +100,17 @@ namespace SteelsCAM.CadCam
 
         public double KnotPointTolerance
         {
-            get
-            {
-                return mKnotPointTolerance;
-            }
-            set
-            {
-                mKnotPointTolerance = value;
-            }
+            get => mKnotPointTolerance; set => mKnotPointTolerance = value;
         }
 
         public double ControlPointTolerance
         {
-            get
-            {
-                return mControlPointTolerance;
-            }
-            set
-            {
-                mControlPointTolerance = value;
-            }
+            get => mControlPointTolerance; set => mControlPointTolerance = value;
         }
 
         public List<UnitPoint> FitPoints
         {
-            get
-            {
-                return mFitPoints;
-            }
+            get => mFitPoints;
             set
             {
                 mFitPoints = value;
@@ -149,13 +120,10 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return mControlPoints.ToArray();
-            }
+            get => [.. mControlPoints];
             set
             {
-                mControlPoints = value.ToList();
+                mControlPoints = [.. value];
                 CalculatePoints();
                 SetDirty(isDirty: true);
             }
@@ -163,14 +131,10 @@ namespace SteelsCAM.CadCam
 
         public SplineParameter(UnitPoint startPoint)
         {
-            if (mControlPoints == null)
-            {
-                mControlPoints = new List<UnitPoint>();
-            }
+            mControlPoints ??= [];
             mControlPoints.Add(startPoint);
-            mWeights = new List<float>();
-            mWeights.Add(1f);
-            mKnotVector = new List<float>();
+            mWeights = [1f];
+            mKnotVector = [];
         }
 
         public SplineParameter(List<UnitPoint> controlPoints, List<float> knotValues, int degree, double controlPointTolerance, double knotPointTolerance, List<float> weights)
@@ -214,7 +178,7 @@ namespace SteelsCAM.CadCam
         }
 
         public SplineParameter(SplineParameter splineParam)
-            : this(splineParam.ControlPoints.ToList(), splineParam.KnotVector.ToList(), splineParam.Degree, splineParam.ControlPointTolerance, splineParam.KnotPointTolerance, splineParam.Weights.ToList(), splineParam.SplinePoints.ToList())
+            : this([.. splineParam.ControlPoints], [.. splineParam.KnotVector], splineParam.Degree, splineParam.ControlPointTolerance, splineParam.KnotPointTolerance, [.. splineParam.Weights], [.. splineParam.SplinePoints])
         {
             preciseKnots = splineParam.preciseKnots?.ToList();
             preciseWeights = splineParam.preciseWeights?.ToList();
@@ -225,15 +189,9 @@ namespace SteelsCAM.CadCam
         [ProtoAfterDeserialization]
         private void OnProtoDeserialized()
         {
-            if (mSplinePoints == null)
-            {
-                mSplinePoints = new List<UnitPoint>();
-            }
-            if (mKnotVector == null)
-            {
-                mKnotVector = new List<float>();
-            }
-            mWeights ??= Enumerable.Repeat(1f, mControlPoints?.Count ?? 0).ToList();
+            mSplinePoints ??= [];
+            mKnotVector ??= [];
+            mWeights ??= [.. Enumerable.Repeat(1f, mControlPoints?.Count ?? 0)];
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)
@@ -300,7 +258,7 @@ namespace SteelsCAM.CadCam
             {
                 IReadOnlyList<double> knots = NurbsKnots;
                 double start = knots[0], end = knots[^1];
-                List<double> reversed = knots.Reverse().Select(value => start + (end - value)).ToList();
+                List<double> reversed = [.. knots.Reverse().Select(value => start + (end - value))];
                 mKnotVector = reversed.ConvertAll(value => (float)value);
                 preciseKnots = reversed.Exists(value => (double)(float)value != value) ? reversed : null;
             }
@@ -337,7 +295,7 @@ namespace SteelsCAM.CadCam
                 {
                     array[k] = 1f;
                 }
-                mKnotVector = new List<float>(array);
+                mKnotVector = [.. array];
             }
         }
 

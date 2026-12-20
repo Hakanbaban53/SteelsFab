@@ -21,6 +21,9 @@ namespace SteelsCAM.CadCam
             drawingObjects = shapes;
         }
 
-        private void Window_Loaded(object sender, RoutedEventArgs e) => imgPreview.SetPreview(drawingObjects);
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            imgPreview.SetPreview(drawingObjects);
+        }
     }
 }

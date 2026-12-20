@@ -5,9 +5,9 @@ using System.Threading;
 
 namespace SteelsCAM.CadCam.DrawingHelperForms
 {
-    public abstract class BaseInputParam<T> : INotifyPropertyChanged
+    public abstract class BaseInputParam<T>(T gparam_0) : INotifyPropertyChanged
     {
-        protected T shapeParam;
+        protected T shapeParam = gparam_0;
 
         private PropertyChangedEventHandler propertyChangedEventHandler_0;
 
@@ -39,11 +39,6 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             }
         }
 
-        protected BaseInputParam(T gparam_0)
-        {
-            shapeParam = gparam_0;
-        }
-
         public void NotifyAll()
         {
             foreach (string item in from propertyInfo_0 in GetType().GetProperties()
@@ -60,10 +55,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
 
         protected void Notify(string string_0)
         {
-            if (propertyChangedEventHandler_0 != null)
-            {
-                propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_0));
-            }
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }
 
     }

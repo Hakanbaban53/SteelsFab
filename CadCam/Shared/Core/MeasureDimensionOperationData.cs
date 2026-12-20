@@ -10,87 +10,46 @@ namespace SteelsCAM.CadCam
         [CompilerGenerated]
         private UnitPoint unitPoint_1;
 
-        [CompilerGenerated]
-        private IDrawObject idrawObject_0;
-
-        [CompilerGenerated]
-        private IDrawObject idrawObject_1;
-
-        [CompilerGenerated]
-        private CommonEnums.DimensionType dimensionType_0;
-
         [LocalizedDisplayName("Point1")]
         public UnitPoint Point1
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
         [LocalizedDisplayName("Point2")]
         public UnitPoint Point2
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_1 = value;
-            }
+            get => unitPoint_1; [CompilerGenerated]
+            set => unitPoint_1 = value;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDisplayName("Object1")]
         public IDrawObject Object1
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDisplayName("Object2")]
         public IDrawObject Object2
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CommonEnums.DimensionType DimensionType
         {
             [CompilerGenerated]
-            get
-            {
-                return dimensionType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dimensionType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

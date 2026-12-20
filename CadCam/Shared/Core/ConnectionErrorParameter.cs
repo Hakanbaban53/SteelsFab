@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-
 namespace SteelsCAM.CadCam
 {
     public class ConnectionErrorParameter : ContourErrorParameter
@@ -20,7 +18,7 @@ namespace SteelsCAM.CadCam
             TargetPoint = targetPoint;
             DrawingObject = drawingObject;
             ConnectionStatus = connectionStatus;
-            ErrorDrawingObjects = new List<IDrawObject> { DrawingObject };
+            ErrorDrawingObjects = [DrawingObject];
             CreateErrorIndicatorDrawingObjects();
         }
 
@@ -31,7 +29,7 @@ namespace SteelsCAM.CadCam
             DrawingObject = drawingObject;
             OuterDrawingObject = outerDrawingObject;
             ConnectionStatus = connectionStatus;
-            ErrorDrawingObjects = new List<IDrawObject> { DrawingObject };
+            ErrorDrawingObjects = [DrawingObject];
         }
 
         public override IShapeParameter CloneParameter()
@@ -48,8 +46,7 @@ namespace SteelsCAM.CadCam
             {
                 OuterDrawingObject = circle;
             }
-            InnerDrawingObjects = new List<IDrawObject>();
-            InnerDrawingObjects.Add(PointTool.GetPoint(new PointParameter(TargetPoint)));
+            InnerDrawingObjects = [PointTool.GetPoint(new PointParameter(TargetPoint))];
         }
     }
 }

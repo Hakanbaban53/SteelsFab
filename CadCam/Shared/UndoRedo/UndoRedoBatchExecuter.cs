@@ -5,22 +5,12 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     public class UndoRedoBatchExecuter
     {
-
-        [CompilerGenerated]
-        private bool bool_0;
-
+        [field: CompilerGenerated]
         public bool AnyLeadCommand
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UndoRedoBatchExecuter(ICanvas icanvas_1, List<IUndoRedoBase> list_1)

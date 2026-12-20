@@ -37,17 +37,17 @@ namespace CommonHelpers
             Assembly assembly = Assembly.GetExecutingAssembly() ?? Assembly.GetEntryAssembly() ?? Assembly.GetCallingAssembly();
             string value = $"Version : {assembly.GetName().Version} {Environment.NewLine}";
             StringBuilder stringBuilder = new(value);
-            stringBuilder.AppendLine();
-            stringBuilder.AppendLine();
-            stringBuilder.AppendLine(exception_0.ToString());
-            stringBuilder.AppendLine();
-            stringBuilder.AppendLine(exception_0.StackTrace);
+            _ = stringBuilder.AppendLine();
+            _ = stringBuilder.AppendLine();
+            _ = stringBuilder.AppendLine(exception_0.ToString());
+            _ = stringBuilder.AppendLine();
+            _ = stringBuilder.AppendLine(exception_0.StackTrace);
             while (exception_0.InnerException != null)
             {
                 exception_0 = exception_0.InnerException;
-                stringBuilder.AppendLine();
-                stringBuilder.AppendLine();
-                stringBuilder.AppendLine(exception_0.ToString());
+                _ = stringBuilder.AppendLine();
+                _ = stringBuilder.AppendLine();
+                _ = stringBuilder.AppendLine(exception_0.ToString());
             }
             return stringBuilder.ToString();
         }

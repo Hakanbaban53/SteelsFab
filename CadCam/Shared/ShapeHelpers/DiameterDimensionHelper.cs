@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double dimensionArrowLength = CommonDimensionHelper.GetDimensionArrowLength();
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
             double dimensionTextGuideLineLength = CommonDimensionHelper.GetDimensionTextGuideLineLength();
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             CurveTool curveTool = null;
             switch (idrawObject_0.ObjectType)
             {
@@ -27,8 +27,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CommonEnums.eShape.Arc:
                     {
                         ArcTool arcTool = idrawObject_0 as ArcTool;
-                        CurveParameter curveParameter = new(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle, arcTool.ArcParam.EndAngle);
-                        curveParameter.Direction = arcTool.ArcParam.Direction;
+                        CurveParameter curveParameter = new(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle, arcTool.ArcParam.EndAngle)
+                        {
+                            Direction = arcTool.ArcParam.Direction
+                        };
                         curveTool = CurveTool.GetCurve(curveParameter);
                         break;
                     }
@@ -63,8 +65,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num != 0.0)
                 {
                     CommonEnums.eArc3PDirection direction = (curveTool.CurveParam.Direction != CommonEnums.eArc3PDirection.kCCW) ? curveTool.CurveParam.Direction : CommonEnums.eArc3PDirection.kCW;
-                    CurveParameter curveParameter2 = new(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle);
-                    curveParameter2.Direction = direction;
+                    CurveParameter curveParameter2 = new(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, curveTool.CurveParam.StartAngle, curveTool.CurveParam.EndAngle)
+                    {
+                        Direction = direction
+                    };
                     CurveTool curveTool2 = CurveTool.GetCurve(curveParameter2);
                     list.Add(curveTool2);
                 }
@@ -72,19 +76,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             string text = string.Empty;
             if (dimensionType_0 == CommonEnums.DimensionType.Diameter)
             {
-                text = $"{'Ø'} {Math.Round(curveTool.CurveParam.Radius * 2.0, 4).ToString()}";
+                text = $"{'Ø'} {Math.Round(curveTool.CurveParam.Radius * 2.0, 4)}";
             }
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(text, dimensionTextSize);
             UnitPoint unitPoint = lineTool.LineParam.StartPoint;
             TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint, text, dimensionTextSize);
             double num2 = 0.0;
-            if (lineTool.LineParam.Angle != 0.0 && lineTool.LineParam.Angle != 180.0)
+            if (lineTool.LineParam.Angle is not 0.0 and not 180.0)
             {
-                if ((lineTool.LineParam.Angle > 0.0 && lineTool.LineParam.Angle < 90.0) || (lineTool.LineParam.Angle > 270.0 && lineTool.LineParam.Angle < 360.0))
+                if (lineTool.LineParam.Angle is > 0.0 and < 90.0 or > 270.0 and < 360.0)
                 {
                     num2 = 180.0;
                 }
-                else if (lineTool.LineParam.Angle == 90.0 || lineTool.LineParam.Angle == 270.0 || (lineTool.LineParam.Angle > 90.0 && lineTool.LineParam.Angle < 180.0) || (lineTool.LineParam.Angle > 180.0 && lineTool.LineParam.Angle < 270.0))
+                else if (lineTool.LineParam.Angle is 90.0 or 270.0 or > 90.0 and < 180.0 or > 180.0 and < 270.0)
                 {
                     num2 = 0.0;
                 }

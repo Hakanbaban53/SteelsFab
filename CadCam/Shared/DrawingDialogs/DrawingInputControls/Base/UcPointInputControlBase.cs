@@ -9,10 +9,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public UnitPointProperty CenterPoint
         {
-            get
-            {
-                return unitPointProperty_0;
-            }
+            get => unitPointProperty_0;
             protected set
             {
                 unitPointProperty_0 = value;
@@ -26,11 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox_0)
@@ -39,11 +32,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnCenterPointXLostFocus(TextBox textBox_0)

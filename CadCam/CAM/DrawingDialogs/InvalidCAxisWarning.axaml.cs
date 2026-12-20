@@ -5,7 +5,6 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
@@ -35,7 +34,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        internal void FocusAction() => btnOk.Focus();
+        internal void FocusAction()
+        {
+            _ = btnOk.Focus();
+        }
 
         private void RenderPreviews(object sender, RoutedEventArgs e)
         {
@@ -45,7 +47,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             previewRotated.Source = RenderPreview(previewRotated, rotated, colors, renderScaling);
         }
 
-        private void Accept(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void Accept(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private void ReleasePreviews(object sender, RoutedEventArgs e)
         {
@@ -82,7 +87,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             shape.IsSelected = false;
             CamGeometry geometry = new(shape);
             geometry.CreateCamGeometry();
-            geometry.SetBevelGeometry(new ToolPath());
+            geometry.SetBevelGeometry([]);
             UnitPoint center = RectangleHelper.RectangleCenterPoint(bounds);
             Matrix view = Matrix.CreateScale(scale, scale)
                 * Matrix.CreateTranslation(preview.Width / 2 - center.X * scale, preview.Height / 2 + center.Y * scale);

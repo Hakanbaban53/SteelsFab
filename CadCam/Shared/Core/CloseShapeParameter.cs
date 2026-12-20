@@ -10,31 +10,22 @@ namespace SteelsCAM.CadCam
     {
         public Dictionary<int, string> OriginalDrawingObjectMapping
         {
-            get
-            {
-                return originalDrawingObjectMapping;
-            }
-            set
-            {
-                originalDrawingObjectMapping = value;
-            }
+            get => originalDrawingObjectMapping; set => originalDrawingObjectMapping = value;
         }
 
         public override UnitPoint[] Points
         {
             get
             {
-                List<UnitPoint> list = new();
+                List<UnitPoint> list = [];
                 foreach (IDrawObject mlstDrawingObject in mlstDrawingObjects)
                 {
                     list.AddRange(mlstDrawingObject.ShapeParam.Points);
                 }
-                return list.ToArray();
+                return [.. list];
             }
-            set
-            {
-                throw new Exception("CloseShapeParameter: Set of Points method or operation is not implemented.");
-            }
+
+            set => throw new Exception("CloseShapeParameter: Set of Points method or operation is not implemented.");
         }
 
         public CloseShapeParameter()
@@ -49,10 +40,7 @@ namespace SteelsCAM.CadCam
         [ProtoAfterDeserialization]
         private void OnProtoDeserialized()
         {
-            if (mlstDrawingObjects == null)
-            {
-                mlstDrawingObjects = new List<IDrawObject>();
-            }
+            mlstDrawingObjects ??= [];
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)
@@ -63,7 +51,7 @@ namespace SteelsCAM.CadCam
         {
             if (Common.AllowParallelOffset)
             {
-                Parallel.ForEach(mlstDrawingObjects, (IDrawObject objDraw) =>
+                _ = Parallel.ForEach(mlstDrawingObjects, objDraw =>
                 {
                     objDraw.ShapeParam.AddOffset(offset);
                 });
@@ -85,7 +73,7 @@ namespace SteelsCAM.CadCam
                     : new Dictionary<int, string>(OriginalDrawingObjectMapping),
                 MarkingMappingShapes = MarkingMappingShapes == null
                     ? null
-                    : new List<CloseShapeTool>(MarkingMappingShapes)
+                    : [.. MarkingMappingShapes]
             };
             CloneExtraPropertiesTo(clone);
             return clone;

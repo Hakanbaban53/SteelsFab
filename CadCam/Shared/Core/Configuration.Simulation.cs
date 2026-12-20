@@ -21,8 +21,10 @@ namespace SteelsCAM.CadCam
             SimulationSheetDimension(mSheetWidth, CAM.Sheets.SheetInfo.DefaultWidth),
             SimulationSheetDimension(mSheetHeight, CAM.Sheets.SheetInfo.DefaultHeight));
 
-        private double SimulationSheetDimension(double value, double fallbackMillimeters) =>
-            double.IsInfinity(value) ? fallbackMillimeters * SimulationUnitScale : Math.Round(value, 2);
+        private double SimulationSheetDimension(double value, double fallbackMillimeters)
+        {
+            return double.IsInfinity(value) ? fallbackMillimeters * SimulationUnitScale : Math.Round(value, 2);
+        }
 
         internal static Configuration LoadSimulationProfile()
         {
@@ -58,10 +60,12 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static bool IsSettingsStorageException(Exception error) =>
-            error is IOException or UnauthorizedAccessException or InvalidDataException or FormatException or
+        internal static bool IsSettingsStorageException(Exception error)
+        {
+            return error is IOException or UnauthorizedAccessException or InvalidDataException or FormatException or
             OverflowException or System.Security.SecurityException or DBConcurrencyException or
             System.Text.Json.JsonException or ProtoException;
+        }
 
         [ProtoMember(28)]
         private double mSheetWidth = CAM.Sheets.SheetInfo.DefaultWidth;
@@ -99,10 +103,7 @@ namespace SteelsCAM.CadCam
         [ProtoMember(97)]
         public CommonEnums.SheetPosition SheetPosition
         {
-            get
-            {
-                return CommonEnums.SheetPosition.Type1;
-            }
+            get => CommonEnums.SheetPosition.Type1;
             set
             {
             }
@@ -119,78 +120,38 @@ namespace SteelsCAM.CadCam
 
         public int MachineId
         {
-            get
-            {
-                return mMachineId;
-            }
-            set
-            {
-                mMachineId = value;
-            }
+            get => mMachineId; set => mMachineId = value;
         }
 
         public int MaterialId
         {
-            get
-            {
-                return mMaterialId;
-            }
-            set
-            {
-                mMaterialId = value;
-            }
+            get => mMaterialId; set => mMaterialId = value;
         }
 
         public int MaterialTypeId
         {
-            get
-            {
-                return mMaterialTypeId;
-            }
-            set
-            {
-                mMaterialTypeId = value;
-            }
+            get => mMaterialTypeId; set => mMaterialTypeId = value;
         }
 
         public int MaterialThicknessId
         {
-            get
-            {
-                return mMaterialThicknessId;
-            }
-            set
-            {
-                mMaterialThicknessId = value;
-            }
+            get => mMaterialThicknessId; set => mMaterialThicknessId = value;
         }
 
         public bool UseOffsetFromDatabase
         {
-            get
-            {
-                return mUseOffsetFromDatabase;
-            }
-            set
-            {
-                mUseOffsetFromDatabase = value;
-            }
+            get => mUseOffsetFromDatabase; set => mUseOffsetFromDatabase = value;
         }
 
         public BevelSetting BevelSetting
         {
             get
             {
-                if (mBevelSetting == null)
-                {
-                    mBevelSetting = BevelSetting.DefaultSetting();
-                }
+                mBevelSetting ??= BevelSetting.DefaultSetting();
                 return mBevelSetting;
             }
-            set
-            {
-                mBevelSetting = value;
-            }
+
+            set => mBevelSetting = value;
         }
 
         [ProtoMember(40)]
@@ -198,14 +159,7 @@ namespace SteelsCAM.CadCam
 
         public bool UseLeadSettingsFromDatabase
         {
-            get
-            {
-                return mUseLeadSettingsFromDatabase;
-            }
-            set
-            {
-                mUseLeadSettingsFromDatabase = value;
-            }
+            get => mUseLeadSettingsFromDatabase; set => mUseLeadSettingsFromDatabase = value;
         }
 
         private double ReadCatalogCuttingOffset()
@@ -247,11 +201,14 @@ namespace SteelsCAM.CadCam
             return materialThickness.GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble();
         }
 
-        private static Configuration CreateSimulationDefaults() => new()
+        private static Configuration CreateSimulationDefaults()
         {
-            UseOffsetFromDatabase = true,
-            SimulationKerf = -1,
-            SimulationKerfIsReal = true
-        };
+            return new()
+            {
+                UseOffsetFromDatabase = true,
+                SimulationKerf = -1,
+                SimulationKerfIsReal = true
+            };
+        }
     }
 }

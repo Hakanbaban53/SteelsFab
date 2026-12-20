@@ -16,88 +16,45 @@ namespace SteelsCAM.CadCam
         private class Class1249
         {
             [CompilerGenerated]
-            private int int_0;
-
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private Enum13 enum13_0;
-
-            [CompilerGenerated]
-            private IDrawObject idrawObject_0;
-
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
+            [field: CompilerGenerated]
             public int Index
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double Double_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public Enum13 Enum13_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return enum13_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    enum13_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public IDrawObject IDrawObject_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return idrawObject_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    idrawObject_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public UnitPoint UnitPoint_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return unitPoint_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    unitPoint_0 = value;
-                }
+                get => unitPoint_0; [CompilerGenerated]
+                set => unitPoint_0 = value;
             }
         }
 
@@ -105,10 +62,10 @@ namespace SteelsCAM.CadCam
         {
             IDrawObject drawObject = null;
             StartPointEndPointPair startPointEndPointPair = null;
-            List<IDrawObject> list = new();
-            List<List<IDrawObject>> list2 = new();
+            List<IDrawObject> list = [];
+            List<List<IDrawObject>> list2 = [];
             List<StartPointEndPointPair> startPointEdnPointPairCollection = ShapeHelper.GetStartPointEdnPointPairCollection(list_0);
-            List<UnitPoint> list3 = new();
+            List<UnitPoint> list3 = [];
             while (list_0.Count > 0)
             {
                 if (drawObject == null)
@@ -125,7 +82,7 @@ namespace SteelsCAM.CadCam
                     drawObject = null;
                     startPointEndPointPair = null;
                     list2.Add(list);
-                    list = new List<IDrawObject>();
+                    list = [];
                     continue;
                 }
                 drawObject = @class.IDrawObject_0;
@@ -168,17 +125,13 @@ namespace SteelsCAM.CadCam
             }
             int count = list_1.Count;
             Class1249[] class1249_0 = new Class1249[count];
-            Parallel.For(0, count, (int int_0, ParallelLoopState parallelLoopState_0) =>
+            _ = Parallel.For(0, count, (int_0, parallelLoopState_0) =>
             {
                 IDrawObject idrawObject_ = list_1[int_0];
                 StartPointEndPointPair startPointEndPointPair_1 = list_0[int_0];
                 class1249_0[int_0] = smethod_3(int_0, double_0, startPointEndPointPair_0, startPointEndPointPair_1, idrawObject_);
             });
-            if (!smethod_2(class1249_0, list_2))
-            {
-                return null;
-            }
-            return smethod_4(class1249_0);
+            return !smethod_2(class1249_0, list_2) ? null : smethod_4(class1249_0);
         }
 
         private static bool smethod_2(Class1249[] class1249_0, List<UnitPoint> list_0)
@@ -193,7 +146,7 @@ namespace SteelsCAM.CadCam
                 if (num < class1249_0.Length)
                 {
                     Class1249 class1249_1 = class1249_0[num];
-                    if (class1249_1 != null && list_0.Any((UnitPoint unitPoint_0) => unitPoint_0.EqualsInPrecision4(class1249_1.UnitPoint_0)))
+                    if (class1249_1 != null && list_0.Any(unitPoint_0 => unitPoint_0.EqualsInPrecision4(class1249_1.UnitPoint_0)))
                     {
                         break;
                     }
@@ -258,12 +211,14 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            Class1249 @class = new();
-            @class.Index = int_0;
-            @class.Double_0 = num;
-            @class.Enum13_0 = enum13_;
-            @class.IDrawObject_0 = idrawObject_0;
-            @class.UnitPoint_0 = unitPoint_;
+            Class1249 @class = new()
+            {
+                Index = int_0,
+                Double_0 = num,
+                Enum13_0 = enum13_,
+                IDrawObject_0 = idrawObject_0,
+                UnitPoint_0 = unitPoint_
+            };
             return @class;
         }
 

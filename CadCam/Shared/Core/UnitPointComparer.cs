@@ -4,7 +4,7 @@ namespace SteelsCAM.CadCam
 {
     public class UnitPointComparer : IEqualityComparer<UnitPoint>
     {
-        private double double_0 = -1.0;
+        private readonly double double_0 = -1.0;
 
         public UnitPointComparer()
         {
@@ -23,11 +23,7 @@ namespace SteelsCAM.CadCam
                 {
                     return x.Y.EqualsInPrecision(y.Y, double_0);
                 }
-                if (x.IsEmpty && x.IsEmpty)
-                {
-                    return true;
-                }
-                return false;
+                return x.IsEmpty && x.IsEmpty;
             }
             return x == y;
         }

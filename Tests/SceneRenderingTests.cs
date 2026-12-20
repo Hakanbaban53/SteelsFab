@@ -111,7 +111,7 @@ namespace SteelsCAM.Tests
             ViewportProjection projection = camera.Projection(size.ToSize(1));
             SceneStroke stroke = new(new SceneSegments([Vector3.Zero, Vector3.UnitX]), default, Vector3.One, 1.35f, 0);
             SceneMeshInstance? strokeMesh = SceneSurface.BuildCpuStroke(projection, stroke, (float)scale);
-            Assert.NotNull(strokeMesh);
+            _ = Assert.NotNull(strokeMesh);
             Assert.True(projection.TryProject(strokeMesh.Value.Mesh.Vertices[0], out Point top));
             Assert.True(projection.TryProject(strokeMesh.Value.Mesh.Vertices[1], out Point bottom));
             Vector pixelWidth = bottom - top;
@@ -121,8 +121,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void CachedMeshesFollowStrokesAndPrecedeTheMovingTrace()
         {
-            SceneMeshInstance[] layers = Enumerable.Range(1, 5)
-                .Select(i => new SceneMeshInstance(null, Matrix4x4.CreateTranslation(i, 0, 0), null, null)).ToArray();
+            SceneMeshInstance[] layers = [.. Enumerable.Range(1, 5).Select(i => new SceneMeshInstance(null, Matrix4x4.CreateTranslation(i, 0, 0), null, null))];
             SceneMeshSequence meshOrder = new([layers[0], layers[1], layers[4]], 2,
                 layers.AsMemory(2, 1), layers.AsMemory(3, 1));
 
@@ -166,9 +165,11 @@ namespace SteelsCAM.Tests
             renderer.Draw(size, size, size, pixels, projection, [torch, sheet, biasedStroke], [], default);
             Assert.Equal(0xffffffffu, pixels[20 * size + 20]);
 
-            static SceneMeshInstance Quad(float half, float z, SceneMaterial material) =>
-                new(new SceneMesh([new(-half, -half, z), new(half, -half, z), new(half, half, z), new(-half, half, z)],
+            static SceneMeshInstance Quad(float half, float z, SceneMaterial material)
+            {
+                return new(new SceneMesh([new(-half, -half, z), new(half, -half, z), new(half, half, z), new(-half, half, z)],
                     [], [0, 1, 2, 0, 2, 3]), Matrix4x4.Identity, material, material);
+            }
         }
 
         [Fact]
@@ -197,8 +198,10 @@ namespace SteelsCAM.Tests
         [InlineData(SceneRenderingMode.Gpu, true, 3, 0, "OpenGL ES GLSL ES 1.00", "Intel", "UnsupportedProfile")]
         [InlineData(SceneRenderingMode.Cpu, false, 4, 6, "4.60", "Intel", "CpuSelected")]
         public void RenderingModeValidatesProfilesAndSoftwareProviders(SceneRenderingMode mode, bool embedded,
-            int major, int minor, string glsl, string renderer, string reason) =>
+            int major, int minor, string glsl, string renderer, string reason)
+        {
             Assert.Equal(reason, GlSceneControl.Rejection(mode, embedded, major, minor, glsl, renderer));
+        }
 
         [Fact]
         public void RenderingModeDefaultsToAutomaticAndRoundTripsForBothApplications()

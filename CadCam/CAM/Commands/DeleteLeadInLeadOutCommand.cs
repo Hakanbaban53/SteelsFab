@@ -10,21 +10,12 @@ namespace SteelsCAM.CadCam.Command
 {
     public class DeleteLeadInLeadOutCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private CommonEnums.ApplyOperationMode applyOperationMode_0;
-
+        [field: CompilerGenerated]
         private CommonEnums.ApplyOperationMode mApplyOperationMode
         {
             [CompilerGenerated]
-            get
-            {
-                return applyOperationMode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                applyOperationMode_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public DeleteLeadInLeadOutCommand()
@@ -165,19 +156,19 @@ namespace SteelsCAM.CadCam.Command
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;
-            List<AutoOrderedCommonCutCloseShapeLeadPoint> source = (from autoOrderedCommonCutCloseShapeLeadPoint_0 in toolPath.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>()
+            List<AutoOrderedCommonCutCloseShapeLeadPoint> source = [.. from autoOrderedCommonCutCloseShapeLeadPoint_0 in toolPath.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>()
                                                                     where autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut
-                                                                    select autoOrderedCommonCutCloseShapeLeadPoint_0).ToList();
-            List<List<AutoOrderedCommonCutCloseShapeLeadPoint>> list = (from autoOrderedCommonCutCloseShapeLeadPoint_0 in source
+                                                                    select autoOrderedCommonCutCloseShapeLeadPoint_0];
+            List<List<AutoOrderedCommonCutCloseShapeLeadPoint>> list = [.. from autoOrderedCommonCutCloseShapeLeadPoint_0 in source
                                                                         group autoOrderedCommonCutCloseShapeLeadPoint_0 by autoOrderedCommonCutCloseShapeLeadPoint_0.CamShape.CommoncutGroupId into igrouping_0
-                                                                        select igrouping_0.ToList()).ToList();
+                                                                        select igrouping_0.ToList()];
             if (list == null || list.Count == 0)
             {
                 return;
             }
             AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = selectedLeadPoint_0.LeadPoint as AutoOrderedCommonCutCloseShapeLeadPoint;
             AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint = selectedLeadPoint_0.ChildLeadPoint as AutoOrderedCommonCutLeadPoint;
-            List<int> list2 = new();
+            List<int> list2 = [];
             if (!autoOrderedCommonCutLeadPoint.IsOuterLead)
             {
                 list2.Add(selectedLeadPoint_0.ChildLeadPointIndex);
@@ -212,7 +203,7 @@ namespace SteelsCAM.CadCam.Command
                     continue;
                 }
                 int num3 = toolPath.IndexOf(autoOrderedCommonCutCloseShapeLeadPoint2);
-                if (num3 < 0 || (bool_3 && !ShapeHelper.smethod_93(camShape, autoOrderedCommonCutCloseShapeLeadPoint2.CamShape)) || !(autoOrderedCommonCutCloseShapeLeadPoint2.Clone() is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint3))
+                if (num3 < 0 || (bool_3 && !ShapeHelper.smethod_93(camShape, autoOrderedCommonCutCloseShapeLeadPoint2.CamShape)) || autoOrderedCommonCutCloseShapeLeadPoint2.Clone() is not AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint3)
                 {
                     continue;
                 }
@@ -239,7 +230,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             bool flag = false;
-            list_0 = list_0.OrderByDescending((int result) => result).ToList();
+            list_0 = [.. list_0.OrderByDescending(result => result)];
             for (int num = 0; num < list_0.Count; num++)
             {
                 if (method_5(bool_3, list_0[num], autoOrderedCommonCutCloseShapeLeadPoint_1))
@@ -255,7 +246,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint_0);
+                    _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint_0);
                 }
             }
         }
@@ -273,7 +264,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Count > 1)
                 {
-                    List<LeadPoint> list = autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Cast<LeadPoint>().ToList();
+                    List<LeadPoint> list = [.. autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Cast<LeadPoint>()];
                     if (result = DeleteLeadInLeadOutHelper.DeleteLeadIn(list, leadPoint_))
                     {
                         autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Clear();

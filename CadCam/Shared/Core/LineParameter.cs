@@ -15,14 +15,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Line")]
         public double Length
         {
-            get
-            {
-                return PointHelper.Distance(StartPoint, EndPoint, bool_0: true).RoundToSmallPrecision();
-            }
-            set
-            {
-                EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(Angle), value, bool_0: false);
-            }
+            get => PointHelper.Distance(StartPoint, EndPoint, bool_0: true).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(Angle), value, bool_0: false);
         }
 
         [LocalizedDisplayName("Angle")]
@@ -30,14 +23,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("Angle")]
         public double Angle
         {
-            get
-            {
-                return LineHelper.LineAngle(StartPoint, EndPoint).RoundToSmallPrecision();
-            }
-            set
-            {
-                EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(value), Length, bool_0: false);
-            }
+            get => LineHelper.LineAngle(StartPoint, EndPoint).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(value), Length, bool_0: false);
         }
 
         [LocCategory("Points")]
@@ -46,10 +32,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("StartPoint")]
         public UnitPoint StartPoint
         {
-            get
-            {
-                return mStartPoint;
-            }
+            get => mStartPoint;
             set
             {
                 mStartPoint = value;
@@ -63,10 +46,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("End_Point_of_Line")]
         public UnitPoint EndPoint
         {
-            get
-            {
-                return mEndPoint;
-            }
+            get => mEndPoint;
             set
             {
                 mEndPoint = value;
@@ -77,10 +57,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[2] { StartPoint, EndPoint };
-            }
+            get => [StartPoint, EndPoint];
             set
             {
                 StartPoint = value[0];
@@ -142,9 +119,7 @@ namespace SteelsCAM.CadCam
             UnitPoint startPoint = StartPoint;
             mStartPoint = EndPoint;
             mEndPoint = startPoint;
-            double spExtendedDistance = SpExtendedDistance;
-            SpExtendedDistance = EpExtendedDistance;
-            EpExtendedDistance = spExtendedDistance;
+            (EpExtendedDistance, SpExtendedDistance) = (SpExtendedDistance, EpExtendedDistance);
             SetDirty(isDirty: true);
         }
 
@@ -202,16 +177,12 @@ namespace SteelsCAM.CadCam
 
         public bool IsConnected(LineParameter parameter, double tolerance)
         {
-            if (!StartPoint.IsConnected(parameter.StartPoint, tolerance) && !StartPoint.IsConnected(parameter.EndPoint, tolerance) && !EndPoint.IsConnected(parameter.StartPoint, tolerance))
-            {
-                return EndPoint.IsConnected(parameter.EndPoint, tolerance);
-            }
-            return true;
+            return StartPoint.IsConnected(parameter.StartPoint, tolerance) || StartPoint.IsConnected(parameter.EndPoint, tolerance) || EndPoint.IsConnected(parameter.StartPoint, tolerance) || EndPoint.IsConnected(parameter.EndPoint, tolerance);
         }
 
         public static IEnumerable<LineParameter> GetLines(IList<UnitPoint> unitPoints)
         {
-            List<LineParameter> list = new();
+            List<LineParameter> list = [];
             if (unitPoints.Count < 2)
             {
                 return list;

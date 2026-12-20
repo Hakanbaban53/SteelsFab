@@ -10,38 +10,20 @@ namespace SteelsCAM.CadCam
 
         public CommonEnums.eShapePoints WhichPoint;
 
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
-        private PointOfShape pointOfShape_0;
-
+        [field: CompilerGenerated]
         public int Id
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public PointOfShape OtherReference
         {
             [CompilerGenerated]
-            get
-            {
-                return pointOfShape_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointOfShape_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

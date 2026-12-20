@@ -28,7 +28,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DataContext = input;
         }
 
-        private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e) => FocusControl(txtText);
+        private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)
+        {
+            FocusControl(txtText);
+        }
 
         internal void SetShortLayout(bool shortLayout)
         {

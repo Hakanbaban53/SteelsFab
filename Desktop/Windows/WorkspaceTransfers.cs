@@ -20,7 +20,7 @@ namespace SteelsCAM.Desktop
 {
     public partial class MainWorkspace
     {
-        private IReadOnlyList<string> lastGCodeOutputs = Array.Empty<string>();
+        private IReadOnlyList<string> lastGCodeOutputs = [];
         private (IStorageFile File, string Name) cadSaveDestination;
 
         private async void ExportGCode_Click(object sender, RoutedEventArgs e)
@@ -63,7 +63,7 @@ namespace SteelsCAM.Desktop
             }
             else
             {
-                DialogHelper.ShowMessage(OwnerWindow, message, CommonFunction.GetUIMessage("FILES_SAVED"));
+                _ = DialogHelper.ShowMessage(OwnerWindow, message, CommonFunction.GetUIMessage("FILES_SAVED"));
             }
         }
 
@@ -160,7 +160,7 @@ namespace SteelsCAM.Desktop
                 }
 
                 method_161();
-                cadCanvas.ExchangeDrawingModel(cadBeforeCorrection);
+                _ = cadCanvas.ExchangeDrawingModel(cadBeforeCorrection);
                 cadBeforeCorrection = null;
                 cadCanvas.FileName = cadFileBeforeCorrection;
                 cadCanvas.IsDirty = cadDirtyBeforeCorrection;
@@ -171,11 +171,11 @@ namespace SteelsCAM.Desktop
                 if (parts.JobSettings != null)
                 {
                     await ShowAddPart(parts);
-                    await CompleteNewCamJob(parts);
+                    _ = await CompleteNewCamJob(parts);
                 }
                 else
                 {
-                    await PresentExistingCamParts(parts);
+                    _ = await PresentExistingCamParts(parts);
                 }
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
@@ -199,12 +199,12 @@ namespace SteelsCAM.Desktop
 
         private MenuItem CreateProductionRoleMenu()
         {
-            List<IDrawObject> selected = cadCanvas.DataModel.SelectedObjects.ToList();
+            List<IDrawObject> selected = [.. cadCanvas.DataModel.SelectedObjects];
             MenuItem menu = new() { Header = LocalizedText.Get("Workspace.ProductionRole") };
-            menu.Items.Add(CreateScope("Workspace.ProductionRoleSelection", byLayer: false));
+            _ = menu.Items.Add(CreateScope("Workspace.ProductionRoleSelection", byLayer: false));
             if (selected.Any(shape => !string.IsNullOrEmpty(shape.DxfLayerName)))
             {
-                menu.Items.Add(CreateScope("Workspace.ProductionRoleLayers", byLayer: true));
+                _ = menu.Items.Add(CreateScope("Workspace.ProductionRoleLayers", byLayer: true));
             }
 
             return menu;
@@ -236,7 +236,7 @@ namespace SteelsCAM.Desktop
                             cadCanvas.DoInvalidate();
                         }
                     });
-                    scope.Items.Add(choice);
+                    _ = scope.Items.Add(choice);
                 }
                 return scope;
             }
@@ -250,10 +250,10 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            List<IDrawObject> source = (cadCanvas.DataModel.SelectedCount > 0
-                ? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects).ToList();
-            List<IDrawObject> geometry = source.Where(shape => shape is not GuideTool && shape.ObjectType is not
-                (CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool)).ToList();
+            List<IDrawObject> source = [.. (cadCanvas.DataModel.SelectedCount > 0
+                ? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects)];
+            List<IDrawObject> geometry = [.. source.Where(shape => shape is not GuideTool && shape.ObjectType is not
+                (CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool))];
             if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message &&
                 DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
                     CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) != CommonEnums.MessageBoxResult.Yes)
@@ -328,7 +328,7 @@ namespace SteelsCAM.Desktop
                     return;
                 }
 
-                AddPart parts = new(camCanvas, camCanvas.PartsCollection.ToList()) { IsAddPart = true };
+                AddPart parts = new(camCanvas, [.. camCanvas.PartsCollection]) { IsAddPart = true };
                 if (!await prepare(parts))
                 {
                     parts.Dispose();
@@ -360,13 +360,10 @@ namespace SteelsCAM.Desktop
 
         private SinglePartInfo SelectedCamPart()
         {
-            CAMShapeTool[] placed = camCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().Take(2).ToArray();
-            if (placed.Length == 1 && placed[0].Data is string source)
-            {
-                return PartPanelHelper.GetPartInfoFromData(source, camCanvas) as SinglePartInfo;
-            }
-
-            return placed.Length == 0 ? camPartStrip.SelectedPart as SinglePartInfo : null;
+            CAMShapeTool[] placed = [.. camCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().Take(2)];
+            return placed.Length == 1 && placed[0].Data is string source
+                ? PartPanelHelper.GetPartInfoFromData(source, camCanvas) as SinglePartInfo
+                : placed.Length == 0 ? camPartStrip.SelectedPart as SinglePartInfo : null;
         }
 
         private void CopyCamPartToCad(SinglePartInfo part)
@@ -411,12 +408,9 @@ namespace SteelsCAM.Desktop
             CommonEnums.MessageBoxResult answer = OwnerWindow is { } owner
                 ? await DialogHelper.ShowOwnedMessageAsync(owner, message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question)
                 : await ShowWorkspaceMessage(message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question);
-            if (answer != CommonEnums.MessageBoxResult.Yes)
-            {
-                return answer == CommonEnums.MessageBoxResult.No;
-            }
-
-            return OwnerWindow != null ? SaveCadOnClose(saveCurrentDxf) : await SaveCadWithStorage(title) != null;
+            return answer != CommonEnums.MessageBoxResult.Yes
+                ? answer == CommonEnums.MessageBoxResult.No
+                : OwnerWindow != null ? SaveCadOnClose(saveCurrentDxf) : await SaveCadWithStorage(title) != null;
         }
 
         private async Task PickCadDrawing()
@@ -446,7 +440,7 @@ namespace SteelsCAM.Desktop
                 finally
                 {
                     workspace.IsEnabled = true;
-                    previousFocus?.Focus();
+                    _ = (previousFocus?.Focus());
                 }
 
                 if (documents.Count == 0)
@@ -509,14 +503,14 @@ namespace SteelsCAM.Desktop
 
                 if (this.IsAttachedToVisualTree())
                 {
-                    await ShowWorkspaceMessage(error.Message, title, CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Warning);
+                    _ = await ShowWorkspaceMessage(error.Message, title, CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Warning);
                 }
             }
         }
 
         private async Task SaveCadFromToolbar(bool saveAs)
         {
-            if (!workspace.IsEnabled || saveAs && cadCanvas.DataModel.DrawingObjects.Count == 0)
+            if (!workspace.IsEnabled || (saveAs && cadCanvas.DataModel.DrawingObjects.Count == 0))
             {
                 return;
             }
@@ -524,7 +518,7 @@ namespace SteelsCAM.Desktop
             List<IDrawObject> selection = null;
             if (saveAs && cadCanvas.DataModel.SelectedCount > 0)
             {
-                selection = cadCanvas.DataModel.SelectedObjects.Where(shape => shape.ObjectType != CommonEnums.eShape.Image).ToList();
+                selection = [.. cadCanvas.DataModel.SelectedObjects.Where(shape => shape.ObjectType != CommonEnums.eShape.Image)];
                 if (selection.Count == 0)
                 {
                     return;
@@ -536,7 +530,7 @@ namespace SteelsCAM.Desktop
             string title = FindText(saveAs ? "LPB_SaveAs" : "LPB_Save");
             if (await SaveCadWithStorage(title, saveAs, selection) is { } savedName)
             {
-                await ShowWorkspaceMessage(string.Format(LocalizedText.Get("Diagnostics.SavedFile"), savedName), title,
+                _ = await ShowWorkspaceMessage(string.Format(LocalizedText.Get("Diagnostics.SavedFile"), savedName), title,
                     CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Information);
             }
         }
@@ -634,11 +628,11 @@ namespace SteelsCAM.Desktop
             {
                 pickedDocument?.Dispose();
                 workspace.IsEnabled = true;
-                previousFocus?.Focus();
+                _ = (previousFocus?.Focus());
             }
             if (this.IsAttachedToVisualTree())
             {
-                await ShowWorkspaceMessage(LocalizedText.Get("Workspace.DrawingSaveFailed"), title,
+                _ = await ShowWorkspaceMessage(LocalizedText.Get("Workspace.DrawingSaveFailed"), title,
                     CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Error);
             }
 
@@ -684,7 +678,7 @@ namespace SteelsCAM.Desktop
         {
             Dictionary<string, string> families = [];
             Dictionary<string, string> markingGroups = [];
-            List<IDrawObject> copies = new();
+            List<IDrawObject> copies = [];
             foreach (IDrawObject original in source)
             {
                 IDrawObject copy = original.Clone();

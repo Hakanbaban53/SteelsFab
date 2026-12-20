@@ -31,9 +31,20 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "frmeditpartquantitydialog");
         }
 
-        internal void UseTouchLayout() => Classes.Add("touch");
-        internal void SetSideActions(bool useSideActions) => Classes.Set("side-actions", useSideActions);
-        internal void FocusQuantity() => txtQuantity.Focus();
+        internal void UseTouchLayout()
+        {
+            Classes.Add("touch");
+        }
+
+        internal void SetSideActions(bool useSideActions)
+        {
+            Classes.Set("side-actions", useSideActions);
+        }
+
+        internal void FocusQuantity()
+        {
+            _ = txtQuantity.Focus();
+        }
 
         private void btnOk_Click(object sender, RoutedEventArgs e)
         {
@@ -54,9 +65,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
-        private void Quantity_GotFocus(object sender, RoutedEventArgs e) => txtQuantity.SelectAll();
+        private void Quantity_GotFocus(object sender, RoutedEventArgs e)
+        {
+            txtQuantity.SelectAll();
+        }
 
         private void Quantity_LostFocus(object sender, RoutedEventArgs e)
         {
@@ -81,7 +98,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             QuantityError.Text = CommonFunction.GetUIMessage(key);
             QuantityError.IsVisible = true;
             txtQuantity.Classes.Set("invalid", true);
-            txtQuantity.Focus();
+            _ = txtQuantity.Focus();
             txtQuantity.SelectAll();
         }
     }

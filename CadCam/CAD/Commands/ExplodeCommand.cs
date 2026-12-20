@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.Command
 
         public void PerformExplode()
         {
-            List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.ToList();
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects];
             if (list.Count == 0)
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            List<IDrawObject> list2 = new();
+            List<IDrawObject> list2 = [];
             list2 = ExplodeHelper.ExplodeObjects(list);
             if (list2.Count > 0)
             {
@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0()
         {
-            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.IsSelected);
+            IEnumerable<IDrawObject> enumerable = CurrentCanvas.DataModel.DrawingObjects.Where(idrawObject_0 => idrawObject_0.IsSelected);
             foreach (IDrawObject item in enumerable)
             {
                 item.IsSelected = false;

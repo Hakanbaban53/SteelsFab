@@ -28,11 +28,13 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public override object Clone()
         {
-            RotatedCommonCut rotatedCommonCut = new();
-            rotatedCommonCut.ModifiedShape = ModifiedShape.Clone() as CAMShapeTool;
-            rotatedCommonCut.OriginalShape = OriginalShape.Clone() as CAMShapeTool;
-            rotatedCommonCut.RefPoint = RefPoint;
-            rotatedCommonCut.Angle = Angle;
+            RotatedCommonCut rotatedCommonCut = new()
+            {
+                ModifiedShape = ModifiedShape.Clone() as CAMShapeTool,
+                OriginalShape = OriginalShape.Clone() as CAMShapeTool,
+                RefPoint = RefPoint,
+                Angle = Angle
+            };
             return rotatedCommonCut;
         }
     }

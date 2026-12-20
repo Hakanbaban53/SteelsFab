@@ -27,9 +27,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             bevelType.SelectedIndex = removalType switch { 2 => 1, 3 => 2, _ => 0 };
         }
 
-        internal void FocusType() => bevelType.Focus();
+        internal void FocusType()
+        {
+            _ = bevelType.Focus();
+        }
 
-        private async void Apply(object sender, RoutedEventArgs e) => await Confirm();
+        private async void Apply(object sender, RoutedEventArgs e)
+        {
+            await Confirm();
+        }
 
         internal async Task Confirm()
         {
@@ -56,6 +62,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void Cancel(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void Cancel(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
     }
 }

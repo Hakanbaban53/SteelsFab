@@ -5,70 +5,48 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class LightCurveParameter : IShapeParameter
+    public class LightCurveParameter(double cx, double cy, double radius, double x1, double y1, double x2, double y2, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction) : IShapeParameter
     {
         [ProtoMember(1)]
-        public double Radius;
+        public double Radius = radius;
 
         [ProtoMember(2)]
-        public double StartAngle;
+        public double StartAngle = startAngle;
 
         [ProtoMember(3)]
-        public double EndAngle;
+        public double EndAngle = endAngle;
 
         [ProtoMember(4)]
-        public CommonEnums.eArc3PDirection Direction;
+        public CommonEnums.eArc3PDirection Direction = direction;
 
         [ProtoMember(5)]
-        public double X1;
+        public double X1 = x1;
 
         [ProtoMember(6)]
-        public double Y1;
+        public double Y1 = y1;
 
         [ProtoMember(7)]
-        public double X2;
+        public double X2 = x2;
 
         [ProtoMember(8)]
-        public double Y2;
+        public double Y2 = y2;
 
         [ProtoMember(9)]
-        public double CX;
+        public double CX = cx;
 
         [ProtoMember(10)]
-        public double CY;
+        public double CY = cy;
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[3]
-                {
-                    new(X1, Y1),
+            get => [
+                  new(X1, Y1),
                     new(CX, CY),
                     new(X2, Y2)
-                };
-            }
-            set
-            {
-                throw new NotImplementedException();
-            }
+              ]; set => throw new NotImplementedException();
         }
 
         public bool FitInside => true;
-
-        public LightCurveParameter(double cx, double cy, double radius, double x1, double y1, double x2, double y2, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
-        {
-            CX = cx;
-            CY = cy;
-            Radius = radius;
-            X1 = x1;
-            Y1 = y1;
-            X2 = x2;
-            Y2 = y2;
-            StartAngle = startAngle;
-            EndAngle = endAngle;
-            Direction = direction;
-        }
 
         private LightCurveParameter(UnitPoint centerPoint, double radius, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
             : this(centerPoint.XWhole, centerPoint.YWhole, radius, startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, startAngle, endAngle, direction)
@@ -121,11 +99,7 @@ namespace SteelsCAM.CadCam
             {
                 return new UnitPoint(CX, CY - Radius);
             }
-            if (!(Y1 < Y2))
-            {
-                return new UnitPoint(X2, Y2);
-            }
-            return new UnitPoint(X1, Y1);
+            return !(Y1 < Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
         }
 
         public UnitPoint GetUpperPoint()
@@ -134,11 +108,7 @@ namespace SteelsCAM.CadCam
             {
                 return new UnitPoint(CX, CY + Radius);
             }
-            if (!(Y1 > Y2))
-            {
-                return new UnitPoint(X2, Y2);
-            }
-            return new UnitPoint(X1, Y1);
+            return !(Y1 > Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
         }
 
         public CurveParameter GetCurveParameter()

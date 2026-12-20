@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -69,7 +69,7 @@ namespace SteelsCAM.Printing.Utils
                 {
                     if (Cups.cupsGetDestMediaByIndex(IntPtr.Zero, destination, info, i, 0, out Cups.Media size) != 0)
                     {
-                        AddMedia(media, destination, info, ref size);
+                        _ = AddMedia(media, destination, info, ref size);
                     }
                 }
                 if (Cups.cupsGetDestMediaDefault(IntPtr.Zero, destination, info, 0, out Cups.Media printerDefault) != 0)
@@ -84,13 +84,13 @@ namespace SteelsCAM.Printing.Utils
 
                 string settingsPath = GetSettingsPath(printer);
                 CupsSettings saved = File.Exists(settingsPath) ? JsonSerializer.Deserialize<CupsSettings>(File.ReadAllBytes(settingsPath)) : null;
-                (PrintPaper Paper, Thickness Margins) selection = FindMedia(media, paper?.Id) ?? FindMedia(media, saved?.Media) ?? FindMedia(media, defaultMedia)
+                (PrintPaper Paper, Thickness Margins) = FindMedia(media, paper?.Id) ?? FindMedia(media, saved?.Media) ?? FindMedia(media, defaultMedia)
                     ?? media.Values.First();
                 string defaultOrientation = Marshal.PtrToStringUTF8(Cups.cupsGetOption("orientation-requested",
                     options.OptionCount, options.Options));
                 PageOrientation selectedOrientation = orientation ?? saved?.Orientation ?? (defaultOrientation is "4" or "5"
                     ? PageOrientation.Landscape : PageOrientation.Portrait);
-                Thickness margins = selection.Margins;
+                Thickness margins = Margins;
                 if (selectedOrientation == PageOrientation.Landscape)
                 {
                     margins = new Thickness(margins.Bottom, margins.Left, margins.Top, margins.Right);
@@ -98,10 +98,10 @@ namespace SteelsCAM.Printing.Utils
 
                 if (save)
                 {
-                    SaveSettings(settingsPath, new CupsSettings(selection.Paper.Id, selectedOrientation));
+                    SaveSettings(settingsPath, new CupsSettings(Paper.Id, selectedOrientation));
                 }
 
-                return new PrintSettings(media.Values.Select(item => item.Paper).ToArray(), selection.Paper, selectedOrientation, margins);
+                return new PrintSettings(media.Values.Select(item => item.Paper).ToArray(), Paper, selectedOrientation, margins);
             }
             finally
             {
@@ -142,13 +142,17 @@ namespace SteelsCAM.Printing.Utils
         }
 
         private static (PrintPaper Paper, Thickness Margins)? FindMedia(
-            Dictionary<string, (PrintPaper Paper, Thickness Margins)> media, string id) =>
-            id != null && media.TryGetValue(id, out (PrintPaper Paper, Thickness Margins) selection) ? selection : null;
+            Dictionary<string, (PrintPaper Paper, Thickness Margins)> media, string id)
+        {
+            return id != null && media.TryGetValue(id, out (PrintPaper Paper, Thickness Margins) selection) ? selection : null;
+        }
 
         private static Task SubmitCupsDocumentAsync(PrintDestination printer, PrintPaper paper, PageOrientation orientation,
-            VisualPaginator layout, Drawing drawing, string title) =>
-            WriteAndSubmitAsync(layout, drawing, "pdf", path => SKDocument.CreatePdf(path),
+            VisualPaginator layout, Drawing drawing, string title)
+        {
+            return WriteAndSubmitAsync(layout, drawing, "pdf", path => SKDocument.CreatePdf(path),
                 path => Task.Run(() => SendPdf(printer, paper, orientation, path, title)));
+        }
 
         private static void SendPdf(PrintDestination printer, PrintPaper paper, PageOrientation orientation, string path, string title)
         {
@@ -254,7 +258,10 @@ namespace SteelsCAM.Printing.Utils
                 return NativeLibrary.Load(file, assembly, path);
             }
 
-            internal static IOException Error() => new(Marshal.PtrToStringUTF8(cupsLastErrorString()) ?? "CUPS print service error.");
+            internal static IOException Error()
+            {
+                return new(Marshal.PtrToStringUTF8(cupsLastErrorString()) ?? "CUPS print service error.");
+            }
 
             [LibraryImport("cups")]
             internal static partial int cupsGetDests(out IntPtr destinations);

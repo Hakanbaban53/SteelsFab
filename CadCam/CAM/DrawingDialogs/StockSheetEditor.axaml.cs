@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     continue;
                 }
 
-                field.Focus();
+                _ = field.Focus();
                 ToolTip.SetIsOpen(field, true);
                 return;
             }
@@ -137,7 +137,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private void cmbMachine_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -161,10 +164,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             if (!Classes.Contains("touch"))
             {
-                txtCode.Focus();
+                _ = txtCode.Focus();
             }
         }
 
-        private void textbox_GotFocus(object sender, FocusChangedEventArgs e) => ((TextBox)sender).SelectAll();
+        private void textbox_GotFocus(object sender, FocusChangedEventArgs e)
+        {
+            ((TextBox)sender).SelectAll();
+        }
     }
 }

@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Diagnostics;
 using SteelsCAM.CadCam;
 
@@ -15,9 +14,9 @@ namespace DXFLibrary
         {
             data_0 = new Data(0, CommonEnums.eDXFSections.SECTION.ToString());
             data_1 = new Data(0, CommonEnums.eDXFSections.ENDSEC.ToString());
-            data = new ArrayList();
-            elements = new ArrayList();
-            data.Add(new Data(2, string_2));
+            data = [];
+            elements = [];
+            _ = data.Add(new Data(2, string_2));
         }
 
         public Section(string string_2, bool bool_0)

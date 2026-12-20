@@ -9,6 +9,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
         }
 
-        internal void SetToolTip(string text) => toolTipText.Text = text.Trim();
+        internal void SetToolTip(string text)
+        {
+            toolTipText.Text = text.Trim();
+        }
     }
 }

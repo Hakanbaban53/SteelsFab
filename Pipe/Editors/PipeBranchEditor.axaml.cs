@@ -123,7 +123,7 @@ namespace SteelsCAM.Pipe
                     if (input.IsEffectivelyVisible && this.IsVisualAncestorOf(input) &&
                         TopLevel.GetTopLevel(this) is not Window { IsActive: false })
                     {
-                        input.Focus();
+                        _ = input.Focus();
                         input.SelectAll();
                     }
                 }, DispatcherPriority.Input);
@@ -153,13 +153,15 @@ namespace SteelsCAM.Pipe
             {
                 if (IsVisible && BranchDimensions.SelectedItem == row)
                 {
-                    BranchDimensions.BeginEdit();
+                    _ = BranchDimensions.BeginEdit();
                 }
             }, DispatcherPriority.Loaded);
         }
 
-        private static ObservableCollection<string> EmptyRow() =>
-            new(Enumerable.Repeat(string.Empty, Captions.Length));
+        private static ObservableCollection<string> EmptyRow()
+        {
+            return new(Enumerable.Repeat(string.Empty, Captions.Length));
+        }
 
         private void RemoveSelectedRow()
         {
@@ -168,8 +170,8 @@ namespace SteelsCAM.Pipe
                 return;
             }
 
-            BranchDimensions.CancelEdit();
-            rows.Remove(row);
+            _ = BranchDimensions.CancelEdit();
+            _ = rows.Remove(row);
             status.Text = string.Empty;
         }
 
@@ -212,7 +214,7 @@ namespace SteelsCAM.Pipe
             BranchDimensions.SelectedItem = row;
             BranchDimensions.CurrentColumn = target;
             BranchDimensions.ScrollIntoView(row, target);
-            BranchDimensions.Focus();
+            _ = BranchDimensions.Focus();
         }
 
         private async void BranchGrid_KeyDown(object sender, KeyEventArgs e)
@@ -222,9 +224,9 @@ namespace SteelsCAM.Pipe
                 e.Handled = true;
                 if (e.Source is TextBox)
                 {
-                    BranchDimensions.CancelEdit();
+                    _ = BranchDimensions.CancelEdit();
                     status.Text = string.Empty;
-                    BranchDimensions.Focus();
+                    _ = BranchDimensions.Focus();
                 }
                 else
                 {
@@ -234,7 +236,7 @@ namespace SteelsCAM.Pipe
                 return;
             }
 
-            bool shortcut = e.KeyModifiers == KeyModifiers.Control || e.KeyModifiers == KeyModifiers.Meta;
+            bool shortcut = e.KeyModifiers is KeyModifiers.Control or KeyModifiers.Meta;
             if (!shortcut || e.Source is TextBox || e.Key is not (Key.C or Key.X or Key.V))
             {
                 return;
@@ -259,7 +261,7 @@ namespace SteelsCAM.Pipe
                 return;
             }
 
-            ObservableCollection<string>[] selected = rows.Where(row => BranchDimensions.SelectedItems.Contains(row)).ToArray();
+            ObservableCollection<string>[] selected = [.. rows.Where(BranchDimensions.SelectedItems.Contains)];
             int column = BranchDimensions.CurrentColumn?.DisplayIndex ?? 0;
             string text = selected.Length > 1
                 ? string.Join(Environment.NewLine, selected.Select(row => string.Join("\t", row)))
@@ -303,7 +305,7 @@ namespace SteelsCAM.Pipe
                 return;
             }
 
-            string[][] entries = text.Replace("\r\n", "\n").TrimEnd('\n', '\r').Split('\n').Select(line => line.Split('\t')).ToArray();
+            string[][] entries = [.. text.Replace("\r\n", "\n").TrimEnd('\n', '\r').Split('\n').Select(line => line.Split('\t'))];
             if (firstRow + entries.Length > MaxBranches || entries.Any(row => row.Length + column > Captions.Length))
             {
                 status.Text = PipeText("ThePastedDimensionsDoNotFit");

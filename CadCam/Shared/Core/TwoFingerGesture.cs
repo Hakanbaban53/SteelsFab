@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam
 {
     internal sealed class TwoFingerGesture
     {
-        private readonly Dictionary<IPointer, Point> contacts = new();
+        private readonly Dictionary<IPointer, Point> contacts = [];
 
         internal bool IsClaimed { get; private set; }
 
@@ -26,11 +26,11 @@ namespace SteelsCAM.CadCam
                 return false;
             }
 
-            (Point Center, double Distance) previous = Pair();
+            (Point Center, double Distance) = Pair();
             contacts[args.Pointer] = args.GetPosition(surface);
-            if (previous.Distance >= 1 && Pair() is { Distance: >= 1 } current)
+            if (Distance >= 1 && Pair() is { Distance: >= 1 } current)
             {
-                transform(previous.Center, current.Center, current.Distance / previous.Distance);
+                transform(Center, current.Center, current.Distance / Distance);
             }
 
             return IsClaimed;
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
 
         internal void Release(IPointer pointer)
         {
-            contacts.Remove(pointer);
+            _ = contacts.Remove(pointer);
             if (contacts.Count == 0)
             {
                 IsClaimed = false;
@@ -59,9 +59,9 @@ namespace SteelsCAM.CadCam
             }
 
             using Dictionary<IPointer, Point>.ValueCollection.Enumerator points = contacts.Values.GetEnumerator();
-            points.MoveNext();
+            _ = points.MoveNext();
             Point first = points.Current;
-            points.MoveNext();
+            _ = points.MoveNext();
             Point span = points.Current - first;
             return (first + span / 2, Math.Sqrt(span.X * span.X + span.Y * span.Y));
         }

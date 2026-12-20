@@ -10,9 +10,9 @@ namespace SteelsCAM.CadCam
             List<CompositeDimensionTool> allDimensionShapes = wpfcommonCanvas_0.GetAllDimensionShapes();
             if (allDimensionShapes.IsNullOrEmpty())
             {
-                return new List<CompositeDimensionTool>();
+                return [];
             }
-            List<CompositeDimensionTool> list = new();
+            List<CompositeDimensionTool> list = [];
             for (int i = 0; i < allDimensionShapes.Count; i++)
             {
                 CompositeDimensionTool dimensionToolV = allDimensionShapes[i];
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
         {
             if (idrawObject_0 != null && !list_0.IsNullOrEmpty())
             {
-                List<CompositeDimensionTool> list = new();
+                List<CompositeDimensionTool> list = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     CompositeDimensionTool dimensionToolV = list_0[i];
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam
                 }
                 return list;
             }
-            return new List<CompositeDimensionTool>();
+            return [];
         }
     }
 }

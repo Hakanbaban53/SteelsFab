@@ -11,25 +11,16 @@ namespace SteelsCAM.CadCam.Command
 {
     public class VectorTextCommand : BaseCommand
     {
-        private bool bool_3 = true;
+        private readonly bool bool_3 = true;
 
         private UnitPoint unitPoint_1 = UnitPoint.Empty;
 
-        [CompilerGenerated]
-        private VectorTextParam vectorTextParam_0;
-
+        [field: CompilerGenerated]
         public VectorTextParam CommandParam
         {
             [CompilerGenerated]
-            get
-            {
-                return vectorTextParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                vectorTextParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public VectorTextCommand()
@@ -86,7 +77,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static List<IDrawObject> GetVectorTextDrawObjs(UnitPoint unitPoint_2, VectorTextParam vectorTextParam_1)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             double num = vectorTextParam_1.FontHeight / 5.0;
             double num2 = 0.0;
             int num3 = 0;
@@ -98,7 +89,7 @@ namespace SteelsCAM.CadCam.Command
                 List<IDrawObject> list2 = vectorTextParam_1.IsContinuousDrawing ? smethod_0(c, fontHeight) : smethod_1(c, fontHeight);
                 if (list2.Count != 0 || c == ' ')
                 {
-                    list2.ForEach((IDrawObject idrawObject_0) =>
+                    list2.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.IsSelected = false;
                     });
@@ -113,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         unitPoint_3 += new UnitPoint(num2 + num, 0.0);
                     }
-                    list2.ForEach((IDrawObject idrawObject_0) =>
+                    list2.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(unitPoint_3);
                     });
@@ -126,25 +117,25 @@ namespace SteelsCAM.CadCam.Command
             if (list.Count > 0)
             {
                 UnitPoint unitPoint = new(RectangleHelper.GetBoundingRectangle(list).Location);
-                List<PolyLineTool> list3 = list.Select((IDrawObject idrawObject_0) => idrawObject_0.GetPolyLine()).ToList();
+                List<PolyLineTool> list3 = [.. list.Select(idrawObject_0 => idrawObject_0.GetPolyLine())];
                 foreach (PolyLineTool item in list3)
                 {
-                    item.PolyLineParam.PolylinePoints = item.PolyLineParam.PolylinePoints.Select((UnitPoint unitPoint2) => PointHelper.GetSkewPoint(unitPoint2, vectorTextParam_1.SkewAngle)).ToList();
+                    item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint2 => PointHelper.GetSkewPoint(unitPoint2, vectorTextParam_1.SkewAngle))];
                 }
                 RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list3.Cast<IDrawObject>().ToList());
                 double double_ = (vectorTextParam_1.TextWidth.RoundToSmallPrecision() > 0.0) ? GeometryMath.SafeRatio(vectorTextParam_1.TextWidth, boundingRectangle2.Width) : 1.0;
                 double double_2 = GeometryMath.SafeRatio(vectorTextParam_1.FontHeight, boundingRectangle2.Height);
-                list3 = ScaleCommand.ScaleShapes(list3, new UnitPoint(boundingRectangle2.Location), double_, double_2).Cast<PolyLineTool>().ToList();
-                list = list3.Cast<IDrawObject>().ToList();
+                list3 = [.. ScaleCommand.ScaleShapes(list3, new UnitPoint(boundingRectangle2.Location), double_, double_2).Cast<PolyLineTool>()];
+                list = [.. list3.Cast<IDrawObject>()];
                 UnitPoint unitPoint_4 = unitPoint - new UnitPoint(boundingRectangle2.Location);
-                list.ForEach((IDrawObject idrawObject_0) =>
+                list.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.Move(unitPoint_4);
                 });
             }
             if (vectorTextParam_1.FontAngle != 0.0)
             {
-                list.ForEach((IDrawObject idrawObject_0) =>
+                list.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.RotateShape(vectorTextParam_1.FontAngle, unitPoint_2);
                 });
@@ -160,7 +151,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 IDrawObject idrawObject_0 = list_0.FirstOrDefault();
                 idrawObject_0.AssignNewIdForgroup();
-                list_0.ForEach((IDrawObject drawObject) =>
+                list_0.ForEach(drawObject =>
                 {
                     drawObject.MarkingGroupId = idrawObject_0.MarkingGroupId;
                 });
@@ -169,7 +160,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static List<IDrawObject> smethod_0(char char_0, double double_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IEnumerable<IDrawObject> enumerable = smethod_3(char_0);
             foreach (IDrawObject item3 in enumerable)
             {
@@ -197,7 +188,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static List<IDrawObject> smethod_1(char char_0, double double_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IEnumerable<IDrawObject> enumerable = smethod_2(char_0);
             foreach (IDrawObject item4 in enumerable)
             {
@@ -235,7 +226,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static IEnumerable<IDrawObject> smethod_2(char char_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             switch (char_0)
             {
                 case '!':
@@ -244,7 +235,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.046152, 0.0), new UnitPoint(0.046152, 0.046155))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.046152, 0.046155), new UnitPoint(0.0, 0.046155))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.0, 0.046155), new UnitPoint(0.0, 0.0))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.2));
                     });
@@ -308,7 +299,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case '-':
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(-3.72070296350557E-07, -3.90972136998791E-07), new UnitPoint(0.499999627929704, -3.90972136998791E-07))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.25));
                     });
@@ -430,7 +421,7 @@ namespace SteelsCAM.CadCam.Command
                 case '=':
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.0, 0.0), new UnitPoint(0.5, 0.0))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.0, 0.228208), new UnitPoint(0.5, 0.228208))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.16));
                     });
@@ -631,7 +622,7 @@ namespace SteelsCAM.CadCam.Command
                 case '^':
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.12649, 0.37947), new UnitPoint(0.25298, 0.0))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.12649, 0.37947), new UnitPoint(0.0, 0.0))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.6));
                     });
@@ -689,7 +680,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.24999987329102, 0.749999580142975), 0.25, new UnitPoint(0.49999987329102, 0.749999580142975), new UnitPoint(-1.26708980197066E-07, 0.749999580142975), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(-1.26708980197066E-07, 0.749999580142975), new UnitPoint(-1.26708980197066E-07, 0.557691869495392))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.24999987329102, 0.557691869495392), 0.25, new UnitPoint(-1.26708980197066E-07, 0.557691869495392), new UnitPoint(0.49999987329102, 0.557691869495392), CommonEnums.eArc3PDirection.kCCW)));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, -0.3));
                     });
@@ -705,7 +696,7 @@ namespace SteelsCAM.CadCam.Command
                 case 'j':
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(1.61621089844743E-07, 0.125000158098221), 0.125, new UnitPoint(1.61621089844743E-07, 1.58098220987002E-07), new UnitPoint(0.12500016162109, 0.125000158098221), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.12500016162109, 0.125000158098221), new UnitPoint(0.12500016162109, 1.0000001282959))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, -0.3));
                     });
@@ -744,7 +735,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.500000306396501, 0.557692766189575), new UnitPoint(0.500000306396501, 0.750000476837158))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.250000306396482, 0.750000476837158), 0.25, new UnitPoint(0.500000306396482, 0.750000476837158), new UnitPoint(3.06396481519755E-07, 0.750000476837158), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(3.06396481519755E-07, 0.750000476837158), new UnitPoint(3.06396481519755E-07, 4.4900130546921E-07))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, -0.3));
                     });
@@ -754,7 +745,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.249999708984399, 0.750000243095398), 0.25, new UnitPoint(0.499999708984399, 0.750000243095398), new UnitPoint(-2.91015600950573E-07, 0.750000243095398), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(-2.91015600950573E-07, 0.750000243095398), new UnitPoint(-2.91015600950573E-07, 0.557692532447815))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.249999708984399, 0.557692532447815), 0.25, new UnitPoint(-2.91015600950573E-07, 0.557692532447815), new UnitPoint(0.499999708984399, 0.557692532447815), CommonEnums.eArc3PDirection.kCCW)));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, -0.3));
                     });
@@ -831,7 +822,7 @@ namespace SteelsCAM.CadCam.Command
                 case '~':
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.25, 0.0), 0.25, new UnitPoint(0.441511, 0.160697), new UnitPoint(0.0, 0.0), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.633011, 0.321423), 0.25, new UnitPoint(0.4415, 0.160726), new UnitPoint(0.883011, 0.321423), CommonEnums.eArc3PDirection.kCCW)));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.25));
                     });
@@ -842,7 +833,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static IEnumerable<IDrawObject> smethod_3(char char_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             switch (char_0)
             {
                 case '!':
@@ -853,7 +844,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.026218, 0.634433), new UnitPoint(0.026218, 0.084433))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.018536, 0.634433), new UnitPoint(0.018536, 0.084433))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.018536, 0.634433), new UnitPoint(0.026218, 0.634433))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.2));
                     });
@@ -1004,7 +995,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case '-':
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(3.89160199176786E-07, 4.23202515031917E-07), new UnitPoint(0.500000389160199, 4.23202515031917E-07))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.25));
                     });
@@ -1176,7 +1167,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.5, 0.0), new UnitPoint(0.0, 0.0))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.5, 0.007681), new UnitPoint(0.5, 0.0))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.5, 0.235889), new UnitPoint(0.5, 0.228207))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.16));
                     });
@@ -1490,7 +1481,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.0, 0.0), new UnitPoint(0.134596, 0.403788))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.134596, 0.403788), new UnitPoint(0.269192, 0.0))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.0, 0.0), new UnitPoint(0.008106, 0.0))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.6));
                     });
@@ -1502,7 +1493,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.0, 0.06002), new UnitPoint(0.06002, 0.0))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.0, 0.06002), new UnitPoint(0.00544, 0.06546))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.00544, 0.06546), new UnitPoint(0.06546, 0.00544))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.93998));
                     });
@@ -1579,7 +1570,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(-2.44140593963493E-07, 0.75000004429245), new UnitPoint(-2.44140593963493E-07, 0.557692333644867))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.492305511474605, 0.496153875774384), new UnitPoint(0.492305511474605, 0.250000074094772))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.249999755859406, 0.0076923701527119), new UnitPoint(0.249999755859406, 3.31165790970478E-08))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, -0.3));
                     });
@@ -1604,7 +1595,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.125000255859405, 0.124999994727135), new UnitPoint(0.125000255859405, 1.0000000096283))));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(2.55859404774128E-07, 0.124999994727135), 0.11730769276619, new UnitPoint(2.55859404774128E-07, 0.00769230196094502), new UnitPoint(0.117307948625594, 0.124999994727135), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(2.55859404774128E-07, 0.124999994727135), 0.125, new UnitPoint(2.55859404774128E-07, -5.27286497797874E-09), new UnitPoint(0.125000255859405, 0.124999994727135), CommonEnums.eArc3PDirection.kCCW)));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, -0.3));
                     });
@@ -1653,7 +1644,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.249999632324197, 0.557692196086884), 0.25, new UnitPoint(0.007691937674835, 0.496153743768743), new UnitPoint(0.232999024621982, 0.308270907224535), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.249999632324197, 0.557692196086884), 0.25, new UnitPoint(0.249999632324197, 0.307692196086884), new UnitPoint(0.499999632324197, 0.557692196086884), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.249999632324197, 0.749999906734467), 0.25, new UnitPoint(0.499999632324197, 0.749999906734467), new UnitPoint(-3.67675802692702E-07, 0.749999906734467), CommonEnums.eArc3PDirection.kCCW)));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, -0.3));
                     });
@@ -1666,7 +1657,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.249999998291003, 0.557691872119904), 0.25, new UnitPoint(-1.70899738805019E-09, 0.557691872119904), new UnitPoint(0.232083640639445, 0.308334690293309), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.249999998291003, 0.557691872119904), 0.25, new UnitPoint(0.249999998291003, 0.307691872119904), new UnitPoint(0.492307692940365, 0.496153419801763), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.249999998291003, 0.749999523162842), 0.25, new UnitPoint(0.499999998291003, 0.749999523162842), new UnitPoint(-1.70899738805019E-09, 0.749999523162842), CommonEnums.eArc3PDirection.kCCW)));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, -0.3));
                     });
@@ -1800,7 +1791,7 @@ namespace SteelsCAM.CadCam.Command
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.253845, 0.0), 0.253845, new UnitPoint(0.448301, 0.163169), new UnitPoint(0.0, 0.0), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(new UnitPoint(0.636856, 0.321423), 0.246155, new UnitPoint(0.448291, 0.163198), new UnitPoint(0.883011, 0.321423), CommonEnums.eArc3PDirection.kCCW)));
                     list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(0.883011, 0.321423), new UnitPoint(0.890701, 0.321423))));
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.25));
                     });
@@ -1826,10 +1817,12 @@ namespace SteelsCAM.CadCam.Command
         private void method_1(UnitPoint unitPoint_2)
         {
             VectorTextParam selectedObject = new();
-            FrmInputDialog frmInputDialog = new();
-            frmInputDialog.SelectedObject = selectedObject;
+            FrmInputDialog frmInputDialog = new()
+            {
+                SelectedObject = selectedObject
+            };
             FrmInputDialog frmInputDialog2 = frmInputDialog;
-            frmInputDialog2.ShowModal();
+            _ = frmInputDialog2.ShowModal();
             if (frmInputDialog2.IsOkClicked)
             {
                 CommandParam = frmInputDialog2.SelectedObject as VectorTextParam;

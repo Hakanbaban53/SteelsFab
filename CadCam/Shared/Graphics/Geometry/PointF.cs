@@ -17,19 +17,19 @@ namespace SteelsCAM.DrawingGeometry
         private double y;
 
         [NonSerialized]
-        private static object IsEmptyLocker;
+        private static readonly object IsEmptyLocker;
 
         [NonSerialized]
         private bool? localisEmpty;
 
         [NonSerialized]
-        private static object IsNullLocker;
+        private static readonly object IsNullLocker;
 
         [NonSerialized]
         private bool? localisNull;
 
         [NonSerialized]
-        private static object IsZeroLocker;
+        private static readonly object IsZeroLocker;
 
         [NonSerialized]
         private bool? localisZero;
@@ -38,10 +38,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public double X
         {
-            get
-            {
-                return x;
-            }
+            readonly get => x;
             set
             {
                 x = value;
@@ -51,10 +48,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public double Y
         {
-            get
-            {
-                return y;
-            }
+            readonly get => y;
             set
             {
                 y = value;
@@ -179,32 +173,24 @@ namespace SteelsCAM.DrawingGeometry
             return !pointF_0.Equals(pointF_1);
         }
 
-        public override string ToString()
+        public override readonly string ToString()
         {
             return $"{{X={x}, Y={y}}}";
         }
 
-        public override int GetHashCode()
+        public override readonly int GetHashCode()
         {
             return x.GetHashCode() + y.GetHashCode();
         }
 
         public override bool Equals(object obj)
         {
-            if (obj is PointF)
-            {
-                return Equals((PointF)obj);
-            }
-            return base.Equals(obj);
+            return obj is PointF ? Equals((PointF)obj) : base.Equals(obj);
         }
 
-        public bool Equals(PointF pointF_0)
+        public readonly bool Equals(PointF pointF_0)
         {
-            if (x == pointF_0.x && y == pointF_0.y)
-            {
-                return true;
-            }
-            return false;
+            return x == pointF_0.x && y == pointF_0.y;
         }
 
         public static PointF Add(PointF pointF_0, SizeF sizeF_0)

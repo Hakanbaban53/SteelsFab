@@ -12,89 +12,44 @@ namespace SteelsCAM.CadCam.Command
 
         private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func_0;
 
-        [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private string string_1;
-
-        [CompilerGenerated]
-        private bool bool_3;
-
-        [CompilerGenerated]
-        private string string_2;
-
-        [CompilerGenerated]
-        private int int_0;
-
+        [field: CompilerGenerated]
         public string ExportDirectory
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string ExportFileNameOnly
         {
             [CompilerGenerated]
-            get
-            {
-                return string_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool IsQuickExport
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string CurrentFileExtension
         {
             [CompilerGenerated]
-            get
-            {
-                return string_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int ExistingCounter
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public void SetFileNameUsingDialogMethod(Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func_1)
@@ -176,27 +131,17 @@ namespace SteelsCAM.CadCam.Command
 
         private CommonEnums.FileExtension method_1(string string_3)
         {
-            switch (string_3.ToLowerInvariant())
+            return string_3.ToLowerInvariant() switch
             {
-                case "dxf":
-                    return CommonEnums.FileExtension.DXF;
-                case "gcode":
-                    return CommonEnums.FileExtension.XyGCode;
-                case "cam":
-                    return CommonEnums.FileExtension.GCODE;
-                case "essi":
-                    return CommonEnums.FileExtension.ESSI;
-                case "pdf":
-                    return CommonEnums.FileExtension.PDF;
-                case ".nc":
-                case "nc":
-                    return CommonEnums.FileExtension.NC;
-                case "lxd":
-                case ".lxd":
-                    return CommonEnums.FileExtension.LXD;
-                default:
-                    return CommonEnums.FileExtension.ESSI_PDF;
-            }
+                "dxf" => CommonEnums.FileExtension.DXF,
+                "gcode" => CommonEnums.FileExtension.XyGCode,
+                "cam" => CommonEnums.FileExtension.GCODE,
+                "essi" => CommonEnums.FileExtension.ESSI,
+                "pdf" => CommonEnums.FileExtension.PDF,
+                ".nc" or "nc" => CommonEnums.FileExtension.NC,
+                "lxd" or ".lxd" => CommonEnums.FileExtension.LXD,
+                _ => CommonEnums.FileExtension.ESSI_PDF,
+            };
         }
     }
 }

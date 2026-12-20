@@ -17,9 +17,9 @@ namespace SteelsCAM.CadCam
     [ProtoContract(SkipConstructor = true)]
     public class PointTool : IDrawObject
     {
-        private double pointRadius = Configuration.GetConfiguration().PointRadius;
+        private readonly double pointRadius = Configuration.GetConfiguration().PointRadius;
 
-        private bool isPointAsLine;
+        private readonly bool isPointAsLine;
 
         public PointParameter PointParam => (PointParameter)ShapeParam;
 
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            return new List<EndPointsInfo>();
+            return [];
         }
 
         protected override IDrawObject CloneMembers()
@@ -101,11 +101,7 @@ namespace SteelsCAM.CadCam
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            if (CircleHelper.CircleHitPoint(ShapeParam.Points[0], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
-            {
-                return 0;
-            }
-            return -1;
+            return CircleHelper.CircleHitPoint(ShapeParam.Points[0], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck) ? 0 : -1;
         }
 
         public override UnitPoint GetCenterPoint()
@@ -150,15 +146,17 @@ namespace SteelsCAM.CadCam
 
         public override EntityObject GetNetDXFEntity()
         {
-            netDxf.Entities.Point point = new(new Vector2(PointParam.X, PointParam.Y));
-            point.Color = new AciColor(OperationMode.ToColorCode());
-            point.Thickness = PointParam.Thickness;
+            netDxf.Entities.Point point = new(new Vector2(PointParam.X, PointParam.Y))
+            {
+                Color = new AciColor(OperationMode.ToColorCode()),
+                Thickness = PointParam.Thickness
+            };
             return point;
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             if (snapPointSettings.NodeSnapPointEnable)
             {
                 if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)
@@ -175,8 +173,7 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
-            list.Add(new VertextSnapPoint(this, PointParam.Point));
+            List<ISnapPoint> list = [new VertextSnapPoint(this, PointParam.Point)];
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.NodeSnapPoint, list);
         }
     }

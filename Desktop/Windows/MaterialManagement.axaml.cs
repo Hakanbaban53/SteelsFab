@@ -72,8 +72,10 @@ namespace SteelsCAM.Desktop
         private int SelectedMaterialTypeId => SelectedId(dgvMaterialType, "MaterialTypeId");
         private int SelectedMaterialThicknessId => SelectedId(dgvMaterialThickness, "MaterialThicknessId");
 
-        private static int SelectedId(DataGrid grid, string field) =>
-            grid.SelectedItem is MaterialGridRow row && row[field] is long id ? checked((int)id) : -1;
+        private static int SelectedId(DataGrid grid, string field)
+        {
+            return grid.SelectedItem is MaterialGridRow row && row[field] is long id ? checked((int)id) : -1;
+        }
 
         private void InitializeSession(object sender, RoutedEventArgs e)
         {
@@ -115,7 +117,11 @@ namespace SteelsCAM.Desktop
             string label = LocalizedText.Get("Wpf.ucoptiondialog.Delete");
             Avalonia.Automation.AutomationProperties.SetName(button, label);
             ToolTip.SetTip(button, label);
-            void Update() => button.IsVisible = row.View.AllowDelete && !row.IsPlaceholder;
+            void Update()
+            {
+                button.IsVisible = row.View.AllowDelete && !row.IsPlaceholder;
+            }
+
             button.Loaded += (_, _) =>
             {
                 row.Changed += Update;
@@ -146,13 +152,17 @@ namespace SteelsCAM.Desktop
             method_22(SelectedMaterialThicknessId);
         }
 
-        private void LoadMaterials(int selectedIndex = 0) =>
+        private void LoadMaterials(int selectedIndex = 0)
+        {
             SetRows(dgvMaterials, HasSelectedRow(dgvMachines)
                 ? MaterialMasterDataProvider.GetMaterialMasterDataProvider().GetMaterialMasters(SelectedMachineId) : null, selectedIndex);
+        }
 
-        private void LoadMaterialTypes(int selectedIndex = 0) =>
+        private void LoadMaterialTypes(int selectedIndex = 0)
+        {
             SetRows(dgvMaterialType, HasSelectedRow(dgvMaterials)
                 ? MaterialTypeDataProvider.GetMaterialTypeDataProvider().GetMaterialTypes(SelectedMaterialId) : null, selectedIndex);
+        }
 
         private void LoadThicknesses(int selectedIndex = 0)
         {
@@ -162,11 +172,14 @@ namespace SteelsCAM.Desktop
             method_12((dgvMaterialType.SelectedItem as MaterialGridRow)?["CuttingType"] as string);
         }
 
-        private static bool HasSelectedRow(DataGrid grid) => grid.SelectedItem is MaterialGridRow { IsPlaceholder: false };
+        private static bool HasSelectedRow(DataGrid grid)
+        {
+            return grid.SelectedItem is MaterialGridRow { IsPlaceholder: false };
+        }
 
         private static void SetRows(DataGrid grid, DataView view, int selectedIndex)
         {
-            ObservableCollection<MaterialGridRow> rows = new();
+            ObservableCollection<MaterialGridRow> rows = [];
             if (view != null)
             {
                 foreach (DataRowView item in view)
@@ -270,8 +283,10 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_22(int thicknessId) =>
+        private void method_22(int thicknessId)
+        {
             leadSettings.Load(SelectedMachineId, SelectedMaterialId, SelectedMaterialTypeId, thicknessId);
+        }
 
         private void MarkEditedCell(object sender, DataGridCellEditEndingEventArgs e)
         {
@@ -420,10 +435,10 @@ namespace SteelsCAM.Desktop
 
         private void btnResetLeadSettings_Click(object sender, RoutedEventArgs e)
         {
-            dgvMachines.CancelEdit();
-            dgvMaterials.CancelEdit();
-            dgvMaterialType.CancelEdit();
-            dgvMaterialThickness.CancelEdit();
+            _ = dgvMachines.CancelEdit();
+            _ = dgvMaterials.CancelEdit();
+            _ = dgvMaterialType.CancelEdit();
+            _ = dgvMaterialThickness.CancelEdit();
             MaterialDataProvider.ResetDataSet();
             InitializeMaterialGrids();
         }
@@ -482,7 +497,10 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void btnClose_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnClose_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private void CloseOnEscape(object sender, KeyEventArgs e)
         {
@@ -495,9 +513,10 @@ namespace SteelsCAM.Desktop
             Finished?.Invoke();
         }
 
-        private async void btnConsumableCosts_Click(object sender, RoutedEventArgs e) =>
+        private async void btnConsumableCosts_Click(object sender, RoutedEventArgs e)
+        {
             await PresentConsumableCosts();
-
+        }
     }
 
     public sealed class MaterialGridColumn : DataGridTemplateColumn
@@ -570,8 +589,11 @@ namespace SteelsCAM.Desktop
 
         public object this[string field] => item?[field] is { } value && value != DBNull.Value ? value : null;
 
-        internal bool IsModified(string field) => item != null && (!item.Row.HasVersion(DataRowVersion.Original) ||
+        internal bool IsModified(string field)
+        {
+            return item != null && (!item.Row.HasVersion(DataRowVersion.Original) ||
             !Equals(item.Row[field], item.Row[field, DataRowVersion.Original]));
+        }
 
         internal void SetValue(string field, object value)
         {
@@ -603,6 +625,9 @@ namespace SteelsCAM.Desktop
             Changed?.Invoke();
         }
 
-        internal void Delete() => item.Delete();
+        internal void Delete()
+        {
+            item.Delete();
+        }
     }
 }

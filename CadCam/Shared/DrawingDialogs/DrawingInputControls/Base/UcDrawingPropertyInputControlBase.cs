@@ -30,18 +30,34 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             buttons.OnCancelButtonClcik += Cancel;
         }
 
-        public IShapeParameter GetUpdatedShapeParameter() => InputParameter?.GetUpdatedParameter();
+        public IShapeParameter GetUpdatedShapeParameter()
+        {
+            return InputParameter?.GetUpdatedParameter();
+        }
 
-        public dynamic GetUpdatedParameters() => InputParameter;
+        public dynamic GetUpdatedParameters()
+        {
+            return InputParameter;
+        }
 
-        protected void OnPropertyChanged(string propertyName) =>
+        protected void OnPropertyChanged(string propertyName)
+        {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
 
-        protected static void FocusControl(Control control, DispatcherPriority priority) =>
+        protected static void FocusControl(Control control, DispatcherPriority priority)
+        {
             Dispatcher.UIThread.Post(() => control.Focus(), priority);
+        }
 
-        private void Accept() => CompletionRequested?.Invoke(true);
+        private void Accept()
+        {
+            CompletionRequested?.Invoke(true);
+        }
 
-        private void Cancel() => CompletionRequested?.Invoke(false);
+        private void Cancel()
+        {
+            CompletionRequested?.Invoke(false);
+        }
     }
 }

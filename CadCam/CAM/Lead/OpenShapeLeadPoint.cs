@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public override void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
         {
-            DeleteLeadInLeadOutHelper.DeleteLeadIn(camCanvas.ToolPath, this);
+            _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(camCanvas.ToolPath, this);
         }
     }
 }

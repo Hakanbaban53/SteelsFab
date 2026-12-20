@@ -172,12 +172,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     _ = $"{configurationSettings.SheetWidth} {CommonEnums.eMeasurementUnit.MM}";
                     _ = $"{configurationSettings.SheetHeight} {CommonEnums.eMeasurementUnit.MM}";
-                    txtSheetSize.Text = $"{configurationSettings.SheetWidth} {configurationSettings.MeasurementUnit.ToString()} X {configurationSettings.SheetHeight} {configurationSettings.MeasurementUnit.ToString() + Environment.NewLine}({empty} X {empty2})";
+                    txtSheetSize.Text = $"{configurationSettings.SheetWidth} {configurationSettings.MeasurementUnit} X {configurationSettings.SheetHeight} {configurationSettings.MeasurementUnit.ToString() + Environment.NewLine}({empty} X {empty2})";
                     string empty3 = string.Empty;
                     empty3 = (configurationSettings.MeasurementUnit != CommonEnums.eMeasurementUnit.MM) ? $"{ConfigMeasurementUnitConverter.InchToMm(num)} {CommonEnums.eMeasurementUnit.MM}" : $"{ConfigMeasurementUnitConverter.MmToInch(num)} {CommonEnums.eMeasurementUnit.INCH}";
                     txtSheetThicness.Text = $"{num} {configurationSettings.MeasurementUnit} ({empty3})";
                 }
-                method_10();
+                _ = method_10();
                 method_11(bool_7: true);
                 timer_0.Start();
             }
@@ -214,9 +214,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private async void btnApply_Click(object sender, RoutedEventArgs e) => await Apply();
+        private async void btnApply_Click(object sender, RoutedEventArgs e)
+        {
+            await Apply();
+        }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => RequestClose();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            RequestClose();
+        }
 
         private void RequestClose()
         {
@@ -265,7 +271,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal async Task ReleasePreview()
         {
-            TryClose();
+            _ = TryClose();
             if (task_0 != null)
             {
                 await task_0;
@@ -314,7 +320,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (ddlMode != null && BevelOffsetInput != null && ddlMode.SelectedIndex >= 0)
             {
                 method_5(bool_7: false);
-                method_10();
+                _ = method_10();
             }
         }
 
@@ -402,7 +408,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void method_7(TextBlock label, Control control, string resourceName)
         {
-            control.Focus();
+            _ = control.Focus();
             method_8(label, resourceName);
         }
 
@@ -437,9 +443,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 int_0 = ddlMode.SelectedIndex;
                 double num = txtTopAngle.Text.ConvertToDoubleSafe();
                 double num2 = txtBottomAngle.Text.ConvertToDoubleSafe();
-                if (!(num < 0.0) && num <= 45.0)
+                if (num is >= 0.0 and <= 45.0)
                 {
-                    if (!(num2 < 0.0) && num2 <= 45.0)
+                    if (num2 is >= 0.0 and <= 45.0)
                     {
                         double_1 = num % 360.0;
                         double_4 = num2 % 360.0;
@@ -483,7 +489,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             bool_3 = false;
             if (bool_7 && !Classes.Contains("touch"))
             {
-                txtTopAngle.Focus();
+                _ = txtTopAngle.Focus();
             }
 
             BevelVGroove input = bool_7 ? null : new BevelVGroove
@@ -564,11 +570,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private bool method_15()
         {
-            if (Preview3DBevelHelper.IsTopBevelProper)
-            {
-                return Preview3DBevelHelper.IsBottomBevelProper;
-            }
-            return false;
+            return Preview3DBevelHelper.IsTopBevelProper && Preview3DBevelHelper.IsBottomBevelProper;
         }
 
         private async Task<bool> method_16()
@@ -577,11 +579,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return bool_2;
             }
-            if (Preview3DBevelHelper.ValidAdjacentEdges)
-            {
-                return true;
-            }
-            return await ConfirmBevelDistortion();
+            return Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion();
         }
 
         private async Task<bool> ConfirmBevelDistortion()
@@ -627,7 +625,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             list_1 = Preview3DBevelHelper.Get3DMeshGeometries();
         }
 
-        private void method_21() => timer_0.Tick += timer_0_Tick;
+        private void method_21()
+        {
+            timer_0.Tick += timer_0_Tick;
+        }
 
         private void method_22()
         {

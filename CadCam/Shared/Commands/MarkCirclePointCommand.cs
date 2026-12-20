@@ -9,13 +9,8 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class MarkCirclePointCommand : MarkingCommand
+    public class MarkCirclePointCommand(MarkingCommandArgs markingCommandArgs_0) : MarkingCommand(markingCommandArgs_0)
     {
-        public MarkCirclePointCommand(MarkingCommandArgs markingCommandArgs_0)
-            : base(markingCommandArgs_0)
-        {
-        }
-
         public override void Execute()
         {
             if (!CanExecute())
@@ -34,26 +29,16 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (!method_0(shapesToPerformMarking, selectedMarkingValue, isCAD, out bool_, isOverWrite))
                 {
-                    if (bool_)
-                    {
-                        Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                    }
-                    else
-                    {
-                        Common.ShowMessage(string.Format("{0}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                    }
+                    _ = bool_
+                        ? Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
+                        : Common.ShowMessage(string.Format("{0}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 }
             }
             else if (!MarkingCommandOptionHelper.PerformRevertOperation(CurrentCanvas, selectedMarkingOption, shapesToPerformMarking, selectedMarkingValue, isCAD, bool_1: true, out bool_))
             {
-                if (bool_)
-                {
-                    Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    Common.ShowMessage(string.Format("{0}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
-                }
+                _ = bool_
+                    ? Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
+                    : Common.ShowMessage(string.Format("{0}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
@@ -63,16 +48,16 @@ namespace SteelsCAM.CadCam.Command
             bool_4 = false;
             if (!bool_3)
             {
-                List<CAMShapeTool> list = list_0.OfType<CAMShapeTool>().ToList();
+                List<CAMShapeTool> list = [.. list_0.OfType<CAMShapeTool>()];
                 List<Tuple<string, List<CloseShapeTool>>> list2 = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, double_0, bool_0: true);
                 if (list2.IsNullOrEmpty())
                 {
                     return false;
                 }
-                List<Tuple<string, List<IDrawObject>>> list_1 = new();
-                list2.ForEach((Tuple<string, List<CloseShapeTool>> tuple_0) =>
+                List<Tuple<string, List<IDrawObject>>> list_1 = [];
+                list2.ForEach(tuple_0 =>
                 {
-                    list_1.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)((CloseShapeTool result) => result))));
+                    list_1.Add(new Tuple<string, List<IDrawObject>>(tuple_0.Item1, tuple_0.Item2.ConvertAll((Converter<CloseShapeTool, IDrawObject>)(result => result))));
                 });
                 if (!MarkingCommandOptionHelper.FilterLeadGeneratedShapes(CurrentCanvas, list_1, out bool_4))
                 {
@@ -84,43 +69,42 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return false;
                 }
-                Dictionary<string, List<MappedData>> dictionary = new();
+                Dictionary<string, List<MappedData>> dictionary = [];
                 foreach (Tuple<string, List<IDrawObject>> item in list_1)
                 {
                     string string_0 = item.Item1;
                     foreach (IDrawObject item2 in item.Item2)
                     {
-                        CloseShapeTool closeShapeTool_0 = item2 as CloseShapeTool;
-                        if (closeShapeTool_0 == null || !closeShapeTool_0.IsCircle)
+                        if (item2 is not CloseShapeTool closeShapeTool_0 || !closeShapeTool_0.IsCircle)
                         {
                             continue;
                         }
-                        CAMShapeTool cAMShapeTool = list.FirstOrDefault((CAMShapeTool camshapeTool_0) => camshapeTool_0.UniqueID.Equals(string_0));
+                        CAMShapeTool cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0));
                         if (cAMShapeTool != null)
                         {
                             closeShapeTool_0.SetOperationMode(CommonEnums.eOperationMode.Marking);
                             closeShapeTool_0.IsMarkingCommandApplied = true;
-                            closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+                            closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                             {
                                 idrawObject_0.SetOperationMode(CommonEnums.eOperationMode.Marking);
                                 idrawObject_0.IsMarkingCommandApplied = closeShapeTool_0.IsMarkingCommandApplied;
                             });
-                            cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Remove(closeShapeTool_0);
+                            _ = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Remove(closeShapeTool_0);
                             cAMShapeTool.CAMShapeParam.MarkingShapes.Add(closeShapeTool_0);
                             if (!dictionary.ContainsKey(string_0))
                             {
-                                dictionary.Add(string_0, new List<MappedData>
-                                {
+                                dictionary.Add(string_0,
+                                [
                                     new() {
                                         ParentCloseShapeId = item2.Id,
                                         MarkedCloseShape = closeShapeTool_0
                                     }
-                                });
+                                ]);
                             }
                             else
                             {
-                                List<MappedData> value = new();
-                                dictionary.TryGetValue(string_0, out value);
+                                List<MappedData> value = [];
+                                _ = dictionary.TryGetValue(string_0, out value);
                                 value.Add(new MappedData
                                 {
                                     ParentCloseShapeId = closeShapeTool_0.Id,
@@ -139,17 +123,17 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                List<IDrawObject> list3 = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects(list_0.ToList(), double_0);
+                List<IDrawObject> list3 = MarkingCommandOptionHelper.FindElligibleMarkingCadObjects([.. list_0], double_0);
                 if (list3.IsNullOrEmpty())
                 {
                     return false;
                 }
-                MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, bool_5, list3, list_0.ToList());
+                MarkingCommandOptionHelper.FindAndRevertPeformMarkingForCad(CurrentCanvas, bool_5, list3, [.. list_0]);
                 if (!MarkingCommandOptionHelper.HasAnyHoleFoundFromCad(list3))
                 {
                     return false;
                 }
-                Dictionary<string, List<IDrawObject>> dictionary2 = new();
+                Dictionary<string, List<IDrawObject>> dictionary2 = [];
                 foreach (IDrawObject item3 in list3)
                 {
                     List<IDrawObject> list4 = AddMark(item3);
@@ -174,8 +158,7 @@ namespace SteelsCAM.CadCam.Command
             }
             drawObject.SetOperationMode(CommonEnums.eOperationMode.Marking);
             drawObject.IsMarkingCommandApplied = true;
-            List<IDrawObject> list = new();
-            list.Add(drawObject);
+            List<IDrawObject> list = [drawObject];
             return list;
         }
     }

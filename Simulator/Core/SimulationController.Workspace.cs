@@ -20,8 +20,8 @@ namespace SteelsCAM.Simulator
     {
         private SimulationContour[] contoursByIndex;
         private readonly DispatcherTimer workspaceTimer = new(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(100) };
-        private readonly Dictionary<int, (int Contour, int Segment)> movementByLine = new();
-        private readonly List<int> seekableLines = new();
+        private readonly Dictionary<int, (int Contour, int Segment)> movementByLine = [];
+        private readonly List<int> seekableLines = [];
         private List<MachineCode> workspaceCommands;
         private int displayedLine = -1;
         private SimulationContour activeContour;
@@ -116,7 +116,7 @@ namespace SteelsCAM.Simulator
         private void InitializeWorkspace()
         {
             simulationHeader.JobFileName.Text = Path.GetFileName(document.Name);
-            Avalonia.Controls.ToolTip.SetTip(simulationHeader.JobFileName, document.Name);
+            ToolTip.SetTip(simulationHeader.JobFileName, document.Name);
             orbitDirection = viewPort.Pose.Look;
             orbitUp = viewPort.Pose.Up;
             workspaceCommands = ((SimulationMachineCodePreviewViewModel)MachineCodePreview.DataContext).MachineCodes;
@@ -138,8 +138,8 @@ namespace SteelsCAM.Simulator
 
         private void RebuildPlannedTrace()
         {
-            List<Vector3> trace = new();
-            List<Vector3> travel = new();
+            List<Vector3> trace = [];
+            List<Vector3> travel = [];
             Rect sheet = SheetTopBounds;
             Vector origin = SheetOrigin;
             float surfaceZ = SheetStrokeZ;
@@ -158,7 +158,7 @@ namespace SteelsCAM.Simulator
                     }
 
                     Point first = ToSurface(points[0]);
-                    Point last = ToSurface(points[points.Length - 1]);
+                    Point last = ToSurface(points[^1]);
                     if (segment.Operation == CommonEnums.eOperationMode.CommoncutIgnore)
                     {
                         AddTravel(first, last);
@@ -178,7 +178,10 @@ namespace SteelsCAM.Simulator
             PlannedTravel.Points = travel;
             RequestSceneFrame();
 
-            Point ToSurface(UnitPoint point) => new Point(point.X, point.Y) + origin;
+            Point ToSurface(UnitPoint point)
+            {
+                return new Point(point.X, point.Y) + origin;
+            }
 
             void AddTravel(Point start, Point end)
             {
@@ -201,7 +204,10 @@ namespace SteelsCAM.Simulator
                 }
             }
 
-            Vector3 ToVector(Point point) => new((float)point.X, (float)point.Y, surfaceZ);
+            Vector3 ToVector(Point point)
+            {
+                return new((float)point.X, (float)point.Y, surfaceZ);
+            }
         }
 
         private string FormatAlternateUnit(double value, bool includeUnit = false)
@@ -218,7 +224,7 @@ namespace SteelsCAM.Simulator
             List<SimulationContour> contours = new(motions.Length);
             for (int index = 0; index < motions.Length; index++)
             {
-                List<int> lines = new();
+                List<int> lines = [];
                 for (int segment = 0; segment < motions[index].Length; segment++)
                 {
                     int line = motions[index][segment].Line;
@@ -242,6 +248,11 @@ namespace SteelsCAM.Simulator
                     {
                         CommonEnums.eOperationMode.Marking => "SimMarking",
                         CommonEnums.eOperationMode.OpenShape => "SimOpenCut",
+                        CommonEnums.eOperationMode.Cutting => throw new NotImplementedException(),
+                        CommonEnums.eOperationMode.Loop => throw new NotImplementedException(),
+                        CommonEnums.eOperationMode.MicroJoint => throw new NotImplementedException(),
+                        CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
+                        CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
                         _ => "SimCut"
                     }],
                     Lines = first == last ? first.ToString() : $"{first}–{last}",
@@ -284,11 +295,16 @@ namespace SteelsCAM.Simulator
                 workspace.Resources[key] = new SceneBrush(ToColor(rgb));
             }
 
-            static SceneColor ToColor(int rgb) => SceneColor.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb);
+            static SceneColor ToColor(int rgb)
+            {
+                return SceneColor.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb);
+            }
         }
 
-        private void SeekToContour(SimulationContour contour) =>
+        private void SeekToContour(SimulationContour contour)
+        {
             SeekToTime(contourEntryTimes[contour.Index], resume: playbackState == PlaybackState.Playing);
+        }
 
         private void UpdatePlaybackPosition()
         {
@@ -311,7 +327,10 @@ namespace SteelsCAM.Simulator
         {
             playbackControls.PlaybackPosition.Text = $"{FormatTime(time)} / {FormatTime(jobDuration)}";
 
-            static string FormatTime(TimeSpan value) => $"{(int)value.TotalMinutes}:{value.Seconds:00}.{value.Milliseconds / 100}";
+            static string FormatTime(TimeSpan value)
+            {
+                return $"{(int)value.TotalMinutes}:{value.Seconds:00}.{value.Milliseconds / 100}";
+            }
         }
 
         private void UpdatePlaybackInspector(int current)
@@ -333,6 +352,7 @@ namespace SteelsCAM.Simulator
             {
                 PlaybackState.Playing => "SimPlaying",
                 PlaybackState.Paused => "SimPaused",
+                PlaybackState.Ready => throw new NotImplementedException(),
                 _ => "SimReady"
             };
             if (playbackStatusKey != status)
@@ -430,7 +450,7 @@ namespace SteelsCAM.Simulator
                 btnStop_Click();
                 return;
             }
-            if (requestedLine > seekableLines[seekableLines.Count - 1])
+            if (requestedLine > seekableLines[^1])
             {
                 CompletePlayback();
                 return;

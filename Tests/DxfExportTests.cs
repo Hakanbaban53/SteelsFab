@@ -86,7 +86,7 @@ namespace SteelsCAM.Tests
         {
             string source = "0\nSECTION\n2\nENTITIES\n0\nPOINT\n10\n-1\n20\n2\n" + group + "0\nENDSEC\n0\nEOF\n";
             using MemoryStream input = new(Encoding.ASCII.GetBytes(source));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
         [Theory]
@@ -125,8 +125,10 @@ namespace SteelsCAM.Tests
                 temporary.Delete(recursive: true);
             }
 
-            static string Vertex(double x, double y, int bulge = 0) =>
-                FormattableString.Invariant($"0\nVERTEX\n8\n0\n20\n{y:R}\n10\n{x:R}\n42\n{bulge}\n");
+            static string Vertex(double x, double y, int bulge = 0)
+            {
+                return FormattableString.Invariant($"0\nVERTEX\n8\n0\n20\n{y:R}\n10\n{x:R}\n42\n{bulge}\n");
+            }
 
             void AssertPart(List<IDrawObject> drawing)
             {
@@ -158,7 +160,7 @@ namespace SteelsCAM.Tests
                 "0\nVERTEX\n10\n0\n20\n0\n" + vertex + "0\nVERTEX\n10\n1\n20\n1\n" +
                 "0\nSEQEND\n0\nENDSEC\n0\nEOF\n";
             using MemoryStream input = new(Encoding.ASCII.GetBytes(data));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
         [Fact]
@@ -192,13 +194,13 @@ namespace SteelsCAM.Tests
         public void ExportsPlanarPolylineClosureAndPrecisionInLegacyAndModernDxf(bool closed)
         {
             const double x = 1234567.1234567;
-            List<UnitPoint> points = new() { new(x, 0), new(x + 20, 0), new(x + 20, 20), new(x, 20) };
+            List<UnitPoint> points = [new(x, 0), new(x + 20, 0), new(x + 20, 20), new(x, 20)];
             if (closed)
             {
                 points.Add(points[0]);
             }
 
-            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(points.ToArray()));
+            IDrawObject shape = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter([.. points]));
             DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-polyline-format-");
             try
             {
@@ -293,7 +295,7 @@ namespace SteelsCAM.Tests
                 Polyline2D independent = Assert.IsType<Polyline2D>(Assert.Single(CadDrawing.Read(file, token).Entities));
                 Assert.True(independent.IsClosed);
                 Assert.Equal(4, independent.Vertexes.Count);
-                Assert.Single(independent.Vertexes, vertex => Math.Abs(vertex.Bulge) > 0.5);
+                _ = Assert.Single(independent.Vertexes, vertex => Math.Abs(vertex.Bulge) > 0.5);
             }
             finally
             {
@@ -331,7 +333,7 @@ namespace SteelsCAM.Tests
             string input = $"0\nSECTION\n2\nENTITIES\n0\nLWPOLYLINE\n8\n0\n90\n{count}\n70\n0\n" +
                 $"10\n0\n20\n0\n{code}\n{value}\n10\n1\n20\n1\n0\nENDSEC\n0\nEOF\n";
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(input));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
         }
 
         [Theory]
@@ -370,9 +372,12 @@ namespace SteelsCAM.Tests
                 directory.Delete(recursive: true);
             }
 
-            UnitPoint Expected(double parameter) => new(
+            UnitPoint Expected(double parameter)
+            {
+                return new(
                 x + 40 * Math.Cos(parameter) - normal * 12 * Math.Sin(parameter),
                 y + 30 * Math.Cos(parameter) + normal * 16 * Math.Sin(parameter));
+            }
 
             static void AssertDesktop(List<IDrawObject> drawing, UnitPoint startPoint, UnitPoint endPoint, double x, double y)
             {
@@ -384,7 +389,7 @@ namespace SteelsCAM.Tests
                 UnitPoint[] points = ellipse.GetPolylinePoints(isAllPoints: true);
                 AssertPoint(startPoint, points[0]);
                 AssertPoint(endPoint, points[^1]);
-                LineTool[] segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing).Cast<LineTool>().ToArray();
+                LineTool[] segments = [.. ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawing).Cast<LineTool>()];
                 AssertPoint(startPoint, segments[0].LineParam.StartPoint);
                 AssertPoint(endPoint, segments[^1].LineParam.EndPoint);
                 Assert.All(segments, segment =>
@@ -439,11 +444,11 @@ namespace SteelsCAM.Tests
                 EllipseTool ellipse = Assert.IsType<EllipseTool>(block.InsertParam.InsertObjects[1]);
                 if (Math.Abs(scaleX) == scaleY)
                 {
-                    Assert.IsType<ArcTool>(arc);
+                    _ = Assert.IsType<ArcTool>(arc);
                 }
                 else
                 {
-                    Assert.IsType<EllipseTool>(arc);
+                    _ = Assert.IsType<EllipseTool>(arc);
                 }
 
                 CheckCurve(arc, t => (10 * Math.Cos(t), 10 * Math.Sin(t)), -Math.PI / 18, 95 * Math.PI / 180);
@@ -469,7 +474,10 @@ namespace SteelsCAM.Tests
                 }
             }
 
-            UnitPoint Transform((double X, double Y) p) => new(100 - scaleY * (p.Y - 5), 200 + scaleX * (p.X - 3));
+            UnitPoint Transform((double X, double Y) p)
+            {
+                return new(100 - scaleY * (p.Y - 5), 200 + scaleX * (p.X - 3));
+            }
 
             static double PointDistance(UnitPoint point, UnitPoint start, UnitPoint end)
             {
@@ -490,7 +498,7 @@ namespace SteelsCAM.Tests
         {
             string ellipse = $"0\nSECTION\n2\nENTITIES\n0\nELLIPSE\n10\n13\n20\n-5\n11\n40\n21\n30\n40\n0.4\n{code}\n{value}\n0\nENDSEC\n0\nEOF\n";
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(ellipse));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
         }
 
         [Fact]
@@ -499,8 +507,8 @@ namespace SteelsCAM.Tests
             DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-dxf-roles-");
             try
             {
-                ProductionRole[] chosen = new[] { ProductionRole.Cut, ProductionRole.Marking, ProductionRole.Auxiliary, ProductionRole.Excluded };
-                List<IDrawObject> shapes = chosen.Select((role, row) =>
+                ProductionRole[] chosen = [ProductionRole.Cut, ProductionRole.Marking, ProductionRole.Auxiliary, ProductionRole.Excluded];
+                List<IDrawObject> shapes = [.. chosen.Select((role, row) =>
                 {
                     LineTool shape = LineTool.GetLine(new LineParameter(new UnitPoint(0, row), new UnitPoint(50, row)));
                     shape.ProductionRole = role;
@@ -510,7 +518,7 @@ namespace SteelsCAM.Tests
                     }
 
                     return (IDrawObject)shape;
-                }).ToList();
+                })];
                 string path = Path.Combine(directory.FullName, "roles.dxf");
                 Assert.True(new DXFImportExportExtended().Save(shapes, path));
 
@@ -523,8 +531,8 @@ namespace SteelsCAM.Tests
 
                 Assert.True(document.Save(changed));
 
-                LineTool[] reopened = StaticCanvas.OpenFile(changed, TestContext.Current.CancellationToken)
-                    .OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole).ToArray();
+                LineTool[] reopened = [.. StaticCanvas.OpenFile(changed, TestContext.Current.CancellationToken)
+                    .OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole)];
                 Assert.Equal(chosen, reopened.Select(line => line.ProductionRole));
                 Assert.Equal(CommonEnums.eOperationMode.Marking, reopened[1].OperationMode.Mode);
                 Assert.Equal(2, reopened.Count(line => line.IsProductionGeometry));
@@ -614,7 +622,7 @@ namespace SteelsCAM.Tests
                 }
                 else
                 {
-                    Assert.IsType<LineTool>(Assert.Single(StaticCanvas.OpenFile(source, token)));
+                    _ = Assert.IsType<LineTool>(Assert.Single(StaticCanvas.OpenFile(source, token)));
                 }
             }
             finally
@@ -729,7 +737,7 @@ namespace SteelsCAM.Tests
             string input = $"0\nSECTION\n2\nENTITIES\n0\n{entity}\n10\n9\n20\n8\n40\n10\n" +
                 $"50\n20\n51\n90\n{code}\n{value}\n0\nENDSEC\n0\nEOF\n";
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(input));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken));
         }
 
         [Theory]
@@ -771,7 +779,7 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             if (truncated)
             {
-                Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, token));
+                _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, token));
                 return;
             }
 
@@ -884,7 +892,7 @@ namespace SteelsCAM.Tests
             {
                 string path = Path.Combine(directory.FullName, "invalid.DXF");
                 File.WriteAllText(path, $"0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n{group}\n{value}\n0\nENDSEC\n0\nEOF\n");
-                Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
+                _ = Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
             }
             finally
             {
@@ -903,7 +911,7 @@ namespace SteelsCAM.Tests
             try
             {
                 string saved = Path.Combine(directory.FullName, "saved.DXF");
-                Assert.True(new DXFImportExportExtended().Save(original.Select(shape => shape.Clone()).ToList(), saved));
+                Assert.True(new DXFImportExportExtended().Save([.. original.Select(shape => shape.Clone())], saved));
                 Assert.True(DxfDocument.CheckDxfFileVersion(saved, out _) >= DxfVersion.AutoCad2000);
                 AssertNetDxfQuarterCircle(saved);
                 AssertQuarterCircle(StaticCanvas.OpenFile(saved, TestContext.Current.CancellationToken));
@@ -967,7 +975,7 @@ namespace SteelsCAM.Tests
             DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-spline-block-");
             try
             {
-                Vector3[] controlPoints = new Vector3[] { new(100, 0, 0), new(100, 100, 0), new(0, 100, 0) };
+                Vector3[] controlPoints = [new(100, 0, 0), new(100, 100, 0), new(0, 100, 0)];
                 Spline curve = new(controlPoints, [1, Math.Sqrt(0.5), 1], [0, 0, 0, 1, 1, 1], 2, false);
                 Block innerBlock = new("Curve", [curve]) { Origin = new Vector3(2, 3, 0) };
                 Block outerBlock = new("Carrier", [new Insert(innerBlock, new Vector2(10, 20))]);
@@ -1051,7 +1059,7 @@ namespace SteelsCAM.Tests
         public void RejectsSplineWithAnIncompleteWeightList()
         {
             using MemoryStream input = new(Encoding.ASCII.GetBytes(CreateSplineDxf("41\n1\n10\n100\n20\n0\n30\n0\n10\n100\n20\n100\n30\n0\n10\n0\n20\n100\n30\n0")));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
         [Theory]
@@ -1076,7 +1084,7 @@ namespace SteelsCAM.Tests
                 List<IDrawObject> original = StaticCanvas.OpenFile(input, token);
                 CheckEndpoints(original);
                 string output = Path.Combine(temporary.FullName, "saved.dxf");
-                Assert.True(exporter.Save(original.Select(shape => shape.Clone()).ToList(), output));
+                Assert.True(exporter.Save([.. original.Select(shape => shape.Clone())], output));
                 CheckEndpoints(StaticCanvas.OpenFile(output, token));
                 using FileStream stream = File.OpenRead(output);
                 Spline dxf = Assert.IsType<Spline>(Assert.Single(CadDrawing.Read(stream, token).Entities));
@@ -1138,8 +1146,7 @@ namespace SteelsCAM.Tests
                 List<IDrawObject> drawing = importer.Open(path, reportInvalidFormat: false);
                 SplineTool source = Assert.IsType<SplineTool>(Assert.Single(drawing));
 
-                LineTool[] edges = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(ShapeHelper.ConvertSplinesToPolylines(drawing, units))
-                    .Cast<LineTool>().ToArray();
+                LineTool[] edges = [.. ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(ShapeHelper.ConvertSplinesToPolylines(drawing, units)).Cast<LineTool>()];
 
                 Assert.Equal(radius, edges[0].LineParam.StartPoint.XWhole, 10);
                 Assert.Equal(radius, edges[^1].LineParam.EndPoint.YWhole, 10);
@@ -1172,7 +1179,7 @@ namespace SteelsCAM.Tests
             JoinTool join = JoinTool.GetJoinTool(new JointToolParameter(source));
 
             List<IDrawObject> converted = ShapeHelper.ConvertSplinesToPolylines([join], CommonEnums.eMeasurementUnit.MM);
-            LineTool[] chords = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(converted).Cast<LineTool>().ToArray();
+            LineTool[] chords = [.. ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(converted).Cast<LineTool>()];
 
             Assert.Contains(chords, chord => chord.LineParam.EndPoint.XWhole == 75 && chord.LineParam.EndPoint.YWhole == 0);
             Assert.All(chords, chord => Assert.Equal(ProductionRole.Marking, chord.ProductionRole));
@@ -1224,8 +1231,8 @@ namespace SteelsCAM.Tests
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
             IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>()));
 
-            Assert.Throws<InvalidDataException>(() => ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.eMeasurementUnit.MM));
-            Assert.IsType<SplineTool>(source);
+            _ = Assert.Throws<InvalidDataException>(() => ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.eMeasurementUnit.MM));
+            _ = Assert.IsType<SplineTool>(source);
             Assert.Equal(radius, source.GetPolylinePoints(isAllPoints: true)[0].XWhole);
         }
 
@@ -1248,7 +1255,7 @@ namespace SteelsCAM.Tests
             try
             {
                 CancellationToken token = TestContext.Current.CancellationToken;
-                (double X, double Y)[] controls = new (double X, double Y)[] { (30, 30), (0, 30), (0, 0), (30, 0), (30, 30), (0, 30) };
+                (double X, double Y)[] controls = [(30, 30), (0, 30), (0, 0), (30, 0), (30, 30), (0, 30)];
                 string source = Path.Combine(temporary.FullName, "periodic.dxf");
                 File.WriteAllText(source, SplineDxf([-2, -1, 0, 1, 2, 3, 4, 5, 6], controls, [], flags: 3,
                     otherEntities: "0\nCIRCLE\n10\n15\n20\n15\n40\n2\n"));
@@ -1277,7 +1284,7 @@ namespace SteelsCAM.Tests
                 List<IDrawObject> paths = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(ShapeHelper.ConvertSplinesToPolylines(drawing));
                 Assert.NotNull(PartTransferGeometry.Check(paths));
                 CAMShapeTool part = new(paths.CloneWithSameId());
-                Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
+                _ = Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
             }
         }
 
@@ -1314,7 +1321,7 @@ namespace SteelsCAM.Tests
             int index = source.LastIndexOf(original + "\n", StringComparison.Ordinal);
             Assert.True(index >= 0);
             using MemoryStream input = new(Encoding.ASCII.GetBytes(source[..index] + replacement + source[(index + original.Length)..]));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
         [Fact]
@@ -1368,19 +1375,19 @@ namespace SteelsCAM.Tests
                 StringBuilder contents = new("0\nSECTION\n2\nBLOCKS\n");
                 for (int i = 0; i < depth; i++)
                 {
-                    contents.Append($"0\nBLOCK\n2\nBlock{i}\n");
+                    _ = contents.Append($"0\nBLOCK\n2\nBlock{i}\n");
                     if (i < depth - 1)
                     {
-                        contents.Append($"0\nINSERT\n2\nblock{i + 1}\n");
+                        _ = contents.Append($"0\nINSERT\n2\nblock{i + 1}\n");
                     }
                     else if (cycle)
                     {
-                        contents.Append("0\nINSERT\n2\nblock0\n");
+                        _ = contents.Append("0\nINSERT\n2\nblock0\n");
                     }
 
-                    contents.Append("0\nENDBLK\n");
+                    _ = contents.Append("0\nENDBLK\n");
                 }
-                contents.Append("0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nBLOCK0\n0\nENDSEC\n0\nEOF\n");
+                _ = contents.Append("0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nBLOCK0\n0\nENDSEC\n0\nEOF\n");
                 File.WriteAllText(path, contents.ToString());
                 InvalidDataException error = Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
                 Assert.Contains(cycle ? "block0" : "block32", error.Message);
@@ -1441,7 +1448,7 @@ namespace SteelsCAM.Tests
             const string start = "0\nSECTION\n2\nENTITIES\n0\nLINE\n10\n1\n20\n2\n";
             string contents = start + $"30\n{startZ}\n11\n10\n21\n12\n31\n{endZ}\n0\nENDSEC\n0\nEOF\n";
             using MemoryStream input = new(Encoding.ASCII.GetBytes(contents));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
         }
 
         private static string CreateSplineDxf(string controlPointData)
@@ -1455,17 +1462,17 @@ namespace SteelsCAM.Tests
                 $"0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1015\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n0\nSPLINE\n71\n{degree}\n70\n{flags}\n72\n{knots.Length}\n73\n{controls.Length}\n"));
             foreach (double knot in knots)
             {
-                groups.Append(FormattableString.Invariant($"40\n{knot:R}\n"));
+                _ = groups.Append(FormattableString.Invariant($"40\n{knot:R}\n"));
             }
 
             foreach (double weight in weights)
             {
-                groups.Append(FormattableString.Invariant($"41\n{weight:R}\n"));
+                _ = groups.Append(FormattableString.Invariant($"41\n{weight:R}\n"));
             }
 
             foreach ((double x, double y) in controls)
             {
-                groups.Append(FormattableString.Invariant($"10\n{x:R}\n20\n{y:R}\n30\n0\n"));
+                _ = groups.Append(FormattableString.Invariant($"10\n{x:R}\n20\n{y:R}\n30\n0\n"));
             }
 
             return groups.Append(otherEntities).Append("0\nENDSEC\n0\nEOF\n").ToString();
@@ -1482,7 +1489,7 @@ namespace SteelsCAM.Tests
                 DXFLibrary.Document document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
                 Assert.True(input.CanRead);
                 Assert.Contains("Steel's CAM", document.CreatedBy);
-                DXFLibrary.Entity[] entities = document.entities.method_12().Cast<DXFLibrary.Entity>().ToArray();
+                DXFLibrary.Entity[] entities = [.. document.entities.method_12().Cast<DXFLibrary.Entity>()];
                 Assert.Collection(entities,
                     entity =>
                     {
@@ -1513,7 +1520,7 @@ namespace SteelsCAM.Tests
         public void InvalidOrTruncatedDrawingsFailWithoutClosingTheInput(string content)
         {
             using MemoryStream input = new(Encoding.ASCII.GetBytes(content));
-            Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
+            _ = Assert.Throws<InvalidDataException>(() => DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken));
             Assert.True(input.CanRead);
         }
 
@@ -1527,7 +1534,7 @@ namespace SteelsCAM.Tests
                 File.WriteAllText(path, "0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n0\n10\n1\n20\n2\n11\n3\n21\n4\n" +
                     "0\nENDSEC\ninvalid\nEOF\n");
 
-                Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
+                _ = Assert.Throws<InvalidDataException>(() => StaticCanvas.OpenFile(path, TestContext.Current.CancellationToken));
             }
             finally
             {
@@ -1550,7 +1557,7 @@ namespace SteelsCAM.Tests
 
                 Assert.True(DxfExportCompatibility.Save(document, path));
                 Assert.Contains("\n999\ncutting\n", File.ReadAllText(path).ReplaceLineEndings("\n"));
-                Assert.Single(Directory.EnumerateFiles(directory.FullName));
+                _ = Assert.Single(Directory.EnumerateFiles(directory.FullName));
                 DxfDocument reopened = DxfDocument.Load(path);
                 Line savedLine = Assert.Single(reopened.Entities.Lines);
                 Assert.Equal(line.StartPoint, savedLine.StartPoint);
@@ -1580,7 +1587,7 @@ namespace SteelsCAM.Tests
                 DirectoryInfo blocked = directory.CreateSubdirectory("blocked.DXF");
                 string existing = Path.Combine(blocked.FullName, "sentinel.txt");
                 File.WriteAllText(existing, "keep");
-                Assert.Throws<IOException>(() => model.Save(blocked.FullName));
+                _ = Assert.Throws<IOException>(() => model.Save(blocked.FullName));
                 Assert.True(model.IsDirty);
                 Assert.Equal("keep", File.ReadAllText(existing));
                 Assert.Equal(blocked.FullName, Assert.Single(Directory.EnumerateFileSystemEntries(directory.FullName)));

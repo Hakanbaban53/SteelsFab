@@ -35,7 +35,7 @@ namespace SteelsCAM.Tests
             {
                 string path = Path.Combine(folder.FullName, "legacy" + extension);
                 File.WriteAllText(path, LegacyTriangle);
-                LineTool[] edges = Class2453.smethod_0(path).Open(path).Cast<LineTool>().ToArray();
+                LineTool[] edges = [.. Class2453.smethod_0(path).Open(path).Cast<LineTool>()];
                 Assert.Equal(3, edges.Length);
                 Assert.Equal((10d, 20d), (edges[0].LineParam.StartPoint.XWhole, edges[0].LineParam.StartPoint.YWhole));
                 Assert.Equal(edges[0].LineParam.StartPoint, edges[^1].LineParam.EndPoint);
@@ -123,8 +123,10 @@ namespace SteelsCAM.Tests
         [InlineData("job.cam", "G90\nM7\nG1X5")]
         [InlineData("job.mpg", LegacyTriangle)]
         [InlineData("job.txt", LegacyTriangle)]
-        public void AmbiguousOrIncompleteJobsDoNotOpen(string name, string text) =>
-            Assert.Throws<InvalidDataException>(() => GCodeProgram.ReadFile(name, text));
+        public void AmbiguousOrIncompleteJobsDoNotOpen(string name, string text)
+        {
+            _ = Assert.Throws<InvalidDataException>(() => GCodeProgram.ReadFile(name, text));
+        }
 
         [Theory]
         [InlineData(false, "G02", -270)]
@@ -146,7 +148,7 @@ namespace SteelsCAM.Tests
                 DrawObjects = [arc],
                 OriginalDrawObject = CloseShapeTool.CreateCloseShapeFromShapes([arc])
             };
-            ToolPath path = new() { new OriginLeadPoint(), lead };
+            ToolPath path = [new OriginLeadPoint(), lead];
 
             CultureInfo previous = CultureInfo.CurrentCulture;
             try
@@ -184,7 +186,7 @@ namespace SteelsCAM.Tests
                 DrawObjects = [line],
                 OriginalDrawObject = CloseShapeTool.CreateCloseShapeFromShapes([line])
             };
-            ToolPath path = new() { new OriginLeadPoint(), lead };
+            ToolPath path = [new OriginLeadPoint(), lead];
 
             string program = ExportGCodeCommand.BuildProgram(path, preview: true, inches: false);
             EssiSimulationJob imported = GCodeProgram.Read(program, ajan: false);
@@ -221,7 +223,7 @@ namespace SteelsCAM.Tests
                 LiPointOnShape = new UnitPoint(0, 0),
                 LoPointOnShape = new UnitPoint(5, 0)
             };
-            canvas.ToolPath = new ToolPath { new OriginLeadPoint(), lead };
+            canvas.ToolPath = [new OriginLeadPoint(), lead];
             canvas.MarkToolPathCurrent();
 
             Assert.True(canvas.IsToolPathCurrent);

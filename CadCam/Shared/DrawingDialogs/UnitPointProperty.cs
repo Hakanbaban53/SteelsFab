@@ -11,19 +11,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private UnitPoint unitPoint_0;
 
         private PointStatus pointStatus_0;
-
-        private TextBox textBox_0;
-
-        private TextBox textBox_1;
-
         private PropertyChangedEventHandler propertyChangedEventHandler_0;
 
         public UnitPoint Point
         {
-            get
-            {
-                return unitPoint_0;
-            }
+            get => unitPoint_0;
             private set
             {
                 unitPoint_0 = value;
@@ -33,10 +25,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public PointStatus Status
         {
-            get
-            {
-                return pointStatus_0;
-            }
+            get => pointStatus_0;
             private set
             {
                 pointStatus_0 = value;
@@ -44,29 +33,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public TextBox TextBoxX
-        {
-            get
-            {
-                return textBox_0;
-            }
-            private set
-            {
-                textBox_0 = value;
-            }
-        }
+        public TextBox TextBoxX { get; private set; }
 
-        public TextBox TextBoxY
-        {
-            get
-            {
-                return textBox_1;
-            }
-            private set
-            {
-                textBox_1 = value;
-            }
-        }
+        public TextBox TextBoxY { get; private set; }
 
         public event PropertyChangedEventHandler PropertyChanged
         {
@@ -105,10 +74,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected void OnPropertyChanged(string string_0)
         {
-            if (propertyChangedEventHandler_0 != null)
-            {
-                propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_0));
-            }
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }
 
         public virtual void SetPointXStatus(CommandEnums.InputPropertyStatus inputPropertyStatus_0)

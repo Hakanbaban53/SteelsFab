@@ -10,16 +10,25 @@ namespace SteelsCAM.CadCam
 {
     internal static class DxfGeometry
     {
-        internal static Line CreateLine(UnitPoint start, UnitPoint end) =>
-            new(ToVector(start), ToVector(end));
+        internal static Line CreateLine(UnitPoint start, UnitPoint end)
+        {
+            return new(ToVector(start), ToVector(end));
+        }
 
-        internal static Circle CreateCircle(UnitPoint center, double radius) => new(ToVector(center), radius);
+        internal static Circle CreateCircle(UnitPoint center, double radius)
+        {
+            return new(ToVector(center), radius);
+        }
 
-        internal static Arc CreateArc(UnitPoint center, double radius, double startAngle, double endAngle) =>
-            new(ToVector(center), radius, startAngle, endAngle);
+        internal static Arc CreateArc(UnitPoint center, double radius, double startAngle, double endAngle)
+        {
+            return new(ToVector(center), radius, startAngle, endAngle);
+        }
 
-        internal static UnitPoint ReadCenter(double x, double y, double normalX, double normalY, double normalZ) =>
-            OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(x, y), normalX, normalY, normalZ);
+        internal static UnitPoint ReadCenter(double x, double y, double normalX, double normalY, double normalZ)
+        {
+            return OCSToWCSUtil.ConvertOCSToWCS(new UnitPoint(x, y), normalX, normalY, normalZ);
+        }
 
         internal static (UnitPoint Center, double Start, double End) ReadArc(DXFLibrary.Arc arc)
         {
@@ -44,16 +53,22 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static Vector2 ToVector(UnitPoint point) => new(point.XWhole, point.YWhole);
-
-        internal static BoundingRectangle Bounds(EntityObject entity) => entity switch
+        internal static Vector2 ToVector(UnitPoint point)
         {
-            Circle circle => new(new Vector2(circle.Center.X, circle.Center.Y), circle.Radius),
-            Arc arc => new(ArcBoundsPoints(arc)),
-            Ellipse ellipse when ellipse.IsFullEllipse => new(new Vector2(ellipse.Center.X, ellipse.Center.Y),
-                ellipse.MajorAxis, ellipse.MinorAxis, ellipse.Rotation),
-            _ => new(PathsFor(entity).SelectMany(path => path).Select(ToVector))
-        };
+            return new(point.XWhole, point.YWhole);
+        }
+
+        internal static BoundingRectangle Bounds(EntityObject entity)
+        {
+            return entity switch
+            {
+                Circle circle => new(new Vector2(circle.Center.X, circle.Center.Y), circle.Radius),
+                Arc arc => new(ArcBoundsPoints(arc)),
+                Ellipse ellipse when ellipse.IsFullEllipse => new(new Vector2(ellipse.Center.X, ellipse.Center.Y),
+                    ellipse.MajorAxis, ellipse.MinorAxis, ellipse.Rotation),
+                _ => new(PathsFor(entity).SelectMany(path => path).Select(ToVector))
+            };
+        }
 
         private static IEnumerable<Vector2> ArcBoundsPoints(Arc arc)
         {
@@ -86,19 +101,22 @@ namespace SteelsCAM.CadCam
                 Circle circle => [Curve(circle.PolygonalVertexes(curveSteps), circle.Center, circle.Normal, true)],
                 Ellipse ellipse => [Curve(ellipse.PolygonalVertexes(curveSteps), ellipse.Center, ellipse.Normal, ellipse.IsFullEllipse)],
                 Polyline2D polyline => polyline.Explode().SelectMany(PathsFor),
-                Polyline3D polyline => [polyline.PolygonalVertexes(curveSteps).Select(PointAt).ToArray()],
-                Spline spline => [spline.PolygonalVertexes(curveSteps).Select(PointAt).ToArray()],
+                Polyline3D polyline => [[.. polyline.PolygonalVertexes(curveSteps).Select(PointAt)]],
+                Spline spline => [[.. spline.PolygonalVertexes(curveSteps).Select(PointAt)]],
                 Insert insert => insert.Explode().SelectMany(PathsFor),
                 Dimension dimension when dimension.Block != null => dimension.Block.Entities.SelectMany(PathsFor),
                 _ => []
             };
 
-            static UnitPoint PointAt(Vector3 point) => new(point.X, point.Y);
+            static UnitPoint PointAt(Vector3 point)
+            {
+                return new(point.X, point.Y);
+            }
 
             static UnitPoint[] Curve(IEnumerable<Vector2> offsets, Vector3 center, Vector3 normal, bool closed)
             {
-                UnitPoint[] points = offsets.Select(offset => PointAt(center + MathHelper.Transform(new Vector3(offset.X, offset.Y, 0),
-                    normal, CoordinateSystem.Object, CoordinateSystem.World))).ToArray();
+                UnitPoint[] points = [.. offsets.Select(offset => PointAt(center + MathHelper.Transform(new Vector3(offset.X, offset.Y, 0),
+                    normal, CoordinateSystem.Object, CoordinateSystem.World)))];
                 return closed && points.Length > 1 ? [.. points, points[0]] : points;
             }
         }

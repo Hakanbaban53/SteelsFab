@@ -16,18 +16,18 @@ namespace SteelsCAM.Tests
         public void FlatSurfaceDevelopmentUsesAnalyticZeroAngleWithoutArtificialSkew()
         {
             PipeCalculations engine = new();
-            ArrayList geometry = new();
-            ArrayList identifiers = new();
-            ArrayList development = new();
-            ArrayList developmentIdentifiers = new();
+            ArrayList geometry = [];
+            ArrayList identifiers = [];
+            ArrayList development = [];
+            ArrayList developmentIdentifiers = [];
 
             engine.CalculatePipeOnFlatSurface(100, 200, 0, geometry, identifiers, development, developmentIdentifiers);
 
-            Line[] lines = development.Cast<Line>().ToArray();
+            Line[] lines = [.. development.Cast<Line>()];
             Assert.Equal(4, lines.Length);
             Assert.Equal(lines[2].GetStartPointX, lines[2].GetEndPointX, 12);
-            Assert.Throws<ArgumentOutOfRangeException>(() => engine.CalculatePipeOnFlatSurface(
-                100, 200, 90, new ArrayList(), new ArrayList(), new ArrayList(), new ArrayList()));
+            _ = Assert.Throws<ArgumentOutOfRangeException>(() => engine.CalculatePipeOnFlatSurface(
+                100, 200, 90, [], [], [], []));
         }
 
         [Fact]
@@ -36,12 +36,12 @@ namespace SteelsCAM.Tests
             const double radius = 100;
             const double angle = 45;
             PipeCalculations engine = new();
-            ArrayList development = new();
+            ArrayList development = [];
 
             engine.CalculatePipeOnFlatSurface(radius * 2, 1000, angle,
-                new ArrayList(), new ArrayList(), development, new ArrayList());
+                [], [], development, []);
 
-            Line[] lines = development.Cast<Line>().ToArray();
+            Line[] lines = [.. development.Cast<Line>()];
             double offset = 1000 - radius * 2 * Math.Tan(angle * Math.PI / 180) / 2;
             double circumferenceRadius = radius;
             double maximumError = lines.Skip(2).Take(lines.Length - 3).Max(line =>
@@ -104,7 +104,7 @@ namespace SteelsCAM.Tests
             PipeConnection.Template template = PipeConnection.Template.Plane;
             int height = PipeConnection.DefaultDimensions(template)[22];
             PipePreviewPart[] model = PipeConnection.BuildDiagramModel(template);
-            PipePreviewPart[] branches = model.Where(part => part.SelectionKey is >= 1 and <= 3).ToArray();
+            PipePreviewPart[] branches = [.. model.Where(part => part.SelectionKey is >= 1 and <= 3)];
 
             Assert.Equal(3, branches.Length);
             Assert.All(branches, branch =>
@@ -122,7 +122,7 @@ namespace SteelsCAM.Tests
             float height = dimensions[22];
             float radius = dimensions[6] * .5f;
             PipePreviewPart[] model = PipeConnection.BuildDiagramModel(template);
-            PipePreviewPart[] branches = model.Where(part => part.SelectionKey is >= 1 and <= 3).ToArray();
+            PipePreviewPart[] branches = [.. model.Where(part => part.SelectionKey is >= 1 and <= 3)];
             PipePreviewPart receiver = Assert.Single(model, part => part.SelectionKey == 4);
 
             Assert.Equal(3, branches.Length);
@@ -169,15 +169,15 @@ namespace SteelsCAM.Tests
             using MemoryStream output = new();
             PipeCalculations.WriteDxf(output, drawing.Lines);
             using StreamReader stream = new(new MemoryStream(output.ToArray()));
-            (double X, double Y)[] vertices = stream.ReadToEnd().ReplaceLineEndings("\n").Split("\nVERTEX\n").Skip(1)
+            (double X, double Y)[] vertices = [.. stream.ReadToEnd().ReplaceLineEndings("\n").Split("\nVERTEX\n").Skip(1)
                 .Select(vertex => vertex.Split('\n')).Select(items =>
                     (X: double.Parse(items[3], System.Globalization.CultureInfo.InvariantCulture),
-                     Y: double.Parse(items[5], System.Globalization.CultureInfo.InvariantCulture))).ToArray();
+                     Y: double.Parse(items[5], System.Globalization.CultureInfo.InvariantCulture)))];
 
-            LineTool[] copies = PipeDevelopmentExport.CopyCutGeometry(drawing, 1).Cast<LineTool>().ToArray();
-            LineTool[] inches = PipeDevelopmentExport.CopyCutGeometry(drawing, 1 / 25.4).Cast<LineTool>().ToArray();
-            Line[] expectedEnds = drawing.Lines.Where(line => line.GetRenk != 1 &&
-                (line.GetStartPointX != line.GetEndPointX || line.GetStartPointY != line.GetEndPointY)).ToArray();
+            LineTool[] copies = [.. PipeDevelopmentExport.CopyCutGeometry(drawing, 1).Cast<LineTool>()];
+            LineTool[] inches = [.. PipeDevelopmentExport.CopyCutGeometry(drawing, 1 / 25.4).Cast<LineTool>()];
+            Line[] expectedEnds = [.. drawing.Lines.Where(line => line.GetRenk != 1 &&
+                (line.GetStartPointX != line.GetEndPointX || line.GetStartPointY != line.GetEndPointY))];
             Assert.NotEmpty(copies);
             Assert.Equal(expectedEnds.Length, copies.Length);
             for (int i = 0; i < copies.Length; i++)
@@ -213,7 +213,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(rimCount, tube.RimLoops().Count());
             Assert.Equal(2, tube.RimLoops(includeInnerRims: false).Count());
             Assert.Empty(tube.OpeningEdges);
-            (Vector3 Start, Vector3 End)[] wire = tube.WireSegments().ToArray();
+            (Vector3 Start, Vector3 End)[] wire = [.. tube.WireSegments()];
             Assert.Equal(8, wire.Length);
             Assert.All(wire, segment => Assert.Equal(axis, segment.End - segment.Start));
         }
@@ -233,8 +233,8 @@ namespace SteelsCAM.Tests
         {
             Array.Resize(ref dimensions, 17);
             dimensions[16] = 360;
-            ArrayList branches = new(template == 9 ? PipeDrawingDefaults.VesselBranches() : Array.Empty<VesselRadialPipes>());
-            return PipeDrawing.Calculate(template, dimensions, branches, new ArrayList());
+            ArrayList branches = [with(template == 9 ? PipeDrawingDefaults.VesselBranches() : [])];
+            return PipeDrawing.Calculate(template, dimensions, branches, []);
         }
     }
 }

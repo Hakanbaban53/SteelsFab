@@ -22,21 +22,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
         private OnSecondPointButtonClick onSecondPointButtonClick_0;
 
         private OnThirdPointButtonClick onThirdPointButtonClick_0;
-        [CompilerGenerated]
-        private CommonEnums.DimensionType dimensionType_0;
 
+        [field: CompilerGenerated]
         public CommonEnums.DimensionType DimensionType
         {
             [CompilerGenerated]
-            get
-            {
-                return dimensionType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dimensionType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public event OnFirstPointButtonClick OnFirstPointButton
@@ -169,7 +161,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
         {
             if (!frameworkElement_0.IsNullOrEmpty())
             {
-                frameworkElement_0.ToList().ForEach((Control frameworkElement) =>
+                frameworkElement_0.ToList().ForEach(frameworkElement =>
                 {
                     frameworkElement.IsVisible = visibility_0;
                 });

@@ -28,22 +28,22 @@ namespace SteelsCAM.CadCam
 
         private List<string> list_1;
 
-        private DoubleValue doubleValue_0 = 22.5;
+        private readonly DoubleValue doubleValue_0 = 22.5;
 
-        private DoubleValue doubleValue_1 = 227.0;
+        private readonly DoubleValue doubleValue_1 = 227.0;
 
-        private DoubleValue doubleValue_2 = 40.0;
+        private readonly DoubleValue doubleValue_2 = 40.0;
 
-        private DoubleValue doubleValue_3 = 50.0;
+        private readonly DoubleValue doubleValue_3 = 50.0;
 
         private bool bool_0 = true;
 
         public bool CreateSheetPlan(string string_4, NestingReport nestingReport_0, PdfExportSettings pdfExportSettings_0)
         {
             SpreadsheetDocument spreadsheetDocument = null;
-            list_0 = new List<Class2229>();
+            list_0 = [];
             class2230_0 = new Class2230(0, 0);
-            list_1 = new List<string>();
+            list_1 = [];
             try
             {
                 spreadsheetDocument = SpreadsheetDocument.Create(string_4, SpreadsheetDocumentType.Workbook);
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam
                 worksheetPart.Worksheet = worksheet;
                 if (pdfExportSettings_0.ShowTotalCutList || pdfExportSettings_0.ShowTotalJobList)
                 {
-                    class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.method_1(bool_0: true);
                     method_12(nestingReport_0, sheetData, pdfExportSettings_0);
                 }
                 bool_0 = smethod_0(pdfExportSettings_0);
@@ -65,18 +65,11 @@ namespace SteelsCAM.CadCam
                 {
                     if (!pdfExportSettings_0.ShowTotalCutList && !pdfExportSettings_0.ShowTotalJobList)
                     {
-                        if (i == 0)
-                        {
-                            class2230_0.method_1(bool_0: true);
-                        }
-                        else
-                        {
-                            class2230_0.method_4();
-                        }
+                        _ = i == 0 ? class2230_0.method_1(bool_0: true) : class2230_0.method_4();
                     }
                     else
                     {
-                        class2230_0.method_4();
+                        _ = class2230_0.method_4();
                     }
                     nestingReport_0.Headers[i].FileName = nestingReport_0.Content[i].EssiFileName;
                     method_4(nestingReport_0.Headers[i], nestingReport_0.Content[i], sheetData);
@@ -120,13 +113,13 @@ namespace SteelsCAM.CadCam
             {
                 for (int i = 0; i < nestingReport_0.Content.Count; i++)
                 {
-                    list_0 = new List<Class2229>();
+                    list_0 = [];
                     class2230_0 = new Class2230(0, 0);
-                    list_1 = new List<string>();
+                    list_1 = [];
                     NestingReportHeader nestingReportHeader = nestingReport_0.Headers[i];
                     string directoryName = System.IO.Path.GetDirectoryName(string_4);
-                    System.IO.Path.GetFileNameWithoutExtension(string_4);
-                    nestingReport_0.Content.Select((NestingReportSheet nestingReportSheet_0) => nestingReportSheet_0.EssiFileName).Distinct().Count();
+                    _ = System.IO.Path.GetFileNameWithoutExtension(string_4);
+                    _ = nestingReport_0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
                     string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(nestingReportHeader.FileName);
                     string empty = string.Empty;
                     string text = $"{PdfHelper.GenerateFileNameOnly(pdfExportSettings_1, fileNameWithoutExtension, i, bool_1)}.xlsx";
@@ -142,7 +135,7 @@ namespace SteelsCAM.CadCam
                     bool_0 = true;
                     method_3(worksheetPart, nestingReport_0.Headers.First().LogoPath);
                     worksheetPart.Worksheet = worksheet;
-                    class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.method_1(bool_0: true);
                     nestingReport_0.Headers[i].FileName = nestingReport_0.Content[i].EssiFileName;
                     method_4(nestingReport_0.Headers[i], nestingReport_0.Content[i], sheetData);
                     method_6(nestingReport_0.Content[i], sheetData, pdfExportSettings_0);
@@ -159,18 +152,18 @@ namespace SteelsCAM.CadCam
                 }
                 if (PdfHelper.HasAnyBevelPartInformation(nestingReport_0))
                 {
-                    CreateSheetForBevelPartSummaryOnly(string_4, nestingReport_0, pdfExportSettings_1);
+                    _ = CreateSheetForBevelPartSummaryOnly(string_4, nestingReport_0, pdfExportSettings_1);
                 }
                 if (pdfExportSettings_0.ShowTotalCutList || pdfExportSettings_0.ShowTotalJobList)
                 {
-                    CreateSheetForPartSummaryOnly(string_4, nestingReport_0, pdfExportSettings_0, pdfExportSettings_1);
+                    _ = CreateSheetForPartSummaryOnly(string_4, nestingReport_0, pdfExportSettings_0, pdfExportSettings_1);
                 }
                 try
                 {
                     for (int num = 0; num < nestingReport_0.Content.Count; num++)
                     {
                         File.Delete(nestingReport_0.Content[num].Nesting);
-                        nestingReport_0.Content.ForEach((NestingReportSheet nestingReportSheet_0) =>
+                        nestingReport_0.Content.ForEach(nestingReportSheet_0 =>
                         {
                             nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
                         });
@@ -203,12 +196,12 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                list_0 = new List<Class2229>();
+                list_0 = [];
                 class2230_0 = new Class2230(0, 0);
-                list_1 = new List<string>();
+                list_1 = [];
                 string directoryName = System.IO.Path.GetDirectoryName(string_4);
                 string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(string_4);
-                nestingReport_0.Content.Select((NestingReportSheet nestingReportSheet_0) => nestingReportSheet_0.EssiFileName).Distinct().Count();
+                _ = nestingReport_0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
                 string summaryPath = System.IO.Path.Combine(directoryName ?? string.Empty,
                     $"{fileNameWithoutExtension}{pdfExportSettings_1.SymbolBetweenFileNameAndNumber}JobSummary.xlsx");
                 using SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Create(summaryPath, SpreadsheetDocumentType.Workbook);
@@ -220,7 +213,7 @@ namespace SteelsCAM.CadCam
                 SheetData sheetData = new();
                 method_3(worksheetPart, nestingReport_0.Headers.First().LogoPath);
                 worksheetPart.Worksheet = worksheet;
-                class2230_0.method_1(bool_0: true);
+                _ = class2230_0.method_1(bool_0: true);
                 if (pdfExportSettings_0.ShowTotalCutList || pdfExportSettings_0.ShowTotalJobList)
                 {
                     method_12(nestingReport_0, sheetData, pdfExportSettings_0);
@@ -251,12 +244,12 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                list_0 = new List<Class2229>();
+                list_0 = [];
                 class2230_0 = new Class2230(0, 0);
-                list_1 = new List<string>();
+                list_1 = [];
                 string directoryName = System.IO.Path.GetDirectoryName(string_4);
                 string fileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(string_4);
-                nestingReport_0.Content.Select((NestingReportSheet nestingReportSheet_0) => nestingReportSheet_0.EssiFileName).Distinct().Count();
+                _ = nestingReport_0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
                 string summaryPath = System.IO.Path.Combine(directoryName ?? string.Empty,
                     $"{fileNameWithoutExtension}{pdfExportSettings_1.SymbolBetweenFileNameAndNumber}BevelSummary.xlsx");
                 using SpreadsheetDocument spreadsheetDocument = SpreadsheetDocument.Create(summaryPath, SpreadsheetDocumentType.Workbook);
@@ -268,7 +261,7 @@ namespace SteelsCAM.CadCam
                 SheetData sheetData = new();
                 method_3(worksheetPart, nestingReport_0.Headers.First().LogoPath);
                 worksheetPart.Worksheet = worksheet;
-                class2230_0.method_1(bool_0: true);
+                _ = class2230_0.method_1(bool_0: true);
                 method_11(nestingReport_0, sheetData, bool_1: true);
                 worksheetPart.Worksheet.Append(sheetData);
                 worksheetPart.Worksheet.Append(method_16());
@@ -310,18 +303,22 @@ namespace SteelsCAM.CadCam
             Workbook workbook = new();
             workbook.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
             BookViews bookViews = new();
-            WorkbookView workbookView = new();
-            workbookView.XWindow = 240;
-            workbookView.YWindow = 105;
-            workbookView.WindowWidth = 14805u;
-            workbookView.WindowHeight = 8010u;
+            WorkbookView workbookView = new()
+            {
+                XWindow = 240,
+                YWindow = 105,
+                WindowWidth = 14805u,
+                WindowHeight = 8010u
+            };
             WorkbookView workbookView2 = workbookView;
             bookViews.Append(workbookView2);
             Sheets sheets = new();
-            Sheet sheet = new();
-            sheet.Name = "Report";
-            sheet.SheetId = 1u;
-            sheet.Id = "rId1";
+            Sheet sheet = new()
+            {
+                Name = "Report",
+                SheetId = 1u,
+                Id = "rId1"
+            };
             Sheet sheet2 = sheet;
             sheets.Append(sheet2);
             workbook.Append(bookViews);
@@ -332,17 +329,21 @@ namespace SteelsCAM.CadCam
         private void method_1(WorkbookPart workbookPart_0)
         {
             WorkbookStylesPart workbookStylesPart = workbookPart_0.AddNewPart<WorkbookStylesPart>("rId3");
-            Stylesheet stylesheet = new();
-            stylesheet.MCAttributes = new MarkupCompatibilityAttributes
+            Stylesheet stylesheet = new()
             {
-                Ignorable = "x14ac"
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
             };
             Stylesheet stylesheet2 = stylesheet;
             stylesheet2.AddNamespaceDeclaration("mc", "http://schemas.openxmlformats.org/markup-compatibility/2006");
             stylesheet2.AddNamespaceDeclaration("x14ac", "http://schemas.microsoft.com/office/spreadsheetml/2009/9/ac");
-            DocumentFormat.OpenXml.Spreadsheet.Fonts fonts = new();
-            fonts.Count = 3u;
-            fonts.KnownFonts = true;
+            DocumentFormat.OpenXml.Spreadsheet.Fonts fonts = new()
+            {
+                Count = 3u,
+                KnownFonts = true
+            };
             DocumentFormat.OpenXml.Spreadsheet.Fonts fonts2 = fonts;
             Font font = new();
             font.Append(new FontSize
@@ -403,8 +404,10 @@ namespace SteelsCAM.CadCam
             fonts2.Append(font);
             fonts2.Append(font2);
             fonts2.Append(font3);
-            Fills fills = new();
-            fills.Count = 4u;
+            Fills fills = new()
+            {
+                Count = 4u
+            };
             Fills fills2 = fills;
             DocumentFormat.OpenXml.Spreadsheet.Fill fill = new();
             fill.Append(new DocumentFormat.OpenXml.Spreadsheet.PatternFill
@@ -417,8 +420,10 @@ namespace SteelsCAM.CadCam
                 PatternType = PatternValues.Gray125
             });
             DocumentFormat.OpenXml.Spreadsheet.Fill fill3 = new();
-            DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill = new();
-            patternFill.PatternType = PatternValues.Solid;
+            DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill = new()
+            {
+                PatternType = PatternValues.Solid
+            };
             DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill2 = patternFill;
             patternFill2.Append(new DocumentFormat.OpenXml.Spreadsheet.ForegroundColor
             {
@@ -430,8 +435,10 @@ namespace SteelsCAM.CadCam
             });
             fill3.Append(patternFill2);
             DocumentFormat.OpenXml.Spreadsheet.Fill fill4 = new();
-            DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill3 = new();
-            patternFill3.PatternType = PatternValues.Solid;
+            DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill3 = new()
+            {
+                PatternType = PatternValues.Solid
+            };
             DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill4 = patternFill3;
             patternFill4.Append(new DocumentFormat.OpenXml.Spreadsheet.ForegroundColor
             {
@@ -443,8 +450,10 @@ namespace SteelsCAM.CadCam
             });
             fill4.Append(patternFill4);
             DocumentFormat.OpenXml.Spreadsheet.Fill fill5 = new();
-            DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill5 = new();
-            patternFill5.PatternType = PatternValues.Solid;
+            DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill5 = new()
+            {
+                PatternType = PatternValues.Solid
+            };
             DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill6 = patternFill5;
             patternFill6.Append(new DocumentFormat.OpenXml.Spreadsheet.ForegroundColor
             {
@@ -456,8 +465,10 @@ namespace SteelsCAM.CadCam
             });
             fill5.Append(patternFill6);
             DocumentFormat.OpenXml.Spreadsheet.Fill fill6 = new();
-            DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill7 = new();
-            patternFill7.PatternType = PatternValues.Solid;
+            DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill7 = new()
+            {
+                PatternType = PatternValues.Solid
+            };
             DocumentFormat.OpenXml.Spreadsheet.PatternFill patternFill8 = patternFill7;
             patternFill8.Append(new DocumentFormat.OpenXml.Spreadsheet.ForegroundColor
             {
@@ -474,8 +485,10 @@ namespace SteelsCAM.CadCam
             fills2.Append(fill4);
             fills2.Append(fill5);
             fills2.Append(fill6);
-            Borders borders = new();
-            borders.Count = 3u;
+            Borders borders = new()
+            {
+                Count = 3u
+            };
             Borders borders2 = borders;
             Border border = new();
             border.Append(new DocumentFormat.OpenXml.Spreadsheet.LeftBorder());
@@ -483,17 +496,25 @@ namespace SteelsCAM.CadCam
             border.Append(new DocumentFormat.OpenXml.Spreadsheet.TopBorder());
             border.Append(new DocumentFormat.OpenXml.Spreadsheet.BottomBorder());
             border.Append(new DiagonalBorder());
-            DocumentFormat.OpenXml.Spreadsheet.LeftBorder leftBorder = new();
-            leftBorder.Style = BorderStyleValues.Thin;
+            DocumentFormat.OpenXml.Spreadsheet.LeftBorder leftBorder = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             DocumentFormat.OpenXml.Spreadsheet.LeftBorder leftBorder2 = leftBorder;
-            DocumentFormat.OpenXml.Spreadsheet.RightBorder rightBorder = new();
-            rightBorder.Style = BorderStyleValues.Thin;
+            DocumentFormat.OpenXml.Spreadsheet.RightBorder rightBorder = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             DocumentFormat.OpenXml.Spreadsheet.RightBorder rightBorder2 = rightBorder;
-            DocumentFormat.OpenXml.Spreadsheet.TopBorder topBorder = new();
-            topBorder.Style = BorderStyleValues.Thin;
+            DocumentFormat.OpenXml.Spreadsheet.TopBorder topBorder = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             DocumentFormat.OpenXml.Spreadsheet.TopBorder topBorder2 = topBorder;
-            DocumentFormat.OpenXml.Spreadsheet.BottomBorder bottomBorder = new();
-            bottomBorder.Style = BorderStyleValues.Thin;
+            DocumentFormat.OpenXml.Spreadsheet.BottomBorder bottomBorder = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             DocumentFormat.OpenXml.Spreadsheet.BottomBorder bottomBorder2 = bottomBorder;
             leftBorder2.Append(new Color
             {
@@ -517,14 +538,20 @@ namespace SteelsCAM.CadCam
             border2.Append(topBorder2);
             border2.Append(bottomBorder2);
             border2.Append(new DiagonalBorder());
-            DocumentFormat.OpenXml.Spreadsheet.LeftBorder leftBorder3 = new();
-            leftBorder3.Style = BorderStyleValues.Thin;
+            DocumentFormat.OpenXml.Spreadsheet.LeftBorder leftBorder3 = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             DocumentFormat.OpenXml.Spreadsheet.LeftBorder leftBorder4 = leftBorder3;
-            DocumentFormat.OpenXml.Spreadsheet.TopBorder topBorder3 = new();
-            topBorder3.Style = BorderStyleValues.Thin;
+            DocumentFormat.OpenXml.Spreadsheet.TopBorder topBorder3 = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             DocumentFormat.OpenXml.Spreadsheet.TopBorder topBorder4 = topBorder3;
-            DocumentFormat.OpenXml.Spreadsheet.BottomBorder bottomBorder3 = new();
-            bottomBorder3.Style = BorderStyleValues.Thin;
+            DocumentFormat.OpenXml.Spreadsheet.BottomBorder bottomBorder3 = new()
+            {
+                Style = BorderStyleValues.Thin
+            };
             DocumentFormat.OpenXml.Spreadsheet.BottomBorder bottomBorder4 = bottomBorder3;
             leftBorder4.Append(new Color
             {
@@ -568,8 +595,10 @@ namespace SteelsCAM.CadCam
             borders2.Append(border4);
             borders2.Append(border5);
             borders2.Append(border6);
-            CellStyleFormats cellStyleFormats = new();
-            cellStyleFormats.Count = 1u;
+            CellStyleFormats cellStyleFormats = new()
+            {
+                Count = 1u
+            };
             CellStyleFormats cellStyleFormats2 = cellStyleFormats;
             cellStyleFormats2.Append(new CellFormat
             {
@@ -578,19 +607,23 @@ namespace SteelsCAM.CadCam
                 FillId = 0u,
                 BorderId = 0u
             });
-            CellFormats cellFormats = new();
-            cellFormats.Count = 10u;
+            CellFormats cellFormats = new()
+            {
+                Count = 10u
+            };
             CellFormats cellFormats2 = cellFormats;
-            CellFormat cellFormat = new();
-            cellFormat.NumberFormatId = 0u;
-            cellFormat.FontId = 1u;
-            cellFormat.FillId = 2u;
-            cellFormat.BorderId = 1u;
-            cellFormat.FormatId = 0u;
-            cellFormat.ApplyFont = true;
-            cellFormat.ApplyFill = true;
-            cellFormat.ApplyBorder = true;
-            cellFormat.ApplyAlignment = true;
+            CellFormat cellFormat = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 2u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat2 = cellFormat;
             cellFormat2.Append(new Alignment
             {
@@ -598,15 +631,17 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat3 = new();
-            cellFormat3.NumberFormatId = 0u;
-            cellFormat3.FontId = 2u;
-            cellFormat3.FillId = 0u;
-            cellFormat3.BorderId = 1u;
-            cellFormat3.FormatId = 0u;
-            cellFormat3.ApplyFont = true;
-            cellFormat3.ApplyBorder = true;
-            cellFormat3.ApplyAlignment = true;
+            CellFormat cellFormat3 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 2u,
+                FillId = 0u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat4 = cellFormat3;
             cellFormat4.Append(new Alignment
             {
@@ -614,15 +649,17 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat5 = new();
-            cellFormat5.NumberFormatId = 0u;
-            cellFormat5.FontId = 2u;
-            cellFormat5.FillId = 0u;
-            cellFormat5.BorderId = 1u;
-            cellFormat5.FormatId = 0u;
-            cellFormat5.ApplyFont = true;
-            cellFormat5.ApplyBorder = true;
-            cellFormat5.ApplyAlignment = true;
+            CellFormat cellFormat5 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 2u,
+                FillId = 0u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat6 = cellFormat5;
             cellFormat6.Append(new Alignment
             {
@@ -630,29 +667,33 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat7 = new();
-            cellFormat7.NumberFormatId = 0u;
-            cellFormat7.FontId = 0u;
-            cellFormat7.FillId = 0u;
-            cellFormat7.BorderId = 0u;
-            cellFormat7.FormatId = 0u;
-            cellFormat7.ApplyAlignment = true;
+            CellFormat cellFormat7 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 0u,
+                FillId = 0u,
+                BorderId = 0u,
+                FormatId = 0u,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat8 = cellFormat7;
             cellFormat8.Append(new Alignment
             {
                 Horizontal = HorizontalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat9 = new();
-            cellFormat9.NumberFormatId = 0u;
-            cellFormat9.FontId = 1u;
-            cellFormat9.FillId = 3u;
-            cellFormat9.BorderId = 1u;
-            cellFormat9.FormatId = 0u;
-            cellFormat9.ApplyFont = true;
-            cellFormat9.ApplyFill = true;
-            cellFormat9.ApplyBorder = true;
-            cellFormat9.ApplyAlignment = true;
+            CellFormat cellFormat9 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 3u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat10 = cellFormat9;
             cellFormat10.Append(new Alignment
             {
@@ -660,16 +701,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat11 = new();
-            cellFormat11.NumberFormatId = 0u;
-            cellFormat11.FontId = 1u;
-            cellFormat11.FillId = 4u;
-            cellFormat11.BorderId = 1u;
-            cellFormat11.FormatId = 0u;
-            cellFormat11.ApplyFont = true;
-            cellFormat11.ApplyFill = true;
-            cellFormat11.ApplyBorder = true;
-            cellFormat11.ApplyAlignment = true;
+            CellFormat cellFormat11 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 4u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat12 = cellFormat11;
             cellFormat12.Append(new Alignment
             {
@@ -677,15 +720,17 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat13 = new();
-            cellFormat13.NumberFormatId = 0u;
-            cellFormat13.FontId = 2u;
-            cellFormat13.FillId = 0u;
-            cellFormat13.BorderId = 0u;
-            cellFormat13.FormatId = 0u;
-            cellFormat13.ApplyFont = true;
-            cellFormat13.ApplyBorder = true;
-            cellFormat13.ApplyAlignment = true;
+            CellFormat cellFormat13 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 2u,
+                FillId = 0u,
+                BorderId = 0u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat14 = cellFormat13;
             cellFormat14.Append(new Alignment
             {
@@ -693,15 +738,17 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat15 = new();
-            cellFormat15.NumberFormatId = 0u;
-            cellFormat15.FontId = 2u;
-            cellFormat15.FillId = 0u;
-            cellFormat15.BorderId = 2u;
-            cellFormat15.FormatId = 0u;
-            cellFormat15.ApplyFont = true;
-            cellFormat15.ApplyBorder = true;
-            cellFormat15.ApplyAlignment = true;
+            CellFormat cellFormat15 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 2u,
+                FillId = 0u,
+                BorderId = 2u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat16 = cellFormat15;
             cellFormat16.Append(new Alignment
             {
@@ -709,15 +756,17 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat17 = new();
-            cellFormat17.NumberFormatId = 0u;
-            cellFormat17.FontId = 1u;
-            cellFormat17.FillId = 0u;
-            cellFormat17.BorderId = 1u;
-            cellFormat17.FormatId = 0u;
-            cellFormat17.ApplyFont = true;
-            cellFormat17.ApplyBorder = true;
-            cellFormat17.ApplyAlignment = true;
+            CellFormat cellFormat17 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 0u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat18 = cellFormat17;
             cellFormat18.Append(new Alignment
             {
@@ -725,16 +774,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat19 = new();
-            cellFormat19.NumberFormatId = 0u;
-            cellFormat19.FontId = 1u;
-            cellFormat19.FillId = 4u;
-            cellFormat19.BorderId = 1u;
-            cellFormat19.FormatId = 2u;
-            cellFormat19.ApplyFont = true;
-            cellFormat19.ApplyFill = true;
-            cellFormat19.ApplyBorder = true;
-            cellFormat19.ApplyAlignment = true;
+            CellFormat cellFormat19 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 4u,
+                BorderId = 1u,
+                FormatId = 2u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat20 = cellFormat19;
             cellFormat20.Append(new Alignment
             {
@@ -742,16 +793,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat21 = new();
-            cellFormat21.NumberFormatId = 0u;
-            cellFormat21.FontId = 1u;
-            cellFormat21.FillId = 3u;
-            cellFormat21.BorderId = 3u;
-            cellFormat21.FormatId = 0u;
-            cellFormat21.ApplyFont = true;
-            cellFormat21.ApplyFill = true;
-            cellFormat21.ApplyBorder = true;
-            cellFormat21.ApplyAlignment = true;
+            CellFormat cellFormat21 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 3u,
+                BorderId = 3u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat22 = cellFormat21;
             cellFormat22.Append(new Alignment
             {
@@ -759,16 +812,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat23 = new();
-            cellFormat23.NumberFormatId = 0u;
-            cellFormat23.FontId = 1u;
-            cellFormat23.FillId = 3u;
-            cellFormat23.BorderId = 4u;
-            cellFormat23.FormatId = 0u;
-            cellFormat23.ApplyFont = true;
-            cellFormat23.ApplyFill = true;
-            cellFormat23.ApplyBorder = true;
-            cellFormat23.ApplyAlignment = true;
+            CellFormat cellFormat23 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 3u,
+                BorderId = 4u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat24 = cellFormat23;
             cellFormat24.Append(new Alignment
             {
@@ -776,16 +831,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat25 = new();
-            cellFormat25.NumberFormatId = 0u;
-            cellFormat25.FontId = 1u;
-            cellFormat25.FillId = 3u;
-            cellFormat25.BorderId = 1u;
-            cellFormat25.FormatId = 0u;
-            cellFormat25.ApplyFont = true;
-            cellFormat25.ApplyFill = true;
-            cellFormat25.ApplyBorder = true;
-            cellFormat25.ApplyAlignment = true;
+            CellFormat cellFormat25 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 3u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat26 = cellFormat25;
             cellFormat26.Append(new Alignment
             {
@@ -793,16 +850,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat27 = new();
-            cellFormat27.NumberFormatId = 0u;
-            cellFormat27.FontId = 1u;
-            cellFormat27.FillId = 3u;
-            cellFormat27.BorderId = 1u;
-            cellFormat27.FormatId = 0u;
-            cellFormat27.ApplyFont = true;
-            cellFormat27.ApplyFill = true;
-            cellFormat27.ApplyBorder = true;
-            cellFormat27.ApplyAlignment = true;
+            CellFormat cellFormat27 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 3u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat28 = cellFormat27;
             cellFormat28.Append(new Alignment
             {
@@ -810,16 +869,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat29 = new();
-            cellFormat29.NumberFormatId = 0u;
-            cellFormat29.FontId = 1u;
-            cellFormat29.FillId = 0u;
-            cellFormat29.BorderId = 5u;
-            cellFormat29.FormatId = 0u;
-            cellFormat29.ApplyFont = true;
-            cellFormat29.ApplyFill = true;
-            cellFormat29.ApplyBorder = true;
-            cellFormat29.ApplyAlignment = true;
+            CellFormat cellFormat29 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 0u,
+                BorderId = 5u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat30 = cellFormat29;
             cellFormat30.Append(new Alignment
             {
@@ -827,15 +888,17 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat31 = new();
-            cellFormat31.NumberFormatId = 0u;
-            cellFormat31.FontId = 2u;
-            cellFormat31.FillId = 0u;
-            cellFormat31.BorderId = 0u;
-            cellFormat31.FormatId = 0u;
-            cellFormat31.ApplyFont = true;
-            cellFormat31.ApplyBorder = false;
-            cellFormat31.ApplyAlignment = true;
+            CellFormat cellFormat31 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 2u,
+                FillId = 0u,
+                BorderId = 0u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyBorder = false,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat32 = cellFormat31;
             cellFormat32.Append(new Alignment
             {
@@ -843,16 +906,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat33 = new();
-            cellFormat33.NumberFormatId = 0u;
-            cellFormat33.FontId = 1u;
-            cellFormat33.FillId = 3u;
-            cellFormat33.BorderId = 1u;
-            cellFormat33.FormatId = 0u;
-            cellFormat33.ApplyFont = true;
-            cellFormat33.ApplyFill = true;
-            cellFormat33.ApplyBorder = true;
-            cellFormat33.ApplyAlignment = true;
+            CellFormat cellFormat33 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 3u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat34 = cellFormat33;
             cellFormat34.Append(new Alignment
             {
@@ -861,16 +926,18 @@ namespace SteelsCAM.CadCam
                 Vertical = VerticalAlignmentValues.Center,
                 WrapText = true
             });
-            CellFormat cellFormat35 = new();
-            cellFormat35.NumberFormatId = 0u;
-            cellFormat35.FontId = 1u;
-            cellFormat35.FillId = 5u;
-            cellFormat35.BorderId = 1u;
-            cellFormat35.FormatId = 0u;
-            cellFormat35.ApplyFont = true;
-            cellFormat35.ApplyFill = true;
-            cellFormat35.ApplyBorder = true;
-            cellFormat35.ApplyAlignment = true;
+            CellFormat cellFormat35 = new()
+            {
+                NumberFormatId = 0u,
+                FontId = 1u,
+                FillId = 5u,
+                BorderId = 1u,
+                FormatId = 0u,
+                ApplyFont = true,
+                ApplyFill = true,
+                ApplyBorder = true,
+                ApplyAlignment = true
+            };
             CellFormat cellFormat36 = cellFormat35;
             cellFormat36.Append(new Alignment
             {
@@ -904,22 +971,30 @@ namespace SteelsCAM.CadCam
             cellFormats2.Append(cellFormat32);
             cellFormats2.Append(cellFormat34);
             cellFormats2.Append(cellFormat36);
-            CellStyles cellStyles = new();
-            cellStyles.Count = 1u;
+            CellStyles cellStyles = new()
+            {
+                Count = 1u
+            };
             CellStyles cellStyles2 = cellStyles;
-            CellStyle cellStyle = new();
-            cellStyle.Name = "Normal";
-            cellStyle.FormatId = 0u;
-            cellStyle.BuiltinId = 0u;
+            CellStyle cellStyle = new()
+            {
+                Name = "Normal",
+                FormatId = 0u,
+                BuiltinId = 0u
+            };
             CellStyle cellStyle2 = cellStyle;
             cellStyles2.Append(cellStyle2);
-            DifferentialFormats differentialFormats = new();
-            differentialFormats.Count = 0u;
+            DifferentialFormats differentialFormats = new()
+            {
+                Count = 0u
+            };
             DifferentialFormats differentialFormats2 = differentialFormats;
-            TableStyles tableStyles = new();
-            tableStyles.Count = 0u;
-            tableStyles.DefaultTableStyle = "TableStyleMedium2";
-            tableStyles.DefaultPivotStyle = "PivotStyleMedium9";
+            TableStyles tableStyles = new()
+            {
+                Count = 0u,
+                DefaultTableStyle = "TableStyleMedium2",
+                DefaultPivotStyle = "PivotStyleMedium9"
+            };
             TableStyles tableStyles2 = tableStyles;
             Colors colors = new();
             MruColors mruColors = new();
@@ -956,10 +1031,12 @@ namespace SteelsCAM.CadCam
 
         private Worksheet method_2()
         {
-            Worksheet worksheet = new();
-            worksheet.MCAttributes = new MarkupCompatibilityAttributes
+            Worksheet worksheet = new()
             {
-                Ignorable = "x14ac"
+                MCAttributes = new MarkupCompatibilityAttributes
+                {
+                    Ignorable = "x14ac"
+                }
             };
             Worksheet worksheet2 = worksheet;
             worksheet2.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -974,65 +1051,85 @@ namespace SteelsCAM.CadCam
                 WorkbookViewId = 0u
             });
             Columns columns = new();
-            Column column = new();
-            column.Min = 1u;
-            column.Max = 1u;
-            column.Width = 8.0;
-            column.CustomWidth = true;
+            Column column = new()
+            {
+                Min = 1u,
+                Max = 1u,
+                Width = 8.0,
+                CustomWidth = true
+            };
             Column column2 = column;
-            Column column3 = new();
-            column3.Min = 2u;
-            column3.Max = 2u;
-            column3.Width = 11.28515625;
-            column3.CustomWidth = true;
+            Column column3 = new()
+            {
+                Min = 2u,
+                Max = 2u,
+                Width = 11.28515625,
+                CustomWidth = true
+            };
             Column column4 = column3;
-            Column column5 = new();
-            column5.Min = 3u;
-            column5.Max = 3u;
-            column5.Width = 12.7109375;
-            column5.CustomWidth = true;
+            Column column5 = new()
+            {
+                Min = 3u,
+                Max = 3u,
+                Width = 12.7109375,
+                CustomWidth = true
+            };
             Column column6 = column5;
-            Column column7 = new();
-            column7.Min = 4u;
-            column7.Max = 4u;
-            column7.Width = 9.85546875;
-            column7.CustomWidth = true;
+            Column column7 = new()
+            {
+                Min = 4u,
+                Max = 4u,
+                Width = 9.85546875,
+                CustomWidth = true
+            };
             Column column8 = column7;
-            Column column9 = new();
-            column9.Min = 5u;
-            column9.Max = 5u;
-            column9.Width = 8.0;
-            column9.CustomWidth = true;
+            Column column9 = new()
+            {
+                Min = 5u,
+                Max = 5u,
+                Width = 8.0,
+                CustomWidth = true
+            };
             Column column10 = column9;
-            Column column11 = new();
-            column11.Min = 6u;
-            column11.Max = 6u;
-            column11.Width = 5.7109375;
-            column11.CustomWidth = true;
+            Column column11 = new()
+            {
+                Min = 6u,
+                Max = 6u,
+                Width = 5.7109375,
+                CustomWidth = true
+            };
             Column column12 = column11;
-            Column column13 = new();
-            column13.Min = 7u;
-            column13.Max = 7u;
-            column13.Width = 8.0;
-            column13.CustomWidth = true;
+            Column column13 = new()
+            {
+                Min = 7u,
+                Max = 7u,
+                Width = 8.0,
+                CustomWidth = true
+            };
             Column column14 = column13;
-            Column column15 = new();
-            column15.Min = 8u;
-            column15.Max = 8u;
-            column15.Width = 9.28515625;
-            column15.CustomWidth = true;
+            Column column15 = new()
+            {
+                Min = 8u,
+                Max = 8u,
+                Width = 9.28515625,
+                CustomWidth = true
+            };
             Column column16 = column15;
-            Column column17 = new();
-            column17.Min = 9u;
-            column17.Max = 9u;
-            column17.Width = 15.0;
-            column17.CustomWidth = true;
+            Column column17 = new()
+            {
+                Min = 9u,
+                Max = 9u,
+                Width = 15.0,
+                CustomWidth = true
+            };
             Column column18 = column17;
-            Column column19 = new();
-            column19.Min = 10u;
-            column19.Max = 10u;
-            column19.Width = 15.0;
-            column19.CustomWidth = true;
+            Column column19 = new()
+            {
+                Min = 10u,
+                Max = 10u,
+                Width = 15.0,
+                CustomWidth = true
+            };
             Column column20 = column19;
             columns.Append(column2);
             columns.Append(column4);
@@ -1072,15 +1169,17 @@ namespace SteelsCAM.CadCam
 
         private void method_4(NestingReportHeader nestingReportHeader_0, NestingReportSheet nestingReportSheet_0, SheetData sheetData_0)
         {
-            Row row = new();
-            row.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row.Spans = new ListValue<StringValue>
+            Row row = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row.Height = doubleValue_0;
-            row.CustomHeight = true;
-            row.DyDescent = 0.25;
             Row row2 = row;
             row2.Append(method_27(class2230_0.method_0(), 1, method_33("CUSTOMER_NAME")));
             row2.Append(method_27(class2230_0.method_3(), 3, nestingReportHeader_0.CustomerName));
@@ -1094,16 +1193,18 @@ namespace SteelsCAM.CadCam
             row2.Append(method_26(class2230_0.method_3(), 3));
             list_1.Add("B" + class2230_0.Int32_0 + ":D" + class2230_0.Int32_0);
             list_1.Add("H" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-            class2230_0.method_1(bool_0: true);
-            Row row3 = new();
-            row3.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row3.Spans = new ListValue<StringValue>
+            _ = class2230_0.method_1(bool_0: true);
+            Row row3 = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row3.Height = doubleValue_0;
-            row3.CustomHeight = true;
-            row3.DyDescent = 0.25;
             Row row4 = row3;
             row4.Append(method_27(class2230_0.method_0(), 1, method_33("SHEET_SIZE")));
             row4.Append(method_27(class2230_0.method_3(), 2, ReportHelper.AppendUnit((nestingReportHeader_0.SheetWidth.ToString("#.##").Replace(" ", "") + "X" + nestingReportHeader_0.SheetHeight.ToString("#.##")).Replace(" ", ""))));
@@ -1115,16 +1216,18 @@ namespace SteelsCAM.CadCam
             row4.Append(method_27(class2230_0.method_3(), 2, nestingReportHeader_0.SheetAmperage));
             row4.Append(method_27(class2230_0.method_3(), 1, method_33("MATERIAL")));
             row4.Append(method_27(class2230_0.method_3(), 2, nestingReportHeader_0.SheetMaterial));
-            class2230_0.method_1(bool_0: true);
-            Row row5 = new();
-            row5.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row5.Spans = new ListValue<StringValue>
+            _ = class2230_0.method_1(bool_0: true);
+            Row row5 = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row5.Height = doubleValue_0;
-            row5.CustomHeight = true;
-            row5.DyDescent = 0.25;
             Row row6 = row5;
             row6.Append(method_27(class2230_0.method_0(), 1, method_33("LEFT_EDGE")));
             row6.Append(method_27(class2230_0.method_3(), 2, ReportHelper.AppendUnit(nestingReportSheet_0.LeftMargin.ToString())));
@@ -1143,15 +1246,17 @@ namespace SteelsCAM.CadCam
 
         private Row method_5(string string_4, string string_5, string string_6, string string_7, string string_8)
         {
-            Row row = new();
-            row.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row.Spans = new ListValue<StringValue>
+            Row row = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row.Height = doubleValue_0;
-            row.CustomHeight = true;
-            row.DyDescent = 0.25;
             Row row2 = row;
             row2.Append(method_27(class2230_0.method_0(), 14, string_4));
             row2.Append(method_26(class2230_0.method_3(), 14));
@@ -1168,17 +1273,19 @@ namespace SteelsCAM.CadCam
 
         private void method_6(NestingReportSheet nestingReportSheet_0, SheetData sheetData_0, PdfExportSettings pdfExportSettings_0)
         {
-            class2230_0.method_1(bool_0: true);
-            class2230_0.method_1(bool_0: true);
-            Row row = new();
-            row.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row.Spans = new ListValue<StringValue>
+            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
+            Row row = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_1,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row.Height = doubleValue_1;
-            row.CustomHeight = true;
-            row.DyDescent = 0.25;
             Row row2 = row;
             row2.Append(method_26(class2230_0.method_0(), 7));
             row2.Append(method_26(class2230_0.method_3(), 7));
@@ -1205,8 +1312,8 @@ namespace SteelsCAM.CadCam
             double value = nestingReportSheet_0.TotalCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.CommonIgnoreLinesCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.CommonConsiderLinesCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.MicroJointCuttingTime.TotalSeconds - nestingReportSheet_0.ExtraTime.NotCutEdgesCuttingTime.TotalSeconds;
             TimeSpan timeSpan_ = TimeSpan.FromSeconds(value);
             DisplayTimeDetails displayTimeDetails = new(nestingReportSheet_0.PiercingTime, nestingReportSheet_0.LeadInLeadOutTime, timeSpan_, nestingReportSheet_0.RapidTraversingTime, nestingReportSheet_0.ExtraTime.LoopsCuttingTime, nestingReportSheet_0.ExtraTime.MicroJointCuttingTime, nestingReportSheet_0.ExtraTime.CommonConsiderLinesCuttingTime, nestingReportSheet_0.MarkingTime);
-            class2230_0.method_1(bool_0: true);
-            class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
             if (pdfExportSettings_0.ShowPartCuttingTime.Value)
             {
                 Row row3 = method_5(string.Format("{0} {1}", method_33("PART_CUTTING_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalPartCuttingTime, bool_0: false), string.Format("{0} {1}", method_33("TOTAL_PIERCING"), "="), nestingReportSheet_0.PiercingNo.ToString(), string.Empty);
@@ -1224,12 +1331,12 @@ namespace SteelsCAM.CadCam
             double num8 = num5 / num6;
             double num9 = num4 / num6;
             Thread.CurrentThread.CurrentUICulture.NumberFormat.PercentDecimalSeparator = ".";
-            class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
             Row row4 = method_5(string.Format("{0} {1}", method_33("TOTAL_PIERCING_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, bool_0: false), string.Format("{0} {1} ", ReportHelper.AppendWeightV2(method_33("TOTAL_PARTS_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), string.Format("{0}", num3.ToString("0.00")), string.Format("% {0}", num7.ToString("P").Trim('%')));
             list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
             list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
             sheetData_0.Append(row4);
-            class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
             if (pdfExportSettings_0.ShowLeadInOutCuttingTime.Value)
             {
                 Row row5 = method_5(string.Format("{0} {1}", method_33("LEAD_IN_OUT_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, bool_0: false), string.Format("{0} {1} ", ReportHelper.AppendWeightV2(method_33("REUSABLE"), nestingReportSheet_0.MeasurementUnit), "="), string.Format("{0}", num5.ToString("0.00")), string.Format("% {0}", num8.ToString("P").Trim('%')));
@@ -1237,7 +1344,7 @@ namespace SteelsCAM.CadCam
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 sheetData_0.Append(row5);
             }
-            class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
             if (pdfExportSettings_0.ShowRapidTraverseTime.Value)
             {
                 Row row6 = method_5(string.Format("{0} {1}", method_33("RAPID_TRAVERSE_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, bool_0: false), string.Format("{0} {1} ", ReportHelper.AppendWeightV2(method_33("SCRAP"), nestingReportSheet_0.MeasurementUnit), "="), string.Format("{0}", num4.ToString("0.00")), string.Format("% {0}", num9.ToString("P").Trim('%')));
@@ -1247,16 +1354,18 @@ namespace SteelsCAM.CadCam
             }
             if (pdfExportSettings_0.ShowExtraCutting)
             {
-                class2230_0.method_1(bool_0: true);
-                Row row7 = new();
-                row7.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row7.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row7 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_0,
+                    CustomHeight = true,
+                    DyDescent = 0.25
                 };
-                row7.Height = doubleValue_0;
-                row7.CustomHeight = true;
-                row7.DyDescent = 0.25;
                 Row row8 = row7;
                 string text = class2230_0.method_0();
                 row8.Append(method_27(class2230_0.method_0(), 17, string.Format("{0} = ", method_33("EXTRA_CUTTING_TIME"))));
@@ -1272,16 +1381,18 @@ namespace SteelsCAM.CadCam
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                 sheetData_0.Append(row8);
-                class2230_0.method_1(bool_0: true);
-                Row row9 = new();
-                row9.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row9.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row9 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_0,
+                    CustomHeight = true,
+                    DyDescent = 0.25
                 };
-                row9.Height = doubleValue_0;
-                row9.CustomHeight = true;
-                row9.DyDescent = 0.25;
                 Row row10 = row9;
                 row10.Append(method_26(class2230_0.method_0(), 14));
                 row10.Append(method_27(class2230_0.method_3(), 14, method_33("MICROJOINT")));
@@ -1296,16 +1407,18 @@ namespace SteelsCAM.CadCam
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                 sheetData_0.Append(row10);
-                class2230_0.method_1(bool_0: true);
-                Row row11 = new();
-                row11.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row11.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row11 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_0,
+                    CustomHeight = true,
+                    DyDescent = 0.25
                 };
-                row11.Height = doubleValue_0;
-                row11.CustomHeight = true;
-                row11.DyDescent = 0.25;
                 Row row12 = row11;
                 row12.Append(method_26(class2230_0.method_0(), 14));
                 row12.Append(method_27(class2230_0.method_3(), 14, method_33("COMMON_LINES")));
@@ -1320,16 +1433,18 @@ namespace SteelsCAM.CadCam
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                 sheetData_0.Append(row12);
-                class2230_0.method_1(bool_0: true);
-                Row row13 = new();
-                row13.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row13.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row13 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_0,
+                    CustomHeight = true,
+                    DyDescent = 0.25
                 };
-                row13.Height = doubleValue_0;
-                row13.CustomHeight = true;
-                row13.DyDescent = 0.25;
                 Row row14 = row13;
                 string text2 = class2230_0.method_0();
                 row14.Append(method_26(class2230_0.method_0(), 14));
@@ -1344,16 +1459,18 @@ namespace SteelsCAM.CadCam
                 row14.Append(method_26(class2230_0.method_3(), 16));
                 list_1.Add(text + ":" + text2);
                 sheetData_0.Append(row14);
-                class2230_0.method_1(bool_0: true);
-                Row row15 = new();
-                row15.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row15.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row15 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_0,
+                    CustomHeight = true,
+                    DyDescent = 0.25
                 };
-                row15.Height = doubleValue_0;
-                row15.CustomHeight = true;
-                row15.DyDescent = 0.25;
                 Row row16 = row15;
                 row16.Append(method_27(class2230_0.method_0(), 14, string.Format("{0} {1}", method_33("TOTAL_CUTTING_TIME"), "=")));
                 row16.Append(method_26(class2230_0.method_3(), 14));
@@ -1372,22 +1489,24 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                class2230_0.method_1(bool_0: true);
+                _ = class2230_0.method_1(bool_0: true);
                 Row row17 = method_5(string.Format("{0} {1}", method_33("TOTAL_CUTTING_TIME"), "="), ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool_0: false), string.Format("{0} {1} ", ReportHelper.AppendWeightV2(method_33("TOTAL_SHEET_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), num6.ToString("0.00"), string.Empty);
                 list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                 sheetData_0.Append(row17);
-                class2230_0.method_1(bool_0: true);
-                Row row18 = new();
-                row18.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row18.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row18 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_0,
+                    CustomHeight = true,
+                    DyDescent = 0.25
                 };
-                row18.Height = doubleValue_0;
-                row18.CustomHeight = true;
-                row18.DyDescent = 0.25;
                 Row row19 = row18;
                 row19.Append(method_26(class2230_0.method_3(), 16));
                 row19.Append(method_26(class2230_0.method_3(), 16));
@@ -1402,17 +1521,19 @@ namespace SteelsCAM.CadCam
                 list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                 list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
             }
-            class2230_0.method_1(bool_0: true);
-            class2230_0.method_1(bool_0: true);
-            Row row20 = new();
-            row20.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row20.Spans = new ListValue<StringValue>
+            _ = class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
+            Row row20 = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_3,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row20.Height = doubleValue_3;
-            row20.CustomHeight = true;
-            row20.DyDescent = 0.25;
             Row row21 = row20;
             row21.Append(method_27(class2230_0.method_0(), 6, method_33("PART_NO")));
             row21.Append(method_27(class2230_0.method_3(), 6, method_33("PART_NAME")));
@@ -1430,12 +1551,12 @@ namespace SteelsCAM.CadCam
             int num10 = 68;
             if (pdfExportSettings_0.ShowPartBarcodeCode)
             {
-                nestingReportSheet_0.BarcodeImgFilePaths = new List<string>();
+                nestingReportSheet_0.BarcodeImgFilePaths = [];
             }
             int num11 = method_7(pdfExportSettings_0);
             for (int i = 0; i < nestingReportSheet_0.Parts.Count; i++)
             {
-                class2230_0.method_1(bool_0: true);
+                _ = class2230_0.method_1(bool_0: true);
                 PartInfo partInfo = nestingReportSheet_0.Parts[i];
                 string text3 = nestingReportSheet_0.Parts[i].Width.ToString(".##") + "X" + nestingReportSheet_0.Parts[i].Height.ToString(".##");
                 if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
@@ -1443,15 +1564,17 @@ namespace SteelsCAM.CadCam
                     text3 = nestingReportSheet_0.Parts[i].Width.Round() + "X" + nestingReportSheet_0.Parts[i].Height.Round();
                 }
                 text3 = text3 + Environment.NewLine + nestingReportSheet_0.Parts[i].StrCirlceDiameters;
-                Row row22 = new();
-                row22.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row22.Spans = new ListValue<StringValue>
+                Row row22 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    Height = doubleValue_2,
+                    CustomHeight = true,
+                    DyDescent = 0.25
                 };
-                row22.Height = doubleValue_2;
-                row22.CustomHeight = true;
-                row22.DyDescent = 0.25;
                 Row row23 = row22;
                 row23.Append(method_28(class2230_0.method_0(), 2, CellValues.Number, (i + 1).ToString()));
                 row23.Append(method_26(class2230_0.method_3(), 8));
@@ -1476,16 +1599,18 @@ namespace SteelsCAM.CadCam
                 sheetData_0.Append(row23);
                 if (pdfExportSettings_0.ShowPartBarcodeCode && Utils.IsStringASCII(partInfo.Name))
                 {
-                    class2230_0.method_1(bool_0: true);
-                    Row row24 = new();
-                    row24.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                    row24.Spans = new ListValue<StringValue>
+                    _ = class2230_0.method_1(bool_0: true);
+                    Row row24 = new()
                     {
-                        InnerText = "1:10"
+                        RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                        Spans = new ListValue<StringValue>
+                        {
+                            InnerText = "1:10"
+                        },
+                        Height = num10,
+                        CustomHeight = true,
+                        DyDescent = 0.25
                     };
-                    row24.Height = num10;
-                    row24.CustomHeight = true;
-                    row24.DyDescent = 0.25;
                     Row row25 = row24;
                     row25.Append(method_26(class2230_0.method_0(), 2));
                     row25.Append(method_26(class2230_0.method_3(), 8));
@@ -1499,7 +1624,7 @@ namespace SteelsCAM.CadCam
                     row25.Append(method_26(class2230_0.method_3(), 2));
                     list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                     string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
-                    BarcodeHelper.GenerateBarcode((partInfo.Name.Length > 15) ? partInfo.Name.Substring(0, 15) : partInfo.Name, item);
+                    BarcodeHelper.GenerateBarcode((partInfo.Name.Length > 15) ? partInfo.Name[..15] : partInfo.Name, item);
                     list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
                     list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
                     list_1.Add("C" + (class2230_0.Int32_0 - 1) + ":C" + class2230_0.Int32_0);
@@ -1542,22 +1667,24 @@ namespace SteelsCAM.CadCam
                     bool_0 = false;
                 }
             }
-            class2230_0.method_1(bool_0: true);
-            Row row26 = new();
-            row26.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row26.Spans = new ListValue<StringValue>
+            _ = class2230_0.method_1(bool_0: true);
+            Row row26 = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row26.Height = doubleValue_0;
-            row26.CustomHeight = true;
-            row26.DyDescent = 0.25;
             Row row27 = row26;
             row27.Append(method_27(class2230_0.method_0(), 1, method_33("TOTAL")));
             row27.Append(method_26(class2230_0.method_3(), 1));
             row27.Append(method_26(class2230_0.method_3(), 1));
             row27.Append(method_26(class2230_0.method_3(), 1));
-            row27.Append(method_27(class2230_0.method_3(), 1, nestingReportSheet_0.Parts.Sum((PartInfo partInfo_0) => partInfo_0.NetWeight * partInfo_0.Quantity).ToString("0.000")));
+            row27.Append(method_27(class2230_0.method_3(), 1, nestingReportSheet_0.Parts.Sum(partInfo_0 => partInfo_0.NetWeight * partInfo_0.Quantity).ToString("0.000")));
             row27.Append(method_27(class2230_0.method_3(), 1, ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool_0: false)));
             row27.Append(method_26(class2230_0.method_3(), 1));
             row27.Append(method_27(class2230_0.method_3(), 1, nestingReportSheet_0.CuttingLength.ToString("0.00")));
@@ -1592,7 +1719,7 @@ namespace SteelsCAM.CadCam
             }
             if (pdfExportSettings_0.ShowCuttingCost && nestingReportSheet_0.TotalCuttingCost.Round(2) > 0.0)
             {
-                class2230_0.method_1(bool_0: true);
+                _ = class2230_0.method_1(bool_0: true);
                 string arg = method_33("CUTTING_COST");
                 string arg2 = method_33("METAL_COST");
                 string arg3 = method_33("SCRAP_METAL_COST");
@@ -1601,14 +1728,16 @@ namespace SteelsCAM.CadCam
                 Thread.CurrentThread.CurrentUICulture = new CultureInfo(nestingReportSheet_0.CurrencyCulture);
                 Thread.CurrentThread.CurrentUICulture.NumberFormat.CurrencyDecimalSeparator = ".";
                 Thread.CurrentThread.CurrentUICulture.NumberFormat.CurrencyGroupSeparator = ",";
-                class2230_0.method_1(bool_0: true);
-                Row row28 = new();
-                row28.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row28.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row28 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    DyDescent = 0.25
                 };
-                row28.DyDescent = 0.25;
                 Row row29 = row28;
                 row29.Append(method_26(class2230_0.method_0(), 16));
                 row29.Append(method_26(class2230_0.method_3(), 16));
@@ -1622,14 +1751,16 @@ namespace SteelsCAM.CadCam
                 row29.Append(method_27(class2230_0.method_3(), 10, nestingReportSheet_0.CuttingCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture)));
                 list_1.Add("H" + class2230_0.Int32_0 + ":I" + class2230_0.Int32_0);
                 sheetData_0.Append(row29);
-                class2230_0.method_1(bool_0: true);
-                Row row30 = new();
-                row30.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row30.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row30 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    DyDescent = 0.25
                 };
-                row30.DyDescent = 0.25;
                 Row row31 = row30;
                 row31.Append(method_26(class2230_0.method_0(), 16));
                 row31.Append(method_26(class2230_0.method_3(), 16));
@@ -1643,14 +1774,16 @@ namespace SteelsCAM.CadCam
                 row31.Append(method_27(class2230_0.method_3(), 10, nestingReportSheet_0.MetalCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture)));
                 list_1.Add("H" + class2230_0.Int32_0 + ":I" + class2230_0.Int32_0);
                 sheetData_0.Append(row31);
-                class2230_0.method_1(bool_0: true);
-                Row row32 = new();
-                row32.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row32.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row32 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    DyDescent = 0.25
                 };
-                row32.DyDescent = 0.25;
                 Row row33 = row32;
                 row33.Append(method_26(class2230_0.method_0(), 16));
                 row33.Append(method_26(class2230_0.method_3(), 16));
@@ -1664,14 +1797,16 @@ namespace SteelsCAM.CadCam
                 row33.Append(method_27(class2230_0.method_3(), 10, nestingReportSheet_0.ScrapMetalCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture)));
                 list_1.Add("H" + class2230_0.Int32_0 + ":I" + class2230_0.Int32_0);
                 sheetData_0.Append(row33);
-                class2230_0.method_1(bool_0: true);
-                Row row34 = new();
-                row34.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                row34.Spans = new ListValue<StringValue>
+                _ = class2230_0.method_1(bool_0: true);
+                Row row34 = new()
                 {
-                    InnerText = "1:10"
+                    RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                    Spans = new ListValue<StringValue>
+                    {
+                        InnerText = "1:10"
+                    },
+                    DyDescent = 0.25
                 };
-                row34.DyDescent = 0.25;
                 Row row35 = row34;
                 row35.Append(method_26(class2230_0.method_0(), 16));
                 row35.Append(method_26(class2230_0.method_3(), 16));
@@ -1696,18 +1831,14 @@ namespace SteelsCAM.CadCam
             {
                 num += 3;
             }
-            if (num < 3)
-            {
-                return 2;
-            }
-            return num;
+            return num < 3 ? 2 : num;
         }
 
         private void method_8(int int_2)
         {
             for (int i = 1; i <= int_2; i++)
             {
-                class2230_0.method_1(bool_0: true);
+                _ = class2230_0.method_1(bool_0: true);
             }
         }
 
@@ -1717,11 +1848,7 @@ namespace SteelsCAM.CadCam
             {
                 return true;
             }
-            if (!pdfExportSettings_0.ShowTotalCutList && !pdfExportSettings_0.ShowTotalJobList)
-            {
-                return true;
-            }
-            return false;
+            return !pdfExportSettings_0.ShowTotalCutList && !pdfExportSettings_0.ShowTotalJobList;
         }
 
         private void method_11(NestingReport nestingReport_0, SheetData sheetData_0, bool bool_1)
@@ -1730,23 +1857,18 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            if (!bool_1)
+            _ = !bool_1 ? class2230_0.method_4() : class2230_0.method_1(bool_0: true);
+            Row row = new()
             {
-                class2230_0.method_4();
-            }
-            else
-            {
-                class2230_0.method_1(bool_0: true);
-            }
-            Row row = new();
-            row.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row.Spans = new ListValue<StringValue>
-            {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row.Height = doubleValue_0;
-            row.CustomHeight = true;
-            row.DyDescent = 0.25;
             Row row2 = row;
             row2.Append(method_27(class2230_0.method_0(), 9, method_33("Bevel_Operation_Report")));
             row2.Append(method_26(class2230_0.method_3(), 3));
@@ -1760,16 +1882,18 @@ namespace SteelsCAM.CadCam
             row2.Append(method_26(class2230_0.method_3(), 3));
             sheetData_0.Append(row2);
             list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-            class2230_0.method_1(bool_0: true);
-            Row row3 = new();
-            row3.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row3.Spans = new ListValue<StringValue>
+            _ = class2230_0.method_1(bool_0: true);
+            Row row3 = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row3.Height = doubleValue_0;
-            row3.CustomHeight = true;
-            row3.DyDescent = 0.25;
             Row row4 = row3;
             row4.Append(method_27(class2230_0.method_0(), 6, method_33("PART_NO")));
             row4.Append(method_27(class2230_0.method_3(), 6, method_33("PART_NAME")));
@@ -1803,18 +1927,20 @@ namespace SteelsCAM.CadCam
                         }
                         for (int k = 0; k < bevelSummary[j].BevelParts.Count; k++)
                         {
-                            class2230_0.method_1(bool_0: true);
+                            _ = class2230_0.method_1(bool_0: true);
                             PartInfo partInfo = bevelSummary[j].BevelParts[k];
                             num++;
-                            Row row5 = new();
-                            row5.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                            row5.Spans = new ListValue<StringValue>
+                            Row row5 = new()
                             {
-                                InnerText = "1:10"
+                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                                Spans = new ListValue<StringValue>
+                                {
+                                    InnerText = "1:10"
+                                },
+                                Height = doubleValue_2,
+                                CustomHeight = true,
+                                DyDescent = 0.25
                             };
-                            row5.Height = doubleValue_2;
-                            row5.CustomHeight = true;
-                            row5.DyDescent = 0.25;
                             Row row6 = row5;
                             row6.Append(method_28(class2230_0.method_0(), 2, CellValues.Number, num.ToString()));
                             row6.Append(method_26(class2230_0.method_3(), 8));
@@ -1844,7 +1970,7 @@ namespace SteelsCAM.CadCam
                             });
                             list_1.Add("D" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                             sheetData_0.Append(row6);
-                            class2230_0.method_1(bool_0: true);
+                            _ = class2230_0.method_1(bool_0: true);
                         }
                     }
                 }
@@ -1864,22 +1990,24 @@ namespace SteelsCAM.CadCam
                 int num = 68;
                 if (pdfExportSettings_0.ShowPartBarcodeCode)
                 {
-                    nestingReport_0.Content[0].BarcodeImgFilePaths = new List<string>();
+                    nestingReport_0.Content[0].BarcodeImgFilePaths = [];
                 }
                 if (pdfExportSettings_0.ShowTotalJobList)
                 {
                     PdfHelper.NestedSheetSummary jobSummary = ReportHelper.GetJobSummary(nestingReport_0);
                     if (jobSummary != null)
                     {
-                        Row row = new();
-                        row.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                        row.Spans = new ListValue<StringValue>
+                        Row row = new()
                         {
-                            InnerText = "1:10"
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = doubleValue_0,
+                            CustomHeight = true,
+                            DyDescent = 0.25
                         };
-                        row.Height = doubleValue_0;
-                        row.CustomHeight = true;
-                        row.DyDescent = 0.25;
                         Row row2 = row;
                         row2.Append(method_27(class2230_0.method_0(), 18, method_33("TOTAL_JOB_LIST")));
                         row2.Append(method_26(class2230_0.method_3(), 3));
@@ -1893,17 +2021,19 @@ namespace SteelsCAM.CadCam
                         row2.Append(method_26(class2230_0.method_3(), 3));
                         sheetData_0.Append(row2);
                         list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                        class2230_0.method_1(bool_0: true);
-                        class2230_0.method_1(bool_0: true);
-                        Row row3 = new();
-                        row3.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                        row3.Spans = new ListValue<StringValue>
+                        _ = class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.method_1(bool_0: true);
+                        Row row3 = new()
                         {
-                            InnerText = "1:10"
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = doubleValue_0,
+                            CustomHeight = true,
+                            DyDescent = 0.25
                         };
-                        row3.Height = doubleValue_0;
-                        row3.CustomHeight = true;
-                        row3.DyDescent = 0.25;
                         Row row4 = row3;
                         row4.Append(method_27(class2230_0.method_0(), 14, string.Format("{0} {1}", method_33("TOTAL_USED_SHEET"), "=")));
                         row4.Append(method_26(class2230_0.method_3(), 14));
@@ -1917,7 +2047,7 @@ namespace SteelsCAM.CadCam
                         row4.Append(method_26(class2230_0.method_3(), 16));
                         list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                         sheetData_0.Append(row4);
-                        class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.method_1(bool_0: true);
                         if (pdfExportSettings_0.ShowPartCuttingTime.Value)
                         {
                             Row row5 = method_5(string.Format("{0} {1} {2}", method_33("TOTAL"), method_33("PART_CUTTING_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalPartCuttingTime, bool_0: false), string.Format("{0} {1}", method_33("TOTAL_PIERCING_QTY"), "="), jobSummary.TotalSheetsPiericing.ToString(), string.Empty);
@@ -1925,13 +2055,13 @@ namespace SteelsCAM.CadCam
                             list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                             sheetData_0.Append(row5);
                         }
-                        class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.method_1(bool_0: true);
                         double num2 = jobSummary.TotalPartsWeight / jobSummary.TotalSheetsWeight;
                         Row row6 = method_5(string.Format("{0} {1}", method_33("TOTAL_PIERCING_TIME"), "="), ReportHelper.AppendTime(jobSummary.TotalPiercingTime, bool_0: false), string.Format("{0} {1} ", ReportHelper.AppendWeightV2(method_33("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), string.Format("{0}", jobSummary.TotalPartsWeight.ToString("0.00")), string.Format("% {0}", num2.ToString("P").Trim('%')));
                         list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                         list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                         sheetData_0.Append(row6);
-                        class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.method_1(bool_0: true);
                         if (pdfExportSettings_0.ShowLeadInOutCuttingTime.Value)
                         {
                             double num3 = jobSummary.TotalReusableSheetsWeight / jobSummary.TotalSheetsWeight;
@@ -1940,7 +2070,7 @@ namespace SteelsCAM.CadCam
                             list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                             sheetData_0.Append(row7);
                         }
-                        class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.method_1(bool_0: true);
                         if (pdfExportSettings_0.ShowRapidTraverseTime.Value)
                         {
                             double num4 = jobSummary.TotalWasteSheetsWeight / jobSummary.TotalSheetsWeight;
@@ -1951,16 +2081,18 @@ namespace SteelsCAM.CadCam
                         }
                         if (pdfExportSettings_0.ShowExtraCutting)
                         {
-                            class2230_0.method_1(bool_0: true);
-                            Row row9 = new();
-                            row9.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                            row9.Spans = new ListValue<StringValue>
+                            _ = class2230_0.method_1(bool_0: true);
+                            Row row9 = new()
                             {
-                                InnerText = "1:10"
+                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                                Spans = new ListValue<StringValue>
+                                {
+                                    InnerText = "1:10"
+                                },
+                                Height = doubleValue_0,
+                                CustomHeight = true,
+                                DyDescent = 0.25
                             };
-                            row9.Height = doubleValue_0;
-                            row9.CustomHeight = true;
-                            row9.DyDescent = 0.25;
                             Row row10 = row9;
                             string text = class2230_0.method_0();
                             row10.Append(method_27(class2230_0.method_0(), 17, string.Format("{0} {1} = ", method_33("TOTAL"), method_33("EXTRA_CUTTING_TIME"))));
@@ -1976,16 +2108,18 @@ namespace SteelsCAM.CadCam
                             list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                             list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                             sheetData_0.Append(row10);
-                            class2230_0.method_1(bool_0: true);
-                            Row row11 = new();
-                            row11.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                            row11.Spans = new ListValue<StringValue>
+                            _ = class2230_0.method_1(bool_0: true);
+                            Row row11 = new()
                             {
-                                InnerText = "1:10"
+                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                                Spans = new ListValue<StringValue>
+                                {
+                                    InnerText = "1:10"
+                                },
+                                Height = doubleValue_0,
+                                CustomHeight = true,
+                                DyDescent = 0.25
                             };
-                            row11.Height = doubleValue_0;
-                            row11.CustomHeight = true;
-                            row11.DyDescent = 0.25;
                             Row row12 = row11;
                             row12.Append(method_26(class2230_0.method_0(), 14));
                             row12.Append(method_27(class2230_0.method_3(), 14, method_33("MICROJOINT")));
@@ -2000,16 +2134,18 @@ namespace SteelsCAM.CadCam
                             list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                             list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                             sheetData_0.Append(row12);
-                            class2230_0.method_1(bool_0: true);
-                            Row row13 = new();
-                            row13.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                            row13.Spans = new ListValue<StringValue>
+                            _ = class2230_0.method_1(bool_0: true);
+                            Row row13 = new()
                             {
-                                InnerText = "1:10"
+                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                                Spans = new ListValue<StringValue>
+                                {
+                                    InnerText = "1:10"
+                                },
+                                Height = doubleValue_0,
+                                CustomHeight = true,
+                                DyDescent = 0.25
                             };
-                            row13.Height = doubleValue_0;
-                            row13.CustomHeight = true;
-                            row13.DyDescent = 0.25;
                             Row row14 = row13;
                             row14.Append(method_26(class2230_0.method_0(), 14));
                             row14.Append(method_27(class2230_0.method_3(), 14, method_33("COMMON_LINES")));
@@ -2024,16 +2160,18 @@ namespace SteelsCAM.CadCam
                             list_1.Add("G" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                             list_1.Add("I" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
                             sheetData_0.Append(row14);
-                            class2230_0.method_1(bool_0: true);
-                            Row row15 = new();
-                            row15.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                            row15.Spans = new ListValue<StringValue>
+                            _ = class2230_0.method_1(bool_0: true);
+                            Row row15 = new()
                             {
-                                InnerText = "1:10"
+                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                                Spans = new ListValue<StringValue>
+                                {
+                                    InnerText = "1:10"
+                                },
+                                Height = doubleValue_0,
+                                CustomHeight = true,
+                                DyDescent = 0.25
                             };
-                            row15.Height = doubleValue_0;
-                            row15.CustomHeight = true;
-                            row15.DyDescent = 0.25;
                             Row row16 = row15;
                             string text2 = class2230_0.method_0();
                             row16.Append(method_26(class2230_0.method_0(), 14));
@@ -2048,16 +2186,18 @@ namespace SteelsCAM.CadCam
                             row16.Append(method_26(class2230_0.method_3(), 16));
                             list_1.Add(text + ":" + text2);
                             sheetData_0.Append(row16);
-                            class2230_0.method_1(bool_0: true);
-                            Row row17 = new();
-                            row17.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                            row17.Spans = new ListValue<StringValue>
+                            _ = class2230_0.method_1(bool_0: true);
+                            Row row17 = new()
                             {
-                                InnerText = "1:10"
+                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                                Spans = new ListValue<StringValue>
+                                {
+                                    InnerText = "1:10"
+                                },
+                                Height = doubleValue_0,
+                                CustomHeight = true,
+                                DyDescent = 0.25
                             };
-                            row17.Height = doubleValue_0;
-                            row17.CustomHeight = true;
-                            row17.DyDescent = 0.25;
                             Row row18 = row17;
                             row18.Append(method_27(class2230_0.method_0(), 14, string.Format("{0} {1}", method_33("TOTAL_CUTTING_TIME"), "=")));
                             row18.Append(method_26(class2230_0.method_3(), 14));
@@ -2071,22 +2211,24 @@ namespace SteelsCAM.CadCam
                             row18.Append(method_26(class2230_0.method_3(), 16));
                             list_1.Add("A" + class2230_0.Int32_0 + ":B" + class2230_0.Int32_0);
                             sheetData_0.Append(row18);
-                            class2230_0.method_1(bool_0: true);
+                            _ = class2230_0.method_1(bool_0: true);
                         }
                     }
                 }
-                class2230_0.method_1(bool_0: true);
+                _ = class2230_0.method_1(bool_0: true);
                 if (pdfExportSettings_0.ShowTotalCutList)
                 {
-                    Row row19 = new();
-                    row19.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                    row19.Spans = new ListValue<StringValue>
+                    Row row19 = new()
                     {
-                        InnerText = "1:10"
+                        RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                        Spans = new ListValue<StringValue>
+                        {
+                            InnerText = "1:10"
+                        },
+                        Height = doubleValue_0,
+                        CustomHeight = true,
+                        DyDescent = 0.25
                     };
-                    row19.Height = doubleValue_0;
-                    row19.CustomHeight = true;
-                    row19.DyDescent = 0.25;
                     Row row20 = row19;
                     row20.Append(method_27(class2230_0.method_0(), 18, method_33("Total_Cut_List")));
                     row20.Append(method_26(class2230_0.method_3(), 3));
@@ -2100,16 +2242,18 @@ namespace SteelsCAM.CadCam
                     row20.Append(method_26(class2230_0.method_3(), 3));
                     sheetData_0.Append(row20);
                     list_1.Add("A" + class2230_0.Int32_0 + ":J" + class2230_0.Int32_0);
-                    class2230_0.method_1(bool_0: true);
-                    Row row21 = new();
-                    row21.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                    row21.Spans = new ListValue<StringValue>
+                    _ = class2230_0.method_1(bool_0: true);
+                    Row row21 = new()
                     {
-                        InnerText = "1:10"
+                        RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                        Spans = new ListValue<StringValue>
+                        {
+                            InnerText = "1:10"
+                        },
+                        Height = doubleValue_3,
+                        CustomHeight = true,
+                        DyDescent = 0.25
                     };
-                    row21.Height = doubleValue_3;
-                    row21.CustomHeight = true;
-                    row21.DyDescent = 0.25;
                     Row row22 = row21;
                     row22.Append(method_27(class2230_0.method_0(), 6, method_33("PAGE")));
                     row22.Append(method_27(class2230_0.method_3(), 6, method_33("PART_NAME")));
@@ -2123,7 +2267,7 @@ namespace SteelsCAM.CadCam
                     row22.Append(method_27(class2230_0.method_3(), 6, method_33("PART_NOTE_1")));
                     list_1.Add("B" + class2230_0.Int32_0 + ":C" + class2230_0.Int32_0);
                     sheetData_0.Append(row22);
-                    List<PdfHelper.PartSummary> list = new();
+                    List<PdfHelper.PartSummary> list = [];
                     PdfHelper.NestedSheetSummary nestedSheetSummary = new();
                     double num5 = 0.0;
                     TimeSpan timeSpan = default;
@@ -2152,7 +2296,7 @@ namespace SteelsCAM.CadCam
                         for (int_0 = 0; int_0 < content.Parts.Count; int_0++)
                         {
                             PartInfo partInfo = content.Parts[int_0];
-                            PdfHelper.PartSummary partSummary = list.FirstOrDefault((PdfHelper.PartSummary partSummary_0) => System.IO.Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(System.IO.Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0])));
+                            PdfHelper.PartSummary partSummary = list.FirstOrDefault(partSummary_0 => System.IO.Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(System.IO.Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0])));
                             bool flag = false;
                             if (partSummary == null)
                             {
@@ -2184,29 +2328,23 @@ namespace SteelsCAM.CadCam
                             }
                         }
                     }
-                    int num13;
-                    if (pdfExportSettings_0.ShowPartBarcodeCode)
-                    {
-                        num13 = 37;
-                    }
-                    else
-                    {
-                        num13 = pdfExportSettings_0.ShowTotalJobList ? 37 : 45;
-                    }
+                    int num13 = pdfExportSettings_0.ShowPartBarcodeCode ? 37 : pdfExportSettings_0.ShowTotalJobList ? 37 : 45;
                     int num14 = pdfExportSettings_0.ShowTotalJobList ? 7 : 11;
                     for (int num15 = 0; num15 < list.Count; num15++)
                     {
                         PdfHelper.PartSummary partSummary2 = list[num15];
-                        class2230_0.method_1(bool_0: true);
-                        Row row23 = new();
-                        row23.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                        row23.Spans = new ListValue<StringValue>
+                        _ = class2230_0.method_1(bool_0: true);
+                        Row row23 = new()
                         {
-                            InnerText = "1:10"
+                            RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                            Spans = new ListValue<StringValue>
+                            {
+                                InnerText = "1:10"
+                            },
+                            Height = doubleValue_2,
+                            CustomHeight = true,
+                            DyDescent = 0.25
                         };
-                        row23.Height = doubleValue_2;
-                        row23.CustomHeight = true;
-                        row23.DyDescent = 0.25;
                         Row row24 = row23;
                         row24.Append(method_27(class2230_0.method_0(), 2, partSummary2.Page));
                         row24.Append(method_26(class2230_0.method_3(), 8));
@@ -2229,18 +2367,20 @@ namespace SteelsCAM.CadCam
                             Int32_5 = 15
                         });
                         sheetData_0.Append(row24);
-                        class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.method_1(bool_0: true);
                         if (pdfExportSettings_0.ShowPartBarcodeCode && Utils.IsStringASCII(partSummary2.PartName))
                         {
-                            Row row25 = new();
-                            row25.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-                            row25.Spans = new ListValue<StringValue>
+                            Row row25 = new()
                             {
-                                InnerText = "1:10"
+                                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                                Spans = new ListValue<StringValue>
+                                {
+                                    InnerText = "1:10"
+                                },
+                                Height = num,
+                                CustomHeight = true,
+                                DyDescent = 0.25
                             };
-                            row25.Height = num;
-                            row25.CustomHeight = true;
-                            row25.DyDescent = 0.25;
                             Row row26 = row25;
                             row26.Append(method_26(class2230_0.method_0(), 2));
                             row26.Append(method_26(class2230_0.method_3(), 8));
@@ -2254,7 +2394,7 @@ namespace SteelsCAM.CadCam
                             row26.Append(method_26(class2230_0.method_3(), 2));
                             list_1.Add("E" + class2230_0.Int32_0 + ":H" + class2230_0.Int32_0);
                             string item = System.IO.Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
-                            BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName.Substring(0, 15) : partSummary2.PartName, item);
+                            BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, item);
                             list_1.Add("A" + (class2230_0.Int32_0 - 1) + ":A" + class2230_0.Int32_0);
                             list_1.Add("B" + (class2230_0.Int32_0 - 1) + ":B" + class2230_0.Int32_0);
                             list_1.Add("C" + (class2230_0.Int32_0 - 1) + ":C" + class2230_0.Int32_0);
@@ -2273,7 +2413,7 @@ namespace SteelsCAM.CadCam
                             });
                             if (nestingReport_0.Content[0].BarcodeImgFilePaths == null)
                             {
-                                nestingReport_0.Content[0].BarcodeImgFilePaths = new List<string>();
+                                nestingReport_0.Content[0].BarcodeImgFilePaths = [];
                             }
                             nestingReport_0.Content[0].BarcodeImgFilePaths.Add(item);
                             sheetData_0.Append(row26);
@@ -2305,7 +2445,7 @@ namespace SteelsCAM.CadCam
                             }
                             for (int num16 = class2230_0.Int32_0; num16 <= num13; num16++)
                             {
-                                class2230_0.method_1(bool_0: true);
+                                _ = class2230_0.method_1(bool_0: true);
                                 if (class2230_0.Int32_0 == num13 - 1)
                                 {
                                     method_13(sheetData_0);
@@ -2314,7 +2454,7 @@ namespace SteelsCAM.CadCam
                             }
                         }
                     }
-                    class2230_0.method_1(bool_0: true);
+                    _ = class2230_0.method_1(bool_0: true);
                 }
                 if (!pdfExportSettings_0.ShowTotalJobList || pdfExportSettings_0.ShowTotalCutList)
                 {
@@ -2325,7 +2465,7 @@ namespace SteelsCAM.CadCam
                 {
                     if (num17 < 44)
                     {
-                        class2230_0.method_1(bool_0: true);
+                        _ = class2230_0.method_1(bool_0: true);
                         if (num17 == 41)
                         {
                             break;
@@ -2345,18 +2485,20 @@ namespace SteelsCAM.CadCam
 
         private void method_13(SheetData sheetData_0)
         {
-            class2230_0.method_1(bool_0: true);
+            _ = class2230_0.method_1(bool_0: true);
             string arg = method_33("PART_NOTE") + ":";
             string text = method_33("PAGE_NOTE");
-            Row row = new();
-            row.RowIndex = Convert.ToUInt32(class2230_0.Int32_0);
-            row.Spans = new ListValue<StringValue>
+            Row row = new()
             {
-                InnerText = "1:10"
+                RowIndex = Convert.ToUInt32(class2230_0.Int32_0),
+                Spans = new ListValue<StringValue>
+                {
+                    InnerText = "1:10"
+                },
+                Height = doubleValue_0,
+                CustomHeight = true,
+                DyDescent = 0.25
             };
-            row.Height = doubleValue_0;
-            row.CustomHeight = true;
-            row.DyDescent = 0.25;
             Row row2 = row;
             row2.Append(method_27(class2230_0.method_0(), 15, $"{arg}{text}"));
             row2.Append(method_27(class2230_0.method_3(), 15, text));
@@ -2374,8 +2516,10 @@ namespace SteelsCAM.CadCam
 
         private MergeCells method_16()
         {
-            MergeCells mergeCells = new();
-            mergeCells.Count = Convert.ToUInt32(list_1.Count);
+            MergeCells mergeCells = new()
+            {
+                Count = Convert.ToUInt32(list_1.Count)
+            };
             MergeCells mergeCells2 = mergeCells;
             for (int i = 0; i < list_1.Count; i++)
             {
@@ -2389,32 +2533,40 @@ namespace SteelsCAM.CadCam
 
         private PageMargins method_17()
         {
-            PageMargins pageMargins = new();
-            pageMargins.Left = 0.05;
-            pageMargins.Right = 0.05;
-            pageMargins.Top = 0.7;
-            pageMargins.Bottom = 0.75;
-            pageMargins.Header = 0.1;
-            pageMargins.Footer = 0.3;
+            PageMargins pageMargins = new()
+            {
+                Left = 0.05,
+                Right = 0.05,
+                Top = 0.7,
+                Bottom = 0.75,
+                Header = 0.1,
+                Footer = 0.3
+            };
             return pageMargins;
         }
 
         private PageSetup method_18()
         {
-            PageSetup pageSetup = new();
-            pageSetup.PaperSize = 9u;
-            pageSetup.Orientation = OrientationValues.Portrait;
-            pageSetup.Id = "rId1";
+            PageSetup pageSetup = new()
+            {
+                PaperSize = 9u,
+                Orientation = OrientationValues.Portrait,
+                Id = "rId1"
+            };
             return pageSetup;
         }
 
         private HeaderFooter method_19()
         {
             HeaderFooter headerFooter = new();
-            OddHeader oddHeader = new();
-            oddHeader.Text = "&L&G&R\n&\"Arial,Regular\"&8 " + DateTime.Now.ToString("dd MMMM yyyy '/' HH:mm", CultureInfo.CurrentUICulture);
-            OddFooter oddFooter = new();
-            oddFooter.Text = "&R&\"Arial,Regular\"&8" + method_33("PAGE") + " : &P";
+            OddHeader oddHeader = new()
+            {
+                Text = "&L&G&R\n&\"Arial,Regular\"&8 " + DateTime.Now.ToString("dd MMMM yyyy '/' HH:mm", CultureInfo.CurrentUICulture)
+            };
+            OddFooter oddFooter = new()
+            {
+                Text = "&R&\"Arial,Regular\"&8" + method_33("PAGE") + " : &P"
+            };
             headerFooter.Append(oddHeader);
             headerFooter.Append(oddFooter);
             return headerFooter;
@@ -2428,9 +2580,11 @@ namespace SteelsCAM.CadCam
             }
             UInt32Value max = 16383u;
             uint num = Convert.ToUInt32(list_2.Count);
-            RowBreaks rowBreaks = new();
-            rowBreaks.Count = num;
-            rowBreaks.ManualBreakCount = num;
+            RowBreaks rowBreaks = new()
+            {
+                Count = num,
+                ManualBreakCount = num
+            };
             RowBreaks rowBreaks2 = rowBreaks;
             for (int i = 0; i < list_2.Count; i++)
             {
@@ -2455,16 +2609,20 @@ namespace SteelsCAM.CadCam
 
         private LegacyDrawingHeaderFooter method_22()
         {
-            LegacyDrawingHeaderFooter legacyDrawingHeaderFooter = new();
-            legacyDrawingHeaderFooter.Id = "rId3";
+            LegacyDrawingHeaderFooter legacyDrawingHeaderFooter = new()
+            {
+                Id = "rId3"
+            };
             return legacyDrawingHeaderFooter;
         }
 
         private Cell method_26(string string_4, int int_2)
         {
-            Cell cell = new();
-            cell.CellReference = string_4;
-            cell.StyleIndex = Convert.ToUInt32(int_2);
+            Cell cell = new()
+            {
+                CellReference = string_4,
+                StyleIndex = Convert.ToUInt32(int_2)
+            };
             return cell;
         }
 
@@ -2475,11 +2633,13 @@ namespace SteelsCAM.CadCam
 
         private Cell method_28(string string_4, int int_2, CellValues cellValues_0, string string_5)
         {
-            Cell cell = new();
-            cell.CellReference = string_4;
-            cell.StyleIndex = Convert.ToUInt32(int_2);
-            cell.DataType = cellValues_0;
-            cell.CellValue = new CellValue(string_5);
+            Cell cell = new()
+            {
+                CellReference = string_4,
+                StyleIndex = Convert.ToUInt32(int_2),
+                DataType = cellValues_0,
+                CellValue = new CellValue(string_5)
+            };
             return cell;
         }
 
@@ -2493,10 +2653,7 @@ namespace SteelsCAM.CadCam
                     Id = worksheetPart_0.GetIdOfPart(drawingsPart)
                 });
             }
-            if (drawingsPart.WorksheetDrawing == null)
-            {
-                drawingsPart.WorksheetDrawing = new WorksheetDrawing();
-            }
+            drawingsPart.WorksheetDrawing ??= new WorksheetDrawing();
             WorksheetDrawing worksheetDrawing = drawingsPart.WorksheetDrawing;
             ImagePart imagePart = drawingsPart.AddImagePart(method_31(string_4));
             using (FileStream sourceStream = new(string_4, FileMode.Open, FileAccess.Read, FileShare.Read))
@@ -2517,7 +2674,7 @@ namespace SteelsCAM.CadCam
             int int32_ = @class.Int32_2;
             int int32_2 = @class.Int32_3;
             IEnumerable<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties> source = worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>();
-            uint num4 = (source.Count() <= 0) ? 1u : ((uint)(UInt32Value)worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>().Max((DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties nonVisualDrawingProperties_0) => nonVisualDrawingProperties_0.Id.Value) + 1);
+            uint num4 = (source.Count() <= 0) ? 1u : ((uint)(UInt32Value)worksheetDrawing.Descendants<DocumentFormat.OpenXml.Drawing.Spreadsheet.NonVisualDrawingProperties>().Max(nonVisualDrawingProperties_0 => nonVisualDrawingProperties_0.Id.Value) + 1);
             OneCellAnchor oneCellAnchor = new(new DocumentFormat.OpenXml.Drawing.Spreadsheet.FromMarker
             {
                 ColumnId = new ColumnId((int_2 - 1).ToString()),
@@ -2557,20 +2714,14 @@ namespace SteelsCAM.CadCam
 
         private PartTypeInfo method_31(string string_4)
         {
-            switch (System.IO.Path.GetExtension(string_4).ToLower())
+            return System.IO.Path.GetExtension(string_4).ToLower() switch
             {
-                case ".bmp":
-                    return ImagePartType.Bmp;
-                case ".gif":
-                    return ImagePartType.Gif;
-                case ".jpg":
-                case ".jpeg":
-                    return ImagePartType.Jpeg;
-                case ".png":
-                    return ImagePartType.Png;
-                default:
-                    throw new Exception("Unhandled Image Format");
-            }
+                ".bmp" => ImagePartType.Bmp,
+                ".gif" => ImagePartType.Gif,
+                ".jpg" or ".jpeg" => ImagePartType.Jpeg,
+                ".png" => ImagePartType.Png,
+                _ => throw new Exception("Unhandled Image Format"),
+            };
         }
 
         private string method_33(string string_4)
@@ -2584,7 +2735,7 @@ namespace SteelsCAM.CadCam
             {
                 for (int i = 0; i < nestingReport_0.Content.Count; i++)
                 {
-                    nestingReport_0.Content.ForEach((NestingReportSheet nestingReportSheet_0) =>
+                    nestingReport_0.Content.ForEach(nestingReportSheet_0 =>
                     {
                         nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
                     });

@@ -9,20 +9,12 @@ namespace SteelsCAM.CadCam
     {
         public static bool HasCommonCut(CloseShapeTool closeShapeTool_0)
         {
-            if (closeShapeTool_0 == null)
-            {
-                return false;
-            }
-            return HasCommonCut(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 != null && HasCommonCut(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
         public static bool HasCommonCut(List<IDrawObject> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
-            {
-                return list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore);
-            }
-            return false;
+            return list_0 != null && list_0.Count != 0 && list_0.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore);
         }
 
         public static bool GetTrimmedShapes(bool bool_0, double double_0, List<IDrawObject> list_0)
@@ -42,7 +34,7 @@ namespace SteelsCAM.CadCam
                                 if (num4 < 0.0)
                                 {
                                     double_0 = Math.Abs(num4);
-                                    list_0.Remove(curveTool);
+                                    _ = list_0.Remove(curveTool);
                                     break;
                                 }
                                 double num5 = num4 * 360.0 / (Math.PI * 2.0 * curveTool.CurveParam.Radius);
@@ -78,7 +70,7 @@ namespace SteelsCAM.CadCam
                                 if (num2 < 0.0)
                                 {
                                     double_0 = Math.Abs(num2);
-                                    list_0.Remove(lineTool);
+                                    _ = list_0.Remove(lineTool);
                                     break;
                                 }
                                 double double_1 = LineHelper.LineAngleR(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, 0.0);

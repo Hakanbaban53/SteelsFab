@@ -40,12 +40,14 @@ namespace SteelsCAM.Tests
         }
 
         private static (Unit, double, double, double, double, double, double, double, double, double, double, double, float, float, float, double)
-            Settings() =>
-            (CommonConstants.CurrentMeasurementUnit, CommonConstants.MMScan, CommonConstants.InsideTestDistance,
+            Settings()
+        {
+            return (CommonConstants.CurrentMeasurementUnit, CommonConstants.MMScan, CommonConstants.InsideTestDistance,
                 CommonConstants.InsideTestDistancePointFive, CommonConstants.MeetTolerance, CommonConstants.PointTolerance,
                 CommonConstants.ResolveTolerance, CommonConstants.ArrangeTolerance, CommonConstants.CheckCloseShapeTolerance,
                 CommonConstants.CamCorrectCountourTolerance, CommonConstants.EssiPrecision, CommonConstants.IntersectionTestTolerance,
                 CommonConstants.LineIntersectionTestTolerance, CommonConstants.LineIntersectionTolerance,
                 CommonConstants.CloseShapeLineIntersectionTestTolerance, CommonConstants.DigitOneTolerance);
+        }
     }
 }

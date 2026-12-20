@@ -17,33 +17,23 @@ namespace SteelsCAM.CadCam.UndoRedo
         public UndoRedoRemoveImage(ICanvasLayer icanvasLayer_0, List<IDrawObject> list_0)
         {
             _CanvasLayer = icanvasLayer_0;
-            _ImageTools = new List<IDrawObject>();
-            _ImageTools.AddRange(list_0);
+            _ImageTools = [.. list_0];
         }
 
         public UndoRedoRemoveImage(ICanvasLayer icanvasLayer_0, IDrawObject idrawObject_0)
         {
             _CanvasLayer = icanvasLayer_0;
-            _ImageTools = new List<IDrawObject>();
-            _ImageTools.AddRange(new List<IDrawObject> { idrawObject_0 });
+            _ImageTools = [.. new List<IDrawObject> { idrawObject_0 }];
         }
 
         public bool DoUndo(ICanvas canvas)
         {
-            if (method_0(canvas.DataModel))
-            {
-                return true;
-            }
-            return false;
+            return method_0(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            if (method_1(canvas.DataModel))
-            {
-                return true;
-            }
-            return false;
+            return method_1(canvas.DataModel);
         }
 
         private bool method_0(IModel imodel_0)
@@ -52,7 +42,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 return false;
             }
-            _ImageTools.ForEach((IDrawObject idrawObject_0) =>
+            _ImageTools.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.IsSelected = false;
             });

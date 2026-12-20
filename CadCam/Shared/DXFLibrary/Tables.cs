@@ -11,7 +11,7 @@ namespace DXFLibrary
 
         public void addTable(Table table_0)
         {
-            method_0(table_0);
+            _ = method_0(table_0);
         }
 
         public static Tables ReadTables(Reader reader_0, Tables tables_0)

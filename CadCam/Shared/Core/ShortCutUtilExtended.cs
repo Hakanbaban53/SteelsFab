@@ -16,11 +16,7 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             string text = smethod_3(string_0);
-            if (string.IsNullOrEmpty(text))
-            {
-                return smethod_1(string_0);
-            }
-            return text;
+            return string.IsNullOrEmpty(text) ? smethod_1(string_0) : text;
         }
 
         private static string smethod_1(string string_0)
@@ -31,19 +27,19 @@ namespace SteelsCAM.CadCam
                 {
                     FileStream fileStream = File.Open(string_0, FileMode.Open, FileAccess.Read);
                     using BinaryReader binaryReader = new(fileStream);
-                    fileStream.Seek(20L, SeekOrigin.Begin);
+                    _ = fileStream.Seek(20L, SeekOrigin.Begin);
                     uint num = binaryReader.ReadUInt32();
                     if ((num & 1) == 1)
                     {
-                        fileStream.Seek(76L, SeekOrigin.Begin);
+                        _ = fileStream.Seek(76L, SeekOrigin.Begin);
                         uint num2 = binaryReader.ReadUInt16();
-                        fileStream.Seek(num2, SeekOrigin.Current);
+                        _ = fileStream.Seek(num2, SeekOrigin.Current);
                     }
                     long position = fileStream.Position;
                     uint num3 = binaryReader.ReadUInt32();
-                    fileStream.Seek(12L, SeekOrigin.Current);
+                    _ = fileStream.Seek(12L, SeekOrigin.Current);
                     uint num4 = binaryReader.ReadUInt32();
-                    fileStream.Seek(position + num4, SeekOrigin.Begin);
+                    _ = fileStream.Seek(position + num4, SeekOrigin.Begin);
                     long num5 = num3 + position - fileStream.Position - 2L;
                     if (num5 < 0L)
                     {
@@ -56,8 +52,8 @@ namespace SteelsCAM.CadCam
                     {
                         int startIndex = text.IndexOf("\\\\", num6 + 2) + 2;
                         startIndex = text.IndexOf('\0', startIndex) + 1;
-                        string text2 = text.Substring(0, num6);
-                        string text3 = text.Substring(startIndex);
+                        string text2 = text[..num6];
+                        string text3 = text[startIndex..];
                         return text2 + text3;
                     }
                     return text;

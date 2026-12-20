@@ -17,26 +17,10 @@ namespace SteelsCAM.CadCam
 
         private RectangleF rectangleF_1;
 
-        private double double_1 = 1.0;
-
-        private int int_0 = 100;
-
-        [CompilerGenerated]
-        private CommonCanvas wpfcommonCanvas_0;
-
-        public CommonCanvas CurrentCanvas
-        {
-            [CompilerGenerated]
-            get
-            {
-                return wpfcommonCanvas_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                wpfcommonCanvas_0 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public CommonCanvas CurrentCanvas { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
         public double CurrentHitWidth => GetHitWidth(4.0);
 
@@ -55,19 +39,9 @@ namespace SteelsCAM.CadCam
             return pixels / scale;
         }
 
-        public double UnitPerPixel => double_1;
+        public double UnitPerPixel { get; private set; } = 1.0;
 
-        public int ZoomingFactorInPercentage
-        {
-            get
-            {
-                return int_0;
-            }
-            set
-            {
-                int_0 = value;
-            }
-        }
+        public int ZoomingFactorInPercentage { get; set; } = 100;
 
         public CoOrdinateHelper()
         {
@@ -206,18 +180,18 @@ namespace SteelsCAM.CadCam
                 sizeF_.Height = rectangleF_2.Top - rectangleF_2.Bottom;
             }
             rectangleF_1 = new RectangleF(pointF, sizeF_);
-            double_1 = 0.0;
+            UnitPerPixel = 0.0;
             double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, rectangleF_0.Width));
             double num2 = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, rectangleF_0.Height));
             if (num > num2)
             {
-                double_1 = num;
-                rectangleF_1.Height = rectangleF_0.Height * double_1;
+                UnitPerPixel = num;
+                rectangleF_1.Height = rectangleF_0.Height * UnitPerPixel;
             }
             else
             {
-                double_1 = num2;
-                rectangleF_1.Width = rectangleF_0.Width * double_1;
+                UnitPerPixel = num2;
+                rectangleF_1.Width = rectangleF_0.Width * UnitPerPixel;
             }
         }
 
@@ -250,18 +224,18 @@ namespace SteelsCAM.CadCam
                 sizeF_.Height = rectangleF_2.Top - rectangleF_2.Bottom;
             }
             rectangleF_1 = new RectangleF(pointF, sizeF_);
-            double_1 = 0.0;
+            UnitPerPixel = 0.0;
             double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, int_2));
             double num2 = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, int_1));
             if (num > num2)
             {
-                double_1 = num;
-                rectangleF_1.Height = rectangleF_0.Height * double_1;
+                UnitPerPixel = num;
+                rectangleF_1.Height = rectangleF_0.Height * UnitPerPixel;
             }
             else
             {
-                double_1 = num2;
-                rectangleF_1.Width = rectangleF_0.Width * double_1;
+                UnitPerPixel = num2;
+                rectangleF_1.Width = rectangleF_0.Width * UnitPerPixel;
             }
             rectangleF_1 = new RectangleF(rectangleF_1.X, rectangleF_1.Y, rectangleF_1.Width, 0.0 - rectangleF_1.Height);
         }

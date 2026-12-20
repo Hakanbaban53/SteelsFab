@@ -39,9 +39,12 @@ namespace SteelsCAM.Printing.Paginators
             PageCount = checked(HorizontalPageCount * GetTileCount(sourceBounds.Height * scale, contentSize.Height));
         }
 
-        internal static Thickness GetContentMargins(Thickness margins, bool showPageNumbers) => showPageNumbers
+        internal static Thickness GetContentMargins(Thickness margins, bool showPageNumbers)
+        {
+            return showPageNumbers
             ? new Thickness(margins.Left, margins.Top, margins.Right, margins.Bottom + PageNumberFooterHeight)
             : margins;
+        }
 
         internal Matrix GetSourceTransform(int pageNumber)
         {
@@ -51,8 +54,11 @@ namespace SteelsCAM.Printing.Paginators
                 ContentFrame.Top - row * ContentFrame.Height);
         }
 
-        internal Point GetPageNumberOrigin(Size textSize) => new(Math.Max(ContentFrame.Left, ContentFrame.Right - textSize.Width),
+        internal Point GetPageNumberOrigin(Size textSize)
+        {
+            return new(Math.Max(ContentFrame.Left, ContentFrame.Right - textSize.Width),
             ContentFrame.Bottom + (PageNumberFooterHeight - textSize.Height) / 2);
+        }
 
         internal Drawing CreatePageDrawing(int pageNumber, Drawing source)
         {

@@ -4,24 +4,12 @@ namespace SteelsCAM.CadCam
 {
     public class SheetFileName
     {
-        [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
+        [field: CompilerGenerated]
         public string SheetName
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
     }

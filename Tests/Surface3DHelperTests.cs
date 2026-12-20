@@ -104,7 +104,11 @@ namespace SteelsCAM.Tests
 
         private static bool Contains(Vector3 a, Vector3 b, Vector3 c, Vector2 p)
         {
-            static float Side(Vector2 p1, Vector3 p2, Vector3 p3) => ((p1.X - p3.X) * (p2.Y - p3.Y)) - ((p2.X - p3.X) * (p1.Y - p3.Y));
+            static float Side(Vector2 p1, Vector3 p2, Vector3 p3)
+            {
+                return ((p1.X - p3.X) * (p2.Y - p3.Y)) - ((p2.X - p3.X) * (p1.Y - p3.Y));
+            }
+
             float d1 = Side(p, a, b);
             float d2 = Side(p, b, c);
             float d3 = Side(p, c, a);

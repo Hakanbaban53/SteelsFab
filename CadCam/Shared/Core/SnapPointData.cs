@@ -4,38 +4,20 @@ namespace SteelsCAM.CadCam
 {
     public class SnapPointData
     {
-        [CompilerGenerated]
-        private CommonEnums.SnapPointMode snapPointMode_0;
-
-        [CompilerGenerated]
-        private ISnapPoint isnapPoint_0;
-
+        [field: CompilerGenerated]
         public CommonEnums.SnapPointMode Mode
         {
             [CompilerGenerated]
-            get
-            {
-                return snapPointMode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                snapPointMode_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public ISnapPoint SnapPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return isnapPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                isnapPoint_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

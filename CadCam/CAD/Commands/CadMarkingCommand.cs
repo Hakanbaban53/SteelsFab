@@ -5,22 +5,17 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public abstract class CadMarkingCommand : MarkingCommand
+    public abstract class CadMarkingCommand(MarkingCommandArgs markingCommandArgs_0) : MarkingCommand(markingCommandArgs_0)
     {
-        public CadMarkingCommand(MarkingCommandArgs markingCommandArgs_0)
-            : base(markingCommandArgs_0)
-        {
-        }
-
         protected List<CircleTool> GetDistinctCircles(List<CircleTool> list_0)
         {
-            List<CircleTool> list = new();
-            List<UnitPoint> list2 = new();
-            using IEnumerator<CircleTool> enumerator = list_0.OrderByDescending((CircleTool circleTool_0) => circleTool_0.CircleParam.Radius).GetEnumerator();
+            List<CircleTool> list = [];
+            List<UnitPoint> list2 = [];
+            using IEnumerator<CircleTool> enumerator = list_0.OrderByDescending(circleTool_0 => circleTool_0.CircleParam.Radius).GetEnumerator();
             while (enumerator.MoveNext())
             {
                 CircleTool circle = enumerator.Current;
-                Func<UnitPoint, bool> func = (UnitPoint unitPoint_0) => IsMatching(unitPoint_0, circle.CircleParam.CenterPoint);
+                bool func(UnitPoint unitPoint_0) => IsMatching(unitPoint_0, circle.CircleParam.CenterPoint);
                 if (!list2.Any(func))
                 {
                     list.Add(circle);
@@ -32,11 +27,7 @@ namespace SteelsCAM.CadCam.Command
 
         protected List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool_0, List<LineTool> list_0)
         {
-            if (list_0.IsNullOrEmpty())
-            {
-                return null;
-            }
-            return list_0.Where((LineTool lineTool_0) => IsLineBelongToCircle(lineTool_0, circleTool_0)).ToList();
+            return list_0.IsNullOrEmpty() ? null : [.. list_0.Where((LineTool lineTool_0) => IsLineBelongToCircle(lineTool_0, circleTool_0))];
         }
 
         protected bool IsLineBelongToCircle(LineTool lineTool_1, CircleTool circleTool_0)

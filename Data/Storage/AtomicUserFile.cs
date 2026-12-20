@@ -43,13 +43,15 @@ namespace SteelsCAM.Data.Storage
             }
         }
 
-        public static FileStream OpenRead(string path) =>
-            new(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+        public static FileStream OpenRead(string path)
+        {
+            return new(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
+        }
 
         public static void Replace(string path, Action<Stream> write)
         {
             string directory = Path.GetDirectoryName(Path.GetFullPath(path));
-            Directory.CreateDirectory(directory);
+            _ = Directory.CreateDirectory(directory);
             string temporary = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".tmp");
             try
             {
@@ -95,12 +97,7 @@ namespace SteelsCAM.Data.Storage
                 throw new InvalidDataException("Settings must declare an integer Version.");
             }
             // Future settings format upgrades belong here before the data is interpreted.
-            if (version != currentVersion)
-            {
-                throw new InvalidDataException($"Unsupported settings version {version}.");
-            }
-
-            return document;
+            return version != currentVersion ? throw new InvalidDataException($"Unsupported settings version {version}.") : document;
         }
 
         public static void RequireObject(JsonElement document, string property)

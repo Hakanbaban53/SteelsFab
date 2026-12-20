@@ -33,8 +33,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             consumableCostInfo = ConsumableCostHelper.GetConsumableCostInfo();
             validationMessage.Text = LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE");
             AddHandler(TextBox.TextChangedEvent, (_, _) => validationMessage.IsVisible = false);
-            CurrencyOption[] currencies = new[]
-            {
+            CurrencyOption[] currencies =
+            [
                 CreateCurrency("USD", "en-US"),
                 CreateCurrency("TRY", "tr-TR"),
                 CreateCurrency("EUR", "de-DE"),
@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 CreateCurrency("PLN", "pl-PL"),
                 CreateCurrency("HUF", "hu-HU"),
                 CreateCurrency("BRL", "pt-BR"),
-            };
+            ];
             cbCurrency.ItemsSource = currencies;
             RestoreSavedValues();
         }
@@ -70,15 +70,24 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 edited.Currency = selected.Culture;
             }
 
-            ConsumableCostHelper.SaveConsumableCostInfo(edited);
+            _ = ConsumableCostHelper.SaveConsumableCostInfo(edited);
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
-        private void btnReset_Click(object sender, RoutedEventArgs e) => RestoreSavedValues();
+        private void btnReset_Click(object sender, RoutedEventArgs e)
+        {
+            RestoreSavedValues();
+        }
 
-        internal void FocusCurrency() => cbCurrency.Focus();
+        internal void FocusCurrency()
+        {
+            _ = cbCurrency.Focus();
+        }
 
         private void RestoreSavedValues()
         {
@@ -88,7 +97,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 .FirstOrDefault(option => option.Culture == consumableCostInfo.Currency) ?? cbCurrency.Items[0];
         }
 
-        private CurrencyOption CreateCurrency(string code, string culture) =>
-            new(code, culture, (string)Resources[code]);
+        private CurrencyOption CreateCurrency(string code, string culture)
+        {
+            return new(code, culture, (string)Resources[code]);
+        }
     }
 }

@@ -6,21 +6,12 @@ namespace SteelsCAM.CadCam.ExceptionHandling
 {
     public class CustomException : Exception
     {
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
+        [field: CompilerGenerated]
         public List<IDrawObject> Shapes
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public CustomException(string string_0, List<IDrawObject> list_1)

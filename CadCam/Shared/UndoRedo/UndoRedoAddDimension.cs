@@ -7,40 +7,20 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoAddDimension : IUndoRedoBase
+    public class UndoRedoAddDimension(ICanvasLayer icanvasLayer_0, IEnumerable<IDrawObject> ienumerable_0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private List<IDrawObject> _dimensionObjects;
+        private List<IDrawObject> _dimensionObjects = [];
 
         [ProtoMember(2, AsReference = true)]
-        private readonly List<string> _dimensionObjectsIds;
+        private readonly List<string> _dimensionObjectsIds = [.. ienumerable_0.Select(idrawObject_0 => idrawObject_0.Id)];
 
         [ProtoMember(3, AsReference = true)]
-        private readonly ICanvasLayer _canvasLayer;
-
-        public UndoRedoAddDimension(ICanvasLayer icanvasLayer_0, IEnumerable<IDrawObject> ienumerable_0)
-        {
-            _dimensionObjectsIds = ienumerable_0.Select((IDrawObject idrawObject_0) => idrawObject_0.Id).ToList();
-            _canvasLayer = icanvasLayer_0;
-            _dimensionObjects = new List<IDrawObject>();
-        }
-
-        [ProtoAfterDeserialization]
-        private void method_0()
-        {
-            if (_dimensionObjects == null)
-            {
-                _dimensionObjects = new List<IDrawObject>();
-            }
-        }
+        private readonly ICanvasLayer _canvasLayer = icanvasLayer_0;
 
         public bool DoUndo(ICanvas canvas)
         {
-            if (method_1(canvas.DataModel))
-            {
-                return true;
-            }
-            return false;
+            return method_1(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
@@ -58,9 +38,9 @@ namespace SteelsCAM.CadCam.UndoRedo
             if (!_dimensionObjectsIds.IsNullOrEmpty())
             {
                 _dimensionObjects.Clear();
-                _dimensionObjectsIds.ForEach((string string_0) =>
+                _dimensionObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject drawObject = _canvasLayer.Objects.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCulture));
+                    IDrawObject drawObject = _canvasLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCulture));
                     if (drawObject != null)
                     {
                         _dimensionObjects.Add(drawObject);
@@ -78,7 +58,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (!_dimensionObjects.IsNullOrEmpty())
             {
-                _dimensionObjects.ForEach((IDrawObject idrawObject_0) =>
+                _dimensionObjects.ForEach(idrawObject_0 =>
                 {
                     idrawObject_0.IsSelected = false;
                 });

@@ -4,38 +4,20 @@ namespace SteelsCAM.CadCam
 {
     public class ShapeIntersectionResult
     {
-        [CompilerGenerated]
-        private CommonEnums.eIntersectionResult eIntersectionResult_0;
-
-        [CompilerGenerated]
-        private double double_0;
-
+        [field: CompilerGenerated]
         public CommonEnums.eIntersectionResult IntersectionResult
         {
             [CompilerGenerated]
-            get
-            {
-                return eIntersectionResult_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eIntersectionResult_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double VerticalDistance
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public ShapeIntersectionResult()

@@ -12,21 +12,12 @@ namespace SteelsCAM.CadCam
 {
     public class ContourErrorTool : IDrawObject
     {
-        [CompilerGenerated]
-        private ErrorToolType errorToolType_0;
-
+        [field: CompilerGenerated]
         public ErrorToolType ErrorToolType
         {
             [CompilerGenerated]
-            get
-            {
-                return errorToolType_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                errorToolType_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
         public ContourErrorParameter ErrorParameter => (ContourErrorParameter)ShapeParam;
@@ -47,7 +38,10 @@ namespace SteelsCAM.CadCam
             ShapeParam = errorParameterV7_0;
         }
 
-        public override List<EndPointsInfo> GetEndPointsInfo() => [];
+        public override List<EndPointsInfo> GetEndPointsInfo()
+        {
+            return [];
+        }
 
         public override EntityObject GetNetDXFEntity()
         {
@@ -59,9 +53,12 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus() => CommonEnums.eDrawObjectMouseDown.Done;
+        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        {
+            return CommonEnums.eDrawObjectMouseDown.Done;
+        }
 
-        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
             if (ErrorParameter == null)
             {
@@ -71,12 +68,12 @@ namespace SteelsCAM.CadCam
             if (ErrorParameter.OverlayGeometry is { } marker)
             {
                 Pen pen = new(DisplayColors.ErrorBrush, strokeWidth);
-                ImmutableSolidColorBrush fill = new(Avalonia.Media.Colors.Red, Opacity);
+                ImmutableSolidColorBrush fill = new(Colors.Red, Opacity);
                 target.DrawAvaloniaLayer(CanvasOperationPaths.IncludeStrokeBounds(null, marker, strokeWidth), context =>
                 {
                     context.DrawGeometry(null, pen, marker);
                     context.DrawGeometry(fill, null, marker);
-                }, Avalonia.Media.EdgeMode.Antialias);
+                }, EdgeMode.Antialias);
             }
             foreach (IDrawObject item in ErrorParameter.InnerDrawingObjects ?? [])
             {
@@ -84,26 +81,19 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override string GetInfoAsString() => string.Empty;
+        public override string GetInfoAsString()
+        {
+            return string.Empty;
+        }
 
         public override RectangleF GetRectangle()
         {
-            if (ErrorParameter?.OuterDrawingObject is not { } outer)
-            {
-                return RectangleF.Empty;
-            }
-
-            return outer.GetBoundingRect();
+            return ErrorParameter?.OuterDrawingObject is not { } outer ? RectangleF.Empty : outer.GetBoundingRect();
         }
 
         public override Envelope GetEnvelope()
         {
-            if (ErrorParameter?.OuterDrawingObject is not { } outer)
-            {
-                return new Envelope();
-            }
-
-            return outer.GetEnvelope();
+            return ErrorParameter?.OuterDrawingObject is not { } outer ? new Envelope() : outer.GetEnvelope();
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -116,7 +106,10 @@ namespace SteelsCAM.CadCam
             return -1;
         }
 
-        public override UnitPoint GetCenterPoint() => ErrorParameter?.OuterDrawingObject?.GetCenterPoint() ?? UnitPoint.Empty;
+        public override UnitPoint GetCenterPoint()
+        {
+            return ErrorParameter?.OuterDrawingObject?.GetCenterPoint() ?? UnitPoint.Empty;
+        }
 
         public override Entity GetDXFEntity()
         {
@@ -129,7 +122,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            return new UnitPoint[0];
+            return [];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -137,11 +130,19 @@ namespace SteelsCAM.CadCam
             return GetPolylinePoints(isAllPoints: false);
         }
 
-        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type) =>
-            ErrorParameter?.OuterDrawingObject?.GetNearestPointOnShape(referencePoint, type) ?? UnitPoint.Empty;
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        {
+            return ErrorParameter?.OuterDrawingObject?.GetNearestPointOnShape(referencePoint, type) ?? UnitPoint.Empty;
+        }
 
-        public override UnitPoint Minimum() => ErrorParameter?.OuterDrawingObject?.Minimum() ?? UnitPoint.Empty;
+        public override UnitPoint Minimum()
+        {
+            return ErrorParameter?.OuterDrawingObject?.Minimum() ?? UnitPoint.Empty;
+        }
 
-        public override UnitPoint Maximum() => ErrorParameter?.OuterDrawingObject?.Maximum() ?? UnitPoint.Empty;
+        public override UnitPoint Maximum()
+        {
+            return ErrorParameter?.OuterDrawingObject?.Maximum() ?? UnitPoint.Empty;
+        }
     }
 }

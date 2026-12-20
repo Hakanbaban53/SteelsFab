@@ -15,10 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public CommandEnums.InputPropertyStatus XStatus
         {
-            get
-            {
-                return inputPropertyStatus_0;
-            }
+            get => inputPropertyStatus_0;
             set
             {
                 inputPropertyStatus_0 = value;
@@ -28,10 +25,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public CommandEnums.InputPropertyStatus YStatus
         {
-            get
-            {
-                return inputPropertyStatus_1;
-            }
+            get => inputPropertyStatus_1;
             set
             {
                 inputPropertyStatus_1 = value;
@@ -80,10 +74,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         protected void OnPropertyChanged(string string_0)
         {
-            if (propertyChangedEventHandler_0 != null)
-            {
-                propertyChangedEventHandler_0(this, new PropertyChangedEventArgs(string_0));
-            }
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }
 
         public void Reset()

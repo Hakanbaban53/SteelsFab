@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam
         {
             if (!Directory.Exists(string_0))
             {
-                Directory.CreateDirectory(string_0);
+                _ = Directory.CreateDirectory(string_0);
             }
         }
 
@@ -71,8 +71,8 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            fileExtension_0.Select((CommonEnums.FileExtension result) => result).ToList();
-            Dictionary<CommonEnums.FileExtension, string> dictionary = new();
+            _ = fileExtension_0.Select(result => result).ToList();
+            Dictionary<CommonEnums.FileExtension, string> dictionary = [];
             foreach (CommonEnums.FileExtension item in fileExtension_0.ToList())
             {
                 switch (item)
@@ -169,11 +169,7 @@ namespace SteelsCAM.CadCam
                 return string.Empty;
             }
             int num = string_0.LastIndexOf('.');
-            if (num < 0)
-            {
-                return string.Empty;
-            }
-            return string_0.Substring(num);
+            return num < 0 ? string.Empty : string_0[num..];
         }
 
         public static string GetFileNameWithoutExtension(string string_0)
@@ -200,11 +196,9 @@ namespace SteelsCAM.CadCam
             List<string> allExtensions = CommonConstants.FileExtension.GetAllExtensions();
             if (allExtensions != null && allExtensions.Count != 0)
             {
-                if (allExtensions.Any((string text) => text.ToLowerInvariant().Trim() == string_1.ToLowerInvariant().Trim()))
-                {
-                    return Path.GetFileNameWithoutExtension(string_0);
-                }
-                return string_0;
+                return allExtensions.Any(text => text.ToLowerInvariant().Trim() == string_1.ToLowerInvariant().Trim())
+                    ? Path.GetFileNameWithoutExtension(string_0)
+                    : string_0;
             }
             return string_0;
         }
@@ -228,7 +222,9 @@ namespace SteelsCAM.CadCam
         }
 
         public static string SelectSaveFile(string initialDirectory, string fileName, params CommonEnums.FileExtension[] types)
-            => SelectSaveFile(null, null, initialDirectory, fileName, types);
+        {
+            return SelectSaveFile(null, null, initialDirectory, fileName, types);
+        }
 
         public static string SelectSaveFile(Window owner, string title, string initialDirectory, string fileName,
             params CommonEnums.FileExtension[] types)
@@ -261,11 +257,9 @@ namespace SteelsCAM.CadCam
 
         public static string GetFileNameSuggestion(Configuration configuration_0, CommonEnums.FileExtension fileExtension_0)
         {
-            if (fileExtension_0 != CommonEnums.FileExtension.ESSI_PDF && fileExtension_0 != CommonEnums.FileExtension.ESSI && fileExtension_0 != CommonEnums.FileExtension.PDF && fileExtension_0 != CommonEnums.FileExtension.NC)
-            {
-                return string.Empty;
-            }
-            return smethod_1(configuration_0.PdfExportSettings.FileNamePrefix, configuration_0.PdfExportSettings.FileCounter);
+            return fileExtension_0 is not CommonEnums.FileExtension.ESSI_PDF and not CommonEnums.FileExtension.ESSI and not CommonEnums.FileExtension.PDF and not CommonEnums.FileExtension.NC
+                ? string.Empty
+                : smethod_1(configuration_0.PdfExportSettings.FileNamePrefix, configuration_0.PdfExportSettings.FileCounter);
         }
 
         private static string smethod_1(string string_0, int int_0)

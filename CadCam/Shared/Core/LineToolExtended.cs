@@ -26,11 +26,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new LineExtendedParameter(lineExtendedParameter_0);
         }
 
-        private LineToolExtended(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new LineExtendedParameter(unitPoint_0, UnitPoint.Empty);
-        }
-
         public static LineToolExtended GetLine(LineExtendedParameter lineExtendedParameter_0)
         {
             return new LineToolExtended(lineExtendedParameter_0);
@@ -48,11 +43,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw == 0)
-            {
-                return CommonEnums.eDrawObjectMouseDown.Continue;
-            }
-            return CommonEnums.eDrawObjectMouseDown.DoneRepeat;
+            return PointToDraw == 0 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeat;
         }
 
         public override RectangleF GetRectangle()
@@ -144,16 +135,18 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            return new List<EndPointsInfo>
-            {
+            return
+            [
                 new(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint, CommonEnums.eShape.Line)
-            };
+            ];
         }
 
         public override EntityObject GetNetDXFEntity()
         {
-            netDxf.Entities.Line line = new(new Vector2(LineExtendedParam.StartPoint.XWhole, LineExtendedParam.StartPoint.YWhole), new Vector2(LineExtendedParam.EndPoint.XWhole, LineExtendedParam.EndPoint.YWhole));
-            line.Color = new AciColor(OperationMode.ToColorCode());
+            netDxf.Entities.Line line = new(new Vector2(LineExtendedParam.StartPoint.XWhole, LineExtendedParam.StartPoint.YWhole), new Vector2(LineExtendedParam.EndPoint.XWhole, LineExtendedParam.EndPoint.YWhole))
+            {
+                Color = new AciColor(OperationMode.ToColorCode())
+            };
             return line;
         }
     }

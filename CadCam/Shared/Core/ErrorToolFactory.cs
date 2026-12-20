@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam
 
         public static List<IntersectionErrorTool> CreateIntersectionErrorToolsV7(IntersectionErrorToolData intersectionErrorToolData_0)
         {
-            List<IntersectionErrorTool> list = new();
+            List<IntersectionErrorTool> list = [];
             IDrawObject drawingObject = intersectionErrorToolData_0.ShapesToCheck.First();
             IDrawObject intersectingDrawingObject = intersectionErrorToolData_0.ShapesToCheck.Last();
             ConnectionStatus targetObjectConnectionStatus = intersectionErrorToolData_0.GetTargetObjectConnectionStatus();
@@ -31,8 +31,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            List<ConnectionErrorTool> list = new();
-            list.Add(errorTool);
+            List<ConnectionErrorTool> list = [errorTool];
             return list;
         }
 
@@ -43,14 +42,13 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            List<OverlapErrorTool> list = new();
-            list.Add(errorTool);
+            List<OverlapErrorTool> list = [errorTool];
             return list;
         }
 
         public static List<MultipleParentErrorTool> CreateMultipleParentErrorToolsV7(MultipleParentErrorToolData multipleParentErrorToolData_0)
         {
-            List<MultipleParentErrorTool> list = new();
+            List<MultipleParentErrorTool> list = [];
             MultipleParentErrorTool errorTool = MultipleParentErrorTool.GetErrorTool(new MultipleParentErrorParameter(multipleParentErrorToolData_0.ShapesToCheck));
             if (errorTool != null)
             {

@@ -7,74 +7,42 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class TextMarkParameters : IShapeParameter
+    public class TextMarkParameters(List<CloseShapeTool> markingCloseShapes, RemnantTextInputParam textInputParameter, UnitPoint locationPoint) : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
-        private List<CloseShapeTool> mCloseShapes = new();
+        private List<CloseShapeTool> mCloseShapes = markingCloseShapes;
 
         [ProtoMember(2)]
-        private UnitPoint _location = new(0.0, 0.0);
+        private UnitPoint _location = locationPoint;
 
         [ProtoMember(3, AsReference = true)]
-        private RemnantTextInputParam _textInputparam = new();
+        private RemnantTextInputParam _textInputparam = textInputParameter;
 
         public List<CloseShapeTool> TextMarkCloseShapes
         {
-            get
-            {
-                return mCloseShapes;
-            }
-            set
-            {
-                mCloseShapes = value;
-            }
+            get => mCloseShapes; set => mCloseShapes = value;
         }
 
         public UnitPoint Location
         {
-            get
-            {
-                return _location;
-            }
-            set
-            {
-                _location = value;
-            }
+            get => _location; set => _location = value;
         }
 
         public RemnantTextInputParam TextInputParameter
         {
-            get
-            {
-                return _textInputparam;
-            }
-            set
-            {
-                _textInputparam = value;
-            }
+            get => _textInputparam; set => _textInputparam = value;
         }
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return TextMarkCloseShapes.IsNullOrEmpty()
+            get => TextMarkCloseShapes.IsNullOrEmpty()
                     ? []
-                    : TextMarkCloseShapes
+                    : [.. TextMarkCloseShapes
                         .Where(shape => shape != null)
-                        .SelectMany(shape => shape.ShapeParam?.Points ?? [])
-                        .ToArray();
-            }
+                        .SelectMany(shape => shape.ShapeParam?.Points ?? [])];
             set
             {
             }
-        }
-
-        public TextMarkParameters(List<CloseShapeTool> markingCloseShapes, RemnantTextInputParam textInputParameter, UnitPoint locationPoint)
-        {
-            mCloseShapes = markingCloseShapes;
-            _textInputparam = textInputParameter;
-            _location = locationPoint;
         }
 
         public override void ChangeParameterOrder()
@@ -113,8 +81,8 @@ namespace SteelsCAM.CadCam
 
         public override IShapeParameter CloneParameter()
         {
-            List<CloseShapeTool> cloneShapes = new();
-            mCloseShapes?.ForEach((CloseShapeTool closeShapeTool_0) =>
+            List<CloseShapeTool> cloneShapes = [];
+            mCloseShapes?.ForEach(closeShapeTool_0 =>
             {
                 if (closeShapeTool_0 != null)
                 {

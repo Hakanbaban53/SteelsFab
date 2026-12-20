@@ -34,10 +34,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                if (ShapeParam == null)
-                {
-                    ShapeParam = new CuttingToolParameter();
-                }
+                ShapeParam ??= new CuttingToolParameter();
                 return (CuttingToolParameter)ShapeParam;
             }
         }
@@ -47,62 +44,27 @@ namespace SteelsCAM.CadCam
 
         public bool IsValidCuttingToolShape
         {
-            get
-            {
-                return mIsValidCuttingToolShape;
-            }
-            set
-            {
-                mIsValidCuttingToolShape = value;
-            }
+            get => mIsValidCuttingToolShape; set => mIsValidCuttingToolShape = value;
         }
 
         public Color FillColor
         {
-            get
-            {
-                return mFillColor;
-            }
-            set
-            {
-                mFillColor = value;
-            }
+            get => mFillColor; set => mFillColor = value;
         }
 
         public Color IdleColor
         {
-            get
-            {
-                return mIdleColor;
-            }
-            set
-            {
-                mIdleColor = value;
-            }
+            get => mIdleColor; set => mIdleColor = value;
         }
 
         public Color MovingColor
         {
-            get
-            {
-                return mMovingColor;
-            }
-            set
-            {
-                mMovingColor = value;
-            }
+            get => mMovingColor; set => mMovingColor = value;
         }
 
         public Color CuttingColor
         {
-            get
-            {
-                return mCuttingColor;
-            }
-            set
-            {
-                mCuttingColor = value;
-            }
+            get => mCuttingColor; set => mCuttingColor = value;
         }
 
         public double HalfWidth
@@ -140,8 +102,10 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            CuttingTool cuttingTool = new();
-            cuttingTool.FillColor = IdleColor;
+            CuttingTool cuttingTool = new()
+            {
+                FillColor = IdleColor
+            };
             cuttingTool.CuttingToolParam.CAMShape = (CAMShapeTool)CuttingToolParam.CAMShape.Clone();
             cuttingTool.ShowNodePoint = ShowNodePoint;
             return cuttingTool;

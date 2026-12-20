@@ -9,92 +9,44 @@ namespace DXFLibrary
 {
     public class Ellipse : Entity
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private double double_4;
-
-        [CompilerGenerated]
-        private short short_0;
-
+        [field: CompilerGenerated]
         public double StartX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double StartY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double EndX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double EndY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Ratio
         {
             [CompilerGenerated]
-            get
-            {
-                return double_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public double StartParameter { get; set; }
@@ -103,18 +55,12 @@ namespace DXFLibrary
 
         internal double NormalZ { get; private set; } = 1;
 
+        [field: CompilerGenerated]
         public short Color
         {
             [CompilerGenerated]
-            get
-            {
-                return short_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                short_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public Ellipse(double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, string string_3, short short_1)
@@ -177,12 +123,9 @@ namespace DXFLibrary
                 reader.IncreaseCurrentLineNumberBy2();
             }
             double axisLength = double.Hypot(ellipse.EndX, ellipse.EndY);
-            if (!double.IsFinite(axisLength) || axisLength <= 0 || ellipse.Ratio is <= 0 or > 1 || ellipse.NormalZ == 0)
-            {
-                throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidEllipse"), line));
-            }
-
-            return ellipse;
+            return !double.IsFinite(axisLength) || axisLength <= 0 || ellipse.Ratio is <= 0 or > 1 || ellipse.NormalZ == 0
+                ? throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidEllipse"), line))
+                : ellipse;
         }
     }
 }

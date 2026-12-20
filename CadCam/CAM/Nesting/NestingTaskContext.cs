@@ -13,56 +13,23 @@ namespace SteelsCAM.CadCam.CAM.Nesting
     {
         public class NestingCompletedEventArgument : EventArgs
         {
-            private bool bool_0;
-
-            [CompilerGenerated]
-            private object object_0;
-
-            [CompilerGenerated]
-            private Stopwatch stopwatch_0;
-
-            [CompilerGenerated]
-            private bool bool_1;
-
+            [field: CompilerGenerated]
             public object AddedCamShapes
             {
                 [CompilerGenerated]
-                get
-                {
-                    return object_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    object_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public Stopwatch StopWatch
             {
                 [CompilerGenerated]
-                get
-                {
-                    return stopwatch_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    stopwatch_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
-            public bool IsOutOfSheet
-            {
-                get
-                {
-                    return bool_0;
-                }
-                set
-                {
-                    bool_0 = value;
-                }
-            }
+            public bool IsOutOfSheet { get; set; }
 
             public NestingCompletedEventArgument(object object_1, Stopwatch stopwatch_1)
             {
@@ -81,110 +48,66 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         private readonly CancellationTokenSource cancellationTokenSource_0 = new();
 
-        private List<NestingProgressChangeHandler> list_0 = new();
+        private List<NestingProgressChangeHandler> list_0 = [];
 
         private NestingProgressChangeHandler nestingProgressChangeHandler_0;
 
-        private List<NestingCancellationHandler> list_1 = new();
+        private List<NestingCancellationHandler> list_1 = [];
 
         private NestingCancellationHandler nestingCancellationHandler_0;
 
-        private List<NestingExceptionHandler> list_2 = new();
+        private List<NestingExceptionHandler> list_2 = [];
 
         private NestingExceptionHandler nestingExceptionHandler_0;
 
-        private List<NestingCompletionHandler> list_3 = new();
+        private List<NestingCompletionHandler> list_3 = [];
 
         private NestingCompletionHandler nestingCompletionHandler_0;
 
-        private List<Action> list_4 = new();
+        private List<Action> list_4 = [];
 
         private Action action_0;
 
         private Action action_1;
 
         private Action action_2;
-
         [CompilerGenerated]
-        private Task task_0;
+        private readonly bool bool_0;
 
-        [CompilerGenerated]
-        private CancellationToken cancellationToken_0;
-
-        [CompilerGenerated]
-        private NestingCompletedEventArgument nestingCompletedEventArgument_0;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
+        [field: CompilerGenerated]
         public Task NestingTask
         {
             [CompilerGenerated]
-            get
-            {
-                return task_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                task_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
+        [field: CompilerGenerated]
         public CancellationToken CancellationToken
         {
             [CompilerGenerated]
-            get
-            {
-                return cancellationToken_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                cancellationToken_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
-        public Exception Exception
-        {
-            get
-            {
-                if (NestingTask != null && NestingTask.Exception != null)
-                {
-                    return NestingTask.Exception;
-                }
-                return null;
-            }
-        }
+        public Exception Exception => NestingTask != null && NestingTask.Exception != null ? NestingTask.Exception : (Exception?)null;
 
         public Action OnShowProgressbar
         {
-            set
-            {
-                action_1 = value;
-            }
+            set => action_1 = value;
         }
 
         public Action OnHideProgressbar
         {
-            set
-            {
-                action_2 = value;
-            }
+            set => action_2 = value;
         }
 
+        [field: CompilerGenerated]
         public NestingCompletedEventArgument NestingCompletedEventArg
         {
             [CompilerGenerated]
-            get
-            {
-                return nestingCompletedEventArgument_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                nestingCompletedEventArgument_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public event NestingProgressChangeHandler NestingProgressChanged
@@ -197,7 +120,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             remove
             {
                 method_1(value);
-                list_0.Remove(value);
+                _ = list_0.Remove(value);
             }
         }
 
@@ -211,7 +134,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             remove
             {
                 method_3(value);
-                list_1.Remove(value);
+                _ = list_1.Remove(value);
             }
         }
 
@@ -225,7 +148,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             remove
             {
                 method_5(value);
-                list_2.Remove(value);
+                _ = list_2.Remove(value);
             }
         }
 
@@ -239,7 +162,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             remove
             {
                 method_7(value);
-                list_3.Remove(value);
+                _ = list_3.Remove(value);
             }
         }
 
@@ -253,7 +176,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             remove
             {
                 method_9(value);
-                list_4.Remove(value);
+                _ = list_4.Remove(value);
             }
         }
 
@@ -402,14 +325,20 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             CancellationToken = cancellationTokenSource_0.Token;
         }
 
-        public void StartNestingTask(Action action_5) => Start(Task.Factory.StartNew(action_5, CancellationToken));
+        public void StartNestingTask(Action action_5)
+        {
+            Start(Task.Factory.StartNew(action_5, CancellationToken));
+        }
 
-        internal void StartNestingTaskAsync(Func<Task> action) => Start(Task.Factory.StartNew(action, CancellationToken).Unwrap());
+        internal void StartNestingTaskAsync(Func<Task> action)
+        {
+            Start(Task.Factory.StartNew(action, CancellationToken).Unwrap());
+        }
 
         private void Start(Task task)
         {
             NestingTask = task;
-            NestingTask.ContinueWith((Task task_1) =>
+            _ = NestingTask.ContinueWith(task_1 =>
             {
                 method_11();
             }, TaskContinuationOptions.ExecuteSynchronously);
@@ -430,10 +359,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         private void method_10(double double_0, string string_0, string string_1)
         {
-            if (nestingProgressChangeHandler_0 != null)
-            {
-                nestingProgressChangeHandler_0(double_0, string_0, string_1);
-            }
+            nestingProgressChangeHandler_0?.Invoke(double_0, string_0, string_1);
         }
 
         internal void ReportProgressUsingDispatcher(double double_0, string string_0, string string_1)
@@ -453,18 +379,12 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public void ResetProgress()
         {
-            if (action_0 != null)
-            {
-                action_0();
-            }
+            action_0?.Invoke();
         }
 
         public void ShowProgressbar()
         {
-            if (action_1 != null)
-            {
-                action_1();
-            }
+            action_1?.Invoke();
         }
 
         public void CancelTask()
@@ -477,11 +397,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         public TaskStatus GetNestingTaskStaus()
         {
-            if (NestingTask == null)
-            {
-                return TaskStatus.RanToCompletion;
-            }
-            return NestingTask.Status;
+            return NestingTask == null ? TaskStatus.RanToCompletion : NestingTask.Status;
         }
 
         public void RemoveAllEvents()
@@ -491,31 +407,31 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 method_1(item);
             }
             list_0.Clear();
-            list_0 = new List<NestingProgressChangeHandler>();
+            list_0 = [];
             foreach (NestingCancellationHandler item2 in list_1)
             {
                 method_3(item2);
             }
             list_1.Clear();
-            list_1 = new List<NestingCancellationHandler>();
+            list_1 = [];
             foreach (NestingExceptionHandler item3 in list_2)
             {
                 method_5(item3);
             }
             list_2.Clear();
-            list_2 = new List<NestingExceptionHandler>();
+            list_2 = [];
             foreach (NestingCompletionHandler item4 in list_3)
             {
                 method_7(item4);
             }
             list_3.Clear();
-            list_3 = new List<NestingCompletionHandler>();
+            list_3 = [];
             foreach (Action item5 in list_4)
             {
                 method_9(item5);
             }
             list_4.Clear();
-            list_4 = new List<Action>();
+            list_4 = [];
             action_1 = null;
             action_2 = null;
         }
@@ -527,10 +443,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 NestingCompletedEventArg.AddedCamShapes = null;
             }
             NestingCompletedEventArg = null;
-            if (cancellationTokenSource_0 != null)
-            {
-                cancellationTokenSource_0.Dispose();
-            }
+            cancellationTokenSource_0?.Dispose();
             if (NestingTask != null)
             {
                 if (!NestingTask.IsCompleted)
@@ -550,32 +463,20 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         private void method_11()
         {
-            NestingTask.ContinueWith((Task task_1) =>
+            _ = NestingTask.ContinueWith(task_1 =>
             {
-                if (nestingCancellationHandler_0 != null)
-                {
-                    nestingCancellationHandler_0();
-                }
-                if (nestingCompletionHandler_0 != null)
-                {
-                    nestingCompletionHandler_0(NestingCompletedEventArg);
-                }
+                nestingCancellationHandler_0?.Invoke();
+                nestingCompletionHandler_0?.Invoke(NestingCompletedEventArg);
                 Dispose();
             }, TaskContinuationOptions.OnlyOnCanceled);
-            NestingTask.ContinueWith((Task task_1) =>
+            _ = NestingTask.ContinueWith(task_1 =>
             {
-                if (nestingExceptionHandler_0 != null)
-                {
-                    nestingExceptionHandler_0(task_1.Exception);
-                }
+                nestingExceptionHandler_0?.Invoke(task_1.Exception);
                 Dispose();
             }, TaskContinuationOptions.OnlyOnFaulted);
-            NestingTask.ContinueWith((Task task_1) =>
+            _ = NestingTask.ContinueWith(task_1 =>
             {
-                if (nestingCompletionHandler_0 != null)
-                {
-                    nestingCompletionHandler_0(NestingCompletedEventArg);
-                }
+                nestingCompletionHandler_0?.Invoke(NestingCompletedEventArg);
                 Dispose();
             }, TaskContinuationOptions.OnlyOnRanToCompletion);
         }

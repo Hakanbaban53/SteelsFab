@@ -50,20 +50,36 @@ namespace SteelsCAM.CadCam
                 view.Margin = margin;
             };
 
-            void InputPaneStateChanged(object sender, InputPaneStateEventArgs e) =>
+            void InputPaneStateChanged(object sender, InputPaneStateEventArgs e)
+            {
                 SetKeyboardMargin(e.NewState == InputPaneState.Open ? e.EndRect.Height : 0);
+            }
 
-            void SafeAreaChanged(object sender, SafeAreaChangedArgs e) => ScheduleKeyboardRefresh();
-            void HostSizeChanged(object sender, SizeChangedEventArgs e) => ScheduleKeyboardRefresh();
+            void SafeAreaChanged(object sender, SafeAreaChangedArgs e)
+            {
+                ScheduleKeyboardRefresh();
+            }
+
+            void HostSizeChanged(object sender, SizeChangedEventArgs e)
+            {
+                ScheduleKeyboardRefresh();
+            }
 
             // Android can resize the input pane during rotation without a keyboard visibility change.
-            void ScheduleKeyboardRefresh() => Dispatcher.UIThread.Post(RefreshKeyboardMargin, DispatcherPriority.Loaded);
+            void ScheduleKeyboardRefresh()
+            {
+                Dispatcher.UIThread.Post(RefreshKeyboardMargin, DispatcherPriority.Loaded);
+            }
 
-            void RefreshKeyboardMargin() =>
+            void RefreshKeyboardMargin()
+            {
                 SetKeyboardMargin(inputPane is { State: InputPaneState.Open } pane ? pane.OccludedRect.Height : 0);
+            }
 
-            void SetKeyboardMargin(double keyboardHeight) =>
+            void SetKeyboardMargin(double keyboardHeight)
+            {
                 view.Margin = new Thickness(margin.Left, margin.Top, margin.Right, margin.Bottom + keyboardHeight);
+            }
         }
     }
 }

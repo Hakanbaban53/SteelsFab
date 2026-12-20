@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.Command
         {
             Dictionary<IDrawObject, List<IDrawObject>> paths = source.ToDictionary(pair => pair.Key,
                 pair => ConvertArcsToCurves(ExplodeDrawingObjects([pair.Value])));
-            List<IDrawObject> geometry = paths.Values.SelectMany(path => path).ToList();
+            List<IDrawObject> geometry = [.. paths.Values.SelectMany(path => path)];
             if (geometry.Count == 0)
             {
                 return null;
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.Command
             ErrorTools errors = GetErrorTools(_OverlappingTolerance, geometry, precision).ErrorTools;
             HashSet<IDrawObject> retained = RetainDistinctEdges(geometry, errors.OverlapErrorTools, precision);
 
-            List<IDrawObject> candidates = geometry.Where(retained.Contains).ToList();
+            List<IDrawObject> candidates = [.. geometry.Where(retained.Contains)];
             if (candidates.Count != geometry.Count)
             {
                 errors = GetErrorTools(_OverlappingTolerance, candidates, precision).ErrorTools;
@@ -96,13 +96,13 @@ namespace SteelsCAM.CadCam.Command
             }
 
             DetectErrorResult result = GetErrorTools(_OverlappingTolerance,
-                candidates.Select(shape => replacements.GetValueOrDefault(shape, shape)).ToList(), precision);
+                [.. candidates.Select(shape => replacements.GetValueOrDefault(shape, shape))], precision);
             if (!result.IsCloseShapeTestPassed)
             {
                 return null;
             }
 
-            List<RepairChange> changes = new();
+            List<RepairChange> changes = [];
             foreach ((IDrawObject original, List<IDrawObject> segments) in paths)
             {
                 if (segments.All(segment => retained.Contains(segment) && !replacements.ContainsKey(segment)))
@@ -110,8 +110,7 @@ namespace SteelsCAM.CadCam.Command
                     continue;
                 }
 
-                IDrawObject[] after = segments.Where(retained.Contains)
-                    .Select(segment => ToDrawingObject(replacements.GetValueOrDefault(segment, segment))).ToArray();
+                IDrawObject[] after = [.. segments.Where(retained.Contains).Select(segment => ToDrawingObject(replacements.GetValueOrDefault(segment, segment)))];
                 if (segments.Count == 1 && after.Length == 1)
                 {
                     ShapeHelper.AssignExistingObjectId(original, after[0]);
@@ -119,7 +118,7 @@ namespace SteelsCAM.CadCam.Command
 
                 changes.Add(new RepairChange(original, layer, after));
             }
-            return new RepairPlan(changes.ToArray(), maximumDisplacement, geometry.Sum(Utils.CalculatePerimeter),
+            return new RepairPlan([.. changes], maximumDisplacement, geometry.Sum(Utils.CalculatePerimeter),
                 candidates.Sum(shape => Utils.CalculatePerimeter(replacements.GetValueOrDefault(shape, shape))));
         }
 
@@ -211,12 +210,12 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
 
-            List<IDrawObject> preview = plan.Changes.SelectMany(change => change.Replacement).Select(shape =>
+            List<IDrawObject> preview = [.. plan.Changes.SelectMany(change => change.Replacement).Select(shape =>
             {
                 IDrawObject copy = shape.Clone();
                 copy.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
                 return copy;
-            }).ToList();
+            })];
             model.AddObjects(model.TemporaryLayer, preview);
             CurrentCanvas.DoInvalidate();
             try
@@ -250,15 +249,14 @@ namespace SteelsCAM.CadCam.Command
             {
                 model.RemoveFromSelectedObjectList(change.Original);
                 model.DeleteObject(change.Layer, change.Original);
-                model.AddObjects(change.Layer, change.Replacement.ToList());
+                model.AddObjects(change.Layer, [.. change.Replacement]);
                 foreach (IDrawObject replacement in change.Replacement)
                 {
                     model.AddObjectToSelectedList(replacement);
                 }
             }
-            HashSet<IDrawObject> changed = plan.Changes.Select(change => change.Original).ToHashSet();
-            List<ContourErrorTool> obsolete = model.BackgroundLayer.Objects.OfType<ContourErrorTool>()
-                .Where(marker => (marker.InspectedSources ?? marker.ErrorParameter.ErrorDrawingObjects).Any(changed.Contains)).ToList();
+            HashSet<IDrawObject> changed = [.. plan.Changes.Select(change => change.Original)];
+            List<ContourErrorTool> obsolete = [.. model.BackgroundLayer.Objects.OfType<ContourErrorTool>().Where(marker => (marker.InspectedSources ?? marker.ErrorParameter.ErrorDrawingObjects).Any(changed.Contains))];
             if (obsolete.Count > 0)
             {
                 DeleteErrorToolsFromCanvas(obsolete);
@@ -286,20 +284,19 @@ namespace SteelsCAM.CadCam.Command
                     ? middle : UnitPoint.Empty;
             }
 
-            UnitPoint[] intersections = GetJoiningIntersections(first, second).Where(point => !point.IsEmpty &&
-                firstEnd.IsConnected(point, _Tolerance) && secondEnd.IsConnected(point, _Tolerance)).ToArray();
-            if (intersections.Length == 1 || intersections.Length == 2 && intersections[0].IsConnected(intersections[1], precision))
-            {
-                return intersections[0];
-            }
-
-            return UnitPoint.Empty;
+            UnitPoint[] intersections = [.. GetJoiningIntersections(first, second).Where(point => !point.IsEmpty &&
+                firstEnd.IsConnected(point, _Tolerance) && secondEnd.IsConnected(point, _Tolerance))];
+            return intersections.Length == 1 || (intersections.Length == 2 && intersections[0].IsConnected(intersections[1], precision))
+                ? intersections[0]
+                : UnitPoint.Empty;
         }
 
-        private static double DistanceToLine(Coordinate point, LineParameter line) =>
-            NetTopologySuite.Algorithm.DistanceComputer.PointToLinePerpendicular(point,
+        private static double DistanceToLine(Coordinate point, LineParameter line)
+        {
+            return NetTopologySuite.Algorithm.DistanceComputer.PointToLinePerpendicular(point,
                 new Coordinate(line.StartPoint.XWhole, line.StartPoint.YWhole),
                 new Coordinate(line.EndPoint.XWhole, line.EndPoint.YWhole));
+        }
 
         private static List<UnitPoint> GetJoiningIntersections(IDrawObject first, IDrawObject second)
         {

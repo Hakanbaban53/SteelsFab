@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -13,148 +12,75 @@ namespace SteelsCAM.CadCam.Command
     {
         private class Class996
         {
-            [CompilerGenerated]
-            private Class997 class997_0;
-
-            [CompilerGenerated]
-            private List<Class997> list_0;
-
-            [CompilerGenerated]
-            private List<Class997> list_1;
-
+            [field: CompilerGenerated]
             public Class997 Class997_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return class997_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    class997_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public List<Class997> List_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public List<Class997> List_1
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
         private class Class997
         {
             [CompilerGenerated]
-            private int int_0;
-
-            [CompilerGenerated]
             private UnitPoint unitPoint_0;
 
-            [CompilerGenerated]
-            private IDrawObject idrawObject_0;
-
-            [CompilerGenerated]
-            private Envelope envelope_0;
-
-            [CompilerGenerated]
-            private CommonEnums.eShape eShape_0;
-
-            [CompilerGenerated]
-            private CommonEnums.DrawingObjectPointType drawingObjectPointType_0;
-
+            [field: CompilerGenerated]
             public int Int32_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public UnitPoint UnitPoint_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return unitPoint_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    unitPoint_0 = value;
-                }
+                get => unitPoint_0; [CompilerGenerated]
+                set => unitPoint_0 = value;
             }
 
+            [field: CompilerGenerated]
             public IDrawObject IDrawObject_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return idrawObject_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    idrawObject_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public IShapeParameter ClonedShapeParameter { get; set; }
 
+            [field: CompilerGenerated]
             public CommonEnums.eShape EShape_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return eShape_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    eShape_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public CommonEnums.DrawingObjectPointType DrawingObjectPointType_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return drawingObjectPointType_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    drawingObjectPointType_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
@@ -265,10 +191,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2(IDrawObject idrawObject_0)
         {
-            if (icanvasLayer_0 != null)
-            {
-                icanvasLayer_0.AddObject(idrawObject_0);
-            }
+            icanvasLayer_0?.AddObject(idrawObject_0);
         }
 
         private void method_3()
@@ -376,14 +299,7 @@ namespace SteelsCAM.CadCam.Command
                 case CommonEnums.eShape.Ellipse:
                     {
                         UnitPoint centerPoint = (class997_1.IDrawObject_0.ShapeParam as EllipseParameter).CenterPoint;
-                        if (class997_1.Int32_0 == 2)
-                        {
-                            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step3;
-                        }
-                        else
-                        {
-                            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-                        }
+                        CurrentCommandStatusExtended = class997_1.Int32_0 == 2 ? CommandEnums.CommandStatusExtended.Step3 : CommandEnums.CommandStatusExtended.Step2;
                         ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
                         break;
                     }
@@ -558,10 +474,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 method_9();
             }
-            if (CurrentCanvas.NewDrawingObject != null)
-            {
-                CurrentCanvas.NewDrawingObject.ShapeParam.SetDirty(isDirty: true);
-            }
+            CurrentCanvas.NewDrawingObject?.ShapeParam.SetDirty(isDirty: true);
             method_23();
             method_24();
         }
@@ -574,7 +487,7 @@ namespace SteelsCAM.CadCam.Command
                 if (ucDrawingInputControlBase_0 != null)
                 {
                     unitPoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, class997_0.IDrawObject_0);
-                    class997_0.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint);
+                    _ = class997_0.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint);
                 }
                 CurrentCanvas.DataModel.SetUndoRedoEditedNode(class997_0.IDrawObject_0.Id, class997_0.Int32_0, class997_0.UnitPoint_0, unitPoint);
                 class997_0.IDrawObject_0.UpdateInRTree();
@@ -621,11 +534,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (bool_3)
                 {
-                    class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
+                    _ = class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
                 }
                 else if (class997_1.DrawingObjectPointType_0 == CommonEnums.DrawingObjectPointType.MidPoint)
                 {
-                    class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
+                    _ = class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
                 }
                 else if (class997_1.EShape_0 == CommonEnums.eShape.Arc)
                 {
@@ -633,7 +546,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
+                    _ = class997_1.IDrawObject_0.OnMouseDown(CurrentCanvas, unitPoint_1);
                 }
             }
         }
@@ -783,19 +696,12 @@ namespace SteelsCAM.CadCam.Command
         private void method_24()
         {
             ucDrawingInputControlBase_0 = null;
-            if (CurrentCanvas.HideDrawingInputControl != null)
-            {
-                CurrentCanvas.HideDrawingInputControl();
-            }
+            CurrentCanvas.HideDrawingInputControl?.Invoke();
         }
 
         private bool method_25(CommonEnums.eShape eShape_0)
         {
-            if (eShape_0 == CommonEnums.eShape.JoinTool)
-            {
-                return false;
-            }
-            return true;
+            return eShape_0 != CommonEnums.eShape.JoinTool;
         }
 
         private Class996 method_26()
@@ -810,13 +716,15 @@ namespace SteelsCAM.CadCam.Command
             {
                 return null;
             }
-            list.Remove(@class.IDrawObject_0);
+            _ = list.Remove(@class.IDrawObject_0);
             CommonEnums.DrawingObjectPointType drawingObjectPointType_ = method_31(@class.UnitPoint_0, @class.IDrawObject_0);
             Tuple<List<Class997>, List<Class997>> tuple = method_28(drawingObjectPointType_, @class, list);
-            Class996 class2 = new();
-            class2.Class997_0 = @class;
-            class2.List_0 = tuple.Item1;
-            class2.List_1 = tuple.Item2;
+            Class996 class2 = new()
+            {
+                Class997_0 = @class,
+                List_0 = tuple.Item1,
+                List_1 = tuple.Item2
+            };
             return class2;
         }
 
@@ -866,9 +774,9 @@ namespace SteelsCAM.CadCam.Command
                         list = method_29(startPoint, list_0);
                         if (!list.IsNullOrEmpty())
                         {
-                            list.ForEach((Class997 @class) =>
+                            list.ForEach(@class =>
                             {
-                                list_0.Remove(@class.IDrawObject_0);
+                                _ = list_0.Remove(@class.IDrawObject_0);
                             });
                         }
                         item = method_29(endPoint, list_0);
@@ -887,7 +795,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return null;
             }
-            List<Class997> list = new();
+            List<Class997> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
                 IDrawObject drawObject = list_0[i];
@@ -933,34 +841,24 @@ namespace SteelsCAM.CadCam.Command
             {
                 return CommonEnums.DrawingObjectPointType.StartPoint;
             }
-            if (ShapeHelper.smethod_67(idrawObject_0, unitPoint_1))
-            {
-                return CommonEnums.DrawingObjectPointType.EndPoint;
-            }
-            return CommonEnums.DrawingObjectPointType.MidPoint;
+            return ShapeHelper.smethod_67(idrawObject_0, unitPoint_1)
+                ? CommonEnums.DrawingObjectPointType.EndPoint
+                : CommonEnums.DrawingObjectPointType.MidPoint;
         }
 
         private bool method_32(CommonEnums.eShape eShape_0)
         {
-            switch (eShape_0)
+            return eShape_0 switch
             {
-                default:
-                    return false;
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc2:
-                case CommonEnums.eShape.Arc3:
-                    return true;
-            }
+                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 => true,
+                _ => false,
+            };
         }
 
         private List<IDrawObject> method_33(IDrawObject idrawObject_0)
         {
             CommonEnums.eShape objectType = idrawObject_0.ObjectType;
-            if (objectType == CommonEnums.eShape.JoinTool)
-            {
-                return (idrawObject_0.ShapeParam as JointToolParameter).DrawingObjects.ToList();
-            }
-            return null;
+            return objectType == CommonEnums.eShape.JoinTool ? [.. (idrawObject_0.ShapeParam as JointToolParameter).DrawingObjects] : null;
         }
 
         private ArcParameter GetUpdatedArcParameter(CommonEnums.DrawingObjectPointType pointToUpdate, UnitPoint newPoint, ArcParameter arcParameter)
@@ -978,8 +876,10 @@ namespace SteelsCAM.CadCam.Command
                     p2 = newPoint;
                     break;
             }
-            Arc3Parameter arc3Parameter = new(CommonEnums.eArc3Type.kArc3P132, p, newPoint, p2);
-            arc3Parameter.Direction = arcParameter.Direction;
+            Arc3Parameter arc3Parameter = new(CommonEnums.eArc3Type.kArc3P132, p, newPoint, p2)
+            {
+                Direction = arcParameter.Direction
+            };
             Arc3Parameter arc3Parameter2 = arc3Parameter;
             return new ArcParameter(arc3Parameter2.CenterPoint, arc3Parameter2.Radius, arc3Parameter2.P1, arc3Parameter2.P3, arc3Parameter2.Direction);
         }
@@ -995,12 +895,14 @@ namespace SteelsCAM.CadCam.Command
 
         private Class997 method_35(IDrawObject idrawObject_0)
         {
-            Class997 @class = new();
-            @class.Int32_0 = idrawObject_0.PointToEdit;
-            @class.UnitPoint_0 = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit);
-            @class.IDrawObject_0 = idrawObject_0;
-            @class.ClonedShapeParameter = idrawObject_0.ShapeParam.CloneParameter();
-            @class.EShape_0 = idrawObject_0.ObjectType;
+            Class997 @class = new()
+            {
+                Int32_0 = idrawObject_0.PointToEdit,
+                UnitPoint_0 = UndoRedoHelper.GetPointToEdit(idrawObject_0.ShapeParam, idrawObject_0.PointToEdit),
+                IDrawObject_0 = idrawObject_0,
+                ClonedShapeParameter = idrawObject_0.ShapeParam.CloneParameter(),
+                EShape_0 = idrawObject_0.ObjectType
+            };
             Class997 class2 = @class;
             class2.DrawingObjectPointType_0 = method_31(class2.UnitPoint_0, class2.IDrawObject_0);
             return class2;

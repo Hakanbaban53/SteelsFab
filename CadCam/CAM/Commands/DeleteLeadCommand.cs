@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.Command
                 if (!pointOnShapeBorder.IsEmpty)
                 {
                     MousePoint = pointOnShapeBorder;
-                    wPFCamCanvas.ToolPath.DeleteLeadPoint(idrawObject_.Id);
+                    _ = wPFCamCanvas.ToolPath.DeleteLeadPoint(idrawObject_.Id);
                     break;
                 }
             }

@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
         {
             input.Classes.Set("invalid", true);
             ToolTip.SetTip(input, LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE"));
-            input.Focus();
+            _ = input.Focus();
             input.SelectAll();
         }
 

@@ -9,11 +9,7 @@ namespace SteelsCAM.CadCam
     {
         public static bool IsCommandEligible(ICommand icommand_0)
         {
-            if (icommand_0 is CutEdgeNotCutEdgeCommand)
-            {
-                return true;
-            }
-            return false;
+            return icommand_0 is CutEdgeNotCutEdgeCommand;
         }
 
         public static void ChangeSelectionMode(CommonEnums.SelectionMode selectionMode_0, ICommand icommand_0)
@@ -45,13 +41,13 @@ namespace SteelsCAM.CadCam
                 Envelope envelope2 = idrawObject_0.GetEnvelope();
                 if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope(idrawObject_0, envelope) || envelope.method_1(envelope2))
                 {
-                    if (!list_1.Any((IDrawObject drawObject) => drawObject.Id == idrawObject_0.Id))
+                    if (!list_1.Any(drawObject => drawObject.Id == idrawObject_0.Id))
                     {
                         list_1.Add(idrawObject_0);
                     }
                     else
                     {
-                        list_1.Remove(idrawObject_0);
+                        _ = list_1.Remove(idrawObject_0);
                     }
                 }
             }

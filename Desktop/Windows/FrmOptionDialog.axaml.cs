@@ -13,7 +13,7 @@ namespace SteelsCAM.Desktop
 {
     public partial class FrmOptionDialog : Window
     {
-        private List<EventHandler> list_0 = new();
+        private readonly List<EventHandler> list_0 = [];
 
         private Mode mode_0;
         internal UcOptionDialog ucOptionDialog { get; }
@@ -53,14 +53,14 @@ namespace SteelsCAM.Desktop
             }
             remove
             {
-                list_0.Remove(value);
+                _ = list_0.Remove(value);
                 ucOptionDialog.SettingsChanged -= value;
             }
         }
 
         public event EventHandler LanguageChanged;
 
-        public FrmOptionDialog() : this(new List<CommonEnums.OptionDialogTabs> { CommonEnums.OptionDialogTabs.All })
+        public FrmOptionDialog() : this([CommonEnums.OptionDialogTabs.All])
         {
         }
 
@@ -129,6 +129,9 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void Window_Closed(object sender, EventArgs e) => ucOptionDialog.Dispose();
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            ucOptionDialog.Dispose();
+        }
     }
 }

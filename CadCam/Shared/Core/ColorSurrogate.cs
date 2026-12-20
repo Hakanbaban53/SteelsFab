@@ -7,28 +7,21 @@ namespace SteelsCAM.CadCam
     [ProtoContract]
     public class ColorSurrogate
     {
-        [CompilerGenerated]
-        private string string_0;
-
+        [field: CompilerGenerated]
         [ProtoMember(1)]
         public string ColorValue
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public static implicit operator ColorSurrogate(Color color_0)
         {
-            ColorSurrogate colorSurrogate = new();
-            colorSurrogate.ColorValue = color_0.Name;
+            ColorSurrogate colorSurrogate = new()
+            {
+                ColorValue = color_0.Name
+            };
             return colorSurrogate;
         }
 

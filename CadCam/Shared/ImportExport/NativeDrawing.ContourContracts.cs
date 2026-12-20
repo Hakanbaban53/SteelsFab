@@ -22,14 +22,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint GeometryOffset
         {
-            get
-            {
-                return _geometryOffset;
-            }
-            set
-            {
-                _geometryOffset = value;
-            }
+            get => _geometryOffset; set => _geometryOffset = value;
         }
     }
 
@@ -37,18 +30,11 @@ namespace SteelsCAM.CadCam
     public partial class JointToolParameter : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
-        private List<IDrawObject> mDrawingObjects = new();
+        private List<IDrawObject> mDrawingObjects = [];
 
         public List<IDrawObject> DrawingObjects
         {
-            get
-            {
-                return mDrawingObjects;
-            }
-            set
-            {
-                mDrawingObjects = value;
-            }
+            get => mDrawingObjects; set => mDrawingObjects = value;
         }
     }
 
@@ -86,13 +72,13 @@ namespace SteelsCAM.CadCam
         private UnitPoint mFirstShapePoint = UnitPoint.Null;
 
         [ProtoMember(13)]
-        private short IsCircleFlag = -1;
+        private readonly short IsCircleFlag = -1;
 
         [ProtoMember(14)]
         private bool mIsCircle;
 
         [ProtoMember(16, AsReference = true)]
-        private List<CAMShapeTool> mChildren = new();
+        private List<CAMShapeTool> mChildren = [];
 
         [ProtoMember(18)]
         private CloseShapeCuttingSequence mCloseShapeCuttingSequence;
@@ -111,14 +97,7 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint GeometryOffset
         {
-            get
-            {
-                return _geometryOffset;
-            }
-            set
-            {
-                _geometryOffset = value;
-            }
+            get => _geometryOffset; set => _geometryOffset = value;
         }
     }
 
@@ -126,24 +105,17 @@ namespace SteelsCAM.CadCam
     public partial class CloseShapeParameter : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
-        private List<IDrawObject> mlstDrawingObjects = new();
+        private List<IDrawObject> mlstDrawingObjects = [];
 
         [ProtoMember(3)]
-        private Dictionary<int, string> originalDrawingObjectMapping = new();
+        private Dictionary<int, string> originalDrawingObjectMapping = [];
 
         [ProtoMember(2, AsReference = true)]
         public List<CloseShapeTool> MarkingMappingShapes { get; set; }
 
         public List<IDrawObject> DrawingObjects
         {
-            get
-            {
-                return mlstDrawingObjects;
-            }
-            set
-            {
-                mlstDrawingObjects = value;
-            }
+            get => mlstDrawingObjects; set => mlstDrawingObjects = value;
         }
     }
 
@@ -189,7 +161,7 @@ namespace SteelsCAM.CadCam
         private int mHoleIndex = -1;
 
         [ProtoMember(14)]
-        private int mIDIndex = -1;
+        private readonly int mIDIndex = -1;
 
         [ProtoMember(15)]
         private string mUniqueID = string.Empty;
@@ -214,10 +186,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                if (ShapeParam == null)
-                {
-                    ShapeParam = new CAMShapeParameter();
-                }
+                ShapeParam ??= new CAMShapeParameter();
                 return (CAMShapeParameter)ShapeParam;
             }
         }
@@ -232,10 +201,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _shapeName;
             }
-            set
-            {
-                _shapeName = value;
-            }
+
+            set => _shapeName = value;
         }
     }
 
@@ -246,75 +213,40 @@ namespace SteelsCAM.CadCam
         private CloseShapeTool mClosedShapeOuterLayer;
 
         [ProtoMember(2, AsReference = true)]
-        private List<CloseShapeTool> mClosedShapeInnerObjects = new();
+        private List<CloseShapeTool> mClosedShapeInnerObjects = [];
 
         [ProtoMember(3, AsReference = true)]
-        private List<CloseShapeTool> mMarkingShapes = new();
+        private List<CloseShapeTool> mMarkingShapes = [];
 
         [ProtoMember(4, AsReference = true)]
-        private List<CloseShapeTool> mOpenShapes = new();
+        private List<CloseShapeTool> mOpenShapes = [];
 
         [ProtoMember(5, AsReference = true)]
-        private List<IDrawObject> mCommonCutObjects = new();
+        private List<IDrawObject> mCommonCutObjects = [];
 
         public CloseShapeTool ClosedShapeOuterLayer
         {
-            get
-            {
-                return mClosedShapeOuterLayer;
-            }
-            set
-            {
-                mClosedShapeOuterLayer = value;
-            }
+            get => mClosedShapeOuterLayer; set => mClosedShapeOuterLayer = value;
         }
 
         public List<CloseShapeTool> ClosedShapeInnerObjects
         {
-            get
-            {
-                return mClosedShapeInnerObjects;
-            }
-            set
-            {
-                mClosedShapeInnerObjects = value;
-            }
+            get => mClosedShapeInnerObjects; set => mClosedShapeInnerObjects = value;
         }
 
         public List<CloseShapeTool> MarkingShapes
         {
-            get
-            {
-                return mMarkingShapes;
-            }
-            private set
-            {
-                mMarkingShapes = value;
-            }
+            get => mMarkingShapes; private set => mMarkingShapes = value;
         }
 
         public List<CloseShapeTool> OpenShapes
         {
-            get
-            {
-                return mOpenShapes;
-            }
-            private set
-            {
-                mOpenShapes = value;
-            }
+            get => mOpenShapes; private set => mOpenShapes = value;
         }
 
         public List<IDrawObject> CommonCutObjects
         {
-            get
-            {
-                return mCommonCutObjects;
-            }
-            private set
-            {
-                mCommonCutObjects = value;
-            }
+            get => mCommonCutObjects; private set => mCommonCutObjects = value;
         }
     }
 }

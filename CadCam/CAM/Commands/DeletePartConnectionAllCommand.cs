@@ -17,12 +17,12 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetCommand(CommonEnums.eCommandType.None);
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
             List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
-            Dictionary<CAMShapeTool, ConnectedPartInfo> dictionary = new();
-            Dictionary<CAMShapeTool, int> dictionary2 = new();
+            Dictionary<CAMShapeTool, ConnectedPartInfo> dictionary = [];
+            Dictionary<CAMShapeTool, int> dictionary2 = [];
             for (int i = 0; i < selectedCAMShapes.Count; i++)
             {
                 CAMShapeTool camshapeTool_0 = selectedCAMShapes[i];
-                IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault((IPartInfo ipartInfo_0) => string.Equals(ipartInfo_0.Data.ToUpperInvariant(), camshapeTool_0.Data.ToString().ToUpperInvariant()));
+                IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault(ipartInfo_0 => string.Equals(ipartInfo_0.Data.ToUpperInvariant(), camshapeTool_0.Data.ToString().ToUpperInvariant()));
                 if (partInfo == null)
                 {
                     continue;
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.Command
                 KeyValuePair<CAMShapeTool, ConnectedPartInfo> keyValuePair_0 = dictionary.ElementAt(num2);
                 ConnectedPartInfo value = keyValuePair_0.Value;
                 CAMShapeTool key = keyValuePair_0.Key;
-                KeyValuePair<CAMShapeTool, int> keyValuePair = dictionary2.FirstOrDefault((KeyValuePair<CAMShapeTool, int> keyValuePair2) => keyValuePair2.Key == keyValuePair_0.Key);
+                KeyValuePair<CAMShapeTool, int> keyValuePair = dictionary2.FirstOrDefault(keyValuePair2 => keyValuePair2.Key == keyValuePair_0.Key);
                 if (keyValuePair.Key != null)
                 {
                     if (keyValuePair.Value < 0 || keyValuePair.Value >= wPFCamCanvas.ToolPath.Count)
@@ -83,8 +83,8 @@ namespace SteelsCAM.CadCam.Command
                 }
             }
             CurrentCanvas.DataModel.DeleteObject(camshapeTool_0);
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, ((IEnumerable<IDrawObject>)participantCamShapes).ToList());
-            participantCamShapes.ForEach((CAMShapeTool cAMShapeTool2) =>
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. (IEnumerable<IDrawObject>)participantCamShapes]);
+            participantCamShapes.ForEach(cAMShapeTool2 =>
             {
                 cAMShapeTool2.IsSelected = false;
             });
@@ -105,8 +105,8 @@ namespace SteelsCAM.CadCam.Command
                 }
             }
             CurrentCanvas.DataModel.DeleteObject(camshapeTool_0);
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, ((IEnumerable<IDrawObject>)list).ToList());
-            list.ForEach((CAMShapeTool cAMShapeTool) =>
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. (IEnumerable<IDrawObject>)list]);
+            list.ForEach(cAMShapeTool =>
             {
                 cAMShapeTool.IsSelected = false;
             });

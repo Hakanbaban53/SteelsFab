@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
     public class RadiusSlotParameter : IShapeParameter
     {
         [ProtoMember(6, AsReference = true)]
-        private List<IDrawObject> mDrawingObjects = new();
+        private List<IDrawObject> mDrawingObjects = [];
 
         [ProtoMember(1)]
         public UnitPoint CenterPoint { get; set; }
@@ -46,12 +46,12 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                List<UnitPoint> unitPoints = new();
-                DrawingObjects.ForEach((IDrawObject p) =>
+                List<UnitPoint> unitPoints = [];
+                DrawingObjects.ForEach(p =>
                 {
                     unitPoints.AddRange(p.ShapeParam.Points);
                 });
-                return unitPoints.ToArray();
+                return [.. unitPoints];
             }
             set
             {
@@ -77,15 +77,6 @@ namespace SteelsCAM.CadCam
             CenterPoint = centerPoint;
         }
 
-        [ProtoAfterDeserialization]
-        private void OnProtoDeserialized()
-        {
-            if (mDrawingObjects == null)
-            {
-                mDrawingObjects = new List<IDrawObject>();
-            }
-        }
-
         public override void ChangeParameterOrder()
         {
         }
@@ -97,7 +88,7 @@ namespace SteelsCAM.CadCam
         public override void AddOffset(UnitPoint offset)
         {
             CenterPoint += offset;
-            DrawingObjects.ForEach((IDrawObject drawing) =>
+            DrawingObjects.ForEach(drawing =>
             {
                 drawing.ShapeParam.AddOffset(offset);
             });

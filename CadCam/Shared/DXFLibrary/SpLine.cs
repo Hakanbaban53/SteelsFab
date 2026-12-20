@@ -18,174 +18,84 @@ namespace DXFLibrary
         internal double ControlTolerance { get; private init; } = 1e-7;
         internal bool IsPeriodic { get; private init; }
 
-        [CompilerGenerated]
-        private short short_0;
-
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private List<float> list_0;
-
-        [CompilerGenerated]
-        private List<PointF> list_1;
-
-        [CompilerGenerated]
-        private List<float> weightList;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private double double_4;
-
+        [field: CompilerGenerated]
         public short Color
         {
             [CompilerGenerated]
-            get
-            {
-                return short_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                short_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int Degree
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double KnotPointCount
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ControlPointCount
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<float> KnotPoints
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<PointF> ControlPoints
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<float> Weights
         {
             [CompilerGenerated]
-            get
-            {
-                return weightList;
-            }
-            [CompilerGenerated]
-            set
-            {
-                weightList = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionZ
         {
             [CompilerGenerated]
-            get
-            {
-                return double_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public SpLine(short short_1, int int_1, int int_2, int int_3, List<float> list_2, List<PointF> list_3, double double_5, double double_6, double double_7)
@@ -196,7 +106,7 @@ namespace DXFLibrary
             ControlPointCount = int_3;
             KnotPoints = list_2;
             ControlPoints = list_3;
-            Weights = new List<float>();
+            Weights = [];
             ExtrusionX = double_5;
             ExtrusionY = double_6;
             ExtrusionZ = double_7;
@@ -205,9 +115,9 @@ namespace DXFLibrary
         public SpLine(double double_5, int int_1, int int_2, List<float> list_2, List<PointF> list_3, string string_3, double double_6, double double_7, double double_8)
             : this(double_5, list_2, list_3, string_3)
         {
-            method_5(new Data(210, double_6));
-            method_5(new Data(220, double_7));
-            method_5(new Data(230, double_8));
+            _ = method_5(new Data(210, double_6));
+            _ = method_5(new Data(220, double_7));
+            _ = method_5(new Data(230, double_8));
         }
 
         public SpLine(double double_5, List<float> list_2, List<PointF> list_3, string string_3, List<float> weights = null)
@@ -219,10 +129,10 @@ namespace DXFLibrary
                 40, 41, 42, 43, 44, 70, 71, 72, 73, 74,
                 100
             });
-            data.Add(new Data(100, "AcDbSpline"));
-            data.Add(new Data(70, 4));
-            data.Add(new Data(71, double_5));
-            Weights = weights == null ? new List<float>() : new List<float>(weights);
+            _ = data.Add(new Data(100, "AcDbSpline"));
+            _ = data.Add(new Data(70, 4));
+            _ = data.Add(new Data(71, double_5));
+            Weights = weights == null ? [] : [.. weights];
             if (Weights.Count != 0 && Weights.Count != list_3.Count)
             {
                 throw new ArgumentException("A SPLINE weight must be provided for every control point.", nameof(weights));
@@ -258,10 +168,10 @@ namespace DXFLibrary
             const string entity = "SPLINE";
             const int closedFlag = 1;
             const int periodicFlags = 2 | 2048; // Autodesk flag and the flag written by netDxf.
-            List<double> x = new();
-            List<double> y = new();
-            List<double> knots = new();
-            List<double> weights = new();
+            List<double> x = [];
+            List<double> y = [];
+            List<double> knots = [];
+            List<double> weights = [];
             int degree = 0, flags = 0;
             int? declaredKnots = null, declaredControls = null;
             double nx = 0, ny = 0, nz = 1;
@@ -281,7 +191,7 @@ namespace DXFLibrary
                     case "21":
                     case "22":
                     case "23":
-                        reader.ReadFiniteCoordinate(entity, value);
+                        _ = reader.ReadFiniteCoordinate(entity, value);
                         break;
                     case "30":
                     case "31":
@@ -330,9 +240,9 @@ namespace DXFLibrary
 
             int count = x.Count;
             if (degree is < 1 or > SplineParameter.MaxDegree || count <= degree || count != y.Count ||
-                declaredControls.HasValue && count != declaredControls || declaredKnots.HasValue && knots.Count != declaredKnots ||
-                knots.Count != (long)count + degree + 1 || weights.Count != 0 && weights.Count != count ||
-                knotTolerance < 0 || controlTolerance < 0 || nx == 0 && ny == 0 && nz == 0)
+                (declaredControls.HasValue && count != declaredControls) || (declaredKnots.HasValue && knots.Count != declaredKnots) ||
+                knots.Count != (long)count + degree + 1 || (weights.Count != 0 && weights.Count != count) ||
+                knotTolerance < 0 || controlTolerance < 0 || (nx == 0 && ny == 0 && nz == 0))
             {
                 throw InvalidDefinition(line);
             }
@@ -371,12 +281,9 @@ namespace DXFLibrary
 
             int ReadInteger(string value)
             {
-                if (!int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int number) || number < 0)
-                {
-                    throw InvalidDefinition(line);
-                }
-
-                return number;
+                return !int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int number) || number < 0
+                    ? throw InvalidDefinition(line)
+                    : number;
             }
         }
 
@@ -416,7 +323,7 @@ namespace DXFLibrary
             for (int i = 0; i < degree; i++)
             {
                 if (points[i] != points[uniqueCount + i] ||
-                    weights.Count != 0 && weights[i] != weights[uniqueCount + i])
+                    (weights.Count != 0 && weights[i] != weights[uniqueCount + i]))
                 {
                     throw InvalidDefinition(line);
                 }
@@ -433,7 +340,9 @@ namespace DXFLibrary
             }
         }
 
-        internal static InvalidDataException InvalidDefinition(int line) =>
-            new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidSpline"), line));
+        internal static InvalidDataException InvalidDefinition(int line)
+        {
+            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidSpline"), line));
+        }
     }
 }

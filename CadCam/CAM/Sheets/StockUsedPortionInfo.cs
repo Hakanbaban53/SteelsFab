@@ -35,18 +35,17 @@ namespace SteelsCAM.CadCam
             public void method_0(List<UnitPoint> list_1)
             {
                 UsedPortionTool usedPortionTool_0 = new();
-                List<UnitPoint> list = new();
-                list.AddRange(list_1);
+                List<UnitPoint> list = [.. list_1];
                 UnitPoint unitPoint = list.First();
                 UnitPoint unitPoint_ = list.Last();
                 if (!unitPoint.EqualsInPrecision4(unitPoint_))
                 {
                     list.Add(unitPoint);
                 }
-                PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list.ToArray()));
+                PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter([.. list]));
                 CloseShapeTool closeShapeTool_0 = CloseShapeTool.CreateCloseShapeFromDrawObject(polyLine);
                 usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = closeShapeTool_0;
-                stockUsedPortionInfo_0.SheetDrawObjs.ForEach((IDrawObject idrawObject_0) =>
+                stockUsedPortionInfo_0.SheetDrawObjs.ForEach(idrawObject_0 =>
                 {
                     if (closeShapeTool_0.IsPointInside(idrawObject_0.GetPolylinePoints(isAllPoints: false).First()))
                     {
@@ -59,43 +58,26 @@ namespace SteelsCAM.CadCam
         }
 
         [XmlIgnore]
-        private string string_0;
-
-        [XmlIgnore]
         private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private List<List<UnitPoint>> list_1;
 
         [XmlIgnore]
         private List<IDrawObject> SheetDrawObjs
         {
             get
             {
-                if (list_0 == null)
-                {
-                    list_0 = new List<IDrawObject>();
-                }
+                list_0 ??= [];
                 return list_0;
             }
-            set
-            {
-                list_0 = value;
-            }
+
+            set => list_0 = value;
         }
 
+        [field: CompilerGenerated]
         public List<List<UnitPoint>> UsedSheetPoints
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         [XmlIgnore]
@@ -103,17 +85,19 @@ namespace SteelsCAM.CadCam
 
         public StockUsedPortionInfo()
         {
-            UsedSheetPoints = new List<List<UnitPoint>>();
+            UsedSheetPoints = [];
         }
 
         public object Clone()
         {
-            StockUsedPortionInfo stockUsedPortionInfo = new();
-            stockUsedPortionInfo.list_0 = UsedSheetDrawObjs.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
-            stockUsedPortionInfo.UsedSheetPoints = new List<List<UnitPoint>>();
+            StockUsedPortionInfo stockUsedPortionInfo = new()
+            {
+                list_0 = [.. UsedSheetDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone())],
+                UsedSheetPoints = []
+            };
             foreach (List<UnitPoint> usedSheetPoint in UsedSheetPoints)
             {
-                List<UnitPoint> item = usedSheetPoint.Select((UnitPoint unitPoint_0) => new UnitPoint(unitPoint_0)).ToList();
+                List<UnitPoint> item = [.. usedSheetPoint.Select(unitPoint_0 => new UnitPoint(unitPoint_0))];
                 stockUsedPortionInfo.UsedSheetPoints.Add(item);
             }
             return stockUsedPortionInfo;
@@ -121,22 +105,21 @@ namespace SteelsCAM.CadCam
 
         public List<UsedPortionTool> GetUsedPortionTools()
         {
-            List<UsedPortionTool> list_0 = new();
-            UsedSheetPoints.ForEach((List<UnitPoint> collection) =>
+            List<UsedPortionTool> list_0 = [];
+            UsedSheetPoints.ForEach(collection =>
             {
                 UsedPortionTool usedPortionTool_0 = new();
-                List<UnitPoint> list = new();
-                list.AddRange(collection);
+                List<UnitPoint> list = [.. collection];
                 UnitPoint unitPoint = list.First();
                 UnitPoint unitPoint_ = list.Last();
                 if (!unitPoint.EqualsInPrecision4(unitPoint_))
                 {
                     list.Add(unitPoint);
                 }
-                PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list.ToArray()));
+                PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter([.. list]));
                 CloseShapeTool closeShapeTool_0 = CloseShapeTool.CreateCloseShapeFromDrawObject(polyLine);
                 usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = closeShapeTool_0;
-                SheetDrawObjs.ForEach((IDrawObject idrawObject_0) =>
+                SheetDrawObjs.ForEach(idrawObject_0 =>
                 {
                     if (closeShapeTool_0.IsPointInside(idrawObject_0.GetPolylinePoints(isAllPoints: false).First()))
                     {
@@ -151,7 +134,7 @@ namespace SteelsCAM.CadCam
 
         public List<IDrawObject> GetUsedSheetDrawObjs()
         {
-            return SheetDrawObjs.ToList();
+            return [.. SheetDrawObjs];
         }
 
         public bool Save()
@@ -166,9 +149,10 @@ namespace SteelsCAM.CadCam
 
         public static StockUsedPortionInfo CreateNew(List<IDrawObject> list_2, List<List<UnitPoint>> list_3)
         {
-            StockUsedPortionInfo stockUsedPortionInfo = new();
-            stockUsedPortionInfo.list_0 = new List<IDrawObject>();
-            stockUsedPortionInfo.list_0.AddRange(list_2);
+            StockUsedPortionInfo stockUsedPortionInfo = new()
+            {
+                list_0 = [.. list_2]
+            };
             stockUsedPortionInfo.UsedSheetPoints.AddRange(list_3);
             return stockUsedPortionInfo;
         }

@@ -11,20 +11,20 @@ namespace SteelsCAM.CadCam
     public class DimensionParameter : IShapeParameter
     {
         [ProtoMember(1)]
-        private double ArrowLength;
+        private readonly double ArrowLength;
 
         [ProtoMember(2)]
-        private double HalfArrowLength;
+        private readonly double HalfArrowLength;
 
         [ProtoMember(3)]
-        private double TextFontSize;
+        private readonly double TextFontSize;
 
 #pragma warning disable CS0414 // Written to and read back by protobuf-net only.
         [ProtoMember(4)]
-        private double ArrowAngle;
+        private readonly double ArrowAngle;
 
         [ProtoMember(5)]
-        private double ConnectingLineMinLength;
+        private readonly double ConnectingLineMinLength;
 #pragma warning restore CS0414
 
         [ProtoMember(17, AsReference = true)]
@@ -65,10 +65,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[3] { DimensionReferencePoint1, DimensionLocationPoint, DimensionReferencePoint2 };
-            }
+            get => [DimensionReferencePoint1, DimensionLocationPoint, DimensionReferencePoint2];
             set
             {
             }
@@ -83,7 +80,7 @@ namespace SteelsCAM.CadCam
             TextFontSize = 10.0;
             ArrowAngle = 30.0;
             ConnectingLineMinLength = 10.0;
-            AssociatedIDrawObjects = new List<string>();
+            AssociatedIDrawObjects = [];
             ArrowLength = 2.5 * CommonConstants.MMScan;
             HalfArrowLength = ArrowLength / 2.0;
             TextFontSize = 10.0 * CommonConstants.MMScan;
@@ -96,8 +93,8 @@ namespace SteelsCAM.CadCam
             DimensionReferencePoint1 = dimensionReferencePoint1;
             DimensionReferencePoint2 = dimensionReferencePoint2;
             DimensionLocationPoint = dimensionLocationPoint;
-            DimensionObjects = new List<IDrawObject>();
-            action = (IDrawObject s) =>
+            DimensionObjects = [];
+            action = s =>
             {
                 DimensionObjects.Add(s.Clone());
             };
@@ -145,8 +142,8 @@ namespace SteelsCAM.CadCam
             Object1 = object1;
             Object2 = object2;
             DimensionLocationPoint = dimensionLocationPoint;
-            DimensionObjects = new List<IDrawObject>();
-            action = (IDrawObject s) =>
+            DimensionObjects = [];
+            action = s =>
             {
                 DimensionObjects.Add(s.Clone());
             };
@@ -174,12 +171,12 @@ namespace SteelsCAM.CadCam
         {
             Object1 = object1;
             DimensionLocationPoint = dimensionLocationPoint;
-            DimensionObjects = new List<IDrawObject>();
+            DimensionObjects = [];
             if (dimensionObjects.Count > 0 && dimensionObjects[0] == null)
             {
                 dimensionObjects.Clear();
             }
-            dimensionObjects.ForEach((IDrawObject s) =>
+            dimensionObjects.ForEach(s =>
             {
                 DimensionObjects.Add(s.Clone());
             });
@@ -227,7 +224,7 @@ namespace SteelsCAM.CadCam
             DimensionReferencePoint1 += offset;
             DimensionReferencePoint2 += offset;
             DimensionLocationPoint += offset;
-            DimensionObjects.ForEach((IDrawObject drawing) =>
+            DimensionObjects.ForEach(drawing =>
             {
                 drawing.ShapeParam.AddOffset(offset);
             });
@@ -260,7 +257,7 @@ namespace SteelsCAM.CadCam
 
         private List<IDrawObject> GetDimensionObjects()
         {
-            List<IDrawObject> result = new();
+            List<IDrawObject> result = [];
             UnitPoint dimensionReferencePoint = DimensionReferencePoint1;
             UnitPoint dimensionReferencePoint2 = DimensionReferencePoint2;
             IDrawObject @object = Object1;
@@ -287,7 +284,9 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        internal Avalonia.Size GetTextSize(string text, double fontSize) =>
-            CommonDimensionHelper.GetTextSize(text, fontSize);
+        internal Avalonia.Size GetTextSize(string text, double fontSize)
+        {
+            return CommonDimensionHelper.GetTextSize(text, fontSize);
+        }
     }
 }

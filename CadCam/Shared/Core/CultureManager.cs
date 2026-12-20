@@ -6,38 +6,20 @@ namespace SteelsCAM.CadCam
 {
     public class CultureManager
     {
-        [CompilerGenerated]
-        private CultureInfo cultureInfo_0;
-
-        [CompilerGenerated]
-        private CultureInfo cultureInfo_1;
-
+        [field: CompilerGenerated]
         private CultureInfo Culture
         {
             [CompilerGenerated]
-            get
-            {
-                return cultureInfo_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                cultureInfo_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private CultureInfo UICulture
         {
             [CompilerGenerated]
-            get
-            {
-                return cultureInfo_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                cultureInfo_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public void SetCultureToEnUS()

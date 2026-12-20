@@ -6,23 +6,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoRotateDimensionSingle : IUndoRedoBase
+    public class UndoRedoRotateDimensionSingle(string string_0, double double_0, UnitPoint unitPoint_0) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly double _degree;
+        private readonly double _degree = double_0;
 
         [ProtoMember(2)]
-        private readonly UnitPoint _referencePoint;
+        private readonly UnitPoint _referencePoint = unitPoint_0;
 
         [ProtoMember(3)]
-        private readonly string _shapeId;
-
-        public UndoRedoRotateDimensionSingle(string string_0, double double_0, UnitPoint unitPoint_0)
-        {
-            _shapeId = string_0;
-            _degree = double_0;
-            _referencePoint = unitPoint_0;
-        }
+        private readonly string _shapeId = string_0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -49,7 +42,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private CompositeDimensionTool method_0(ICanvas icanvas_0)
         {
-            return icanvas_0.DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().FirstOrDefault((CompositeDimensionTool dimensionToolV7_0) => _shapeId.Contains(dimensionToolV7_0.Id));
+            return icanvas_0.DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().FirstOrDefault(dimensionToolV7_0 => _shapeId.Contains(dimensionToolV7_0.Id));
         }
 
     }

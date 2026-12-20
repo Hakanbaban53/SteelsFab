@@ -40,7 +40,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Activated += (_, _) => IsHidden = false;
         }
 
-        internal bool ShowModal() => Form.ShowModal();
+        internal bool ShowModal()
+        {
+            return Form.ShowModal();
+        }
 
         private bool ShowNative()
         {
@@ -68,7 +71,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Activate();
                 if (focusTarget != null && GetTopLevel(focusTarget) == this)
                 {
-                    focusTarget.Focus(NavigationMethod.Tab);
+                    _ = focusTarget.Focus(NavigationMethod.Tab);
                 }
             }, DispatcherPriority.Input);
         }
@@ -81,7 +84,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Close();
             }
         }
-        public bool IsValid() => Form.IsValid();
-        public void UpdateAllSelectedItems() => Form.UpdateAllSelectedItems();
+        public bool IsValid()
+        {
+            return Form.IsValid();
+        }
+
+        public void UpdateAllSelectedItems()
+        {
+            Form.UpdateAllSelectedItems();
+        }
     }
 }

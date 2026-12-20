@@ -8,57 +8,32 @@ namespace SteelsCAM.CadCam
         [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
         [Browsable(false)]
         [LocalizedDescription("Start_Point_of_Line")]
         [LocalizedDisplayName("StartPoint")]
         public UnitPoint StartPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDisplayName("Angle")]
         public double Angle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDisplayName("Length")]
         public double Length
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public LineInputDialog(UnitPoint unitPoint_1)

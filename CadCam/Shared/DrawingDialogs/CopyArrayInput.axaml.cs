@@ -50,16 +50,30 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadParameters();
         }
 
-        private void btnNo_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnNo_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
-        private void btnYes_Click(object sender, RoutedEventArgs e) => Apply(pickCenter: false);
+        private void btnYes_Click(object sender, RoutedEventArgs e)
+        {
+            Apply(pickCenter: false);
+        }
 
-        private void btnPickCenterPoint_Click(object sender, RoutedEventArgs e) => Apply(pickCenter: true);
+        private void btnPickCenterPoint_Click(object sender, RoutedEventArgs e)
+        {
+            Apply(pickCenter: true);
+        }
 
-        internal void FocusFirstValue() =>
-            (radioAsRectangularArray.IsChecked == true ? txtRowQuantity : txtPartQuantity).Focus();
+        internal void FocusFirstValue()
+        {
+            _ = (radioAsRectangularArray.IsChecked == true ? txtRowQuantity : txtPartQuantity).Focus();
+        }
 
-        internal void FocusCancel() => btnNo.Focus();
+        internal void FocusCancel()
+        {
+            _ = btnNo.Focus();
+        }
 
         internal void UpdatePickedCenter()
         {
@@ -99,7 +113,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (Classes.Contains("touch") && e.HeightChanged &&
                 TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is TextBox field)
             {
-                Dispatcher.UIThread.Post(() => field.BringIntoView(), DispatcherPriority.Loaded);
+                Dispatcher.UIThread.Post(field.BringIntoView, DispatcherPriority.Loaded);
             }
         }
 
@@ -173,7 +187,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private bool IsQuantity(TextBox field) => field == txtRowQuantity || field == txtColumnQuantity || field == txtPartQuantity;
+        private bool IsQuantity(TextBox field)
+        {
+            return field == txtRowQuantity || field == txtColumnQuantity || field == txtPartQuantity;
+        }
 
         private void NumericField_TextInput(object sender, TextInputEventArgs e)
         {

@@ -4,38 +4,20 @@ namespace SteelsCAM.CadCam
 {
     public class BevelDAngleRange
     {
-        [CompilerGenerated]
-        private static double double_0;
-
-        [CompilerGenerated]
-        private static double double_1;
-
+        [field: CompilerGenerated]
         public static double Min
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
+        [field: CompilerGenerated]
         public static double Max
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
         static BevelDAngleRange()

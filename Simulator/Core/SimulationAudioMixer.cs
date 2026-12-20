@@ -10,7 +10,7 @@ namespace SteelsCAM.Simulator
     {
         internal static SimulationAudioCue[] FromTimeline(IReadOnlyList<TimelineStep> steps)
         {
-            List<SimulationAudioCue> cues = new();
+            List<SimulationAudioCue> cues = [];
             PlaybackSound previous = PlaybackSound.Silent;
             foreach (TimelineStep step in steps)
             {
@@ -39,7 +39,7 @@ namespace SteelsCAM.Simulator
                     cues.Add(cue);
                 }
             }
-            return cues.ToArray();
+            return [.. cues];
         }
     }
 
@@ -59,7 +59,10 @@ namespace SteelsCAM.Simulator
         private double release;
         private double level;
 
-        internal void Reset() => activeCue = null;
+        internal void Reset()
+        {
+            activeCue = null;
+        }
 
         internal void Render(Span<short> buffer, ReadOnlySpan<SimulationAudioCue> cues,
             TimeSpan position, double speed, double volume)

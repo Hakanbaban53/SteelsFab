@@ -5,13 +5,8 @@ using Avalonia.Media;
 
 namespace SteelsCAM.CadCam
 {
-    public class InformerCamLayerGeometry : CamLayerGeometryBase
+    public class InformerCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0) : CamLayerGeometryBase(target, canvas, icanvasLayer_0)
     {
-        public InformerCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
-            : base(target, canvas, icanvasLayer_0)
-        {
-        }
-
         public override void Draw()
         {
             CanvasRenderTarget renderTargetD2D = renderTarget;
@@ -66,12 +61,14 @@ namespace SteelsCAM.CadCam
             DrawGuideObjects();
         }
 
-        private IEnumerable<CamGeometry> GetParts() =>
-            GetGeometrySnapshot().Where(shape => shape.CamShape is not UsedPortionTool || shape.CloseShape == null);
+        private IEnumerable<CamGeometry> GetParts()
+        {
+            return GetGeometrySnapshot().Where(shape => shape.CamShape is not UsedPortionTool || shape.CloseShape == null);
+        }
 
         private void DrawParts(DrawingContext context, DisplayColors colors, float strokeWidth, IEnumerable<CamGeometry> shapes)
         {
-            Dictionary<string, IBrush> palette = new();
+            Dictionary<string, IBrush> palette = [];
             foreach (CamGeometry shape in shapes)
             {
                 CAMShapeTool part = shape.CamShape;

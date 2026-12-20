@@ -9,157 +9,76 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ModifyLoopCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_1;
-
-        [CompilerGenerated]
-        private BevelCuttingType bevelCuttingType_0;
-
-        [CompilerGenerated]
-        private CAMShapeTool camshapeTool_0;
-
-        [CompilerGenerated]
-        private CloseShapeTool closeShapeTool_0;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_2;
-
-        [CompilerGenerated]
-        private CloseShapeTool closeShapeTool_1;
-
-        [CompilerGenerated]
-        private CloseShapeTool closeShapeTool_2;
-
-        [CompilerGenerated]
-        private SelectedLeadPoint selectedLeadPoint_0;
-
+        [field: CompilerGenerated]
         private List<IDrawObject> CloseShapeLoop
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private List<IDrawObject> LeadPointLoop
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private BevelCuttingType BevelType
         {
             [CompilerGenerated]
-            get
-            {
-                return bevelCuttingType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bevelCuttingType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private CAMShapeTool TargetCamShape
         {
             [CompilerGenerated]
-            get
-            {
-                return camshapeTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                camshapeTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private CloseShapeTool TargetCloseShape
         {
             [CompilerGenerated]
-            get
-            {
-                return closeShapeTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                closeShapeTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private List<IDrawObject> OldSideDrawingObjects
         {
             [CompilerGenerated]
-            get
-            {
-                return list_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private CloseShapeTool OldTopBevelCloseShape
         {
             [CompilerGenerated]
-            get
-            {
-                return closeShapeTool_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                closeShapeTool_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private CloseShapeTool OldBottomBevelCloseShape
         {
             [CompilerGenerated]
-            get
-            {
-                return closeShapeTool_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                closeShapeTool_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public SelectedLeadPoint FoundLeadPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return selectedLeadPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                selectedLeadPoint_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public ModifyLoopCommand()
@@ -344,15 +263,9 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return null;
                 }
-                CloseShapeTool closeShapeTool2;
-                if (@class.BevelCuttingType_0 == BevelCuttingType.Side)
-                {
-                    closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true);
-                }
-                else
-                {
-                    closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true);
-                }
+                CloseShapeTool closeShapeTool2 = @class.BevelCuttingType_0 == BevelCuttingType.Side
+                    ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true)
+                    : ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true);
                 OldSideDrawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
                 OldTopBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
                 OldBottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
@@ -361,11 +274,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = class2.UnitPoint_0;
                 List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
                 List<IDrawObject> clickedLoop = LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint);
-                if (clickedLoop != null && clickedLoop.Count != 0 && clickedLoop.Count >= 3)
-                {
-                    return clickedLoop;
-                }
-                return null;
+                return clickedLoop != null && clickedLoop.Count != 0 && clickedLoop.Count >= 3 ? clickedLoop : null;
             }
             return null;
         }
@@ -390,7 +299,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return null;
             }
-            if (!(FoundLeadPoint.LeadPoint is BevelCloseShapeLeadPoint) && !(FoundLeadPoint.LeadPoint is LastCutCloseShapeLeadPoint) && !(FoundLeadPoint.LeadPoint is MicroJointCloseShapeLeadPoint) && !(FoundLeadPoint.LeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint) && !(FoundLeadPoint.LeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint))
+            if (FoundLeadPoint.LeadPoint is not BevelCloseShapeLeadPoint and not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)
             {
                 _ = FoundLeadPoint.LeadPoint.Type;
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
@@ -407,11 +316,7 @@ namespace SteelsCAM.CadCam.Command
                 return null;
             }
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(closeShapeTool);
-            if (loops != null && loops.Count != 0)
-            {
-                return LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint);
-            }
-            return null;
+            return loops != null && loops.Count != 0 ? LoopHelper.GetClickedLoop(wpfcamCanvas_0, loops, MousePoint) : null;
         }
 
         private void method_4(CamCanvas wpfcamCanvas_0)
@@ -425,7 +330,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, (FoundLeadPoint != null) ? FoundLeadPoint.LeadPoint : null));
+                    wpfcamCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoBevelOffsetExtended(TargetCamShape.UniqueID, TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Id, OldTopBevelCloseShape, OldBottomBevelCloseShape, OldSideDrawingObjects, FoundLeadPoint?.LeadPoint));
                 }
                 TargetCamShape.InvalidateOverlayGeometry();
                 TargetCamShape.CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();

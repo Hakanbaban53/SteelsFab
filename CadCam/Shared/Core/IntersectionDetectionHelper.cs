@@ -21,11 +21,7 @@ namespace SteelsCAM.CadCam
             {
                 return IntersectionResult.NoIntersection;
             }
-            if (!double_2.LessThanInP4(Math.Abs(double_0 - double_1)))
-            {
-                return IntersectionResult.Intersection;
-            }
-            return IntersectionResult.IsInside;
+            return !double_2.LessThanInP4(Math.Abs(double_0 - double_1)) ? IntersectionResult.Intersection : IntersectionResult.IsInside;
         }
     }
 }

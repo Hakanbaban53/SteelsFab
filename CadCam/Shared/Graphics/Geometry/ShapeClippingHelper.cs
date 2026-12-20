@@ -34,12 +34,9 @@ namespace SteelsCAM.CadCam.CAMHelper
             using SKPath firstPath = CreatePolygon(first, origin);
             using SKPath secondPath = CreatePolygon(second, origin);
             using SKPath result = firstPath.Op(secondPath, SKPathOp.Union);
-            if (result == null)
-            {
-                throw new InvalidOperationException("Could not combine the stock sheet contours.");
-            }
-
-            return GetContours(result, Matrix.CreateTranslation(origin.XWhole, origin.YWhole));
+            return result == null
+                ? throw new InvalidOperationException("Could not combine the stock sheet contours.")
+                : GetContours(result, Matrix.CreateTranslation(origin.XWhole, origin.YWhole));
         }
 
         internal static SKPath Rectangle(Rect bounds)
@@ -68,8 +65,10 @@ namespace SteelsCAM.CadCam.CAMHelper
             }
         }
 
-        internal static IPreparedGeometry PrepareRegion(SKPath path) =>
-            PreparedGeometryFactory.Prepare(ToPolygonalRegion(path));
+        internal static IPreparedGeometry PrepareRegion(SKPath path)
+        {
+            return PreparedGeometryFactory.Prepare(ToPolygonalRegion(path));
+        }
 
         internal static Region CreateRegion(CanvasContour contour, double tolerance)
         {
@@ -100,19 +99,18 @@ namespace SteelsCAM.CadCam.CAMHelper
 
             bool contains = relation.IsContains();
             bool within = relation.IsWithin();
-            if (contains == within)
-            {
-                return ContourRelation.Overlaps;
-            }
-
-            return contains ? ContourRelation.Contains : ContourRelation.Within;
+            return contains == within ? ContourRelation.Overlaps : contains ? ContourRelation.Contains : ContourRelation.Within;
         }
 
-        internal static bool ContainsPoint(Region region, Avalonia.Point point, double boundaryTolerance) =>
-            region.IsWithinDistance(RegionFactory.CreatePoint(new Coordinate(point.X, point.Y)), boundaryTolerance);
+        internal static bool ContainsPoint(Region region, Avalonia.Point point, double boundaryTolerance)
+        {
+            return region.IsWithinDistance(RegionFactory.CreatePoint(new Coordinate(point.X, point.Y)), boundaryTolerance);
+        }
 
-        internal static Region CircleRegion(Avalonia.Point center, double radius) =>
-            RegionFactory.CreatePoint(new Coordinate(center.X, center.Y)).Buffer(radius, 32);
+        internal static Region CircleRegion(Avalonia.Point center, double radius)
+        {
+            return RegionFactory.CreatePoint(new Coordinate(center.X, center.Y)).Buffer(radius, 32);
+        }
 
         internal static bool ContainsLead(IPreparedGeometry sheet, CanvasContour contour)
         {
@@ -129,16 +127,11 @@ namespace SteelsCAM.CadCam.CAMHelper
 
         private static Region ToPolygonalRegion(SKPath path, double tolerance = 0.001)
         {
-            using SKPath boundary = path.Simplify();
-            if (boundary == null)
-            {
-                throw new InvalidOperationException("Could not resolve the stock contours.");
-            }
-
+            using SKPath boundary = path.Simplify() ?? throw new InvalidOperationException("Could not resolve the stock contours.");
             Polygonizer polygonizer = new();
             foreach (List<Avalonia.Point> contour in TextHelper.FlattenOutline(boundary, Matrix.Identity, tolerance))
             {
-                polygonizer.Add(RegionFactory.CreateLineString(contour.Select(point => new Coordinate(point.X, point.Y)).ToArray()));
+                polygonizer.Add(RegionFactory.CreateLineString([.. contour.Select(point => new Coordinate(point.X, point.Y))]));
             }
 
             IEnumerable<Region> regions = polygonizer.GetPolygons().Where(polygon =>
@@ -185,22 +178,21 @@ namespace SteelsCAM.CadCam.CAMHelper
             return remainder is { IsEmpty: false };
         }
 
-        internal static Geometry ToGeometry(SKPath path) =>
-            path.IsEmpty ? new StreamGeometry() :
+        internal static Geometry ToGeometry(SKPath path)
+        {
+            return path.IsEmpty ? new StreamGeometry() :
                 Geometry.Parse((path.FillType == SKPathFillType.EvenOdd ? "F0 " : "F1 ") + path.ToSvgPathData());
+        }
 
-        internal static List<List<UnitPoint>> GetStockContours(SKPath path, double scale = 1) =>
-            GetContours(path, Matrix.CreateScale(scale, -scale));
+        internal static List<List<UnitPoint>> GetStockContours(SKPath path, double scale = 1)
+        {
+            return GetContours(path, Matrix.CreateScale(scale, -scale));
+        }
 
         internal static double GetArea(SKPath path)
         {
             using SKPath simplified = path.Simplify();
-            using SKPath winding = simplified?.ToWinding();
-            if (winding == null)
-            {
-                throw new InvalidOperationException("Could not measure the stock sheet contour.");
-            }
-
+            using SKPath winding = (simplified?.ToWinding()) ?? throw new InvalidOperationException("Could not measure the stock sheet contour.");
             double twiceArea = 0;
             foreach (List<Avalonia.Point> contour in TextHelper.FlattenOutline(winding, Matrix.Identity))
             {
@@ -215,15 +207,15 @@ namespace SteelsCAM.CadCam.CAMHelper
             return Math.Abs(twiceArea) / 2;
         }
 
-        private static List<List<UnitPoint>> GetContours(SKPath path, Matrix transform) =>
-            TextHelper.FlattenOutline(path, transform)
-                .Select(contour => contour.Select(point => new UnitPoint(Math.Round(point.X, 3), Math.Round(point.Y, 3))).ToList())
-                .ToList();
+        private static List<List<UnitPoint>> GetContours(SKPath path, Matrix transform)
+        {
+            return [.. TextHelper.FlattenOutline(path, transform).Select(contour => contour.Select(point => new UnitPoint(Math.Round(point.X, 3), Math.Round(point.Y, 3))).ToList())];
+        }
 
         private static SKPath CreatePolygon(UnitPoint[] points, UnitPoint origin)
         {
-            SKPoint[] vertices = points.Select(point => new SKPoint(
-                (float)(point.XWhole - origin.XWhole), (float)(point.YWhole - origin.YWhole))).ToArray();
+            SKPoint[] vertices = [.. points.Select(point => new SKPoint(
+                (float)(point.XWhole - origin.XWhole), (float)(point.YWhole - origin.YWhole)))];
             SKPath polygon = new() { FillType = SKPathFillType.EvenOdd };
             polygon.AddPoly(vertices, close: true);
             return polygon;

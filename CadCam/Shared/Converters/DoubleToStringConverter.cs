@@ -21,45 +21,25 @@ namespace SteelsCAM.CadCam.Converters
         {
             if (object_0 is string)
             {
-                if (!IsDoubleRealNumber(object_0 as string))
-                {
-                    return double.NaN;
-                }
-                return object_0.ConvertToDoubleSafe().RoundToThreePrecision();
+                return !IsDoubleRealNumber(object_0 as string) ? double.NaN : object_0.ConvertToDoubleSafe().RoundToThreePrecision();
             }
             double num = object_0.ConvertToDoubleSafe().RoundToThreePrecision();
-            if (!double.IsInfinity(num) && !double.IsNaN(num))
-            {
-                return num;
-            }
-            return double.NaN;
+            return !double.IsInfinity(num) && !double.IsNaN(num) ? num : double.NaN;
         }
 
         private object method_1(object object_0)
         {
             if (object_0 is string)
             {
-                if (!IsDoubleRealNumber(object_0 as string))
-                {
-                    return MixedValueConverter.Label;
-                }
-                return object_0.ConvertToDoubleSafe().RoundToThreePrecision();
+                return !IsDoubleRealNumber(object_0 as string) ? MixedValueConverter.Label : object_0.ConvertToDoubleSafe().RoundToThreePrecision();
             }
             double num = object_0.ConvertToDoubleSafe().RoundToThreePrecision();
-            if (!double.IsInfinity(num) && !double.IsNaN(num))
-            {
-                return num;
-            }
-            return MixedValueConverter.Label;
+            return !double.IsInfinity(num) && !double.IsNaN(num) ? num : MixedValueConverter.Label;
         }
 
         public bool IsDoubleRealNumber(string string_1)
         {
-            if (double.TryParse(string_1, out double result) && !double.IsNaN(result))
-            {
-                return !double.IsInfinity(result);
-            }
-            return false;
+            return double.TryParse(string_1, out double result) && !double.IsNaN(result) && !double.IsInfinity(result);
         }
     }
 }

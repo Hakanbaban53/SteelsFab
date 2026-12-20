@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (CurrentOperationStatus)
                 {
                     case CommandEnums.CommandStatus.CopyMove:
-                        CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
+                        _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
                         break;
                     case CommandEnums.CommandStatus.CopyEnd:
                         CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.Command
                         CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
+                        _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                         CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Command
                         CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
+                        _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                         CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
-                Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                _ = Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return false;
             }

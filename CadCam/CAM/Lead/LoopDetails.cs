@@ -6,105 +6,53 @@ namespace SteelsCAM.CadCam
     public class LoopDetails
     {
         [CompilerGenerated]
-        private IDrawObject idrawObject_0;
-
-        [CompilerGenerated]
-        private IDrawObject idrawObject_1;
-
-        [CompilerGenerated]
-        private IDrawObject idrawObject_2;
-
-        [CompilerGenerated]
-        private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
+        [field: CompilerGenerated]
         public IDrawObject FirstLoopObject
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public IDrawObject LastLoopObject
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public IDrawObject CuttingObject
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<IDrawObject> Loop
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int Index
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UnitPoint MeetPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
     }
 }

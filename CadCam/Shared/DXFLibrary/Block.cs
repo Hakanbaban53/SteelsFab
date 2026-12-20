@@ -9,21 +9,12 @@ namespace DXFLibrary
 {
     public class Block : Element
     {
-        [CompilerGenerated]
-        private string string_2;
-
+        [field: CompilerGenerated]
         public string BlockName
         {
             [CompilerGenerated]
-            get
-            {
-                return string_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         internal UnitPoint BasePoint => new(Convert.ToDouble(method_10(10).data), Convert.ToDouble(method_10(20).data));
@@ -48,7 +39,7 @@ namespace DXFLibrary
         {
             if (data.Count == 0)
             {
-                elements.Add(entity_0);
+                _ = elements.Add(entity_0);
             }
             else
             {
@@ -67,7 +58,7 @@ namespace DXFLibrary
             }
             else
             {
-                data.Add(new Data(8, string_3));
+                _ = data.Add(new Data(8, string_3));
             }
         }
 
@@ -130,7 +121,7 @@ namespace DXFLibrary
                     Entity entity = Entity.ReadEntity(reader);
                     if (entity != null)
                     {
-                        block.method_0(entity);
+                        _ = block.method_0(entity);
                     }
                 }
                 else

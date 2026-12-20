@@ -9,9 +9,11 @@ namespace SteelsCAM.CadCam.CAM.Parts
     {
         public override object Clone()
         {
-            NormalCommonCut normalCommonCut = new();
-            normalCommonCut.ModifiedShape = ModifiedShape.Clone() as CAMShapeTool;
-            normalCommonCut.OriginalShape = OriginalShape.Clone() as CAMShapeTool;
+            NormalCommonCut normalCommonCut = new()
+            {
+                ModifiedShape = ModifiedShape.Clone() as CAMShapeTool,
+                OriginalShape = OriginalShape.Clone() as CAMShapeTool
+            };
             return normalCommonCut;
         }
     }

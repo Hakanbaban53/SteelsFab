@@ -26,8 +26,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                 return false;
             }
 
-            List<SinglePartInfo> entries = parts.Select(part => cam.PartsCollection.OfType<SinglePartInfo>()
-                .SingleOrDefault(current => current.Part.Id == part.Part.Id)).ToList();
+            List<SinglePartInfo> entries = [.. parts.Select(part => cam.PartsCollection.OfType<SinglePartInfo>()
+                .SingleOrDefault(current => current.Part.Id == part.Part.Id))];
             if (entries.Any(part => part == null || part.NestedParts != 0 || part.DependentParts is { Count: > 0 }))
             {
                 return false;
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             parts = entries;
             foreach (SinglePartInfo part in parts)
             {
-                cam.PartsCollection.Remove(part);
+                _ = cam.PartsCollection.Remove(part);
             }
 
             cam.IsDirty = true;

@@ -17,7 +17,7 @@ namespace SteelsCAM.Tests
 
             (double X, double Y)? density = JpegDensity.Read(stream);
 
-            Assert.NotNull(density);
+            _ = Assert.NotNull(density);
             Assert.Equal(x, density.Value.X, 4);
             Assert.Equal(y, density.Value.Y, 4);
         }

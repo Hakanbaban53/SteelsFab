@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam
     {
         public static List<IDrawObject> ExtractIDrawObjects(IEnumerable<RTreeNode> ienumerable_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             if (ienumerable_0.IsNullOrEmpty())
             {
                 return list;

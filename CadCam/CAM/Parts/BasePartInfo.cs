@@ -46,10 +46,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual bool Exclude
         {
-            get
-            {
-                return _isExcluded;
-            }
+            get => _isExcluded;
             set
             {
                 _isExcluded = value;
@@ -59,22 +56,12 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual bool IsVisible
         {
-            get
-            {
-                return _isVisible;
-            }
-            set
-            {
-                _isVisible = value;
-            }
+            get => _isVisible; set => _isVisible = value;
         }
 
         public virtual int TotalParts
         {
-            get
-            {
-                return _totalParts;
-            }
+            get => _totalParts;
             set
             {
                 _totalParts = value;
@@ -85,10 +72,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual int NestedParts
         {
-            get
-            {
-                return _nestedParts;
-            }
+            get => _nestedParts;
             set
             {
                 _nestedParts = value;
@@ -99,10 +83,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual string Title
         {
-            get
-            {
-                return _title;
-            }
+            get => _title;
             set
             {
                 _title = value;
@@ -112,10 +93,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual string DrawingFillColor
         {
-            get
-            {
-                return _drawingFillColor;
-            }
+            get => _drawingFillColor;
             set
             {
                 _drawingFillColor = value;
@@ -125,10 +103,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual string Data
         {
-            get
-            {
-                return _data;
-            }
+            get => _data;
             set
             {
                 _data = value;
@@ -138,22 +113,12 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual string BackgroundString
         {
-            get
-            {
-                return _backgroundString;
-            }
-            set
-            {
-                _backgroundString = value;
-            }
+            get => _backgroundString; set => _backgroundString = value;
         }
 
         public virtual IDrawObject Part
         {
-            get
-            {
-                return _part;
-            }
+            get => _part;
             set
             {
                 _part = value;
@@ -163,10 +128,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual Dictionary<IPartInfo, int> ParentParts
         {
-            get
-            {
-                return _parentParts;
-            }
+            get => _parentParts;
             set
             {
                 _parentParts = value;
@@ -176,10 +138,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public virtual HashSet<IPartInfo> DependentParts
         {
-            get
-            {
-                return _dependentParts;
-            }
+            get => _dependentParts;
             set
             {
                 _dependentParts = value;
@@ -194,10 +153,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public void RaisePropertyChanged(string string_0)
         {
-            if (PropertyChanged != null)
-            {
-                PropertyChanged(this, new PropertyChangedEventArgs(string_0));
-            }
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string_0));
         }
 
         public virtual void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount)

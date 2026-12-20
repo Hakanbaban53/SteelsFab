@@ -10,11 +10,7 @@ namespace SteelsCAM.CadCam
             {
                 return 0;
             }
-            if (x > y)
-            {
-                return 1;
-            }
-            return -1;
+            return x > y ? 1 : -1;
         }
     }
 }

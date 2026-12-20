@@ -11,7 +11,7 @@ namespace SteelsCAM.Simulator
 
         internal readonly record struct Vertex(double X, double Y, double Z);
 
-        internal static IReadOnlyList<int> Indices { get; } = Array.AsReadOnly(new[] { 2, 1, 0, 0, 3, 2 });
+        internal static IReadOnlyList<int> Indices { get; } = Array.AsReadOnly([2, 1, 0, 0, 3, 2]);
 
         internal static SceneMesh Create(double width, double height, double thickness)
         {

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using ProtoBuf;
 
 namespace SteelsCAM.CadCam
 {
@@ -15,10 +14,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("PolylinePoints")]
         public List<UnitPoint> PolylinePoints
         {
-            get
-            {
-                return mlstPolyLinePoints;
-            }
+            get => mlstPolyLinePoints;
             set
             {
                 mlstPolyLinePoints = value;
@@ -37,10 +33,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("Points_of_Polyline")]
         public override UnitPoint[] Points
         {
-            get
-            {
-                return PolylinePoints.ToArray();
-            }
+            get => [.. PolylinePoints];
             set
             {
                 PolylinePoints.Clear();
@@ -65,17 +58,8 @@ namespace SteelsCAM.CadCam
         }
 
         public PolyLineParameter(PolyLineParameter P1)
-            : this(P1.PolylinePoints.ToArray())
+            : this([.. P1.PolylinePoints])
         {
-        }
-
-        [ProtoAfterDeserialization]
-        private void OnProtoDeserialized()
-        {
-            if (mlstPolyLinePoints == null)
-            {
-                mlstPolyLinePoints = new List<UnitPoint>();
-            }
         }
 
         public override void AddOffset(UnitPoint offset)

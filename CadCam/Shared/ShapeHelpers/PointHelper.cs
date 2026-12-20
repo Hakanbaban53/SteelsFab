@@ -72,27 +72,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return CommonEnums.PointDirection.CW;
             }
-            if (num < 0.0)
-            {
-                return CommonEnums.PointDirection.CCW;
-            }
-            return CommonEnums.PointDirection.Collinear;
+            return num < 0.0 ? CommonEnums.PointDirection.CCW : CommonEnums.PointDirection.Collinear;
         }
 
         public static void SwapPoints(ref UnitPoint unitPoint_0, ref UnitPoint unitPoint_1)
         {
-            UnitPoint unitPoint = unitPoint_1;
-            unitPoint_1 = unitPoint_0;
-            unitPoint_0 = unitPoint;
+            (unitPoint_0, unitPoint_1) = (unitPoint_1, unitPoint_0);
         }
 
         public static UnitPoint GetRoundToThreePrecisionUnitPoint(UnitPoint unitPoint_0)
         {
-            if (!unitPoint_0.IsNullOrEmpty() && !unitPoint_0.IsNaN)
-            {
-                return new UnitPoint(unitPoint_0.X.RoundToThreePrecision(), unitPoint_0.Y.RoundToThreePrecision());
-            }
-            return new UnitPoint(0.0, 0.0);
+            return !unitPoint_0.IsNullOrEmpty() && !unitPoint_0.IsNaN
+                ? new UnitPoint(unitPoint_0.X.RoundToThreePrecision(), unitPoint_0.Y.RoundToThreePrecision())
+                : new UnitPoint(0.0, 0.0);
         }
     }
 }

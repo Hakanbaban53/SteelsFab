@@ -7,15 +7,10 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam
 {
-    public class TemporaryLayerGeometry : LayerGeometryBase
+    public class TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
         private readonly CanvasOperationPaths paths = new();
         private IReadOnlyList<IDrawObject> importedObjects = [];
-
-        public TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
-            : base(target, canvas, layer)
-        {
-        }
 
         public override void Draw()
         {
@@ -35,8 +30,10 @@ namespace SteelsCAM.CadCam
             layerToDraw.IsSelectionDirty = false;
         }
 
-        public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true) =>
+        public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
+        {
             layerToDraw.IsDirty = true;
+        }
 
         public override void Clear()
         {
@@ -45,7 +42,10 @@ namespace SteelsCAM.CadCam
             importedObjects = [];
         }
 
-        public override bool CanDraw() => layerToDraw.Objects.Any() || importedObjects.Count > 0;
+        public override bool CanDraw()
+        {
+            return layerToDraw.Objects.Any() || importedObjects.Count > 0;
+        }
 
         public void ImportObjects(List<IDrawObject> objects)
         {
@@ -77,9 +77,11 @@ namespace SteelsCAM.CadCam
             layerToDraw.IsSelectionDirty = false;
         }
 
-        private void DrawPaths(DrawingContext context, DisplayColors colors, double strokeWidth) =>
+        private void DrawPaths(DrawingContext context, DisplayColors colors, double strokeWidth)
+        {
             paths.Draw(context, strokeWidth, colors.GetBrush(colors.SelectedObjectColor),
                 colors.GetBrush(colors.MarkingColor), colors.GetBrush(colors.OpenShapeColor));
+        }
 
         private void UpdatePaths()
         {

@@ -44,7 +44,7 @@ namespace SteelsCAM.Tests
                 Assert.True(drawing.IsDirty);
 
                 string blocked = Directory.CreateDirectory(Path.Combine(directory.FullName, "blocked.DXF")).FullName;
-                Assert.Throws<IOException>(() => drawing.Save(blocked));
+                _ = Assert.Throws<IOException>(() => drawing.Save(blocked));
                 Assert.True(drawing.IsDirty);
                 Assert.Equal(original.Count, drawing.DrawingObjects.Count);
 
@@ -82,7 +82,7 @@ namespace SteelsCAM.Tests
             path.AddRect(new SKRect(0, 0, 12, 10));
             path.AddOval(new SKRect(3, 2, 9, 8), SKPathDirection.CounterClockwise);
 
-            Matrix transform = Avalonia.Matrix.CreateScale(2, 3) * Avalonia.Matrix.CreateTranslation(100, 200);
+            Matrix transform = Matrix.CreateScale(2, 3) * Matrix.CreateTranslation(100, 200);
             List<List<Avalonia.Point>> contours = TextHelper.FlattenOutline(path, transform);
 
             Assert.Equal(2, contours.Count);
@@ -194,7 +194,7 @@ namespace SteelsCAM.Tests
             string fixture = Path.Combine(Path.GetDirectoryName(Fixture), "contours.NEST");
             using FileStream input = File.OpenRead(fixture);
             CamSheetDocument sheet = CamSheetDocument.Read(input, TestContext.Current.CancellationToken);
-            Line[] edges = sheet.Entities.OfType<Line>().ToArray();
+            Line[] edges = [.. sheet.Entities.OfType<Line>()];
             Assert.Equal(4, edges.Length);
             Assert.Equal((60.0, 40.0, 100.0, 40.0), (edges[0].StartPoint.X, edges[0].StartPoint.Y, edges[0].EndPoint.X, edges[0].EndPoint.Y));
             Circle hole = Assert.Single(sheet.Entities.OfType<Circle>());
@@ -215,7 +215,7 @@ namespace SteelsCAM.Tests
                 SheetInfo reopened = NativeDrawingFile.ReadSheet(saved, TestContext.Current.CancellationToken);
                 Assert.Same(Assert.Single(reopened.ActiveLayer.Objects), Assert.Single(reopened.PartsColletion).Part);
                 Assert.True(reopened.UndoRedoBuffer.CanUndo);
-                Assert.IsType<CadCam.UndoRedo.UndoRedoAdd>(reopened.UndoRedoBuffer.GetLastUndoCommand());
+                _ = Assert.IsType<CadCam.UndoRedo.UndoRedoAdd>(reopened.UndoRedoBuffer.GetLastUndoCommand());
             }
             finally
             {
@@ -299,7 +299,7 @@ namespace SteelsCAM.Tests
             DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-nest-resize-");
             try
             {
-                Assert.Throws<DirectoryNotFoundException>(() => sheet.Save(Path.Combine(directory.FullName, "missing", "sheet.nest")));
+                _ = Assert.Throws<DirectoryNotFoundException>(() => sheet.Save(Path.Combine(directory.FullName, "missing", "sheet.nest")));
                 Assert.True(sheet.IsDirty);
                 string path = Path.Combine(directory.FullName, "updated.NEST");
                 sheet.Save(path);
@@ -350,7 +350,7 @@ namespace SteelsCAM.Tests
                 sheet.SheetSize = new System.Drawing.SizeF(0, 100);
                 NativeDrawingFile.SaveSheet(path, sheet);
                 using FileStream invalid = File.OpenRead(path);
-                Assert.Throws<InvalidDataException>(() => CamSheetDocument.Read(invalid, TestContext.Current.CancellationToken));
+                _ = Assert.Throws<InvalidDataException>(() => CamSheetDocument.Read(invalid, TestContext.Current.CancellationToken));
             }
             finally
             {
@@ -399,11 +399,11 @@ namespace SteelsCAM.Tests
             CancellationToken token = TestContext.Current.CancellationToken;
             byte[] original = File.ReadAllBytes(Fixture);
             using MemoryStream truncated = new(original, 0, original.Length - 3);
-            Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(truncated, Fixture, token));
+            _ = Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(truncated, Fixture, token));
             using FileStream template = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "StandardParts", "MM", "Shape1.cca"));
-            Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(template, Fixture, token));
+            _ = Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(template, Fixture, token));
             using MemoryStream newer = new([.. original, 0xa0, 0x06, 0x01]);
-            Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(newer, Fixture, token));
+            _ = Assert.Throws<InvalidDataException>(() => CadDrawing.ReadFile(newer, Fixture, token));
         }
     }
 }

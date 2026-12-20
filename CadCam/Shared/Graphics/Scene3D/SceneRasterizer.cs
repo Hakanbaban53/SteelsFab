@@ -13,8 +13,10 @@ namespace SteelsCAM.CadCam.Scene3D
     internal readonly record struct SceneMaterial(Vector3 Diffuse, Vector3 Emission, Vector3 Specular, float Shininess,
         float PipeBrightness = 0)
     {
-        internal static SceneMaterial Emissive(Avalonia.Media.Color color) =>
-            new(default, LinearRgb(color), default, 0);
+        internal static SceneMaterial Emissive(Avalonia.Media.Color color)
+        {
+            return new(default, LinearRgb(color), default, 0);
+        }
 
         internal static Vector3 LinearRgb(Avalonia.Media.Color color)
         {
@@ -322,15 +324,15 @@ namespace SteelsCAM.CadCam.Scene3D
                     uint pixel = solidColor;
                     for (int i = 0; i < SamplesPerPixel; i++)
                     {
-                        (double A, double B, double C, double Depth) sample = samples[i];
-                        float depth = (float)(depthAtCorner + sample.Depth);
+                        (double A, double B, double C, double Depth) = samples[i];
+                        float depth = (float)(depthAtCorner + Depth);
                         int index = destination + i;
                         if (depth <= depths[index])
                         {
                             continue;
                         }
 
-                        if (!full && !(bc.Contains(wa + sample.A) && ca.Contains(wb + sample.B) && ab.Contains(wc + sample.C)))
+                        if (!full && !(bc.Contains(wa + A) && ca.Contains(wb + B) && ab.Contains(wc + C)))
                         {
                             continue;
                         }
@@ -338,9 +340,9 @@ namespace SteelsCAM.CadCam.Scene3D
                         depths[index] = depth;
                         if (pixel == 0)
                         {
-                            double offsetA = full ? (bc.X + bc.Y) / 2 : sample.A;
-                            double offsetB = full ? (ca.X + ca.Y) / 2 : sample.B;
-                            double offsetC = full ? (ab.X + ab.Y) / 2 : sample.C;
+                            double offsetA = full ? (bc.X + bc.Y) / 2 : A;
+                            double offsetB = full ? (ca.X + ca.Y) / 2 : B;
+                            double offsetC = full ? (ab.X + ab.Y) / 2 : C;
                             double denominator = perspective
                                 ? (wa + offsetA) * a.Depth + (wb + offsetB) * b.Depth + (wc + offsetC) * c.Depth : area;
                             Vector3 rgb = (float)((wa + offsetA) / denominator) * a.Color
@@ -359,8 +361,15 @@ namespace SteelsCAM.CadCam.Scene3D
                 }
             }
 
-            static double Minimum(TriangleEdge edge) => Math.Min(0, edge.X) + Math.Min(0, edge.Y);
-            static double Maximum(TriangleEdge edge) => Math.Max(0, edge.X) + Math.Max(0, edge.Y);
+            static double Minimum(TriangleEdge edge)
+            {
+                return Math.Min(0, edge.X) + Math.Min(0, edge.Y);
+            }
+
+            static double Maximum(TriangleEdge edge)
+            {
+                return Math.Max(0, edge.X) + Math.Max(0, edge.Y);
+            }
         }
 
         // Opposing edges have opposite coefficients, so adjacent triangles share a consistent edge.
@@ -370,12 +379,21 @@ namespace SteelsCAM.CadCam.Scene3D
                 start.X * end.Y - end.X * start.Y, start.Y > end.Y || (start.Y == end.Y && start.X < end.X))
             { }
 
-            internal double At(double x, double y) => X * x + Y * y + Constant;
-            internal bool Contains(double value) => value > 0 || (value == 0 && Inclusive);
+            internal double At(double x, double y)
+            {
+                return X * x + Y * y + Constant;
+            }
+
+            internal bool Contains(double value)
+            {
+                return value > 0 || (value == 0 && Inclusive);
+            }
         }
 
-        private static uint Bgra(Vector3 color) =>
-            0xff000000u | ToSrgb(color.X) << 16 | ToSrgb(color.Y) << 8 | ToSrgb(color.Z);
+        private static uint Bgra(Vector3 color)
+        {
+            return 0xff000000u | ToSrgb(color.X) << 16 | ToSrgb(color.Y) << 8 | ToSrgb(color.Z);
+        }
 
         private static uint ToSrgb(float value)
         {

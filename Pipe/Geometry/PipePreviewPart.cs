@@ -14,7 +14,6 @@ namespace SteelsCAM.Pipe
         private readonly Vector3[] normals;
         private readonly Vector3 startNormal;
         private readonly Vector3 endNormal;
-        private readonly int color;
         private readonly IReadOnlyList<PipeSurfaceQuad> cutSurface;
         private readonly IReadOnlyList<Vector3[]> cutEdges;
         private readonly IReadOnlyList<Vector3[]> wireLines;
@@ -22,14 +21,14 @@ namespace SteelsCAM.Pipe
         private readonly bool sharedJoint;
         private readonly Vector3[] opening;
         internal int SelectionKey { get; }
-        internal int MaterialIndex => color;
+        internal int MaterialIndex { get; }
 
         internal PipePreviewPart(Vector3 start, Vector3 end, float startRadius, float endRadius,
             float thickness, int color, bool plate = false, Vector3? startPlane = null, Vector3? endPlane = null,
             Func<Vector3, Vector3> attach = null, int selectionKey = -1, PipeCylinderShell shell = null,
             bool sharedJoint = false, Func<Vector3, Vector3> adjustEnd = null)
         {
-            this.color = color;
+            MaterialIndex = color;
             cutSurface = shell?.SurfaceQuads;
             cutEdges = shell?.OpeningEdges;
             wireLines = shell?.WireLines;
@@ -40,8 +39,8 @@ namespace SteelsCAM.Pipe
             Vector3 around = Vector3.Cross(axis, across);
             if (plate)
             {
-                this.start = new[] { start - across * startRadius, end - across * endRadius,
-                    end + across * endRadius, start + across * startRadius };
+                this.start = [ start - across * startRadius, end - across * endRadius,
+                    end + across * endRadius, start + across * startRadius ];
                 startNormal = around;
                 return;
             }
@@ -99,8 +98,10 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        internal static Vector3 RadialBase(Vector3 axis) =>
-            Vector3.Normalize(Vector3.Cross(axis, Math.Abs(axis.Z) < .85f ? Vector3.UnitZ : Vector3.UnitY));
+        internal static Vector3 RadialBase(Vector3 axis)
+        {
+            return Vector3.Normalize(Vector3.Cross(axis, Math.Abs(axis.Z) < .85f ? Vector3.UnitZ : Vector3.UnitY));
+        }
 
         private PipePreviewPart(Vector3[] perimeter, Vector3[] opening, Vector3 normal)
         {
@@ -115,7 +116,7 @@ namespace SteelsCAM.Pipe
             start = perimeter;
             cutSurface = surface;
             cutEdges = edges;
-            color = SelectionKey = material;
+            MaterialIndex = SelectionKey = material;
         }
 
         internal static PipePreviewPart OpenPlate(Vector3 start, Vector3 end, float halfWidth, int material,
@@ -261,7 +262,7 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        internal IReadOnlyList<Vector3[]> OpeningEdges => cutEdges ?? Array.Empty<Vector3[]>();
+        internal IReadOnlyList<Vector3[]> OpeningEdges => cutEdges ?? [];
 
         internal IEnumerable<(Vector3 Start, Vector3 End)> WireSegments()
         {
@@ -286,7 +287,7 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        internal IReadOnlyList<PipeSurfaceGuide> SurfaceGuides => surfaceGuides ?? Array.Empty<PipeSurfaceGuide>();
+        internal IReadOnlyList<PipeSurfaceGuide> SurfaceGuides => surfaceGuides ?? [];
 
         private static PipeSurfaceGuide[] CreateSurfaceGuides(Vector3[] start, Vector3[] end)
         {

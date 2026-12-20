@@ -7,19 +7,17 @@ namespace SteelsCAM.CadCam
     {
         public static T GetDialogInput<T>(T gparam_0, string string_0 = null) where T : class
         {
-            FrmInputDialog frmInputDialog = new();
-            frmInputDialog.SelectedObject = gparam_0;
+            FrmInputDialog frmInputDialog = new()
+            {
+                SelectedObject = gparam_0
+            };
             FrmInputDialog frmInputDialog2 = frmInputDialog;
             if (!string.IsNullOrEmpty(string_0))
             {
                 frmInputDialog2.Title = string_0;
             }
-            frmInputDialog2.ShowModal();
-            if (frmInputDialog2.IsOkClicked)
-            {
-                return (T)frmInputDialog2.SelectedObject;
-            }
-            return null;
+            _ = frmInputDialog2.ShowModal();
+            return frmInputDialog2.IsOkClicked ? (T)frmInputDialog2.SelectedObject : null;
         }
 
         public static T GetDialogInputV2<T>(T gparam_0, bool bool_0 = true, string string_0 = null,

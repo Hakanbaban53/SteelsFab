@@ -8,29 +8,14 @@ namespace SteelsCAM.CadCam.Command
     public class Edge : ICloneable
     {
         [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
         private RectangleF rectangleF_0;
 
-        [CompilerGenerated]
-        private IDrawObject idrawObject_0;
-
+        [field: CompilerGenerated]
         public string Id
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public IShapeParameter DrawObjParam => DrawObject.ShapeParam;
@@ -43,11 +28,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return (DrawObjParam as LineParameter).StartPoint;
                 }
-                if (DrawObjParam is CurveParameter)
-                {
-                    return (DrawObjParam as CurveParameter).StartPoint;
-                }
-                return DrawObjParam.Points.First();
+                return DrawObjParam is CurveParameter ? (DrawObjParam as CurveParameter).StartPoint : DrawObjParam.Points.First();
             }
             set
             {
@@ -74,11 +55,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return (DrawObjParam as LineParameter).EndPoint;
                 }
-                if (DrawObjParam is CurveParameter)
-                {
-                    return (DrawObjParam as CurveParameter).EndPoint;
-                }
-                return DrawObjParam.Points.Last();
+                return DrawObjParam is CurveParameter ? (DrawObjParam as CurveParameter).EndPoint : DrawObjParam.Points.Last();
             }
             set
             {
@@ -97,46 +74,27 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
+        [field: CompilerGenerated]
         public bool IsAdded
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public RectangleF BoundingRectangle
         {
             [CompilerGenerated]
-            get
-            {
-                return rectangleF_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                rectangleF_0 = value;
-            }
+            get => rectangleF_0; [CompilerGenerated]
+            set => rectangleF_0 = value;
         }
 
+        [field: CompilerGenerated]
         public IDrawObject DrawObject
         {
             [CompilerGenerated]
-            get
-            {
-                return idrawObject_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                idrawObject_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public Edge(IDrawObject idrawObject_1)
@@ -152,9 +110,7 @@ namespace SteelsCAM.CadCam.Command
             if (DrawObject is LineTool)
             {
                 LineParameter lineParam = (DrawObject as LineTool).LineParam;
-                UnitPoint startPoint = lineParam.StartPoint;
-                lineParam.StartPoint = lineParam.EndPoint;
-                lineParam.EndPoint = startPoint;
+                (lineParam.EndPoint, lineParam.StartPoint) = (lineParam.StartPoint, lineParam.EndPoint);
                 return;
             }
             if (DrawObject is CurveTool)
@@ -163,7 +119,7 @@ namespace SteelsCAM.CadCam.Command
                 curveParam.ChangeParameterOrder();
                 return;
             }
-            if (!(DrawObject is PolyLineTool))
+            if (DrawObject is not PolyLineTool)
             {
                 throw new NotImplementedException();
             }
@@ -173,8 +129,10 @@ namespace SteelsCAM.CadCam.Command
 
         public object Clone()
         {
-            Edge edge = new(DrawObject.Clone());
-            edge.Id = Id;
+            Edge edge = new(DrawObject.Clone())
+            {
+                Id = Id
+            };
             return edge;
         }
     }

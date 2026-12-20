@@ -5,27 +5,19 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoNodeMove : IUndoRedoBase
+    public class UndoRedoNodeMove(string string_0, int int_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly string _shapeId;
+        private readonly string _shapeId = string_0;
 
         [ProtoMember(2)]
-        private readonly int _pointToEdit;
+        private readonly int _pointToEdit = int_0;
 
         [ProtoMember(3)]
-        private readonly UnitPoint _originalPoint;
+        private readonly UnitPoint _originalPoint = unitPoint_0;
 
         [ProtoMember(4)]
-        private readonly UnitPoint _movedPoint;
-
-        public UndoRedoNodeMove(string string_0, int int_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
-        {
-            _shapeId = string_0;
-            _pointToEdit = int_0;
-            _originalPoint = unitPoint_0;
-            _movedPoint = unitPoint_1;
-        }
+        private readonly UnitPoint _movedPoint = unitPoint_1;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -41,7 +33,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (_pointToEdit >= 0)
             {
-                IDrawObject drawObject = imodel_0.DrawingObjects.Find((IDrawObject idrawObject_0) => idrawObject_0.Id.Equals(_shapeId));
+                IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId));
                 if (drawObject != null)
                 {
                     if (drawObject is PolygonTool)
@@ -61,7 +53,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (_pointToEdit >= 0)
             {
-                IDrawObject drawObject = imodel_0.DrawingObjects.Find((IDrawObject idrawObject_0) => idrawObject_0.Id.Equals(_shapeId));
+                IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId));
                 if (drawObject != null)
                 {
                     if (drawObject is PolygonTool)

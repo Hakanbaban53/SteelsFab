@@ -16,21 +16,7 @@ namespace SteelsCAM.CadCam
 {
     public class NewSheetInputParam
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private StockSheetInfo stockSheetInfo_0;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
-        private bool bool_1;
-
+        [field: CompilerGenerated]
         [LocalizedDisplayName("Length")]
         [MaxDoubleValueLength(7)]
         [LocCategory("")]
@@ -39,17 +25,11 @@ namespace SteelsCAM.CadCam
         public double Width
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [GreaterThanZeroValue]
         [LocalizedDescription("ENTER_SHEET_SIZE")]
         [MaxDoubleValueLength(7)]
@@ -58,57 +38,32 @@ namespace SteelsCAM.CadCam
         public double Height
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public StockSheetInfo SelectedStockSheetInfo
         {
             [CompilerGenerated]
-            get
-            {
-                return stockSheetInfo_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                stockSheetInfo_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool HasSheetStock
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool IsDXFSheet
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         [LocalizedDisplayName("STOCK_MANAGEMENT")]
@@ -170,7 +125,7 @@ namespace SteelsCAM.CadCam
                 return false;
             }
             List<CloseShapeTool> usedOuterCloseShapes = ImportDxfHelper.GetUsedOuterCloseShapes(closeShapeTool, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer);
-            List<UsedPortionTool> list2 = new();
+            List<UsedPortionTool> list2 = [];
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {
                 CloseShapeTool closeShapeTool_ = usedOuterCloseShapes[i];

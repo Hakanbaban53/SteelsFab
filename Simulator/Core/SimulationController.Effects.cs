@@ -106,7 +106,10 @@ namespace SteelsCAM.Simulator
             }
         }
 
-        private static bool HasCutExit(PlaybackSound phase) => phase is PlaybackSound.Settling or PlaybackSound.Cutting;
+        private static bool HasCutExit(PlaybackSound phase)
+        {
+            return phase is PlaybackSound.Settling or PlaybackSound.Cutting;
+        }
 
         internal static Point? CutExitPoint(PlaybackSound phase, Point entry, Rect sheet, double thickness, Vector3 direction)
         {

@@ -11,7 +11,10 @@ namespace SteelsCAM.Tests
 {
     public sealed class StandardPartTests
     {
-        private static string TemplatePath(string folder, string file) => Path.Combine(AppContext.BaseDirectory, "StandardParts", folder, file);
+        private static string TemplatePath(string folder, string file)
+        {
+            return Path.Combine(AppContext.BaseDirectory, "StandardParts", folder, file);
+        }
 
         [Fact]
         public void ExistingCcaTemplatesProduceTheSameGeometryInBothUnits()
@@ -58,7 +61,7 @@ namespace SteelsCAM.Tests
         {
             using FileStream original = File.OpenRead(TemplatePath("MM", "Shape1.cca"));
             StandardPartLibHelper.PartLibShape template = StandardPartLibHelper.ReadPart(original);
-            Assert.IsType<StandardPartLibHelper.PartLibShape>(template);
+            _ = Assert.IsType<StandardPartLibHelper.PartLibShape>(template);
             template.Inputs.Single(input => input.InputName == "d").InputValue = "102,5";
             using MemoryStream buffer = new();
             StandardPartLibHelper.WritePart(buffer, template);
@@ -76,8 +79,8 @@ namespace SteelsCAM.Tests
             Assert.Empty(drawing.Entities);
             drawing.Redo();
             Assert.Same(circle, Assert.Single(drawing.Entities));
-            using MemoryStream invalid = new(new byte[] { 0, 0, 0, 0 });
-            Assert.Throws<InvalidDataException>(() => StandardPartLibHelper.ReadPart(invalid));
+            using MemoryStream invalid = new([0, 0, 0, 0]);
+            _ = Assert.Throws<InvalidDataException>(() => StandardPartLibHelper.ReadPart(invalid));
         }
     }
 }

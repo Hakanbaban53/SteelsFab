@@ -10,14 +10,9 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class FlyCutCommand : BaseCommand
+    public class FlyCutCommand(CommonEnums.FlyCutAxisOption flyCutAxisOption_1) : BaseCommand
     {
-        private CommonEnums.FlyCutAxisOption flyCutAxisOption_0;
-
-        public FlyCutCommand(CommonEnums.FlyCutAxisOption flyCutAxisOption_1)
-        {
-            flyCutAxisOption_0 = flyCutAxisOption_1;
-        }
+        private readonly CommonEnums.FlyCutAxisOption flyCutAxisOption_0 = flyCutAxisOption_1;
 
         public override void Execute()
         {
@@ -31,11 +26,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null)
-            {
-                return CurrentCanvas.DataModel.ActiveDrawingObjects.Count > 0;
-            }
-            return false;
+            return CurrentCanvas != null && CurrentCanvas.DataModel.ActiveDrawingObjects.Count > 0;
         }
 
         private void method_0()
@@ -44,7 +35,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             bool flag = false;
             List<IDrawObject> activeDrawingObjects = wPFCamCanvas.DataModel.ActiveDrawingObjects;
-            foreach (CAMShapeTool item in activeDrawingObjects)
+            foreach (CAMShapeTool item in activeDrawingObjects.Cast<CAMShapeTool>())
             {
                 List<List<IDrawObject>> list = method_1(item, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_);
                 if (!list.IsNullOrEmpty() && (!list[0].IsNullOrEmpty() || !list[1].IsNullOrEmpty()))
@@ -57,7 +48,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         return;
                     }
-                    List<CloseShapeTool> list2 = new();
+                    List<CloseShapeTool> list2 = [];
                     list2 = (flyCutAxisOption_0 != CommonEnums.FlyCutAxisOption.XAxisCuttingDirection) ? CuttingOrderHelper.SetCloseShapesAsStrategy2(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Negetive, ienumerable_) : CuttingOrderHelper.SetCloseShapesAsStrategy4(CommonEnums.AxisDirection.Positive, CommonEnums.AxisDirection.Positive, ienumerable_);
                     List<IDrawObject> list_2 = list[1];
                     method_2(list_2);
@@ -90,17 +81,15 @@ namespace SteelsCAM.CadCam.Command
 
         private List<List<IDrawObject>> method_1(CAMShapeTool camshapeTool_0, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0)
         {
-            dictionary_0 = new Dictionary<CloseShapeTool, List<IDrawObject>>();
+            dictionary_0 = [];
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
             if (camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count == 0)
             {
                 return null;
             }
-            List<IDrawObject> list = new();
-            List<IDrawObject> list2 = new();
-            List<List<IDrawObject>> list3 = new();
-            list3.Add(list);
-            list3.Add(list2);
+            List<IDrawObject> list = [];
+            List<IDrawObject> list2 = [];
+            List<List<IDrawObject>> list3 = [list, list2];
             List<List<IDrawObject>> result = list3;
             List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
             foreach (CloseShapeTool item in closedShapeInnerObjects)
@@ -110,7 +99,7 @@ namespace SteelsCAM.CadCam.Command
                     continue;
                 }
                 LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(item);
-                if (leadPoint != null || !item.CloseShapeParam.DrawingObjects.TrueForAll((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.None) || !ShapeHelper.smethod_110(item.CloseShapeParam.DrawingObjects))
+                if (leadPoint != null || !item.CloseShapeParam.DrawingObjects.TrueForAll(idrawObject_0 => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.None) || !ShapeHelper.smethod_110(item.CloseShapeParam.DrawingObjects))
                 {
                     continue;
                 }
@@ -127,7 +116,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         list2.AddRange(list6);
                     }
-                    dictionary_0.Add(item, list5.Union(list6).ToList());
+                    dictionary_0.Add(item, [.. list5.Union(list6)]);
                 }
             }
             return result;
@@ -144,16 +133,14 @@ namespace SteelsCAM.CadCam.Command
 
         private List<List<IDrawObject>> method_3(CommonEnums.FlyCutAxisOption flyCutAxisOption_1, List<IDrawObject> list_0)
         {
-            IEnumerable<LineTool> enumerable = list_0.Where((IDrawObject idrawObject_0) => !idrawObject_0.ShapeParam.IsGeneratedObject()).OfType<LineTool>();
+            IEnumerable<LineTool> enumerable = list_0.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGeneratedObject()).OfType<LineTool>();
             if (enumerable.IsNullOrEmpty())
             {
                 return null;
             }
-            List<IDrawObject> list = new();
-            List<IDrawObject> list2 = new();
-            List<List<IDrawObject>> list3 = new();
-            list3.Add(list);
-            list3.Add(list2);
+            List<IDrawObject> list = [];
+            List<IDrawObject> list2 = [];
+            List<List<IDrawObject>> list3 = [list, list2];
             List<List<IDrawObject>> result = list3;
             switch (flyCutAxisOption_1)
             {
@@ -211,7 +198,7 @@ namespace SteelsCAM.CadCam.Command
 
         private List<CloseShapeTool> method_6(List<IDrawObject> list_0)
         {
-            List<CloseShapeTool> list = new();
+            List<CloseShapeTool> list = [];
             try
             {
                 for (int i = 0; i < list_0.Count; i++)
@@ -221,7 +208,7 @@ namespace SteelsCAM.CadCam.Command
                     LineTool lineTool2 = list_0[nextIndex] as LineTool;
                     bool flag = ShapeHelper.IsObjectsConnected(lineTool, lineTool2, bool_0: false, bool_1: true);
                     int num = i + 1;
-                    List<IDrawObject> list2 = new();
+                    List<IDrawObject> list2 = [];
                     while (flag && lineTool.LineParam.Angle.EqualsInPrecision(lineTool2.LineParam.Angle, 0.1))
                     {
                         list2.Add(lineTool);
@@ -310,8 +297,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 @class.CAMShapeTool_0.ShapeParam.SetDirty(isDirty: true);
                 CAMShapeTool cAMShapeTool_ = class2.CAMShapeTool_0;
-                List<IUndoRedoBase> list2 = new();
-                list2.Add(new UndoRedoCutEdgeNotCutEdge(cAMShapeTool_.UniqueID, closeShapeTool_.Id, list));
+                List<IUndoRedoBase> list2 = [new UndoRedoCutEdgeNotCutEdge(cAMShapeTool_.UniqueID, closeShapeTool_.Id, list)];
                 List<IUndoRedoBase> list3 = list2;
                 if (list3 != null)
                 {
@@ -344,11 +330,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_10(CloseShapeTool closeShapeTool_0)
         {
-            if (!LeadPoint.smethod_3(closeShapeTool_0))
-            {
-                return false;
-            }
-            return true;
+            return LeadPoint.smethod_3(closeShapeTool_0);
         }
 
         public void PerformManualCutOnEachElligibleShapes(List<CloseShapeTool> list_0, Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0)
@@ -366,7 +348,7 @@ namespace SteelsCAM.CadCam.Command
                 configuration.PipeZeroLeadInOut = true;
                 LeadHelper.InitializeLeadValidationParameters(wPFCamCanvas);
                 bool flag = false;
-                HashSet<CloseShapeTool> hashSet = new();
+                HashSet<CloseShapeTool> hashSet = [];
                 foreach (CloseShapeTool item in list_0)
                 {
                     if (item.CloseShapeParam.DrawingObjects.FirstOrDefault() is LineTool { ObjectType: CommonEnums.eShape.Line } lineTool)
@@ -380,18 +362,18 @@ namespace SteelsCAM.CadCam.Command
                         CloseShapeTool closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
                         if (!hashSet.Contains(@class.IDrawObject_0))
                         {
-                            hashSet.Add(closeShapeTool);
+                            _ = hashSet.Add(closeShapeTool);
                         }
                         bool boolean_ = @class.Boolean_0;
                         IDrawObject iDrawObject_ = @class.IDrawObject_0;
                         CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
                         smethod_0(closeShapeTool, dictionary_0, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                         lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
-                        item.CloseShapeParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+                        item.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                         {
                             idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                         });
-                        wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, midPoint);
+                        _ = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, midPoint);
                         LeadHelper.SetLeadValidationParameters();
                         flag = LeadHelper.smethod_130(iDrawObject_, cAMShapeTool_, midPoint, wPFCamCanvas, boolean_);
                     }
@@ -424,13 +406,13 @@ namespace SteelsCAM.CadCam.Command
 
         public static void CleaupAndReset(LeadPoint leadPoint_0)
         {
-            if (leadPoint_0 == null || !(leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint) || leadPoint_0.FlyCutData == null || !(leadPoint_0.OriginalDrawObject is CloseShapeTool closeShapeTool))
+            if (leadPoint_0 == null || leadPoint_0 is not CutEdgeNotCutEdgeCloseShapeLeadPoint || leadPoint_0.FlyCutData == null || leadPoint_0.OriginalDrawObject is not CloseShapeTool closeShapeTool)
             {
                 return;
             }
-            closeShapeTool.CloseShapeParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+            closeShapeTool.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
             {
-                if (idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge || idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
+                if (idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode is CommonEnums.CutEdgeNotCutEdgeMode.CutEdge or CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
                 {
                     idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
                 }

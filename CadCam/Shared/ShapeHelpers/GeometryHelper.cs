@@ -62,11 +62,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (!(double_1 > double_3))
                 {
-                    if (!(double_1 < double_3))
-                    {
-                        return 0.0;
-                    }
-                    return Math.PI / 2.0;
+                    return !(double_1 < double_3) ? 0.0 : Math.PI / 2.0;
                 }
                 return 4.71238898038469;
             }
@@ -111,20 +107,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static double smethod_6(double double_0, double double_1)
         {
-            if (!(double_0 < double_1))
-            {
-                return double_1;
-            }
-            return double_0;
+            return !(double_0 < double_1) ? double_1 : double_0;
         }
 
         private static double smethod_7(double double_0, double double_1)
         {
-            if (!(double_0 > double_1))
-            {
-                return double_1;
-            }
-            return double_0;
+            return !(double_0 > double_1) ? double_1 : double_0;
         }
     }
 }

@@ -11,9 +11,9 @@ namespace SteelsCAM.CadCam.Command
 {
     public class MirrorCadCommand : BaseCommand
     {
-        private List<IDrawObject> list_0 = new();
+        private List<IDrawObject> list_0 = [];
 
-        private List<IDrawObject> list_1 = new();
+        private List<IDrawObject> list_1 = [];
 
         private bool previewAdded;
 
@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool confirming;
 
-        private CommonEnums.eFlipType eFlipType_0;
+        private readonly CommonEnums.eFlipType eFlipType_0;
 
 
         public MirrorCadCommand(CommonEnums.eFlipType eFlipType_1)
@@ -68,8 +68,8 @@ namespace SteelsCAM.CadCam.Command
                 DimensionUpdateHelper.ClearOriginalCloneObjectMapping();
             }
 
-            list_0 = new List<IDrawObject>();
-            list_1 = new List<IDrawObject>();
+            list_0 = [];
+            list_1 = [];
         }
 
         public override void ShowCommandStatus()
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0()
         {
-            List<IDrawObject> list = CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Image, CommonEnums.eShape.Dimension).ToList();
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.GetSelectedObjects(CommonEnums.eShape.Image, CommonEnums.eShape.Dimension)];
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.Command
                 list_0.Add(item);
                 list_1.Add(item.Clone());
             }
-            List<IDrawObject> list_ = list_1.Where((IDrawObject idrawObject_0) => string.IsNullOrEmpty(idrawObject_0.MarkingGroupId)).ToList();
+            List<IDrawObject> list_ = [.. list_1.Where(idrawObject_0 => string.IsNullOrEmpty(idrawObject_0.MarkingGroupId))];
             CanvasCommandHelper.HandleFlipForCAD(list_, eFlipType_0);
             method_1();
             bool_4 = DimensionUpdateHelper.IsAnyDimensionExistOnCanvas(CurrentCanvas);
@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.Command
                 DimensionUpdateHelper.MapOriginalCloneObject(list_0, list_1);
             }
             list.Clear();
-            list = new List<IDrawObject>();
+            list = [];
         }
 
         private void method_1()
@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam.Command
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_1);
             foreach (IGrouping<string, IDrawObject> item in enumerable)
             {
-                List<IDrawObject> list = item.ToList();
+                List<IDrawObject> list = [.. item];
                 if (!list.IsNullOrEmpty())
                 {
                     List<IDrawObject> list_ = list.CloneWithSameId();
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam.Command
                     RectangleF boundingRectangle3 = RectangleHelper.GetBoundingRectangle(list_);
                     UnitPoint unitPoint2 = RectangleHelper.RectangleCenterPoint(boundingRectangle3);
                     UnitPoint unitPoint_0 = unitPoint2 - unitPoint;
-                    list.ForEach((IDrawObject idrawObject_0) =>
+                    list.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(unitPoint_0);
                     });

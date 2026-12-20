@@ -138,14 +138,7 @@ namespace SteelsCAM.Desktop
         private void method_7(List<IDrawObject> shapes)
         {
             CAMShapeTool part = CAMShapeTool.CreateCAMShape(shapes);
-            if (part == null)
-            {
-                previewShapes = shapes;
-            }
-            else
-            {
-                previewShapes = [part];
-            }
+            previewShapes = part == null ? shapes : [part];
             RefreshPreview();
         }
 
@@ -167,7 +160,10 @@ namespace SteelsCAM.Desktop
             DimensionsCard.Margin = compact ? new Thickness(0, 8, 0, 0) : default;
         }
 
-        private void PreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e) => RefreshPreview();
+        private void PreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            RefreshPreview();
+        }
 
         private void RefreshPreview()
         {
@@ -216,7 +212,7 @@ namespace SteelsCAM.Desktop
             }
 
             string path = ApplicationExtensions.GetUniqueTmpStandardPartFileName();
-            new CCAImportExport().Save(shapes, path);
+            _ = new CCAImportExport().Save(shapes, path);
             AddedPartPath = path;
             Finished?.Invoke();
         }

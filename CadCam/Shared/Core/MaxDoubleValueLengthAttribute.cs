@@ -5,21 +5,12 @@ namespace SteelsCAM.CadCam
 {
     public class MaxDoubleValueLengthAttribute : Attribute
     {
-        [CompilerGenerated]
-        private int int_0;
-
+        [field: CompilerGenerated]
         public int MaxLength
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            private set;
         }
 
         public MaxDoubleValueLengthAttribute(int int_1)

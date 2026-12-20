@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Avalonia.Input;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
@@ -37,8 +36,10 @@ namespace SteelsCAM.CadCam
             return smethod_1(CommonEnums.TrackingTypes.ExtentionTracking, lineParameter_0, bool_0: false, bool_1: true);
         }
 
-        public override void DrawDx(CanvasRenderTarget target, ICanvas canvas) =>
+        public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
+        {
             DrawTracking(canvas, color => Display.DrawTrackingPath(target, CanvasContour.CreateGeometry(this), color));
+        }
 
         private void DrawTracking(ICanvas canvas, Action<CommonEnums.eDrawingColorType> draw)
         {
@@ -70,7 +71,7 @@ namespace SteelsCAM.CadCam
             }
             if (snapPointMode == CommonEnums.SnapPointMode.Calculative && canvas is CadCanvas)
             {
-                if (!(canvas is CadCanvas wPFCadCanvas))
+                if (canvas is not CadCanvas wPFCadCanvas)
                 {
                     return null;
                 }
@@ -78,7 +79,7 @@ namespace SteelsCAM.CadCam
                 {
                     return null;
                 }
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true);
                 neighbourDrawingObjects = ShapeFinder.smethod_20(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
                 if (!neighbourDrawingObjects.IsNullOrEmpty())
@@ -87,13 +88,13 @@ namespace SteelsCAM.CadCam
                 }
                 if (canvas.DataModel.ActiveDrawingObjects.Count > 1)
                 {
-                    List<IDrawObject> list2 = canvas.DataModel.ActiveDrawingObjects.ToList();
+                    List<IDrawObject> list2 = [.. canvas.DataModel.ActiveDrawingObjects];
                     if (list2 != null && list2.Count > 0)
                     {
                         list.AddRange(list2);
                     }
                 }
-                List<ISnapPoint> list3 = new();
+                List<ISnapPoint> list3 = [];
                 UnitPoint unitPoint = SnapPointHelper.smethod_5(canvas, this, list, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
                 if (unitPoint != UnitPoint.Empty)
                 {
@@ -146,9 +147,11 @@ namespace SteelsCAM.CadCam
 
         private static TrackLineTool smethod_1(CommonEnums.TrackingTypes trackingTypes_0, LineParameter lineParameter_0, bool bool_0, bool bool_1)
         {
-            TrackLineTool trackLineTool = new(lineParameter_0);
-            trackLineTool.IsSelected = bool_0;
-            trackLineTool.TrackingType = trackingTypes_0;
+            TrackLineTool trackLineTool = new(lineParameter_0)
+            {
+                IsSelected = bool_0,
+                TrackingType = trackingTypes_0
+            };
             TrackLineTool trackLineTool2 = trackLineTool;
             if (!bool_1)
             {
@@ -276,11 +279,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (!RectangleHelper.IsPointInsideRectangle(wpfcadCanvas_0.ViewPort, wpfcadCanvas_0.MousePoint))
-            {
-                return false;
-            }
-            return true;
+            return RectangleHelper.IsPointInsideRectangle(wpfcadCanvas_0.ViewPort, wpfcadCanvas_0.MousePoint);
         }
 
         private bool method_8(CadCanvas wpfcadCanvas_0)
@@ -289,7 +288,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (!(Clone() is LineTool lineTool))
+            if (Clone() is not LineTool lineTool)
             {
                 return false;
             }

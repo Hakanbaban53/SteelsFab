@@ -12,63 +12,34 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
     public partial class UcSplineInputControl : UcDrawingPropertyInputControlBase
     {
         private bool bool_0;
-        [CompilerGenerated]
-        private int int_0;
 
-        [CompilerGenerated]
-        private bool bool_2;
-
-        [CompilerGenerated]
-        private int int_1;
-
+        [field: CompilerGenerated]
         public int ControlPointsMatchCount
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool HasControlPointMatched
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int CheckPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return int_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public bool IsEnableControl
         {
-            get
-            {
-                return bool_0;
-            }
+            get => bool_0;
             set
             {
                 bool_0 = value;
@@ -112,7 +83,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
                 cbControlPointIndex.SelectedIndex = 0;
                 return;
             }
-            List<int> list = new();
+            List<int> list = [];
             for (int i = 0; i < int_2; i++)
             {
                 list.Add(i + 1);

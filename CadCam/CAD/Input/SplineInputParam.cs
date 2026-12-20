@@ -14,10 +14,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public int Select
         {
-            get
-            {
-                return int_0;
-            }
+            get => int_0;
             set
             {
                 int_0 = value;
@@ -32,10 +29,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double X
         {
-            get
-            {
-                return double_0;
-            }
+            get => double_0;
             set
             {
                 double_0 = value;
@@ -47,10 +41,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
         [LocCategory("")]
         public double Y
         {
-            get
-            {
-                return double_1;
-            }
+            get => double_1;
             set
             {
                 double_1 = value;

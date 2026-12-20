@@ -94,7 +94,7 @@ namespace SteelsCAM.Printing.Utils
             }
             finally
             {
-                PTCloseProvider(provider);
+                _ = PTCloseProvider(provider);
             }
         }
 
@@ -138,7 +138,7 @@ namespace SteelsCAM.Printing.Utils
         private static List<PrintPaper> GetPaperSizes(XElement capabilities)
         {
             XElement media = FindNamed(capabilities, "Feature", "PageMediaSize");
-            List<PrintPaper> papers = new();
+            List<PrintPaper> papers = [];
             if (media == null)
             {
                 return papers;
@@ -184,9 +184,12 @@ namespace SteelsCAM.Printing.Utils
             return papers[0];
         }
 
-        private static Size GetPaperSize(XElement option, XElement root) => new(
+        private static Size GetPaperSize(XElement option, XElement root)
+        {
+            return new(
             ReadLength(FindNamed(option, "ScoredProperty", "MediaSizeWidth"), root),
             ReadLength(FindNamed(option, "ScoredProperty", "MediaSizeHeight"), root));
+        }
 
         private static PageOrientation GetOrientation(XElement ticket)
         {
@@ -228,8 +231,10 @@ namespace SteelsCAM.Printing.Utils
                 ? microns * DipsPerMicron : 0;
         }
 
-        private static XElement FindNamed(XElement parent, string kind, string name) =>
-            parent?.Elements(Framework + kind).FirstOrDefault(item => ReadName(item)?.LocalName == name);
+        private static XElement FindNamed(XElement parent, string kind, string name)
+        {
+            return parent?.Elements(Framework + kind).FirstOrDefault(item => ReadName(item)?.LocalName == name);
+        }
 
         private static XName ReadName(XElement element)
         {
@@ -294,7 +299,7 @@ namespace SteelsCAM.Printing.Utils
             }
             finally
             {
-                ClosePrinter(printer);
+                _ = ClosePrinter(printer);
             }
         }
 
@@ -334,7 +339,7 @@ namespace SteelsCAM.Printing.Utils
             }
             finally
             {
-                ClosePrinter(printer);
+                _ = ClosePrinter(printer);
             }
         }
 
@@ -357,12 +362,7 @@ namespace SteelsCAM.Printing.Utils
             char[] name = new char[required];
             fixed (char* text = name)
             {
-                if (!GetDefaultPrinter(text, ref required))
-                {
-                    throw new Win32Exception();
-                }
-
-                return new string(text);
+                return !GetDefaultPrinter(text, ref required) ? throw new Win32Exception() : new string(text);
             }
         }
 

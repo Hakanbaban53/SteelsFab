@@ -120,6 +120,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnDelete_Click(object sender, RoutedEventArgs e) => DeletePart?.Invoke(PartInfo);
+        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        {
+            DeletePart?.Invoke(PartInfo);
+        }
     }
 }

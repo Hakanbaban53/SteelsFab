@@ -17,12 +17,9 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             double maximum = horizontal ? bounds.Right : bounds.Bottom;
             double start = Math.Max(minimum, Math.Min(origin, pointer));
             double end = Math.Min(maximum, Math.Max(origin, pointer));
-            if (end <= start)
-            {
-                return default;
-            }
-
-            return horizontal
+            return end <= start
+                ? default
+                : horizontal
                 ? new Rect(start, bounds.Top, end - start, bounds.Height)
                 : new Rect(bounds.Left, start, bounds.Width, end - start);
         }

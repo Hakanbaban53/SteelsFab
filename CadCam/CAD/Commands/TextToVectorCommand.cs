@@ -14,38 +14,20 @@ namespace SteelsCAM.CadCam.Command
 {
     public class TextToVectorCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private Size? nullable_0;
-
+        [field: CompilerGenerated]
         public double SkewAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public Size? TextSize
         {
             [CompilerGenerated]
-            get
-            {
-                return nullable_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                nullable_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public override void Execute()
@@ -75,7 +57,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             TextTool textTool = (TextTool)CurrentCanvas.DataModel.SelectedObjects.ToList()[0];
-            textTool.TextParam.lstShapePolyLines.ForEach((IDrawObject idrawObject_0) =>
+            textTool.TextParam.lstShapePolyLines.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.IsSelected = true;
             });
@@ -93,7 +75,7 @@ namespace SteelsCAM.CadCam.Command
             float float_ = 0.01f;
             for (int i = 0; i < list.Count; i++)
             {
-                list[i] = DouglasPeucker.DouglasPeuckerSimplify(new List<IDrawObject> { list[i] }, float_)[0];
+                list[i] = DouglasPeucker.DouglasPeuckerSimplify([list[i]], float_)[0];
             }
             if (nullable_1.HasValue)
             {
@@ -106,12 +88,12 @@ namespace SteelsCAM.CadCam.Command
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
             smethod_1(list, double_1);
             UnitPoint unitPoint_0 = new UnitPoint(boundingRectangle.Location) - new UnitPoint(RectangleHelper.GetBoundingRectangle(list).Location);
-            list.ForEach((IDrawObject idrawObject_0) =>
+            list.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.Move(unitPoint_0);
             });
             List<IDrawObject> list2 = Class202.smethod_0(list);
-            list2?.ForEach((IDrawObject idrawObject_0) =>
+            list2?.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.IsSelected = false;
             });
@@ -124,7 +106,7 @@ namespace SteelsCAM.CadCam.Command
             IEnumerable<PolyLineTool> enumerable = list_0.OfType<PolyLineTool>();
             foreach (PolyLineTool item in enumerable)
             {
-                item.PolyLineParam.PolylinePoints = item.PolyLineParam.PolylinePoints.Select((UnitPoint unitPoint_0) => PointHelper.GetSkewPoint(unitPoint_0, double_1)).ToList();
+                item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint_0 => PointHelper.GetSkewPoint(unitPoint_0, double_1))];
             }
         }
 

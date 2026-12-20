@@ -9,7 +9,7 @@ internal static class Class1909
     private static bool ReArrangeShapes(ref List<IDrawObject> shapes, IShapeParameter firstShapeParam)
     {
         UnitPoint[] unitPoint_0 = firstShapeParam.Points;
-        IDrawObject drawObject = shapes.Where((IDrawObject idrawObject_0) =>
+        IDrawObject drawObject = shapes.FirstOrDefault(idrawObject_0 =>
         {
             if (idrawObject_0.ShapeParam.Points.Length == unitPoint_0.Length)
             {
@@ -29,14 +29,13 @@ internal static class Class1909
                 return false;
             }
             return false;
-        }).FirstOrDefault();
+        });
         if (drawObject == null)
         {
             return false;
         }
         int num = shapes.IndexOf(drawObject);
-        List<IDrawObject> list = new();
-        list.AddRange(shapes.Skip(num));
+        List<IDrawObject> list = [.. shapes.Skip(num)];
         if (num != 0)
         {
             list.AddRange(shapes.Take(num));
@@ -62,8 +61,7 @@ internal static class Class1909
         CloseShapeTool closeShapeTool = closeShapeTool_0.Clone() as CloseShapeTool;
         closeShapeTool.UpdateMeasurementsAndLocation();
         CloseShapeTool closeShapeTool2 = closeShapeTool.Clone() as CloseShapeTool;
-        List<IDrawObject> list = new();
-        list.Add(closeShapeTool2);
+        List<IDrawObject> list = [closeShapeTool2];
         CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.eFlipType.YFlip);
         List<IDrawObject> list_ = closeShapeTool2.CloseShapeParam.DrawingObjects;
         smethod_1(ref list_);
@@ -115,8 +113,7 @@ internal static class Class1909
         CloseShapeTool closeShapeTool = closeShapeTool_0.Clone() as CloseShapeTool;
         closeShapeTool.UpdateMeasurementsAndLocation();
         CloseShapeTool closeShapeTool2 = closeShapeTool.Clone() as CloseShapeTool;
-        List<IDrawObject> list = new();
-        list.Add(closeShapeTool2);
+        List<IDrawObject> list = [closeShapeTool2];
         CanvasCommandHelper.FlipSelectedCAMShapes(list, CommonEnums.eFlipType.XFlip);
         List<IDrawObject> list_ = closeShapeTool2.CloseShapeParam.DrawingObjects;
         smethod_1(ref list_);

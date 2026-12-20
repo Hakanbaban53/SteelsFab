@@ -6,21 +6,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcConvertToArcsInputDialog : PropertyDialogPanel
     {
-        [CompilerGenerated]
-        private ConvertToArcsInputParam convertToArcsInputParam_0;
-
+        [field: CompilerGenerated]
         private ConvertToArcsInputParam _ConvertToArcsInputParam
         {
             [CompilerGenerated]
-            get
-            {
-                return convertToArcsInputParam_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                convertToArcsInputParam_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcConvertToArcsInputDialog()

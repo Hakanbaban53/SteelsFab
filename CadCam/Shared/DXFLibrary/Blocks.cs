@@ -16,7 +16,7 @@ namespace DXFLibrary
 
         public void addBlock(Block block_0)
         {
-            elements.Add(block_0);
+            _ = elements.Add(block_0);
         }
 
         public static Blocks ReadBlocks(Reader reader_0, Blocks blocks_0)

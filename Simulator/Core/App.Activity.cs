@@ -138,7 +138,7 @@ namespace SteelsCAM.Simulator
                     header.OpenJob.IsEnabled = true;
                     if (host.IsLoaded && ReferenceEquals(host.Content, workspace))
                     {
-                        header.OpenJob.Focus();
+                        _ = header.OpenJob.Focus();
                     }
                 }
             }

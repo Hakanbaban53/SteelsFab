@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -28,12 +28,9 @@ namespace SteelsCAM.Simulator
                 return open();
             }
 
-            if (OperatingSystem.IsLinux())
-            {
-                return new PulseOutput();
-            }
-
-            throw new InvalidOperationException("Simulation audio is unavailable on this platform.");
+            return OperatingSystem.IsLinux()
+                ? (SimulationAudioOutput)new PulseOutput()
+                : throw new InvalidOperationException("Simulation audio is unavailable on this platform.");
         }
 
         internal abstract void Write(ReadOnlySpan<short> samples, CancellationToken stop);
@@ -50,7 +47,7 @@ namespace SteelsCAM.Simulator
         private static void Wait(AutoResetEvent ready, CancellationToken stop)
         {
             stop.ThrowIfCancellationRequested();
-            ready.WaitOne(25);
+            _ = ready.WaitOne(25);
         }
 
         private sealed class WindowsOutput : SimulationAudioOutput
@@ -59,7 +56,7 @@ namespace SteelsCAM.Simulator
             private const uint Prepared = 2;
             private readonly AutoResetEvent ready = new(false);
             private readonly Header** headers = (Header**)NativeMemory.AllocZeroed(2, (nuint)sizeof(Header*));
-            private nint device;
+            private readonly nint device;
             private int next;
             private int submitted;
 
@@ -110,7 +107,7 @@ namespace SteelsCAM.Simulator
             {
                 if (device != 0)
                 {
-                    waveOutReset(device);
+                    _ = waveOutReset(device);
                 }
 
                 for (int i = 0; i < 2; i++)
@@ -123,7 +120,7 @@ namespace SteelsCAM.Simulator
 
                     if ((header->Flags & Prepared) != 0)
                     {
-                        waveOutUnprepareHeader(device, header, (uint)sizeof(Header));
+                        _ = waveOutUnprepareHeader(device, header, (uint)sizeof(Header));
                     }
 
                     NativeMemory.Free(header->Data);
@@ -132,7 +129,7 @@ namespace SteelsCAM.Simulator
                 NativeMemory.Free(headers);
                 if (device != 0)
                 {
-                    waveOutClose(device);
+                    _ = waveOutClose(device);
                 }
 
                 ready.Dispose();
@@ -192,7 +189,10 @@ namespace SteelsCAM.Simulator
                 }
             }
 
-            public override void Dispose() => pa_simple_free(stream);
+            public override void Dispose()
+            {
+                pa_simple_free(stream);
+            }
 
             [StructLayout(LayoutKind.Sequential)]
             private struct SampleSpec
@@ -222,7 +222,7 @@ namespace SteelsCAM.Simulator
             private readonly ConcurrentQueue<nint> buffers = new();
             private readonly AutoResetEvent ready = new(false);
             private readonly OutputCallback callback;
-            private nint queue;
+            private readonly nint queue;
             private int submitted;
 
             internal MacOutput()
@@ -258,7 +258,7 @@ namespace SteelsCAM.Simulator
             private void BufferFinished(nint user, nint output, nint buffer)
             {
                 buffers.Enqueue(buffer);
-                ready.Set();
+                _ = ready.Set();
             }
 
             internal override void Write(ReadOnlySpan<short> samples, CancellationToken stop)
@@ -283,7 +283,7 @@ namespace SteelsCAM.Simulator
             {
                 if (queue != 0)
                 {
-                    AudioQueueDispose(queue, true);
+                    _ = AudioQueueDispose(queue, true);
                 }
 
                 ready.Dispose();

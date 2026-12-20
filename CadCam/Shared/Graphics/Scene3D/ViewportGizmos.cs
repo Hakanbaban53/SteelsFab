@@ -28,14 +28,14 @@ namespace SteelsCAM.CadCam.Scene3D
         internal static void DrawAxes(DrawingContext context, ViewportCamera camera, Color labels)
         {
             ViewportProjection projection = GizmoProjection(camera, AxesSize);
-            projection.TryProject(Vector3.Zero, out Point origin);
+            _ = projection.TryProject(Vector3.Zero, out Point origin);
             Axis(Vector3.UnitX, "X", Color.FromRgb(215, 62, 60));
             Axis(Vector3.UnitY, "Y", Color.FromRgb(73, 165, 70));
             Axis(Vector3.UnitZ, "Z", Color.FromRgb(91, 115, 224));
 
             void Axis(Vector3 direction, string text, Color color)
             {
-                projection.TryProject(direction * 0.91f, out Point end);
+                _ = projection.TryProject(direction * 0.91f, out Point end);
                 Vector delta = end - origin;
                 if (delta.SquaredLength < 5)
                 {
@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.Scene3D
             for (int i = 0; i < ring.Length; i++)
             {
                 double angle = Math.Tau * i / ring.Length;
-                projection.TryProject(new Vector3((float)Math.Cos(angle), (float)Math.Sin(angle), -0.68f), out ring[i]);
+                _ = projection.TryProject(new Vector3((float)Math.Cos(angle), (float)Math.Sin(angle), -0.68f), out ring[i]);
             }
             context.DrawGeometry(null, Ring, Polygon(ring, true));
 
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 }
 
                 context.DrawGeometry(new ImmutableSolidColorBrush(face.Color), null, Polygon(corners, true));
-                projection.TryProject(face.Normal * HalfFace, out Point center);
+                _ = projection.TryProject(face.Normal * HalfFace, out Point center);
                 float alignment = Vector3.Dot(-Vector3.Normalize(camera.Look), face.Normal);
                 Text(context, face.Label, center, 11 + 10 * Math.Sqrt(alignment), Colors.White);
             }
@@ -126,10 +126,10 @@ namespace SteelsCAM.CadCam.Scene3D
             Vector3 center = face.Normal * HalfFace;
             Vector3 right = Vector3.Cross(face.Up, face.Normal) * HalfFace;
             Vector3 up = face.Up * HalfFace;
-            projection.TryProject(center - right + up, out corners[0]);
-            projection.TryProject(center + right + up, out corners[1]);
-            projection.TryProject(center + right - up, out corners[2]);
-            projection.TryProject(center - right - up, out corners[3]);
+            _ = projection.TryProject(center - right + up, out corners[0]);
+            _ = projection.TryProject(center + right + up, out corners[1]);
+            _ = projection.TryProject(center + right - up, out corners[2]);
+            _ = projection.TryProject(center - right - up, out corners[3]);
             return true;
         }
 

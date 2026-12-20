@@ -56,23 +56,23 @@ namespace SteelsCAM.CadCam
             Assembly assembly = Assembly.GetExecutingAssembly() ?? Assembly.GetEntryAssembly() ?? Assembly.GetCallingAssembly();
             string value = $"Version : {assembly.GetName().Version} {Environment.NewLine}";
             StringBuilder stringBuilder = new(value);
-            stringBuilder.AppendLine(exception_0.ToString());
-            stringBuilder.AppendLine("------------StackTrace-----------");
-            stringBuilder.AppendLine(exception_0.StackTrace);
+            _ = stringBuilder.AppendLine(exception_0.ToString());
+            _ = stringBuilder.AppendLine("------------StackTrace-----------");
+            _ = stringBuilder.AppendLine(exception_0.StackTrace);
             while (exception_0.InnerException != null)
             {
                 exception_0 = exception_0.InnerException;
-                stringBuilder.AppendLine();
-                stringBuilder.AppendLine();
-                stringBuilder.AppendLine(exception_0.ToString());
-                stringBuilder.AppendLine("------------Inner Exception StackTrace-----------");
-                stringBuilder.AppendLine(exception_0.StackTrace);
+                _ = stringBuilder.AppendLine();
+                _ = stringBuilder.AppendLine();
+                _ = stringBuilder.AppendLine(exception_0.ToString());
+                _ = stringBuilder.AppendLine("------------Inner Exception StackTrace-----------");
+                _ = stringBuilder.AppendLine(exception_0.StackTrace);
             }
-            stringBuilder.AppendLine();
-            stringBuilder.AppendLine($"{RuntimeInformation.OSDescription} - {RuntimeInformation.OSArchitecture}");
-            stringBuilder.AppendLine("---------------------------------------------------------------------------------");
-            stringBuilder.AppendLine(RuntimeInformation.FrameworkDescription);
-            stringBuilder.AppendLine("---------------------------------------------------------------------------------");
+            _ = stringBuilder.AppendLine();
+            _ = stringBuilder.AppendLine($"{RuntimeInformation.OSDescription} - {RuntimeInformation.OSArchitecture}");
+            _ = stringBuilder.AppendLine("---------------------------------------------------------------------------------");
+            _ = stringBuilder.AppendLine(RuntimeInformation.FrameworkDescription);
+            _ = stringBuilder.AppendLine("---------------------------------------------------------------------------------");
             return stringBuilder.ToString();
         }
 
@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam
             {
                 if (!Directory.Exists(text))
                 {
-                    Directory.CreateDirectory(text);
+                    _ = Directory.CreateDirectory(text);
                 }
                 string path = DateTime.Now.ToString("yyyy-MM-dd");
                 string path2 = Path.Combine(text, path);

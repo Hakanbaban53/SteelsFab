@@ -67,16 +67,12 @@ namespace SteelsCAM.CadCam.Command
 
             public bool method_0(CAMShapeTool camshapeTool_2)
             {
-                if (camshapeTool_2.CommoncutGroupId == camshapeTool_0.CommoncutGroupId)
-                {
-                    return camshapeTool_2 != camshapeTool_0;
-                }
-                return false;
+                return camshapeTool_2.CommoncutGroupId == camshapeTool_0.CommoncutGroupId && camshapeTool_2 != camshapeTool_0;
             }
 
             public bool method_1(CAMShapeTool camshapeTool_2)
             {
-                return list_0.Any((CAMShapeTool cAMShapeTool) => cAMShapeTool == camshapeTool_2);
+                return list_0.Any(cAMShapeTool => cAMShapeTool == camshapeTool_2);
             }
         }
 
@@ -91,7 +87,7 @@ namespace SteelsCAM.CadCam.Command
 
                 public bool method_0(CAMShapeTool camshapeTool_0)
                 {
-                    return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0);
+                    return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0 == lineTool_0);
                 }
 
                 public bool method_1(IDrawObject idrawObject_0)
@@ -108,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
 
                 public bool method_0(CAMShapeTool camshapeTool_0)
                 {
-                    return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0);
+                    return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0 == lineTool_0);
                 }
 
                 public bool method_1(IDrawObject idrawObject_0)
@@ -125,15 +121,15 @@ namespace SteelsCAM.CadCam.Command
 
             public void method_0(CAMShapeTool camshapeTool_0)
             {
-                List<LineTool> collection = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line && commonCutBySelectionCommand_0.method_11(idrawObject_0)).Cast<LineTool>().ToList();
+                List<LineTool> collection = [.. camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line && commonCutBySelectionCommand_0.method_11(idrawObject_0)).Cast<LineTool>()];
                 list_0.AddRange(collection);
             }
 
             public void method_1(LineTool lineTool_0)
             {
-                list_0.Remove(lineTool_0);
+                _ = list_0.Remove(lineTool_0);
                 lineTool_0.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-                CAMShapeTool cAMShapeTool = list_1.First((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0));
+                CAMShapeTool cAMShapeTool = list_1.First(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0 == lineTool_0));
                 List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                 int num = drawingObjects.IndexOf(lineTool_0);
                 int index = (num == 0) ? (drawingObjects.Count - 1) : (num - 1);
@@ -161,7 +157,7 @@ namespace SteelsCAM.CadCam.Command
 
                 public bool method_0(CAMShapeTool camshapeTool_0)
                 {
-                    return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0);
+                    return camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0 == lineTool_0);
                 }
 
                 public bool method_1(IDrawObject idrawObject_0)
@@ -176,13 +172,13 @@ namespace SteelsCAM.CadCam.Command
 
             public void method_0(CAMShapeTool camshapeTool_0)
             {
-                List<LineTool> collection = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line).Cast<LineTool>().ToList();
+                List<LineTool> collection = [.. camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line).Cast<LineTool>()];
                 list_0.AddRange(collection);
             }
 
             public void method_1(LineTool lineTool_0)
             {
-                list_0.Remove(lineTool_0);
+                _ = list_0.Remove(lineTool_0);
             }
         }
 
@@ -196,9 +192,9 @@ namespace SteelsCAM.CadCam.Command
 
         private CommonCutCombination commonCutCombination_0;
 
-        private List<IDrawObject> list_0 = new();
+        private readonly List<IDrawObject> list_0 = [];
 
-        private List<IDrawObject> list_1 = new();
+        private readonly List<IDrawObject> list_1 = [];
 
         private CAMShapeTool camshapeTool_2;
 
@@ -218,7 +214,7 @@ namespace SteelsCAM.CadCam.Command
                 camshapeTool_2 = method_1(mousePoint);
                 if (camshapeTool_2 != null)
                 {
-                    List<CAMShapeTool> list = FindCommonCutShapes(CurrentCanvas.DataModel.ActiveLayer.Objects.OfType<CAMShapeTool>().ToList(), camshapeTool_2.CommoncutGroupId);
+                    List<CAMShapeTool> list = FindCommonCutShapes([.. CurrentCanvas.DataModel.ActiveLayer.Objects.OfType<CAMShapeTool>()], camshapeTool_2.CommoncutGroupId);
                     if (list.Count == 0)
                     {
                         list.Add(camshapeTool_2);
@@ -316,11 +312,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(unitPoint_1))
-            {
-                return true;
-            }
-            return false;
+            return camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(unitPoint_1);
         }
 
         private CAMShapeTool method_1(UnitPoint unitPoint_1)
@@ -352,11 +344,11 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_3(UnitPoint unitPoint_1)
         {
-            if (!CurrentCanvas.DataModel.TemporaryLayer.GuideObjects.Exists((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.CommonCutGuide))
+            if (!CurrentCanvas.DataModel.TemporaryLayer.GuideObjects.Exists(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.CommonCutGuide))
             {
                 return false;
             }
-            GuideTool guideTool_ = CurrentCanvas.DataModel.TemporaryLayer.GuideObjects.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.CommonCutGuide) as GuideTool;
+            GuideTool guideTool_ = CurrentCanvas.DataModel.TemporaryLayer.GuideObjects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.CommonCutGuide) as GuideTool;
             return CommonCutGuideHelper.IsMousePointInArrowRange(guideTool_, unitPoint_1);
         }
 
@@ -381,8 +373,8 @@ namespace SteelsCAM.CadCam.Command
             _ = lineTool_4.LineParam.EndPoint;
             _ = lineTool_3.LineParam.StartPoint;
             _ = lineTool_3.LineParam.EndPoint;
-            wpfcommonCanvas_1.MCoOrdinateSystem.GetHitWidth();
-            camshapeTool_4.Clone();
+            _ = wpfcommonCanvas_1.MCoOrdinateSystem.GetHitWidth();
+            _ = camshapeTool_4.Clone();
             _ = lineTool_3.LineParam.Length;
             _ = lineTool_4.LineParam.Length;
             UnitPoint unitPoint2 = method_13(camshapeTool_0, lineTool_3, camshapeTool_1, lineTool_4, bool_3);
@@ -391,25 +383,25 @@ namespace SteelsCAM.CadCam.Command
             lineTool_4.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
             lineTool_3.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
             camshapeTool_4.UpdateMeasurementsAndLocation();
-            List<CAMShapeTool> list3 = wpfcommonCanvas_1.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().ToList();
-            List<CAMShapeTool> list_0 = new() { camshapeTool_3 };
+            List<CAMShapeTool> list3 = [.. wpfcommonCanvas_1.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>()];
+            List<CAMShapeTool> list_0 = [camshapeTool_3];
             if (camshapeTool_3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list_0.AddRange(list3.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId && cAMShapeTool != camshapeTool_3).ToList());
+                list_0.AddRange(list3.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId && cAMShapeTool != camshapeTool_3).ToList());
             }
-            list3.RemoveAll((CAMShapeTool cAMShapeTool) => list_0.Any((CAMShapeTool cAMShapeTool2) => cAMShapeTool2 == cAMShapeTool));
-            List<CAMShapeTool> list_1 = new() { camshapeTool_4 };
+            _ = list3.RemoveAll(cAMShapeTool => list_0.Any(cAMShapeTool2 => cAMShapeTool2 == cAMShapeTool));
+            List<CAMShapeTool> list_1 = [camshapeTool_4];
             if (camshapeTool_4.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list_1.AddRange(list3.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.CommoncutGroupId == camshapeTool_4.CommoncutGroupId && cAMShapeTool != camshapeTool_4).ToList());
-                list_1.Skip(1).ToList().ForEach((CAMShapeTool cAMShapeTool) =>
+                list_1.AddRange(list3.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_4.CommoncutGroupId && cAMShapeTool != camshapeTool_4).ToList());
+                list_1.Skip(1).ToList().ForEach(cAMShapeTool =>
                 {
                     cAMShapeTool.Move(unitPoint_0);
                     cAMShapeTool.UpdateMeasurementsAndLocation();
                 });
             }
-            list3.RemoveAll((CAMShapeTool cAMShapeTool) => list_1.Any((CAMShapeTool cAMShapeTool2) => cAMShapeTool2 == cAMShapeTool));
-            list_0.RemoveAll((CAMShapeTool cAMShapeTool) => list_1.Any((CAMShapeTool cAMShapeTool2) => cAMShapeTool2 == cAMShapeTool));
+            _ = list3.RemoveAll(cAMShapeTool => list_1.Any(cAMShapeTool2 => cAMShapeTool2 == cAMShapeTool));
+            _ = list_0.RemoveAll(cAMShapeTool => list_1.Any(cAMShapeTool2 => cAMShapeTool2 == cAMShapeTool));
             wpfcommonCanvas_1.DoInvalidate();
             UnitPoint unitPoint_1 = UnitPoint.Empty;
             if (!method_9(list_0, lineTool_3, list_1, lineTool_4, ref unitPoint_1))
@@ -430,7 +422,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 return false;
             }
-            List<CAMShapeTool> list4 = new();
+            List<CAMShapeTool> list4 = [];
             foreach (IDrawObject informerDrawingObject in wpfcommonCanvas_1.DataModel.InformerDrawingObjects)
             {
                 if (informerDrawingObject is UsedPortionTool)
@@ -457,13 +449,11 @@ namespace SteelsCAM.CadCam.Command
             }
             int commoncutGroupId = camshapeTool_4.CommoncutGroupId;
             camshapeTool_4.CommoncutGroupId = camshapeTool_3.CommoncutGroupId;
-            list_1.ForEach((CAMShapeTool cAMShapeTool) =>
+            list_1.ForEach(cAMShapeTool =>
             {
                 cAMShapeTool.CommoncutGroupId = camshapeTool_4.CommoncutGroupId;
             });
-            List<CAMShapeTool> list5 = new();
-            list5.AddRange(list_0);
-            list5.AddRange(list_1);
+            List<CAMShapeTool> list5 = [.. list_0, .. list_1];
             method_19(list5);
             CurrentCanvas.DataModel.CommonCutObjects(unitPoint_0, list_1, this.list_0, this.list_1, commoncutGroupId, camshapeTool_4.CommoncutGroupId);
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -477,7 +467,7 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint unitPoint_3 = default;
                 ref UnitPoint reference = ref unitPoint_3;
                 reference = new UnitPoint(0.0 - unitPoint_1.XWhole, 0.0 - unitPoint_1.YWhole);
-                list_2.ForEach((CAMShapeTool camshapeTool_0) =>
+                list_2.ForEach(camshapeTool_0 =>
                 {
                     camshapeTool_0.Move(unitPoint_3);
                     camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -486,7 +476,7 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint unitPoint_4 = default;
             ref UnitPoint reference2 = ref unitPoint_4;
             reference2 = new UnitPoint(0.0 - unitPoint_2.XWhole, 0.0 - unitPoint_2.YWhole);
-            list_2.ForEach((CAMShapeTool camshapeTool_0) =>
+            list_2.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.Move(unitPoint_4);
                 camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -537,22 +527,20 @@ namespace SteelsCAM.CadCam.Command
         {
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
             ToolPath toolPath_0 = wPFCamCanvas.ToolPath;
-            List<CAMShapeTool> source = wPFCamCanvas.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>().ToList();
-            List<CAMShapeTool> list = new();
-            list.Add(camshapeTool_3);
+            List<CAMShapeTool> source = [.. wPFCamCanvas.DataModel.ActiveDrawingObjects.Cast<CAMShapeTool>()];
+            List<CAMShapeTool> list = [camshapeTool_3];
             List<CAMShapeTool> list2 = list;
             if (camshapeTool_3.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list2.AddRange(source.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId).ToList());
+                list2.AddRange(source.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_3.CommoncutGroupId).ToList());
             }
-            List<CAMShapeTool> list3 = new();
-            list3.Add(camshapeTool_4);
+            List<CAMShapeTool> list3 = [camshapeTool_4];
             List<CAMShapeTool> list4 = list3;
             if (camshapeTool_4.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
-                list4.AddRange(source.Where((CAMShapeTool cAMShapeTool) => cAMShapeTool.CommoncutGroupId == camshapeTool_4.CommoncutGroupId).ToList());
+                list4.AddRange(source.Where(cAMShapeTool => cAMShapeTool.CommoncutGroupId == camshapeTool_4.CommoncutGroupId).ToList());
             }
-            if (!list2.Any((CAMShapeTool cAMShapeTool) => toolPath_0.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) != -1) && !list4.Any((CAMShapeTool cAMShapeTool) => toolPath_0.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) != -1))
+            if (!list2.Any(cAMShapeTool => toolPath_0.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) != -1) && !list4.Any(cAMShapeTool => toolPath_0.FindLeadPointIndex(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer) != -1))
             {
                 if (CommonCutLeadPatternSelectionHelper.IsPatternExist(list4))
                 {
@@ -564,7 +552,7 @@ namespace SteelsCAM.CadCam.Command
                     ShowCommonCutFailure("COMMONCUT_FAIL_HAS_PATTERN");
                     return false;
                 }
-                if (!list2.Any((CAMShapeTool cAMShapeTool) => BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut(cAMShapeTool)) && !list4.Any((CAMShapeTool cAMShapeTool) => BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut(cAMShapeTool)))
+                if (!list2.Any(BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut) && !list4.Any(BevelShapeHelper.HasAnyBevelCloseShapeForCommonCut))
                 {
                     return true;
                 }
@@ -598,46 +586,42 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (drawObject4 is LineTool && drawObject4.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint && (drawObject4 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_))
-            {
-                return false;
-            }
-            return true;
+            return drawObject4 is not LineTool || drawObject4.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject4 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_);
         }
 
         private bool method_9(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4, ref UnitPoint unitPoint_1)
         {
-            List<CAMShapeTool> list_4 = list_2.Where((CAMShapeTool camshapeTool_3) => camshapeTool_3 != camshapeTool_0).ToList();
+            List<CAMShapeTool> list_4 = [.. list_2.Where(camshapeTool_3 => camshapeTool_3 != camshapeTool_0)];
             if (!method_16(list_4, lineTool_3, list_3, lineTool_4, ref unitPoint_1))
             {
                 method_21("Adjustment fail");
                 return false;
             }
-            List<IDrawObject> list_5 = new();
-            List<IDrawObject> list_6 = new();
-            list_2.ForEach((CAMShapeTool camshapeTool_0) =>
+            List<IDrawObject> list_5 = [];
+            List<IDrawObject> list_6 = [];
+            list_2.ForEach(camshapeTool_0 =>
             {
                 list_5.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             });
-            list_3.ForEach((CAMShapeTool camshapeTool_0) =>
+            list_3.ForEach(camshapeTool_0 =>
             {
                 list_6.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             });
-            List<IDrawObject> list = new();
-            List<IDrawObject> list2 = new();
-            List<IDrawObject> list3 = new();
-            List<IDrawObject> list4 = new();
+            List<IDrawObject> list = [];
+            List<IDrawObject> list2 = [];
+            List<IDrawObject> list3 = [];
+            List<IDrawObject> list4 = [];
             list2.Add(lineTool_3);
             list4.Add(lineTool_4);
             for (int num = 0; num < list_5.Count; num++)
             {
-                if (!(list_5[num] is LineTool lineTool) || !method_11(lineTool))
+                if (list_5[num] is not LineTool lineTool || !method_11(lineTool))
                 {
                     continue;
                 }
                 for (int num2 = 0; num2 < list_6.Count; num2++)
                 {
-                    if (!(list_6[num2] is LineTool lineTool2) || !method_11(lineTool2) || !CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(lineTool2, lineTool))
+                    if (list_6[num2] is not LineTool lineTool2 || !method_11(lineTool2) || !CommonCutGuideHelper.CheckLinesAreParallelBasedOnGapDifference(lineTool2, lineTool))
                     {
                         continue;
                     }
@@ -663,7 +647,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 }
             }
-            List<IDrawObject> list5 = list_5.ToList();
+            List<IDrawObject> list5 = [.. list_5];
             for (int num3 = 0; num3 < list.Count; num3++)
             {
                 int num4 = list5.IndexOf(list[num3]);
@@ -676,11 +660,11 @@ namespace SteelsCAM.CadCam.Command
                     list5.RemoveAt(num4);
                     if (drawObject.ShapeParam.IsGenerated)
                     {
-                        list5.Remove(drawObject);
+                        _ = list5.Remove(drawObject);
                     }
                     if (drawObject2.ShapeParam.IsGenerated)
                     {
-                        list5.Remove(drawObject2);
+                        _ = list5.Remove(drawObject2);
                     }
                 }
             }
@@ -696,15 +680,15 @@ namespace SteelsCAM.CadCam.Command
                     list5.RemoveAt(num6);
                     if (drawObject3.ShapeParam.IsGenerated)
                     {
-                        list5.Remove(drawObject3);
+                        _ = list5.Remove(drawObject3);
                     }
                     if (drawObject4.ShapeParam.IsGenerated)
                     {
-                        list5.Remove(drawObject4);
+                        _ = list5.Remove(drawObject4);
                     }
                 }
             }
-            List<IDrawObject> list6 = list_6.ToList();
+            List<IDrawObject> list6 = [.. list_6];
             for (int num7 = 0; num7 < list3.Count; num7++)
             {
                 int num8 = list6.IndexOf(list3[num7]);
@@ -717,11 +701,11 @@ namespace SteelsCAM.CadCam.Command
                     list6.RemoveAt(num8);
                     if (drawObject5.ShapeParam.IsGenerated)
                     {
-                        list6.Remove(drawObject5);
+                        _ = list6.Remove(drawObject5);
                     }
                     if (drawObject6.ShapeParam.IsGenerated)
                     {
-                        list6.Remove(drawObject6);
+                        _ = list6.Remove(drawObject6);
                     }
                 }
             }
@@ -737,11 +721,11 @@ namespace SteelsCAM.CadCam.Command
                     list6.RemoveAt(num10);
                     if (drawObject7.ShapeParam.IsGenerated)
                     {
-                        list6.Remove(drawObject7);
+                        _ = list6.Remove(drawObject7);
                     }
                     if (drawObject8.ShapeParam.IsGenerated)
                     {
-                        list6.Remove(drawObject8);
+                        _ = list6.Remove(drawObject8);
                     }
                 }
             }
@@ -757,7 +741,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     Func<CAMShapeTool, bool> func = null;
                     UnitPoint unitPoint_2 = array[num11];
-                    func = (CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_2) && !camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointOn(unitPoint_2, bool_0: true);
+                    func = camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_2) && !camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointOn(unitPoint_2, bool_0: true);
                     if (list_3.Any(func))
                     {
                         return false;
@@ -776,7 +760,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     Func<CAMShapeTool, bool> func2 = null;
                     UnitPoint unitPoint_3 = array2[num12];
-                    func2 = (CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_3) && !camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointOn(unitPoint_3, bool_0: true);
+                    func2 = camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint_3) && !camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.IsPointOn(unitPoint_3, bool_0: true);
                     if (list_2.Any(func2))
                     {
                         return false;
@@ -788,23 +772,23 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            List<CloseShapeTool> list_7 = new();
-            list_2.ForEach((CAMShapeTool camshapeTool_0) =>
+            List<CloseShapeTool> list_7 = [];
+            list_2.ForEach(camshapeTool_0 =>
             {
                 list_7.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects);
             });
-            List<CloseShapeTool> list_8 = new();
-            list_3.ForEach((CAMShapeTool camshapeTool_0) =>
+            List<CloseShapeTool> list_8 = [];
+            list_3.ForEach(camshapeTool_0 =>
             {
                 list_8.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects);
             });
-            List<List<IDrawObject>> source = list_7.Select((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloseShapeParam.DrawingObjects).ToList();
-            if (source.Any((List<IDrawObject> list7) => IntersectionHelper.CheckIntersection(list7, list_6).Intersection == CollisionStatus.IntersectionStatus.Intersection))
+            List<List<IDrawObject>> source = [.. list_7.Select(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
+            if (source.Any(list7 => IntersectionHelper.CheckIntersection(list7, list_6).Intersection == CollisionStatus.IntersectionStatus.Intersection))
             {
                 return false;
             }
-            List<List<IDrawObject>> source2 = list_8.Select((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloseShapeParam.DrawingObjects).ToList();
-            if (source2.Any((List<IDrawObject> list7) => IntersectionHelper.CheckIntersection(list7, list_5).Intersection == CollisionStatus.IntersectionStatus.Intersection))
+            List<List<IDrawObject>> source2 = [.. list_8.Select(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects)];
+            if (source2.Any(list7 => IntersectionHelper.CheckIntersection(list7, list_5).Intersection == CollisionStatus.IntersectionStatus.Intersection))
             {
                 return false;
             }
@@ -812,19 +796,19 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            list.ForEach((IDrawObject idrawObject_0) =>
+            list.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
             });
-            list2.ForEach((IDrawObject idrawObject_0) =>
+            list2.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
             });
-            list3.ForEach((IDrawObject idrawObject_0) =>
+            list3.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
             });
-            list4.ForEach((IDrawObject idrawObject_0) =>
+            list4.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
             });
@@ -839,27 +823,21 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint unitPoint3 = LineHelper.LineMidpointWhole(lineTool_4.LineParam.StartPoint, lineTool_4.LineParam.EndPoint);
             double_ = ConversionHelper.DegressToRadians(lineTool_4.LineParam.Angle % 180.0 + 90.0);
             UnitPoint unitPoint4 = HitUtil.LineEndpointFloating(unitPoint3, double_, CommonConstants.MMScan, bool_0: false);
-            CAMShapeTool cAMShapeTool = list_2.FirstOrDefault((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(lineTool_3));
+            CAMShapeTool cAMShapeTool = list_2.FirstOrDefault(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(lineTool_3));
             if (cAMShapeTool == null)
             {
                 return false;
             }
-            CAMShapeTool cAMShapeTool2 = list_3.FirstOrDefault((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(lineTool_4));
-            if (cAMShapeTool2 == null)
-            {
-                return false;
-            }
-            return cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint2) != cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint4);
+            CAMShapeTool cAMShapeTool2 = list_3.FirstOrDefault(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(lineTool_4));
+            return cAMShapeTool2 == null
+                ? false
+                : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint2) != cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint4);
         }
 
         private bool method_11(IDrawObject idrawObject_0)
         {
             CommonEnums.eOperationMode mode = idrawObject_0.OperationMode.Mode;
-            if (mode != CommonEnums.eOperationMode.CommonCutConsider && mode != CommonEnums.eOperationMode.CommoncutIgnore)
-            {
-                return mode == CommonEnums.eOperationMode.Cutting;
-            }
-            return true;
+            return mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore || mode == CommonEnums.eOperationMode.Cutting;
         }
 
         private UnitPoint method_13(CAMShapeTool camshapeTool_3, LineTool lineTool_3, CAMShapeTool camshapeTool_4, LineTool lineTool_4, bool bool_3)
@@ -873,16 +851,16 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint unitPoint_1 = (from unitPoint13 in lineTool_4.LineParam.Points
                                          orderby unitPoint13.XWhole.RoundToThreePrecision(), unitPoint13.YWhole.RoundToThreePrecision()
                                          select unitPoint13).First();
-                List<IDrawObject> list = camshapeTool_3.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList();
-                list.Remove(lineTool_3);
-                IDrawObject drawObject = list.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_0, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_0, double_0));
-                List<IDrawObject> list2 = camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList();
-                list2.Remove(lineTool_4);
-                IDrawObject drawObject2 = list2.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_1, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_0));
+                List<IDrawObject> list = [.. camshapeTool_3.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+                _ = list.Remove(lineTool_3);
+                IDrawObject drawObject = list.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_0, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_0, double_0));
+                List<IDrawObject> list2 = [.. camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+                _ = list2.Remove(lineTool_4);
+                IDrawObject drawObject2 = list2.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_1, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_0));
                 if (!drawObject.ShapeParam.IsGenerated && drawObject2.ShapeParam.IsGenerated && (drawObject2 is ArcTool || drawObject2 is CurveTool))
                 {
                     ArcParameter arcParameter = (drawObject2 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject2 as CurveTool).ArcParam : (drawObject2.ShapeParam as ArcParameter);
-                    UnitPoint unitPoint = lineTool_4.LineParam.Points.First((UnitPoint unitPoint13) => !unitPoint13.IsEqual(unitPoint_1));
+                    UnitPoint unitPoint = lineTool_4.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint_1));
                     double double_1 = LineHelper.LineAngle(unitPoint, unitPoint_1);
                     double double_2 = ConversionHelper.DegressToRadians(double_1);
                     UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_1, double_2, arcParameter.Radius, bool_0: false);
@@ -896,7 +874,7 @@ namespace SteelsCAM.CadCam.Command
                 if (drawObject.ShapeParam.IsGenerated && !drawObject2.ShapeParam.IsGenerated && (drawObject is ArcTool || drawObject is CurveTool))
                 {
                     ArcParameter arcParameter2 = (drawObject is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject as CurveTool).ArcParam : (drawObject.ShapeParam as ArcParameter);
-                    UnitPoint unitPoint4 = lineTool_3.LineParam.Points.First((UnitPoint unitPoint13) => !unitPoint13.IsEqual(unitPoint_0));
+                    UnitPoint unitPoint4 = lineTool_3.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint_0));
                     double double_3 = LineHelper.LineAngle(unitPoint4, unitPoint_0);
                     double double_4 = ConversionHelper.DegressToRadians(double_3);
                     UnitPoint unitPoint5 = HitUtil.LineEndpointFloating(unitPoint_0, double_4, arcParameter2.Radius, bool_0: false);
@@ -915,16 +893,16 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint unitPoint_3 = (from unitPoint13 in lineTool_4.LineParam.Points
                                      orderby unitPoint13.XWhole.RoundToThreePrecision() descending, unitPoint13.YWhole.RoundToThreePrecision() descending
                                      select unitPoint13).First();
-            List<IDrawObject> list3 = camshapeTool_3.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList();
-            list3.Remove(lineTool_3);
-            IDrawObject drawObject3 = list3.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_2, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_2, double_0));
-            List<IDrawObject> list4 = camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.ToList();
-            list4.Remove(lineTool_4);
-            IDrawObject drawObject4 = list4.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_3, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_3, double_0));
+            List<IDrawObject> list3 = [.. camshapeTool_3.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+            _ = list3.Remove(lineTool_3);
+            IDrawObject drawObject3 = list3.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_2, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_2, double_0));
+            List<IDrawObject> list4 = [.. camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
+            _ = list4.Remove(lineTool_4);
+            IDrawObject drawObject4 = list4.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_3, double_0) || idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_3, double_0));
             if (!drawObject3.ShapeParam.IsGenerated && drawObject4.ShapeParam.IsGenerated && (drawObject4 is ArcTool || drawObject4 is CurveTool))
             {
                 ArcParameter arcParameter3 = (drawObject4 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject4 as CurveTool).ArcParam : (drawObject4.ShapeParam as ArcParameter);
-                UnitPoint unitPoint7 = lineTool_4.LineParam.Points.First((UnitPoint unitPoint13) => !unitPoint13.IsEqual(unitPoint_3));
+                UnitPoint unitPoint7 = lineTool_4.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint_3));
                 double double_5 = LineHelper.LineAngle(unitPoint7, unitPoint_3);
                 double double_6 = ConversionHelper.DegressToRadians(double_5);
                 UnitPoint unitPoint8 = HitUtil.LineEndpointFloating(unitPoint_3, double_6, arcParameter3.Radius, bool_0: false);
@@ -938,7 +916,7 @@ namespace SteelsCAM.CadCam.Command
             if (drawObject3.ShapeParam.IsGenerated && !drawObject4.ShapeParam.IsGenerated && (drawObject3 is ArcTool || drawObject3 is CurveTool))
             {
                 ArcParameter arcParameter4 = (drawObject3 is CurveTool) ? ArcHelper.ConvertCurveToArc(drawObject3 as CurveTool).ArcParam : (drawObject3.ShapeParam as ArcParameter);
-                UnitPoint unitPoint10 = lineTool_3.LineParam.Points.First((UnitPoint unitPoint13) => !unitPoint13.IsEqual(unitPoint_2));
+                UnitPoint unitPoint10 = lineTool_3.LineParam.Points.First(unitPoint13 => !unitPoint13.IsEqual(unitPoint_2));
                 double double_7 = LineHelper.LineAngle(unitPoint10, unitPoint_2);
                 double double_8 = ConversionHelper.DegressToRadians(double_7);
                 UnitPoint unitPoint11 = HitUtil.LineEndpointFloating(unitPoint_2, double_8, arcParameter4.Radius, bool_0: false);
@@ -965,20 +943,20 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_16(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4, ref UnitPoint unitPoint_1)
         {
-            List<IDrawObject> list_4 = new();
-            List<IDrawObject> list_5 = new();
-            list_2.ForEach((CAMShapeTool camshapeTool_0) =>
+            List<IDrawObject> list_4 = [];
+            List<IDrawObject> list_5 = [];
+            list_2.ForEach(camshapeTool_0 =>
             {
                 list_4.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             });
-            list_3.ForEach((CAMShapeTool camshapeTool_0) =>
+            list_3.ForEach(camshapeTool_0 =>
             {
                 list_5.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             });
-            List<IDrawObject> list = list_4.ToList();
-            list.Remove(lineTool_3);
-            List<IDrawObject> list2 = list_5.ToList();
-            list2.Remove(lineTool_4);
+            List<IDrawObject> list = [.. list_4];
+            _ = list.Remove(lineTool_3);
+            List<IDrawObject> list2 = [.. list_5];
+            _ = list2.Remove(lineTool_4);
             CollisionStatus collisionStatus = method_17(list_2, list_3);
             if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.Intersection)
             {
@@ -1005,7 +983,7 @@ namespace SteelsCAM.CadCam.Command
                     UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(unitPoint2, double_, CommonConstants.MMScan, bool_0: false);
                     UnitPoint unitPoint_2 = unitPoint3 - unitPoint2;
                     unitPoint += unitPoint_2;
-                    list_3.ForEach((CAMShapeTool camshapeTool_0) =>
+                    list_3.ForEach(camshapeTool_0 =>
                     {
                         camshapeTool_0.MoveShape(unitPoint_2);
                         camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -1019,7 +997,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     ref UnitPoint reference = ref unitPoint_3;
                     reference = new UnitPoint(0.0 - unitPoint.XWhole, 0.0 - unitPoint.YWhole);
-                    list_3.ForEach((CAMShapeTool camshapeTool_0) =>
+                    list_3.ForEach(camshapeTool_0 =>
                     {
                         camshapeTool_0.MoveShape(unitPoint_3);
                         camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -1033,13 +1011,13 @@ namespace SteelsCAM.CadCam.Command
 
         private CollisionStatus method_17(List<CAMShapeTool> list_2, List<CAMShapeTool> list_3)
         {
-            List<IDrawObject> list_4 = new();
-            List<IDrawObject> list_5 = new();
-            list_2.ForEach((CAMShapeTool camshapeTool_0) =>
+            List<IDrawObject> list_4 = [];
+            List<IDrawObject> list_5 = [];
+            list_2.ForEach(camshapeTool_0 =>
             {
                 list_4.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             });
-            list_3.ForEach((CAMShapeTool camshapeTool_0) =>
+            list_3.ForEach(camshapeTool_0 =>
             {
                 list_5.AddRange(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             });
@@ -1064,11 +1042,11 @@ namespace SteelsCAM.CadCam.Command
                             if (!drawObject.ShapeParam.IsGenerated)
                             {
                                 UnitPoint[] points = drawObject.ShapeParam.Points;
-                                if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(points.First()) && !drawingObjects.Any((IDrawObject idrawObject_0) => method_18(idrawObject_0, points.First())))
+                                if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(points.First()) && !drawingObjects.Any(idrawObject_0 => method_18(idrawObject_0, points.First())))
                                 {
                                     return new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection);
                                 }
-                                if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(points.Last()) && !drawingObjects.Any((IDrawObject idrawObject_0) => method_18(idrawObject_0, points.Last())))
+                                if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(points.Last()) && !drawingObjects.Any(idrawObject_0 => method_18(idrawObject_0, points.Last())))
                                 {
                                     return new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection);
                                 }
@@ -1090,29 +1068,68 @@ namespace SteelsCAM.CadCam.Command
                 CommonEnums.eShape.Curve => ArcHelper.IsPointOnCurve(idrawObject_0.ShapeParam as CurveParameter, unitPoint_1, num),
                 CommonEnums.eShape.Line => LineHelper.IsFloatingPointInLine(idrawObject_0.ShapeParam as LineParameter, unitPoint_1, num),
                 CommonEnums.eShape.Arc => ArcHelper.IsPointOnArc(idrawObject_0.ShapeParam as ArcParameter, unitPoint_1, num),
+                CommonEnums.eShape.Circle => throw new NotImplementedException(),
+                CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                CommonEnums.eShape.Text => throw new NotImplementedException(),
+                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
+                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.Remnant => throw new NotImplementedException(),
+                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
+                CommonEnums.eShape.Insert => throw new NotImplementedException(),
+                CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                CommonEnums.eShape.MText => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Point => throw new NotImplementedException(),
+                CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Square => throw new NotImplementedException(),
+                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                CommonEnums.eShape.Image => throw new NotImplementedException(),
+                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
                 _ => false,
             };
         }
 
         private void method_19(List<CAMShapeTool> list_2)
         {
-            List<LineTool> list_3 = new();
-            list_2.ForEach((CAMShapeTool camshapeTool_0) =>
+            List<LineTool> list_3 = [];
+            list_2.ForEach(camshapeTool_0 =>
             {
-                List<LineTool> collection = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line && method_11(idrawObject_0)).Cast<LineTool>().ToList();
+                List<LineTool> collection = [.. camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line && method_11(idrawObject_0)).Cast<LineTool>()];
                 list_3.AddRange(collection);
             });
-            list_3 = list_3.OrderByDescending((LineTool lineTool_3) => lineTool_3.LineParam.Length).ToList();
-            list_3.ForEach((LineTool lineTool_3) =>
+            list_3 = [.. list_3.OrderByDescending(lineTool_3 => lineTool_3.LineParam.Length)];
+            list_3.ForEach(lineTool_3 =>
             {
                 lineTool_3.OperationMode.Mode = CommonEnums.eOperationMode.Cutting;
             });
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             int num;
             for (num = 0; num < list_3.Count; num++)
             {
                 LineTool lineTool = list_3[num];
-                List<LineTool> list_4 = list_3.Skip(num + 1).ToList();
+                List<LineTool> list_4 = [.. list_3.Skip(num + 1)];
                 List<LineTool> list2 = method_20(lineTool, list_4);
                 if (list2.Count == 0)
                 {
@@ -1122,24 +1139,23 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    list2.ForEach((LineTool lineTool_0) =>
+                    list2.ForEach(lineTool_0 =>
                     {
-                        list_4.Remove(lineTool_0);
+                        _ = list_4.Remove(lineTool_0);
                     });
-                    List<LineTool> list3 = list2.ToList();
-                    List<LineTool> list4 = new();
-                    list4.Add(lineTool);
+                    List<LineTool> list3 = [.. list2];
+                    List<LineTool> list4 = [lineTool];
                     List<LineTool> list5 = list4;
                     while (true)
                     {
                         bool flag = false;
                         bool flag2 = false;
-                        List<LineTool> list6 = new();
-                        List<LineTool> list7 = new();
+                        List<LineTool> list6 = [];
+                        List<LineTool> list7 = [];
                         for (int num2 = 0; num2 < list2.Count; num2++)
                         {
                             LineTool lineTool2 = list2[num2];
-                            list_4.Remove(lineTool2);
+                            _ = list_4.Remove(lineTool2);
                             List<LineTool> list8 = method_20(lineTool2, list_4);
                             if (!flag2)
                             {
@@ -1149,16 +1165,16 @@ namespace SteelsCAM.CadCam.Command
                             {
                                 continue;
                             }
-                            list8.ForEach((LineTool lineTool_0) =>
+                            list8.ForEach(lineTool_0 =>
                             {
-                                list_4.Remove(lineTool_0);
+                                _ = list_4.Remove(lineTool_0);
                             });
                             list5.AddRange(list8);
                             list7.AddRange(list8);
                             for (int num3 = 0; num3 < list8.Count; num3++)
                             {
                                 LineTool lineTool3 = list8[num3];
-                                list_4.Remove(lineTool3);
+                                _ = list_4.Remove(lineTool3);
                                 List<LineTool> list9 = method_20(lineTool3, list_4);
                                 if (!flag)
                                 {
@@ -1174,8 +1190,8 @@ namespace SteelsCAM.CadCam.Command
                         }
                         list2 = list6;
                     }
-                    double num4 = list5.Sum((LineTool lineTool_3) => lineTool_3.LineParam.Length);
-                    double num5 = list3.Sum((LineTool lineTool_3) => lineTool_3.LineParam.Length);
+                    double num4 = list5.Sum(lineTool_3 => lineTool_3.LineParam.Length);
+                    double num5 = list3.Sum(lineTool_3 => lineTool_3.LineParam.Length);
                     List<LineTool> list10;
                     List<LineTool> list11;
                     if (num5 > num4)
@@ -1188,11 +1204,11 @@ namespace SteelsCAM.CadCam.Command
                         list10 = list5;
                         list11 = list3;
                     }
-                    list10.ForEach((LineTool lineTool_0) =>
+                    list10.ForEach(lineTool_0 =>
                     {
-                        list_3.Remove(lineTool_0);
+                        _ = list_3.Remove(lineTool_0);
                         lineTool_0.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
-                        CAMShapeTool cAMShapeTool = list_2.First((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0));
+                        CAMShapeTool cAMShapeTool = list_2.First(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0 == lineTool_0));
                         List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                         int num6 = drawingObjects.IndexOf(lineTool_0);
                         int index = (num6 == 0) ? (drawingObjects.Count - 1) : (num6 - 1);
@@ -1208,11 +1224,11 @@ namespace SteelsCAM.CadCam.Command
                             drawObject2.OperationMode.Mode = CommonEnums.eOperationMode.CommonCutConsider;
                         }
                     });
-                    list11.ForEach((LineTool lineTool_0) =>
+                    list11.ForEach(lineTool_0 =>
                     {
-                        list_3.Remove(lineTool_0);
+                        _ = list_3.Remove(lineTool_0);
                         lineTool_0.OperationMode.Mode = CommonEnums.eOperationMode.CommoncutIgnore;
-                        CAMShapeTool cAMShapeTool = list_2.First((CAMShapeTool camshapeTool_0) => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0 == lineTool_0));
+                        CAMShapeTool cAMShapeTool = list_2.First(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0 == lineTool_0));
                         List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                         int num6 = drawingObjects.IndexOf(lineTool_0);
                         int index = (num6 == 0) ? (drawingObjects.Count - 1) : (num6 - 1);
@@ -1241,7 +1257,7 @@ namespace SteelsCAM.CadCam.Command
 
         private List<LineTool> method_20(LineTool lineTool_3, List<LineTool> list_2)
         {
-            List<LineTool> list = new();
+            List<LineTool> list = [];
             for (int i = 0; i < list_2.Count; i++)
             {
                 LineTool lineTool = list_2[i];
@@ -1260,35 +1276,37 @@ namespace SteelsCAM.CadCam.Command
 
         public void PrepeareShapeForToolPathGeneration(List<CAMShapeTool> list_2)
         {
-            List<CAMShapeTool> list = list_2.ToList();
+            List<CAMShapeTool> list = [.. list_2];
             for (int i = 0; i < list.Count; i++)
             {
                 CAMShapeTool cAMShapeTool = list[i];
                 if (cAMShapeTool.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
                 {
                     int int_0 = cAMShapeTool.CommoncutGroupId;
-                    List<CAMShapeTool> list2 = list.Where((CAMShapeTool camshapeTool_0) => camshapeTool_0.CommoncutGroupId == int_0).ToList();
-                    list = list.Except(list2).ToList();
+                    List<CAMShapeTool> list2 = [.. list.Where(camshapeTool_0 => camshapeTool_0.CommoncutGroupId == int_0)];
+                    list = [.. list.Except(list2)];
                     method_19(list2);
                 }
             }
         }
 
-        private void ShowCommonCutFailure(string messageKey) =>
+        private void ShowCommonCutFailure(string messageKey)
+        {
             _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage(messageKey),
                 CommonFunction.GetUIMessage("COMMONCUT_FAIL"), MessageBoxIcon.Information);
+        }
 
         internal async Task ExplodeSelectedCommoncutShapesAsync()
         {
             CamCanvas canvas = (CamCanvas)CurrentCanvas;
-            List<CAMShapeTool> selectedParts = canvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().Where(shape => shape.IsSelected).ToList();
+            List<CAMShapeTool> selectedParts = [.. canvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().Where(shape => shape.IsSelected)];
             if (selectedParts.Count == 0)
             {
                 await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"),
                     CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
                 return;
             }
-            List<CAMShapeTool> groupedParts = selectedParts.Where(shape => shape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId).ToList();
+            List<CAMShapeTool> groupedParts = [.. selectedParts.Where(shape => shape.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)];
             if (groupedParts.Count == 0)
             {
                 await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SHAPES_ARE_ALREADY_EXPLODED"),
@@ -1315,8 +1333,8 @@ namespace SteelsCAM.CadCam.Command
                 {
                     CloseShapeTool contour = part.CAMShapeParam.ClosedShapeOuterLayer;
                     List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
-                    List<IDrawObject> shared = edges.Where(edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider).ToList();
-                    List<IDrawObject> skipped = edges.Where(edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore).ToList();
+                    List<IDrawObject> shared = [.. edges.Where(edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider)];
+                    List<IDrawObject> skipped = [.. edges.Where(edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore)];
                     canvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoCommonCut(new UnitPoint(0, 0), [part], shared, skipped,
                         group.Key, CommonConstants.DefaultCommonCutGroupId));
                     canvas.ToolPath.DeleteAllLeadsOfCamShape(part);
@@ -1337,10 +1355,10 @@ namespace SteelsCAM.CadCam.Command
 
         public static void UpdateCommonCutGroupID(List<CAMShapeTool> list_2)
         {
-            List<int> list = (from int_0 in list_2.Select((CAMShapeTool camshapeTool_3) => camshapeTool_3.CommoncutGroupId).Distinct()
+            List<int> list = [.. from int_0 in list_2.Select(camshapeTool_3 => camshapeTool_3.CommoncutGroupId).Distinct()
                               where int_0 != CommonConstants.DefaultCommonCutGroupId
-                              select int_0).ToList();
-            Dictionary<int, int> dictionary = new();
+                              select int_0];
+            Dictionary<int, int> dictionary = [];
             for (int num = 0; num < list.Count; num++)
             {
                 dictionary.Add(list[num], ApplicationExtensions.GetNextBaseIndex());
@@ -1356,11 +1374,9 @@ namespace SteelsCAM.CadCam.Command
 
         public static List<CAMShapeTool> FindCommonCutShapes(List<CAMShapeTool> list_2, int int_0)
         {
-            if (int_0 <= CommonConstants.DefaultCommonCutGroupId)
-            {
-                return new List<CAMShapeTool>();
-            }
-            return list_2.Where((CAMShapeTool camshapeTool_0) => camshapeTool_0.CommoncutGroupId == int_0).ToList();
+            return int_0 <= CommonConstants.DefaultCommonCutGroupId
+                ? []
+                : [.. list_2.Where((CAMShapeTool camshapeTool_0) => camshapeTool_0.CommoncutGroupId == int_0)];
         }
     }
 }

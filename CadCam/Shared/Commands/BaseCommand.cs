@@ -13,10 +13,6 @@ namespace SteelsCAM.CadCam.Command
         private bool bool_0;
 
         private bool bool_1 = true;
-
-        [CompilerGenerated]
-        private LineTool lineTool_0;
-
         [CompilerGenerated]
         private CommonCanvas wpfcommonCanvas_0;
 
@@ -29,127 +25,63 @@ namespace SteelsCAM.CadCam.Command
         [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
-        [CompilerGenerated]
-        private bool bool_2;
-
+        [field: CompilerGenerated]
         private LineTool _GuideLine
         {
             [CompilerGenerated]
-            get
-            {
-                return lineTool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                lineTool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public virtual bool CanCompleteExecution
         {
-            get
-            {
-                return bool_0;
-            }
-            set
-            {
-                bool_0 = value;
-            }
+            get => bool_0; set => bool_0 = value;
         }
 
         public virtual bool CanCancelExecution
         {
-            get
-            {
-                return bool_1;
-            }
-            set
-            {
-                bool_1 = value;
-            }
+            get => bool_1; set => bool_1 = value;
         }
 
         public virtual CommonCanvas CurrentCanvas
         {
             [CompilerGenerated]
-            get
-            {
-                return wpfcommonCanvas_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                wpfcommonCanvas_0 = value;
-            }
+            get => wpfcommonCanvas_0; [CompilerGenerated]
+            set => wpfcommonCanvas_0 = value;
         }
 
         public virtual CommandEnums.CommandStatus CurrentOperationStatus
         {
             [CompilerGenerated]
-            get
-            {
-                return commandStatus_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                commandStatus_0 = value;
-            }
+            get => commandStatus_0; [CompilerGenerated]
+            set => commandStatus_0 = value;
         }
 
         public virtual CommandEnums.CommandStatusExtended CurrentCommandStatusExtended
         {
             [CompilerGenerated]
-            get
-            {
-                return commandStatusExtended_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                commandStatusExtended_0 = value;
-            }
+            get => commandStatusExtended_0; [CompilerGenerated]
+            set => commandStatusExtended_0 = value;
         }
 
         public virtual UnitPoint MousePoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
+        [field: CompilerGenerated]
         public bool CaptureSnapPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         protected LineTool GuideLine
         {
-            get
-            {
-                return _GuideLine;
-            }
-            private set
-            {
-                _GuideLine = value;
-            }
+            get => _GuideLine; private set => _GuideLine = value;
         }
 
         public virtual bool CanExecute()
@@ -185,7 +117,10 @@ namespace SteelsCAM.CadCam.Command
         {
         }
 
-        protected Avalonia.Controls.Window GetParentWindow() => CurrentCanvas?.GetOwnerWindow();
+        protected Avalonia.Controls.Window GetParentWindow()
+        {
+            return CurrentCanvas?.GetOwnerWindow();
+        }
 
         public virtual void ShowCommandStatus()
         {

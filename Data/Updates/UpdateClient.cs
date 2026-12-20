@@ -16,7 +16,6 @@ namespace SteelsCAM.Data
     public sealed class UpdateClient
     {
         private readonly HttpClient httpClient;
-        private readonly Uri apiReleasesUri;
         private readonly string publicKeyPem;
 
         public UpdateClient(Uri repositoryUri, HttpClient httpClient = null, string publicKeyPem = null, Uri releasesUri = null)
@@ -38,9 +37,9 @@ namespace SteelsCAM.Data
                 this.httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("SteelsCAM", ProductIdentity.Version));
             }
 
-            apiReleasesUri = releasesUri ?? new Uri($"https://api.github.com/repos/{segments[0]}/{segments[1]}/releases?per_page=30");
-            if (apiReleasesUri.Scheme != Uri.UriSchemeHttps
-                && !(apiReleasesUri.Scheme == Uri.UriSchemeHttp && apiReleasesUri.IsLoopback))
+            ReleasesUri = releasesUri ?? new Uri($"https://api.github.com/repos/{segments[0]}/{segments[1]}/releases?per_page=30");
+            if (ReleasesUri.Scheme != Uri.UriSchemeHttps
+                && !(ReleasesUri.Scheme == Uri.UriSchemeHttp && ReleasesUri.IsLoopback))
             {
                 throw new ArgumentException("The update release endpoint must use HTTPS, except for localhost test endpoints.", nameof(releasesUri));
             }
@@ -48,7 +47,7 @@ namespace SteelsCAM.Data
             this.publicKeyPem = publicKeyPem ?? UpdateCatalog.EmbeddedPublicKey;
         }
 
-        public Uri ReleasesUri => apiReleasesUri;
+        public Uri ReleasesUri { get; }
 
         public static string GetCurrentTarget()
         {
@@ -61,6 +60,15 @@ namespace SteelsCAM.Data
             string architecture = System.Runtime.InteropServices.RuntimeInformation.OSArchitecture switch
             {
                 System.Runtime.InteropServices.Architecture.Arm64 => "arm64",
+                System.Runtime.InteropServices.Architecture.X86 => throw new NotImplementedException(),
+                System.Runtime.InteropServices.Architecture.X64 => throw new NotImplementedException(),
+                System.Runtime.InteropServices.Architecture.Arm => throw new NotImplementedException(),
+                System.Runtime.InteropServices.Architecture.Wasm => throw new NotImplementedException(),
+                System.Runtime.InteropServices.Architecture.S390x => throw new NotImplementedException(),
+                System.Runtime.InteropServices.Architecture.LoongArch64 => throw new NotImplementedException(),
+                System.Runtime.InteropServices.Architecture.Armv6 => throw new NotImplementedException(),
+                System.Runtime.InteropServices.Architecture.Ppc64le => throw new NotImplementedException(),
+                System.Runtime.InteropServices.Architecture.RiscV64 => throw new NotImplementedException(),
                 _ => "x64"
             };
             if (OperatingSystem.IsWindows())
@@ -73,12 +81,7 @@ namespace SteelsCAM.Data
                 return $"linux-{architecture}-deb";
             }
 
-            if (OperatingSystem.IsMacOS())
-            {
-                return $"macos-{architecture}";
-            }
-
-            return string.Empty;
+            return OperatingSystem.IsMacOS() ? $"macos-{architecture}" : string.Empty;
         }
 
         public static UpdateClient CreateDefault(HttpClient httpClient = null)
@@ -94,7 +97,9 @@ namespace SteelsCAM.Data
         }
 
         public async Task<AvailableUpdate> CheckAsync(string currentVersion, string target, CancellationToken cancellationToken = default)
-            => await CheckAsync(currentVersion, target, includePrerelease: false, cancellationToken).ConfigureAwait(false);
+        {
+            return await CheckAsync(currentVersion, target, includePrerelease: false, cancellationToken).ConfigureAwait(false);
+        }
 
         public async Task<AvailableUpdate> CheckAsync(
             string currentVersion,
@@ -103,7 +108,7 @@ namespace SteelsCAM.Data
             CancellationToken cancellationToken = default)
         {
             SemanticVersion current = SemanticVersion.Parse(currentVersion);
-            using Stream stream = await httpClient.GetStreamAsync(apiReleasesUri, cancellationToken).ConfigureAwait(false);
+            using Stream stream = await httpClient.GetStreamAsync(ReleasesUri, cancellationToken).ConfigureAwait(false);
             List<ReleaseDocument> releases = await JsonSerializer.DeserializeAsync<List<ReleaseDocument>>(stream, cancellationToken: cancellationToken).ConfigureAwait(false)
                 ?? [];
             foreach (ReleaseDocument release in releases
@@ -161,7 +166,7 @@ namespace SteelsCAM.Data
 
             byte[] bytes = await httpClient.GetByteArrayAsync(update.DownloadUri, cancellationToken).ConfigureAwait(false);
             update.Catalog.VerifyPayload(update.Artifact, bytes);
-            Directory.CreateDirectory(directory);
+            _ = Directory.CreateDirectory(directory);
             string path = Path.Combine(directory, update.Artifact.Asset);
             string temporary = path + ".download";
             await File.WriteAllBytesAsync(temporary, bytes, cancellationToken).ConfigureAwait(false);
@@ -188,9 +193,13 @@ namespace SteelsCAM.Data
 
         private readonly record struct SemanticVersion(int Major, int Minor, int Patch, string Prerelease) : IComparable<SemanticVersion>
         {
-            public static SemanticVersion Parse(string value) => TryParse(value, out SemanticVersion version)
+            public static SemanticVersion Parse(string value)
+            {
+                return TryParse(value, out SemanticVersion version)
                 ? version
                 : throw new FormatException($"Invalid version '{value}'.");
+            }
+
             public static bool TryParse(string value, out SemanticVersion version)
             {
                 version = default;
@@ -236,14 +245,12 @@ namespace SteelsCAM.Data
                     return 1;
                 }
 
-                if (Prerelease.Length != 0 && other.Prerelease.Length == 0)
-                {
-                    return -1;
-                }
-
-                return string.CompareOrdinal(Prerelease, other.Prerelease);
+                return Prerelease.Length != 0 && other.Prerelease.Length == 0 ? -1 : string.CompareOrdinal(Prerelease, other.Prerelease);
             }
-            public override string ToString() => $"{Major}.{Minor}.{Patch}" + (Prerelease.Length == 0 ? string.Empty : $"-{Prerelease}");
+            public override string ToString()
+            {
+                return $"{Major}.{Minor}.{Patch}" + (Prerelease.Length == 0 ? string.Empty : $"-{Prerelease}");
+            }
         }
     }
 }

@@ -115,11 +115,15 @@ namespace SteelsCAM.CadCam
             path.AddPath(contour);
         }
 
-        internal static Geometry CreateGeometry(IDrawObject item, bool retainFigures = false) =>
-            CreateGeometry(DescribeCadContours(item), retainFigures);
+        internal static Geometry CreateGeometry(IDrawObject item, bool retainFigures = false)
+        {
+            return CreateGeometry(DescribeCadContours(item), retainFigures);
+        }
 
-        internal static Geometry CreateGeometry(IEnumerable<IDrawObject> objects, bool retainFigures = false) =>
-            CreateGeometry(objects.Where(item => item != null).SelectMany(DescribeCadContours), retainFigures);
+        internal static Geometry CreateGeometry(IEnumerable<IDrawObject> objects, bool retainFigures = false)
+        {
+            return CreateGeometry(objects.Where(item => item != null).SelectMany(DescribeCadContours), retainFigures);
+        }
 
         private static Geometry CreateGeometry(IEnumerable<CanvasContour> contours, bool retainFigures)
         {
@@ -193,7 +197,7 @@ namespace SteelsCAM.CadCam
                     contour = corners.Length == 0 ? null : DescribePoints(corners.Append(corners[0]));
                     break;
                 case CommonEnums.eShape.Polygon:
-                    UnitPoint[] polygon = ((PolygonTool)item).PolygonParam.PolygonPoints.ToArray();
+                    UnitPoint[] polygon = [.. ((PolygonTool)item).PolygonParam.PolygonPoints];
                     if (polygon.Length != 0)
                     {
                         polygon[^1] = polygon[0];
@@ -233,12 +237,9 @@ namespace SteelsCAM.CadCam
         private static CanvasContour DescribeHatchLoop(JoinTool loop)
         {
             List<IDrawObject> edges = loop.JointToolParameter.DrawingObjects;
-            if (edges is [EllipseTool ellipse] && ellipse.EllipseParam.IsFullEllipse)
-            {
-                return DescribeEllipse(ellipse.EllipseParam);
-            }
-
-            return PrepareContour(edges);
+            return edges is [EllipseTool ellipse] && ellipse.EllipseParam.IsFullEllipse
+                ? DescribeEllipse(ellipse.EllipseParam)
+                : PrepareContour(edges);
         }
 
         private static IEnumerable<CanvasContour> DescribeTextContours(IEnumerable<IDrawObject> textPaths)
@@ -278,7 +279,7 @@ namespace SteelsCAM.CadCam
             }
 
             Point start = ToContourPoint(enumerator.Current);
-            List<Segment> segments = new();
+            List<Segment> segments = [];
             while (enumerator.MoveNext())
             {
                 segments.Add(new Segment(ToContourPoint(enumerator.Current)));
@@ -294,12 +295,9 @@ namespace SteelsCAM.CadCam
 
         private static CanvasContour DescribeArc3(Arc3Parameter arc)
         {
-            if (arc.IsPointsInLine() || !(arc.Radius > 0.0 && arc.Radius < 100000000.0))
-            {
-                return null;
-            }
-
-            return new CanvasContour(ToContourPoint(arc.P3),
+            return arc.IsPointsInLine() || !(arc.Radius > 0.0 && arc.Radius < 100000000.0)
+                ? null
+                : new CanvasContour(ToContourPoint(arc.P3),
                 [new(ToContourPoint(arc.P1), (float)arc.Radius, Math.Abs(arc.SweepAngle) > 180.0,
                     arc.Direction == CommonEnums.eArc3PDirection.kCCW)]);
         }
@@ -330,12 +328,9 @@ namespace SteelsCAM.CadCam
             Matrix rotation = Matrix.CreateRotation(-(float)ConversionHelper.DegressToRadians(ellipse.Angle), center);
             float radiusX = (float)ellipse.XRadius;
             float radiusY = (float)ellipse.YRadius;
-            if (ellipse.IsFullEllipse)
-            {
-                return new CanvasContour(center, [], new Size(radiusX, radiusY), transform: rotation);
-            }
-
-            return new CanvasContour(ToContourPoint(ellipse.EndPoint),
+            return ellipse.IsFullEllipse
+                ? new CanvasContour(center, [], new Size(radiusX, radiusY), transform: rotation)
+                : new CanvasContour(ToContourPoint(ellipse.EndPoint),
                 [new(ToContourPoint(ellipse.StartPoint), radiusX, Math.Abs(ellipse.SweepAngleR * (180.0 / Math.PI)) > 180.0,
                     Clockwise: true, RadiusY: radiusY)], transform: rotation);
         }
@@ -388,16 +383,24 @@ namespace SteelsCAM.CadCam
             return new CanvasContour(ToContourPoint(ShapeHelper.GetStartPoint(shapes[0]), useFullPrecision), segments);
         }
 
-        internal static Point ToContourPoint(UnitPoint point) => new((float)point.XWhole, (float)-point.YWhole);
+        internal static Point ToContourPoint(UnitPoint point)
+        {
+            return new((float)point.XWhole, (float)-point.YWhole);
+        }
 
-        private static Point ToContourPoint(UnitPoint point, bool useFullPrecision) => useFullPrecision
+        private static Point ToContourPoint(UnitPoint point, bool useFullPrecision)
+        {
+            return useFullPrecision
             ? new Point(Math.Round(point.XWhole, 6), Math.Round(-point.YWhole, 6))
             : ToContourPoint(point);
+        }
 
-        internal static CanvasContour DescribeArc(ArcParameter arc) =>
-            new(ToContourPoint(arc.EndPoint),
+        internal static CanvasContour DescribeArc(ArcParameter arc)
+        {
+            return new(ToContourPoint(arc.EndPoint),
                 [new Segment(ToContourPoint(arc.StartPoint), (float)arc.Radius,
                     Math.Abs(arc.SweepAngle) > 180.0, arc.Direction == CommonEnums.eArc3PDirection.kCCW)]);
+        }
     }
 
     internal sealed class CanvasOperationPaths
@@ -406,13 +409,20 @@ namespace SteelsCAM.CadCam
         private readonly GeometryGroup marking = new();
         private readonly GeometryGroup open = new();
 
-        internal GeometryGroup GetGroup(CommonEnums.eOperationMode mode) => mode switch
+        internal GeometryGroup GetGroup(CommonEnums.eOperationMode mode)
         {
-            CommonEnums.eOperationMode.Cutting => cutting,
-            CommonEnums.eOperationMode.Marking => marking,
-            CommonEnums.eOperationMode.OpenShape => open,
-            _ => null
-        };
+            return mode switch
+            {
+                CommonEnums.eOperationMode.Cutting => cutting,
+                CommonEnums.eOperationMode.Marking => marking,
+                CommonEnums.eOperationMode.OpenShape => open,
+                CommonEnums.eOperationMode.Loop => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.MicroJoint => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
+                _ => null
+            };
+        }
 
         internal void Clear()
         {

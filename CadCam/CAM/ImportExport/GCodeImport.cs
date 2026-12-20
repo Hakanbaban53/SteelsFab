@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam
                 return new ESSIImportExport { CancellationToken_0 = CancellationToken_0 }.Open(path);
             }
 
-            List<IDrawObject> shapes = new();
+            List<IDrawObject> shapes = [];
             double scale = CommonConstants.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM ? 1 : 1 / 25.4;
             foreach (EssiSimulationContour contour in program.Contours)
             {
@@ -38,13 +38,11 @@ namespace SteelsCAM.CadCam
                     {
                         shape = LineTool.GetLine(new LineParameter(start, end));
                     }
-                    else if (move.IsCircle)
-                    {
-                        shape = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(center * scale, move.Radius * scale));
-                    }
                     else
                     {
-                        shape = CurveTool.GetCurve(new CurveParameter(center * scale, move.Radius * scale, start, end,
+                        shape = move.IsCircle
+                            ? ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(center * scale, move.Radius * scale))
+                            : CurveTool.GetCurve(new CurveParameter(center * scale, move.Radius * scale, start, end,
                             move.CounterClockwise ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW));
                     }
 
@@ -56,17 +54,17 @@ namespace SteelsCAM.CadCam
                     shapes.Add(shape);
                 }
             }
-            if (shapes.Count == 0)
-            {
-                throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat"));
-            }
-
-            return shapes;
+            return shapes.Count == 0 ? throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat")) : shapes;
         }
 
-        public List<IDrawObject> Open(string[] files) => throw new NotSupportedException();
+        public List<IDrawObject> Open(string[] files)
+        {
+            throw new NotSupportedException();
+        }
 
-        public bool Save(List<IDrawObject> objects, string path) =>
+        public bool Save(List<IDrawObject> objects, string path)
+        {
             throw new NotSupportedException(LocalizedText.Get("Program.ExportFromCam"));
+        }
     }
 }

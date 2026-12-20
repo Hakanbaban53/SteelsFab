@@ -7,33 +7,27 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoOperationMode : IUndoRedoBase
+    public class UndoRedoOperationMode(List<IDrawObject> list_0, List<CommonEnums.eOperationMode> list_1) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private List<IDrawObject> _DrawingObjects;
+        private readonly List<IDrawObject> _DrawingObjects = list_0;
 
         [ProtoMember(2)]
-        private List<CommonEnums.eOperationMode> _OldOperationModes;
+        private readonly List<CommonEnums.eOperationMode> _OldOperationModes = list_1;
 
         [ProtoMember(3)]
         private List<CommonEnums.eOperationMode> _NewOperationModes;
 
         [ProtoMember(4)]
-        private List<ProductionRole> oldProductionRoles;
+        private readonly List<ProductionRole> oldProductionRoles;
 
         [ProtoMember(5)]
         private List<ProductionRole> newProductionRoles;
 
-        public UndoRedoOperationMode(List<IDrawObject> list_0, List<CommonEnums.eOperationMode> list_1)
-        {
-            _DrawingObjects = list_0;
-            _OldOperationModes = list_1;
-        }
-
         internal UndoRedoOperationMode(List<IDrawObject> shapes)
-            : this(shapes, shapes.Select(shape => shape.OperationMode.Mode).ToList())
+            : this(shapes, [.. shapes.Select(shape => shape.OperationMode.Mode)])
         {
-            oldProductionRoles = shapes.Select(shape => shape.ProductionRole).ToList();
+            oldProductionRoles = [.. shapes.Select(shape => shape.ProductionRole)];
         }
 
         public bool DoUndo(ICanvas canvas)
@@ -48,10 +42,10 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private bool method_0()
         {
-            _NewOperationModes = new List<CommonEnums.eOperationMode>();
+            _NewOperationModes = [];
             if (oldProductionRoles != null)
             {
-                newProductionRoles = _DrawingObjects.Select(shape => shape.ProductionRole).ToList();
+                newProductionRoles = [.. _DrawingObjects.Select(shape => shape.ProductionRole)];
             }
 
             for (int i = 0; i < _DrawingObjects.Count; i++)

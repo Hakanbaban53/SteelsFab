@@ -14,12 +14,9 @@ namespace SteelsCAM.Data
                 throw new FileNotFoundException("The verified update package is missing.", packagePath);
             }
 
-            if (target is null)
-            {
-                throw new ArgumentNullException(nameof(target));
-            }
-
-            return target switch
+            return target is null
+                ? throw new ArgumentNullException(nameof(target))
+                : target switch
             {
                 "windows-x64" or "windows-arm64" => CreateWindowsStartInfo(packagePath),
                 "windows-x64-msi" or "windows-arm64-msi" => CreateMsiStartInfo(packagePath),
@@ -33,12 +30,9 @@ namespace SteelsCAM.Data
 
         private static ProcessStartInfo CreateWindowsStartInfo(string packagePath)
         {
-            if (!packagePath.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
-            {
-                throw new InvalidDataException("The Windows update package must be an .exe installer.");
-            }
-
-            return new ProcessStartInfo(packagePath, "/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS")
+            return !packagePath.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
+                ? throw new InvalidDataException("The Windows update package must be an .exe installer.")
+                : new ProcessStartInfo(packagePath, "/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS")
             {
                 UseShellExecute = true
             };

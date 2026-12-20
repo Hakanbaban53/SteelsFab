@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            txtCenterPointX.Focus();
+            _ = txtCenterPointX.Focus();
         }
 
         private void txtCenterPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -170,7 +170,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is EllipseParameter ellipseParameter2))
+                    if (drawingObject.ShapeParam is not EllipseParameter ellipseParameter2)
                     {
                         return mousePoint;
                     }
@@ -189,7 +189,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is EllipseParameter ellipseParameter))
+                    if (drawingObject.ShapeParam is not EllipseParameter ellipseParameter)
                     {
                         return mousePoint;
                     }
@@ -214,29 +214,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanStartOnKeyDown()
         {
-            if (CenterPoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && CenterPoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked;
         }
 
         public override bool CanContinueOnKeyDown(CommandEnums.CommandStatusExtended commandStatus)
         {
-            if (commandStatus == CommandEnums.CommandStatusExtended.Step2 && YRadius.Status == CommandEnums.InputPropertyStatus.Locked)
-            {
-                return true;
-            }
-            return false;
+            return commandStatus == CommandEnums.CommandStatusExtended.Step2 && YRadius.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (XRadius.Status == CommandEnums.InputPropertyStatus.Locked)
-            {
-                return true;
-            }
-            return false;
+            return XRadius.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

@@ -6,13 +6,8 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class EdgeToEdgeConnection : IConnectionStrategy
+    public class EdgeToEdgeConnection(ConnectionStrategyInput connectionStrategyInput_1) : IConnectionStrategy(connectionStrategyInput_1)
     {
-        public EdgeToEdgeConnection(ConnectionStrategyInput connectionStrategyInput_1)
-            : base(connectionStrategyInput_1)
-        {
-        }
-
         protected override bool PerfromConnection(out CAMShapeTool resultCamshape)
         {
             resultCamshape = method_1(ConnectionStrategyInput);
@@ -64,13 +59,13 @@ namespace SteelsCAM.CadCam.Command
                 cAMShapeTool.DrawingFillColor = camShape.DrawingFillColor;
                 if (!camShape.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer(camShape.CAMShapeParam.ConnectionDataContainer.ConnectionsList.ToList());
+                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. camShape.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
                 }
                 if (!camShape2.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                 {
                     if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
                     {
-                        cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer(camShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList.ToList());
+                        cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([.. camShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
                     }
                     else
                     {
@@ -82,7 +77,7 @@ namespace SteelsCAM.CadCam.Command
                     connectionData_.ConnectionIndex = connectionIndex;
                     connectionData_.ParticipantCamShapes.Add(camShape);
                     connectionData_.ParticipantCamShapes.Add(camShape2);
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer(new List<ConnectionData> { connectionData_ });
+                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer = new ConnectionDataContainer([connectionData_]);
                 }
                 else
                 {
@@ -167,17 +162,21 @@ namespace SteelsCAM.CadCam.Command
                 connectionData2.ConnectionLine2 = connectionLine2;
                 if (connectionData2.ShapeData1.EffectiveObject2 == null)
                 {
-                    Merge merge = new();
-                    merge.ConnectionPoint1 = lineParameter.StartPoint;
-                    merge.ConnectionPoint2 = lineParameter2.EndPoint;
+                    Merge merge = new()
+                    {
+                        ConnectionPoint1 = lineParameter.StartPoint,
+                        ConnectionPoint2 = lineParameter2.EndPoint
+                    };
                     Merge revertConnectionType = merge;
                     connectionData2.ShapeData1.RevertConnectionType = revertConnectionType;
                 }
                 if (connectionData2.ShapeData2.EffectiveObject2 == null)
                 {
-                    Merge merge2 = new();
-                    merge2.ConnectionPoint1 = lineParameter2.StartPoint;
-                    merge2.ConnectionPoint2 = lineParameter.EndPoint;
+                    Merge merge2 = new()
+                    {
+                        ConnectionPoint1 = lineParameter2.StartPoint,
+                        ConnectionPoint2 = lineParameter.EndPoint
+                    };
                     Merge revertConnectionType2 = merge2;
                     connectionData2.ShapeData2.RevertConnectionType = revertConnectionType2;
                 }
@@ -197,9 +196,7 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint p4 = HitUtil.LineEndpointFloating(unitPoint_0, double_2, double_0, bool_0: false);
             LineTool item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2)) as LineTool;
             LineTool item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4)) as LineTool;
-            List<LineTool> list = new();
-            list.Add(item);
-            list.Add(item2);
+            List<LineTool> list = [item, item2];
             return list;
         }
 

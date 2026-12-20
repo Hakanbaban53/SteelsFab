@@ -20,21 +20,12 @@ namespace SteelsCAM.CadCam.Command
 
         private TextTool textTool_0;
 
-        private List<IDrawObject> list_0 = new();
-
         public override bool CanCompleteExecution
         {
-            get
-            {
-                return bool_3;
-            }
-            set
-            {
-                bool_3 = value;
-            }
+            get => bool_3; set => bool_3 = value;
         }
 
-        public List<IDrawObject> NewAddedObjects => list_0;
+        public List<IDrawObject> NewAddedObjects { get; private set; } = [];
 
         public DrawCommand()
         {
@@ -104,7 +95,7 @@ namespace SteelsCAM.CadCam.Command
             // SetCommand calls Cancel on the previous command as part of the
             // transition. Keep this operation idempotent so the second call does
             // not clear the dirty flag that the first call set for the new objects.
-            if (list_0.Count > 0)
+            if (NewAddedObjects.Count > 0)
             {
                 UpdateLayerGeometry();
             }
@@ -338,30 +329,30 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (list_0.Count < 50)
+            if (NewAddedObjects.Count < 50)
             {
                 if (idrawObject_0 is OvalTool)
                 {
                     OvalTool ovalTool = idrawObject_0 as OvalTool;
                     ovalTool.OvalParam.DrawingObjects[0].ShapeParam.Layer.IsDirty = false;
-                    list_0.AddRange(ovalTool.OvalParam.DrawingObjects);
+                    NewAddedObjects.AddRange(ovalTool.OvalParam.DrawingObjects);
                 }
                 else
                 {
                     idrawObject_0.ShapeParam.Layer.IsDirty = false;
-                    list_0.Add(idrawObject_0);
+                    NewAddedObjects.Add(idrawObject_0);
                 }
             }
             else
             {
-                list_0 = new List<IDrawObject>();
+                NewAddedObjects = [];
             }
         }
 
         public void UpdateLayerGeometry()
         {
-            CurrentCanvas.DataModel.ActiveLayer.IsDirty = list_0.Count > 0;
-            list_0 = new List<IDrawObject>();
+            CurrentCanvas.DataModel.ActiveLayer.IsDirty = NewAddedObjects.Count > 0;
+            NewAddedObjects = [];
         }
 
         private void method_1()
@@ -542,7 +533,7 @@ namespace SteelsCAM.CadCam.Command
                             return;
                         }
                         UnitPoint[] polylinePoints = CurrentCanvas.NewDrawingObject.GetPolylinePoints(isAllPoints: false);
-                        UnitPoint unitPoint_ = polylinePoints[polylinePoints.Length - 2];
+                        UnitPoint unitPoint_ = polylinePoints[^2];
                         if (CurrentCanvas.CanDrawStraight)
                         {
                             MousePoint = CanvasCommandHelper.GetAngleSnapPoints(unitPoint_, MousePoint);
@@ -752,7 +743,7 @@ namespace SteelsCAM.CadCam.Command
                     _ = DrawRadiusSlot();
                     break;
                 IL_04e6:
-                    CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
+                    _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
                     method_1();
                     CurrentCanvas.DoInvalidate();
                     break;
@@ -920,7 +911,7 @@ namespace SteelsCAM.CadCam.Command
                             MousePoint = CurrentCanvas.SnapPoint.SnapPoint;
                         }
                         MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
-                        if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 || CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3)
+                        if (CurrentCommandStatusExtended is CommandEnums.CommandStatusExtended.Step2 or CommandEnums.CommandStatusExtended.Step3)
                         {
                             ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         }
@@ -930,7 +921,7 @@ namespace SteelsCAM.CadCam.Command
                 case CommonEnums.eShape.PolyLine:
                     {
                         UnitPoint[] polylinePoints = CurrentCanvas.NewDrawingObject.GetPolylinePoints(isAllPoints: false);
-                        UnitPoint unitPoint_ = polylinePoints[polylinePoints.Length - 2];
+                        UnitPoint unitPoint_ = polylinePoints[^2];
                         if (ucDrawingInputControlBase_0 != null)
                         {
                             if (CurrentCanvas.CanDrawStraight)
@@ -1003,7 +994,7 @@ namespace SteelsCAM.CadCam.Command
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
                         method_0(CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.smethod_0(CurrentCanvas.CurrentShape, MousePoint);
-                        CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
+                        _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
                         ucDrawingInputControlBase_0.OnCompleteAndRepeate(CurrentCommandStatusExtended);
                         ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.ClearSnapPoint();
@@ -1015,7 +1006,7 @@ namespace SteelsCAM.CadCam.Command
                         CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
                         method_0(CurrentCanvas.NewDrawingObject);
                         CurrentCanvas.NewDrawingObject = ShapeFactory.smethod_0(CurrentCanvas.CurrentShape, MousePoint);
-                        CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
+                        _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
                         CurrentCanvas.ClearSnapPoint();
                         CurrentCanvas.DoInvalidate();
                     }
@@ -1046,10 +1037,7 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         case CommonEnums.eShape.Arc:
                             {
-                                if (ucDrawingInputControlBase_0 != null)
-                                {
-                                    ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
-                                }
+                                ucDrawingInputControlBase_0?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
                                 ArcTool arcTool = CurrentCanvas.NewDrawingObject as ArcTool;
                                 switch (arcTool.PointToDraw)
                                 {
@@ -1060,18 +1048,12 @@ namespace SteelsCAM.CadCam.Command
                                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step4);
                                         break;
                                 }
-                                if (ucDrawingInputControlBase_0 != null)
-                                {
-                                    ucDrawingInputControlBase_0.OnContinue(CurrentCommandStatusExtended);
-                                }
+                                ucDrawingInputControlBase_0?.OnContinue(CurrentCommandStatusExtended);
                                 break;
                             }
                         case CommonEnums.eShape.Ellipse:
                             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-                            if (ucDrawingInputControlBase_0 != null)
-                            {
-                                ucDrawingInputControlBase_0.OnContinue(CurrentCommandStatusExtended);
-                            }
+                            ucDrawingInputControlBase_0?.OnContinue(CurrentCommandStatusExtended);
                             break;
                     }
                     CurrentCanvas.DoInvalidate();
@@ -1080,7 +1062,7 @@ namespace SteelsCAM.CadCam.Command
                     if (CurrentCanvas.NewDrawingObject is OvalTool)
                     {
                         OvalTool ovalTool = CurrentCanvas.NewDrawingObject as OvalTool;
-                        ovalTool.OvalParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+                        ovalTool.OvalParam.DrawingObjects.ForEach(idrawObject_0 =>
                         {
                             idrawObject_0.IsSelected = false;
                         });
@@ -1092,10 +1074,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     method_21();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                    if (ucDrawingInputControlBase_0 != null)
-                    {
-                        ucDrawingInputControlBase_0.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
-                    }
+                    ucDrawingInputControlBase_0?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
                     bool_4 = true;
                     break;
             }
@@ -1120,10 +1099,7 @@ namespace SteelsCAM.CadCam.Command
                         splineTool.OnKeyDown(CurrentCanvas, Key.Enter);
                         method_21();
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-                        if (ucDrawingInputControlBase_0 != null)
-                        {
-                            ucDrawingInputControlBase_0.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
-                        }
+                        ucDrawingInputControlBase_0?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
                     }
                     break;
                 case CommonEnums.eShape.Circle:
@@ -1222,8 +1198,10 @@ namespace SteelsCAM.CadCam.Command
             RectangleWithWidthHeight dialogInput = DialogHelper.GetDialogInput(new RectangleWithWidthHeight(MousePoint));
             if (dialogInput != null)
             {
-                RectangleParameter rectangleParameter = new(dialogInput.StartPoint, dialogInput.Width, dialogInput.Height);
-                rectangleParameter.Angle = dialogInput.Angle;
+                RectangleParameter rectangleParameter = new(dialogInput.StartPoint, dialogInput.Width, dialogInput.Height)
+                {
+                    Angle = dialogInput.Angle
+                };
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, rectangleParameter);
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                 method_21();
@@ -1245,7 +1223,7 @@ namespace SteelsCAM.CadCam.Command
                     ref UnitPoint reference = ref array[i];
                     reference = new UnitPoint(double_2, double_3);
                 }
-                dialogInput.PolygonPoints = array.ToList();
+                dialogInput.PolygonPoints = [.. array];
                 dialogInput.PolygonPoints.Add(dialogInput.CenterPoint);
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, dialogInput);
                 (CurrentCanvas.NewDrawingObject as PolygonTool).PolygonParam.InclinedAngle = dialogInput.InclinedAngle;
@@ -1331,10 +1309,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.NewDrawingObject = null;
             CurrentCanvas.ClearSnapPoint();
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            if (ucDrawingInputControlBase_0 != null)
-            {
-                ucDrawingInputControlBase_0.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
-            }
+            ucDrawingInputControlBase_0?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
             bool_4 = true;
         }
 

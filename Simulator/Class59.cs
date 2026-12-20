@@ -86,7 +86,10 @@ internal class Class59
         };
     }
 
-    public void method_12(bool enabled) => followTorch = enabled;
+    public void method_12(bool enabled)
+    {
+        followTorch = enabled;
+    }
 
     private void method_16()
     {

@@ -143,7 +143,7 @@ namespace SteelsCAM.Pipe
             DetachedFromVisualTree += OnDetached;
             Children.Add(diagramPage);
             Reflow();
-            close.Focus();
+            _ = close.Focus();
 
             void OnBack(object sender, RoutedEventArgs e)
             {
@@ -156,18 +156,21 @@ namespace SteelsCAM.Pipe
                 CloseDiagram(restoreFocus: true);
             }
 
-            void OnDetached(object sender, VisualTreeAttachmentEventArgs e) => CloseDiagram(restoreFocus: false);
+            void OnDetached(object sender, VisualTreeAttachmentEventArgs e)
+            {
+                CloseDiagram(restoreFocus: false);
+            }
 
             void CloseDiagram(bool restoreFocus)
             {
                 topLevel.BackRequested -= OnBack;
                 DetachedFromVisualTree -= OnDetached;
-                Children.Remove(diagramPage);
+                _ = Children.Remove(diagramPage);
                 diagramPage = null;
                 Reflow();
                 if (restoreFocus)
                 {
-                    previousFocus?.Focus();
+                    _ = (previousFocus?.Focus());
                 }
             }
         }

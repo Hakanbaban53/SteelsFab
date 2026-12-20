@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class AutoLoopCommand : BaseCommand
     {
-        private bool bool_3 = true;
+        private readonly bool bool_3 = true;
 
         public override async void Execute()
         {
@@ -78,10 +78,10 @@ namespace SteelsCAM.CadCam.Command
                 {
                     Func<CAMShapeTool, bool> func = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
-                    func = (CAMShapeTool cAMShapeTool) => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
-                    List<CAMShapeTool> list_ = camShapes.Where(func).ToList();
+                    func = cAMShapeTool => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
+                    List<CAMShapeTool> list_ = [.. camShapes.Where(func)];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
-                    method_1(wPFCamCanvas, camshapeTool_0, list_, closedShapeOuterLayer, loopSetting);
+                    _ = method_1(wPFCamCanvas, camshapeTool_0, list_, closedShapeOuterLayer, loopSetting);
                 }
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -148,11 +148,7 @@ namespace SteelsCAM.CadCam.Command
             }
             camshapeTool_0.UpdateMeasurementsAndLocation();
             camshapeTool_0.InvalidateOverlayGeometry();
-            if (!flag && !flag2 && !flag3)
-            {
-                return false;
-            }
-            return true;
+            return flag || flag2 || flag3;
         }
 
         private void method_2()
@@ -168,10 +164,10 @@ namespace SteelsCAM.CadCam.Command
                 {
                     Func<CAMShapeTool, bool> func = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
-                    func = (CAMShapeTool cAMShapeTool) => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
-                    List<CAMShapeTool> list_ = camShapes.Where(func).ToList();
+                    func = cAMShapeTool => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
+                    List<CAMShapeTool> list_ = [.. camShapes.Where(func)];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
-                    method_3(wPFCamCanvas, camshapeTool_0, list_, closedShapeOuterLayer, loopSetting);
+                    _ = method_3(wPFCamCanvas, camshapeTool_0, list_, closedShapeOuterLayer, loopSetting);
                 }
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
@@ -379,11 +375,7 @@ namespace SteelsCAM.CadCam.Command
             }
             camshapeTool_0.UpdateMeasurementsAndLocation();
             camshapeTool_0.InvalidateOverlayGeometry();
-            if (!flag5 && !flag6 && !flag7)
-            {
-                return false;
-            }
-            return true;
+            return flag5 || flag6 || flag7;
         }
 
         private bool method_4(LeadPoint leadPoint_0, ref CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0, List<CAMShapeTool> list_0, bool bool_4)
@@ -412,7 +404,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     if (!LoopHelper.smethod_42(item, leadPoint_0))
                     {
-                        LoopHelper.DeleteLoopsManually(leadPoint_0.Type, closeShapeTool_0, item.Loop);
+                        _ = LoopHelper.DeleteLoopsManually(leadPoint_0.Type, closeShapeTool_0, item.Loop);
                     }
                 }
             }

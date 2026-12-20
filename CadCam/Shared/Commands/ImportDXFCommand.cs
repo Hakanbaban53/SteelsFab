@@ -13,39 +13,22 @@ namespace SteelsCAM.CadCam.Command
     {
         private List<IDrawObject> pendingGeometry;
         private string drawingSize;
-
-        [CompilerGenerated]
-        private List<string> list_0;
-
         [CompilerGenerated]
         private RectangleF rectangleF_0;
 
+        [field: CompilerGenerated]
         public List<string> ImportFiles
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public RectangleF BoundingRectangle
         {
             [CompilerGenerated]
-            get
-            {
-                return rectangleF_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                rectangleF_0 = value;
-            }
+            get => rectangleF_0; [CompilerGenerated]
+            set => rectangleF_0 = value;
         }
 
         public override void Execute()
@@ -74,7 +57,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (!(CurrentCanvas is CamCanvas))
+            if (CurrentCanvas is not CamCanvas)
             {
                 MousePoint = mousePoint;
                 switch (commandSenderType)
@@ -85,8 +68,10 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
-                        CurrentCanvas.SelectionRectangle = new SelectionRectangle(MousePoint);
-                        CurrentCanvas.SelectionRectangle.EndPoint = MousePoint + new UnitPoint(BoundingRectangle.Width, BoundingRectangle.Height);
+                        CurrentCanvas.SelectionRectangle = new SelectionRectangle(MousePoint)
+                        {
+                            EndPoint = MousePoint + new UnitPoint(BoundingRectangle.Width, BoundingRectangle.Height)
+                        };
                         CurrentCanvas.DoInvalidate();
                         break;
                 }
@@ -96,7 +81,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0()
         {
-            ImportFiles = new List<string>();
+            ImportFiles = [];
             pendingGeometry = null;
             string file = FileManager.SelectFile(CommonEnums.FileExtension.DXF);
             if (file == null)
@@ -111,7 +96,7 @@ namespace SteelsCAM.CadCam.Command
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {
-                DialogHelper.ShowMessage(GetParentWindow(), error.Message, CommonFunction.GetUIMessage("DXF_FILE_IMPORT"));
+                _ = DialogHelper.ShowMessage(GetParentWindow(), error.Message, CommonFunction.GetUIMessage("DXF_FILE_IMPORT"));
                 return;
             }
             if (pendingGeometry.Count == 0)
@@ -144,10 +129,7 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint offset = new(MousePoint.XWhole - BoundingRectangle.X, MousePoint.YWhole - BoundingRectangle.Y);
                 list.ForEach(shape => shape.Move(offset));
                 CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list);
-                if (CurrentCanvas.SelectionRectangle != null)
-                {
-                    CurrentCanvas.SelectionRectangle.Reset();
-                }
+                CurrentCanvas.SelectionRectangle?.Reset();
                 CurrentCanvas.SetCommand(new NoneCommand());
                 CurrentCanvas.DoInvalidate();
             }
@@ -155,7 +137,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2()
         {
-            ImportFiles = new List<string>();
+            ImportFiles = [];
             string file = FileManager.SelectFile(CommonEnums.FileExtension.DXF);
             if (file == null)
             {
@@ -169,10 +151,10 @@ namespace SteelsCAM.CadCam.Command
                 CAMShapeTool cAMShapeTool = list[i];
                 cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
                 string fileName = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueTmpStandardPartFileName());
-                new CCAImportExport().Save(new List<IDrawObject> { cAMShapeTool }, fileName);
+                _ = new CCAImportExport().Save([cAMShapeTool], fileName);
             }
             CurrentCanvas.DataModel.DeleteAllObject();
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list.OfType<IDrawObject>().ToList());
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. list.OfType<IDrawObject>()]);
             CurrentCanvas.DoInvalidate();
         }
     }

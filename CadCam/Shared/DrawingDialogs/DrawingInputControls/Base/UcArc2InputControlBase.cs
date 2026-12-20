@@ -19,10 +19,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public UnitPointProperty StartPoint
         {
-            get
-            {
-                return unitPointProperty_0;
-            }
+            get => unitPointProperty_0;
             protected set
             {
                 unitPointProperty_0 = value;
@@ -32,10 +29,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Length
         {
-            get
-            {
-                return doubleProperty_0;
-            }
+            get => doubleProperty_0;
             protected set
             {
                 doubleProperty_0 = value;
@@ -45,10 +39,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Angle
         {
-            get
-            {
-                return doubleProperty_1;
-            }
+            get => doubleProperty_1;
             protected set
             {
                 doubleProperty_1 = value;
@@ -58,10 +49,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public DoubleProperty Radius
         {
-            get
-            {
-                return doubleProperty_2;
-            }
+            get => doubleProperty_2;
             protected set
             {
                 doubleProperty_2 = value;
@@ -71,10 +59,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         public double MinRadius
         {
-            get
-            {
-                return double_0;
-            }
+            get => double_0;
             protected set
             {
                 double_0 = value;
@@ -88,11 +73,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromStartPointY(TextBox textBox_0)
@@ -101,11 +82,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromLength(TextBox textBox_0)
@@ -114,11 +91,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromAngle(TextBox textBox_0)
@@ -127,11 +100,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromRadius(TextBox textBox_0)
@@ -140,11 +109,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             {
                 return false;
             }
-            if ((Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe()))
-            {
-                return true;
-            }
-            return false;
+            return (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnStartPointXLostFocus(TextBox textBox_0)
@@ -189,11 +154,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         protected bool IsValidRadius(double double_1)
         {
-            if (!double_1.LessThanInP4(MinRadius) && !double_1.GreaterThanInP4(MaxSides))
-            {
-                return true;
-            }
-            return false;
+            return !double_1.LessThanInP4(MinRadius) && !double_1.GreaterThanInP4(MaxSides);
         }
     }
 }

@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
-            if (!(CurrentCanvas is CamCanvas wPFCamCanvas))
+            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
             {
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
@@ -41,11 +41,13 @@ namespace SteelsCAM.CadCam.Command
                 num4 = Math.Round(num4, 3) + configuration.SheetTopMargin;
                 num3 = Math.Round(num3, 3) + configuration.SheetRightMargin;
             }
-            NewSheetSize newSheetSize = new();
-            newSheetSize.Height = num2;
-            newSheetSize.UsedHeight = num4;
-            newSheetSize.Width = num;
-            newSheetSize.UsedWidth = num3;
+            NewSheetSize newSheetSize = new()
+            {
+                Height = num2,
+                UsedHeight = num4,
+                Width = num,
+                UsedWidth = num3
+            };
             if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.SheetSize, newSheetSize))
             {
                 CurrentCanvas.SetCommand(new NoneCommand());

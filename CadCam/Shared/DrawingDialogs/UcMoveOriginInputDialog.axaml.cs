@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private bool bool_0;
 
-        private OriginDetails originDetails_0;
+        private readonly OriginDetails originDetails_0;
 
         public UcMoveOriginInputDialog()
         {

@@ -10,11 +10,7 @@ namespace SteelsCAM.CadCam
             {
                 return -1;
             }
-            if (x.BoundingArea < y.BoundingArea)
-            {
-                return 1;
-            }
-            return 0;
+            return x.BoundingArea < y.BoundingArea ? 1 : 0;
         }
     }
 }

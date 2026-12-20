@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
@@ -46,23 +45,25 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
             public static List<string> GetAllExtensions()
             {
-                List<string> list = new();
-                list.Add(".DXF");
-                list.Add(".MPG");
-                list.Add(".PDF");
-                list.Add(".CAM");
-                list.Add(XyGCode);
-                list.Add(".CCM");
-                list.Add(".XLSX");
-                list.Add(".CCA");
-                list.Add(".NEST");
-                list.Add(".jpg");
-                list.Add(".gif");
-                list.Add(".png");
-                list.Add(".bmp");
-                list.Add(".PIPE");
-                list.Add(".NC");
-                list.Add(".LXD");
+                List<string> list =
+                [
+                    ".DXF",
+                    ".MPG",
+                    ".PDF",
+                    ".CAM",
+                    XyGCode,
+                    ".CCM",
+                    ".XLSX",
+                    ".CCA",
+                    ".NEST",
+                    ".jpg",
+                    ".gif",
+                    ".png",
+                    ".bmp",
+                    ".PIPE",
+                    ".NC",
+                    ".LXD",
+                ];
                 return list;
             }
         }
@@ -89,14 +90,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return false;
                 }
-                switch (string_0.ToUpperInvariant())
+                return string_0.ToUpperInvariant() switch
                 {
-                    case "FIB210":
-                    case "FIB3000":
-                        return true;
-                    default:
-                        return false;
-                }
+                    "FIB210" or "FIB3000" => true,
+                    _ => false,
+                };
             }
         }
 
@@ -196,38 +194,22 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static double smethod_0()
         {
-            if (Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM)
-            {
-                return 0.03937;
-            }
-            return 0.1;
+            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 0.03937 : 0.1;
         }
 
         private static double smethod_1()
         {
-            if (Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM)
-            {
-                return 0.019685;
-            }
-            return 0.5;
+            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 0.019685 : 0.5;
         }
 
         public static double GetMaximumSheetLength()
         {
-            if (Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM)
-            {
-                return 984.25;
-            }
-            return 25000.0;
+            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 984.25 : 25000.0;
         }
 
         public static double GetMaximumSheetHeight()
         {
-            if (Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM)
-            {
-                return 984.25;
-            }
-            return 25000.0;
+            return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 984.25 : 25000.0;
         }
 
         public static void SetMMScan(CommonEnums.eMeasurementUnit eMeasurementUnit_0)

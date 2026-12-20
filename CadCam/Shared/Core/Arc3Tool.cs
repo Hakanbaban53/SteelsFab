@@ -34,11 +34,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new Arc3Parameter(arc3Parameter_0);
         }
 
-        private Arc3Tool(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
-        {
-            ShapeParam = new Arc3Parameter(CommonEnums.eArc3Type.kArc3P132, unitPoint_0, unitPoint_1, unitPoint_2);
-        }
-
         protected override IDrawObject CloneMembers()
         {
             return GetArc(Arc3Param);
@@ -46,11 +41,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw < 3)
-            {
-                return CommonEnums.eDrawObjectMouseDown.Continue;
-            }
-            return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
+            return PointToDraw < 3 ? CommonEnums.eDrawObjectMouseDown.Continue : CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
@@ -133,48 +124,24 @@ namespace SteelsCAM.CadCam
         public override UnitPoint Minimum()
         {
             ArcParameter arcParameter = new(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle);
-            double double_;
-            if (arcParameter.IsAngleOnArc(180.0, CommonConstants.IntersectionTestTolerance))
-            {
-                double_ = arcParameter.CenterPoint.XWhole - arcParameter.Radius;
-            }
-            else
-            {
-                double_ = (arcParameter.StartPoint.XWhole < arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole;
-            }
-            double double_2;
-            if (arcParameter.IsAngleOnArc(270.0, CommonConstants.IntersectionTestTolerance))
-            {
-                double_2 = arcParameter.CenterPoint.YWhole - arcParameter.Radius;
-            }
-            else
-            {
-                double_2 = (arcParameter.StartPoint.YWhole < arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole;
-            }
+            double double_ = arcParameter.IsAngleOnArc(180.0, CommonConstants.IntersectionTestTolerance)
+                ? arcParameter.CenterPoint.XWhole - arcParameter.Radius
+                : (arcParameter.StartPoint.XWhole < arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole;
+            double double_2 = arcParameter.IsAngleOnArc(270.0, CommonConstants.IntersectionTestTolerance)
+                ? arcParameter.CenterPoint.YWhole - arcParameter.Radius
+                : (arcParameter.StartPoint.YWhole < arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole;
             return new UnitPoint(double_, double_2);
         }
 
         public override UnitPoint Maximum()
         {
             ArcParameter arcParameter = new(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle);
-            double double_;
-            if (arcParameter.IsAngleOnArc(0.0, CommonConstants.IntersectionTestTolerance))
-            {
-                double_ = arcParameter.CenterPoint.XWhole + arcParameter.Radius;
-            }
-            else
-            {
-                double_ = (arcParameter.StartPoint.XWhole > arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole;
-            }
-            double double_2;
-            if (arcParameter.IsAngleOnArc(90.0, CommonConstants.IntersectionTestTolerance))
-            {
-                double_2 = arcParameter.CenterPoint.YWhole + arcParameter.Radius;
-            }
-            else
-            {
-                double_2 = (arcParameter.StartPoint.YWhole > arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole;
-            }
+            double double_ = arcParameter.IsAngleOnArc(0.0, CommonConstants.IntersectionTestTolerance)
+                ? arcParameter.CenterPoint.XWhole + arcParameter.Radius
+                : (arcParameter.StartPoint.XWhole > arcParameter.EndPoint.XWhole) ? arcParameter.StartPoint.XWhole : arcParameter.EndPoint.XWhole;
+            double double_2 = arcParameter.IsAngleOnArc(90.0, CommonConstants.IntersectionTestTolerance)
+                ? arcParameter.CenterPoint.YWhole + arcParameter.Radius
+                : (arcParameter.StartPoint.YWhole > arcParameter.EndPoint.YWhole) ? arcParameter.StartPoint.YWhole : arcParameter.EndPoint.YWhole;
             return new UnitPoint(double_, double_2);
         }
 
@@ -197,7 +164,7 @@ namespace SteelsCAM.CadCam
             double radius = Arc3Param.Radius;
             double startAngle = Arc3Param.StartAngle;
             double endAngle = Arc3Param.EndAngle;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             double num = Arc3Param.SweepAngle / 10.0;
             double num2 = endAngle - startAngle;
             if (isAllPoints)
@@ -250,13 +217,13 @@ namespace SteelsCAM.CadCam
                 {
                     list.Reverse();
                 }
-                return list.ToArray();
+                return [.. list];
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[0], list[1]);
             double num7 = Math.Abs(PointHelper.Distance(unitPoint_, Arc3Param.CenterPoint));
             double num8 = Arc3Param.Radius * Arc3Param.Radius / num7 - Arc3Param.Radius;
             _ = num8 / Arc3Param.Radius;
-            List<UnitPoint> list2 = new();
+            List<UnitPoint> list2 = [];
             int num9 = list.Count - 1;
             for (int j = 1; j < num9; j++)
             {
@@ -272,7 +239,7 @@ namespace SteelsCAM.CadCam
             {
                 list2.Reverse();
             }
-            return list2.ToArray();
+            return [.. list2];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -282,7 +249,7 @@ namespace SteelsCAM.CadCam
             double radius = Arc3Param.Radius;
             double startAngle = Arc3Param.StartAngle;
             double endAngle = Arc3Param.EndAngle;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             int num = 2;
             double num2 = endAngle - startAngle;
             num2 = (num2 == 0.0) ? 1.0 : num2;
@@ -321,7 +288,7 @@ namespace SteelsCAM.CadCam
             double num7 = Math.Abs(PointHelper.Distance(unitPoint_, Arc3Param.CenterPoint));
             double num8 = Arc3Param.Radius * Arc3Param.Radius / num7 - Arc3Param.Radius;
             _ = num8 / Arc3Param.Radius;
-            List<UnitPoint> list2 = new();
+            List<UnitPoint> list2 = [];
             int num9 = list.Count - 1;
             for (int j = 1; j < num9; j++)
             {
@@ -337,7 +304,7 @@ namespace SteelsCAM.CadCam
             {
                 list2.Reverse();
             }
-            return list2.ToArray();
+            return [.. list2];
         }
 
         public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
@@ -365,20 +332,14 @@ namespace SteelsCAM.CadCam
                     arc3Parameter = new Arc3Parameter(Arc3Param.Arc3Type, arcParameter.StartPoint, arcParameter.ArcCenter, arcParameter.EndPoint);
                 }
             }
-            if (!(arc3Parameter.Radius < 1.0))
-            {
-                return ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, arc3Parameter);
-            }
-            return null;
+            return !(arc3Parameter.Radius < 1.0) ? ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, arc3Parameter) : null;
         }
 
         public override Entity GetDXFEntity()
         {
-            if (Arc3Param.Direction == CommonEnums.eArc3PDirection.kCCW)
-            {
-                return new DXFLibrary.Arc(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, "0", OperationMode.ToColorCode());
-            }
-            return new DXFLibrary.Arc(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole, Arc3Param.Radius, Arc3Param.EndAngle, Arc3Param.StartAngle, "0", OperationMode.ToColorCode());
+            return Arc3Param.Direction == CommonEnums.eArc3PDirection.kCCW
+                ? new DXFLibrary.Arc(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, "0", OperationMode.ToColorCode())
+                : new DXFLibrary.Arc(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole, Arc3Param.Radius, Arc3Param.EndAngle, Arc3Param.StartAngle, "0", OperationMode.ToColorCode());
         }
 
         public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
@@ -395,8 +356,7 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            List<EndPointsInfo> list = new();
-            list.Add(new EndPointsInfo(Arc3Param.P1, Arc3Param.P3, CommonEnums.eShape.Arc));
+            List<EndPointsInfo> list = [new EndPointsInfo(Arc3Param.P1, Arc3Param.P3, CommonEnums.eShape.Arc)];
             return list;
         }
 
@@ -404,18 +364,22 @@ namespace SteelsCAM.CadCam
         {
             if (Arc3Param.Direction != CommonEnums.eArc3PDirection.kCW)
             {
-                netDxf.Entities.Arc arc = new(new Vector2(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole), Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle);
-                arc.Color = new AciColor(OperationMode.ToColorCode());
+                netDxf.Entities.Arc arc = new(new Vector2(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole), Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle)
+                {
+                    Color = new AciColor(OperationMode.ToColorCode())
+                };
                 return arc;
             }
-            netDxf.Entities.Arc arc2 = new(new Vector2(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole), Arc3Param.Radius, Arc3Param.EndAngle, Arc3Param.StartAngle);
-            arc2.Color = new AciColor(OperationMode.ToColorCode());
+            netDxf.Entities.Arc arc2 = new(new Vector2(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole), Arc3Param.Radius, Arc3Param.EndAngle, Arc3Param.StartAngle)
+            {
+                Color = new AciColor(OperationMode.ToColorCode())
+            };
             return arc2;
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 VertextSnapPoint item = new(this, Arc3Param.P1);
@@ -498,7 +462,7 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             VertextSnapPoint vertextSnapPoint = new(this, Arc3Param.P1);
             if (!vertextSnapPoint.SnapPoint.IsNullOrEmpty())
             {
@@ -510,14 +474,14 @@ namespace SteelsCAM.CadCam
                 list.Add(vertextSnapPoint2);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
-            list = new List<ISnapPoint>();
+            list = [];
             CenterSnapPoint centerSnapPoint = new(this, Arc3Param.CenterPoint);
             if (!centerSnapPoint.SnapPoint.IsNullOrEmpty())
             {
                 list.Add(centerSnapPoint);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
-            list = new List<ISnapPoint>();
+            list = [];
             VertextSnapPoint vertextSnapPoint3 = new(this, Arc3Param.ArcCenter);
             if (!vertextSnapPoint3.SnapPoint.IsNullOrEmpty())
             {

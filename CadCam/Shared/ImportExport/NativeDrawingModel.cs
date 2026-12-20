@@ -9,9 +9,9 @@ namespace SteelsCAM.CadCam
     {
         internal static void RegisterGeometry(RuntimeTypeModel model)
         {
-            model.Add<IBevel>().AddSubType(201, model.Add<BevelVGroove>().Type);
-            model.Add<ICanvasLayer>().AddSubType(201, model.Add<DrawingLayer>().Type);
-            model.Add<IShapeParameter>()
+            _ = model.Add<IBevel>().AddSubType(201, model.Add<BevelVGroove>().Type);
+            _ = model.Add<ICanvasLayer>().AddSubType(201, model.Add<DrawingLayer>().Type);
+            _ = model.Add<IShapeParameter>()
                 .AddSubType(201, model.Add<Arc3Parameter>().Type)
                 .AddSubType(202, model.Add<ArcParameter>().Type)
                 .AddSubType(203, model.Add<CAMShapeParameter>().Type)
@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam
 
             MetaType arc = model.Add<ArcTool>().AddSubType(201, model.Add<TrackArcTool>().Type);
             MetaType line = model.Add<LineTool>().AddSubType(201, model.Add<TrackLineTool>().Type);
-            model.Add<IDrawObject>()
+            _ = model.Add<IDrawObject>()
                 .AddSubType(201, arc.Type)
                 .AddSubType(202, model.Add<CAMShapeTool>().Type)
                 .AddSubType(203, model.Add<CircleTool>().Type)
@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam
 
         internal static void RegisterSheetSize(RuntimeTypeModel model)
         {
-            model.Add<SizeSurrogate>();
+            _ = model.Add<SizeSurrogate>();
             model.Add<SizeF>().SetSurrogate(typeof(SizeSurrogate));
         }
 
@@ -52,17 +52,17 @@ namespace SteelsCAM.CadCam
             MetaType part = model.Add<BasePartInfo>().AddSubType(201, common.Type)
                 .AddSubType(202, model.Add<GroupedPartInfo>().Type)
                 .AddSubType(203, model.Add<SinglePartInfo>().Type);
-            model.Add<IPartInfo>().AddSubType(201, part.Type);
-            model.Add<CommonCutType>()
+            _ = model.Add<IPartInfo>().AddSubType(201, part.Type);
+            _ = model.Add<CommonCutType>()
                 .AddSubType(201, model.Add<NormalCommonCut>().Type)
                 .AddSubType(202, model.Add<MirroredCommonCut>().Type)
                 .AddSubType(203, model.Add<RotatedCommonCut>().Type);
-            model.Add<ExtraInfo>();
+            _ = model.Add<ExtraInfo>();
         }
 
         internal static void RegisterSheetHistory(RuntimeTypeModel model)
         {
-            model.Add<IUndoRedoBase>()
+            _ = model.Add<IUndoRedoBase>()
                 .AddSubType(202, model.Add<UndoRedoAdd>().Type)
                 .AddSubType(205, model.Add<UndoRedoBunch>().Type)
                 .AddSubType(211, model.Add<UndoRedoMove>().Type)

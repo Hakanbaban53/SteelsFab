@@ -34,8 +34,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
         {
             if (IsEffectivelyVisible && !IsKeyboardFocusWithin)
             {
-                this.GetVisualDescendants().OfType<TextBox>()
-                    .FirstOrDefault(field => field.IsEffectivelyVisible && field.IsEffectivelyEnabled)?.Focus();
+                _ = (this.GetVisualDescendants().OfType<TextBox>()
+                    .FirstOrDefault(field => field.IsEffectivelyVisible && field.IsEffectivelyEnabled)?.Focus());
             }
         }
 
@@ -88,8 +88,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
         {
         }
 
-        protected void OnPropertyChanged(string propertyName) =>
+        protected void OnPropertyChanged(string propertyName)
+        {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        }
 
         public virtual bool CanStartOnMouseLeftButtonDown()
         {
@@ -120,12 +122,20 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
         {
         }
 
-        protected Control GetFocusedElement() => TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
+        protected Control GetFocusedElement()
+        {
+            return TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
+        }
 
-        protected void SetFocus(Control control) => control?.Focus();
+        protected void SetFocus(Control control)
+        {
+            _ = (control?.Focus());
+        }
 
-        protected void MoveFocus(Control current, Control next, NavigationDirection direction = NavigationDirection.Next) =>
+        protected void MoveFocus(Control current, Control next, NavigationDirection direction = NavigationDirection.Next)
+        {
             MoveFocus(current, next, true, direction);
+        }
 
         protected void MoveFocus(Control current, Control next, bool showNext, NavigationDirection direction = NavigationDirection.Next)
         {
@@ -139,10 +149,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
                 next.IsVisible = true;
             }
 
-            TopLevel.GetTopLevel(this)?.FocusManager?.TryMoveFocus(direction, new FindNextElementOptions { FocusedElement = current });
+            _ = (TopLevel.GetTopLevel(this)?.FocusManager?.TryMoveFocus(direction, new FindNextElementOptions { FocusedElement = current }));
         }
 
-        protected bool IsLostFocusEligible(Control control) => control?.IsEnabled == true;
+        protected bool IsLostFocusEligible(Control control)
+        {
+            return control?.IsEnabled == true;
+        }
 
         protected void SelectAllText(Control control)
         {

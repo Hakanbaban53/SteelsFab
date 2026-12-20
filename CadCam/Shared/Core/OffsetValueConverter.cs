@@ -9,16 +9,12 @@ namespace SteelsCAM.CadCam
     {
         public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
         {
-            if (!(sourceType == typeof(string)))
-            {
-                return base.CanConvertFrom(context, sourceType);
-            }
-            return true;
+            return sourceType == typeof(string) || base.CanConvertFrom(context, sourceType);
         }
 
         public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
         {
-            if (!(value is string))
+            if (value is not string)
             {
                 return base.ConvertFrom(context, Thread.CurrentThread.CurrentUICulture, value);
             }
@@ -31,11 +27,7 @@ namespace SteelsCAM.CadCam
             {
                 throw new FormatException("ROTATION_VALUE_MESSAGE", innerException);
             }
-            if (num < 0.0)
-            {
-                throw new FormatException("INVALID_OFFSET_BY_VALUE");
-            }
-            return num;
+            return num < 0.0 ? throw new FormatException("INVALID_OFFSET_BY_VALUE") : (object)num;
         }
 
         public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
@@ -44,11 +36,9 @@ namespace SteelsCAM.CadCam
             {
                 throw new ArgumentNullException("destinationType");
             }
-            if (destinationType == typeof(string))
-            {
-                return Convert.ToDouble(value, Thread.CurrentThread.CurrentUICulture).ToString(Thread.CurrentThread.CurrentUICulture);
-            }
-            return base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
+            return destinationType == typeof(string)
+                ? Convert.ToDouble(value, Thread.CurrentThread.CurrentUICulture).ToString(Thread.CurrentThread.CurrentUICulture)
+                : base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
         }
     }
 }

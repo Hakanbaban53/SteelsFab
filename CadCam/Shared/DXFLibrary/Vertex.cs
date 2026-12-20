@@ -6,55 +6,28 @@ namespace DXFLibrary
 {
     public class Vertex : Entity
     {
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
+        [field: CompilerGenerated]
         public double X
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Y
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double Bulge
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public Vertex(double double_3, double double_4, string string_3)
@@ -135,12 +108,9 @@ namespace DXFLibrary
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }
-            if (!x.HasValue || !y.HasValue || (wcsPolyline && bulge != 0))
-            {
-                throw Reader.InvalidPolyline(entity, line);
-            }
-
-            return new Vertex(x.Value, y.Value, bulge);
+            return !x.HasValue || !y.HasValue || (wcsPolyline && bulge != 0)
+                ? throw Reader.InvalidPolyline(entity, line)
+                : new Vertex(x.Value, y.Value, bulge);
         }
     }
 }

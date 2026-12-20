@@ -1,21 +1,19 @@
 using System.Collections.Generic;
-using System.Linq;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam
 {
-    public abstract class CamLayerGeometryBase : LayerGeometryBase
+    public abstract class CamLayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : LayerGeometryBase(target, canvas, layer)
     {
-        private readonly Dictionary<IDrawObject, CamGeometry> geometries = new();
+        private readonly Dictionary<IDrawObject, CamGeometry> geometries = [];
 
         public bool StopGeometryEditing { get; set; }
 
-        protected CamLayerGeometryBase(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer) : base(target, canvas, layer)
+        public new virtual void UpdateGeometry()
         {
+            StopGeometryEditing = false;
         }
-
-        public new virtual void UpdateGeometry() => StopGeometryEditing = false;
 
         protected void CacheGeometry(CAMShapeTool shape)
         {
@@ -39,7 +37,7 @@ namespace SteelsCAM.CadCam
         {
             lock (insertRemoveLock)
             {
-                return geometries.Values.ToArray();
+                return [.. geometries.Values];
             }
         }
 
@@ -49,7 +47,7 @@ namespace SteelsCAM.CadCam
             {
                 lock (insertRemoveLock)
                 {
-                    geometries.Remove(shape);
+                    _ = geometries.Remove(shape);
                 }
             }
         }

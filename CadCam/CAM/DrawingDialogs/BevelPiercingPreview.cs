@@ -58,6 +58,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private static SolidColorBrush Brush(uint color) => new(Color.FromUInt32(color));
+        private static SolidColorBrush Brush(uint color)
+        {
+            return new(Color.FromUInt32(color));
+        }
     }
 }

@@ -36,8 +36,8 @@ namespace SteelsCAM.CadCam.Command
         {
             CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            List<IDrawObject> list = wPFCamCanvas.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList();
-            foreach (CAMShapeTool item in list)
+            List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
+            foreach (CAMShapeTool item in list.Cast<CAMShapeTool>())
             {
                 bool flag = method_1(wPFCamCanvas, item, item.CAMShapeParam.ClosedShapeOuterLayer);
                 List<CloseShapeTool> closedShapeInnerObjects = item.CAMShapeParam.ClosedShapeInnerObjects;
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.Command
             }
             List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects;
             List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            int num = list.IndexOf(list.Where((IDrawObject idrawObject_0) => LeadHelper.HasMicroJoint(idrawObject_0)).First());
+            int num = list.IndexOf(list.First(LeadHelper.HasMicroJoint));
             int num2 = num;
             bool flag2 = false;
             while (flag)
@@ -94,8 +94,7 @@ namespace SteelsCAM.CadCam.Command
                     num = nextIndex;
                 }
                 int num3 = num;
-                List<IDrawObject> list2 = new();
-                list2.Add(drawObject);
+                List<IDrawObject> list2 = [drawObject];
                 int num4 = -1;
                 bool flag3 = true;
                 while (flag3)
@@ -133,7 +132,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     }
                 }
-                list2.RemoveAll((IDrawObject idrawObject_0) => MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0));
+                _ = list2.RemoveAll(MicroJointHelper.IsMicroJointUsedForBevel);
                 if (list2.Count > 0 && !MicroJointHelper.HasMicroJoint(list2))
                 {
                     list2.Clear();
@@ -141,7 +140,7 @@ namespace SteelsCAM.CadCam.Command
                 foreach (IDrawObject item in list2)
                 {
                     int int_ = list.IndexOf(item);
-                    if (list.Count >= 3 || !list.All((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Arc) || LeadHelper.HasMicroJoint(item))
+                    if (list.Count >= 3 || !list.All(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Arc) || LeadHelper.HasMicroJoint(item))
                     {
                         list = MicroJointHelper.DeleteMicroJoints(list, closeShapeTool_0.IsOuterShape, int_);
                         flag2 = true;
@@ -161,15 +160,15 @@ namespace SteelsCAM.CadCam.Command
                 }
                 if (flag = MicroJointHelper.HasMicroJoint(list))
                 {
-                    List<IDrawObject> source = list.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint).ToList();
-                    if (!source.Any((IDrawObject idrawObject_0) => !MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0)))
+                    List<IDrawObject> source = [.. list.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)];
+                    if (!source.Any(idrawObject_0 => !MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0)))
                     {
                         flag = false;
                     }
                 }
                 if (flag)
                 {
-                    num = list.IndexOf(list.Where((IDrawObject idrawObject_0) => LeadHelper.HasMicroJoint(idrawObject_0)).First());
+                    num = list.IndexOf(list.First(LeadHelper.HasMicroJoint));
                 }
             }
             if (!flag2)

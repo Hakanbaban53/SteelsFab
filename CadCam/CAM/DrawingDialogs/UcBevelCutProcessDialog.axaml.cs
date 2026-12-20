@@ -31,7 +31,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             base.OnClosing(e);
         }
 
-        private void btnOk_Click(object sender, RoutedEventArgs e) => Close();
+        private void btnOk_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
 
         private void rbtnFewPiercing_Checked(object sender, RoutedEventArgs e)
         {

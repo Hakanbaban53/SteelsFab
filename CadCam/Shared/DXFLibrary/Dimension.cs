@@ -15,14 +15,6 @@ namespace DXFLibrary
         internal bool UsesAutomaticText => string.IsNullOrEmpty(UserText) || UserText.Trim() == "<>";
         internal double LabelHorizontalAlignment { get; set; }
 
-        private double double_0 = 1.0;
-
-        [CompilerGenerated]
-        private short short_0;
-
-        [CompilerGenerated]
-        private string string_3;
-
         [CompilerGenerated]
         private System.Drawing.PointF pointF_0;
 
@@ -34,22 +26,6 @@ namespace DXFLibrary
 
         [CompilerGenerated]
         private System.Drawing.PointF pointF_3;
-
-        [CompilerGenerated]
-        private CommonEnums.DimensionType dimensionType_0;
-
-        [CompilerGenerated]
-        private string string_4;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
         [CompilerGenerated]
         private System.Drawing.PointF pointF_4;
 
@@ -68,254 +44,132 @@ namespace DXFLibrary
         [CompilerGenerated]
         private SteelsCAM.DrawingGeometry.PointF pointF_9;
 
+        [field: CompilerGenerated]
         public short Color
         {
             [CompilerGenerated]
-            get
-            {
-                return short_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                short_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string BlockName
         {
             [CompilerGenerated]
-            get
-            {
-                return string_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public System.Drawing.PointF DimensionReferencePoint1
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_0 = value;
-            }
+            get => pointF_0; [CompilerGenerated]
+            set => pointF_0 = value;
         }
 
         public System.Drawing.PointF DimensionReferencePoint2
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_1 = value;
-            }
+            get => pointF_1; [CompilerGenerated]
+            set => pointF_1 = value;
         }
 
         public System.Drawing.PointF DimensionLocationPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_2 = value;
-            }
+            get => pointF_2; [CompilerGenerated]
+            set => pointF_2 = value;
         }
 
         public System.Drawing.PointF DimensionTextMidPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_3 = value;
-            }
+            get => pointF_3; [CompilerGenerated]
+            set => pointF_3 = value;
         }
 
+        [field: CompilerGenerated]
         public CommonEnums.DimensionType DimensionType
         {
             [CompilerGenerated]
-            get
-            {
-                return dimensionType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dimensionType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string DimensionText
         {
             [CompilerGenerated]
-            get
-            {
-                return string_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool SuppressText
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double ExtrusionY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
-        public double ExtrusionZ
-        {
-            get
-            {
-                return double_0;
-            }
-            set
-            {
-                double_0 = value;
-            }
-        }
+        public double ExtrusionZ { get; set; } = 1.0;
 
         public System.Drawing.PointF Step1Point
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_4 = value;
-            }
+            get => pointF_4; [CompilerGenerated]
+            set => pointF_4 = value;
         }
 
         public System.Drawing.PointF Step2Point
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_5;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_5 = value;
-            }
+            get => pointF_5; [CompilerGenerated]
+            set => pointF_5 = value;
         }
 
         public System.Drawing.PointF Step3Point
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_6;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_6 = value;
-            }
+            get => pointF_6; [CompilerGenerated]
+            set => pointF_6 = value;
         }
 
         public SteelsCAM.DrawingGeometry.PointF ArcDefinitionPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_7;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_7 = value;
-            }
+            get => pointF_7; [CompilerGenerated]
+            set => pointF_7 = value;
         }
 
         public SteelsCAM.DrawingGeometry.PointF CircumferencePoint
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_8;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_8 = value;
-            }
+            get => pointF_8; [CompilerGenerated]
+            set => pointF_8 = value;
         }
 
         public SteelsCAM.DrawingGeometry.PointF OppositeCircumferencePoint
         {
             [CompilerGenerated]
-            get
-            {
-                return pointF_9;
-            }
-            [CompilerGenerated]
-            set
-            {
-                pointF_9 = value;
-            }
+            get => pointF_9; [CompilerGenerated]
+            set => pointF_9 = value;
         }
 
         public Dimension(string string_5, string string_6, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, CommonEnums.DimensionType dimensionType_1, short short_1, string string_7, bool bool_1)
@@ -439,10 +293,10 @@ namespace DXFLibrary
                             text = value;
                             break;
                         case 62:
-                            short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out color);
+                            _ = short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out color);
                             break;
                         case 70:
-                            short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out flags);
+                            _ = short.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out flags);
                             break;
                         case 50:
                             rotation = ReadCoordinate(value);
@@ -478,18 +332,31 @@ namespace DXFLibrary
             dimension.DefinitionPoint = definition;
             dimension.FirstReferencePoint = first;
             dimension.SecondReferencePoint = second;
-            dimension.CanScaleLinearDimension = (kind == 1 || kind == 0 && rotation is 0 or 90 or 180 or 270) &&
+            dimension.CanScaleLinearDimension = (kind == 1 || (kind == 0 && rotation is 0 or 90 or 180 or 270)) &&
                 IsPlanar(0) && IsPlanar(2) && IsPlanar(3);
             dimension.UserText = text;
             return dimension;
 
-            UnitPoint PointAt(int point) => new(coordinates[point, 0] ?? 0, coordinates[point, 1] ?? 0);
-            bool IsPlanar(int point) =>
-                double.IsFinite(coordinates[point, 0] ?? double.NaN) && double.IsFinite(coordinates[point, 1] ?? double.NaN) &&
-                (coordinates[point, 2] ?? 0) == 0;
-            static System.Drawing.PointF LegacyPoint(UnitPoint point) => new((float)point.XWhole, (float)point.YWhole);
-            static double ReadCoordinate(string value) =>
-                Reader.TryReadDouble(value, out double coordinate) && double.IsFinite(coordinate) ? coordinate : double.NaN;
+            UnitPoint PointAt(int point)
+            {
+                return new(coordinates[point, 0] ?? 0, coordinates[point, 1] ?? 0);
+            }
+
+            bool IsPlanar(int point)
+            {
+                return double.IsFinite(coordinates[point, 0] ?? double.NaN) && double.IsFinite(coordinates[point, 1] ?? double.NaN) &&
+                            (coordinates[point, 2] ?? 0) == 0;
+            }
+
+            static System.Drawing.PointF LegacyPoint(UnitPoint point)
+            {
+                return new((float)point.XWhole, (float)point.YWhole);
+            }
+
+            static double ReadCoordinate(string value)
+            {
+                return Reader.TryReadDouble(value, out double coordinate) && double.IsFinite(coordinate) ? coordinate : double.NaN;
+            }
         }
 
         private static Dimension smethod_1(string string_5, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType_1, short short_1, string string_6)

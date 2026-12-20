@@ -29,7 +29,7 @@ namespace DXFLibrary
 
         public void addVariable(Variable variable_0)
         {
-            elements.Add(variable_0);
+            _ = elements.Add(variable_0);
         }
 
         public static Header ReadHeader(Reader reader_0, Header header_0)
@@ -59,13 +59,9 @@ namespace DXFLibrary
                         {
                             object_ = "AC1012";
                         }
-                        else if (reader_0.CurrentLineString == "AC1009")
-                        {
-                            object_ = "AC1009";
-                        }
                         else
                         {
-                            object_ = (!(reader_0.CurrentLineString == "AC1021")) ? "Unknown" : "AC1021";
+                            object_ = reader_0.CurrentLineString == "AC1009" ? "AC1009" : (!(reader_0.CurrentLineString == "AC1021")) ? "Unknown" : "AC1021";
                         }
                         variable = new Variable(string_, int_, object_);
                     }
@@ -135,7 +131,7 @@ namespace DXFLibrary
                         reader_0.IncreaseCurrentLineNumberBy1();
                         variable = new Variable("$INSUNITS", 70, units);
                     }
-                    else if (!(reader_0.CurrentLineString == "$EXTMAX") && !(reader_0.CurrentLineString == "$EXTMIN"))
+                    else if (reader_0.CurrentLineString is not "$EXTMAX" and not "$EXTMIN")
                     {
                         string string_ = reader_0.CurrentLineString;
                         reader_0.IncreaseCurrentLineNumberBy1();
@@ -144,10 +140,7 @@ namespace DXFLibrary
                         object object_ = reader_0.CurrentLineString;
                         variable = new Variable(string_, int_, object_);
                     }
-                    if (header_0 == null)
-                    {
-                        header_0 = new Header();
-                    }
+                    header_0 ??= new Header();
                     if (variable != null)
                     {
                         header_0.addVariable(variable);

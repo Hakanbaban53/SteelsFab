@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadCuttingDirection.SetDirection(CuttingDirection);
             OperationMode = CommonEnums.eOperationMode.Marking;
             IsOuterLead = true;
-            DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
+            DrawObjects = [.. closeShapeTool.CloseShapeParam.DrawingObjects.Select(idrawObject_0 => idrawObject_0.Clone())];
             CamShape = targetCamShape;
             OriginalDrawObject = closeShapeTool;
             UnitPoint unitPoint_ = UnitPoint.Empty;
@@ -265,7 +265,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             else
             {
                 double num7 = shapeAngle;
-                double num8 = leadInAngle;
+                double num8;
                 if (!useManualLeadInLeadOutSettings)
                 {
                     num8 = num7 + 180.0;
@@ -433,7 +433,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsLeadInAsArcSelected = true;
             leadInRadius = 3.0 * num3;
             num = leadInRadius * 2.0 * 3.14 / 5.0;
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
             double num4 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
@@ -471,7 +471,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     leadPoint_0.LeadInPoint = leadPoint_0.LiloPointOnShape;
                     leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiloPointOnShape;
                 }
-                List<IDrawObject> list2 = new();
+                List<IDrawObject> list2 = [];
                 int num10 = list.IndexOf(ellipsePolyLineAtAngle);
                 list2.Add(ellipsePolyLineAtAngle);
                 if (num10 != list.Count - 1)
@@ -515,7 +515,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public override void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
         {
-            DeleteLeadInLeadOutHelper.DeleteLeadIn(camCanvas.ToolPath, this);
+            _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(camCanvas.ToolPath, this);
         }
 
     }

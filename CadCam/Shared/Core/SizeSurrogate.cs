@@ -8,28 +8,21 @@ namespace SteelsCAM.CadCam
     [ProtoContract]
     public class SizeSurrogate
     {
-        [CompilerGenerated]
-        private string string_0;
-
+        [field: CompilerGenerated]
         [ProtoMember(1)]
         public string SizeString
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public static implicit operator SizeSurrogate(SizeF sizeF_0)
         {
-            SizeSurrogate sizeSurrogate = new();
-            sizeSurrogate.SizeString = sizeF_0.Width.ToString(CultureInfo.InvariantCulture) + ":" + sizeF_0.Height.ToString(CultureInfo.InvariantCulture);
+            SizeSurrogate sizeSurrogate = new()
+            {
+                SizeString = sizeF_0.Width.ToString(CultureInfo.InvariantCulture) + ":" + sizeF_0.Height.ToString(CultureInfo.InvariantCulture)
+            };
             return sizeSurrogate;
         }
 
@@ -38,8 +31,8 @@ namespace SteelsCAM.CadCam
             string[] array = sizeSurrogate_0.SizeString.Split(':');
             string s = array[0].Replace(',', '.');
             string s2 = array[1].Replace(',', '.');
-            float.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out float result);
-            float.TryParse(s2, NumberStyles.Any, CultureInfo.InvariantCulture, out float result2);
+            _ = float.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out float result);
+            _ = float.TryParse(s2, NumberStyles.Any, CultureInfo.InvariantCulture, out float result2);
             return new SizeF(result, result2);
         }
     }

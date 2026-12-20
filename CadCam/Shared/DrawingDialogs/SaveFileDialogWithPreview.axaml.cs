@@ -21,8 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class SaveFileDialogWithPreview : Window, IDisposable
     {
-        private readonly Dictionary<CommonEnums.FileExtension, string> fileNames = new();
-        private CommonEnums.FileExtension? selectedFormat;
+        private readonly Dictionary<CommonEnums.FileExtension, string> fileNames = [];
         private UcDesktopFolderBrowser fileBrowser;
         private string stockDirectory;
         private bool isBlankSheet;
@@ -84,14 +83,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             method_5();
         }
 
-        internal CommonEnums.FileExtension? SelectedFormat => selectedFormat;
+        internal CommonEnums.FileExtension? SelectedFormat { get; private set; }
 
         public string GetFilePath()
         {
             return mFilePath;
         }
 
-        internal void SetConfirmedFilePath(string path) => mFilePath = path;
+        internal void SetConfirmedFilePath(string path)
+        {
+            mFilePath = path;
+        }
 
         internal bool ShowForSave(Window owner = null)
         {
@@ -99,8 +101,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return accepted;
         }
 
-        internal void SetOutputPreview(SheetInfo sheet, string sheetSize = null) =>
+        internal void SetOutputPreview(SheetInfo sheet, string sheetSize = null)
+        {
             SetOutputPreview(sheet, Configuration.GetConfiguration(), false, sheetSize);
+        }
 
         internal void SetOutputPreview(CamCanvas canvas)
         {
@@ -148,7 +152,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SaveDialog_Loaded(object sender, RoutedEventArgs e)
         {
-            if (selectedFormat.HasValue)
+            if (SelectedFormat.HasValue)
             {
                 return;
             }
@@ -174,7 +178,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ? new KeyValuePair<CommonEnums.FileExtension, string>(preferredFormat, label)
                 : FileFilter.FirstOrDefault();
             cmbFileTypes.SelectedItem = initialFormat;
-            if (!SelectPathOnly && selectedFormat is CommonEnums.FileExtension format && !UsesStockLibrary(format))
+            if (!SelectPathOnly && SelectedFormat is CommonEnums.FileExtension format && !UsesStockLibrary(format))
             {
                 SetInitialFilePostFix();
             }
@@ -182,11 +186,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SaveDialog_ContentRendered(object sender, EventArgs e)
         {
-            txtFileName.Focus();
+            _ = txtFileName.Focus();
             txtFileName.SelectAll();
         }
 
-        private void SaveDialog_SizeChanged(object sender, SizeChangedEventArgs e) => UpdateLayout(e.NewSize);
+        private void SaveDialog_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            UpdateLayout(e.NewSize);
+        }
 
         private void UpdateLayout(Size size)
         {
@@ -208,9 +215,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             saveActions.Margin = compact ? new Thickness(0, 8, 0, 0) : new Thickness(16, 8, 0, 0);
         }
 
-        private void OutputPreview_SizeChanged(object sender, SizeChangedEventArgs e) => RenderOutputPreview();
+        private void OutputPreview_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            RenderOutputPreview();
+        }
 
-        private void ThemeChanged(object sender, EventArgs e) => RenderOutputPreview();
+        private void ThemeChanged(object sender, EventArgs e)
+        {
+            RenderOutputPreview();
+        }
 
         private void RenderOutputPreview()
         {
@@ -240,21 +253,33 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             previous?.Dispose();
         }
 
-        internal string ResourceText(string key) => (string)Resources[key];
+        internal string ResourceText(string key)
+        {
+            return (string)Resources[key];
+        }
 
-        private void UpdateSaveAvailability() => btnSave.IsEnabled = selectedFormat.HasValue && FileName.Trim().Length > 0;
+        private void UpdateSaveAvailability()
+        {
+            btnSave.IsEnabled = SelectedFormat.HasValue && FileName.Trim().Length > 0;
+        }
 
-        private bool UsesStockLibrary(CommonEnums.FileExtension format) =>
-            format == CommonEnums.FileExtension.CCA && stockDirectory != null;
+        private bool UsesStockLibrary(CommonEnums.FileExtension format)
+        {
+            return format == CommonEnums.FileExtension.CCA && stockDirectory != null;
+        }
 
-        private static bool IsCutOutput(CommonEnums.FileExtension format) =>
-            format is CommonEnums.FileExtension.ESSI_PDF or CommonEnums.FileExtension.ESSI
+        private static bool IsCutOutput(CommonEnums.FileExtension format)
+        {
+            return format is CommonEnums.FileExtension.ESSI_PDF or CommonEnums.FileExtension.ESSI
                 or CommonEnums.FileExtension.NC or CommonEnums.FileExtension.PDF
                 or CommonEnums.FileExtension.GCODE or CommonEnums.FileExtension.XyGCode;
+        }
 
-        private static CommonEnums.FileExtension FileNameGroup(CommonEnums.FileExtension format) =>
-            IsCutOutput(format) ? CommonEnums.FileExtension.ESSI : format == CommonEnums.FileExtension.CCA
+        private static CommonEnums.FileExtension FileNameGroup(CommonEnums.FileExtension format)
+        {
+            return IsCutOutput(format) ? CommonEnums.FileExtension.ESSI : format == CommonEnums.FileExtension.CCA
                 ? CommonEnums.FileExtension.CCA : CommonEnums.FileExtension.DXF;
+        }
 
         private void cmbFileTypes_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -262,7 +287,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            if (selectedFormat is CommonEnums.FileExtension previousFormat)
+            if (SelectedFormat is CommonEnums.FileExtension previousFormat)
             {
                 fileNames[FileNameGroup(previousFormat)] = FileName;
             }
@@ -274,7 +299,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 fileNames[CommonEnums.FileExtension.CCA] = string.IsNullOrWhiteSpace(initialName) && stockDirectory != null
                     ? ResourceText("NestingDefaultName") : initialName;
             }
-            selectedFormat = item.Key;
+            SelectedFormat = item.Key;
             ExportEssiOnly = item.Key is CommonEnums.FileExtension.ESSI or CommonEnums.FileExtension.NC;
             bool saveToStock = UsesStockLibrary(item.Key);
             nestingPanel.IsVisible = saveToStock;
@@ -283,7 +308,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             fileNameLabel.Content = ResourceText(saveToStock ? "NestingStockName" : "FileName");
             FileName = fileNames[FileNameGroup(item.Key)];
             UpdateSaveAvailability();
-            txtFileName.Focus();
+            _ = txtFileName.Focus();
             if (!saveToStock)
             {
                 EnsureFileBrowser();
@@ -308,7 +333,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void RefreshFileList()
         {
-            if (selectedFormat is CommonEnums.FileExtension format && !UsesStockLibrary(format))
+            if (SelectedFormat is CommonEnums.FileExtension format && !UsesStockLibrary(format))
             {
                 fileBrowser.FileExplorer.BindFiles(fileBrowser.SelectedImagePath, FileManager.GetSearchPattern(format));
             }
@@ -322,7 +347,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (!string.IsNullOrEmpty(fileName))
                 {
                     FileName = fileName;
-                    txtFileName.Focus();
+                    _ = txtFileName.Focus();
                 }
             }
         }
@@ -336,12 +361,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             if (fileName is "." or ".." || fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
             {
-                DialogHelper.ShowMessage(this, ResourceText("InvalidSaveFileName"), Title,
+                _ = DialogHelper.ShowMessage(this, ResourceText("InvalidSaveFileName"), Title,
                     MessageBoxButtons.Ok, MessageBoxIcon.Warning);
-                txtFileName.Focus();
+                _ = txtFileName.Focus();
                 return;
             }
-            if (selectedFormat is not CommonEnums.FileExtension format)
+            if (SelectedFormat is not CommonEnums.FileExtension format)
             {
                 return;
             }
@@ -375,7 +400,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (IsExecuteDefaultConfirmSave)
             {
-                bool pathOnly = SelectPathOnly || selectedFormat is CommonEnums.FileExtension.XyGCode
+                bool pathOnly = SelectPathOnly || SelectedFormat is CommonEnums.FileExtension.XyGCode
                     or CommonEnums.FileExtension.GCODE or CommonEnums.FileExtension.NC;
                 if (string.IsNullOrEmpty(mFilePath))
                 {
@@ -383,42 +408,28 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 if (!File.Exists(mFilePath))
                 {
-                    if (pathOnly || method_4(mFilePath))
-                    {
-                        return true;
-                    }
-                    return false;
+                    return pathOnly || method_4(mFilePath);
                 }
                 string fileName = Path.GetFileName(mFilePath);
                 string message = $"{fileName} {ResourceText("FileAlreadyExists")}{Environment.NewLine}{ResourceText("DoYouWantToReplaceIt")}";
                 MessageBoxResult dialogResult = DialogHelper.ShowMessage(this, message, ResourceText("ConfirmSave"),
                     MessageBoxButtons.YesNo, MessageBoxIcon.Warning, noIsCancel: true);
-                if (dialogResult == MessageBoxResult.Yes && (pathOnly || method_4(mFilePath)))
-                {
-                    return true;
-                }
-                return false;
+                return dialogResult == MessageBoxResult.Yes && (pathOnly || method_4(mFilePath));
             }
-            if (FuncCustomConfirmSave != null)
-            {
-                return FuncCustomConfirmSave(this);
-            }
-            return false;
+            return FuncCustomConfirmSave != null && FuncCustomConfirmSave(this);
         }
 
         private bool method_4(string string_6)
         {
             try
             {
-                using (StreamWriter streamWriter = new(new FileStream(string_6, FileMode.Create, FileAccess.Write)))
-                {
-                    streamWriter.Close();
-                }
+                using StreamWriter streamWriter = new(new FileStream(string_6, FileMode.Create, FileAccess.Write));
+                streamWriter.Close();
                 return true;
             }
             catch (UnauthorizedAccessException)
             {
-                DialogHelper.ShowMessage(this, string.Format("{0} {1} {2}", string_6, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+                _ = DialogHelper.ShowMessage(this, string.Format("{0} {1} {2}", string_6, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
             }
             catch (Exception)
             {
@@ -449,6 +460,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
     }
 }

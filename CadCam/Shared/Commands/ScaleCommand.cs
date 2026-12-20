@@ -18,15 +18,8 @@ namespace SteelsCAM.CadCam.Command
         public UnitPoint OriginPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_1 = value;
-            }
+            get => unitPoint_1; [CompilerGenerated]
+            set => unitPoint_1 = value;
         }
 
         public ScaleCommand()
@@ -60,8 +53,10 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType) =>
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+        {
             Execute(mousePoint, commandSenderType);
+        }
 
         public override void ShowCommandStatus()
         {
@@ -84,7 +79,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null && CurrentCanvas is CadCanvas)
+            if (CurrentCanvas is not null and CadCanvas)
             {
                 if (CurrentCanvas.DataModel.SelectedCount == 0)
                 {
@@ -150,14 +145,14 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> list = ScaleShapes(canvas.DataModel.SelectedObjects, OriginPoint, draft.ScalingFactor, draft.ScalingFactor);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.DeleteSelectedObjects();
-            list.ForEach((IDrawObject idrawObject_0) =>
+            list.ForEach(idrawObject_0 =>
             {
                 idrawObject_0.IsSelected = false;
             });
-            List<IDrawObject> list2 = list.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Image).ToList();
+            List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image)];
             if (!list2.IsNullOrEmpty())
             {
-                list = list.Except(list2).ToList();
+                list = [.. list.Except(list2)];
                 CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ImageLayer, list2);
             }
             if (!list.IsNullOrEmpty())
@@ -177,7 +172,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static List<IDrawObject> ScaleShapes(IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_2, double double_0, double double_1)
         {
-            return ienumerable_0.Select((IDrawObject idrawObject_0) => smethod_0(idrawObject_0, unitPoint_2, double_0, double_1)).ToList();
+            return [.. ienumerable_0.Select(idrawObject_0 => smethod_0(idrawObject_0, unitPoint_2, double_0, double_1))];
         }
 
         private static IDrawObject smethod_0(IDrawObject idrawObject_0, UnitPoint unitPoint_2, double double_0, double double_1)
@@ -190,12 +185,13 @@ namespace SteelsCAM.CadCam.Command
                 scaled.SetProperties(insert);
                 return scaled;
             }
-            if (idrawObject_0 is JoinTool)
+            if (idrawObject_0 is JoinTool joinTool)
             {
-                JoinTool joinTool = (JoinTool)idrawObject_0;
-                List<IDrawObject> drawingObjects = joinTool.JointToolParameter.DrawingObjects.Select((IDrawObject idrawObject_1) => smethod_0(idrawObject_1, unitPoint_2, double_0, double_1)).ToList();
-                JointToolParameter jointToolParameter = new();
-                jointToolParameter.DrawingObjects = drawingObjects;
+                List<IDrawObject> drawingObjects = [.. joinTool.JointToolParameter.DrawingObjects.Select(idrawObject_1 => smethod_0(idrawObject_1, unitPoint_2, double_0, double_1))];
+                JointToolParameter jointToolParameter = new()
+                {
+                    DrawingObjects = drawingObjects
+                };
                 JoinTool scaled = JoinTool.GetJoinTool(jointToolParameter);
                 scaled.SetProperties(joinTool);
                 return scaled;
@@ -254,21 +250,21 @@ namespace SteelsCAM.CadCam.Command
             {
                 RectangleTool rectangleTool = (RectangleTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 RectangleParameter rectangleParam = rectangleTool.RectangleParam;
-                rectangleParam.Points = rectangleParam.Points.Select((UnitPoint unitPoint_4) => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1)).ToArray();
+                rectangleParam.Points = [.. rectangleParam.Points.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 return rectangleTool;
             }
             if (idrawObject_0 is PolyLineTool)
             {
                 PolyLineTool polyLineTool = (PolyLineTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 PolyLineParameter polyLineParam = polyLineTool.PolyLineParam;
-                polyLineParam.PolylinePoints = polyLineParam.PolylinePoints.Select((UnitPoint unitPoint_4) => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1)).ToList();
+                polyLineParam.PolylinePoints = [.. polyLineParam.PolylinePoints.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 return polyLineTool;
             }
             if (idrawObject_0 is PolygonTool)
             {
                 PolygonTool polygonTool = (PolygonTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 PolygonParameter polygonParam = polygonTool.PolygonParam;
-                polygonParam.PolygonPoints = polygonParam.PolygonPoints.Select((UnitPoint unitPoint_4) => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1)).ToList();
+                polygonParam.PolygonPoints = [.. polygonParam.PolygonPoints.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 polygonParam.CenterPoint = smethod_1(unitPoint_3, polygonParam.CenterPoint, double_0, double_1);
                 polygonParam.Radius *= Math.Max(double_0, double_1);
                 return polygonTool;
@@ -291,7 +287,7 @@ namespace SteelsCAM.CadCam.Command
                 TextTool textTool = (TextTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 TextParameter textParam = textTool.TextParam;
                 textParam.FontSize *= Math.Max(double_0, double_1);
-                textParam.Points = textParam.Points.Select((UnitPoint unitPoint_4) => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1)).ToArray();
+                textParam.Points = [.. textParam.Points.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 textParam.TextWidth *= Math.Max(double_0, double_1);
                 textParam.CalculatePoints();
                 return textTool;
@@ -299,7 +295,7 @@ namespace SteelsCAM.CadCam.Command
             if (idrawObject_0 is SplineTool)
             {
                 SplineTool splineTool = (SplineTool)idrawObject_0.CloneDrawingObjectWithSameId();
-                UnitPoint[] points = splineTool.SplineParam.Points.Select((UnitPoint unitPoint_4) => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1)).ToArray();
+                UnitPoint[] points = [.. splineTool.SplineParam.Points.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 splineTool.ShapeParam.Points = points;
                 return splineTool;
             }
@@ -307,7 +303,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 MTextTool scaled = (MTextTool)text.CloneDrawingObjectWithSameId();
                 MTextParameter parameter = scaled.MTextParam;
-                parameter.Points = parameter.Points.Select(point => smethod_1(unitPoint_3, point, double_0, double_1)).ToArray();
+                parameter.Points = [.. parameter.Points.Select(point => smethod_1(unitPoint_3, point, double_0, double_1))];
                 parameter.FontSize *= double_0;
                 return scaled;
             }

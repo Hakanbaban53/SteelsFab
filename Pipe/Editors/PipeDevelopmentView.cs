@@ -211,7 +211,7 @@ namespace SteelsCAM.Pipe
                     return;
                 }
             }
-            Focus(NavigationMethod.Pointer);
+            _ = Focus(NavigationMethod.Pointer);
             PointerUpdateKind button = e.GetCurrentPoint(this).Properties.PointerUpdateKind;
             if (button == PointerUpdateKind.LeftButtonPressed && e.ClickCount == 2)
             {
@@ -236,7 +236,7 @@ namespace SteelsCAM.Pipe
             base.OnPointerMoved(e);
             if (e.Pointer.Type == PointerType.Touch && touchGesture.IsClaimed)
             {
-                touchGesture.Move(this, e, (_, point, factor) => ZoomAt(point, factor));
+                _ = touchGesture.Move(this, e, (_, point, factor) => ZoomAt(point, factor));
                 e.Handled = true;
                 return;
             }
@@ -313,7 +313,10 @@ namespace SteelsCAM.Pipe
             InvalidateVisual();
         }
 
-        internal void ZoomBy(double factor) => ZoomAt(new Rect(Bounds.Size).Center, factor);
+        internal void ZoomBy(double factor)
+        {
+            ZoomAt(new Rect(Bounds.Size).Center, factor);
+        }
 
         protected override void OnKeyDown(KeyEventArgs e)
         {
@@ -350,11 +353,17 @@ namespace SteelsCAM.Pipe
             InvalidateVisual();
         }
 
-        protected override AutomationPeer OnCreateAutomationPeer() => new DevelopmentPeer(this);
+        protected override AutomationPeer OnCreateAutomationPeer()
+        {
+            return new DevelopmentPeer(this);
+        }
 
         private sealed class DevelopmentPeer(PipeDevelopmentView view) : ControlAutomationPeer(view)
         {
-            protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Pane;
+            protected override AutomationControlType GetAutomationControlTypeCore()
+            {
+                return AutomationControlType.Pane;
+            }
         }
     }
 }

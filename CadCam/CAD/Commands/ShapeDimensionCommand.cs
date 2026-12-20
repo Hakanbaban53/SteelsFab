@@ -36,50 +36,28 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return new ArcToolDimension(shapeParameter as ArcParameter);
                 }
-                if (shapeParameter is EllipseParameter)
-                {
-                    return new EllipseToolDimension(shapeParameter as EllipseParameter);
-                }
-                return null;
+                return shapeParameter is EllipseParameter ? new EllipseToolDimension(shapeParameter as EllipseParameter) : (IDrawObjDimension?)null;
             }
         }
 
         public class LineToolDimension : IDrawObjDimension
         {
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private double double_1;
-
+            [field: CompilerGenerated]
             [LocalizedDisplayName("Length")]
             public double Length
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             [LocalizedDisplayName("Angle")]
             public double Angle
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public LineToolDimension(LineParameter lineParameter_0)
@@ -105,40 +83,22 @@ namespace SteelsCAM.CadCam.Command
 
         public class RectangleToolDimension : IDrawObjDimension
         {
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private double double_1;
-
+            [field: CompilerGenerated]
             [LocalizedDisplayName("Width")]
             public double Width
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             [LocalizedDisplayName("Height")]
             public double Height
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public RectangleToolDimension(RectangleParameter rectangleParameter_0)
@@ -164,21 +124,12 @@ namespace SteelsCAM.CadCam.Command
 
         public class CircleToolDimension : IDrawObjDimension
         {
-            [CompilerGenerated]
-            private double double_0;
-
+            [field: CompilerGenerated]
             public double Diameter
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public CircleToolDimension(CircleParameter circleParameter_0)
@@ -202,42 +153,24 @@ namespace SteelsCAM.CadCam.Command
 
         public class PolygonToolDimension : IDrawObjDimension
         {
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private int int_0;
-
+            [field: CompilerGenerated]
             [LocalizedDisplayName("Radius")]
             [LocalizedDescription("Radius_of_Polygon")]
             public double Radius
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             [LocalizedDescription("Sides_of_Polygon")]
             [LocalizedDisplayName("Sides")]
             public int Sides
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public PolygonToolDimension(PolygonParameter polygonParameter_0)
@@ -263,59 +196,32 @@ namespace SteelsCAM.CadCam.Command
 
         public class ArcToolDimension : IDrawObjDimension
         {
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private double double_1;
-
-            [CompilerGenerated]
-            private double double_2;
-
+            [field: CompilerGenerated]
             [LocalizedDescription("Radius_of_Arc")]
             [LocalizedDisplayName("Radius")]
             public double Radius
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             [LocalizedDisplayName("StartAngle")]
             public double StartAngle
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             [LocalizedDisplayName("EndAngle")]
             public double EndAngle
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public ArcToolDimension(ArcParameter arcParameter_0)
@@ -343,40 +249,22 @@ namespace SteelsCAM.CadCam.Command
 
         public class EllipseToolDimension : IDrawObjDimension
         {
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private double double_1;
-
+            [field: CompilerGenerated]
             [LocalizedDisplayName("Width")]
             public double Width
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             [LocalizedDisplayName("Height")]
             public double Height
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public EllipseToolDimension(EllipseParameter ellipseParameter_0)
@@ -416,7 +304,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 CurrentCanvas.DataModel.AddObjectToSelectedList(hitList.First());
                 CurrentCanvas.DoInvalidate();
-                smethod_0(CurrentCanvas.DataModel.DrawingObjects.Find((IDrawObject idrawObject_0) => idrawObject_0.Id.Equals(hitList.First().Id)));
+                smethod_0(CurrentCanvas.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(hitList.First().Id)));
                 CurrentOperationStatus = CommandEnums.CommandStatus.ShapeDimensionStartSelect;
                 CurrentCanvas.DoInvalidate();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);

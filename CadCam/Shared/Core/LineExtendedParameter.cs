@@ -13,14 +13,7 @@ namespace SteelsCAM.CadCam
         [DisplayName("Start Point")]
         public UnitPoint StartPoint
         {
-            get
-            {
-                return mStartPoint;
-            }
-            set
-            {
-                mStartPoint = value;
-            }
+            get => mStartPoint; set => mStartPoint = value;
         }
 
         [Description("End Point of Line")]
@@ -28,23 +21,13 @@ namespace SteelsCAM.CadCam
         [DisplayName("End Point")]
         public UnitPoint EndPoint
         {
-            get
-            {
-                return mEndPoint;
-            }
-            set
-            {
-                mEndPoint = value;
-            }
+            get => mEndPoint; set => mEndPoint = value;
         }
 
         [Browsable(false)]
         public override UnitPoint[] Points
         {
-            get
-            {
-                return new UnitPoint[2] { StartPoint, EndPoint };
-            }
+            get => [StartPoint, EndPoint];
             set
             {
                 StartPoint = value[0];
@@ -92,9 +75,7 @@ namespace SteelsCAM.CadCam
 
         public override void ChangeParameterOrder()
         {
-            UnitPoint startPoint = StartPoint;
-            StartPoint = EndPoint;
-            EndPoint = startPoint;
+            (EndPoint, StartPoint) = (StartPoint, EndPoint);
         }
     }
 }

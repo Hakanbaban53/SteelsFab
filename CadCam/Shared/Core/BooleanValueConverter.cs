@@ -8,16 +8,12 @@ namespace SteelsCAM.CadCam
     {
         public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
         {
-            if (!(sourceType == typeof(string)))
-            {
-                return base.CanConvertFrom(context, sourceType);
-            }
-            return true;
+            return sourceType == typeof(string) || base.CanConvertFrom(context, sourceType);
         }
 
         public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
         {
-            if (!(value is string))
+            if (value is not string)
             {
                 return base.ConvertFrom(context, culture, value);
             }
@@ -39,11 +35,9 @@ namespace SteelsCAM.CadCam
             {
                 throw new ArgumentNullException("destinationType");
             }
-            if (destinationType == typeof(string))
-            {
-                return Convert.ToBoolean(value).ToString();
-            }
-            return base.ConvertTo(context, culture, value, destinationType);
+            return destinationType == typeof(string)
+                ? Convert.ToBoolean(value).ToString()
+                : base.ConvertTo(context, culture, value, destinationType);
         }
     }
 }

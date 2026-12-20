@@ -5,7 +5,11 @@ namespace SteelsCAM.CadCam
 {
     internal static class ProtobufDrawingFile
     {
-        internal static bool ReadHeader(Stream input) => input.ReadByte() == 'P' && input.ReadByte() == 'B';
+        internal static bool ReadHeader(Stream input)
+        {
+            return input.ReadByte() == 'P' && input.ReadByte() == 'B';
+        }
+
         internal static void WriteHeader(Stream output)
         {
             output.WriteByte((byte)'P');
@@ -14,12 +18,9 @@ namespace SteelsCAM.CadCam
 
         internal static T Read<T>(Stream input)
         {
-            if (!ReadHeader(input))
-            {
-                throw new InvalidDataException("The drawing does not have a protobuf header.");
-            }
-
-            return Serializer.Deserialize<T>(input);
+            return !ReadHeader(input)
+                ? throw new InvalidDataException("The drawing does not have a protobuf header.")
+                : Serializer.Deserialize<T>(input);
         }
 
         internal static void Write<T>(Stream output, T value)

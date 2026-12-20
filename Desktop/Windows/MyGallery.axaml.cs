@@ -20,7 +20,7 @@ namespace SteelsCAM.Desktop
         public bool IsPerformOperation { get; private set; }
         public CommonEnums.eMyGalleryMode MyGalleryMode { get; }
         public string MyGalleryFileName { get; private set; }
-        public List<string> SelectedShapesFileNames { get; } = new();
+        public List<string> SelectedShapesFileNames { get; } = [];
 
         public MyGallery() : this(CommonEnums.eMyGalleryMode.OPEN)
         {
@@ -48,11 +48,11 @@ namespace SteelsCAM.Desktop
         {
             if (pnlSave.IsVisible)
             {
-                txtFileName.Focus();
+                _ = txtFileName.Focus();
             }
             else if (pnlEdit.IsVisible)
             {
-                btnEdit.Focus();
+                _ = btnEdit.Focus();
             }
         }
 
@@ -141,9 +141,15 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void btnSelectCancel_Click(object sender, RoutedEventArgs e) => Close();
+        private void btnSelectCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
 
-        private void btnSave_Click(object sender, RoutedEventArgs e) => method_5();
+        private void btnSave_Click(object sender, RoutedEventArgs e)
+        {
+            method_5();
+        }
 
         private void method_5()
         {
@@ -163,7 +169,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            Directory.CreateDirectory(galleryPath);
+            _ = Directory.CreateDirectory(galleryPath);
             MyGalleryFileName = Path.Combine(galleryPath, extension.Length == 0 ? fileName + galleryExtension : fileName);
             IsPerformOperation = true;
             Close();
@@ -172,7 +178,7 @@ namespace SteelsCAM.Desktop
         private void ShowValidation(string key)
         {
             string message = CommonFunction.GetUIMessage(key);
-            DialogHelper.ShowMessage(this, message, message, icon: CommonEnums.MessageBoxIcon.Information);
+            _ = DialogHelper.ShowMessage(this, message, message, icon: CommonEnums.MessageBoxIcon.Information);
         }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)

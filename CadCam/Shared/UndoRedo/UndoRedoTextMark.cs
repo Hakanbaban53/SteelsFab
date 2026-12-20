@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoTextMark : IUndoRedoBase
+    public class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> dictionary_0) : IUndoRedoBase
     {
         [CompilerGenerated]
         private sealed class Class1486
@@ -37,17 +37,12 @@ namespace SteelsCAM.CadCam.UndoRedo
 
             public bool method_1(CloseShapeTool closeShapeTool_0)
             {
-                return list_0.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id == closeShapeTool_0.Id);
+                return list_0.Any(closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id);
             }
         }
 
         [ProtoMember(1)]
-        private Dictionary<string, List<CloseShapeTool>> _camShapeMarkingShapesPair = new();
-
-        public UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> dictionary_0)
-        {
-            _camShapeMarkingShapesPair = dictionary_0;
-        }
+        private readonly Dictionary<string, List<CloseShapeTool>> _camShapeMarkingShapesPair = dictionary_0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -58,12 +53,12 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     string string_0 = item.Key;
                     List<CloseShapeTool> list_0 = item.Value;
-                    CAMShapeTool cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault((CAMShapeTool camshapeTool_0) => camshapeTool_0.UniqueID.Equals(string_0));
+                    CAMShapeTool cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0));
                     if (cAMShapeTool == null || list_0 == null)
                     {
                         continue;
                     }
-                    cAMShapeTool.CAMShapeParam.MarkingShapes.RemoveAll((CloseShapeTool closeShapeTool_0) => list_0.Any((CloseShapeTool closeShapeTool) => closeShapeTool.Id == closeShapeTool_0.Id));
+                    _ = cAMShapeTool.CAMShapeParam.MarkingShapes.RemoveAll(closeShapeTool_0 => list_0.Any(closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id));
                     cAMShapeTool.SetDirtyFlagOn();
                 }
             }
@@ -79,7 +74,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     string string_0 = item.Key;
                     List<CloseShapeTool> value = item.Value;
-                    CAMShapeTool cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault((CAMShapeTool camshapeTool_0) => camshapeTool_0.UniqueID.Equals(string_0));
+                    CAMShapeTool cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0));
                     if (cAMShapeTool != null && value != null)
                     {
                         cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(value);

@@ -5,56 +5,26 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract]
-    public struct Location
+    public struct Location(double double_0, double double_1)
     {
         [ProtoMember(1)]
-        private double dblX;
+        private double dblX = double_0;
 
         [ProtoMember(2)]
-        private double dblY;
+        private double dblY = double_1;
 
         public double X
         {
-            get
-            {
-                return dblX;
-            }
-            set
-            {
-                dblX = value;
-            }
+            readonly get => dblX; set => dblX = value;
         }
 
         public double Y
         {
-            get
-            {
-                return dblY;
-            }
-            set
-            {
-                dblY = value;
-            }
+            readonly get => dblY; set => dblY = value;
         }
 
-        public bool IsEmpty
-        {
-            get
-            {
-                if (dblX == double.MinValue)
-                {
-                    return dblY == double.MaxValue;
-                }
-                return false;
-            }
-        }
+        public readonly bool IsEmpty => dblX == double.MinValue && dblY == double.MaxValue;
 
         public static Location Empty => new(double.MinValue, double.MinValue);
-
-        public Location(double double_0, double double_1)
-        {
-            dblX = double_0;
-            dblY = double_1;
-        }
     }
 }

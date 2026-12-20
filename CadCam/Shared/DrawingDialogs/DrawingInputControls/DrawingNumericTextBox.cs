@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         {
             Classes.Add("drawing-input-number");
             PathIcon lockIcon = new() { Data = LockGeometry, Width = 10, Height = 10, Margin = new Thickness(1, 0, 2, 0) };
-            lockIcon.Bind(IsVisibleProperty, new Binding(nameof(IsLocked)) { Source = this });
+            _ = lockIcon.Bind(IsVisibleProperty, new Binding(nameof(IsLocked)) { Source = this });
             InnerRightContent = lockIcon;
         }
 

@@ -5,39 +5,25 @@ namespace SteelsCAM.CadCam
 {
     public class ErrorParameter : IShapeParameter
     {
-        private List<string> _shapeIds = new();
-
         public List<IDrawObject> ShapesToDrawError { get; set; }
 
         public List<IDrawObject> ShapesToCheckError { get; set; }
 
-        public List<string> ShapeIds
-        {
-            get
-            {
-                return _shapeIds;
-            }
-            set
-            {
-                _shapeIds = value;
-            }
-        }
+        public List<string> ShapeIds { get; set; } = [];
 
         public override UnitPoint[] Points
         {
             get
             {
-                List<UnitPoint> listPoints = new();
-                ShapesToDrawError.ForEach((IDrawObject p) =>
+                List<UnitPoint> listPoints = [];
+                ShapesToDrawError.ForEach(p =>
                 {
                     listPoints.AddRange(p.ShapeParam.Points);
                 });
-                return listPoints.ToArray();
+                return [.. listPoints];
             }
-            set
-            {
-                throw new NotImplementedException();
-            }
+
+            set => throw new NotImplementedException();
         }
 
         public ErrorParameter()
@@ -46,15 +32,15 @@ namespace SteelsCAM.CadCam
 
         public ErrorParameter(List<IDrawObject> shapesToDraw, List<IDrawObject> shapesToCheck)
         {
-            shapesToDraw.ForEach((IDrawObject p) =>
+            shapesToDraw.ForEach(p =>
             {
                 p.IsSelected = false;
             });
             ShapesToDrawError = shapesToDraw;
             ShapesToCheckError = shapesToCheck;
-            ShapesToCheckError.ForEach((IDrawObject p) =>
+            ShapesToCheckError.ForEach(p =>
             {
-                _shapeIds.Add(p.Id);
+                ShapeIds.Add(p.Id);
             });
         }
 
@@ -70,7 +56,7 @@ namespace SteelsCAM.CadCam
 
         public override void AddOffset(UnitPoint offset)
         {
-            ShapesToDrawError.ForEach((IDrawObject p) =>
+            ShapesToDrawError.ForEach(p =>
             {
                 p.ShapeParam.AddOffset(offset);
             });

@@ -14,89 +14,44 @@ namespace SteelsCAM.CadCam.Command
     {
         private CamCanvas camCanvas;
 
-        [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private string string_1;
-
-        [CompilerGenerated]
-        private bool bool_3;
-
-        [CompilerGenerated]
-        private CommonEnums.eApplicationMode eApplicationMode_0;
-
-        [CompilerGenerated]
-        private bool bool_4;
-
+        [field: CompilerGenerated]
         public string ExportDirectory
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string ExportFileNameOnly
         {
             [CompilerGenerated]
-            get
-            {
-                return string_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public bool IsQuickExport
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public CommonEnums.eApplicationMode ApplicationMode
         {
             [CompilerGenerated]
-            get
-            {
-                return eApplicationMode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eApplicationMode_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private bool ExportToExcel
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_4;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_4 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public override void Execute()
@@ -109,7 +64,7 @@ namespace SteelsCAM.CadCam.Command
                 if (camCanvas.ToolPath.Count < 2)
                 {
                     Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
-                    DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                    _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 }
                 else if (ExportHelper.IsValidToExport(camCanvas))
                 {
@@ -136,7 +91,7 @@ namespace SteelsCAM.CadCam.Command
             PdfExportSettings pdfExportSettings = configuration.PdfExportSettings;
             _ = pdfExportSettings.FileNamePrefix;
             string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration, CommonEnums.FileExtension.PDF);
-            fileNameSuggestion.ToUpper().Equals(ExportFileNameOnly.Trim().ToUpper());
+            _ = fileNameSuggestion.ToUpper().Equals(ExportFileNameOnly.Trim().ToUpper());
             camCanvas.NewDrawingObject = null;
             camCanvas.MCommandHelper.HandleCancelMove();
             string text = string.Empty;
@@ -156,8 +111,8 @@ namespace SteelsCAM.CadCam.Command
             {
                 text = Path.Combine(ExportDirectory, ExportFileNameOnly + ".PDF");
             }
-            Path.GetDirectoryName(text);
-            List<string> list = new();
+            _ = Path.GetDirectoryName(text);
+            List<string> list = [];
             for (int i = 0; i < camCanvas.MultiSheetFileNames.Count; i++)
             {
                 list.Add(text);
@@ -181,11 +136,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 Configuration.Save(configuration);
                 Configuration.ReadAndUpdateLastJobConfig();
-                DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
             }
             else
             {
-                DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("OPERATION_FAILED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("OPERATION_FAILED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
             }
         }
 
@@ -199,9 +154,11 @@ namespace SteelsCAM.CadCam.Command
             CommonEnums.FileExtension fileExtension = (!ExportToExcel) ? CommonEnums.FileExtension.PDF : CommonEnums.FileExtension.EXCEL;
             string text = string.Empty;
             using OverrideCursor cursor = new(camCanvas, Avalonia.Input.StandardCursorType.Arrow);
-            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension);
-            saveFileDialogWithPreview.FileName = "";
-            saveFileDialogWithPreview.InitialDirectory = exportDirectory;
+            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension)
+            {
+                FileName = "",
+                InitialDirectory = exportDirectory
+            };
             using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
             {
                 SheetInfo sheet = SerializationHelper.ProtoDeserialize<SheetInfo>(camCanvas.MultiSheetFileNames[int_0]);

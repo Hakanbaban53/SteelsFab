@@ -33,11 +33,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new LineParameter(lineParameter_0);
         }
 
-        private LineTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new LineParameter(unitPoint_0, UnitPoint.Empty);
-        }
-
         public static LineTool GetLine(LineParameter lineParameter_0)
         {
             LineTool lineTool = new(lineParameter_0);
@@ -60,11 +55,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw != 0)
-            {
-                return CommonEnums.eDrawObjectMouseDown.DoneRepeat;
-            }
-            return CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw != 0 ? CommonEnums.eDrawObjectMouseDown.DoneRepeat : CommonEnums.eDrawObjectMouseDown.Continue;
         }
 
         public override RectangleF GetRectangle()
@@ -170,8 +161,7 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            List<EndPointsInfo> list = new();
-            list.Add(new EndPointsInfo(LineParam.StartPoint, LineParam.EndPoint, ObjectType));
+            List<EndPointsInfo> list = [new EndPointsInfo(LineParam.StartPoint, LineParam.EndPoint, ObjectType)];
             return list;
         }
 
@@ -186,7 +176,7 @@ namespace SteelsCAM.CadCam
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 list.Add(new VertextSnapPoint(this, LineParam.StartPoint));
@@ -232,11 +222,9 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
-            list.Add(new VertextSnapPoint(this, LineParam.StartPoint));
-            list.Add(new VertextSnapPoint(this, LineParam.EndPoint));
+            List<ISnapPoint> list = [new VertextSnapPoint(this, LineParam.StartPoint), new VertextSnapPoint(this, LineParam.EndPoint)];
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
-            list = new List<ISnapPoint>();
+            list = [];
             VertextSnapPoint item = new(this, LineHelper.LineMidpoint(LineParam.StartPoint, LineParam.EndPoint));
             list.Add(item);
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.MidPointSnapPoint, list);

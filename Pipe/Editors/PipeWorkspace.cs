@@ -50,8 +50,8 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        private readonly ObservableCollection<Page> pages = new();
-        private readonly ObservableCollection<Page> drawings = new();
+        private readonly ObservableCollection<Page> pages = [];
+        private readonly ObservableCollection<Page> drawings = [];
         private readonly Dictionary<string, int> drawingNumbers = new(StringComparer.Ordinal);
         private readonly PipeTemplateCatalog catalogView = new();
         private readonly Page catalogPage;
@@ -160,7 +160,10 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        public void ShowCatalog() => SelectedPage = catalogPage;
+        public void ShowCatalog()
+        {
+            SelectedPage = catalogPage;
+        }
 
         public void CloseSelectedPage()
         {
@@ -172,8 +175,8 @@ namespace SteelsCAM.Pipe
             Page page = SelectedPage;
             SelectedPage = pages[pages.IndexOf(page) - 1];
             page.Release();
-            pages.Remove(page);
-            drawings.Remove(page);
+            _ = pages.Remove(page);
+            _ = drawings.Remove(page);
         }
 
         private void OpenTemplate(PipeCatalogTemplate template)

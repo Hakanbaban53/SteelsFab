@@ -10,8 +10,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
         }
 
-        private void SnapSettingsSizeChanged(object sender, SizeChangedEventArgs e) =>
+        private void SnapSettingsSizeChanged(object sender, SizeChangedEventArgs e)
+        {
             Classes.Set("narrow", e.NewSize.Width < 540);
+        }
 
         internal Color CanvasBackground
         {

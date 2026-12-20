@@ -95,7 +95,7 @@ namespace SteelsCAM.Tests
             RectangleF bounds = new(0, 0, 3000, 1500);
             Matrix3x2? fitted = CanvasViewport.Fit(bounds, 580, 88);
 
-            Assert.NotNull(fitted);
+            _ = Assert.NotNull(fitted);
             Vector2 first = CanvasViewport.ToScreenPoint(fitted.Value, Vector2.Zero);
             Vector2 last = CanvasViewport.ToScreenPoint(fitted.Value, new Vector2(3000, 1500));
             Assert.Equal(11f, last.Y, 3);

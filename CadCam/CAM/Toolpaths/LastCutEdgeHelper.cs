@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
                 public void method_0(List<IDrawObject> list_0)
                 {
-                    list_0.Remove(idrawObject_0);
+                    _ = list_0.Remove(idrawObject_0);
                 }
             }
 
@@ -28,12 +28,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
             public void method_0(IDrawObject idrawObject_0)
             {
-                list_1.Remove(idrawObject_0);
+                _ = list_1.Remove(idrawObject_0);
             }
 
             public void method_1(IDrawObject idrawObject_0)
             {
-                list_1.Remove(idrawObject_0);
+                _ = list_1.Remove(idrawObject_0);
             }
         }
 
@@ -73,11 +73,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             public bool method_0(IDrawObject idrawObject_0)
             {
                 Class1284 class1284_0 = this.class1284_0;
-                if (idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)
-                {
-                    return lastCutEdgeLeadPoint_1.DrawObjects.All((IDrawObject drawObject) => drawObject.FamilyId != idrawObject_0.FamilyId);
-                }
-                return false;
+                return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting && lastCutEdgeLeadPoint_1.DrawObjects.All(drawObject => drawObject.FamilyId != idrawObject_0.FamilyId);
             }
 
             public bool method_1(IDrawObject idrawObject_0)
@@ -127,11 +123,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             public bool method_1(IDrawObject idrawObject_0)
             {
                 Class1287 class1287_0 = this.class1287_0;
-                if (idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)
-                {
-                    return list_0.All((IDrawObject drawObject) => drawObject.FamilyId != idrawObject_0.FamilyId);
-                }
-                return false;
+                return idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting && list_0.All(drawObject => drawObject.FamilyId != idrawObject_0.FamilyId);
             }
         }
 
@@ -184,15 +176,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (idrawObject_0.ObjectType != CommonEnums.eShape.Circle && idrawObject_0.ObjectType != CommonEnums.eShape.Ellipse)
+            if (idrawObject_0.ObjectType is not CommonEnums.eShape.Circle and not CommonEnums.eShape.Ellipse)
             {
                 if (idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
                 {
-                    if (MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0))
-                    {
-                        return true;
-                    }
-                    return false;
+                    return MicroJointHelper.IsMicroJointUsedForBevel(idrawObject_0);
                 }
                 return true;
             }
@@ -218,13 +206,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 default:
                     return false;
                 case BevelCuttingType.Side:
-                    return smethod_2(leadPoint_0.Type, idrawObject_0, closeShapeTool_0, new List<LeadPoint> { leadPoint_0 }, multipleLastCutEdgeClickOrder_0);
+                    return smethod_2(leadPoint_0.Type, idrawObject_0, closeShapeTool_0, [leadPoint_0], multipleLastCutEdgeClickOrder_0);
                 case BevelCuttingType.Top:
                 case BevelCuttingType.Bottom:
                     if (leadPoint_0 is BevelCloseShapeLeadPoint { BevelLeadPoints: not null } bevelCloseShapeLeadPoint && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0)
                     {
                         BevelLeadPoint item = bevelCloseShapeLeadPoint.BevelLeadPoints[0];
-                        return smethod_2(leadPoint_0.Type, idrawObject_0, closeShapeTool_0, new List<LeadPoint> { item }, multipleLastCutEdgeClickOrder_0);
+                        return smethod_2(leadPoint_0.Type, idrawObject_0, closeShapeTool_0, [item], multipleLastCutEdgeClickOrder_0);
                     }
                     return false;
             }
@@ -252,10 +240,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (bool_0)
                 {
                     SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder_0.SideLastCutEdges, closeShapeTool_0.CloseShapeParam.DrawingObjects);
-                    List<LastCutEdgeLeadPoint> list = lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where((LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0) => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Side && lastCutEdgeLeadPoint_0.HasLastCut).ToList();
+                    List<LastCutEdgeLeadPoint> list = [.. lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Side && lastCutEdgeLeadPoint_0.HasLastCut)];
                     if (list != null && list.Count > 0)
                     {
-                        if (!smethod_2(BevelCuttingType.Side, idrawObject_0, closeShapeTool_0, list.Cast<LeadPoint>().ToList(), multipleLastCutEdgeClickOrder_0))
+                        if (!smethod_2(BevelCuttingType.Side, idrawObject_0, closeShapeTool_0, [.. list.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder_0))
                         {
                             return false;
                         }
@@ -275,16 +263,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         bool flag5 = MicroJointHelper.HasMicroJoint(closeShapeTool_0);
                         if (flag4 && flag5)
                         {
-                            smethod_2(BevelCuttingType.Side, idrawObject_0, closeShapeTool_0, new List<LeadPoint>(), multipleLastCutEdgeClickOrder_0);
+                            _ = smethod_2(BevelCuttingType.Side, idrawObject_0, closeShapeTool_0, [], multipleLastCutEdgeClickOrder_0);
                         }
                     }
                 }
                 if (bool_1)
                 {
                     bool flag6 = false;
-                    List<LastCutEdgeLeadPoint> list2 = lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where((LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0) => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Top && lastCutEdgeLeadPoint_0.HasLastCut).ToList();
+                    List<LastCutEdgeLeadPoint> list2 = [.. lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Top && lastCutEdgeLeadPoint_0.HasLastCut)];
                     SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder_0.TopLastCutEdges, closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects);
-                    flag6 = (list2 == null || list2.Count <= 0) ? smethod_2(BevelCuttingType.Top, idrawObject_0, closeShapeTool_0.TopBevelCloseShape, new List<LeadPoint>(), multipleLastCutEdgeClickOrder_0) : smethod_2(BevelCuttingType.Top, idrawObject_0, closeShapeTool_0.TopBevelCloseShape, list2.Cast<LeadPoint>().ToList(), multipleLastCutEdgeClickOrder_0);
+                    flag6 = (list2 == null || list2.Count <= 0) ? smethod_2(BevelCuttingType.Top, idrawObject_0, closeShapeTool_0.TopBevelCloseShape, [], multipleLastCutEdgeClickOrder_0) : smethod_2(BevelCuttingType.Top, idrawObject_0, closeShapeTool_0.TopBevelCloseShape, [.. list2.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder_0);
                     if (!flag6 && idrawObject_0.BevelObjects != null && idrawObject_0.BevelObjects.TopBevelObject != null)
                     {
                         return false;
@@ -294,9 +282,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (bool_2)
                 {
                     bool flag7 = false;
-                    List<LastCutEdgeLeadPoint> list3 = lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where((LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0) => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Bottom && lastCutEdgeLeadPoint_0.HasLastCut).ToList();
+                    List<LastCutEdgeLeadPoint> list3 = [.. lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == BevelCuttingType.Bottom && lastCutEdgeLeadPoint_0.HasLastCut)];
                     SetExistingMultipleLastCutParameter(multipleLastCutEdgeClickOrder_0.BottomLastCutEdges, closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects);
-                    flag7 = (list3 == null || list3.Count <= 0) ? smethod_2(BevelCuttingType.Bottom, idrawObject_0, closeShapeTool_0.BottomBevelCloseShape, new List<LeadPoint>(), multipleLastCutEdgeClickOrder_0) : smethod_2(BevelCuttingType.Bottom, idrawObject_0, closeShapeTool_0.BottomBevelCloseShape, list3.Cast<LeadPoint>().ToList(), multipleLastCutEdgeClickOrder_0);
+                    flag7 = (list3 == null || list3.Count <= 0) ? smethod_2(BevelCuttingType.Bottom, idrawObject_0, closeShapeTool_0.BottomBevelCloseShape, [], multipleLastCutEdgeClickOrder_0) : smethod_2(BevelCuttingType.Bottom, idrawObject_0, closeShapeTool_0.BottomBevelCloseShape, [.. list3.Cast<LeadPoint>()], multipleLastCutEdgeClickOrder_0);
                     if (!flag7 && idrawObject_0.BevelObjects != null && idrawObject_0.BevelObjects.BottomBevelObject != null)
                     {
                         return false;
@@ -315,25 +303,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsLastCutApplied(CloseShapeTool closeShapeTool_0)
         {
-            if (closeShapeTool_0 == null)
-            {
-                return false;
-            }
-            return IsLastCutApplied(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 != null && IsLastCutApplied(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
         public static bool IsLastCutApplied(List<IDrawObject> list_0)
         {
-            if (list_0 != null && list_0.Count != 0)
-            {
-                return list_0.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsLastCut);
-            }
-            return false;
+            return list_0 != null && list_0.Count != 0 && list_0.Any(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut);
         }
 
         public static List<IDrawObject> ArrangeShapesAsPerLastCut(List<IDrawObject> list_0, bool bool_0 = true)
         {
-            int num = list_0.IndexOf(list_0.FirstOrDefault((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsLastCut));
+            int num = list_0.IndexOf(list_0.FirstOrDefault(idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut));
             if (num < 0)
             {
                 return null;
@@ -341,7 +321,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             int num2 = ShapeHelper.GetNextIndex(num, list_0.Count);
             if (bool_0)
             {
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 while (list_0[num2].OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
                 {
                     CommonEnums.eOperationMode mode = list_0[num2].OperationMode.Mode;
@@ -356,7 +336,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     num2 = ShapeHelper.GetPreviousIndex(num2, list_0.Count);
                 }
             }
-            List<IDrawObject> list2 = list_0.Skip(num2).ToList();
+            List<IDrawObject> list2 = [.. list_0.Skip(num2)];
             list2.AddRange(list_0.Take(num2));
             return list2;
         }
@@ -369,10 +349,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return null;
                 }
-                List<List<IDrawObject>> list_2 = new();
-                List<IDrawObject> list = new();
-                List<IDrawObject> list2 = new();
-                List<IDrawObject> list3 = new();
+                List<List<IDrawObject>> list_2 = [];
+                List<IDrawObject> list = [];
+                List<IDrawObject> list2 = [];
+                List<IDrawObject> list3 = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     IDrawObject drawObject = list_0[i];
@@ -393,7 +373,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         if (list.Count > 0)
                         {
-                            list_2.Add(list.ToList());
+                            list_2.Add([.. list]);
                             list.Clear();
                         }
                         list3.Add(drawObject);
@@ -401,7 +381,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (list.Count > 0)
                 {
-                    list_2.Add(list.ToList());
+                    list_2.Add([.. list]);
                     list.Clear();
                 }
                 if (list3.Count > 0)
@@ -411,15 +391,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (list_1 != null && list_1.Count != 0)
                 {
-                    List<IDrawObject> list_3 = new();
-                    List<List<IDrawObject>> list4 = new();
+                    List<IDrawObject> list_3 = [];
+                    List<List<IDrawObject>> list4 = [];
                     for (int j = 0; j < list_1.Count; j++)
                     {
                         IDrawObject idrawObject_0 = list_1[j];
                         if (idrawObject_0 != null)
                         {
-                            IDrawObject idrawObject_1 = list2.FirstOrDefault((IDrawObject drawObject4) => drawObject4.FamilyId == idrawObject_0.FamilyId);
-                            if (idrawObject_1 != null && !list_3.Exists((IDrawObject drawObject4) => drawObject4.FamilyId == idrawObject_1.FamilyId))
+                            IDrawObject idrawObject_1 = list2.FirstOrDefault(drawObject4 => drawObject4.FamilyId == idrawObject_0.FamilyId);
+                            if (idrawObject_1 != null && !list_3.Exists(drawObject4 => drawObject4.FamilyId == idrawObject_1.FamilyId))
                             {
                                 list_3.Add(idrawObject_1);
                             }
@@ -427,7 +407,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     if (list_3 != null && list_3.Count != 0)
                     {
-                        List<List<IDrawObject>> list5 = new();
+                        List<List<IDrawObject>> list5 = [];
                         int num;
                         for (num = 0; num < list_3.Count; num++)
                         {
@@ -450,29 +430,29 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     }
                                     if (list3.Count > 0)
                                     {
-                                        list5.Add(list3.ToList());
-                                        list3.ForEach((IDrawObject item) =>
+                                        list5.Add([.. list3]);
+                                        list3.ForEach(item =>
                                         {
-                                            list_3.Remove(item);
+                                            _ = list_3.Remove(item);
                                         });
                                         list3.Clear();
                                     }
-                                    list5.Add(new List<IDrawObject> { drawObject3 });
-                                    list_3.Remove(drawObject3);
+                                    list5.Add([drawObject3]);
+                                    _ = list_3.Remove(drawObject3);
                                     num = -1;
                                 }
-                                list5.Add(list3.ToList());
-                                list3.ForEach((IDrawObject item) =>
+                                list5.Add([.. list3]);
+                                list3.ForEach(item =>
                                 {
-                                    list_3.Remove(item);
+                                    _ = list_3.Remove(item);
                                 });
                                 list3.Clear();
                                 num = -1;
                             }
                             else
                             {
-                                list5.Add(new List<IDrawObject> { drawObject2 });
-                                list_3.Remove(drawObject2);
+                                list5.Add([drawObject2]);
+                                _ = list_3.Remove(drawObject2);
                                 num = -1;
                             }
                         }
@@ -499,15 +479,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     list6 = list7;
                                 }
                             }
-                            list4.Add(list.ToList());
-                            list.ForEach((IDrawObject item) =>
+                            list4.Add([.. list]);
+                            list.ForEach(item =>
                             {
-                                list_2.ForEach((List<IDrawObject> list11) =>
+                                list_2.ForEach(list11 =>
                                 {
-                                    list11.Remove(item);
+                                    _ = list11.Remove(item);
                                 });
                             });
-                            list_2.RemoveAll((List<IDrawObject> list11) => list11 == null || list11.Count == 0);
+                            _ = list_2.RemoveAll(list11 => list11 == null || list11.Count == 0);
                             list.Clear();
                             num3 = -1;
                         }
@@ -520,13 +500,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             if (ShapeHelper.IsObjectsConnected(idrawObject_4, idrawObject_5, bool_0: false, bool_1: true))
                             {
                                 list9.AddRange(list8.ToList());
-                                list4.Remove(list8);
+                                _ = list4.Remove(list8);
                             }
                         }
-                        list4.RemoveAll((List<IDrawObject> list11) => list11 == null || list11.Count == 0);
-                        List<List<List<IDrawObject>>> list10 = new();
-                        list10.Add(list4);
-                        list10.Add(list5);
+                        _ = list4.RemoveAll(list11 => list11 == null || list11.Count == 0);
+                        List<List<List<IDrawObject>>> list10 = [list4, list5];
                         return list10;
                     }
                     return null;
@@ -542,12 +520,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            IDrawObject idrawObject_0 = sourceDrawingObjects.FirstOrDefault((IDrawObject x) => x.ShapeParam.IsLastCut);
+            IDrawObject idrawObject_0 = sourceDrawingObjects.FirstOrDefault(x => x.ShapeParam.IsLastCut);
             if (idrawObject_0 == null)
             {
                 return false;
             }
-            IDrawObject drawObject = targetDrawingObjects.FirstOrDefault((IDrawObject x) => x.FamilyId == idrawObject_0.FamilyId);
+            IDrawObject drawObject = targetDrawingObjects.FirstOrDefault(x => x.FamilyId == idrawObject_0.FamilyId);
             if (drawObject == null)
             {
                 return false;
@@ -563,7 +541,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            List<IDrawObject> list = sourceDrawingObjects.Where((IDrawObject x) => x.ShapeParam.IsLastCut).ToList();
+            List<IDrawObject> list = [.. sourceDrawingObjects.Where(x => x.ShapeParam.IsLastCut)];
             if (list != null && list.Count != 0)
             {
                 bool result = false;
@@ -572,7 +550,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     IDrawObject idrawObject_0 = list[num];
                     if (idrawObject_0 != null)
                     {
-                        IDrawObject drawObject = targetDrawingObjects.FirstOrDefault((IDrawObject x) => x.FamilyId == idrawObject_0.FamilyId);
+                        IDrawObject drawObject = targetDrawingObjects.FirstOrDefault(x => x.FamilyId == idrawObject_0.FamilyId);
                         if (drawObject != null)
                         {
                             drawObject.ShapeParam.IsLastCut = idrawObject_0.ShapeParam.IsLastCut;
@@ -592,39 +570,30 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
-            List<LastCutEdgeLeadPoint> list = lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where((LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0) => lastCutEdgeLeadPoint_0.Type == bevelCuttingType_0).ToList();
+            List<LastCutEdgeLeadPoint> list = [.. lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.Type == bevelCuttingType_0)];
             if (list != null && list.Count != 0)
             {
                 bool isOuterShape = list.First().OriginalSideCloseShape.IsOuterShape;
-                List<IDrawObject> list_0 = new();
+                List<IDrawObject> list_0 = [];
                 switch (bevelCuttingType_0)
                 {
                     case BevelCuttingType.Side:
-                        if (lastCutCloseShapeLeadPoint_0.SideLeadPointsObjectsCollection != null)
-                        {
-                            lastCutCloseShapeLeadPoint_0.SideLeadPointsObjectsCollection.ForEach((List<IDrawObject> list_1) =>
+                        lastCutCloseShapeLeadPoint_0.SideLeadPointsObjectsCollection?.ForEach(list_1 =>
                             {
                                 list_0.AddRange(list_1.CloneWithSameId());
                             });
-                        }
                         break;
                     case BevelCuttingType.Top:
-                        if (lastCutCloseShapeLeadPoint_0.TopLeadPointsObjectsCollection != null)
-                        {
-                            lastCutCloseShapeLeadPoint_0.TopLeadPointsObjectsCollection.ForEach((List<IDrawObject> list_1) =>
+                        lastCutCloseShapeLeadPoint_0.TopLeadPointsObjectsCollection?.ForEach(list_1 =>
                             {
                                 list_0.AddRange(list_1.CloneWithSameId());
                             });
-                        }
                         break;
                     case BevelCuttingType.Bottom:
-                        if (lastCutCloseShapeLeadPoint_0.BottomLeadPointsObjectsCollection != null)
-                        {
-                            lastCutCloseShapeLeadPoint_0.BottomLeadPointsObjectsCollection.ForEach((List<IDrawObject> list_1) =>
+                        lastCutCloseShapeLeadPoint_0.BottomLeadPointsObjectsCollection?.ForEach(list_1 =>
                             {
                                 list_0.AddRange(list_1.CloneWithSameId());
                             });
-                        }
                         break;
                 }
                 CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(list_0);
@@ -636,7 +605,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static List<IDrawObject> smethod_1(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, BevelCuttingType bevelCuttingType_0)
         {
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints)
             {
                 if (lastCutEdgeLeadPoint.Type == bevelCuttingType_0)
@@ -652,7 +621,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder = new();
             if (leadPoint_0 is LastCutCloseShapeLeadPoint)
             {
-                if (!(leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_))
+                if (leadPoint_0 is not LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_)
                 {
                     return multipleLastCutEdgeClickOrder;
                 }
@@ -707,12 +676,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case BevelCuttingType.Side:
                     if (multipleLastCutEdgeClickOrder_0.SideLastCutEdges != null)
                     {
-                        IDrawObject drawObject2 = multipleLastCutEdgeClickOrder_0.SideLastCutEdges.FirstOrDefault((IDrawObject drawObject4) => drawObject4.FamilyId == idrawObject_0.FamilyId);
+                        IDrawObject drawObject2 = multipleLastCutEdgeClickOrder_0.SideLastCutEdges.FirstOrDefault(drawObject4 => drawObject4.FamilyId == idrawObject_0.FamilyId);
                         if (drawObject2 != null && !idrawObject_0.ShapeParam.IsLastCut)
                         {
-                            multipleLastCutEdgeClickOrder_0.SideLastCutEdges.Remove(drawObject2);
+                            _ = multipleLastCutEdgeClickOrder_0.SideLastCutEdges.Remove(drawObject2);
                         }
-                        else if (idrawObject_0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder_0.SideLastCutEdges.Exists((IDrawObject drawObject4) => drawObject4.FamilyId == idrawObject_0.FamilyId))
+                        else if (idrawObject_0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder_0.SideLastCutEdges.Exists(drawObject4 => drawObject4.FamilyId == idrawObject_0.FamilyId))
                         {
                             multipleLastCutEdgeClickOrder_0.SideLastCutEdges.Insert(0, idrawObject_0);
                         }
@@ -721,12 +690,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case BevelCuttingType.Top:
                     if (multipleLastCutEdgeClickOrder_0.TopLastCutEdges != null)
                     {
-                        IDrawObject drawObject3 = multipleLastCutEdgeClickOrder_0.TopLastCutEdges.FirstOrDefault((IDrawObject drawObject4) => drawObject4.FamilyId == idrawObject_0.FamilyId);
+                        IDrawObject drawObject3 = multipleLastCutEdgeClickOrder_0.TopLastCutEdges.FirstOrDefault(drawObject4 => drawObject4.FamilyId == idrawObject_0.FamilyId);
                         if (drawObject3 != null && !idrawObject_0.ShapeParam.IsLastCut)
                         {
-                            multipleLastCutEdgeClickOrder_0.TopLastCutEdges.Remove(drawObject3);
+                            _ = multipleLastCutEdgeClickOrder_0.TopLastCutEdges.Remove(drawObject3);
                         }
-                        else if (idrawObject_0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder_0.TopLastCutEdges.Exists((IDrawObject drawObject4) => drawObject4.FamilyId == idrawObject_0.FamilyId))
+                        else if (idrawObject_0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder_0.TopLastCutEdges.Exists(drawObject4 => drawObject4.FamilyId == idrawObject_0.FamilyId))
                         {
                             multipleLastCutEdgeClickOrder_0.TopLastCutEdges.Insert(0, idrawObject_0);
                         }
@@ -735,12 +704,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case BevelCuttingType.Bottom:
                     if (multipleLastCutEdgeClickOrder_0.BottomLastCutEdges != null)
                     {
-                        IDrawObject drawObject = multipleLastCutEdgeClickOrder_0.BottomLastCutEdges.FirstOrDefault((IDrawObject drawObject4) => drawObject4.FamilyId == idrawObject_0.FamilyId);
+                        IDrawObject drawObject = multipleLastCutEdgeClickOrder_0.BottomLastCutEdges.FirstOrDefault(drawObject4 => drawObject4.FamilyId == idrawObject_0.FamilyId);
                         if (drawObject != null && !idrawObject_0.ShapeParam.IsLastCut)
                         {
-                            multipleLastCutEdgeClickOrder_0.BottomLastCutEdges.Remove(drawObject);
+                            _ = multipleLastCutEdgeClickOrder_0.BottomLastCutEdges.Remove(drawObject);
                         }
-                        else if (idrawObject_0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder_0.BottomLastCutEdges.Exists((IDrawObject drawObject4) => drawObject4.FamilyId == idrawObject_0.FamilyId))
+                        else if (idrawObject_0.ShapeParam.IsLastCut && !multipleLastCutEdgeClickOrder_0.BottomLastCutEdges.Exists(drawObject4 => drawObject4.FamilyId == idrawObject_0.FamilyId))
                         {
                             multipleLastCutEdgeClickOrder_0.BottomLastCutEdges.Insert(0, idrawObject_0);
                         }
@@ -752,11 +721,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<IDrawObject> GetMultipleLastCutEdgeClickOrder(BevelCuttingType bevelCuttingType_0, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder_0)
         {
-            if (multipleLastCutEdgeClickOrder_0 == null)
-            {
-                return null;
-            }
-            return bevelCuttingType_0 switch
+            return multipleLastCutEdgeClickOrder_0 == null
+                ? null
+                : bevelCuttingType_0 switch
             {
                 BevelCuttingType.Side => multipleLastCutEdgeClickOrder_0.SideLastCutEdges,
                 BevelCuttingType.Top => multipleLastCutEdgeClickOrder_0.TopLastCutEdges,
@@ -771,12 +738,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            int num = Enumerable.Count(closeShapeTool_0.CloseShapeParam.DrawingObjects, (IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsLastCut);
-            if (num > 1)
-            {
-                return true;
-            }
-            return false;
+            int num = Enumerable.Count(closeShapeTool_0.CloseShapeParam.DrawingObjects, idrawObject_0 => idrawObject_0.ShapeParam.IsLastCut);
+            return num > 1;
         }
 
         private static bool smethod_2(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, CloseShapeTool closeShapeTool_0, List<LeadPoint> list_0, MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder_0)
@@ -797,13 +760,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             for (int i = 0; i < list_0.Count; i++)
             {
                 LeadPoint leadPoint2 = list_0[i];
-                if (leadPoint2 != null && leadPoint2.DrawObjects.Exists((IDrawObject x) => x.FamilyId == idrawObject_0.FamilyId))
+                if (leadPoint2 != null && leadPoint2.DrawObjects.Exists(x => x.FamilyId == idrawObject_0.FamilyId))
                 {
                     leadPoint = leadPoint2;
                     break;
                 }
             }
-            IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault((IDrawObject x) => x.FamilyId == idrawObject_0.FamilyId);
+            IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(x => x.FamilyId == idrawObject_0.FamilyId);
             if (drawObject == null)
             {
                 return false;
@@ -815,7 +778,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             drawObject.ShapeParam.IsLastCut = true;
             if (leadPoint != null)
             {
-                IDrawObject drawObject2 = leadPoint.DrawObjects.FirstOrDefault((IDrawObject x) => x.FamilyId == idrawObject_0.FamilyId);
+                IDrawObject drawObject2 = leadPoint.DrawObjects.FirstOrDefault(x => x.FamilyId == idrawObject_0.FamilyId);
                 if (drawObject2 != null)
                 {
                     drawObject.ShapeParam.IsLastCut = !drawObject2.ShapeParam.IsLastCut;
@@ -836,7 +799,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 IDrawObject idrawObject_0 = existingLastCutEdges[i];
                 if (idrawObject_0 != null)
                 {
-                    IDrawObject drawObject = closeShapeDrawingObjects.FirstOrDefault((IDrawObject x) => x.FamilyId == idrawObject_0.FamilyId);
+                    IDrawObject drawObject = closeShapeDrawingObjects.FirstOrDefault(x => x.FamilyId == idrawObject_0.FamilyId);
                     if (drawObject != null)
                     {
                         drawObject.ShapeParam.IsLastCut = idrawObject_0.ShapeParam.IsLastCut;
@@ -847,11 +810,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static List<LastCutEdgeLeadPoint> smethod_3(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, BevelCuttingType bevelCuttingType_0, bool bool_0)
         {
-            if (lastCutCloseShapeLeadPoint_0 != null && lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints != null)
-            {
-                return lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where((LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0) => lastCutEdgeLeadPoint_0.Type == bevelCuttingType_0 && lastCutEdgeLeadPoint_0.HasLastCut == bool_0).ToList();
-            }
-            return null;
+            return lastCutCloseShapeLeadPoint_0 != null && lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints != null
+                ? [.. lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Where((LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0) => lastCutEdgeLeadPoint_0.Type == bevelCuttingType_0 && lastCutEdgeLeadPoint_0.HasLastCut == bool_0)]
+                : null;
         }
 
     }

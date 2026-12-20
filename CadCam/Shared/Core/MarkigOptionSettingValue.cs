@@ -29,11 +29,13 @@ namespace SteelsCAM.CadCam
 
         public MarkigOptionSettingValue GetDefaultSettingValue(ConfigMeasurementUnitConverter configMeasurementUnitConverter_0)
         {
-            MarkigOptionSettingValue markigOptionSettingValue = new();
-            markigOptionSettingValue.MarkDrillingPoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter_0.GetConvertedValue(30.0);
-            markigOptionSettingValue.PierceDrillingPoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0);
-            markigOptionSettingValue.MarkCirclePoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0);
-            markigOptionSettingValue.MarkCenterCross = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0);
+            MarkigOptionSettingValue markigOptionSettingValue = new()
+            {
+                MarkDrillingPoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 30.0 : configMeasurementUnitConverter_0.GetConvertedValue(30.0),
+                PierceDrillingPoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0),
+                MarkCirclePoint = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0),
+                MarkCenterCross = (configMeasurementUnitConverter_0.CurrentMeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 20.0 : configMeasurementUnitConverter_0.GetConvertedValue(20.0)
+            };
             return markigOptionSettingValue;
         }
     }

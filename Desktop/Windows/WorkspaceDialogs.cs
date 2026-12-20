@@ -118,8 +118,10 @@ namespace SteelsCAM.Desktop
             return form.Accepted;
         }
 
-        private void PresentWorkspaceCommandMessage(string message, string title, IconKind icon) =>
+        private void PresentWorkspaceCommandMessage(string message, string title, IconKind icon)
+        {
             _ = ShowWorkspaceMessage(message, title, Buttons.Ok, icon);
+        }
 
         private Task ShowRemnantSavePreview(RemnantSavePreview preview)
         {
@@ -209,7 +211,11 @@ namespace SteelsCAM.Desktop
             Control previousView = surface.Children[^1];
             bool startsTask = previousDismiss == null;
             TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
-            void Finish() => completion.TrySetResult();
+            void Finish()
+            {
+                completion.TrySetResult();
+            }
+
             subscribeToFinish(Finish);
 
             DockPanel panel = null;
@@ -229,7 +235,7 @@ namespace SteelsCAM.Desktop
                     header[!TextBlock.TextProperty] = new DynamicResourceExtension(titleResource);
                 }
 
-                header.Bind(FlowDirectionProperty, view.GetObservable(FlowDirectionProperty));
+                _ = header.Bind(FlowDirectionProperty, view.GetObservable(FlowDirectionProperty));
                 DockPanel.SetDock(header, Dock.Top);
                 panel = new DockPanel { Children = { header, view } };
                 cardContent = panel;
@@ -299,7 +305,7 @@ namespace SteelsCAM.Desktop
             layer.SizeChanged += (_, args) => SetCardBounds(args.NewSize);
             layer.Loaded += (_, _) =>
             {
-                layer.Focus();
+                _ = layer.Focus();
                 focus?.Invoke();
             };
             layer.KeyDown += (_, args) =>
@@ -333,7 +339,11 @@ namespace SteelsCAM.Desktop
                 }
                 dismissWorkspaceDialog?.Invoke();
             }
-            void OnDetached(object sender, VisualTreeAttachmentEventArgs args) => dismissWorkspaceDialog?.Invoke();
+            void OnDetached(object sender, VisualTreeAttachmentEventArgs args)
+            {
+                dismissWorkspaceDialog?.Invoke();
+            }
+
             if (startsTask)
             {
                 topLevel.BackRequested += BackRequested;
@@ -374,10 +384,10 @@ namespace SteelsCAM.Desktop
                     form.SelectPoint = null;
                     form.ResumeEmbedded = null;
                 }
-                surface.Children.Remove(layer);
+                _ = surface.Children.Remove(layer);
                 if (panel != null)
                 {
-                    panel.Children.Remove(view);
+                    _ = panel.Children.Remove(view);
                 }
 
                 if (startsTask)
@@ -395,7 +405,7 @@ namespace SteelsCAM.Desktop
                 }
                 else if (previousFocus?.Focus() != true)
                 {
-                    previousView.Focus();
+                    _ = previousView.Focus();
                 }
             }
         }

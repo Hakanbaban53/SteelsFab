@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private enum PropertyOrder { Original, Categorized, Alphabetical }
 
-        private readonly List<(PropertyDescriptor Property, Control Editor)> editors = new();
+        private readonly List<(PropertyDescriptor Property, Control Editor)> editors = [];
         private object selectedObject;
         private PropertyOrder order;
 
@@ -35,8 +35,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal void FocusFirstEditor()
         {
-            (PropertyDescriptor Property, Control Editor) first = editors.Find(item => item.Editor is not TextBox { IsReadOnly: true });
-            (first.Editor ?? editors.FirstOrDefault().Editor)?.Focus();
+            (PropertyDescriptor Property, Control Editor) = editors.Find(item => item.Editor is not TextBox { IsReadOnly: true });
+            _ = ((Editor ?? editors.FirstOrDefault().Editor)?.Focus());
         }
 
         internal bool TryCommit()
@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (!CommitEditor(property, editor))
                 {
-                    editor.Focus();
+                    _ = editor.Focus();
                     return false;
                 }
             }
@@ -102,9 +102,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void Categorized_Click(object sender, RoutedEventArgs e) => Reorder(PropertyOrder.Categorized);
+        private void Categorized_Click(object sender, RoutedEventArgs e)
+        {
+            Reorder(PropertyOrder.Categorized);
+        }
 
-        private void Alphabetical_Click(object sender, RoutedEventArgs e) => Reorder(PropertyOrder.Alphabetical);
+        private void Alphabetical_Click(object sender, RoutedEventArgs e)
+        {
+            Reorder(PropertyOrder.Alphabetical);
+        }
 
         private void Reorder(PropertyOrder requested)
         {
@@ -156,7 +162,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (choices != null)
             {
                 // Keep saved values that a converter omits from its list of standard values.
-                Choice[] options = choices.Append(value).Distinct().Select(option => new Choice(option, Format(property, option))).ToArray();
+                Choice[] options = [.. choices.Append(value).Distinct().Select(option => new Choice(option, Format(property, option)))];
                 ComboBox combo = new() { ItemsSource = options, SelectedItem = Array.Find(options, option => Equals(option.Value, value)) };
                 combo.SelectionChanged += (_, _) => CommitEditor(property, combo);
                 editor = combo;
@@ -174,7 +180,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     if (editors.Any(item => ReferenceEquals(item.Editor, textBox)))
                     {
-                        CommitEditor(property, textBox);
+                        _ = CommitEditor(property, textBox);
                     }
                 };
                 editor = textBox;
@@ -226,19 +232,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static string Format(PropertyDescriptor property, object value)
         {
-            if (value == null)
-            {
-                return property.PropertyType == typeof(string) ? string.Empty : LocalizedText.Get("Wpf.frminputdialog.None");
-            }
-
-            return property.Converter.CanConvertTo(typeof(string))
+            return value == null
+                ? property.PropertyType == typeof(string) ? string.Empty : LocalizedText.Get("Wpf.frminputdialog.None")
+                : property.Converter.CanConvertTo(typeof(string))
                 ? property.Converter.ConvertToString(null, CultureInfo.CurrentCulture, value)
                 : value.ToString();
         }
 
         private sealed record Choice(object Value, string Label)
         {
-            public override string ToString() => Label;
+            public override string ToString()
+            {
+                return Label;
+            }
         }
     }
 }

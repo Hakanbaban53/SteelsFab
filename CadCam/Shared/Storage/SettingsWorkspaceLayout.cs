@@ -58,17 +58,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             MoveWorkspaceControl(picker);
-            ((Av.Panel)picker.Content).Children.RemoveAt(1);
+            ((Panel)picker.Content).Children.RemoveAt(1);
             picker.Margin = new Avalonia.Thickness(6, 0, 0, 0);
             picker.MinWidth = 0;
             picker.Width = 54;
             picker.Height = 27;
 
             TextBlock labelText = AvaloniaWorkspaceLabel(label);
-            labelText.Bind(Av.ToolTip.TipProperty, new Avalonia.Data.Binding(nameof(Av.TextBlock.Text)) { Source = labelText });
+            _ = labelText.Bind(ToolTip.TipProperty, new Avalonia.Data.Binding(nameof(TextBlock.Text)) { Source = labelText });
             Avalonia.Automation.AutomationProperties.SetLabeledBy(picker, labelText);
             DockPanel row = new() { Margin = new Avalonia.Thickness(0, 2, 12, 2), MinHeight = 29 };
-            Av.DockPanel.SetDock(picker, Av.Dock.Right);
+            DockPanel.SetDock(picker, Dock.Right);
             row.Children.Add(picker);
             row.Children.Add(labelText);
             workspaceColors.Children.Add(row);
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 save => picker.ColorChanged += (_, _) => save(), read, write);
         }
 
-        private void AddDirectoryRow(Av.Panel panel, string key, Av.TextBox editor, Av.Button browse)
+        private void AddDirectoryRow(Panel panel, string key, TextBox editor, Button browse)
         {
             MoveWorkspaceControl(editor);
             MoveWorkspaceControl(browse);
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             label.Margin = new Avalonia.Thickness(0, 1, 0, 4);
             Avalonia.Automation.AutomationProperties.SetLabeledBy(editor, label);
             DockPanel row = new() { Margin = new Avalonia.Thickness(0, 0, 0, 6) };
-            Av.DockPanel.SetDock(browse, Av.Dock.Right);
+            DockPanel.SetDock(browse, Dock.Right);
             row.Children.Add(browse);
             row.Children.Add(editor);
             panel.Children.Add(label);

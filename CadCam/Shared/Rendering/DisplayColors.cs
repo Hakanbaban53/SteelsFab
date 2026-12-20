@@ -15,8 +15,8 @@ namespace SteelsCAM.CadCam.Rendering
         internal const float ErrorOpacity = 0.5f;
         internal static IBrush ErrorBrush { get; } = new ImmutableSolidColorBrush(Colors.Red, ErrorOpacity);
 
-        private readonly Dictionary<Color, IBrush> brushes = new();
-        internal Dictionary<string, IBrush> PartFillBrushes { get; } = new();
+        private readonly Dictionary<Color, IBrush> brushes = [];
+        internal Dictionary<string, IBrush> PartFillBrushes { get; } = [];
 
         internal bool UsesScreenColors { get; private set; }
         internal Color SheetColor { get; private set; }
@@ -93,48 +93,56 @@ namespace SteelsCAM.CadCam.Rendering
             OriginPointColor = ResolveInk(Colors.Red);
         }
 
-        internal Color ColorFromEnum(CommonEnums.eDrawingColorType type) => type switch
+        internal Color ColorFromEnum(CommonEnums.eDrawingColorType type)
         {
-            CommonEnums.eDrawingColorType.BackgroundColor => BackgroundColor,
-            CommonEnums.eDrawingColorType.DrawingColor => DrawingColor,
-            CommonEnums.eDrawingColorType.SelectedObjectColor => SelectedObjectColor,
-            CommonEnums.eDrawingColorType.MarkingColor => MarkingColor,
-            CommonEnums.eDrawingColorType.OpenShapeColor => OpenShapeColor,
-            CommonEnums.eDrawingColorType.ToolPathColor => ToolPathColor,
-            CommonEnums.eDrawingColorType.RemnantColor => RemnantColor,
-            CommonEnums.eDrawingColorType.LeadInColor => LeadInColor,
-            CommonEnums.eDrawingColorType.LeadOutColor => LeadOutColor,
-            CommonEnums.eDrawingColorType.ShadowShape => ShadowShapeColor,
-            CommonEnums.eDrawingColorType.CommonCutColor => CommonCutColor,
-            CommonEnums.eDrawingColorType.OverlappingColor => Colors.Orange,
-            CommonEnums.eDrawingColorType.ErrorColor => Colors.Red,
-            CommonEnums.eDrawingColorType.PiercingHoleColor => PiercingHoleColor,
-            CommonEnums.eDrawingColorType.TopBevelColor => TopBevelColor,
-            CommonEnums.eDrawingColorType.BottomBevelColor => BottomBevelColor,
-            CommonEnums.eDrawingColorType.BevelPiercingHoleColor => BevelPiercingHoleColor,
-            CommonEnums.eDrawingColorType.InvalidRemnantColor => InvalidRemnantColor,
-            CommonEnums.eDrawingColorType.SnapPointColor => SnapPointColor,
-            CommonEnums.eDrawingColorType.TrackLineColor => TrackLineColor,
-            CommonEnums.eDrawingColorType.AcquiredSnapPointColor => AcquiredSnapPointColor,
-            CommonEnums.eDrawingColorType.GuideLineColor => GuideLineColor,
-            CommonEnums.eDrawingColorType.ZeroPiercingHoleColor => ZeroPiercingHoleColor,
-            CommonEnums.eDrawingColorType.CrossHairLinesColor => CrossHairLinesColor,
-            CommonEnums.eDrawingColorType.CutEdgeColor => CutEdgeColor,
-            CommonEnums.eDrawingColorType.NotCutEdgeColor => NotCutEdgeColor,
-            CommonEnums.eDrawingColorType.OriginPointColor => OriginPointColor,
-            _ => DrawingColor,
-        };
+            return type switch
+            {
+                CommonEnums.eDrawingColorType.BackgroundColor => BackgroundColor,
+                CommonEnums.eDrawingColorType.DrawingColor => DrawingColor,
+                CommonEnums.eDrawingColorType.SelectedObjectColor => SelectedObjectColor,
+                CommonEnums.eDrawingColorType.MarkingColor => MarkingColor,
+                CommonEnums.eDrawingColorType.OpenShapeColor => OpenShapeColor,
+                CommonEnums.eDrawingColorType.ToolPathColor => ToolPathColor,
+                CommonEnums.eDrawingColorType.RemnantColor => RemnantColor,
+                CommonEnums.eDrawingColorType.LeadInColor => LeadInColor,
+                CommonEnums.eDrawingColorType.LeadOutColor => LeadOutColor,
+                CommonEnums.eDrawingColorType.ShadowShape => ShadowShapeColor,
+                CommonEnums.eDrawingColorType.CommonCutColor => CommonCutColor,
+                CommonEnums.eDrawingColorType.OverlappingColor => Colors.Orange,
+                CommonEnums.eDrawingColorType.ErrorColor => Colors.Red,
+                CommonEnums.eDrawingColorType.PiercingHoleColor => PiercingHoleColor,
+                CommonEnums.eDrawingColorType.TopBevelColor => TopBevelColor,
+                CommonEnums.eDrawingColorType.BottomBevelColor => BottomBevelColor,
+                CommonEnums.eDrawingColorType.BevelPiercingHoleColor => BevelPiercingHoleColor,
+                CommonEnums.eDrawingColorType.InvalidRemnantColor => InvalidRemnantColor,
+                CommonEnums.eDrawingColorType.SnapPointColor => SnapPointColor,
+                CommonEnums.eDrawingColorType.TrackLineColor => TrackLineColor,
+                CommonEnums.eDrawingColorType.AcquiredSnapPointColor => AcquiredSnapPointColor,
+                CommonEnums.eDrawingColorType.GuideLineColor => GuideLineColor,
+                CommonEnums.eDrawingColorType.ZeroPiercingHoleColor => ZeroPiercingHoleColor,
+                CommonEnums.eDrawingColorType.CrossHairLinesColor => CrossHairLinesColor,
+                CommonEnums.eDrawingColorType.CutEdgeColor => CutEdgeColor,
+                CommonEnums.eDrawingColorType.NotCutEdgeColor => NotCutEdgeColor,
+                CommonEnums.eDrawingColorType.OriginPointColor => OriginPointColor,
+                CommonEnums.eDrawingColorType.DimensionColor => throw new NotImplementedException(),
+                CommonEnums.eDrawingColorType.UsedSheetPortion => throw new NotImplementedException(),
+                CommonEnums.eDrawingColorType.MicroJointShape => throw new NotImplementedException(),
+                CommonEnums.eDrawingColorType.LastCutEdge => throw new NotImplementedException(),
+                CommonEnums.eDrawingColorType.BevelSelectedObjectColor => throw new NotImplementedException(),
+                _ => DrawingColor,
+            };
+        }
 
-        private Color ResolveInk(Color configured) => UsesScreenColors ? CanvasTheme.Ink(configured, BackgroundColor) : configured;
+        private Color ResolveInk(Color configured)
+        {
+            return UsesScreenColors ? CanvasTheme.Ink(configured, BackgroundColor) : configured;
+        }
 
         internal IBrush GetStrokeCasing(Color stroke)
         {
-            if (!UsesScreenColors || stroke.A < byte.MaxValue)
-            {
-                return null;
-            }
-
-            return CanvasTheme.Ink(Colors.Black, stroke) == Colors.Black ? Brushes.Black : Brushes.White;
+            return !UsesScreenColors || stroke.A < byte.MaxValue
+                ? null
+                : (IBrush)(CanvasTheme.Ink(Colors.Black, stroke) == Colors.Black ? Brushes.Black : Brushes.White);
         }
 
         internal IBrush GetBrush(Color color)
@@ -179,7 +187,10 @@ namespace SteelsCAM.CadCam.Rendering
             int low = 2 * lighter - high;
             return RgbColor.FromArgb(Channel(hue + 2 * sixth), Channel(hue), Channel(hue - 2 * sixth));
 
-            int HueOffset(int channel) => ((max - channel) * sixth + spread / 2) / spread;
+            int HueOffset(int channel)
+            {
+                return ((max - channel) * sixth + spread / 2) / spread;
+            }
 
             int Channel(int angle)
             {

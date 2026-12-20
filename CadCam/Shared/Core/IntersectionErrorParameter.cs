@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
             IntersectingDrawingObject = intersectingDrawingObject;
             DrawingObjectConnectionStatus = drawingObjectConnectionStatus;
             IntersectingDrawingObjectConnectionStatus = intersectingDrawingObjectConnectionStatus;
-            ErrorDrawingObjects = new List<IDrawObject> { DrawingObject, IntersectingDrawingObject };
+            ErrorDrawingObjects = [DrawingObject, IntersectingDrawingObject];
             CreateErrorIndicatorDrawingObjects();
         }
 
@@ -35,12 +35,12 @@ namespace SteelsCAM.CadCam
             InnerDrawingObjects = innerDrawingObjects;
             DrawingObjectConnectionStatus = drawingObjectConnectionStatus;
             IntersectingDrawingObjectConnectionStatus = intersectingDrawingObjectConnectionStatus;
-            ErrorDrawingObjects = new List<IDrawObject> { DrawingObject, IntersectingDrawingObject };
+            ErrorDrawingObjects = [DrawingObject, IntersectingDrawingObject];
         }
 
         public override IShapeParameter CloneParameter()
         {
-            IntersectionErrorParameter intersectionErrorParameter = new(IntersectionPoint, DrawingObject, IntersectingDrawingObject, OuterDrawingObject.Clone(), InnerDrawingObjects.IsNullOrEmpty() ? null : InnerDrawingObjects.Select((IDrawObject x) => x.Clone()).ToList(), DrawingObjectConnectionStatus, IntersectingDrawingObjectConnectionStatus);
+            IntersectionErrorParameter intersectionErrorParameter = new(IntersectionPoint, DrawingObject, IntersectingDrawingObject, OuterDrawingObject.Clone(), InnerDrawingObjects.IsNullOrEmpty() ? null : [.. InnerDrawingObjects.Select((IDrawObject x) => x.Clone())], DrawingObjectConnectionStatus, IntersectingDrawingObjectConnectionStatus);
             CloneExtraPropertiesTo(intersectionErrorParameter);
             return intersectionErrorParameter;
         }
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam
             {
                 OuterDrawingObject = rectangle;
             }
-            InnerDrawingObjects = new List<IDrawObject>(xLines);
+            InnerDrawingObjects = [.. xLines];
         }
 
         private List<LineTool> GetXLines(UnitPoint intersectionPoint)
@@ -65,9 +65,7 @@ namespace SteelsCAM.CadCam
             UnitPoint p2 = intersectionPoint + new UnitPoint(toolLength, toolLength);
             UnitPoint p3 = intersectionPoint + new UnitPoint(0.0 - toolLength, toolLength);
             UnitPoint p4 = intersectionPoint + new UnitPoint(toolLength, 0.0 - toolLength);
-            List<LineTool> list = new();
-            list.Add(LineTool.GetLine(new LineParameter(p, p2)));
-            list.Add(LineTool.GetLine(new LineParameter(p3, p4)));
+            List<LineTool> list = [LineTool.GetLine(new LineParameter(p, p2)), LineTool.GetLine(new LineParameter(p3, p4))];
             return list;
         }
     }

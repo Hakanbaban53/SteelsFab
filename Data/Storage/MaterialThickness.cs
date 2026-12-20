@@ -16,14 +16,35 @@ namespace SteelsCAM.Data
         public float Offset { get; set; }
         public int CuttingSpeed { get; set; }
 
-        public DataSet FetchByMaterialThicknessID(int id) => CatalogRows.Select(Table, $"MaterialThicknessId = {id}");
-        public DataSet FetchByMaterialTypeID(int id) => CatalogRows.Select(Table, $"MaterialTypeId = {id}", SortBy);
-        public string FetchThicknessByMaterialThicknessID(int id) =>
-            Convert.ToString(CatalogRows.Find(Table, id)?["Thickness"]);
-        public float GetOffSetValueforSelectedThicknessId(int id) =>
-            (float)(CatalogRows.Find(Table, id)?.Field<double?>("Offset") ?? 0);
-        public float GetOffSetValueByThicknessIdAndTypeId(int typeId, int id) => RelatedValue(typeId, id, "Offset");
-        public float GetMicroJointThicknessValueByThicknessIdAndTypeId(int typeId, int id) => RelatedValue(typeId, id, "MicrojointThickness");
+        public DataSet FetchByMaterialThicknessID(int id)
+        {
+            return CatalogRows.Select(Table, $"MaterialThicknessId = {id}");
+        }
+
+        public DataSet FetchByMaterialTypeID(int id)
+        {
+            return CatalogRows.Select(Table, $"MaterialTypeId = {id}", SortBy);
+        }
+
+        public string FetchThicknessByMaterialThicknessID(int id)
+        {
+            return Convert.ToString(CatalogRows.Find(Table, id)?["Thickness"]);
+        }
+
+        public float GetOffSetValueforSelectedThicknessId(int id)
+        {
+            return (float)(CatalogRows.Find(Table, id)?.Field<double?>("Offset") ?? 0);
+        }
+
+        public float GetOffSetValueByThicknessIdAndTypeId(int typeId, int id)
+        {
+            return RelatedValue(typeId, id, "Offset");
+        }
+
+        public float GetMicroJointThicknessValueByThicknessIdAndTypeId(int typeId, int id)
+        {
+            return RelatedValue(typeId, id, "MicrojointThickness");
+        }
 
         public DataSet GetMachineDetailsByMaterialThicknessId(int id)
         {

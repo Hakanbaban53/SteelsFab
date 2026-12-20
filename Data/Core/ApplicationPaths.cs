@@ -47,10 +47,25 @@ namespace SteelsCAM.Data
         public static string ReportDataDirectory => CreateProfileDirectory("PdfReportData");
         public static string SheetStockDirectory => CreateProfileDirectory("SheetStockHolding");
         public static string SimulationDirectory => CreateProfileDirectory(TempName, "Simulation");
-        public static string TempSheetStocksDirectory(string name) => CreateProfileDirectory(TempName, name);
-        public static string CreateProfileDataDirectory() => Directory.CreateDirectory(ProfileDataDirectory).FullName;
-        public static string CreateLogsDirectory() => Directory.CreateDirectory(LogsDirectory).FullName;
-        public static string DefaultOutputDirectory(string name) => Path.Combine(ProfileRoot, TempName, name);
+        public static string TempSheetStocksDirectory(string name)
+        {
+            return CreateProfileDirectory(TempName, name);
+        }
+
+        public static string CreateProfileDataDirectory()
+        {
+            return Directory.CreateDirectory(ProfileDataDirectory).FullName;
+        }
+
+        public static string CreateLogsDirectory()
+        {
+            return Directory.CreateDirectory(LogsDirectory).FullName;
+        }
+
+        public static string DefaultOutputDirectory(string name)
+        {
+            return Path.Combine(ProfileRoot, TempName, name);
+        }
 
         private static string InstancesRoot => Path.Combine(ProfileRoot, "BaseRoot");
         public static string MultiSheetDirectory => CreateInstanceDirectory("MultiSheet");
@@ -95,7 +110,7 @@ namespace SteelsCAM.Data
 
             try
             {
-                Directory.CreateDirectory(directory);
+                _ = Directory.CreateDirectory(directory);
                 return directory;
             }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
@@ -151,10 +166,14 @@ namespace SteelsCAM.Data
             }
         }
 
-        private static string CreateProfileDirectory(params string[] parts) =>
-            Directory.CreateDirectory(Path.Combine(ProfileRoot, Path.Combine(parts))).FullName;
+        private static string CreateProfileDirectory(params string[] parts)
+        {
+            return Directory.CreateDirectory(Path.Combine(ProfileRoot, Path.Combine(parts))).FullName;
+        }
 
-        private static string CreateInstanceDirectory(params string[] parts) =>
-            Directory.CreateDirectory(Path.Combine(InstanceDirectory, Path.Combine(parts))).FullName;
+        private static string CreateInstanceDirectory(params string[] parts)
+        {
+            return Directory.CreateDirectory(Path.Combine(InstanceDirectory, Path.Combine(parts))).FullName;
+        }
     }
 }

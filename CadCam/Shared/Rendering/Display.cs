@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.Rendering
     {
         private static volatile Display display_0;
 
-        private static object object_0 = new();
+        private static readonly object object_0 = new();
 
 
         public static Display Instance
@@ -25,10 +25,7 @@ namespace SteelsCAM.CadCam.Rendering
                 {
                     lock (object_0)
                     {
-                        if (display_0 == null)
-                        {
-                            display_0 = new Display();
-                        }
+                        display_0 ??= new Display();
                     }
                 }
                 return display_0;
@@ -39,14 +36,18 @@ namespace SteelsCAM.CadCam.Rendering
         {
         }
 
-        public void DrawLine(CanvasRenderTarget target, AvMedia.IBrush brush, AvMedia.IDashStyle style, float width, UnitPoint start, UnitPoint end) =>
-            DrawStroke(target, brush, style, width, new AvMedia.LineGeometry(ToContourPoint(start), ToContourPoint(end)));
+        public void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end)
+        {
+            DrawStroke(target, brush, style, width, new LineGeometry(ToContourPoint(start), ToContourPoint(end)));
+        }
 
-        public void DrawArc(CanvasRenderTarget target, AvMedia.IBrush brush, AvMedia.IDashStyle style, float width, UnitPoint start, UnitPoint end,
-            float radius, float sweep) =>
+        public void DrawArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end,
+            float radius, float sweep)
+        {
             DrawArcByDirection(target, brush, style, width, start, end, radius, sweep, CommonEnums.eArc3PDirection.kCCW);
+        }
 
-        public void DrawArcByDirection(CanvasRenderTarget target, AvMedia.IBrush brush, AvMedia.IDashStyle style, float width, UnitPoint start,
+        public void DrawArcByDirection(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start,
             UnitPoint end, float radius, float sweep, CommonEnums.eArc3PDirection direction)
         {
             CanvasContour contour = new(ToContourPoint(end),
@@ -54,19 +55,21 @@ namespace SteelsCAM.CadCam.Rendering
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
 
-        public void DrawCircle(CanvasRenderTarget target, AvMedia.IBrush brush, AvMedia.IDashStyle style, float width, UnitPoint center, float radius) =>
+        public void DrawCircle(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center, float radius)
+        {
             DrawEllipse(target, brush, style, width, center, radius, radius, 0);
+        }
 
-        public void DrawEllipse(CanvasRenderTarget target, AvMedia.IBrush brush, AvMedia.IDashStyle style, float width,
+        public void DrawEllipse(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width,
             UnitPoint center, float radiusX, float radiusY, float angle)
         {
             Point origin = ToContourPoint(center);
-            Matrix? rotation = angle == 0 ? (Avalonia.Matrix?)null : EllipseRotation(origin, angle);
-            CanvasContour contour = new(origin, [], new Avalonia.Size(radiusX, radiusY), transform: rotation);
+            Matrix? rotation = angle == 0 ? null : EllipseRotation(origin, angle);
+            CanvasContour contour = new(origin, [], new Size(radiusX, radiusY), transform: rotation);
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
 
-        public void DrawEllipticalArc(CanvasRenderTarget target, AvMedia.IBrush brush, AvMedia.IDashStyle style, float width, UnitPoint center,
+        public void DrawEllipticalArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center,
             UnitPoint start, UnitPoint end, float radiusX, float radiusY, float angle, float sweepRadians, CommonEnums.eArc3PDirection direction)
         {
             CanvasContour contour = new(ToContourPoint(end),
@@ -76,10 +79,12 @@ namespace SteelsCAM.CadCam.Rendering
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
 
-        private static Avalonia.Matrix EllipseRotation(Avalonia.Point center, float angle) =>
-            Avalonia.Matrix.CreateRotation(-ConversionHelper.DegressToRadians(angle), center);
+        private static Matrix EllipseRotation(Point center, float angle)
+        {
+            return Matrix.CreateRotation(-ConversionHelper.DegressToRadians(angle), center);
+        }
 
-        public void DrawConnectedPoints(CanvasRenderTarget target, AvMedia.IBrush brush, AvMedia.IDashStyle style, float width, List<UnitPoint> points, bool closed)
+        public void DrawConnectedPoints(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, List<UnitPoint> points, bool closed)
         {
             if (points is { Count: >= 2 })
             {
@@ -87,19 +92,19 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private static void DrawStroke(CanvasRenderTarget target, AvMedia.IBrush brush, AvMedia.IDashStyle style, float width, AvMedia.Geometry geometry)
+        private static void DrawStroke(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, Geometry geometry)
         {
             Pen pen = new(brush, width, style);
             target.DrawAvaloniaLayer(CanvasOperationPaths.IncludeStrokeBounds(null, geometry, width),
-                context => context.DrawGeometry(null, pen, geometry), AvMedia.EdgeMode.Antialias);
+                context => context.DrawGeometry(null, pen, geometry), EdgeMode.Antialias);
         }
 
-        internal static void DrawTrackingPath(CanvasRenderTarget target, AvMedia.Geometry geometry, CommonEnums.eDrawingColorType colorType)
+        internal static void DrawTrackingPath(CanvasRenderTarget target, Geometry geometry, CommonEnums.eDrawingColorType colorType)
         {
             DisplayColors colors = target.DisplayBrush.DisplayColor;
             bool crossHair = colorType == CommonEnums.eDrawingColorType.CrossHairLinesColor;
             IBrush brush = colors.GetBrush(crossHair ? colors.CrossHairLinesColor : colors.TrackLineColor);
-            DrawStroke(target, brush, crossHair ? null : AvMedia.DashStyle.Dash, target.StrokeWidth, geometry);
+            DrawStroke(target, brush, crossHair ? null : DashStyle.Dash, target.StrokeWidth, geometry);
         }
 
         internal static void DrawSnapPoint(CanvasRenderTarget target, ISnapPoint snapPoint)
@@ -114,12 +119,14 @@ namespace SteelsCAM.CadCam.Rendering
             target.DrawSnapPoint(type, point.X, point.Y);
         }
 
-        public void DrawImage(CanvasRenderTarget target, AvMedia.Imaging.Bitmap bitmap, RectangleF rectangle, float opacity) =>
-            target.DrawBitmap(bitmap, rectangle, opacity);
-
-        public void DrawRectangle(CanvasRenderTarget target, float x, float y, float width, float height, AvMedia.IBrush brush, float strokeWidth)
+        public void DrawImage(CanvasRenderTarget target, AvMedia.Imaging.Bitmap bitmap, RectangleF rectangle, float opacity)
         {
-            RectangleGeometry geometry = new(new Avalonia.Rect(x, y, width, height));
+            target.DrawBitmap(bitmap, rectangle, opacity);
+        }
+
+        public void DrawRectangle(CanvasRenderTarget target, float x, float y, float width, float height, IBrush brush, float strokeWidth)
+        {
+            RectangleGeometry geometry = new(new Rect(x, y, width, height));
             DrawStroke(target, brush, null, strokeWidth, geometry);
         }
 
@@ -131,7 +138,7 @@ namespace SteelsCAM.CadCam.Rendering
             target.DrawAvaloniaLayer(bounds.Inflate(strokeWidth), context => DrawCamSheet(context, geometry, colors, strokeWidth));
         }
 
-        internal static void DrawCamSheet(AvMedia.DrawingContext context, AvMedia.Geometry geometry,
+        internal static void DrawCamSheet(DrawingContext context, Geometry geometry,
             DisplayColors colors, float strokeWidth)
         {
             IBrush fill = colors.GetBrush(colors.SheetColor);
@@ -139,17 +146,17 @@ namespace SteelsCAM.CadCam.Rendering
             context.DrawGeometry(fill, pen, geometry);
         }
 
-        internal static AvMedia.Geometry CreateCamSheetGeometry(Avalonia.Rect bounds, List<UsedPortionTool> usedPortions)
+        internal static Geometry CreateCamSheetGeometry(Rect bounds, List<UsedPortionTool> usedPortions)
         {
             RectangleGeometry sheetGeometry = new(bounds);
-            AvMedia.Geometry remaining = sheetGeometry;
+            Geometry remaining = sheetGeometry;
             if (usedPortions.Count != 0)
             {
                 try
                 {
                     foreach (UsedPortionTool used in usedPortions)
                     {
-                        GeometryGroup group = new() { FillRule = AvMedia.FillRule.EvenOdd };
+                        GeometryGroup group = new() { FillRule = FillRule.EvenOdd };
                         AddContour(used.CAMShapeParam.ClosedShapeOuterLayer);
                         foreach (CloseShapeTool inner in used.CAMShapeParam.ClosedShapeInnerObjects)
                         {
@@ -158,7 +165,7 @@ namespace SteelsCAM.CadCam.Rendering
 
                         if (group.Children.Count != 0)
                         {
-                            remaining = new AvMedia.CombinedGeometry(AvMedia.GeometryCombineMode.Exclude, remaining, group);
+                            remaining = new CombinedGeometry(GeometryCombineMode.Exclude, remaining, group);
                         }
 
                         void AddContour(CloseShapeTool shape)

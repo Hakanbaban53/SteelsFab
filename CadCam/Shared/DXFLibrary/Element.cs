@@ -21,31 +21,22 @@ namespace DXFLibrary
 
         public bool IsVariable;
 
-        [CompilerGenerated]
-        private string string_1;
-
+        [field: CompilerGenerated]
         public string LayerName
         {
             [CompilerGenerated]
-            get
-            {
-                return string_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public string Name => method_10(2).data.ToString();
 
         protected Element()
         {
-            data = new ArrayList();
-            elements = new ArrayList();
-            dataAcceptanceList = new ArrayList();
-            elementAcceptanceList = new ArrayList();
+            data = [];
+            elements = [];
+            dataAcceptanceList = [];
+            elementAcceptanceList = [];
         }
 
         public Element(string string_2)
@@ -55,11 +46,7 @@ namespace DXFLibrary
 
         internal int method_0(Element element_0)
         {
-            if (!IsAccepted())
-            {
-                throw new Exception0();
-            }
-            return elements.Add(element_0);
+            return !IsAccepted() ? throw new Exception0() : elements.Add(element_0);
         }
 
         internal void method_1(int int_0, Element element_0)
@@ -83,11 +70,7 @@ namespace DXFLibrary
 
         internal int method_5(Data data_2)
         {
-            if (!IsAccepted(data_2))
-            {
-                throw new Exception0();
-            }
-            return data.Add(data_2);
+            return !IsAccepted(data_2) ? throw new Exception0() : data.Add(data_2);
         }
 
         internal void method_6(int int_0, Data data_2)
@@ -106,7 +89,7 @@ namespace DXFLibrary
 
         internal int method_9(int int_0)
         {
-            foreach (Data datum in this.data)
+            foreach (Data datum in data)
             {
                 if (datum.code == int_0)
                 {
@@ -130,20 +113,12 @@ namespace DXFLibrary
 
         internal int method_11()
         {
-            if (data == null)
-            {
-                return 0;
-            }
-            return data.Count;
+            return data == null ? 0 : data.Count;
         }
 
         protected bool IsAccepted(Data data_2)
         {
-            if (dataAcceptanceList.Contains(data_2.code))
-            {
-                return isCorectData(data_2);
-            }
-            return false;
+            return dataAcceptanceList.Contains(data_2.code) && isCorectData(data_2);
         }
 
         protected bool IsAccepted()
@@ -153,55 +128,31 @@ namespace DXFLibrary
 
         protected bool isCorectData(Data data_2)
         {
-            if (data_2.code >= 290 && data_2.code <= 299)
+            if (data_2.code is >= 290 and <= 299)
             {
-                if (data_2.data.GetType().ToString() == "System.Boolean")
+                return data_2.data.GetType().ToString() == "System.Boolean";
+            }
+            if (data_2.code is >= 60 and <= 79 or >= 270 and <= 289 or >= 370 and <= 389 or >= 170 and <= 179)
+            {
+                return data_2.data.GetType().ToString() == "System.Int16";
+            }
+            if (data_2.code is >= 90 and <= 99 or 1071)
+            {
+                return data_2.data.GetType().ToString() == "System.Int32";
+            }
+            if (data_2.code is >= 10 and <= 59 or >= 110 and <= 149 or >= 210 and <= 239 or >= 1010 and <= 1059)
+            {
+                return data_2.data.GetType().ToString() == "System.Double" || data_2.data.GetType().ToString() == "System.Single";
+            }
+            if (data_2.code is not 100 and not 102 and not 105 and not 999 and (< 300 or > 369) and (< 390 or > 399) and (< 410 or > 419))
+            {
+                if (data_2.code is >= 0 and <= 9 or >= 1000 and <= 1009)
                 {
-                    return true;
+                    return data_2.data.GetType().ToString() == "System.String";
                 }
                 return false;
             }
-            if ((data_2.code >= 60 && data_2.code <= 79) || (data_2.code >= 270 && data_2.code <= 289) || (data_2.code >= 370 && data_2.code <= 389) || (data_2.code >= 170 && data_2.code <= 179))
-            {
-                if (data_2.data.GetType().ToString() == "System.Int16")
-                {
-                    return true;
-                }
-                return false;
-            }
-            if ((data_2.code >= 90 && data_2.code <= 99) || data_2.code == 1071)
-            {
-                if (data_2.data.GetType().ToString() == "System.Int32")
-                {
-                    return true;
-                }
-                return false;
-            }
-            if ((data_2.code >= 10 && data_2.code <= 59) || (data_2.code >= 110 && data_2.code <= 149) || (data_2.code >= 210 && data_2.code <= 239) || (data_2.code >= 1010 && data_2.code <= 1059))
-            {
-                if (!(data_2.data.GetType().ToString() == "System.Double") && !(data_2.data.GetType().ToString() == "System.Single"))
-                {
-                    return false;
-                }
-                return true;
-            }
-            if (data_2.code != 100 && data_2.code != 102 && data_2.code != 105 && data_2.code != 999 && (data_2.code < 300 || data_2.code > 369) && (data_2.code < 390 || data_2.code > 399) && (data_2.code < 410 || data_2.code > 419))
-            {
-                if ((data_2.code >= 0 && data_2.code <= 9) || (data_2.code >= 1000 && data_2.code <= 1009))
-                {
-                    if (data_2.data.GetType().ToString() == "System.String")
-                    {
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-            if (data_2.data.GetType().ToString() == "System.String" && ((string)data_2.data).Length <= 255)
-            {
-                return true;
-            }
-            return false;
+            return data_2.data.GetType().ToString() == "System.String" && ((string)data_2.data).Length <= 255;
         }
 
         public void AddReplace(int int_0, object object_0)
@@ -209,7 +160,7 @@ namespace DXFLibrary
             int num = method_9(int_0);
             if (num == -1)
             {
-                method_5(new Data(int_0, object_0));
+                _ = method_5(new Data(int_0, object_0));
                 return;
             }
             data.RemoveAt(num);
@@ -218,16 +169,12 @@ namespace DXFLibrary
 
         public void AddData(int int_0, object object_0)
         {
-            method_5(new Data(int_0, object_0));
+            _ = method_5(new Data(int_0, object_0));
         }
 
         internal ArrayList method_12()
         {
-            if (elements == null)
-            {
-                return new ArrayList();
-            }
-            return elements;
+            return elements ?? [];
         }
     }
 }

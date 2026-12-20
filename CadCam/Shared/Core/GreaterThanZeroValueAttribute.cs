@@ -8,15 +8,10 @@ namespace SteelsCAM.CadCam
     {
         public override bool IsValid(object value)
         {
-            double result;
             if (value != null && double.TryParse(value.ToString(), out _))
             {
-                double.TryParse(value.ToString(), out result);
-                if (result <= 0.0)
-                {
-                    return false;
-                }
-                return true;
+                _ = double.TryParse(value.ToString(), out double result);
+                return result > 0.0;
             }
             return false;
         }

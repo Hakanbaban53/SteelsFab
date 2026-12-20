@@ -136,13 +136,25 @@ namespace SteelsCAM.Printing.Views
             _changingSelection = false;
         }
 
-        internal StackPanel GetPagePreviewContainer() => PagePreviewContainer;
+        internal StackPanel GetPagePreviewContainer()
+        {
+            return PagePreviewContainer;
+        }
 
-        private void FitPreview_Click(object sender, RoutedEventArgs e) => SetPreviewFit(true);
+        private void FitPreview_Click(object sender, RoutedEventArgs e)
+        {
+            SetPreviewFit(true);
+        }
 
-        private void ActualPreview_Click(object sender, RoutedEventArgs e) => SetPreviewFit(false);
+        private void ActualPreview_Click(object sender, RoutedEventArgs e)
+        {
+            SetPreviewFit(false);
+        }
 
-        private void PreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e) => UpdatePreviewZoom();
+        private void PreviewViewport_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            UpdatePreviewZoom();
+        }
 
         private void SetPreviewFit(bool fit)
         {

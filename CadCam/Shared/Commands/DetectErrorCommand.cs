@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.Command
 
             IModel model = CurrentCanvas.DataModel;
             bool selectedOnly = model.SelectedCount > 0;
-            List<IDrawObject> source = selectedOnly ? model.SelectedObjects.ToList() : model.ActiveDrawingObjects;
+            List<IDrawObject> source = selectedOnly ? [.. model.SelectedObjects] : model.ActiveDrawingObjects;
             _BusyIndicator.IsBusy = true;
             ErrorDisplayTaskContext.ReportProgress(0, null, null);
             ErrorDisplayTaskContext.StartNestingTask(() =>
@@ -49,8 +49,8 @@ namespace SteelsCAM.CadCam.Command
 
         private void CheckContours(List<IDrawObject> source, bool selectedOnly)
         {
-            Dictionary<IDrawObject, IDrawObject> origins = new();
-            List<IDrawObject> analysis = new();
+            Dictionary<IDrawObject, IDrawObject> origins = [];
+            List<IDrawObject> analysis = [];
             foreach (IDrawObject shape in source)
             {
                 ErrorDisplayTaskContext.CancellationToken.ThrowIfCancellationRequested();
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
                 HashSet<IDrawObject> retained = RetainDistinctEdges(analysis, result.ErrorTools.OverlapErrorTools, precision);
                 if (retained.Count != analysis.Count)
                 {
-                    contourResult = GetErrorTools(_OverlappingTolerance, analysis.Where(retained.Contains).ToList(), precision);
+                    contourResult = GetErrorTools(_OverlappingTolerance, [.. analysis.Where(retained.Contains)], precision);
                 }
             }
             foreach ((ConnectionErrorTool first, ConnectionErrorTool second) in PairOpenEndpoints(contourResult.ErrorTools.ConnectionErrorTools))
@@ -86,9 +86,14 @@ namespace SteelsCAM.CadCam.Command
                 double gap = PointHelper.Distance(firstEndpoint.TargetPoint, secondEndpoint.TargetPoint);
                 firstEndpoint.GapDistance = secondEndpoint.GapDistance = gap;
             }
-            List<ContourErrorTool> markers = contourResult.ErrorTools.IntersectionErrorTools.Cast<ContourErrorTool>()
-                .Concat(result.ErrorTools.OverlapErrorTools).Concat(contourResult.ErrorTools.ConnectionErrorTools)
-                .Concat(contourResult.ErrorTools.MultipleParentErrorTools).ToList();
+            List<ContourErrorTool> markers =
+            [
+                .. contourResult.ErrorTools.IntersectionErrorTools.Cast<ContourErrorTool>()
+,
+                .. result.ErrorTools.OverlapErrorTools,
+                .. contourResult.ErrorTools.ConnectionErrorTools,
+                .. contourResult.ErrorTools.MultipleParentErrorTools,
+            ];
 
             foreach (ContourErrorTool marker in markers)
             {
@@ -125,12 +130,9 @@ namespace SteelsCAM.CadCam.Command
 
         private static IEnumerable<IDrawObject> ContourMembers(IDrawObject shape)
         {
-            if (!shape.IsProductionGeometry || shape.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
-            {
-                return [];
-            }
-
-            return shape switch
+            return !shape.IsProductionGeometry || shape.OperationMode.Mode != CommonEnums.eOperationMode.Cutting
+                ? []
+                : shape switch
             {
                 JoinTool join => join.JointToolParameter.DrawingObjects.SelectMany(ContourMembers),
                 InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(ContourMembers),
@@ -141,9 +143,9 @@ namespace SteelsCAM.CadCam.Command
         private void ReplaceMarkers(List<IDrawObject> source, bool selectedOnly, List<ContourErrorTool> markers)
         {
             IModel model = CurrentCanvas.DataModel;
-            HashSet<IDrawObject> checkedShapes = source.ToHashSet();
-            HashSet<IDrawObject> currentShapes = model.ActiveDrawingObjects.ToHashSet();
-            List<ContourErrorTool> obsolete = model.BackgroundLayer.Objects.OfType<ContourErrorTool>().Where(marker =>
+            HashSet<IDrawObject> checkedShapes = [.. source];
+            HashSet<IDrawObject> currentShapes = [.. model.ActiveDrawingObjects];
+            List<ContourErrorTool> obsolete = [.. model.BackgroundLayer.Objects.OfType<ContourErrorTool>().Where(marker =>
             {
                 if (!selectedOnly)
                 {
@@ -152,14 +154,14 @@ namespace SteelsCAM.CadCam.Command
 
                 IReadOnlyList<IDrawObject> related = marker.InspectedSources ?? marker.ErrorParameter.ErrorDrawingObjects;
                 return related.Any(checkedShapes.Contains) || !related.Any(currentShapes.Contains);
-            }).ToList();
+            })];
 
             bool capture = model.UndoRedoBuffer.CanCapture;
             model.UndoRedoBuffer.CanCapture = false;
             try
             {
                 DeleteErrorToolsFromCanvas(obsolete);
-                AddErrorToolsToCanvas(markers.Cast<IDrawObject>().ToList());
+                AddErrorToolsToCanvas([.. markers.Cast<IDrawObject>()]);
             }
             finally
             {

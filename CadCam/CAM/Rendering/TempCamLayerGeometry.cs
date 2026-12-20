@@ -3,7 +3,6 @@ using Matrix3x2 = System.Numerics.Matrix3x2;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Av = Avalonia;
 using AvMedia = Avalonia.Media;
 using IBrush = Avalonia.Media.IBrush;
 using RenderTargetBitmap = Avalonia.Media.Imaging.RenderTargetBitmap;
@@ -16,13 +15,8 @@ using Avalonia;
 
 namespace SteelsCAM.CadCam
 {
-    public class TempCamLayerGeometry : CamLayerGeometryBase, ITempCamLayerGeometry
+    public class TempCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0) : CamLayerGeometryBase(target, canvas, icanvasLayer_0), ITempCamLayerGeometry
     {
-        public TempCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
-            : base(target, canvas, icanvasLayer_0)
-        {
-        }
-
         public override void Draw()
         {
             CanvasRenderTarget renderTargetD2D = renderTarget;
@@ -161,7 +155,7 @@ namespace SteelsCAM.CadCam
 
         private void DrawParts(AvMedia.DrawingContext context, DisplayColors colors, IEnumerable<CamGeometry> shapes, float strokeWidth)
         {
-            Dictionary<string, IBrush> palette = new();
+            Dictionary<string, IBrush> palette = [];
             Configuration settings = drawingCanvas.ConfigurationSettings;
             bool screen = colors.UsesScreenColors;
             foreach (CamGeometry shape in shapes)
@@ -184,11 +178,11 @@ namespace SteelsCAM.CadCam
                     method_3(layerToDraw);
                 }
 
-                CamGeometry[] shapes = GetGeometrySnapshot().Where(shape => shape.CamShape.IsShadowShape == shadow).ToArray();
+                CamGeometry[] shapes = [.. GetGeometrySnapshot().Where(shape => shape.CamShape.IsShadowShape == shadow)];
                 previewBounds = RectangleF.Empty;
                 foreach (CamGeometry shape in shapes)
                 {
-                    if (shape.GetGeometryBoundingBox() is not Av.Rect bounds)
+                    if (shape.GetGeometryBoundingBox() is not Rect bounds)
                     {
                         continue;
                     }
@@ -211,9 +205,9 @@ namespace SteelsCAM.CadCam
 
                 double previewScale = Math.Min(width / drawingBounds.Width, height / drawingBounds.Height);
                 UnitPoint center = RectangleHelper.RectangleCenterPoint(drawingBounds);
-                Matrix view = Av.Matrix.CreateScale(previewScale, previewScale)
-                    * Av.Matrix.CreateTranslation(width / 2 - center.X * previewScale, height / 2 + center.Y * previewScale);
-                bitmap = new RenderTargetBitmap(new Av.PixelSize(width, height), new Av.Vector(96, 96));
+                Matrix view = Matrix.CreateScale(previewScale, previewScale)
+                    * Matrix.CreateTranslation(width / 2 - center.X * previewScale, height / 2 + center.Y * previewScale);
+                bitmap = new RenderTargetBitmap(new PixelSize(width, height), new Vector(96, 96));
                 using (AvMedia.DrawingContext context = bitmap.CreateDrawingContext())
                 using (context.PushRenderOptions(new AvMedia.RenderOptions { EdgeMode = AvMedia.EdgeMode.Antialias }))
                 using (context.PushTransform(view))

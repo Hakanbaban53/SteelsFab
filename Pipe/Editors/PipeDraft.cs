@@ -11,8 +11,8 @@ namespace SteelsCAM.Pipe
         public int Version { get; set; } = 1;
         public bool IsConnection { get; set; }
         public int Editor { get; set; }
-        public double[] Values { get; set; } = Array.Empty<double>();
-        public List<VesselRadialPipes> Branches { get; set; } = new();
+        public double[] Values { get; set; } = [];
+        public List<VesselRadialPipes> Branches { get; set; } = [];
     }
 
     internal static class PipeDraftFile
@@ -28,7 +28,7 @@ namespace SteelsCAM.Pipe
 
             Validate(draft);
             string fullPath = Path.GetFullPath(path);
-            Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
+            _ = Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
             string temporary = fullPath + ".tmp-" + Guid.NewGuid().ToString("N");
             try
             {
@@ -84,7 +84,10 @@ namespace SteelsCAM.Pipe
                 throw new InvalidDataException("The pipe draft contains a non-finite dimension.");
             }
 
-            static bool Finite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
+            static bool Finite(double value)
+            {
+                return !double.IsNaN(value) && !double.IsInfinity(value);
+            }
         }
     }
 }

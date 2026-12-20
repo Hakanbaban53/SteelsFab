@@ -16,17 +16,15 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            if (CurrentCanvas != null)
-            {
-                return CurrentCanvas.DataModel.SelectedCount > 0;
-            }
-            return false;
+            return CurrentCanvas != null && CurrentCanvas.DataModel.SelectedCount > 0;
         }
 
         private void method_0()
         {
-            LineToArcAccuracyData lineToArcAccuracyData = new();
-            lineToArcAccuracyData.Accuracy = 30.0;
+            LineToArcAccuracyData lineToArcAccuracyData = new()
+            {
+                Accuracy = 30.0
+            };
             LineToArcAccuracyData dialogInput = DialogHelper.GetDialogInput(lineToArcAccuracyData);
             if (dialogInput != null)
             {
@@ -37,15 +35,15 @@ namespace SteelsCAM.CadCam.Command
 
         private IEnumerable<List<PointF>> method_1(List<IDrawObject> list_0)
         {
-            List<List<PointF>> list = new();
-            List<PointF> list2 = new();
-            List<IDrawObject> list3 = list_0.FindAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line);
+            List<List<PointF>> list = [];
+            List<PointF> list2 = [];
+            List<IDrawObject> list3 = list_0.FindAll(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.DeleteObjects(list3);
-            List<IDrawObject> list4 = new();
+            List<IDrawObject> list4 = [];
             IDrawObject[] array = new IDrawObject[list3.Count];
             list3.CopyTo(array);
-            List<IDrawObject> list5 = array.ToList();
+            List<IDrawObject> list5 = [.. array];
             if (list3.Count > 0)
             {
                 while (list5.Count != 0)
@@ -66,14 +64,14 @@ namespace SteelsCAM.CadCam.Command
                                 {
                                     list4.Insert(0, item);
                                     unitPoint = lineParameter.StartPoint;
-                                    list5.Remove(item);
+                                    _ = list5.Remove(item);
                                     break;
                                 }
                                 continue;
                             }
                             list4.Add(item);
                             unitPoint2 = lineParameter.EndPoint;
-                            list5.Remove(item);
+                            _ = list5.Remove(item);
                             break;
                         }
                     }
@@ -82,7 +80,7 @@ namespace SteelsCAM.CadCam.Command
                         list2.Add(new PointF(item2.ShapeParam.Points[0].X, item2.ShapeParam.Points[0].Y));
                         list2.Add(new PointF(item2.ShapeParam.Points[1].X, item2.ShapeParam.Points[1].Y));
                     }
-                    list.Add(list2.ToList());
+                    list.Add([.. list2]);
                     list2.Clear();
                 }
             }
@@ -91,8 +89,8 @@ namespace SteelsCAM.CadCam.Command
 
         public void DrawArcFromLines(double double_0)
         {
-            List<IDrawObject> list = CurrentCanvas.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Line).ToList();
-            IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine);
+            List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
+            IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine);
             foreach (List<IDrawObject> item in from idrawObject_0 in source
                                                select PolyLineTool.GetLines(idrawObject_0.ShapeParam.Points) into list_0
                                                where list_0.Count > 0
@@ -106,7 +104,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 List<PointF> list2 = item2;
                 List<PointF> list3 = LineToArcHelper.DouglasPeuckerReduction(list2, double_0);
-                List<IDrawObject> list4 = new();
+                List<IDrawObject> list4 = [];
                 int num = list3.Count - 1;
                 for (int num2 = 0; num2 < num; num2++)
                 {
@@ -135,7 +133,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 int num5 = 0;
                 PointF pointF2 = default;
-                List<IDrawObject> list5 = new();
+                List<IDrawObject> list5 = [];
                 for (int num6 = 0; num6 < num; num6++)
                 {
                     double num7 = 0.0;

@@ -34,11 +34,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new CircleParameter(circleParameter_0);
         }
 
-        private CircleTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new CircleParameter(unitPoint_0, 0.0);
-        }
-
         protected override IDrawObject CloneMembers()
         {
             return GetCircle(CircleParam);
@@ -46,11 +41,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw != 0)
-            {
-                return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
-            }
-            return CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw != 0 ? CommonEnums.eDrawObjectMouseDown.DoneRepeatNew : CommonEnums.eDrawObjectMouseDown.Continue;
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
@@ -145,7 +136,7 @@ namespace SteelsCAM.CadCam
             double x = CircleParam.CenterPoint.X;
             double y = CircleParam.CenterPoint.Y;
             double radius = CircleParam.Radius;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             int num = 36;
             if (isAllPoints)
             {
@@ -161,7 +152,7 @@ namespace SteelsCAM.CadCam
             }
             else if (CircleParam.Radius == 0.0)
             {
-                return new UnitPoint[1] { CircleParam.CenterPoint };
+                return [CircleParam.CenterPoint];
             }
             int num2 = 360 / num;
             for (int i = 0; i < 360; i += num2)
@@ -176,7 +167,7 @@ namespace SteelsCAM.CadCam
             double num3 = Math.Abs(PointHelper.Distance(unitPoint_, CircleParam.CenterPoint));
             double num4 = CircleParam.Radius * CircleParam.Radius / num3 - CircleParam.Radius;
             double num5 = num4 / CircleParam.Radius;
-            List<UnitPoint> list2 = new();
+            List<UnitPoint> list2 = [];
             int count = list.Count;
             for (int j = 1; j < count; j++)
             {
@@ -186,19 +177,19 @@ namespace SteelsCAM.CadCam
             }
             list2.Insert(0, list.First());
             list2.Add(list.First());
-            return list2.ToArray();
+            return [.. list2];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
         {
             if (CircleParam.Radius == 0.0)
             {
-                return new UnitPoint[1] { CircleParam.CenterPoint };
+                return [CircleParam.CenterPoint];
             }
             double x = CircleParam.CenterPoint.X;
             double y = CircleParam.CenterPoint.Y;
             double radius = CircleParam.Radius;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             int num = 90;
             for (int i = 0; i < 360; i += num)
             {
@@ -212,7 +203,7 @@ namespace SteelsCAM.CadCam
             double num2 = Math.Abs(PointHelper.Distance(unitPoint_, CircleParam.CenterPoint));
             double num3 = CircleParam.Radius * CircleParam.Radius / num2 - CircleParam.Radius;
             double num4 = num3 / CircleParam.Radius;
-            List<UnitPoint> list2 = new();
+            List<UnitPoint> list2 = [];
             int count = list.Count;
             for (int j = 1; j < count; j++)
             {
@@ -222,17 +213,13 @@ namespace SteelsCAM.CadCam
             }
             list2.Insert(0, list.First());
             list2.Add(list.First());
-            return list2.ToArray();
+            return [.. list2];
         }
 
         public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             CircleParameter circleParameter = OffsetHelper.OffsetCircle(CircleParam, offsetBy, isInsideOffset);
-            if (!(circleParameter.Radius > 0.0))
-            {
-                return null;
-            }
-            return ShapeFactory.CreateShape(CommonEnums.eShape.Circle, circleParameter);
+            return !(circleParameter.Radius > 0.0) ? null : ShapeFactory.CreateShape(CommonEnums.eShape.Circle, circleParameter);
         }
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
@@ -244,7 +231,7 @@ namespace SteelsCAM.CadCam
         {
             // A full circle has no open endpoints. Returning an empty collection keeps
             // endpoint-based helpers safe without inventing a seam point.
-            return new List<EndPointsInfo>();
+            return [];
         }
 
         public override UnitPoint CenterOfGravity()
@@ -276,7 +263,7 @@ namespace SteelsCAM.CadCam
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             int i = 0;
             int num = 0;
             if (snapPointSettings.QuadrantSnapPointEnable)
@@ -338,7 +325,7 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             int i = 0;
             for (int num = 90; i < 359; i += num)
             {
@@ -348,7 +335,7 @@ namespace SteelsCAM.CadCam
                 list.Add(snapPoint);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.QuadrantSnapPoint, list);
-            list = new List<ISnapPoint>();
+            list = [];
             i = 0;
             for (int num = 45; i < 359; i += num)
             {
@@ -360,7 +347,7 @@ namespace SteelsCAM.CadCam
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.DivisionSnapPoint, list);
             if (snapPointSettings.CenterSnapPointEnable)
             {
-                list = new List<ISnapPoint>();
+                list = [];
                 CenterSnapPoint item = new(this, CircleParam.CenterPoint);
                 list.Add(item);
                 ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);

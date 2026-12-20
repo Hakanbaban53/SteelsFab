@@ -8,23 +8,17 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoMoveSingle : IUndoRedoBase
+    public class UndoRedoMoveSingle(UnitPoint unitPoint_0, string string_0) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private UnitPoint _offset;
+        private UnitPoint _offset = unitPoint_0;
 
         [ProtoMember(2)]
-        private readonly string _shapeId;
-
-        public UndoRedoMoveSingle(UnitPoint unitPoint_0, string string_0)
-        {
-            _shapeId = string_0;
-            _offset = unitPoint_0;
-        }
+        private readonly string _shapeId = string_0;
 
         public bool DoUndo(ICanvas canvas)
         {
-            IDrawObject drawObject = canvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID)).FirstOrDefault();
+            IDrawObject drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID));
             if (drawObject == null)
             {
                 return false;
@@ -43,7 +37,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            IDrawObject drawObject = canvas.DataModel.DrawingObjects.Where((IDrawObject idrawObject_0) => (!(idrawObject_0 is CAMShapeTool)) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID)).FirstOrDefault();
+            IDrawObject drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID));
             if (drawObject == null)
             {
                 return false;

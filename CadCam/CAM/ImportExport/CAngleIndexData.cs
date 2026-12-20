@@ -5,29 +5,17 @@ namespace SteelsCAM.CadCam.ImportExport
 {
     public class CAngleIndexData
     {
-        [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
-        private Dictionary<int, CAngleData> dictionary_0;
-
+        [field: CompilerGenerated]
         public Dictionary<int, CAngleData> IndexedCAnglePair
         {
             [CompilerGenerated]
-            get
-            {
-                return dictionary_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dictionary_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public CAngleIndexData()
         {
-            IndexedCAnglePair = new Dictionary<int, CAngleData>();
+            IndexedCAnglePair = [];
         }
 
         internal void method_0(int int_0, CAngleData cangleData_0)

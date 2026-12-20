@@ -30,10 +30,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _shapeName;
             }
-            set
-            {
-                _shapeName = value;
-            }
+
+            set => _shapeName = value;
         }
 
         [ProtoMember(4)]

@@ -32,9 +32,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void dgvMain_SelectionChanged(object sender, SelectionChangedEventArgs e) => ScrollToSelection();
-        private void dgvMain_LoadingRow(object sender, DataGridRowEventArgs e) =>
+        private void dgvMain_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ScrollToSelection();
+        }
+
+        private void dgvMain_LoadingRow(object sender, DataGridRowEventArgs e)
+        {
             e.Row.Classes.Set("alternate", e.Row.Index % 2 == 1);
+        }
 
         private void RawCommand_Click(object sender, PointerReleasedEventArgs e)
         {

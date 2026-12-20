@@ -18,67 +18,41 @@ namespace SteelsCAM.CadCam
         private bool _HeightControl = true;
 
         [ProtoMember(4, OverwriteList = true)]
-        private List<BevelCuttingType> mBevelCuttingSequence = new()
-        {
+        private List<BevelCuttingType> mBevelCuttingSequence =
+        [
             BevelCuttingType.Bottom,
             BevelCuttingType.Side,
             BevelCuttingType.Top
-        };
+        ];
 
         public double WorkDistance
         {
-            get
-            {
-                return _WorkDistance;
-            }
-            set
-            {
-                _WorkDistance = value;
-            }
+            get => _WorkDistance; set => _WorkDistance = value;
         }
 
         public double CuttingAmperage
         {
-            get
-            {
-                return _CuttingAmperage;
-            }
-            set
-            {
-                _CuttingAmperage = value;
-            }
+            get => _CuttingAmperage; set => _CuttingAmperage = value;
         }
 
         public bool HeightControl
         {
-            get
-            {
-                return _HeightControl;
-            }
-            set
-            {
-                _HeightControl = value;
-            }
+            get => _HeightControl; set => _HeightControl = value;
         }
 
         public List<BevelCuttingType> BevelCuttingSequence
         {
-            get
-            {
-                return mBevelCuttingSequence;
-            }
-            set
-            {
-                mBevelCuttingSequence = value;
-            }
+            get => mBevelCuttingSequence; set => mBevelCuttingSequence = value;
         }
 
         public static BevelSetting DefaultSetting()
         {
-            BevelSetting bevelSetting = new();
-            bevelSetting.WorkDistance = 3.0;
-            bevelSetting.CuttingAmperage = 0.0;
-            bevelSetting.HeightControl = true;
+            BevelSetting bevelSetting = new()
+            {
+                WorkDistance = 3.0,
+                CuttingAmperage = 0.0,
+                HeightControl = true
+            };
             return bevelSetting;
         }
     }

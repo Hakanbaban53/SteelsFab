@@ -11,55 +11,28 @@ namespace SteelsCAM.CadCam
             IsInside
         }
 
-        [CompilerGenerated]
-        private IntersectionStatus intersectionStatus_0;
-
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
+        [field: CompilerGenerated]
         public IntersectionStatus Intersection
         {
             [CompilerGenerated]
-            get
-            {
-                return intersectionStatus_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                intersectionStatus_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double CollisionRemovalDistanceX
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double CollisionRemovalDistanceY
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public CollisionStatus()

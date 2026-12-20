@@ -12,12 +12,12 @@ namespace SteelsCAM.CadCam.UndoRedo
         private UnitPoint _Offset;
 
         [ProtoMember(2)]
-        private Dictionary<CompositeDimensionTool, List<DimensionOwnerDetail>> _Dimensions;
+        private readonly Dictionary<CompositeDimensionTool, List<DimensionOwnerDetail>> _Dimensions;
 
         private UndoRedoMoveCompositeDimension(UnitPoint unitPoint_0)
         {
             _Offset = unitPoint_0;
-            _Dimensions = new Dictionary<CompositeDimensionTool, List<DimensionOwnerDetail>>();
+            _Dimensions = [];
         }
 
         public UndoRedoMoveCompositeDimension(UnitPoint unitPoint_0, CompositeDimensionTool dimensionToolV7_0)
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private List<DimensionOwnerDetail> method_2(CompositeDimensionTool dimensionToolV7_0)
         {
-            List<DimensionOwnerDetail> list = new();
+            List<DimensionOwnerDetail> list = [];
             foreach (DimensionOwnerDetail dimensionOwnerDetail in dimensionToolV7_0.DimensionParameter.DimensionOwnerDetails)
             {
                 if (dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject.IsSelected)

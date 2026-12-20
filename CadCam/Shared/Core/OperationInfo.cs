@@ -42,41 +42,32 @@ namespace SteelsCAM.CadCam
 
         public OperationInfo Clone()
         {
-            OperationInfo operationInfo = new(Mode);
-            operationInfo.mPreviousMode = PreviousMode;
+            OperationInfo operationInfo = new(Mode)
+            {
+                mPreviousMode = PreviousMode
+            };
             return operationInfo;
         }
 
         public short ToColorCode()
         {
-            switch (Mode)
+            return Mode switch
             {
-                default:
-                    return 93;
-                case CommonEnums.eOperationMode.Marking:
-                    return 100;
-                case CommonEnums.eOperationMode.OpenShape:
-                    return 40;
-                case CommonEnums.eOperationMode.Cutting:
-                case CommonEnums.eOperationMode.Loop:
-                case CommonEnums.eOperationMode.MicroJoint:
-                    return 93;
-            }
+                CommonEnums.eOperationMode.Marking => 100,
+                CommonEnums.eOperationMode.OpenShape => 40,
+                CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop or CommonEnums.eOperationMode.MicroJoint => 93,
+                _ => 93,
+            };
         }
 
         public CommonEnums.eOperationMode ToOperationMode(short short_0)
         {
-            switch (short_0)
+            return short_0 switch
             {
-                case 1:
-                case 100:
-                    return CommonEnums.eOperationMode.Marking;
-                default:
-                    return CommonEnums.eOperationMode.Cutting;
-                case 4:
-                case 40:
-                    return CommonEnums.eOperationMode.OpenShape;
-            }
+                1 or 100 => CommonEnums.eOperationMode.Marking,
+                4 or 40 => CommonEnums.eOperationMode.OpenShape,
+                _ => CommonEnums.eOperationMode.Cutting,
+            };
         }
 
         public override string ToString()
@@ -86,11 +77,7 @@ namespace SteelsCAM.CadCam
 
         public bool IsApplicableForCutting()
         {
-            if (mMode != CommonEnums.eOperationMode.CommoncutIgnore)
-            {
-                return mMode != CommonEnums.eOperationMode.MicroJoint;
-            }
-            return false;
+            return mMode != CommonEnums.eOperationMode.CommoncutIgnore && mMode != CommonEnums.eOperationMode.MicroJoint;
         }
     }
 }

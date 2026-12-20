@@ -37,7 +37,10 @@ namespace SteelsCAM.Printing.Controls.WaitScreen
             UpdateAnimation();
         }
 
-        private void HandleUnloaded(object sender, RoutedEventArgs e) => _animationTimer.Stop();
+        private void HandleUnloaded(object sender, RoutedEventArgs e)
+        {
+            _animationTimer.Stop();
+        }
 
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {

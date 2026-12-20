@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             _Degree = double_0;
             _ReferencePoint = unitPoint_0;
-            _DrawingObjects = new List<IDrawObject>();
+            _DrawingObjects = [];
         }
 
         public UndoRedoRotateCAD(double double_0, UnitPoint unitPoint_0, IDrawObject idrawObject_0)

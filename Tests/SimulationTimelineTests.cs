@@ -16,7 +16,10 @@ namespace SteelsCAM.Tests
 {
     public sealed class SimulationTimelineTests
     {
-        internal static string Fixture(string name) => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", name);
+        internal static string Fixture(string name)
+        {
+            return Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", name);
+        }
 
         [Theory]
         [InlineData(false)]
@@ -106,14 +109,14 @@ namespace SteelsCAM.Tests
         [InlineData(4)]
         public void PlasmaArcRemainsAudibleAfterTheStrikeAndThroughSettling(int speed)
         {
-            TimelineStep[] steps = new[]
-            {
+            TimelineStep[] steps =
+            [
                 Step(PlaybackSound.Ignition, 0, 130),
                 Step(PlaybackSound.Piercing, 130, 1730),
                 Step(PlaybackSound.Settling, 1730, 1885),
                 Step(PlaybackSound.Cutting, 1885, 2500),
                 Step(PlaybackSound.Postflow, 2500, 2700)
-            };
+            ];
             SimulationAudioCue[] cues = SimulationAudioCue.FromTimeline(steps);
             int samplesPerMs = SimulationSoundBank.SampleRate / 1000;
             int sampleCount = 2700 * samplesPerMs / speed;
@@ -137,12 +140,15 @@ namespace SteelsCAM.Tests
             Assert.All(rendered[..(130 * samplesPerMs / speed)], sample => Assert.Equal(0, sample));
             Assert.All(rendered[(2501 * samplesPerMs / speed)..], sample => Assert.Equal(0, sample));
 
-            static TimelineStep Step(PlaybackSound phase, int start, int end) => new()
+            static TimelineStep Step(PlaybackSound phase, int start, int end)
             {
-                Phase = phase,
-                Start = TimeSpan.FromMilliseconds(start),
-                End = TimeSpan.FromMilliseconds(end)
-            };
+                return new()
+                {
+                    Phase = phase,
+                    Start = TimeSpan.FromMilliseconds(start),
+                    End = TimeSpan.FromMilliseconds(end)
+                };
+            }
         }
 
         [Fact]
@@ -161,14 +167,14 @@ namespace SteelsCAM.Tests
         [Fact]
         public void AudioKeepsAdjacentCutMotionsContinuousAndLeavesGapBeforeNextPierce()
         {
-            TimelineStep[] steps = new[]
-            {
+            TimelineStep[] steps =
+            [
                 Step(PlaybackSound.Cutting, 0, 100),
                 Step(PlaybackSound.Cutting, 100, 200),
                 Step(PlaybackSound.Postflow, 200, 230),
                 Step(PlaybackSound.Traverse, 230, 260),
                 Step(PlaybackSound.Piercing, 260, 310)
-            };
+            ];
             SimulationAudioCue[] cues = SimulationAudioCue.FromTimeline(steps);
             Assert.Equal(2, cues.Length);
             Assert.Equal(steps[1].End, cues[0].End);
@@ -183,12 +189,15 @@ namespace SteelsCAM.Tests
             Assert.Contains(rendered[(260 * samplesPerMs)..(280 * samplesPerMs)], sample => Math.Abs((int)sample) > 16000);
             Assert.All(rendered[(311 * samplesPerMs)..], sample => Assert.Equal(0, sample));
 
-            static TimelineStep Step(PlaybackSound phase, int start, int end) => new()
+            static TimelineStep Step(PlaybackSound phase, int start, int end)
             {
-                Phase = phase,
-                Start = TimeSpan.FromMilliseconds(start),
-                End = TimeSpan.FromMilliseconds(end)
-            };
+                return new()
+                {
+                    Phase = phase,
+                    Start = TimeSpan.FromMilliseconds(start),
+                    End = TimeSpan.FromMilliseconds(end)
+                };
+            }
         }
 
         [Fact]
@@ -208,7 +217,10 @@ namespace SteelsCAM.Tests
             Assert.Contains(brief[..(6 * samplesPerMs)], sample => Math.Abs((int)sample) > 1000);
             Assert.All(brief[(79 * samplesPerMs)..], sample => Assert.Equal(0, sample));
 
-            static double Rms(short[] samples) => Math.Sqrt(samples.Average(sample => (double)sample * sample));
+            static double Rms(short[] samples)
+            {
+                return Math.Sqrt(samples.Average(sample => (double)sample * sample));
+            }
         }
 
         [Fact]
@@ -251,8 +263,15 @@ namespace SteelsCAM.Tests
         {
             private long timestamp;
             public override long TimestampFrequency => TimeSpan.TicksPerSecond;
-            public override long GetTimestamp() => timestamp;
-            internal void Advance(TimeSpan elapsed) => timestamp += elapsed.Ticks;
+            public override long GetTimestamp()
+            {
+                return timestamp;
+            }
+
+            internal void Advance(TimeSpan elapsed)
+            {
+                timestamp += elapsed.Ticks;
+            }
         }
 
         [Theory]
@@ -297,11 +316,11 @@ namespace SteelsCAM.Tests
             const string file = "feed-bevel.mpg";
             SimulationDocument document = new(file, File.ReadAllText(Fixture(file)));
             SimulationTimeline schedule = document.BuildTimeline(3000);
-            TimelineStep[] firstContour = schedule.Steps.Where(step => step.Contour == 0).ToArray();
+            TimelineStep[] firstContour = [.. schedule.Steps.Where(step => step.Contour == 0)];
             Assert.Equal(new[] { PlaybackSound.Traverse, PlaybackSound.Preflow, PlaybackSound.Ignition, PlaybackSound.Piercing,
                     PlaybackSound.Settling, PlaybackSound.Cutting, PlaybackSound.Postflow },
                 firstContour.Select(step => step.Phase).Where(phase => phase != PlaybackSound.Silent).Distinct());
-            TimelineStep[] circle = firstContour.Where(step => step.Segment >= 0).ToArray();
+            TimelineStep[] circle = [.. firstContour.Where(step => step.Segment >= 0)];
             Assert.Equal(2, circle.Length);
             Assert.Equal(circle[0].Line, circle[1].Line);
             Assert.Equal("+0+0+450+0-", document.Lines[circle[0].Line - 1]);
@@ -315,7 +334,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(TimeSpan.FromMinutes(90 * Math.PI / 1600).TotalSeconds, (circle[1].End - circle[0].Start).TotalSeconds, 5);
             Assert.Same(circle[1], SimulationTimeline.StepAt(schedule.Steps, circle[1].Start));
 
-            TimelineStep[] second = schedule.Steps.Where(step => step.Contour == 1 && step.Segment >= 0).ToArray();
+            TimelineStep[] second = [.. schedule.Steps.Where(step => step.Contour == 1 && step.Segment >= 0)];
             Assert.Equal(4, second.Length);
             Assert.Equal(22, second[0].TiltTo);
             Assert.Equal(45, second[0].AzimuthTo);
@@ -340,9 +359,9 @@ namespace SteelsCAM.Tests
             (List<Point> positions, List<int> triangles) = SimulationTrace.BuildGeometry(paths, new Avalonia.Vector(-5, 8), 2, 0.75);
 
             Assert.Equal(8, positions.Count);
-            Assert.Equal(new Avalonia.Point(-5, 9), positions[0]);
-            Assert.Equal(new Avalonia.Point(4, 13), positions[6]);
-            Assert.Equal(new Avalonia.Point(6, 13), positions[7]);
+            Assert.Equal(new Point(-5, 9), positions[0]);
+            Assert.Equal(new Point(4, 13), positions[6]);
+            Assert.Equal(new Point(6, 13), positions[7]);
             Assert.Equal(new[] { 2, 3, 4, 3, 5, 4 }, triangles.Skip(12));
 
             SceneMesh mesh = SimulationTrace.BuildMesh(paths, new Avalonia.Vector(-5, 8), 2.5, 2, 0.75);
@@ -373,7 +392,7 @@ namespace SteelsCAM.Tests
         {
             const int size = 160;
             ViewportProjection projection = new(new Vector3(0, 0, 8), -Vector3.UnitZ, Vector3.UnitY,
-                new Avalonia.Size(size, size), 45, 4, .5, 20);
+                new Size(size, size), 45, 4, .5, 20);
             SceneMesh ring = SimulationTrace.BuildPiercingMesh(new UnitPoint(0, 0), default, .1, 1, 1, 1);
             Assert.Equal(new[] { ring.Vertices.Length - 2, ring.Vertices.Length - 1, 0, ring.Vertices.Length - 1, 1, 0 },
                 ring.Triangles[^6..]);
@@ -402,8 +421,7 @@ namespace SteelsCAM.Tests
         public void ActiveMotionSlicesPreserveFlatTriangleOrderAndJoinAcrossBlocks(double limit)
         {
             const int segments = 128;
-            UnitPoint[] path = Enumerable.Range(0, segments + 1)
-                .Select(i => new UnitPoint(Math.Cos(i * .02) * 18, Math.Sin(i * .02) * 18)).ToArray();
+            UnitPoint[] path = [.. Enumerable.Range(0, segments + 1).Select(i => new UnitPoint(Math.Cos(i * .02) * 18, Math.Sin(i * .02) * 18))];
             path[32] = path[31];
             Avalonia.Vector offset = new(-11, 13);
             SceneMesh expected = SimulationTrace.BuildMesh([path], offset, .1, 1.5, limit / segments);
@@ -423,9 +441,9 @@ namespace SteelsCAM.Tests
             Assert.Equal(8, positions.Count);
             Assert.Equal(12, triangles.Count);
 
-            (List<Point> Positions, List<int> Triangles) empty = SimulationTrace.BuildGeometry(paths, default, 2, 0);
-            Assert.Empty(empty.Positions);
-            Assert.Empty(empty.Triangles);
+            (List<Point> Positions, List<int> Triangles) = SimulationTrace.BuildGeometry(paths, default, 2, 0);
+            Assert.Empty(Positions);
+            Assert.Empty(Triangles);
 
             SceneMesh emptyMesh = SimulationTrace.BuildMesh(paths, default, 0, 2, 0);
             Assert.Empty(emptyMesh.Vertices);
@@ -435,13 +453,13 @@ namespace SteelsCAM.Tests
         [Fact]
         public void SheetMeshPreservesTheCuttingSurfaceAndBackFace()
         {
-            (SimulationSheetMesh.Vertex[] Positions, SimulationSheetMesh.Vertex Normal) top = SimulationSheetMesh.CreateFace(100, 80, 4, SimulationSheetMesh.Face.Top);
+            (SimulationSheetMesh.Vertex[] Positions, SimulationSheetMesh.Vertex Normal) = SimulationSheetMesh.CreateFace(100, 80, 4, SimulationSheetMesh.Face.Top);
             (SimulationSheetMesh.Vertex[] Positions, SimulationSheetMesh.Vertex Normal) bottom = SimulationSheetMesh.CreateFace(100, 80, 4, SimulationSheetMesh.Face.Bottom);
 
-            Assert.Equal(new SimulationSheetMesh.Vertex(50, -40, 2), top.Positions[0]);
-            Assert.All(top.Positions, point => Assert.Equal(2, point.Z));
+            Assert.Equal(new SimulationSheetMesh.Vertex(50, -40, 2), Positions[0]);
+            Assert.All(Positions, point => Assert.Equal(2, point.Z));
             Assert.All(bottom.Positions, point => Assert.Equal(-2, point.Z));
-            Assert.Equal(new SimulationSheetMesh.Vertex(0, 0, 1), top.Normal);
+            Assert.Equal(new SimulationSheetMesh.Vertex(0, 0, 1), Normal);
             Assert.Equal(new SimulationSheetMesh.Vertex(0, 0, -1), bottom.Normal);
             Assert.Equal(new[] { 2, 1, 0, 0, 3, 2 }, SimulationSheetMesh.Indices);
             SceneMesh mesh = SimulationSheetMesh.Create(100, 80, 4);
@@ -459,7 +477,7 @@ namespace SteelsCAM.Tests
         [InlineData(200, 400)]
         public void ViewportStrokesKeepTheirScreenThicknessAndDepthOrder(double orthographicWidth, float depth)
         {
-            ViewportProjection projection = new(default, -Vector3.UnitZ, Vector3.UnitY, new Avalonia.Size(800, 600),
+            ViewportProjection projection = new(default, -Vector3.UnitZ, Vector3.UnitY, new Size(800, 600),
                 45, orthographicWidth, 0.125, 1000);
             Span<Vector3> vertices = stackalloc Vector3[4];
             Vector3 start = new(0, 0, -depth);
@@ -477,7 +495,7 @@ namespace SteelsCAM.Tests
         [Fact]
         public void ViewportClipsStrokesAtTheNearPlane()
         {
-            ViewportProjection projection = new(default, -Vector3.UnitZ, Vector3.UnitY, new Avalonia.Size(800, 600),
+            ViewportProjection projection = new(default, -Vector3.UnitZ, Vector3.UnitY, new Size(800, 600),
                 45, 0, 1, double.PositiveInfinity);
             Span<Vector3> vertices = stackalloc Vector3[4];
             Vector3 behind = new(0, 0, 1);
@@ -510,7 +528,7 @@ namespace SteelsCAM.Tests
         public void SimulationFrameKeepsTheClosestTriangleRegardlessOfDrawOrder(double orthographicWidth)
         {
             ViewportProjection projection = new(new Vector3(0, 0, 5), -Vector3.UnitZ, Vector3.UnitY,
-                new Avalonia.Size(40, 40), 45, orthographicWidth, 0.5, 20);
+                new Size(40, 40), 45, orthographicWidth, 0.5, 20);
             SceneMesh mesh = new([new(-1, -1, 0), new(1, -1, 0), new(0, 1, 0)], [], [0, 1, 2]);
             SceneMeshInstance near = new(mesh, Matrix4x4.CreateTranslation(0, 0, 1),
                 new SceneMaterial(default, Vector3.UnitY, default, 0), null);
@@ -531,8 +549,8 @@ namespace SteelsCAM.Tests
         public void OriginalTorchKeepsItsMountFixedWhileTheHeadAndBeamTilt()
         {
             SimulationTorch torch = SimulationTorch.Model;
-            List<SceneMeshInstance> meshes = new();
-            List<SceneLight> lights = new();
+            List<SceneMeshInstance> meshes = [];
+            List<SceneLight> lights = [];
             Vector3 position = new(30, 20, 5);
             torch.AddToScene(meshes, lights, position, 210.09, 45, 0, false, .025, .0045);
             Assert.Equal(41, meshes.Count);
@@ -582,8 +600,8 @@ namespace SteelsCAM.Tests
             Point entry = new(xMm * unitScale, -20 * unitScale);
             Avalonia.Vector bodyOffset = SimulationTorch.BodyOffsetAtContact(height, scale, azimuth, tilt);
             Point body = entry + bodyOffset;
-            List<SceneMeshInstance> meshes = new();
-            List<SceneLight> lights = new();
+            List<SceneMeshInstance> meshes = [];
+            List<SceneLight> lights = [];
             SimulationTorch.Model.AddToScene(meshes, lights, new Vector3((float)body.X, (float)body.Y, (float)(top + height)),
                 scale, azimuth, tilt, true, top, .0045 * unitScale);
             SceneMeshInstance beam = meshes[^1];
@@ -591,17 +609,21 @@ namespace SteelsCAM.Tests
 
             Vector3 nozzle = Vector3.Transform(Vector3.Zero, beam.Transform);
             Vector3 axis = Vector3.TransformNormal(-Vector3.UnitY, beam.Transform);
-            Avalonia.Point AtPlane(double z)
+            Point AtPlane(double z)
             {
                 double travel = (z - nozzle.Z) / axis.Z;
-                return new Avalonia.Point(nozzle.X + axis.X * travel, nozzle.Y + axis.Y * travel);
+                return new Point(nozzle.X + axis.X * travel, nozzle.Y + axis.Y * travel);
             }
 
             Rect sheet = new((xMm - 100) * unitScale, -100 * unitScale, 200 * unitScale, 200 * unitScale);
             Point? exit = SimulationController.CutExitPoint(PlaybackSound.Cutting, entry, sheet, thickness,
                 SimulationTorch.CutDirection(azimuth, tilt));
-            Assert.NotNull(exit);
-            double DistanceMm(Avalonia.Point a, Avalonia.Point b) => new Avalonia.Vector(a.X - b.X, a.Y - b.Y).Length / unitScale;
+            _ = Assert.NotNull(exit);
+            double DistanceMm(Point a, Point b)
+            {
+                return new Avalonia.Vector(a.X - b.X, a.Y - b.Y).Length / unitScale;
+            }
+
             Assert.InRange(DistanceMm(AtPlane(top), entry), 0, .001);
             Assert.InRange(DistanceMm(AtPlane(-top), exit.Value), 0, .001);
             Assert.InRange((beam.Mesh.Vertices.Min(vertex => Vector3.Transform(vertex, beam.Transform).Z) - top) / unitScale,
@@ -617,10 +639,10 @@ namespace SteelsCAM.Tests
             Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Piercing, default, face, 10, tilt));
             Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Postflow, default, face, 10, tilt));
             Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, entry, face, 10, tilt));
-            Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, new Avalonia.Point(21, 0), face, 10, -tilt));
+            Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, new Point(21, 0), face, 10, -tilt));
             Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, default, face, double.NaN, tilt));
             Assert.Null(SimulationController.CutExitPoint(PlaybackSound.Cutting, default, face, 1, Vector3.UnitX));
-            Assert.Equal(new Avalonia.Point(5, 0), SimulationController.CutExitPoint(PlaybackSound.Settling, default, face, 10, tilt));
+            Assert.Equal(new Point(5, 0), SimulationController.CutExitPoint(PlaybackSound.Settling, default, face, 10, tilt));
         }
 
         [Theory]
@@ -656,9 +678,13 @@ namespace SteelsCAM.Tests
         {
             SimulationContourMeshPrefix prefix = new();
             SceneMaterial material = SceneMaterial.Emissive(Avalonia.Media.Colors.Gold);
-            SceneMeshInstance Trace(int id) => new(new SceneMesh([new(id, 0, 0)], [], []), Matrix4x4.Identity, material, material);
+            SceneMeshInstance Trace(int id)
+            {
+                return new(new SceneMesh([new(id, 0, 0)], [], []), Matrix4x4.Identity, material, material);
+            }
+
             SceneMeshInstance ring = Trace(-1);
-            SceneMeshInstance[][] blocks = new[] { new[] { Trace(1), Trace(2) }, [], new[] { Trace(3) }, new[] { Trace(4) } };
+            SceneMeshInstance[][] blocks = [new[] { Trace(1), Trace(2) }, [], [Trace(3)], [Trace(4)]];
 
             ReadOnlyMemory<SceneMeshInstance> AtSegment(SimulationContourMeshPrefix cache, int segment)
             {
@@ -690,7 +716,7 @@ namespace SteelsCAM.Tests
             }
 
             ReadOnlyMemory<SceneMeshInstance> grownPrefix = AtSegment(prefix, 33);
-            AtSegment(prefix, 31);
+            _ = AtSegment(prefix, 31);
             Assert.Equal(blocks.Length, prefix.BlockCount);
             Assert.True(grownPrefix.Equals(AtSegment(prefix, 33)));
             prefix.Start(1, null);
@@ -702,14 +728,14 @@ namespace SteelsCAM.Tests
         public void SimulationGuideLinesKeepTheirScreenThicknessAndLeaveTheViewWhenClipped()
         {
             ViewportProjection projection = new(new Vector3(0, 0, 5), -Vector3.UnitZ, Vector3.UnitY,
-                new Avalonia.Size(40, 40), 45, 0, .5, 20);
+                new Size(40, 40), 45, 0, .5, 20);
             LinesVisual3DEx line = new()
             {
                 Color = Avalonia.Media.Color.FromRgb(139, 191, 227),
                 Points = [new(-1, 0, 0), new(1, 0, 0)],
                 Thickness = 2
             };
-            List<SceneStroke> strokes = new();
+            List<SceneStroke> strokes = [];
             line.AddStroke(strokes);
             SceneMeshInstance stroke = SceneSurface.BuildCpuStroke(projection, Assert.Single(strokes)).GetValueOrDefault();
             Assert.False(stroke.IncludeInFit);
@@ -730,9 +756,9 @@ namespace SteelsCAM.Tests
         [Fact]
         public void GuideLineSnapshotsKeepTheirEndpointsWhenTheCallerReusesAnArray()
         {
-            Vector3[] points = new[] { Vector3.Zero, Vector3.UnitX };
+            Vector3[] points = [Vector3.Zero, Vector3.UnitX];
             LinesVisual3DEx line = new() { Points = points };
-            List<SceneStroke> strokes = new();
+            List<SceneStroke> strokes = [];
             line.AddStroke(strokes);
 
             points[1] = Vector3.UnitY;
@@ -749,7 +775,7 @@ namespace SteelsCAM.Tests
             const int width = 1200;
             const int height = 96;
             ViewportProjection projection = new(new Vector3(0, 0, 4), -Vector3.UnitZ, Vector3.UnitY,
-                new Avalonia.Size(width, height), 45, width, .5, 20);
+                new Size(width, height), 45, width, .5, 20);
             SceneMesh mesh = new([new(-599.75f, -20.25f, 0), new(596.25f, -20.25f, 0),
                 new(596.25f, 20.25f, 0), new(-599.75f, 20.25f, 0)], [], [0, 1, 2, 0, 2, 3]);
             SceneMaterial surface = new(default, Vector3.One, default, 0);
@@ -771,7 +797,7 @@ namespace SteelsCAM.Tests
         public void SimulationFrameClipsGeometryAtTheCamera()
         {
             ViewportProjection projection = new(default, -Vector3.UnitZ, Vector3.UnitY,
-                new Avalonia.Size(32, 32), 60, 0, 1, 8);
+                new Size(32, 32), 60, 0, 1, 8);
             SceneMesh mesh = new([new(-1, -1, -3), new(1, -1, -3), new(0, 1, 0)], [], [0, 1, 2]);
             SceneMaterial surface = new(default, Vector3.One, default, 0);
             SceneMeshInstance crossing = new(mesh, Matrix4x4.Identity, surface, surface);
@@ -808,9 +834,9 @@ namespace SteelsCAM.Tests
             SceneMeshInstance far = new(mesh, Matrix4x4.Identity, new SceneMaterial(), null);
             SceneMeshInstance near = far with { Transform = Matrix4x4.CreateTranslation(0, 0, 2) };
 
-            Assert.Equal(new Vector3(0, 0, 2), camera.Pick(new Avalonia.Point(400, 300), viewport, [near, far]));
-            Assert.Null(camera.Pick(new Avalonia.Point(10, 10), viewport, [near, far]));
-            Assert.Null(camera.Pick(new Avalonia.Point(400, 300), viewport, [near with { Front = null }]));
+            Assert.Equal(new Vector3(0, 0, 2), camera.Pick(new Point(400, 300), viewport, [near, far]));
+            Assert.Null(camera.Pick(new Point(10, 10), viewport, [near, far]));
+            Assert.Null(camera.Pick(new Point(400, 300), viewport, [near with { Front = null }]));
         }
 
         [Fact]
@@ -821,7 +847,7 @@ namespace SteelsCAM.Tests
 
             Assert.Equal(ViewportGizmos.Front, ViewportGizmos.PickFace(front, center));
             Assert.Equal(ViewportGizmos.Top, ViewportGizmos.PickFace(front.Face(Vector3.UnitZ, Vector3.UnitY), center));
-            Assert.Null(ViewportGizmos.PickFace(front, new Avalonia.Point(0, 0)));
+            Assert.Null(ViewportGizmos.PickFace(front, new Point(0, 0)));
         }
 
         [Theory]

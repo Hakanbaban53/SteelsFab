@@ -12,8 +12,10 @@ namespace SteelsCAM.Localization
         // ResourceManager caches fallback sets under the culture originally requested.
         private static readonly ResourceManager ExactStrings = new("SteelsCAM.Localization.Strings", typeof(LocalizedText).Assembly);
 
-        public static string Get(string key, CultureInfo culture = null) =>
-            Strings.GetString(key, culture);
+        public static string Get(string key, CultureInfo culture = null)
+        {
+            return Strings.GetString(key, culture);
+        }
 
         public static IReadOnlyDictionary<string, string> GetSection(string section, CultureInfo culture)
         {
@@ -48,25 +50,37 @@ namespace SteelsCAM.Localization
                 string key = (string)entry.Key;
                 if (key.StartsWith(prefix, StringComparison.Ordinal))
                 {
-                    yield return new KeyValuePair<string, string>(key.Substring(prefix.Length), (string)entry.Value);
+                    yield return new KeyValuePair<string, string>(key[prefix.Length..], (string)entry.Value);
                 }
             }
         }
 
-        public static ResourceManager ForSection(string section, ResourceManager assets = null) =>
-            new SectionResourceManager(section, assets);
+        public static ResourceManager ForSection(string section, ResourceManager assets = null)
+        {
+            return new SectionResourceManager(section, assets);
+        }
 
         private sealed class SectionResourceManager(string section, ResourceManager assets) : ResourceManager
         {
-            public override string GetString(string name) => GetString(name, null);
+            public override string GetString(string name)
+            {
+                return GetString(name, null);
+            }
 
-            public override string GetString(string name, CultureInfo culture) =>
-                Get(section + "." + name, culture);
+            public override string GetString(string name, CultureInfo culture)
+            {
+                return Get(section + "." + name, culture);
+            }
 
-            public override object GetObject(string name) => GetObject(name, null);
+            public override object GetObject(string name)
+            {
+                return GetObject(name, null);
+            }
 
-            public override object GetObject(string name, CultureInfo culture) =>
-                (object)GetString(name, culture) ?? assets?.GetObject(name, culture);
+            public override object GetObject(string name, CultureInfo culture)
+            {
+                return (object)GetString(name, culture) ?? assets?.GetObject(name, culture);
+            }
         }
     }
 }

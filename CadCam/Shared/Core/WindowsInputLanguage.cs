@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam
                     nint layout = layouts[index];
                     if ((layout & 0xffff) == culture.LCID)
                     {
-                        ActivateKeyboardLayout(layout, 0);
+                        _ = ActivateKeyboardLayout(layout, 0);
                         return;
                     }
                 }
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam
 
             if (SystemParametersInfoW(GetDefaultInputLanguage, 0, out nint defaultLayout, 0) && defaultLayout != 0)
             {
-                ActivateKeyboardLayout(defaultLayout, 0);
+                _ = ActivateKeyboardLayout(defaultLayout, 0);
             }
         }
 

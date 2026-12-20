@@ -21,9 +21,11 @@ namespace SteelsCAM.CadCam
             return smethod_0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter_0, bool_0: false, bool_1: true);
         }
 
-        public override void DrawDx(CanvasRenderTarget target, ICanvas canvas) =>
+        public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
+        {
             DrawTracking(canvas, () => Display.DrawTrackingPath(target, CanvasContour.DescribeArc(ArcParam).CreateGeometry(),
                 CommonEnums.eDrawingColorType.TrackLineColor));
+        }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
@@ -37,7 +39,7 @@ namespace SteelsCAM.CadCam
             }
             if (snapPointMode == CommonEnums.SnapPointMode.Calculative && canvas is CadCanvas)
             {
-                if (!(canvas is CadCanvas wPFCadCanvas))
+                if (canvas is not CadCanvas wPFCadCanvas)
                 {
                     return null;
                 }
@@ -45,7 +47,7 @@ namespace SteelsCAM.CadCam
                 {
                     return null;
                 }
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true);
                 neighbourDrawingObjects = ShapeFinder.smethod_20(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
                 if (!neighbourDrawingObjects.IsNullOrEmpty())
@@ -60,7 +62,7 @@ namespace SteelsCAM.CadCam
                         list.AddRange(activeDrawingObjects);
                     }
                 }
-                List<ISnapPoint> list2 = new();
+                List<ISnapPoint> list2 = [];
                 UnitPoint unitPoint = SnapPointHelper.smethod_5(canvas, this, list, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
                 if (unitPoint != UnitPoint.Empty)
                 {
@@ -90,9 +92,11 @@ namespace SteelsCAM.CadCam
 
         private static TrackArcTool smethod_0(CommonEnums.TrackingTypes trackingTypes_0, ArcParameter arcParameter_0, bool bool_0, bool bool_1)
         {
-            TrackArcTool trackArcTool = new(arcParameter_0);
-            trackArcTool.IsSelected = bool_0;
-            trackArcTool.TrackingType = trackingTypes_0;
+            TrackArcTool trackArcTool = new(arcParameter_0)
+            {
+                IsSelected = bool_0,
+                TrackingType = trackingTypes_0
+            };
             TrackArcTool trackArcTool2 = trackArcTool;
             if (!bool_1)
             {
@@ -170,8 +174,10 @@ namespace SteelsCAM.CadCam
                 return false;
             }
             double angle = LineHelper.LineAngle(ArcParam.CenterPoint, wpfcadCanvas_0.MousePoint) % 360.0;
-            ArcParameter arcParameter = new(ArcParam.CenterPoint, ArcParam.Radius, ReferenceStartAngle % 360.0, ReferenceEndAngle % 360.0);
-            arcParameter.Direction = CommonEnums.eArc3PDirection.kCCW;
+            ArcParameter arcParameter = new(ArcParam.CenterPoint, ArcParam.Radius, ReferenceStartAngle % 360.0, ReferenceEndAngle % 360.0)
+            {
+                Direction = CommonEnums.eArc3PDirection.kCCW
+            };
             ArcParameter arc = arcParameter;
             if (!ArcHelper.IsAngleOnArc(arc, angle, 1.0))
             {

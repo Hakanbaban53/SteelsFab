@@ -5,23 +5,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoNodeMoveMultiple : IUndoRedoBase
+    public class UndoRedoNodeMoveMultiple(IDrawObject drawingObject, IShapeParameter originalShapeParameter, IShapeParameter movedShapeParameter) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private IDrawObject _DrawingObject { get; set; }
+        private IDrawObject _DrawingObject { get; set; } = drawingObject;
 
         [ProtoMember(2, AsReference = true)]
-        private IShapeParameter _OriginalShapeParameter { get; set; }
+        private IShapeParameter _OriginalShapeParameter { get; set; } = originalShapeParameter.CloneParameter();
 
         [ProtoMember(3, AsReference = true)]
-        private IShapeParameter _MovedShapeParameter { get; set; }
-
-        public UndoRedoNodeMoveMultiple(IDrawObject drawingObject, IShapeParameter originalShapeParameter, IShapeParameter movedShapeParameter)
-        {
-            _DrawingObject = drawingObject;
-            _OriginalShapeParameter = originalShapeParameter.CloneParameter();
-            _MovedShapeParameter = movedShapeParameter.CloneParameter();
-        }
+        private IShapeParameter _MovedShapeParameter { get; set; } = movedShapeParameter.CloneParameter();
 
         public bool DoUndo(ICanvas canvas)
         {

@@ -9,10 +9,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             double x = center.X;
             double y = center.Y;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             if (radius == 0.0)
             {
-                return new UnitPoint[1] { center };
+                return [center];
             }
             int num = 360 / int_0;
             for (int i = 0; i < 360; i += num)
@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 };
                 list.Add(item);
             }
-            return list.ToArray();
+            return [.. list];
         }
     }
 }

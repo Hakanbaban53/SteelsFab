@@ -27,18 +27,17 @@ namespace SteelsCAM.CadCam
         {
             private int int_0;
 
-            private Dictionary<string, string> dictionary_0;
+            private readonly Dictionary<string, string> dictionary_0;
 
             public Class2542()
             {
                 int_0 = 1;
-                dictionary_0 = new Dictionary<string, string>();
+                dictionary_0 = [];
             }
 
             public string method_0(string string_0)
             {
-                string value;
-                if (dictionary_0.TryGetValue(string_0, out value))
+                if (dictionary_0.TryGetValue(string_0, out string value))
                 {
                     return value;
                 }
@@ -51,157 +50,76 @@ namespace SteelsCAM.CadCam
 
         private class Class2543
         {
-            [CompilerGenerated]
-            private string string_0;
-
-            [CompilerGenerated]
-            private double double_0;
-
-            [CompilerGenerated]
-            private double double_1;
-
-            [CompilerGenerated]
-            private string string_1;
-
-            [CompilerGenerated]
-            private string string_2;
-
-            [CompilerGenerated]
-            private double double_2;
-
-            [CompilerGenerated]
-            private double double_3;
-
-            [CompilerGenerated]
-            private double double_4;
-
-            [CompilerGenerated]
-            private double double_5;
-
+            [field: CompilerGenerated]
             public string String_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double MaterialDensity
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double MaterialThickness
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string MaterialTypeName
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public string MaterialName
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double CuttingSpeed
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double Double_0
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_3;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_3 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double Double_1
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_4;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_4 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public double Double_2
             {
                 [CompilerGenerated]
-                get
-                {
-                    return double_5;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    double_5 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
@@ -312,7 +230,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    StockSheetInfo stockSheetInfo = StockManager.Current.StockSheetInfos.Where((StockSheetInfo stockSheetInfo_0) => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId).FirstOrDefault();
+                    StockSheetInfo stockSheetInfo = StockManager.Current.StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
                     if (stockSheetInfo == null)
                     {
                         return;
@@ -353,7 +271,7 @@ namespace SteelsCAM.CadCam
                     FileName = Path.GetFileNameWithoutExtension(this.class2544_0.string_0),
                     LogoPath = this.class2544_0.pdfExportSettings_0.CustomerLogo,
                     Repeats = wpfcamCanvas_0.CurrentSheetReplicateCount,
-                    ArrRepeats = list_2.ToArray()
+                    ArrRepeats = [.. list_2]
                 };
                 list_1.Add(item);
                 double num3 = 15000.0;
@@ -390,11 +308,7 @@ namespace SteelsCAM.CadCam
             {
                 if (leadPoint_0.CamShape != null)
                 {
-                    if (!(leadPoint_0.CamShape.Id == camshapeTool_0.Id))
-                    {
-                        return leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString();
-                    }
-                    return true;
+                    return leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString();
                 }
                 return false;
             }
@@ -417,11 +331,7 @@ namespace SteelsCAM.CadCam
 
                 public bool method_0(LeadPoint leadPoint_0)
                 {
-                    if (leadPoint_0.CamShape != null)
-                    {
-                        return leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id;
-                    }
-                    return false;
+                    return leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id;
                 }
             }
 
@@ -449,11 +359,7 @@ namespace SteelsCAM.CadCam
             {
                 if (leadPoint_0.CamShape != null)
                 {
-                    if (!(leadPoint_0.CamShape.Id == camshapeTool_0.Id))
-                    {
-                        return leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString();
-                    }
-                    return true;
+                    return leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString();
                 }
                 return false;
             }
@@ -476,11 +382,7 @@ namespace SteelsCAM.CadCam
 
                 public bool method_0(LeadPoint leadPoint_0)
                 {
-                    if (leadPoint_0.CamShape != null)
-                    {
-                        return leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id;
-                    }
-                    return false;
+                    return leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id;
                 }
             }
 
@@ -497,7 +399,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();
+        private static readonly ResourceManager resourceManager_0 = CustomResourceManager.PDFResourceManager();
 
         private static double smethod_0(string string_2)
         {
@@ -559,14 +461,13 @@ namespace SteelsCAM.CadCam
             {
                 return 7000.0;
             }
-            if (text.Contains(value))
-            {
-                return 5500.0;
-            }
-            return 0.0;
+            return text.Contains(value) ? 5500.0 : 0.0;
         }
 
-        internal static bool CanReportSheet(int copies, int toolPathPointCount) => copies != 0 && toolPathPointCount >= 2;
+        internal static bool CanReportSheet(int copies, int toolPathPointCount)
+        {
+            return copies != 0 && toolPathPointCount >= 2;
+        }
 
         public static bool CreateSheetReport(string string_2, string string_3, CamCanvas wpfcamCanvas_0, List<string> list_0, PdfExportSettings pdfExportSettings_0, PdfExportSettings pdfExportSettings_1, bool bool_0 = false, Func<int, string> func_44 = null)
         {
@@ -582,13 +483,13 @@ namespace SteelsCAM.CadCam
                 double double_2 = 0.0;
                 double double_3 = 0.0;
                 double double_4 = 0.0;
-                List<NestingReportSheet> list_1 = new();
-                List<NestingReportHeader> list_2 = new();
-                List<int> list_3 = new();
+                List<NestingReportSheet> list_1 = [];
+                List<NestingReportHeader> list_2 = [];
+                List<int> list_3 = [];
                 Class2542 class2542_0 = new();
-                List<CAMShapeTool> list_4 = new();
-                SheetHelper.SaveSheet(wpfcamCanvas_0, wpfcamCanvas_0.SelectedPanel.Name);
-                SheetHelper.ExecuteOnSheetsInSquence(wpfcamCanvas_0, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0, bool flag) =>
+                List<CAMShapeTool> list_4 = [];
+                _ = SheetHelper.SaveSheet(wpfcamCanvas_0, wpfcamCanvas_0.SelectedPanel.Name);
+                SheetHelper.ExecuteOnSheetsInSquence(wpfcamCanvas_0, (wPFCamCanvas, sheetInfo_0, int_0, flag) =>
                 {
                     if (CanReportSheet(sheetInfo_0.ReplicationCount, sheetInfo_0.ToolPath.Count))
                     {
@@ -632,7 +533,7 @@ namespace SteelsCAM.CadCam
                         }
                         else
                         {
-                            StockSheetInfo stockSheetInfo = StockManager.Current.StockSheetInfos.Where((StockSheetInfo stockSheetInfo_0) => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId).FirstOrDefault();
+                            StockSheetInfo stockSheetInfo = StockManager.Current.StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
                             if (stockSheetInfo == null)
                             {
                                 return;
@@ -673,7 +574,7 @@ namespace SteelsCAM.CadCam
                             FileName = Path.GetFileNameWithoutExtension(string_3),
                             LogoPath = pdfExportSettings_0.CustomerLogo,
                             Repeats = wPFCamCanvas.CurrentSheetReplicateCount,
-                            ArrRepeats = list_3.ToArray()
+                            ArrRepeats = [.. list_3]
                         };
                         list_2.Add(item);
                         double num2 = 15000.0;
@@ -697,7 +598,7 @@ namespace SteelsCAM.CadCam
                         smethod_4(wPFCamCanvas, configuration_0, class2543_, list_1, ref double_5, ref double_6, wpfcamCanvas_0.GetCurrentCamShapes(), class2542_0, bool_0 ? pdfExportSettings_1 : pdfExportSettings_0, sheetInfo_0);
                         list_4.AddRange(wpfcamCanvas_0.GetCurrentCamShapes());
                     }
-                }, (CamCanvas wPFCamCanvas, SheetInfo sheetInfo_0, int int_0) =>
+                }, (wPFCamCanvas, sheetInfo_0, int_0) =>
                 {
                     if (sheetInfo_0.ReplicationCount != 0)
                     {
@@ -760,18 +661,14 @@ namespace SteelsCAM.CadCam
             catch (Exception exception_)
             {
                 ExceptionHelper.LogError("Pdf report generation fail", exception_);
-                SheetHelper.LoadSheetToCanvas(string_2, wpfcamCanvas_0);
+                _ = SheetHelper.LoadSheetToCanvas(string_2, wpfcamCanvas_0);
             }
             return result;
         }
 
         public static string AppendWeightV2(string string_2, CommonEnums.eMeasurementUnit eMeasurementUnit_0)
         {
-            if (eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.INCH)
-            {
-                return smethod_46(string_2, "Lb");
-            }
-            return smethod_46(string_2, "Kg");
+            return eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.INCH ? smethod_46(string_2, "Lb") : smethod_46(string_2, "Kg");
         }
 
         public static string AppendTime(TimeSpan timeSpan_0)
@@ -782,20 +679,14 @@ namespace SteelsCAM.CadCam
 
         public static string AppendTime(TimeSpan timeSpan_0, bool bool_0)
         {
-            if (bool_0)
-            {
-                return AppendTime(timeSpan_0);
-            }
-            return $"{CalculateHoursFrom(timeSpan_0):d2}:{timeSpan_0.Minutes:d2}:{timeSpan_0.Seconds:d2}";
+            return bool_0 ? AppendTime(timeSpan_0) : $"{CalculateHoursFrom(timeSpan_0):d2}:{timeSpan_0.Minutes:d2}:{timeSpan_0.Seconds:d2}";
         }
 
         public static string CalculateHoursFrom(TimeSpan timeSpan_0)
         {
-            if (timeSpan_0.Days > 0)
-            {
-                return (timeSpan_0.Hours + TimeSpan.FromDays(timeSpan_0.Days).TotalHours).ToString();
-            }
-            return timeSpan_0.Hours.ToString();
+            return timeSpan_0.Days > 0
+                ? (timeSpan_0.Hours + TimeSpan.FromDays(timeSpan_0.Days).TotalHours).ToString()
+                : timeSpan_0.Hours.ToString();
         }
 
         public static string AppendUnit(string string_2)
@@ -828,7 +719,7 @@ namespace SteelsCAM.CadCam
             Class2542 class2542_ = new();
             try
             {
-                List<PartInfo> list = new();
+                List<PartInfo> list = [];
                 Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(list_0, wpfcamCanvas_0);
                 foreach (KeyValuePair<SinglePartInfo, int> item in singlePartInfosFromCamShapes)
                 {
@@ -839,8 +730,7 @@ namespace SteelsCAM.CadCam
                     partInfo.Name = item.Key.Title;
                     partInfo.Width = boundingRectWOThreshold.Width.Round(2);
                     partInfo.Height = boundingRectWOThreshold.Height.Round(2);
-                    List<CAMShapeTool> list_1 = null;
-                    smethod_7(item.Key, list_0, out list_1);
+                    smethod_7(item.Key, list_0, out List<CAMShapeTool> list_1);
                     List<PartInfo> list2 = smethod_5(item.Key, partInfo, list_1, wpfcamCanvas_0, class2542_);
                     if (!list2.IsNullOrEmpty())
                     {
@@ -864,29 +754,26 @@ namespace SteelsCAM.CadCam
             double cuttingSpeed = class2543_0.CuttingSpeed;
             double num = class2543_0.Double_0;
             double num2 = class2543_0.Double_1;
-            List<PartInfo> list = new();
+            List<PartInfo> list = [];
             double num3 = SheetHelper.CalculateWeight(wpfcamCanvas_0.Width, wpfcamCanvas_0.Height, materialThickness, materialDensity, configuration_0.MeasurementUnit);
-            List<UsedPortionTool> list2 = new();
-            list2 = (wpfcamCanvas_0.StockSheetId < 0 || !(StockHelper.FindStockSheetInfo(wpfcamCanvas_0.StockSheetId) is StockUsedSheetInfo)) ? wpfcamCanvas_0.DataModel.InformerLayer.Objects.OfType<UsedPortionTool>().ToList() : StockHelper.CreateUsedPortionTools(StockHelper.FindStockSheetInfo(wpfcamCanvas_0.StockSheetId) as StockUsedSheetInfo);
+            List<UsedPortionTool> list2 = [];
+            list2 = (wpfcamCanvas_0.StockSheetId < 0 || StockHelper.FindStockSheetInfo(wpfcamCanvas_0.StockSheetId) is not StockUsedSheetInfo) ? [.. wpfcamCanvas_0.DataModel.InformerLayer.Objects.OfType<UsedPortionTool>()] : StockHelper.CreateUsedPortionTools(StockHelper.FindStockSheetInfo(wpfcamCanvas_0.StockSheetId) as StockUsedSheetInfo);
             if (!list2.IsNullOrEmpty())
             {
-                List<CloseShapeTool> source = smethod_16(list2.ToList());
-                double num4 = source.Sum((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.GetNetArea());
+                List<CloseShapeTool> source = smethod_16([.. list2]);
+                double num4 = source.Sum(closeShapeTool_0 => closeShapeTool_0.GetNetArea());
                 double num5 = SheetHelper.CalculateWeight(num4, materialThickness, materialDensity, configuration_0.MeasurementUnit);
                 num3 -= num5;
             }
-            if (pdfExportSettings_0 == null)
-            {
-                pdfExportSettings_0 = PdfExportSettings.GetDefaultPdfExportSettings();
-            }
+            pdfExportSettings_0 ??= PdfExportSettings.GetDefaultPdfExportSettings();
             Dictionary<SinglePartInfo, int> singlePartInfosFromCamShapes = PartPanelHelper.GetSinglePartInfosFromCamShapes(list_1, wpfcamCanvas_0);
-            List<CAMShapeTool> list3 = list_1.Where((CAMShapeTool cAMShapeTool2) => cAMShapeTool2.CAMShapeParam.CommonCutObjects.Count > 0).ToList();
+            List<CAMShapeTool> list3 = [.. list_1.Where(cAMShapeTool2 => cAMShapeTool2.CAMShapeParam.CommonCutObjects.Count > 0)];
             Dictionary<string, string> dictionary_0 = smethod_17(wpfcamCanvas_0, list3);
-            List<Utils.PerimeterDetail> list4 = new();
-            List<IPartInfo> list5 = new();
+            List<Utils.PerimeterDetail> list4 = [];
+            List<IPartInfo> list5 = [];
             TimeSpan timeSpan = TimeSpan.FromSeconds(0.0);
             TimeSpan totalPartCuttingTime = default;
-            List<LeadPoint> list6 = wpfcamCanvas_0.ToolPath.Skip(1).ToList();
+            List<LeadPoint> list6 = [.. wpfcamCanvas_0.ToolPath.Skip(1)];
             foreach (KeyValuePair<SinglePartInfo, int> keyValuePair_0 in singlePartInfosFromCamShapes)
             {
                 List<CAMShapeTool> list_2 = null;
@@ -894,13 +781,13 @@ namespace SteelsCAM.CadCam
                 KeyValuePair<SinglePartInfo, int> keyValuePair = keyValuePair_0;
                 if (dictionary.ContainsValue(keyValuePair.Key.Part.Id))
                 {
-                    list_2 = list3.Where((CAMShapeTool cAMShapeTool2) => (from keyValuePair8 in dictionary_0.Where((KeyValuePair<string, string> keyValuePair8) =>
-                        {
+                    list_2 = [.. list3.Where(cAMShapeTool2 => (from keyValuePair8 in dictionary_0.Where(keyValuePair8 =>
+                    {
                             string value = keyValuePair8.Value;
                             KeyValuePair<SinglePartInfo, int> keyValuePair9 = keyValuePair_0;
                             return value == keyValuePair9.Key.Part.Id;
                         })
-                                                                          select keyValuePair8.Key).Contains(cAMShapeTool2.UniqueID)).ToList();
+                                                                          select keyValuePair8.Key).Contains(cAMShapeTool2.UniqueID))];
                 }
                 PartInfo partInfo = new();
                 KeyValuePair<SinglePartInfo, int> keyValuePair2 = keyValuePair_0;
@@ -939,7 +826,7 @@ namespace SteelsCAM.CadCam
                     list.Add(partInfo);
                 }
             }
-            timeSpan = timeSpan.Add(smethod_19(cuttingSpeed, wpfcamCanvas_0, list6.ToList(), list_1.ToList()));
+            timeSpan = timeSpan.Add(smethod_19(cuttingSpeed, wpfcamCanvas_0, [.. list6], [.. list_1]));
             ExtraPerimeter extraPerimeter = smethod_18(list6, list_1);
             double_3 -= extraPerimeter.NotCutEdgesPerimeter;
             double_3 -= extraPerimeter.MicroJointPerimeter;
@@ -948,8 +835,7 @@ namespace SteelsCAM.CadCam
             ExtraTime extraTime = smethod_30(cuttingSpeed, extraPerimeter);
             TimeSpan markingTime = TimeSpan.FromMinutes(extraPerimeter.MarkingPerimeter / num2);
             int num7 = 0;
-            int int_ = 0;
-            TimeSpan ts = smethod_38(wpfcamCanvas_0.ToolPath, cuttingSpeed, out int_);
+            TimeSpan ts = smethod_38(wpfcamCanvas_0.ToolPath, cuttingSpeed, out int int_);
             num7 = 0 + int_;
             double num8 = num;
             TimeSpan piercingTime = TimeSpan.FromSeconds(num8 * num7);
@@ -964,17 +850,14 @@ namespace SteelsCAM.CadCam
             double num9 = num3;
             if (wpfcamCanvas_0.RemnantShapes.IsNullOrEmpty())
             {
-                List<CAMShapeTool> list_3 = sheetInfo_0.ActiveLayer.Objects.OfType<CAMShapeTool>().ToList();
-                List<IDrawObject> list_4 = ((IEnumerable<IDrawObject>)wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()).ToList();
+                List<CAMShapeTool> list_3 = [.. sheetInfo_0.ActiveLayer.Objects.OfType<CAMShapeTool>()];
+                List<IDrawObject> list_4 = [.. (IEnumerable<IDrawObject>)wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
                 try
                 {
                     List<RemnantTool> list7 = RemnantHelper.CreateAutoRemnantOptimized(list_3, list_4, new RectangleF(0.0, 0.0, sheetInfo_0.SheetSize.Width, sheetInfo_0.SheetSize.Height));
                     if (list7 != null)
                     {
-                        if (wpfcamCanvas_0.RemnantShapes == null)
-                        {
-                            wpfcamCanvas_0.RemnantShapes = new List<RemnantTool>();
-                        }
+                        wpfcamCanvas_0.RemnantShapes ??= [];
                         wpfcamCanvas_0.RemnantShapes.AddRange(list7);
                         flag = true;
                     }
@@ -991,7 +874,7 @@ namespace SteelsCAM.CadCam
             for (int num12 = 0; num12 < list_1.Count; num12++)
             {
                 CAMShapeTool camshapeTool_0 = list_1[num12];
-                if (wpfcamCanvas_0.ToolPath.Any((LeadPoint leadPoint_0) => !(leadPoint_0 is OriginLeadPoint) && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID))
+                if (wpfcamCanvas_0.ToolPath.Any(leadPoint_0 => leadPoint_0 is not OriginLeadPoint && leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID))
                 {
                     if (camshapeTool_0.BoundingBox.Right > num10)
                     {
@@ -1012,36 +895,38 @@ namespace SteelsCAM.CadCam
             }
             List<string> shapesImgFilePaths = smethod_43(list5, pdfExportSettings_0.IsFillColorAllowed, class2542_0);
             double totalWasteWeight = num9 - double_2;
-            NestingReportSheet nestingReportSheet = new();
-            nestingReportSheet.LeftMargin = configuration_0.SheetTopMargin;
-            nestingReportSheet.BottomMargin = configuration_0.SheetBottomMargin;
-            nestingReportSheet.RightMargin = configuration_0.SheetRightMargin;
-            nestingReportSheet.TopMargin = configuration_0.SheetTopMargin;
-            nestingReportSheet.DistanceBetweenShapes = configuration_0.DistanceBetweenShapes;
-            nestingReportSheet.SheetWeight = num3;
-            nestingReportSheet.TotalPartsWeight = double_2;
-            nestingReportSheet.TotalWasteWeight = totalWasteWeight;
-            nestingReportSheet.CuttingLength = double_3;
-            nestingReportSheet.MarkingCuttingLength = extraPerimeter.MarkingPerimeter;
-            nestingReportSheet.PiercingNo = smethod_34(wpfcamCanvas_0.ToolPath);
-            nestingReportSheet.Nesting = text;
-            nestingReportSheet.Parts = list;
-            nestingReportSheet.SheetHeight = wpfcamCanvas_0.MCanvasSize.Height;
-            nestingReportSheet.SheetWidth = wpfcamCanvas_0.MCanvasSize.Width;
-            nestingReportSheet.SheetRepeatCount = wpfcamCanvas_0.CurrentSheetReplicateCount;
-            nestingReportSheet.UsedLength = num11;
-            nestingReportSheet.UsedWidth = num10;
-            nestingReportSheet.ShapesImgFilePaths = shapesImgFilePaths;
-            nestingReportSheet.CuttingSpeed = cuttingSpeed;
-            nestingReportSheet.MeasurementUnit = configuration_0.MeasurementUnit;
-            nestingReportSheet.CycleTime = TimeSpan.FromSeconds(3.0);
-            nestingReportSheet.PiercingTime = piercingTime;
-            nestingReportSheet.LeadInLeadOutTime = leadInLeadOutTime;
-            nestingReportSheet.RapidTraversingTime = rapidTraversingTime;
-            nestingReportSheet.MarkingTime = markingTime;
-            nestingReportSheet.ExtraTime = extraTime;
-            nestingReportSheet.TotalCuttingTime = timeSpan;
-            nestingReportSheet.TotalPartCuttingTime = totalPartCuttingTime;
+            NestingReportSheet nestingReportSheet = new()
+            {
+                LeftMargin = configuration_0.SheetTopMargin,
+                BottomMargin = configuration_0.SheetBottomMargin,
+                RightMargin = configuration_0.SheetRightMargin,
+                TopMargin = configuration_0.SheetTopMargin,
+                DistanceBetweenShapes = configuration_0.DistanceBetweenShapes,
+                SheetWeight = num3,
+                TotalPartsWeight = double_2,
+                TotalWasteWeight = totalWasteWeight,
+                CuttingLength = double_3,
+                MarkingCuttingLength = extraPerimeter.MarkingPerimeter,
+                PiercingNo = smethod_34(wpfcamCanvas_0.ToolPath),
+                Nesting = text,
+                Parts = list,
+                SheetHeight = wpfcamCanvas_0.MCanvasSize.Height,
+                SheetWidth = wpfcamCanvas_0.MCanvasSize.Width,
+                SheetRepeatCount = wpfcamCanvas_0.CurrentSheetReplicateCount,
+                UsedLength = num11,
+                UsedWidth = num10,
+                ShapesImgFilePaths = shapesImgFilePaths,
+                CuttingSpeed = cuttingSpeed,
+                MeasurementUnit = configuration_0.MeasurementUnit,
+                CycleTime = TimeSpan.FromSeconds(3.0),
+                PiercingTime = piercingTime,
+                LeadInLeadOutTime = leadInLeadOutTime,
+                RapidTraversingTime = rapidTraversingTime,
+                MarkingTime = markingTime,
+                ExtraTime = extraTime,
+                TotalCuttingTime = timeSpan,
+                TotalPartCuttingTime = totalPartCuttingTime
+            };
             NestingReportSheet nestingReportSheet2 = nestingReportSheet;
             if (pdfExportSettings_0.ShowCuttingCost)
             {
@@ -1056,11 +941,10 @@ namespace SteelsCAM.CadCam
 
         private static List<PartInfo> smethod_5(SinglePartInfo singlePartInfo_0, PartInfo partInfo_0, List<CAMShapeTool> list_0, CamCanvas wpfcamCanvas_0, Class2542 class2542_0)
         {
-            List<PartInfo> list = new();
+            List<PartInfo> list = [];
             try
             {
-                Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_;
-                if (smethod_10(singlePartInfo_0, list_0, out dictionary_) && !dictionary_.IsNullOrEmpty())
+                if (smethod_10(singlePartInfo_0, list_0, out Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_) && !dictionary_.IsNullOrEmpty())
                 {
                     foreach (KeyValuePair<string, Dictionary<string, List<IBevel>>> item in dictionary_)
                     {
@@ -1076,8 +960,7 @@ namespace SteelsCAM.CadCam
                             partInfo = partInfo_0.Clone() as PartInfo;
                             _ = item2.Key;
                             List<IBevel> value = item2.Value;
-                            List<IPartInfo> list2 = new();
-                            list2.Add(singlePartInfo_0);
+                            List<IPartInfo> list2 = [singlePartInfo_0];
                             List<IPartInfo> list_1 = list2;
                             List<string> list3 = smethod_43(list_1, wpfcamCanvas_0.ConfigurationSettings.IsFillPartsWithColor, class2542_0, "Bevel_");
                             if (!list3.IsNullOrEmpty() && !string.IsNullOrEmpty(list3.FirstOrDefault()))
@@ -1086,14 +969,7 @@ namespace SteelsCAM.CadCam
                             }
                             foreach (IBevel item3 in value)
                             {
-                                if (!string.IsNullOrEmpty(partInfo.Note))
-                                {
-                                    partInfo.Note = $"{partInfo.Note} {Environment.NewLine} {smethod_6(item3)}";
-                                }
-                                else
-                                {
-                                    partInfo.Note = $"{smethod_6(item3)}";
-                                }
+                                partInfo.Note = !string.IsNullOrEmpty(partInfo.Note) ? $"{partInfo.Note} {Environment.NewLine} {smethod_6(item3)}" : $"{smethod_6(item3)}";
                             }
                             list.Add(partInfo);
                         }
@@ -1112,30 +988,30 @@ namespace SteelsCAM.CadCam
             StringBuilder stringBuilder = new();
             if (ibevel_0.TopAngle != 0.0)
             {
-                stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Top_Bevel_Angle"), ibevel_0.TopAngle.ToString()));
-                stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Top_Bevel_Height"), ibevel_0.TopHeight.ToString()));
+                _ = stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Top_Bevel_Angle"), ibevel_0.TopAngle.ToString()));
+                _ = stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Top_Bevel_Height"), ibevel_0.TopHeight.ToString()));
             }
             if (ibevel_0.SideHeight != 0.0)
             {
-                stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Side_Height"), ibevel_0.SideHeight.ToString()));
+                _ = stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Side_Height"), ibevel_0.SideHeight.ToString()));
             }
             if (ibevel_0.BottomAngle != 0.0)
             {
-                stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Bottom_Bevel_Angle"), ibevel_0.BottomAngle.ToString()));
-                stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Bottom_Bevel_Height"), ibevel_0.BottomHeight.ToString()));
+                _ = stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Bottom_Bevel_Angle"), ibevel_0.BottomAngle.ToString()));
+                _ = stringBuilder.Append(string.Format(" {0} : {1} ", smethod_47("Bottom_Bevel_Height"), ibevel_0.BottomHeight.ToString()));
             }
             return stringBuilder.ToString();
         }
 
         private static void smethod_7(SinglePartInfo singlePartInfo_0, List<CAMShapeTool> list_0, out List<CAMShapeTool> list_1)
         {
-            list_1 = new List<CAMShapeTool>();
+            list_1 = [];
             try
             {
                 if (!list_0.IsNullOrEmpty() && singlePartInfo_0 != null)
                 {
-                    List<CAMShapeTool> source = list_0.Where((CAMShapeTool camshapeTool_0) => camshapeTool_0.Data.Equals(singlePartInfo_0.Data)).ToList();
-                    List<CAMShapeTool> collection = source.Distinct(new CamShapeEqualityComparer()).ToList();
+                    List<CAMShapeTool> source = [.. list_0.Where(camshapeTool_0 => camshapeTool_0.Data.Equals(singlePartInfo_0.Data))];
+                    List<CAMShapeTool> collection = [.. source.Distinct(new CamShapeEqualityComparer())];
                     list_1.AddRange(collection);
                 }
             }
@@ -1154,11 +1030,7 @@ namespace SteelsCAM.CadCam
                 bool result = smethod_9(drawingObjects, drawingObjects2);
                 List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
                 List<CloseShapeTool> closedShapeInnerObjects2 = camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects;
-                if (!closedShapeInnerObjects.IsNullOrEmpty() && !closedShapeInnerObjects2.IsNullOrEmpty() && !smethod_8(closedShapeInnerObjects, closedShapeInnerObjects2))
-                {
-                    return false;
-                }
-                return result;
+                return (closedShapeInnerObjects.IsNullOrEmpty() || closedShapeInnerObjects2.IsNullOrEmpty() || smethod_8(closedShapeInnerObjects, closedShapeInnerObjects2)) && result;
             }
             catch (Exception exception_)
             {
@@ -1226,15 +1098,15 @@ namespace SteelsCAM.CadCam
 
         private static bool smethod_10(SinglePartInfo singlePartInfo_0, List<CAMShapeTool> list_0, out Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_0)
         {
-            dictionary_0 = new Dictionary<string, Dictionary<string, List<IBevel>>>();
+            dictionary_0 = [];
             try
             {
                 if (list_0.IsNullOrEmpty() || singlePartInfo_0 == null)
                 {
                     return false;
                 }
-                Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_1 = new();
-                List<CAMShapeTool> list = list_0.Where((CAMShapeTool camshapeTool_0) => camshapeTool_0.Data.Equals(singlePartInfo_0.Data)).ToList();
+                Dictionary<string, Dictionary<string, List<IBevel>>> dictionary_1 = [];
+                List<CAMShapeTool> list = [.. list_0.Where(camshapeTool_0 => camshapeTool_0.Data.Equals(singlePartInfo_0.Data))];
                 foreach (CAMShapeTool item in list)
                 {
                     if (!BevelShapeHelper.HasAnyBevelCloseShape(item))
@@ -1243,33 +1115,35 @@ namespace SteelsCAM.CadCam
                     }
                     if (!dictionary_1.ContainsKey(item.FamilyId))
                     {
-                        Dictionary<string, List<IBevel>> dictionary = new();
-                        dictionary.Add(item.UniqueID, new List<IBevel>());
+                        Dictionary<string, List<IBevel>> dictionary = new()
+                        {
+                            { item.UniqueID, [] }
+                        };
                         Dictionary<string, List<IBevel>> value = dictionary;
                         dictionary_1.Add(item.FamilyId, value);
                     }
                     else
                     {
-                        dictionary_1[item.FamilyId]?.Add(item.UniqueID, new List<IBevel>());
+                        dictionary_1[item.FamilyId]?.Add(item.UniqueID, []);
                     }
                     CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.ClosedShapeOuterLayer;
                     if (BevelShapeHelper.HasBevelParameters(closedShapeOuterLayer))
                     {
-                        List<IBevel> source = (from idrawObject_0 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects
+                        List<IBevel> source = [.. from idrawObject_0 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects
                                                where idrawObject_0.ShapeParam.HasBevel()
-                                               select idrawObject_0.ShapeParam.Bevel).ToList();
+                                               select idrawObject_0.ShapeParam.Bevel];
                         IEnumerable<Class2618<double, double, List<IBevel>>> enumerable = from ibevel_0 in source
                                                                                           where ibevel_0.BottomAngle != 0.0 && ibevel_0.TopAngle == 0.0
                                                                                           group ibevel_0 by new Class2617<double, double>(ibevel_0.BottomAngle, ibevel_0.BottomHeight) into igrouping_0
-                                                                                          select new Class2618<double, double, List<IBevel>>(igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, new List<IBevel> { igrouping_0.FirstOrDefault() });
+                                                                                          select new Class2618<double, double, List<IBevel>>(igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, [igrouping_0.FirstOrDefault()]);
                         IEnumerable<Class2620<double, double, List<IBevel>>> enumerable2 = from ibevel_0 in source
                                                                                            where ibevel_0.TopAngle != 0.0 && ibevel_0.BottomAngle == 0.0
                                                                                            group ibevel_0 by new Class2619<double, double>(ibevel_0.TopAngle, ibevel_0.TopHeight) into igrouping_0
-                                                                                           select new Class2620<double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, new List<IBevel> { igrouping_0.FirstOrDefault() });
+                                                                                           select new Class2620<double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, [igrouping_0.FirstOrDefault()]);
                         IEnumerable<Class2622<double, double, double, double, List<IBevel>>> enumerable3 = from ibevel_0 in source
                                                                                                            where ibevel_0.TopAngle != 0.0 && ibevel_0.BottomAngle != 0.0
                                                                                                            group ibevel_0 by new Class2621<double, double, double, double>(ibevel_0.TopAngle, ibevel_0.TopHeight, ibevel_0.BottomAngle, ibevel_0.BottomHeight) into igrouping_0
-                                                                                                           select new Class2622<double, double, double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, new List<IBevel> { igrouping_0.FirstOrDefault() });
+                                                                                                           select new Class2622<double, double, double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, [igrouping_0.FirstOrDefault()]);
                         foreach (Class2618<double, double, List<IBevel>> item2 in enumerable)
                         {
                             smethod_13(item.FamilyId, item.UniqueID, item2.Angles, ref dictionary_1);
@@ -1283,7 +1157,7 @@ namespace SteelsCAM.CadCam
                             smethod_13(item.FamilyId, item.UniqueID, item4.Angles, ref dictionary_1);
                         }
                     }
-                    Dictionary<string, List<IBevel>> dictionary2 = smethod_11(item.CAMShapeParam.ClosedShapeInnerObjects.Distinct(new CloseShapeEqualityComparer()).ToList());
+                    Dictionary<string, List<IBevel>> dictionary2 = smethod_11([.. item.CAMShapeParam.ClosedShapeInnerObjects.Distinct(new CloseShapeEqualityComparer())]);
                     if (dictionary2.IsNullOrEmpty())
                     {
                         continue;
@@ -1304,14 +1178,14 @@ namespace SteelsCAM.CadCam
 
         private static Dictionary<string, List<IBevel>> smethod_11(List<CloseShapeTool> list_0)
         {
-            Dictionary<string, List<IBevel>> dictionary_ = new();
+            Dictionary<string, List<IBevel>> dictionary_ = [];
             foreach (CloseShapeTool item in list_0)
             {
                 if (!dictionary_.ContainsKey(item.FamilyId))
                 {
-                    dictionary_.Add(item.FamilyId, new List<IBevel>());
+                    dictionary_.Add(item.FamilyId, []);
                 }
-                smethod_12(item, ref dictionary_);
+                _ = smethod_12(item, ref dictionary_);
             }
             return dictionary_;
         }
@@ -1320,25 +1194,25 @@ namespace SteelsCAM.CadCam
         {
             if (BevelShapeHelper.HasBevelParameters(closeShapeTool_0))
             {
-                List<IBevel> source = (from idrawObject_0 in closeShapeTool_0.CloseShapeParam.DrawingObjects
+                List<IBevel> source = [.. from idrawObject_0 in closeShapeTool_0.CloseShapeParam.DrawingObjects
                                        where idrawObject_0.ShapeParam.HasBevel()
-                                       select idrawObject_0.ShapeParam.Bevel).ToList();
+                                       select idrawObject_0.ShapeParam.Bevel];
                 IEnumerable<Class2618<double, double, List<IBevel>>> enumerable = from ibevel_0 in source
                                                                                   where ibevel_0.BottomAngle != 0.0 && ibevel_0.TopAngle == 0.0
                                                                                   group ibevel_0 by new Class2617<double, double>(ibevel_0.BottomAngle, ibevel_0.BottomHeight) into igrouping_0
-                                                                                  select new Class2618<double, double, List<IBevel>>(igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, new List<IBevel> { igrouping_0.FirstOrDefault() });
+                                                                                  select new Class2618<double, double, List<IBevel>>(igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, [igrouping_0.FirstOrDefault()]);
                 IEnumerable<Class2620<double, double, List<IBevel>>> enumerable2 = from ibevel_0 in source
                                                                                    where ibevel_0.TopAngle != 0.0 && ibevel_0.BottomAngle == 0.0
                                                                                    group ibevel_0 by new Class2619<double, double>(ibevel_0.TopAngle, ibevel_0.TopHeight) into igrouping_0
-                                                                                   select new Class2620<double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, new List<IBevel> { igrouping_0.FirstOrDefault() });
+                                                                                   select new Class2620<double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, [igrouping_0.FirstOrDefault()]);
                 IEnumerable<Class2622<double, double, double, double, List<IBevel>>> enumerable3 = from ibevel_0 in source
                                                                                                    where ibevel_0.TopAngle != 0.0 && ibevel_0.BottomAngle != 0.0
                                                                                                    group ibevel_0 by new Class2621<double, double, double, double>(ibevel_0.TopAngle, ibevel_0.TopHeight, ibevel_0.BottomAngle, ibevel_0.BottomHeight) into igrouping_0
-                                                                                                   select new Class2622<double, double, double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, new List<IBevel> { igrouping_0.FirstOrDefault() });
+                                                                                                   select new Class2622<double, double, double, double, List<IBevel>>(igrouping_0.Key.TopAngle, igrouping_0.Key.TopHeight, igrouping_0.Key.BottomAngle, igrouping_0.Key.BottomHeight, [igrouping_0.FirstOrDefault()]);
                 List<IBevel> ienumerable_ = dictionary_0[closeShapeTool_0.FamilyId];
                 if (ienumerable_.IsNullOrEmpty())
                 {
-                    enumerable.Select((Class2618<double, double, List<IBevel>> class2618_0) => class2618_0).ToList();
+                    _ = enumerable.Select(class2618_0 => class2618_0).ToList();
                     foreach (Class2618<double, double, List<IBevel>> item in enumerable)
                     {
                         smethod_14(closeShapeTool_0.FamilyId, item.Angles, ref dictionary_0);
@@ -1380,8 +1254,10 @@ namespace SteelsCAM.CadCam
             Dictionary<string, List<IBevel>> dictionary = dictionary_0[string_2];
             if (dictionary.IsNullOrEmpty())
             {
-                Dictionary<string, List<IBevel>> dictionary2 = new();
-                dictionary2.Add(string_3, new List<IBevel>());
+                Dictionary<string, List<IBevel>> dictionary2 = new()
+                {
+                    { string_3, [] }
+                };
                 Dictionary<string, List<IBevel>> value = dictionary2;
                 dictionary_0[string_2] = value;
             }
@@ -1389,7 +1265,7 @@ namespace SteelsCAM.CadCam
             {
                 List<IBevel> list = dictionary[string_3];
                 list.AddRange(list_0);
-                List<IBevel> value2 = list.Distinct(comparer).ToList();
+                List<IBevel> value2 = [.. list.Distinct(comparer)];
                 dictionary[string_3] = value2;
             }
         }
@@ -1405,13 +1281,13 @@ namespace SteelsCAM.CadCam
             }
             List<IBevel> list = dictionary_0[string_2];
             list.AddRange(list_0);
-            List<IBevel> value = list.Distinct(comparer).ToList();
+            List<IBevel> value = [.. list.Distinct(comparer)];
             dictionary_0[string_2] = value;
         }
 
         private static List<CloseShapeTool> smethod_16(List<UsedPortionTool> list_0)
         {
-            List<CloseShapeTool> list = list_0.Select((UsedPortionTool usedPortionTool_0) => usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer).ToList();
+            List<CloseShapeTool> list = [.. list_0.Select(usedPortionTool_0 => usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
             for (int num = 0; num < list.Count - 1; num++)
             {
                 for (int num2 = num + 1; num2 < list.Count; num2++)
@@ -1446,12 +1322,11 @@ namespace SteelsCAM.CadCam
 
         private static Dictionary<string, string> smethod_17(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0)
         {
-            Dictionary<string, string> dictionary = new();
+            Dictionary<string, string> dictionary = [];
             for (int i = 0; i < list_0.Count; i++)
             {
                 CAMShapeTool cAMShapeTool = list_0[i];
-                List<CAMShapeTool> list = new();
-                list.Add(cAMShapeTool);
+                List<CAMShapeTool> list = [cAMShapeTool];
                 KeyValuePair<SinglePartInfo, int> keyValuePair = PartPanelHelper.GetSinglePartInfosFromCamShapes(list, wpfcamCanvas_0).ToList().FirstOrDefault();
                 dictionary.Add(cAMShapeTool.UniqueID, keyValuePair.Key.Part.Id);
             }
@@ -1475,7 +1350,7 @@ namespace SteelsCAM.CadCam
                     if (autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)
                     {
                         int int_0 = autoOrderedCommonCutCloseShapeLeadPoint.CamShape.CommoncutGroupId;
-                        List<CAMShapeTool> list = list_1.Where((CAMShapeTool camshapeTool_0) => camshapeTool_0.CommoncutGroupId == int_0).ToList();
+                        List<CAMShapeTool> list = [.. list_1.Where(camshapeTool_0 => camshapeTool_0.CommoncutGroupId == int_0)];
                         if (list.IsNullOrEmpty())
                         {
                             continue;
@@ -1496,7 +1371,7 @@ namespace SteelsCAM.CadCam
                 else if (leadPoint is MicroJointCloseShapeLeadPoint)
                 {
                     MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = leadPoint as MicroJointCloseShapeLeadPoint;
-                    if (!(microJointCloseShapeLeadPoint.OriginalDrawObject is CloseShapeTool closeShapeTool))
+                    if (microJointCloseShapeLeadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool)
                     {
                         continue;
                     }
@@ -1509,11 +1384,11 @@ namespace SteelsCAM.CadCam
                 else if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
                     CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = leadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
-                    if (!(cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalDrawObject is CloseShapeTool closeShapeTool2))
+                    if (cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool2)
                     {
                         continue;
                     }
-                    extraPerimeter.NotCutEdgesPerimeter += Utils.CalculateNotCutEdgesPerimeter(closeShapeTool2.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint).ToList());
+                    extraPerimeter.NotCutEdgesPerimeter += Utils.CalculateNotCutEdgesPerimeter([.. closeShapeTool2.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint)]);
                     extraPerimeter.MicroJointPerimeter += Utils.CalculatePerimeter(closeShapeTool2.CloseShapeParam.DrawingObjects, CommonEnums.eOperationMode.MicroJoint);
                     foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints)
                     {
@@ -1536,12 +1411,12 @@ namespace SteelsCAM.CadCam
         private static TimeSpan smethod_19(double double_2, CamCanvas wpfcamCanvas_0, List<LeadPoint> list_0, List<CAMShapeTool> list_1)
         {
             TimeSpan result = TimeSpan.Zero;
-            List<AutoOrderedCommonCutCloseShapeLeadPoint> list = list_0.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>().ToList();
-            List<LeadPoint> list_2 = list_0.Except(list).ToList();
+            List<AutoOrderedCommonCutCloseShapeLeadPoint> list = [.. list_0.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).Cast<AutoOrderedCommonCutCloseShapeLeadPoint>()];
+            List<LeadPoint> list_2 = [.. list_0.Except(list)];
             for (int num = 0; num < list.Count; num++)
             {
                 AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0 = list[num];
-                List<CAMShapeTool> list2 = list_1.Where((CAMShapeTool camshapeTool_0) => autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(camshapeTool_0.UniqueID)).ToList();
+                List<CAMShapeTool> list2 = [.. list_1.Where(camshapeTool_0 => autoOrderedCommonCutCloseShapeLeadPoint_0.ParticipatedCamShapesUniqueIds.Contains(camshapeTool_0.UniqueID))];
                 if (list2.IsNullOrEmpty())
                 {
                     continue;
@@ -1601,9 +1476,9 @@ namespace SteelsCAM.CadCam
                 if (!(timeSpan2 == TimeSpan.Zero))
                 {
                     result = result.Add(TimeSpan.FromSeconds(timeSpan2.TotalSeconds.Round()));
-                    list3.ForEach((LeadPoint leadPoint_0) =>
+                    list3.ForEach(leadPoint_0 =>
                     {
-                        list_2.Remove(leadPoint_0);
+                        _ = list_2.Remove(leadPoint_0);
                     });
                 }
             }
@@ -1623,7 +1498,7 @@ namespace SteelsCAM.CadCam
             for (int i = 0; i < list_0.Count; i++)
             {
                 LeadPoint leadPoint = list_0[i];
-                if (!(leadPoint is OuterCloseShapeLeadPoint) && !(leadPoint is InnerCloseShapeLeadPoint) && !(leadPoint is MicroJointCloseShapeLeadPoint) && !(leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint) && !(leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint) && !(leadPoint is BevelCloseShapeLeadPoint))
+                if (leadPoint is not OuterCloseShapeLeadPoint and not InnerCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not BevelCloseShapeLeadPoint)
                 {
                     if (leadPoint is OpenShapeLeadPoint)
                     {
@@ -1664,7 +1539,7 @@ namespace SteelsCAM.CadCam
         private static TimeSpan smethod_23(double double_2, ConnectedPartInfo connectedPartInfo_0, List<LeadPoint> list_0)
         {
             TimeSpan result = TimeSpan.Zero;
-            List<CAMShapeTool> list_1 = connectedPartInfo_0.ParentParts.Select((KeyValuePair<IPartInfo, int> keyValuePair_0) => (keyValuePair_0.Key as SinglePartInfo).RealPart as CAMShapeTool).ToList();
+            List<CAMShapeTool> list_1 = [.. connectedPartInfo_0.ParentParts.Select(keyValuePair_0 => (keyValuePair_0.Key as SinglePartInfo).RealPart as CAMShapeTool)];
             for (int num = 0; num < list_0.Count; num++)
             {
                 LeadPoint leadPoint = list_0[num];
@@ -1686,9 +1561,9 @@ namespace SteelsCAM.CadCam
                     }
                     continue;
                 }
-                if (!(leadPoint is OuterCloseShapeLeadPoint) && !(leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint))
+                if (leadPoint is not OuterCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint)
                 {
-                    if (!(leadPoint is MicroJointCloseShapeLeadPoint) && !(leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint))
+                    if (leadPoint is not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint)
                     {
                         continue;
                     }
@@ -1831,18 +1706,20 @@ namespace SteelsCAM.CadCam
 
         private static List<LeadPoint> smethod_29(CAMShapeTool camshapeTool_0, List<LeadPoint> list_0)
         {
-            return list_0.Where((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && leadPoint_0.CamShape == camshapeTool_0).ToList();
+            return [.. list_0.Where(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape == camshapeTool_0)];
         }
 
         private static ExtraTime smethod_30(double double_2, ExtraPerimeter extraPerimeter_0)
         {
-            ExtraTime extraTime = new();
-            extraTime.NotCutEdgesCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.NotCutEdgesPerimeter / double_2);
-            extraTime.LoopsCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.LoopsPerimeter / double_2);
-            extraTime.MicroJointCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.MicroJointPerimeter / double_2);
-            extraTime.CommonIgnoreLinesCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.CommonIgnoreLinesPerimeter / double_2);
-            extraTime.CommonConsiderLinesCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.CommonConsiderLinesPerimeter / double_2);
-            extraTime.CutEdgeCommonConsiderLinesCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.CutEdgeCommonCutConsiderLinesPerimeter / double_2);
+            ExtraTime extraTime = new()
+            {
+                NotCutEdgesCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.NotCutEdgesPerimeter / double_2),
+                LoopsCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.LoopsPerimeter / double_2),
+                MicroJointCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.MicroJointPerimeter / double_2),
+                CommonIgnoreLinesCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.CommonIgnoreLinesPerimeter / double_2),
+                CommonConsiderLinesCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.CommonConsiderLinesPerimeter / double_2),
+                CutEdgeCommonConsiderLinesCuttingTime = TimeSpan.FromMinutes(extraPerimeter_0.CutEdgeCommonCutConsiderLinesPerimeter / double_2)
+            };
             extraTime.CommonConsiderLinesCuttingTime = extraTime.CommonConsiderLinesCuttingTime.Add(extraTime.CutEdgeCommonConsiderLinesCuttingTime);
             return extraTime;
         }
@@ -1855,7 +1732,7 @@ namespace SteelsCAM.CadCam
                 num *= 0.03937;
             }
             TimeSpan timeSpan = TimeSpan.FromMinutes(smethod_40(wpfcamCanvas_0.OriginPoint, wpfcamCanvas_0.ToolPath) / num);
-            int num2 = wpfcamCanvas_0.ToolPath.Where((LeadPoint leadPoint_0) => leadPoint_0.GetType() == typeof(MarkingShapeLeadPoint)).Count();
+            int num2 = wpfcamCanvas_0.ToolPath.Count(leadPoint_0 => leadPoint_0.GetType() == typeof(MarkingShapeLeadPoint));
             TimeSpan ts = TimeSpan.FromSeconds((double_2 + 1.0) * 1.2 * 2.0);
             TimeSpan ts2 = TimeSpan.FromSeconds(num2 * 1.2 * 2.0);
             return timeSpan.Add(ts).Add(ts2);
@@ -1901,7 +1778,7 @@ namespace SteelsCAM.CadCam
             {
                 return num;
             }
-            List<RemnantHelper.Class2260> list = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, wpfcamCanvas_0.GetCamShapes().ToList(), wpfcamCanvas_0.RemnantShapes, list_0);
+            List<RemnantHelper.Class2260> list = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list_0);
             if (list.IsNullOrEmpty())
             {
                 return num;
@@ -1935,9 +1812,9 @@ namespace SteelsCAM.CadCam
 
         private static int smethod_34(ToolPath toolPath_0)
         {
-            List<LeadPoint> list = toolPath_0.Skip(1).ToList();
-            List<LeadPoint> list2 = list.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint || leadPoint_0 is MicroJointCloseShapeLeadPoint || leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint).ToList();
-            int num = Enumerable.Count(list, (LeadPoint leadPoint_0) => leadPoint_0.GetType() == typeof(MarkingShapeLeadPoint));
+            List<LeadPoint> list = [.. toolPath_0.Skip(1)];
+            List<LeadPoint> list2 = [.. list.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint or MicroJointCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint)];
+            int num = Enumerable.Count(list, leadPoint_0 => leadPoint_0.GetType() == typeof(MarkingShapeLeadPoint));
             int num2 = list.Count - list2.Count - num;
             foreach (LeadPoint item in list2)
             {
@@ -1964,13 +1841,13 @@ namespace SteelsCAM.CadCam
             double num2 = class2543_0.Double_1;
             double double_ = class2543_0.Double_2;
             CAMShapeTool camshapeTool_0 = singlePartInfo_0.Part as CAMShapeTool;
-            List<LeadPoint> list = toolPath_0.Skip(1).ToList().FindAll((LeadPoint leadPoint_0) => leadPoint_0.CamShape != null && (leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString()));
+            List<LeadPoint> list = toolPath_0.Skip(1).ToList().FindAll(leadPoint_0 => leadPoint_0.CamShape != null && (leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString()));
             List<LeadPoint> list2 = null;
             if (list.Count > 0)
             {
                 CAMShapeTool camshapeTool_1 = list.First().CamShape;
-                List<LeadPoint> list3 = list.FindAll((LeadPoint leadPoint_0) => leadPoint_0.CamShape.UniqueID == camshapeTool_1.UniqueID);
-                list2 = new List<LeadPoint>();
+                List<LeadPoint> list3 = list.FindAll(leadPoint_0 => leadPoint_0.CamShape.UniqueID == camshapeTool_1.UniqueID);
+                list2 = [];
                 foreach (LeadPoint item in list3)
                 {
                     if (item is MicroJointCloseShapeLeadPoint)
@@ -1991,7 +1868,7 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
-            int num3 = list2?.Where((LeadPoint leadPoint_0) => !(leadPoint_0 is MarkingShapeLeadPoint) && !(leadPoint_0 is OpenShapeLeadPoint)).Count() ?? (camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count + 1);
+            int num3 = list2?.Where(leadPoint_0 => leadPoint_0 is not MarkingShapeLeadPoint and not OpenShapeLeadPoint).Count() ?? (camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count + 1);
             double num4 = configuration_0.DefaultLeadSettings.IsInnerLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.InnerLeadInArcLength : configuration_0.DefaultLeadSettings.InnerLeadInLength;
             double num5 = configuration_0.DefaultLeadSettings.IsInnerLeadOutAsArcSelected ? configuration_0.DefaultLeadSettings.InnerLeadOutArcLength : configuration_0.DefaultLeadSettings.InnerLeadOutLength;
             double num6 = configuration_0.DefaultLeadSettings.IsOuterLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadInArcLength : configuration_0.DefaultLeadSettings.OuterLeadInLength;
@@ -2002,8 +1879,8 @@ namespace SteelsCAM.CadCam
             if (list2 == null || list2.Count == 0)
             {
                 List<ConnectedPartInfo> connectedPartInfoFromSinglePart = PartPanelHelper.GetConnectedPartInfoFromSinglePart(wpfcamCanvas_0, singlePartInfo_0);
-                List<LeadPoint> list_0 = new();
-                connectedPartInfoFromSinglePart.ForEach((ConnectedPartInfo connectedPartInfo_0) =>
+                List<LeadPoint> list_0 = [];
+                connectedPartInfoFromSinglePart.ForEach(connectedPartInfo_0 =>
                 {
                     list_0.AddRange((from leadPoint_0 in toolPath_0.Skip(1).ToList()
                                      where leadPoint_0.CamShape != null && leadPoint_0.CamShape.Id == connectedPartInfo_0.Part.Id
@@ -2011,7 +1888,7 @@ namespace SteelsCAM.CadCam
                 });
                 if (list_0.Count == 0)
                 {
-                    List<LeadPoint> list4 = toolPath_0.Where((LeadPoint leadPoint_0) => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut).ToList();
+                    List<LeadPoint> list4 = [.. toolPath_0.Where(leadPoint_0 => leadPoint_0 is AutoOrderedCommonCutCloseShapeLeadPoint && (leadPoint_0 as AutoOrderedCommonCutCloseShapeLeadPoint).IsSliceCut)];
                     if (list4 == null || list4.Count == 0)
                     {
                         perimeterDetail_0 = new Utils.PerimeterDetail();
@@ -2020,13 +1897,10 @@ namespace SteelsCAM.CadCam
                     bool flag = false;
                     foreach (LeadPoint item2 in list4)
                     {
-                        if (item2 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && (autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails == null || autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails.Any((KeyValuePair<string, int> keyValuePair_0) => keyValuePair_0.Key == camshapeTool_0.Id)))
+                        if (item2 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint && (autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails == null || autoOrderedCommonCutCloseShapeLeadPoint.PartQtyDetails.Any(keyValuePair_0 => keyValuePair_0.Key == camshapeTool_0.Id)))
                         {
                             flag = true;
-                            if (list2 == null)
-                            {
-                                list2 = new List<LeadPoint>();
-                            }
+                            list2 ??= [];
                             list2.AddRange(autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints);
                         }
                     }
@@ -2061,9 +1935,9 @@ namespace SteelsCAM.CadCam
             int num2 = 0;
             TimeSpan result = TimeSpan.Zero;
             ExportEssiCommand generateEssiCommandV = new();
-            List<LeadPoint> list = (from leadPoint_0 in toolPath_0.Skip(1)
+            List<LeadPoint> list = [.. from leadPoint_0 in toolPath_0.Skip(1)
                                     where leadPoint_0.GetType() != typeof(MarkingShapeLeadPoint)
-                                    select leadPoint_0).ToList();
+                                    select leadPoint_0];
             if (list == null)
             {
                 return result;
@@ -2200,7 +2074,7 @@ namespace SteelsCAM.CadCam
 
         private static double smethod_40(UnitPoint unitPoint_0, ToolPath toolPath_0)
         {
-            List<LeadPoint> list_ = toolPath_0.Skip(1).ToList();
+            List<LeadPoint> list_ = [.. toolPath_0.Skip(1)];
             return smethod_41(unitPoint_0, list_);
         }
 
@@ -2212,7 +2086,7 @@ namespace SteelsCAM.CadCam
             {
                 if (item is AutoOrderedCommonCutCloseShapeLeadPoint)
                 {
-                    if (!(item is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint))
+                    if (item is not AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
                     {
                         continue;
                     }
@@ -2230,7 +2104,7 @@ namespace SteelsCAM.CadCam
                 {
                     if (item is MicroJointCloseShapeLeadPoint)
                     {
-                        if (!(item is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint))
+                        if (item is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
                         {
                             continue;
                         }
@@ -2243,7 +2117,7 @@ namespace SteelsCAM.CadCam
                     }
                     if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint)
                     {
-                        if (!(item is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint))
+                        if (item is not CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
                         {
                             continue;
                         }
@@ -2256,7 +2130,7 @@ namespace SteelsCAM.CadCam
                     }
                     if (item is BevelCloseShapeLeadPoint)
                     {
-                        if (!(item is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint))
+                        if (item is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                         {
                             continue;
                         }
@@ -2280,19 +2154,19 @@ namespace SteelsCAM.CadCam
             SizeF sheetSize = new(configuration.SheetWidth, configuration.SheetHeight);
             using Bitmap bitmap = StaticCanvas.GetBitmapImageFromCamShapesForPdf(canvas,
                 new Avalonia.Size(1270, 530), sheetSize, settings, showDimensions: true);
-            bitmap.Save(path, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = 90 });
+            bitmap.Save(path, new JpegBitmapEncoderOptions { Quality = 90 });
         }
 
         private static List<string> smethod_43(List<IPartInfo> parts, bool fill,
             Class2542 indices, string filePrefix = null)
         {
-            List<string> paths = new();
+            List<string> paths = [];
             foreach (CAMShapeTool part in parts.Select(info => info.Part).Cast<CAMShapeTool>())
             {
                 string name = filePrefix + indices.method_0(part.Id);
                 string path = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, name + ".png");
                 using Bitmap bitmap = StaticCanvas.GetBitmapImageFromCamShapeForPdf(part, new Avalonia.PixelSize(50, 50), fill);
-                bitmap.Save(path, new Avalonia.Media.Imaging.JpegBitmapEncoderOptions { Quality = 90 });
+                bitmap.Save(path, new JpegBitmapEncoderOptions { Quality = 90 });
                 paths.Add(path);
             }
             return paths;
@@ -2311,15 +2185,13 @@ namespace SteelsCAM.CadCam
                     text = "Ø" + (circleTool.CircleParam.Radius * 2.0).Round(2) + " ";
                     unitPoint_0 = circleTool.CircleParam.CenterPoint;
                 }
-                List<CircleTool> source = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.SelectMany((CloseShapeTool closeShapeTool_0) => closeShapeTool_0.CloseShapeParam.DrawingObjects).OfType<CircleTool>().ToList();
-                List<double> list = (from circleTool_0 in source
+                List<CircleTool> source = [.. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.SelectMany(closeShapeTool_0 => closeShapeTool_0.CloseShapeParam.DrawingObjects).OfType<CircleTool>()];
+                List<double> list = [.. (from circleTool_0 in source
                                      orderby PointHelper.Distance(unitPoint_0, circleTool_0.CircleParam.CenterPoint, bool_0: true) descending
-                                     select (circleTool_0.CircleParam.Radius * 2.0).Round(2)).Distinct().ToList();
-                if (list.Count > 0)
-                {
-                    return text + list.Select((double double_2) => "Ø" + double_2).Aggregate((string string_2, string string_3) => string_2 + " " + string_3);
-                }
-                return text;
+                                     select (circleTool_0.CircleParam.Radius * 2.0).Round(2)).Distinct()];
+                return list.Count > 0
+                    ? text + list.Select(double_2 => "Ø" + double_2).Aggregate((string_2, string_3) => string_2 + " " + string_3)
+                    : text;
             }
             return text;
         }

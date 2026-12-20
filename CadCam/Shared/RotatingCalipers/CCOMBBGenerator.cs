@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
         private static OBBData smethod_0(List<UnitPoint> list_0)
         {
             OBBData oBBData = new();
-            Coordinate[] coordinates = list_0.Select(point => new Coordinate(point.XWhole, point.YWhole)).ToArray();
+            Coordinate[] coordinates = [.. list_0.Select(point => new Coordinate(point.XWhole, point.YWhole))];
             Geometry hull = NtsGeometryServices.Instance.CreateGeometryFactory().CreateMultiPointFromCoords(coordinates).ConvexHull();
             Coordinate[] vertices = hull.Coordinates;
             if (hull is Polygon)
@@ -40,8 +40,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
                     start = i;
                 }
             }
-            List<UnitPoint> hullPoints = vertices.Skip(start).Concat(vertices.Take(start))
-                .Select(point => new UnitPoint(point.X, point.Y)).ToList();
+            List<UnitPoint> hullPoints = [.. vertices.Skip(start).Concat(vertices.Take(start)).Select(point => new UnitPoint(point.X, point.Y))];
             oBBData.OBB = new CCOMBB().CalcOmbb(hullPoints);
             oBBData.ConvexHULL = null;
             return oBBData;

@@ -30,12 +30,12 @@ namespace SteelsCAM.Tests
             Assert.True(drawing.CanRedo);
             Assert.DoesNotContain(drawing.Entities, entity => entity is Polyline2D);
             drawing.Redo();
-            Assert.Single(drawing.Entities.OfType<Polyline2D>());
+            _ = Assert.Single(drawing.Entities.OfType<Polyline2D>());
 
             DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-cad-");
             try
             {
-                Assert.Throws<DirectoryNotFoundException>(() => drawing.Save(Path.Combine(temporary.FullName, "missing", "drawing.dxf")));
+                _ = Assert.Throws<DirectoryNotFoundException>(() => drawing.Save(Path.Combine(temporary.FullName, "missing", "drawing.dxf")));
                 Assert.True(drawing.IsDirty);
                 string path = Path.Combine(temporary.FullName, "drawing.dxf");
                 File.WriteAllText(path, "previous version");

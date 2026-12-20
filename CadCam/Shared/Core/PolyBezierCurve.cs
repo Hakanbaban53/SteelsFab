@@ -44,15 +44,11 @@ namespace SteelsCAM.CadCam
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
             UnitPoint[] points = PolybezierCurveParam.Points;
-            if (points.Length < 2)
-            {
-                return new List<EndPointsInfo>();
-            }
-
-            return new List<EndPointsInfo>
-            {
+            return points.Length < 2
+                ? []
+                : [
                 new(points[0], points[^1], CommonEnums.eShape.PolyBezierCurve)
-            };
+            ];
         }
 
         protected override IDrawObject CloneMembers()
@@ -145,8 +141,8 @@ namespace SteelsCAM.CadCam
                 return approximation;
             }
             List<double> knots = GeometryMath.CreateClampedUnitKnots(controls.Count);
-            List<PointF> controlPoints = controls.Select(point => new PointF(point.XWhole, point.YWhole)).ToList();
-            SpLine legacySpline = new(controls.Count - 1, knots.ConvertAll(value => (float)value), controlPoints, "0", Enumerable.Repeat(1f, controlPoints.Count).ToList())
+            List<PointF> controlPoints = [.. controls.Select(point => new PointF(point.XWhole, point.YWhole))];
+            SpLine legacySpline = new(controls.Count - 1, knots.ConvertAll(value => (float)value), controlPoints, "0", [.. Enumerable.Repeat(1f, controlPoints.Count)])
             {
                 Degree = controls.Count - 1,
                 KnotPointCount = knots.Count,
@@ -210,23 +206,13 @@ namespace SteelsCAM.CadCam
         public override UnitPoint Minimum()
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
-            if (points.Length == 0)
-            {
-                return UnitPoint.Empty;
-            }
-
-            return new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
+            return points.Length == 0 ? UnitPoint.Empty : new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
-            if (points.Length == 0)
-            {
-                return UnitPoint.Empty;
-            }
-
-            return new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
+            return points.Length == 0 ? UnitPoint.Empty : new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()
@@ -242,18 +228,18 @@ namespace SteelsCAM.CadCam
                 Polyline3D approximation = new();
                 foreach (UnitPoint point in GetPolylinePoints(isAllPoints: false))
                 {
-                    approximation.Vertexes.Add(new netDxf.Vector3(point.XWhole, point.YWhole, 0.0));
+                    approximation.Vertexes.Add(new Vector3(point.XWhole, point.YWhole, 0.0));
                 }
 
-                approximation.Color = new netDxf.AciColor(OperationMode.ToColorCode());
+                approximation.Color = new AciColor(OperationMode.ToColorCode());
                 return approximation;
             }
 
             List<double> knots = GeometryMath.CreateClampedUnitKnots(controls.Count);
-            IEnumerable<Vector3> controlPoints = controls.Select(point => new netDxf.Vector3(point.XWhole, point.YWhole, 0.0));
+            IEnumerable<Vector3> controlPoints = controls.Select(point => new Vector3(point.XWhole, point.YWhole, 0.0));
             Spline spline = new(controlPoints, Enumerable.Repeat(1.0, controls.Count), knots, (short)(controls.Count - 1), false)
             {
-                Color = new netDxf.AciColor(OperationMode.ToColorCode())
+                Color = new AciColor(OperationMode.ToColorCode())
             };
             return spline;
         }

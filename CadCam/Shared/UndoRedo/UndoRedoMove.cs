@@ -9,19 +9,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoMove : IUndoRedoBase
+    public class UndoRedoMove(UnitPoint unitPoint_0, IEnumerable<IDrawObject> ienumerable_0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private readonly List<IDrawObject> _drawObjects = new();
+        private readonly List<IDrawObject> _drawObjects = [.. ienumerable_0];
 
         [ProtoMember(2)]
-        private UnitPoint _offset;
-
-        public UndoRedoMove(UnitPoint unitPoint_0, IEnumerable<IDrawObject> ienumerable_0)
-        {
-            _drawObjects = new List<IDrawObject>(ienumerable_0);
-            _offset = unitPoint_0;
-        }
+        private UnitPoint _offset = unitPoint_0;
 
         internal void Apply(bool undo)
         {
@@ -39,11 +33,10 @@ namespace SteelsCAM.CadCam.UndoRedo
                 UnitPoint unitPoint_0 = default;
                 ref UnitPoint reference = ref unitPoint_0;
                 reference = new UnitPoint(0.0 - _offset.X, 0.0 - _offset.Y);
-                CamCanvas camCanvas = canvas as CamCanvas;
-                if (camCanvas != null)
+                if (canvas is CamCanvas camCanvas)
                 {
-                    List<CAMShapeTool> list = _drawObjects.OfType<CAMShapeTool>().ToList();
-                    list.ForEach((CAMShapeTool camshapeTool_0) =>
+                    List<CAMShapeTool> list = [.. _drawObjects.OfType<CAMShapeTool>()];
+                    list.ForEach(camshapeTool_0 =>
                     {
                         camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, unitPoint_0);
                     });
@@ -57,11 +50,10 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (method_1(canvas.DataModel))
             {
-                CamCanvas camCanvas = canvas as CamCanvas;
-                if (camCanvas != null)
+                if (canvas is CamCanvas camCanvas)
                 {
-                    List<CAMShapeTool> list = _drawObjects.OfType<CAMShapeTool>().ToList();
-                    list.ForEach((CAMShapeTool camshapeTool_0) =>
+                    List<CAMShapeTool> list = [.. _drawObjects.OfType<CAMShapeTool>()];
+                    list.ForEach(camshapeTool_0 =>
                     {
                         camCanvas.ToolPath.MoveLeadPoint(camshapeTool_0, _offset);
                     });

@@ -4,21 +4,12 @@ namespace SteelsCAM.CadCam
 {
     public class RotateCadOperationEventArgs : CanvasOperationArgs
     {
-        [CompilerGenerated]
-        private RotateCadOperationData rotateCadOperationData_0;
-
+        [field: CompilerGenerated]
         public RotateCadOperationData Data
         {
             [CompilerGenerated]
-            get
-            {
-                return rotateCadOperationData_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                rotateCadOperationData_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public RotateCadOperationEventArgs()

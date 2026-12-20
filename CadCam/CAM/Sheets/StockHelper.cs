@@ -25,92 +25,49 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             private RectangleF rectangleF_0;
 
-            [CompilerGenerated]
-            private List<CloseShapeTool> list_0;
-
-            [CompilerGenerated]
-            private List<StockUsedSheetInfo> list_1;
-
-            [CompilerGenerated]
-            private StockUsedSheetInfo stockUsedSheetInfo_0;
-
-            [CompilerGenerated]
-            private List<TextMarkTool> list_2;
-
             public RectangleF SheetRectangle
             {
                 [CompilerGenerated]
-                get
-                {
-                    return rectangleF_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    rectangleF_0 = value;
-                }
+                get => rectangleF_0; [CompilerGenerated]
+                set => rectangleF_0 = value;
             }
 
+            [field: CompilerGenerated]
             public List<CloseShapeTool> ReusableCloseShapes
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public List<StockUsedSheetInfo> LatestStockUsedSheetInfos
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public StockUsedSheetInfo OldStockUsedSheetInfo
             {
                 [CompilerGenerated]
-                get
-                {
-                    return stockUsedSheetInfo_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    stockUsedSheetInfo_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public List<TextMarkTool> RemnantMarkingTextInfos
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_2;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_2 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
         public static void SaveStockManager(StockManager stockManager_0)
         {
-            SerializationHelper.XmlSerialize(stockManager_0, UserSettingsPaths.LegacySheetStock);
+            _ = SerializationHelper.XmlSerialize(stockManager_0, UserSettingsPaths.LegacySheetStock);
             if (!StockManager.IsStable)
             {
                 StockManager.IsStable = true;
@@ -135,21 +92,17 @@ namespace SteelsCAM.CadCam
         public static List<UsedPortionTool> CreateUsedPortionTools(StockUsedSheetInfo stockUsedSheetInfo_0)
         {
             List<UsedPortionTool> usedPortionTools = stockUsedSheetInfo_0.UsedPortionInfo.GetUsedPortionTools();
-            if (usedPortionTools != null && usedPortionTools.Count != 0)
-            {
-                return usedPortionTools;
-            }
-            return usedPortionTools;
+            return usedPortionTools != null && usedPortionTools.Count != 0 ? usedPortionTools : usedPortionTools;
         }
 
         public static StockUsedPortionInfo CreateUsedPortionInfo(List<UsedPortionTool> list_0)
         {
-            return StockUsedPortionInfo.CreateNew(list_0.SelectMany((UsedPortionTool usedPortionTool_0) => usedPortionTool_0.UsedIDrawObjs.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone())).ToList(), list_0.Select((UsedPortionTool usedPortionTool_0) =>
+            return StockUsedPortionInfo.CreateNew([.. list_0.SelectMany(usedPortionTool_0 => usedPortionTool_0.UsedIDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone()))], [.. list_0.Select(usedPortionTool_0 =>
             {
-                List<UnitPoint> list = usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer.GetPolylinePoints(isAllPoints: true).ToList();
+                List<UnitPoint> list = [.. usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer.GetPolylinePoints(isAllPoints: true)];
                 list.Reverse();
                 return list;
-            }).ToList());
+            })]);
         }
 
         public static StockUsedPortionInfo CreateUsedPortionInfo(List<List<UnitPoint>> list_0, List<IDrawObject> list_1)
@@ -161,7 +114,7 @@ namespace SteelsCAM.CadCam
         {
             if (list_0 != null && closeShapeTool_0 != null)
             {
-                List<IDrawObject> list = new();
+                List<IDrawObject> list = [];
                 {
                     foreach (IDrawObject item in list_0.ToList())
                     {
@@ -169,7 +122,7 @@ namespace SteelsCAM.CadCam
                         if (closeShapeTool_0.IsPointInside(unitPoint_))
                         {
                             list.Add(item.Clone());
-                            list_0.Remove(item);
+                            _ = list_0.Remove(item);
                         }
                     }
                     return list;
@@ -182,8 +135,10 @@ namespace SteelsCAM.CadCam
         {
             StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo;
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
-            StockUsedSheetInfo stockUsedSheetInfo = new();
-            stockUsedSheetInfo.MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit;
+            StockUsedSheetInfo stockUsedSheetInfo = new()
+            {
+                MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit
+            };
             StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
             Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
             MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
@@ -218,8 +173,8 @@ namespace SteelsCAM.CadCam
             stockUsedSheetInfo2.UserData = saveRemnantInput_0.UserData;
             stockUsedSheetInfo2.Height = saveRemnantInput_0.Height;
             stockUsedSheetInfo2.Width = saveRemnantInput_0.Width;
-            StockUsedPortionInfo stockUsedPortionInfo = CreateUsedPortionInfo(usedPortionInfo.UsedSheetPoints, usedPortionInfo.UsedSheetDrawObjs.ToList());
-            stockUsedPortionInfo.Save();
+            StockUsedPortionInfo stockUsedPortionInfo = CreateUsedPortionInfo(usedPortionInfo.UsedSheetPoints, [.. usedPortionInfo.UsedSheetDrawObjs]);
+            _ = stockUsedPortionInfo.Save();
             stockUsedSheetInfo2.UsedPortionInfo = stockUsedPortionInfo;
             stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
             stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
@@ -232,8 +187,10 @@ namespace SteelsCAM.CadCam
         {
             StockUsedPortionInfo usedPortionInfo = saveRemnantInput_0.UsedPortionInfo;
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(usedPortionInfo.UsedSheetDrawObjs.ToList());
-            StockUsedSheetInfo stockUsedSheetInfo = new();
-            stockUsedSheetInfo.MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit;
+            StockUsedSheetInfo stockUsedSheetInfo = new()
+            {
+                MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit
+            };
             StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
             MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
             Dictionary<int, string> machineMastersMachineNames = machineMasterDataProvider.GetMachineMastersMachineNames();
@@ -262,8 +219,8 @@ namespace SteelsCAM.CadCam
             stockUsedSheetInfo2.UserData = saveRemnantInput_0.UserData;
             stockUsedSheetInfo2.Height = saveRemnantInput_0.Height;
             stockUsedSheetInfo2.Width = saveRemnantInput_0.Width;
-            StockUsedPortionInfo stockUsedPortionInfo = CreateUsedPortionInfo(usedPortionInfo.UsedSheetPoints, usedPortionInfo.UsedSheetDrawObjs.ToList());
-            stockUsedPortionInfo.Save();
+            StockUsedPortionInfo stockUsedPortionInfo = CreateUsedPortionInfo(usedPortionInfo.UsedSheetPoints, [.. usedPortionInfo.UsedSheetDrawObjs]);
+            _ = stockUsedPortionInfo.Save();
             stockUsedSheetInfo2.UsedPortionInfo = stockUsedPortionInfo;
             stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
             stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
@@ -298,20 +255,14 @@ namespace SteelsCAM.CadCam
                 return 1;
             }
             StockManager current = StockManager.Current;
-            if (current.StockSheetInfos.Count == 0)
-            {
-                return 1;
-            }
-            return current.StockSheetInfos.Max((StockSheetInfo stockSheetInfo_0) => stockSheetInfo_0.StockSheetInfoId) + 1;
+            return current.StockSheetInfos.Count == 0
+                ? 1
+                : current.StockSheetInfos.Max(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId) + 1;
         }
 
         public static StockSheetInfo FindStockSheetInfo(int int_0)
         {
-            if (int_0 <= 0)
-            {
-                return null;
-            }
-            return StockManager.Current.FindStockSheetInfo(int_0);
+            return int_0 <= 0 ? null : StockManager.Current.FindStockSheetInfo(int_0);
         }
 
         public static bool IsStockUsedSheetId(int int_0)
@@ -335,12 +286,12 @@ namespace SteelsCAM.CadCam
                 DeductSheetStock(wpfcamCanvas_0, sheets);
             }
 
-            Common.ShowMessage(StockUpdateMessage(deduct), title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+            _ = Common.ShowMessage(StockUpdateMessage(deduct), title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
         internal static List<SheetInfo> GetSheetsPendingStockUpdate(CamCanvas canvas, bool currentSheetOnly)
         {
-            List<SheetInfo> sheets = new();
+            List<SheetInfo> sheets = [];
             if (currentSheetOnly)
             {
                 if (SheetHelper.LoadSheet(canvas.CurrentSheetName, out SheetInfo sheet) && sheet.StockSheetId > -1 && !sheet.IsStockSheetQtyUpdated)
@@ -372,14 +323,17 @@ namespace SteelsCAM.CadCam
             foreach (SheetInfo sheet in sheets)
             {
                 sheet.IsStockSheetQtyUpdated = true;
-                SheetHelper.SaveSheet(sheet);
+                _ = SheetHelper.SaveSheet(sheet);
             }
             canvas.IsStockSheetQtyUpdated = true;
         }
 
-        internal static string StockUpdateMessage(bool deducted) => CommonFunction.GetUIMessage(deducted
+        internal static string StockUpdateMessage(bool deducted)
+        {
+            return CommonFunction.GetUIMessage(deducted
             ? "SHEET_QUANTITY_IS_DEDUCTED_FROM_STOCK_MANAGEMENT"
             : "SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT");
+        }
 
         internal static DummyUsedSheetInfo smethod_7(CamCanvas wpfcamCanvas_0)
         {
@@ -391,14 +345,14 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            List<UsedPortionTool> list = (from usedPortionTool_0 in wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
-                                          select usedPortionTool_0.Clone() as UsedPortionTool).ToList();
-            List<RemnantHelper.Class2260> list_0 = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, wpfcamCanvas_0.GetCamShapes().ToList(), wpfcamCanvas_0.RemnantShapes, list);
+            List<UsedPortionTool> list = [.. from usedPortionTool_0 in wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
+                                          select usedPortionTool_0.Clone() as UsedPortionTool];
+            List<RemnantHelper.Class2260> list_0 = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list);
             if (list_0 != null && list_0.Count != 0)
             {
-                List<IDrawObject> list_1 = wpfcamCanvas_0.GetCamShapes().SelectMany((CAMShapeTool camshapeTool_0) => camshapeTool_0.GetDrawingObjects()).ToList();
-                List<CloseShapeTool> list2 = new();
-                List<StockUsedSheetInfo> list3 = new();
+                List<IDrawObject> list_1 = [.. wpfcamCanvas_0.GetCamShapes().SelectMany(camshapeTool_0 => camshapeTool_0.GetDrawingObjects())];
+                List<CloseShapeTool> list2 = [];
+                List<StockUsedSheetInfo> list3 = [];
                 for (int num = 0; num < list_0.Count; num++)
                 {
                     RemnantHelper.Class2260 @class = list_0[num];
@@ -410,38 +364,42 @@ namespace SteelsCAM.CadCam
                         continue;
                     }
                     RectangleF boundingBox = closeShapeTool_.BoundingBox;
-                    List<UsedPortionTool> list5 = new();
+                    List<UsedPortionTool> list5 = [];
                     List<UsedPortionTool> list6 = smethod_10(list_2, list_1);
                     if (list6 != null)
                     {
                         list5.AddRange(list6);
                     }
-                    StockUsedSheetInfo stockUsedSheetInfo = new();
-                    stockUsedSheetInfo.MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit;
-                    stockUsedSheetInfo.UsedPortionInfo = CreateUsedPortionInfo(list5);
-                    stockUsedSheetInfo.Height = boundingBox.Height.Round(2);
-                    stockUsedSheetInfo.Width = boundingBox.Width.Round(2);
-                    stockUsedSheetInfo.RemainingSheetBoundingBox = boundingBox;
+                    StockUsedSheetInfo stockUsedSheetInfo = new()
+                    {
+                        MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit,
+                        UsedPortionInfo = CreateUsedPortionInfo(list5),
+                        Height = boundingBox.Height.Round(2),
+                        Width = boundingBox.Width.Round(2),
+                        RemainingSheetBoundingBox = boundingBox
+                    };
                     StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
                     list3.Add(stockUsedSheetInfo2);
                     list2.Add(closeShapeTool_);
                     if (list4 != null && list4.Count > 0)
                     {
-                        list4.ForEach((RemnantHelper.Class2260 class2260_0) =>
+                        list4.ForEach(class2260_0 =>
                         {
-                            list_0.Remove(class2260_0);
+                            _ = list_0.Remove(class2260_0);
                         });
                     }
                     if (wpfcamCanvas_0.RemanantMarkingTexts.IsNullOrEmpty())
                     {
                         continue;
                     }
-                    stockUsedSheetInfo2.RemnantMarkingTexts = new List<RemnantTextMarkInfo>();
+                    stockUsedSheetInfo2.RemnantMarkingTexts = [];
                     foreach (TextMarkTool remanantMarkingText in wpfcamCanvas_0.RemanantMarkingTexts)
                     {
-                        RemnantTextMarkInfo remnantTextMarkInfo = new();
-                        remnantTextMarkInfo.TextInputParameter = remanantMarkingText.TextMarkToolParam.TextInputParameter;
-                        remnantTextMarkInfo.Location = remanantMarkingText.TextMarkToolParam.Location;
+                        RemnantTextMarkInfo remnantTextMarkInfo = new()
+                        {
+                            TextInputParameter = remanantMarkingText.TextMarkToolParam.TextInputParameter,
+                            Location = remanantMarkingText.TextMarkToolParam.Location
+                        };
                         RemnantTextMarkInfo item = remnantTextMarkInfo;
                         stockUsedSheetInfo2.RemnantMarkingTexts.Add(item);
                     }
@@ -459,11 +417,11 @@ namespace SteelsCAM.CadCam
                     SKRect bounds = remaining.TightBounds;
                     RectangleF rectangleF2 = new(bounds.Left, -bounds.Bottom, bounds.Width, bounds.Height);
                     UnitPoint unitPoint = new UnitPoint(0.0, 0.0) - new UnitPoint(rectangleF2.Left.RoundToThreePrecision(), rectangleF2.Top.RoundToThreePrecision());
-                    List<UsedPortionTool> list7 = list.ToList();
+                    List<UsedPortionTool> list7 = [.. list];
                     for (int num2 = 0; num2 < list7.Count; num2++)
                     {
                         UsedPortionTool usedPortionTool = list7[num2];
-                        if (!(usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.FirstOrDefault() is PolyLineTool polyLineTool))
+                        if (usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.FirstOrDefault() is not PolyLineTool polyLineTool)
                         {
                             continue;
                         }
@@ -516,23 +474,27 @@ namespace SteelsCAM.CadCam
                             num2--;
                         }
                     }
-                    StockUsedSheetInfo stockUsedSheetInfo3 = new();
-                    stockUsedSheetInfo3.MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit;
-                    stockUsedSheetInfo3.UsedPortionInfo = CreateUsedPortionInfo(list7);
-                    stockUsedSheetInfo3.Height = Math.Round(bounds.Height, 2);
-                    stockUsedSheetInfo3.Width = Math.Round(bounds.Width, 2);
+                    StockUsedSheetInfo stockUsedSheetInfo3 = new()
+                    {
+                        MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit,
+                        UsedPortionInfo = CreateUsedPortionInfo(list7),
+                        Height = Math.Round(bounds.Height, 2),
+                        Width = Math.Round(bounds.Width, 2)
+                    };
                     oldStockUsedSheetInfo = stockUsedSheetInfo3;
                 }
                 if (!wpfcamCanvas_0.RemanantMarkingTexts.IsNullOrEmpty())
                 {
-                    new RemnantTextMarkInfo();
+                    _ = new RemnantTextMarkInfo();
                 }
-                DummyUsedSheetInfo dummyUsedSheetInfo = new();
-                dummyUsedSheetInfo.SheetRectangle = new RectangleF(0.0, 0.0, wpfcamCanvas_0.Width, wpfcamCanvas_0.Height);
-                dummyUsedSheetInfo.ReusableCloseShapes = list2;
-                dummyUsedSheetInfo.LatestStockUsedSheetInfos = list3;
-                dummyUsedSheetInfo.OldStockUsedSheetInfo = oldStockUsedSheetInfo;
-                dummyUsedSheetInfo.RemnantMarkingTextInfos = wpfcamCanvas_0.RemanantMarkingTexts;
+                DummyUsedSheetInfo dummyUsedSheetInfo = new()
+                {
+                    SheetRectangle = new RectangleF(0.0, 0.0, wpfcamCanvas_0.Width, wpfcamCanvas_0.Height),
+                    ReusableCloseShapes = list2,
+                    LatestStockUsedSheetInfos = list3,
+                    OldStockUsedSheetInfo = oldStockUsedSheetInfo,
+                    RemnantMarkingTextInfos = wpfcamCanvas_0.RemanantMarkingTexts
+                };
                 return dummyUsedSheetInfo;
             }
             return null;
@@ -542,7 +504,7 @@ namespace SteelsCAM.CadCam
         {
             if (class2260_0 != null && list_0 != null && list_0.Count != 0 && list_0.Count != 1)
             {
-                List<RemnantHelper.Class2260> list = new();
+                List<RemnantHelper.Class2260> list = [];
                 {
                     foreach (RemnantHelper.Class2260 item in list_0)
                     {
@@ -563,7 +525,7 @@ namespace SteelsCAM.CadCam
 
         internal static List<UsedPortionTool> smethod_10(List<CloseShapeTool> list_0, List<IDrawObject> list_1)
         {
-            List<UsedPortionTool> list = new();
+            List<UsedPortionTool> list = [];
             double num = 1.0 * CommonConstants.MMScan;
             for (int i = 0; i < list_0.Count; i++)
             {

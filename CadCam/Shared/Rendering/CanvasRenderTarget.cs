@@ -9,32 +9,31 @@ using SnapPointType = SteelsCAM.CadCam.CommonEnums.SnapPointType;
 
 namespace SteelsCAM.CadCam.Rendering
 {
-    public class CanvasRenderTarget
+    public class CanvasRenderTarget(bool screen = false)
     {
         private DrawingContext frame;
 
-        internal bool UsesScreenColors { get; }
+        internal bool UsesScreenColors { get; } = screen;
         internal PixelSize Size { get; private set; }
         internal bool IsReady => Size.Width > 0 && Size.Height > 0;
         internal float StrokeWidth => CanvasViewport.IsValidScale(Transform.M11) ? 1f / Transform.M11 : 1f;
         public Matrix3x2 Transform { get; set; } = Matrix3x2.Identity;
         public DisplayBrushes DisplayBrush { get; private set; }
 
-        public CanvasRenderTarget(bool screen = false)
+        internal System.Numerics.Vector2 ToScreenPoint(double x, double y)
         {
-            UsesScreenColors = screen;
+            return CanvasViewport.ToScreenPoint(Transform, new System.Numerics.Vector2((float)x, (float)y));
         }
-
-        internal System.Numerics.Vector2 ToScreenPoint(double x, double y) =>
-            CanvasViewport.ToScreenPoint(Transform, new System.Numerics.Vector2((float)x, (float)y));
 
         internal void Resize(PixelSize size)
         {
             Size = size;
         }
 
-        public void InitializeDisplayBrushes(DisplayColors colors) =>
+        public void InitializeDisplayBrushes(DisplayColors colors)
+        {
             DisplayBrush = new DisplayBrushes(colors);
+        }
 
         internal void RenderFrame(RenderTargetBitmap target, Action draw)
         {
@@ -103,6 +102,21 @@ namespace SteelsCAM.CadCam.Rendering
             {
                 SnapPointType.OriginSnapPoint => colors.OriginPointColor,
                 SnapPointType.AcquiredSnapPoint => colors.AcquiredSnapPointColor,
+                SnapPointType.GridSnapPoint => throw new NotImplementedException(),
+                SnapPointType.CenterSnapPoint => throw new NotImplementedException(),
+                SnapPointType.DivisionSnapPoint => throw new NotImplementedException(),
+                SnapPointType.FromSnapPoint => throw new NotImplementedException(),
+                SnapPointType.IntersectSnapPoint => throw new NotImplementedException(),
+                SnapPointType.InsertionSnapPoint => throw new NotImplementedException(),
+                SnapPointType.MidPointSnapPoint => throw new NotImplementedException(),
+                SnapPointType.NearestSnapPoint => throw new NotImplementedException(),
+                SnapPointType.NodeSnapPoint => throw new NotImplementedException(),
+                SnapPointType.PerpendicularSnapPoint => throw new NotImplementedException(),
+                SnapPointType.QuadrantSnapPoint => throw new NotImplementedException(),
+                SnapPointType.TangentSnapPoint => throw new NotImplementedException(),
+                SnapPointType.VertexSnapPoint => throw new NotImplementedException(),
+                SnapPointType.TemporaryTrackSnapPoint => throw new NotImplementedException(),
+                SnapPointType.ExtensionSnapPoint => throw new NotImplementedException(),
                 _ => colors.SnapPointColor,
             };
             DrawMarker(geometry, color, CanvasMarkerGeometry.IsSnapPointFilled(type), x, y);

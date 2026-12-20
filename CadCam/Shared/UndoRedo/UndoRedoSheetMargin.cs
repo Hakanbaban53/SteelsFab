@@ -7,23 +7,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoSheetMargin : IUndoRedoBase
+    public class UndoRedoSheetMargin(CommonEnums.MarginType marginType_0, double double_0, double double_1) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private CommonEnums.MarginType _marginType { get; set; }
+        private CommonEnums.MarginType _marginType { get; set; } = marginType_0;
 
         [ProtoMember(2)]
-        private double _oldMarginValue { get; set; }
+        private double _oldMarginValue { get; set; } = double_0;
 
         [ProtoMember(3)]
-        private double _newMarginValue { get; set; }
-
-        public UndoRedoSheetMargin(CommonEnums.MarginType marginType_0, double double_0, double double_1)
-        {
-            _marginType = marginType_0;
-            _oldMarginValue = double_0;
-            _newMarginValue = double_1;
-        }
+        private double _newMarginValue { get; set; } = double_1;
 
         public static IEnumerable<UndoRedoSheetMargin> Changes(SheetMargins previous, SheetMargins next)
         {
@@ -47,20 +40,12 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            if (!method_0(canvas))
-            {
-                return false;
-            }
-            return method_1(canvas as CamCanvas);
+            return method_0(canvas) && method_1(canvas as CamCanvas);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
-            if (!method_0(canvas))
-            {
-                return false;
-            }
-            return method_2(canvas as CamCanvas);
+            return method_0(canvas) && method_2(canvas as CamCanvas);
         }
 
         private bool method_0(ICanvas icanvas_0)
@@ -69,11 +54,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             {
                 return false;
             }
-            if (!(icanvas_0 is CamCanvas))
-            {
-                return false;
-            }
-            return true;
+            return icanvas_0 is CamCanvas;
         }
 
         private bool method_1(CamCanvas wpfcamCanvas_0)

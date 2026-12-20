@@ -27,10 +27,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         private void btnOk_Click(object sender, RoutedEventArgs e)
         {
-            btnOk.Focus();
+            _ = btnOk.Focus();
             OnOkButtonClcik?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => OnCancelButtonClcik?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            OnCancelButtonClcik?.Invoke();
+        }
     }
 }

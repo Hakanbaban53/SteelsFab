@@ -31,11 +31,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new PolygonParameter(polygonParameter_0);
         }
 
-        private PolygonTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new PolygonParameter(unitPoint_0, 0.0, 0);
-        }
-
         public static PolygonTool GetPolygon(PolygonParameter polygonParameter_0)
         {
             return new PolygonTool(polygonParameter_0);
@@ -48,11 +43,7 @@ namespace SteelsCAM.CadCam
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
         {
-            if (PointToDraw != 0)
-            {
-                return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
-            }
-            return CommonEnums.eDrawObjectMouseDown.Continue;
+            return PointToDraw != 0 ? CommonEnums.eDrawObjectMouseDown.DoneRepeatNew : CommonEnums.eDrawObjectMouseDown.Continue;
         }
 
         public override CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
@@ -68,7 +59,7 @@ namespace SteelsCAM.CadCam
 
         public override void OnMouseMove(ICanvas canvas, UnitPoint point)
         {
-            PolygonParam.CenterPoint = PolygonParam.PolygonPoints[PolygonParam.PolygonPoints.Count - 1];
+            PolygonParam.CenterPoint = PolygonParam.PolygonPoints[^1];
             PolygonParam.Radius = PointHelper.Distance(PolygonParam.CenterPoint, point);
             PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, point);
             method_0(point);
@@ -85,7 +76,7 @@ namespace SteelsCAM.CadCam
             double[] array = new double[PolygonParam.Sides];
             double[] array2 = new double[PolygonParam.Sides];
             double num = Math.PI * 2.0 / PolygonParam.Sides;
-            double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(PolygonParam.PolygonPoints[PolygonParam.PolygonPoints.Count - 1], unitPoint_0, 0.0)) * Math.PI / 180.0;
+            double num2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(PolygonParam.PolygonPoints[^1], unitPoint_0, 0.0)) * Math.PI / 180.0;
             PolygonParam.PolygonPoints.Clear();
             for (int i = 0; i < PolygonParam.Sides; i++)
             {
@@ -106,7 +97,7 @@ namespace SteelsCAM.CadCam
         {
             PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, PolygonParam.PolygonPoints[0]);
             method_0(PolygonParam.PolygonPoints[0]);
-            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1).ToList(), closed: true);
+            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1)], closed: true);
         }
 
         public override string GetInfoAsString()
@@ -147,7 +138,7 @@ namespace SteelsCAM.CadCam
                     num2++;
                     continue;
                 }
-                return LineHelper.IsPointInLine(ShapeParam.Points[ShapeParam.Points.Length - 2], ShapeParam.Points[0], point, canvas.CoOrdinateSys.GetHitWidth());
+                return LineHelper.IsPointInLine(ShapeParam.Points[^2], ShapeParam.Points[0], point, canvas.CoOrdinateSys.GetHitWidth());
             }
             return true;
         }
@@ -202,17 +193,16 @@ namespace SteelsCAM.CadCam
                 sr.Write("G00 X" + PolygonParam.PolygonPoints[i - 1].X + " Y" + PolygonParam.PolygonPoints[i - 1].Y + " \n");
                 sr.Write("G01 X" + PolygonParam.PolygonPoints[i].X + " Y" + PolygonParam.PolygonPoints[i].Y + " \n");
             }
-            sr.Write("G00 X" + PolygonParam.PolygonPoints[PolygonParam.PolygonPoints.Count - 2].X + " Y" + PolygonParam.PolygonPoints[PolygonParam.PolygonPoints.Count - 2].Y + " \n");
+            sr.Write("G00 X" + PolygonParam.PolygonPoints[^2].X + " Y" + PolygonParam.PolygonPoints[^2].Y + " \n");
             sr.Write("G01 X" + PolygonParam.PolygonPoints[0].X + " Y" + PolygonParam.PolygonPoints[0].Y + " \n");
         }
 
         public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
         {
-            List<UnitPoint> list = new();
-            list.AddRange(ShapeParam.Points);
+            List<UnitPoint> list = [.. ShapeParam.Points];
             list.RemoveAt(list.Count - 1);
             list.Add(list.First());
-            return list.ToArray();
+            return [.. list];
         }
 
         public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -229,8 +219,8 @@ namespace SteelsCAM.CadCam
                 reference = PointHelper.GetScallingOffset(ShapeParam.Points[i - 1], scaleSize, referencePoint);
             }
             ShapeParam.Points = array;
-            PolygonParam.CenterPoint = array[array.Length - 1];
-            PolygonParam.Radius = PointHelper.Distance(array[array.Length - 1], array[0]);
+            PolygonParam.CenterPoint = array[^1];
+            PolygonParam.Radius = PointHelper.Distance(array[^1], array[0]);
         }
 
         public override void RotateShape(double degree, UnitPoint referencePoint)
@@ -243,18 +233,14 @@ namespace SteelsCAM.CadCam
                 reference = PointHelper.GetRotatedPoint(ShapeParam.Points[i], referencePoint, degree);
             }
             ShapeParam.Points = array;
-            PolygonParam.CenterPoint = array[array.Length - 1];
-            PolygonParam.Radius = PointHelper.Distance(array[array.Length - 1], array[0]);
+            PolygonParam.CenterPoint = array[^1];
+            PolygonParam.Radius = PointHelper.Distance(array[^1], array[0]);
         }
 
         public override IDrawObject Offset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape, bool canResolveLoops = true)
         {
             PolygonParameter polygonParameter = OffsetHelper.OffsetPolygon(PolygonParam, offsetBy, isInsideOffset);
-            if (!(polygonParameter.Radius <= 0.0))
-            {
-                return ShapeFactory.CreateShape(CommonEnums.eShape.Polygon, polygonParameter);
-            }
-            return null;
+            return !(polygonParameter.Radius <= 0.0) ? ShapeFactory.CreateShape(CommonEnums.eShape.Polygon, polygonParameter) : null;
         }
 
         public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
@@ -265,7 +251,7 @@ namespace SteelsCAM.CadCam
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
             UnitPoint[] points = PolygonParam.Points;
-            List<EndPointsInfo> result = new();
+            List<EndPointsInfo> result = [];
             if (points == null || points.Length < 3)
             {
                 return result;
@@ -292,12 +278,12 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint Minimum()
         {
-            return new UnitPoint(PolygonParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), PolygonParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(PolygonParam.Points.Min(unitPoint_0 => unitPoint_0.XWhole), PolygonParam.Points.Min(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override UnitPoint Maximum()
         {
-            return new UnitPoint(PolygonParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), PolygonParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+            return new UnitPoint(PolygonParam.Points.Max(unitPoint_0 => unitPoint_0.XWhole), PolygonParam.Points.Max(unitPoint_0 => unitPoint_0.YWhole));
         }
 
         public override EntityObject GetNetDXFEntity()
@@ -314,7 +300,7 @@ namespace SteelsCAM.CadCam
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Count() - 1);
@@ -331,7 +317,7 @@ namespace SteelsCAM.CadCam
             }
             if (snapPointSettings.MidPointSnapPointEnable)
             {
-                List<UnitPoint> list2 = PolygonParam.Points.Take(PolygonParam.Points.Count() - 1).ToList();
+                List<UnitPoint> list2 = [.. PolygonParam.Points.Take(PolygonParam.Points.Count() - 1)];
                 for (int i = 0; i < list2.Count; i++)
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(i, list2.Count);
@@ -376,7 +362,7 @@ namespace SteelsCAM.CadCam
 
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Count() - 1);
             foreach (UnitPoint item3 in enumerable)
             {
@@ -384,12 +370,12 @@ namespace SteelsCAM.CadCam
                 list.Add(item);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
-            list = new List<ISnapPoint>();
+            list = [];
             CenterSnapPoint item2 = new(this, PolygonParam.CenterPoint);
             list.Add(item2);
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
-            List<UnitPoint> list2 = PolygonParam.Points.Take(PolygonParam.Points.Count() - 1).ToList();
-            list = new List<ISnapPoint>();
+            List<UnitPoint> list2 = [.. PolygonParam.Points.Take(PolygonParam.Points.Count() - 1)];
+            list = [];
             for (int i = 0; i < list2.Count; i++)
             {
                 int nextIndex = ShapeHelper.GetNextIndex(i, list2.Count);

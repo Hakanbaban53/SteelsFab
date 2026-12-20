@@ -29,35 +29,18 @@ namespace SteelsCAM.CadCam
 
         public string MarkingGroupId
         {
-            get
-            {
-                return markingGroupId;
-            }
-            set
-            {
-                markingGroupId = value;
-            }
+            get => markingGroupId; set => markingGroupId = value;
         }
 
         public BevelObjects BevelObjects
         {
-            get
-            {
-                return mBevelObjects = (mBevelObjects == null) ? new BevelObjects() : mBevelObjects;
-            }
-            set
-            {
-                mBevelObjects = value;
-            }
+            get => mBevelObjects = mBevelObjects ?? new BevelObjects(); set => mBevelObjects = value;
         }
 
         [Browsable(false)]
         public bool IsSelected
         {
-            get
-            {
-                return mblnSelected;
-            }
+            get => mblnSelected;
             set
             {
                 if (mblnSelected != value)
@@ -69,76 +52,34 @@ namespace SteelsCAM.CadCam
 
         public virtual string Id
         {
-            get
-            {
-                return mId;
-            }
-            set
-            {
-                mId = value;
-            }
+            get => mId; set => mId = value;
         }
 
         public string FamilyId
         {
-            get
-            {
-                return mFamilyId;
-            }
-            set
-            {
-                mFamilyId = value;
-            }
+            get => mFamilyId; set => mFamilyId = value;
         }
 
         public int PointToEdit
         {
-            get
-            {
-                return mintPointToEdit;
-            }
-            set
-            {
-                mintPointToEdit = value;
-            }
+            get => mintPointToEdit; set => mintPointToEdit = value;
         }
 
         public int PointToDraw
         {
-            get
-            {
-                return mintPointToDraw;
-            }
-            set
-            {
-                mintPointToDraw = value;
-            }
+            get => mintPointToDraw; set => mintPointToDraw = value;
         }
 
         public int Angle
         {
-            get
-            {
-                return mAngle;
-            }
-            set
-            {
-                mAngle = value;
-            }
+            get => mAngle; set => mAngle = value;
         }
 
         public abstract bool IsCloseShape { get; }
 
         public bool ShowNodePoint
         {
-            get
-            {
-                return mShowNodePoint;
-            }
-            set
-            {
-                mShowNodePoint = value;
-            }
+            get => mShowNodePoint; set => mShowNodePoint = value;
         }
 
         public abstract CommonEnums.eShape ObjectType { get; }
@@ -159,12 +100,9 @@ namespace SteelsCAM.CadCam
 
         internal IEnumerable<IDrawObject> VisibleDxfObjects()
         {
-            if (IsDxfHidden)
-            {
-                return [];
-            }
-
-            return this switch
+            return IsDxfHidden
+                ? []
+                : this switch
             {
                 InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(child => child.VisibleDxfObjects()),
                 JoinTool join when !IsDxfHatch => join.JointToolParameter.DrawingObjects.SelectMany(child => child.VisibleDxfObjects()),
@@ -179,48 +117,33 @@ namespace SteelsCAM.CadCam
             {
                 CommonEnums.eOperationMode.Cutting => ProductionRole.Cut,
                 CommonEnums.eOperationMode.Marking => ProductionRole.Marking,
+                CommonEnums.eOperationMode.OpenShape => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.Loop => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.MicroJoint => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
                 _ => ProductionRole.Unspecified
             }
             : ProductionRole;
 
         public OperationInfo OperationMode
         {
-            get
-            {
-                return mOperationMode ?? (mOperationMode = new OperationInfo(CommonEnums.eOperationMode.Cutting));
-            }
+            get => mOperationMode ??= new OperationInfo(CommonEnums.eOperationMode.Cutting);
             set
             {
                 mOperationMode = value;
-                if (ShapeParam != null)
-                {
-                    ShapeParam.SetDirty(isDirty: true);
-                }
+                ShapeParam?.SetDirty(isDirty: true);
             }
         }
 
         public RTreeNode RTreeNode
         {
-            get
-            {
-                return _RTreeNode;
-            }
-            set
-            {
-                _RTreeNode = value;
-            }
+            get => _RTreeNode; set => _RTreeNode = value;
         }
 
         public CommonEnums.eShape ObjectTypePresentingFor
         {
-            get
-            {
-                return _objectTypePresentingFor;
-            }
-            set
-            {
-                _objectTypePresentingFor = value;
-            }
+            get => _objectTypePresentingFor; set => _objectTypePresentingFor = value;
         }
 
         public abstract List<EndPointsInfo> GetEndPointsInfo();
@@ -229,7 +152,7 @@ namespace SteelsCAM.CadCam
         {
             mId = GenerateNewID();
             mFamilyId = GenerateNewID();
-            mShowNodePoint = ObjectType != CommonEnums.eShape.CAMShape && ObjectType != CommonEnums.eShape.ClosedShape;
+            mShowNodePoint = ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.ClosedShape;
             OperationMode = new OperationInfo(CommonEnums.eOperationMode.Cutting);
             _objectTypePresentingFor = ObjectType;
         }
@@ -237,10 +160,7 @@ namespace SteelsCAM.CadCam
         [ProtoAfterDeserialization]
         private void OnProtoDeserialized()
         {
-            if (mlstParentObjects == null)
-            {
-                mlstParentObjects = new List<IDrawObject>();
-            }
+            mlstParentObjects ??= [];
         }
 
         public abstract EntityObject GetNetDXFEntity();
@@ -260,13 +180,10 @@ namespace SteelsCAM.CadCam
             try
             {
                 RectangleF bounds = GetBoundingRect();
-                if (bounds.IsEmpty || !double.IsFinite(bounds.Left) || !double.IsFinite(bounds.Top)
-                    || !double.IsFinite(bounds.Right) || !double.IsFinite(bounds.Bottom))
-                {
-                    return new Envelope();
-                }
-
-                return new Envelope(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom);
+                return bounds.IsEmpty || !double.IsFinite(bounds.Left) || !double.IsFinite(bounds.Top)
+                    || !double.IsFinite(bounds.Right) || !double.IsFinite(bounds.Bottom)
+                    ? new Envelope()
+                    : new Envelope(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom);
             }
             catch
             {
@@ -344,16 +261,12 @@ namespace SteelsCAM.CadCam
 
         protected string GetMarkgroupIdInCommentFormat(string mGroupId)
         {
-            if (string.IsNullOrEmpty(mGroupId))
-            {
-                return string.Empty;
-            }
-            return string.Format("{0}|{1}", "MarkGroupId", mGroupId);
+            return string.IsNullOrEmpty(mGroupId) ? string.Empty : string.Format("{0}|{1}", "MarkGroupId", mGroupId);
         }
 
         public virtual void DrawDx(CanvasRenderTarget target, ICanvas canvas)
         {
-            if (ShapeParam.HasEmptyPoint || IsDxfHidden && canvas is CadCanvas)
+            if (ShapeParam.HasEmptyPoint || (IsDxfHidden && canvas is CadCanvas))
             {
                 return;
             }
@@ -402,7 +315,7 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                if (!(canvas is CamCanvas))
+                if (canvas is not CamCanvas)
                 {
                     return;
                 }
@@ -432,7 +345,7 @@ namespace SteelsCAM.CadCam
 
         public virtual void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, ShapeParam.Points.ToList(), IsCloseShape);
+            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. ShapeParam.Points], IsCloseShape);
         }
 
         protected bool CanDrawCADSnapPoints(CadCanvas cadCanvas)
@@ -441,31 +354,19 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (cadCanvas.DataModel.SelectedCount < 100)
-            {
-                return cadCanvas.MCommandHelper.LstCopy.Count < 100;
-            }
-            return false;
+            return cadCanvas.DataModel.SelectedCount < 100 && cadCanvas.MCommandHelper.LstCopy.Count < 100;
         }
 
         public bool CanDrawCADSnapPointsForCurrentObject()
         {
-            if (!(this is ErrorTool) && !(this is ContourErrorTool))
-            {
-                return true;
-            }
-            return false;
+            return this is not ErrorTool and not ContourErrorTool;
         }
 
         private bool CanDrawCAMSnapPointsForCurrentObject(CamCanvas camCanvas)
         {
             if (this is CompositeDimensionTool)
             {
-                if (this == camCanvas.NewDrawingObject)
-                {
-                    return false;
-                }
-                return true;
+                return this != camCanvas.NewDrawingObject;
             }
             return false;
         }
@@ -492,13 +393,13 @@ namespace SteelsCAM.CadCam
 
         protected virtual List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 UnitPoint[] points = ShapeParam.Points;
                 foreach (UnitPoint currentPoint in points)
                 {
-                    if (!list.Exists((ISnapPoint x) => x.SnapPoint.EqualsInPrecision4(currentPoint)))
+                    if (!list.Exists(x => x.SnapPoint.EqualsInPrecision4(currentPoint)))
                     {
                         list.Add(new VertextSnapPoint(this, currentPoint));
                     }
@@ -510,11 +411,11 @@ namespace SteelsCAM.CadCam
 
         protected virtual void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             UnitPoint[] points = ShapeParam.Points;
             foreach (UnitPoint currentPoint in points)
             {
-                if (!list.Exists((ISnapPoint x) => x.SnapPoint.EqualsInPrecision4(currentPoint)))
+                if (!list.Exists(x => x.SnapPoint.EqualsInPrecision4(currentPoint)))
                 {
                     list.Add(new VertextSnapPoint(this, currentPoint));
                 }
@@ -524,7 +425,7 @@ namespace SteelsCAM.CadCam
 
         protected virtual List<ISnapPoint> CalculateIntersectingSnapPoints(ICanvas canvas, UnitPoint mousePoint)
         {
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             IEnumerable<IDrawObject> mouseHoverObjects = canvas.DataModel.MouseHoverObjects;
             if (!mouseHoverObjects.IsNullOrEmpty() && mouseHoverObjects.Count() > 1)
             {
@@ -559,7 +460,7 @@ namespace SteelsCAM.CadCam
         public virtual void OnMouseMove(ICanvas canvas, UnitPoint point)
         {
             CommonCanvas wPFCommonCanvas = (CommonCanvas)canvas;
-            if (!(wPFCommonCanvas.CurrentCommand is DrawCommand) && !(wPFCommonCanvas.CurrentCommand is TextCommand))
+            if (wPFCommonCanvas.CurrentCommand is not DrawCommand and not TextCommand)
             {
                 ShapeParam.SetPoint(PointToEdit, point);
             }
@@ -572,7 +473,7 @@ namespace SteelsCAM.CadCam
         public virtual CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
         {
             CommonCanvas wPFCommonCanvas = (CommonCanvas)canvas;
-            if (!(wPFCommonCanvas.CurrentCommand is DrawCommand) && !(wPFCommonCanvas.CurrentCommand is TextCommand))
+            if (wPFCommonCanvas.CurrentCommand is not DrawCommand and not TextCommand)
             {
                 if (PointToEdit == -1)
                 {
@@ -733,10 +634,7 @@ namespace SteelsCAM.CadCam
 
         protected void SetDirty()
         {
-            if (ShapeParam != null)
-            {
-                ShapeParam.SetDirty(isDirty: true);
-            }
+            ShapeParam?.SetDirty(isDirty: true);
         }
 
         public void SetMouseHover(bool isTrue)
@@ -748,7 +646,7 @@ namespace SteelsCAM.CadCam
         {
             if (ShapeParam.Layer != null)
             {
-                ShapeParam.Layer.SelectedObjects.Add(this);
+                _ = ShapeParam.Layer.SelectedObjects.Add(this);
                 ShapeParam.Layer.IsSelectionDirty = true;
             }
         }
@@ -757,7 +655,7 @@ namespace SteelsCAM.CadCam
         {
             if (ShapeParam.Layer != null)
             {
-                ShapeParam.Layer.SelectedObjects.Remove(this);
+                _ = ShapeParam.Layer.SelectedObjects.Remove(this);
                 ShapeParam.Layer.IsSelectionDirty = true;
             }
         }
@@ -769,7 +667,7 @@ namespace SteelsCAM.CadCam
 
         public void ClearParentObjects()
         {
-            mlstParentObjects = new List<IDrawObject>();
+            mlstParentObjects = [];
         }
 
         public void UpdateInRTreeDirect()
@@ -804,7 +702,7 @@ namespace SteelsCAM.CadCam
             }
             if (excludeTargetDrawingObject)
             {
-                list.Remove(this);
+                _ = list.Remove(this);
             }
             return list;
         }
@@ -812,10 +710,7 @@ namespace SteelsCAM.CadCam
         public void SetOperationMode(CommonEnums.eOperationMode operationMode)
         {
             OperationMode.Mode = operationMode;
-            if (ShapeParam != null)
-            {
-                ShapeParam.SetDirty(isDirty: true);
-            }
+            ShapeParam?.SetDirty(isDirty: true);
         }
 
         internal void AssignProductionRole(ProductionRole role)
@@ -825,6 +720,9 @@ namespace SteelsCAM.CadCam
             {
                 ProductionRole.Cut => CommonEnums.eOperationMode.Cutting,
                 ProductionRole.Marking => CommonEnums.eOperationMode.Marking,
+                ProductionRole.Unspecified => throw new NotImplementedException(),
+                ProductionRole.Auxiliary => throw new NotImplementedException(),
+                ProductionRole.Excluded => throw new NotImplementedException(),
                 _ => OperationMode.Mode
             });
         }

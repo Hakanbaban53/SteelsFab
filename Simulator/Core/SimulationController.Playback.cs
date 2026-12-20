@@ -14,8 +14,10 @@ namespace SteelsCAM.Simulator
     {
         private readonly SimulationPlaybackClock playbackClock = new(TimeProvider.System);
 
-        private static TimeSpan PlaybackTime(double seconds) =>
-            TimeSpan.FromTicks((long)Math.Round(seconds * TimeSpan.TicksPerSecond));
+        private static TimeSpan PlaybackTime(double seconds)
+        {
+            return TimeSpan.FromTicks((long)Math.Round(seconds * TimeSpan.TicksPerSecond));
+        }
 
         private int PlaybackLine { get; set; }
         private PlaybackSound CurrentProcess { get; set; }
@@ -38,8 +40,10 @@ namespace SteelsCAM.Simulator
 
         private readonly record struct TraceMesh(SceneMesh Mesh, CommonEnums.eOperationMode? Operation, bool RetainBuffer = false);
 
-        private void SynchronizeAudio() =>
+        private void SynchronizeAudio()
+        {
             audioMixer.SetPlaying(playbackState == PlaybackState.Playing && playbackControls.btnMute.IsChecked != true);
+        }
 
         private void SetPlaybackState(PlaybackState state)
         {
@@ -49,6 +53,7 @@ namespace SteelsCAM.Simulator
             {
                 PlaybackState.Playing => "Pause",
                 PlaybackState.Paused => "Resume",
+                PlaybackState.Ready => throw new NotImplementedException(),
                 _ => "Play"
             }];
             SynchronizeAudio();
@@ -136,7 +141,10 @@ namespace SteelsCAM.Simulator
             }
         }
 
-        private void RemovePlaybackClock() => playbackClock.Seek(TimeSpan.Zero);
+        private void RemovePlaybackClock()
+        {
+            playbackClock.Seek(TimeSpan.Zero);
+        }
 
         private Point torchPosition;
         private double torchDepth = 3;
@@ -182,12 +190,12 @@ namespace SteelsCAM.Simulator
         {
             double spacing = UnitScale * double_20;
             DrawingMotion[][] motions = document.Motions;
-            tracePoints = motions.Select(contour => contour.Select(motion => motion.Sample(spacing)).ToArray()).ToArray();
-            torchPaths = tracePoints.Select(contour => new StreamGeometry[contour.Length]).ToArray();
+            tracePoints = [.. motions.Select(contour => contour.Select(motion => motion.Sample(spacing)).ToArray())];
+            torchPaths = [.. tracePoints.Select(contour => new StreamGeometry[contour.Length])];
             contourStep = null;
             contourTail = [];
             InvalidateTraceMaterials();
-            traceBlocks = tracePoints.Select(contour => new TraceMesh[(contour.Length + TraceBlockSize - 1) / TraceBlockSize][]).ToArray();
+            traceBlocks = [.. tracePoints.Select(contour => new TraceMesh[(contour.Length + TraceBlockSize - 1) / TraceBlockSize][])];
             viewPort.BufferScope = traceBlocks;
             piercings = new SceneMesh[motions.Length];
             for (int contour = 0; contour < motions.Length; contour++)
@@ -209,7 +217,7 @@ namespace SteelsCAM.Simulator
 
         private TraceMesh[] BuildTraceRange(int contour, int start, int count, bool retainBuffer = false)
         {
-            List<TraceMesh> group = new();
+            List<TraceMesh> group = [];
             IEnumerable<IGrouping<CommonEnums.eOperationMode, int>> pathsByMode = Enumerable.Range(start, count)
                 .Where(segment => document.Motions[contour][segment].Operation != CommonEnums.eOperationMode.CommoncutIgnore)
                 .GroupBy(segment => document.Motions[contour][segment].Operation);
@@ -221,7 +229,7 @@ namespace SteelsCAM.Simulator
                     group.Add(new TraceMesh(mesh, paths.Key, retainBuffer));
                 }
             }
-            return group.ToArray();
+            return [.. group];
         }
 
         private TraceMesh[] GetTraceBlock(int contour, int block)
@@ -304,8 +312,10 @@ namespace SteelsCAM.Simulator
                 DynamicBufferOwner: dynamicBufferOwner);
         }
 
-        internal static bool ShowsSheetDrawing(ViewportCamera camera, double sheetTopZ) =>
-            camera.OrthographicWidth > 0 ? camera.Look.Z < 0 : camera.Position.Z > sheetTopZ;
+        internal static bool ShowsSheetDrawing(ViewportCamera camera, double sheetTopZ)
+        {
+            return camera.OrthographicWidth > 0 ? camera.Look.Z < 0 : camera.Position.Z > sheetTopZ;
+        }
 
         private void UpdateSceneMeshes()
         {
@@ -318,9 +328,9 @@ namespace SteelsCAM.Simulator
             viewPort.AmbientLight = SimulationTorch.Model.Ambient;
             if (class59_0 != null)
             {
-                (double X, double Y, double Z) contact = class59_0.TorchOffset;
-                Avalonia.Vector offset = SimulationTorch.BodyOffsetAtContact(contact.Z - SheetTopZ, TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle);
-                Vector3 position = new((float)(contact.X + offset.X), (float)(contact.Y + offset.Y), (float)contact.Z);
+                (double X, double Y, double Z) = class59_0.TorchOffset;
+                Avalonia.Vector offset = SimulationTorch.BodyOffsetAtContact(Z - SheetTopZ, TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle);
+                Vector3 position = new((float)(X + offset.X), (float)(Y + offset.Y), (float)Z);
                 SimulationTorch.Model.AddToScene(meshes, lights, position,
                     TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle, HasVisibleBeam, SheetTopZ, TorchBeamDiameter);
             }

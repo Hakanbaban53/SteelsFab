@@ -5,37 +5,21 @@ namespace SteelsCAM.CadCam
     public class OverlapErrorToolData : ErrorToolData
     {
         [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
         private UnitPoint unitPoint_0;
 
+        [field: CompilerGenerated]
         public bool IsFullOverlap
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UnitPoint TargetPoint
         {
             [CompilerGenerated]
-            get
-            {
-                return unitPoint_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                unitPoint_0 = value;
-            }
+            get => unitPoint_0; [CompilerGenerated]
+            set => unitPoint_0 = value;
         }
 
         public OverlapErrorToolData(bool bool_1, UnitPoint unitPoint_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1)

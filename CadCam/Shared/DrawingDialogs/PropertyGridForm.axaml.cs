@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is TextBox field &&
                 this.IsVisualAncestorOf(field))
             {
-                Dispatcher.UIThread.Post(() => field.BringIntoView(), DispatcherPriority.Loaded);
+                Dispatcher.UIThread.Post(field.BringIntoView, DispatcherPriority.Loaded);
             }
         }
 
@@ -129,8 +129,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return true;
         }
 
-        private void btnApply_Click(object sender, RoutedEventArgs e) => Accept();
+        private void btnApply_Click(object sender, RoutedEventArgs e)
+        {
+            _ = Accept();
+        }
 
-        private void btnNo_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnNo_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
     }
 }

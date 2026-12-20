@@ -32,11 +32,7 @@ internal class Class208
 
     internal static double smethod_2(bool bool_0)
     {
-        if (bool_0)
-        {
-            return 0.3 * CommonConstants.MMScan;
-        }
-        return 0.1 * CommonConstants.MMScan;
+        return bool_0 ? 0.3 * CommonConstants.MMScan : 0.1 * CommonConstants.MMScan;
     }
 
     internal static LeadFormulaOutput smethod_3(Class209 class209_0)
@@ -45,11 +41,7 @@ internal class Class208
         {
             return null;
         }
-        if (class209_0.Boolean_0)
-        {
-            return smethod_8(class209_0);
-        }
-        return smethod_11(class209_0);
+        return class209_0.Boolean_0 ? smethod_8(class209_0) : smethod_11(class209_0);
     }
 
     internal static LeadFormulaOutput smethod_4(Class209 class209_0)
@@ -58,11 +50,7 @@ internal class Class208
         {
             return null;
         }
-        if (class209_0.Boolean_0)
-        {
-            return smethod_9(class209_0);
-        }
-        return smethod_12(class209_0);
+        return class209_0.Boolean_0 ? smethod_9(class209_0) : smethod_12(class209_0);
     }
 
     internal static LeadFormulaOutput smethod_5(Class209 class209_0)
@@ -71,11 +59,7 @@ internal class Class208
         {
             return null;
         }
-        if (class209_0.Boolean_0)
-        {
-            return smethod_10(class209_0);
-        }
-        return smethod_13(class209_0);
+        return class209_0.Boolean_0 ? smethod_10(class209_0) : smethod_13(class209_0);
     }
 
     internal static double smethod_6(Configuration configuration_0, bool bool_0)
@@ -101,8 +85,10 @@ internal class Class208
                 num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
                 break;
         }
-        LeadFormulaOutput leadFormulaOutput = new();
-        leadFormulaOutput.LeadIn = new LeadMeasurement(num, num2);
+        LeadFormulaOutput leadFormulaOutput = new()
+        {
+            LeadIn = new LeadMeasurement(num, num2)
+        };
         return leadFormulaOutput;
     }
 
@@ -129,8 +115,10 @@ internal class Class208
             num2 = 0.0;
             num = 0.0;
         }
-        LeadFormulaOutput leadFormulaOutput = new();
-        leadFormulaOutput.LeadOut = new LeadMeasurement(num, num2);
+        LeadFormulaOutput leadFormulaOutput = new()
+        {
+            LeadOut = new LeadMeasurement(num, num2)
+        };
         return leadFormulaOutput;
     }
 
@@ -180,9 +168,11 @@ internal class Class208
             num4 = 0.0;
             num3 = 0.0;
         }
-        LeadFormulaOutput leadFormulaOutput = new();
-        leadFormulaOutput.LeadIn = new LeadMeasurement(num, num2);
-        leadFormulaOutput.LeadOut = new LeadMeasurement(num3, num4);
+        LeadFormulaOutput leadFormulaOutput = new()
+        {
+            LeadIn = new LeadMeasurement(num, num2),
+            LeadOut = new LeadMeasurement(num3, num4)
+        };
         return leadFormulaOutput;
     }
 
@@ -225,8 +215,10 @@ internal class Class208
                 }
                 break;
         }
-        LeadFormulaOutput leadFormulaOutput = new();
-        leadFormulaOutput.LeadIn = new LeadMeasurement(num, num2);
+        LeadFormulaOutput leadFormulaOutput = new()
+        {
+            LeadIn = new LeadMeasurement(num, num2)
+        };
         return leadFormulaOutput;
     }
 
@@ -251,8 +243,10 @@ internal class Class208
             num2 = 0.0;
             num = 0.0;
         }
-        LeadFormulaOutput leadFormulaOutput = new();
-        leadFormulaOutput.LeadOut = new LeadMeasurement(num, num2);
+        LeadFormulaOutput leadFormulaOutput = new()
+        {
+            LeadOut = new LeadMeasurement(num, num2)
+        };
         return leadFormulaOutput;
     }
 
@@ -343,9 +337,11 @@ internal class Class208
             num4 = 0.0;
             num3 = 0.0;
         }
-        LeadFormulaOutput leadFormulaOutput = new();
-        leadFormulaOutput.LeadIn = new LeadMeasurement(num, num2);
-        leadFormulaOutput.LeadOut = new LeadMeasurement(num3, num4);
+        LeadFormulaOutput leadFormulaOutput = new()
+        {
+            LeadIn = new LeadMeasurement(num, num2),
+            LeadOut = new LeadMeasurement(num3, num4)
+        };
         return leadFormulaOutput;
     }
 
@@ -355,19 +351,13 @@ internal class Class208
         {
             return 0.0;
         }
-        switch (idrawObject_0.ObjectType)
+        return idrawObject_0.ObjectType switch
         {
-            default:
-                return 0.0;
-            case CommonEnums.eShape.Curve:
-                return (idrawObject_0.ShapeParam as CurveParameter).Radius;
-            case CommonEnums.eShape.Arc3:
-                return (idrawObject_0.ShapeParam as Arc3Parameter).Radius;
-            case CommonEnums.eShape.Circle:
-                return (idrawObject_0.ShapeParam as CircleParameter).Radius;
-            case CommonEnums.eShape.Arc:
-            case CommonEnums.eShape.Arc2:
-                return (idrawObject_0.ShapeParam as ArcParameter).Radius;
-        }
+            CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).Radius,
+            CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).Radius,
+            CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).Radius,
+            CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).Radius,
+            _ => 0.0,
+        };
     }
 }

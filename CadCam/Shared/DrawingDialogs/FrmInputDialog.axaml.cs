@@ -33,7 +33,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return IsOkClicked;
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
 
         private void btnApply_Click(object sender, RoutedEventArgs e)
         {
@@ -46,7 +49,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Close();
         }
 
-        private void Window_Loaded(object sender, EventArgs e) => PropInputDialog.FocusFirstEditor();
+        private void Window_Loaded(object sender, EventArgs e)
+        {
+            PropInputDialog.FocusFirstEditor();
+        }
 
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {

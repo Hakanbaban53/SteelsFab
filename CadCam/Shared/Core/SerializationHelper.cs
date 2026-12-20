@@ -47,13 +47,13 @@ namespace SteelsCAM.CadCam
                     }
                     catch (Exception)
                     {
-                        fileStream.Seek(0L, SeekOrigin.Begin);
+                        _ = fileStream.Seek(0L, SeekOrigin.Begin);
                         result = (T)new BinaryFormatter { Binder = LegacyDrawingBinder.Instance }.Deserialize(fileStream);
                     }
                 }
                 else
                 {
-                    fileStream.Seek(0L, SeekOrigin.Begin);
+                    _ = fileStream.Seek(0L, SeekOrigin.Begin);
                     result = (T)new BinaryFormatter { Binder = LegacyDrawingBinder.Instance }.Deserialize(fileStream);
                 }
                 fileStream.Close();

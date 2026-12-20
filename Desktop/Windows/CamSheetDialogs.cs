@@ -196,10 +196,10 @@ namespace SteelsCAM.Desktop
             finally
             {
                 form.IsEnabled = true;
-                previousFocus?.Focus();
+                _ = (previousFocus?.Focus());
             }
 
-            await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning);
+            _ = await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning);
             return false;
         }
     }

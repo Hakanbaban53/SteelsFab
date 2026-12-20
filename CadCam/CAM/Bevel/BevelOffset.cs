@@ -14,57 +14,30 @@ namespace SteelsCAM.CadCam.ShapeHelpers
     {
         public static CommonCanvas CurrentCanvas;
 
-        private static bool bool_0 = false;
+        private static readonly bool bool_0 = false;
 
-        [CompilerGenerated]
-        private static bool bool_1;
-
-        [CompilerGenerated]
-        private static bool bool_2;
-
-        [CompilerGenerated]
-        private static DataTable dataTable_0;
-
+        [field: CompilerGenerated]
         public static bool IsTopBevelProper
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public static bool IsBottomBevelProper
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         private static DataTable MaterialThicknessDetails
         {
             [CompilerGenerated]
-            get
-            {
-                return dataTable_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                dataTable_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public static bool ApplyBevelOffset(CAMShapeTool camshapeTool_0, bool bool_3, bool bool_4)
@@ -105,7 +78,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             IsTopBevelProper = false;
             IsBottomBevelProper = false;
-            if (closeShapeTool_0.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null))
+            if (closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null))
             {
                 CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true);
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
@@ -190,7 +163,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return;
             }
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             foreach (IDrawObject item in drawingObjects)
             {
                 BevelObjects bevelObjects = item.BevelObjects;
@@ -271,7 +244,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private static bool smethod_3(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0)
         {
             bool result = false;
-            List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => !idrawObject_0.ShapeParam.IsGeneratedObject()).ToList();
+            List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGeneratedObject())];
             bool flag = false;
             foreach (IDrawObject item in list)
             {
@@ -320,10 +293,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             switch (bevelCuttingType_0)
             {
                 case BevelCuttingType.Top:
-                    result = closeShapeTool_0.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && idrawObject_0.ShapeParam.Bevel.TopHeight > 0.0);
+                    result = closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && idrawObject_0.ShapeParam.Bevel.TopHeight > 0.0);
                     break;
                 case BevelCuttingType.Bottom:
-                    result = closeShapeTool_0.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null && idrawObject_0.ShapeParam.Bevel.BottomHeight > 0.0);
+                    result = closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && idrawObject_0.ShapeParam.Bevel.BottomHeight > 0.0);
                     break;
             }
             return result;
@@ -331,17 +304,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_4(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0)
         {
-            List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null).ToList();
+            List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null)];
             if (list.Count <= 1)
             {
                 return false;
             }
-            if (BevelShapeHelper.bool_0 && closeShapeTool_0.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.IsGenerated && idrawObject_0.ShapeParam.Bevel == null))
+            if (BevelShapeHelper.bool_0 && closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.IsGenerated && idrawObject_0.ShapeParam.Bevel == null))
             {
                 return false;
             }
-            List<IDrawObject> source = closeShapeTool_0.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => !idrawObject_0.ShapeParam.IsGenerated).ToList();
-            if (source.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel == null))
+            List<IDrawObject> source = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGenerated)];
+            if (source.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel == null))
             {
                 return false;
             }
@@ -351,44 +324,44 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return false;
                 case BevelCuttingType.Top:
                     {
-                        if (source.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel.TopAngle == 0.0 || idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0))
+                        if (source.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel.TopAngle == 0.0 || idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0))
                         {
                             return false;
                         }
-                        List<double> list4 = (from idrawObject_0 in list
+                        List<double> list4 = [.. (from idrawObject_0 in list
                                               select idrawObject_0.ShapeParam.Bevel.TopHeight into double_0
                                               where double_0 > 0.0
-                                              select double_0).Distinct().ToList();
+                                              select double_0).Distinct()];
                         bool result;
                         if (!(result = list4.Count <= 1))
                         {
                             return result;
                         }
-                        List<double> list5 = (from idrawObject_0 in list
+                        List<double> list5 = [.. (from idrawObject_0 in list
                                               select idrawObject_0.ShapeParam.Bevel.TopAngle into double_0
                                               where double_0 > 0.0
-                                              select double_0).Distinct().ToList();
+                                              select double_0).Distinct()];
                         return result = list5.Count <= 1;
                     }
                 case BevelCuttingType.Bottom:
                     {
-                        if (source.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel.BottomAngle == 0.0 || idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0))
+                        if (source.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel.BottomAngle == 0.0 || idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0))
                         {
                             return false;
                         }
-                        List<double> list2 = (from idrawObject_0 in list
+                        List<double> list2 = [.. (from idrawObject_0 in list
                                               select idrawObject_0.ShapeParam.Bevel.BottomHeight into double_0
                                               where double_0 > 0.0
-                                              select double_0).Distinct().ToList();
+                                              select double_0).Distinct()];
                         bool result;
                         if (!(result = list2.Count <= 1))
                         {
                             return result;
                         }
-                        List<double> list3 = (from idrawObject_0 in list
+                        List<double> list3 = [.. (from idrawObject_0 in list
                                               select idrawObject_0.ShapeParam.Bevel.BottomAngle into double_0
                                               where double_0 > 0.0
-                                              select double_0).Distinct().ToList();
+                                              select double_0).Distinct()];
                         return result = list3.Count <= 1;
                     }
             }
@@ -466,11 +439,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num = double_1 / Math.Cos(ConversionHelper.DegressToRadians(double_0));
                 DataRow[] array = MaterialThicknessDetails.Select("Thickness >= " + num.ToString(CultureInfo.InvariantCulture));
-                if (array != null && array.Count() != 0)
-                {
-                    return array.First()["CuttingSpeed"].ConvertToDoubleSafe();
-                }
-                return MaterialThicknessDetails.Rows[MaterialThicknessDetails.Rows.Count - 1]["CuttingSpeed"].ConvertToDoubleSafe();
+                return array != null && array.Count() != 0
+                    ? array.First()["CuttingSpeed"].ConvertToDoubleSafe()
+                    : MaterialThicknessDetails.Rows[^1]["CuttingSpeed"].ConvertToDoubleSafe();
             }
             return -1.0;
         }
@@ -501,7 +472,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     closeShapeTool_0.IsBottomBevelDirty = closeShapeTool_1.IsBottomBevelDirty;
                     break;
             }
-            List<IDrawObject> list = new();
+            List<IDrawObject> list = [];
             IDrawObject idrawObject_ = null;
             using (List<IDrawObject>.Enumerator enumerator = closeShapeTool_1.CloseShapeParam.DrawingObjects.GetEnumerator())
             {
@@ -510,8 +481,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     Func<IDrawObject, bool> func = null;
                     IDrawObject idrawObject_2 = enumerator.Current;
                     List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-                    func = (IDrawObject drawObject2) => drawObject2.Id == idrawObject_2.Id;
-                    IDrawObject drawObject = drawingObjects.Where(func).FirstOrDefault();
+                    func = drawObject2 => drawObject2.Id == idrawObject_2.Id;
+                    IDrawObject drawObject = drawingObjects.FirstOrDefault(func);
                     if (drawObject == null)
                     {
                         if (idrawObject_2.BevelObjects == null)
@@ -554,7 +525,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             drawObject.BevelObjects.TopBevelAttachedObjects = null;
                             if (drawObject.BevelObjects.TopBevelAttachedObjects == null)
                             {
-                                drawObject.BevelObjects.TopBevelAttachedObjects = new List<IDrawObject>();
+                                drawObject.BevelObjects.TopBevelAttachedObjects = [];
                             }
                             smethod_8(drawObject, list, bevelCuttingType_0);
                             drawObject.BevelObjects.TopBevelObject = idrawObject_2.BevelObjects.TopBevelObject;
@@ -571,7 +542,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             drawObject.BevelObjects.BottomBevelAttachedObjects = null;
                             if (drawObject.BevelObjects.BottomBevelAttachedObjects == null)
                             {
-                                drawObject.BevelObjects.BottomBevelAttachedObjects = new List<IDrawObject>();
+                                drawObject.BevelObjects.BottomBevelAttachedObjects = [];
                             }
                             smethod_8(drawObject, list, bevelCuttingType_0);
                             drawObject.BevelObjects.BottomBevelObject = idrawObject_2.BevelObjects.BottomBevelObject;
@@ -605,9 +576,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static CloseShapeTool smethod_9(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, bool bool_3, bool bool_5, bool bool_6)
         {
-            OffsetShape offsetShape = new();
-            offsetShape.OffsetBy = -1.0;
-            offsetShape.OffsetInside = bool_3;
+            OffsetShape offsetShape = new()
+            {
+                OffsetBy = -1.0,
+                OffsetInside = bool_3
+            };
             OffsetShape offsetShape_ = offsetShape;
             CloseShapeTool closeShapeTool_1 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
             ShapeHelper.BevelOffsetCloseShape(bevelCuttingType_0, ref closeShapeTool_1, offsetShape_, bool_5, bool_6);
@@ -683,7 +656,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(list.ToList());
             }
-            LoopHelper.DeleteLoopsAutomaticIncludingBevel(closeShapeTool_0);
+            _ = LoopHelper.DeleteLoopsAutomaticIncludingBevel(closeShapeTool_0);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, eArc3PDirection_, bool_0: true);
             if (list != null)
             {
@@ -720,9 +693,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             try
             {
-                if (closeShapeTool_0.CloseShapeParam.DrawingObjects.Any((IDrawObject idrawObject_0) => idrawObject_0.ShapeParam.Bevel != null))
+                if (closeShapeTool_0.CloseShapeParam.DrawingObjects.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null))
                 {
-                    closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach((IDrawObject idrawObject_0) =>
+                    closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                     {
                         if (idrawObject_0.BevelObjects != null)
                         {
@@ -806,7 +779,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static Dictionary<CloseShapeTool, List<IDrawObject>> smethod_15(CAMShapeTool camshapeTool_0, List<string> list_0)
         {
-            Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = new();
+            Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = [];
             using List<string>.Enumerator enumerator = list_0.GetEnumerator();
             while (enumerator.MoveNext())
             {
@@ -814,14 +787,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 string string_0 = enumerator.Current;
                 CloseShapeTool closeShapeTool = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                func = (IDrawObject idrawObject_0) => idrawObject_0.Id == string_0;
-                IDrawObject drawObject = drawingObjects.Where(func).FirstOrDefault();
+                func = idrawObject_0 => idrawObject_0.Id == string_0;
+                IDrawObject drawObject = drawingObjects.FirstOrDefault(func);
                 if (drawObject == null)
                 {
                     closeShapeTool = null;
                     foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
                     {
-                        drawObject = closedShapeInnerObject.CloseShapeParam.DrawingObjects.Where((IDrawObject idrawObject_0) => idrawObject_0.Id == string_0).FirstOrDefault();
+                        drawObject = closedShapeInnerObject.CloseShapeParam.DrawingObjects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == string_0);
                         if (drawObject != null)
                         {
                             closeShapeTool = closedShapeInnerObject;
@@ -833,7 +806,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     if (!dictionary.ContainsKey(closeShapeTool))
                     {
-                        dictionary.Add(closeShapeTool, new List<IDrawObject> { drawObject });
+                        dictionary.Add(closeShapeTool, [drawObject]);
                     }
                     else
                     {
@@ -872,8 +845,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool_0))
             {
-                List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.ToList();
-                List<IDrawObject> list2 = new();
+                List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];
+                List<IDrawObject> list2 = [];
                 foreach (IDrawObject item in list)
                 {
                     IDrawObject drawObject = item.Offset(double_0, bool_3, closeShapeTool_0);

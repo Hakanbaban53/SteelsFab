@@ -1,11 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using SteelsCAM.CadCam.UndoRedo;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
 namespace SteelsCAM.CadCam.Command
 {
@@ -13,10 +10,7 @@ namespace SteelsCAM.CadCam.Command
     {
         public override CommandEnums.CommandStatus CurrentOperationStatus
         {
-            get
-            {
-                return CommandEnums.CommandStatus.SelectShapeToEditProperty;
-            }
+            get => CommandEnums.CommandStatus.SelectShapeToEditProperty;
             set
             {
             }
@@ -37,7 +31,7 @@ namespace SteelsCAM.CadCam.Command
             if (CurrentCanvas is CadCanvas wPFCadCanvas && wPFCadCanvas.DataModel.SelectedCount > 0)
             {
                 await UpdateProperties(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects);
-                if (!(CurrentCanvas.CurrentCommand is DimensionBaseCommand))
+                if (CurrentCanvas.CurrentCommand is not DimensionBaseCommand)
                 {
                     method_2();
                 }
@@ -102,8 +96,8 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<IDrawObject> list = enumerable.Where((IDrawObject idrawObject_0) => idrawObject_0 is CompositeDimensionTool).ToList();
-            List<IDrawObject> ienumerable_1 = enumerable.Except(list).ToList();
+            List<IDrawObject> list = [.. enumerable.Where(idrawObject_0 => idrawObject_0 is CompositeDimensionTool)];
+            List<IDrawObject> ienumerable_1 = [.. enumerable.Except(list)];
             bool flag = ienumerable_1.IsNullOrEmpty() && !list.IsNullOrEmpty();
             bool flag2 = !ienumerable_1.IsNullOrEmpty() && list.IsNullOrEmpty();
             if (!enumerable.IsNullOrEmpty())
@@ -140,71 +134,6 @@ namespace SteelsCAM.CadCam.Command
             method_2();
             wpfcadCanvas_0.DoInvalidate();
             wpfcadCanvas_0.Focus();
-        }
-
-        private void method_0(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
-        {
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine || idrawObject_0.ObjectType == CommonEnums.eShape.JoinTool)
-            {
-                return;
-            }
-            wpfcadCanvas_0.DataModel.RemoveSelectedObjects();
-            wpfcadCanvas_0.DataModel.AddObjectToSelectedList(idrawObject_0);
-            wpfcadCanvas_0.DoInvalidate();
-            IShapeParameter shapeParameter = idrawObject_0.ShapeParam.CloneParameter();
-            UcDrawingPropertyInputControlBase propertyInputControl = DrawingInputControlHelper.GetPropertyInputControl(idrawObject_0.ObjectType, idrawObject_0.ShapeParam);
-            if (propertyInputControl == null)
-            {
-                return;
-            }
-            FrmPropertyDialog frmPropertyDialog = new(propertyInputControl);
-            DialogHelper.ShowAvaloniaDialog(null, frmPropertyDialog);
-            if (!frmPropertyDialog.Accepted)
-            {
-                return;
-            }
-            IShapeParameter updatedShapeParameter = propertyInputControl.GetUpdatedShapeParameter();
-            if (updatedShapeParameter != null)
-            {
-                if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc3)
-                {
-                    ArcParameter arcParameter = updatedShapeParameter as ArcParameter;
-                    Arc3Parameter arc3Parameter = shapeParameter as Arc3Parameter;
-                    idrawObject_0.ShapeParam = new Arc3Parameter(arc3Parameter.Arc3Type, arcParameter.CenterPoint, arcParameter.Radius, arcParameter.StartAngle, arcParameter.EndAngle, arcParameter.Direction);
-                    idrawObject_0.ShapeParam.Layer = arc3Parameter.Layer;
-                }
-                else if (idrawObject_0.ObjectType == CommonEnums.eShape.Spline)
-                {
-                    idrawObject_0.ShapeParam.Points = updatedShapeParameter.Points;
-                }
-                else if (idrawObject_0.ObjectType == CommonEnums.eShape.Polygon)
-                {
-                    PolygonParameter polygonParameter_ = updatedShapeParameter as PolygonParameter;
-                    PolygonTool polygon = PolygonTool.GetPolygon(polygonParameter_);
-                    polygon.ReCalculatePolygonPoints();
-                    idrawObject_0.ShapeParam = polygon.ShapeParam;
-                }
-                else
-                {
-                    idrawObject_0.ShapeParam = updatedShapeParameter;
-                }
-                CurrentCanvas.DataModel.RemoveSelectedObjects();
-                CurrentCanvas.DataModel.DeleteSelectedObjects();
-                CurrentCanvas.DataModel.AddObject(idrawObject_0);
-                wpfcadCanvas_0.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoPropertyEdit(idrawObject_0.Id, shapeParameter, idrawObject_0.ShapeParam));
-                wpfcadCanvas_0.DoInvalidate();
-                wpfcadCanvas_0.Focus();
-            }
-        }
-
-        private void method_1(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
-        {
-            wpfcadCanvas_0.DataModel.RemoveSelectedObjects();
-            wpfcadCanvas_0.DataModel.AddObjectToSelectedList(idrawObject_0);
-            wpfcadCanvas_0.DoInvalidate();
-            TextCommand textCommand = new(TextCommand.TextToolsCommandType.TextTool);
-            wpfcadCanvas_0.SetCommand(textCommand);
-            textCommand.Execute();
         }
 
         public bool ShowPropertyDialog(PropertyGridWindow frmPropertyDialogV2_0)

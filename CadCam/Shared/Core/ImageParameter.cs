@@ -67,14 +67,7 @@ namespace SteelsCAM.CadCam
 
         public override UnitPoint[] Points
         {
-            get
-            {
-                return _DisplayBoundingRectangle.ShapeParam.Points;
-            }
-            set
-            {
-                _DisplayBoundingRectangle.ShapeParam.Points = value;
-            }
+            get => _DisplayBoundingRectangle.ShapeParam.Points; set => _DisplayBoundingRectangle.ShapeParam.Points = value;
         }
 
         public ImageParameter(string filePath, RectangleF boundingRectangle)
@@ -122,7 +115,7 @@ namespace SteelsCAM.CadCam
             double double_3 = _FixedBoundingRectangle.Width * xFactor;
             double double_4 = _FixedBoundingRectangle.Height * yFactor;
             _FixedBoundingRectangle = new RectangleF(double_, double_2, double_3, double_4);
-            _DisplayBoundingRectangle.ShapeParam.Points = _DisplayBoundingRectangle.ShapeParam.Points.Select((UnitPoint pt) => PointHelper.GetScaledPoint(pt, xFactor, yFactor)).ToArray();
+            _DisplayBoundingRectangle.ShapeParam.Points = [.. _DisplayBoundingRectangle.ShapeParam.Points.Select(pt => PointHelper.GetScaledPoint(pt, xFactor, yFactor))];
         }
 
         public void Scale(UnitPoint refPoint, double xFactor, double yFactor)
@@ -131,7 +124,7 @@ namespace SteelsCAM.CadCam
             double double_ = _FixedBoundingRectangle.Width * xFactor;
             double double_2 = _FixedBoundingRectangle.Height * yFactor;
             _FixedBoundingRectangle = new RectangleF(scaledPoint.XWhole, scaledPoint.YWhole, double_, double_2);
-            _DisplayBoundingRectangle.ShapeParam.Points = _DisplayBoundingRectangle.ShapeParam.Points.Select((UnitPoint pt) => PointHelper.GetScaledPoint(refPoint, pt, xFactor, yFactor)).ToArray();
+            _DisplayBoundingRectangle.ShapeParam.Points = [.. _DisplayBoundingRectangle.ShapeParam.Points.Select(pt => PointHelper.GetScaledPoint(refPoint, pt, xFactor, yFactor))];
         }
 
         public void Rotate(double degree, UnitPoint referencePoint)

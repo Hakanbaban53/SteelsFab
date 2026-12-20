@@ -16,89 +16,44 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcTextToolsInputShapeDialog : UcPropertyGridControlBase
     {
-        [CompilerGenerated]
-        private TextToolInputDataParameter textToolInputDataParameter_0;
-
-        [CompilerGenerated]
-        private List<string> list_0;
-
-        [CompilerGenerated]
-        private List<string> list_1;
-
-        [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private string string_1;
-
+        [field: CompilerGenerated]
         public TextToolInputDataParameter TextToolInputData
         {
             [CompilerGenerated]
-            get
-            {
-                return textToolInputDataParameter_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                textToolInputDataParameter_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<string> ListFonts
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public List<string> ListFontStyle
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string FontStyleOldValue
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string FontFamilyOldValue
         {
             [CompilerGenerated]
-            get
-            {
-                return string_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public UcTextToolsInputShapeDialog() : this(new TextToolInputDataParameter())
@@ -110,7 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "uctexttoolsinputdialog");
             ShapeType = CommonEnums.eShape.Text;
-            ListFonts = new List<string>();
+            ListFonts = [];
             TextToolInputData = (TextToolInputDataParameter)baseInputParameterV2_0;
             if (string.IsNullOrEmpty(TextToolInputData.Text))
             {
@@ -124,7 +79,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 TextToolInputData.FontStyleValue = string.Empty;
             }
-            ListFontStyle = Enum.GetNames(typeof(CadFontStyle)).ToList();
+            ListFontStyle = [.. Enum.GetNames(typeof(CadFontStyle))];
             ListFonts = TextHelper.SystemFontNames(TextToolInputData.FontFamilyValue);
             if (string.IsNullOrEmpty(TextToolInputData.FontStyleValue))
             {
@@ -147,7 +102,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private List<string> method_0()
         {
-            return Enum.GetNames(typeof(VectorTextParam.VectorType)).ToList();
+            return [.. Enum.GetNames(typeof(VectorTextParam.VectorType))];
         }
 
         private void cbTextStyle2_GotFocus(object sender, RoutedEventArgs e)
@@ -187,14 +142,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void method_3(object sender)
         {
-            if (!(sender is ComboBox comboBox))
+            if (sender is not ComboBox comboBox)
             {
                 return;
             }
             string string_0 = comboBox.SelectedItem as string;
             if (comboBox.Name.Equals("cbTextStyle2"))
             {
-                bool flag = ListFontStyle.Any((string text) => text.Equals(string_0));
+                bool flag = ListFontStyle.Any(text => text.Equals(string_0));
                 if (string.IsNullOrEmpty(string_0) || !flag)
                 {
                     comboBox.SelectedItem = FontStyleOldValue;
@@ -202,7 +157,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else if (comboBox.Name.Equals("cbFontFamily"))
             {
-                bool flag2 = ListFonts.Any((string text) => text.Equals(string_0));
+                bool flag2 = ListFonts.Any(text => text.Equals(string_0));
                 if (string.IsNullOrEmpty(string_0) || !flag2)
                 {
                     comboBox.SelectedItem = FontFamilyOldValue;
@@ -218,10 +173,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return true;
             }
-            Control invalid = string.IsNullOrWhiteSpace(txtText.Text) ? (Control)txtText
+            Control invalid = string.IsNullOrWhiteSpace(txtText.Text) ? txtText
                 : cbFontFamily.SelectedItem == null ? cbFontFamily : cbTextStyle2;
             ToolTip.SetTip(invalid, LocalizedText.Get("Wpf.uctexttoolsinputdialog.EnterText"));
-            invalid.Focus();
+            _ = invalid.Focus();
             return false;
         }
     }

@@ -9,7 +9,10 @@ namespace SteelsCAM.Data.Storage
         private static readonly Lazy<MaterialDataSet> Inch = new(() => Create(LoadInch));
 
         // The store reads this snapshot or returns copies for editing.
-        internal static MaterialDataSet ForUnits(bool inch) => (inch ? Inch : Metric).Value;
+        internal static MaterialDataSet ForUnits(bool inch)
+        {
+            return (inch ? Inch : Metric).Value;
+        }
 
         private static MaterialDataSet Create(Action<MaterialDataSet> load)
         {

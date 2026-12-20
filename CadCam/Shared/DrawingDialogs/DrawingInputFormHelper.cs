@@ -7,9 +7,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         public static string GetMemberLabel(MemberInfo memberInfo_0)
         {
-            LocalizedDisplayNameAttribute localizedDisplayNameAttribute = Attribute.GetCustomAttribute(memberInfo_0, typeof(LocalizedDisplayNameAttribute)) as LocalizedDisplayNameAttribute;
             string result = memberInfo_0.Name;
-            if (localizedDisplayNameAttribute != null)
+            if (Attribute.GetCustomAttribute(memberInfo_0, typeof(LocalizedDisplayNameAttribute)) is LocalizedDisplayNameAttribute localizedDisplayNameAttribute)
             {
                 result = localizedDisplayNameAttribute.DisplayName;
             }
@@ -18,9 +17,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public static string GetMemberCategory(MemberInfo memberInfo_0)
         {
-            LocCategoryAttribute locCategoryAttribute = Attribute.GetCustomAttribute(memberInfo_0, typeof(LocCategoryAttribute)) as LocCategoryAttribute;
             string result = string.Empty;
-            if (locCategoryAttribute != null)
+            if (Attribute.GetCustomAttribute(memberInfo_0, typeof(LocCategoryAttribute)) is LocCategoryAttribute locCategoryAttribute)
             {
                 result = locCategoryAttribute.Category;
             }
@@ -29,8 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public static bool IsValidMember(MemberInfo memberInfo_0)
         {
-            LocCategoryAttribute locCategoryAttribute = Attribute.GetCustomAttribute(memberInfo_0, typeof(LocCategoryAttribute)) as LocCategoryAttribute;
-            return locCategoryAttribute != null;
+            return Attribute.GetCustomAttribute(memberInfo_0, typeof(LocCategoryAttribute)) is LocCategoryAttribute locCategoryAttribute;
         }
     }
 }

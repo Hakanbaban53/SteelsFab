@@ -7,14 +7,17 @@ namespace SteelsCAM.CadCam
 {
     public sealed class EssiSimulationJob
     {
-        private readonly List<EssiSimulationContour> contours = new();
+        private readonly List<EssiSimulationContour> contours = [];
 
         public ESSIImportExport.EssiHeaderDetail Header { get; private set; }
         public IReadOnlyList<EssiSimulationContour> Contours => contours;
         public bool IsIncomplete { get; private set; }
         internal bool IsGCode { get; init; }
         internal bool IsAjan { get; init; }
-        internal void Add(EssiSimulationContour contour) => contours.Add(contour);
+        internal void Add(EssiSimulationContour contour)
+        {
+            contours.Add(contour);
+        }
 
         public static EssiSimulationJob Read(TextReader input)
         {
@@ -51,7 +54,7 @@ namespace SteelsCAM.CadCam
                             List<UnitPoint> points = ESSIImportExport.ReadMove(command, ref position, out _);
                             if (points.Count > 0)
                             {
-                                current = points[points.Count - 1];
+                                current = points[^1];
                                 leadIn = position;
                             }
                         }
@@ -87,7 +90,7 @@ namespace SteelsCAM.CadCam
                             return Incomplete();
                         }
 
-                        ESSIImportExport.TryReadNumber(programmedFeed, out feed);
+                        _ = ESSIImportExport.TryReadNumber(programmedFeed, out feed);
                         break;
                 }
             }
@@ -123,7 +126,7 @@ namespace SteelsCAM.CadCam
                                 return false;
                             }
 
-                            ESSIImportExport.TryReadNumber(programmedFeed, out double feedValue);
+                            _ = ESSIImportExport.TryReadNumber(programmedFeed, out double feedValue);
                             int overrideFeed = feedValue.ConvertToInt32Safe();
                             contour.Add(new EssiSimulationMove(position, position, null, false, UnitPoint.Empty, lineNumber, overrideFeed));
                         }
@@ -181,7 +184,7 @@ namespace SteelsCAM.CadCam
 
     public sealed class EssiSimulationContour
     {
-        private readonly List<EssiSimulationMove> moves = new();
+        private readonly List<EssiSimulationMove> moves = [];
 
         internal EssiSimulationContour(bool marking, string shapeId, double feedRate, int travelLine, UnitPoint leadIn)
         {
@@ -205,7 +208,10 @@ namespace SteelsCAM.CadCam
         internal bool? CircleCounterClockwise { get; set; }
         public IReadOnlyList<EssiSimulationMove> Moves => moves;
 
-        internal void Add(EssiSimulationMove move) => moves.Add(move);
+        internal void Add(EssiSimulationMove move)
+        {
+            moves.Add(move);
+        }
     }
 
     public readonly struct EssiSimulationMove

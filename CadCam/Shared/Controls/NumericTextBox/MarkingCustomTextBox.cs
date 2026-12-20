@@ -58,13 +58,16 @@ namespace SteelsCAM.CadCam.Controls.NumericTextBox
             base.OnLostFocus(e);
         }
 
-        internal static bool IsValidTyping(string text, string unitType) => NumberPattern.IsMatch(StripUnit(text, unitType));
+        internal static bool IsValidTyping(string text, string unitType)
+        {
+            return NumberPattern.IsMatch(StripUnit(text, unitType));
+        }
 
         internal static bool IsValidValue(string text, string unitType)
         {
             string number = StripUnit(text, unitType);
             return number == "." ||
-                double.TryParse(number, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value);
+                (double.TryParse(number, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value));
         }
 
         private static string StripUnit(string text, string unitType)

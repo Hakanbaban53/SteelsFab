@@ -14,45 +14,7 @@ namespace SteelsCAM.CadCam
     {
         public const string VARIES = "*VARIES*";
 
-        [CompilerGenerated]
-        private string string_0;
-
-        [CompilerGenerated]
-        private double double_0;
-
-        [CompilerGenerated]
-        private double double_1;
-
-        [CompilerGenerated]
-        private double double_2;
-
-        [CompilerGenerated]
-        private string string_1;
-
-        [CompilerGenerated]
-        private CadFontStyle fontStyle_0;
-
-        [CompilerGenerated]
-        private CommonEnums.eMeasurementUnit eMeasurementUnit_0;
-
-        [CompilerGenerated]
-        private string string_2;
-
-        [CompilerGenerated]
-        private CadFont font_0;
-
-        [CompilerGenerated]
-        private string fontFamily_0;
-
-        [CompilerGenerated]
-        private double double_3;
-
-        [CompilerGenerated]
-        private VectorTextParam.VectorType vectorType_0;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
+        [field: CompilerGenerated]
         [LocalizedDisplayName("EnterText")]
         [LocCategory("EnterText")]
         [Attribute0(0)]
@@ -61,99 +23,63 @@ namespace SteelsCAM.CadCam
         public string Text
         {
             [CompilerGenerated]
-            get
-            {
-                return string_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [Attribute0(1)]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocalizedDisplayName("TEXT_HEIGHT")]
         public double FontSize
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDisplayName("TEXT_WIDTH")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [Attribute0(2)]
         public double TextWidth
         {
             [CompilerGenerated]
-            get
-            {
-                return double_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDisplayName("SLANT")]
         [Attribute0(3)]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public double SkewAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string FontStyleValue
         {
             [CompilerGenerated]
-            get
-            {
-                return string_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [Attribute0(4)]
         [LocalizedDisplayName("TEXT_STYLE")]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         public CadFontStyle FontStyle
         {
             [CompilerGenerated]
-            get
-            {
-                return fontStyle_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                fontStyle_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [LocalizedDisplayName("UNITS")]
         [Attribute0(5)]
@@ -161,104 +87,61 @@ namespace SteelsCAM.CadCam
         public CommonEnums.eMeasurementUnit Units
         {
             [CompilerGenerated]
-            get
-            {
-                return eMeasurementUnit_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eMeasurementUnit_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string FontFamilyValue
         {
             [CompilerGenerated]
-            get
-            {
-                return string_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                string_2 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [LocalizedDescription("SELECT_TEXT_FONT_SETTINGS")]
         [Attribute0(6)]
         [LocalizedDisplayName("TEXT_FONT")]
         public CadFont Font
         {
             [CompilerGenerated]
-            get
-            {
-                return font_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                font_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public string FontFamily
         {
             [CompilerGenerated]
-            get
-            {
-                return fontFamily_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                fontFamily_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public double FontAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_3 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public VectorTextParam.VectorType VectorTextType
         {
             [CompilerGenerated]
-            get
-            {
-                return vectorType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                vectorType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public bool IsContinuousDrawing => VectorTextType == VectorTextParam.VectorType.Continue;
 
+        [field: CompilerGenerated]
         public bool IsVector
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public TextToolInputDataParameter()
@@ -351,14 +234,16 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            VectorTextParam vectorTextParam = new();
-            vectorTextParam.FontAngle = textToolInputDataParameter_0.FontAngle;
-            vectorTextParam.FontHeight = textToolInputDataParameter_0.FontSize;
-            vectorTextParam.SkewAngle = textToolInputDataParameter_0.SkewAngle;
-            vectorTextParam.Text = textToolInputDataParameter_0.Text;
-            vectorTextParam.TextWidth = textToolInputDataParameter_0.TextWidth;
-            vectorTextParam.Units = textToolInputDataParameter_0.Units;
-            vectorTextParam.VectorTextType = textToolInputDataParameter_0.VectorTextType;
+            VectorTextParam vectorTextParam = new()
+            {
+                FontAngle = textToolInputDataParameter_0.FontAngle,
+                FontHeight = textToolInputDataParameter_0.FontSize,
+                SkewAngle = textToolInputDataParameter_0.SkewAngle,
+                Text = textToolInputDataParameter_0.Text,
+                TextWidth = textToolInputDataParameter_0.TextWidth,
+                Units = textToolInputDataParameter_0.Units,
+                VectorTextType = textToolInputDataParameter_0.VectorTextType
+            };
             return vectorTextParam;
         }
 

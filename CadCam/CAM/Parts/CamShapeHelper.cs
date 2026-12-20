@@ -8,13 +8,13 @@ namespace SteelsCAM.CadCam
     {
         private static volatile CamShapeHelper camShapeHelper_0;
 
-        private static object object_0 = new();
+        private static readonly object object_0 = new();
 
         private bool bool_0;
 
-        private Dictionary<string, object> dictionary_0;
+        private readonly Dictionary<string, object> dictionary_0;
 
-        private Dictionary<string, CloseShapeTool> dictionary_1;
+        private readonly Dictionary<string, CloseShapeTool> dictionary_1;
 
         public static CamShapeHelper Instance
         {
@@ -24,10 +24,7 @@ namespace SteelsCAM.CadCam
                 {
                     lock (object_0)
                     {
-                        if (camShapeHelper_0 == null)
-                        {
-                            camShapeHelper_0 = new CamShapeHelper();
-                        }
+                        camShapeHelper_0 ??= new CamShapeHelper();
                     }
                 }
                 return camShapeHelper_0;
@@ -52,7 +49,7 @@ namespace SteelsCAM.CadCam
                 }
                 return;
             }
-            List<QuadrantDrawingObject> list_ = quadrant_0.QuadrantDrawingObjects.Values.OrderByDescending((QuadrantDrawingObject quadrantDrawingObject_0) => quadrantDrawingObject_0.CamShapeData.Area).ToList();
+            List<QuadrantDrawingObject> list_ = [.. quadrant_0.QuadrantDrawingObjects.Values.OrderByDescending(quadrantDrawingObject_0 => quadrantDrawingObject_0.CamShapeData.Area)];
             bool_0 = method_1(list_);
         }
 
@@ -136,11 +133,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (!dictionary_0.IsNullOrEmpty() && dictionary_0.ContainsKey(string_0))
-            {
-                return false;
-            }
-            return true;
+            return dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_0);
         }
 
         private Class1182 method_6(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)

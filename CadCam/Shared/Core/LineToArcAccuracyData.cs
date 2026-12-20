@@ -5,9 +5,7 @@ namespace SteelsCAM.CadCam
 {
     public class LineToArcAccuracyData
     {
-        [CompilerGenerated]
-        private double double_0;
-
+        [field: CompilerGenerated]
         [LocCategory("Accuracy")]
         [LocalizedDisplayName("Accuracy")]
         [LocalizedDescription("Specify_Accuracy_value")]
@@ -15,15 +13,8 @@ namespace SteelsCAM.CadCam
         public double Accuracy
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

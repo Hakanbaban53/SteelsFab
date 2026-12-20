@@ -35,57 +35,42 @@ namespace SteelsCAM.CadCam
         public override string GetInfoAsString()
         {
             StringBuilder stringBuilder = new();
-            stringBuilder.Append($"{DimensionType}: ");
+            _ = stringBuilder.Append($"{DimensionType}: ");
             if (!RadiusDimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 DimensionOwnerDetail dimensionOwnerDetail = RadiusDimensionParameter.DimensionOwnerDetails.First();
                 if (!dimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
-                    stringBuilder.Append($" Center Point={dimensionOwnerDetail.Points.First().X} : {dimensionOwnerDetail.Points.First().Y} |");
+                    _ = stringBuilder.Append($" Center Point={dimensionOwnerDetail.Points.First().X} : {dimensionOwnerDetail.Points.First().Y} |");
                 }
             }
-            stringBuilder.Append($" Dimension Value: {RadiusDimensionParameter.DimensionText}");
+            _ = stringBuilder.Append($" Dimension Value: {RadiusDimensionParameter.DimensionText}");
             return stringBuilder.ToString();
         }
 
         public override void UpdateDimensionTool(UnitPoint mousePoint)
         {
-            if (RadiusDimensionParameter != null)
-            {
-                RadiusDimensionParameter.UpdateDimensionParameter(mousePoint);
-            }
+            RadiusDimensionParameter?.UpdateDimensionParameter(mousePoint);
         }
 
         public override void MoveDimension(UnitPoint offSet, bool moveForcefully = false)
         {
-            if (RadiusDimensionParameter != null)
-            {
-                RadiusDimensionParameter.MoveDimensionParameter(offSet, moveForcefully);
-            }
+            RadiusDimensionParameter?.MoveDimensionParameter(offSet, moveForcefully);
         }
 
         public override void MoveDimension(UnitPoint offSet, List<DimensionOwnerDetail> participatedOwnerDetails)
         {
-            if (RadiusDimensionParameter != null)
-            {
-                RadiusDimensionParameter.MoveDimensionParameter(offSet, participatedOwnerDetails);
-            }
+            RadiusDimensionParameter?.MoveDimensionParameter(offSet, participatedOwnerDetails);
         }
 
         public override void RotateDimension(double degree, UnitPoint referencePoint)
         {
-            if (RadiusDimensionParameter != null)
-            {
-                RadiusDimensionParameter.RotateDimensionParameter(degree, referencePoint);
-            }
+            RadiusDimensionParameter?.RotateDimensionParameter(degree, referencePoint);
         }
 
         public override void RotateDimension(double degree, UnitPoint referencePoint, List<DimensionOwnerDetail> participatedOwnerDetails)
         {
-            if (RadiusDimensionParameter != null)
-            {
-                RadiusDimensionParameter.RotateDimensionParameter(degree, referencePoint, participatedOwnerDetails);
-            }
+            RadiusDimensionParameter?.RotateDimensionParameter(degree, referencePoint, participatedOwnerDetails);
         }
 
         public override void ScaleDimension(double xFactor, double yFactor)

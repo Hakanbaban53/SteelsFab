@@ -51,6 +51,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void Cancel_Click(object sender, RoutedEventArgs e) => Close();
+        private void Cancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
     }
 }

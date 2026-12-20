@@ -23,9 +23,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             foreach (KeyValuePair<string, UndoRedoPartConnectionData> item in dictionary_0)
             {
                 CAMShapeTool camshape = item.Value.Camshape;
-                int commoncutGroupId = camshape.CommoncutGroupId;
-                camshape.CommoncutGroupId = item.Value.CommonCutGroupId;
-                item.Value.CommonCutGroupId = commoncutGroupId;
+                (item.Value.CommonCutGroupId, camshape.CommoncutGroupId) = (camshape.CommoncutGroupId, item.Value.CommonCutGroupId);
             }
         }
     }

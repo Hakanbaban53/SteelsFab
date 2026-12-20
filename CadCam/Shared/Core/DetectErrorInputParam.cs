@@ -4,21 +4,12 @@ namespace SteelsCAM.CadCam
 {
     public class DetectErrorInputParam
     {
-        [CompilerGenerated]
-        private double double_0;
-
+        [field: CompilerGenerated]
         public double Tolerance
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
     }
 }

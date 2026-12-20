@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
             DataContext = this;
-            txtCenterPointX.Focus();
+            _ = txtCenterPointX.Focus();
         }
 
         private void txtCenterPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -198,7 +198,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is ArcParameter arcParameter3))
+                    if (drawingObject.ShapeParam is not ArcParameter arcParameter3)
                     {
                         return mousePoint;
                     }
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is ArcParameter arcParameter2))
+                    if (drawingObject.ShapeParam is not ArcParameter arcParameter2)
                     {
                         return mousePoint;
                     }
@@ -234,7 +234,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is ArcParameter arcParameter))
+                    if (drawingObject.ShapeParam is not ArcParameter arcParameter)
                     {
                         return mousePoint;
                     }
@@ -259,11 +259,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanStartOnKeyDown()
         {
-            if (CenterPoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && CenterPoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked;
         }
 
         public override bool CanContinueOnKeyDown(CommandEnums.CommandStatusExtended commandStatus)
@@ -288,11 +284,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (EndAngle.Status == CommandEnums.InputPropertyStatus.Locked)
-            {
-                return true;
-            }
-            return false;
+            return EndAngle.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

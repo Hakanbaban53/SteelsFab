@@ -66,7 +66,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             method_2(string_1);
         }
 
-        public void SetDynamicSheetImage() => SetStaticSheetImage();
+        public void SetDynamicSheetImage()
+        {
+            SetStaticSheetImage();
+        }
 
         public void SetStaticSheetImage()
         {
@@ -119,7 +122,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (e.GetCurrentPoint(pnlCanvas).Properties.IsLeftButtonPressed)
             {
-                pnlCanvas.Focus(NavigationMethod.Pointer);
+                _ = pnlCanvas.Focus(NavigationMethod.Pointer);
                 SheetSelected?.Invoke(this, e.KeyModifiers);
                 e.Handled = true;
             }
@@ -161,7 +164,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void SheetDimension_GotFocus(object sender, RoutedEventArgs e) => ((TextBox)sender).SelectAll();
+        private void SheetDimension_GotFocus(object sender, RoutedEventArgs e)
+        {
+            ((TextBox)sender).SelectAll();
+        }
 
         private void SheetDimension_TextInput(object sender, TextInputEventArgs e)
         {
@@ -196,7 +202,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     txtRepeatCount.Text = lastRepeatCount.ToString();
                     if (exceedsStock)
                     {
-                        Common.ShowMessage(string.Format(Localization.LocalizedText.Get("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
+                        _ = Common.ShowMessage(string.Format(Localization.LocalizedText.Get("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
                     }
                 });
                 return;
@@ -259,12 +265,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             SheetSize = new SizeF(num, num2);
-            new SheetInfo();
-            SheetInfo sheetInfo_;
-            if (SheetHelper.LoadSheet(Name, out sheetInfo_))
+            _ = new SheetInfo();
+            if (SheetHelper.LoadSheet(Name, out SheetInfo sheetInfo_))
             {
                 sheetInfo_.SheetSize = new System.Drawing.SizeF((float)SheetSize.Width, (float)SheetSize.Height);
-                SheetHelper.SaveSheet(sheetInfo_);
+                _ = SheetHelper.SaveSheet(sheetInfo_);
                 if (wpfcamCanvas_0?.SelectedPanel == this)
                 {
                     wpfcamCanvas_0.ConfigurationSettings.SheetHeight = num2;
@@ -285,11 +290,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return true;
             }
-            if (!SheetSize.Height.EqualsInPrecision4(double_1))
-            {
-                return true;
-            }
-            return false;
+            return !SheetSize.Height.EqualsInPrecision4(double_1);
         }
 
         private void method_5()

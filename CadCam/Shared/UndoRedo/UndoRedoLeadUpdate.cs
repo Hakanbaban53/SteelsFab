@@ -7,23 +7,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoLeadUpdate : IUndoRedoBase, IUndoRedoLeadBase
+    public class UndoRedoLeadUpdate(LeadPoint leadPoint_0, int int_0) : IUndoRedoBase, IUndoRedoLeadBase
     {
         [ProtoMember(1, AsReference = true)]
-        private LeadPoint _oldLeadPoint;
+        private LeadPoint _oldLeadPoint = leadPoint_0;
 
         [ProtoMember(2, AsReference = true)]
-        private LeadPoint _newLeadPoint;
+        private LeadPoint _newLeadPoint = null;
 
         [ProtoMember(3)]
-        private readonly int _leadPointIndex;
-
-        public UndoRedoLeadUpdate(LeadPoint leadPoint_0, int int_0)
-        {
-            _oldLeadPoint = leadPoint_0;
-            _newLeadPoint = null;
-            _leadPointIndex = int_0;
-        }
+        private readonly int _leadPointIndex = int_0;
 
         public bool DoUndo(ICanvas canvas)
         {

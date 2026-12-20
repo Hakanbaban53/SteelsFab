@@ -8,8 +8,10 @@ namespace SteelsCAM.Data
     {
         private const string UninstallPrefix = "/u=";
 
-        public static DesktopArguments Parse(string[] args) =>
-            Parse(args, Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"));
+        public static DesktopArguments Parse(string[] args)
+        {
+            return Parse(args, Environment.GetEnvironmentVariable("ClickOnce_ActivationUri"));
+        }
 
         public static DesktopArguments Parse(string[] args, string activationUri)
         {

@@ -38,10 +38,25 @@ namespace SteelsCAM.Desktop
         internal bool IsPipeSelected => tabPipe.IsSelected;
         internal bool IsMinimized => RibbonVisibilityButton.IsChecked == true;
 
-        private void Updates_Click(object sender, RoutedEventArgs e) => UpdateRequested?.Invoke(this, e);
-        private void btnReportError_Click(object sender, RoutedEventArgs e) => _ = OpenBrowser(ProjectUrl);
-        private void btnAbout_Click(object sender, RoutedEventArgs e) => about();
-        internal void OpenReportError() => _ = OpenBrowser(ProjectUrl);
+        private void Updates_Click(object sender, RoutedEventArgs e)
+        {
+            UpdateRequested?.Invoke(this, e);
+        }
+
+        private void btnReportError_Click(object sender, RoutedEventArgs e)
+        {
+            _ = OpenBrowser(ProjectUrl);
+        }
+
+        private void btnAbout_Click(object sender, RoutedEventArgs e)
+        {
+            about();
+        }
+
+        internal void OpenReportError()
+        {
+            _ = OpenBrowser(ProjectUrl);
+        }
 
         internal void SetUpdateAvailable(bool available)
         {
@@ -70,8 +85,10 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void ThemeMenu_Click(object sender, RoutedEventArgs e) =>
+        private void ThemeMenu_Click(object sender, RoutedEventArgs e)
+        {
             ThemeSelected?.Invoke((string)((MenuItem)sender).Tag);
+        }
 
         internal void UpdateThemeMenu(string mode)
         {

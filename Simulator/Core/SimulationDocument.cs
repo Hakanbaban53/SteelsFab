@@ -20,13 +20,13 @@ namespace SteelsCAM.Simulator
             Contents = codes;
             Job = GCodeProgram.ReadFile(name, codes);
             using StringReader commands = new(codes);
-            List<string> lines = new();
+            List<string> lines = [];
             for (string line = commands.ReadLine(); line != null; line = commands.ReadLine())
             {
                 lines.Add(line);
             }
 
-            Lines = lines.ToArray();
+            Lines = [.. lines];
 
             ESSIImportExport.EssiHeaderDetail header = Job.Header;
             UnitPoint origin = header?.OriginPoint ?? default;
@@ -37,8 +37,8 @@ namespace SteelsCAM.Simulator
 
             if (canvas.IsZero && Job.Contours.Count > 0)
             {
-                UnitPoint[] points = Job.Contours.SelectMany(contour => contour.Moves.SelectMany(Extents)
-                    .Append(contour.LeadIn).Append(contour.LeadOut)).ToArray();
+                UnitPoint[] points = [.. Job.Contours.SelectMany(contour => contour.Moves.SelectMany(Extents)
+                    .Append(contour.LeadIn).Append(contour.LeadOut))];
                 canvas = RectangleF.FromLTRB(points.Min(point => point.XWhole), points.Min(point => point.YWhole),
                     points.Max(point => point.XWhole) + 10, points.Max(point => point.YWhole) + 10);
                 canvas.Width += canvas.X;
@@ -67,21 +67,23 @@ namespace SteelsCAM.Simulator
                     ProgramMotionKind.Rapid => CommonEnums.eOperationMode.CommoncutIgnore,
                     ProgramMotionKind.Feed => CommonEnums.eOperationMode.Loop,
                     ProgramMotionKind.Cut => CommonEnums.eOperationMode.Cutting,
+                    ProgramMotionKind.Mark => throw new NotImplementedException(),
+                    null => throw new NotImplementedException(),
                     _ => operation
                 };
                 Operations[i] = operation;
                 int travelLine = contour.TravelLine > 0 ? contour.TravelLine : contour.Moves[0].Line;
-                Motions[i] = ExpandMoves(contour, operation).ToArray();
+                Motions[i] = [.. ExpandMoves(contour, operation)];
                 double feed = 0;
                 if (contour.FeedRate > 0 && contour.FeedRate != previousFeed)
                 {
                     feed = contour.FeedRate;
                     previousFeed = feed;
                 }
-                PlaybackMotion[] motions = Motions[i].Select(move => new PlaybackMotion(move.PointAt(0), move.PointAt(1), move.Length, move.Line,
+                PlaybackMotion[] motions = [.. Motions[i].Select(move => new PlaybackMotion(move.PointAt(0), move.PointAt(1), move.Length, move.Line,
                     move.IsLine, contour.IsMarking, move.IsCutting, move.Move.FeedOverride ?? 0,
                     Job.IsGCode ? (move.Move.Bevel.IsEmpty ? null : move.Move.Bevel) : ReadBevel(move.Line),
-                    contour.ProgramMotion == ProgramMotionKind.Rapid)).ToArray();
+                    contour.ProgramMotion == ProgramMotionKind.Rapid))];
                 playback[i] = new PlaybackContour(motions, travelLine, feed, contour.LeadIn + plotOffset);
             }
         }
@@ -96,23 +98,39 @@ namespace SteelsCAM.Simulator
         internal CommonEnums.eOperationMode[] Operations { get; }
         internal UnitPoint Home { get; }
 
-        internal string ProgramContourTitle(int contour) => Job.Contours[contour].ProgramMotion switch
+        internal string ProgramContourTitle(int contour)
         {
-            ProgramMotionKind.Rapid => LocalizedText.Get("Program.Rapid"),
-            ProgramMotionKind.Feed => LocalizedText.Get("Program.Feed"),
-            _ => null
-        };
+            return Job.Contours[contour].ProgramMotion switch
+            {
+                ProgramMotionKind.Rapid => LocalizedText.Get("Program.Rapid"),
+                ProgramMotionKind.Feed => LocalizedText.Get("Program.Feed"),
+                ProgramMotionKind.Cut => throw new NotImplementedException(),
+                ProgramMotionKind.Mark => throw new NotImplementedException(),
+                null => throw new NotImplementedException(),
+                _ => null
+            };
+        }
 
-        internal UnitPoint Entry(int contour) => playback[contour].Entry;
+        internal UnitPoint Entry(int contour)
+        {
+            return playback[contour].Entry;
+        }
 
-        internal UnitPoint PreviewExit(int contour) => Job.Contours[contour].LeadOut + plotOffset;
+        internal UnitPoint PreviewExit(int contour)
+        {
+            return Job.Contours[contour].LeadOut + plotOffset;
+        }
 
-        internal SimulationTimeline BuildTimeline(PlaybackParameters parameters) =>
-            SimulationTimeline.Build(playback, Home, Lines.Length, parameters, Job.IsGCode);
+        internal SimulationTimeline BuildTimeline(PlaybackParameters parameters)
+        {
+            return SimulationTimeline.Build(playback, Home, Lines.Length, parameters, Job.IsGCode);
+        }
 
-        internal SimulationTimeline BuildTimeline(double speed) =>
-            BuildTimeline(new PlaybackParameters(speed, 15000, 6350, false, .5, 3, 12,
+        internal SimulationTimeline BuildTimeline(double speed)
+        {
+            return BuildTimeline(new PlaybackParameters(speed, 15000, 6350, false, .5, 3, 12,
                 TimeSpan.FromSeconds(1.2), TimeSpan.FromSeconds(1.2)));
+        }
 
         private IEnumerable<DrawingMotion> ExpandMoves(EssiSimulationContour contour, CommonEnums.eOperationMode operation)
         {
@@ -142,14 +160,11 @@ namespace SteelsCAM.Simulator
 
             ReadOnlySpan<char> angles = command.AsSpan(delimiter + 1);
             int sign = Math.Max(angles.LastIndexOf('+'), angles.LastIndexOf('-'));
-            if (sign > 0 &&
+            return sign > 0 &&
                 double.TryParse(angles[..sign], NumberStyles.Float, CultureInfo.InvariantCulture, out double azimuth) &&
-                double.TryParse(angles[sign..], NumberStyles.Float, CultureInfo.InvariantCulture, out double tilt))
-            {
-                return new UnitPoint(azimuth, tilt);
-            }
-
-            return null;
+                double.TryParse(angles[sign..], NumberStyles.Float, CultureInfo.InvariantCulture, out double tilt)
+                ? new UnitPoint(azimuth, tilt)
+                : null;
         }
 
         private static IEnumerable<UnitPoint> Extents(EssiSimulationMove move)
@@ -221,7 +236,10 @@ namespace SteelsCAM.Simulator
         internal double Length => move.Length * (to - from);
         internal bool IsLine => !move.Center.HasValue;
         internal bool IsCutting => operation is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.OpenShape;
-        internal UnitPoint PointAt(double progress) => move.At(from + (to - from) * progress) + offset;
+        internal UnitPoint PointAt(double progress)
+        {
+            return move.At(from + (to - from) * progress) + offset;
+        }
 
         internal UnitPoint[] Sample(double distance)
         {

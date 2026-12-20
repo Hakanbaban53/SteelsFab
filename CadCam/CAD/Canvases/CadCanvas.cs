@@ -13,23 +13,14 @@ namespace SteelsCAM.CadCam.Canvases
     public class CadCanvas : CommonCanvas
     {
         [CompilerGenerated]
-        private List<TemporaryTrackPointData> list_0;
-
-        [CompilerGenerated]
         public override CommonEnums.CanvasType Type => CommonEnums.CanvasType.CAD;
 
+        [field: CompilerGenerated]
         public List<TemporaryTrackPointData> TemporaryTrackPointData
         {
             [CompilerGenerated]
-            get
-            {
-                return list_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public void AddCadImage(string string_4, RectangleF rectangleF_2)
@@ -56,7 +47,7 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return;
             }
-            List<ISnapPoint> list = new();
+            List<ISnapPoint> list = [];
             for (int i = 0; i < TemporaryTrackPointData.Count; i++)
             {
                 TemporaryTrackPointData temporaryTrackPointData = TemporaryTrackPointData[i];
@@ -68,7 +59,7 @@ namespace SteelsCAM.CadCam.Canvases
                 for (int j = 0; j < temporaryTrackPoints.Count; j++)
                 {
                     ISnapPoint isnapPoint_0 = temporaryTrackPoints[j];
-                    if (isnapPoint_0 != null && !list.Exists((ISnapPoint snapPoint) => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
+                    if (isnapPoint_0 != null && !list.Exists(snapPoint => snapPoint.SnapPoint.EqualsInPrecision4(isnapPoint_0.SnapPoint)))
                     {
                         isnapPoint_0.IsAcquired = false;
                         if (SnapPoint != null && isnapPoint_0.SnapPoint.EqualsInPrecision4(SnapPoint.SnapPoint))
@@ -89,7 +80,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         internal override async void OnMouseLeftButtonDownDoubleClick(PointF position)
         {
-            if (!(CurrentCommand is NoneCommand) && !(CurrentCommand is SelectCommand))
+            if (CurrentCommand is not NoneCommand and not SelectCommand)
             {
                 base.OnMouseLeftButtonDownDoubleClick(position);
                 return;
@@ -97,13 +88,13 @@ namespace SteelsCAM.CadCam.Canvases
             MMouseDownPoint = position;
             UnitPoint point = MCoOrdinateSystem.ToUnit(MMouseDownPoint);
             List<IDrawObject> hitObjects = DataModel.GetHitObjects(this, point);
-            hitObjects.RemoveAll(shape => !shape.CanEditInCad);
+            _ = hitObjects.RemoveAll(shape => !shape.CanEditInCad);
             if (hitObjects.Count != 0)
             {
                 PropertyCommand propertyCommand = new(this);
                 SetCommand(propertyCommand);
                 await propertyCommand.UpdateProperties(this, hitObjects);
-                if (!(CurrentCommand is DimensionBaseCommand))
+                if (CurrentCommand is not DimensionBaseCommand)
                 {
                     SetCommand(new SelectCommand());
                 }
@@ -148,7 +139,7 @@ namespace SteelsCAM.CadCam.Canvases
         public override void SetCursorAndImage()
         {
             DirectXCanvas?.HideCursorImage();
-            if (!(CurrentCommand is OpenFileCommand) && !(CurrentCommand is UndoRedoCommand))
+            if (CurrentCommand is not OpenFileCommand and not UndoRedoCommand)
             {
                 CommonEnums.CursorType cursorType = GetCursorType();
                 SetCursor(cursorType);
@@ -158,27 +149,21 @@ namespace SteelsCAM.CadCam.Canvases
 
         public override CommonEnums.CursorType GetCursorType()
         {
-            if (!(CurrentCommand is DrawCommand) && !(CurrentCommand is EditDrawingNodesCommand))
-            {
-                return CommonEnums.CursorType.ArrowWithSquare;
-            }
-            return CommonEnums.CursorType.Crosshair;
+            return CurrentCommand is not DrawCommand and not EditDrawingNodesCommand ? CommonEnums.CursorType.ArrowWithSquare
+                : CommonEnums.CursorType.Crosshair;
         }
 
         public override SnapPointData GetSnapPoint(UnitPoint mousePoint)
         {
-            List<IDrawObject> list = DataModel.MouseHoverObjects.ToList();
+            List<IDrawObject> list = [.. DataModel.MouseHoverObjects];
             if (list.IsNullOrEmpty())
             {
                 list = ShapeFinder.smethod_20(this, DataModel.ImageLayer.Objects, mousePoint);
             }
-            if (list == null)
-            {
-                list = new List<IDrawObject>();
-            }
+            list ??= [];
             bool flag = method_46();
             SnapPointSettings snapPointSettings = ConfigurationSettings.SnapPointSettings;
-            if (flag && !list.Exists((IDrawObject idrawObject_0) => idrawObject_0 == NewDrawingObject))
+            if (flag && !list.Exists(idrawObject_0 => idrawObject_0 == NewDrawingObject))
             {
                 list.Add(NewDrawingObject);
             }
@@ -192,13 +177,13 @@ namespace SteelsCAM.CadCam.Canvases
             }
             if (!flag)
             {
-                list.Remove(NewDrawingObject);
+                _ = list.Remove(NewDrawingObject);
             }
             if (list.IsNullOrEmpty())
             {
                 return null;
             }
-            List<SnapPointData> list3 = new();
+            List<SnapPointData> list3 = [];
             for (int num = 0; num < list.Count; num++)
             {
                 IDrawObject drawObject = list[num];
@@ -214,12 +199,12 @@ namespace SteelsCAM.CadCam.Canvases
                 }
                 if (flag && NewDrawingObject.Id == drawObject.Id)
                 {
-                    ISnapPoint snapPoint = snapPoints.FirstOrDefault((ISnapPoint isnapPoint_2) => isnapPoint_2.SnapPoint.EqualsInPrecision4(MousePoint));
+                    ISnapPoint snapPoint = snapPoints.FirstOrDefault(isnapPoint_2 => isnapPoint_2.SnapPoint.EqualsInPrecision4(MousePoint));
                     if (snapPoint == null)
                     {
                         continue;
                     }
-                    snapPoints.Remove(snapPoint);
+                    _ = snapPoints.Remove(snapPoint);
                     if (snapPoints.IsNullOrEmpty())
                     {
                         continue;
@@ -238,11 +223,7 @@ namespace SteelsCAM.CadCam.Canvases
                     }
                 }
             }
-            if (list3.IsNullOrEmpty())
-            {
-                return null;
-            }
-            return SnapPointHelper.smethod_7(list3, mousePoint);
+            return list3.IsNullOrEmpty() ? null : SnapPointHelper.smethod_7(list3, mousePoint);
         }
 
         public bool CanDrawNonCalculativeSnapPoints(IDrawObject idrawObject_0)
@@ -256,11 +237,7 @@ namespace SteelsCAM.CadCam.Canvases
                 return true;
             }
             CommonEnums.SnapPointMode snapPointMode = GetSnapPointMode(idrawObject_0);
-            if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)
-            {
-                return true;
-            }
-            return false;
+            return snapPointMode == CommonEnums.SnapPointMode.NonCalculative;
         }
 
         public override CommonEnums.SnapPointMode GetSnapPointMode(IDrawObject drawingObject)
@@ -274,11 +251,9 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return CommonEnums.SnapPointMode.NonCalculative;
             }
-            if ((CurrentCommand is DrawCommand || CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && isSelected && drawingObject.ObjectType == CommonEnums.eShape.Spline)
-            {
-                return CommonEnums.SnapPointMode.NonCalculative;
-            }
-            return CommonEnums.SnapPointMode.Calculative;
+            return (CurrentCommand is DrawCommand || CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && isSelected && drawingObject.ObjectType == CommonEnums.eShape.Spline
+                ? CommonEnums.SnapPointMode.NonCalculative
+                : CommonEnums.SnapPointMode.Calculative;
         }
 
         public void ShowTrackingObjectDetails(double double_0, double double_1, string string_4)
@@ -328,7 +303,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         private bool method_46()
         {
-            if (!(CurrentCommand is EditNodeCommand) && !(CurrentCommand is EditDrawingNodesCommand) && !(CurrentCommand is DrawCommand))
+            if (CurrentCommand is not EditNodeCommand and not EditDrawingNodesCommand and not DrawCommand)
             {
                 return false;
             }
@@ -336,11 +311,7 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return false;
             }
-            if (NewDrawingObject.ObjectType != CommonEnums.eShape.Spline && NewDrawingObject.ObjectType != CommonEnums.eShape.PolyLine)
-            {
-                return false;
-            }
-            return true;
+            return NewDrawingObject.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.PolyLine;
         }
 
         public void UpdateViewPort()

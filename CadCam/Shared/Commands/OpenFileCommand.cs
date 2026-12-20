@@ -32,186 +32,97 @@ namespace SteelsCAM.CadCam.Command
 
         public class EssiImportEventArgs : EventArgs
         {
-            [CompilerGenerated]
-            private string string_0;
-
-            [CompilerGenerated]
-            private bool bool_0;
-
-            [CompilerGenerated]
-            private bool bool_1;
-
+            [field: CompilerGenerated]
             public string FileName
             {
                 [CompilerGenerated]
-                get
-                {
-                    return string_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    string_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public bool IsAllowAddPartsToPanel
             {
                 [CompilerGenerated]
-                get
-                {
-                    return bool_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    bool_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public bool IsNewSheet
             {
                 [CompilerGenerated]
-                get
-                {
-                    return bool_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    bool_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
         public class OpenNestingEventArgs : EventArgs
         {
-            [CompilerGenerated]
-            private List<string> list_0;
-
-            [CompilerGenerated]
-            private int int_0;
-
-            [CompilerGenerated]
-            private List<SheetStockDetails> list_1;
-
+            [field: CompilerGenerated]
             public List<string> SelectedFiles
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public int MaterialThicknessId
             {
                 [CompilerGenerated]
-                get
-                {
-                    return int_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    int_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
+            [field: CompilerGenerated]
             public List<SheetStockDetails> SelectedSSHFiles
             {
                 [CompilerGenerated]
-                get
-                {
-                    return list_1;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    list_1 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
         }
 
-        private CommonEnums.FileExtension[] fileExtension_0;
+        private readonly CommonEnums.FileExtension[] fileExtension_0;
 
         private EventHandler<EssiImportEventArgs> eventHandler_0;
 
         private EventHandler<OpenNestingEventArgs> eventHandler_1;
 
         private List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private List<string> list_1;
-
         [CompilerGenerated]
         private RectangleF rectangleF_0;
 
-        [CompilerGenerated]
-        private eFileType eFileType_0;
-
-        [CompilerGenerated]
-        private int int_0;
-
+        [field: CompilerGenerated]
         public List<string> ImportFiles
         {
             [CompilerGenerated]
-            get
-            {
-                return list_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                list_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public RectangleF BoundingRectangle
         {
             [CompilerGenerated]
-            get
-            {
-                return rectangleF_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                rectangleF_0 = value;
-            }
+            get => rectangleF_0; [CompilerGenerated]
+            set => rectangleF_0 = value;
         }
 
+        [field: CompilerGenerated]
         public eFileType SupportedFileTypes
         {
             [CompilerGenerated]
-            get
-            {
-                return eFileType_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                eFileType_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int MaterialThicknessId
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public event EventHandler<EssiImportEventArgs> EssiImported
@@ -314,8 +225,10 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
                         CurrentOperationStatus = CommandEnums.CommandStatus.ImportDXFMove;
-                        CurrentCanvas.SelectionRectangle = new SelectionRectangle(MousePoint);
-                        CurrentCanvas.SelectionRectangle.EndPoint = MousePoint + new UnitPoint(BoundingRectangle.Width, BoundingRectangle.Height);
+                        CurrentCanvas.SelectionRectangle = new SelectionRectangle(MousePoint)
+                        {
+                            EndPoint = MousePoint + new UnitPoint(BoundingRectangle.Width, BoundingRectangle.Height)
+                        };
                         CurrentCanvas.DoInvalidate();
                         break;
                 }
@@ -415,7 +328,7 @@ namespace SteelsCAM.CadCam.Command
         {
             using CancellationTokenSource cancellation = new();
             BusyIndicatorManager progress = CurrentCanvas.DirectXCanvas?.ProgressOverlay;
-            EventHandler cancel = (_, _) => cancellation.Cancel();
+            void cancel(object? _1, EventArgs _2) => cancellation.Cancel();
             try
             {
                 CurrentCanvas.CancellationToken = cancellation.Token;
@@ -459,9 +372,10 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        internal static CommonEnums.FileExtension[] CadFileTypes() =>
-            [CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.IMAGE, .. GCodeProgram.FileTypes];
-
+        internal static CommonEnums.FileExtension[] CadFileTypes()
+        {
+            return [CommonEnums.FileExtension.DXF, CommonEnums.FileExtension.IMAGE, .. GCodeProgram.FileTypes];
+        }
 
         internal static DrawingUnits? ResolveMissingDxfUnits(Window owner, RectangleF bounds, DrawingUnits target)
         {
@@ -489,16 +403,24 @@ namespace SteelsCAM.CadCam.Command
             return message;
         }
 
-        internal static DrawingUnits? DxfUnitsFromChoice(CommonEnums.MessageBoxResult choice) => choice switch
+        internal static DrawingUnits? DxfUnitsFromChoice(CommonEnums.MessageBoxResult choice)
         {
-            CommonEnums.MessageBoxResult.Yes => DrawingUnits.Millimeters,
-            CommonEnums.MessageBoxResult.No => DrawingUnits.Inches,
-            _ => null
-        };
+            return choice switch
+            {
+                CommonEnums.MessageBoxResult.Yes => DrawingUnits.Millimeters,
+                CommonEnums.MessageBoxResult.No => DrawingUnits.Inches,
+                CommonEnums.MessageBoxResult.None => throw new NotImplementedException(),
+                CommonEnums.MessageBoxResult.Ok => throw new NotImplementedException(),
+                CommonEnums.MessageBoxResult.Cancel => throw new NotImplementedException(),
+                _ => null
+            };
+        }
 
-        internal static string DescribeDxfSize(RectangleF bounds, DrawingUnits projectUnits) =>
-            string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.DrawingSize"),
+        internal static string DescribeDxfSize(RectangleF bounds, DrawingUnits projectUnits)
+        {
+            return string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.DrawingSize"),
                 bounds.Width, bounds.Height, UnitSymbol(projectUnits));
+        }
 
         private void ShowImportedDxfSize()
         {
@@ -513,7 +435,10 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(message);
         }
 
-        private static string UnitSymbol(DrawingUnits unit) => unit == DrawingUnits.Inches ? "in" : "mm";
+        private static string UnitSymbol(DrawingUnits unit)
+        {
+            return unit == DrawingUnits.Inches ? "in" : "mm";
+        }
 
         private void method_5()
         {
@@ -540,13 +465,13 @@ namespace SteelsCAM.CadCam.Command
                     UnitPoint unitPoint_0 = default;
                     ref UnitPoint reference = ref unitPoint_0;
                     reference = new UnitPoint(MousePoint.XWhole - boundingRectangle.X, MousePoint.YWhole - boundingRectangle.Y);
-                    List<IDrawObject> list2 = list.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension).ToList();
-                    List<IDrawObject> list3 = list.Where((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.Dimension).ToList();
-                    list2.ForEach((IDrawObject idrawObject_0) =>
+                    List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
+                    List<IDrawObject> list3 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Dimension)];
+                    list2.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(unitPoint_0);
                     });
-                    list3.ForEach((IDrawObject idrawObject_0) =>
+                    list3.ForEach(idrawObject_0 =>
                     {
                         idrawObject_0.Move(unitPoint_0);
                     });
@@ -558,7 +483,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, list3);
                     }
-                    foreach (CompositeDimensionTool item in list3)
+                    foreach (CompositeDimensionTool item in list3.Cast<CompositeDimensionTool>())
                     {
                         item.UpdateDimensionPropertiesForOpenedDXF(list2);
                     }
@@ -566,10 +491,7 @@ namespace SteelsCAM.CadCam.Command
             }
             MostRecentlyUsedList.AddToRecentCategory(text);
             CurrentCanvas.IsDirty = true;
-            if (CurrentCanvas.SelectionRectangle != null)
-            {
-                CurrentCanvas.SelectionRectangle.Reset();
-            }
+            CurrentCanvas.SelectionRectangle?.Reset();
             CurrentCanvas.SetCommand(new NoneCommand());
             CurrentCanvas.DoInvalidate();
             list_0 = null;
@@ -577,8 +499,8 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_7()
         {
-            ImportFiles = new List<string>();
-            CommonEnums.FileExtension[] types = fileExtension_0 ?? new[] { CommonEnums.FileExtension.ESSI };
+            ImportFiles = [];
+            CommonEnums.FileExtension[] types = fileExtension_0 ?? [CommonEnums.FileExtension.ESSI];
             if (!types.Contains(CommonEnums.FileExtension.CCA))
             {
                 string file = FileManager.SelectFile(types);
@@ -596,14 +518,14 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        method_9();
+                        _ = method_9();
                     }
                 }
                 return;
             }
 
             using OpenFileDialogWithPreview openFileDialogWithPreview = new(CurrentCanvas as CamCanvas, types);
-            openFileDialogWithPreview.OpenForSelection();
+            _ = openFileDialogWithPreview.OpenForSelection();
             if (openFileDialogWithPreview.SelectedFiles.Count == 0)
             {
                 return;
@@ -622,7 +544,7 @@ namespace SteelsCAM.CadCam.Command
                         method_8();
                         break;
                     case ".MPG":
-                        method_9();
+                        _ = method_9();
                         break;
                     case ".CCA":
                     case ".NEST":
@@ -641,10 +563,10 @@ namespace SteelsCAM.CadCam.Command
                 CAMShapeTool cAMShapeTool = list[i];
                 cAMShapeTool.UniqueID = IDrawObject.GenerateNewID("UID");
                 string fileName = (string)(cAMShapeTool.Data = ApplicationExtensions.GetUniqueTmpStandardPartFileName());
-                new CCAImportExport().Save(new List<IDrawObject> { cAMShapeTool }, fileName);
+                _ = new CCAImportExport().Save([cAMShapeTool], fileName);
             }
             CurrentCanvas.DataModel.DeleteAllObject();
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list.OfType<IDrawObject>().ToList());
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. list.OfType<IDrawObject>()]);
             CurrentCanvas.DoInvalidate();
         }
 
@@ -661,7 +583,7 @@ namespace SteelsCAM.CadCam.Command
             bool isNewSheet = false;
             if (CurrentCanvas.DataModel.DrawingObjects.Count > 0)
             {
-                SheetHelper.SaveSheet(wpfcamCanvas_);
+                _ = SheetHelper.SaveSheet(wpfcamCanvas_);
                 isNewSheet = true;
             }
             bool isAllowAddPartsToPanel = false;
@@ -670,9 +592,9 @@ namespace SteelsCAM.CadCam.Command
                 wpfcamCanvas_.DoInvalidate();
                 return false;
             }
-            else if (eventHandler_0 != null)
+            else
             {
-                eventHandler_0(this, new EssiImportEventArgs
+                eventHandler_0?.Invoke(this, new EssiImportEventArgs
                 {
                     FileName = text,
                     IsAllowAddPartsToPanel = isAllowAddPartsToPanel,
@@ -684,15 +606,12 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_10(List<SheetStockDetails> list_2)
         {
-            if (eventHandler_1 != null)
+            eventHandler_1?.Invoke(this, new OpenNestingEventArgs
             {
-                eventHandler_1(this, new OpenNestingEventArgs
-                {
-                    SelectedFiles = ImportFiles,
-                    MaterialThicknessId = MaterialThicknessId,
-                    SelectedSSHFiles = list_2
-                });
-            }
+                SelectedFiles = ImportFiles,
+                MaterialThicknessId = MaterialThicknessId,
+                SelectedSSHFiles = list_2
+            });
         }
 
     }

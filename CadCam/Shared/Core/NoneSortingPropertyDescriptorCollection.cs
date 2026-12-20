@@ -3,13 +3,8 @@ using System.ComponentModel;
 
 namespace SteelsCAM.CadCam
 {
-    public class NoneSortingPropertyDescriptorCollection : PropertyDescriptorCollection
+    public class NoneSortingPropertyDescriptorCollection(PropertyDescriptor[] propertyDescriptor_0) : PropertyDescriptorCollection(propertyDescriptor_0)
     {
-        public NoneSortingPropertyDescriptorCollection(PropertyDescriptor[] propertyDescriptor_0)
-            : base(propertyDescriptor_0)
-        {
-        }
-
         public override PropertyDescriptorCollection Sort()
         {
             return this;

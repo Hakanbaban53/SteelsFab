@@ -32,11 +32,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return num2;
             }
-            if (num2 == 0.0)
-            {
-                return num;
-            }
-            return Math.Sqrt(Math.Pow(num, 2.0) + Math.Pow(num2, 2.0));
+            return num2 == 0.0 ? num : Math.Sqrt(Math.Pow(num, 2.0) + Math.Pow(num2, 2.0));
         }
 
         public static double Distance(UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)

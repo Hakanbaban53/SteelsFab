@@ -168,10 +168,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static LeadPoint RotateOuterCloseShapeLeadPoint(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, Configuration configuration_0, List<CAMShapeTool> list_0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(null, camshapeTool_0, null, leadPointValidityInput_, null, configuration_0);
-            newLeadPointInput.IsAllowedToValidate = true;
-            newLeadPointInput.TargetCamShape = camshapeTool_0;
-            newLeadPointInput.TargetShape = closeShapeTool_0;
+            NewLeadPointInput newLeadPointInput = new(null, camshapeTool_0, null, leadPointValidityInput_, null, configuration_0)
+            {
+                IsAllowedToValidate = true,
+                TargetCamShape = camshapeTool_0,
+                TargetShape = closeShapeTool_0
+            };
             newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = true;
             newLeadPointInput.NestedShapes = list_0;
             try
@@ -192,10 +194,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static LeadPoint MirrorOuterCloseShapeLeadPoint(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, Configuration configuration_0, List<CAMShapeTool> list_0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
-            NewLeadPointInput newLeadPointInput = new(null, camshapeTool_0, null, leadPointValidityInput_, null, configuration_0);
-            newLeadPointInput.IsAllowedToValidate = true;
-            newLeadPointInput.TargetCamShape = camshapeTool_0;
-            newLeadPointInput.TargetShape = closeShapeTool_0;
+            NewLeadPointInput newLeadPointInput = new(null, camshapeTool_0, null, leadPointValidityInput_, null, configuration_0)
+            {
+                IsAllowedToValidate = true,
+                TargetCamShape = camshapeTool_0,
+                TargetShape = closeShapeTool_0
+            };
             newLeadPointInput.Validity.IsCheckIntersectionWithOtherShapes = true;
             newLeadPointInput.NestedShapes = list_0;
             try
@@ -218,7 +222,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             ToolPath toolPath = camCanvas.ToolPath;
             if (deleteLeadIn)
             {
-                DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath, this);
+                _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(toolPath, this);
                 return;
             }
             int int_ = toolPath.IndexOf(this);

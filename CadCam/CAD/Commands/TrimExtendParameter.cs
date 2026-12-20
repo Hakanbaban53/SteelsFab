@@ -7,21 +7,12 @@ namespace SteelsCAM.CadCam.Command.CommandParameter
     {
         public class TrimOperationData
         {
-            [CompilerGenerated]
-            private LineTool lineTool_0;
-
+            [field: CompilerGenerated]
             public LineTool ReferenceShape
             {
                 [CompilerGenerated]
-                get
-                {
-                    return lineTool_0;
-                }
-                [CompilerGenerated]
-                set
-                {
-                    lineTool_0 = value;
-                }
+                get; [CompilerGenerated]
+                set;
             }
 
             public UnitPoint ReferencePoint { get; set; }
@@ -30,7 +21,7 @@ namespace SteelsCAM.CadCam.Command.CommandParameter
 
             public TrimOperationData()
             {
-                OriginalLines = new Dictionary<LineTool, UnitPoint>();
+                OriginalLines = [];
             }
         }
 

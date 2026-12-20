@@ -31,86 +31,37 @@ namespace SteelsCAM.CadCam
 
         public string Text
         {
-            get
-            {
-                return _markingText;
-            }
-            set
-            {
-                _markingText = value;
-            }
+            get => _markingText; set => _markingText = value;
         }
 
         public double FontHeight
         {
-            get
-            {
-                return _fontHeight;
-            }
-            set
-            {
-                _fontHeight = value;
-            }
+            get => _fontHeight; set => _fontHeight = value;
         }
 
         public double TextWidth
         {
-            get
-            {
-                return _textWidth;
-            }
-            set
-            {
-                _textWidth = value;
-            }
+            get => _textWidth; set => _textWidth = value;
         }
 
         public double SkewAngle
         {
-            get
-            {
-                return _skewAngle;
-            }
-            set
-            {
-                _skewAngle = value;
-            }
+            get => _skewAngle; set => _skewAngle = value;
         }
 
         public double FontAngle
         {
-            get
-            {
-                return _fontAngle;
-            }
-            set
-            {
-                _fontAngle = value;
-            }
+            get => _fontAngle; set => _fontAngle = value;
         }
 
         public VectorTextParam.VectorType VectorTextType
         {
-            get
-            {
-                return _vectorTextType;
-            }
-            set
-            {
-                _vectorTextType = value;
-            }
+            get => _vectorTextType; set => _vectorTextType = value;
         }
 
         public CommonEnums.eMeasurementUnit Units
         {
-            get
-            {
-                return _units;
-            }
-            set
-            {
-                _units = value;
-            }
+            get => _units; set => _units = value;
         }
 
         public bool IsContinuousDrawing => VectorTextType == VectorTextParam.VectorType.Continue;

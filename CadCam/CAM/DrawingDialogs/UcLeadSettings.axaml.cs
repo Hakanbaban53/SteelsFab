@@ -18,9 +18,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private MaterialLeadSettingsDataProvider materialLeadSettingsDataProvider_0;
 
         private MaterialAlternativeLeadSettingsDataProvider materialAlternativeLeadSettingsDataProvider_0;
-
-        private bool bool_0;
-
         public static readonly StyledProperty<bool> IsLineArcSelectionVisibleProperty =
             AvaloniaProperty.Register<UcLeadSettings, bool>(nameof(IsLineArcSelectionVisible), true);
 
@@ -28,132 +25,55 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private MaterialDataSet.MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow_0;
 
-        internal DataRow GetLeadRow(bool alternative) => alternative ? materialAlternativeLeadSettingsRow_0 : materialLeadSettingsRow_0;
+        internal DataRow GetLeadRow(bool alternative)
+        {
+            return alternative ? materialAlternativeLeadSettingsRow_0 : materialLeadSettingsRow_0;
+        }
 
-        [CompilerGenerated]
-        private LeadSettings leadSettings_0;
-
-        [CompilerGenerated]
-        private LeadSettings leadSettings_1;
-
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
-        private int int_1;
-
-        [CompilerGenerated]
-        private int int_2;
-
-        [CompilerGenerated]
-        private int int_3;
-
+        [field: CompilerGenerated]
         public LeadSettings DefaultLeadSettings
         {
             [CompilerGenerated]
-            get
-            {
-                return leadSettings_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                leadSettings_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public LeadSettings AlternativeLeadSettings
         {
             [CompilerGenerated]
-            get
-            {
-                return leadSettings_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                leadSettings_1 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         public int MaterialThicknessId
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
-        public bool IsUseFromDb
-        {
-            get
-            {
-                return bool_0;
-            }
-            set
-            {
-                bool_0 = value;
-            }
-        }
+        public bool IsUseFromDb { get; set; }
 
-        public int SelectedMachineId
-        {
-            [CompilerGenerated]
-            get
-            {
-                return int_1;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_1 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public int SelectedMachineId { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        public int SelectedMaterialId
-        {
-            [CompilerGenerated]
-            get
-            {
-                return int_2;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_2 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public int SelectedMaterialId { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        public int SelectedMaterialTypeId
-        {
-            [CompilerGenerated]
-            get
-            {
-                return int_3;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_3 = value;
-            }
-        }
+        [field: CompilerGenerated]
+        public int SelectedMaterialTypeId { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
         public bool IsLineArcSelectionVisible
         {
-            get
-            {
-                return GetValue(IsLineArcSelectionVisibleProperty);
-            }
-            set
-            {
-                SetValue(IsLineArcSelectionVisibleProperty, value);
-            }
+            get => GetValue(IsLineArcSelectionVisibleProperty); set => _ = SetValue(IsLineArcSelectionVisibleProperty, value);
         }
 
         public UcLeadSettings()
@@ -162,10 +82,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RefreshLanguage();
         }
 
-        internal void RefreshLanguage() => DialogHelper.ApplyLocalizedResources(this, "ucoptiondialog");
+        internal void RefreshLanguage()
+        {
+            DialogHelper.ApplyLocalizedResources(this, "ucoptiondialog");
+        }
 
-        private void LeadSettingsSizeChanged(object sender, SizeChangedEventArgs e) =>
+        private void LeadSettingsSizeChanged(object sender, SizeChangedEventArgs e)
+        {
             Classes.Set("narrow", e.NewSize.Width < 600);
+        }
 
         private void btnRestoreFormulaValues_Click(object sender, RoutedEventArgs e)
         {
@@ -350,7 +275,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void UpdateTextBoxBackground(bool manual) => Classes.Set("manual-lead-value", manual);
+        public void UpdateTextBoxBackground(bool manual)
+        {
+            Classes.Set("manual-lead-value", manual);
+        }
 
         private void method_1()
         {
@@ -649,11 +577,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     return true;
                 }
-                if (leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength)
-                {
-                    return true;
-                }
-                return false;
+                return leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength;
             }
             return false;
         }

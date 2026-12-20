@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
         {
-            txtStartPointX.Focus();
+            _ = txtStartPointX.Focus();
         }
 
         private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                     {
                         return mousePoint;
                     }
-                    if (!(drawingObject.ShapeParam is LineParameter lineParameter))
+                    if (drawingObject.ShapeParam is not LineParameter lineParameter)
                     {
                         return mousePoint;
                     }
@@ -211,20 +211,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         public override bool CanStartOnKeyDown()
         {
-            if (StartPoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && StartPoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return StartPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked;
         }
 
         public override bool CanCompleteOnKeyDown()
         {
-            if (Length.Status != CommandEnums.InputPropertyStatus.Locked && Angle.Status != CommandEnums.InputPropertyStatus.Locked)
-            {
-                return false;
-            }
-            return true;
+            return Length.Status == CommandEnums.InputPropertyStatus.Locked || Angle.Status == CommandEnums.InputPropertyStatus.Locked;
         }
 
         protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)

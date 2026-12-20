@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam
         {
             if (controlPoints == null || controlPoints.Count == 0)
             {
-                return Array.Empty<UnitPoint>();
+                return [];
             }
 
             segments = Math.Clamp(segments, 1, 512);

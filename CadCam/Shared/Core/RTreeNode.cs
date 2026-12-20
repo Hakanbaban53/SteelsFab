@@ -5,94 +5,41 @@ namespace SteelsCAM.CadCam
 {
     public class RTreeNode
     {
-        private readonly List<RTreeNode> list_0;
+        [field: CompilerGenerated]
+        public RTreeNode Parent { [CompilerGenerated]
+            get; [CompilerGenerated]
+            set; }
 
-        [CompilerGenerated]
-        private RTreeNode rtreeNode_0;
+        [field: CompilerGenerated]
+        public IDrawObject Data { [CompilerGenerated]
+            get; [CompilerGenerated]
+            private set; }
 
-        [CompilerGenerated]
-        private IDrawObject idrawObject_0;
-
-        [CompilerGenerated]
-        private Envelope envelope_0;
-
-        [CompilerGenerated]
-        private bool bool_0;
-
-        [CompilerGenerated]
-        private int int_0;
-
-        public RTreeNode Parent
-        {
-            [CompilerGenerated]
-            get
-            {
-                return rtreeNode_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                rtreeNode_0 = value;
-            }
-        }
-
-        public IDrawObject Data
-        {
-            [CompilerGenerated]
-            get
-            {
-                return idrawObject_0;
-            }
-            [CompilerGenerated]
-            private set
-            {
-                idrawObject_0 = value;
-            }
-        }
-
+        [field: CompilerGenerated]
         public Envelope Envelope
         {
             [CompilerGenerated]
-            get
-            {
-                return envelope_0;
-            }
-            [CompilerGenerated]
-            internal set
-            {
-                envelope_0 = value;
-            }
+            get; [CompilerGenerated]
+            internal set;
         }
 
+        [field: CompilerGenerated]
         internal bool IsLeaf
         {
             [CompilerGenerated]
-            get
-            {
-                return bool_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                bool_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         internal int Height
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
-        internal List<RTreeNode> Children => list_0;
+        internal List<RTreeNode> Children { get; }
 
         internal RTreeNode()
             : this(null, new Envelope())
@@ -107,7 +54,7 @@ namespace SteelsCAM.CadCam
                 Data.RTreeNode = this;
             }
             Envelope = envelope_1;
-            list_0 = new List<RTreeNode>();
+            Children = [];
         }
     }
 }

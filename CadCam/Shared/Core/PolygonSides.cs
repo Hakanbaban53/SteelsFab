@@ -7,12 +7,7 @@ namespace SteelsCAM.CadCam
     [TypeConverter(typeof(PolygonSidesTypeConvertor))]
     public class PolygonSides
     {
-        [CompilerGenerated]
-        private int int_0;
-
-        [CompilerGenerated]
-        private double double_0;
-
+        [field: CompilerGenerated]
         [DefaultValue(3)]
         [LocalizedDescription("Specify_sides_for_polygon")]
         [TypeConverter(typeof(SidesConvertor))]
@@ -21,30 +16,17 @@ namespace SteelsCAM.CadCam
         public int Sides
         {
             [CompilerGenerated]
-            get
-            {
-                return int_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                int_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
+        [field: CompilerGenerated]
         [Browsable(false)]
         public double InclinedAngle
         {
             [CompilerGenerated]
-            get
-            {
-                return double_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                double_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public PolygonSides()

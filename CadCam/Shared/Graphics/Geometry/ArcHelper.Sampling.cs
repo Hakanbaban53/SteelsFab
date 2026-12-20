@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             num %= 360.0;
             num2 %= 360.0;
-            List<UnitPoint> list = new();
+            List<UnitPoint> list = [];
             double num3 = Math.Abs(sweep);
             double num4 = num3 / int_0 * (Math.PI / 180.0);
             if (num4 < 0.0)
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             list.Insert(0, start);
             list.Add(end);
-            return list.ToArray();
+            return [.. list];
         }
     }
 }

@@ -7,17 +7,17 @@ namespace SteelsCAM.CadCam
 {
     public class Tracing
     {
-        private static Tracing tracing_0 = new();
+        private static readonly Tracing tracing_0 = new();
 
-        private Stack<int> stack_0 = new();
+        private readonly Stack<int> stack_0 = new();
 
-        private Queue<StringBuilder> queue_0 = new();
+        private readonly Queue<StringBuilder> queue_0 = new();
 
-        private Dictionary<int, bool> dictionary_0 = new();
+        private readonly Dictionary<int, bool> dictionary_0 = [];
 
-        private Thread thread_0;
+        private readonly Thread thread_0;
 
-        private ManualResetEvent manualResetEvent_0 = new(initialState: false);
+        private readonly ManualResetEvent manualResetEvent_0 = new(initialState: false);
 
         public static void WriteLine(int int_0, string string_0, params object[] object_0)
         {
@@ -33,11 +33,7 @@ namespace SteelsCAM.CadCam
 
         private bool method_0(int int_0)
         {
-            if (thread_0 != null)
-            {
-                return dictionary_0.ContainsKey(int_0);
-            }
-            return false;
+            return thread_0 != null && dictionary_0.ContainsKey(int_0);
         }
 
         private void method_1()
@@ -50,18 +46,18 @@ namespace SteelsCAM.CadCam
             StringBuilder stringBuilder = new();
             if (object_0 == null)
             {
-                stringBuilder.AppendFormat("{0}: {1}", DateTime.Now.ToLongTimeString(), string_0);
+                _ = stringBuilder.AppendFormat("{0}: {1}", DateTime.Now.ToLongTimeString(), string_0);
             }
             else
             {
-                stringBuilder.AppendFormat("{0}: ", DateTime.Now.ToLongTimeString());
-                stringBuilder.AppendFormat(string_0, object_0);
+                _ = stringBuilder.AppendFormat("{0}: ", DateTime.Now.ToLongTimeString());
+                _ = stringBuilder.AppendFormat(string_0, object_0);
             }
-            stringBuilder.AppendLine();
+            _ = stringBuilder.AppendLine();
             lock (queue_0)
             {
                 queue_0.Enqueue(stringBuilder);
-                manualResetEvent_0.Set();
+                _ = manualResetEvent_0.Set();
             }
         }
     }

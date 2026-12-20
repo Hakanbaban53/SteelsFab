@@ -47,15 +47,24 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal void FocusTolerance()
         {
-            txtTolerance.Focus();
+            _ = txtTolerance.Focus();
             txtTolerance.SelectAll();
         }
 
-        private void btnStartDetecting_Click(object sender, RoutedEventArgs e) => Complete(CommandEnums.ErrorDisplayCommandType.Detect);
+        private void btnStartDetecting_Click(object sender, RoutedEventArgs e)
+        {
+            Complete(CommandEnums.ErrorDisplayCommandType.Detect);
+        }
 
-        private void btnFixError_Click(object sender, RoutedEventArgs e) => Complete(CommandEnums.ErrorDisplayCommandType.Fix);
+        private void btnFixError_Click(object sender, RoutedEventArgs e)
+        {
+            Complete(CommandEnums.ErrorDisplayCommandType.Fix);
+        }
 
-        private void btnNo_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnNo_Click(object sender, RoutedEventArgs e)
+        {
+            Finished?.Invoke();
+        }
 
         private void Tolerance_TextChanged(object sender, TextChangedEventArgs e)
         {

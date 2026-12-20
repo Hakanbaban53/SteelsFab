@@ -4,29 +4,17 @@ namespace SteelsCAM.CadCam.Command
 {
     public class CommandManager
     {
-        [CompilerGenerated]
-        private ICommand icommand_0;
-
+        [field: CompilerGenerated]
         public ICommand CurrentCommand
         {
             [CompilerGenerated]
-            get
-            {
-                return icommand_0;
-            }
-            [CompilerGenerated]
-            set
-            {
-                icommand_0 = value;
-            }
+            get; [CompilerGenerated]
+            set;
         }
 
         public void Execute()
         {
-            if (CurrentCommand != null)
-            {
-                CurrentCommand.Execute();
-            }
+            CurrentCommand?.Execute();
         }
 
         public CommandManager()

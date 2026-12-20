@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Runtime.Versioning;
@@ -30,16 +30,15 @@ namespace SteelsCAM.Printing.Utils
 
         internal Task<IReadOnlyList<PrintDestination>> GetPrintersAsync()
         {
-            if (OperatingSystem.IsAndroid())
-            {
-                return Task.FromResult<IReadOnlyList<PrintDestination>>(Array.Empty<PrintDestination>());
-            }
-
-            return Task.Run(() => OperatingSystem.IsWindows() ? WindowsPrinterSettings.GetPrinters() : GetCupsPrinters());
+            return OperatingSystem.IsAndroid()
+                ? Task.FromResult<IReadOnlyList<PrintDestination>>([])
+                : Task.Run(() => OperatingSystem.IsWindows() ? WindowsPrinterSettings.GetPrinters() : GetCupsPrinters());
         }
 
         internal Task<PrintSettings> GetSettingsAsync(PrintDestination printer, PrintPaper paper = null,
-            PageOrientation? orientation = null, bool save = false) => Task.Run(() =>
+            PageOrientation? orientation = null, bool save = false)
+        {
+            return Task.Run(() =>
         {
             if (!OperatingSystem.IsWindows())
             {
@@ -49,6 +48,7 @@ namespace SteelsCAM.Printing.Utils
             windowsSelection = WindowsPrinterSettings.GetSettings(printer, paper, orientation, save);
             return windowsSelection.Settings;
         });
+        }
 
         internal Task SubmitDocumentAsync(PrintDestination printer, PrintPaper paper, PageOrientation orientation,
             VisualPaginator layout, Drawing drawing, string title, string outputPath)

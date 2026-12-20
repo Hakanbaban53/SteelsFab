@@ -6,43 +6,43 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class SnapPointSettings
+    public class SnapPointSettings(bool bool_0)
     {
         [ProtoMember(1)]
-        private bool? _VertexSnapPointEnable = null;
+        private bool? _VertexSnapPointEnable = bool_0;
 
         [ProtoMember(2)]
-        private bool? _MidPointSnapPointEnable = null;
+        private bool? _MidPointSnapPointEnable = bool_0;
 
         [ProtoMember(3)]
-        private bool? _IntersectSnapPointEnable = null;
+        private bool? _IntersectSnapPointEnable = bool_0;
 
         [ProtoMember(4)]
-        private bool? _CenterSnapPointEnable = null;
+        private bool? _CenterSnapPointEnable = bool_0;
 
         [ProtoMember(5)]
-        private bool? _QuadrantSnapPointEnable = null;
+        private bool? _QuadrantSnapPointEnable = bool_0;
 
         [ProtoMember(6)]
-        private bool? _DivisionSnapPointEnable = null;
+        private bool? _DivisionSnapPointEnable = bool_0;
 
         [ProtoMember(7)]
-        private bool? _PerpendicularSnapPointEnable = null;
+        private bool? _PerpendicularSnapPointEnable = bool_0;
 
         [ProtoMember(8)]
-        private bool? _TangentSnapPointEnable = null;
+        private bool? _TangentSnapPointEnable = bool_0;
 
         [ProtoMember(9)]
-        private bool? _NearestSnapPointEnable = null;
+        private bool? _NearestSnapPointEnable = false;
 
         [ProtoMember(10)]
-        private bool? _NodeSnapPointEnable = null;
+        private bool? _NodeSnapPointEnable = bool_0;
 
         [ProtoMember(11)]
-        private bool? _TemporaryTrackSnapPointEnable = null;
+        private bool? _TemporaryTrackSnapPointEnable = false;
 
         [ProtoMember(12)]
-        private bool? _ExtensionSnapPointEnable = null;
+        private bool? _ExtensionSnapPointEnable = false;
 
         [ProtoMember(13)]
         private bool? _IsAcquisitionModeAutomatic = null;
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam
         private List<double> _IncrementAngles;
 
         [ProtoMember(17)]
-        private bool? _SnapPointEnable = null;
+        private bool? _SnapPointEnable = true;
 
         [ProtoMember(16)]
         public double PolarDistance { get; set; }
@@ -69,10 +69,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _VertexSnapPointEnable.Value;
             }
-            set
-            {
-                _VertexSnapPointEnable = value;
-            }
+
+            set => _VertexSnapPointEnable = value;
         }
 
         public bool MidPointSnapPointEnable
@@ -85,10 +83,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _MidPointSnapPointEnable.Value;
             }
-            set
-            {
-                _MidPointSnapPointEnable = value;
-            }
+
+            set => _MidPointSnapPointEnable = value;
         }
 
         public bool IntersectSnapPointEnable
@@ -101,10 +97,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _IntersectSnapPointEnable.Value;
             }
-            set
-            {
-                _IntersectSnapPointEnable = value;
-            }
+
+            set => _IntersectSnapPointEnable = value;
         }
 
         public bool CenterSnapPointEnable
@@ -117,10 +111,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _CenterSnapPointEnable.Value;
             }
-            set
-            {
-                _CenterSnapPointEnable = value;
-            }
+
+            set => _CenterSnapPointEnable = value;
         }
 
         public bool QuadrantSnapPointEnable
@@ -133,10 +125,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _QuadrantSnapPointEnable.Value;
             }
-            set
-            {
-                _QuadrantSnapPointEnable = value;
-            }
+
+            set => _QuadrantSnapPointEnable = value;
         }
 
         public bool DivisionSnapPointEnable
@@ -149,10 +139,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _DivisionSnapPointEnable.Value;
             }
-            set
-            {
-                _DivisionSnapPointEnable = value;
-            }
+
+            set => _DivisionSnapPointEnable = value;
         }
 
         public bool PerpendicularSnapPointEnable
@@ -165,10 +153,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _PerpendicularSnapPointEnable.Value;
             }
-            set
-            {
-                _PerpendicularSnapPointEnable = value;
-            }
+
+            set => _PerpendicularSnapPointEnable = value;
         }
 
         public bool TangentSnapPointEnable
@@ -181,10 +167,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _TangentSnapPointEnable.Value;
             }
-            set
-            {
-                _TangentSnapPointEnable = value;
-            }
+
+            set => _TangentSnapPointEnable = value;
         }
 
         public bool NearestSnapPointEnable
@@ -197,10 +181,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _NearestSnapPointEnable.Value;
             }
-            set
-            {
-                _NearestSnapPointEnable = value;
-            }
+
+            set => _NearestSnapPointEnable = value;
         }
 
         public bool NodeSnapPointEnable
@@ -213,10 +195,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _NodeSnapPointEnable.Value;
             }
-            set
-            {
-                _NodeSnapPointEnable = value;
-            }
+
+            set => _NodeSnapPointEnable = value;
         }
 
         public bool TemporaryTrackSnapPointEnable
@@ -229,10 +209,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _TemporaryTrackSnapPointEnable.Value;
             }
-            set
-            {
-                _TemporaryTrackSnapPointEnable = value;
-            }
+
+            set => _TemporaryTrackSnapPointEnable = value;
         }
 
         public bool ExtensionSnapPointEnable
@@ -245,10 +223,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _ExtensionSnapPointEnable.Value;
             }
-            set
-            {
-                _ExtensionSnapPointEnable = value;
-            }
+
+            set => _ExtensionSnapPointEnable = value;
         }
 
         public bool IsAcquisitionModeAutomatic
@@ -261,10 +237,8 @@ namespace SteelsCAM.CadCam
                 }
                 return _IsAcquisitionModeAutomatic.Value;
             }
-            set
-            {
-                _IsAcquisitionModeAutomatic = value;
-            }
+
+            set => _IsAcquisitionModeAutomatic = value;
         }
 
         public bool TrackOrthogonallyOnly
@@ -277,26 +251,19 @@ namespace SteelsCAM.CadCam
                 }
                 return _TrackOrthogonallyOnly.Value;
             }
-            set
-            {
-                _TrackOrthogonallyOnly = value;
-            }
+
+            set => _TrackOrthogonallyOnly = value;
         }
 
         public List<double> IncrementAngles
         {
             get
             {
-                if (_IncrementAngles == null)
-                {
-                    _IncrementAngles = method_0();
-                }
+                _IncrementAngles ??= method_0();
                 return _IncrementAngles;
             }
-            set
-            {
-                _IncrementAngles = value;
-            }
+
+            set => _IncrementAngles = value;
         }
 
         public bool SnapPointEnable
@@ -309,42 +276,18 @@ namespace SteelsCAM.CadCam
                 }
                 return _SnapPointEnable.Value;
             }
-            set
-            {
-                _SnapPointEnable = value;
-            }
-        }
 
-        public SnapPointSettings(bool bool_0)
-        {
-            _SnapPointEnable = true;
-            _VertexSnapPointEnable = bool_0;
-            _MidPointSnapPointEnable = bool_0;
-            _IntersectSnapPointEnable = bool_0;
-            _CenterSnapPointEnable = bool_0;
-            _QuadrantSnapPointEnable = bool_0;
-            _DivisionSnapPointEnable = bool_0;
-            _PerpendicularSnapPointEnable = bool_0;
-            _TangentSnapPointEnable = bool_0;
-            _NearestSnapPointEnable = false;
-            _NodeSnapPointEnable = bool_0;
-            _TemporaryTrackSnapPointEnable = false;
-            _ExtensionSnapPointEnable = false;
+            set => _SnapPointEnable = value;
         }
 
         public bool IsAnySnapPointActive()
         {
-            if (!SnapPointEnable || (!VertexSnapPointEnable && !MidPointSnapPointEnable && !CenterSnapPointEnable && !QuadrantSnapPointEnable && !DivisionSnapPointEnable && !NodeSnapPointEnable && !IntersectSnapPointEnable && !PerpendicularSnapPointEnable && !TangentSnapPointEnable && !NearestSnapPointEnable && !TemporaryTrackSnapPointEnable && !ExtensionSnapPointEnable))
-            {
-                return false;
-            }
-            return true;
+            return SnapPointEnable && (VertexSnapPointEnable || MidPointSnapPointEnable || CenterSnapPointEnable || QuadrantSnapPointEnable || DivisionSnapPointEnable || NodeSnapPointEnable || IntersectSnapPointEnable || PerpendicularSnapPointEnable || TangentSnapPointEnable || NearestSnapPointEnable || TemporaryTrackSnapPointEnable || ExtensionSnapPointEnable);
         }
 
         internal List<double> method_0()
         {
-            List<double> list = new();
-            list.Add(90.0);
+            List<double> list = [90.0];
             return list;
         }
     }

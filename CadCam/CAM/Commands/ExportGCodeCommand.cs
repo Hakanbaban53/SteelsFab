@@ -29,7 +29,10 @@ namespace SteelsCAM.CadCam.Command
             CurrentFileExtension = "cam";
         }
 
-        public override bool CanExecute() => CurrentCanvas is CamCanvas;
+        public override bool CanExecute()
+        {
+            return CurrentCanvas is CamCanvas;
+        }
 
         public override void Execute()
         {
@@ -40,9 +43,9 @@ namespace SteelsCAM.CadCam.Command
 
             Window owner = canvas.GetOwnerWindow();
             if (!canvas.IsToolPathCurrent ||
-                (CurrentSheetOnly || canvas.MultiSheetFileNames.Count <= 1) && canvas.ToolPath.Count < 2)
+                ((CurrentSheetOnly || canvas.MultiSheetFileNames.Count <= 1) && canvas.ToolPath.Count < 2))
             {
-                DialogHelper.ShowMessage(owner, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"),
+                _ = DialogHelper.ShowMessage(owner, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"),
                     CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;
             }
@@ -51,7 +54,7 @@ namespace SteelsCAM.CadCam.Command
             canvas.MCommandHelper.HandleCancelMove();
             canvas.DisableMouseMove();
             List<string> written = [];
-            List<(SheetInfo Sheet, int Index, bool Multiple, string Program)> sheets = new();
+            List<(SheetInfo Sheet, int Index, bool Multiple, string Program)> sheets = [];
             int skipped = 0;
             List<string> invalidSheets = [];
             try
@@ -112,7 +115,7 @@ namespace SteelsCAM.CadCam.Command
                 string message = string.Format(LocalizedText.Get("Program.ExportResult"), written.Count, skipped);
                 if (OutputWritten == null)
                 {
-                    DialogHelper.ShowMessage(owner, message, "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                    _ = DialogHelper.ShowMessage(owner, message, "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 }
                 else
                 {
@@ -145,7 +148,7 @@ namespace SteelsCAM.CadCam.Command
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {
                 ExceptionHelper.LogError(error);
-                DialogHelper.ShowMessage(owner, string.Format(LocalizedText.Get("Program.ExportResult"), written.Count, skipped) +
+                _ = DialogHelper.ShowMessage(owner, string.Format(LocalizedText.Get("Program.ExportResult"), written.Count, skipped) +
                     Environment.NewLine + error.Message, CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
             finally
@@ -177,20 +180,15 @@ namespace SteelsCAM.CadCam.Command
         internal static string BuildProgram(ToolPath toolPath, bool preview, bool inches, double feed = 0)
         {
             StringBuilder code = new();
-            if (preview)
-            {
-                code.AppendLine("(Steel's CAM XY geometry preview)").AppendLine("G17")
-                    .AppendLine(inches ? "G20" : "G21").AppendLine("G90").AppendLine("G91.1");
-            }
-            else
-            {
-                code.AppendLine("G90");
-            }
+            _ = preview
+                ? code.AppendLine("(Steel's CAM XY geometry preview)").AppendLine("G17")
+                    .AppendLine(inches ? "G20" : "G21").AppendLine("G90").AppendLine("G91.1")
+                : code.AppendLine("G90");
 
             double coordinateScale = !preview && inches ? 25.4 : 1;
             if (preview && feed > 0 && double.IsFinite(feed))
             {
-                code.AppendLine($"F{Number(feed)}");
+                _ = code.AppendLine($"F{Number(feed)}");
             }
 
             UnitPoint cursor = new(0, 0);
@@ -228,7 +226,7 @@ namespace SteelsCAM.CadCam.Command
                 Rapid(lead.LeadInPoint, Bevel(lead.LeadInObject, lead.Type, resetBevel));
                 if (!preview)
                 {
-                    code.AppendLine(marking ? "M09" : "M07");
+                    _ = code.AppendLine(marking ? "M09" : "M07");
                 }
 
                 if (!marking && lead is not RemnantLeadPoint)
@@ -243,7 +241,7 @@ namespace SteelsCAM.CadCam.Command
 
                 if (!preview)
                 {
-                    code.AppendLine(marking ? "M10" : "M08");
+                    _ = code.AppendLine(marking ? "M10" : "M08");
                 }
 
                 if (!marking && lead is not RemnantLeadPoint)
@@ -254,11 +252,11 @@ namespace SteelsCAM.CadCam.Command
             }
             if (preview)
             {
-                code.AppendLine("M30");
+                _ = code.AppendLine("M30");
             }
 
             string program = code.ToString();
-            GCodeProgram.Read(program, ajan: !preview);
+            _ = GCodeProgram.Read(program, ajan: !preview);
             return program;
 
             void ShapeMove(IDrawObject shape, CommonEnums.eRotationDirection direction, BevelCuttingType side, bool resetBevel)
@@ -339,8 +337,16 @@ namespace SteelsCAM.CadCam.Command
                 return reset ? " C+0 D+0" : "";
             }
 
-            void Rapid(UnitPoint end, string bevel = "") => Move("G00", end, bevel);
-            void Linear(UnitPoint end, string bevel) => Move("G01", end, bevel);
+            void Rapid(UnitPoint end, string bevel = "")
+            {
+                Move("G00", end, bevel);
+            }
+
+            void Linear(UnitPoint end, string bevel)
+            {
+                Move("G01", end, bevel);
+            }
+
             void Arc(UnitPoint end, UnitPoint center, bool ccw, string bevel)
             {
                 UnitPoint offset = center - cursor;
@@ -348,7 +354,7 @@ namespace SteelsCAM.CadCam.Command
             }
             void Move(string command, UnitPoint end, string words)
             {
-                code.AppendLine($"{command} X{Coordinate(end.XWhole)} Y{Coordinate(end.YWhole)}{words}");
+                _ = code.AppendLine($"{command} X{Coordinate(end.XWhole)} Y{Coordinate(end.YWhole)}{words}");
                 cursor = end;
             }
             void RequireConnected(UnitPoint start)
@@ -358,12 +364,21 @@ namespace SteelsCAM.CadCam.Command
                     throw Unsupported(LocalizedText.Get("Program.Disconnected"));
                 }
             }
-            string Coordinate(double value) => Number(value * coordinateScale);
-            InvalidDataException Unsupported(string shape) =>
-                new(string.Format(LocalizedText.Get("Program.OperationError"), operation, shape));
+            string Coordinate(double value)
+            {
+                return Number(value * coordinateScale);
+            }
+
+            InvalidDataException Unsupported(string shape)
+            {
+                return new(string.Format(LocalizedText.Get("Program.OperationError"), operation, shape));
+            }
         }
 
-        internal static string Number(double value) => value.ToString("0.##########", CultureInfo.InvariantCulture);
+        internal static string Number(double value)
+        {
+            return value.ToString("0.##########", CultureInfo.InvariantCulture);
+        }
 
         public static string GetBevelString(IBevel bevel, double azimuth, BevelCuttingType side)
         {
@@ -373,12 +388,9 @@ namespace SteelsCAM.CadCam.Command
             }
 
             double tilt = BevelDAngleRange.ValidateDAngle(side == BevelCuttingType.Top ? bevel.TopAngle : bevel.BottomAngle);
-            if (tilt == 0)
-            {
-                return "";
-            }
-
-            return string.Format(CultureInfo.InvariantCulture, mDefaultBevelString,
+            return tilt == 0
+                ? ""
+                : string.Format(CultureInfo.InvariantCulture, mDefaultBevelString,
                 azimuth.ToString("+0.##########;-0.##########;+0", CultureInfo.InvariantCulture),
                 tilt.ToString("+0.##########;-0.##########;+0", CultureInfo.InvariantCulture));
         }

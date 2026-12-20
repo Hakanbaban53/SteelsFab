@@ -80,7 +80,10 @@ namespace SteelsCAM.Data
             return new UpdateCatalog(catalog.Version, artifacts, publicKeyPem);
         }
 
-        public UpdateArtifact? Find(string target) => artifacts.GetValueOrDefault(target);
+        public UpdateArtifact? Find(string target)
+        {
+            return artifacts.GetValueOrDefault(target);
+        }
 
         public void VerifyPayload(UpdateArtifact artifact, ReadOnlySpan<byte> payload)
         {
@@ -106,27 +109,36 @@ namespace SteelsCAM.Data
             }
         }
 
-        private static bool IsTarget(string target) => target is
+        private static bool IsTarget(string target)
+        {
+            return target is
             "windows-x64" or "windows-arm64" or "windows-x64-msi" or "windows-arm64-msi"
             or "linux-x64" or "linux-arm64" or "linux-x64-deb" or "linux-arm64-deb"
             or "linux-x64-rpm" or "linux-arm64-rpm" or "linux-x64-pacman" or "linux-arm64-pacman"
             or "macos-x64" or "macos-arm64"
             or "android-arm64";
+        }
 
-        private static bool IsAssetForTarget(string target, string asset) => target switch
+        private static bool IsAssetForTarget(string target, string asset)
         {
-            "windows-x64" or "windows-arm64" => asset.EndsWith(".exe", StringComparison.OrdinalIgnoreCase),
-            "windows-x64-msi" or "windows-arm64-msi" => asset.EndsWith(".msi", StringComparison.OrdinalIgnoreCase),
-            "linux-x64" or "linux-arm64" or "linux-x64-deb" or "linux-arm64-deb"
-                => asset.EndsWith(".deb", StringComparison.OrdinalIgnoreCase),
-            "linux-x64-rpm" or "linux-arm64-rpm" => asset.EndsWith(".rpm", StringComparison.OrdinalIgnoreCase),
-            "linux-x64-pacman" or "linux-arm64-pacman" => asset.EndsWith(".pkg.tar.zst", StringComparison.OrdinalIgnoreCase),
-            "macos-x64" or "macos-arm64" => asset.EndsWith(".pkg", StringComparison.OrdinalIgnoreCase),
-            "android-arm64" => asset.EndsWith(".apk", StringComparison.OrdinalIgnoreCase),
-            _ => false
-        };
+            return target switch
+            {
+                "windows-x64" or "windows-arm64" => asset.EndsWith(".exe", StringComparison.OrdinalIgnoreCase),
+                "windows-x64-msi" or "windows-arm64-msi" => asset.EndsWith(".msi", StringComparison.OrdinalIgnoreCase),
+                "linux-x64" or "linux-arm64" or "linux-x64-deb" or "linux-arm64-deb"
+                    => asset.EndsWith(".deb", StringComparison.OrdinalIgnoreCase),
+                "linux-x64-rpm" or "linux-arm64-rpm" => asset.EndsWith(".rpm", StringComparison.OrdinalIgnoreCase),
+                "linux-x64-pacman" or "linux-arm64-pacman" => asset.EndsWith(".pkg.tar.zst", StringComparison.OrdinalIgnoreCase),
+                "macos-x64" or "macos-arm64" => asset.EndsWith(".pkg", StringComparison.OrdinalIgnoreCase),
+                "android-arm64" => asset.EndsWith(".apk", StringComparison.OrdinalIgnoreCase),
+                _ => false
+            };
+        }
 
-        private static bool IsSha256(string value) => value.Length == 64 && value.All(Uri.IsHexDigit);
+        private static bool IsSha256(string value)
+        {
+            return value.Length == 64 && value.All(Uri.IsHexDigit);
+        }
 
         private static byte[] DecodeBase64(string value)
         {

@@ -65,7 +65,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        internal void FocusPrimaryAction() => btnYes.Focus();
+        internal void FocusPrimaryAction()
+        {
+            _ = btnYes.Focus();
+        }
 
         internal void SetChoiceLabels(string primary, string secondary)
         {
@@ -81,6 +84,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 IconKind.Error => ("detecterror", "ThemeDanger"),
                 IconKind.Warning => ("detecterror", "ThemeWarning"),
                 IconKind.Question => ("help", "ThemeAccent"),
+                IconKind.None => throw new NotImplementedException(),
+                IconKind.Information => throw new NotImplementedException(),
                 _ => ("about", "ThemeAccent")
             };
             imgMessageBoxIcon.IconName = name;

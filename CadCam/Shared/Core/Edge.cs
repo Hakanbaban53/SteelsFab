@@ -36,10 +36,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                if (mlwBoundingBox == null)
-                {
-                    mlwBoundingBox = LWBoundingBox.GetLWBoundingBox(BoundingBox);
-                }
+                mlwBoundingBox ??= LWBoundingBox.GetLWBoundingBox(BoundingBox);
                 return mlwBoundingBox;
             }
         }

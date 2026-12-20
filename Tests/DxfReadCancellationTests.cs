@@ -23,7 +23,7 @@ namespace SteelsCAM.Tests
             using CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
             using CancellingStream input = new(CreateDrawing(binary), cancellation, cancelAtByte);
 
-            OperationCanceledException error = Assert.Throws<OperationCanceledException>(() => DXFLibrary.Reader.Read(input, cancellation.Token));
+            OperationCanceledException error = Assert.Throws<OperationCanceledException>(() => Reader.Read(input, cancellation.Token));
 
             Assert.Equal(cancellation.Token, error.CancellationToken);
             Assert.True(input.CanRead);
@@ -36,10 +36,10 @@ namespace SteelsCAM.Tests
         public void ReadsEntitiesAndLayerAcrossTheChunkBoundary(bool binary)
         {
             using MemoryStream input = new(CreateDrawing(binary));
-            ArrayList entities = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken).getEntities().method_12();
+            ArrayList entities = Reader.Read(input, TestContext.Current.CancellationToken).getEntities().method_12();
 
             Assert.Equal(20_000, entities.Count);
-            Line line = Assert.IsType<DXFLibrary.Line>(entities[8_332]);
+            Line line = Assert.IsType<Line>(entities[8_332]);
             Assert.Equal("Plates", line.DisplayAttributes.Layer);
             Assert.Equal(100_000, line.SourceLine);
         }
@@ -136,14 +136,28 @@ namespace SteelsCAM.Tests
             public override bool CanWrite => false;
             public override long Length => stream.Length;
             public override long Position { get => stream.Position; set => stream.Position = value; }
-            public override long Seek(long offset, SeekOrigin origin) => stream.Seek(offset, origin);
+            public override long Seek(long offset, SeekOrigin origin)
+            {
+                return stream.Seek(offset, origin);
+            }
+
             public override void Flush() { }
-            public override void SetLength(long value) => throw new NotSupportedException();
-            public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+            public override void SetLength(long value)
+            {
+                throw new NotSupportedException();
+            }
+
+            public override void Write(byte[] buffer, int offset, int count)
+            {
+                throw new NotSupportedException();
+            }
 
             public long BytesReadAfterCancel { get; private set; }
 
-            public override int Read(byte[] buffer, int offset, int count) => Read(buffer.AsSpan(offset, count));
+            public override int Read(byte[] buffer, int offset, int count)
+            {
+                return Read(buffer.AsSpan(offset, count));
+            }
 
             public override int Read(Span<byte> buffer)
             {

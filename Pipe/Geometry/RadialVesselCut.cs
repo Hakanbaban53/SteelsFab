@@ -53,7 +53,7 @@ namespace SteelsCAM.Pipe
                 return 0;
             }
 
-            List<(double Start, double End)> covered = new();
+            List<(double Start, double End)> covered = [];
             foreach (RadialVesselCut cut in cuts)
             {
                 double start = cut.Azimuth - cut.HalfOpening;
@@ -70,7 +70,7 @@ namespace SteelsCAM.Pipe
                 }
             }
 
-            (double Start, double End)[] intervals = covered.OrderBy(interval => interval.Start).ToArray();
+            (double Start, double End)[] intervals = [.. covered.OrderBy(interval => interval.Start)];
             double firstStart = intervals[0].Start;
             double previousEnd = intervals[0].End;
             double largestGap = 0;
@@ -90,7 +90,7 @@ namespace SteelsCAM.Pipe
 
         internal void Develop(double seam, int samples, ArrayList tube, ArrayList tubeIndex, ArrayList leg, ArrayList legIndex)
         {
-            (double Station, double Azimuth, double Contact)[] outline = Enumerable.Range(0, samples).Select(i => Sample(Revolution * i / samples)).ToArray();
+            (double Station, double Azimuth, double Contact)[] outline = [.. Enumerable.Range(0, samples).Select(i => Sample(Revolution * i / samples))];
             double datum = outline.Min(point => point.Contact);
             double wrap = Revolution * Radius;
             for (int i = 0; i < outline.Length; i++)
@@ -129,7 +129,7 @@ namespace SteelsCAM.Pipe
         {
             if (x1 != x2 || y1 != y2)
             {
-                index.Add(new DrawingObject(2, lines.Add(new Line(x1, y1, x2, y2, color))));
+                _ = index.Add(new DrawingObject(2, lines.Add(new Line(x1, y1, x2, y2, color))));
             }
         }
     }
