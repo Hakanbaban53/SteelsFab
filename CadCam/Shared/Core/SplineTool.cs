@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
@@ -38,7 +39,7 @@ public class SplineTool : IDrawObject
 		if (key == Avalonia.Input.Key.Enter)
 		{
 			IsSelected = false;
-			if (!SplineParam.Points.Last().IsEqual(mLastMouseDownPoint))
+			if (SplineParam.Points.Length > 0 && !SplineParam.Points.Last().IsEqual(mLastMouseDownPoint))
 			{
 				List<UnitPoint> list = SplineParam.Points.ToList();
 				list.RemoveAt(list.Count - 1);
@@ -82,6 +83,9 @@ public class SplineTool : IDrawObject
 
 	public override string GetInfoAsString()
 	{
+		if (SplineParam.ControlPoints.Count == 0)
+			return CustomResourceManager.GetUIMessage("Spline");
+
 		if (SplineParam.ControlPoints.Count < 4)
 		{
 			return string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision());
@@ -153,6 +157,9 @@ public class SplineTool : IDrawObject
 		double num = 0.0;
 		double num2 = 0.0;
 		UnitPoint[] points = SplineParam.Points;
+		if (points.Length == 0)
+			return UnitPoint.Empty;
+
 		for (int i = 0; i < points.Length; i++)
 		{
 			num += points[i].X;
@@ -173,12 +180,14 @@ public class SplineTool : IDrawObject
 
 	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
 	{
-		throw new NotImplementedException();
+		List<UnitPoint> points = CurvePoints;
+		for (int i = 0; i < points.Count; i++)
+			sr.WriteGcodeLine($"G01 X{ExportGCodeCommand.Number(points[i].XWhole)} Y{ExportGCodeCommand.Number(points[i].YWhole)}");
 	}
 
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		return SplineParam.SplinePoints.ToArray();
+		return CurvePoints.ToArray();
 	}
 
 	public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -188,16 +197,36 @@ public class SplineTool : IDrawObject
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		throw new NotImplementedException();
+		if (CurvePoints.Count == 0)
+			return UnitPoint.Empty;
+
+		UnitPoint nearest = CurvePoints[0];
+		double distance = PointHelper.Distance(referencePoint, nearest);
+		for (int i = 1; i < CurvePoints.Count; i++)
+		{
+			double candidateDistance = PointHelper.Distance(referencePoint, CurvePoints[i]);
+			if (candidateDistance < distance)
+			{
+				nearest = CurvePoints[i];
+				distance = candidateDistance;
+			}
+		}
+		return nearest;
 	}
 
 	public override UnitPoint Minimum()
 	{
+		if (CurvePoints.Count == 0)
+			return UnitPoint.Empty;
+
 		return new UnitPoint(CurvePoints.Min(point => point.XWhole), CurvePoints.Min(point => point.YWhole));
 	}
 
 	public override UnitPoint Maximum()
 	{
+		if (CurvePoints.Count == 0)
+			return UnitPoint.Empty;
+
 		return new UnitPoint(CurvePoints.Max(point => point.XWhole), CurvePoints.Max(point => point.YWhole));
 	}
 

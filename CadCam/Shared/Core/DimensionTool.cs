@@ -33,12 +33,13 @@ public class DimensionTool : IDrawObject
 
 	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Dimension;
 
+	public DimensionTool()
+	{
+	}
+
 	public override int MaxDrawingPoints
 	{
-		get
-		{
-			throw new NotImplementedException();
-		}
+		get => 3;
 	}
 
 	public void UpdateDimensionParameter(DimensionParameter dimensionParameter_0)
@@ -95,7 +96,8 @@ public class DimensionTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		// Dimensions are annotations and do not expose a machinable endpoint path.
+		return new List<EndPointsInfo>();
 	}
 
 	protected override IDrawObject CloneMembers()
@@ -105,7 +107,7 @@ public class DimensionTool : IDrawObject
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
-		throw new NotImplementedException();
+		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
 	public override string GetInfoAsString()

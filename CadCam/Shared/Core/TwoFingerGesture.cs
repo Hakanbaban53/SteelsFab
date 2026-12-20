@@ -38,6 +38,12 @@ internal sealed class TwoFingerGesture
 			IsClaimed = false;
 	}
 
+	internal void Cancel()
+	{
+		contacts.Clear();
+		IsClaimed = false;
+	}
+
 	private (Point Center, double Distance) Pair()
 	{
 		if (contacts.Count != 2)

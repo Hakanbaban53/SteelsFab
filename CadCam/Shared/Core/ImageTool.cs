@@ -38,7 +38,13 @@ public class ImageTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		return null;
+		UnitPoint[] points = ImageParameter?.Points ?? [];
+		if (points.Length < 2)
+			return [];
+		List<EndPointsInfo> endpoints = new List<EndPointsInfo>();
+		for (int index = 0; index < points.Length; index++)
+			endpoints.Add(new EndPointsInfo(points[index], points[(index + 1) % points.Length], ObjectType));
+		return endpoints;
 	}
 
 	public override EntityObject GetNetDXFEntity()
@@ -53,7 +59,7 @@ public class ImageTool : IDrawObject
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
-		throw new NotImplementedException();
+		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
 	public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -97,7 +103,7 @@ public class ImageTool : IDrawObject
 
 	public override UnitPoint GetCenterPoint()
 	{
-		return ImageParameter.DisplayBoundingRectangle.GetCenterPoint();
+		return ImageParameter?.DisplayBoundingRectangle.GetCenterPoint() ?? UnitPoint.Empty;
 	}
 
 	public override void Move(UnitPoint offSet)
@@ -131,12 +137,13 @@ public class ImageTool : IDrawObject
 
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		return null;
+		return ImageParameter?.Points ?? [];
 	}
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		return UnitPoint.Empty;
+		List<UnitPoint> points = GetPolylinePoints(isAllPoints: false).ToList();
+		return points.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, points);
 	}
 
 	public override UnitPoint Minimum()

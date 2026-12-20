@@ -9,7 +9,10 @@ using Avalonia.Input;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Canvases;
 using AvaloniaDragDrop = Avalonia.Input.DragDrop;
+using DrawingKey = Avalonia.Input.Key;
+using DrawingModifiers = Avalonia.Input.KeyModifiers;
 
 namespace SteelsCAM.Desktop;
 
@@ -150,13 +153,34 @@ public partial class MainWorkspace
 	{
 		drawingStatusBar = drawingSurface.StatusBar;
 		drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null);
+		drawingStatusBar.SnapToggleRequested += (_, _) => method_230(this, null);
+		drawingStatusBar.OrthogonalToggleRequested += (_, _) => ToggleOrthogonalMode();
+		drawingStatusBar.TrackingToggleRequested += (_, _) => ToggleTrackingMode();
 		drawingStatusBar.ConnectZoomButtons(
 			() => stbtnZoomWindow_Click(this, null), () => stbtnFitToWindow_Click(this, null),
 			() => btnZoomWindowZoomOut_Click(this, null), () => btnZoomWindowZoomIn_Click(this, null));
 	}
 
+	private void ToggleOrthogonalMode()
+	{
+		CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
+		canvas.HandleDrawingKeyDown(DrawingKey.F8, DrawingModifiers.None);
+		UpdateInteractionModes();
+	}
+
+	private void ToggleTrackingMode()
+	{
+		if (CurrentAppMode != CommonEnums.eApplicationMode.CAD)
+			return;
+
+		TemporaryTrackSnapPointHelper.ToggleTemporaryTracking(cadCanvas);
+		cadCanvas.EnableMouseMove();
+		UpdateInteractionModes();
+	}
+
 	private void RefreshStatusBarResources()
 	{
+		DialogHelper.ApplyLocalizedResources(drawingStatusBar, "ucoptiondialog");
 		DialogHelper.ApplyThemeResources(drawingStatusBar);
 		foreach (string key in new[] { "ZoomWindow", "FitToWindow", "ZoomOut", "ZoomIn" })
 		{
@@ -169,6 +193,22 @@ public partial class MainWorkspace
 	{
 		drawingStatusBar.SetOperationStatus(text);
 		UpdateCommandCancellation();
+		UpdateInteractionModes();
+	}
+
+	private void UpdateInteractionModes()
+	{
+		if (drawingStatusBar == null)
+			return;
+
+		SteelsCAM.CadCam.Canvases.CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+			? cadCanvas
+			: camCanvas;
+		var snapSettings = canvas?.ConfigurationSettings?.SnapPointSettings;
+		drawingStatusBar.SetInteractionModes(
+			snapSettings?.SnapPointEnable == true,
+			canvas?.CanDrawStraight == true,
+			canvas is CadCanvas && snapSettings?.TemporaryTrackSnapPointEnable == true);
 	}
 
 	private void InitializeBottomPanel()
@@ -177,6 +217,7 @@ public partial class MainWorkspace
 		RefreshCamWorkspaceResources();
 		ResetBottomCoordinates();
 		UpdateBottomZoom();
+		UpdateInteractionModes();
 	}
 
 	private void ResetBottomCoordinates()

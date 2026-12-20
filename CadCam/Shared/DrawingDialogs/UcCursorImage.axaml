@@ -7,7 +7,7 @@
     <Border Name="labelToolTip" Grid.Column="1" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
             Background="{DynamicResource ThemeRaised}" HorizontalAlignment="Right" VerticalAlignment="Bottom"
             IsVisible="False" Padding="5">
-      <TextBlock Name="toolTipText" Foreground="{DynamicResource ThemeText}" />
+      <TextBlock Name="toolTipText" Foreground="{DynamicResource ThemeText}" MaxWidth="360" TextWrapping="Wrap" />
     </Border>
   </Grid>
 </UserControl>

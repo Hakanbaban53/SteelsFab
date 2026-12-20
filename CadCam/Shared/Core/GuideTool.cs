@@ -27,10 +27,7 @@ public class GuideTool : IDrawObject
 
 	public override int MaxDrawingPoints
 	{
-		get
-		{
-			throw new NotImplementedException();
-		}
+		get => -1;
 	}
 
 	private GuideTool(GuideParameter guideParameter_0)
@@ -50,22 +47,33 @@ public class GuideTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		if (GuideParam?.GuideObjects.IsNullOrEmpty() != false)
+			return [];
+		List<EndPointsInfo> endpoints = new List<EndPointsInfo>();
+		foreach (IDrawObject guideObject in GuideParam.GuideObjects)
+		{
+			if (guideObject?.GetEndPointsInfo() is { } childEndpoints)
+				endpoints.AddRange(childEndpoints);
+		}
+		return endpoints;
 	}
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		throw new NotImplementedException();
+		return null;
 	}
 
 	protected override IDrawObject CloneMembers()
 	{
-		throw new NotImplementedException();
+		return new GuideTool(GuideParam.CloneParameter() as GuideParameter)
+		{
+			mGuideType = mGuideType
+		};
 	}
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
-		throw new NotImplementedException();
+		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
 	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
@@ -99,22 +107,38 @@ public class GuideTool : IDrawObject
 
 	public override RectangleF GetRectangle()
 	{
-		return RectangleHelper.GetFullBoundingRectangle(GuideParam.GuideObjects);
+		return GuideParam?.GuideObjects.IsNullOrEmpty() == false
+			? RectangleHelper.GetFullBoundingRectangle(GuideParam.GuideObjects)
+			: RectangleF.Empty;
+	}
+
+	public override Envelope GetEnvelope()
+	{
+		return ScreenUtils.smethod_4(GetPolylinePoints(isAllPoints: false));
 	}
 
 	public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
 	{
-		return false;
+		return GuideParam?.GuideObjects?.Any(guideObject => guideObject?.GetPointInShape(canvas, point) == true) == true;
 	}
 
 	public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
 	{
+		if (GuideParam?.GuideObjects.IsNullOrEmpty() != false)
+			return -1;
+		for (int index = 0; index < GuideParam.GuideObjects.Count; index++)
+		{
+			int pointIndex = GuideParam.GuideObjects[index]?.IsHitPoint(canvas, pointToCheck) ?? -1;
+			if (pointIndex >= 0)
+				return pointIndex;
+		}
 		return -1;
 	}
 
 	public override UnitPoint GetCenterPoint()
 	{
-		return UnitPoint.Empty;
+		RectangleF bounds = GetRectangle();
+		return bounds.IsEmpty ? UnitPoint.Empty : RectangleHelper.RectangleCenterPoint(bounds);
 	}
 
 	public override Entity GetDXFEntity()
@@ -128,22 +152,40 @@ public class GuideTool : IDrawObject
 
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		return null;
+		if (GuideParam?.GuideObjects.IsNullOrEmpty() != false)
+			return [];
+		return GuideParam.GuideObjects
+			.Where(guideObject => guideObject != null)
+			.SelectMany(guideObject => guideObject.GetPolylinePoints(isAllPoints) ?? [])
+			.ToArray();
 	}
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		return UnitPoint.Empty;
+		if (GuideParam?.GuideObjects.IsNullOrEmpty() != false)
+			return UnitPoint.Empty;
+		List<UnitPoint> candidates = GuideParam.GuideObjects
+			.Where(guideObject => guideObject != null)
+			.Select(guideObject => guideObject.GetNearestPointOnShape(referencePoint, type))
+			.Where(point => !point.IsEmpty && !point.IsNull)
+			.ToList();
+		return candidates.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, candidates);
 	}
 
 	public override UnitPoint Minimum()
 	{
-		return UnitPoint.Empty;
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		return points.Length == 0
+			? UnitPoint.Empty
+			: new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
 	}
 
 	public override UnitPoint Maximum()
 	{
-		return UnitPoint.Empty;
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		return points.Length == 0
+			? UnitPoint.Empty
+			: new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
 	}
 
 	public static GuideTool GetGuide(GuideParameter guideParameter_0)

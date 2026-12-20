@@ -50,7 +50,7 @@ public class PointTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		return new List<EndPointsInfo>();
 	}
 
 	protected override IDrawObject CloneMembers()

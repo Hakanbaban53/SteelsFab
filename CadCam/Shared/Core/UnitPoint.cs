@@ -440,6 +440,12 @@ public partial struct UnitPoint
 	public UnitPoint normalize()
 	{
 		double num = length();
+		if (!double.IsFinite(num) || num <= double.Epsilon)
+		{
+			XWhole = 0.0;
+			YWhole = 0.0;
+			return this;
+		}
 		XWhole /= num;
 		YWhole /= num;
 		return this;
@@ -513,6 +519,9 @@ public partial struct UnitPoint
 	public double distanceToLine(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
 	{
 		double num = unitPoint_1.diff(unitPoint_0).sqrLength();
+		if (!double.IsFinite(num) || num <= double.Epsilon)
+			return distance(unitPoint_0);
+
 		double double_ = ((XWhole - unitPoint_0.XWhole) * (unitPoint_1.XWhole - unitPoint_0.XWhole) + (YWhole - unitPoint_0.YWhole) * (unitPoint_1.YWhole - unitPoint_0.YWhole)) / num;
 		UnitPoint unitPoint_2 = unitPoint_1.diff(unitPoint_0);
 		unitPoint_2.scale(double_);

@@ -103,9 +103,11 @@ public class DoubleProperty : INotifyPropertyChanged
 
 	public virtual void SetValue(double double_1)
 	{
-		if (Status == CommandEnums.InputPropertyStatus.Unlocked)
+		if (Status == CommandEnums.InputPropertyStatus.Unlocked && double.IsFinite(double_1))
 		{
-			Value = double_1.RoundToThreePrecision();
+			// Keep the model value at drawing precision. The input converter controls
+			// the three-decimal display and must not round the geometry itself.
+			Value = double_1;
 		}
 	}
 

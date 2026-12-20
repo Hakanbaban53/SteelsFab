@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
@@ -46,11 +47,15 @@ public class GuideParameter : IShapeParameter
 	{
 		get
 		{
-			throw new NotImplementedException();
+			if (GuideObjects.IsNullOrEmpty())
+				return [];
+			return GuideObjects
+				.Where(guideObject => guideObject != null)
+				.SelectMany(guideObject => guideObject.ShapeParam?.Points ?? [])
+				.ToArray();
 		}
 		set
 		{
-			throw new NotImplementedException();
 		}
 	}
 
@@ -68,6 +73,10 @@ public class GuideParameter : IShapeParameter
 		GuideType = guideType;
 		SelectedObject = selectedObject;
 		ArrowDirection = arrowDirection;
+	}
+
+	public GuideParameter()
+	{
 	}
 
 	public GuideParameter(GuideParameter guideParameter)
@@ -94,22 +103,44 @@ public class GuideParameter : IShapeParameter
 
 	public override void ChangeParameterOrder()
 	{
-		throw new NotImplementedException();
+		if (GuideObjects.IsNullOrEmpty())
+			return;
+		foreach (IDrawObject guideObject in GuideObjects)
+			guideObject?.ShapeParam?.ChangeParameterOrder();
 	}
 
 	public override void SetPoint(int pointToChange, UnitPoint point)
 	{
-		throw new NotImplementedException();
 	}
 
 	public override void AddOffset(UnitPoint offset)
 	{
-		throw new NotImplementedException();
+		if (offset.IsEmpty || GuideObjects.IsNullOrEmpty())
+			return;
+		ArrowReferencePoint += offset;
+		foreach (IDrawObject guideObject in GuideObjects)
+			guideObject?.ShapeParam?.AddOffset(offset);
+		SetDirty(isDirty: true);
 	}
 
 	public override IShapeParameter CloneParameter()
 	{
-		throw new NotImplementedException();
+		var clone = new GuideParameter
+		{
+			GuideArrowHeadWidth = GuideArrowHeadWidth,
+			GuideArrowTailWidth = GuideArrowTailWidth,
+			GuideArrowTailLength = GuideArrowTailLength,
+			ArrowReferencePoint = ArrowReferencePoint,
+			ArrowAngle = ArrowAngle,
+			GuideType = GuideType,
+			ArrowDirection = ArrowDirection,
+			SelectedLine = SelectedLine?.Clone() as LineTool,
+			SelectedObject = SelectedObject?.Clone(),
+			SelectedCloseShape = SelectedCloseShape?.Clone() as CloseShapeTool,
+			GuideObjects = GuideObjects?.ConvertAll(guideObject => guideObject.Clone())
+		};
+		CloneExtraPropertiesTo(clone);
+		return clone;
 	}
 
 	private List<IDrawObject> method_0(CloseShapeTool closeShapeTool_0, LineTool lineTool_0)

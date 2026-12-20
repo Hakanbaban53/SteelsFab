@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
@@ -47,7 +49,7 @@ public class BezierCurve : IDrawObject
 
 	protected override IDrawObject CloneMembers()
 	{
-		throw new NotImplementedException();
+		return GetBezierCurve(BezierCurveParam);
 	}
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
@@ -102,41 +104,83 @@ public class BezierCurve : IDrawObject
 
 	public override UnitPoint GetCenterPoint()
 	{
-		throw new NotImplementedException();
+		return GeometryMath.EvaluateBezier(BezierCurveParam.Points, 0.5);
 	}
 
 	public override Entity GetDXFEntity()
 	{
-		throw new NotImplementedException();
+		var controls = BezierCurveParam.Points;
+		var knots = GeometryMath.CreateClampedUnitKnots(controls.Length);
+		var controlPoints = controls.Select(point => new PointF(point.XWhole, point.YWhole)).ToList();
+		var legacySpline = new SpLine(3, knots.Count, controlPoints.Count, knots.ConvertAll(value => (float)value), controlPoints,
+			"0", Enumerable.Repeat(1f, controlPoints.Count).ToList())
+		{
+			Degree = 3,
+			KnotPointCount = knots.Count,
+			ControlPointCount = controlPoints.Count,
+			KnotPoints = knots.ConvertAll(value => (float)value),
+			ControlPoints = controlPoints
+		};
+		return legacySpline;
 	}
 
 	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		for (int i = 1; i < points.Length; i++)
+			sr.WriteGcodeLine($"G01 X{ExportGCodeCommand.Number(points[i].XWhole)} Y{ExportGCodeCommand.Number(points[i].YWhole)}");
 	}
 
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		throw new NotImplementedException();
+		return isAllPoints ? BezierCurveParam.Points : GeometryMath.SampleBezier(BezierCurveParam.Points);
 	}
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		if (points.Length == 0)
+			return UnitPoint.Empty;
+
+		UnitPoint nearest = points[0];
+		double distance = PointHelper.Distance(referencePoint, nearest);
+		for (int i = 1; i < points.Length; i++)
+		{
+			double candidateDistance = PointHelper.Distance(referencePoint, points[i]);
+			if (candidateDistance < distance)
+			{
+				nearest = points[i];
+				distance = candidateDistance;
+			}
+		}
+		return nearest;
 	}
 
 	public override UnitPoint Minimum()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		if (points.Length == 0)
+			return UnitPoint.Empty;
+		return new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
 	}
 
 	public override UnitPoint Maximum()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		if (points.Length == 0)
+			return UnitPoint.Empty;
+		return new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
 	}
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		throw new NotImplementedException();
+		var controls = BezierCurveParam.Points;
+		var controlPoints = controls.Select(point => new netDxf.Vector3(point.XWhole, point.YWhole, 0.0));
+		var knots = GeometryMath.CreateClampedUnitKnots(controls.Length);
+		var spline = new Spline(controlPoints, Enumerable.Repeat(1.0, controls.Length), knots, 3, false)
+		{
+			Color = new netDxf.AciColor(OperationMode.ToColorCode())
+		};
+		return spline;
 	}
 }

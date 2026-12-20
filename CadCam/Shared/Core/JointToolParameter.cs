@@ -47,7 +47,12 @@ public partial class JointToolParameter : IShapeParameter
 
 	public override IShapeParameter CloneParameter()
 	{
-		throw new NotImplementedException();
+		var clone = new JointToolParameter
+		{
+			DrawingObjects = DrawingObjects?.ConvertAll(drawingObject => drawingObject.Clone())
+		};
+		CloneExtraPropertiesTo(clone);
+		return clone;
 	}
 
 	public override void ChangeParameterOrder()

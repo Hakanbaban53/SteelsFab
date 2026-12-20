@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
@@ -131,8 +132,8 @@ public class VectorTextCommand : BaseCommand
 				item.PolyLineParam.PolylinePoints = item.PolyLineParam.PolylinePoints.Select((UnitPoint unitPoint2) => PointHelper.GetSkewPoint(unitPoint2, vectorTextParam_1.SkewAngle)).ToList();
 			}
 			RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list3.Cast<IDrawObject>().ToList());
-			double double_ = (vectorTextParam_1.TextWidth.RoundToSmallPrecision() > 0.0) ? (vectorTextParam_1.TextWidth / boundingRectangle2.Width) : 1.0;
-			double double_2 = vectorTextParam_1.FontHeight / boundingRectangle2.Height;
+			double double_ = (vectorTextParam_1.TextWidth.RoundToSmallPrecision() > 0.0) ? GeometryMath.SafeRatio(vectorTextParam_1.TextWidth, boundingRectangle2.Width) : 1.0;
+			double double_2 = GeometryMath.SafeRatio(vectorTextParam_1.FontHeight, boundingRectangle2.Height);
 			list3 = ScaleCommand.ScaleShapes(list3, new UnitPoint(boundingRectangle2.Location), double_, double_2).Cast<PolyLineTool>().ToList();
 			list = list3.Cast<IDrawObject>().ToList();
 			UnitPoint unitPoint_4 = unitPoint - new UnitPoint(boundingRectangle2.Location);

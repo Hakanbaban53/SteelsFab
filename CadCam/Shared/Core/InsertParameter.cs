@@ -62,7 +62,12 @@ public class InsertParameter : IShapeParameter
 
 	public override void ChangeParameterOrder()
 	{
-		throw new NotImplementedException();
+		if (InsertObjects.IsNullOrEmpty())
+			return;
+		InsertObjects.Reverse();
+		foreach (IDrawObject insertObject in InsertObjects)
+			insertObject?.ShapeParam?.ChangeParameterOrder();
+		SetDirty(isDirty: true);
 	}
 
 	public override void SetPoint(int pointToChange, UnitPoint point)

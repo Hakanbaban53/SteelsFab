@@ -58,13 +58,15 @@ public class TextMarkParameters : IShapeParameter
 	{
 		get
 		{
-			List<UnitPoint> list = new List<UnitPoint>();
-			list.AddRange(TextMarkCloseShapes.First().ShapeParam.Points);
-			return list.ToArray();
+			return TextMarkCloseShapes.IsNullOrEmpty()
+				? []
+				: TextMarkCloseShapes
+					.Where(shape => shape != null)
+					.SelectMany(shape => shape.ShapeParam?.Points ?? [])
+					.ToArray();
 		}
 		set
 		{
-			throw new Exception("The method or operation is not implemented.");
 		}
 	}
 
@@ -77,30 +79,50 @@ public class TextMarkParameters : IShapeParameter
 
 	public override void ChangeParameterOrder()
 	{
-		throw new NotImplementedException();
+		if (TextMarkCloseShapes.IsNullOrEmpty())
+			return;
+		TextMarkCloseShapes.Reverse();
+		foreach (CloseShapeTool shape in TextMarkCloseShapes)
+			shape?.ShapeParam?.ChangeParameterOrder();
 	}
 
 	public override void SetPoint(int pointToChange, UnitPoint point)
 	{
-		throw new NotImplementedException();
 	}
 
 	public override void AddOffset(UnitPoint offset)
 	{
-		TextMarkCloseShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
-		{
-			closeShapeTool_0.CloseShapeParam.AddOffset(offset);
-		});
+		if (offset.IsEmpty || TextMarkCloseShapes.IsNullOrEmpty())
+			return;
+		Location += offset;
+		foreach (CloseShapeTool closeShapeTool in TextMarkCloseShapes)
+			closeShapeTool?.CloseShapeParam?.AddOffset(offset);
+		SetDirty(isDirty: true);
 	}
 
 	public override IShapeParameter CloneParameter()
 	{
 		List<CloseShapeTool> cloneShapes = new List<CloseShapeTool>();
-		mCloseShapes.ForEach((CloseShapeTool closeShapeTool_0) =>
+		mCloseShapes?.ForEach((CloseShapeTool closeShapeTool_0) =>
 		{
-			cloneShapes.Add(closeShapeTool_0.CloneWithSameId());
+			if (closeShapeTool_0 != null)
+				cloneShapes.Add(closeShapeTool_0.CloneWithSameId());
 		});
-		return new TextMarkParameters(cloneShapes, TextInputParameter, Location);
+		var textInputParameter = TextInputParameter == null
+			? null
+			: new RemnantTextInputParam
+			{
+				Text = TextInputParameter.Text,
+				FontHeight = TextInputParameter.FontHeight,
+				TextWidth = TextInputParameter.TextWidth,
+				SkewAngle = TextInputParameter.SkewAngle,
+				FontAngle = TextInputParameter.FontAngle,
+				VectorTextType = TextInputParameter.VectorTextType,
+				Units = TextInputParameter.Units
+			};
+		var clone = new TextMarkParameters(cloneShapes, textInputParameter, Location);
+		CloneExtraPropertiesTo(clone);
+		return clone;
 	}
 
 }

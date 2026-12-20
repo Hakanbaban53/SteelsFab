@@ -214,7 +214,14 @@ public partial class RectangleTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = RectangleParam.Points;
+		List<EndPointsInfo> result = new List<EndPointsInfo>();
+		if (points == null || points.Length < 2)
+			return result;
+
+		for (int i = 0; i < points.Length; i++)
+			result.Add(new EndPointsInfo(points[i], points[(i + 1) % points.Length], CommonEnums.eShape.Line));
+		return result;
 	}
 
 	public override UnitPoint CenterOfGravity()

@@ -162,6 +162,10 @@ public partial class ArcTool : IDrawObject
 		{
 			num3 = num2;
 		}
+		if (!double.IsFinite(num3) || num3 <= 0.0)
+		{
+			num3 = 1.0;
+		}
 		num2 = (num2 == 0.0) ? 1.0 : num2;
 		double num4 = num2 / num3;
 		list.Add(ArcParam.StartPoint);

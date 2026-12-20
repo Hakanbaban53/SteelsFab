@@ -26,10 +26,7 @@ public class InsertTool : IDrawObject
 
 	public override int MaxDrawingPoints
 	{
-		get
-		{
-			throw new NotImplementedException();
-		}
+		get => 1;
 	}
 
 	private InsertTool(InsertParameter insertParameter_0)
@@ -44,7 +41,16 @@ public class InsertTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		if (InsertParam.InsertObjects == null)
+			return [];
+
+		List<EndPointsInfo> endpoints = new List<EndPointsInfo>();
+		foreach (IDrawObject insertObject in InsertParam.InsertObjects)
+		{
+			if (insertObject?.GetEndPointsInfo() is { } childEndpoints)
+				endpoints.AddRange(childEndpoints);
+		}
+		return endpoints;
 	}
 
 	protected override IDrawObject CloneMembers()
@@ -56,7 +62,7 @@ public class InsertTool : IDrawObject
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
-		throw new NotImplementedException();
+		return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
 	}
 
 	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
@@ -97,7 +103,10 @@ public class InsertTool : IDrawObject
 
 	public override UnitPoint GetCenterPoint()
 	{
-		throw new NotImplementedException();
+		if (InsertParam.InsertObjects == null || InsertParam.InsertObjects.Count == 0)
+			return UnitPoint.Empty;
+
+		return RectangleHelper.RectangleCenterPoint(RectangleHelper.GetBoundingRectangleLight(InsertParam.InsertObjects));
 	}
 
 	public DXFLibrary.Block GetDXFBlock()
@@ -123,12 +132,22 @@ public class InsertTool : IDrawObject
 
 	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
 	{
-		throw new NotImplementedException();
+		if (sr == null || InsertParam.InsertObjects == null)
+			return;
+
+		foreach (IDrawObject insertObject in InsertParam.InsertObjects)
+			insertObject?.GetGCodeEntity(sr, isCircle, bevelCutting);
 	}
 
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		return new UnitPoint[0];
+		if (InsertParam.InsertObjects == null)
+			return [];
+
+		return InsertParam.InsertObjects
+			.Where(insertObject => insertObject != null)
+			.SelectMany(insertObject => insertObject.GetPolylinePoints(isAllPoints) ?? [])
+			.ToArray();
 	}
 
 	public override UnitPoint[] GetPolyLinePointsForDirection()
@@ -138,15 +157,28 @@ public class InsertTool : IDrawObject
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
+		UnitPoint nearest = UnitPoint.Empty;
+		double nearestDistance = double.PositiveInfinity;
+		if (InsertParam.InsertObjects == null)
+			return nearest;
+
 		foreach (IDrawObject insertObject in InsertParam.InsertObjects)
 		{
+			if (insertObject == null)
+				continue;
+
 			UnitPoint nearestPointOnShape = insertObject.GetNearestPointOnShape(referencePoint, type);
-			if (!nearestPointOnShape.IsEmpty)
+			if (!nearestPointOnShape.IsEmpty && !nearestPointOnShape.IsNull)
 			{
-				return nearestPointOnShape;
+				double distance = PointHelper.Distance(referencePoint, nearestPointOnShape);
+				if (distance < nearestDistance)
+				{
+					nearest = nearestPointOnShape;
+					nearestDistance = distance;
+				}
 			}
 		}
-		return UnitPoint.Empty;
+		return nearest;
 	}
 
 	public override UnitPoint Minimum()
@@ -167,8 +199,8 @@ public class InsertTool : IDrawObject
 	{
 		try
 		{
-			double double_ = InsertParam.InsertObjects.Min((IDrawObject idrawObject_0) => idrawObject_0.Maximum().XWhole);
-			double double_2 = InsertParam.InsertObjects.Min((IDrawObject idrawObject_0) => idrawObject_0.Maximum().YWhole);
+			double double_ = InsertParam.InsertObjects.Max((IDrawObject idrawObject_0) => idrawObject_0.Maximum().XWhole);
+			double double_2 = InsertParam.InsertObjects.Max((IDrawObject idrawObject_0) => idrawObject_0.Maximum().YWhole);
 			return new UnitPoint(double_, double_2);
 		}
 		catch

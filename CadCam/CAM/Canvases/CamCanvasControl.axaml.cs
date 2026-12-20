@@ -389,7 +389,7 @@ public partial class CamCanvasControl : DrawingCanvasControl
 		}
 		catch (Exception exception_)
 		{
-			ExceptionHelper.LogError(exception_);
+			DrawFallbackFrame(renderTargetD2D_0, exception_);
 		}
 	}
 

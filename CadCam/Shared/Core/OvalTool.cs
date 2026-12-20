@@ -7,6 +7,7 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
+using netDxf;
 using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
@@ -27,7 +28,10 @@ public class OvalTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		List<EndPointsInfo> result = new List<EndPointsInfo>();
+		foreach (IDrawObject drawingObject in OvalParam.DrawingObjects)
+			result.AddRange(drawingObject.GetEndPointsInfo() ?? []);
+		return result;
 	}
 
 	protected override IDrawObject CloneMembers()
@@ -236,7 +240,17 @@ public class OvalTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: true);
+		if (points.Length < 2)
+			return null;
+
+		var polyline = new Polyline3D();
+		foreach (UnitPoint point in points)
+			polyline.Vertexes.Add(new netDxf.Vector3(point.XWhole, point.YWhole, 0.0));
+		if (!points[0].IsEqual(points[^1]))
+			polyline.Vertexes.Add(new netDxf.Vector3(points[0].XWhole, points[0].YWhole, 0.0));
+		polyline.Color = new AciColor(OperationMode.ToColorCode());
+		return polyline;
 	}
 
 }

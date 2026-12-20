@@ -565,6 +565,12 @@ public class SelectCommand : BaseCommand
 				CurrentCanvas.DataModel.AddObjectToSelectedList(item2);
 			}
 		}
+		if (!flag && !flag2 && num == 1 && CurrentCanvas.DataModel.SelectedCount == 1 &&
+			icollection_0.First() == CurrentCanvas.DataModel.SelectedObjects.First())
+		{
+			CurrentCanvas.DataModel.RemoveSelectedObjects();
+			return;
+		}
 		if (!flag && !flag2 && num > 0)
 		{
 			CurrentCanvas.DataModel.RemoveSelectedObjects();

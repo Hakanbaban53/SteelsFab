@@ -213,6 +213,10 @@ public partial class Arc3Tool : IDrawObject
 		{
 			num = Arc3Param.SweepAngle;
 		}
+		if (!double.IsFinite(num) || num <= 0.0)
+		{
+			num = 1.0;
+		}
 		num2 = (num2 == 0.0) ? 1.0 : num2;
 		double num3 = num2 / num;
 		double num4 = startAngle * (Math.PI / 180.0);

@@ -1,13 +1,11 @@
 using System;
 using System.Linq;
-using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
-using Avalonia.Platform;
 using SteelsCAM.Appearance;
 using static SteelsCAM.Pipe.PipeEditorText;
 
@@ -131,12 +129,10 @@ public sealed partial class PipeTemplateCatalog : UserControl
 
 internal sealed class PipeCatalogCard : Button
 {
-    private PipePreviewPart[] model;
     private WriteableBitmap light;
     private WriteableBitmap dark;
 
     internal PipeCatalogTemplate CatalogTemplate { get; }
-    protected override Type StyleKeyOverride => typeof(PipeCatalogCard);
 
     internal PipeCatalogCard(PipeCatalogTemplate template)
     {
@@ -151,86 +147,7 @@ internal sealed class PipeCatalogCard : Button
         ClipToBounds = true;
     }
 
-    private WriteableBitmap GetArtwork(bool darkTheme)
-    {
-        model ??= CatalogTemplate.BuildModel();
-        return darkTheme ? dark ??= RenderArtwork(model, true) : light ??= RenderArtwork(model, false);
-    }
-
-    private static WriteableBitmap RenderArtwork(PipePreviewPart[] model, bool darkTheme)
-    {
-        var pixels = PipeCatalogArt.Render(model, darkTheme);
-        var size = new PixelSize(PipeCatalogArt.Width, PipeCatalogArt.Height);
-        var image = new WriteableBitmap(size, new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Unpremul);
-        using var frame = image.Lock();
-        for (int y = 0; y < size.Height; y++)
-            Marshal.Copy(pixels, y * size.Width, IntPtr.Add(frame.Address, y * frame.RowBytes), size.Width);
-        return image;
-    }
-
     internal static Color ColorFromRgb(uint rgb) => Color.FromUInt32(0xff000000 | rgb);
-
-    public override void Render(DrawingContext context)
-    {
-        var bounds = new Rect(Bounds.Size);
-        if (bounds.Width < 16 || bounds.Height < 41)
-            return;
-
-        bool darkTheme = ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark;
-        var colors = new ThemeColors(darkTheme);
-        bool active = IsPointerOver || IsFocused;
-        var frame = new SolidColorBrush(ColorFromRgb(IsPointerOver ? colors.Hover : colors.Surface));
-        var border = new Pen(new SolidColorBrush(ColorFromRgb(active ? colors.Accent : colors.Border)));
-        context.DrawRectangle(frame, border, bounds.Deflate(.5), 11, 11);
-
-        var studio = new Rect(7, 7, bounds.Width - 14, bounds.Height - 46);
-        var rounded = new RoundedRect(studio, 7);
-        var gradient = new LinearGradientBrush
-        {
-            StartPoint = new RelativePoint(.37, 0, RelativeUnit.Relative),
-            EndPoint = new RelativePoint(.63, 1, RelativeUnit.Relative),
-            GradientStops = new GradientStops
-            {
-                new(ColorFromRgb(darkTheme ? 0x213042u : 0xe5effau), 0),
-                new(ColorFromRgb(colors.Canvas), 1)
-            }
-        };
-        using (context.PushClip(rounded))
-        {
-            context.FillRectangle(gradient, studio);
-            var grid = new Pen(new SolidColorBrush(ColorFromRgb(colors.Grid), darkTheme ? 88 / 255.0 : 126 / 255.0));
-            for (double x = studio.Left + studio.Width / 2 % 20; x < studio.Right; x += 20)
-                context.DrawLine(grid, new Point(x, studio.Top), new Point(x, studio.Bottom));
-            for (double y = studio.Top + studio.Height / 2 % 20; y < studio.Bottom; y += 20)
-                context.DrawLine(grid, new Point(studio.Left, y), new Point(studio.Right, y));
-
-            var art = GetArtwork(darkTheme);
-            double ratio = Math.Min(studio.Width / art.Size.Width, studio.Height / art.Size.Height);
-            var size = art.Size * ratio;
-            context.DrawImage(art, new Rect(studio.Center.X - size.Width / 2, studio.Center.Y - size.Height / 2,
-                size.Width, size.Height));
-        }
-
-        var text = new FormattedText(CatalogTemplate.Title, System.Globalization.CultureInfo.CurrentUICulture,
-            FlowDirection.LeftToRight, new Typeface(FontFamily), FontSize, new SolidColorBrush(ColorFromRgb(colors.Text)))
-        {
-            MaxTextWidth = Math.Max(1, bounds.Width - 44),
-            MaxLineCount = 1,
-            Trimming = TextTrimming.CharacterEllipsis
-        };
-        double footerCenter = studio.Bottom + 19.5;
-        context.DrawText(text, new Point(14, footerCenter - text.Height / 2));
-        var arrow = new FormattedText("›", System.Globalization.CultureInfo.CurrentUICulture,
-            FlowDirection.LeftToRight, new Typeface(FontFamily), FontSize, new SolidColorBrush(ColorFromRgb(colors.Accent)));
-        context.DrawText(arrow, new Point(bounds.Width - 22, footerCenter - arrow.Height / 2));
-    }
-
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    {
-        base.OnPropertyChanged(change);
-        if (change.Property == IsPointerOverProperty || change.Property == IsFocusedProperty)
-            InvalidateVisual();
-    }
 
     internal void ReleaseArtwork()
     {

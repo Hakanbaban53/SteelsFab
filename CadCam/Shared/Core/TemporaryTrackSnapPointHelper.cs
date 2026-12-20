@@ -15,16 +15,22 @@ public class TemporaryTrackSnapPointHelper
 		if (wpfcommonCanvas_0 is CadCanvas && wpfcommonCanvas_0 is CadCanvas wPFCadCanvas)
 		{
 			if (wPFCadCanvas.CurrentCommand is DrawCommand)
-			{
-				wPFCadCanvas.ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable = !wPFCadCanvas.ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable;
-				Configuration.Save(wPFCadCanvas.ConfigurationSettings);
-				Configuration.ReadAndUpdateLastJobConfig();
-			}
-			if (!wPFCadCanvas.ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable)
-			{
-				ClearAllTrackingPointsAndObjects(wPFCadCanvas);
-			}
+				ToggleTemporaryTracking(wPFCadCanvas);
 		}
+	}
+
+	public static void ToggleTemporaryTracking(CadCanvas canvas)
+	{
+		if (canvas == null)
+			return;
+
+		var settings = canvas.ConfigurationSettings.SnapPointSettings;
+		settings.TemporaryTrackSnapPointEnable = !settings.TemporaryTrackSnapPointEnable;
+		Configuration.Save(canvas.ConfigurationSettings);
+		Configuration.ReadAndUpdateLastJobConfig();
+		canvas.SetSnapPointStatus();
+		if (!settings.TemporaryTrackSnapPointEnable)
+			ClearAllTrackingPointsAndObjects(canvas);
 	}
 
 	internal static void smethod_1(CommonCanvas wpfcommonCanvas_0, ISnapPoint isnapPoint_0, UnitPoint unitPoint_0)

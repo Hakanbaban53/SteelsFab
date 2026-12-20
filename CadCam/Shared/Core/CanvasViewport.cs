@@ -27,7 +27,7 @@ internal static class CanvasViewport
 
 	internal static Matrix3x2? Fit(RectangleF bounds, int width, int height)
 	{
-		if (double.IsNaN(bounds.Width) || double.IsNaN(bounds.Height) || bounds.Width == 0.0 || bounds.Height == 0.0)
+		if (!double.IsFinite(bounds.Width) || !double.IsFinite(bounds.Height) || bounds.Width <= 0.0 || bounds.Height <= 0.0 || width <= 0 || height <= 0)
 			return null;
 
 		double horizontalPadding = Math.Min(100, width * 0.25);

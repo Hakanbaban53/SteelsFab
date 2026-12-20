@@ -221,6 +221,8 @@ public class DrawingCanvasControl : UserControl
 	public DrawingCanvasControl()
 	{
 		CanvasD2D = new DrawingCanvasSurface();
+		CanvasD2D.TouchContextMenuAllowed = () => CurrentCanvas?.CurrentCommand is NoneCommand or SelectCommand;
+		CanvasD2D.TouchContextMenuRequested = OpenContextMenuAtPointer;
 		Loaded -= DrawingCanvasControl_Loaded;
 		Loaded += DrawingCanvasControl_Loaded;
 	}
@@ -228,6 +230,11 @@ public class DrawingCanvasControl : UserControl
 	internal BusyIndicatorManager ProgressOverlay { get; private set; }
 	private UcCursorImage cursorOverlay;
 	private UcCursorToolTip cursorToolTipOverlay;
+	private bool cursorToolTipUpdateQueued;
+	private bool cursorToolTipRequestedVisible;
+	private Avalonia.Point cursorToolTipRequestedLocation;
+	private string cursorToolTipRequestedText;
+	private DateTime lastDrawErrorUtc;
 
 	protected void AttachDrawingSurface(Decorator host, BusyIndicatorManager progressOverlay)
 	{
@@ -267,20 +274,61 @@ public class DrawingCanvasControl : UserControl
 
 	internal void ShowCursorToolTip(UnitPoint position, string text)
 	{
-		if (cursorToolTipOverlay == null || cursorOverlay.IsVisible)
+		if (cursorToolTipOverlay == null || cursorOverlay?.IsVisible == true)
 			return;
 		var location = GetCursorLocation(position);
-		Canvas.SetLeft(cursorToolTipOverlay, location.X);
-		Canvas.SetTop(cursorToolTipOverlay, location.Y);
-		cursorToolTipOverlay.SetToolTip(text);
-		cursorToolTipOverlay.IsVisible = true;
+		if (cursorToolTipRequestedVisible && cursorToolTipRequestedLocation == location && cursorToolTipRequestedText == text)
+			return;
+		cursorToolTipRequestedLocation = location;
+		cursorToolTipRequestedText = text;
+		cursorToolTipRequestedVisible = true;
+		QueueCursorToolTipUpdate();
+	}
+
+	private void QueueCursorToolTipUpdate()
+	{
+		if (cursorToolTipUpdateQueued)
+			return;
+
+		cursorToolTipUpdateQueued = true;
+		Dispatcher.UIThread.Post(() =>
+		{
+			cursorToolTipUpdateQueued = false;
+			if (cursorToolTipOverlay == null)
+				return;
+
+			if (!cursorToolTipRequestedVisible)
+			{
+				cursorToolTipOverlay.IsVisible = false;
+				return;
+			}
+
+			Canvas.SetLeft(cursorToolTipOverlay, cursorToolTipRequestedLocation.X);
+			Canvas.SetTop(cursorToolTipOverlay, cursorToolTipRequestedLocation.Y);
+			cursorToolTipOverlay.SetToolTip(cursorToolTipRequestedText);
+			cursorToolTipOverlay.IsVisible = true;
+			Dispatcher.UIThread.Post(() => KeepCursorToolTipInsideCanvas(cursorToolTipRequestedLocation), DispatcherPriority.Background);
+		}, DispatcherPriority.Background);
+	}
+
+	private void KeepCursorToolTipInsideCanvas(Avalonia.Point preferredLocation)
+	{
+		if (cursorToolTipOverlay?.IsVisible != true)
+			return;
+
+		double maxX = Math.Max(0, Bounds.Width - cursorToolTipOverlay.Bounds.Width - 4);
+		double maxY = Math.Max(0, Bounds.Height - cursorToolTipOverlay.Bounds.Height - 4);
+		Canvas.SetLeft(cursorToolTipOverlay, Math.Clamp(preferredLocation.X, 0, maxX));
+		Canvas.SetTop(cursorToolTipOverlay, Math.Clamp(preferredLocation.Y, 0, maxY));
 	}
 
 	internal void HideCursorToolTip()
 	{
-		if (cursorToolTipOverlay != null)
-			cursorToolTipOverlay.IsVisible = false;
+		cursorToolTipRequestedVisible = false;
+		QueueCursorToolTipUpdate();
 	}
+
+	internal bool IsCursorToolTipVisible => cursorToolTipOverlay?.IsVisible == true;
 
 	protected Avalonia.Point GetCursorLocation(UnitPoint position)
 	{
@@ -411,7 +459,15 @@ public class DrawingCanvasControl : UserControl
 	protected virtual void CanvasD2D_OnMouseRightUp(object sender, EventArgs e)
 	{
 		if (CurrentCanvas?.CurrentCommand is not ZoomCommand)
-			OpenContextMenu?.Invoke();
+			OpenContextMenuAtPointer();
+	}
+
+	private void OpenContextMenuAtPointer()
+	{
+		MousePoint = new UnitPoint(CanvasD2D.MousePoint.X, CanvasD2D.MousePoint.Y);
+		if (CurrentCanvas != null)
+			CurrentCanvas.MousePoint = MousePoint;
+		OpenContextMenu?.Invoke();
 	}
 
 	protected virtual void CanvasD2D_OnMouseMiddleDown(object sender, EventArgs e)
@@ -458,6 +514,29 @@ public class DrawingCanvasControl : UserControl
 			InitializeDisplayBrushes(CurrentCanvas.ConfigurationSettings);
 		}
 		return true;
+	}
+
+	protected void DrawFallbackFrame(CanvasRenderTarget target)
+	{
+		if (target?.DisplayBrush == null || !target.IsReady)
+		{
+			return;
+		}
+
+		target.Clear(target.DisplayBrush.DisplayColor.BackgroundColor);
+		if (CurrentCanvas is CadCanvas)
+			target.DrawGrid();
+	}
+
+	protected void DrawFallbackFrame(CanvasRenderTarget target, Exception error)
+	{
+		DateTime now = DateTime.UtcNow;
+		if (now - lastDrawErrorUtc >= TimeSpan.FromSeconds(1))
+		{
+			lastDrawErrorUtc = now;
+			ExceptionHelper.LogError(error);
+		}
+		DrawFallbackFrame(target);
 	}
 
 	public virtual System.Drawing.Point PointFromScreen(System.Drawing.Point point_0)

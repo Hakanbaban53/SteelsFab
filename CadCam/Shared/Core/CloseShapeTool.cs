@@ -911,7 +911,7 @@ public partial class CloseShapeTool : IDrawObject
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
-		throw new Exception("The method or operation is not implemented.");
+		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
 	public override string GetInfoAsString()
@@ -1090,6 +1090,8 @@ public partial class CloseShapeTool : IDrawObject
 		double num2 = 0.0;
 		UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: false);
 		int num3 = polylinePoints.Length - 1;
+		if (num3 <= 0)
+			return UnitPoint.Empty;
 		for (int i = 0; i < num3; i++)
 		{
 			num += polylinePoints[i].X;
@@ -1100,7 +1102,20 @@ public partial class CloseShapeTool : IDrawObject
 
 	public override Entity GetDXFEntity()
 	{
-		throw new Exception("The method or operation is not implemented.");
+		UnitPoint[] points = GetExportPoints();
+		if (points.Length < 2)
+			return null;
+		PolyLine polyLine = new PolyLine("0", OperationMode.ToColorCode());
+		polyLine.AddData(66, Convert.ToInt16(1));
+		polyLine.AddData(10, 0f);
+		polyLine.AddData(20, 0f);
+		polyLine.AddData(30, 0f);
+		polyLine.AddData(70, (short)(PolyLine.ContinuousLinetypeFlag | PolyLine.ClosedFlag));
+		polyLine.AddData(40, 0f);
+		polyLine.AddData(41, 0f);
+		foreach (UnitPoint point in points)
+			polyLine.AddVertex(point.XWhole, point.YWhole);
+		return polyLine;
 	}
 
 	public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
@@ -2840,7 +2855,16 @@ public partial class CloseShapeTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		if (CloseShapeParam?.DrawingObjects.IsNullOrEmpty() != false)
+			return [];
+
+		List<EndPointsInfo> endpoints = new List<EndPointsInfo>();
+		foreach (IDrawObject drawingObject in CloseShapeParam.DrawingObjects)
+		{
+			if (drawingObject?.GetEndPointsInfo() is { } childEndpoints)
+				endpoints.AddRange(childEndpoints);
+		}
+		return endpoints;
 	}
 
 	public CloseShapeTool Offset(double double_0, bool bool_0)
@@ -3691,7 +3715,21 @@ public partial class CloseShapeTool : IDrawObject
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetExportPoints();
+		if (points.Length < 2)
+			return null;
+		return new Polyline2D(points.Select(DxfGeometry.ToVector), isClosed: true)
+		{
+			Color = new netDxf.AciColor(OperationMode.ToColorCode())
+		};
+	}
+
+	private UnitPoint[] GetExportPoints()
+	{
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false) ?? [];
+		if (points.Length > 1 && points[0].IsConnected(points[^1]))
+			return points[..^1];
+		return points;
 	}
 
 	public override IDrawObject ReverseOffset(double offsetBy, bool isInsideOffset, CloseShapeTool closeShape)

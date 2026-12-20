@@ -101,7 +101,16 @@ public class CompositeDimensionParameter : IShapeParameter
 
 	public override IShapeParameter CloneParameter()
 	{
-		return null;
+		var clone = new CompositeDimensionParameter
+		{
+			MousePoint = MousePoint,
+			DimensionText = DimensionText,
+			DimensionOwnerType = DimensionOwnerType,
+			DimensionOwnerDetails = CloneDimensionOwnerDetails(),
+			DimensionObjects = DimensionObjects?.ConvertAll(drawingObject => drawingObject.Clone())
+		};
+		CloneExtraPropertiesTo(clone);
+		return clone;
 	}
 
 	protected List<DimensionOwnerDetail> CloneDimensionOwnerDetails()

@@ -77,7 +77,18 @@ public partial class CloseShapeParameter : IShapeParameter
 
 	public override IShapeParameter CloneParameter()
 	{
-		throw new NotImplementedException();
+		var clone = new CloseShapeParameter
+		{
+			DrawingObjects = DrawingObjects?.ConvertAll(drawingObject => drawingObject.Clone()),
+			OriginalDrawingObjectMapping = OriginalDrawingObjectMapping == null
+				? null
+				: new Dictionary<int, string>(OriginalDrawingObjectMapping),
+			MarkingMappingShapes = MarkingMappingShapes == null
+				? null
+				: new List<CloseShapeTool>(MarkingMappingShapes)
+		};
+		CloneExtraPropertiesTo(clone);
+		return clone;
 	}
 
 	public override void ChangeParameterOrder()

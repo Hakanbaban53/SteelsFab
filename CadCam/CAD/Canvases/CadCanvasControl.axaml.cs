@@ -254,7 +254,7 @@ public partial class CadCanvasControl : DrawingCanvasControl
 			{
 				Debugger.Break();
 			}
-			ExceptionHelper.LogError(exception_);
+			DrawFallbackFrame(renderTargetD2D_0, exception_);
 		}
 	}
 

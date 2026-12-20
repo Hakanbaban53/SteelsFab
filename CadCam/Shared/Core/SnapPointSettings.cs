@@ -143,7 +143,11 @@ public class SnapPointSettings
 	{
 		get
 		{
-			return false;
+			if (!_DivisionSnapPointEnable.HasValue)
+			{
+				_DivisionSnapPointEnable = true;
+			}
+			return _DivisionSnapPointEnable.Value;
 		}
 		set
 		{
@@ -330,7 +334,7 @@ public class SnapPointSettings
 
 	public bool IsAnySnapPointActive()
 	{
-		if (!VertexSnapPointEnable && !MidPointSnapPointEnable && !CenterSnapPointEnable && !QuadrantSnapPointEnable && !NodeSnapPointEnable && !IntersectSnapPointEnable && !PerpendicularSnapPointEnable && !TangentSnapPointEnable && !NearestSnapPointEnable && !TemporaryTrackSnapPointEnable && !ExtensionSnapPointEnable)
+		if (!SnapPointEnable || (!VertexSnapPointEnable && !MidPointSnapPointEnable && !CenterSnapPointEnable && !QuadrantSnapPointEnable && !DivisionSnapPointEnable && !NodeSnapPointEnable && !IntersectSnapPointEnable && !PerpendicularSnapPointEnable && !TangentSnapPointEnable && !NearestSnapPointEnable && !TemporaryTrackSnapPointEnable && !ExtensionSnapPointEnable))
 		{
 			return false;
 		}

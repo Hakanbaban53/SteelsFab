@@ -264,7 +264,20 @@ public abstract partial class IDrawObject : IDisposable
 
 	public virtual Envelope GetEnvelope()
 	{
-		throw new NotImplementedException("Implement GetEnvelope");
+		// A few non-production overlays do not need a specialized envelope.
+		// Their bounding rectangle still provides a safe spatial index range.
+		try
+		{
+			RectangleF bounds = GetBoundingRect();
+			if (bounds.IsEmpty || !double.IsFinite(bounds.Left) || !double.IsFinite(bounds.Top)
+				|| !double.IsFinite(bounds.Right) || !double.IsFinite(bounds.Bottom))
+				return new Envelope();
+			return new Envelope(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom);
+		}
+		catch
+		{
+			return new Envelope();
+		}
 	}
 
 	public virtual RectangleF GetBoundingBox()

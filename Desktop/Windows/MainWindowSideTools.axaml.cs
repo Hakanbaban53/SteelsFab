@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Interactivity;
+using Avalonia.LogicalTree;
 
 namespace SteelsCAM.Desktop;
 
@@ -12,12 +14,15 @@ public sealed partial class MainWindowSideTools : UserControl
     private readonly CommandToolButton[] menus;
     private readonly (CommandToolButton Tool, Panel Origin, int Index, ContentControl Slot)[] bottomCommands;
     private readonly List<CommandToolButton> commands = new();
+    private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = new();
     private CommandToolButton selectedCommand;
     private bool phone;
     private bool desktop = true;
     private bool desktopCompact;
     private bool tabletCompact = true;
     private bool applyingLayout;
+
+    internal Func<CommandToolButton, bool> RepeatedCommandHandler { get; set; }
 
     public MainWindowSideTools()
     {
@@ -27,6 +32,14 @@ public sealed partial class MainWindowSideTools : UserControl
         SetActionText(ApplyCadCorrection, "Workspace.ApplyCorrection");
         SetActionText(CancelCadCorrection, "Workspace.CancelCorrection");
         menus = [LeftFileActions, LeftRotateCam, LeftMirrorCam, LeftDimensions, LeftCutEdge, BottomMore, BottomInfo, BottomTheme];
+        foreach (var menu in menus)
+        {
+            if (menu.Flyout is Flyout flyout && flyout.Content is Control content)
+            {
+                foreach (var command in content.GetLogicalDescendants().OfType<CommandToolButton>())
+                    commandMenus[command] = menu;
+            }
+        }
         bottomCommands =
         [
             RememberPlacement(qabtnSelectShape, BottomSelect),
@@ -56,6 +69,7 @@ public sealed partial class MainWindowSideTools : UserControl
     }
 
     internal event EventHandler MenuOpened;
+    internal event EventHandler UpdateRequested;
     internal event EventHandler ReportErrorRequested;
     internal event EventHandler AboutRequested;
     internal event Action<string> ThemeSelected;
@@ -65,6 +79,11 @@ public sealed partial class MainWindowSideTools : UserControl
         commands.Add(button);
         button.Click += (sender, _) =>
         {
+            if (RepeatedCommandHandler?.Invoke(button) == true)
+            {
+                button.SkipCheckAfterClick = true;
+                return;
+            }
             if (closeMenus)
                 CloseMenus();
             action(sender);
@@ -76,7 +95,11 @@ public sealed partial class MainWindowSideTools : UserControl
             var previous = selectedCommand;
             selectedCommand = button;
             if (previous != null)
+            {
                 previous.IsChecked = false;
+                SetMenuActive(previous, false);
+            }
+            SetMenuActive(button, true);
         };
     }
 
@@ -90,7 +113,10 @@ public sealed partial class MainWindowSideTools : UserControl
     internal void ClearSelection()
     {
         if (selectedCommand != null)
+        {
             selectedCommand.IsChecked = false;
+            SetMenuActive(selectedCommand, false);
+        }
         selectedCommand = null;
     }
 
@@ -181,6 +207,7 @@ public sealed partial class MainWindowSideTools : UserControl
         BottomGlobalTools.IsVisible = !desktop;
     }
 
+    private void BottomUpdates_Click(object sender, RoutedEventArgs e) => UpdateRequested?.Invoke(this, e);
     private void BottomReportError_Click(object sender, RoutedEventArgs e) => ReportErrorRequested?.Invoke(this, e);
     private void BottomAbout_Click(object sender, RoutedEventArgs e) => AboutRequested?.Invoke(this, e);
     private void BottomTheme_Click(object sender, RoutedEventArgs e) => ThemeSelected?.Invoke((string)((Control)sender).Tag);
@@ -189,6 +216,12 @@ public sealed partial class MainWindowSideTools : UserControl
     {
         foreach (var menu in menus)
             menu.Flyout.Hide();
+    }
+
+    private void SetMenuActive(CommandToolButton command, bool active)
+    {
+        if (commandMenus.TryGetValue(command, out var menu))
+            menu.SetActive(active);
     }
 }
 
@@ -199,6 +232,9 @@ public sealed class CommandToolButton : ToggleButton
 
     public static readonly StyledProperty<string> IconNameProperty =
         AvaloniaProperty.Register<CommandToolButton, string>(nameof(IconName));
+
+    public static readonly StyledProperty<bool> IsActiveProperty =
+        AvaloniaProperty.Register<CommandToolButton, bool>(nameof(IsActive));
 
     public string Header
     {
@@ -212,9 +248,22 @@ public sealed class CommandToolButton : ToggleButton
         set => SetValue(IconNameProperty, value);
     }
 
+    public bool IsActive
+    {
+        get => GetValue(IsActiveProperty);
+        set => SetValue(IsActiveProperty, value);
+    }
+
+    internal void SetActive(bool active)
+    {
+        Classes.Set("active", active);
+        SetCurrentValue(IsActiveProperty, active);
+    }
+
     public string HeaderResourceKey { get; set; }
     public string GroupName { get; set; }
     public bool IsMomentary { get; set; }
+    internal bool SkipCheckAfterClick { get; set; }
 
     protected override void Toggle()
     {
@@ -223,7 +272,9 @@ public sealed class CommandToolButton : ToggleButton
     protected override void OnClick()
     {
         base.OnClick();
-        if (!IsMomentary)
+        bool skipCheck = SkipCheckAfterClick;
+        SkipCheckAfterClick = false;
+        if (!IsMomentary && !skipCheck)
             SetCurrentValue(IsCheckedProperty, true);
     }
 

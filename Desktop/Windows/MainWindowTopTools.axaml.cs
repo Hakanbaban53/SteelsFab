@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Data;
+using Avalonia.LogicalTree;
 
 namespace SteelsCAM.Desktop;
 
@@ -12,9 +14,12 @@ public sealed partial class MainWindowTopTools : UserControl
     private readonly CommandToolButton[] menus;
     private readonly List<CommandToolButton> commands = new();
     private readonly Dictionary<string, CommandToolButton> selectedCommands = new(StringComparer.Ordinal);
+    private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = new();
     private bool desktop = true;
     private bool phone;
     private bool isCam;
+
+    internal Func<CommandToolButton, bool> RepeatedCommandHandler { get; set; }
 
     public MainWindowTopTools()
     {
@@ -35,6 +40,11 @@ public sealed partial class MainWindowTopTools : UserControl
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto
             };
+            if (flyout.Content is Control content)
+            {
+                foreach (var command in content.GetLogicalDescendants().OfType<CommandToolButton>())
+                    commandMenus[command] = menu;
+            }
             menu.Flyout.PropertyChanged += (_, args) =>
             {
                 if (args.Property == FlyoutBase.IsOpenProperty && menu.Flyout.IsOpen)
@@ -51,6 +61,11 @@ public sealed partial class MainWindowTopTools : UserControl
         commands.Add(button);
         button.Click += (sender, _) =>
         {
+            if (RepeatedCommandHandler?.Invoke(button) == true)
+            {
+                button.SkipCheckAfterClick = true;
+                return;
+            }
             CloseMenus();
             action(sender);
         };
@@ -61,15 +76,22 @@ public sealed partial class MainWindowTopTools : UserControl
             if (button.IsChecked != true)
                 return;
             if (selectedCommands.TryGetValue(button.GroupName, out var previous) && previous != button)
+            {
                 previous.IsChecked = false;
+                SetMenuActive(previous, false);
+            }
             selectedCommands[button.GroupName] = button;
+            SetMenuActive(button, true);
         };
     }
 
     internal void ClearSelection(bool cad)
     {
         if (selectedCommands.Remove(cad ? "CAD" : "CAM", out var selected))
+        {
             selected.IsChecked = false;
+            SetMenuActive(selected, false);
+        }
     }
 
     internal void SetMode(bool cam)
@@ -123,6 +145,12 @@ public sealed partial class MainWindowTopTools : UserControl
         TopToolsPopup.IsOpen = false;
     }
 
+    private void SetMenuActive(CommandToolButton command, bool active)
+    {
+        if (commandMenus.TryGetValue(command, out var menu))
+            menu.SetActive(active);
+    }
+
     internal void RefreshTouchLabels()
     {
         if (desktop)
@@ -163,6 +191,11 @@ public sealed partial class MainWindowTopTools : UserControl
     {
         var shortcut = AddTouchButton(label, icon);
         shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = command });
+        shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(ToggleButton.IsChecked))
+        {
+            Source = command,
+            Mode = BindingMode.OneWay
+        });
         shortcut.Click += (_, _) => command.InvokeClick();
         return shortcut;
     }
@@ -171,6 +204,11 @@ public sealed partial class MainWindowTopTools : UserControl
     {
         var shortcut = AddTouchButton(label, icon);
         shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = menu });
+        shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(CommandToolButton.IsActive))
+        {
+            Source = menu,
+            Mode = BindingMode.OneWay
+        });
         shortcut.Click += (_, _) =>
         {
             bool open = !menu.Flyout.IsOpen;

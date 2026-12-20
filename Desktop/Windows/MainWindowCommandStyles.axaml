@@ -76,9 +76,27 @@
     <Style Selector="local|CommandToolButton:pointerover /template/ Border#surface">
       <Setter Property="Background" Value="{DynamicResource ThemeHover}" />
     </Style>
+    <Style Selector="local|CommandToolButton:checked">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    </Style>
     <Style Selector="local|CommandToolButton:pressed /template/ Border#surface,
                      local|CommandToolButton:checked /template/ Border#surface">
       <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+    </Style>
+    <Style Selector="local|CommandToolButton:checked /template/ Border#surface">
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="local|CommandToolButton:checked /template/ TextBlock#caption">
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="local|CommandToolButton.menu.active">
+      <Setter Property="Foreground" Value="{DynamicResource ThemeAccent}" />
+    </Style>
+    <Style Selector="local|CommandToolButton.menu.active /template/ Border#surface">
+      <Setter Property="Background" Value="{DynamicResource ThemeSelected}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />
+      <Setter Property="BorderThickness" Value="1" />
     </Style>
     <Style Selector="local|CommandToolButton:focus-visible /template/ Border#surface">
       <Setter Property="BorderBrush" Value="{DynamicResource ThemeAccent}" />

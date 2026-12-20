@@ -597,12 +597,15 @@ public class DrawCommand : BaseCommand
 		}
 		method_2();
 		CurrentCanvas.NewDrawingObject.OnMouseMove(CurrentCanvas, MousePoint);
+		ucDrawingInputControlBase_0?.SynchronizeFromDrawingObject(CurrentCanvas.NewDrawingObject);
 		CurrentCanvas.DoInvalidate();
 	}
 
 	private void method_8()
 	{
-		method_4();
+		// MouseUp already resolved the pointer through CommonCanvas.GetMousePoint.
+		// Re-acquiring here can use a stale render hover state and move the preview
+		// to a temporary tracking point the cursor did not reach.
 		if (CurrentCanvas.NewDrawingObject != null)
 		{
 			CurrentCanvas.NewDrawingObject.OnMouseUp(CurrentCanvas, MousePoint);

@@ -997,6 +997,9 @@ public class NestingHelper
 		_ = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CenterOfGravityPoint;
 		CloseShapeTool closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Clone() as CloseShapeTool;
 		OBBData oBBData = CCOMBBGenerator.CreateOrientedBoundingBox(closeShapeTool.CloseShapeParam.DrawingObjects);
+		if (oBBData?.OBB == null || oBBData.OBB.Count < 4)
+			return cAMShapeTool;
+
 		double double_3 = PointHelper.Distance(oBBData.OBB[0], oBBData.OBB[1]);
 		double double_4 = PointHelper.Distance(oBBData.OBB[0], oBBData.OBB[3]);
 		double num = !double_3.GreaterThanInP4(double_4) ? LineHelper.LineAngle(oBBData.OBB[0], oBBData.OBB[3]) : LineHelper.LineAngle(oBBData.OBB[0], oBBData.OBB[1]);

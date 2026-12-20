@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
@@ -40,7 +42,13 @@ public class PolyBezierCurve : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = PolybezierCurveParam.Points;
+		if (points.Length < 2)
+			return new List<EndPointsInfo>();
+		return new List<EndPointsInfo>
+		{
+			new EndPointsInfo(points[0], points[^1], CommonEnums.eShape.PolyBezierCurve)
+		};
 	}
 
 	protected override IDrawObject CloneMembers()
@@ -75,21 +83,12 @@ public class PolyBezierCurve : IDrawObject
 
 	public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
 	{
-		int num = 0;
-		while (true)
-		{
-			if (num < PolybezierCurveParam.PolyBezierPoints.Count)
-			{
-				if (CircleHelper.CircleHitPoint(PolybezierCurveParam.PolyBezierPoints[num], canvas.CoOrdinateSys.GetHitWidth(), point))
-				{
-					break;
-				}
-				num++;
-				continue;
-			}
-			return false;
-		}
-		return true;
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		double hitWidth = canvas.CoOrdinateSys.GetHitWidth();
+		for (int i = 1; i < points.Length; i++)
+			if (LineHelper.IsPointInLine(points[i - 1], points[i], point, hitWidth))
+				return true;
+		return false;
 	}
 
 	public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
@@ -115,27 +114,66 @@ public class PolyBezierCurve : IDrawObject
 
 	public override UnitPoint GetCenterPoint()
 	{
-		throw new NotImplementedException();
+		return GeometryMath.EvaluateBezier(PolybezierCurveParam.Points, 0.5);
 	}
 
 	public override Entity GetDXFEntity()
 	{
-		throw new NotImplementedException();
+		if (PolybezierCurveParam.PolyBezierPoints.Count < 2)
+			return new PolyLine("0", OperationMode.ToColorCode());
+
+		var controls = PolybezierCurveParam.PolyBezierPoints;
+		if (controls.Count > 11)
+		{
+			var approximation = new PolyLine("0", OperationMode.ToColorCode());
+			foreach (UnitPoint point in GetPolylinePoints(isAllPoints: false))
+				approximation.AddVertex(point.XWhole, point.YWhole);
+			return approximation;
+		}
+		var knots = GeometryMath.CreateClampedUnitKnots(controls.Count);
+		var controlPoints = controls.Select(point => new PointF(point.XWhole, point.YWhole)).ToList();
+		var legacySpline = new SpLine(controls.Count - 1, knots.Count, controlPoints.Count, knots.ConvertAll(value => (float)value), controlPoints,
+			"0", Enumerable.Repeat(1f, controlPoints.Count).ToList())
+		{
+			Degree = controls.Count - 1,
+			KnotPointCount = knots.Count,
+			ControlPointCount = controlPoints.Count,
+			KnotPoints = knots.ConvertAll(value => (float)value),
+			ControlPoints = controlPoints
+		};
+		return legacySpline;
 	}
 
 	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		for (int i = 1; i < points.Length; i++)
+			sr.WriteGcodeLine($"G01 X{ExportGCodeCommand.Number(points[i].XWhole)} Y{ExportGCodeCommand.Number(points[i].YWhole)}");
 	}
 
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		throw new NotImplementedException();
+		return isAllPoints ? PolybezierCurveParam.Points : GeometryMath.SampleBezier(PolybezierCurveParam.Points);
 	}
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		if (points.Length == 0)
+			return UnitPoint.Empty;
+
+		UnitPoint nearest = points[0];
+		double distance = PointHelper.Distance(referencePoint, nearest);
+		for (int i = 1; i < points.Length; i++)
+		{
+			double candidateDistance = PointHelper.Distance(referencePoint, points[i]);
+			if (candidateDistance < distance)
+			{
+				nearest = points[i];
+				distance = candidateDistance;
+			}
+		}
+		return nearest;
 	}
 
 	public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
@@ -143,23 +181,48 @@ public class PolyBezierCurve : IDrawObject
 		if (key == Avalonia.Input.Key.Enter)
 		{
 			IsSelected = false;
-			PolybezierCurveParam.PolyBezierPoints.RemoveAt(PolybezierCurveParam.PolyBezierPoints.Count - 1);
+			if (PolybezierCurveParam.PolyBezierPoints.Count > 0)
+				PolybezierCurveParam.PolyBezierPoints.RemoveAt(PolybezierCurveParam.PolyBezierPoints.Count - 1);
 			canvas.DataModel.AddObject(this);
 		}
 	}
 
 	public override UnitPoint Minimum()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		if (points.Length == 0)
+			return UnitPoint.Empty;
+		return new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
 	}
 
 	public override UnitPoint Maximum()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		if (points.Length == 0)
+			return UnitPoint.Empty;
+		return new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
 	}
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		throw new NotImplementedException();
+		var controls = PolybezierCurveParam.PolyBezierPoints;
+		if (controls.Count < 2)
+			return new Polyline3D();
+		if (controls.Count > 11)
+		{
+			var approximation = new Polyline3D();
+			foreach (UnitPoint point in GetPolylinePoints(isAllPoints: false))
+				approximation.Vertexes.Add(new netDxf.Vector3(point.XWhole, point.YWhole, 0.0));
+			approximation.Color = new netDxf.AciColor(OperationMode.ToColorCode());
+			return approximation;
+		}
+
+		var knots = GeometryMath.CreateClampedUnitKnots(controls.Count);
+		var controlPoints = controls.Select(point => new netDxf.Vector3(point.XWhole, point.YWhole, 0.0));
+		var spline = new Spline(controlPoints, Enumerable.Repeat(1.0, controls.Count), knots, (short)(controls.Count - 1), false)
+		{
+			Color = new netDxf.AciColor(OperationMode.ToColorCode())
+		};
+		return spline;
 	}
 }

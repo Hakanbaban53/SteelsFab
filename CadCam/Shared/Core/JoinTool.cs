@@ -225,7 +225,7 @@ public partial class JoinTool : IDrawObject
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
-		throw new Exception("The method or operation is not implemented.");
+		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
 	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
@@ -723,18 +723,29 @@ public partial class JoinTool : IDrawObject
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		List<UnitPoint> list = new List<UnitPoint>();
-		if (type == CommonEnums.eNearestPointType.NearestMidPoint)
-		{
-			list.AddRange(JointToolParameter.DrawingObjects.Select((IDrawObject idrawObject_0) => idrawObject_0.GetNearestPointOnShape(referencePoint, type)));
-			return PointHelper.GetNearestPoint(referencePoint, list);
-		}
-		return default;
+		if (JointToolParameter?.DrawingObjects.IsNullOrEmpty() != false)
+			return UnitPoint.Empty;
+
+		List<UnitPoint> candidates = JointToolParameter.DrawingObjects
+			.Where(drawingObject => drawingObject != null)
+			.Select(drawingObject => drawingObject.GetNearestPointOnShape(referencePoint, type))
+			.Where(point => !point.IsEmpty && !point.IsNull)
+			.ToList();
+		return candidates.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, candidates);
 	}
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		if (JointToolParameter?.DrawingObjects.IsNullOrEmpty() != false)
+			return [];
+
+		List<EndPointsInfo> endpoints = new List<EndPointsInfo>();
+		foreach (IDrawObject drawingObject in JointToolParameter.DrawingObjects)
+		{
+			if (drawingObject?.GetEndPointsInfo() is { } childEndpoints)
+				endpoints.AddRange(childEndpoints);
+		}
+		return endpoints;
 	}
 
 	public override UnitPoint Minimum()

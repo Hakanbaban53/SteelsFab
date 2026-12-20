@@ -625,27 +625,22 @@ public class SnapPointHelper
 
 	internal static SnapPointData smethod_7(List<SnapPointData> list_0, UnitPoint unitPoint_0)
 	{
-		if (list_0.IsNullOrEmpty())
-		{
-			return null;
-		}
-		SnapPointData snapPointData = list_0.First();
+		SnapPointData snapPointData = list_0?.FirstOrDefault(item => item?.SnapPoint != null);
 		if (snapPointData == null)
-		{
 			return null;
-		}
+
 		double num = PointHelper.Distance(snapPointData.SnapPoint.SnapPoint, unitPoint_0);
 		for (int i = 1; i < list_0.Count; i++)
 		{
 			SnapPointData snapPointData2 = list_0[i];
-			if (snapPointData2 != null)
+			if (snapPointData2?.SnapPoint == null)
+				continue;
+
+			double num2 = PointHelper.Distance(snapPointData2.SnapPoint.SnapPoint, unitPoint_0);
+			if (num2 < num)
 			{
-				double num2 = PointHelper.Distance(snapPointData2.SnapPoint.SnapPoint, unitPoint_0);
-				if (num2 < num)
-				{
-					num = num2;
-					snapPointData = snapPointData2;
-				}
+				num = num2;
+				snapPointData = snapPointData2;
 			}
 		}
 		return snapPointData;

@@ -1427,7 +1427,11 @@ public partial class CAMShapeTool : IDrawObject
 
 	public override UnitPoint GetCenterPoint()
 	{
-		throw new Exception("The method or operation is not implemented.");
+		UnitPoint center = CenterOfGravityPoint;
+		if (!center.IsEmpty && !center.IsNull)
+			return center;
+		SteelsCAM.DrawingGeometry.RectangleF bounds = BoundingBox;
+		return bounds.IsEmpty ? UnitPoint.Empty : RectangleHelper.RectangleCenterPoint(bounds);
 	}
 
 	public override Entity GetDXFEntity()
@@ -1572,12 +1576,36 @@ public partial class CAMShapeTool : IDrawObject
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		throw new Exception("The method or operation is not implemented.");
+		List<UnitPoint> candidates = GetContourTools()
+			.Select(contour => contour.GetNearestPointOnShape(referencePoint, type))
+			.Where(point => !point.IsEmpty && !point.IsNull)
+			.ToList();
+		return candidates.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, candidates);
 	}
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		List<EndPointsInfo> endpoints = new List<EndPointsInfo>();
+		foreach (CloseShapeTool contour in GetContourTools())
+		{
+			if (contour.GetEndPointsInfo() is { } contourEndpoints)
+				endpoints.AddRange(contourEndpoints);
+		}
+		return endpoints;
+	}
+
+	private IEnumerable<CloseShapeTool> GetContourTools()
+	{
+		if (CAMShapeParam?.ClosedShapeOuterLayer != null)
+			yield return CAMShapeParam.ClosedShapeOuterLayer;
+		if (CAMShapeParam?.ClosedShapeInnerObjects.IsNullOrEmpty() == false)
+		{
+			foreach (CloseShapeTool contour in CAMShapeParam.ClosedShapeInnerObjects)
+			{
+				if (contour != null)
+					yield return contour;
+			}
+		}
 	}
 
 	public CAMShapeTool Offset(double double_0, bool bool_0, bool bool_1 = false)

@@ -200,7 +200,7 @@
                     <TextBlock Grid.Column="1" Text="{DynamicResource ExtensionSnapPoint}" />
                   </Grid>
                 </CheckBox>
-                <CheckBox Name="cbDivisionSnapPoint" Grid.Row="3" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch" IsVisible="False">
+                <CheckBox Name="cbDivisionSnapPoint" Grid.Row="3" Margin="2" HorizontalAlignment="Left" VerticalAlignment="Center" HorizontalContentAlignment="Stretch">
                   <Grid ColumnDefinitions="Auto,*">
                     <appearance:AvaloniaCommandIcon IconName="division-snap" Width="16" Height="16" Margin="2,2,3,2" Foreground="{DynamicResource ThemeText}" />
                     <TextBlock Grid.Column="1" Text="{DynamicResource DivisionSnapPoint}" />

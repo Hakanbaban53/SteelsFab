@@ -280,7 +280,13 @@ public partial class EllipseTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		if (EllipseParam.IsFullEllipse)
+			return new List<EndPointsInfo>();
+
+		return new List<EndPointsInfo>
+		{
+			new EndPointsInfo(EllipseParam.StartPoint, EllipseParam.EndPoint, ObjectType)
+		};
 	}
 
 	public override UnitPoint CenterOfGravity()

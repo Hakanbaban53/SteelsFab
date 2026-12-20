@@ -6,6 +6,8 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -81,6 +83,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private IBusyIndicator ibusyIndicator_1;
 
 	private Action repeatDrawingCommand;
+	private CommandToolButton repeatDrawingCommandButton;
 	private string repeatDrawingCommandResourceKey;
 
 	private AddPart addPart_0;
@@ -322,7 +325,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void method_1(SteelsCAM.CadCam.Command.ICommand icommand_0)
 	{
-		method_197();
+		method_3();
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.DataModel.ClearTemporaryLayer();
@@ -338,7 +341,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void method_2(SteelsCAM.CadCam.Command.ICommand icommand_0, CommonEnums.eShape eShape_0)
 	{
-		method_197();
+		method_3();
 		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
 		{
 			cadCanvas.DataModel.ClearTemporaryLayer();
@@ -360,6 +363,22 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		topTools.ClearSelection(CurrentAppMode == CommonEnums.eApplicationMode.CAD);
 		CloseCommandDrawers();
 		UpdateCommandCancellation();
+	}
+
+	private void CanvasCommandChanged(object sender, EventArgs e)
+	{
+		void UpdateCommandUi()
+		{
+			method_3();
+			if (ReferenceEquals(sender, cadCanvas))
+				method_286(cadCanvas.CurrentCommand);
+			UpdateInteractionModes();
+		}
+
+		if (Dispatcher.UIThread.CheckAccess())
+			UpdateCommandUi();
+		else
+			Dispatcher.UIThread.Post(UpdateCommandUi, DispatcherPriority.Normal);
 	}
 
 	private readonly CadCanvasControl cadCanvasDx;
@@ -430,6 +449,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		ucBevelCuttingSequence = new UcBevelCuttingSequence { SaveCuttingSequenceOnSelectionChanged = true };
 		topTools.bevelCuttingSequenceHost.Content = ucBevelCuttingSequence;
 		InitializeStatusBar();
+		cadCanvas.CommandChanged += CanvasCommandChanged;
+		camCanvas.CommandChanged += CanvasCommandChanged;
 		InitializeCamWorkspacePanel();
 		InitializeResponsiveCommands();
 		InitializeRibbon();
@@ -481,6 +502,8 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	public void Dispose()
 	{
+		cadCanvas.CommandChanged -= CanvasCommandChanged;
+		camCanvas.CommandChanged -= CanvasCommandChanged;
 		updateCancellation?.Cancel();
 		updateCancellation?.Dispose();
 		if (cadCanvas?.CancellationToken.CanBeCanceled == true)
@@ -520,6 +543,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			RefreshCamSheetActionCaptions();
 			ResetBottomCoordinates();
 			UpdateBottomZoom();
+			UpdateInteractionModes();
 		}
 		else if (change.Property == IsCamBusyProperty)
 		{
@@ -905,11 +929,15 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 					method_304();
 				}
 				method_286(cadCanvas.CurrentCommand);
+				UpdateInteractionModes();
 			}
 			else
 			{
 				e.Handled = camCanvas.HandleDrawingKeyDown(e.Key, e.KeyModifiers);
+				UpdateInteractionModes();
 			}
+			if (e.Key == DrawingKey.Escape)
+				method_3();
 			if (e.Key == DrawingKey.Enter)
 			{
 				e.Handled = true;
@@ -951,6 +979,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				.InputModifiers = e.KeyModifiers;
 			(CurrentAppMode == CommonEnums.eApplicationMode.CAD ? (CommonCanvas)cadCanvas : camCanvas)
 				.HandleDrawingKeyUp(e.Key);
+			UpdateInteractionModes();
 		}
 	}
 
@@ -1704,6 +1733,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 	private void InitializeRibbon()
 	{
 		ribbonMain1 = new MainWindowRibbon(() => btnAbout_Click(this, null));
+		sideTools.UpdateRequested += (_, _) => _ = OpenUpdates();
 		sideTools.ReportErrorRequested += (_, _) => ribbonMain1.OpenReportError();
 		sideTools.AboutRequested += (_, _) => btnAbout_Click(this, null);
 		ribbonMain1.UpdateRequested += (_, _) => _ = OpenUpdates();
@@ -1743,7 +1773,10 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 		}
 		catch (Exception error) when (error is not OperationCanceledException)
 		{
-			CommonHelpers.ExceptionHelper.LogError(error);
+			if (error is HttpRequestException { StatusCode: HttpStatusCode.NotFound })
+				ribbonMain1?.SetUpdateAvailable(false);
+			else
+				CommonHelpers.ExceptionHelper.LogError(error);
 		}
 	}
 
@@ -1922,6 +1955,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void UpdateLeftToolsForMode(bool isCam)
 	{
+		method_3();
 		CloseCommandDrawers();
 		bool pipeCam = ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam;
 		sideTools.SetMode(isCam, pipeCam);
@@ -1945,6 +1979,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			}
 		};
 		workspace.SideToolsHost.Child = sideTools;
+		sideTools.RepeatedCommandHandler = TryCancelRepeatedTool;
 
 		void BindCommand(CommandToolButton button, EventHandler<RoutedEventArgs> handler, bool closeMenus = true) =>
 			sideTools.BindCommand(button, sender => handler(sender, new RoutedEventArgs()), closeMenus);
@@ -2006,6 +2041,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 			}
 		};
 		workspace.TopCommandBar.Child = topTools;
+		topTools.RepeatedCommandHandler = TryCancelRepeatedTool;
 		topTools.MenuOpened += (sender, _) =>
 		{
 			sideTools.CloseMenus();
@@ -5972,6 +6008,7 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 				camCanvas.ToolPath.UpdateToolPathDrawing();
 				camCanvas.DataModel.ActiveLayer.IsDirty = true;
 			}
+			UpdateInteractionModes();
 		}
 		options.WorkspaceLanguageChanged += OnLanguageChanged;
 		options.SettingsChanged += OnSettingsChanged;
@@ -6467,29 +6504,53 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void method_229(object sender, RoutedEventArgs e)
 	{
-		repeatDrawingCommand?.Invoke();
+		RepeatDrawingCommand();
 		cadCanvas.EnableMouseMove();
+	}
+
+	private void RepeatDrawingCommand()
+	{
+		if (repeatDrawingCommand == null)
+			return;
+
+		repeatDrawingCommandButton?.SetCurrentValue(Avalonia.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
+		repeatDrawingCommand();
 	}
 
 	private void CancelCommand(object sender, RoutedEventArgs e)
 	{
 		DismissDrawingOverlays();
-		cadCanvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None);
+		CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
+		canvas.HandleDrawingKeyDown(DrawingKey.Escape, DrawingModifiers.None);
 		UpdateCommandCancellation();
-		method_304();
-		cadCanvas.EnableMouseMove();
-		method_286(cadCanvas.CurrentCommand);
+		UpdateInteractionModes();
+		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
+		{
+			method_304();
+			method_286(cadCanvas.CurrentCommand);
+		}
+		canvas.EnableMouseMove();
+	}
+
+	private bool TryCancelRepeatedTool(CommandToolButton button)
+	{
+		if (button.IsChecked != true || CurrentCommand?.CanCancelExecution != true
+			|| CurrentCommand is NoneCommand or SelectCommand or ZoomCommand)
+			return false;
+
+		CancelCommand(this, null);
+		return true;
 	}
 
 	private void method_230(object sender, RoutedEventArgs e)
 	{
-		cadCanvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable = !cadCanvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable;
-		Configuration.Save(cadCanvas.ConfigurationSettings);
+		CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
+		canvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable = !canvas.ConfigurationSettings.SnapPointSettings.SnapPointEnable;
+		Configuration.Save(canvas.ConfigurationSettings);
 		Configuration.ReadAndUpdateLastJobConfig();
-		if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
-		{
-			cadCanvas.EnableMouseMove();
-		}
+		canvas.SetSnapPointStatus();
+		canvas.EnableMouseMove();
+		UpdateInteractionModes();
 	}
 
 	private void method_231(object sender, RoutedEventArgs e)
@@ -7074,8 +7135,18 @@ public partial class MainWorkspace : UserControl, INotifyPropertyChanged, IDispo
 
 	private void method_311(CommandToolButton button)
 	{
+		repeatDrawingCommandButton = button;
 		repeatDrawingCommandResourceKey = button.HeaderResourceKey;
 		repeatDrawingCommand = button.InvokeClick;
+		if (drawingStatusBar != null)
+		{
+			string label = !string.IsNullOrEmpty(button.HeaderResourceKey)
+				? TryFindText(button.HeaderResourceKey)
+				: button.Header;
+			string repeat = string.Join(" ", new[] { TryFindText("Repeat"), label }
+				.Where(text => !string.IsNullOrWhiteSpace(text)));
+			drawingStatusBar.SetRepeatAction(repeat, RepeatDrawingCommand);
+		}
 	}
 
 	private void UpdateResponsiveCommandLayout(object sender, SizeChangedEventArgs e)

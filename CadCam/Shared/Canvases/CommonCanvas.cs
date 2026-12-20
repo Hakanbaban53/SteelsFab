@@ -143,6 +143,7 @@ public abstract class CommonCanvas : ICanvas
 	private ResourceManager resourceManager_0 = Property.ResourceManager;
 
 	private bool bool_4 = true;
+	private DateTime lastMouseMoveErrorUtc;
 
 	protected CommonEnums.eCommandType MCommandType;
 
@@ -187,6 +188,7 @@ public abstract class CommonCanvas : ICanvas
 	private EventHandler eventHandler_1;
 
 	private EventHandler eventHandler_2;
+	private bool suppressCommandChanged;
 
 	[CompilerGenerated]
 	private UnitPoint unitPoint_0;
@@ -214,6 +216,8 @@ public abstract class CommonCanvas : ICanvas
 	public DrawingCanvasControl DirectXCanvas { get; set; }
 
 	public CommonEnums.eApplicationMode CurrentApplicationMode { get; set; }
+
+	public CommonEnums.eCommandType ActiveCommandType => MCommandType;
 
 	public BevelCuttingSequence CuttingSequence { get; set; }
 
@@ -279,6 +283,9 @@ public abstract class CommonCanvas : ICanvas
 		set
 		{
 			icommand_1 = value;
+			DirectXCanvas?.HideCursorToolTip();
+			if (!suppressCommandChanged)
+				CommandChanged?.Invoke(this, EventArgs.Empty);
 		}
 	}
 
@@ -635,6 +642,11 @@ public abstract class CommonCanvas : ICanvas
 		}
 	}
 
+	/// <summary>
+	/// Raised after the active command has changed through the canvas command API.
+	/// </summary>
+	public event EventHandler CommandChanged;
+
 	internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task<CommonEnums.MessageBoxResult>> PresentCommandDialog { get; set; }
 	internal Func<PropertyGridForm, Task> PresentPropertyGrid { get; set; }
 	internal Func<InvalidCAxisWarning, Task> PresentInvalidCAxisWarning { get; set; }
@@ -864,11 +876,14 @@ public abstract class CommonCanvas : ICanvas
 	public void SetCommand(CommonEnums.eCommandType eCommandType_0)
 	{
 		Focus();
+		DirectXCanvas?.HideCursorToolTip();
 		method_7(eCommandType_0);
 		if (((uint)CommandTypeToIgnore() & (uint)eCommandType_0) == (uint)eCommandType_0)
 		{
 			MCommandType = CommonEnums.eCommandType.None;
+			HideDrawingInputControl?.Invoke();
 			method_4();
+			CommandChanged?.Invoke(this, EventArgs.Empty);
 			return;
 		}
 		if (MCommandHelper != null)
@@ -882,18 +897,22 @@ public abstract class CommonCanvas : ICanvas
 			method_4();
 			return;
 		}
-		if (eCommandType_0 == CommonEnums.eCommandType.Select)
+		if (eCommandType_0 is CommonEnums.eCommandType.Select or CommonEnums.eCommandType.None)
 		{
-			ClearSnapPoint();
+			if (eCommandType_0 == CommonEnums.eCommandType.Select)
+				ClearSnapPoint();
+			HideDrawingInputControl?.Invoke();
 		}
 		MCommandType = eCommandType_0;
 		method_4();
 		MNewDrawingObject = null;
 		DoInvalidate();
+		CommandChanged?.Invoke(this, EventArgs.Empty);
 	}
 
 	public void SetCommand(SteelsCAM.CadCam.Command.ICommand icommand_2)
 	{
+		DirectXCanvas?.HideCursorToolTip();
 		method_6(icommand_2);
 		if (!method_0(icommand_2))
 		{
@@ -924,7 +943,15 @@ public abstract class CommonCanvas : ICanvas
 		icommand_2.CurrentCanvas = this;
 		if (icommand_2.CanExecute())
 		{
-			CurrentCommand = icommand_2;
+			suppressCommandChanged = true;
+			try
+			{
+				CurrentCommand = icommand_2;
+			}
+			finally
+			{
+				suppressCommandChanged = false;
+			}
 			NewDrawingObject = null;
 			Focus();
 			ClearSnapPoint();
@@ -940,6 +967,7 @@ public abstract class CommonCanvas : ICanvas
 			}
 			SetCursorAndImage();
 			RemoveUnnecessaryInformerLayerObjects();
+			CommandChanged?.Invoke(this, EventArgs.Empty);
 		}
 	}
 
@@ -1455,13 +1483,15 @@ public abstract class CommonCanvas : ICanvas
 			if (!flag)
 			{
 				ObjectForCorrectContour objectForCorrectContour = list2[num2];
-				ObjectForCorrectContour objectForCorrectContour2 = new ObjectForCorrectContour();
-				objectForCorrectContour2.Shape = objectForCorrectContour.Shape;
-				objectForCorrectContour2.StartPoint = objectForCorrectContour.StartPoint;
-				objectForCorrectContour2.EndPoint = objectForCorrectContour.EndPoint;
-				objectForCorrectContour2.ChangeStartPoint = true;
-				objectForCorrectContour2.Point = objectForCorrectContour.StartPoint;
-				ObjectForCorrectContour item = objectForCorrectContour2;
+                ObjectForCorrectContour objectForCorrectContour2 = new ObjectForCorrectContour
+                {
+                    Shape = objectForCorrectContour.Shape,
+                    StartPoint = objectForCorrectContour.StartPoint,
+                    EndPoint = objectForCorrectContour.EndPoint,
+                    ChangeStartPoint = true,
+                    Point = objectForCorrectContour.StartPoint
+                };
+                ObjectForCorrectContour item = objectForCorrectContour2;
 				list.Add(item);
 			}
 		}
@@ -1482,13 +1512,15 @@ public abstract class CommonCanvas : ICanvas
 			if (!flag)
 			{
 				ObjectForCorrectContour objectForCorrectContour3 = list2[num4];
-				ObjectForCorrectContour objectForCorrectContour4 = new ObjectForCorrectContour();
-				objectForCorrectContour4.Shape = objectForCorrectContour3.Shape;
-				objectForCorrectContour4.StartPoint = objectForCorrectContour3.StartPoint;
-				objectForCorrectContour4.EndPoint = objectForCorrectContour3.EndPoint;
-				objectForCorrectContour4.ChangeStartPoint = false;
-				objectForCorrectContour4.Point = objectForCorrectContour3.EndPoint;
-				ObjectForCorrectContour item2 = objectForCorrectContour4;
+                ObjectForCorrectContour objectForCorrectContour4 = new ObjectForCorrectContour
+                {
+                    Shape = objectForCorrectContour3.Shape,
+                    StartPoint = objectForCorrectContour3.StartPoint,
+                    EndPoint = objectForCorrectContour3.EndPoint,
+                    ChangeStartPoint = false,
+                    Point = objectForCorrectContour3.EndPoint
+                };
+                ObjectForCorrectContour item2 = objectForCorrectContour4;
 				list.Add(item2);
 			}
 		}
@@ -1531,10 +1563,12 @@ public abstract class CommonCanvas : ICanvas
 					{
 						break;
 					}
-					MeetShapesPair meetShapesPair = new MeetShapesPair();
-					meetShapesPair.First = objectForCorrectContour;
-					meetShapesPair.Second = list[num3];
-					MeetShapesPair item = meetShapesPair;
+                    MeetShapesPair meetShapesPair = new MeetShapesPair
+                    {
+                        First = objectForCorrectContour,
+                        Second = list[num3]
+                    };
+                    MeetShapesPair item = meetShapesPair;
 					list2.Add(item);
 					dictionary.Add(num, num);
 					dictionary.Add(num3, num3);
@@ -2910,15 +2944,28 @@ public abstract class CommonCanvas : ICanvas
 				unitPoint_ = method_38(unitPoint_);
 				MousePoint = unitPoint_;
 				CurrentCommand.Execute(MousePoint, CommandEnums.CommandSenderType.MouseMove);
-				if (!DataModel.SnapPointLayer.Objects.Any((IDrawObject idrawObject_0) => idrawObject_0.IsMouseHover))
+				bool hasSnapPointHover = DataModel.SnapPointLayer.Objects.Any((IDrawObject idrawObject_0) => idrawObject_0.IsMouseHover);
+				if (hasSnapPointHover)
 				{
 					DirectXCanvas?.HideCursorToolTip();
+				}
+				else if (this is CadCanvas cadCanvas && DirectXCanvas != null)
+				{
+					string previewDetails = cadCanvas.GetDrawingPreviewDetails();
+					if (!string.IsNullOrWhiteSpace(previewDetails))
+						DirectXCanvas.ShowCursorToolTip(MousePoint, previewDetails);
 				}
 				method_40();
 			}
 		}
-		catch (Exception)
+		catch (Exception error)
 		{
+			DateTime now = DateTime.UtcNow;
+			if (now - lastMouseMoveErrorUtc >= TimeSpan.FromSeconds(1))
+			{
+				lastMouseMoveErrorUtc = now;
+				ExceptionHelper.LogError(error);
+			}
 		}
 	}
 
@@ -2971,11 +3018,21 @@ public abstract class CommonCanvas : ICanvas
 
 	protected UnitPoint GetMousePoint(SteelsCAM.DrawingGeometry.PointF pointF_0)
 	{
-		if (SnapPoint != null)
+		UnitPoint pointerPoint = MCoOrdinateSystem.ToUnit(pointF_0);
+		if (!CurrentCommand.CaptureSnapPoint)
 		{
-			return SnapPoint.SnapPoint;
+			return pointerPoint;
 		}
-		return MCoOrdinateSystem.ToUnit(MMouseDownPoint);
+		if (DataModel == null)
+		{
+			return pointerPoint;
+		}
+
+		// MouseUp can arrive without a final MouseMove event. Rebuild the hover
+		// and snap state from the actual pointer position instead of reusing the
+		// previous frame's SnapPoint.
+		UpdateMouseHoverList(pointerPoint);
+		return method_38(pointerPoint);
 	}
 
 	internal void HandleDrawingKeyUp(DrawingKey key)
@@ -3208,12 +3265,9 @@ public abstract class CommonCanvas : ICanvas
 			return;
 		}
 		DataModel.ClearMouseHoverList();
-		IEnumerable<RTreeNode> enumerable = DataModel.ActiveLayer.RTree.Search(unitPoint_1.XWhole, unitPoint_1.YWhole, CoOrdinateSys.GetHitWidth());
-		if (enumerable.IsNullOrEmpty())
-		{
-			return;
-		}
-		foreach (RTreeNode item in enumerable)
+		// RTree.Search already returns an empty list when there is no hit. Iterate
+		// it once so every pointer move avoids the extra Any() enumeration.
+		foreach (RTreeNode item in DataModel.ActiveLayer.RTree.Search(unitPoint_1.XWhole, unitPoint_1.YWhole, CoOrdinateSys.GetHitWidth()))
 		{
 			IDrawObject data = item.Data;
 			if (data.CanEditInCad && ShapeFinder.smethod_21(this, data, unitPoint_1))
@@ -3367,7 +3421,7 @@ public abstract class CommonCanvas : ICanvas
 
 	protected void SetCursorDx(CommonEnums.CursorType cursorType_0)
 	{
-		DirectXCanvas.CanvasD2D.SetCursor(cursorType_0);
+		DirectXCanvas?.CanvasD2D?.SetCursor(cursorType_0);
 	}
 
 	public void SetSnapPointStatus()
@@ -3408,6 +3462,9 @@ public abstract class CommonCanvas : ICanvas
 
 	private ISnapPoint method_36(UnitPoint unitPoint_1)
 	{
+		if (SuggestedSnapPoint == null)
+			return null;
+
 		if (SnapPointHelper.smethod_0(SuggestedSnapPoint.SnapPoint, unitPoint_1, CoOrdinateSys.CurrentSnapHitWidth))
 		{
 			return SuggestedSnapPoint;

@@ -284,16 +284,42 @@ public class CadCanvas : CommonCanvas
 		string text = string.Empty;
 		if (double_1.GreaterThanInP4(0.0))
 		{
-			text = $"{string_4}: {double_1.ToString()} {ConfigurationSettings.MeasurementUnit.ToString()}";
+			text = $"{string_4}: {double_1.RoundToThreePrecision().ToString(CurrentUICulture)} {ConfigurationSettings.MeasurementUnit}";
 		}
 		if (!double.IsNaN(double_0))
 		{
-			text = (!string.IsNullOrEmpty(text)) ? string.Format("{0} | {1}: {2}{3}", text, CommonFunction.GetUIMessage("ANGLE"), double_0.ToString(), '°') : string.Format("{0}: {1}{2}", CommonFunction.GetUIMessage("ANGLE"), double_0.ToString(), '°');
+			string angle = double_0.RoundToThreePrecision().ToString(CurrentUICulture);
+			text = (!string.IsNullOrEmpty(text)) ? string.Format(CurrentUICulture, "{0} | {1}: {2}{3}", text, CommonFunction.GetUIMessage("ANGLE"), angle, '°') : string.Format(CurrentUICulture, "{0}: {1}{2}", CommonFunction.GetUIMessage("ANGLE"), angle, '°');
 		}
 		if (!string.IsNullOrEmpty(text))
 		{
 			DirectXCanvas?.ShowCursorToolTip(MousePoint, text);
 		}
+	}
+
+	internal string GetDrawingPreviewDetails()
+	{
+		if (CurrentCommand is not DrawCommand || NewDrawingObject == null)
+			return CurrentCommand is DrawCommand ? GetCursorCoordinateDetails() : null;
+
+		try
+		{
+			string details = NewDrawingObject.GetInfoAsString();
+			return string.IsNullOrWhiteSpace(details) ? GetCursorCoordinateDetails() : details;
+		}
+		catch
+		{
+			// A shape can be incomplete during the first pointer move. The preview
+			// must remain interactive even when its informational text is not ready.
+			return GetCursorCoordinateDetails();
+		}
+	}
+
+	private string GetCursorCoordinateDetails()
+	{
+		string x = Math.Round(MousePoint.X, 3).ToString(CurrentUICulture);
+		string y = Math.Round(MousePoint.Y, 3).ToString(CurrentUICulture);
+		return $"X={x} | Y={y} {ConfigurationSettings.MeasurementUnit}";
 	}
 
 	private bool method_46()

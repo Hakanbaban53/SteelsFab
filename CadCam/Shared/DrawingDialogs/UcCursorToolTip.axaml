@@ -4,6 +4,6 @@
              IsHitTestVisible="False" IsVisible="False">
   <Border Name="labelToolTip" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="1"
           Background="{DynamicResource ThemeRaised}" Margin="10,10,0,0" Padding="5">
-    <TextBlock Name="toolTipText" Foreground="{DynamicResource ThemeText}" />
+    <TextBlock Name="toolTipText" Foreground="{DynamicResource ThemeText}" MaxWidth="360" TextWrapping="Wrap" />
   </Border>
 </UserControl>

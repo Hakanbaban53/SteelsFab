@@ -306,8 +306,8 @@ public class CoOrdinateHelper
 		}
 		rectangleF_1 = new RectangleF(pointF, sizeF_);
 		double_1 = 0.0;
-		double num = Math.Abs(rectangleF_1.Width / rectangleF_0.Width);
-		double num2 = Math.Abs(rectangleF_1.Height / rectangleF_0.Height);
+		double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, rectangleF_0.Width));
+		double num2 = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, rectangleF_0.Height));
 		if (num > num2)
 		{
 			double_1 = num;
@@ -350,8 +350,8 @@ public class CoOrdinateHelper
 		}
 		rectangleF_1 = new RectangleF(pointF, sizeF_);
 		double_1 = 0.0;
-		double num = Math.Abs(rectangleF_1.Width / (double)int_2);
-		double num2 = Math.Abs(rectangleF_1.Height / (double)int_1);
+		double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, int_2));
+		double num2 = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, int_1));
 		if (num > num2)
 		{
 			double_1 = num;

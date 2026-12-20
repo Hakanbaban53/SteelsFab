@@ -113,6 +113,10 @@ public class UcDrawingInputControlBase : UserControl, INotifyPropertyChanged
 		return UnitPoint.Empty;
 	}
 
+	public virtual void SynchronizeFromDrawingObject(IDrawObject drawingObject)
+	{
+	}
+
 	protected Control GetFocusedElement() => TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
 
 	protected void SetFocus(Control control) => control?.Focus();

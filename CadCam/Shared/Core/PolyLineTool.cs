@@ -28,6 +28,9 @@ public partial class PolyLineTool : IDrawObject
 	{
 		get
 		{
+			if (PolyLineParam.Points.Length == 0)
+				return UnitPoint.Empty;
+
 			double num = 0.0;
 			double num2 = 0.0;
 			for (int i = 0; i < PolyLineParam.Points.Length; i++)
@@ -163,6 +166,9 @@ public partial class PolyLineTool : IDrawObject
 		double num = 0.0;
 		double num2 = 0.0;
 		UnitPoint[] points = PolyLineParam.Points;
+		if (points.Length == 0)
+			return UnitPoint.Empty;
+
 		for (int i = 0; i < points.Length; i++)
 		{
 			num += points[i].X;
@@ -262,11 +268,17 @@ public partial class PolyLineTool : IDrawObject
 
 	public override UnitPoint Minimum()
 	{
+		if (PolyLineParam.Points.Length == 0)
+			return UnitPoint.Empty;
+
 		return new UnitPoint(PolyLineParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), PolyLineParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
 	}
 
 	public override UnitPoint Maximum()
 	{
+		if (PolyLineParam.Points.Length == 0)
+			return UnitPoint.Empty;
+
 		return new UnitPoint(PolyLineParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), PolyLineParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
 	}
 
@@ -275,6 +287,9 @@ public partial class PolyLineTool : IDrawObject
 		double num = 0.0;
 		double num2 = 0.0;
 		int count = PolyLineParam.PolylinePoints.Count;
+		if (count == 0)
+			return UnitPoint.Empty;
+
 		double num3;
 		for (int i = 0; i < count; i++)
 		{
@@ -284,6 +299,9 @@ public partial class PolyLineTool : IDrawObject
 			num2 += (PolyLineParam.PolylinePoints[i].Y + PolyLineParam.PolylinePoints[index].Y) * num3;
 		}
 		double num4 = Area();
+		if (!double.IsFinite(num4) || num4 <= double.Epsilon)
+			return Center;
+
 		num4 *= 6.0;
 		num3 = 1.0 / num4;
 		num *= num3;

@@ -269,7 +269,15 @@ public class PolygonTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = PolygonParam.Points;
+		List<EndPointsInfo> result = new List<EndPointsInfo>();
+		if (points == null || points.Length < 3)
+			return result;
+
+		int vertexCount = points.Length - 1;
+		for (int i = 0; i < vertexCount; i++)
+			result.Add(new EndPointsInfo(points[i], points[(i + 1) % vertexCount], CommonEnums.eShape.Line));
+		return result;
 	}
 
 	public override UnitPoint CenterOfGravity()

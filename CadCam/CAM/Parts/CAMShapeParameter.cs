@@ -24,7 +24,6 @@ public partial class CAMShapeParameter : IShapeParameter
 		}
 		set
 		{
-			throw new Exception("The method or operation is not implemented.");
 		}
 	}
 

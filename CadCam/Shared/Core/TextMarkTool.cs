@@ -63,12 +63,20 @@ public class TextMarkTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		if (TextMarkToolParam?.TextMarkCloseShapes.IsNullOrEmpty() != false)
+			return [];
+		List<EndPointsInfo> endpoints = new List<EndPointsInfo>();
+		foreach (CloseShapeTool shape in TextMarkToolParam.TextMarkCloseShapes)
+		{
+			if (shape?.GetEndPointsInfo() is { } shapeEndpoints)
+				endpoints.AddRange(shapeEndpoints);
+		}
+		return endpoints;
 	}
 
 	public override EntityObject GetNetDXFEntity()
 	{
-		throw new NotImplementedException();
+		return null;
 	}
 
 	protected override IDrawObject CloneMembers()
@@ -79,12 +87,12 @@ public class TextMarkTool : IDrawObject
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
-		throw new NotImplementedException();
+		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
 	public override string GetInfoAsString()
 	{
-		throw new NotImplementedException();
+		return TextMarkToolParam?.TextInputParameter?.Text ?? string.Empty;
 	}
 
 	public override RectangleF GetRectangle()
@@ -102,48 +110,79 @@ public class TextMarkTool : IDrawObject
 		return result;
 	}
 
+	public override Envelope GetEnvelope()
+	{
+		return ScreenUtils.smethod_4(GetPolylinePoints(isAllPoints: false));
+	}
+
 	public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
 	{
-		throw new NotImplementedException();
+		return TextMarkToolParam?.TextMarkCloseShapes?.Any(shape => shape?.GetPointInShape(canvas, point) == true) == true;
 	}
 
 	public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
 	{
-		throw new NotImplementedException();
+		if (TextMarkToolParam?.TextMarkCloseShapes.IsNullOrEmpty() != false)
+			return -1;
+		foreach (CloseShapeTool shape in TextMarkToolParam.TextMarkCloseShapes)
+		{
+			int pointIndex = shape?.IsHitPoint(canvas, pointToCheck) ?? -1;
+			if (pointIndex >= 0)
+				return pointIndex;
+		}
+		return -1;
 	}
 
 	public override UnitPoint GetCenterPoint()
 	{
-		throw new NotImplementedException();
+		RectangleF bounds = GetBoundingRectWOThreshold();
+		return bounds.IsEmpty ? UnitPoint.Empty : RectangleHelper.RectangleCenterPoint(bounds);
 	}
 
 	public override Entity GetDXFEntity()
 	{
-		throw new NotImplementedException();
+		return null;
 	}
 
 	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
 	{
-		throw new NotImplementedException();
 	}
 
 	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
 	{
-		throw new NotImplementedException();
+		if (TextMarkToolParam?.TextMarkCloseShapes.IsNullOrEmpty() != false)
+			return [];
+		return TextMarkToolParam.TextMarkCloseShapes
+			.Where(shape => shape != null)
+			.SelectMany(shape => shape.GetPolylinePoints(isAllPoints) ?? [])
+			.ToArray();
 	}
 
 	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
 	{
-		throw new NotImplementedException();
+		if (TextMarkToolParam?.TextMarkCloseShapes.IsNullOrEmpty() != false)
+			return UnitPoint.Empty;
+		List<UnitPoint> candidates = TextMarkToolParam.TextMarkCloseShapes
+			.Where(shape => shape != null)
+			.Select(shape => shape.GetNearestPointOnShape(referencePoint, type))
+			.Where(point => !point.IsEmpty && !point.IsNull)
+			.ToList();
+		return candidates.Count == 0 ? UnitPoint.Empty : PointHelper.GetNearestPoint(referencePoint, candidates);
 	}
 
 	public override UnitPoint Minimum()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		return points.Length == 0
+			? UnitPoint.Empty
+			: new UnitPoint(points.Min(point => point.XWhole), points.Min(point => point.YWhole));
 	}
 
 	public override UnitPoint Maximum()
 	{
-		throw new NotImplementedException();
+		UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+		return points.Length == 0
+			? UnitPoint.Empty
+			: new UnitPoint(points.Max(point => point.XWhole), points.Max(point => point.YWhole));
 	}
 }

@@ -112,7 +112,30 @@ public partial class TrackLineTool : LineTool
 			TemporaryTrackPointData temporaryTrackPointData = TemporaryTrackSnapPointHelper.smethod_3(wPFCadCanvas, this);
 			if (temporaryTrackPointData != null && temporaryTrackPointData.TemporaryTrackPoints != null)
 			{
-				list3.InsertRange(0, temporaryTrackPointData.TemporaryTrackPoints);
+				// A tracking line is an acquisition aid. It may project the cursor only
+				// while the cursor is close enough to that guide. Projecting every mouse
+				// position makes a line preview grow along a distant guide unexpectedly.
+				bool cursorNearTrack = LineHelper.IsPointInLine(LineParam, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
+				if (cursorNearTrack)
+				{
+					UnitPoint currentIntersection = CalculateTrackingIntersection(wPFCadCanvas, temporaryTrackPointData, mousePoint, out ISnapPoint sourcePoint);
+					temporaryTrackPointData.PointOnTrackObject = currentIntersection;
+					if (!currentIntersection.IsEmpty && !currentIntersection.IsNull)
+					{
+						list3.Insert(0, new TemporaryTrackingSnapPoint(canvas, sourcePoint?.Owner ?? this, currentIntersection)
+						{
+							Text = sourcePoint?.Text
+						});
+					}
+					else
+					{
+						list3.InsertRange(0, temporaryTrackPointData.TemporaryTrackPoints);
+					}
+				}
+				else
+				{
+					list3.InsertRange(0, temporaryTrackPointData.TemporaryTrackPoints);
+				}
 			}
 			return list3;
 		}
@@ -314,37 +337,57 @@ public partial class TrackLineTool : LineTool
 		{
 			return;
 		}
-		ISnapPoint snapPoint = SnapPointHelper.smethod_6(temporaryTrackPointData.TemporaryTrackPoints, wpfcadCanvas_0.MousePoint);
-		if (snapPoint == null)
-		{
-			return;
-		}
-		UnitPoint empty = !LineHelper.IsPointInLine(LineParam, wpfcadCanvas_0.MousePoint, 0.0001) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, wpfcadCanvas_0.MousePoint, bool_0: false) : wpfcadCanvas_0.MousePoint;
-		if (empty == UnitPoint.Empty)
+		UnitPoint empty = CalculateTrackingIntersection(wpfcadCanvas_0, temporaryTrackPointData, wpfcadCanvas_0.MousePoint, out ISnapPoint snapPoint);
+		if (snapPoint == null || empty.IsEmpty || empty.IsNull)
 		{
 			return;
 		}
 		double double_ = LineHelper.LineAngle(snapPoint.SnapPoint, empty).Round(1);
 		double num = PointHelper.Distance(snapPoint.SnapPoint, empty).RoundToSmallPrecision();
-		double num2 = wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.PolarDistance.RoundToSmallPrecision();
-		bool flag = false;
-		if (num2.GreaterThanInP4(0.0))
-		{
-			flag = true;
-			decimal num3 = Convert.ToDecimal(num);
-			decimal num4 = Convert.ToDecimal(num2);
-			decimal num5 = num3 % num4;
-			if (Convert.ToDouble(num5).GreaterThanInP4(0.0))
-			{
-				num3 -= num5;
-			}
-			num = Convert.ToDouble(num3).RoundToSmallPrecision();
-		}
 		wpfcadCanvas_0.ShowTrackingObjectDetails(double_, num, snapPoint.Text);
-		if (flag)
-		{
-			empty = HitUtil.LineEndpointFloating(snapPoint.SnapPoint, ConversionHelper.DegressToRadians(double_), num, bool_0: false);
-		}
 		temporaryTrackPointData.PointOnTrackObject = empty;
+	}
+
+	private UnitPoint CalculateTrackingIntersection(CadCanvas canvas, TemporaryTrackPointData trackData, UnitPoint mousePoint, out ISnapPoint sourcePoint)
+	{
+		sourcePoint = null;
+		if (canvas == null || trackData?.TemporaryTrackPoints.IsNullOrEmpty() != false)
+		{
+			return UnitPoint.Empty;
+		}
+
+		UnitPoint cursorPoint = mousePoint;
+		if (!LineHelper.IsPointInLine(LineParam, mousePoint, 0.0001))
+		{
+			mousePoint = LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, mousePoint, bool_0: false);
+		}
+		if (mousePoint == UnitPoint.Empty || mousePoint == UnitPoint.Null)
+		{
+			return UnitPoint.Empty;
+		}
+
+		sourcePoint = SnapPointHelper.smethod_6(trackData.TemporaryTrackPoints, cursorPoint);
+		if (sourcePoint == null)
+		{
+			return UnitPoint.Empty;
+		}
+
+		double angle = LineHelper.LineAngle(sourcePoint.SnapPoint, mousePoint).Round(1);
+		double distance = PointHelper.Distance(sourcePoint.SnapPoint, mousePoint).RoundToSmallPrecision();
+		double polarDistance = canvas.ConfigurationSettings.SnapPointSettings.PolarDistance.RoundToSmallPrecision();
+		if (polarDistance.GreaterThanInP4(0.0))
+		{
+			decimal distanceValue = Convert.ToDecimal(distance);
+			decimal polarValue = Convert.ToDecimal(polarDistance);
+			decimal remainder = distanceValue % polarValue;
+			if (Convert.ToDouble(remainder).GreaterThanInP4(0.0))
+			{
+				distanceValue -= remainder;
+			}
+			distance = Convert.ToDouble(distanceValue).RoundToSmallPrecision();
+			mousePoint = HitUtil.LineEndpointFloating(sourcePoint.SnapPoint, ConversionHelper.DegressToRadians(angle), distance, bool_0: false);
+		}
+
+		return mousePoint;
 	}
 }

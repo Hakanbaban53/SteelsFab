@@ -200,7 +200,14 @@ public class DimensionParameter : IShapeParameter
 
 	public override void ChangeParameterOrder()
 	{
-		throw new NotImplementedException();
+		(DimensionReferencePoint1, DimensionReferencePoint2) =
+			(DimensionReferencePoint2, DimensionReferencePoint1);
+		if (DimensionObjects.IsNullOrEmpty())
+			return;
+		DimensionObjects.Reverse();
+		foreach (IDrawObject dimensionObject in DimensionObjects)
+			dimensionObject?.ShapeParam?.ChangeParameterOrder();
+		SetDirty(isDirty: true);
 	}
 
 	public override void SetPoint(int pointToChange, UnitPoint point)

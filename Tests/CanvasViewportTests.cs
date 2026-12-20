@@ -101,4 +101,32 @@ public sealed class CanvasViewportTests
 		Assert.InRange(first.X, 0, 290);
 		Assert.InRange(last.X, 290, 580);
 	}
+
+	[Theory]
+	[InlineData(10.0, 2.0, 5.0)]
+	[InlineData(10.0, 0.0, 1.0)]
+	[InlineData(double.PositiveInfinity, 2.0, 1.0)]
+	public void SafeRatioNeverProducesAnInvalidScale(double numerator, double denominator, double expected)
+	{
+		Assert.Equal(expected, GeometryMath.SafeRatio(numerator, denominator));
+	}
+
+	[Fact]
+	public void CoordinateViewportKeepsFiniteScaleForDegenerateInputs()
+	{
+		var coordinate = new CoOrdinateHelper();
+		coordinate.SetInitialRectangle(new RectangleF(0, 0, 0, 100));
+		coordinate.SetUnitRectangle(new RectangleF(-10, -10, 20, 20));
+		Assert.True(double.IsFinite(coordinate.UnitPerPixel));
+
+		coordinate.SetUnitRectangle(new RectangleF(-10, -10, 20, 20), 0, 0);
+		Assert.True(double.IsFinite(coordinate.UnitPerPixel));
+	}
+
+	[Fact]
+	public void FitRejectsNonFiniteOrUnavailableCanvasDimensions()
+	{
+		Assert.Null(CanvasViewport.Fit(new RectangleF(0, 0, double.PositiveInfinity, 10), 600, 400));
+		Assert.Null(CanvasViewport.Fit(new RectangleF(0, 0, 10, 10), 0, 400));
+	}
 }

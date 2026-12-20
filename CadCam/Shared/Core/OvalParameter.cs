@@ -158,7 +158,12 @@ public class OvalParameter : IShapeParameter
 
 	public override void ChangeParameterOrder()
 	{
-		throw new NotImplementedException();
+		if (DrawingObjects.IsNullOrEmpty())
+			return;
+		DrawingObjects.Reverse();
+		foreach (IDrawObject drawingObject in DrawingObjects)
+			drawingObject?.ShapeParam?.ChangeParameterOrder();
+		SetDirty(isDirty: true);
 	}
 
 	public override void SetPoint(int pointToChange, UnitPoint point)

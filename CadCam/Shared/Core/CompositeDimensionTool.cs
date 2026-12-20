@@ -28,15 +28,12 @@ public class CompositeDimensionTool : IDrawObject
 
 	public override int MaxDrawingPoints
 	{
-		get
-		{
-			throw new NotImplementedException();
-		}
+		get => 1;
 	}
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		return new List<EndPointsInfo>();
 	}
 
 	public override EntityObject GetNetDXFEntity()
@@ -46,12 +43,17 @@ public class CompositeDimensionTool : IDrawObject
 
 	protected override IDrawObject CloneMembers()
 	{
-		return null;
+		var clone = new CompositeDimensionTool
+		{
+			ShapeParam = DimensionParameter?.CloneParameter() as CompositeDimensionParameter
+		};
+		clone._DimensionType = _DimensionType;
+		return clone;
 	}
 
 	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
 	{
-		throw new NotImplementedException();
+		return CommonEnums.eDrawObjectMouseDown.Done;
 	}
 
 	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)

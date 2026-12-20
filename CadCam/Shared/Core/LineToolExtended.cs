@@ -103,12 +103,16 @@ public class LineToolExtended : IDrawObject
 
 	public override UnitPoint Minimum()
 	{
-		throw new NotImplementedException();
+		return new UnitPoint(
+			Math.Min(LineExtendedParam.StartPoint.XWhole, LineExtendedParam.EndPoint.XWhole),
+			Math.Min(LineExtendedParam.StartPoint.YWhole, LineExtendedParam.EndPoint.YWhole));
 	}
 
 	public override UnitPoint Maximum()
 	{
-		throw new NotImplementedException();
+		return new UnitPoint(
+			Math.Max(LineExtendedParam.StartPoint.XWhole, LineExtendedParam.EndPoint.XWhole),
+			Math.Max(LineExtendedParam.StartPoint.YWhole, LineExtendedParam.EndPoint.YWhole));
 	}
 
 	public override UnitPoint GetCenterPoint()
@@ -145,7 +149,10 @@ public class LineToolExtended : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		return new List<EndPointsInfo>
+		{
+			new EndPointsInfo(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint, CommonEnums.eShape.Line)
+		};
 	}
 
 	public override EntityObject GetNetDXFEntity()

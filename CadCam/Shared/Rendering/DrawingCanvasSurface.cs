@@ -6,6 +6,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform;
+using Avalonia.Threading;
 using RectangleF = System.Drawing.RectangleF;
 
 namespace SteelsCAM.CadCam.Rendering;
@@ -43,6 +44,8 @@ public class DrawingCanvasSurface : Control
 	private bool isReadyForRendering;
 	private Cursor canvasCursor;
 	private CommonEnums.CursorType currentCursorType = CommonEnums.CursorType.DefaultArrow;
+	private DateTime lastRenderErrorUtc;
+	private readonly SolidColorBrush backgroundBrush = new(Colors.Transparent);
 
 	public System.Drawing.Size ClientSize { get; private set; }
 	public static bool IsCAMInitialized;
@@ -56,7 +59,11 @@ public class DrawingCanvasSurface : Control
 	public RectangleF ViewPort { get; set; }
 	public CanvasRenderTarget CanvasRenderTarget => renderTarget;
 	public bool IsReverseZoom { get; set; }
-	internal Color BackgroundColor { get; set; } = Colors.Transparent;
+	internal Color BackgroundColor
+	{
+		get => backgroundBrush.Color;
+		set => backgroundBrush.Color = value;
+	}
 	internal bool FocusOnPointerEntry { get; set; } = true;
 	internal KeyModifiers InputModifiers { get; set; }
 
@@ -82,6 +89,15 @@ public class DrawingCanvasSurface : Control
 
 	internal PointerPressedEventArgs CurrentPointerPress { get; private set; }
 	private readonly TwoFingerGesture touchGesture = new();
+	private readonly DispatcherTimer touchLongPressTimer;
+	private IPointer pendingTouchPointer;
+	private Vector2 pendingTouchPosition;
+	private int pendingTouchClickCount;
+	private bool touchLongPressTriggered;
+	private Vector2 touchPressPosition;
+	private const float TouchLongPressMoveThreshold = 14f;
+	internal Func<bool> TouchContextMenuAllowed { get; set; }
+	internal Action TouchContextMenuRequested { get; set; }
 	public event EventHandler OnMouseMiddleDown;
 	public event EventHandler OnMouseRightDown;
 	public event EventHandler OnMouseLeftUp;
@@ -96,22 +112,62 @@ public class DrawingCanvasSurface : Control
 	{
 		Focusable = true;
 		ClipToBounds = true;
+		touchLongPressTimer = new DispatcherTimer
+		{
+			Interval = TimeSpan.FromMilliseconds(650)
+		};
+		touchLongPressTimer.Tick += TouchLongPressTimer_Tick;
 		SizeChanged += (_, e) => SetClientSize(e.NewSize);
-		Unloaded += (_, _) => ReleaseFrameBuffers();
+		Unloaded += (_, _) =>
+		{
+			CancelTouchLongPress();
+			touchGesture.Cancel();
+			pendingTouchPointer = null;
+			ReleaseFrameBuffers();
+		};
+	}
+
+	private void TouchLongPressTimer_Tick(object sender, EventArgs e)
+	{
+		touchLongPressTimer.Stop();
+		if (pendingTouchPointer == null || touchGesture.IsClaimed || TouchContextMenuRequested == null || TouchContextMenuAllowed?.Invoke() != true)
+			return;
+
+		touchLongPressTriggered = true;
+		MousePoint = GetCanvasPointFromScreenPoint(pendingTouchPosition);
+		TouchContextMenuRequested?.Invoke();
+	}
+
+	private void CancelTouchLongPress()
+	{
+		touchLongPressTimer.Stop();
+		touchLongPressTriggered = false;
 	}
 
 	public override void Render(DrawingContext context)
 	{
 		base.Render(context);
 		var bounds = new Rect(Bounds.Size);
-		context.FillRectangle(new SolidColorBrush(BackgroundColor), bounds);
+		context.FillRectangle(backgroundBrush, bounds);
 		SetClientSize(bounds.Size);
 		if (!PrepareFrame())
 			return;
 
 		var size = renderTarget.Size;
 		using var transform = context.PushTransform(Matrix.CreateScale(bounds.Width / size.Width, bounds.Height / size.Height));
-		renderTarget.RenderFrame(context, DrawScene);
+		try
+		{
+			renderTarget.RenderFrame(context, DrawScene);
+		}
+		catch (Exception error)
+		{
+			DateTime now = DateTime.UtcNow;
+			if (now - lastRenderErrorUtc >= TimeSpan.FromSeconds(1))
+			{
+				lastRenderErrorUtc = now;
+				ExceptionHelper.LogError(error);
+			}
+		}
 	}
 
 	private void SetClientSize(Size size)
@@ -178,9 +234,17 @@ public class DrawingCanvasSurface : Control
 		if (e.Pointer.Type == PointerType.Touch)
 		{
 			if (touchGesture.IsClaimed)
+			{
+				CancelTouchLongPress();
 				touchGesture.Move(this, e, TransformTouchViewport);
+			}
 			else
-				MovePointer(GetPointer(e), false);
+			{
+				Vector2 pointer = GetPointer(e);
+				if (pendingTouchPointer == e.Pointer && Vector2.Distance(pointer, touchPressPosition) > TouchLongPressMoveThreshold)
+					CancelTouchLongPress();
+				MovePointer(pointer, false);
+			}
 			e.Handled = true;
 			return;
 		}
@@ -196,16 +260,20 @@ public class DrawingCanvasSurface : Control
 			touchGesture.Press(this, e);
 			if (!touchGesture.IsClaimed)
 			{
-				var previousPress = CurrentPointerPress;
-				CurrentPointerPress = e;
-				try
-				{
-					PressPointer(GetPointer(e), MouseButton.Left, e.ClickCount, () => { });
-				}
-				finally
-				{
-					CurrentPointerPress = previousPress;
-				}
+				// Delay the single-touch click until release. This prevents the first
+				// finger of a two-finger pan or pinch from creating a CAD point.
+				pendingTouchPointer = e.Pointer;
+				pendingTouchPosition = GetPointer(e);
+				touchPressPosition = pendingTouchPosition;
+				pendingTouchClickCount = e.ClickCount;
+				touchLongPressTriggered = false;
+				if (TouchContextMenuRequested != null && TouchContextMenuAllowed?.Invoke() == true)
+					touchLongPressTimer.Start();
+			}
+			else
+			{
+				CancelTouchLongPress();
+				pendingTouchPointer = null;
 			}
 			e.Handled = true;
 			return;
@@ -236,11 +304,27 @@ public class DrawingCanvasSurface : Control
 		if (e.Pointer.Type == PointerType.Touch)
 		{
 			bool claimed = touchGesture.IsClaimed;
+			bool longPressTriggered = touchLongPressTriggered;
+			CancelTouchLongPress();
 			touchGesture.Release(e.Pointer);
 			if (e.Pointer.Captured == this)
 				e.Pointer.Capture(null);
-			if (!claimed)
-				ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
+			if (!claimed && !longPressTriggered && pendingTouchPointer == e.Pointer)
+			{
+				var previousPress = CurrentPointerPress;
+				CurrentPointerPress = null;
+				try
+				{
+					PressPointer(pendingTouchPosition, MouseButton.Left, pendingTouchClickCount, () => { });
+					ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
+				}
+				finally
+				{
+					CurrentPointerPress = previousPress;
+					pendingTouchPointer = null;
+				}
+			}
+			pendingTouchPointer = null;
 			e.Handled = true;
 			return;
 		}
@@ -264,7 +348,10 @@ public class DrawingCanvasSurface : Control
 		base.OnPointerCaptureLost(e);
 		if (e.Pointer.Type == PointerType.Touch)
 		{
-			touchGesture.Release(e.Pointer);
+			CancelTouchLongPress();
+			touchGesture.Cancel();
+			if (pendingTouchPointer == e.Pointer)
+				pendingTouchPointer = null;
 			return;
 		}
 		LosePointerCapture();

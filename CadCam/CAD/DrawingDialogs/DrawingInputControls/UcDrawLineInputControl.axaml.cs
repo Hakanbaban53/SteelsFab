@@ -174,8 +174,12 @@ public partial class UcDrawLineInputControl : UcLineInputControlBase
 			}
 			else
 			{
-				Length.SetValue(lineParameter.Length);
-				Angle.SetValue(lineParameter.Angle);
+				// Derive both live values from the pointer used for this frame. Reading
+				// the preview object's parameters here leaves the input one pointer
+				// event behind because the preview is updated after this callback.
+				var liveLine = new LineParameter(StartPoint.Point, mousePoint);
+				Length.SetValue(liveLine.Length);
+				Angle.SetValue(liveLine.Angle);
 			}
 			break;
 		case CommandEnums.CommandStatusExtended.None:
@@ -186,6 +190,23 @@ public partial class UcDrawLineInputControl : UcLineInputControlBase
 		}
 		SelectAllText(GetFocusedElement());
 		return mousePoint;
+	}
+
+	public override void SynchronizeFromDrawingObject(IDrawObject drawingObject)
+	{
+		if (drawingObject?.ShapeParam is not LineParameter lineParameter)
+		{
+			return;
+		}
+
+		if (Length.Status == CommandEnums.InputPropertyStatus.Unlocked)
+		{
+			Length.SetValue(lineParameter.Length);
+		}
+		if (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked)
+		{
+			Angle.SetValue(lineParameter.Angle);
+		}
 	}
 
 	public override bool CanStartOnKeyDown()

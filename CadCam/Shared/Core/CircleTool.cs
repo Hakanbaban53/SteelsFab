@@ -287,7 +287,9 @@ public partial class CircleTool : IDrawObject
 
 	public override List<EndPointsInfo> GetEndPointsInfo()
 	{
-		throw new NotImplementedException();
+		// A full circle has no open endpoints. Returning an empty collection keeps
+		// endpoint-based helpers safe without inventing a seam point.
+		return new List<EndPointsInfo>();
 	}
 
 	public override UnitPoint CenterOfGravity()
