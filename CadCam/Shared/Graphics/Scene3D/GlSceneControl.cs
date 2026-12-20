@@ -122,12 +122,9 @@ namespace SteelsCAM.CadCam.Scene3D
                 return "CpuSelected";
             }
 
-            if (major < 3 || (!embedded && major == 3 && minor < 3) || !SupportsShaderVersion(embedded, glsl))
-            {
-                return "UnsupportedProfile";
-            }
-
-            return IsSoftwareRenderer(renderer) ? "SoftwareContext" : null;
+            return major < 3 || (!embedded && major == 3 && minor < 3) || !SupportsShaderVersion(embedded, glsl)
+                ? "UnsupportedProfile"
+                : IsSoftwareRenderer(renderer) ? "SoftwareContext" : null;
         }
 
         private static bool SupportsShaderVersion(bool embedded, string version)

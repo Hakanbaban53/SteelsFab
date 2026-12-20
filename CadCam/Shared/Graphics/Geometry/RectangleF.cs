@@ -29,31 +29,31 @@ namespace SteelsCAM.DrawingGeometry
 
         public double X
         {
-            get => pt.X; set => pt.X = value;
+            readonly get => pt.X; set => pt.X = value;
         }
 
         public double Y
         {
-            get => pt.Y; set => pt.Y = value;
+            readonly get => pt.Y; set => pt.Y = value;
         }
 
         public double Width
         {
-            get => sz.Width; set => sz.Width = value;
+            readonly get => sz.Width; set => sz.Width = value;
         }
 
         public double Height
         {
-            get => sz.Height; set => sz.Height = value;
+            readonly get => sz.Height; set => sz.Height = value;
         }
 
-        public double Bottom => pt.Y + sz.Height;
+        public readonly double Bottom => pt.Y + sz.Height;
 
-        public double Left => pt.X;
+        public readonly double Left => pt.X;
 
-        public double Top => pt.Y;
+        public readonly double Top => pt.Y;
 
-        public double Right => pt.X + sz.Width;
+        public readonly double Right => pt.X + sz.Width;
 
         public PointF Location
         {
@@ -130,11 +130,7 @@ namespace SteelsCAM.DrawingGeometry
             {
                 return false;
             }
-            if (num2 < Math.Round(Top, 4))
-            {
-                return false;
-            }
-            return num > Math.Round(Right, 4) ? false : num2 <= Math.Round(Bottom, 4);
+            return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
         public bool Contains(RectangleF rectangleF0)
@@ -160,20 +156,12 @@ namespace SteelsCAM.DrawingGeometry
                 return false;
             }
             double num2 = Math.Round(double1, 4);
-            if (num2 < Math.Round(Top, 4))
-            {
-                return false;
-            }
-            return num > Math.Round(Right, 4) ? false : num2 <= Math.Round(Bottom, 4);
+            return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
         public bool FullyContains(RectangleF rectangleF0, double double0 = 0.001)
         {
-            if (!rectangleF0.Left.LessOrEqualsInPrecision(Left, double0) && !rectangleF0.Right.GreaterOrEqualsInPrecision(Right, double0))
-            {
-                return !rectangleF0.Top.LessOrEqualsInPrecision(Top, double0) && !rectangleF0.Bottom.GreaterOrEqualsInPrecision(Bottom, double0);
-            }
-            return false;
+            return !rectangleF0.Left.LessOrEqualsInPrecision(Left, double0) && !rectangleF0.Right.GreaterOrEqualsInPrecision(Right, double0) && !rectangleF0.Top.LessOrEqualsInPrecision(Top, double0) && !rectangleF0.Bottom.GreaterOrEqualsInPrecision(Bottom, double0);
         }
 
         public bool IsOverlapppingAtAnySide(RectangleF rectangleF0, double double0 = 0.01)
@@ -182,11 +170,7 @@ namespace SteelsCAM.DrawingGeometry
             {
                 if (!rectangleF0.Right.EqualsInPrecision(Left, double0) && !rectangleF0.Right.EqualsInPrecision(Right, double0))
                 {
-                    if (!rectangleF0.Top.EqualsInPrecision(Top, double0) && !rectangleF0.Top.EqualsInPrecision(Bottom, double0))
-                    {
-                        return rectangleF0.Bottom.EqualsInPrecision(Top, double0) || rectangleF0.Bottom.EqualsInPrecision(Bottom, double0);
-                    }
-                    return true;
+                    return rectangleF0.Top.EqualsInPrecision(Top, double0) || rectangleF0.Top.EqualsInPrecision(Bottom, double0) || rectangleF0.Bottom.EqualsInPrecision(Top, double0) || rectangleF0.Bottom.EqualsInPrecision(Bottom, double0);
                 }
                 return true;
             }
@@ -203,7 +187,7 @@ namespace SteelsCAM.DrawingGeometry
             return !rectangleF_0.Equals(rectangleF_1);
         }
 
-        public override int GetHashCode()
+        public override readonly int GetHashCode()
         {
             return pt.GetHashCode() + sz.GetHashCode();
         }
@@ -237,8 +221,8 @@ namespace SteelsCAM.DrawingGeometry
 
         public void Inflate(double double0, double double1)
         {
-            pt.X = Left - double0 / 2.0;
-            pt.Y = Top - double1 / 2.0;
+            pt.X = Left - (double0 / 2.0);
+            pt.Y = Top - (double1 / 2.0);
             Height += double1;
             Width += double0;
         }

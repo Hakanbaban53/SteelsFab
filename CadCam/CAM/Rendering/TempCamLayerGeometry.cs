@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam
                 double previewScale = Math.Min(width / drawingBounds.Width, height / drawingBounds.Height);
                 UnitPoint center = RectangleHelper.RectangleCenterPoint(drawingBounds);
                 Matrix view = Matrix.CreateScale(previewScale, previewScale)
-                    * Matrix.CreateTranslation(width / 2 - center.X * previewScale, height / 2 + center.Y * previewScale);
+                    * Matrix.CreateTranslation((width / 2) - (center.X * previewScale), (height / 2) + (center.Y * previewScale));
                 bitmap = new RenderTargetBitmap(new PixelSize(width, height), new Vector(96, 96));
                 using (AvMedia.DrawingContext context = bitmap.CreateDrawingContext())
                 using (context.PushRenderOptions(new AvMedia.RenderOptions { EdgeMode = AvMedia.EdgeMode.Antialias }))

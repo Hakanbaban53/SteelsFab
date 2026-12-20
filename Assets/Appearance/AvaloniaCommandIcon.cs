@@ -51,8 +51,8 @@ namespace SteelsCAM.Appearance
             double[] box = design.ViewBox;
             double scale = Math.Min(Bounds.Width / box[2], Bounds.Height / box[3]);
             Matrix transform = new(scale, 0, 0, scale,
-                (Bounds.Width - box[2] * scale) / 2 - box[0] * scale,
-                (Bounds.Height - box[3] * scale) / 2 - box[1] * scale);
+                ((Bounds.Width - (box[2] * scale)) / 2) - (box[0] * scale),
+                ((Bounds.Height - (box[3] * scale)) / 2) - (box[1] * scale));
             using DrawingContext.PushedState viewport = context.PushTransform(transform);
             using DrawingContext.PushedState clip = context.PushClip(new Rect(box[0], box[1], box[2], box[3]));
             foreach (CommandIconSvg.Layer layer in design.Layers)

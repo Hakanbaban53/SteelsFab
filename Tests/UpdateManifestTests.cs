@@ -157,13 +157,11 @@ namespace SteelsCAM.Tests
                 {
                     body = /*lang=json,strict*/ "[{\"tag_name\":\"v9.9.9\",\"draft\":false,\"prerelease\":false,\"html_url\":\"https://github.example/release\",\"assets\":[{\"name\":\"updater.json\",\"browser_download_url\":\"https://github.example/updater.json\"},{\"name\":\"fixture.deb\",\"browser_download_url\":\"https://github.example/fixture.deb\"}]}]";
                 }
-                else if (request.RequestUri.AbsolutePath.EndsWith("updater.json", StringComparison.Ordinal))
-                {
-                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(catalog) });
-                }
                 else
                 {
-                    return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(payload) });
+                    return request.RequestUri.AbsolutePath.EndsWith("updater.json", StringComparison.Ordinal)
+                        ? Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(catalog) })
+                        : Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(payload) });
                 }
                 return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
                 {

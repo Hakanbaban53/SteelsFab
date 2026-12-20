@@ -3119,7 +3119,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (bool3 && flag3)
             {
-                List<IDrawObject> list = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(leadPoint1.DrawObjects, leadPoint1.LeadCuttingDirection.ManualCuttingDirection, bool2: true, bool3: false) ?? throw new LeadPointFailedException();
+                _ = CAxisHelper.CalculateCAxisForTranistLeadPointObjectsV2(leadPoint1.DrawObjects, leadPoint1.LeadCuttingDirection.ManualCuttingDirection, bool2: true, bool3: false) ?? throw new LeadPointFailedException();
             }
             mOldLeadPoint = null;
             return flag3;
@@ -5519,10 +5519,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_3 = 0.0;
             if (bool_3)
             {
-                num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
                 num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                double double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
             }
@@ -5546,7 +5546,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!bool_3 && flag2)
                 {
                     double num4 = Class208.smethod_1(configuration_0, bool_0: true);
-                    num = 2.0 * num4 + mExtraOffsetDistance;
+                    num = (2.0 * num4) + mExtraOffsetDistance;
                     num2 = num4 + mExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
                     {
@@ -5631,10 +5631,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_3 = 0.0;
             if (bool_3)
             {
-                num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
                 num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                double double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
             }
@@ -5658,7 +5658,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!bool_3 && flag2)
                 {
                     double num4 = Class208.smethod_1(configuration_0, bool_0: true);
-                    num = 2.0 * num4 + mExtraOffsetDistance;
+                    num = (2.0 * num4) + mExtraOffsetDistance;
                     num2 = num4 + mExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
                     {
@@ -5742,10 +5742,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_4 = 0.0;
             if (bool_3)
             {
-                num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
                 double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 num2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                double double_2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 double_3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 double_4 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
             }
@@ -5776,9 +5776,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!bool_3 && flag2)
                 {
                     double num3 = Class208.smethod_1(configuration_0, bool_0: true);
-                    num = 2.0 * num3 + mExtraOffsetDistance;
+                    num = (2.0 * num3) + mExtraOffsetDistance;
                     double_3 = curveTool_0.CurveParam.Radius;
-                    double_4 = 1.5 * num3 + mExtraOffsetDistance;
+                    double_4 = (1.5 * num3) + mExtraOffsetDistance;
                     if (flag3)
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
@@ -5804,10 +5804,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         double_ = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
                     }
                 }
-                LineTool lineTool = lineTool_0.Clone() as LineTool;
+
+                _ = lineTool_0.Clone() as LineTool;
                 double num4;
                 double num5;
-                lineTool = lineTool_0.Clone() as LineTool;
+                LineTool lineTool = lineTool_0.Clone() as LineTool;
                 if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
                 {
                     if (bool_0)
@@ -5909,7 +5910,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadInLength = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
                 double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 num = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                double double_2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 leadOutRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
             }
@@ -5940,9 +5941,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 double num3 = Class208.smethod_1(configuration_0, bool_0: true);
                 if (!bool_3 && flag2 && !leadPoint_1.IsModified)
                 {
-                    leadInLength = 2.0 * num3 + mExtraOffsetDistance;
+                    leadInLength = (2.0 * num3) + mExtraOffsetDistance;
                     leadOutRadius = curveTool_0.CurveParam.Radius;
-                    num2 = 1.5 * num3 + mExtraOffsetDistance;
+                    num2 = (1.5 * num3) + mExtraOffsetDistance;
                     if (flag3)
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
@@ -5964,7 +5965,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     else
                     {
-                        leadInLength = leadInLength = 2.0 * num3 + mExtraOffsetDistance;
+                        leadInLength = _ = (2.0 * num3) + mExtraOffsetDistance;
                     }
                     if (mOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadOutAsArcSelected)
                     {
@@ -5974,13 +5975,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     else
                     {
                         leadOutRadius = curveTool_0.CurveParam.Radius;
-                        num2 = 1.5 * num3 + mExtraOffsetDistance;
+                        num2 = (1.5 * num3) + mExtraOffsetDistance;
                     }
                 }
-                LineTool lineTool = lineTool_0.Clone() as LineTool;
+
+                _ = lineTool_0.Clone() as LineTool;
                 double num4;
                 double num5;
-                lineTool = lineTool_0.Clone() as LineTool;
+                LineTool lineTool = lineTool_0.Clone() as LineTool;
                 if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
                 {
                     if (bool_0)
@@ -6111,14 +6113,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 if (!bool_3 && flag2)
                 {
-                    num3 = 2.0 * num4 + mExtraOffsetDistance;
+                    num3 = (2.0 * num4) + mExtraOffsetDistance;
                     num2 = curveTool_0.CurveParam.Radius;
-                    num = 1.5 * num4 + mExtraOffsetDistance;
+                    num = (1.5 * num4) + mExtraOffsetDistance;
                     if (flag3)
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                         double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                        leadInLength = 2.0 * num4 + extraOffsetDistance;
+                        leadInLength = (2.0 * num4) + extraOffsetDistance;
                     }
                     if (configuration_0.IsLaserMachine)
                     {
@@ -6272,14 +6274,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (!bool_3)
                         {
                             num = 3.0 * num3;
-                            num2 = num * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                            num2 = (num * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                             double_2 = 3.0 * num3;
-                            double_3 = 1.5 * num3 + mExtraOffsetDistance;
+                            double_3 = (1.5 * num3) + mExtraOffsetDistance;
                             if (flag7)
                             {
                                 BevelCuttingType transitType5 = LeadPoint.GetTransitType(curveTool_0);
                                 double extraOffsetDistance5 = GetExtraOffsetDistance(curveTool_0, transitType5);
-                                leadInLength = 2.0 * num3 + extraOffsetDistance5;
+                                leadInLength = (2.0 * num3) + extraOffsetDistance5;
                             }
                             if (flag8)
                             {
@@ -6404,14 +6406,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (!bool_3)
                         {
                             num = 3.0 * num3;
-                            num2 = num * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                            num2 = (num * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                             double_2 = 3.0 * num3;
-                            double_3 = 1.5 * num3 + mExtraOffsetDistance;
+                            double_3 = (1.5 * num3) + mExtraOffsetDistance;
                             if (flag5)
                             {
                                 BevelCuttingType transitType3 = LeadPoint.GetTransitType(curveTool_0);
                                 double extraOffsetDistance3 = GetExtraOffsetDistance(curveTool_0, transitType3);
-                                leadInLength = 2.0 * num3 + extraOffsetDistance3;
+                                leadInLength = (2.0 * num3) + extraOffsetDistance3;
                             }
                             if (flag6)
                             {
@@ -6545,14 +6547,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         if (!bool_3 && flag2)
                         {
                             num = 3.0 * num3;
-                            num2 = num * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                            num2 = (num * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                             double_2 = 3.0 * num3;
-                            double_3 = 1.5 * num3 + mExtraOffsetDistance;
+                            double_3 = (1.5 * num3) + mExtraOffsetDistance;
                             if (flag3)
                             {
                                 BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                                 double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                                leadInLength = 2.0 * num3 + extraOffsetDistance;
+                                leadInLength = (2.0 * num3) + extraOffsetDistance;
                             }
                             if (flag4)
                             {
@@ -6731,14 +6733,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!bool_3 && !leadPoint_1.IsModified)
             {
                 double_3 = 3.0 * num;
-                double_4 = double_3 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                double_4 = (double_3 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                 double_5 = 3.0 * num;
-                double_6 = 1.5 * num + mExtraOffsetDistance;
+                double_6 = (1.5 * num) + mExtraOffsetDistance;
                 if (flag2)
                 {
                     BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                     double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                    double_ = 2.0 * num + extraOffsetDistance;
+                    double_ = (2.0 * num) + extraOffsetDistance;
                 }
                 if (flag3)
                 {
@@ -6865,7 +6867,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
                 double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 leadInRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                num2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 leadOutRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 num3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
             }
@@ -6879,9 +6881,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!bool_2 && flag2)
             {
                 leadInRadius = 2.0 * num4;
-                num2 = leadInRadius * 2.0 * 3.14 / 2.0 + mExtraOffsetDistance;
+                num2 = (leadInRadius * 2.0 * 3.14 / 2.0) + mExtraOffsetDistance;
                 leadOutRadius = 2.0 * num4;
-                num3 = leadOutRadius * 2.0 * 3.14 / 4.0 + mExtraOffsetDistance;
+                num3 = (leadOutRadius * 2.0 * 3.14 / 4.0) + mExtraOffsetDistance;
                 if (configuration_0.IsLaserMachine)
                 {
                     smethod_73(ref double_, ref leadOutRadius, ref num3);
@@ -7024,7 +7026,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
                 double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 leadInRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                num2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 leadOutRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 num3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
             }
@@ -7038,9 +7040,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!bool_2 && flag2)
             {
                 leadInRadius = 2.0 * num4;
-                num2 = leadInRadius * 2.0 * 3.14 / 2.0 + mExtraOffsetDistance;
+                num2 = (leadInRadius * 2.0 * 3.14 / 2.0) + mExtraOffsetDistance;
                 leadOutRadius = 2.0 * num4;
-                num3 = leadOutRadius * 2.0 * 3.14 / 4.0 + mExtraOffsetDistance;
+                num3 = (leadOutRadius * 2.0 * 3.14 / 4.0) + mExtraOffsetDistance;
                 if (configuration_0.IsLaserMachine)
                 {
                     smethod_73(ref double_, ref leadOutRadius, ref num3);
@@ -7131,7 +7133,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
                 double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 leadInRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                num2 = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 leadOutRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 num3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
             }
@@ -7145,9 +7147,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!bool_2 && flag2)
             {
                 leadInRadius = 3.0 * num4;
-                num2 = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                num2 = (leadInRadius * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                 leadOutRadius = 3.0 * num4;
-                num3 = 1.5 * num4 + mExtraOffsetDistance;
+                num3 = (1.5 * num4) + mExtraOffsetDistance;
                 if (configuration_0.IsLaserMachine)
                 {
                     smethod_73(ref double_, ref leadOutRadius, ref num3);
@@ -7161,8 +7163,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadOutRadius = (mOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
                 num3 = ArcHelper.GetArcLenght((mOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
             }
-            List<IDrawObject> list = [];
-            list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
+
+            _ = [];
+            List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
             double num5 = (ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius;
             num5 += CommonConstants.MMScan;
@@ -7311,16 +7314,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     break;
                 case CommonEnums.DrawingObjectCollectionType.OnlyArcs:
                 case CommonEnums.DrawingObjectCollectionType.LinesAndArcs:
-                    if (ShapeHelper.smethod_102(closeShapeTool, list_1))
-                    {
-                        list_2 = CuttingOrderHelper.ArrangeDrawingObjectsAccordingToConvexArcOrCurve(closeShapeTool, list_1);
-                    }
-                    else
-                    {
-                        list_2 = drawingObjectCollectionType == CommonEnums.DrawingObjectCollectionType.LinesAndArcs
+                    list_2 = ShapeHelper.smethod_102(closeShapeTool, list_1)
+                        ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToConvexArcOrCurve(closeShapeTool, list_1)
+                        : drawingObjectCollectionType == CommonEnums.DrawingObjectCollectionType.LinesAndArcs
                             ? CuttingOrderHelper.ArrangeDrawingObjectsAccordingToLongestLine(list_1)
                             : CuttingOrderHelper.GetBottomRightObjects(closeShapeTool, list_1);
-                    }
                     break;
             }
             list_2 = [.. list_2.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Marking)];
@@ -7540,7 +7538,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!bool_2)
             {
                 num = 3.0 * num3;
-                num2 = num * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                num2 = (num * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                 leadPoint_1.IsLeadOutAsArcSelected = false;
                 double_2 = CommonConstants.MMScan;
                 double_ = CommonConstants.MMScan;
@@ -7794,8 +7792,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 case CommonEnums.eShape.Ellipse:
                     {
                         EllipseTool ellipseTool = drawObject as EllipseTool;
-                        List<IDrawObject> list3 = [];
-                        list3 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
+                        _ = [];
+                        List<IDrawObject> list3 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
                         list3 = ShapeHelper.ArrangeShapesInContinuousOrder(list3, CommonEnums.eArc3PDirection.kCCW);
                         double num26 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
                         num26 += CommonConstants.MMScan;
@@ -8044,7 +8042,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!bool_2 && !leadPoint_1.IsModified)
             {
                 double_ = 3.0 * num;
-                double_3 = double_ * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                double_3 = (double_ * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                 leadPoint_2.IsLeadOutAsArcSelected = false;
                 double_4 = CommonConstants.MMScan;
                 double_2 = CommonConstants.MMScan;
@@ -8114,23 +8112,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         if (leadPoint_2.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
                                         {
                                             double num13 = Math.Abs(lineParameter2.Angle - 270.0);
-                                            num11 = lineParameter2.Angle + num13 * 2.0;
+                                            num11 = lineParameter2.Angle + (num13 * 2.0);
                                         }
                                         else
                                         {
                                             double num14 = Math.Abs(lineParameter2.Angle - 270.0);
-                                            num11 = lineParameter2.Angle - num14 * 2.0;
+                                            num11 = lineParameter2.Angle - (num14 * 2.0);
                                         }
                                     }
                                     else if (leadPoint_2.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
                                     {
                                         double num15 = Math.Abs(lineParameter2.Angle - 90.0);
-                                        num11 = lineParameter2.Angle + num15 * 2.0;
+                                        num11 = lineParameter2.Angle + (num15 * 2.0);
                                     }
                                     else
                                     {
                                         double num16 = Math.Abs(lineParameter2.Angle - 90.0);
-                                        num11 = lineParameter2.Angle - num16 * 2.0;
+                                        num11 = lineParameter2.Angle - (num16 * 2.0);
                                     }
                                 }
                                 else
@@ -8283,8 +8281,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                             if (double_4 != 0.0 && double_2 != 0.0)
                             {
-                                double num21 = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
-                                num21 = 1.0 / (Math.PI * 2.0 * double_2) * 360.0;
+                                _ = double_4 / (Math.PI * 2.0 * double_2) * 360.0;
+                                double num21 = 1.0 / (Math.PI * 2.0 * double_2) * 360.0;
                                 double num22 = num17 + 90.0 + num21;
                                 if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
                                 {
@@ -8374,8 +8372,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     case CommonEnums.eShape.Ellipse:
                         {
                             EllipseTool ellipseTool = drawObject as EllipseTool;
-                            List<IDrawObject> list = [];
-                            list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
+                            _ = [];
+                            List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
                             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCCW);
                             double num2 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
                             num2 += CommonConstants.MMScan;
@@ -8638,18 +8636,18 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IDrawObject drawObject = list_0[int_0];
             _ = LeadHelper.MaterialThickness;
             mExtraOffsetDistance = GetExtraOffsetDistance(drawObject, bevelCuttingType_0);
-            double leadInRadius = leadPoint_1.LeadInRadius;
-            double leadOutRadius = leadPoint_1.LeadOutRadius;
-            double leadInLength = leadPoint_1.LeadInLength;
-            double leadOutLength = leadPoint_1.LeadOutLength;
+            _ = leadPoint_1.LeadInRadius;
+            _ = leadPoint_1.LeadOutRadius;
+            _ = leadPoint_1.LeadInLength;
+            _ = leadPoint_1.LeadOutLength;
             leadPoint_1.IsLeadInAsArcSelected = true;
             leadPoint_1.IsLeadOutAsArcSelected = true;
             double num = Class208.smethod_1(configuration_0, bool_0: false);
-            leadInRadius = 3.0 * num;
-            leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            double leadInRadius = 3.0 * num;
+            double leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
             leadPoint_1.IsLeadOutAsArcSelected = false;
-            leadOutLength = CommonConstants.MMScan;
-            leadOutRadius = CommonConstants.MMScan;
+            double leadOutLength = CommonConstants.MMScan;
+            double leadOutRadius = CommonConstants.MMScan;
             leadPoint_1.LeadInRadius = leadInRadius;
             leadPoint_1.LeadOutRadius = leadOutRadius;
             leadPoint_1.LeadInLength = leadInLength;
@@ -8808,8 +8806,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 case CommonEnums.eShape.Ellipse:
                     {
                         EllipseTool ellipseTool = drawObject as EllipseTool;
-                        List<IDrawObject> list = [];
-                        list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
+                        _ = [];
+                        List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
                         list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCCW);
                         double num23 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
                         num23 += CommonConstants.MMScan;
@@ -9241,7 +9239,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else
                 {
                     double angleBetweenLines = LineHelper.GetAngleBetweenLines(lineTool_1, lineTool_0, unitPoint_1);
-                    num2 = lineTool_0.LineParam.Angle + angleBetweenLines / 2.0;
+                    num2 = lineTool_0.LineParam.Angle + (angleBetweenLines / 2.0);
                 }
                 double num3 = num2 + 180.0;
                 leadPoint_1.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_1.LiloPointOnShape, num, num2, bool0: true);
@@ -9825,10 +9823,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         double_ = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
                     }
                 }
-                LineTool lineTool = lineTool_0.Clone() as LineTool;
+
+                _ = lineTool_0.Clone() as LineTool;
                 double num3;
                 double num4;
-                lineTool = lineTool_0.Clone() as LineTool;
+                LineTool lineTool = lineTool_0.Clone() as LineTool;
                 if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
                 {
                     if (bool_0)
@@ -9964,7 +9963,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                         double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                        leadInLength = 2.0 * num4 + extraOffsetDistance;
+                        leadInLength = (2.0 * num4) + extraOffsetDistance;
                     }
                     if (configuration_0.IsLaserMachine)
                     {
@@ -10119,7 +10118,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                         double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                        leadInLength = 2.0 * num3 + extraOffsetDistance;
+                        leadInLength = (2.0 * num3) + extraOffsetDistance;
                     }
                     if (flag4)
                     {
@@ -10439,8 +10438,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadOutRadius = (mOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
                 num2 = ArcHelper.GetArcLenght((mOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
             }
-            List<IDrawObject> list = [];
-            list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
+
+            _ = [];
+            List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
             double num3 = (ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius;
             num3 += CommonConstants.MMScan;
@@ -11209,10 +11209,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_2 = 0.0;
             if (bool_3)
             {
-                num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
-                num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                double double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 double double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
                 if (configuration_0.IsLaserMachine)
@@ -11241,7 +11241,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!bool_3 && flag2)
                 {
                     double num4 = Class208.smethod_1(configuration_0, bool_0: true);
-                    num = 2.0 * num4 + mExtraOffsetDistance;
+                    num = (2.0 * num4) + mExtraOffsetDistance;
                     num2 = num4 + mExtraOffsetDistance;
                 }
                 else
@@ -11320,10 +11320,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_2 = 0.0;
             if (bool_3)
             {
-                num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
-                num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                double double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 double double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
                 if (configuration_0.IsLaserMachine)
@@ -11352,7 +11352,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!bool_3 && flag2)
                 {
                     double num4 = Class208.smethod_1(configuration_0, bool_0: true);
-                    num = 2.0 * num4 + mExtraOffsetDistance;
+                    num = (2.0 * num4) + mExtraOffsetDistance;
                     num2 = num4 + mExtraOffsetDistance;
                 }
                 else
@@ -11431,10 +11431,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double double_2 = 0.0;
             if (bool_3)
             {
-                num = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
-                num2 = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 num3 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                double double_ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 double double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
                 if (configuration_0.IsLaserMachine)
@@ -11463,7 +11463,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!bool_3 && flag2)
                 {
                     double num4 = Class208.smethod_1(configuration_0, bool_0: true);
-                    num = 2.0 * num4 + mExtraOffsetDistance;
+                    num = (2.0 * num4) + mExtraOffsetDistance;
                     num2 = num4 + mExtraOffsetDistance;
                 }
                 else
@@ -11556,7 +11556,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!bool_3 && flag2)
                 {
                     double num3 = Class208.smethod_1(configuration_0, bool_0: true);
-                    num = 2.0 * num3 + mExtraOffsetDistance;
+                    num = (2.0 * num3) + mExtraOffsetDistance;
                     num2 = num3 + mExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
                     {
@@ -11568,10 +11568,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
                     num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
                 }
-                LineTool lineTool = lineTool_0.Clone() as LineTool;
+
+                _ = lineTool_0.Clone() as LineTool;
                 double num4;
                 double num5;
-                lineTool = lineTool_0.Clone() as LineTool;
+                LineTool lineTool = lineTool_0.Clone() as LineTool;
                 if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
                 {
                     if (bool_0)
@@ -11673,7 +11674,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!bool_3 && flag2)
                 {
                     double num3 = Class208.smethod_1(configuration_0, bool_0: true);
-                    num = 2.0 * num3 + mExtraOffsetDistance;
+                    num = (2.0 * num3) + mExtraOffsetDistance;
                     num2 = num3 + mExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
                     {
@@ -11685,10 +11686,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
                     num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
                 }
-                LineTool lineTool = lineTool_0.Clone() as LineTool;
+
+                _ = lineTool_0.Clone() as LineTool;
                 double num4;
                 double num5;
-                lineTool = lineTool_0.Clone() as LineTool;
+                LineTool lineTool = lineTool_0.Clone() as LineTool;
                 if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
                 {
                     if (bool_0)
@@ -11797,7 +11799,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 double num3 = Class208.smethod_1(configuration_0, bool_0: true);
                 if (!bool_3 && flag2)
                 {
-                    num = 2.0 * num3 + mExtraOffsetDistance;
+                    num = (2.0 * num3) + mExtraOffsetDistance;
                     num2 = num3 + mExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
                     {
@@ -11913,7 +11915,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 double num3 = Class208.smethod_1(configuration_0, bool_0: true);
                 if (!bool_3 && flag2)
                 {
-                    num = 2.0 * num3 + mExtraOffsetDistance;
+                    num = (2.0 * num3) + mExtraOffsetDistance;
                     num2 = num3 + mExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
                     {
@@ -12037,7 +12039,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     bool flag2 = smethod_38(leadPoint_1, mOldLeadPoint);
                     if (!bool_3 && flag2)
                     {
-                        num = 2.0 * num3 + mExtraOffsetDistance;
+                        num = (2.0 * num3) + mExtraOffsetDistance;
                         num2 = num3 + mExtraOffsetDistance;
                         if (configuration_0.IsLaserMachine)
                         {
@@ -12109,7 +12111,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_1.LiloPointOnShape = curveTool_0.CurveParam.ArcCenter;
                 if (!bool_3)
                 {
-                    num = 2.0 * num3 + mExtraOffsetDistance;
+                    num = (2.0 * num3) + mExtraOffsetDistance;
                     num2 = num3 + mExtraOffsetDistance;
                     if (configuration_0.IsLaserMachine)
                     {
@@ -12198,7 +12200,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (!bool_3)
             {
-                num = 2.0 * num3 + mExtraOffsetDistance;
+                num = (2.0 * num3) + mExtraOffsetDistance;
                 num2 = num3 + mExtraOffsetDistance;
                 if (configuration_0.IsLaserMachine)
                 {
@@ -12288,7 +12290,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num3 = Class208.smethod_1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
-                num = 2.0 * num3 + mExtraOffsetDistance;
+                num = (2.0 * num3) + mExtraOffsetDistance;
                 num2 = num3 + mExtraOffsetDistance;
                 if (configuration_0.IsLaserMachine)
                 {
@@ -12417,7 +12419,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num3 = Class208.smethod_1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
-                num = 2.0 * num3 + mExtraOffsetDistance;
+                num = (2.0 * num3) + mExtraOffsetDistance;
                 num2 = num3 + mExtraOffsetDistance;
                 if (configuration_0.IsLaserMachine)
                 {
@@ -12500,7 +12502,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 closeShapeTool_1.CloseShapeParam.DrawingObjects.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Curve, shapeParam2));
                 leadPoint_1.DrawObjects.Clear();
                 leadPoint_1.DrawObjects.AddRange(closeShapeTool_1.CloseShapeParam.DrawingObjects);
-                if (!(flag = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_1, leadPoint_1.Type, bool2: true, bool3: false, bool4: false)))
+                if (!(_ = CAxisHelper.CalculateCAxisForLeadPoint(leadPoint_1, leadPoint_1.Type, bool2: true, bool3: false, bool4: false)))
                 {
                     if (num4 == 315.0)
                     {
@@ -12527,7 +12529,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num3 = Class208.smethod_1(configuration_0, bool_0: true);
             if (!bool_2 && flag2)
             {
-                num = 2.0 * num3 + mExtraOffsetDistance;
+                num = (2.0 * num3) + mExtraOffsetDistance;
                 num2 = num3 + mExtraOffsetDistance;
                 if (configuration_0.IsLaserMachine)
                 {
@@ -12539,8 +12541,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
                 num2 = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
             }
-            List<IDrawObject> list = [];
-            list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
+
+            _ = [];
+            List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
             double num4 = (ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius;
             num4 += CommonConstants.MMScan;
@@ -12658,7 +12661,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!bool2)
             {
                 num2 = 3.0 * num;
-                num3 = num2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                num3 = (num2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                 double_2 = CommonConstants.MMScan;
                 leadPoint1.IsLeadOutAsArcSelected = false;
                 leadPoint1.LeadInLength = num3;
@@ -12776,7 +12779,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         double num12 = curveTool.CurveParam.Radius * 2.0;
                         if (!bool2 && num12.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
                         {
-                            num2 = num12 / 4.0;
+                            _ = num12 / 4.0;
                             num3 = 0.79 * num12;
                             leadPoint1.LeadInLength = num3;
                         }
@@ -12901,8 +12904,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 case CommonEnums.eShape.Ellipse:
                     {
                         EllipseTool ellipseTool = drawObject as EllipseTool;
-                        List<IDrawObject> list3 = [];
-                        list3 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
+                        _ = [];
+                        List<IDrawObject> list3 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
                         list3 = ShapeHelper.ArrangeShapesInContinuousOrder(list3, CommonEnums.eArc3PDirection.kCCW);
                         double num18 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
                         num18 += CommonConstants.MMScan;
@@ -13014,7 +13017,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             if (num4.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
                             {
-                                num2 = num4 / 4.0;
+                                _ = num4 / 4.0;
                                 num3 = 0.79 * num4;
                                 leadPoint1.LeadInLength = num3;
                             }
@@ -13578,10 +13581,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         _ = (mOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
                     }
                 }
-                LineTool lineTool = lineTool_0.Clone() as LineTool;
+
+                _ = lineTool_0.Clone() as LineTool;
                 double num4;
                 double num5;
-                lineTool = lineTool_0.Clone() as LineTool;
+                LineTool lineTool = lineTool_0.Clone() as LineTool;
                 if (PointHelper.Distance(lineTool_0.LineParam.EndPoint, leadPoint_1.LiloPointOnShape) < PointHelper.Distance(lineTool_0.LineParam.StartPoint, leadPoint_1.LiloPointOnShape))
                 {
                     if (bool_0)
@@ -13686,13 +13690,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         return false;
                     }
                     num = leadFormulaOutput.LeadIn.Length;
-                    leadOutRadius = leadFormulaOutput.LeadOut.Radius;
+                    _ = leadFormulaOutput.LeadOut.Radius;
                     num3 = leadFormulaOutput.LeadOut.Length;
                     if (flag3)
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                         double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                        num2 = num4 + extraOffsetDistance;
+                        _ = num4 + extraOffsetDistance;
                     }
                 }
                 else
@@ -13700,7 +13704,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     num = (mOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
                     if (mOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        leadOutRadius = (mOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
+                        _ = (mOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
                         _ = ArcHelper.GetArcLenght((mOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
                     }
                     else if (mOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
@@ -13822,7 +13826,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                         double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                        leadInLength = 2.0 * num4 + extraOffsetDistance;
+                        leadInLength = (2.0 * num4) + extraOffsetDistance;
                     }
                 }
                 else
@@ -13951,7 +13955,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                         double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                        leadInLength = 2.0 * num4 + extraOffsetDistance;
+                        leadInLength = (2.0 * num4) + extraOffsetDistance;
                     }
                 }
                 else
@@ -14559,8 +14563,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadOutRadius = (mOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
                 num2 = ArcHelper.GetArcLenght((mOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
             }
-            List<IDrawObject> list = [];
-            list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
+
+            _ = [];
+            List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
             double num3 = (ellipseTool_0.EllipseParam.XRadius > ellipseTool_0.EllipseParam.YRadius) ? ellipseTool_0.EllipseParam.XRadius : ellipseTool_0.EllipseParam.YRadius;
             num3 += CommonConstants.MMScan;
@@ -14842,7 +14847,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadInLength = configuration_0.AlternativeLeadSettings.OuterLeadInLength;
                 double_ = configuration_0.AlternativeLeadSettings.OuterLeadOutLength;
                 leadInRadius = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadInArcRadius : 0.0001;
-                num = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
+                _ = configuration_0.AlternativeLeadSettings.OuterLeadInArcLength;
                 double_2 = LeadValidationHelper.HasLeadInOutLength(configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius) ? configuration_0.AlternativeLeadSettings.OuterLeadOutArcRadius : 0.0001;
                 double_3 = configuration_0.AlternativeLeadSettings.OuterLeadOutArcLength;
             }
@@ -14873,14 +14878,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 if (!bool_3 && flag2 && !leadPoint_1.IsModified)
                 {
-                    num = 2.0 * num2 + mExtraOffsetDistance;
+                    num = (2.0 * num2) + mExtraOffsetDistance;
                     leadInRadius = curveTool_0.CurveParam.Radius;
-                    double_ = 1.5 * num2 + mExtraOffsetDistance;
+                    double_ = (1.5 * num2) + mExtraOffsetDistance;
                     if (flag3)
                     {
                         BevelCuttingType transitType = LeadPoint.GetTransitType(curveTool_0);
                         double extraOffsetDistance = GetExtraOffsetDistance(curveTool_0, transitType);
-                        leadInLength = 2.0 * num2 + extraOffsetDistance;
+                        leadInLength = (2.0 * num2) + extraOffsetDistance;
                     }
                     if (configuration_0.IsLaserMachine)
                     {
@@ -14897,7 +14902,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     else
                     {
-                        num = 2.0 * num2 + mExtraOffsetDistance;
+                        num = (2.0 * num2) + mExtraOffsetDistance;
                         leadInRadius = curveTool_0.CurveParam.Radius;
                     }
                     if (mOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadOutAsArcSelected)
@@ -14907,7 +14912,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     else
                     {
-                        double_ = double_ = 1.5 * num2 + mExtraOffsetDistance;
+                        double_ = double_ = (1.5 * num2) + mExtraOffsetDistance;
                     }
                 }
                 double num3;

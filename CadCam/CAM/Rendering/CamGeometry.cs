@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam
 
                 if (screenColors && filled && options.Side && colors.GetStrokeCasing(color) is { } casing)
                 {
-                    Draw(drawGeometry, geometry, new Pen(casing, width + 1.5f * strokeWidth));
+                    Draw(drawGeometry, geometry, new Pen(casing, width + (1.5f * strokeWidth)));
                 }
 
                 Draw(drawGeometry, geometry, new Pen(colors.GetBrush(color), width));
@@ -482,7 +482,7 @@ namespace SteelsCAM.CadCam
                 StartPoint = vertices[0],
                 IsFilled = true,
                 IsClosed = true,
-                Segments = { new PolyLineSegment { Points = new Points(vertices.Skip(1)) } }
+                Segments = { new PolyLineSegment { Points = [.. vertices.Skip(1)] } }
             };
         }
 
@@ -508,7 +508,7 @@ namespace SteelsCAM.CadCam
                     for (int num6 = 0; num6 < num4; num6++)
                     {
                         list2 = [];
-                        int count = num5 * num6 - 1;
+                        int count = (num5 * num6) - 1;
                         int count2 = num5 + 1;
                         list2.AddRange(from unitPoint_0 in pointsData.Points.Skip(count).Take(count2)
                                        select ToContourPoint(unitPoint_0));

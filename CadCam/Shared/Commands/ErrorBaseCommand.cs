@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        protected class IntersectionData
+        protected class IntersectionData(IntersectionResultData intersectionResultData1, QuadrantDrawingObject quadrantDrawingObject2, QuadrantDrawingObject quadrantDrawingObject3)
         {
             [field: CompilerGenerated]
             public IntersectionResultData IntersectionResultData
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = intersectionResultData1;
 
             [field: CompilerGenerated]
             public QuadrantDrawingObject TargetQuadrantDrawingObject
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 private set;
-            }
+            } = quadrantDrawingObject2;
 
             [field: CompilerGenerated]
             public QuadrantDrawingObject IntersectingQuadrantDrawingObject
@@ -52,14 +52,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 private set;
-            }
-
-            public IntersectionData(IntersectionResultData intersectionResultData1, QuadrantDrawingObject quadrantDrawingObject2, QuadrantDrawingObject quadrantDrawingObject3)
-            {
-                IntersectionResultData = intersectionResultData1;
-                TargetQuadrantDrawingObject = quadrantDrawingObject2;
-                IntersectingQuadrantDrawingObject = quadrantDrawingObject3;
-            }
+            } = quadrantDrawingObject3;
         }
 
         protected class ErrorTools
@@ -153,7 +146,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private class Class982
+        private class Class982(IDrawObject idrawObject_2, IDrawObject idrawObject_3)
         {
             [field: CompilerGenerated]
             public IDrawObject IDrawObject_0
@@ -161,7 +154,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = idrawObject_2;
 
             [field: CompilerGenerated]
             public IDrawObject IDrawObject_1
@@ -169,13 +162,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
-
-            public Class982(IDrawObject idrawObject_2, IDrawObject idrawObject_3)
-            {
-                IDrawObject_0 = idrawObject_2;
-                IDrawObject_1 = idrawObject_3;
-            }
+            } = idrawObject_3;
         }
 
         private class Class983
@@ -214,7 +201,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private class Class984
+        private class Class984(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, int int_1)
         {
             [field: CompilerGenerated]
             public QuadrantDrawingObject QuadrantDrawingObject_0
@@ -222,7 +209,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = quadrantDrawingObject_2;
 
             [field: CompilerGenerated]
             public QuadrantDrawingObject QuadrantDrawingObject_1
@@ -230,7 +217,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = quadrantDrawingObject_3;
 
             [field: CompilerGenerated]
             public int Int32_0
@@ -238,14 +225,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
-
-            public Class984(QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3, int int_1)
-            {
-                QuadrantDrawingObject_0 = quadrantDrawingObject_2;
-                QuadrantDrawingObject_1 = quadrantDrawingObject_3;
-                Int32_0 = int_1;
-            }
+            } = int_1;
 
             public UnitPoint method_0()
             {
@@ -595,15 +575,46 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool method_2(IDrawObject idrawObject_0)
         {
-            if (!idrawObject_0.IsProductionGeometry || idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
-            {
-                return false;
-            }
-            return idrawObject_0.ObjectType switch
-            {
-                CommonEnums.eShape.Text or CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.MText or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Image => false,
-                _ => true,
-            };
+            return idrawObject_0.IsProductionGeometry && idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting && idrawObject_0.ObjectType switch
+                {
+                    CommonEnums.eShape.Text or CommonEnums.eShape.Remnant or CommonEnums.eShape.Dimension or CommonEnums.eShape.Insert or CommonEnums.eShape.MText or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.Image => false,
+                    CommonEnums.eShape.Line => throw new NotImplementedException(),
+                    CommonEnums.eShape.Circle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Arc => throw new NotImplementedException(),
+                    CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                    CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                    CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                    CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
+                    CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
+                    CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                    CommonEnums.eShape.Curve => throw new NotImplementedException(),
+                    CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                    CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                    CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.Point => throw new NotImplementedException(),
+                    CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                    CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Square => throw new NotImplementedException(),
+                    CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.TextMark => throw new NotImplementedException(),
+                    _ => true,
+                };
         }
 
         private void method_3(HashSet<Class982> hashSet_0, double double_2, double double_3, double double_4, double double_5, Quadrant quadrant_0)
@@ -754,11 +765,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return true;
             }
-            if (eShape_0 == CommonEnums.eShape.Circle && eShape_1 == CommonEnums.eShape.Curve)
-            {
-                return true;
-            }
-            return eShape_0 == CommonEnums.eShape.Curve && eShape_1 == CommonEnums.eShape.Circle;
+            return eShape_0 == CommonEnums.eShape.Circle && eShape_1 == CommonEnums.eShape.Curve || eShape_0 == CommonEnums.eShape.Curve && eShape_1 == CommonEnums.eShape.Circle;
         }
 
         private void method_9(QuadrantDrawingObject quadrantDrawingObject_0)
@@ -1062,11 +1069,7 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint unitPoint2 = list_0.Last();
                 UnitPoint unitPoint3 = quadrantDrawingObject_0.PolyPoints.First();
                 UnitPoint unitPoint4 = quadrantDrawingObject_0.PolyPoints.Last();
-                if ((unitPoint.IsConnected(unitPoint3, double_2) && unitPoint.IsConnected(unitPoint4, double_2)) || (unitPoint2.IsConnected(unitPoint3, double_2) && unitPoint2.IsConnected(unitPoint4, double_2)))
-                {
-                    return true;
-                }
-                return (unitPoint3.IsConnected(unitPoint, double_2) && unitPoint3.IsConnected(unitPoint2, double_2)) || (unitPoint4.IsConnected(unitPoint, double_2) && unitPoint4.IsConnected(unitPoint2, double_2));
+                return (unitPoint.IsConnected(unitPoint3, double_2) && unitPoint.IsConnected(unitPoint4, double_2)) || (unitPoint2.IsConnected(unitPoint3, double_2) && unitPoint2.IsConnected(unitPoint4, double_2)) || (unitPoint3.IsConnected(unitPoint, double_2) && unitPoint3.IsConnected(unitPoint2, double_2)) || (unitPoint4.IsConnected(unitPoint, double_2) && unitPoint4.IsConnected(unitPoint2, double_2));
             }
             return false;
         }
@@ -1077,11 +1080,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (!dictionary_0.IsNullOrEmpty() && dictionary_0.ContainsKey(string_4))
-            {
-                return false;
-            }
-            return dictionary_1.IsNullOrEmpty() || !dictionary_1.ContainsKey(string_4);
+            return (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_4)) && (dictionary_1.IsNullOrEmpty() || !dictionary_1.ContainsKey(string_4));
         }
 
         private bool method_21(string string_4)
@@ -1090,22 +1089,16 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (dictionary_2.IsNullOrEmpty())
-            {
-                return true;
-            }
-            return !dictionary_2.ContainsKey(string_4);
+            return dictionary_2.IsNullOrEmpty() || !dictionary_2.ContainsKey(string_4);
         }
 
         private static Class1182 method_22(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
         {
             string id = quadrantDrawingObject_0.Id;
             string id2 = quadrantDrawingObject_1.Id;
-            if (quadrantDrawingObject_0.DetectErrorData.Perimeter.EqualsInPrecision4(quadrantDrawingObject_1.DetectErrorData.Perimeter))
-            {
-                return new Class1182($"{id}|{id2}", $"{id2}|{id}");
-            }
-            return quadrantDrawingObject_0.DetectErrorData.Perimeter.LessThanInP4(quadrantDrawingObject_1.DetectErrorData.Perimeter)
+            return quadrantDrawingObject_0.DetectErrorData.Perimeter.EqualsInPrecision4(quadrantDrawingObject_1.DetectErrorData.Perimeter)
+                ? new Class1182($"{id}|{id2}", $"{id2}|{id}")
+                : quadrantDrawingObject_0.DetectErrorData.Perimeter.LessThanInP4(quadrantDrawingObject_1.DetectErrorData.Perimeter)
                 ? new Class1182($"{id}|{id2}")
                 : new Class1182($"{id2}|{id}");
         }
@@ -1116,11 +1109,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return true;
             }
-            if (dictionary_1.Count > 0)
-            {
-                return true;
-            }
-            return dictionary_2.Count > 0;
+            return dictionary_1.Count > 0 || dictionary_2.Count > 0;
         }
 
         private List<OverlapErrorTool> method_24()

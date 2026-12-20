@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         public static void MoveShapesCenterToSpecificLocation(ref List<CAMShapeTool> list1, UnitPoint unitPoint0)
         {
             RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(list1);
-            UnitPoint unitPoint = new(boundingRectangleLight.Left + boundingRectangleLight.Width / 2.0, boundingRectangleLight.Top + boundingRectangleLight.Height / 2.0);
+            UnitPoint unitPoint = new(boundingRectangleLight.Left + (boundingRectangleLight.Width / 2.0), boundingRectangleLight.Top + (boundingRectangleLight.Height / 2.0));
             UnitPoint offSet = unitPoint0 - unitPoint;
             List<CAMShapeTool> list = [];
             foreach (CAMShapeTool item in list1)
@@ -361,7 +361,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                             cAMShapeTool.DistanceOffset = new UnitPoint(0.0, 0.0);
                             cAMShapeTool.UpdateMeasurements();
                             cAMShapeTool2.UpdateMeasurements();
-                            UnitPoint unitPoint2 = new(closeShapeTool2.CurrentLocation.Left + closeShapeTool2.CurrentLocation.Width / 2.0, closeShapeTool2.CurrentLocation.Top + closeShapeTool2.CurrentLocation.Height / 2.0);
+                            UnitPoint unitPoint2 = new(closeShapeTool2.CurrentLocation.Left + (closeShapeTool2.CurrentLocation.Width / 2.0), closeShapeTool2.CurrentLocation.Top + (closeShapeTool2.CurrentLocation.Height / 2.0));
                             offSet2 = unitPoint2 - cAMShapeTool2.BoundingBoxCenter;
                             if (flag)
                             {
@@ -388,7 +388,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                             {
                                 sizeForCopyAsArray.Height = boundingBox.Height;
                             }
-                            num7 = (!(sizeForCopyAsArray.Width < sizeForCopyAsArray.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeForCopyAsArray.Height - double1 * 2.0))) : ((currentLocation.Width + (sizeForCopyAsArray.Width - double1 * 2.0)) * currentLocation.Height);
+                            num7 = (!(sizeForCopyAsArray.Width < sizeForCopyAsArray.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeForCopyAsArray.Height - (double1 * 2.0)))) : ((currentLocation.Width + (sizeForCopyAsArray.Width - (double1 * 2.0))) * currentLocation.Height);
                             if (!(num7.RoundToSmallPrecision() > double_2.RoundToSmallPrecision()))
                             {
                                 List<CAMShapeTool> list4 = [cAMShapeTool];
@@ -558,11 +558,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                                            orderby camshapeTool_0.CenterOfGravityPoint.XWhole.Round(), camshapeTool_0.CenterOfGravityPoint.YWhole.Round()
                                            select camshapeTool_0.Rotation;
             using IEnumerator<int> enumerator2 = enumerable2.GetEnumerator();
-            if (enumerator2.MoveNext())
-            {
-                return enumerator2.Current;
-            }
-            return -1;
+            return enumerator2.MoveNext() ? enumerator2.Current : -1;
         }
 
         public static List<CAMShapeTool> CreateRotations(CAMShapeTool camshapeTool0)

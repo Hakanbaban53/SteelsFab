@@ -418,10 +418,10 @@ namespace SteelsCAM.CadCam.Scene3D
                 for (int i = 0; i < count; i++)
                 {
                     data[i * vectors] = mesh.Vertices[i];
-                    data[i * vectors + 1] = mesh.Normals[i];
+                    data[(i * vectors) + 1] = mesh.Normals[i];
                     if (quads)
                     {
-                        data[i * vectors + 2] = mesh.QuadFacingNormals[i];
+                        data[(i * vectors) + 2] = mesh.QuadFacingNormals[i];
                     }
                 }
             }
@@ -434,9 +434,9 @@ namespace SteelsCAM.CadCam.Scene3D
                     Vector3 c = mesh.Vertices[mesh.Triangles[i + 2]];
                     Vector3 normal = Vector3.Cross(b - a, c - a);
                     data[2 * i] = a;
-                    data[2 * i + 2] = b;
-                    data[2 * i + 4] = c;
-                    data[2 * i + 1] = data[2 * i + 3] = data[2 * i + 5] = normal;
+                    data[(2 * i) + 2] = b;
+                    data[(2 * i) + 4] = c;
+                    data[(2 * i) + 1] = data[(2 * i) + 3] = data[(2 * i) + 5] = normal;
                 }
             }
 

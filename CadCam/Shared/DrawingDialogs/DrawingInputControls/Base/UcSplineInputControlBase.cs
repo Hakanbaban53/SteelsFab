@@ -43,38 +43,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         protected virtual bool CanMoveFocusFromStartPointX(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromStartPointY(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromLength(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (Length.Status == CommandEnums.InputPropertyStatus.Unlocked || Length.Status == CommandEnums.InputPropertyStatus.Locked) && !Length.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromAngle(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnStartPointXLostFocus(TextBox textBox0)

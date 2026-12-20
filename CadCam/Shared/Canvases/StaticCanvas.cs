@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.Canvases
                     (int)(bottom > 0 && bottom < imageSize.Height ? bottom + 1 : imageSize.Height));
                 bitmap = new RenderTargetBitmap(pixels, new Vector(96, 96));
                 Matrix transform = Matrix.CreateScale(scale, scale) *
-                    Matrix.CreateTranslation(margin * scale, bottom - margin * scale);
+                    Matrix.CreateTranslation(margin * scale, bottom - (margin * scale));
                 float strokeWidth = (float)(1 / scale);
                 DisplayColors colors = new(canvas.ConfigurationSettings);
                 Pen partPen = new(colors.GetBrush(colors.DrawingColor), strokeWidth);
@@ -260,7 +260,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
 
             Point anchor = CanvasContour.ToContourPoint(point).Transform(transform);
-            context.DrawText(label, new Point(anchor.X - label.Width / 2, anchor.Y - label.Height / 2));
+            context.DrawText(label, new Point(anchor.X - (label.Width / 2), anchor.Y - (label.Height / 2)));
         }
 
         private static void DrawReportDimensions(DrawingContext context, CamCanvas canvas,
@@ -303,13 +303,13 @@ namespace SteelsCAM.CadCam.Canvases
             string text = $" {CommonFunction.GetUIMessage(vertical ? "WIDTH" : "LENGTH")} : {measurement}";
             double fontSize = margin / 2 * scale;
             FormattedText label = FormatReportText(text, fontSize, Brushes.Black);
-            double availableWidth = width - 1.2 * margin;
+            double availableWidth = width - (1.2 * margin);
             if (availableWidth < 0)
             {
                 availableWidth = width - margin;
             }
 
-            double availableHeight = height - 1.2 * margin;
+            double availableHeight = height - (1.2 * margin);
             if (availableHeight < 0)
             {
                 availableHeight = height - margin;
@@ -322,8 +322,8 @@ namespace SteelsCAM.CadCam.Canvases
             }
 
             double midMargin = margin * scale / 2;
-            double x = vertical ? midMargin - label.Height / 2 : Math.Min(extent * scale, width * scale - label.Width);
-            double y = vertical ? Math.Min(extent * scale, height * scale - label.Width) : midMargin + label.Height / 2;
+            double x = vertical ? midMargin - (label.Height / 2) : Math.Min(extent * scale, (width * scale) - label.Width);
+            double y = vertical ? Math.Min(extent * scale, (height * scale) - label.Width) : midMargin + (label.Height / 2);
             if (!vertical && x < margin)
             {
                 x = midMargin * 3;
@@ -353,7 +353,7 @@ namespace SteelsCAM.CadCam.Canvases
                 double scale = Math.Min(pixels.Width / (bounds.Width + 10), pixels.Height / (bounds.Height + 10));
                 UnitPoint center = RectangleHelper.RectangleCenterPoint(bounds);
                 Matrix transform = Matrix.CreateScale(scale, scale) * Matrix.CreateTranslation(
-                    pixels.Width / 2.0 - center.X * scale, pixels.Height / 2.0 + center.Y * scale);
+                    (pixels.Width / 2.0) - (center.X * scale), (pixels.Height / 2.0) + (center.Y * scale));
                 DisplayColors colors = new(Configuration.GetConfiguration());
                 bitmap = new RenderTargetBitmap(pixels, new Vector(96, 96));
                 using DrawingContext context = bitmap.CreateDrawingContext();

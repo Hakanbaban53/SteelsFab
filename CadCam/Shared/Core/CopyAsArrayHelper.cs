@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
-            double double_ = configuration.DistanceBetweenShapes / 2.0 - 0.1 * CommonConstants.MMScan;
+            double double_ = (configuration.DistanceBetweenShapes / 2.0) - (0.1 * CommonConstants.MMScan);
             List<CloseShapeTool> source = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
             bool bool_0 = source.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
             List<CloseShapeTool> list = [];
@@ -391,7 +391,7 @@ namespace SteelsCAM.CadCam
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
-            double double_0 = configuration.DistanceBetweenShapes - 0.1 * CommonConstants.MMScan;
+            double double_0 = configuration.DistanceBetweenShapes - (0.1 * CommonConstants.MMScan);
             List<CloseShapeTool> list = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
             bool bool_0 = list.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
             List<CloseShapeTool> list2 = [.. ienumerable0.Select(camshapeTool_0 =>

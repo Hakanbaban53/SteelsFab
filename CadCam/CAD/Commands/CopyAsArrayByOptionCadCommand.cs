@@ -187,8 +187,8 @@ namespace SteelsCAM.CadCam.Command
             decimal d = 360.0m;
             decimal d2 = copyAsArrayByOptionCadInputParam_0.PartsQty;
             decimal num = decimal.Divide(d, d2);
-            double num2 = 360 / copyAsArrayByOptionCadInputParam_0.PartsQty;
-            num2 = num.ConvertToDoubleSafe();
+            _ = 360 / copyAsArrayByOptionCadInputParam_0.PartsQty;
+            double num2 = num.ConvertToDoubleSafe();
             UnitPoint unitPoint = new(copyAsArrayByOptionCadInputParam_0.CenterPointX, copyAsArrayByOptionCadInputParam_0.CenterPointY);
             if (copyAsArrayByOptionCadInputParam_0.IsOrientElementsAboutAxis)
             {

@@ -184,8 +184,8 @@ namespace SteelsCAM.CadCam
             double num4 = startAngle * (Math.PI / 180.0);
             UnitPoint item = new()
             {
-                X = Math.Cos(num4) * radius + x,
-                Y = Math.Sin(num4) * radius + y
+                X = (Math.Cos(num4) * radius) + x,
+                Y = (Math.Sin(num4) * radius) + y
             };
             list.Add(item);
             double num5 = startAngle;
@@ -199,16 +199,16 @@ namespace SteelsCAM.CadCam
                 double num6 = num5 * (Math.PI / 180.0);
                 UnitPoint item2 = new()
                 {
-                    X = Math.Cos(num6) * radius + x,
-                    Y = Math.Sin(num6) * radius + y
+                    X = (Math.Cos(num6) * radius) + x,
+                    Y = (Math.Sin(num6) * radius) + y
                 };
                 list.Add(item2);
             }
             num4 = endAngle * (Math.PI / 180.0);
             item = new UnitPoint
             {
-                X = Math.Cos(num4) * radius + x,
-                Y = Math.Sin(num4) * radius + y
+                X = (Math.Cos(num4) * radius) + x,
+                Y = (Math.Sin(num4) * radius) + y
             };
             list.Add(item);
             if (num <= 1.0)
@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[0], list[1]);
             double num7 = Math.Abs(PointHelper.Distance(unitPoint_, Arc3Param.CenterPoint));
-            double num8 = Arc3Param.Radius * Arc3Param.Radius / num7 - Arc3Param.Radius;
+            double num8 = (Arc3Param.Radius * Arc3Param.Radius / num7) - Arc3Param.Radius;
             _ = num8 / Arc3Param.Radius;
             List<UnitPoint> list2 = [];
             int num9 = list.Count - 1;
@@ -257,8 +257,8 @@ namespace SteelsCAM.CadCam
             double num4 = startAngle * (Math.PI / 180.0);
             UnitPoint item = new()
             {
-                X = Math.Cos(num4) * radius + x,
-                Y = Math.Sin(num4) * radius + y
+                X = (Math.Cos(num4) * radius) + x,
+                Y = (Math.Sin(num4) * radius) + y
             };
             list.Add(item);
             double num5 = startAngle;
@@ -272,21 +272,21 @@ namespace SteelsCAM.CadCam
                 double num6 = num5 * (Math.PI / 180.0);
                 UnitPoint item2 = new()
                 {
-                    X = Math.Cos(num6) * radius + x,
-                    Y = Math.Sin(num6) * radius + y
+                    X = (Math.Cos(num6) * radius) + x,
+                    Y = (Math.Sin(num6) * radius) + y
                 };
                 list.Add(item2);
             }
             num4 = endAngle * (Math.PI / 180.0);
             item = new UnitPoint
             {
-                X = Math.Cos(num4) * radius + x,
-                Y = Math.Sin(num4) * radius + y
+                X = (Math.Cos(num4) * radius) + x,
+                Y = (Math.Sin(num4) * radius) + y
             };
             list.Add(item);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[0], list[1]);
             double num7 = Math.Abs(PointHelper.Distance(unitPoint_, Arc3Param.CenterPoint));
-            double num8 = Arc3Param.Radius * Arc3Param.Radius / num7 - Arc3Param.Radius;
+            double num8 = (Arc3Param.Radius * Arc3Param.Radius / num7) - Arc3Param.Radius;
             _ = num8 / Arc3Param.Radius;
             List<UnitPoint> list2 = [];
             int num9 = list.Count - 1;

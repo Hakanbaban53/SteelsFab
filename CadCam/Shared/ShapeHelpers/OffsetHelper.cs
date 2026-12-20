@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(unitPoint0, unitPoint1);
             double num = LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0);
             _ = PointHelper.Distance(unitPoint0, unitPoint1);
-            double double_1 = num + Math.PI / 2.0;
+            double double_1 = num + (Math.PI / 2.0);
             double double_2 = num + 4.71238898038469;
             UnitPoint unitPoint_3 = HitUtil.LineEndpoint(unitPoint_2, double_1, CommonConstants.InsideTestDistance, bool0: false);
             UnitPoint unitPoint_4 = HitUtil.LineEndpoint(unitPoint_2, double_2, CommonConstants.InsideTestDistance, bool0: false);
@@ -71,11 +71,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             ArcParameter arcParameter2 = new(arcParameter0.CenterPoint, arcParameter0.Radius, arcParameter0.StartAngle, arcParameter0.EndAngle);
             arcParameter.Radius += double0;
             arcParameter2.Radius -= double0;
-            if (bool0)
-            {
-                return closeShapeTool0.IsPointOnOrInside(arcParameter2.ArcCenter) ? arcParameter2 : arcParameter;
-            }
-            return !closeShapeTool0.IsPointOnOrInside(arcParameter.ArcCenter) ? arcParameter : arcParameter2;
+            return bool0
+                ? closeShapeTool0.IsPointOnOrInside(arcParameter2.ArcCenter) ? arcParameter2 : arcParameter
+                : !closeShapeTool0.IsPointOnOrInside(arcParameter.ArcCenter) ? arcParameter : arcParameter2;
         }
 
         public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CommonEnums.eArc3PDirection eArc3PDirection0)
@@ -95,11 +93,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             curveParameter4.Radius -= double0;
             curveParameter4.UpdatePointFromRAndPoints();
             bool flag = eArc3PDirection0 == curveParameter0.Direction;
-            if (bool0)
-            {
-                return flag ? curveParameter4 : curveParameter2;
-            }
-            return flag ? curveParameter2 : curveParameter4;
+            return bool0 ? flag ? curveParameter4 : curveParameter2 : flag ? curveParameter2 : curveParameter4;
         }
 
         public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CloseShapeTool closeShapeTool0)
@@ -118,11 +112,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             curveParameter2.UpdatePointFromRAndPoints();
             curveParameter4.Radius -= double0;
             curveParameter4.UpdatePointFromRAndPoints();
-            if (bool0)
-            {
-                return closeShapeTool0.IsPointOnOrInside(curveParameter4.ArcCenter) ? curveParameter4 : curveParameter2;
-            }
-            return !closeShapeTool0.IsPointOnOrInside(curveParameter2.ArcCenter) ? curveParameter2 : curveParameter4;
+            return bool0
+                ? closeShapeTool0.IsPointOnOrInside(curveParameter4.ArcCenter) ? curveParameter4 : curveParameter2
+                : !closeShapeTool0.IsPointOnOrInside(curveParameter2.ArcCenter) ? curveParameter2 : curveParameter4;
         }
 
         public static CircleParameter OffsetCircle(CircleParameter circleParam, double offsetBy, bool isInsideOffset)
@@ -138,7 +130,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint unitPoint_ = polygonParam.Points[1];
             double num = LineHelper.LineAngleR(unitPoint, unitPoint_, 0.0);
             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(unitPoint, unitPoint_);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_2, num + Math.PI / 2.0, offsetBy, bool0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint_2, num + (Math.PI / 2.0), offsetBy, bool0: false);
             UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint2, num, 1.0, bool0: false);
             UnitPoint unitPoint_4 = LineHelper.LinesIntersectPoint(polygonParam.CenterPoint, unitPoint, unitPoint2, unitPoint_3, bool0: true, bool1: true);
             offsetBy = PointHelper.Distance(unitPoint_4, unitPoint);
@@ -148,9 +140,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint[] array = new UnitPoint[polygonParameter.Sides];
             for (int i = 0; i < polygonParameter.Sides; i++)
             {
-                double double_ = polygonParameter.InclinedAngle + i * num2;
-                double double_2 = polygonParameter.CenterPoint.XWhole + polygonParameter.Radius * Math.Cos(ConversionHelper.DegressToRadians(double_));
-                double double_3 = polygonParameter.CenterPoint.YWhole + polygonParameter.Radius * Math.Sin(ConversionHelper.DegressToRadians(double_));
+                double double_ = polygonParameter.InclinedAngle + (i * num2);
+                double double_2 = polygonParameter.CenterPoint.XWhole + (polygonParameter.Radius * Math.Cos(ConversionHelper.DegressToRadians(double_)));
+                double double_3 = polygonParameter.CenterPoint.YWhole + (polygonParameter.Radius * Math.Sin(ConversionHelper.DegressToRadians(double_)));
                 ref UnitPoint reference = ref array[i];
                 reference = new UnitPoint(double_2, double_3);
             }

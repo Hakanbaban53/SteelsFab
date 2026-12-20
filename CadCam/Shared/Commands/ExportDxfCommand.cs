@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;

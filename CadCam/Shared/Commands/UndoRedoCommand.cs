@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class UndoRedoCommand : BaseCommand
+    public class UndoRedoCommand(CommonEnums.eCommandType eCommandType1) : BaseCommand
     {
         [field: CompilerGenerated]
         public CommonEnums.eCommandType ParentCommandType
@@ -10,12 +10,7 @@ namespace SteelsCAM.CadCam.Command
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public UndoRedoCommand(CommonEnums.eCommandType eCommandType1)
-        {
-            ParentCommandType = eCommandType1;
-        }
+        } = eCommandType1;
 
         public override void Execute()
         {

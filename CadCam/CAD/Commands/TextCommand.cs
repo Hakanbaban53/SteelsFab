@@ -207,9 +207,9 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case TextToolsCommandType.VectorTextTool:
                     InputParam ??= new TextToolInputData
-                        {
-                            IsVector = true
-                        };
+                    {
+                        IsVector = true
+                    };
                     break;
             }
         }

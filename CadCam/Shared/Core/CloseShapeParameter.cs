@@ -37,12 +37,6 @@ namespace SteelsCAM.CadCam
             mlstDrawingObjects.Add(shape);
         }
 
-        [ProtoAfterDeserialization]
-        private void OnProtoDeserialized()
-        {
-            mlstDrawingObjects ??= [];
-        }
-
         public override void SetPoint(int pointToChange, UnitPoint point)
         {
         }

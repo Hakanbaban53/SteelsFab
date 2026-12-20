@@ -237,27 +237,27 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.EndPoint, curve.CurveParam.EndAngle - 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
             string text = $"{num13} {'°'}";
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(text, dimensionTextSize);
-            UnitPoint unitPoint2 = new(curve.CurveParam.ArcCenter.X - textBoundingBox.Width / 2.0, curve.CurveParam.ArcCenter.Y + textBoundingBox.Height / 2.0);
+            UnitPoint unitPoint2 = new(curve.CurveParam.ArcCenter.X - (textBoundingBox.Width / 2.0), curve.CurveParam.ArcCenter.Y + (textBoundingBox.Height / 2.0));
             TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint2, text, dimensionTextSize);
-            double arcSweepAngle = ArcHelper.GetArcSweepAngle(num12, textBoundingBox.Width + 4.0 * CommonConstants.MMScan);
+            double arcSweepAngle = ArcHelper.GetArcSweepAngle(num12, textBoundingBox.Width + (4.0 * CommonConstants.MMScan));
             double num18 = LineHelper.LineAngle(unitPoint, curve.CurveParam.ArcCenter);
-            double endAngle = num18 - arcSweepAngle / 2.0;
+            double endAngle = num18 - (arcSweepAngle / 2.0);
             CurveParameter curveParameter2 = new(unitPoint, num12, curve.CurveParam.StartAngle, endAngle)
             {
                 Direction = CommonEnums.eArc3PDirection.kCCW
             };
             CurveTool curve2 = CurveTool.GetCurve(curveParameter2);
-            double endAngle2 = num18 + arcSweepAngle / 2.0;
+            double endAngle2 = num18 + (arcSweepAngle / 2.0);
             CurveParameter curveParameter3 = new(unitPoint, num12, curve.CurveParam.EndAngle, endAngle2)
             {
                 Direction = CommonEnums.eArc3PDirection.kCW
             };
             CurveTool curve3 = CurveTool.GetCurve(curveParameter3);
             double curveLenght = ArcHelper.GetCurveLenght(curve.CurveParam);
-            if ((curveLenght < textBoundingBox.Width + 2.0 * num2) ? true : false)
+            if ((curveLenght < textBoundingBox.Width + (2.0 * num2)))
             {
                 double num19 = ArcHelper.GetCurveLenght(curve.CurveParam.Radius, 360.0) - curveLenght;
-                double num20 = num19 / 2.0 - 2.0 * CommonConstants.MMScan;
+                double num20 = (num19 / 2.0) - (2.0 * CommonConstants.MMScan);
                 if (num20 < num2)
                 {
                     num2 = num20;
@@ -309,15 +309,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 LineTool line11 = LineTool.GetLine(lineParameter_);
                 if (num21 == 0.0)
                 {
-                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X + textBoundingBox.Height / 2.0, line11.LineParam.EndPoint.Y + textBoundingBox.Height / 2.0);
+                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line11.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
                 }
                 else if (num21 == 180.0)
                 {
-                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X - (textBoundingBox.Width + textBoundingBox.Height / 2.0), line11.LineParam.EndPoint.Y + textBoundingBox.Height / 2.0);
+                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), line11.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
                 }
                 else if (num21 == 90.0)
                 {
-                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X - textBoundingBox.Width / 2.0, line11.LineParam.EndPoint.Y + textBoundingBox.Height + textBoundingBox.Height / 2.0);
+                    unitPoint2 = new UnitPoint(line11.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), line11.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
                 }
                 textParameter.FirstPoint = unitPoint2;
                 list.Add(line11);

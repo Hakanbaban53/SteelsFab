@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             double height = Multiple ? 148 : 97;
             double scale = Math.Min((Bounds.Width - 12) / 272, (Bounds.Height - 12) / height);
             using DrawingContext.PushedState fit = context.PushTransform(Matrix.CreateScale(scale, scale) *
-                Matrix.CreateTranslation((Bounds.Width - 272 * scale) / 2, (Bounds.Height - height * scale) / 2));
+                Matrix.CreateTranslation((Bounds.Width - (272 * scale)) / 2, (Bounds.Height - (height * scale)) / 2));
             Rect stock = Multiple ? new Rect(27, 16, 218, 110) : new Rect(15, 18, 218, 63);
             context.DrawRectangle(sheet, outline, stock);
             context.FillRectangle(bevelTop, new Rect(stock.X + .5, stock.Top + .5, stock.Width - 1, 15.5));

@@ -162,13 +162,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (isInnerCloseShape)
             {
                 bool bool_3 = newLeadPointInput_0.IsAllowedToValidate;
-                if (bool_0)
-                {
-                    return newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
+                return bool_0
+                    ? newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
                         ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
-                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
-                }
-                return newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
+                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
+                    : newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
                     ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
                     : method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
             }
@@ -210,13 +208,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (isInnerCloseShape)
             {
                 bool bool_3 = newLeadPointInput_0.IsAllowedToValidate;
-                if (bool_0)
-                {
-                    return newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
+                return bool_0
+                    ? newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
                         ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
-                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction);
-                }
-                return newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
+                        : MicroJointLeadPoint.GetMicroJointLeadForCutEdgeNotCutEdge(this, newLeadPointInput_0.NestedShapes, ref bool_3, bool1: true, OriginalSideCloseShape, newLeadPointInput_0.Configuration, newLeadPointInput_0.CanUseAlternativeLeadSettings, newLeadPointInput_0.WarnIntersectionAction)
+                    : newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings
                     ? ManualLeadStrategyHelper.GetMicroJointLeadForCutEdgeNotCutEdge(this, OriginalSideCloseShape, newLeadPointInput_0.NestedShapes, ref bool_3, bool2: false)
                     : method_12(drawObject, drawObject2, leadPoint_0, startPoint, endPoint, configuration, newLeadPointInput_0.BevelType, ref bool_2, newLeadPointInput_0.NestedShapes, newLeadPointInput_0.WarnIntersectionAction);
             }
@@ -320,7 +316,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (!useManualLeadInLeadOutSettings)
                     {
                         double_2 = 3.0 * num;
-                        double_ = double_2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                        double_ = (double_2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                     }
                     double num2 = double_ / (Math.PI * 2.0 * double_2) * 360.0;
                     UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), double_2, bool0: false);
@@ -351,7 +347,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 num5 = num4 + 180.0;
                 if (!isModified)
                 {
-                    double_3 = 2.0 * num + mExtraOffsetDistance;
+                    double_3 = (2.0 * num) + mExtraOffsetDistance;
                 }
             }
             else
@@ -488,7 +484,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 leadPoint_0.IsLeadInAsArcSelected = true;
                 double_2 = 3.0 * cuttingOffset;
-                double_ = double_2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                double_ = (double_2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                 IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
                 double double_9 = -1.0;
                 if (originalSideObject == curveTool_0)
@@ -561,7 +557,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!isModified)
             {
                 double_2 = 3.0 * cuttingOffset;
-                double_ = double_2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                double_ = (double_2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
             }
             if (double_ != 0.0 && double_2 != 0.0)
             {
@@ -742,7 +738,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!isModified)
             {
                 double_2 = 3.0 * num;
-                double_ = 1.5 * num + mExtraOffsetDistance;
+                double_ = (1.5 * num) + mExtraOffsetDistance;
             }
             if (double_ != 0.0 && double_2 != 0.0)
             {
@@ -985,15 +981,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
             }
             double num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-            double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + num2 / 2.0;
+            double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + (num2 / 2.0);
             if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
             {
-                num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + num2 / 2.0);
+                num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle + (num2 / 2.0));
             }
             leadPoint_0.IsLeadInAsArcSelected = false;
             if (!isModified)
             {
-                double_3 = 2.0 * num + mExtraOffsetDistance;
+                double_3 = (2.0 * num) + mExtraOffsetDistance;
             }
             if (configuration_0.PipeZeroLeadInOut)
             {
@@ -1033,21 +1029,21 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LineTool lineTool_ = null;
             LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: true);
             double num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
-            double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + num2 / 2.0;
+            double num3 = num2 == -1.0 || num2.EqualsInPrecision4(0.0) ? lineTool.LineParam.Angle + 90.0 : lineTool.LineParam.Angle + (num2 / 2.0);
             if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
             {
-                num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - num2 / 2.0);
+                num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - (num2 / 2.0));
             }
             UnitPoint startPoint = curveTool_0.CurveParam.StartPoint;
             _ = LeadHelper.MaterialThickness;
             leadPoint_0.LiPointOnShape = startPoint;
             double_2 = 3.0 * num;
-            double_ = double_2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            double_ = (double_2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
             double num4 = curveTool_0.CurveParam.Radius * 2.0;
             if (num4.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
             {
                 double_2 = num4 / 4.0;
-                double_ = 0.79 * num4 + mExtraOffsetDistance;
+                double_ = (0.79 * num4) + mExtraOffsetDistance;
                 leadPoint_0.LeadInRadius = double_2;
                 leadPoint_0.LeadInLength = double_;
             }
@@ -1114,8 +1110,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             double num = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
             double num2 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW
-                ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 45.0) : (lineTool.LineParam.Angle - num / 2.0)
-                : (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + num / 2.0);
+                ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 45.0) : (lineTool.LineParam.Angle - (num / 2.0))
+                : (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + (num / 2.0));
             leadPoint_0.IsLeadOutAsArcSelected = false;
             if (configuration_0.PipeZeroLeadInOut)
             {
@@ -1159,8 +1155,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LineTool lineTool = ShapeHelper.GetLineSegmentFragmentFromCurve(curveTool_0, bool0: false);
             double num = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
             double num2 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW
-                ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 45.0) : (lineTool.LineParam.Angle - num / 2.0)
-                : (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + num / 2.0);
+                ? (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 45.0) : (lineTool.LineParam.Angle - (num / 2.0))
+                : (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + (num / 2.0));
             UnitPoint endPoint = curveTool_0.CurveParam.EndPoint;
             leadPoint_0.LoPointOnShape = endPoint;
             if (LeadStrategyHelper.IsValidConfigurationForInnnerLeadOutZero(configuration_0.MachineId, configuration_0.MaterialId, configuration_0.MaterialTypeId, configuration_0.MaterialThicknessId))

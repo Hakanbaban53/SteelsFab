@@ -855,11 +855,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_2(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
-            if (idrawObject_0 != null && smethod_3(idrawObject_0))
-            {
-                return true;
-            }
-            return idrawObject_1 != null && smethod_3(idrawObject_1);
+            return idrawObject_0 != null && smethod_3(idrawObject_0) || idrawObject_1 != null && smethod_3(idrawObject_1);
         }
 
         private static bool smethod_3(IDrawObject idrawObject_0)
@@ -870,13 +866,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (idrawObject_0.ShapeParam.Bevel.SideHeight == 0.0)
             {
-                if (idrawObject_0.ShapeParam.Bevel.AppliedOn == 2)
-                {
-                    return false;
-                }
-                return idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
+                return idrawObject_0.ShapeParam.Bevel.AppliedOn != 2 && (idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
                     ? idrawObject_0.ShapeParam.Bevel.BottomHeight != 0.0
-                    : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0;
+                    : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0);
             }
             return false;
         }
@@ -949,7 +941,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            List<IDrawObject> list = [drawObject, curveTool, drawObject2];
+
+            _ = [drawObject, curveTool, drawObject2];
             if (drawObject.ObjectType == CommonEnums.eShape.Line && drawObject2.ObjectType == CommonEnums.eShape.Line)
             {
                 LineTool lineTool = drawObject as LineTool;

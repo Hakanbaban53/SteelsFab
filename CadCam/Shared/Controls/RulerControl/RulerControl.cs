@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             Vector2 translation = canvas.GetScreenPointFromCanvasPoint(Vector2.Zero);
             double dpi = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
             bool horizontal = orientation == enumOrientation.orHorizontal;
-            double origin = horizontal ? translation.X / dpi + size.Height : translation.Y / dpi;
+            double origin = horizontal ? (translation.X / dpi) + size.Height : translation.Y / dpi;
             int major = scale == .01f ? 10000 : SheetRulerDrawing.MajorIntervalAtZoom(scale);
             Layout layout = new(size, origin, scale / dpi, major, background, foreground, fontSize);
             if (ticks == null || previousLayout != layout)
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             ticks.Draw(context);
 
             double pointer = horizontal ? canvas.MousePoint.X : canvas.MousePoint.Y;
-            double position = origin + (horizontal ? pointer : -pointer) * layout.Scale;
+            double position = origin + ((horizontal ? pointer : -pointer) * layout.Scale);
             Rect band = RulerTracking.GetBand(outline.Bounds, orientation, origin, position);
             if (band.Width <= 0 || band.Height <= 0)
             {
@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             for (long index = first; index <= last; index++)
             {
                 double value = index * step;
-                double position = layout.Origin + (horizontal ? value : -value) * layout.Scale;
+                double position = layout.Origin + ((horizontal ? value : -value) * layout.Scale);
                 if (index % divisions != 0)
                 {
                     double thickness = horizontal ? layout.Size.Height : layout.Size.Width;
@@ -126,8 +126,8 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
                 FormattedText text = new(value.ToString("0", LabelCulture), LabelCulture, FlowDirection.LeftToRight,
                     typeface, layout.FontSize, brush);
                 Point label = horizontal
-                    ? new Point(position - text.Width / 2, layout.Size.Height - text.Height)
-                    : new Point(2, position - text.Height / 2);
+                    ? new Point(position - (text.Width / 2), layout.Size.Height - text.Height)
+                    : new Point(2, position - (text.Height / 2));
                 Rect labelBounds = new(label, new Size(text.Width, text.Height));
                 bool fits = outline.FillContains(labelBounds.TopLeft) && outline.FillContains(labelBounds.BottomRight);
                 if (fits && (!horizontal || previousLabel?.Intersects(labelBounds) != true))

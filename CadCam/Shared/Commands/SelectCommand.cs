@@ -558,11 +558,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_14()
         {
-            if (CurrentCanvas is not CamCanvas wPFCamCanvas)
-            {
-                return false;
-            }
-            return wPFCamCanvas.IsBevelEdgeSelectionModeOn;
+            return CurrentCanvas is CamCanvas wPFCamCanvas && wPFCamCanvas.IsBevelEdgeSelectionModeOn;
         }
 
         private void method_15(CAMShapeTool camshapeTool_0)
@@ -724,11 +720,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool method_22(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0 == null)
-            {
-                return false;
-            }
-            return idrawObject_0.ObjectType != CommonEnums.eShape.Dimension;
+            return idrawObject_0 != null && idrawObject_0.ObjectType != CommonEnums.eShape.Dimension;
         }
     }
 }

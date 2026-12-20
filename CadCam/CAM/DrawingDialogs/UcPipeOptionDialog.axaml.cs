@@ -182,14 +182,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             set;
         }
 
-        [field: CompilerGenerated]
-        private List<Class2374> mPartInfosList
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
         public new event PropertyChangedEventHandler PropertyChanged
         {
             add
@@ -371,7 +363,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else
             {
-                DataValidationErrors.SetErrors(txtPipeSheetWidth, new[] { LocalizedText.Get("Common.InvalidText") });
+                DataValidationErrors.SetErrors(txtPipeSheetWidth, [LocalizedText.Get("Common.InvalidText")]);
             }
         }
 

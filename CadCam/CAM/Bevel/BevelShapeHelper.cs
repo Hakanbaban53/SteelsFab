@@ -39,11 +39,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (HasBevelCloseShape(camshapeTool0, BevelCuttingType.Top))
-            {
-                return true;
-            }
-            return HasBevelCloseShape(camshapeTool0, BevelCuttingType.Bottom);
+            return HasBevelCloseShape(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShape(camshapeTool0, BevelCuttingType.Bottom);
         }
 
         public static bool HasAnyBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool0)
@@ -52,11 +48,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Top))
-            {
-                return true;
-            }
-            return HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Bottom);
+            return HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Bottom);
         }
 
         public static bool HasBevelCloseShape(CAMShapeTool camshapeTool0, BevelCuttingType bevelCuttingType0)
@@ -690,11 +682,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return 0.0;
             }
-            if (idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0)
-            {
-                return idrawObject_0.ShapeParam.Bevel.BottomOffsetValue;
-            }
-            return idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0 ? idrawObject_0.ShapeParam.Bevel.TopOffsetValue : 0.0;
+            return idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
+                ? idrawObject_0.ShapeParam.Bevel.BottomOffsetValue
+                : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0 ? idrawObject_0.ShapeParam.Bevel.TopOffsetValue : 0.0;
         }
 
         internal static bool smethod_12(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
@@ -1251,14 +1241,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static void smethod_27(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
         {
-            int count = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count;
+            _ = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Count;
             string string_ = new MaterialThickness().FetchThicknessByMaterialThicknessID(wpfcamCanvas_0.ConfigurationSettings.MaterialThicknessId);
             double sheetThickness = string_.ConvertToDoubleSafe();
             foreach (IDrawObject drawingObject in camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
             {
                 SetBevelParameter(drawingObject, sheetThickness);
             }
-            count = 0;
+            int count = 0;
             foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 count += closedShapeInnerObject.CloseShapeParam.DrawingObjects.Count;
@@ -1316,11 +1306,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return true;
             }
-            if (ibevel0.BottomAngle != 0.0 && ibevel1.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight != 0.0 && ibevel1.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.SideHeight == ibevel1.SideHeight)
-            {
-                return true;
-            }
-            return ibevel0.TopAngle != 0.0 && ibevel1.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.TopHeight != 0.0 && ibevel1.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight;
+            return ibevel0.BottomAngle != 0.0 && ibevel1.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight != 0.0 && ibevel1.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.SideHeight == ibevel1.SideHeight || ibevel0.TopAngle != 0.0 && ibevel1.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.TopHeight != 0.0 && ibevel1.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight;
         }
 
         private static bool smethod_28(IBevel ibevel_0)
@@ -1329,11 +1315,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (ibevel_0.TopHeight > 0.0)
-            {
-                return true;
-            }
-            return ibevel_0.BottomHeight > 0.0;
+            return ibevel_0.TopHeight > 0.0 || ibevel_0.BottomHeight > 0.0;
         }
 
         public static bool IsValidPart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, bool bool1)

@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private readonly List<string> _ErrorToolIds = [.. ienumerable0.Select(idrawObject_0 => idrawObject_0.Id)];
 
         [ProtoMember(2, AsReference = true)]
-        private List<IDrawObject> _ErrorTools = [];
+        private readonly List<IDrawObject> _ErrorTools = [];
 
         [ProtoMember(3, AsReference = true)]
         private readonly ICanvasLayer _CanvasLayer = icanvasLayer0;

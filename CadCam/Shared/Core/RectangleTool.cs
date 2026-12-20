@@ -214,7 +214,7 @@ namespace SteelsCAM.CadCam
         public override UnitPoint CenterOfGravity()
         {
             RectangleF rectangle = GetRectangle();
-            return new UnitPoint(rectangle.Location.X + rectangle.Width / 2.0, rectangle.Location.Y + rectangle.Height / 2.0);
+            return new UnitPoint(rectangle.Location.X + (rectangle.Width / 2.0), rectangle.Location.Y + (rectangle.Height / 2.0));
         }
 
         public override double Area()

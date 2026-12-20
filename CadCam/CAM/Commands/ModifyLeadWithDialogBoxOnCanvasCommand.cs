@@ -250,9 +250,7 @@ namespace SteelsCAM.CadCam.Command
                     flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadOutPoint, leadPoint_2.IsOuterLead, bool1: true);
                 }
             }
-            return !flag5
-                ? false
-                : !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_2, (CloseShapeTool)closeShapeTool_0.Clone());
+            return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_2, (CloseShapeTool)closeShapeTool_0.Clone());
         }
 
         private void method_4()

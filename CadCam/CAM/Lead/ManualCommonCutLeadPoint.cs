@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             IDrawObject targetShape = leadPointInput_0.TargetShape;
             CAMShapeTool targetCamShape = leadPointInput_0.TargetCamShape;
-            List<CAMShapeTool> nestedShapes = leadPointInput_0.NestedShapes;
+            _ = leadPointInput_0.NestedShapes;
             bool isAllowedToValidate = leadPointInput_0.IsAllowedToValidate;
             CamShape = targetCamShape;
             CloseShapeTool closedShapeOuterLayer = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer;

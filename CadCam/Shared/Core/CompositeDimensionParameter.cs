@@ -334,11 +334,9 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             IDrawObject drawObject = drawingObjects.FirstOrDefault(x => x.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert);
-            if (drawObject == null)
-            {
-                return null;
-            }
-            return drawObject.ObjectType == CommonEnums.eShape.Text
+            return drawObject == null
+                ? null
+                : drawObject.ObjectType == CommonEnums.eShape.Text
                 ? drawObject.ShapeParam as TextParameter
                 : GetDimensionTextParameter((drawObject.ShapeParam as InsertParameter).InsertObjects);
         }

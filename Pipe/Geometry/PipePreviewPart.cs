@@ -39,8 +39,8 @@ namespace SteelsCAM.Pipe
             Vector3 around = Vector3.Cross(axis, across);
             if (plate)
             {
-                this.start = [ start - across * startRadius, end - across * endRadius,
-                    end + across * endRadius, start + across * startRadius ];
+                this.start = [ start - (across * startRadius), end - (across * endRadius),
+                    end + (across * endRadius), start + (across * startRadius) ];
                 startNormal = around;
                 return;
             }
@@ -59,13 +59,13 @@ namespace SteelsCAM.Pipe
             normals = new Vector3[Sides];
             for (int i = 0; i < Sides; i++)
             {
-                normals[i] = Vector3.Normalize(Radial(i) + axis * slope);
+                normals[i] = Vector3.Normalize(Radial(i) + (axis * slope));
             }
 
             Vector3 Radial(int index)
             {
                 double angle = 2 * Math.PI * index / Sides;
-                return across * (float)Math.Cos(angle) + around * (float)Math.Sin(angle);
+                return (across * (float)Math.Cos(angle)) + (around * (float)Math.Sin(angle));
             }
 
             Vector3[] Ring(Vector3 center, float radius, Vector3? plane, Func<Vector3, Vector3> adjust)
@@ -144,7 +144,7 @@ namespace SteelsCAM.Pipe
                 Vector3 offset = opening[i] - center;
                 float distance = Math.Max(Math.Abs(Vector3.Dot(offset, across)) / extentX,
                     Math.Abs(Vector3.Dot(offset, along)) / extentY);
-                perimeter[i] = center + offset * (1.5f / distance);
+                perimeter[i] = center + (offset * (1.5f / distance));
             }
             return new PipePreviewPart(perimeter, opening, normal);
         }

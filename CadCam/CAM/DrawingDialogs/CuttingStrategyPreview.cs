@@ -57,8 +57,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         {
                             for (int column = 0; column < HoleRows[row]; column++)
                             {
-                                Point hole = new(center.X + (column - (HoleRows[row] - 1) / 2.0) * 11.2,
-                                center.Y + (row - 4.5) * 11);
+                                Point hole = new(center.X + ((column - ((HoleRows[row] - 1) / 2.0)) * 11.2),
+                                center.Y + ((row - 4.5) * 11));
                                 holes.Add(hole);
                                 context.DrawEllipse(surface, outline, hole, 1.8, 1.8);
                             }
@@ -73,9 +73,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         for (int column = 0; column < (row < 9 ? 9 : 10); column++)
                         {
-                            Point hole = new(14.4 + column * columnPitch, 18.5 + row * rowPitch);
+                            Point hole = new(14.4 + (column * columnPitch), 18.5 + (row * rowPitch));
                             holes.Add(hole);
-                            context.DrawRectangle(material, outline, new Rect(hole.X - 12.5, hole.Y - rowPitch / 2, columnPitch, rowPitch));
+                            context.DrawRectangle(material, outline, new Rect(hole.X - 12.5, hole.Y - (rowPitch / 2), columnPitch, rowPitch));
                             context.DrawEllipse(surface, outline, hole, 2.35, 2.35);
                         }
                     }
@@ -123,13 +123,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (alternating && index > 0)
                 {
                     start += axis * turnInset;
-                    Point turnStart = previousEnd - axis * 1.8;
-                    Point turnEnd = start - axis * 1.8;
+                    Point turnStart = previousEnd - (axis * 1.8);
+                    Point turnEnd = start - (axis * 1.8);
                     StreamGeometry turn = new();
                     using (StreamGeometryContext segment = turn.Open())
                     {
                         segment.BeginFigure(turnStart, false);
-                        segment.CubicBezierTo(turnStart - axis * turnReach, turnEnd - axis * turnReach, turnEnd);
+                        segment.CubicBezierTo(turnStart - (axis * turnReach), turnEnd - (axis * turnReach), turnEnd);
                         segment.EndFigure(false);
                     }
                     context.DrawGeometry(null, turnPen, turn);
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     context.DrawEllipse(path, null, start, 2.65, 2.65);
                 }
                 DrawArrow(context, path, end, axis, inner ? 4.7 : 6.2);
-                context.DrawLine(route, start, end - axis * 2.8);
+                context.DrawLine(route, start, end - (axis * 2.8));
                 previousEnd = end;
             }
         }
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 for (int index = 0; index < holeCount; index++)
                 {
-                    double angle = index * 2 * Math.PI / holeCount + Math.PI / holeCount;
+                    double angle = (index * 2 * Math.PI / holeCount) + (Math.PI / holeCount);
                     Point point = center + new Vector(radius * Math.Cos(angle), radius * Math.Sin(angle));
                     context.DrawEllipse(surface, outline, point, holeRadius, holeRadius);
                     Point screen = point.Transform(orientation);
@@ -180,8 +180,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (distanceSinceArrow >= 42 || index == order.Count - 1)
                 {
                     Vector axis = segment / length;
-                    Point tip = start + segment * 0.75;
-                    Point root = tip - axis * 6.5;
+                    Point tip = start + (segment * 0.75);
+                    Point root = tip - (axis * 6.5);
                     Vector across = new Vector(-axis.Y, axis.X) * 3.2;
                     context.DrawLine(arrow, root + across, tip);
                     context.DrawLine(arrow, root - across, tip);
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private static void DrawArrow(DrawingContext context, IBrush brush, Point tip, Vector axis, double length)
         {
             Vector across = new Vector(-axis.Y, axis.X) * (length * 0.51);
-            Point root = tip - axis * length;
+            Point root = tip - (axis * length);
             StreamGeometry head = new();
             using (StreamGeometryContext shape = head.Open())
             {

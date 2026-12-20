@@ -1466,7 +1466,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
         {
             bool flag = false;
             RectangleF currentLocation = closeShapeTool_0.CurrentLocation;
-            int num = (int)currentLocation.Bottom;
+            _ = (int)currentLocation.Bottom;
             while (true)
             {
                 if (closeShapeTool_0.CurrentLocation.ContainsIn4Precision(camshapeTool_0.CurrentLocation))
@@ -1534,11 +1534,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                                           orderby cAMShapeTool.CenterOfGravityPoint.XWhole, cAMShapeTool.CenterOfGravityPoint.YWhole
                                           select cAMShapeTool.Rotation;
             using IEnumerator<int> enumerator = enumerable.GetEnumerator();
-            if (enumerator.MoveNext())
-            {
-                return enumerator.Current;
-            }
-            return -1;
+            return enumerator.MoveNext() ? enumerator.Current : -1;
         }
 
         private static int smethod_10(IEnumerable<CAMShapeTool> ienumerable_0)
@@ -1558,11 +1554,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                                            orderby camshapeTool_0.CenterOfGravityPoint.XWhole, camshapeTool_0.CenterOfGravityPoint.YWhole
                                            select camshapeTool_0.Rotation;
             using IEnumerator<int> enumerator2 = enumerable2.GetEnumerator();
-            if (enumerator2.MoveNext())
-            {
-                return enumerator2.Current;
-            }
-            return -1;
+            return enumerator2.MoveNext() ? enumerator2.Current : -1;
         }
 
     }

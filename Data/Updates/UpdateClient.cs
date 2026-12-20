@@ -76,12 +76,7 @@ namespace SteelsCAM.Data
                 return $"windows-{architecture}";
             }
 
-            if (OperatingSystem.IsLinux())
-            {
-                return $"linux-{architecture}-deb";
-            }
-
-            return OperatingSystem.IsMacOS() ? $"macos-{architecture}" : string.Empty;
+            return OperatingSystem.IsLinux() ? $"linux-{architecture}-deb" : OperatingSystem.IsMacOS() ? $"macos-{architecture}" : string.Empty;
         }
 
         public static UpdateClient CreateDefault(HttpClient httpClient = null)
@@ -237,12 +232,9 @@ namespace SteelsCAM.Data
                     return result;
                 }
 
-                if (Prerelease.Length == 0 && other.Prerelease.Length != 0)
-                {
-                    return 1;
-                }
-
-                return Prerelease.Length != 0 && other.Prerelease.Length == 0 ? -1 : string.CompareOrdinal(Prerelease, other.Prerelease);
+                return Prerelease.Length == 0 && other.Prerelease.Length != 0
+                    ? 1
+                    : Prerelease.Length != 0 && other.Prerelease.Length == 0 ? -1 : string.CompareOrdinal(Prerelease, other.Prerelease);
             }
             public override string ToString()
             {

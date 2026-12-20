@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
 {
-    public class IntersectionResultData
+    public class IntersectionResultData(CollisionStatus collisionStatus1, List<UnitPoint> list1)
     {
         [field: CompilerGenerated]
         public CollisionStatus CollisionStatus
@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        }
+        } = collisionStatus1;
 
         [field: CompilerGenerated]
         public List<UnitPoint> IntersectionPoints
@@ -19,12 +19,6 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        }
-
-        public IntersectionResultData(CollisionStatus collisionStatus1, List<UnitPoint> list1)
-        {
-            CollisionStatus = collisionStatus1;
-            IntersectionPoints = list1;
-        }
+        } = list1;
     }
 }

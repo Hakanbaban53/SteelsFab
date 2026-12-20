@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class CommonCutLeadPatternRemoveCommand : BaseCommand
+    public class CommonCutLeadPatternRemoveCommand(bool bool4) : BaseCommand
     {
         [field: CompilerGenerated]
         private List<CAMShapeTool> mCommonCutShape
@@ -46,12 +46,7 @@ namespace SteelsCAM.CadCam.Command
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public CommonCutLeadPatternRemoveCommand(bool bool4)
-        {
-            mRemoveAllPattern = bool4;
-        }
+        } = bool4;
 
         public override void Execute()
         {

@@ -575,11 +575,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async Task<bool> method_16()
         {
-            if (!bool_1)
-            {
-                return bool_2;
-            }
-            return Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion().ConfigureAwait(false);
+            return !bool_1 ? bool_2 : Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion().ConfigureAwait(false);
         }
 
         private async Task<bool> ConfirmBevelDistortion()

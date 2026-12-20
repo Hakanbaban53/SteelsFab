@@ -43,38 +43,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromRadius(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromDiameter(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (Diameter.Status == CommandEnums.InputPropertyStatus.Unlocked || Diameter.Status == CommandEnums.InputPropertyStatus.Locked) && !Diameter.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (Diameter.Status == CommandEnums.InputPropertyStatus.Unlocked || Diameter.Status == CommandEnums.InputPropertyStatus.Locked) && !Diameter.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnCenterPointXLostFocus(TextBox textBox0)

@@ -157,9 +157,12 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public bool IsBlocked { [CompilerGenerated]
+        public bool IsBlocked
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [XmlIgnore]
         public double Weight
@@ -183,24 +186,36 @@ namespace SteelsCAM.CadCam
         public double TotalCost => (Cost * Weight).Round(2);
 
         [field: CompilerGenerated]
-        public DateTime Date { [CompilerGenerated]
+        public DateTime Date
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public CommonEnums.eMeasurementUnit MeasurementUnit { [CompilerGenerated]
+        public CommonEnums.eMeasurementUnit MeasurementUnit
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        private Dictionary<int, string> materials { [CompilerGenerated]
+        private Dictionary<int, string> materials
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        private Dictionary<int, string> materialTypes { [CompilerGenerated]
+        private Dictionary<int, string> materialTypes
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public string Error => throw new NotImplementedException();
 
@@ -321,7 +336,7 @@ namespace SteelsCAM.CadCam
 
         protected virtual double GetWeight()
         {
-            MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
+            _ = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
             double value = SheetHelper.CalculateWeight(double3: (MeasurementUnit != CommonEnums.eMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId), double0: Width, double1: Height, double2: MaterialThickness, eMeasurementUnit0: MeasurementUnit);
             return Math.Round(value, 2);
         }

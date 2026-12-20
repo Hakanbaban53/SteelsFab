@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam
         {
             screenPaths ??= new ScreenPaths(this);
             float leadWidth = leadThickness > 0 ? (float)leadThickness * strokeWidth : strokeWidth;
-            double margin = 5 * (Math.Max(leadWidth, 2 * strokeWidth) + 2 * strokeWidth) + strokeWidth;
+            double margin = (5 * (Math.Max(leadWidth, 2 * strokeWidth) + (2 * strokeWidth))) + strokeWidth;
             Matrix view = target.ViewTransform;
             if (screenPaths.Bounds is not { } bounds)
             {
@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam
                 if (colors.GetStrokeCasing(color) is { } casing)
                 {
                     width = Math.Max(width, 2 * strokeWidth);
-                    Draw(context, groups, null, new Pen(casing, width + 2 * strokeWidth));
+                    Draw(context, groups, null, new Pen(casing, width + (2 * strokeWidth)));
                 }
 
                 Pen pen = new(colors.GetBrush(color), width);
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam
                 if (colors.GetStrokeCasing(color) is { } casing)
                 {
                     width = Math.Max(width, 2f * strokeWidth);
-                    Pen casingPen = new(casing, width + 2f * strokeWidth);
+                    Pen casingPen = new(casing, width + (2f * strokeWidth));
                     foreach (Geometry path in paths)
                     {
                         AddGeometry(null, casingPen, path);

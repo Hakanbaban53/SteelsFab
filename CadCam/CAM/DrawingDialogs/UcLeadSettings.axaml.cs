@@ -1,6 +1,5 @@
 using System;
 using System.Data;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using Avalonia;
 using Avalonia.Controls;
@@ -57,19 +56,28 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public bool IsUseFromDb { get; set; }
 
         [field: CompilerGenerated]
-        public int SelectedMachineId { [CompilerGenerated]
+        public int SelectedMachineId
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public int SelectedMaterialId { [CompilerGenerated]
+        public int SelectedMaterialId
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public int SelectedMaterialTypeId { [CompilerGenerated]
+        public int SelectedMaterialTypeId
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public bool IsLineArcSelectionVisible
         {
@@ -573,11 +581,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     return true;
                 }
-                if (leadSettings_2.OuterLeadOutArcRadius != leadSettings_3.OuterLeadOutArcRadius)
-                {
-                    return true;
-                }
-                return leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength;
+                return leadSettings_2.OuterLeadOutArcRadius != leadSettings_3.OuterLeadOutArcRadius || leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength;
             }
             return false;
         }

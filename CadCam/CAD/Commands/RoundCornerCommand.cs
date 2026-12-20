@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool method_1(IDrawObject idrawObject_0)
         {
-            return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3;
+            return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3;
         }
 
         private async Task method_2(IDrawObject idrawObject_0, UnitPoint unitPoint_1)
@@ -291,9 +291,9 @@ namespace SteelsCAM.CadCam.Command
                 double double_6 = LineHelper.LineAngle(unitPoint4, unitPoint5);
                 UnitPoint centerPoint = HitUtil.LineEndpointFloating(unitPoint4, ConversionHelper.DegressToRadians(double_6), double_5, bool0: false);
                 double num7 = LineHelper.LineAngle(centerPoint, unitPoint4);
-                UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(num7 - num4 / 2.0), radius, bool0: false);
+                UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(num7 - (num4 / 2.0)), radius, bool0: false);
                 double num8 = PointHelper.Distance(unitPoint6, unitPoint4);
-                CurveTool curveTool = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(centerPoint, radius, num7 + num4 / 2.0, num7 - num4 / 2.0)) as CurveTool;
+                CurveTool curveTool = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(centerPoint, radius, num7 + (num4 / 2.0), num7 - (num4 / 2.0))) as CurveTool;
                 if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
                 {
                     curveTool.CurveParam.ChangeParameterOrder();
@@ -504,10 +504,10 @@ namespace SteelsCAM.CadCam.Command
                 lineTool.LineParam.ChangeParameterOrder();
             }
             double num = ConversionHelper.DegressToRadians(lineTool.LineParam.Angle);
-            double double_1 = num - Math.PI / 2.0;
+            double double_1 = num - (Math.PI / 2.0);
             if (bool_3)
             {
-                double_1 = num + Math.PI / 2.0;
+                double_1 = num + (Math.PI / 2.0);
             }
             UnitPoint p = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, double_1, double_0, bool0: false);
             UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, lineTool.LineParam.Length, bool0: false);

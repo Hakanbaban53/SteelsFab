@@ -580,11 +580,7 @@ namespace SteelsCAM.CadCam
 
         private static int smethod_9(double double_0, double double_1)
         {
-            if (double_0 < double_1)
-            {
-                return -1;
-            }
-            return double_0 > double_1 ? 1 : 0;
+            return double_0 < double_1 ? -1 : double_0 > double_1 ? 1 : 0;
         }
 
         private static int smethod_10(RTreeNode rtreeNode_1, RTreeNode rtreeNode_2)

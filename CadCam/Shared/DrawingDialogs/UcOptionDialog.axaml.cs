@@ -883,13 +883,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 configuration.CuttingStrategy = CommonEnums.CuttingStrategy.Strategy2;
             }
-            else if (rbtnOuterStrategy3.IsChecked.Value)
-            {
-                configuration.CuttingStrategy = CommonEnums.CuttingStrategy.Strategy3;
-            }
             else
             {
-                configuration.CuttingStrategy = rbtnOuterStrategy4.IsChecked.Value ? CommonEnums.CuttingStrategy.Strategy4 : CommonEnums.CuttingStrategy.Strategy1;
+                configuration.CuttingStrategy = rbtnOuterStrategy3.IsChecked.Value
+                    ? CommonEnums.CuttingStrategy.Strategy3
+                    : rbtnOuterStrategy4.IsChecked.Value ? CommonEnums.CuttingStrategy.Strategy4 : CommonEnums.CuttingStrategy.Strategy1;
             }
             if (rbOuterXPlusYPlus.IsChecked == true)
             {
@@ -927,13 +925,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 configuration.InnerCuttingStrategy = CommonEnums.CuttingStrategy.Strategy3;
             }
-            else if (rbtnInnerStrategy4.IsChecked.Value)
-            {
-                configuration.InnerCuttingStrategy = CommonEnums.CuttingStrategy.Strategy4;
-            }
             else
             {
-                configuration.InnerCuttingStrategy = rbtnInnerStrategy5.IsChecked.Value ? CommonEnums.CuttingStrategy.Strategy5 : CommonEnums.CuttingStrategy.Strategy1;
+                configuration.InnerCuttingStrategy = rbtnInnerStrategy4.IsChecked.Value
+                    ? CommonEnums.CuttingStrategy.Strategy4
+                    : rbtnInnerStrategy5.IsChecked.Value ? CommonEnums.CuttingStrategy.Strategy5 : CommonEnums.CuttingStrategy.Strategy1;
             }
             if (rbInnerXPlusYPlus.IsChecked == true)
             {

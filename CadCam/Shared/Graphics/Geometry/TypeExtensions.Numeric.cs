@@ -98,11 +98,9 @@ namespace SteelsCAM.CadCam
             {
                 return true;
             }
-            if (double1.EqualsInPrecision4(360.0))
-            {
-                return 0.0.EqualsInPrecision4(double2);
-            }
-            return double2.EqualsInPrecision4(360.0) ? 0.0.EqualsInPrecision4(double1) : false;
+            return double1.EqualsInPrecision4(360.0)
+                ? 0.0.EqualsInPrecision4(double2)
+                : double2.EqualsInPrecision4(360.0) && 0.0.EqualsInPrecision4(double1);
         }
 
         public static double ConvertToDouble(this float float0)

@@ -462,7 +462,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static Tuple<List<IDrawObject>, List<IDrawObject>> UpdateEffectiveObjects(List<IDrawObject> list0, IDrawObject idrawObject0, IDrawObject idrawObject1, LineTool lineTool0, LineTool lineTool1, double double1, List<IDrawObject> list1, List<IDrawObject> list2, out UnitPoint unitPoint0, out UnitPoint unitPoint1)
         {
-            List<IDrawObject> list = [.. list0];
+            _ = [.. list0];
             List<IDrawObject> list_3 = UpdateShapeV4(idrawObject0, lineTool0, lineTool1, double1, out unitPoint0);
             Tuple<List<IDrawObject>, List<IDrawObject>> updatedShape = GetUpdatedShape(list_3, list1, list2);
             List<IDrawObject> list2 = updatedShape.Item1;
@@ -783,7 +783,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (num - num2 > 90.0)
                 {
-                    for (double num3 = 5.0 - num2 % 5.0 + num2; num3 < num; num3 += 5.0)
+                    for (double num3 = 5.0 - (num2 % 5.0) + num2; num3 < num; num3 += 5.0)
                     {
                         UnitPoint pointOnEllipse = EllipseHelper.GetPointOnEllipse(ellipseTool_0, num3);
                         list.Add(pointOnEllipse);
@@ -795,7 +795,7 @@ namespace SteelsCAM.CadCam.Command
                 else
                 {
                     double num4 = num2 + 360.0;
-                    for (double num5 = 5.0 - num % 5.0 + num; num5 < num4; num5 += 5.0)
+                    for (double num5 = 5.0 - (num % 5.0) + num; num5 < num4; num5 += 5.0)
                     {
                         UnitPoint pointOnEllipse2 = EllipseHelper.GetPointOnEllipse(ellipseTool_0, num5);
                         list.Add(pointOnEllipse2);
@@ -807,7 +807,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else if (num2 - num > 90.0)
             {
-                for (double num6 = 5.0 - num % 5.0 + num; num6 < num2; num6 += 5.0)
+                for (double num6 = 5.0 - (num % 5.0) + num; num6 < num2; num6 += 5.0)
                 {
                     UnitPoint pointOnEllipse3 = EllipseHelper.GetPointOnEllipse(ellipseTool_0, num6);
                     list.Add(pointOnEllipse3);
@@ -819,7 +819,7 @@ namespace SteelsCAM.CadCam.Command
             else
             {
                 double num7 = num + 360.0;
-                for (double num8 = 5.0 - num2 % 5.0 + num2; num8 < num7; num8 += 5.0)
+                for (double num8 = 5.0 - (num2 % 5.0) + num2; num8 < num7; num8 += 5.0)
                 {
                     UnitPoint pointOnEllipse4 = EllipseHelper.GetPointOnEllipse(ellipseTool_0, num8);
                     list.Add(pointOnEllipse4);
@@ -1382,7 +1382,7 @@ namespace SteelsCAM.CadCam.Command
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(parts);
             UnitPoint unitPoint_0 = default;
             ref UnitPoint reference = ref unitPoint_0;
-            reference = new UnitPoint(boundingRectangle.Left + boundingRectangle.Width / 2.0, boundingRectangle.Top + boundingRectangle.Height / 2.0);
+            reference = new UnitPoint(boundingRectangle.Left + (boundingRectangle.Width / 2.0), boundingRectangle.Top + (boundingRectangle.Height / 2.0));
             parts.ForEach(cAMShapeTool =>
             {
                 cAMShapeTool.RotateShape(double_0, unitPoint_0);
@@ -1472,7 +1472,7 @@ namespace SteelsCAM.CadCam.Command
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_3);
             UnitPoint unitPoint_0 = default;
             ref UnitPoint reference = ref unitPoint_0;
-            reference = new UnitPoint(boundingRectangle.Left + boundingRectangle.Width / 2.0, boundingRectangle.Top + boundingRectangle.Height / 2.0);
+            reference = new UnitPoint(boundingRectangle.Left + (boundingRectangle.Width / 2.0), boundingRectangle.Top + (boundingRectangle.Height / 2.0));
             list_2.ForEach(cAMShapeTool3 =>
             {
                 cAMShapeTool3.RotateShape(double_0, unitPoint_0);
@@ -1924,11 +1924,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     }
                 }
-                if (connectionData == null)
-                {
-                    return true;
-                }
-                return flag && flag2 && (!flag3 || !flag4);
+                return connectionData == null || flag && flag2 && (!flag3 || !flag4);
             }
             return true;
         }
@@ -1942,8 +1938,8 @@ namespace SteelsCAM.CadCam.Command
                  where cAMShapeTool.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && (cAMShapeTool.CommoncutGroupId == camshapeTool1.CommoncutGroupId || cAMShapeTool.CommoncutGroupId == camshapeTool2.CommoncutGroupId)
                  select cAMShapeTool).ToList().ForEach(cAMShapeTool =>
                  {
-                 cAMShapeTool.CommoncutGroupId = camshapeTool0.CommoncutGroupId;
-             });
+                     cAMShapeTool.CommoncutGroupId = camshapeTool0.CommoncutGroupId;
+                 });
             }
         }
 

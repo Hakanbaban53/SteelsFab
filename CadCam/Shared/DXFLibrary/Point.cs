@@ -121,12 +121,9 @@ namespace DXFLibrary
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }
-            if (!x.HasValue || !y.HasValue)
-            {
-                throw Reader.InvalidCoordinate(entity, line, x.HasValue ? "Y" : "X");
-            }
-
-            return nx == 0 && ny == 0 && nz == 0
+            return !x.HasValue || !y.HasValue
+                ? throw Reader.InvalidCoordinate(entity, line, x.HasValue ? "Y" : "X")
+                : nx == 0 && ny == 0 && nz == 0
                 ? throw Reader.InvalidCoordinate(entity, line, "(0, 0, 0)")
                 : new Point(x.Value, y.Value, 0, color, nx, ny, nz);
         }

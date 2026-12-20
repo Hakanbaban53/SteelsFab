@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
 {
-    public class BevelCuttingSequence
+    public class BevelCuttingSequence(KeyValuePair<BevelCuttingType, string> keyValuePair3, KeyValuePair<BevelCuttingType, string> keyValuePair4, KeyValuePair<BevelCuttingType, string> keyValuePair5)
     {
         [field: CompilerGenerated]
         public KeyValuePair<BevelCuttingType, string> First
@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = keyValuePair3;
 
         [field: CompilerGenerated]
         public KeyValuePair<BevelCuttingType, string> Second
@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = keyValuePair4;
 
         [field: CompilerGenerated]
         public KeyValuePair<BevelCuttingType, string> Third
@@ -27,13 +27,6 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public BevelCuttingSequence(KeyValuePair<BevelCuttingType, string> keyValuePair3, KeyValuePair<BevelCuttingType, string> keyValuePair4, KeyValuePair<BevelCuttingType, string> keyValuePair5)
-        {
-            First = keyValuePair3;
-            Second = keyValuePair4;
-            Third = keyValuePair5;
-        }
+        } = keyValuePair5;
     }
 }

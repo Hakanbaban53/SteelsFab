@@ -328,7 +328,11 @@ namespace SteelsCAM.CadCam.Command
         {
             using CancellationTokenSource cancellation = new();
             BusyIndicatorManager progress = CurrentCanvas.DirectXCanvas?.ProgressOverlay;
-            void cancel(object? _1, EventArgs _2) => cancellation.Cancel();
+            void cancel(object? _1, EventArgs _2)
+            {
+                cancellation.Cancel();
+            }
+
             try
             {
                 CurrentCanvas.CancellationToken = cancellation.Token;

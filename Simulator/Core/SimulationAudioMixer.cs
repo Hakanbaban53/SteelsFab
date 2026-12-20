@@ -74,7 +74,7 @@ namespace SteelsCAM.Simulator
             int high = cues.Length;
             while (low < high)
             {
-                int middle = low + (high - low) / 2;
+                int middle = low + ((high - low) / 2);
                 if (ticks < cues[middle].End.Ticks)
                 {
                     high = middle;
@@ -122,11 +122,11 @@ namespace SteelsCAM.Simulator
                     release = Math.Clamp(length * .2, 1, piercing ? PierceRelease : CutRelease);
                     // Give short contours enough level to read independently of the pierce transient.
                     double cutLength = (cue.End.Ticks - (cue.CutStart ?? cue.Start).Ticks) / ticksPerSample;
-                    level = 1.12 + .52 * (1 - Math.Clamp(cutLength / (SimulationSoundBank.SampleRate * .35), 0, 1));
+                    level = 1.12 + (.52 * (1 - Math.Clamp(cutLength / (SimulationSoundBank.SampleRate * .35), 0, 1)));
                     attackRemaining = attack;
                 }
                 double remaining = (cue.End.Ticks - ticks) / ticksPerSample;
-                double fadeIn = 1 - attackRemaining / attack;
+                double fadeIn = 1 - (attackRemaining / attack);
                 double fadeOut = Math.Min(1, remaining / release);
                 double sample;
                 if (piercing)
@@ -141,7 +141,7 @@ namespace SteelsCAM.Simulator
                 else
                 {
                     double initialLevel = continuesArc ? PiercingArcLevel : 0;
-                    sample = NextCutSample() * (initialLevel + (level - initialLevel) * fadeIn) * fadeOut;
+                    sample = NextCutSample() * (initialLevel + ((level - initialLevel) * fadeIn)) * fadeOut;
                 }
                 buffer[frame] = (short)Math.Clamp(sample * volume, short.MinValue, short.MaxValue);
                 attackRemaining = Math.Max(0, attackRemaining - 1);

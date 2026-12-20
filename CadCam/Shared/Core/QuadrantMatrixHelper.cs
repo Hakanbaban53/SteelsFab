@@ -63,10 +63,10 @@ namespace SteelsCAM.CadCam
             double y = rectangleF_0.Location.Y;
             for (int i = 0; i < num; i++)
             {
-                double double_ = y + i * sizeF_.Height;
+                double double_ = y + (i * sizeF_.Height);
                 for (int j = 0; j < num2; j++)
                 {
-                    double double_2 = x + j * sizeF_.Width;
+                    double double_2 = x + (j * sizeF_.Width);
                     RectangleF rectangleF_1 = smethod_4(double_2, double_, sizeF_);
                     Quadrant quadrant = new(i, j, rectangleF_1);
                     dictionary.Add(quadrant.Location.Key, quadrant);

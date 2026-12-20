@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             OriginalDrawObject = closeShapeTool;
             IsOuterLead = !bool0;
             DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
-            List<List<IDrawObject>> list_ = MicroJointHelper.smethod_13(DrawObjects);
+            _ = MicroJointHelper.smethod_13(DrawObjects);
             CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool);
             updateLeadPointInput0.IsValid = method_6(this, updateLeadPointInput0, closeShapeTool2, bool_1: false);
             updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;

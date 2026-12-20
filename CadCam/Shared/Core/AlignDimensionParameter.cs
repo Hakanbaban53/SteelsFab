@@ -722,12 +722,12 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, unitPoint2);
             string dimensionText = GetDimensionText(startPoint, endPoint);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
-            UnitPoint startPoint2 = new(unitPoint_.X - dimensionTextBoundingBox.Width / 2.0, unitPoint_.Y + dimensionTextBoundingBox.Height / 2.0);
-            double double_2 = dimensionTextBoundingBox.Width / 2.0 + 1.0 * CommonConstants.MMScan;
+            UnitPoint startPoint2 = new(unitPoint_.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint_.Y + (dimensionTextBoundingBox.Height / 2.0));
+            double double_2 = (dimensionTextBoundingBox.Width / 2.0) + (1.0 * CommonConstants.MMScan);
             UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4 + 180.0), double_2, bool0: false);
             UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4), double_2, bool0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
-            if ((PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Width + 2.0 * minBirdgeLineLength) ? true : false)
+            if ((PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Width + (2.0 * minBirdgeLineLength)))
             {
                 unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num4 + 180.0), minBirdgeLineLength, bool0: false);
                 unitPoint4 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num4), minBirdgeLineLength, bool0: false);
@@ -756,15 +756,15 @@ namespace SteelsCAM.CadCam
                 list.Add(LineTool.GetLine(new LineParameter(unitPoint3, p)));
                 if (num5 == 0.0)
                 {
-                    startPoint2 = new UnitPoint(p.X + dimensionTextBoundingBox.Height / 2.0, p.Y + dimensionTextBoundingBox.Height / 2.0);
+                    startPoint2 = new UnitPoint(p.X + (dimensionTextBoundingBox.Height / 2.0), p.Y + (dimensionTextBoundingBox.Height / 2.0));
                 }
                 else if (num5 == 180.0)
                 {
-                    startPoint2 = new UnitPoint(p.X - (dimensionTextBoundingBox.Width + dimensionTextBoundingBox.Height / 2.0), p.Y + dimensionTextBoundingBox.Height / 2.0);
+                    startPoint2 = new UnitPoint(p.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), p.Y + (dimensionTextBoundingBox.Height / 2.0));
                 }
                 else if (num5 == 90.0)
                 {
-                    startPoint2 = new UnitPoint(p.X - dimensionTextBoundingBox.Width / 2.0, p.Y + dimensionTextBoundingBox.Height + dimensionTextBoundingBox.Height / 2.0);
+                    startPoint2 = new UnitPoint(p.X - (dimensionTextBoundingBox.Width / 2.0), p.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
                 }
             }
             List<UnitPoint> list2 = [startPoint, unitPoint, unitPoint3];

@@ -254,13 +254,13 @@ namespace SteelsCAM.CadCam
 
             if (!Center.HasValue)
             {
-                return Start + (End - Start) * fraction;
+                return Start + ((End - Start) * fraction);
             }
 
             UnitPoint center = Center.Value;
-            double angle = StartAngle + Sweep * fraction;
+            double angle = StartAngle + (Sweep * fraction);
             double radius = Radius;
-            return new UnitPoint(center.XWhole + radius * Math.Cos(angle), center.YWhole + radius * Math.Sin(angle));
+            return new UnitPoint(center.XWhole + (radius * Math.Cos(angle)), center.YWhole + (radius * Math.Sin(angle)));
         }
 
         public double Sweep

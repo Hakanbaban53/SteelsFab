@@ -169,8 +169,8 @@ namespace SteelsCAM.CadCam
             {
                 double x = control.X - start.XWhole;
                 double y = control.Y - start.YWhole;
-                double along = Math.Clamp(x * ux + y * uy, 0, length);
-                if (!(double.Hypot(x - along * ux, y - along * uy) <= tolerance))
+                double along = Math.Clamp((x * ux) + (y * uy), 0, length);
+                if (!(double.Hypot(x - (along * ux), y - (along * uy)) <= tolerance))
                 {
                     return false;
                 }

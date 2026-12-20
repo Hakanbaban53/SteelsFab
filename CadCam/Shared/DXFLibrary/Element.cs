@@ -146,11 +146,7 @@ namespace DXFLibrary
             }
             if (data2.code is not 100 and not 102 and not 105 and not 999 and (< 300 or > 369) and (< 390 or > 399) and (< 410 or > 419))
             {
-                if (data2.code is >= 0 and <= 9 or >= 1000 and <= 1009)
-                {
-                    return data2.data.GetType().ToString() == "System.String";
-                }
-                return false;
+                return data2.code is >= 0 and <= 9 or >= 1000 and <= 1009 && data2.data.GetType().ToString() == "System.String";
             }
             return data2.data.GetType().ToString() == "System.String" && ((string)data2.data).Length <= 255;
         }

@@ -512,7 +512,7 @@ namespace SteelsCAM.CadCam
                     }
                     LeadHelper.smethod_126(leadPoint, leadPoint3);
                     leadPoint3.SetLeadObject();
-                    dictionary.TryAdd(num, leadPoint3);
+                    _ = dictionary.TryAdd(num, leadPoint3);
                 }
                 else if (leadPoint is not null and CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
@@ -523,7 +523,7 @@ namespace SteelsCAM.CadCam
                         return result;
                     }
                     leadPoint4.SetLeadObject();
-                    dictionary.TryAdd(num, leadPoint4);
+                    _ = dictionary.TryAdd(num, leadPoint4);
                 }
                 else if (leadPoint is not null and AutoOrderedCommonCutCloseShapeLeadPoint)
                 {
@@ -584,7 +584,7 @@ namespace SteelsCAM.CadCam
                         return result;
                     }
                     leadPoint7.SetLeadObject();
-                    dictionary.TryAdd(num, leadPoint7);
+                    _ = dictionary.TryAdd(num, leadPoint7);
                 }
             }
             if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
@@ -599,7 +599,7 @@ namespace SteelsCAM.CadCam
                         return result;
                     }
                     leadPoint8.SetLeadObject();
-                    dictionary.TryAdd(num, leadPoint8);
+                    _ = dictionary.TryAdd(num, leadPoint8);
                 }
             }
             foreach (CloseShapeTool closeShapeTool_0 in camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects)
@@ -634,7 +634,7 @@ namespace SteelsCAM.CadCam
                             return result;
                         }
                         leadPoint10.SetLeadObject();
-                        dictionary.TryAdd(num, leadPoint10);
+                        _ = dictionary.TryAdd(num, leadPoint10);
                     }
                     else if (leadPoint9 is not null and MicroJointCloseShapeLeadPoint)
                     {
@@ -645,7 +645,7 @@ namespace SteelsCAM.CadCam
                         }
                         LeadHelper.smethod_126(leadPoint9, leadPoint11);
                         leadPoint11.SetLeadObject();
-                        dictionary.TryAdd(num, leadPoint11);
+                        _ = dictionary.TryAdd(num, leadPoint11);
                     }
                     else if (leadPoint9 is not null and CutEdgeNotCutEdgeCloseShapeLeadPoint)
                     {
@@ -697,7 +697,7 @@ namespace SteelsCAM.CadCam
                             return result;
                         }
                         leadPoint12.SetLeadObject();
-                        dictionary.TryAdd(num, leadPoint12);
+                        _ = dictionary.TryAdd(num, leadPoint12);
                     }
                     else if (leadPoint9 != null)
                     {
@@ -714,7 +714,7 @@ namespace SteelsCAM.CadCam
                             return result;
                         }
                         leadPoint13.SetLeadObject();
-                        dictionary.TryAdd(num, leadPoint13);
+                        _ = dictionary.TryAdd(num, leadPoint13);
                     }
                     if (closeShapeTool_0.TopBevelCloseShape != null)
                     {
@@ -728,7 +728,7 @@ namespace SteelsCAM.CadCam
                                 return result;
                             }
                             leadPoint14.SetLeadObject();
-                            dictionary.TryAdd(num, leadPoint14);
+                            _ = dictionary.TryAdd(num, leadPoint14);
                         }
                     }
                     if (closeShapeTool_0.BottomBevelCloseShape == null)
@@ -745,7 +745,7 @@ namespace SteelsCAM.CadCam
                             return result;
                         }
                         leadPoint15.SetLeadObject();
-                        dictionary.TryAdd(num, leadPoint15);
+                        _ = dictionary.TryAdd(num, leadPoint15);
                     }
                 }
             }

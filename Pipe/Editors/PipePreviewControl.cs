@@ -174,7 +174,7 @@ namespace SteelsCAM.Pipe
                 Matrix4x4 transform = PipeCatalogArt.FitProjection(Model, camera, size.Width, size.Height,
                     zoom, pan.X * dpi, pan.Y * dpi, (center, radius));
                 float depthScale = new Vector3(transform.M13, transform.M23, transform.M33).Length();
-                float depthExtent = Math.Max(1, (center.Length() + radius) * depthScale + 1);
+                float depthExtent = Math.Max(1, ((center.Length() + radius) * depthScale) + 1);
                 SceneProjection projection = SceneProjection.FromScreen(transform, size, camera.Eye, depthExtent);
                 Vector3 light = PipeCatalogArt.PreviewLight(camera);
                 gpuModel ??= new PipeGpuPreview(Model);
@@ -198,7 +198,7 @@ namespace SteelsCAM.Pipe
                     using ILockedFramebuffer buffer = frame.Lock();
                     for (int y = 0; y < size.Height; y++)
                     {
-                        Marshal.Copy(pixels, y * size.Width, buffer.Address + y * buffer.RowBytes, size.Width);
+                        Marshal.Copy(pixels, y * size.Width, buffer.Address + (y * buffer.RowBytes), size.Width);
                     }
 
                     rasterized = state;
@@ -212,7 +212,7 @@ namespace SteelsCAM.Pipe
         {
             if (ShowOrientation && Model.Count > 0)
             {
-                (Vector3 Right, Vector3 Up, Vector3 Eye) = PipeCatalogArt.Camera(Elevation, Azimuth);
+                (Vector3 Right, Vector3 Up, _) = PipeCatalogArt.Camera(Elevation, Azimuth);
                 DrawOrientationAxes(context, Right, Up, new ThemeColors(ActualThemeVariant == ThemeVariant.Dark));
             }
         }
@@ -269,8 +269,8 @@ namespace SteelsCAM.Pipe
                     return;
                 }
 
-                float tipX = x + direction.X * length;
-                double tipY = y - direction.Y * length;
+                float tipX = x + (direction.X * length);
+                double tipY = y - (direction.Y * length);
                 Vector2 labelPosition = Vector2.Normalize(direction) * 7;
                 float tx = tipX + labelPosition.X;
                 double ty = tipY - labelPosition.Y;
@@ -377,7 +377,7 @@ namespace SteelsCAM.Pipe
             float dy = (float)(position.Y - dragFrom.Y);
             if (IsOrbit(e.KeyModifiers))
             {
-                SetView(Elevation + dy * 0.55f, Azimuth + dx * 0.55f);
+                SetView(Elevation + (dy * 0.55f), Azimuth + (dx * 0.55f));
                 OrbitChanged?.Invoke();
             }
             else
@@ -441,7 +441,7 @@ namespace SteelsCAM.Pipe
             float next = Math.Max(0.15f, Math.Min(30, zoom * factor));
             Point offset = point - new Rect(Bounds.Size).Center;
             Vector2 cursor = new((float)offset.X, (float)offset.Y);
-            pan = cursor - (cursor - pan) * (next / zoom);
+            pan = cursor - ((cursor - pan) * (next / zoom));
             zoom = next;
             InvalidatePreview();
         }

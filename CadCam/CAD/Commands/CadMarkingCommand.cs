@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -15,7 +14,11 @@ namespace SteelsCAM.CadCam.Command
             while (enumerator.MoveNext())
             {
                 CircleTool circle = enumerator.Current;
-                bool func(UnitPoint unitPoint_0) => IsMatching(unitPoint_0, circle.CircleParam.CenterPoint);
+                bool func(UnitPoint unitPoint_0)
+                {
+                    return IsMatching(unitPoint_0, circle.CircleParam.CenterPoint);
+                }
+
                 if (!list2.Any(func))
                 {
                     list.Add(circle);

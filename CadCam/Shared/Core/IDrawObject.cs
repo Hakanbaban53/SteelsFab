@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam
 
         public BevelObjects BevelObjects
         {
-            get => mBevelObjects = mBevelObjects ?? new BevelObjects(); set => mBevelObjects = value;
+            get => mBevelObjects ??= new BevelObjects(); set => mBevelObjects = value;
         }
 
         [Browsable(false)]
@@ -103,11 +103,11 @@ namespace SteelsCAM.CadCam
             return IsDxfHidden
                 ? []
                 : this switch
-            {
-                InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(child => child.VisibleDxfObjects()),
-                JoinTool join when !IsDxfHatch => join.JointToolParameter.DrawingObjects.SelectMany(child => child.VisibleDxfObjects()),
-                _ => [this]
-            };
+                {
+                    InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(child => child.VisibleDxfObjects()),
+                    JoinTool join when !IsDxfHatch => join.JointToolParameter.DrawingObjects.SelectMany(child => child.VisibleDxfObjects()),
+                    _ => [this]
+                };
         }
 
         internal bool IsProductionGeometry => !IsDxfHatch && !IsDxfHidden && ProductionRole is not (ProductionRole.Auxiliary or ProductionRole.Excluded);
@@ -155,12 +155,6 @@ namespace SteelsCAM.CadCam
             mShowNodePoint = ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.ClosedShape;
             OperationMode = new OperationInfo(CommonEnums.eOperationMode.Cutting);
             _objectTypePresentingFor = ObjectType;
-        }
-
-        [ProtoAfterDeserialization]
-        private void OnProtoDeserialized()
-        {
-            mlstParentObjects ??= [];
         }
 
         public abstract EntityObject GetNetDXFEntity();
@@ -350,11 +344,7 @@ namespace SteelsCAM.CadCam
 
         protected static bool CanDrawCADSnapPoints(CadCanvas cadCanvas)
         {
-            if (!cadCanvas.IsAnySnapPointActive)
-            {
-                return false;
-            }
-            return cadCanvas.DataModel.SelectedCount < 100 && cadCanvas.MCommandHelper.LstCopy.Count < 100;
+            return cadCanvas.IsAnySnapPointActive && cadCanvas.DataModel.SelectedCount < 100 && cadCanvas.MCommandHelper.LstCopy.Count < 100;
         }
 
         public bool CanDrawCADSnapPointsForCurrentObject()
@@ -364,11 +354,7 @@ namespace SteelsCAM.CadCam
 
         private bool CanDrawCAMSnapPointsForCurrentObject(CamCanvas camCanvas)
         {
-            if (this is CompositeDimensionTool)
-            {
-                return this != camCanvas.NewDrawingObject;
-            }
-            return false;
+            return this is CompositeDimensionTool && this != camCanvas.NewDrawingObject;
         }
 
         public List<ISnapPoint> GetSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)

@@ -19,20 +19,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnCenterPointXLostFocus(TextBox textBox0)

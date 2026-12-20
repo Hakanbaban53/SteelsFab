@@ -95,20 +95,16 @@ namespace SteelsCAM.CadCam
 
         public UnitPoint GetLowerPoint()
         {
-            if (ShapeIntersectionHelperExtended.IsAngleOnCurve(StartAngle, EndAngle, Direction, 270.0, 0.0))
-            {
-                return new UnitPoint(CX, CY - Radius);
-            }
-            return !(Y1 < Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
+            return ShapeIntersectionHelperExtended.IsAngleOnCurve(StartAngle, EndAngle, Direction, 270.0, 0.0)
+                ? new UnitPoint(CX, CY - Radius)
+                : !(Y1 < Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
         }
 
         public UnitPoint GetUpperPoint()
         {
-            if (ShapeIntersectionHelperExtended.IsAngleOnCurve(StartAngle, EndAngle, Direction, 90.0, 0.0))
-            {
-                return new UnitPoint(CX, CY + Radius);
-            }
-            return !(Y1 > Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
+            return ShapeIntersectionHelperExtended.IsAngleOnCurve(StartAngle, EndAngle, Direction, 90.0, 0.0)
+                ? new UnitPoint(CX, CY + Radius)
+                : !(Y1 > Y2) ? new UnitPoint(X2, Y2) : new UnitPoint(X1, Y1);
         }
 
         public CurveParameter GetCurveParameter()

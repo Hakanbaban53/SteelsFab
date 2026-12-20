@@ -18,9 +18,12 @@ namespace SteelsCAM.CadCam
         private RectangleF rectangleF_1;
 
         [field: CompilerGenerated]
-        public CommonCanvas CurrentCanvas { [CompilerGenerated]
+        public CommonCanvas CurrentCanvas
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public double CurrentHitWidth => GetHitWidth(4.0);
 
@@ -67,7 +70,7 @@ namespace SteelsCAM.CadCam
 
         public void ZoomWindow()
         {
-            RectangleF viewRectangle = GetViewRectangle();
+            _ = GetViewRectangle();
             if (!(double_0 - 0.4000000059604645 < 0.4000000059604645))
             {
                 double_0 -= 0.4000000059604645;
@@ -93,8 +96,8 @@ namespace SteelsCAM.CadCam
 
         public void ZoomPercentage(int int1)
         {
-            RectangleF viewRectangle = GetViewRectangle();
-            double double_ = 100.0 / int1 - double_0;
+            _ = GetViewRectangle();
+            _ = (100.0 / int1) - double_0;
             double_0 = 100.0 / int1;
             method_0();
         }

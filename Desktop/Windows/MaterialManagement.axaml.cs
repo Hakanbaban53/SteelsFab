@@ -327,7 +327,7 @@ namespace SteelsCAM.Desktop
             catch (Exception error) when (error is FormatException or OverflowException or DataException)
             {
                 e.Cancel = true;
-                DataValidationErrors.SetErrors(e.EditingElement, new[] { LocalizedText.Get("Common.InvalidText") });
+                DataValidationErrors.SetErrors(e.EditingElement, [LocalizedText.Get("Common.InvalidText")]);
             }
         }
 

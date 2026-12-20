@@ -31,7 +31,7 @@ namespace SteelsCAM.Simulator
                 }
                 for (int i = 0; i < Indices.Count; i++)
                 {
-                    triangles[faceIndex * Indices.Count + i] = start + Indices[i];
+                    triangles[(faceIndex * Indices.Count) + i] = start + Indices[i];
                 }
             }
             return new SceneMesh(vertices, normals, triangles);

@@ -287,8 +287,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private static void method_10(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             CurveTool curveTool = idrawObject_0 as CurveTool;
-            double leadInLength = leadPoint_0.LeadInLength;
-            double leadInRadius = leadPoint_0.LeadInRadius;
+            _ = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInRadius;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
             double num2 = LineHelper.LineAngle(curveTool.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
             if (configuration_0.UseManualLeadInLeadOutSettings)
@@ -327,8 +327,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             else
             {
                 leadPoint_0.IsLeadInAsArcSelected = true;
-                leadInRadius = 3.0 * num;
-                leadInLength = leadInRadius * 2.0 * 3.14 / 5.0;
+                double leadInRadius = 3.0 * num;
+                double leadInLength = leadInRadius * 2.0 * 3.14 / 5.0;
                 CurveTool curveTool2 = curveTool;
                 if (leadInLength != 0.0 && leadInRadius != 0.0)
                 {
@@ -433,8 +433,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsLeadInAsArcSelected = true;
             leadInRadius = 3.0 * num3;
             num = leadInRadius * 2.0 * 3.14 / 5.0;
-            List<IDrawObject> list = [];
-            list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
+            _ = [];
+            List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
             double num4 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
             num4 += CommonConstants.MMScan;

@@ -150,7 +150,7 @@ namespace SteelsCAM.Printing.Utils
             {
                 for (int i = 0; i < count; i++)
                 {
-                    Guid type = Marshal.PtrToStructure<Guid>(types + i * Marshal.SizeOf<Guid>());
+                    Guid type = Marshal.PtrToStructure<Guid>(types + (i * Marshal.SizeOf<Guid>()));
                     if (type == XpsTargetType || type == OpenXpsTargetType)
                     {
                         return type;

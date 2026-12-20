@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class CompareCircleData : CompareShapeDataBase
+    public class CompareCircleData(IDrawObject idrawObject1, int int1, double double1) : CompareShapeDataBase(idrawObject1, int1)
     {
         [field: CompilerGenerated]
         public double Radius
@@ -10,12 +10,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public CompareCircleData(IDrawObject idrawObject1, int int1, double double1)
-            : base(idrawObject1, int1)
-        {
-            Radius = double1;
-        }
+        } = double1;
     }
 }

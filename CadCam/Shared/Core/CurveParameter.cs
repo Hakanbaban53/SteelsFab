@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam
         {
             double num;
             num = ConversionHelper.DegressToRadians(0.0);
-            double startAngle = StartAngle;
+            _ = StartAngle;
             _ = EndAngle;
             if (pointToChange == 1)
             {
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam
             }
             if (pointToChange == 2)
             {
-                startAngle = StartAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
+                double startAngle = StartAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
                 StartPoint = AnglePoint(startAngle);
             }
             if (pointToChange == 3)
@@ -334,7 +334,7 @@ namespace SteelsCAM.CadCam
 
         public double GetCurveBisectorAngle()
         {
-            return StartAngle + SweepAngle / 2.0;
+            return StartAngle + (SweepAngle / 2.0);
         }
 
         public static CurveParameter NewCurve(CurveParameter curve)

@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam
         {
             float scale = ClampScale(view.M11 * factor);
             Vector2 anchor = ToDrawingPoint(view, from);
-            return new Matrix3x2(scale, 0f, 0f, scale, to.X - anchor.X * scale, to.Y + anchor.Y * scale);
+            return new Matrix3x2(scale, 0f, 0f, scale, to.X - (anchor.X * scale), to.Y + (anchor.Y * scale));
         }
 
         internal static Matrix3x2? Fit(RectangleF bounds, int width, int height)
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam
             float scale = ClampScale((float)Math.Min((width - horizontalPadding) / bounds.Width, (height - verticalPadding) / bounds.Height));
             UnitPoint center = RectangleHelper.RectangleCenterPoint(bounds);
             return new Matrix3x2(scale, 0f, 0f, scale,
-                (float)(width / 2 - center.X * scale), (float)(height / 2 + center.Y * scale));
+                (float)((width / 2) - (center.X * scale)), (float)((height / 2) + (center.Y * scale)));
         }
 
         internal static Vector2 ToDrawingPoint(Matrix3x2 view, Vector2 point)

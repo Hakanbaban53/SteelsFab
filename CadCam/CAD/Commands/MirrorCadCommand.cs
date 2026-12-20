@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.Command
 
                 RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
                 double num = MousePoint.Y - boundingRectangle.Bottom;
-                double double_ = boundingRectangle.Height + num * 2.0;
+                double double_ = boundingRectangle.Height + (num * 2.0);
                 UnitPoint unitPoint = new(0.0, double_);
                 foreach (IDrawObject item in list_1)
                 {

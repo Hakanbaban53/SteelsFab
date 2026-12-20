@@ -19,11 +19,7 @@ namespace SteelsCAM.CadCam
         {
             if (double_0 > 0.0)
             {
-                if (x.X.EqualsInPrecision(y.X, double_0))
-                {
-                    return x.Y.EqualsInPrecision(y.Y, double_0);
-                }
-                return x.IsEmpty && x.IsEmpty;
+                return x.X.EqualsInPrecision(y.X, double_0) ? x.Y.EqualsInPrecision(y.Y, double_0) : x.IsEmpty && x.IsEmpty;
             }
             return x == y;
         }

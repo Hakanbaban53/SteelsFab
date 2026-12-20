@@ -475,11 +475,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 LeadPoint leadPoint3 = LeadPointFactory.smethod_1(updateLeadPointInput);
                 return leadPoint_0.LiloPointOnShape.IsEqual(leadPoint3.LiloPointOnShape) ? null : leadPoint3;
             }
-            if (leadPoint_0 is MicroJointCloseShapeLeadPoint)
-            {
-                return null;
-            }
-            return leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
+            return leadPoint_0 is MicroJointCloseShapeLeadPoint
+                ? null
+                : leadPoint_0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
                 ? null
                 : LeadPointFactory.smethod_14(updateLeadPointInput, double_1, bool_2);
         }
@@ -4193,13 +4191,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            if (!smethod_88(leadPoint.OriginalLeadPoint))
-            {
-                return false;
-            }
-            return leadPoint.OriginalLeadPoint is AutoOrderedCommonCutCloseShapeLeadPoint && leadPoint.IsLeadOutSelected && ShapeHelper.smethod_86(leadPoint.OriginalChildLeadPoint.LeadOutObject).EqualsInPrecision4(0.0)
-                ? false
-                : smethod_87(leadPoint, leadPoint_1);
+            return smethod_88(leadPoint.OriginalLeadPoint) && (leadPoint.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || !leadPoint.IsLeadOutSelected || !ShapeHelper.smethod_86(leadPoint.OriginalChildLeadPoint.LeadOutObject).EqualsInPrecision4(0.0)) && smethod_87(leadPoint, leadPoint_1);
         }
 
         internal static bool smethod_86(LeadPoint leadPoint_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
@@ -4222,11 +4214,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     return false;
                 }
-                if (!smethod_88(leadPoint.OriginalLeadPoint))
-                {
-                    return false;
-                }
-                return (leadPoint.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || !leadPoint.IsLeadOutSelected || !ShapeHelper.smethod_86(leadPoint.OriginalChildLeadPoint.LeadOutObject).EqualsInPrecision4(0.0)) && smethod_87(leadPoint, leadPoint_1);
+                return smethod_88(leadPoint.OriginalLeadPoint) && (leadPoint.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || !leadPoint.IsLeadOutSelected || !ShapeHelper.smethod_86(leadPoint.OriginalChildLeadPoint.LeadOutObject).EqualsInPrecision4(0.0)) && smethod_87(leadPoint, leadPoint_1);
             }
             return false;
         }
@@ -4238,11 +4226,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool smethod_88(LeadPoint leadPoint_0)
         {
-            if (leadPoint_0 is MarkingShapeLeadPoint and not OpenShapeLeadPoint)
-            {
-                return false;
-            }
-            return leadPoint_0 is not CutEdgeNotCutEdgeCloseShapeLeadPoint || !CommonCutHelper.HasCommonCut(leadPoint_0.OriginalDrawObject as CloseShapeTool);
+            return leadPoint_0 is not MarkingShapeLeadPoint or OpenShapeLeadPoint && (leadPoint_0 is not CutEdgeNotCutEdgeCloseShapeLeadPoint || !CommonCutHelper.HasCommonCut(leadPoint_0.OriginalDrawObject as CloseShapeTool));
         }
 
         internal static CommonEnums.LeadPointType smethod_89(LeadPoint leadPoint_0)
@@ -4319,11 +4303,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return CommonEnums.LeadPointType.CutEdgeNotCutEdgeCloseShapeLeadPoint;
             }
-            if (leadPoint_0 is CutEdgeNotCutEdgeLeadPoint)
-            {
-                return CommonEnums.LeadPointType.CutEdgeNotCutEdgeLeadPoint;
-            }
-            return leadPoint_0 is RemnantLeadPoint ? CommonEnums.LeadPointType.RemnantLeadPoint : CommonEnums.LeadPointType.OriginLeadPoint;
+            return leadPoint_0 is CutEdgeNotCutEdgeLeadPoint
+                ? CommonEnums.LeadPointType.CutEdgeNotCutEdgeLeadPoint
+                : leadPoint_0 is RemnantLeadPoint ? CommonEnums.LeadPointType.RemnantLeadPoint : CommonEnums.LeadPointType.OriginLeadPoint;
         }
 
         internal static void smethod_90(CamCanvas wpfcamCanvas_1, ToolPath toolPath_0, SelectedLeadPoint selectedLeadPoint_0)
@@ -4796,11 +4778,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (list_0 != null && list_0.Count != 0 && list_1 != null && list_1.Count != 0)
             {
                 list_0 = smethod_107(list_0);
-                if (list_0 != null && list_0.Count != 0)
-                {
-                    return list_0.Count != list_1.Count ? list_1 : list_0;
-                }
-                return list_1;
+                return list_0 != null && list_0.Count != 0 ? list_0.Count != list_1.Count ? list_1 : list_0 : list_1;
             }
             return list_1;
         }

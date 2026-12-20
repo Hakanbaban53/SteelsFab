@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.DrawingDialogs;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
@@ -8,7 +7,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class MarkingOptionCommand : BaseCommand
+    public class MarkingOptionCommand(CommonEnums.eApplicationMode eApplicationMode1) : BaseCommand
     {
         [field: CompilerGenerated]
         public bool IsCAD
@@ -16,7 +15,7 @@ namespace SteelsCAM.CadCam.Command
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = eApplicationMode1 == CommonEnums.eApplicationMode.CAD;
 
         [field: CompilerGenerated]
         public CommonEnums.eApplicationMode ApplicationMode
@@ -24,13 +23,7 @@ namespace SteelsCAM.CadCam.Command
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public MarkingOptionCommand(CommonEnums.eApplicationMode eApplicationMode1)
-        {
-            IsCAD = eApplicationMode1 == CommonEnums.eApplicationMode.CAD;
-            ApplicationMode = eApplicationMode1;
-        }
+        } = eApplicationMode1;
 
         public override void Execute()
         {

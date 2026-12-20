@@ -138,14 +138,9 @@ namespace SteelsCAM.CadCam
             block.AddData(20, 0.0);
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
             {
-                if (dimensionObject is TextTool textTool)
-                {
-                    _ = block.method_0(textTool.GetDimensionDXFEntity());
-                }
-                else
-                {
-                    _ = block.method_0(dimensionObject.GetDXFEntity());
-                }
+                _ = dimensionObject is TextTool textTool
+                    ? block.method_0(textTool.GetDimensionDXFEntity())
+                    : block.method_0(dimensionObject.GetDXFEntity());
             }
             StringBuilder stringBuilder = new();
             _ = stringBuilder.Append("ENDBLK\n");
@@ -370,24 +365,6 @@ namespace SteelsCAM.CadCam
                     }
                     return null;
             }
-        }
-
-        private UnitPoint method_1()
-        {
-            if (DimensionParam.DimensionObjects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Text) is TextTool textTool && !string.IsNullOrEmpty(textTool.TextParam.Text.Trim()))
-            {
-                TextParameter textParam = textTool.TextParam;
-                double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
-                Size textBoundingBox = DimensionParameter.GetTextSize(textParam.Text, dimensionTextSize);
-                UnitPoint unitPoint = new(textParam.FirstPoint.X + textBoundingBox.Width / 2.0, textParam.FirstPoint.Y - textBoundingBox.Height / 2.0);
-                if (DimensionParam.DimensionObjects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Curve) is not CurveTool curveTool)
-                {
-                    return unitPoint;
-                }
-                double double_ = LineHelper.LineAngleR(curveTool.CurveParam.CenterPoint, unitPoint, 0.0);
-                return HitUtil.LineEndpointFloating(curveTool.CurveParam.CenterPoint, double_, curveTool.CurveParam.Radius, bool0: false);
-            }
-            return UnitPoint.Null;
         }
 
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)

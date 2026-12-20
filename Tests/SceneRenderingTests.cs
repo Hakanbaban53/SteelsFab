@@ -27,9 +27,9 @@ namespace SteelsCAM.Tests
             uint[] pixels = new uint[size * size];
 
             renderer.Draw(size, size, size, pixels, projection, [background, foreground], [], default);
-            Assert.Equal(0xffff0000u, pixels[5 * size + 7]);
-            Assert.Equal(0xff800080u, pixels[5 * size + 8]);
-            Assert.Equal(0xff0000ffu, pixels[5 * size + 9]);
+            Assert.Equal(0xffff0000u, pixels[(5 * size) + 7]);
+            Assert.Equal(0xff800080u, pixels[(5 * size) + 8]);
+            Assert.Equal(0xff0000ffu, pixels[(5 * size) + 9]);
 
             uint[] reversed = new uint[pixels.Length];
             renderer.Draw(size, size, size, reversed, projection, [foreground, background], [], default);
@@ -66,13 +66,13 @@ namespace SteelsCAM.Tests
             {
                 Assert.True(cpu.TryProject(point, out Point expected));
                 Vector4 clip = Vector4.Transform(new Vector4(point, 1), gpu.WorldToClip);
-                Assert.InRange(Math.Abs(expected.X - (clip.X / clip.W + 1) * pixels.Width / 2), 0, .001);
-                Assert.InRange(Math.Abs(expected.Y - (1 - clip.Y / clip.W) * pixels.Height / 2), 0, .001);
+                Assert.InRange(Math.Abs(expected.X - (((clip.X / clip.W) + 1) * pixels.Width / 2)), 0, .001);
+                Assert.InRange(Math.Abs(expected.Y - ((1 - (clip.Y / clip.W)) * pixels.Height / 2)), 0, .001);
             }
 
-            Vector4 near = Vector4.Transform(new Vector4(camera.Position + Vector3.Normalize(camera.Look) * .125f, 1), gpu.WorldToClip);
+            Vector4 near = Vector4.Transform(new Vector4(camera.Position + (Vector3.Normalize(camera.Look) * .125f), 1), gpu.WorldToClip);
             Assert.InRange(near.Z / near.W, -1.002f, -.998f);
-            Vector4 far = Vector4.Transform(new Vector4(camera.Position + Vector3.Normalize(camera.Look) * 2400, 1), gpu.WorldToClip);
+            Vector4 far = Vector4.Transform(new Vector4(camera.Position + (Vector3.Normalize(camera.Look) * 2400), 1), gpu.WorldToClip);
             Assert.InRange(far.Z / far.W, .9999f, 1.0001f);
         }
 
@@ -158,12 +158,12 @@ namespace SteelsCAM.Tests
 
             SceneMeshInstance stroke = SceneSurface.BuildCpuStroke(projection, outline).Value;
             renderer.Draw(size, size, size, pixels, projection, [torch, sheet, stroke], [], default);
-            Assert.Equal(0xffff0000u, pixels[20 * size + 20]);
-            Assert.Equal(0xffffffffu, pixels[20 * size + 10]);
+            Assert.Equal(0xffff0000u, pixels[(20 * size) + 20]);
+            Assert.Equal(0xffffffffu, pixels[(20 * size) + 10]);
 
             SceneMeshInstance biasedStroke = SceneSurface.BuildCpuStroke(projection, outline with { DepthOffset = .0001f }).Value;
             renderer.Draw(size, size, size, pixels, projection, [torch, sheet, biasedStroke], [], default);
-            Assert.Equal(0xffffffffu, pixels[20 * size + 20]);
+            Assert.Equal(0xffffffffu, pixels[(20 * size) + 20]);
 
             static SceneMeshInstance Quad(float half, float z, SceneMaterial material)
             {
@@ -184,8 +184,8 @@ namespace SteelsCAM.Tests
             Vector3 expected = Vector3.Transform(position, fit);
             Vector4 clip = Vector4.Transform(new Vector4(position, 1), projection.WorldToClip);
             Vector4 front = Vector4.Transform(new Vector4(position + camera.Eye, 1), projection.WorldToClip);
-            Assert.InRange(Math.Abs(expected.X - (clip.X + 1) * size.Width / 2), 0, .001);
-            Assert.InRange(Math.Abs(expected.Y - (1 - clip.Y) * size.Height / 2), 0, .001);
+            Assert.InRange(Math.Abs(expected.X - ((clip.X + 1) * size.Width / 2)), 0, .001);
+            Assert.InRange(Math.Abs(expected.Y - ((1 - clip.Y) * size.Height / 2)), 0, .001);
             Assert.True(front.Z < clip.Z);
         }
 

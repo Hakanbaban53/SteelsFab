@@ -611,7 +611,7 @@ namespace SteelsCAM.CadCam
                 int decimalPoint = originalValue.IndexOf('.');
                 int decimals = decimalPoint == -1 ? 0 : originalValue.Length - decimalPoint - 1;
                 if (decimals > 15 || !double.TryParse(originalValue, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double displayed)
-                    || Math.Abs(displayed - length) > 0.5 * Math.Pow(10, -decimals) + 1e-10)
+                    || Math.Abs(displayed - length) > (0.5 * Math.Pow(10, -decimals)) + 1e-10)
                 {
                     throw new InvalidDataException(LocalizedText.Get("DxfImport.DimensionUnitChange"));
                 }
@@ -802,8 +802,8 @@ namespace SteelsCAM.CadCam
 
                 double dx = end.XWhole - start.XWhole;
                 double dy = end.YWhole - start.YWhole;
-                double offset = (1 / bulge - bulge) / 4;
-                UnitPoint center = new(start.XWhole + dx / 2 - dy * offset, start.YWhole + dy / 2 + dx * offset);
+                double offset = ((1 / bulge) - bulge) / 4;
+                UnitPoint center = new(start.XWhole + (dx / 2) - (dy * offset), start.YWhole + (dy / 2) + (dx * offset));
                 double radius = double.Hypot(start.XWhole - center.XWhole, start.YWhole - center.YWhole);
                 if (!double.IsFinite(radius) || radius == 0 || start.IsConnected(end))
                 {
@@ -857,16 +857,16 @@ namespace SteelsCAM.CadCam
                     !(double.Hypot(axis.EndMajorAxis.X, axis.EndMajorAxis.Y) is > 0 and < double.PositiveInfinity)
                     ? throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError()
                     : edge.ConvertTo() switch
-                {
-                    netDxf.Entities.Line line => LineTool.GetLine(new LineParameter(ToPoint(line.StartPoint), ToPoint(line.EndPoint))),
-                    netDxf.Entities.Circle circle => CircleTool.GetCircle(new CircleParameter(ToPoint(circle.Center), circle.Radius)),
-                    netDxf.Entities.Arc arc => ArcTool.GetArc(new ArcParameter(ToPoint(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle)),
-                    netDxf.Entities.Ellipse ellipse => EllipseTool.GetEllipse(new EllipseParameter(ToPoint(ellipse.Center),
-                        ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
-                        ConversionHelper.DegressToRadians(ellipse.StartAngle),
-                        ellipse.IsFullEllipse ? Math.Tau : ConversionHelper.DegressToRadians(ellipse.EndAngle))),
-                    _ => throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError()
-                };
+                    {
+                        netDxf.Entities.Line line => LineTool.GetLine(new LineParameter(ToPoint(line.StartPoint), ToPoint(line.EndPoint))),
+                        netDxf.Entities.Circle circle => CircleTool.GetCircle(new CircleParameter(ToPoint(circle.Center), circle.Radius)),
+                        netDxf.Entities.Arc arc => ArcTool.GetArc(new ArcParameter(ToPoint(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle)),
+                        netDxf.Entities.Ellipse ellipse => EllipseTool.GetEllipse(new EllipseParameter(ToPoint(ellipse.Center),
+                            ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
+                            ConversionHelper.DegressToRadians(ellipse.StartAngle),
+                            ellipse.IsFullEllipse ? Math.Tau : ConversionHelper.DegressToRadians(ellipse.EndAngle))),
+                        _ => throw new UnsupportedEntity("HATCH", source.SourceLine).ImportError()
+                    };
             }
 
             static bool IsClosed(List<IDrawObject> edges)
@@ -992,7 +992,7 @@ namespace SteelsCAM.CadCam
                 int attachment = Math.Clamp(text.AttachmentPoint, (short)1, (short)9) - 1;
                 UnitPoint width = parameter.SecondPoint - parameter.FirstPoint;
                 UnitPoint height = parameter.FourthPoint - parameter.FirstPoint;
-                parameter.AddOffset(width * (-(attachment % 3) / 2.0) + height * (-(attachment / 3) / 2.0));
+                parameter.AddOffset((width * (-(attachment % 3) / 2.0)) + (height * (-(attachment / 3) / 2.0)));
             }
             return ShapeFactory.CreateShape(CommonEnums.eShape.MText, parameter, text.Color);
         }
@@ -1220,12 +1220,9 @@ namespace SteelsCAM.CadCam
                     name = layers.TryGetValue(layer, out Layer definition) ? definition.Linetype : null;
                 }
 
-                if (string.IsNullOrEmpty(name) || name.Equals(DxfLinePattern.Continuous, StringComparison.OrdinalIgnoreCase))
-                {
-                    return null;
-                }
-
-                return linetypes.TryGetValue(name, out LineType linetype) && linetype.Pattern is { } pattern
+                return string.IsNullOrEmpty(name) || name.Equals(DxfLinePattern.Continuous, StringComparison.OrdinalIgnoreCase)
+                    ? null
+                    : linetypes.TryGetValue(name, out LineType linetype) && linetype.Pattern is { } pattern
                     ? pattern
                     : throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
                     LocalizedText.Get("DxfImport.UnsupportedLinetype"), name, entity.SourceLine));
@@ -1241,7 +1238,7 @@ namespace SteelsCAM.CadCam
                 shape.DxfLayerOff = definition?.IsOff == true;
                 shape.DxfLayerFrozen = definition?.IsFrozen == true;
                 shape.DxfEntityHidden = entity.DisplayAttributes is
-                    { Invisible: true } or { LayerOff: true } or { PaperSpace: true };
+                { Invisible: true } or { LayerOff: true } or { PaperSpace: true };
                 EntityDisplayAttributes attributes = entity.DisplayAttributes;
                 if (attributes == null)
                 {
@@ -1708,7 +1705,7 @@ namespace SteelsCAM.CadCam
             int attachment = text.AttachmentPoint - 1;
             UnitPoint width = parameter.SecondPoint - parameter.FirstPoint;
             UnitPoint height = parameter.FourthPoint - parameter.FirstPoint;
-            parameter.AddOffset(width * (-(attachment % 3) / 2.0) + height * (-(attachment / 3) / 2.0));
+            parameter.AddOffset((width * (-(attachment % 3) / 2.0)) + (height * (-(attachment / 3) / 2.0)));
             return ShapeFactory.CreateShape(CommonEnums.eShape.Text, parameter, text.Color);
         }
 

@@ -81,7 +81,7 @@ namespace SteelsCAM.Pipe
             {
                 for (int y = 0; y < size.Height; y++)
                 {
-                    Marshal.Copy(pixels, y * size.Width, buffer.Address + y * buffer.RowBytes, size.Width);
+                    Marshal.Copy(pixels, y * size.Width, buffer.Address + (y * buffer.RowBytes), size.Width);
                 }
             }
             illustration.Source = artwork;
@@ -131,12 +131,12 @@ namespace SteelsCAM.Pipe
 
             for (int branch = 0; branch < 3; branch++)
             {
-                double angle = dimensions[7 + branch * 5];
-                int length = dimensions[8 + branch * 5];
+                double angle = dimensions[7 + (branch * 5)];
+                int length = dimensions[8 + (branch * 5)];
                 Vector3 axis = PipeTemplateModel.Direction(angle);
                 Point end = Screen(axis * length);
                 Vector outward = ((Vector)(end - origin)).Normalize();
-                Point mark = end + outward * 16;
+                Point mark = end + (outward * 16);
                 if (secondary)
                 {
                     PipePreviewPart pipe = model.Single(part => part.SelectionKey == branch + 1);
@@ -148,7 +148,7 @@ namespace SteelsCAM.Pipe
                 if (!secondary)
                 {
                     AddStroke("centerline", origin, end);
-                    Angle(angle, radius + 16 + 26 * branch, $"W{branch + 1}");
+                    Angle(angle, radius + 16 + (26 * branch), $"W{branch + 1}");
                 }
             }
             Label("A", radial ? origin + new Vector(0, 17) : mainStart + new Vector(24, 0), "part-label");
@@ -170,7 +170,7 @@ namespace SteelsCAM.Pipe
             AddStroke("dimension", start, end);
             Arrow(start, end);
             Arrow(end, start);
-            Label(label, start + (end - start) * .5, "dimension-label");
+            Label(label, start + ((end - start) * .5), "dimension-label");
         }
 
         private void Angle(double angle, float radius, string label)
@@ -186,14 +186,14 @@ namespace SteelsCAM.Pipe
             Arrow(points[0], points[1]);
             Arrow(points[^1], points[^2]);
             Point mid = points[steps / 2];
-            Label(label, mid + ((Vector)(mid - Screen(Vector3.Zero))).Normalize() * 8, "dimension-label");
+            Label(label, mid + (((Vector)(mid - Screen(Vector3.Zero))).Normalize() * 8), "dimension-label");
         }
 
         private void Arrow(Point tip, Point from)
         {
             Vector axis = ((Vector)(tip - from)).Normalize();
             Vector cross = new Vector(-axis.Y, axis.X) * 2.5;
-            Point root = tip - axis * 6;
+            Point root = tip - (axis * 6);
             AddPath("arrow", [tip, root + cross, root - cross], closed: true);
         }
 
@@ -221,8 +221,8 @@ namespace SteelsCAM.Pipe
         private void Label(string text, Point point, string style)
         {
             Border label = new() { Classes = { style }, Width = 25, Height = 20, Child = new TextBlock { Text = text } };
-            SetLeft(label, Math.Clamp(point.X - label.Width / 2, 0, DiagramWidth - label.Width));
-            SetTop(label, Math.Clamp(point.Y - label.Height / 2, 0, DiagramHeight - label.Height));
+            SetLeft(label, Math.Clamp(point.X - (label.Width / 2), 0, DiagramWidth - label.Width));
+            SetTop(label, Math.Clamp(point.Y - (label.Height / 2), 0, DiagramHeight - label.Height));
             Children.Add(label);
         }
 

@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
 {
-    public class QuadrantLocation
+    public class QuadrantLocation(int int2, int int3)
     {
         [field: CompilerGenerated]
         public string Key
@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        }
+        } = method_0(int2, int3);
 
         [field: CompilerGenerated]
         public int Row
@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        }
+        } = int2;
 
         [field: CompilerGenerated]
         public int Column
@@ -26,14 +26,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        }
-
-        public QuadrantLocation(int int2, int int3)
-        {
-            Row = int2;
-            Column = int3;
-            Key = method_0(int2, int3);
-        }
+        } = int3;
 
         private static string method_0(int int_2, int int_3)
         {

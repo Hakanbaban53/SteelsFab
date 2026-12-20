@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using SteelsCAM.CadCam.CAM.Lead;
 using ProtoBuf;
@@ -23,11 +22,9 @@ namespace SteelsCAM.CadCam.CAM.Sheets
 
         public List<CAMShapeTool> GetAllCamShapes()
         {
-            if (ActiveLayer != null && InformerLayer != null)
-            {
-                return [.. ActiveLayer.Objects.Union(InformerLayer.Objects).OfType<CAMShapeTool>()];
-            }
-            return ActiveLayer != null ? [.. ActiveLayer.Objects.OfType<CAMShapeTool>()] : null;
+            return ActiveLayer != null && InformerLayer != null
+                ? [.. ActiveLayer.Objects.Union(InformerLayer.Objects).OfType<CAMShapeTool>()]
+                : ActiveLayer != null ? [.. ActiveLayer.Objects.OfType<CAMShapeTool>()] : null;
         }
 
         internal void ApplyStoredContourOffsets()

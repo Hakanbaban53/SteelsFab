@@ -160,7 +160,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _IsMinimumPartsQuantityExist = _PartsCollection != null && _PartsCollection.Count >= 6;
             chkFillPartsWithColor.IsChecked = _Configuration.IsFillPartsWithColor;
             int columns = Math.Min(_PartsCollection?.Count ?? 0, 6);
-            Width = Math.Max(480, columns * double_1 + 82);
+            Width = Math.Max(480, (columns * double_1) + 82);
             method_17();
             AddHandler(KeyDownEvent, Window_KeyDown, RoutingStrategies.Tunnel);
             AddHandler(PointerMovedEvent, WindowBase_PreviewMouseMove, RoutingStrategies.Tunnel);
@@ -1451,7 +1451,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             else if (row == row2)
             {
                 flag = false;
-                flag2 = (column < column2) ? true : false;
+                flag2 = (column < column2);
             }
             int count = gridPartsContainer.ColumnDefinitions.Count;
             IEnumerable<Control> source = gridPartsContainer.Children.Cast<Control>();
@@ -2004,20 +2004,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private bool method_56(Grid grid_0)
         {
-            if (grid_0 == null)
-            {
-                return false;
-            }
-            return grid_0.Tag != null && !(grid_0.Tag.ToString() != string_2);
+            return grid_0 != null && grid_0.Tag != null && !(grid_0.Tag.ToString() != string_2);
         }
 
         private bool method_57(Grid grid_0)
         {
-            if (grid_0 == null)
-            {
-                return false;
-            }
-            return grid_0.Tag != null && (!(grid_0.Tag.ToString() != string_8) || !(grid_0.Tag.ToString() != string_5));
+            return grid_0 != null && grid_0.Tag != null && (!(grid_0.Tag.ToString() != string_8) || !(grid_0.Tag.ToString() != string_5));
         }
 
         private bool method_58(Grid grid_0, bool bool_4)
@@ -2036,11 +2028,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static bool method_59(Grid grid_0)
         {
-            if (grid_0 == null)
-            {
-                return true;
-            }
-            return grid_0.Children == null || grid_0.Children.Count == 0;
+            return grid_0 == null || grid_0.Children == null || grid_0.Children.Count == 0;
         }
 
         private bool method_60(Grid grid_0, Grid grid_1)
@@ -2049,22 +2037,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return false;
             }
-            if (!method_56(grid_1))
-            {
-                return false;
-            }
-            return grid_0.Name != grid_1.Name;
+            return method_56(grid_1) && grid_0.Name != grid_1.Name;
         }
 
         private Tuple<Grid, Border, UcPartPreview> method_63(Grid grid_0)
         {
             if (grid_0 != null && !method_59(grid_0))
             {
-                if (grid_0.Children[0] is not Border border)
-                {
-                    return null;
-                }
-                return border.Child is not UcPartPreview item ? null : Tuple.Create(grid_0, border, item);
+                return grid_0.Children[0] is not Border border
+                    ? null
+                    : border.Child is not UcPartPreview item ? null : Tuple.Create(grid_0, border, item);
             }
             return null;
         }

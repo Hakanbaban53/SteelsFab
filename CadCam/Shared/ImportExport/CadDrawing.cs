@@ -118,8 +118,8 @@ namespace SteelsCAM.CadCam
                 CommonEnums.eShape.Line => DxfGeometry.CreateLine(first, second),
                 CommonEnums.eShape.Circle => DxfGeometry.CreateCircle(first, PointHelper.Distance(first, second)),
                 CommonEnums.eShape.Rectangle when first.X != second.X && first.Y != second.Y =>
-                    new Polyline2D(new Vector2[] { DxfGeometry.ToVector(first), new(second.X, first.Y),
-                        DxfGeometry.ToVector(second), new(first.X, second.Y) }, true),
+                    new Polyline2D([ DxfGeometry.ToVector(first), new(second.X, first.Y),
+                        DxfGeometry.ToVector(second), new(first.X, second.Y) ], true),
                 CommonEnums.eShape.Arc => throw new NotImplementedException(),
                 CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
                 CommonEnums.eShape.PolyLine => throw new NotImplementedException(),

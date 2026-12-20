@@ -39,7 +39,7 @@ namespace SteelsCAM.Pipe
 
         internal static Vector3 PreviewLight((Vector3 Right, Vector3 Up, Vector3 Eye) camera)
         {
-            return Vector3.Normalize(-.45f * camera.Right + .75f * camera.Up + camera.Eye);
+            return Vector3.Normalize((-.45f * camera.Right) + (.75f * camera.Up) + camera.Eye);
         }
 
         internal readonly record struct PreviewLines(Color Outline, Color Edge, Color Guide, Color Reference, Color ReferenceOutline, float Dpi)
@@ -63,7 +63,7 @@ namespace SteelsCAM.Pipe
             {
                 center = ToView(frame.Center);
                 int size = Math.Min(width, height);
-                scale = Math.Max(1, size - 2 * Math.Min(22, size / 8)) / (2 * frame.Radius) * zoom;
+                scale = Math.Max(1, size - (2 * Math.Min(22, size / 8))) / (2 * frame.Radius) * zoom;
             }
             else
             {
@@ -81,7 +81,7 @@ namespace SteelsCAM.Pipe
                 right.X * scale, -up.X * scale, eye.X * scale, 0,
                 right.Y * scale, -up.Y * scale, eye.Y * scale, 0,
                 right.Z * scale, -up.Z * scale, eye.Z * scale, 0,
-                width * .5f + panX - center.X * scale, height * .5f + panY + center.Y * scale, 0, 1);
+                (width * .5f) + panX - (center.X * scale), (height * .5f) + panY + (center.Y * scale), 0, 1);
 
             Vector2 ToView(Vector3 point)
             {
@@ -191,7 +191,7 @@ namespace SteelsCAM.Pipe
             {
                 float diffuse = Math.Max(0, Vector3.Dot(normal, light));
                 float reflection = (float)Math.Pow(Math.Max(0, Vector3.Dot(normal, half)), 20);
-                return (material * (.48f + diffuse * .62f) + new Vector3(reflection * 54)) * brightness;
+                return ((material * (.48f + (diffuse * .62f))) + new Vector3(reflection * 54)) * brightness;
             }
         }
 
@@ -243,7 +243,7 @@ namespace SteelsCAM.Pipe
             {
                 Vector3 ab = b - a;
                 Vector3 ac = c - a;
-                float area = ab.X * ac.Y - ab.Y * ac.X;
+                float area = (ab.X * ac.Y) - (ab.Y * ac.X);
                 if (Math.Abs(area) < 1e-5f)
                 {
                     return;
@@ -259,25 +259,25 @@ namespace SteelsCAM.Pipe
                 for (int y = top; y <= bottom; y++)
                 {
                     float dy = y + .5f - a.Y;
-                    int index = y * Width + left;
+                    int index = (y * Width) + left;
                     for (int x = left; x <= right; x++, index++)
                     {
                         float dx = x + .5f - a.X;
-                        float u = (dx * ac.Y - dy * ac.X) * invArea;
-                        float v = (ab.X * dy - ab.Y * dx) * invArea;
+                        float u = ((dx * ac.Y) - (dy * ac.X)) * invArea;
+                        float v = ((ab.X * dy) - (ab.Y * dx)) * invArea;
                         if (u < -1e-5f || v < -1e-5f || u + v > 1.00001f)
                         {
                             continue;
                         }
 
-                        float z = a.Z + u * ab.Z + v * ac.Z;
+                        float z = a.Z + (u * ab.Z) + (v * ac.Z);
                         if (z <= depth[index])
                         {
                             continue;
                         }
 
                         depth[index] = z;
-                        Pixels[index] = Pack(shadeA + u * shadeAB + v * shadeAC);
+                        Pixels[index] = Pack(shadeA + (u * shadeAB) + (v * shadeAC));
                     }
                 }
             }
@@ -303,7 +303,7 @@ namespace SteelsCAM.Pipe
                         continue;
                     }
 
-                    Vector3 point = a + delta * (step / (float)steps);
+                    Vector3 point = a + (delta * (step / (float)steps));
                     int x = (int)Math.Floor(point.X);
                     int y = (int)Math.Floor(point.Y);
                     for (int offset = firstOffset; offset < firstOffset + count; offset++)
@@ -315,7 +315,7 @@ namespace SteelsCAM.Pipe
                             continue;
                         }
 
-                        int index = py * Width + px;
+                        int index = (py * Width) + px;
                         if (point.Z + .7f >= depth[index])
                         {
                             Pixels[index] = color;

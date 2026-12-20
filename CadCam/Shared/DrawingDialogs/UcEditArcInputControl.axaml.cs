@@ -36,6 +36,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 CommandEnums.CommandStatusExtended.Step2 => txtRadius.Focus(),
                 CommandEnums.CommandStatusExtended.Step3 => txtStartAngle.Focus(),
                 CommandEnums.CommandStatusExtended.Step4 => txtEndAngle.Focus(),
+                CommandEnums.CommandStatusExtended.None => throw new System.NotImplementedException(),
+                CommandEnums.CommandStatusExtended.Select => throw new System.NotImplementedException(),
+                CommandEnums.CommandStatusExtended.OperationFailed => throw new System.NotImplementedException(),
+                CommandEnums.CommandStatusExtended.EditProperty => throw new System.NotImplementedException(),
+                CommandEnums.CommandStatusExtended.Step1 => throw new System.NotImplementedException(),
                 _ => txtCenterPointX.Focus(),
             };
         }

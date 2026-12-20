@@ -17,7 +17,7 @@ internal class Class1542
 {
     private class Class1543
     {
-        private class Class1544
+        private class Class1544(LeadPoint leadPoint_1)
         {
             [field: CompilerGenerated]
             public LeadPoint LeadPoint_0
@@ -25,7 +25,7 @@ internal class Class1542
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = leadPoint_1;
 
             [field: CompilerGenerated]
             public bool Boolean_0
@@ -41,13 +41,7 @@ internal class Class1542
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
-
-            public Class1544(LeadPoint leadPoint_1)
-            {
-                LeadPoint_0 = leadPoint_1;
-                Boolean_1 = false;
-            }
+            } = false;
         }
 
         [CompilerGenerated]
@@ -197,7 +191,7 @@ internal class Class1542
         }
     }
 
-    private class Class1548
+    private class Class1548(CloseShapeTool closeShapeTool_1, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5)
     {
         [field: CompilerGenerated]
         public CloseShapeTool CloseShapeTool_0
@@ -205,7 +199,7 @@ internal class Class1542
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = closeShapeTool_1;
 
         [field: CompilerGenerated]
         public List<CloseShapeTool> List_0
@@ -213,7 +207,7 @@ internal class Class1542
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = list_3;
 
         [field: CompilerGenerated]
         public List<CloseShapeTool> List_1
@@ -221,7 +215,7 @@ internal class Class1542
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = list_4;
 
         [field: CompilerGenerated]
         public List<CloseShapeTool> List_2
@@ -229,15 +223,7 @@ internal class Class1542
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public Class1548(CloseShapeTool closeShapeTool_1, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5)
-        {
-            CloseShapeTool_0 = closeShapeTool_1;
-            List_0 = list_3;
-            List_1 = list_4;
-            List_2 = list_5;
-        }
+        } = list_5;
     }
 
     private class Class1549
@@ -742,10 +728,10 @@ internal class Class1542
         List<CommonCutType> list = [];
         for (int num3 = 0; num3 < num2; num3++)
         {
-            double double_ = boundingRectangle.Left + width * num3;
+            double double_ = boundingRectangle.Left + (width * num3);
             for (int num4 = 0; num4 < num; num4++)
             {
-                double double_2 = boundingRectangle.Top + height * num4;
+                double double_2 = boundingRectangle.Top + (height * num4);
                 RectangleF rectangleF = new(double_, double_2, width, height);
                 for (int num5 = 0; num5 < list_0.Count; num5++)
                 {
@@ -772,11 +758,9 @@ internal class Class1542
 
     private static UnitPoint smethod_13(IDrawObject idrawObject_0)
     {
-        if (idrawObject_0 is LineTool)
-        {
-            return (idrawObject_0 as LineTool).GetCenterPoint();
-        }
-        return idrawObject_0 is ArcTool ? (idrawObject_0.ShapeParam as ArcParameter).ArcCenter : idrawObject_0.GetCenterPoint();
+        return idrawObject_0 is LineTool
+            ? (idrawObject_0 as LineTool).GetCenterPoint()
+            : idrawObject_0 is ArcTool ? (idrawObject_0.ShapeParam as ArcParameter).ArcCenter : idrawObject_0.GetCenterPoint();
     }
 
     private static List<IDrawObject> smethod_14(List<IDrawObject> list_0, CommonEnums.eArc3PDirection eArc3PDirection_0)

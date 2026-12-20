@@ -5,10 +5,10 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class RemnantParameter : IShapeParameter
+    public class RemnantParameter(UnitPoint[] points) : IShapeParameter
     {
         [ProtoMember(1, AsReference = true)]
-        private PolyLineTool mRemnant;
+        private PolyLineTool mRemnant = PolyLineTool.GetPolyLine(new PolyLineParameter(points));
 
         public PolyLineTool Remnant
         {
@@ -18,11 +18,6 @@ namespace SteelsCAM.CadCam
         public override UnitPoint[] Points
         {
             get => Remnant.ShapeParam.Points; set => Remnant.ShapeParam.Points = value;
-        }
-
-        public RemnantParameter(UnitPoint[] points)
-        {
-            mRemnant = PolyLineTool.GetPolyLine(new PolyLineParameter(points));
         }
 
         public override void ChangeParameterOrder()

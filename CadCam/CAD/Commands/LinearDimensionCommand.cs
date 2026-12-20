@@ -339,11 +339,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 return CommonEnums.DimensionType.Horizontal;
             }
-            if (dimensionType_0 == CommonEnums.DimensionType.Vertical && flag2)
-            {
-                return CommonEnums.DimensionType.Vertical;
-            }
-            return flag ? CommonEnums.DimensionType.Horizontal : CommonEnums.DimensionType.Vertical;
+            return dimensionType_0 == CommonEnums.DimensionType.Vertical && flag2
+                ? CommonEnums.DimensionType.Vertical
+                : flag ? CommonEnums.DimensionType.Horizontal : CommonEnums.DimensionType.Vertical;
         }
 
         private void method_12()

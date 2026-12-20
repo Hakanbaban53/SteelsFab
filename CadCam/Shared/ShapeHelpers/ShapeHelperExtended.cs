@@ -921,11 +921,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return unitPoint1;
             }
-            if (!flag && !flag2)
-            {
-                return !flag4 && !flag5 ? unitPoint0 : unitPoint1;
-            }
-            return unitPoint0;
+            return !flag && !flag2 ? !flag4 && !flag5 ? unitPoint0 : unitPoint1 : unitPoint0;
         }
 
         public static UnitPoint FindOffsetCenterPoint(LineTool lineTool0, LineTool lineTool1, double double0, bool bool0, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
@@ -948,7 +944,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 num2 += 360.0;
             }
-            double num3 = (num2 - num) / 2.0 + num;
+            double num3 = ((num2 - num) / 2.0) + num;
             if (num == num2)
             {
                 num3 = num + 90.0;
@@ -1014,11 +1010,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return unitPoint0;
             }
-            if (flag4)
-            {
-                return unitPoint1;
-            }
-            return bool0
+            return flag4
+                ? unitPoint1
+                : bool0
                 ? (PointHelper.Distance(lineTool0.LineParam.StartPoint, unitPoint0) > PointHelper.Distance(lineTool0.LineParam.EndPoint, unitPoint0)) ? unitPoint0 : unitPoint1
                 : (PointHelper.Distance(lineTool0.LineParam.StartPoint, unitPoint0) < PointHelper.Distance(lineTool0.LineParam.EndPoint, unitPoint0)) ? unitPoint0 : unitPoint1;
         }

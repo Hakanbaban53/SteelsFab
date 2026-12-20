@@ -40,26 +40,38 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public bool IsProcessed { [CompilerGenerated]
+        public bool IsProcessed
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public QuadrantLocation Location { get; }
 
         [field: CompilerGenerated]
-        public List<Quadrant> ChildQuadrants { [CompilerGenerated]
+        public List<Quadrant> ChildQuadrants
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            private set; }
+            private set;
+        }
 
         [field: CompilerGenerated]
-        public int TotalDistributedDrawingObjects { [CompilerGenerated]
+        public int TotalDistributedDrawingObjects
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            private set; }
+            private set;
+        }
 
         [field: CompilerGenerated]
-        public Dictionary<IDrawObject, QuadrantDrawingObject> QuadrantDrawingObjects { [CompilerGenerated]
+        public Dictionary<IDrawObject, QuadrantDrawingObject> QuadrantDrawingObjects
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            private set; }
+            private set;
+        }
 
         private Quadrant()
         {
@@ -95,20 +107,12 @@ namespace SteelsCAM.CadCam
 
         public bool CanCreateChildQuadrants()
         {
-            if (!unitPoint_0.IsEmpty && !rectangleF_0.IsEmpty)
-            {
-                return rectangleF_0.Width / 2.0 >= double_0 || rectangleF_0.Height / 2.0 >= double_0;
-            }
-            return false;
+            return !unitPoint_0.IsEmpty && !rectangleF_0.IsEmpty && (rectangleF_0.Width / 2.0 >= double_0 || rectangleF_0.Height / 2.0 >= double_0);
         }
 
         public bool CanAddDrawingObject(IDrawObject idrawObject0)
         {
-            if (idrawObject0 == null)
-            {
-                return false;
-            }
-            return !QuadrantDrawingObjects.ContainsKey(idrawObject0);
+            return idrawObject0 != null && !QuadrantDrawingObjects.ContainsKey(idrawObject0);
         }
 
         public bool HasChildQuadrants()

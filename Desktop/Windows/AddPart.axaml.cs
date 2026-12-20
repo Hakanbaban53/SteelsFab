@@ -79,9 +79,12 @@ namespace SteelsCAM.Desktop
         public List<NestingShapeGroup> lstNestingShapeGroup { get; private set; } = [];
 
         [field: CompilerGenerated]
-        private CommonCanvas _Canvas { [CompilerGenerated]
+        private CommonCanvas _Canvas
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         private Configuration CurrentConfiguration
         {
@@ -91,9 +94,12 @@ namespace SteelsCAM.Desktop
         }
 
         [field: CompilerGenerated]
-        private bool FormClosed { [CompilerGenerated]
+        private bool FormClosed
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public bool IsAddPart { get; set; }
 
@@ -534,7 +540,7 @@ namespace SteelsCAM.Desktop
                     return;
                 }
 
-                bool added = await ((automatic || !IsAddPart ? PrepareAutomaticParts() : PrepareManualParts()).ConfigureAwait(false));
+                bool added = await (automatic || !IsAddPart ? PrepareAutomaticParts() : PrepareManualParts()).ConfigureAwait(false);
                 if (!added || FormClosed)
                 {
                     return;
@@ -1591,7 +1597,7 @@ namespace SteelsCAM.Desktop
                 string text = camshapeTool_0.Data.ToString();
                 SizeF size = camshapeTool_0.GetBoundingRectWOThreshold().Size;
                 string empty = ApplicationInfo.IsPipeCAM()
-                    ? (!(Path.GetExtension(text).Equals(".pipe", StringComparison.InvariantCultureIgnoreCase))) ? "#000000" : camshapeTool_0.DrawingFillColor
+                    ? (!Path.GetExtension(text).Equals(".pipe", StringComparison.InvariantCultureIgnoreCase)) ? "#000000" : camshapeTool_0.DrawingFillColor
                     : method_40(text);
                 AddPartDataGrid addPartDataGrid_0 = new()
                 {
@@ -1648,11 +1654,7 @@ namespace SteelsCAM.Desktop
             {
                 return false;
             }
-            if (!method_43(camshapeTool_0.CAMShapeParam.MarkingShapes))
-            {
-                return false;
-            }
-            return method_45(camshapeTool_0.CAMShapeParam.CommonCutObjects);
+            return method_43(camshapeTool_0.CAMShapeParam.MarkingShapes) && method_45(camshapeTool_0.CAMShapeParam.CommonCutObjects);
         }
 
         private bool method_43(List<CloseShapeTool> list_2)
@@ -2013,9 +2015,7 @@ namespace SteelsCAM.Desktop
 
         private static bool smethod_9(List<NestingShape> list_2)
         {
-            return list_2 != null && list_2.Count != 0
-                ? list_2.All(nestingShape_0 => File.Exists(nestingShape_0.ShapeFilePath))
-                : false;
+            return list_2 != null && list_2.Count != 0 && list_2.All(nestingShape_0 => File.Exists(nestingShape_0.ShapeFilePath));
         }
 
         private void method_62()

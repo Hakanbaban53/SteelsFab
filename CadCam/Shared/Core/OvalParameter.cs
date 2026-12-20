@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam
         private double mAngle;
 
         [ProtoMember(5, AsReference = true, IsRequired = true)]
-        private List<IDrawObject> mDrawingObjects = [];
+        private readonly List<IDrawObject> mDrawingObjects = [];
 
         public double Height
         {

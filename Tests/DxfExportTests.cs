@@ -375,8 +375,8 @@ namespace SteelsCAM.Tests
             UnitPoint Expected(double parameter)
             {
                 return new(
-                x + 40 * Math.Cos(parameter) - normal * 12 * Math.Sin(parameter),
-                y + 30 * Math.Cos(parameter) + normal * 16 * Math.Sin(parameter));
+                x + (40 * Math.Cos(parameter)) - (normal * 12 * Math.Sin(parameter)),
+                y + (30 * Math.Cos(parameter)) + (normal * 16 * Math.Sin(parameter)));
             }
 
             static void AssertDesktop(List<IDrawObject> drawing, UnitPoint startPoint, UnitPoint endPoint, double x, double y)
@@ -395,8 +395,8 @@ namespace SteelsCAM.Tests
                 Assert.All(segments, segment =>
                 {
                     UnitPoint midpoint = (segment.LineParam.StartPoint + segment.LineParam.EndPoint) / 2;
-                    double localX = 0.8 * (midpoint.XWhole - x) + 0.6 * (midpoint.YWhole - y);
-                    double localY = -0.6 * (midpoint.XWhole - x) + 0.8 * (midpoint.YWhole - y);
+                    double localX = (0.8 * (midpoint.XWhole - x)) + (0.6 * (midpoint.YWhole - y));
+                    double localY = (-0.6 * (midpoint.XWhole - x)) + (0.8 * (midpoint.YWhole - y));
                     double relativeRadius = double.Hypot(localX / 50, localY / 20);
                     Assert.InRange(50 * Math.Abs(1 - relativeRadius), 0, 0.02);
                 });
@@ -452,8 +452,8 @@ namespace SteelsCAM.Tests
                 }
 
                 CheckCurve(arc, t => (10 * Math.Cos(t), 10 * Math.Sin(t)), -Math.PI / 18, 95 * Math.PI / 180);
-                CheckCurve(ellipse, t => (30 + 8 * Math.Cos(t) - 2.4 * Math.Sin(t),
-                    20 + 6 * Math.Cos(t) + 3.2 * Math.Sin(t)), -0.5, 1);
+                CheckCurve(ellipse, t => (30 + (8 * Math.Cos(t)) - (2.4 * Math.Sin(t)),
+                    20 + (6 * Math.Cos(t)) + (3.2 * Math.Sin(t))), -0.5, 1);
             }
 
             void CheckCurve(IDrawObject curve, Func<double, (double X, double Y)> equation, double start, double end)
@@ -467,7 +467,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(expectedEnd.YWhole, samples[^1].YWhole, 7);
                 for (int i = 1; i < 10; ++i)
                 {
-                    UnitPoint target = Transform(equation(start + (end - start) * i / 10));
+                    UnitPoint target = Transform(equation(start + ((end - start) * i / 10)));
                     double distance = samples.Zip(samples.Skip(1), (a, b) =>
                         PointDistance(target, a, b)).Min();
                     Assert.InRange(distance, 0, 0.02);
@@ -476,14 +476,14 @@ namespace SteelsCAM.Tests
 
             UnitPoint Transform((double X, double Y) p)
             {
-                return new(100 - scaleY * (p.Y - 5), 200 + scaleX * (p.X - 3));
+                return new(100 - (scaleY * (p.Y - 5)), 200 + (scaleX * (p.X - 3)));
             }
 
             static double PointDistance(UnitPoint point, UnitPoint start, UnitPoint end)
             {
                 UnitPoint along = end - start;
                 double fraction = along.sqrLength() == 0 ? 0 : Math.Clamp((point - start).dot(along) / along.sqrLength(), 0, 1);
-                return (point - (start + along * fraction)).length();
+                return (point - (start + (along * fraction))).length();
             }
         }
 
@@ -929,14 +929,14 @@ namespace SteelsCAM.Tests
                 Assert.Equal((100, 0), (points[0].XWhole, points[0].YWhole));
                 Assert.Equal((0, 100), (points[^1].XWhole, points[^1].YWhole));
                 Assert.All(points, point =>
-                    Assert.InRange(Math.Sqrt(point.XWhole * point.XWhole + point.YWhole * point.YWhole), 99.99999, 100.00001));
+                    Assert.InRange(Math.Sqrt((point.XWhole * point.XWhole) + (point.YWhole * point.YWhole)), 99.99999, 100.00001));
                 List<IDrawObject> segments = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(geometry);
                 Assert.NotEmpty(segments);
                 Assert.All(segments, segment =>
                 {
                     LineTool line = Assert.IsType<LineTool>(segment);
                     UnitPoint midpoint = (line.LineParam.StartPoint + line.LineParam.EndPoint) / 2;
-                    Assert.InRange(Math.Sqrt(midpoint.XWhole * midpoint.XWhole + midpoint.YWhole * midpoint.YWhole), 99.95, 100.00001);
+                    Assert.InRange(Math.Sqrt((midpoint.XWhole * midpoint.XWhole) + (midpoint.YWhole * midpoint.YWhole)), 99.95, 100.00001);
                 });
             }
 
@@ -1035,7 +1035,7 @@ namespace SteelsCAM.Tests
                 {
                     double x = point.XWhole - 217;
                     double y = point.YWhole - 308;
-                    Assert.InRange(Math.Sqrt(x * x + y * y), 99.99999, 100.00001);
+                    Assert.InRange(Math.Sqrt((x * x) + (y * y)), 99.99999, 100.00001);
                 });
             }
         }
@@ -1192,7 +1192,7 @@ namespace SteelsCAM.Tests
                     double x = 0, y = 0, weight = 0;
                     for (int i = 0; i < 4; i++)
                     {
-                        int index = 3 * span + i;
+                        int index = (3 * span) + i;
                         double term = bernstein[i] * weights[index];
                         x += term * controls[index].X;
                         y += term * controls[index].Y;

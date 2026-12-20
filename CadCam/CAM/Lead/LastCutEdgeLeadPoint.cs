@@ -433,7 +433,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (!useManualLeadInLeadOutSettings)
                     {
                         num2 = 3.0 * num4;
-                        num = num2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                        num = (num2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                     }
                     double num5 = num / (Math.PI * 2.0 * num2) * 360.0;
                     UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), num2, bool0: false);
@@ -463,7 +463,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (!useManualLeadInLeadOutSettings)
                 {
                     num8 = num7 + 180.0;
-                    num3 = 2.0 * num4 + mExtraOffsetDistance;
+                    num3 = (2.0 * num4) + mExtraOffsetDistance;
                 }
                 else
                 {
@@ -501,7 +501,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (!useManualLeadInLeadOutSettings)
                     {
                         num2 = 3.0 * num4;
-                        num = num2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                        num = (num2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                     }
                     double num5 = num / (Math.PI * 2.0 * num2) * 360.0;
                     UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), num2, bool0: false);
@@ -532,7 +532,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 num8 = num7 + 180.0;
                 if (!leadPoint_0.IsModified)
                 {
-                    num3 = 2.0 * num4 + mExtraOffsetDistance;
+                    num3 = (2.0 * num4) + mExtraOffsetDistance;
                 }
             }
             else
@@ -679,9 +679,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             leadPoint_0.IsLeadInAsArcSelected = false;
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
-            double leadInLength = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
-            leadInLength = 2.0 * num + mExtraOffsetDistance;
+            double leadInLength = 2.0 * num + mExtraOffsetDistance;
             if (leadInLength == 0.0)
             {
                 leadPoint_0.LeadInPoint = leadPoint_0.LiPointOnShape;
@@ -699,9 +699,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             leadPoint_0.IsLeadInAsArcSelected = false;
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
-            double leadInLength = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
-            leadInLength = 2.0 * num + mExtraOffsetDistance;
+            double leadInLength = 2.0 * num + mExtraOffsetDistance;
             if (leadPoint_0.IsModified && leadPoint_0.LeadInObject is LineTool)
             {
                 leadInLength = (leadPoint_0.LeadInObject.ShapeParam as LineParameter).Length;
@@ -723,9 +723,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             leadPoint_0.IsLeadOutAsArcSelected = false;
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
-            double leadOutLength = leadPoint_0.LeadOutLength;
+            _ = leadPoint_0.LeadOutLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
-            leadOutLength = num + mExtraOffsetDistance;
+            double leadOutLength = num + mExtraOffsetDistance;
             if (configuration_0.IsLaserMachine)
             {
                 LeadStrategyHelper.smethod_71(ref leadOutLength);
@@ -742,9 +742,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             leadPoint_0.IsLeadOutAsArcSelected = false;
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
-            double leadOutLength = leadPoint_0.LeadOutLength;
+            _ = leadPoint_0.LeadOutLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
-            leadOutLength = num + mExtraOffsetDistance;
+            double leadOutLength = num + mExtraOffsetDistance;
             if (leadPoint_0.IsModified && leadPoint_0.LeadOutObject is LineTool)
             {
                 leadOutLength = (leadPoint_0.LeadOutObject.ShapeParam as LineParameter).Length;
@@ -763,12 +763,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private void method_18(CurveTool curveTool_0, LeadPoint leadPoint_0, bool bool_0, Configuration configuration_0)
         {
-            double leadInLength = leadPoint_0.LeadInLength;
-            double leadInRadius = leadPoint_0.LeadInRadius;
+            _ = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInRadius;
             bool useManualLeadInLeadOutSettings = configuration_0.UseManualLeadInLeadOutSettings;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
             double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
+            double leadInLength;
+            double leadInRadius;
             if (bool_0)
             {
                 if (useManualLeadInLeadOutSettings)
@@ -809,7 +811,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 leadPoint_0.IsLeadInAsArcSelected = true;
                 leadInRadius = 3.0 * num;
-                leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                 IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
                 double double_3 = -1.0;
                 if (originalSideObject == curveTool_0)
@@ -880,7 +882,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             leadPoint_0.IsLeadInAsArcSelected = true;
             leadInRadius = 3.0 * num;
-            leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
             if (leadInLength != 0.0 && leadInRadius != 0.0)
             {
                 num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
@@ -976,7 +978,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 leadPoint_0.IsLeadInAsArcSelected = true;
                 double_2 = 3.0 * num;
-                double_ = double_2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                double_ = (double_2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
                 IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
                 double double_11 = -1.0;
                 if (originalSideObject == curveTool_0)
@@ -1049,7 +1051,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!isModified)
             {
                 double_2 = 3.0 * num;
-                double_ = double_2 * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+                double_ = (double_2 * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
             }
             if (double_ != 0.0 && double_2 != 0.0)
             {
@@ -1220,7 +1222,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             leadPoint_0.IsLeadOutAsArcSelected = true;
             double_2 = 3.0 * num;
-            double_ = 1.5 * num + mExtraOffsetDistance;
+            double_ = (1.5 * num) + mExtraOffsetDistance;
             if (double_ != 0.0 && double_2 != 0.0)
             {
                 num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
@@ -1397,7 +1399,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (!IsModified)
             {
                 double_2 = 3.0 * num;
-                double_ = 1.5 * num + mExtraOffsetDistance;
+                double_ = (1.5 * num) + mExtraOffsetDistance;
             }
             if (double_ != 0.0 && double_2 != 0.0)
             {
@@ -1442,11 +1444,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private void method_22(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             leadPoint_0.IsLeadInAsArcSelected = false;
-            double leadInRadius = leadPoint_0.LeadInRadius;
-            double leadInLength = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInRadius;
+            _ = leadPoint_0.LeadInLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
-            leadInRadius = 3.0 * num;
-            leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            double leadInRadius = 3.0 * num;
+            double leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
             if (leadInLength == 0.0)
             {
@@ -1481,11 +1483,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private void method_23(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             leadPoint_0.IsLeadInAsArcSelected = false;
-            double leadInRadius = leadPoint_0.LeadInRadius;
-            double leadInLength = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInRadius;
+            _ = leadPoint_0.LeadInLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
-            leadInRadius = 3.0 * num;
-            leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            double leadInRadius = 3.0 * num;
+            double leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
             if (leadPoint_0.IsModified && leadPoint_0.LeadInObject is LineTool)
             {
@@ -1524,12 +1526,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private void method_24(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             leadPoint_0.IsLeadOutAsArcSelected = false;
-            double leadOutRadius = leadPoint_0.LeadOutRadius;
-            double leadOutLength = leadPoint_0.LeadOutLength;
+            _ = leadPoint_0.LeadOutRadius;
+            _ = leadPoint_0.LeadOutLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
-            double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
-            leadOutRadius = 3.0 * num;
-            leadOutLength = 1.5 * num + mExtraOffsetDistance;
+            _ = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
+            double leadOutRadius = 3.0 * num;
+            double leadOutLength = 1.5 * num + mExtraOffsetDistance;
             if (configuration_0.IsLaserMachine)
             {
                 LeadStrategyHelper.smethod_72(ref leadOutRadius, ref leadOutLength);
@@ -1542,7 +1544,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return;
             }
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
-            num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
+            double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
             IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
             double double_ = -1.0;
             if (originalSideObject == curveTool_0)
@@ -1569,12 +1571,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private void method_25(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             leadPoint_0.IsLeadOutAsArcSelected = false;
-            double leadOutRadius = leadPoint_0.LeadOutRadius;
-            double leadOutLength = leadPoint_0.LeadOutLength;
+            _ = leadPoint_0.LeadOutRadius;
+            _ = leadPoint_0.LeadOutLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
-            double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
-            leadOutRadius = 3.0 * num;
-            leadOutLength = 1.5 * num + mExtraOffsetDistance;
+            _ = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
+            double leadOutRadius = 3.0 * num;
+            double leadOutLength = 1.5 * num + mExtraOffsetDistance;
             if (leadPoint_0.IsModified && leadPoint_0.LeadOutObject is LineTool)
             {
                 leadOutLength = (leadPoint_0.LeadOutObject.ShapeParam as LineParameter).Length;
@@ -1591,7 +1593,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return;
             }
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
-            num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
+            double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
             IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
             double double_ = -1.0;
             if (originalSideObject == curveTool_0)
@@ -1800,7 +1802,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private void method_28(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             _ = ShapeHelper.GetShapeAngle(idrawObject_0);
-            double leadInLength = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
             IDrawObject drawObject = method_38();
@@ -1828,10 +1830,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
             double num3 = leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != CommonEnums.eRotationDirection.CCW
-                ? (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + num2 / 2.0)
-                : (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - num2 / 2.0);
+                ? (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + (num2 / 2.0))
+                : (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle - 90.0) : (lineTool.LineParam.Angle - (num2 / 2.0));
             leadPoint_0.IsLeadInAsArcSelected = false;
-            leadInLength = 2.0 * num + mExtraOffsetDistance;
+            double leadInLength = 2.0 * num + mExtraOffsetDistance;
             leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadInLength, num3, bool0: true);
             if (!closeShapeTool.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead))
             {
@@ -1844,8 +1846,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private void method_29(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
-            double leadInLength = leadPoint_0.LeadInLength;
-            double leadInRadius = leadPoint_0.LeadInRadius;
+            _ = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInRadius;
             double leadInLength2 = leadPoint_0.LeadInLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(OriginalDrawObject as CloseShapeTool);
@@ -1867,17 +1869,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             num2 = LineHelper.GetAngleBetweenLines(lineTool, lineTool_);
             double num3;
-            num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + num2 / 2.0);
+            num3 = (num2 == -1.0 || num2.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 90.0) : (lineTool.LineParam.Angle + (num2 / 2.0));
             UnitPoint startPoint = curveTool_0.CurveParam.StartPoint;
             _ = LeadHelper.MaterialThickness;
             leadPoint_0.LiPointOnShape = startPoint;
-            leadInRadius = 3.0 * num;
-            leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            double leadInRadius = 3.0 * num;
+            double leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
             double num4 = curveTool_0.CurveParam.Radius * 2.0;
             if (num4.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
             {
                 leadInRadius = num4 / 4.0;
-                leadInLength = 0.79 * num4 + mExtraOffsetDistance;
+                leadInLength = (0.79 * num4) + mExtraOffsetDistance;
                 leadPoint_0.LeadInRadius = leadInRadius;
                 leadPoint_0.LeadInLength = leadInLength;
             }
@@ -1936,7 +1938,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             num = LineHelper.GetAngleBetweenLines(lineTool_, lineTool);
             double num2;
-            num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + num / 2.0);
+            num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool.LineParam.Angle + 45.0) : (lineTool.LineParam.Angle + (num / 2.0));
             leadPoint_0.IsLeadOutAsArcSelected = false;
             leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint_0.LoPointOnShape, double_3, num2, bool0: true);
             leadPoint_0.LeadOutLength = double_3;
@@ -1973,7 +1975,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             num = LineHelper.GetAngleBetweenLines(lineTool, lineTool2);
             double num2;
-            num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool2.LineParam.Angle + 45.0) : (lineTool2.LineParam.Angle + num / 2.0);
+            num2 = (num == -1.0 || num.EqualsInPrecision4(0.0)) ? (lineTool2.LineParam.Angle + 45.0) : (lineTool2.LineParam.Angle + (num / 2.0));
             UnitPoint endPoint = curveTool_0.CurveParam.EndPoint;
             leadPoint_0.LoPointOnShape = endPoint;
             if (double_ != 0.0 && double_2 != 0.0)
@@ -2003,7 +2005,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
             leadPoint_0.IsLeadInAsArcSelected = false;
-            double leadInRadius = leadPoint_0.LeadInRadius;
+            _ = leadPoint_0.LeadInRadius;
             double leadInLength = leadPoint_0.LeadInLength;
             if (leadInLength == 0.0)
             {
@@ -2011,8 +2013,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
                 return;
             }
-            leadInRadius = 3.0 * num;
-            leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            double leadInRadius = 3.0 * num;
+            leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
             double double_ = shapeAngle + 90.0;
             leadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(leadPoint_0.LiPointOnShape, leadInLength, double_, bool0: true);
             leadPoint_0.LeadInLength = leadInLength;
@@ -2024,7 +2026,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
             leadPoint_0.IsLeadInAsArcSelected = false;
-            double leadInRadius = leadPoint_0.LeadInRadius;
+            _ = leadPoint_0.LeadInRadius;
             double leadInLength = leadPoint_0.LeadInLength;
             if (leadInLength == 0.0)
             {
@@ -2032,8 +2034,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_0.LeadInArcCenterPoint = leadPoint_0.LiPointOnShape;
                 return;
             }
-            leadInRadius = 3.0 * num;
-            leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            double leadInRadius = 3.0 * num;
+            leadInLength = (leadInRadius * 2.0 * 3.14 / 5.0) + mExtraOffsetDistance;
             double double_ = shapeAngle + 90.0;
             if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW)
             {
@@ -2047,12 +2049,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private void method_34(CurveTool curveTool_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             leadPoint_0.IsLeadInAsArcSelected = false;
-            double leadInRadius = leadPoint_0.LeadInRadius;
-            double leadInLength = leadPoint_0.LeadInLength;
+            _ = leadPoint_0.LeadInRadius;
+            _ = leadPoint_0.LeadInLength;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
             double num2 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LiPointOnShape);
-            leadInRadius = 3.0 * num;
-            leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
+            double leadInRadius = 3.0 * num;
+            double leadInLength = leadInRadius * 2.0 * 3.14 / 5.0 + mExtraOffsetDistance;
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
             IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
             double double_ = -1.0;
@@ -2074,7 +2076,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             double num3 = curveTool_0.CurveParam.Radius * 2.0;
             if (num3.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
             {
-                leadInRadius = num3 / 4.0;
+                _ = num3 / 4.0;
                 leadInLength = leadPoint_0.LeadInLength = 0.79 * num3;
             }
             double double_2 = num2 + 180.0;
@@ -2089,8 +2091,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsLeadOutAsArcSelected = false;
             double double_ = leadPoint_0.LeadOutLength;
             double double_2 = leadPoint_0.LeadOutRadius;
-            double leadOutLength = leadPoint_0.LeadOutLength;
-            leadOutLength = CommonConstants.MMScan;
+            _ = leadPoint_0.LeadOutLength;
+            double leadOutLength = CommonConstants.MMScan;
             if (configuration_0.IsLaserMachine)
             {
                 LeadStrategyHelper.smethod_73(ref double_, ref double_2, ref leadOutLength);
@@ -2113,9 +2115,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsLeadOutAsArcSelected = false;
             double double_ = leadPoint_0.LeadOutLength;
             double double_2 = leadPoint_0.LeadOutRadius;
-            double leadOutLength = leadPoint_0.LeadOutLength;
-            double num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
-            leadOutLength = CommonConstants.MMScan;
+            _ = leadPoint_0.LeadOutLength;
+            _ = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
+            double leadOutLength = CommonConstants.MMScan;
             if (configuration_0.IsLaserMachine)
             {
                 LeadStrategyHelper.smethod_73(ref double_, ref double_2, ref leadOutLength);
@@ -2128,7 +2130,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return;
             }
             CloseShapeTool originalSideCloseShape = OriginalSideCloseShape;
-            num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
+            double num = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LoPointOnShape);
             IDrawObject originalSideObject = GetOriginalSideObject(curveTool_0);
             double double_3 = -1.0;
             if (originalSideObject == curveTool_0)

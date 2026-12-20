@@ -385,8 +385,8 @@ namespace SteelsCAM.CadCam
                                 if (j == list2.Count - 1)
                                 {
                                     int num8 = list2.Count - 1;
-                                    num5 = (result3 - num5 * num8).Round(5);
-                                    num6 = (result4 - num6 * num8).Round(5);
+                                    num5 = (result3 - (num5 * num8)).Round(5);
+                                    num6 = (result4 - (num6 * num8)).Round(5);
                                 }
                                 string text3 = (num5 >= 0.0) ? ("+" + num5) : num5.ToString();
                                 string text4 = (num6 >= 0.0) ? ("+" + num6) : num6.ToString();

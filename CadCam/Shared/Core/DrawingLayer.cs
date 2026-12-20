@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam
     public partial class DrawingLayer : ICanvasLayer
     {
         [NonSerialized]
-        private RTree _RTree = new RTree();
+        private RTree _RTree = new();
 
         [NonSerialized]
         private LayerGeometryBase _LayerGeometry;

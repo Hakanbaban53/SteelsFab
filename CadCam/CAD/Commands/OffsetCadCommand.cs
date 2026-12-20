@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            return CurrentCanvas != null && CurrentCanvas is CadCanvas;
+            return CurrentCanvas is not null and CadCanvas;
         }
 
         private void RunOffset(OffsetCadParameter offsetParam)
@@ -160,6 +160,36 @@ namespace SteelsCAM.CadCam.Command
                 CommonEnums.eShape.PolyLine => smethod_8(idrawObject_0 as PolyLineTool, double_0, unitPoint_1),
                 CommonEnums.eShape.Circle or CommonEnums.eShape.Ellipse or CommonEnums.eShape.Polygon or CommonEnums.eShape.ClosedShape => smethod_7(idrawObject_0, double_0, unitPoint_1),
                 CommonEnums.eShape.Arc3 => smethod_4(idrawObject_0 as Arc3Tool, double_0, unitPoint_1),
+                CommonEnums.eShape.Text => throw new NotImplementedException(),
+                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
+                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.Remnant => throw new NotImplementedException(),
+                CommonEnums.eShape.Curve => throw new NotImplementedException(),
+                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
+                CommonEnums.eShape.Insert => throw new NotImplementedException(),
+                CommonEnums.eShape.MText => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
+                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Square => throw new NotImplementedException(),
+                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                CommonEnums.eShape.Image => throw new NotImplementedException(),
+                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
                 _ => null,
             };
         }
@@ -188,10 +218,10 @@ namespace SteelsCAM.CadCam.Command
                 {
                     LineTool lineTool2 = list[0];
                     UnitPoint unitPoint2 = LineHelper.LineMidpoint(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
-                    UnitPoint unitPoint_2 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(lineTool2.LineParam.Angle) + Math.PI / 2.0, double_0);
+                    UnitPoint unitPoint_2 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(lineTool2.LineParam.Angle) + (Math.PI / 2.0), double_0);
                     if (unitPoint_2.XWhole > unitPoint2.XWhole)
                     {
-                        unitPoint_2 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(lineTool2.LineParam.Angle) - Math.PI / 2.0, double_0);
+                        unitPoint_2 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(lineTool2.LineParam.Angle) - (Math.PI / 2.0), double_0);
                     }
                     num = 0.0 - (LineHelper.LineAngle(unitPoint2, unitPoint_2) - lineTool2.LineParam.Angle);
                 }
@@ -199,10 +229,10 @@ namespace SteelsCAM.CadCam.Command
                 {
                     LineTool lineTool3 = list.Last();
                     UnitPoint unitPoint3 = LineHelper.LineMidpoint(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint);
-                    UnitPoint unitPoint_3 = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(lineTool3.LineParam.Angle) - Math.PI / 2.0, double_0);
+                    UnitPoint unitPoint_3 = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(lineTool3.LineParam.Angle) - (Math.PI / 2.0), double_0);
                     if (unitPoint_3.XWhole < unitPoint3.XWhole)
                     {
-                        unitPoint_3 = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(lineTool3.LineParam.Angle) + Math.PI / 2.0, double_0);
+                        unitPoint_3 = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(lineTool3.LineParam.Angle) + (Math.PI / 2.0), double_0);
                     }
                     num = LineHelper.LineAngle(unitPoint3, unitPoint_3) - lineTool3.LineParam.Angle;
                 }

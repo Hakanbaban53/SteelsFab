@@ -6,14 +6,20 @@ namespace SteelsCAM.CadCam
     public class RTreeNode
     {
         [field: CompilerGenerated]
-        public RTreeNode Parent { [CompilerGenerated]
+        public RTreeNode Parent
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public IDrawObject Data { [CompilerGenerated]
+        public IDrawObject Data
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            private set; }
+            private set;
+        }
 
         [field: CompilerGenerated]
         public Envelope Envelope

@@ -87,10 +87,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             UnitPoint[] array = new UnitPoint[polygonParameter.Sides];
             for (int i = 0; i < polygonParameter.Sides; i++)
             {
-                double double_ = polygonParameter.InclinedAngle + i * num;
+                double double_ = polygonParameter.InclinedAngle + (i * num);
                 double num2 = ConversionHelper.DegressToRadians(double_);
-                double double_2 = polygonParameter.CenterPoint.XWhole + polygonParameter.Radius * Math.Cos(num2);
-                double double_3 = polygonParameter.CenterPoint.YWhole + polygonParameter.Radius * Math.Sin(num2);
+                double double_2 = polygonParameter.CenterPoint.XWhole + (polygonParameter.Radius * Math.Cos(num2));
+                double double_3 = polygonParameter.CenterPoint.YWhole + (polygonParameter.Radius * Math.Sin(num2));
                 ref UnitPoint reference = ref array[i];
                 reference = new UnitPoint(double_2, double_3);
             }

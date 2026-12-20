@@ -35,6 +35,6 @@ internal sealed class Class2615<_003CoffsetLine_003Ej__TPar, _003CdrawObj_003Ej_
     public override int GetHashCode()
     {
         int num = 750302765 + EqualityComparer<_003CoffsetLine_003Ej__TPar>.Default.GetHashCode(offsetLine);
-        return -1521134295 * num + EqualityComparer<_003CdrawObj_003Ej__TPar>.Default.GetHashCode(drawObj);
+        return (-1521134295 * num) + EqualityComparer<_003CdrawObj_003Ej__TPar>.Default.GetHashCode(drawObj);
     }
 }

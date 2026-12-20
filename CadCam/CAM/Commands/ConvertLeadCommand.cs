@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
         {
-            LeadSettings defaultLeadSettings = wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings;
+            _ = wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings;
             CloseShapeTool closeShapeTool = selectedLeadPoint_0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool;
             LeadPoint leadPoint = selectedLeadPoint_0.LeadPoint;
             if (leadPoint is MicroJointCloseShapeLeadPoint or LastCutCloseShapeLeadPoint or CutEdgeNotCutEdgeCloseShapeLeadPoint)
@@ -297,7 +297,7 @@ namespace SteelsCAM.CadCam.Command
                     return;
                 }
             }
-            defaultLeadSettings = wpfcamCanvas_0.ConfigurationSettings.AlternativeLeadSettings;
+            LeadSettings defaultLeadSettings = wpfcamCanvas_0.ConfigurationSettings.AlternativeLeadSettings;
             if (!LeadConvertionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, selectedLeadPoint_0.LeadObject, defaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, flag))
             {
                 return;
@@ -497,9 +497,7 @@ namespace SteelsCAM.CadCam.Command
                     return false;
                 }
             }
-            return !flag5
-                ? false
-                : !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone(), !bool_4, bool_4);
+            return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone(), !bool_4, bool_4);
         }
     }
 }

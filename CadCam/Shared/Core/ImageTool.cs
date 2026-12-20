@@ -244,9 +244,9 @@ namespace SteelsCAM.CadCam
                 ? null
                 : (Drawing)new DrawingGroup
                 {
-                Transform = new MatrixTransform(raster.Rotation),
-                Children = { new GeometryDrawing { Brush = raster.Fill, Geometry = new RectangleGeometry(raster.Bounds) } }
-            };
+                    Transform = new MatrixTransform(raster.Rotation),
+                    Children = { new GeometryDrawing { Brush = raster.Fill, Geometry = new RectangleGeometry(raster.Bounds) } }
+                };
         }
 
         private (Rect Bounds, Matrix Rotation, ImageBrush Fill)? GetRaster(bool rotate)

@@ -24,13 +24,11 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                if (!unitPoint_0.IsNullOrEmpty() && !unitPoint_1.IsNullOrEmpty())
-                {
-                    return !(unitPoint_0.XWhole > unitPoint_1.XWhole)
+                return !unitPoint_0.IsNullOrEmpty() && !unitPoint_1.IsNullOrEmpty()
+                    ? !(unitPoint_0.XWhole > unitPoint_1.XWhole)
                         ? CommonEnums.SelectionRectangleType.LeftToRight
-                        : CommonEnums.SelectionRectangleType.RightToLeft;
-                }
-                return CommonEnums.SelectionRectangleType.LeftToRight;
+                        : CommonEnums.SelectionRectangleType.RightToLeft
+                    : CommonEnums.SelectionRectangleType.LeftToRight;
             }
         }
 
@@ -68,11 +66,9 @@ namespace SteelsCAM.CadCam
             double double_2 = Math.Min(unitPoint_0.Y, unitPoint_1.Y);
             double num = Math.Abs(unitPoint_0.X - unitPoint_1.X);
             double num2 = Math.Abs(unitPoint_0.Y - unitPoint_1.Y);
-            if (unitPoint_1 == UnitPoint.Empty)
-            {
-                return RectangleF.Empty;
-            }
-            return !(num <= 0.0) && num2 > 0.0 ? new RectangleF(double_, double_2, num, num2) : RectangleF.Empty;
+            return unitPoint_1 == UnitPoint.Empty
+                ? RectangleF.Empty
+                : !(num <= 0.0) && num2 > 0.0 ? new RectangleF(double_, double_2, num, num2) : RectangleF.Empty;
         }
 
         public RectangleF Selection()

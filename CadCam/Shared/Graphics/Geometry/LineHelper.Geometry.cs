@@ -8,11 +8,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (unitPoint0.X == unitPoint1.X)
             {
-                if (!(unitPoint0.Y > unitPoint1.Y))
-                {
-                    return !(unitPoint0.Y < unitPoint1.Y) ? 0.0 : ConversionHelper.RadiansToDegrees(Math.PI / 2.0);
-                }
-                return ConversionHelper.RadiansToDegrees(4.71238898038469);
+                return !(unitPoint0.Y > unitPoint1.Y)
+                    ? !(unitPoint0.Y < unitPoint1.Y) ? 0.0 : ConversionHelper.RadiansToDegrees(Math.PI / 2.0)
+                    : ConversionHelper.RadiansToDegrees(4.71238898038469);
             }
             double num = unitPoint1.X - unitPoint0.X;
             double num2 = unitPoint1.Y - unitPoint0.Y;
@@ -36,9 +34,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 num = unitPoint0.X - unitPoint1.X;
                 num2 = unitPoint0.Y - unitPoint1.Y;
-                return Math.Sqrt(num * num + num2 * num2);
+                return Math.Sqrt((num * num) + (num2 * num2));
             }
-            double num3 = ((unitPoint0.X - unitPoint1.X) * num + (unitPoint0.Y - unitPoint1.Y) * num2) / (num * num + num2 * num2);
+            double num3 = (((unitPoint0.X - unitPoint1.X) * num) + ((unitPoint0.Y - unitPoint1.Y) * num2)) / ((num * num) + (num2 * num2));
             if (num3 < 0.0)
             {
                 num = unitPoint0.X - unitPoint1.X;
@@ -51,10 +49,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             else
             {
-                num = unitPoint0.X - (unitPoint1.X + num3 * num);
-                num2 = unitPoint0.Y - (unitPoint1.Y + num3 * num2);
+                num = unitPoint0.X - (unitPoint1.X + (num3 * num));
+                num2 = unitPoint0.Y - (unitPoint1.Y + (num3 * num2));
             }
-            return Math.Sqrt(num * num + num2 * num2);
+            return Math.Sqrt((num * num) + (num2 * num2));
         }
 
         public static UnitPoint LineMidpoint(UnitPoint unitPoint0, UnitPoint unitPoint1)
@@ -76,11 +74,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (double0 == double2)
             {
-                if (!(double1 > double3))
-                {
-                    return !(double1 < double3) ? 0.0 : Math.PI / 2.0;
-                }
-                return 4.71238898038469;
+                return !(double1 > double3) ? !(double1 < double3) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
             }
             double num = double2 - double0;
             double num2 = double3 - double1;
@@ -111,13 +105,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double y2 = unitPoint1.Y;
             double y3 = unitPoint2.Y;
             double y4 = unitPoint3.Y;
-            double num = (y4 - y3) * (x2 - x) - (x4 - x3) * (y2 - y);
+            double num = ((y4 - y3) * (x2 - x)) - ((x4 - x3) * (y2 - y));
             if (num == 0.0)
             {
                 return HitUtil.ResolveIntersectionStatus.Parallel;
             }
-            double num2 = (x4 - x3) * (y - y3) - (y4 - y3) * (x - x3);
-            double num3 = (x2 - x) * (y - y3) - (y2 - y) * (x - x3);
+            double num2 = ((x4 - x3) * (y - y3)) - ((y4 - y3) * (x - x3));
+            double num3 = ((x2 - x) * (y - y3)) - ((y2 - y) * (x - x3));
             double num4 = num2 / num;
             double num5 = num3 / num;
             if (!bool1 && (num4 < 0.0 || num4 > 1.0))
@@ -134,15 +128,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     if (bool0)
                     {
-                        unitPoint4.X = x + num4 * (x2 - x);
-                        unitPoint4.Y = y + num4 * (y2 - y);
+                        unitPoint4.X = x + (num4 * (x2 - x));
+                        unitPoint4.Y = y + (num4 * (y2 - y));
                     }
                     return HitUtil.ResolveIntersectionStatus.IsIntersecting;
                 }
                 return HitUtil.ResolveIntersectionStatus.NonIntersecting;
             }
-            unitPoint4.X = x + num4 * (x2 - x);
-            unitPoint4.Y = y + num4 * (y2 - y);
+            unitPoint4.X = x + (num4 * (x2 - x));
+            unitPoint4.Y = y + (num4 * (y2 - y));
             return HitUtil.ResolveIntersectionStatus.IsIntersecting;
         }
 
@@ -157,13 +151,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_0(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, ref double double_8, ref double double_9, bool bool_0, bool bool_1, bool bool_2)
         {
-            double num = (double_7 - double_5) * (double_2 - double_0) - (double_6 - double_4) * (double_3 - double_1);
+            double num = ((double_7 - double_5) * (double_2 - double_0)) - ((double_6 - double_4) * (double_3 - double_1));
             if (num == 0.0)
             {
                 return false;
             }
-            double num2 = (double_6 - double_4) * (double_1 - double_5) - (double_7 - double_5) * (double_0 - double_4);
-            double num3 = (double_2 - double_0) * (double_1 - double_5) - (double_3 - double_1) * (double_0 - double_4);
+            double num2 = ((double_6 - double_4) * (double_1 - double_5)) - ((double_7 - double_5) * (double_0 - double_4));
+            double num3 = ((double_2 - double_0) * (double_1 - double_5)) - ((double_3 - double_1) * (double_0 - double_4));
             double num4 = num2 / num;
             double num5 = num3 / num;
             if (!bool_1 && (num4 < 0.0 || num4 > 1.0))
@@ -180,15 +174,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     if (bool_0)
                     {
-                        double_8 = double_0 + num4 * (double_2 - double_0);
-                        double_9 = double_1 + num4 * (double_3 - double_1);
+                        double_8 = double_0 + (num4 * (double_2 - double_0));
+                        double_9 = double_1 + (num4 * (double_3 - double_1));
                     }
                     return true;
                 }
                 return false;
             }
-            double_8 = double_0 + num4 * (double_2 - double_0);
-            double_9 = double_1 + num4 * (double_3 - double_1);
+            double_8 = double_0 + (num4 * (double_2 - double_0));
+            double_9 = double_1 + (num4 * (double_3 - double_1));
             return true;
         }
     }

@@ -194,13 +194,11 @@ namespace SteelsCAM.CadCam
                 return string_0;
             }
             List<string> allExtensions = CommonConstants.FileExtension.GetAllExtensions();
-            if (allExtensions != null && allExtensions.Count != 0)
-            {
-                return allExtensions.Any(text => text.ToLowerInvariant().Trim() == string_1.ToLowerInvariant().Trim())
+            return allExtensions != null && allExtensions.Count != 0
+                ? allExtensions.Any(text => text.ToLowerInvariant().Trim() == string_1.ToLowerInvariant().Trim())
                     ? Path.GetFileNameWithoutExtension(string_0)
-                    : string_0;
-            }
-            return string_0;
+                    : string_0
+                : string_0;
         }
 
         public static string GetSearchPattern(CommonEnums.FileExtension fileExtension0)

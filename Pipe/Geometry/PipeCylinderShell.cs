@@ -48,7 +48,7 @@ namespace SteelsCAM.Pipe
                 {
                     Vector3 direction = Vector3.Normalize(branch.Axis);
                     float alignment = Vector3.Dot(axis, direction);
-                    Vector3 lateral = direction - axis * alignment;
+                    Vector3 lateral = direction - (axis * alignment);
                     float sine = lateral.Length();
                     if (sine < 1e-5f)
                     {
@@ -87,12 +87,12 @@ namespace SteelsCAM.Pipe
                         }
                     }
                     active.Sort((left, right) => left.Start.CompareTo(right.Start));
-                    Vector3 radialBefore = across * (float)Math.Cos(before) + around * (float)Math.Sin(before);
-                    Vector3 radialAfter = across * (float)Math.Cos(after) + around * (float)Math.Sin(after);
-                    double previousBefore = firstStation?.Invoke(start + radialBefore * (float)layerRadius) ?? 0;
-                    double previousAfter = firstStation?.Invoke(start + radialAfter * (float)layerRadius) ?? 0;
-                    double limitBefore = lastStation?.Invoke(start + radialBefore * (float)layerRadius) ?? length;
-                    double limitAfter = lastStation?.Invoke(start + radialAfter * (float)layerRadius) ?? length;
+                    Vector3 radialBefore = (across * (float)Math.Cos(before)) + (around * (float)Math.Sin(before));
+                    Vector3 radialAfter = (across * (float)Math.Cos(after)) + (around * (float)Math.Sin(after));
+                    double previousBefore = firstStation?.Invoke(start + (radialBefore * (float)layerRadius)) ?? 0;
+                    double previousAfter = firstStation?.Invoke(start + (radialAfter * (float)layerRadius)) ?? 0;
+                    double limitBefore = lastStation?.Invoke(start + (radialBefore * (float)layerRadius)) ?? length;
+                    double limitAfter = lastStation?.Invoke(start + (radialAfter * (float)layerRadius)) ?? length;
                     foreach ((Opening cut, double _) in active)
                     {
                         (double Start, double End) = cut.SpanAt(before, length);
@@ -130,7 +130,7 @@ namespace SteelsCAM.Pipe
                             wireLines.Add([a, b]);
                             if (Math.Abs(Math.IEEERemainder(before, Math.PI / 2)) < 1e-9)
                             {
-                                surfaceGuides.Add(new PipeSurfaceGuide(a, b, Math.Abs(before - Math.PI * 1.5) < 1e-9));
+                                surfaceGuides.Add(new PipeSurfaceGuide(a, b, Math.Abs(before - (Math.PI * 1.5)) < 1e-9));
                             }
                         }
                         if (previousBefore > 0 || previousAfter > 0)
@@ -147,7 +147,7 @@ namespace SteelsCAM.Pipe
 
                 Vector3 Point(double station, Vector3 radial)
                 {
-                    return start + axis * (float)station + radial * (float)layerRadius;
+                    return start + (axis * (float)station) + (radial * (float)layerRadius);
                 }
             }
         }
@@ -180,7 +180,7 @@ namespace SteelsCAM.Pipe
                 radialProjection = signedSine;
                 Vector3 delta = branch.Origin - start;
                 slope = alignment / signedSine;
-                station = Vector3.Dot(delta, axis) - Vector3.Dot(delta, facing) * slope;
+                station = Vector3.Dot(delta, axis) - (Vector3.Dot(delta, facing) * slope);
                 halfScale = 1 / Math.Abs(signedSine);
                 offset = Vector3.Dot(delta, Vector3.Cross(axis, facing));
                 azimuth = Math.Atan2(Vector3.Dot(facing, around), Vector3.Dot(facing, across));
@@ -199,7 +199,7 @@ namespace SteelsCAM.Pipe
                 const int subdivisions = 36;
                 for (int i = 0; i <= subdivisions; i++)
                 {
-                    yield return RadialVesselCut.Normalize(azimuth + from + (to - from) * i / subdivisions);
+                    yield return RadialVesselCut.Normalize(azimuth + from + ((to - from) * i / subdivisions));
                 }
             }
 
@@ -221,14 +221,14 @@ namespace SteelsCAM.Pipe
             {
                 double relative = Clamp(RelativeAngle(angle), from, to);
                 double radial = radius * Math.Cos(relative);
-                double sideways = radius * Math.Sin(relative) - offset;
-                double middle = station + radial * slope;
-                double half = Math.Sqrt(Math.Max(0, branchRadius * branchRadius - sideways * sideways)) * halfScale;
+                double sideways = (radius * Math.Sin(relative)) - offset;
+                double middle = station + (radial * slope);
+                double half = Math.Sqrt(Math.Max(0, (branchRadius * branchRadius) - (sideways * sideways))) * halfScale;
                 double low = middle - half;
                 double high = middle + half;
                 if (limitByLength)
                 {
-                    double axial = endDistanceAtOrigin + radial * radialProjection;
+                    double axial = endDistanceAtOrigin + (radial * radialProjection);
                     if (Math.Abs(alignment) > 1e-6)
                     {
                         double near = -axial / alignment;

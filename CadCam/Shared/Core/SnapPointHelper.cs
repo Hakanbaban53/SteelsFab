@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.Command;
@@ -12,7 +11,7 @@ namespace SteelsCAM.CadCam
     {
         internal static bool smethod_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_2 = 5.0)
         {
-            UnitPoint browsableStartPoint = new(unitPoint_0.X - double_2 / 2.0, unitPoint_0.Y - double_2 / 2.0);
+            UnitPoint browsableStartPoint = new(unitPoint_0.X - (double_2 / 2.0), unitPoint_0.Y - (double_2 / 2.0));
             RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(browsableStartPoint, double_2, double_2));
             return RectangleHelper.IsPointInsideRectangle(rectangle, unitPoint_1);
         }
@@ -648,11 +647,9 @@ namespace SteelsCAM.CadCam
             {
                 list.Add(unitPoint);
             }
-            if (list.IsNullOrEmpty())
-            {
-                return UnitPoint.Empty;
-            }
-            return PointHelper.Distance(unitPoint_1, list.First()).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_1, list.Last()))
+            return list.IsNullOrEmpty()
+                ? UnitPoint.Empty
+                : PointHelper.Distance(unitPoint_1, list.First()).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_1, list.Last()))
                 ? list.First()
                 : list.Last();
         }

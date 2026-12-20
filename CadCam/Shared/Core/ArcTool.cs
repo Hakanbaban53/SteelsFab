@@ -41,11 +41,6 @@ namespace SteelsCAM.CadCam
             ShapeParam = new ArcParameter(arcParameter_0);
         }
 
-        private ArcTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new ArcParameter(unitPoint_0, 0.0);
-        }
-
         protected override IDrawObject CloneMembers()
         {
             return GetArc(ArcParam);
@@ -171,8 +166,8 @@ namespace SteelsCAM.CadCam
                 double num6 = num5 * (Math.PI / 180.0);
                 UnitPoint item = new()
                 {
-                    X = Math.Cos(num6) * radius + x,
-                    Y = Math.Sin(num6) * radius + y
+                    X = (Math.Cos(num6) * radius) + x,
+                    Y = (Math.Sin(num6) * radius) + y
                 };
                 list.Add(item);
             }
@@ -200,8 +195,8 @@ namespace SteelsCAM.CadCam
             double num4 = startAngle * (Math.PI / 180.0);
             UnitPoint item = new()
             {
-                X = Math.Cos(num4) * radius + x,
-                Y = Math.Sin(num4) * radius + y
+                X = (Math.Cos(num4) * radius) + x,
+                Y = (Math.Sin(num4) * radius) + y
             };
             list.Add(item);
             double num5 = startAngle;
@@ -215,21 +210,21 @@ namespace SteelsCAM.CadCam
                 double num6 = num5 * (Math.PI / 180.0);
                 UnitPoint item2 = new()
                 {
-                    X = Math.Cos(num6) * radius + x,
-                    Y = Math.Sin(num6) * radius + y
+                    X = (Math.Cos(num6) * radius) + x,
+                    Y = (Math.Sin(num6) * radius) + y
                 };
                 list.Add(item2);
             }
             num4 = endAngle * (Math.PI / 180.0);
             item = new UnitPoint
             {
-                X = Math.Cos(num4) * radius + x,
-                Y = Math.Sin(num4) * radius + y
+                X = (Math.Cos(num4) * radius) + x,
+                Y = (Math.Sin(num4) * radius) + y
             };
             list.Add(item);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[0], list[1]);
             double num7 = Math.Abs(PointHelper.Distance(unitPoint_, ArcParam.CenterPoint));
-            double num8 = ArcParam.Radius * ArcParam.Radius / num7 - ArcParam.Radius;
+            double num8 = (ArcParam.Radius * ArcParam.Radius / num7) - ArcParam.Radius;
             _ = num8 / ArcParam.Radius;
             List<UnitPoint> list2 = [];
             int num9 = list.Count - 1;
@@ -304,7 +299,7 @@ namespace SteelsCAM.CadCam
         public override double Area()
         {
             double sweepAngle = ArcParam.SweepAngle;
-            return ArcParam.Radius * ArcParam.Radius / 2.0 * (Math.PI / 180.0 * sweepAngle - Math.Sin(ConversionHelper.DegressToRadians(sweepAngle)));
+            return ArcParam.Radius * ArcParam.Radius / 2.0 * ((Math.PI / 180.0 * sweepAngle) - Math.Sin(ConversionHelper.DegressToRadians(sweepAngle)));
         }
 
         public override UnitPoint Minimum()

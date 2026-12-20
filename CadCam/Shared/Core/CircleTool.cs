@@ -159,13 +159,13 @@ namespace SteelsCAM.CadCam
             {
                 list.Add(new UnitPoint
                 {
-                    X = Common.DTORXArray[i] * radius + x,
-                    Y = Common.DTORYArray[i] * radius + y
+                    X = (Common.DTORXArray[i] * radius) + x,
+                    Y = (Common.DTORYArray[i] * radius) + y
                 });
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
             double num3 = Math.Abs(PointHelper.Distance(unitPoint_, CircleParam.CenterPoint));
-            double num4 = CircleParam.Radius * CircleParam.Radius / num3 - CircleParam.Radius;
+            double num4 = (CircleParam.Radius * CircleParam.Radius / num3) - CircleParam.Radius;
             double num5 = num4 / CircleParam.Radius;
             List<UnitPoint> list2 = [];
             int count = list.Count;
@@ -195,13 +195,13 @@ namespace SteelsCAM.CadCam
             {
                 list.Add(new UnitPoint
                 {
-                    X = Common.DTORXArray[i] * radius + x,
-                    Y = Common.DTORYArray[i] * radius + y
+                    X = (Common.DTORXArray[i] * radius) + x,
+                    Y = (Common.DTORYArray[i] * radius) + y
                 });
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
             double num2 = Math.Abs(PointHelper.Distance(unitPoint_, CircleParam.CenterPoint));
-            double num3 = CircleParam.Radius * CircleParam.Radius / num2 - CircleParam.Radius;
+            double num3 = (CircleParam.Radius * CircleParam.Radius / num2) - CircleParam.Radius;
             double num4 = num3 / CircleParam.Radius;
             List<UnitPoint> list2 = [];
             int count = list.Count;

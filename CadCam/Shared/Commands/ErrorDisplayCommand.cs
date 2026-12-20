@@ -609,11 +609,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool smethod_6(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_1, double double_4)
         {
-            if (unitPoint_1.IsNaN)
-            {
-                return false;
-            }
-            return !idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_1, double_4) && !idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_4) && !idrawObject_1.ShapeParam.Points.First().IsConnected(unitPoint_1, double_4) && !idrawObject_1.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_4);
+            return !unitPoint_1.IsNaN && !idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_1, double_4) && !idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_4) && !idrawObject_1.ShapeParam.Points.First().IsConnected(unitPoint_1, double_4) && !idrawObject_1.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_4);
         }
 
         private List<ErrorTool> method_6(IEnumerable<IDrawObject> ienumerable_0, List<ErrorTool> list_0, double double_4)
@@ -907,9 +903,9 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint[] array = new UnitPoint[polygonParam.Sides];
             for (int i = 0; i < polygonParam.Sides; i++)
             {
-                double num2 = polygonParam.InclinedAngle + i * num;
-                double num3 = polygonParam.CenterPoint.XWhole + polygonParam.Radius * Math.Cos(ConversionHelper.DegressToRadians(num2));
-                double num4 = polygonParam.CenterPoint.YWhole + polygonParam.Radius * Math.Sin(ConversionHelper.DegressToRadians(num2));
+                double num2 = polygonParam.InclinedAngle + (i * num);
+                double num3 = polygonParam.CenterPoint.XWhole + (polygonParam.Radius * Math.Cos(ConversionHelper.DegressToRadians(num2)));
+                double num4 = polygonParam.CenterPoint.YWhole + (polygonParam.Radius * Math.Sin(ConversionHelper.DegressToRadians(num2)));
                 ref UnitPoint reference = ref array[i];
                 reference = new UnitPoint(num3, num4);
             }
@@ -1093,11 +1089,9 @@ namespace SteelsCAM.CadCam.Command
                         UnitPoint empty2 = UnitPoint.Empty;
                         if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref double_5, ref double_6, ref double_7, ref double_8) == 0)
                         {
-                            if (LineHelper.IsFloatingPointInLine(lineParam, curveParam.StartPoint, double_4))
-                            {
-                                return curveParam.StartPoint;
-                            }
-                            return LineHelper.IsFloatingPointInLine(lineParam, curveParam.EndPoint, double_4) ? curveParam.EndPoint : UnitPoint.Empty;
+                            return LineHelper.IsFloatingPointInLine(lineParam, curveParam.StartPoint, double_4)
+                                ? curveParam.StartPoint
+                                : LineHelper.IsFloatingPointInLine(lineParam, curveParam.EndPoint, double_4) ? curveParam.EndPoint : UnitPoint.Empty;
                         }
                         empty = new UnitPoint(double_5, double_6);
                         empty2 = new UnitPoint(double_7, double_8);
@@ -1147,11 +1141,9 @@ namespace SteelsCAM.CadCam.Command
                         UnitPoint unitPoint_3 = UnitPoint.Empty;
                         if (!LineHelper.LinesIntersect(lineParam2.StartPoint, lineParam2.EndPoint, lineParam3.StartPoint, lineParam3.EndPoint, ref unitPoint_3, bool0: true, bool1: true))
                         {
-                            if (LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.StartPoint, double_4))
-                            {
-                                return lineParam2.StartPoint;
-                            }
-                            return LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.EndPoint, double_4) ? lineParam2.EndPoint : UnitPoint.Empty;
+                            return LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.StartPoint, double_4)
+                                ? lineParam2.StartPoint
+                                : LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.EndPoint, double_4) ? lineParam2.EndPoint : UnitPoint.Empty;
                         }
                         return unitPoint_3;
                     }
@@ -1162,11 +1154,9 @@ namespace SteelsCAM.CadCam.Command
                         UnitPoint empty4 = UnitPoint.Empty;
                         if (CircleHelper.FindLineCircleIntersections(curveParam3.CenterPoint.XWhole, curveParam3.CenterPoint.YWhole, curveParam3.Radius, lineParam2.StartPoint.XWhole, lineParam2.StartPoint.YWhole, lineParam2.EndPoint.XWhole, lineParam2.EndPoint.YWhole, ref double_5, ref double_6, ref double_7, ref double_8) == 0)
                         {
-                            if (LineHelper.IsFloatingPointInLine(lineParam2, curveParam3.StartPoint, double_4))
-                            {
-                                return curveParam3.StartPoint;
-                            }
-                            return LineHelper.IsFloatingPointInLine(lineParam2, curveParam3.EndPoint, double_4) ? curveParam3.EndPoint : UnitPoint.Empty;
+                            return LineHelper.IsFloatingPointInLine(lineParam2, curveParam3.StartPoint, double_4)
+                                ? curveParam3.StartPoint
+                                : LineHelper.IsFloatingPointInLine(lineParam2, curveParam3.EndPoint, double_4) ? curveParam3.EndPoint : UnitPoint.Empty;
                         }
                         empty3 = new UnitPoint(double_5, double_6);
                         empty4 = new UnitPoint(double_7, double_8);

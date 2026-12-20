@@ -119,11 +119,7 @@ namespace SteelsCAM.CadCam.Command
         {
             RectangleF canvasRect = CurrentCanvas.CanvasRect;
             UnitPoint newOriginPoint = _OriginDetails.NewOriginPoint;
-            if (!(newOriginPoint.X < canvasRect.Left) && newOriginPoint.X <= canvasRect.Right)
-            {
-                return !(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom;
-            }
-            return false;
+            return !(newOriginPoint.X < canvasRect.Left) && newOriginPoint.X <= canvasRect.Right && !(newOriginPoint.Y < canvasRect.Top) && newOriginPoint.Y <= canvasRect.Bottom;
         }
 
         private void method_3()

@@ -89,7 +89,8 @@ namespace SteelsCAM.CadCam.Command
         }
 
         public string CustomerLogo
-        { get => !File.Exists(mCustomerLogo) ? ApplicationPaths.ReportLogo : mCustomerLogo; set => mCustomerLogo = value;
+        {
+            get => !File.Exists(mCustomerLogo) ? ApplicationPaths.ReportLogo : mCustomerLogo; set => mCustomerLogo = value;
         }
 
         public string CustomerName

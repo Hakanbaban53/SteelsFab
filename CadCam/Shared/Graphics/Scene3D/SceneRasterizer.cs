@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 }
             }
 
-            return Vector3.Min(surface.Diffuse * diffuse + surface.Emission + surface.Specular * specular, Vector3.One);
+            return Vector3.Min((surface.Diffuse * diffuse) + surface.Emission + (surface.Specular * specular), Vector3.One);
         }
 
         private static int Clip(ReadOnlySpan<ClipVertex> input, Span<ClipVertex> output, float plane, bool near)
@@ -272,10 +272,10 @@ namespace SteelsCAM.CadCam.Scene3D
             for (int i = 0; i < SamplesPerPixel; i++)
             {
                 (double x, double y) = offsets[i];
-                double wa = bc.X * x + bc.Y * y;
-                double wb = ca.X * x + ca.Y * y;
-                double wc = ab.X * x + ab.Y * y;
-                samples[i] = (wa, wb, wc, (wa * a.Depth + wb * b.Depth + wc * c.Depth) * invArea);
+                double wa = (bc.X * x) + (bc.Y * y);
+                double wb = (ca.X * x) + (ca.Y * y);
+                double wc = (ab.X * x) + (ab.Y * y);
+                samples[i] = (wa, wb, wc, ((wa * a.Depth) + (wb * b.Depth) + (wc * c.Depth)) * invArea);
             }
             double minA = Minimum(bc);
             double minB = Minimum(ca);
@@ -295,7 +295,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 double wa = bc.At(left, y);
                 double wb = ca.At(left, y);
                 double wc = ab.At(left, y);
-                int destination = (y * width + left) * SamplesPerPixel;
+                int destination = ((y * width) + left) * SamplesPerPixel;
                 for (int x = left; x <= right; x++, destination += SamplesPerPixel, wa += bc.X, wb += ca.X, wc += ab.X)
                 {
                     if (wa + maxA < 0 || wb + maxB < 0 || wc + maxC < 0)
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.Scene3D
                     }
 
                     bool full = wa + minA > 0 && wb + minB > 0 && wc + minC > 0;
-                    double depthAtCorner = (wa * a.Depth + wb * b.Depth + wc * c.Depth) * invArea;
+                    double depthAtCorner = ((wa * a.Depth) + (wb * b.Depth) + (wc * c.Depth)) * invArea;
                     if (vectorizeSolidPixels && full)
                     {
                         Vector128<double> corner = Vector128.Create(depthAtCorner);
@@ -344,9 +344,9 @@ namespace SteelsCAM.CadCam.Scene3D
                             double offsetB = full ? (ca.X + ca.Y) / 2 : B;
                             double offsetC = full ? (ab.X + ab.Y) / 2 : C;
                             double denominator = perspective
-                                ? (wa + offsetA) * a.Depth + (wb + offsetB) * b.Depth + (wc + offsetC) * c.Depth : area;
-                            Vector3 rgb = (float)((wa + offsetA) / denominator) * a.Color
-                                + (float)((wb + offsetB) / denominator) * b.Color + (float)((wc + offsetC) / denominator) * c.Color;
+                                ? ((wa + offsetA) * a.Depth) + ((wb + offsetB) * b.Depth) + ((wc + offsetC) * c.Depth) : area;
+                            Vector3 rgb = ((float)((wa + offsetA) / denominator) * a.Color)
+                                + ((float)((wb + offsetB) / denominator) * b.Color) + ((float)((wc + offsetC) / denominator) * c.Color);
                             colors[index] = Bgra(rgb);
                             if (full)
                             {
@@ -376,12 +376,12 @@ namespace SteelsCAM.CadCam.Scene3D
         private readonly record struct TriangleEdge(double X, double Y, double Constant, bool Inclusive)
         {
             internal TriangleEdge(ScreenVertex start, ScreenVertex end) : this(start.Y - end.Y, end.X - start.X,
-                start.X * end.Y - end.X * start.Y, start.Y > end.Y || (start.Y == end.Y && start.X < end.X))
+                (start.X * end.Y) - (end.X * start.Y), start.Y > end.Y || (start.Y == end.Y && start.X < end.X))
             { }
 
             internal double At(double x, double y)
             {
-                return X * x + Y * y + Constant;
+                return (X * x) + (Y * y) + Constant;
             }
 
             internal bool Contains(double value)
@@ -392,14 +392,14 @@ namespace SteelsCAM.CadCam.Scene3D
 
         private static uint Bgra(Vector3 color)
         {
-            return 0xff000000u | ToSrgb(color.X) << 16 | ToSrgb(color.Y) << 8 | ToSrgb(color.Z);
+            return 0xff000000u | (ToSrgb(color.X) << 16) | (ToSrgb(color.Y) << 8) | ToSrgb(color.Z);
         }
 
         private static uint ToSrgb(float value)
         {
             value = Math.Clamp(value, 0, 1);
-            float srgb = value <= 0.0031308f ? 12.92f * value : 1.055f * MathF.Pow(value, 1f / 2.4f) - 0.055f;
-            return (uint)(srgb * 255 + 0.5f);
+            float srgb = value <= 0.0031308f ? 12.92f * value : (1.055f * MathF.Pow(value, 1f / 2.4f)) - 0.055f;
+            return (uint)((srgb * 255) + 0.5f);
         }
 
         private readonly record struct ClipVertex(Vector3 Position, Vector3 Color);

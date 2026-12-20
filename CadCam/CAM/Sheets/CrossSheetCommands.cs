@@ -8,7 +8,7 @@ namespace SteelsCAM.CadCam
         internal static readonly Avalonia.Input.DataFormat<byte[]> DragFormat =
             Avalonia.Input.DataFormat.CreateBytesApplicationFormat("steelscam-cam-parts");
 
-        public enum Status 
+        public enum Status
         {
             NotStarted,
             InProgress,

@@ -225,7 +225,7 @@ namespace SteelsCAM.Simulator
 
         private void method_6(double double_31, double double_32, ESSIImportExport.EssiHeaderDetail essiHeaderDetail_1)
         {
-            double_12 = essiHeaderDetail_1?.MaterialThickness ?? 10.0 * UnitScale;
+            double_12 = essiHeaderDetail_1?.MaterialThickness ?? (10.0 * UnitScale);
             class59_0 = new Class59(viewPort, double_31, double_32, double_12, unitPoint_0, configuration_0);
         }
 
@@ -285,7 +285,7 @@ namespace SteelsCAM.Simulator
         private double SheetTopZ => double_12 / 2;
         // A small lift separates coplanar strokes from the sheet in model space.
         // A fixed clip-space bias can put the outline in front of the torch.
-        private float SheetStrokeZ => (float)(SheetTopZ + .01 * UnitScale);
+        private float SheetStrokeZ => (float)(SheetTopZ + (.01 * UnitScale));
 
         private Vector SheetOrigin => new(-rectangleF_0.Width / 2, rectangleF_0.Height / 2);
 
@@ -578,7 +578,7 @@ namespace SteelsCAM.Simulator
                 double num3 = 3.0 * UnitScale;
                 if (double_14 > num3)
                 {
-                    double_14 = num3 + num2 / 2.0;
+                    double_14 = num3 + (num2 / 2.0);
                 }
                 class59_0.Double_1 = double_14;
                 class59_0.Double_2 = double_13;

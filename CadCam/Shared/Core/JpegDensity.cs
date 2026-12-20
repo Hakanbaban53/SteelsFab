@@ -69,11 +69,11 @@ namespace SteelsCAM.CadCam
             return x == 0 || y == 0
                 ? null
                 : data[7] switch
-            {
-                1 => (x, y),
-                2 => (x * 2.54, y * 2.54),
-                _ => null
-            };
+                {
+                    1 => (x, y),
+                    2 => (x * 2.54, y * 2.54),
+                    _ => null
+                };
         }
 
         private static (double X, double Y)? ReadExif(ReadOnlySpan<byte> data)
@@ -102,7 +102,7 @@ namespace SteelsCAM.CadCam
             int unit = 2;
             for (int i = 0; i < count; i++)
             {
-                ReadOnlySpan<byte> entry = entries[(2 + i * 12)..];
+                ReadOnlySpan<byte> entry = entries[(2 + (i * 12))..];
                 if (Read32(entry[4..], littleEndian) != 1)
                 {
                     continue;
@@ -143,11 +143,11 @@ namespace SteelsCAM.CadCam
             return x <= 0 || y <= 0
                 ? null
                 : unit switch
-            {
-                2 => (x, y),
-                3 => (x * 2.54, y * 2.54),
-                _ => null
-            };
+                {
+                    2 => (x, y),
+                    3 => (x * 2.54, y * 2.54),
+                    _ => null
+                };
         }
 
         private static ushort Read16(ReadOnlySpan<byte> data, bool littleEndian)

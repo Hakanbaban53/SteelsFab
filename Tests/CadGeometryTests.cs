@@ -545,7 +545,7 @@ namespace SteelsCAM.Tests
             double twiceArea = result.OBB.Select((p, i) =>
             {
                 UnitPoint next = result.OBB[(i + 1) % result.OBB.Count];
-                return p.XWhole * next.YWhole - p.YWhole * next.XWhole;
+                return (p.XWhole * next.YWhole) - (p.YWhole * next.XWhole);
             }).Sum();
             Assert.Equal(24, Math.Abs(twiceArea) / 2, 7);
         }
@@ -569,7 +569,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(regionCount, contours.Count);
             Assert.All(contours, contour => Assert.Equal(contour[0], contour[^1]));
             Assert.Equal(expectedArea, contours.Sum(contour => Math.Abs(contour.Zip(contour.Skip(1),
-                (start, end) => (start.XWhole - originX) * end.YWhole - (end.XWhole - originX) * start.YWhole).Sum()) / 2));
+                (start, end) => ((start.XWhole - originX) * end.YWhole) - ((end.XWhole - originX) * start.YWhole)).Sum()) / 2));
             Assert.All(contours.SelectMany(contour => contour), point => Assert.InRange(point.YWhole, -20, -10));
 
             static UnitPoint[] Rectangle(double x)

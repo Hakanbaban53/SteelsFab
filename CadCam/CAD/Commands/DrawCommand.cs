@@ -1217,9 +1217,9 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint[] array = new UnitPoint[dialogInput.Sides];
                 for (int i = 0; i < dialogInput.Sides; i++)
                 {
-                    double double_ = dialogInput.InclinedAngle + i * num;
-                    double double_2 = dialogInput.CenterPoint.XWhole + dialogInput.Radius * Math.Cos(ConversionHelper.DegressToRadians(double_));
-                    double double_3 = dialogInput.CenterPoint.YWhole + dialogInput.Radius * Math.Sin(ConversionHelper.DegressToRadians(double_));
+                    double double_ = dialogInput.InclinedAngle + (i * num);
+                    double double_2 = dialogInput.CenterPoint.XWhole + (dialogInput.Radius * Math.Cos(ConversionHelper.DegressToRadians(double_)));
+                    double double_3 = dialogInput.CenterPoint.YWhole + (dialogInput.Radius * Math.Sin(ConversionHelper.DegressToRadians(double_)));
                     ref UnitPoint reference = ref array[i];
                     reference = new UnitPoint(double_2, double_3);
                 }

@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam
         {
             double deltaX = unitPoint0.X - unitPoint1.X;
             double deltaY = unitPoint0.Y - unitPoint1.Y;
-            double num = Math.Sqrt(deltaX * deltaX + deltaY * deltaY);
+            double num = Math.Sqrt((deltaX * deltaX) + (deltaY * deltaY));
             if (!double.IsFinite(num) || !double.IsFinite(double0) || num <= double.Epsilon || double0 < 0.0 || double0 > num)
             {
                 return UnitPoint.Empty;
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
             double ratio = Math.Clamp(double0 / num, -1.0, 1.0);
             double num3 = Math.Asin(ratio);
             double num4 = Math.Acos(ratio);
-            double double_1 = Math.PI / 2.0 + (num2 - num3);
+            double double_1 = (Math.PI / 2.0) + (num2 - num3);
             if (bool0)
             {
                 double_1 = num2 - num4;
@@ -120,8 +120,8 @@ namespace SteelsCAM.CadCam
             {
                 if (num4 <= 30.0)
                 {
-                    double double_1 = x * num2 * num2 * num2 + x2 * 3.0 * num2 * num2 * num3 + x3 * 3.0 * num2 * num3 * num3 + x4 * num3 * num3 * num3;
-                    double double_2 = y * num2 * num2 * num2 + y2 * 3.0 * num2 * num2 * num3 + num * 3.0 * num2 * num3 * num3 + y3 * num3 * num3 * num3;
+                    double double_1 = (x * num2 * num2 * num2) + (x2 * 3.0 * num2 * num2 * num3) + (x3 * 3.0 * num2 * num3 * num3) + (x4 * num3 * num3 * num3);
+                    double double_2 = (y * num2 * num2 * num2) + (y2 * 3.0 * num2 * num2 * num3) + (num * 3.0 * num2 * num3 * num3) + (y3 * num3 * num3 * num3);
                     if (CircleHelper.PointInPoint(new UnitPoint(double_1, double_2), unitPoint4, double0))
                     {
                         break;

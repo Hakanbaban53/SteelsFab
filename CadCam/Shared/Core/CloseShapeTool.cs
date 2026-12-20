@@ -349,9 +349,7 @@ namespace SteelsCAM.CadCam
                         smethod_8(list_0, idrawObject_0);
                     }
                 });
-                return closeShapeTool_0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].IsCloseShape
-                    ? false
-                    : HitUtil.IsShapeSelfIntersectsForAllExtended(closeShapeTool_0.LineCurvesLight, ref this.list_0, this.class2497_0.double_1);
+                return (closeShapeTool_0.CloseShapeParam.DrawingObjects.Count != 1 || !closeShapeTool_0.CloseShapeParam.DrawingObjects[0].IsCloseShape) && HitUtil.IsShapeSelfIntersectsForAllExtended(closeShapeTool_0.LineCurvesLight, ref this.list_0, this.class2497_0.double_1);
             }
         }
 
@@ -1156,18 +1154,10 @@ namespace SteelsCAM.CadCam
             {
                 CircleTool circleTool = CloseShapeParam.DrawingObjects.First() as CircleTool;
                 bool flag = CircleHelper.IsPointInsideCircle(circleTool.CircleParam, unitPoint0);
-                if (bool0)
-                {
-                    return !flag;
-                }
-                return flag;
+                return bool0 ? !flag : flag;
             }
             ContourRelation intersectionDetail = method_0(unitPoint0);
-            if (bool0)
-            {
-                return intersectionDetail == ContourRelation.Disjoint;
-            }
-            return intersectionDetail == ContourRelation.Contains;
+            return bool0 ? intersectionDetail == ContourRelation.Disjoint : intersectionDetail == ContourRelation.Contains;
         }
 
         private ContourRelation method_0(UnitPoint unitPoint_0)
@@ -1413,7 +1403,7 @@ namespace SteelsCAM.CadCam
             for (int i = 0; i < count; i++)
             {
                 int index = (i + 1) % count;
-                num3 = PolylinePoints[i].X * PolylinePoints[index].Y - PolylinePoints[index].X * PolylinePoints[i].Y;
+                num3 = (PolylinePoints[i].X * PolylinePoints[index].Y) - (PolylinePoints[index].X * PolylinePoints[i].Y);
                 num += (PolylinePoints[i].X + PolylinePoints[index].X) * num3;
                 num2 += (PolylinePoints[i].Y + PolylinePoints[index].Y) * num3;
             }
@@ -3122,30 +3112,15 @@ namespace SteelsCAM.CadCam
             _geomSyncLock = new object();
         }
 
-        [ProtoAfterDeserialization]
-        private void method_12()
-        {
-            mEdges ??= [];
-            mLinesCurvesLightList ??= [];
-            mLinesCurvesList ??= [];
-            mPolylinePoints ??= [];
-            _mPolylinePointsAll ??= [];
-            mChildren ??= [];
-            mBoundingBox = RectangleF.Null;
-            mArea = double.PositiveInfinity;
-            mCenter = UnitPoint.Null;
-            _geomSyncLock = new object();
-        }
-
         public override EntityObject GetNetDXFEntity()
         {
             UnitPoint[] points = GetExportPoints();
             return points.Length < 2
                 ? null
                 : (EntityObject)new Polyline2D(points.Select(DxfGeometry.ToVector), isClosed: true)
-            {
-                Color = new netDxf.AciColor(OperationMode.ToColorCode())
-            };
+                {
+                    Color = new netDxf.AciColor(OperationMode.ToColorCode())
+                };
         }
 
         private UnitPoint[] GetExportPoints()

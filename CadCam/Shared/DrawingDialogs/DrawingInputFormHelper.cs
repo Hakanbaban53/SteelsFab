@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public static bool IsValidMember(MemberInfo memberInfo0)
         {
-            return Attribute.GetCustomAttribute(memberInfo0, typeof(LocCategoryAttribute)) is LocCategoryAttribute locCategoryAttribute;
+            return Attribute.GetCustomAttribute(memberInfo0, typeof(LocCategoryAttribute)) is LocCategoryAttribute;
         }
     }
 }

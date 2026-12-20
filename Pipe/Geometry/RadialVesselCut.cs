@@ -15,15 +15,15 @@ namespace SteelsCAM.Pipe
         internal double Angle { get; } = (branch.Ang == 0 ? 90 : branch.Ang) * Math.PI / 180;
         internal double Azimuth { get; } = Normalize(branch.Vz * Math.PI / 180);
         internal double HalfOpening => Math.Asin(Math.Min(1, BranchRadius / Radius));
-        internal double FreeEnd => Radius / Math.Sin(Angle) + Extension;
+        internal double FreeEnd => (Radius / Math.Sin(Angle)) + Extension;
 
         internal (double Station, double Azimuth, double Contact) Sample(double phase)
         {
             double tangential = BranchRadius * Math.Cos(phase);
             double normal = BranchRadius * Math.Sin(phase);
-            double bodyRadial = Math.Sqrt(Math.Max(0, Radius * Radius - tangential * tangential));
-            double contact = (bodyRadial - normal * Math.Cos(Angle)) / Math.Sin(Angle);
-            double station = Station + normal * Math.Sin(Angle) - contact * Math.Cos(Angle);
+            double bodyRadial = Math.Sqrt(Math.Max(0, (Radius * Radius) - (tangential * tangential)));
+            double contact = (bodyRadial - (normal * Math.Cos(Angle))) / Math.Sin(Angle);
+            double station = Station + (normal * Math.Sin(Angle)) - (contact * Math.Cos(Angle));
             return (station, Azimuth + Math.Atan2(tangential, bodyRadial), contact);
         }
 
@@ -81,7 +81,7 @@ namespace SteelsCAM.Pipe
                 if (gap > largestGap)
                 {
                     largestGap = gap;
-                    seam = Normalize(previousEnd + gap * .5);
+                    seam = Normalize(previousEnd + (gap * .5));
                 }
                 previousEnd = Math.Max(previousEnd, interval.Item2);
             }
@@ -106,7 +106,7 @@ namespace SteelsCAM.Pipe
                     bool increasing = y1 > y2;
                     double boundary = increasing ? wrap : 0;
                     double unwrapped = y2 + (increasing ? wrap : -wrap);
-                    double crossing = x1 + (x2 - x1) * (boundary - y1) / (unwrapped - y1);
+                    double crossing = x1 + ((x2 - x1) * (boundary - y1) / (unwrapped - y1));
                     Add(tube, tubeIndex, x1, y1, crossing, boundary);
                     Add(tube, tubeIndex, crossing, wrap - boundary, x2, y2);
                 }

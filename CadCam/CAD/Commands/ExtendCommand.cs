@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.Command
                             if (num > 0)
                             {
                                 LineTool key = cuttingObject as LineTool;
-                                dictionary.TryAdd(key, iP);
+                                _ = dictionary.TryAdd(key, iP);
                             }
                             break;
                         }

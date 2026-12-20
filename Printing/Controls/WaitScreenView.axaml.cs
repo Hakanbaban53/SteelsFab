@@ -30,9 +30,9 @@ namespace SteelsCAM.Printing.Controls.WaitScreen
         {
             for (int i = 0; i < Spinner.Children.Count; i++)
             {
-                double angle = Math.PI + i * Math.PI / 5.0;
-                Canvas.SetLeft(Spinner.Children[i], 20.0 + Math.Sin(angle) * 20.0);
-                Canvas.SetTop(Spinner.Children[i], 20.0 + Math.Cos(angle) * 20.0);
+                double angle = Math.PI + (i * Math.PI / 5.0);
+                Canvas.SetLeft(Spinner.Children[i], 20.0 + (Math.Sin(angle) * 20.0));
+                Canvas.SetTop(Spinner.Children[i], 20.0 + (Math.Cos(angle) * 20.0));
             }
             UpdateAnimation();
         }

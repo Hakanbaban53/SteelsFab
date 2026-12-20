@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static Matrix PartPlacement(int index)
         {
-            double left = 10 + index * 107;
+            double left = 10 + (index * 107);
             return index % 2 == 0
                 ? Matrix.CreateTranslation(left, 10)
                 : new Matrix(-1, 0, 0, -1, left + 98, 142);

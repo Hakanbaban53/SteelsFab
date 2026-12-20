@@ -182,8 +182,8 @@ namespace SteelsCAM.CadCam
             double num9 = num2 * (Math.PI / 180.0);
             UnitPoint item = new()
             {
-                X = Math.Cos(num8) * radius + xWhole,
-                Y = Math.Sin(num8) * radius + yWhole
+                X = (Math.Cos(num8) * radius) + xWhole,
+                Y = (Math.Sin(num8) * radius) + yWhole
             };
             list.Add(item);
             if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
@@ -194,17 +194,17 @@ namespace SteelsCAM.CadCam
                     {
                         item = new UnitPoint
                         {
-                            X = Math.Cos(num10) * radius + xWhole,
-                            Y = Math.Sin(num10) * radius + yWhole
+                            X = (Math.Cos(num10) * radius) + xWhole,
+                            Y = (Math.Sin(num10) * radius) + yWhole
                         };
                         list.Add(item);
                     }
-                    for (double num11 = Math.PI * 2.0 - num7; num11 > num9; num11 -= num7)
+                    for (double num11 = (Math.PI * 2.0) - num7; num11 > num9; num11 -= num7)
                     {
                         item = new UnitPoint
                         {
-                            X = Math.Cos(num11) * radius + xWhole,
-                            Y = Math.Sin(num11) * radius + yWhole
+                            X = (Math.Cos(num11) * radius) + xWhole,
+                            Y = (Math.Sin(num11) * radius) + yWhole
                         };
                         list.Add(item);
                     }
@@ -215,8 +215,8 @@ namespace SteelsCAM.CadCam
                     {
                         item = new UnitPoint
                         {
-                            X = Math.Cos(num12) * radius + xWhole,
-                            Y = Math.Sin(num12) * radius + yWhole
+                            X = (Math.Cos(num12) * radius) + xWhole,
+                            Y = (Math.Sin(num12) * radius) + yWhole
                         };
                         list.Add(item);
                     }
@@ -228,8 +228,8 @@ namespace SteelsCAM.CadCam
                 {
                     item = new UnitPoint
                     {
-                        X = Math.Cos(num13) * radius + xWhole,
-                        Y = Math.Sin(num13) * radius + yWhole
+                        X = (Math.Cos(num13) * radius) + xWhole,
+                        Y = (Math.Sin(num13) * radius) + yWhole
                     };
                     list.Add(item);
                 }
@@ -237,8 +237,8 @@ namespace SteelsCAM.CadCam
                 {
                     item = new UnitPoint
                     {
-                        X = Math.Cos(num14) * radius + xWhole,
-                        Y = Math.Sin(num14) * radius + yWhole
+                        X = (Math.Cos(num14) * radius) + xWhole,
+                        Y = (Math.Sin(num14) * radius) + yWhole
                     };
                     list.Add(item);
                 }
@@ -249,16 +249,16 @@ namespace SteelsCAM.CadCam
                 {
                     item = new UnitPoint
                     {
-                        X = Math.Cos(num15) * radius + xWhole,
-                        Y = Math.Sin(num15) * radius + yWhole
+                        X = (Math.Cos(num15) * radius) + xWhole,
+                        Y = (Math.Sin(num15) * radius) + yWhole
                     };
                     list.Add(item);
                 }
             }
             item = new UnitPoint
             {
-                X = Math.Cos(num9) * radius + xWhole,
-                Y = Math.Sin(num9) * radius + yWhole
+                X = (Math.Cos(num9) * radius) + xWhole,
+                Y = (Math.Sin(num9) * radius) + yWhole
             };
             list.Add(item);
             if (list.Count <= 2)
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
             double num16 = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
-            double num17 = CurveParam.Radius * CurveParam.Radius / num16 - CurveParam.Radius;
+            double num17 = (CurveParam.Radius * CurveParam.Radius / num16) - CurveParam.Radius;
             List<UnitPoint> list2 = [];
             int num18 = list.Count - 1;
             for (int i = 1; i < num18; i++)
@@ -313,8 +313,8 @@ namespace SteelsCAM.CadCam
             double num7 = num2 * (Math.PI / 180.0);
             UnitPoint item = new()
             {
-                X = Math.Cos(num6) * radius + xWhole,
-                Y = Math.Sin(num6) * radius + yWhole
+                X = (Math.Cos(num6) * radius) + xWhole,
+                Y = (Math.Sin(num6) * radius) + yWhole
             };
             list.Add(item);
             if (CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
@@ -325,17 +325,17 @@ namespace SteelsCAM.CadCam
                     {
                         item = new UnitPoint
                         {
-                            X = Math.Cos(num8) * radius + xWhole,
-                            Y = Math.Sin(num8) * radius + yWhole
+                            X = (Math.Cos(num8) * radius) + xWhole,
+                            Y = (Math.Sin(num8) * radius) + yWhole
                         };
                         list.Add(item);
                     }
-                    for (double num9 = Math.PI * 2.0 - num5; num9 > num7; num9 -= num5)
+                    for (double num9 = (Math.PI * 2.0) - num5; num9 > num7; num9 -= num5)
                     {
                         item = new UnitPoint
                         {
-                            X = Math.Cos(num9) * radius + xWhole,
-                            Y = Math.Sin(num9) * radius + yWhole
+                            X = (Math.Cos(num9) * radius) + xWhole,
+                            Y = (Math.Sin(num9) * radius) + yWhole
                         };
                         list.Add(item);
                     }
@@ -346,8 +346,8 @@ namespace SteelsCAM.CadCam
                     {
                         item = new UnitPoint
                         {
-                            X = Math.Cos(num10) * radius + xWhole,
-                            Y = Math.Sin(num10) * radius + yWhole
+                            X = (Math.Cos(num10) * radius) + xWhole,
+                            Y = (Math.Sin(num10) * radius) + yWhole
                         };
                         list.Add(item);
                     }
@@ -359,8 +359,8 @@ namespace SteelsCAM.CadCam
                 {
                     item = new UnitPoint
                     {
-                        X = Math.Cos(num11) * radius + xWhole,
-                        Y = Math.Sin(num11) * radius + yWhole
+                        X = (Math.Cos(num11) * radius) + xWhole,
+                        Y = (Math.Sin(num11) * radius) + yWhole
                     };
                     list.Add(item);
                 }
@@ -368,8 +368,8 @@ namespace SteelsCAM.CadCam
                 {
                     item = new UnitPoint
                     {
-                        X = Math.Cos(num12) * radius + xWhole,
-                        Y = Math.Sin(num12) * radius + yWhole
+                        X = (Math.Cos(num12) * radius) + xWhole,
+                        Y = (Math.Sin(num12) * radius) + yWhole
                     };
                     list.Add(item);
                 }
@@ -380,16 +380,16 @@ namespace SteelsCAM.CadCam
                 {
                     item = new UnitPoint
                     {
-                        X = Math.Cos(num13) * radius + xWhole,
-                        Y = Math.Sin(num13) * radius + yWhole
+                        X = (Math.Cos(num13) * radius) + xWhole,
+                        Y = (Math.Sin(num13) * radius) + yWhole
                     };
                     list.Add(item);
                 }
             }
             item = new UnitPoint
             {
-                X = Math.Cos(num7) * radius + xWhole,
-                Y = Math.Sin(num7) * radius + yWhole
+                X = (Math.Cos(num7) * radius) + xWhole,
+                Y = (Math.Sin(num7) * radius) + yWhole
             };
             list.Add(item);
             if (list.Count <= 2)
@@ -398,7 +398,7 @@ namespace SteelsCAM.CadCam
             }
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(list[1], list[2]);
             double num14 = PointHelper.Distance(unitPoint_, CurveParam.CenterPoint);
-            double num15 = CurveParam.Radius * CurveParam.Radius / num14 - CurveParam.Radius;
+            double num15 = (CurveParam.Radius * CurveParam.Radius / num14) - CurveParam.Radius;
             List<UnitPoint> list2 = [];
             int num16 = list.Count - 1;
             for (int i = 1; i < num16; i++)
@@ -446,10 +446,10 @@ namespace SteelsCAM.CadCam
             {
             }
             string text = string.Empty;
-            double num3 = ShapeParam.HasBevel() ? ShapeParam.Bevel.CAxisEndAngle : double.NaN;
+            _ = ShapeParam.HasBevel() ? ShapeParam.Bevel.CAxisEndAngle : double.NaN;
             if (ShapeParam.HasBevel())
             {
-                num3 = ShapeParam.Bevel.CAxisEndAngle;
+                double num3 = ShapeParam.Bevel.CAxisEndAngle;
                 text = ExportGCodeCommand.GetBevelString(ShapeParam.Bevel, num3, bevelCutting);
             }
             if (string.IsNullOrEmpty(text) && hasBevelLead && bevelCutting == BevelCuttingType.Side)
@@ -483,7 +483,7 @@ namespace SteelsCAM.CadCam
         public override double Area()
         {
             double sweepAngle = CurveParam.SweepAngle;
-            return CurveParam.Radius * CurveParam.Radius / 2.0 * (Math.PI / 180.0 * sweepAngle - Math.Sin(ConversionHelper.DegressToRadians(sweepAngle)));
+            return CurveParam.Radius * CurveParam.Radius / 2.0 * ((Math.PI / 180.0 * sweepAngle) - Math.Sin(ConversionHelper.DegressToRadians(sweepAngle)));
         }
 
         public override UnitPoint Minimum()

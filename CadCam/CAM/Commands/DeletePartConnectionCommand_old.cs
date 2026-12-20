@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.Command
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
             UnitPoint unitPoint_2 = default;
             ref UnitPoint reference = ref unitPoint_2;
-            reference = new UnitPoint(boundingRectangle.Left + boundingRectangle.Width / 2.0, boundingRectangle.Top + boundingRectangle.Height / 2.0);
+            reference = new UnitPoint(boundingRectangle.Left + (boundingRectangle.Width / 2.0), boundingRectangle.Top + (boundingRectangle.Height / 2.0));
             list_0.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.RotateShape(double_0, unitPoint_2);

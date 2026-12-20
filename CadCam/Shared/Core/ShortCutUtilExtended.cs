@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                if (!(!Path.GetExtension(string_0).Equals(".lnk", StringComparison.CurrentCultureIgnoreCase)))
+                if (!!Path.GetExtension(string_0).Equals(".lnk", StringComparison.CurrentCultureIgnoreCase))
                 {
                     FileStream fileStream = File.Open(string_0, FileMode.Open, FileAccess.Read);
                     using BinaryReader binaryReader = new(fileStream);

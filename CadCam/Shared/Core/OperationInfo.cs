@@ -56,6 +56,8 @@ namespace SteelsCAM.CadCam
                 CommonEnums.eOperationMode.Marking => 100,
                 CommonEnums.eOperationMode.OpenShape => 40,
                 CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.Loop or CommonEnums.eOperationMode.MicroJoint => 93,
+                CommonEnums.eOperationMode.CommonCutConsider => throw new NotImplementedException(),
+                CommonEnums.eOperationMode.CommoncutIgnore => throw new NotImplementedException(),
                 _ => 93,
             };
         }
@@ -77,7 +79,7 @@ namespace SteelsCAM.CadCam
 
         public bool IsApplicableForCutting()
         {
-            return mMode != CommonEnums.eOperationMode.CommoncutIgnore && mMode != CommonEnums.eOperationMode.MicroJoint;
+            return mMode is not CommonEnums.eOperationMode.CommoncutIgnore and not CommonEnums.eOperationMode.MicroJoint;
         }
     }
 }

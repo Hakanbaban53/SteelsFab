@@ -297,7 +297,7 @@ namespace SteelsCAM.CadCam
             for (int i = 0; i < count; i++)
             {
                 int index = (i + 1) % count;
-                num3 = PolyLineParam.PolylinePoints[i].X * PolyLineParam.PolylinePoints[index].Y - PolyLineParam.PolylinePoints[index].X * PolyLineParam.PolylinePoints[i].Y;
+                num3 = (PolyLineParam.PolylinePoints[i].X * PolyLineParam.PolylinePoints[index].Y) - (PolyLineParam.PolylinePoints[index].X * PolyLineParam.PolylinePoints[i].Y);
                 num += (PolyLineParam.PolylinePoints[i].X + PolyLineParam.PolylinePoints[index].X) * num3;
                 num2 += (PolyLineParam.PolylinePoints[i].Y + PolyLineParam.PolylinePoints[index].Y) * num3;
             }

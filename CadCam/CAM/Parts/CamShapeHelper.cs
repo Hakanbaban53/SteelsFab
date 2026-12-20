@@ -129,11 +129,7 @@ namespace SteelsCAM.CadCam
 
         private bool method_5(string string_0)
         {
-            if (string.IsNullOrEmpty(string_0))
-            {
-                return false;
-            }
-            return dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_0);
+            return !string.IsNullOrEmpty(string_0) && (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_0));
         }
 
         private static Class1182 method_6(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)

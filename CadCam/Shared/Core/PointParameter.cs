@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam
         [Browsable(false)]
         public UnitPoint Point
         {
-            get => new UnitPoint(mX, mY);
+            get => new(mX, mY);
             set
             {
                 mX = value.XWhole;

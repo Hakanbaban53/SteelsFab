@@ -33,19 +33,12 @@ namespace SteelsCAM.CadCam
                 {
                     UnitPoint start = move.Start * scale;
                     UnitPoint end = move.End * scale;
-                    IDrawObject shape;
-                    if (move.Center is not { } center)
-                    {
-                        shape = LineTool.GetLine(new LineParameter(start, end));
-                    }
-                    else
-                    {
-                        shape = move.IsCircle
+                    IDrawObject shape = move.Center is not { } center
+                        ? LineTool.GetLine(new LineParameter(start, end))
+                        : move.IsCircle
                             ? ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(center * scale, move.Radius * scale))
                             : CurveTool.GetCurve(new CurveParameter(center * scale, move.Radius * scale, start, end,
                             move.CounterClockwise ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW));
-                    }
-
                     if (contour.IsMarking)
                     {
                         shape.OperationMode.Mode = CommonEnums.eOperationMode.Marking;

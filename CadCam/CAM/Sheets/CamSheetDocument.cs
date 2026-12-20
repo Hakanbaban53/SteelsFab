@@ -90,18 +90,18 @@ namespace SteelsCAM.CadCam
             return !TrySize(width, height, out SizeF size)
                 ? throw new ArgumentOutOfRangeException(nameof(width), "Sheet dimensions must be finite and positive.")
                 : new CamSheetDocument(new SheetInfo
-            {
-                FileName = name,
-                SheetSize = size,
-                ReplicationCount = 1,
-                DistanceBetweenShapes = template?.sheet.DistanceBetweenShapes ?? SheetInfo.DefaultPartSpacing,
-                SheetMargins = CopyMargins(template?.Margins),
-                ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, true),
-                InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, false),
-                InactiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, false),
-                DimensionLayer = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, true)
-            })
-            { IsDirty = true };
+                {
+                    FileName = name,
+                    SheetSize = size,
+                    ReplicationCount = 1,
+                    DistanceBetweenShapes = template?.sheet.DistanceBetweenShapes ?? SheetInfo.DefaultPartSpacing,
+                    SheetMargins = CopyMargins(template?.Margins),
+                    ActiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, true),
+                    InformerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, false),
+                    InactiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, false),
+                    DimensionLayer = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, true)
+                })
+                { IsDirty = true };
         }
 
         public bool TryResize(double width, double height)

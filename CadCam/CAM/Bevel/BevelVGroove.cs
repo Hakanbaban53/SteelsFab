@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam
                         num4 = ConversionHelper.DegressToRadians(TopAngle);
                         double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, double_, config, mMScan, out cuttingSpeed);
                         num2 = method_0(double_, cuttingAmperage, mMScan);
-                        result = Math.Tan(num4) * (num3 + (workDistance - num2 + cuttingOffset2 / 2.0 * (Math.Cos(num4) - 1.0 * mMScan) / Math.Cos(num4))) - cuttingOffset2 / 2.0 + 1.0 * mMScan;
+                        result = (Math.Tan(num4) * (num3 + (workDistance - num2 + (cuttingOffset2 / 2.0 * (Math.Cos(num4) - (1.0 * mMScan)) / Math.Cos(num4))))) - (cuttingOffset2 / 2.0) + (1.0 * mMScan);
                         double topAngle = TopAngle;
                         if (topAngle >= 40.0 && cuttingAmperage < 260.0)
                         {
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam
                         num4 = ConversionHelper.DegressToRadians(BottomAngle);
                         double cuttingOffset2 = BevelOffset.GetCuttingOffset(num, double_, config, mMScan, out cuttingSpeed);
                         num2 = method_0(double_, cuttingAmperage, mMScan);
-                        result = Math.Tan(num4) * (workDistance - num2) + cuttingOffset2 / 2.0 / Math.Cos(num4) + 1.0 * mMScan;
+                        result = (Math.Tan(num4) * (workDistance - num2)) + (cuttingOffset2 / 2.0 / Math.Cos(num4)) + (1.0 * mMScan);
                         if (double_ > 40.0)
                         {
                             result += 0.5 * mMScan;
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam
                         calculatedOffset = result;
                         double num6 = num5 / Math.Tan(ConversionHelper.DegressToRadians(90.0 - double_));
                         result += num6 / 2.0;
-                        result = (result + 1.0 * mMScan) * 2.0;
+                        result = (result + (1.0 * mMScan)) * 2.0;
                         result -= cuttingOffset;
                         result /= 2.0;
                         num5 = BevelShapeHelper.GetSheetThicknessBasedOnCurrentCuttingSequence(this, bevelCuttingType, config.BevelSetting);
@@ -128,11 +128,11 @@ namespace SteelsCAM.CadCam
             double num = ConversionHelper.DegressToRadians(double_0);
             if (double_1 is 200.0 or 260.0)
             {
-                result = (!(double_0 < 48.0)) ? (Math.Cos(num) * (17.72 * double_2) - Math.Sin(num) * (14.46 * double_2)) : (Math.Cos(num) * (5.5 * double_2) - Math.Sin(num) * (3.5 * double_2));
+                result = (!(double_0 < 48.0)) ? ((Math.Cos(num) * (17.72 * double_2)) - (Math.Sin(num) * (14.46 * double_2))) : ((Math.Cos(num) * (5.5 * double_2)) - (Math.Sin(num) * (3.5 * double_2)));
             }
             else if (double_1 == 130.0)
             {
-                result = (!(double_0 < 41.5)) ? (Math.Cos(num) * (17.15 * double_2) - Math.Sin(num) * (14.1 * double_2)) : (Math.Cos(num) * (10.0 * double_2) - Math.Sin(num) * (6.0 * double_2));
+                result = (!(double_0 < 41.5)) ? ((Math.Cos(num) * (17.15 * double_2)) - (Math.Sin(num) * (14.1 * double_2))) : ((Math.Cos(num) * (10.0 * double_2)) - (Math.Sin(num) * (6.0 * double_2)));
             }
             return result;
         }

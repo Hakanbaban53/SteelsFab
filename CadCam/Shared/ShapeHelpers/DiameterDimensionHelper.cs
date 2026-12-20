@@ -102,15 +102,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             LineTool line2 = LineTool.GetLine(lineParameter_);
             if (num2 == 0.0)
             {
-                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X + textBoundingBox.Height / 2.0, line2.LineParam.EndPoint.Y + textBoundingBox.Height / 2.0);
+                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
             }
             else if (num2 == 90.0)
             {
-                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - textBoundingBox.Width / 2.0, line2.LineParam.EndPoint.Y + textBoundingBox.Height + textBoundingBox.Height / 2.0);
+                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), line2.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
             }
             else if (num2 == 180.0)
             {
-                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width + textBoundingBox.Height / 2.0), line2.LineParam.EndPoint.Y + textBoundingBox.Height / 2.0);
+                unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
             }
             textParameter.FirstPoint = unitPoint;
             list.Add(lineTool);

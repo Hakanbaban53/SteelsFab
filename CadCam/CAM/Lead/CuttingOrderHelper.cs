@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private class Class1566 : IComparer<UnitPoint>
+        private class Class1566(CommonEnums.LeadLocationStrategy leadLocationStrategy_1) : IComparer<UnitPoint>
         {
             [field: CompilerGenerated]
             private CommonEnums.LeadLocationStrategy LeadLocationStrategy_0
@@ -46,12 +46,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
-
-            public Class1566(CommonEnums.LeadLocationStrategy leadLocationStrategy_1)
-            {
-                LeadLocationStrategy_0 = leadLocationStrategy_1;
-            }
+            } = leadLocationStrategy_1;
 
             public int Compare(UnitPoint x, UnitPoint y)
             {
@@ -193,9 +188,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     CloseShapeTool closeShapeTool_0 = null;
                     foreach (CloseShapeTool item in list2.SelectMany(cAMShapeTool2 => from closeShapeTool in cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects
-                                                                                                     where closeShapeTool.BoundingBox.ContainsIn4Precision(camshapeTool_0.BoundingBox)
-                                                                                                     where closeShapeTool_0 == null || closeShapeTool_0.BoundingBox.ContainsIn4Precision(closeShapeTool.BoundingBox)
-                                                                                                     select closeShapeTool))
+                                                                                      where closeShapeTool.BoundingBox.ContainsIn4Precision(camshapeTool_0.BoundingBox)
+                                                                                      where closeShapeTool_0 == null || closeShapeTool_0.BoundingBox.ContainsIn4Precision(closeShapeTool.BoundingBox)
+                                                                                      select closeShapeTool))
                     {
                         closeShapeTool_0 = item;
                     }
@@ -232,9 +227,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     CloseShapeTool closeShapeTool_0 = null;
                     foreach (CloseShapeTool item2 in list.SelectMany(camshapeTool_0 => from closeShapeTool in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects
-                                                                                                      where closeShapeTool.BoundingBox.ContainsIn4Precision(shape.BoundingBox)
-                                                                                                      where closeShapeTool_0 == null || closeShapeTool_0.BoundingBox.ContainsIn4Precision(closeShapeTool.BoundingBox)
-                                                                                                      select closeShapeTool))
+                                                                                       where closeShapeTool.BoundingBox.ContainsIn4Precision(shape.BoundingBox)
+                                                                                       where closeShapeTool_0 == null || closeShapeTool_0.BoundingBox.ContainsIn4Precision(closeShapeTool.BoundingBox)
+                                                                                       select closeShapeTool))
                     {
                         closeShapeTool_0 = item2;
                     }
@@ -1533,36 +1528,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             };
         }
 
-        private static List<CloseShapeTool> smethod_17(IEnumerable<CloseShapeTool> ienumerable_0, Configuration configuration_0)
-        {
-            if (!ienumerable_0.Any())
-            {
-                return [.. ienumerable_0];
-            }
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-                {
-                    return [.. from closeShapeTool_0 in ienumerable_0
-                            orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round(), closeShapeTool_0.BoundingBox.Bottom.Round()
-                            select closeShapeTool_0];
-                }
-                return [.. from closeShapeTool_0 in ienumerable_0
-                        orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                        select closeShapeTool_0];
-            }
-            if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                return [.. from closeShapeTool_0 in ienumerable_0
-                        orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Top.Round()
-                        select closeShapeTool_0];
-            }
-            return [.. from closeShapeTool_0 in ienumerable_0
-                    orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                    orderby closeShapeTool_0.BoundingBox.Right.Round() descending
-                    select closeShapeTool_0];
-        }
-
         private static List<CloseShapeTool> smethod_18(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
         {
             if (!ienumerable_0.Any())
@@ -1591,253 +1556,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending
                     orderby closeShapeTool_0.BoundingBox.Right.Round() descending
                     select closeShapeTool_0];
-        }
-
-        private static List<CloseShapeTool> smethod_20(IEnumerable<CloseShapeTool> ienumerable_0, Configuration configuration_0)
-        {
-            if (!ienumerable_0.Any())
-            {
-                return [.. ienumerable_0];
-            }
-            List<CloseShapeTool> list2;
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-                {
-                    List<CloseShapeTool> list = [];
-                    list2 = [.. ienumerable_0];
-                    while (true)
-                    {
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                                 select closeShapeTool_0];
-                        if (list.Count == 0)
-                        {
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                        }
-                        while (true)
-                        {
-                            if (list2.Count > 0)
-                            {
-                                int num = 0;
-                                while (num < list2.Count)
-                                {
-                                    CloseShapeTool closeShapeTool = list2[0];
-                                    if (!(closeShapeTool.BoundingBox.Y < list[^1].BoundingBox.Y))
-                                    {
-                                        list.Add(closeShapeTool);
-                                        _ = list2.Remove(closeShapeTool);
-                                        num = -1;
-                                        num = 0;
-                                        continue;
-                                    }
-                                    goto IL_00f3;
-                                }
-                                if (list2.Count != 0)
-                                {
-                                    goto IL_00f3;
-                                }
-                            }
-                            return list;
-                        IL_00f3:
-                            list2 = [.. from closeShapeTool_0 in list2
-                                     orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                                     select closeShapeTool_0];
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                            for (int num2 = 0; num2 < list2.Count; num2 = 0)
-                            {
-                                CloseShapeTool closeShapeTool2 = list2[0];
-                                if (closeShapeTool2.BoundingBox.Bottom > list[^1].BoundingBox.Bottom)
-                                {
-                                    goto end_IL_01b2;
-                                }
-                                list.Add(closeShapeTool2);
-                                _ = list2.Remove(closeShapeTool2);
-                                num2 = -1;
-                            }
-                            continue;
-                        end_IL_01b2:
-                            break;
-                        }
-                    }
-                }
-                List<CloseShapeTool> list3 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                             select closeShapeTool_0];
-                    if (list3.Count == 0)
-                    {
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                    }
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num3 = 0;
-                            while (num3 < list2.Count)
-                            {
-                                CloseShapeTool closeShapeTool3 = list2[0];
-                                if (!(closeShapeTool3.BoundingBox.Y > list3[^1].BoundingBox.Y))
-                                {
-                                    list3.Add(closeShapeTool3);
-                                    _ = list2.Remove(closeShapeTool3);
-                                    num3 = -1;
-                                    num3 = 0;
-                                    continue;
-                                }
-                                goto IL_02b9;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_02b9;
-                            }
-                        }
-                        return list3;
-                    IL_02b9:
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                                 select closeShapeTool_0];
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num4 = 0; num4 < list2.Count; num4 = 0)
-                        {
-                            CloseShapeTool closeShapeTool4 = list2[0];
-                            if (closeShapeTool4.BoundingBox.Bottom < list3[^1].BoundingBox.Bottom)
-                            {
-                                goto end_IL_037c;
-                            }
-                            list3.Add(closeShapeTool4);
-                            _ = list2.Remove(closeShapeTool4);
-                            num4 = -1;
-                        }
-                        continue;
-                    end_IL_037c:
-                        break;
-                    }
-                }
-            }
-            if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                List<CloseShapeTool> list4 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Top.Round()
-                             select closeShapeTool_0];
-                    list4.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num5 = 0;
-                            while (num5 < list2.Count)
-                            {
-                                CloseShapeTool closeShapeTool5 = list2[0];
-                                if (!(closeShapeTool5.BoundingBox.Y < list4[^1].BoundingBox.Y))
-                                {
-                                    list4.Add(closeShapeTool5);
-                                    _ = list2.Remove(closeShapeTool5);
-                                    num5 = -1;
-                                    num5 = 0;
-                                    continue;
-                                }
-                                goto IL_0483;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_0483;
-                            }
-                        }
-                        return list4;
-                    IL_0483:
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                                 select closeShapeTool_0];
-                        list4.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num6 = 0; num6 < list2.Count; num6 = 0)
-                        {
-                            CloseShapeTool closeShapeTool6 = list2[0];
-                            if (closeShapeTool6.BoundingBox.Bottom > list4[^1].BoundingBox.Bottom)
-                            {
-                                goto end_IL_0546;
-                            }
-                            list4.Add(closeShapeTool6);
-                            _ = list2.Remove(closeShapeTool6);
-                            num6 = -1;
-                        }
-                        continue;
-                    end_IL_0546:
-                        break;
-                    }
-                }
-            }
-            List<CloseShapeTool> list5 = [];
-            list2 = [.. ienumerable_0];
-            while (true)
-            {
-                list2 = [.. from closeShapeTool_0 in list2
-                         orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Bottom.Round() descending
-                         select closeShapeTool_0];
-                if (list5.Count == 0)
-                {
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                }
-                while (true)
-                {
-                    if (list2.Count > 0)
-                    {
-                        int num7 = 0;
-                        while (num7 < list2.Count)
-                        {
-                            CloseShapeTool closeShapeTool7 = list2[0];
-                            if (!(closeShapeTool7.BoundingBox.Y > list5[^1].BoundingBox.Y))
-                            {
-                                list5.Add(closeShapeTool7);
-                                _ = list2.Remove(closeShapeTool7);
-                                num7 = -1;
-                                num7 = 0;
-                                continue;
-                            }
-                            goto IL_064e;
-                        }
-                        if (list2.Count != 0)
-                        {
-                            goto IL_064e;
-                        }
-                    }
-                    return list5;
-                IL_064e:
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Top.Round()
-                             select closeShapeTool_0];
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    for (int num8 = 0; num8 < list2.Count; num8 = 0)
-                    {
-                        CloseShapeTool closeShapeTool8 = list2[0];
-                        if (closeShapeTool8.BoundingBox.Bottom < list5[^1].BoundingBox.Bottom)
-                        {
-                            goto end_IL_0711;
-                        }
-                        list5.Add(closeShapeTool8);
-                        _ = list2.Remove(closeShapeTool8);
-                        num8 = -1;
-                    }
-                    continue;
-                end_IL_0711:
-                    break;
-                }
-            }
         }
 
         public static List<CloseShapeTool> SetCloseShapesAsStrategy2(CommonEnums.AxisDirection axisDirection0, CommonEnums.AxisDirection axisDirection1, IEnumerable<CloseShapeTool> ienumerable0)
@@ -2087,35 +1805,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static List<CloseShapeTool> smethod_21(IEnumerable<CloseShapeTool> ienumerable_0, Configuration configuration_0)
-        {
-            if (!ienumerable_0.Any())
-            {
-                return [.. ienumerable_0];
-            }
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-                {
-                    return [.. from closeShapeTool_0 in ienumerable_0
-                            orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Right.Round(), closeShapeTool_0.BoundingBox.Bottom.Round()
-                            select closeShapeTool_0];
-                }
-                return [.. from closeShapeTool_0 in ienumerable_0
-                        orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Right.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                        select closeShapeTool_0];
-            }
-            if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                return [.. from closeShapeTool_0 in ienumerable_0
-                        orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Bottom.Round()
-                        select closeShapeTool_0];
-            }
-            return [.. from closeShapeTool_0 in ienumerable_0
-                    orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round()
-                    select closeShapeTool_0];
-        }
-
         private static List<CloseShapeTool> smethod_22(CommonEnums.AxisDirection axisDirection_0, CommonEnums.AxisDirection axisDirection_1, IEnumerable<CloseShapeTool> ienumerable_0)
         {
             if (!ienumerable_0.Any())
@@ -2143,253 +1832,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return [.. from closeShapeTool_0 in ienumerable_0
                     orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending, closeShapeTool_0.BoundingBox.Left.Round(), closeShapeTool_0.BoundingBox.Top.Round()
                     select closeShapeTool_0];
-        }
-
-        private static List<CloseShapeTool> smethod_24(IEnumerable<CloseShapeTool> ienumerable_0, Configuration configuration_0)
-        {
-            if (!ienumerable_0.Any())
-            {
-                return [.. ienumerable_0];
-            }
-            List<CloseShapeTool> list2;
-            if (configuration_0.XAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-                {
-                    List<CloseShapeTool> list = [];
-                    list2 = [.. ienumerable_0];
-                    while (true)
-                    {
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Left.Round()
-                                 select closeShapeTool_0];
-                        if (list.Count == 0)
-                        {
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                        }
-                        while (true)
-                        {
-                            if (list2.Count > 0)
-                            {
-                                int num = 0;
-                                while (num < list2.Count)
-                                {
-                                    CloseShapeTool closeShapeTool = list2[0];
-                                    if (!(closeShapeTool.BoundingBox.X < list[^1].BoundingBox.X))
-                                    {
-                                        list.Add(closeShapeTool);
-                                        _ = list2.Remove(closeShapeTool);
-                                        num = -1;
-                                        num = 0;
-                                        continue;
-                                    }
-                                    goto IL_00f3;
-                                }
-                                if (list2.Count != 0)
-                                {
-                                    goto IL_00f3;
-                                }
-                            }
-                            return list;
-                        IL_00f3:
-                            list2 = [.. from closeShapeTool_0 in list2
-                                     orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round() descending
-                                     select closeShapeTool_0];
-                            list.Add(list2[0]);
-                            list2.RemoveAt(0);
-                            for (int num2 = 0; num2 < list2.Count; num2 = 0)
-                            {
-                                CloseShapeTool closeShapeTool2 = list2[0];
-                                if (closeShapeTool2.BoundingBox.Right > list[^1].BoundingBox.Right)
-                                {
-                                    goto end_IL_01b2;
-                                }
-                                list.Add(closeShapeTool2);
-                                _ = list2.Remove(closeShapeTool2);
-                                num2 = -1;
-                            }
-                            continue;
-                        end_IL_01b2:
-                            break;
-                        }
-                    }
-                }
-                List<CloseShapeTool> list3 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Left.Round()
-                             select closeShapeTool_0];
-                    if (list3.Count == 0)
-                    {
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                    }
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num3 = 0;
-                            while (num3 < list2.Count)
-                            {
-                                CloseShapeTool closeShapeTool3 = list2[0];
-                                if (!(closeShapeTool3.BoundingBox.X < list3[^1].BoundingBox.X))
-                                {
-                                    list3.Add(closeShapeTool3);
-                                    _ = list2.Remove(closeShapeTool3);
-                                    num3 = -1;
-                                    num3 = 0;
-                                    continue;
-                                }
-                                goto IL_02b9;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_02b9;
-                            }
-                        }
-                        return list3;
-                    IL_02b9:
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending
-                                 select closeShapeTool_0];
-                        list3.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num4 = 0; num4 < list2.Count; num4 = 0)
-                        {
-                            CloseShapeTool closeShapeTool4 = list2[0];
-                            if (closeShapeTool4.BoundingBox.Right > list3[^1].BoundingBox.Right)
-                            {
-                                goto end_IL_037c;
-                            }
-                            list3.Add(closeShapeTool4);
-                            _ = list2.Remove(closeShapeTool4);
-                            num4 = -1;
-                        }
-                        continue;
-                    end_IL_037c:
-                        break;
-                    }
-                }
-            }
-            if (configuration_0.YAxisDirection == CommonEnums.AxisDirection.Positive)
-            {
-                List<CloseShapeTool> list4 = [];
-                list2 = [.. ienumerable_0];
-                while (true)
-                {
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Right.Round() descending
-                             select closeShapeTool_0];
-                    list4.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    while (true)
-                    {
-                        if (list2.Count > 0)
-                        {
-                            int num5 = 0;
-                            while (num5 < list2.Count)
-                            {
-                                CloseShapeTool closeShapeTool5 = list2[0];
-                                if (!(closeShapeTool5.BoundingBox.Right > list4[^1].BoundingBox.Right))
-                                {
-                                    list4.Add(closeShapeTool5);
-                                    _ = list2.Remove(closeShapeTool5);
-                                    num5 = -1;
-                                    num5 = 0;
-                                    continue;
-                                }
-                                goto IL_0483;
-                            }
-                            if (list2.Count != 0)
-                            {
-                                goto IL_0483;
-                            }
-                        }
-                        return list4;
-                    IL_0483:
-                        list2 = [.. from closeShapeTool_0 in list2
-                                 orderby closeShapeTool_0.BoundingBox.Top.Round(), closeShapeTool_0.BoundingBox.Left.Round()
-                                 select closeShapeTool_0];
-                        list4.Add(list2[0]);
-                        list2.RemoveAt(0);
-                        for (int num6 = 0; num6 < list2.Count; num6 = 0)
-                        {
-                            CloseShapeTool closeShapeTool6 = list2[0];
-                            if (closeShapeTool6.BoundingBox.X < list4[^1].BoundingBox.X)
-                            {
-                                goto end_IL_0546;
-                            }
-                            list4.Add(closeShapeTool6);
-                            _ = list2.Remove(closeShapeTool6);
-                            num6 = -1;
-                        }
-                        continue;
-                    end_IL_0546:
-                        break;
-                    }
-                }
-            }
-            List<CloseShapeTool> list5 = [];
-            list2 = [.. ienumerable_0];
-            while (true)
-            {
-                list2 = [.. from closeShapeTool_0 in list2
-                         orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Right.Round() descending
-                         select closeShapeTool_0];
-                if (list5.Count == 0)
-                {
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                }
-                while (true)
-                {
-                    if (list2.Count > 0)
-                    {
-                        int num7 = 0;
-                        while (num7 < list2.Count)
-                        {
-                            CloseShapeTool closeShapeTool7 = list2[0];
-                            if (!(closeShapeTool7.BoundingBox.Right > list5[^1].BoundingBox.Right))
-                            {
-                                list5.Add(closeShapeTool7);
-                                _ = list2.Remove(closeShapeTool7);
-                                num7 = -1;
-                                num7 = 0;
-                                continue;
-                            }
-                            goto IL_064e;
-                        }
-                        if (list2.Count != 0)
-                        {
-                            goto IL_064e;
-                        }
-                    }
-                    return list5;
-                IL_064e:
-                    list2 = [.. from closeShapeTool_0 in list2
-                             orderby closeShapeTool_0.BoundingBox.Bottom.Round() descending, closeShapeTool_0.BoundingBox.Left.Round()
-                             select closeShapeTool_0];
-                    list5.Add(list2[0]);
-                    list2.RemoveAt(0);
-                    for (int num8 = 0; num8 < list2.Count; num8 = 0)
-                    {
-                        CloseShapeTool closeShapeTool8 = list2[0];
-                        if (closeShapeTool8.BoundingBox.X < list5[^1].BoundingBox.X)
-                        {
-                            goto end_IL_0711;
-                        }
-                        list5.Add(closeShapeTool8);
-                        _ = list2.Remove(closeShapeTool8);
-                        num8 = -1;
-                    }
-                    continue;
-                end_IL_0711:
-                    break;
-                }
-            }
         }
 
         public static List<CloseShapeTool> SetCloseShapesAsStrategy4(CommonEnums.AxisDirection axisDirection0, CommonEnums.AxisDirection axisDirection1, IEnumerable<CloseShapeTool> ienumerable0)
@@ -2968,11 +2410,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     return unitPoint_;
                                 }
                                 pointOnCurveAtAngle = (!(PointHelper.Distance(item2.LineParam.StartPoint, unitPoint_) < PointHelper.Distance(item2.LineParam.StartPoint, unitPoint_2))) ? unitPoint_2 : unitPoint_;
-                                if (startPoint.EqualsInPrecision(pointOnCurveAtAngle, double_))
-                                {
-                                    return startPoint;
-                                }
-                                return endPoint.EqualsInPrecision(pointOnCurveAtAngle, double_) ? endPoint : pointOnCurveAtAngle;
+                                return startPoint.EqualsInPrecision(pointOnCurveAtAngle, double_)
+                                    ? startPoint
+                                    : endPoint.EqualsInPrecision(pointOnCurveAtAngle, double_) ? endPoint : pointOnCurveAtAngle;
                             }
                             return unitPoint_;
                         }
@@ -2980,11 +2420,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     return UnitPoint.Empty;
                 }
-                if (startPoint.EqualsInPrecision(pointOnCurveAtAngle, double_))
-                {
-                    return startPoint;
-                }
-                return endPoint.EqualsInPrecision(pointOnCurveAtAngle, double_) ? endPoint : pointOnCurveAtAngle;
+                return startPoint.EqualsInPrecision(pointOnCurveAtAngle, double_)
+                    ? startPoint
+                    : endPoint.EqualsInPrecision(pointOnCurveAtAngle, double_) ? endPoint : pointOnCurveAtAngle;
             }
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle)
             {
@@ -3320,7 +2758,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static Tuple<double, LineTool> smethod_49(CommonEnums.LeadLocationStrategy leadLocationStrategy_0, RectangleF rectangleF_0)
         {
-            double double_ = Math.Sqrt(rectangleF_0.Width * rectangleF_0.Width + rectangleF_0.Height * rectangleF_0.Height);
+            double double_ = Math.Sqrt((rectangleF_0.Width * rectangleF_0.Width) + (rectangleF_0.Height * rectangleF_0.Height));
             UnitPoint unitPoint = UnitPoint.Empty;
             UnitPoint p = UnitPoint.Empty;
             double item = 0.0;

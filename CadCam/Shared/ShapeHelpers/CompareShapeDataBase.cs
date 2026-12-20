@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class CompareShapeDataBase
+    public class CompareShapeDataBase(IDrawObject idrawObject1, int int1)
     {
         [field: CompilerGenerated]
         public IDrawObject DrawingObject
@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = idrawObject1;
 
         [field: CompilerGenerated]
         public int Index
@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = int1;
 
         [field: CompilerGenerated]
         public CompareShapeDataBase Next
@@ -26,12 +26,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public CompareShapeDataBase(IDrawObject idrawObject1, int int1)
-        {
-            DrawingObject = idrawObject1;
-            Index = int1;
         }
     }
 }

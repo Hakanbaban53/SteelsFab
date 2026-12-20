@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Key = Avalonia.Input.Key;
-using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -767,18 +765,6 @@ namespace SteelsCAM.CadCam.Command
             if (CurrentCanvas is CadCanvas)
             {
                 CaptureSnapPoint = true;
-            }
-        }
-
-        private void method_12()
-        {
-            double num = LineHelper.LineAngleR(unitPoint_3, unitPoint_4, 0.0);
-            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(unitPoint_3, num, 1.0, bool0: false);
-            while (LineHelper.IsPointInLine(unitPoint_3, unitPoint_4, unitPoint_, CommonConstants.PointTolerance))
-            {
-                method_8(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, unitPoint_);
-                unitPoint_3 = unitPoint_;
-                unitPoint_ = HitUtil.LineEndpointFloating(unitPoint_3, num, 1.0, bool0: false);
             }
         }
 

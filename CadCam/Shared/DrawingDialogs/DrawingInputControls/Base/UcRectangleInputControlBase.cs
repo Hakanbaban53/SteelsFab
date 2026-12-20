@@ -43,29 +43,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         protected virtual bool CanMoveFocusFromStartPointX(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || unitPointProperty_0.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromStartPointY(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || StartPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !StartPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual bool CanMoveFocusFromWidth(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox0))
-            {
-                return false;
-            }
-            return (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Unlocked || RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked) && !RectangleWidth.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
+            return IsLostFocusEligible(textBox0) && (RectangleWidth.Status == CommandEnums.InputPropertyStatus.Unlocked || RectangleWidth.Status == CommandEnums.InputPropertyStatus.Locked) && !RectangleWidth.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
         protected virtual void OnStartPointXLostFocus(TextBox textBox0)

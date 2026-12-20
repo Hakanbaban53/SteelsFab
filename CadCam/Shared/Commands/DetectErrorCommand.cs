@@ -133,11 +133,11 @@ namespace SteelsCAM.CadCam.Command
             return !shape.IsProductionGeometry || shape.OperationMode.Mode != CommonEnums.eOperationMode.Cutting
                 ? []
                 : shape switch
-            {
-                JoinTool join => join.JointToolParameter.DrawingObjects.SelectMany(ContourMembers),
-                InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(ContourMembers),
-                _ => [shape]
-            };
+                {
+                    JoinTool join => join.JointToolParameter.DrawingObjects.SelectMany(ContourMembers),
+                    InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(ContourMembers),
+                    _ => [shape]
+                };
         }
 
         private void ReplaceMarkers(List<IDrawObject> source, bool selectedOnly, List<ContourErrorTool> markers)

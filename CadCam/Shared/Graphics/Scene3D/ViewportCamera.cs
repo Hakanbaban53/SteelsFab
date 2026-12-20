@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Scene3D
             float scale = (float)Math.Pow(2.5, Math.Clamp(delta, -0.5, 0.5));
             return this with
             {
-                Position = anchor + (Position - anchor) * scale,
+                Position = anchor + ((Position - anchor) * scale),
                 Look = Look * scale,
                 OrthographicWidth = OrthographicWidth * scale
             };
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 return this;
             }
 
-            double fieldOfView = Math.Clamp(FieldOfView * (1 + delta / 2), 10, 140);
+            double fieldOfView = Math.Clamp(FieldOfView * (1 + (delta / 2)), 10, 140);
             Vector3 direction = Look * (float)(Math.Tan(FieldOfView * Math.PI / 360) / Math.Tan(fieldOfView * Math.PI / 360));
             return this with { Position = Target - direction, Look = direction, FieldOfView = fieldOfView };
         }
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.Scene3D
             double scale = Math.Max(area.Width / viewport.Width, area.Height / viewport.Height);
             (Vector3 origin, Vector3 ray) = Projection(viewport).Ray(area.Center);
             Vector3 forward = Vector3.Normalize(Look);
-            Vector3 target = origin + ray * (Vector3.Dot(Target - origin, forward) / Vector3.Dot(ray, forward));
+            Vector3 target = origin + (ray * (Vector3.Dot(Target - origin, forward) / Vector3.Dot(ray, forward)));
             if (OrthographicWidth > 0)
             {
                 return this with { Position = target - Look, OrthographicWidth = OrthographicWidth * scale };
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 ? OrthographicWidth
                 : 2 * Math.Tan(FieldOfView * Math.PI / 360) * Math.Max(Near, Vector3.Dot(anchor - Position, forward));
             float scale = (float)(width / viewport.Width);
-            return this with { Position = Position + ((float)-delta.X * right + (float)delta.Y * up) * scale };
+            return this with { Position = Position + ((((float)-delta.X * right) + ((float)delta.Y * up)) * scale) };
         }
 
         internal ViewportCamera Fit(Vector3 center, double radius, Size viewport)
@@ -151,7 +151,7 @@ namespace SteelsCAM.CadCam.Scene3D
                     }
                 }
             }
-            return float.IsFinite(closest) ? origin + closest * direction : null;
+            return float.IsFinite(closest) ? origin + (closest * direction) : null;
         }
     }
 }

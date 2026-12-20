@@ -105,8 +105,7 @@ namespace SteelsCAM.Data.Storage
                     {
                         throw new DBConcurrencyException($"Material catalog record {name}, {id} no longer exists.");
                     }
-                    object[] values = source.Table.Columns.Cast<DataColumn>()
-                        .Select(column => original?[column.ColumnName] ?? DBNull.Value).ToArray();
+                    object[] values = [.. source.Table.Columns.Cast<DataColumn>().Select(column => original?[column.ColumnName] ?? DBNull.Value)];
                     values[key.Ordinal] = id;
                     if (old != null)
                     {
@@ -220,12 +219,9 @@ namespace SteelsCAM.Data.Storage
                     ("MaterialAlternativeLeadSettings", "MaterialThicknessId") => "MaterialThickness",
                 _ => null
             };
-            if (parent == null)
-            {
-                return value;
-            }
-
-            return assigned.TryGetValue((parent, id), out long assignedId)
+            return parent == null
+                ? value
+                : assigned.TryGetValue((parent, id), out long assignedId)
                 ? (object)assignedId
                 : throw new InvalidOperationException($"Save the parent material record for {table}.{column}.");
         }
@@ -301,12 +297,7 @@ namespace SteelsCAM.Data.Storage
                 return cell.GetDouble();
             }
 
-            if (type == typeof(bool))
-            {
-                return cell.GetBoolean();
-            }
-
-            return type == typeof(string) ? cell.GetString() : cell.Deserialize(type);
+            return type == typeof(bool) ? cell.GetBoolean() : type == typeof(string) ? cell.GetString() : cell.Deserialize(type);
         }
 
         private sealed class ChangeDocument

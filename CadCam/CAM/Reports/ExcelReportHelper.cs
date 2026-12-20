@@ -63,14 +63,9 @@ namespace SteelsCAM.CadCam
                 bool_0 = smethod_0(pdfExportSettings0);
                 for (int i = 0; i < nestingReport0.Content.Count; i++)
                 {
-                    if (!pdfExportSettings0.ShowTotalCutList && !pdfExportSettings0.ShowTotalJobList)
-                    {
-                        _ = i == 0 ? class2230_0.method_1(bool_0: true) : class2230_0.method_4();
-                    }
-                    else
-                    {
-                        _ = class2230_0.method_4();
-                    }
+                    _ = !pdfExportSettings0.ShowTotalCutList && !pdfExportSettings0.ShowTotalJobList
+                        ? i == 0 ? class2230_0.method_1(bool_0: true) : class2230_0.method_4()
+                        : class2230_0.method_4();
                     nestingReport0.Headers[i].FileName = nestingReport0.Content[i].EssiFileName;
                     method_4(nestingReport0.Headers[i], nestingReport0.Content[i], sheetData);
                     method_6(nestingReport0.Content[i], sheetData, pdfExportSettings0);
@@ -1844,11 +1839,7 @@ namespace SteelsCAM.CadCam
 
         private static bool smethod_0(PdfExportSettings pdfExportSettings_0)
         {
-            if (pdfExportSettings_0.SavePdfSeparately)
-            {
-                return true;
-            }
-            return !pdfExportSettings_0.ShowTotalCutList && !pdfExportSettings_0.ShowTotalJobList;
+            return pdfExportSettings_0.SavePdfSeparately || !pdfExportSettings_0.ShowTotalCutList && !pdfExportSettings_0.ShowTotalJobList;
         }
 
         private void method_11(NestingReport nestingReport_0, SheetData sheetData_0, bool bool_1)

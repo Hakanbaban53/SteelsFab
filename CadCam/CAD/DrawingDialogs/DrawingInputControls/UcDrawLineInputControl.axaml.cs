@@ -154,7 +154,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                     {
                         return mousePoint;
                     }
-                    if (drawingObject.ShapeParam is not LineParameter lineParameter)
+
+                    if (drawingObject.ShapeParam is not LineParameter)
                     {
                         return mousePoint;
                     }

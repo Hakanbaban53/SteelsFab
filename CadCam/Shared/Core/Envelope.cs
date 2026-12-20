@@ -95,11 +95,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (double_5 < Y1 - double_6)
-            {
-                return false;
-            }
-            return double_4 <= X2 + double_6 && double_5 <= Y2 + double_6;
+            return double_5 >= Y1 - double_6 && double_4 <= X2 + double_6 && double_5 <= Y2 + double_6;
         }
 
         public void Offset(double double4, double double5)

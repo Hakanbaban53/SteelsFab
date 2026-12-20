@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circle, lightLineParameter_0, tolerance, ref iP, ref iP2, ref ciP, ref ciP2))
                 {
                     case 0:
-                        return new List<UnitPoint>();
+                        return [];
                     case 1:
                         list.Add(iP);
                         break;

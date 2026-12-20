@@ -406,11 +406,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         private static bool method_13(ICanvasLayer icanvasLayer_0)
         {
-            if (icanvasLayer_0 != null)
-            {
-                return icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty;
-            }
-            return false;
+            return icanvasLayer_0 != null && (icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty);
         }
 
         private void method_14()

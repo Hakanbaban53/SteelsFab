@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 smethod_5();
                 SetOffsetFailedProperty(closeShapeTool_0, bool3: false);
                 double cuttingOffset = CurrentCanvas.ConfigurationSettings.CuttingOffset;
-                bool isInsideOffset = closeShapeTool_0.IsOuterShape ? true : false;
+                bool isInsideOffset = closeShapeTool_0.IsOuterShape;
                 CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
                 smethod_13(closeShapeTool2);
                 GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurves(closeShapeTool2);
@@ -208,7 +208,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 switch (bevelCuttingType_0)
                 {
                     case BevelCuttingType.Top:
-                        bool_4 = closeShapeTool_0.IsOuterShape ? true : false;
+                        bool_4 = closeShapeTool_0.IsOuterShape;
                         break;
                     case BevelCuttingType.Bottom:
                         bool_4 = !closeShapeTool_0.IsOuterShape;
@@ -406,7 +406,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (double1 != 0.0)
                 {
-                    double0 /= Math.Cos(ConversionHelper.DegressToRadians(double1 + 5.0 * double3 * ((double1 > 50.0) ? (1.0 * double3) : 0.0)));
+                    double0 /= Math.Cos(ConversionHelper.DegressToRadians(double1 + (5.0 * double3 * ((double1 > 50.0) ? (1.0 * double3) : 0.0))));
                     DataRow[] array = MaterialThicknessDetails.Select("Thickness > " + double0.ToString(CultureInfo.InvariantCulture));
                     if (array != null && array.Length != 0)
                     {
@@ -721,7 +721,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     });
                     smethod_5();
                     SetOffsetFailedProperty(closeShapeTool_0, bool3: false);
-                    bool isInsideOffset = closeShapeTool_0.IsOuterShape ? true : false;
+                    bool isInsideOffset = closeShapeTool_0.IsOuterShape;
                     CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
                     CloseShapeTool closeShapeTool2 = null;
                     if (bool_0)
@@ -743,7 +743,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     bool bool_4 = false;
                     if (bevelCuttingType_0 == BevelCuttingType.Top)
                     {
-                        bool_4 = closeShapeTool_0.IsOuterShape ? true : false;
+                        bool_4 = closeShapeTool_0.IsOuterShape;
                     }
                     else if (bevelCuttingType_0 == BevelCuttingType.Bottom)
                     {

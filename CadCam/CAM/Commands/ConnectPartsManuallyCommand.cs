@@ -110,19 +110,28 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private CAMShapeTool CamShapeTool2 { [CompilerGenerated]
+        private CAMShapeTool CamShapeTool2
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        private IDrawObject Object1 { [CompilerGenerated]
+        private IDrawObject Object1
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        private IDrawObject Object2 { [CompilerGenerated]
+        private IDrawObject Object2
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         private UnitPoint PointOnShape1
         {
@@ -313,7 +322,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange(new List<ConnectionData>(camshapeTool_3.CAMShapeParam.ConnectionDataContainer.ConnectionsList));
+                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. camshapeTool_3.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
                 }
             }
             if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
@@ -1165,11 +1174,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool smethod_1(IDrawObject idrawObject_4)
         {
-            if (!idrawObject_4.ShapeParam.IsGeneratedObject())
-            {
-                return false;
-            }
-            return idrawObject_4 is CurveTool || idrawObject_4 is ArcTool;
+            return idrawObject_4.ShapeParam.IsGeneratedObject() && (idrawObject_4 is CurveTool || idrawObject_4 is ArcTool);
         }
 
         private async Task<bool> method_21(UnitPoint unitPoint_5)
@@ -1549,7 +1554,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange(new List<ConnectionData>(camshapeTool3.CAMShapeParam.ConnectionDataContainer.ConnectionsList));
+                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. camshapeTool3.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
                 }
             }
             if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
@@ -2091,7 +2096,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange(new List<ConnectionData>(camshapeTool_3.CAMShapeParam.ConnectionDataContainer.ConnectionsList));
+                    cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. camshapeTool_3.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
                 }
             }
             if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())

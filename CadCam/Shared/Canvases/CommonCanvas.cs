@@ -258,14 +258,20 @@ namespace SteelsCAM.CadCam.Canvases
         }
 
         [field: CompilerGenerated]
-        public bool IsAnySnapPointActive { [CompilerGenerated]
+        public bool IsAnySnapPointActive
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            private set; }
+            private set;
+        }
 
         [field: CompilerGenerated]
-        public ISnapPoint SuggestedSnapPoint { [CompilerGenerated]
+        public ISnapPoint SuggestedSnapPoint
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public SelectionRectangle SelectionRectangle
         {
@@ -273,9 +279,12 @@ namespace SteelsCAM.CadCam.Canvases
         }
 
         [field: CompilerGenerated]
-        public CommonEnums.eOperationStatus CurrentOperationStatus { [CompilerGenerated]
+        public CommonEnums.eOperationStatus CurrentOperationStatus
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public CoOrdinateHelper CoOrdinateSys => MCoOrdinateSystem;
 
@@ -308,9 +317,12 @@ namespace SteelsCAM.CadCam.Canvases
         public RectangleF CanvasRect => new(0.0, 0.0, MCanvasSize.Width, MCanvasSize.Height);
 
         [field: CompilerGenerated]
-        public string NestingGroupId { [CompilerGenerated]
+        public string NestingGroupId
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public RectangleF ViewPort
         {
@@ -1373,13 +1385,9 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return smethod_6(objectForCorrectContour_0, objectForCorrectContour_1);
             }
-            if (objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine)
-            {
-                return smethod_6(objectForCorrectContour_1, objectForCorrectContour_0);
-            }
-            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc
-                ? smethod_4(objectForCorrectContour_0, objectForCorrectContour_1)
-                : false;
+            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
+                ? smethod_6(objectForCorrectContour_1, objectForCorrectContour_0)
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc && smethod_4(objectForCorrectContour_0, objectForCorrectContour_1);
         }
 
         private static bool smethod_4(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
@@ -1735,7 +1743,7 @@ namespace SteelsCAM.CadCam.Canvases
             if (list.Count > 0)
             {
                 rectangleLight = RectangleHelper.GetBoundingRectangleLight(list);
-                empty = new UnitPoint(rectangleLight.Left + rectangleLight.Width / 2.0, rectangleLight.Top + rectangleLight.Height / 2.0);
+                empty = new UnitPoint(rectangleLight.Left + (rectangleLight.Width / 2.0), rectangleLight.Top + (rectangleLight.Height / 2.0));
                 if (isReverseRotate)
                 {
                     MCommandHelper.HandleRotate(0.0 - Common.RotationAngle, empty, list);
@@ -1758,7 +1766,7 @@ namespace SteelsCAM.CadCam.Canvases
                 return;
             }
             rectangleLight = RectangleHelper.GetBoundingRectangleLight(list);
-            empty = new UnitPoint(rectangleLight.Left + rectangleLight.Width / 2.0, rectangleLight.Top + rectangleLight.Height / 2.0);
+            empty = new UnitPoint(rectangleLight.Left + (rectangleLight.Width / 2.0), rectangleLight.Top + (rectangleLight.Height / 2.0));
             if (isReverseRotate)
             {
                 MCommandHelper.HandleRotate(0.0 - Common.RotationAngle, empty, list);
@@ -2132,7 +2140,11 @@ namespace SteelsCAM.CadCam.Canvases
 
             string title = CommonFunction.GetUIMessage("DXF_FILE_IMPORT");
             using CancellationTokenSource cancellation = new();
-            void cancel(object? _1, EventArgs _2) => cancellation.Cancel();
+            void cancel(object? _1, EventArgs _2)
+            {
+                cancellation.Cancel();
+            }
+
             IModel model = DataModel;
             IUndoRedoBase undo = model.UndoRedoBuffer.GetLastUndoCommand();
             IUndoRedoBase redo = model.UndoRedoBuffer.GetLastRedoCommand();
@@ -2903,12 +2915,9 @@ namespace SteelsCAM.CadCam.Canvases
 
         private ISnapPoint method_36(UnitPoint unitPoint_1)
         {
-            if (SuggestedSnapPoint == null)
-            {
-                return null;
-            }
-
-            return SnapPointHelper.smethod_0(SuggestedSnapPoint.SnapPoint, unitPoint_1, CoOrdinateSys.CurrentSnapHitWidth)
+            return SuggestedSnapPoint == null
+                ? null
+                : SnapPointHelper.smethod_0(SuggestedSnapPoint.SnapPoint, unitPoint_1, CoOrdinateSys.CurrentSnapHitWidth)
                 ? SuggestedSnapPoint
                 : null;
         }

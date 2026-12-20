@@ -522,7 +522,7 @@ namespace SteelsCAM.CadCam.Rendering
         private Bitmap method_13()
         {
             DrawingGeometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: false)]);
-            RectangleF rectangleF = new((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
+            _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
             TempCamLayerGeometry tempCamLayerGeometry = CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry as TempCamLayerGeometry;
             return tempCamLayerGeometry.CreatePreviewBitmap(CanvasD2D.CanvasRenderTarget, boundingRectangleIncludingBevel, out rectangleF_4);
         }
@@ -544,7 +544,7 @@ namespace SteelsCAM.CadCam.Rendering
         private Bitmap method_15()
         {
             DrawingGeometry.RectangleF boundingRectangleIncludingBevel = RectangleHelper.GetBoundingRectangleIncludingBevel([.. GetTemporaryShapes(shadow: true)]);
-            RectangleF rectangleF = new((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
+            _ = new RectangleF((float)boundingRectangleIncludingBevel.Left, (float)boundingRectangleIncludingBevel.Top, (float)boundingRectangleIncludingBevel.Width, (float)boundingRectangleIncludingBevel.Height);
             TempCamLayerGeometry tempCamLayerGeometry = CurrentCanvas.DataModel.TemporaryLayer.LayerGeometry as TempCamLayerGeometry;
             return tempCamLayerGeometry.CreatePreviewBitmap(CanvasD2D.CanvasRenderTarget, boundingRectangleIncludingBevel, out rectangleF_5, shadow: true);
         }
@@ -636,11 +636,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         private static bool method_22(ICanvasLayer icanvasLayer_0)
         {
-            if (icanvasLayer_0 != null)
-            {
-                return icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty;
-            }
-            return false;
+            return icanvasLayer_0 != null && (icanvasLayer_0.IsDirty || icanvasLayer_0.IsSelectionDirty);
         }
 
         internal void SetRulerOrigin(UnitPoint origin)

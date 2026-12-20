@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint referencePoint = RectangleHelper.RectangleCenterPoint(boundingRectangleLight);
             RotateParts(wpfcommonCanvas0, [.. wpfcommonCanvas0.DataModel.SelectedObjects.OfType<CAMShapeTool>()], double0);
             wpfcommonCanvas0.DataModel.SetUndoRedoRotatedShapes((from camshapeTool_0 in wpfcommonCanvas0.DataModel.SelectedObjects.OfType<CAMShapeTool>()
-                                                                  select camshapeTool_0.UniqueID).ToList(), double0, referencePoint);
+                                                                 select camshapeTool_0.UniqueID).ToList(), double0, referencePoint);
             DimensionUpdateHelper.RotationAngle = double0;
             DimensionUpdateHelper.ReferencePoint = referencePoint;
             DimensionUpdateHelper.UpdateDimensions(wpfcommonCanvas0, [.. wpfcommonCanvas0.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate);
@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                 }
                 wpfcamCanvas0.DataModel.InformerLayer.DeleteAll();
-                wpfcamCanvas0.DataModel.InformerLayer.AddObject(list0.Cast<IDrawObject>().ToList());
+                wpfcamCanvas0.DataModel.InformerLayer.AddObject([.. list0.Cast<IDrawObject>()]);
                 if (!list1.IsNullOrEmpty())
                 {
                     LeadPoint leadPoint = wpfcamCanvas0.ToolPath.FirstOrDefault();
@@ -285,12 +285,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                     }
                     wpfcamCanvas0.DataModel.ActiveLayer.DeleteAll();
-                    wpfcamCanvas0.DataModel.ActiveLayer.AddObject(list1.Cast<IDrawObject>().ToList());
+                    wpfcamCanvas0.DataModel.ActiveLayer.AddObject([.. list1.Cast<IDrawObject>()]);
                     wpfcamCanvas0.ToolPath.UpdateToolPathDrawing();
                 }
                 if (!wpfcamCanvas0.RemnantShapes.IsNullOrEmpty())
                 {
-                    List<RemnantTool> list = wpfcamCanvas0.RemnantShapes.ToList();
+                    List<RemnantTool> list = [.. wpfcamCanvas0.RemnantShapes];
                     for (int k = 0; k < list.Count; k++)
                     {
                         RemnantTool remnantTool = list[k];
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (!wpfcamCanvas0.RemanantMarkingTexts.IsNullOrEmpty())
                 {
-                    List<TextMarkTool> list2 = wpfcamCanvas0.RemanantMarkingTexts.ToList();
+                    List<TextMarkTool> list2 = [.. wpfcamCanvas0.RemanantMarkingTexts];
                     for (int l = 0; l < list2.Count; l++)
                     {
                         TextMarkTool textMarkTool = list2[l];

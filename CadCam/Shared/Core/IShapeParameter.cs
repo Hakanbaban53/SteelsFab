@@ -147,11 +147,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (Bevel.TopHeight > 0.0)
-            {
-                return true;
-            }
-            return Bevel.BottomHeight > 0.0;
+            return Bevel.TopHeight > 0.0 || Bevel.BottomHeight > 0.0;
         }
 
         public bool HasBevel(BevelCuttingType bevelType)

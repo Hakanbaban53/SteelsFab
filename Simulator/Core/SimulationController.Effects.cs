@@ -55,7 +55,7 @@ namespace SteelsCAM.Simulator
             }
 
             Point contact = new Point(cutPoint.X, cutPoint.Y) + SheetOrigin;
-            Vector3 surfaceContact = new((float)contact.X, (float)contact.Y, (float)(SheetTopZ + .35 * UnitScale));
+            Vector3 surfaceContact = new((float)contact.X, (float)contact.Y, (float)(SheetTopZ + (.35 * UnitScale)));
             processCore.Offset = surfaceContact;
             processSparks.Offset = surfaceContact;
             UpdateCutExit(contact, sparksOn);
@@ -89,15 +89,15 @@ namespace SteelsCAM.Simulator
             Vector3[] sparks = new Vector3[count * 2];
             for (int i = 0; i < count; i++)
             {
-                double angle = (i * 2.399963 + frame * .545) % (2 * Math.PI);
-                double length = radius * (.32 + .68 * ((i * 17 + frame * 11) % 37) / 36);
-                Vector velocity = new Vector(Math.Cos(angle) * length, Math.Sin(angle) * length) + trail * (pierce ? 0 : length * .45);
+                double angle = ((i * 2.399963) + (frame * .545)) % (2 * Math.PI);
+                double length = radius * (.32 + (.68 * (((i * 17) + (frame * 11)) % 37) / 36));
+                Vector velocity = new Vector(Math.Cos(angle) * length, Math.Sin(angle) * length) + (trail * (pierce ? 0 : length * .45));
                 double velocityZ = length * (pierce ? .45 : .12);
-                double distance = (i * 13 + frame * 3) % 19 / 19d;
+                double distance = ((i * 13) + (frame * 3)) % 19 / 19d;
                 Vector start = velocity * distance;
                 Vector end = velocity * (distance + .25);
                 sparks[i * 2] = new Vector3((float)start.X, (float)start.Y, (float)(velocityZ * distance));
-                sparks[i * 2 + 1] = new Vector3((float)end.X, (float)end.Y, (float)(velocityZ * (distance + .25)));
+                sparks[(i * 2) + 1] = new Vector3((float)end.X, (float)end.Y, (float)(velocityZ * (distance + .25)));
             }
             processSparks.Points = sparks;
             if (cutExitSparks.IsVisible)
@@ -118,7 +118,7 @@ namespace SteelsCAM.Simulator
                 return null;
             }
 
-            Point exit = entry + new Vector(direction.X, direction.Y) * (-thickness / direction.Z);
+            Point exit = entry + (new Vector(direction.X, direction.Y) * (-thickness / direction.Z));
             return sheet.Contains(exit) ? exit : null;
         }
 
@@ -141,7 +141,7 @@ namespace SteelsCAM.Simulator
             }
 
             Vector3 contact = new((float)exit.Value.X, (float)exit.Value.Y, (float)-SheetTopZ);
-            cutExitCore.Offset = cutExitSparks.Offset = contact + direction * (float)(.25 * UnitScale);
+            cutExitCore.Offset = cutExitSparks.Offset = contact + (direction * (float)(.25 * UnitScale));
             if (direction != cutExitDirection)
             {
                 cutExitDirection = direction;
@@ -158,12 +158,12 @@ namespace SteelsCAM.Simulator
             Vector3[] sparks = new Vector3[count * 2];
             for (int i = 0; i < count; i++)
             {
-                double angle = i * 2.399963 + frame * .545;
-                Vector3 velocity = cutExitDirection * reach + new Vector3(
+                double angle = (i * 2.399963) + (frame * .545);
+                Vector3 velocity = (cutExitDirection * reach) + new Vector3(
                     (float)(Math.Cos(angle) + trail.X) * spread, (float)(Math.Sin(angle) + trail.Y) * spread, 0);
-                float distance = .16f + .64f * ((i * 13 + frame * 3) % 19) / 18;
+                float distance = .16f + (.64f * (((i * 13) + (frame * 3)) % 19) / 18);
                 sparks[i * 2] = velocity * distance;
-                sparks[i * 2 + 1] = velocity * (distance + .18f);
+                sparks[(i * 2) + 1] = velocity * (distance + .18f);
             }
             return sparks;
         }

@@ -40,7 +40,7 @@ internal sealed class Class2618<_003CBottomAngle_003Ej__TPar, _003CBottomHeight_
     public override int GetHashCode()
     {
         int num = 1115683384 + EqualityComparer<_003CBottomAngle_003Ej__TPar>.Default.GetHashCode(BottomAngle);
-        num = -1521134295 * num + EqualityComparer<_003CBottomHeight_003Ej__TPar>.Default.GetHashCode(BottomHeight);
-        return -1521134295 * num + EqualityComparer<_003CAngles_003Ej__TPar>.Default.GetHashCode(Angles);
+        num = (-1521134295 * num) + EqualityComparer<_003CBottomHeight_003Ej__TPar>.Default.GetHashCode(BottomHeight);
+        return (-1521134295 * num) + EqualityComparer<_003CAngles_003Ej__TPar>.Default.GetHashCode(Angles);
     }
 }

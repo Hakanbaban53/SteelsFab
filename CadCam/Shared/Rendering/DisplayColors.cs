@@ -165,31 +165,31 @@ namespace SteelsCAM.CadCam.Rendering
             int min = Math.Min(color.R, Math.Min(color.G, color.B));
             int sum = max + min;
             int spread = max - min;
-            int lightness = (sum * range + rgbMax) / (2 * rgbMax);
-            int lighter = lightness + ((lightness + range + 1) / 2 - lightness) / 2;
+            int lightness = ((sum * range) + rgbMax) / (2 * rgbMax);
+            int lighter = lightness + ((((lightness + range + 1) / 2) - lightness) / 2);
             if (spread == 0)
             {
                 int gray = lighter * rgbMax / range;
                 return RgbColor.FromArgb(gray, gray, gray);
             }
 
-            int saturationBase = lightness <= range / 2 ? sum : 2 * rgbMax - sum;
-            int saturation = (spread * range + saturationBase / 2) / saturationBase;
+            int saturationBase = lightness <= range / 2 ? sum : (2 * rgbMax) - sum;
+            int saturation = ((spread * range) + (saturationBase / 2)) / saturationBase;
             int redOffset = HueOffset(color.R);
             int greenOffset = HueOffset(color.G);
             int blueOffset = HueOffset(color.B);
             int hue = max == color.R ? blueOffset - greenOffset
-                : max == color.G ? 2 * sixth + redOffset - blueOffset
-                : 4 * sixth + greenOffset - redOffset;
+                : max == color.G ? (2 * sixth) + redOffset - blueOffset
+                : (4 * sixth) + greenOffset - redOffset;
             int high = lighter <= range / 2
-                ? (lighter * (range + saturation) + range / 2) / range
-                : lighter + saturation - (lighter * saturation + range / 2) / range;
-            int low = 2 * lighter - high;
-            return RgbColor.FromArgb(Channel(hue + 2 * sixth), Channel(hue), Channel(hue - 2 * sixth));
+                ? ((lighter * (range + saturation)) + (range / 2)) / range
+                : lighter + saturation - (((lighter * saturation) + (range / 2)) / range);
+            int low = (2 * lighter) - high;
+            return RgbColor.FromArgb(Channel(hue + (2 * sixth)), Channel(hue), Channel(hue - (2 * sixth)));
 
             int HueOffset(int channel)
             {
-                return ((max - channel) * sixth + spread / 2) / spread;
+                return (((max - channel) * sixth) + (spread / 2)) / spread;
             }
 
             int Channel(int angle)
@@ -197,12 +197,12 @@ namespace SteelsCAM.CadCam.Rendering
                 angle = (angle + range) % range;
                 int value = angle switch
                 {
-                    < sixth => low + ((high - low) * angle + sixth / 2) / sixth,
+                    < sixth => low + ((((high - low) * angle) + (sixth / 2)) / sixth),
                     < 3 * sixth => high,
-                    < 4 * sixth => low + ((high - low) * (4 * sixth - angle) + sixth / 2) / sixth,
+                    < 4 * sixth => low + ((((high - low) * ((4 * sixth) - angle)) + (sixth / 2)) / sixth),
                     _ => low
                 };
-                return (value * rgbMax + range / 2) / range;
+                return ((value * rgbMax) + (range / 2)) / range;
             }
         }
     }

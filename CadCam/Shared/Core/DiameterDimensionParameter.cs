@@ -78,13 +78,11 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
-            if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
-            {
-                return dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool
+            return dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty()
+                ? dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool
                     ? GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), dimensionOwnerDetail.OwnerObject)
-                    : GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), _TargetChildObject);
-            }
-            return null;
+                    : GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), _TargetChildObject)
+                : null;
         }
 
         public override IShapeParameter CloneParameter()
@@ -314,15 +312,15 @@ namespace SteelsCAM.CadCam
             UnitPoint startPoint = unitPoint2;
             if (num3 == 0.0)
             {
-                startPoint = new UnitPoint(unitPoint2.X + dimensionTextBoundingBox.Height / 2.0, unitPoint2.Y + dimensionTextBoundingBox.Height / 2.0);
+                startPoint = new UnitPoint(unitPoint2.X + (dimensionTextBoundingBox.Height / 2.0), unitPoint2.Y + (dimensionTextBoundingBox.Height / 2.0));
             }
             else if (num3 == 90.0)
             {
-                startPoint = new UnitPoint(unitPoint2.X - dimensionTextBoundingBox.Width / 2.0, unitPoint2.Y + dimensionTextBoundingBox.Height + dimensionTextBoundingBox.Height / 2.0);
+                startPoint = new UnitPoint(unitPoint2.X - (dimensionTextBoundingBox.Width / 2.0), unitPoint2.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
             }
             else if (num3 == 180.0)
             {
-                startPoint = new UnitPoint(unitPoint2.X - (dimensionTextBoundingBox.Width + dimensionTextBoundingBox.Height / 2.0), unitPoint2.Y + dimensionTextBoundingBox.Height / 2.0);
+                startPoint = new UnitPoint(unitPoint2.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), unitPoint2.Y + (dimensionTextBoundingBox.Height / 2.0));
             }
             IDrawObject dimensionText2 = GetDimensionText(startPoint, dimensionText);
             if (dimensionText2 != null)

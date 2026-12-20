@@ -1565,12 +1565,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                         if (!smethod_11(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_11(double_1, double_2, lineTool.LineParam.EndPoint.YWhole))
                         {
-                            if (lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2))
-                            {
-                                return true;
-                            }
-                            return lineTool.LineParam.EndPoint.YWhole <= double_1 ? lineTool.LineParam.StartPoint.YWhole >= double_2 : false;
-                    }
+                            return lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2; }
                     return true;
                     })
                                         select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
@@ -1622,12 +1617,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                         if (!smethod_11(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_11(double_1, double_2, lineTool.LineParam.EndPoint.YWhole))
                         {
-                            if (lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2))
-                            {
-                                return true;
-                            }
-                            return lineTool.LineParam.EndPoint.YWhole <= double_1 ? lineTool.LineParam.StartPoint.YWhole >= double_2 : false;
-                    }
+                            return lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2; }
                     return true;
                     })
                                         select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
@@ -1670,8 +1660,8 @@ namespace SteelsCAM.CadCam.Command
             double num2 = unitPoint_1.YWhole - camshapeTool_1.CurrentLocation.Y;
             if (num > 0.0 && num2 > 0.0)
             {
-                num2 += camshapeTool_1.BoundingBox.Height - num2 % camshapeTool_1.BoundingBox.Height;
-                num += camshapeTool_1.BoundingBox.Width - num % camshapeTool_1.BoundingBox.Width;
+                num2 += camshapeTool_1.BoundingBox.Height - (num2 % camshapeTool_1.BoundingBox.Height);
+                num += camshapeTool_1.BoundingBox.Width - (num % camshapeTool_1.BoundingBox.Width);
                 return new RectangleF(camshapeTool_1.CurrentLocation.X, camshapeTool_1.CurrentLocation.Y, num, num2);
             }
             if (num > 0.0 && num2 < 0.0)
@@ -1679,10 +1669,10 @@ namespace SteelsCAM.CadCam.Command
                 double left = camshapeTool_1.CurrentLocation.Left;
                 double yWhole = unitPoint_1.YWhole;
                 num2 = Math.Abs(camshapeTool_1.CurrentLocation.Bottom - unitPoint_1.YWhole);
-                double num3 = camshapeTool_1.BoundingBox.Height - num2 % camshapeTool_1.BoundingBox.Height;
+                double num3 = camshapeTool_1.BoundingBox.Height - (num2 % camshapeTool_1.BoundingBox.Height);
                 num2 += num3;
                 yWhole -= num3;
-                num += camshapeTool_1.BoundingBox.Width - num % camshapeTool_1.BoundingBox.Width;
+                num += camshapeTool_1.BoundingBox.Width - (num % camshapeTool_1.BoundingBox.Width);
                 return new RectangleF(left, yWhole, num, num2);
             }
             if (num < 0.0 && num2 > 0.0)
@@ -1691,8 +1681,8 @@ namespace SteelsCAM.CadCam.Command
                 double top = camshapeTool_1.CurrentLocation.Top;
                 num = camshapeTool_1.CurrentLocation.Right - unitPoint_1.XWhole;
                 num2 = unitPoint_1.YWhole - camshapeTool_1.CurrentLocation.Top;
-                num2 += camshapeTool_1.BoundingBox.Height - num2 % camshapeTool_1.BoundingBox.Height;
-                double num4 = camshapeTool_1.BoundingBox.Width - num % camshapeTool_1.BoundingBox.Width;
+                num2 += camshapeTool_1.BoundingBox.Height - (num2 % camshapeTool_1.BoundingBox.Height);
+                double num4 = camshapeTool_1.BoundingBox.Width - (num % camshapeTool_1.BoundingBox.Width);
                 num += num4;
                 xWhole -= num4;
                 return new RectangleF(xWhole, top, num, num2);
@@ -1701,8 +1691,8 @@ namespace SteelsCAM.CadCam.Command
             double yWhole2 = unitPoint_1.YWhole;
             num = camshapeTool_1.CurrentLocation.Right - unitPoint_1.XWhole;
             num2 = camshapeTool_1.CurrentLocation.Bottom - unitPoint_1.YWhole;
-            double num5 = camshapeTool_1.BoundingBox.Width - num % camshapeTool_1.BoundingBox.Width;
-            double num6 = camshapeTool_1.BoundingBox.Height - num2 % camshapeTool_1.BoundingBox.Height;
+            double num5 = camshapeTool_1.BoundingBox.Width - (num % camshapeTool_1.BoundingBox.Width);
+            double num6 = camshapeTool_1.BoundingBox.Height - (num2 % camshapeTool_1.BoundingBox.Height);
             num += num5;
             num2 += num6;
             xWhole2 -= num5;
@@ -1717,8 +1707,8 @@ namespace SteelsCAM.CadCam.Command
             double num2 = unitPoint_1.YWhole - boundingRectangle.Location.Y;
             if (num > 0.0 && num2 > 0.0)
             {
-                num2 += boundingRectangle.Height - num2 % boundingRectangle.Height;
-                num += boundingRectangle.Width - num % boundingRectangle.Width;
+                num2 += boundingRectangle.Height - (num2 % boundingRectangle.Height);
+                num += boundingRectangle.Width - (num % boundingRectangle.Width);
                 return new RectangleF(boundingRectangle.Location.X, boundingRectangle.Location.Y, num, num2);
             }
             if (num > 0.0 && num2 < 0.0)
@@ -1726,10 +1716,10 @@ namespace SteelsCAM.CadCam.Command
                 double left = boundingRectangle.Left;
                 double yWhole = unitPoint_1.YWhole;
                 num2 = Math.Abs(boundingRectangle.Bottom - unitPoint_1.YWhole);
-                double num3 = boundingRectangle.Height - num2 % boundingRectangle.Height;
+                double num3 = boundingRectangle.Height - (num2 % boundingRectangle.Height);
                 num2 += num3;
                 yWhole -= num3;
-                num += boundingRectangle.Width - num % boundingRectangle.Width;
+                num += boundingRectangle.Width - (num % boundingRectangle.Width);
                 return new RectangleF(left, yWhole, num, num2);
             }
             if (num < 0.0 && num2 > 0.0)
@@ -1738,8 +1728,8 @@ namespace SteelsCAM.CadCam.Command
                 double top = boundingRectangle.Top;
                 num = boundingRectangle.Right - unitPoint_1.XWhole;
                 num2 = unitPoint_1.YWhole - boundingRectangle.Top;
-                num2 += boundingRectangle.Height - num2 % boundingRectangle.Height;
-                double num4 = boundingRectangle.Width - num % boundingRectangle.Width;
+                num2 += boundingRectangle.Height - (num2 % boundingRectangle.Height);
+                double num4 = boundingRectangle.Width - (num % boundingRectangle.Width);
                 num += num4;
                 xWhole -= num4;
                 return new RectangleF(xWhole, top, num, num2);
@@ -1748,8 +1738,8 @@ namespace SteelsCAM.CadCam.Command
             double yWhole2 = unitPoint_1.YWhole;
             num = boundingRectangle.Right - unitPoint_1.XWhole;
             num2 = boundingRectangle.Bottom - unitPoint_1.YWhole;
-            double num5 = boundingRectangle.Width - num % boundingRectangle.Width;
-            double num6 = boundingRectangle.Height - num2 % boundingRectangle.Height;
+            double num5 = boundingRectangle.Width - (num % boundingRectangle.Width);
+            double num6 = boundingRectangle.Height - (num2 % boundingRectangle.Height);
             num += num5;
             num2 += num6;
             xWhole2 -= num5;
@@ -1764,15 +1754,13 @@ namespace SteelsCAM.CadCam.Command
             double num2 = MousePoint.YWhole - camshapeTool_1.CurrentLocation.Y;
             if (num > 0.0 && num2 > 0.0)
             {
-                return new RectangleF(rectangleF_0.Left, rectangleF_0.Top + int_8 * camshapeTool_1.BoundingBox.Height, rectangleF_0.Width, camshapeTool_1.BoundingBox.Height);
+                return new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * camshapeTool_1.BoundingBox.Height), rectangleF_0.Width, camshapeTool_1.BoundingBox.Height);
             }
-            if (num > 0.0 && num2 < 0.0)
-            {
-                return new RectangleF(rectangleF_0.Left, camshapeTool_1.BoundingBox.Top - int_8 * camshapeTool_1.BoundingBox.Height, rectangleF_0.Width, camshapeTool_1.BoundingBox.Height);
-            }
-            return num < 0.0 && num2 > 0.0
-                ? new RectangleF(rectangleF_0.Left, rectangleF_0.Top + int_8 * camshapeTool_1.BoundingBox.Height, rectangleF_0.Width, camshapeTool_1.BoundingBox.Height)
-                : new RectangleF(rectangleF_0.Left, camshapeTool_1.BoundingBox.Top - int_8 * camshapeTool_1.BoundingBox.Height, rectangleF_0.Width, camshapeTool_1.BoundingBox.Height);
+            return num > 0.0 && num2 < 0.0
+                ? new RectangleF(rectangleF_0.Left, camshapeTool_1.BoundingBox.Top - (int_8 * camshapeTool_1.BoundingBox.Height), rectangleF_0.Width, camshapeTool_1.BoundingBox.Height)
+                : num < 0.0 && num2 > 0.0
+                ? new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * camshapeTool_1.BoundingBox.Height), rectangleF_0.Width, camshapeTool_1.BoundingBox.Height)
+                : new RectangleF(rectangleF_0.Left, camshapeTool_1.BoundingBox.Top - (int_8 * camshapeTool_1.BoundingBox.Height), rectangleF_0.Width, camshapeTool_1.BoundingBox.Height);
         }
 
         private RectangleF method_23(int int_8)
@@ -1782,15 +1770,13 @@ namespace SteelsCAM.CadCam.Command
             double num2 = MousePoint.YWhole - boundingRectangle.Y;
             if (num > 0.0 && num2 > 0.0)
             {
-                return new RectangleF(rectangleF_0.Left, rectangleF_0.Top + int_8 * boundingRectangle.Height, rectangleF_0.Width, boundingRectangle.Height);
+                return new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height);
             }
-            if (num > 0.0 && num2 < 0.0)
-            {
-                return new RectangleF(rectangleF_0.Left, boundingRectangle.Top - int_8 * boundingRectangle.Height, rectangleF_0.Width, boundingRectangle.Height);
-            }
-            return num < 0.0 && num2 > 0.0
-                ? new RectangleF(rectangleF_0.Left, rectangleF_0.Top + int_8 * boundingRectangle.Height, rectangleF_0.Width, boundingRectangle.Height)
-                : new RectangleF(rectangleF_0.Left, boundingRectangle.Top - int_8 * boundingRectangle.Height, rectangleF_0.Width, boundingRectangle.Height);
+            return num > 0.0 && num2 < 0.0
+                ? new RectangleF(rectangleF_0.Left, boundingRectangle.Top - (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height)
+                : num < 0.0 && num2 > 0.0
+                ? new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height)
+                : new RectangleF(rectangleF_0.Left, boundingRectangle.Top - (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height);
         }
 
         private static bool smethod_21(List<ShapesMatrixEntry> list_3, CloseShapeTool closeShapeTool_0, ref HashSet<string> hashSet_0, ref HashSet<string> hashSet_1, ref List<string> list_4, bool bool_7, bool bool_8)
@@ -2206,7 +2192,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static IntersectionDetectionHelper.IntersectionResult smethod_25(double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, double double_12, double double_13, ref double double_14, ref double double_15, double double_16 = double.NaN)
         {
-            double num = (double_13 - double_11) * (double_8 - double_6) - (double_12 - double_10) * (double_9 - double_7);
+            double num = ((double_13 - double_11) * (double_8 - double_6)) - ((double_12 - double_10) * (double_9 - double_7));
             if (double.IsNaN(double_16))
             {
                 if ((float)num == 0f)
@@ -2218,14 +2204,14 @@ namespace SteelsCAM.CadCam.Command
             {
                 return IntersectionDetectionHelper.IntersectionResult.Parallel;
             }
-            double num2 = (double_12 - double_10) * (double_7 - double_11) - (double_13 - double_11) * (double_6 - double_10);
-            double num3 = (double_8 - double_6) * (double_7 - double_11) - (double_9 - double_7) * (double_6 - double_10);
+            double num2 = ((double_12 - double_10) * (double_7 - double_11)) - ((double_13 - double_11) * (double_6 - double_10));
+            double num3 = ((double_8 - double_6) * (double_7 - double_11)) - ((double_9 - double_7) * (double_6 - double_10));
             double num4 = num2 / num;
             double num5 = num3 / num;
             if (!((double)(float)num4 < 0.0) && !((double)(float)num4 > 1.0) && !((double)(float)num5 < 0.0) && (double)(float)num5 <= 1.0)
             {
-                double_14 = double_6 + num4 * (double_8 - double_6);
-                double_15 = double_7 + num4 * (double_9 - double_7);
+                double_14 = double_6 + (num4 * (double_8 - double_6));
+                double_15 = double_7 + (num4 * (double_9 - double_7));
                 return IntersectionDetectionHelper.IntersectionResult.Intersection;
             }
             return IntersectionDetectionHelper.IntersectionResult.NoIntersection;
@@ -2300,13 +2286,11 @@ namespace SteelsCAM.CadCam.Command
                     y3 = unitPoint4.Y;
                     y4 = unitPoint3.Y;
                 }
-                if ((y >= y4 && y <= y3) || (y2 >= y4 && y2 <= y3) || (y4 >= y2 && y4 <= y))
-                {
-                    return y != y4 && y3 != y2
+                return (y >= y4 && y <= y3) || (y2 >= y4 && y2 <= y3) || (y4 >= y2 && y4 <= y)
+                    ? y != y4 && y3 != y2
                         ? (IntersectionDetectionHelper.IntersectionResult)11
-                        : IntersectionDetectionHelper.IntersectionResult.Parallel;
-                }
-                return IntersectionDetectionHelper.IntersectionResult.NoIntersection;
+                        : IntersectionDetectionHelper.IntersectionResult.Parallel
+                    : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
             }
             if (unitPoint1.Y.EqualsInPrecision4(unitPoint2.Y) && unitPoint3.Y.EqualsInPrecision4(unitPoint4.Y) && unitPoint1.Y.EqualsInPrecision4(unitPoint4.Y))
             {
@@ -2334,13 +2318,11 @@ namespace SteelsCAM.CadCam.Command
                     x3 = unitPoint4.X;
                     x4 = unitPoint3.X;
                 }
-                if ((x >= x4 && x <= x3) || (x2 >= x4 && x2 <= x3) || (x4 >= x2 && x4 <= x))
-                {
-                    return x != x4 && x3 != x2
+                return (x >= x4 && x <= x3) || (x2 >= x4 && x2 <= x3) || (x4 >= x2 && x4 <= x)
+                    ? x != x4 && x3 != x2
                         ? (IntersectionDetectionHelper.IntersectionResult)11
-                        : IntersectionDetectionHelper.IntersectionResult.Parallel;
-                }
-                return IntersectionDetectionHelper.IntersectionResult.NoIntersection;
+                        : IntersectionDetectionHelper.IntersectionResult.Parallel
+                    : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
             }
             return IntersectionDetectionHelper.IntersectionResult.Parallel;
         IL_00c7:

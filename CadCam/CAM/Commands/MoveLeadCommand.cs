@@ -574,11 +574,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool method_9(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0)
         {
-            if (bevelCloseShapeLeadPoint_0 == null)
-            {
-                return false;
-            }
-            return !BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape);
+            return bevelCloseShapeLeadPoint_0 != null && !BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape);
         }
 
         private static Tuple<UnitPoint, UnitPoint, UnitPoint, UnitPoint> method_10(Configuration configuration_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, double double_0, int int_0)
@@ -604,28 +600,28 @@ namespace SteelsCAM.CadCam.Command
                 {
                     case 0:
                     case 1:
-                        num = configuration_0.FirstRotation;
+                        _ = configuration_0.FirstRotation;
                         item = unitPoint_1;
                         item2 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.SecondRotation - configuration_0.FirstRotation);
                         item3 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.ThirdRotation - configuration_0.FirstRotation);
                         item4 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.FourthRotation - configuration_0.FirstRotation);
                         break;
                     case 2:
-                        num = configuration_0.SecondRotation;
+                        _ = configuration_0.SecondRotation;
                         item = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.FirstRotation - configuration_0.SecondRotation);
                         item2 = unitPoint_1;
                         item3 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.ThirdRotation - configuration_0.SecondRotation);
                         item4 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.FourthRotation - configuration_0.SecondRotation);
                         break;
                     case 3:
-                        num = configuration_0.ThirdRotation;
+                        _ = configuration_0.ThirdRotation;
                         item = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.FirstRotation - configuration_0.ThirdRotation);
                         item2 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.SecondRotation - configuration_0.ThirdRotation);
                         item3 = unitPoint_1;
                         item4 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.FourthRotation - configuration_0.ThirdRotation);
                         break;
                     case 4:
-                        num = configuration_0.FourthRotation;
+                        _ = configuration_0.FourthRotation;
                         item = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.FirstRotation - configuration_0.FourthRotation);
                         item2 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.SecondRotation - configuration_0.FourthRotation);
                         item3 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.ThirdRotation - configuration_0.FourthRotation);

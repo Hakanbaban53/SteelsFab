@@ -32,14 +32,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             LineTool arrowLine4 = CommonDimensionHelper.GetArrowLine(dimensionLine2.LineParam.EndPoint, angle, CommonDimensionHelper.ArrowAngle, 0.0 - dimensionArrowLength);
             string dimensionValue = CommonDimensionHelper.GetDimensionValue(unitPoint0, unitPoint1, dimensionType0);
             Size textBoundingBox = CommonDimensionHelper.GetTextSize(dimensionValue, dimensionTextSize);
-            UnitPoint unitPoint = new(connectingLine.MidPoint.X - textBoundingBox.Width / 2.0, connectingLine.MidPoint.Y + textBoundingBox.Height / 2.0);
+            UnitPoint unitPoint = new(connectingLine.MidPoint.X - (textBoundingBox.Width / 2.0), connectingLine.MidPoint.Y + (textBoundingBox.Height / 2.0));
             TextParameter textParameter = CommonDimensionHelper.GetTextParameter(unitPoint, dimensionValue, dimensionTextSize);
-            double num3 = textBoundingBox.Width / 2.0 + 1.0 * CommonConstants.MMScan;
+            double num3 = (textBoundingBox.Width / 2.0) + (1.0 * CommonConstants.MMScan);
             LineTool brokenConnectingLine = CommonDimensionHelper.GetBrokenConnectingLine(connectingLine.MidPoint, connectingLine.Line.LineParam.StartPoint, num3);
             LineTool brokenConnectingLine2 = CommonDimensionHelper.GetBrokenConnectingLine(connectingLine.MidPoint, connectingLine.Line.LineParam.EndPoint, num3);
-            if ((connectingLine.Line.LineParam.Length < textBoundingBox.Width + 2.0 * connectingLineMinLength))
+            if (connectingLine.Line.LineParam.Length < textBoundingBox.Width + (2.0 * connectingLineMinLength))
             {
-                if ((PointHelper.Distance(connectingLine.MidPoint, connectingLine.Line.LineParam.StartPoint) > num3))
+                if (PointHelper.Distance(connectingLine.MidPoint, connectingLine.Line.LineParam.StartPoint) > num3)
                 {
                     brokenConnectingLine.RotateShape(180.0, brokenConnectingLine.LineParam.StartPoint);
                     brokenConnectingLine2.RotateShape(180.0, brokenConnectingLine2.LineParam.StartPoint);
@@ -74,15 +74,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 LineTool line2 = LineTool.GetLine(lineParameter_);
                 if (num4 == 0.0)
                 {
-                    unitPoint = new UnitPoint(line2.LineParam.EndPoint.X + textBoundingBox.Height / 2.0, line2.LineParam.EndPoint.Y + textBoundingBox.Height / 2.0);
+                    unitPoint = new UnitPoint(line2.LineParam.EndPoint.X + (textBoundingBox.Height / 2.0), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
                 }
                 else if (num4 == 180.0)
                 {
-                    unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width + textBoundingBox.Height / 2.0), line2.LineParam.EndPoint.Y + textBoundingBox.Height / 2.0);
+                    unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width + (textBoundingBox.Height / 2.0)), line2.LineParam.EndPoint.Y + (textBoundingBox.Height / 2.0));
                 }
                 else if (num4 == 90.0)
                 {
-                    unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - textBoundingBox.Width / 2.0, line2.LineParam.EndPoint.Y + textBoundingBox.Height + textBoundingBox.Height / 2.0);
+                    unitPoint = new UnitPoint(line2.LineParam.EndPoint.X - (textBoundingBox.Width / 2.0), line2.LineParam.EndPoint.Y + textBoundingBox.Height + (textBoundingBox.Height / 2.0));
                 }
                 textParameter.FirstPoint = unitPoint;
                 list.Add(line2);

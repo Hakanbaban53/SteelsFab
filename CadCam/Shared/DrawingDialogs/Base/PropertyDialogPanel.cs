@@ -114,19 +114,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
 
         private bool IsValid()
         {
-            if (Rule == PropertyInputRule.RequiredText)
-            {
-                return !string.IsNullOrWhiteSpace(Text);
-            }
-
-            return double.TryParse(Text, out double value) && double.IsFinite(value) && (AllowNegative || value >= 0) && Rule switch
-            {
-                PropertyInputRule.NonZero => value != 0,
-                PropertyInputRule.Positive => value > 0,
-                PropertyInputRule.Number => throw new NotImplementedException(),
-                PropertyInputRule.RequiredText => throw new NotImplementedException(),
-                _ => true
-            };
+            return Rule == PropertyInputRule.RequiredText
+                ? !string.IsNullOrWhiteSpace(Text)
+                : double.TryParse(Text, out double value) && double.IsFinite(value) && (AllowNegative || value >= 0) && Rule switch
+                {
+                    PropertyInputRule.NonZero => value != 0,
+                    PropertyInputRule.Positive => value > 0,
+                    PropertyInputRule.Number => throw new NotImplementedException(),
+                    PropertyInputRule.RequiredText => throw new NotImplementedException(),
+                    _ => true
+                };
         }
 
         protected override void OnGotFocus(FocusChangedEventArgs e)

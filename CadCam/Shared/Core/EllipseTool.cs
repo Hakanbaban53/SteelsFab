@@ -34,11 +34,6 @@ namespace SteelsCAM.CadCam
             ellipseParameter_0.CloneExtraPropertiesTo(EllipseParam);
         }
 
-        private EllipseTool(UnitPoint unitPoint_0)
-        {
-            ShapeParam = new EllipseParameter(unitPoint_0);
-        }
-
         protected override IDrawObject CloneMembers()
         {
             return GetEllipse(EllipseParam);
@@ -87,11 +82,7 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            if (!GetBoundingRect().Contains(new PointF(point.XWhole, point.YWhole)))
-            {
-                return false;
-            }
-            return CircleHelper.PointInPoint(EllipseParam.CenterPoint, point, canvas.CoOrdinateSys.GetHitWidth()) || EllipseHelper.IsPointOnEllipse(EllipseParam, point, canvas.CoOrdinateSys.GetHitWidth());
+            return GetBoundingRect().Contains(new PointF(point.XWhole, point.YWhole)) && (CircleHelper.PointInPoint(EllipseParam.CenterPoint, point, canvas.CoOrdinateSys.GetHitWidth()) || EllipseHelper.IsPointOnEllipse(EllipseParam, point, canvas.CoOrdinateSys.GetHitWidth()));
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
@@ -170,11 +161,11 @@ namespace SteelsCAM.CadCam
             (double rotationSin, double rotationCos) = Math.SinCos(ConversionHelper.DegressToRadians(parameter.Angle));
             for (int i = 0; i <= segments; i++)
             {
-                (double sin, double cos) = Math.SinCos(start + sweep * i / segments);
+                (double sin, double cos) = Math.SinCos(start + (sweep * i / segments));
                 double x = parameter.XRadius * cos;
                 double y = parameter.YRadius * sin;
-                points[i] = new UnitPoint(parameter.CenterPoint.XWhole + x * rotationCos - y * rotationSin,
-                    parameter.CenterPoint.YWhole + x * rotationSin + y * rotationCos);
+                points[i] = new UnitPoint(parameter.CenterPoint.XWhole + (x * rotationCos) - (y * rotationSin),
+                    parameter.CenterPoint.YWhole + (x * rotationSin) + (y * rotationCos));
             }
             if (closed)
             {
@@ -201,7 +192,7 @@ namespace SteelsCAM.CadCam
                 num = EllipseParam.StartAngleR * (180.0 / Math.PI);
                 double num2 = EllipseParam.SweepAngleR * (180.0 / Math.PI);
                 num3 = num + num2;
-                num5 = Convert.ToInt32(num + (num4 - num % num4));
+                num5 = Convert.ToInt32(num + (num4 - (num % num4)));
             }
             List<UnitPoint> list = [EllipseHelper.GetPointOnEllipse(this, num)];
             for (double num6 = num5; num6 < num3; num6 += num4)

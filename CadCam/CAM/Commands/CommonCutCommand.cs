@@ -341,9 +341,7 @@ namespace SteelsCAM.CadCam.Command
                             UnitPoint unitPoint_1 = lineTool3.LineParam.EndPoint;
                             Dictionary<ShapesMatrixEntry, List<Edge>> source2 = shapesMatrix.ShapesMatrixEntries.ToDictionary(shapesMatrixEntry_0 => shapesMatrixEntry_0, shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges.Where(edge_0 =>
                             {
-                                return edge_0.StartPoint.IsEqual(unitPoint_0) && edge_0.EndPoint.IsEqual(unitPoint_1)
-                                    ? true
-                                    : edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_0);
+                                return edge_0.StartPoint.IsEqual(unitPoint_0) && edge_0.EndPoint.IsEqual(unitPoint_1) || edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_0);
                             }).ToList());
                             using IEnumerator<KeyValuePair<ShapesMatrixEntry, List<Edge>>> enumerator2 = source2.Where(keyValuePair2 => keyValuePair2.Value.Count > 0).GetEnumerator();
                             while (enumerator2.MoveNext())
@@ -1181,12 +1179,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                         if (!smethod_8(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_8(double_1, double_2, lineTool.LineParam.EndPoint.YWhole))
                         {
-                            if (lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2))
-                            {
-                                return true;
-                            }
-                            return lineTool.LineParam.EndPoint.YWhole <= double_1 ? lineTool.LineParam.StartPoint.YWhole >= double_2 : false;
-                    }
+                            return lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2; }
                     return true;
                     })
                                         select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
@@ -1229,8 +1222,8 @@ namespace SteelsCAM.CadCam.Command
             double num2 = unitPoint_2.YWhole - camshapeTool_1.CurrentLocation.Y;
             if (num > 0.0 && num2 > 0.0)
             {
-                num2 += camshapeTool_1.BoundingBox.Height - num2 % camshapeTool_1.BoundingBox.Height;
-                num += camshapeTool_1.BoundingBox.Width - num % camshapeTool_1.BoundingBox.Width;
+                num2 += camshapeTool_1.BoundingBox.Height - (num2 % camshapeTool_1.BoundingBox.Height);
+                num += camshapeTool_1.BoundingBox.Width - (num % camshapeTool_1.BoundingBox.Width);
                 return new RectangleF(camshapeTool_1.CurrentLocation.X, camshapeTool_1.CurrentLocation.Y, num, num2);
             }
             if (num > 0.0 && num2 < 0.0)
@@ -1238,10 +1231,10 @@ namespace SteelsCAM.CadCam.Command
                 double left = camshapeTool_1.CurrentLocation.Left;
                 double yWhole = unitPoint_2.YWhole;
                 num2 = Math.Abs(camshapeTool_1.CurrentLocation.Bottom - unitPoint_2.YWhole);
-                double num3 = camshapeTool_1.BoundingBox.Height - num2 % camshapeTool_1.BoundingBox.Height;
+                double num3 = camshapeTool_1.BoundingBox.Height - (num2 % camshapeTool_1.BoundingBox.Height);
                 num2 += num3;
                 yWhole -= num3;
-                num += camshapeTool_1.BoundingBox.Width - num % camshapeTool_1.BoundingBox.Width;
+                num += camshapeTool_1.BoundingBox.Width - (num % camshapeTool_1.BoundingBox.Width);
                 return new RectangleF(left, yWhole, num, num2);
             }
             if (num < 0.0 && num2 > 0.0)
@@ -1250,8 +1243,8 @@ namespace SteelsCAM.CadCam.Command
                 double top = camshapeTool_1.CurrentLocation.Top;
                 num = camshapeTool_1.CurrentLocation.Right - unitPoint_2.XWhole;
                 num2 = unitPoint_2.YWhole - camshapeTool_1.CurrentLocation.Top;
-                num2 += camshapeTool_1.BoundingBox.Height - num2 % camshapeTool_1.BoundingBox.Height;
-                double num4 = camshapeTool_1.BoundingBox.Width - num % camshapeTool_1.BoundingBox.Width;
+                num2 += camshapeTool_1.BoundingBox.Height - (num2 % camshapeTool_1.BoundingBox.Height);
+                double num4 = camshapeTool_1.BoundingBox.Width - (num % camshapeTool_1.BoundingBox.Width);
                 num += num4;
                 xWhole -= num4;
                 return new RectangleF(xWhole, top, num, num2);
@@ -1260,8 +1253,8 @@ namespace SteelsCAM.CadCam.Command
             double yWhole2 = unitPoint_2.YWhole;
             num = camshapeTool_1.CurrentLocation.Right - unitPoint_2.XWhole;
             num2 = camshapeTool_1.CurrentLocation.Bottom - unitPoint_2.YWhole;
-            double num5 = camshapeTool_1.BoundingBox.Width - num % camshapeTool_1.BoundingBox.Width;
-            double num6 = camshapeTool_1.BoundingBox.Height - num2 % camshapeTool_1.BoundingBox.Height;
+            double num5 = camshapeTool_1.BoundingBox.Width - (num % camshapeTool_1.BoundingBox.Width);
+            double num6 = camshapeTool_1.BoundingBox.Height - (num2 % camshapeTool_1.BoundingBox.Height);
             num += num5;
             num2 += num6;
             xWhole2 -= num5;
@@ -1274,7 +1267,7 @@ namespace SteelsCAM.CadCam.Command
             shapesMatrix_1.CommonCutObjects = [];
             List<Edge> list = [];
             List<Edge> source = [.. shapesMatrix_1.ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.CommonDrawObjs.Select(idrawObject_0 => new Edge(idrawObject_0)))];
-            IEnumerable<CloseShapeTool> ienumerable_0 = shapesMatrix_1.Holes.Union(new List<CloseShapeTool> { shapesMatrix_1.OuterCloseshape }).Union(shapesMatrix_1.TempHoles);
+            IEnumerable<CloseShapeTool> ienumerable_0 = shapesMatrix_1.Holes.Union([shapesMatrix_1.OuterCloseshape]).Union(shapesMatrix_1.TempHoles);
             int num = 0;
             do
             {
@@ -1365,11 +1358,9 @@ namespace SteelsCAM.CadCam.Command
                         {
                             return edge2;
                         }
-                        if ((Math.Round(num4, 3) % 180.0).EqualsInPrecision(0.0, 0.1))
-                        {
-                            return edge;
-                        }
-                        return (Math.Round(num5, 3) % 180.0).EqualsInPrecision(0.0, 0.1) ? edge2 : (num4 < num5) ? edge2 : edge;
+                        return (Math.Round(num4, 3) % 180.0).EqualsInPrecision(0.0, 0.1)
+                            ? edge
+                            : (Math.Round(num5, 3) % 180.0).EqualsInPrecision(0.0, 0.1) ? edge2 : (num4 < num5) ? edge2 : edge;
                     });
                     if (edge_2.Id.Equals(id, StringComparison.Ordinal))
                     {
@@ -1455,19 +1446,19 @@ namespace SteelsCAM.CadCam.Command
                 string string_0 = list2[num2].Id;
                 IEnumerable<Edge> source = from edge in list.Where(edge => !edge.Id.Equals(string_0, StringComparison.Ordinal) && !list_0.Contains(edge.Id)).Select(edge =>
                 {
-                        if (edge.StartPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
-                        {
-                            edge.StartPoint = edge_1.EndPoint;
-                            return edge;
-                        }
-                        if (edge.EndPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
-                        {
-                            edge.SwapDirection();
-                            edge.StartPoint = edge_1.EndPoint;
-                            return edge;
-                        }
-                        return null;
-                    })
+                    if (edge.StartPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
+                    {
+                        edge.StartPoint = edge_1.EndPoint;
+                        return edge;
+                    }
+                    if (edge.EndPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
+                    {
+                        edge.SwapDirection();
+                        edge.StartPoint = edge_1.EndPoint;
+                        return edge;
+                    }
+                    return null;
+                })
                                            where edge != null
                                            select edge;
                 if (!source.Any())
@@ -1713,9 +1704,7 @@ namespace SteelsCAM.CadCam.Command
                     UnitPoint unitPoint_2 = closeShapeTool_1.CloseShapeParam.DrawingObjects[num].ShapeParam.Points.Last();
                     int num2 = item2.AllEdges.FindIndex(edge_0 =>
                     {
-                        return edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_2)
-                            ? true
-                            : edge_0.StartPoint.IsEqual(unitPoint_2) && edge_0.EndPoint.IsEqual(unitPoint_1);
+                        return edge_0.StartPoint.IsEqual(unitPoint_1) && edge_0.EndPoint.IsEqual(unitPoint_2) || edge_0.StartPoint.IsEqual(unitPoint_2) && edge_0.EndPoint.IsEqual(unitPoint_1);
                     });
                     if (num2 > -1)
                     {
@@ -1732,9 +1721,7 @@ namespace SteelsCAM.CadCam.Command
                     UnitPoint unitPoint_4 = lineTool.LineParam.EndPoint;
                     Dictionary<ShapesMatrixEntry, List<Edge>> source4 = list_0.ToDictionary(shapesMatrixEntry_0 => shapesMatrixEntry_0, shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges.Where(edge_0 =>
                     {
-                        return edge_0.StartPoint.IsEqual(unitPoint_3) && edge_0.EndPoint.IsEqual(unitPoint_4)
-                            ? true
-                            : edge_0.StartPoint.IsEqual(unitPoint_4) && edge_0.EndPoint.IsEqual(unitPoint_3);
+                        return edge_0.StartPoint.IsEqual(unitPoint_3) && edge_0.EndPoint.IsEqual(unitPoint_4) || edge_0.StartPoint.IsEqual(unitPoint_4) && edge_0.EndPoint.IsEqual(unitPoint_3);
                     }).ToList());
                     using IEnumerator<KeyValuePair<ShapesMatrixEntry, List<Edge>>> enumerator8 = source4.Where(keyValuePair2 => keyValuePair2.Value.Count > 0).GetEnumerator();
                     while (enumerator8.MoveNext())
@@ -2120,7 +2107,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static IntersectionDetectionHelper.IntersectionResult smethod_21(double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, double double_12, double double_13, ref double double_14, ref double double_15, double double_16 = double.NaN)
         {
-            double num = (double_13 - double_11) * (double_8 - double_6) - (double_12 - double_10) * (double_9 - double_7);
+            double num = ((double_13 - double_11) * (double_8 - double_6)) - ((double_12 - double_10) * (double_9 - double_7));
             if (double.IsNaN(double_16))
             {
                 if ((float)num == 0f)
@@ -2132,14 +2119,14 @@ namespace SteelsCAM.CadCam.Command
             {
                 return IntersectionDetectionHelper.IntersectionResult.Parallel;
             }
-            double num2 = (double_12 - double_10) * (double_7 - double_11) - (double_13 - double_11) * (double_6 - double_10);
-            double num3 = (double_8 - double_6) * (double_7 - double_11) - (double_9 - double_7) * (double_6 - double_10);
+            double num2 = ((double_12 - double_10) * (double_7 - double_11)) - ((double_13 - double_11) * (double_6 - double_10));
+            double num3 = ((double_8 - double_6) * (double_7 - double_11)) - ((double_9 - double_7) * (double_6 - double_10));
             double num4 = num2 / num;
             double num5 = num3 / num;
             if (!((double)(float)num4 < 0.0) && !((double)(float)num4 > 1.0) && !((double)(float)num5 < 0.0) && (double)(float)num5 <= 1.0)
             {
-                double_14 = double_6 + num4 * (double_8 - double_6);
-                double_15 = double_7 + num4 * (double_9 - double_7);
+                double_14 = double_6 + (num4 * (double_8 - double_6));
+                double_15 = double_7 + (num4 * (double_9 - double_7));
                 return IntersectionDetectionHelper.IntersectionResult.Intersection;
             }
             return IntersectionDetectionHelper.IntersectionResult.NoIntersection;
@@ -2214,13 +2201,11 @@ namespace SteelsCAM.CadCam.Command
                     y3 = unitPoint5.Y;
                     y4 = unitPoint4.Y;
                 }
-                if ((y >= y4 && y <= y3) || (y2 >= y4 && y2 <= y3) || (y4 >= y2 && y4 <= y))
-                {
-                    return y != y4 && y3 != y2
+                return (y >= y4 && y <= y3) || (y2 >= y4 && y2 <= y3) || (y4 >= y2 && y4 <= y)
+                    ? y != y4 && y3 != y2
                         ? (IntersectionDetectionHelper.IntersectionResult)11
-                        : IntersectionDetectionHelper.IntersectionResult.Parallel;
-                }
-                return IntersectionDetectionHelper.IntersectionResult.NoIntersection;
+                        : IntersectionDetectionHelper.IntersectionResult.Parallel
+                    : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
             }
             if (unitPoint2.Y.EqualsInPrecision4(unitPoint3.Y) && unitPoint4.Y.EqualsInPrecision4(unitPoint5.Y) && unitPoint2.Y.EqualsInPrecision4(unitPoint5.Y))
             {
@@ -2248,13 +2233,11 @@ namespace SteelsCAM.CadCam.Command
                     x3 = unitPoint5.X;
                     x4 = unitPoint4.X;
                 }
-                if ((x >= x4 && x <= x3) || (x2 >= x4 && x2 <= x3) || (x4 >= x2 && x4 <= x))
-                {
-                    return x != x4 && x3 != x2
+                return (x >= x4 && x <= x3) || (x2 >= x4 && x2 <= x3) || (x4 >= x2 && x4 <= x)
+                    ? x != x4 && x3 != x2
                         ? (IntersectionDetectionHelper.IntersectionResult)11
-                        : IntersectionDetectionHelper.IntersectionResult.Parallel;
-                }
-                return IntersectionDetectionHelper.IntersectionResult.NoIntersection;
+                        : IntersectionDetectionHelper.IntersectionResult.Parallel
+                    : IntersectionDetectionHelper.IntersectionResult.NoIntersection;
             }
             return IntersectionDetectionHelper.IntersectionResult.Parallel;
         IL_00c7:

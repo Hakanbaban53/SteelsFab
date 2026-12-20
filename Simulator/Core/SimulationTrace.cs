@@ -18,7 +18,7 @@ namespace SteelsCAM.Simulator
             Array.Resize(ref ring, ring.Length + 1);
             ring[^1] = ring[0];
             // The marker overlaps the entry cut. Give its triangles a separate depth.
-            return BuildMesh([ring], offset, traceHeight + .02 * unitsPerMillimeter, width);
+            return BuildMesh([ring], offset, traceHeight + (.02 * unitsPerMillimeter), width);
         }
 
         internal static SceneMesh BuildMesh(IEnumerable<UnitPoint[]> paths, Vector offset, double height, double width, double fraction = 1)
@@ -67,7 +67,7 @@ namespace SteelsCAM.Simulator
                     continue;
                 }
 
-                double limit = sliceLimit ?? (path.Length - 1) * fraction;
+                double limit = sliceLimit ?? ((path.Length - 1) * fraction);
                 if (firstSegment > 0 && firstSegment < limit)
                 {
                     for (int index = firstSegment - 1; index >= 0; index--)
@@ -100,7 +100,7 @@ namespace SteelsCAM.Simulator
 
                     if (segment + 1 > limit)
                     {
-                        end = start + direction * (limit - segment);
+                        end = start + (direction * (limit - segment));
                     }
 
                     Vector normal = Normal(direction);

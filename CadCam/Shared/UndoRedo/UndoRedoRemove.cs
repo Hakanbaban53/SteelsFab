@@ -37,12 +37,6 @@ namespace SteelsCAM.CadCam.UndoRedo
             _drawObjs.Add(icanvasLayer0, [idrawObject0]);
         }
 
-        [ProtoAfterDeserialization]
-        private void method_0()
-        {
-            _leadObjs ??= [];
-        }
-
         public bool DoUndo(ICanvas canvas)
         {
             if (method_1(canvas.DataModel))

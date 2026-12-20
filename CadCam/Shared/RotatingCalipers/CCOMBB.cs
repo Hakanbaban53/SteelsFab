@@ -15,11 +15,11 @@ namespace SteelsCAM.CadCam.RotatingCalipers
 
         public static UnitPoint IntersectLines(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3)
         {
-            double num = unitPoint1.XWhole * unitPoint3.YWhole - unitPoint1.YWhole * unitPoint3.XWhole;
+            double num = (unitPoint1.XWhole * unitPoint3.YWhole) - (unitPoint1.YWhole * unitPoint3.XWhole);
             double num2 = unitPoint2.XWhole - unitPoint0.XWhole;
             double num3 = unitPoint2.YWhole - unitPoint0.YWhole;
-            double num4 = (num2 * unitPoint3.YWhole - num3 * unitPoint3.XWhole) / num;
-            return new UnitPoint(unitPoint0.XWhole + num4 * unitPoint1.XWhole, unitPoint0.YWhole + num4 * unitPoint1.YWhole);
+            double num4 = ((num2 * unitPoint3.YWhole) - (num3 * unitPoint3.XWhole)) / num;
+            return new UnitPoint(unitPoint0.XWhole + (num4 * unitPoint1.XWhole), unitPoint0.YWhole + (num4 * unitPoint1.YWhole));
         }
 
         public List<UnitPoint> CalcOmbb(List<UnitPoint> list2)
@@ -73,10 +73,10 @@ namespace SteelsCAM.CadCam.RotatingCalipers
                 UnitPoint unitPoint5 = list_1[num2];
                 UnitPoint unitPoint6 = list_1[num3];
                 UnitPoint unitPoint7 = list_1[num4];
-                array[0] = Math.Acos(Math.Round(unitPoint_.XWhole * unitPoint4.XWhole + unitPoint_.YWhole * unitPoint4.YWhole, int_0));
-                array[1] = Math.Acos(Math.Round(unitPoint_2.XWhole * unitPoint5.XWhole + unitPoint_2.YWhole * unitPoint5.YWhole, int_0));
-                array[2] = Math.Acos(Math.Round(unitPoint_3.XWhole * unitPoint6.XWhole + unitPoint_3.YWhole * unitPoint6.YWhole, int_0));
-                array[3] = Math.Acos(Math.Round(unitPoint_4.XWhole * unitPoint7.XWhole + unitPoint_4.YWhole * unitPoint7.YWhole, int_0));
+                array[0] = Math.Acos(Math.Round((unitPoint_.XWhole * unitPoint4.XWhole) + (unitPoint_.YWhole * unitPoint4.YWhole), int_0));
+                array[1] = Math.Acos(Math.Round((unitPoint_2.XWhole * unitPoint5.XWhole) + (unitPoint_2.YWhole * unitPoint5.YWhole), int_0));
+                array[2] = Math.Acos(Math.Round((unitPoint_3.XWhole * unitPoint6.XWhole) + (unitPoint_3.YWhole * unitPoint6.YWhole), int_0));
+                array[3] = Math.Acos(Math.Round((unitPoint_4.XWhole * unitPoint7.XWhole) + (unitPoint_4.YWhole * unitPoint7.YWhole), int_0));
                 double num5 = array[0];
                 if (double.IsNaN(num5))
                 {

@@ -721,7 +721,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (list_3.Count != 0 || list_4.Count != 0)
             {
-                method_11(new List<List<UnitPoint>> { list_3, list_4 });
+                method_11([list_3, list_4]);
             }
         }
 

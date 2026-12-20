@@ -1609,11 +1609,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool method_23(LeadPoint leadPoint_4)
         {
-            if (leadPoint_4 is MarkingShapeLeadPoint and not OpenShapeLeadPoint)
-            {
-                return false;
-            }
-            return leadPoint_4 is not CutEdgeNotCutEdgeCloseShapeLeadPoint || !CommonCutHelper.HasCommonCut(leadPoint_4.OriginalDrawObject as CloseShapeTool);
+            return leadPoint_4 is not MarkingShapeLeadPoint or OpenShapeLeadPoint && (leadPoint_4 is not CutEdgeNotCutEdgeCloseShapeLeadPoint || !CommonCutHelper.HasCommonCut(leadPoint_4.OriginalDrawObject as CloseShapeTool));
         }
 
         internal async Task ModifyLeadViaInputDialog(SelectedLeadPoint lead)

@@ -73,11 +73,7 @@ namespace SteelsCAM.DrawingGeometry
             {
                 return false;
             }
-            if (double1 < Top)
-            {
-                return false;
-            }
-            return double0 <= Right && double1 <= Bottom;
+            return double1 >= Top && double0 <= Right && double1 <= Bottom;
         }
 
         public bool Contains(RectangleLight rectangleLight0)
@@ -91,11 +87,7 @@ namespace SteelsCAM.DrawingGeometry
             {
                 return false;
             }
-            if (double1 < Top)
-            {
-                return false;
-            }
-            return double0 <= Right && double1 <= Bottom;
+            return double1 >= Top && double0 <= Right && double1 <= Bottom;
         }
 
         public bool Contains(ref RectangleLight rectangleLight0)
@@ -111,11 +103,7 @@ namespace SteelsCAM.DrawingGeometry
                 return false;
             }
             double num2 = Math.Round(double1, 4);
-            if (num2 < Math.Round(Top, 4))
-            {
-                return false;
-            }
-            return num > Math.Round(Right, 4) ? false : num2 <= Math.Round(Bottom, 4);
+            return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
         public bool ContainsIn4Precision(ref RectangleLight rectangleLight0)

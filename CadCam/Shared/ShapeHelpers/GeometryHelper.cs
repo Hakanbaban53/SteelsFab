@@ -19,10 +19,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     Point point = list0[num % list0.Count];
                     Point point2 = smethod_3(result.X, result.Y, point.X, point.Y);
                     double num2 = smethod_4(result.X, result.Y, point.X, point.Y, 0.0);
-                    Point point3 = smethod_2(point2.X, point2.Y, num2 + Math.PI / 2.0, double_, bool_0: false);
+                    Point point3 = smethod_2(point2.X, point2.Y, num2 + (Math.PI / 2.0), double_, bool_0: false);
                     if (!smethod_5(list0, point3))
                     {
-                        point4 = smethod_2(point2.X, point2.Y, num2 - Math.PI / 2.0, double_, bool_0: false);
+                        point4 = smethod_2(point2.X, point2.Y, num2 - (Math.PI / 2.0), double_, bool_0: false);
                         if (smethod_5(list0, point4))
                         {
                             break;
@@ -60,11 +60,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (double_0 == double_2)
             {
-                if (!(double_1 > double_3))
-                {
-                    return !(double_1 < double_3) ? 0.0 : Math.PI / 2.0;
-                }
-                return 4.71238898038469;
+                return !(double_1 > double_3) ? !(double_1 < double_3) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
             }
             double num = double_2 - double_0;
             double num2 = double_3 - double_1;
@@ -94,7 +90,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 Point point2 = list_0[i % list_0.Count];
                 if (point_0.Y > smethod_6(point.Y, point2.Y) && point_0.Y <= smethod_7(point.Y, point2.Y) && point_0.X <= smethod_7(point.X, point2.X) && point.Y != point2.Y)
                 {
-                    double num2 = (point_0.Y - point.Y) * (point2.X - point.X) / (point2.Y - point.Y) + point.X;
+                    double num2 = ((point_0.Y - point.Y) * (point2.X - point.X) / (point2.Y - point.Y)) + point.X;
                     if (point.X == point2.X || point_0.X <= num2)
                     {
                         num++;

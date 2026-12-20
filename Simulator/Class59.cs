@@ -45,7 +45,7 @@ internal class Class59
     public void method_0(Action zoomExtents)
     {
         SheetMesh = SimulationSheetMesh.Create(sheetWidth, sheetHeight, sheetThickness);
-        method_6((-sheetWidth / 2, -sheetHeight / 2, sheetThickness / 2 + Double_1));
+        method_6((-sheetWidth / 2, -sheetHeight / 2, (sheetThickness / 2) + Double_1));
         method_16();
         zoomExtents();
         method_9(viewport.Pose);
@@ -60,9 +60,9 @@ internal class Class59
 
     public TorchPoint method_7()
     {
-        double x = -sheetWidth / 2 + unitPoint_0.X;
-        double y = -sheetHeight / 2 + unitPoint_0.Y;
-        double z = sheetThickness / 2 + Double_1;
+        double x = (-sheetWidth / 2) + unitPoint_0.X;
+        double y = (-sheetHeight / 2) + unitPoint_0.Y;
+        double z = (sheetThickness / 2) + Double_1;
         return (x, y, z);
     }
 
@@ -108,7 +108,7 @@ internal class Class59
 
     internal void SetTorchDepth(double depth)
     {
-        SetPosition((torchPosition.X, torchPosition.Y, depth + sheetThickness / 2));
+        SetPosition((torchPosition.X, torchPosition.Y, depth + (sheetThickness / 2)));
     }
 
     internal void SetTorchY(double y)

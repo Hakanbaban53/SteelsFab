@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
             double Angle(double angle)
             {
                 double radians = ConversionHelper.DegressToRadians(angle);
-                UnitPoint endPoint = ReadCenter(arc.X + arc.Radius * Math.Cos(radians), arc.Y + arc.Radius * Math.Sin(radians),
+                UnitPoint endPoint = ReadCenter(arc.X + (arc.Radius * Math.Cos(radians)), arc.Y + (arc.Radius * Math.Sin(radians)),
                     arc.ExtrusionX, arc.ExtrusionY, arc.ExtrusionZ);
                 return LineHelper.LineAngle(center, endPoint);
             }
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam
             Vector2 PointAtAngle(double angle)
             {
                 double radians = ConversionHelper.DegressToRadians(angle);
-                return new Vector2(arc.Center.X + arc.Radius * Math.Cos(radians), arc.Center.Y + arc.Radius * Math.Sin(radians));
+                return new Vector2(arc.Center.X + (arc.Radius * Math.Cos(radians)), arc.Center.Y + (arc.Radius * Math.Sin(radians)));
             }
         }
 

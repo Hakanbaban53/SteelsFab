@@ -1256,11 +1256,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return unitPoint1;
             }
-            if (!flag && !flag2)
-            {
-                return !flag4 && !flag5 ? unitPoint0 : unitPoint1;
-            }
-            return unitPoint0;
+            return !flag && !flag2 ? !flag4 && !flag5 ? unitPoint0 : unitPoint1 : unitPoint0;
         }
 
         public static UnitPoint FindOffsetCenterPoint(LineTool lineTool0, LineTool lineTool1, double double1, bool bool0, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
@@ -1283,7 +1279,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 num2 += 360.0;
             }
-            double num3 = (num2 - num) / 2.0 + num;
+            double num3 = ((num2 - num) / 2.0) + num;
             if (num == num2)
             {
                 num3 = num + 90.0;
@@ -1630,104 +1626,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num.LessOrEqualsInPrecision4(num2);
         }
 
-        private static bool smethod_9(List<IDrawObject> list_0, int int_0, int int_1, bool bool_0, DrawingGeometry.RectangleF rectangleF_0)
-        {
-            if (int_0 + 1 == int_1)
-            {
-                return true;
-            }
-            DrawingGeometry.RectangleF rectangleF_1 = DrawingGeometry.RectangleF.Empty;
-            DrawingGeometry.RectangleF rectangleF_2 = DrawingGeometry.RectangleF.Empty;
-            double num = 0.0;
-            double num2 = 0.0;
-            for (int i = int_0 + 1; i < int_1; i++)
-            {
-                IDrawObject drawObject = list_0[i];
-                rectangleF_1 = (i == int_0 + 1) ? drawObject.GetBoundingRect() : DrawingGeometry.RectangleF.Union(rectangleF_1, drawObject.GetBoundingRect());
-                switch (drawObject.ObjectType)
-                {
-                    case CommonEnums.eShape.Curve:
-                        {
-                            CurveTool curveTool = (CurveTool)drawObject;
-                            num += Math.Abs(Math.PI * 2.0 * curveTool.CurveParam.Radius * curveTool.CurveParam.SweepAngle / 360.0);
-                            break;
-                        }
-                    case CommonEnums.eShape.Line:
-                        {
-                            LineTool lineTool = (LineTool)drawObject;
-                            num += PointHelper.Distance(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
-                            break;
-                        }
-                }
-            }
-            for (int j = int_1 + 1; j < list_0.Count; j++)
-            {
-                IDrawObject drawObject = list_0[j];
-                rectangleF_2 = (j == int_1 + 1) ? drawObject.GetBoundingRect() : DrawingGeometry.RectangleF.Union(rectangleF_2, drawObject.GetBoundingRect());
-                switch (drawObject.ObjectType)
-                {
-                    case CommonEnums.eShape.Curve:
-                        {
-                            CurveTool curveTool2 = (CurveTool)drawObject;
-                            num2 += Math.Abs(Math.PI * 2.0 * curveTool2.CurveParam.Radius * curveTool2.CurveParam.SweepAngle / 360.0);
-                            break;
-                        }
-                    case CommonEnums.eShape.Line:
-                        {
-                            LineTool lineTool2 = (LineTool)drawObject;
-                            num2 += PointHelper.Distance(lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint);
-                            break;
-                        }
-                }
-            }
-            if (int_0 > 0)
-            {
-                for (int k = 0; k < int_0; k++)
-                {
-                    IDrawObject drawObject = list_0[k];
-                    rectangleF_2 = (k == 0) ? drawObject.GetBoundingRect() : DrawingGeometry.RectangleF.Union(rectangleF_2, drawObject.GetBoundingRect());
-                    switch (drawObject.ObjectType)
-                    {
-                        case CommonEnums.eShape.Curve:
-                            {
-                                CurveTool curveTool3 = (CurveTool)drawObject;
-                                num2 += Math.Abs(Math.PI * 2.0 * curveTool3.CurveParam.Radius * curveTool3.CurveParam.SweepAngle / 360.0);
-                                break;
-                            }
-                        case CommonEnums.eShape.Line:
-                            {
-                                LineTool lineTool3 = (LineTool)drawObject;
-                                num2 += PointHelper.Distance(lineTool3.LineParam.StartPoint, lineTool3.LineParam.EndPoint);
-                                break;
-                            }
-                    }
-                }
-            }
-            if (bool_0)
-            {
-                if (rectangleF_0.IntersectsWith(rectangleF_2) && !rectangleF_0.ContainsIn4Precision(rectangleF_2))
-                {
-                    return false;
-                }
-                if (rectangleF_0.IntersectsWith(rectangleF_1) && !rectangleF_0.ContainsIn4Precision(rectangleF_1))
-                {
-                    return true;
-                }
-            }
-            else
-            {
-                if (rectangleF_0.IntersectsWith(rectangleF_2) && rectangleF_0.ContainsIn4Precision(rectangleF_2))
-                {
-                    return false;
-                }
-                if (rectangleF_0.IntersectsWith(rectangleF_1) && rectangleF_0.ContainsIn4Precision(rectangleF_1))
-                {
-                    return true;
-                }
-            }
-            return num < num2;
-        }
-
         public static CloseShapeTool OffsetCloseShapeQuick(CloseShapeTool closeShapeTool0, OffsetShape offsetShape0)
         {
             if (closeShapeTool0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool0.CloseShapeParam.DrawingObjects[0].IsCloseShape && closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType != CommonEnums.eShape.Rectangle)
@@ -1868,9 +1766,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (Math.Abs(num5) > 1E-07)
             {
                 double num6 = (double8 - double6) / num5;
-                double num7 = double6 - num6 * double5;
-                num3 = num6 * num + num7;
-                num4 = num6 * num2 + num7;
+                double num7 = double6 - (num6 * double5);
+                num3 = (num6 * num) + num7;
+                num4 = (num6 * num2) + num7;
             }
             if (num3 > num4)
             {
@@ -3876,26 +3774,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     LeadPoint leadPoint2 = list7[i - 1];
                     UnitPoint empty = UnitPoint.Empty;
                     UnitPoint empty2 = UnitPoint.Empty;
-                    if (leadPoint2 is LastCutCloseShapeLeadPoint)
-                    {
-                        empty = smethod_32(leadPoint2 as LastCutCloseShapeLeadPoint, bool0, bool1, bool2);
-                    }
-                    else
-                    {
-                        empty = leadPoint2 is CutEdgeNotCutEdgeCloseShapeLeadPoint
+                    empty = leadPoint2 is LastCutCloseShapeLeadPoint
+                        ? smethod_32(leadPoint2 as LastCutCloseShapeLeadPoint, bool0, bool1, bool2)
+                        : leadPoint2 is CutEdgeNotCutEdgeCloseShapeLeadPoint
                             ? smethod_34(leadPoint2 as CutEdgeNotCutEdgeCloseShapeLeadPoint, bool0, bool1, bool2)
                             : (leadPoint2 is not AutoOrderedCommonCutCloseShapeLeadPoint) ? GetLeadOutPoint(leadPoint2) : smethod_36(leadPoint2 as AutoOrderedCommonCutCloseShapeLeadPoint, bool0);
-                    }
-                    if (leadPoint is LastCutCloseShapeLeadPoint)
-                    {
-                        empty2 = smethod_31(leadPoint as LastCutCloseShapeLeadPoint, bool0, bool1, bool2);
-                    }
-                    else
-                    {
-                        empty2 = leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint
+                    empty2 = leadPoint is LastCutCloseShapeLeadPoint
+                        ? smethod_31(leadPoint as LastCutCloseShapeLeadPoint, bool0, bool1, bool2)
+                        : leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint
                             ? smethod_33(leadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint, bool0, bool1, bool2)
                             : (leadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint) ? smethod_30(leadPoint) : smethod_35(leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint, bool0);
-                    }
                     if (leadPoint is BevelCloseShapeLeadPoint)
                     {
                         BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint as BevelCloseShapeLeadPoint;
@@ -4132,29 +4020,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void GetLeadInOutPointPair(LeadPoint leadPoint0, out UnitPoint unitPoint0, out UnitPoint unitPoint1)
         {
-            UnitPoint empty;
-            if (leadPoint0 is LastCutCloseShapeLeadPoint)
-            {
-                empty = smethod_32(leadPoint0 as LastCutCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true);
-            }
-            else
-            {
-                empty = leadPoint0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
+            UnitPoint empty = leadPoint0 is LastCutCloseShapeLeadPoint
+                ? smethod_32(leadPoint0 as LastCutCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
+                : leadPoint0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
                     ? smethod_34(leadPoint0 as CutEdgeNotCutEdgeCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
                     : (leadPoint0 is not AutoOrderedCommonCutCloseShapeLeadPoint) ? GetLeadOutPoint(leadPoint0) : smethod_36(leadPoint0 as AutoOrderedCommonCutCloseShapeLeadPoint, bool_0: true);
-            }
 
-            UnitPoint empty2;
-            if (leadPoint0 is LastCutCloseShapeLeadPoint)
-            {
-                empty2 = smethod_31(leadPoint0 as LastCutCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true);
-            }
-            else
-            {
-                empty2 = leadPoint0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
+            UnitPoint empty2 = leadPoint0 is LastCutCloseShapeLeadPoint
+                ? smethod_31(leadPoint0 as LastCutCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
+                : leadPoint0 is CutEdgeNotCutEdgeCloseShapeLeadPoint
                     ? smethod_33(leadPoint0 as CutEdgeNotCutEdgeCloseShapeLeadPoint, bool_0: true, bool_1: true, bool_2: true)
                     : (leadPoint0 is not AutoOrderedCommonCutCloseShapeLeadPoint) ? smethod_30(leadPoint0) : smethod_35(leadPoint0 as AutoOrderedCommonCutCloseShapeLeadPoint, bool_0: true);
-            }
             unitPoint0 = empty;
             unitPoint1 = empty2;
         }
@@ -4187,21 +4063,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint empty = UnitPoint.Empty;
             if (leadPoint_0 is BevelCloseShapeLeadPoint)
             {
-                if (leadPoint_0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
-                {
-                    return empty;
-                }
-                return bevelCloseShapeLeadPoint.BevelLeadPoints != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0
+                return leadPoint_0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
+                    ? empty
+                    : bevelCloseShapeLeadPoint.BevelLeadPoints != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0
                     ? bevelCloseShapeLeadPoint.BevelLeadPoints.First().LeadInPoint
                     : empty;
             }
             if (leadPoint_0 is MicroJointCloseShapeLeadPoint)
             {
-                if (leadPoint_0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
-                {
-                    return empty;
-                }
-                return microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0
+                return leadPoint_0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
+                    ? empty
+                    : microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0
                     ? microJointCloseShapeLeadPoint.MicroJointLeadPoints.First().LeadInPoint
                     : empty;
             }
@@ -4213,21 +4085,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint empty = UnitPoint.Empty;
             if (leadPoint0 is BevelCloseShapeLeadPoint)
             {
-                if (leadPoint0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
-                {
-                    return empty;
-                }
-                return bevelCloseShapeLeadPoint.BevelLeadPoints != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0
+                return leadPoint0 is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint
+                    ? empty
+                    : bevelCloseShapeLeadPoint.BevelLeadPoints != null && bevelCloseShapeLeadPoint.BevelLeadPoints.Count != 0
                     ? bevelCloseShapeLeadPoint.BevelLeadPoints.Last().LeadOutPoint
                     : empty;
             }
             if (leadPoint0 is MicroJointCloseShapeLeadPoint)
             {
-                if (leadPoint0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
-                {
-                    return empty;
-                }
-                return microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0
+                return leadPoint0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
+                    ? empty
+                    : microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0
                     ? microJointCloseShapeLeadPoint.MicroJointLeadPoints.Last().LeadOutPoint
                     : empty;
             }
@@ -8483,11 +8351,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint empty = !bool0 ? GetEndPoint(idrawObject0) : GetStartPoint(idrawObject0);
             UnitPoint startPoint = GetStartPoint(idrawObject1);
             UnitPoint endPoint = GetEndPoint(idrawObject1);
-            if (empty.EqualsInPrecision(startPoint, double1))
-            {
-                return true;
-            }
-            return empty.EqualsInPrecision(endPoint, double1);
+            return empty.EqualsInPrecision(startPoint, double1) || empty.EqualsInPrecision(endPoint, double1);
         }
 
         public static bool IsObjectsConnected(IDrawObject idrawObject0, IDrawObject idrawObject1, bool bool0, bool bool1, double double1 = 0.01)
@@ -8619,13 +8483,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 UnitPoint endPoint = GetEndPoint(idrawObject0);
                 UnitPoint startPoint2 = GetStartPoint(idrawObject1);
                 UnitPoint endPoint2 = GetEndPoint(idrawObject1);
-                if (!startPoint.EqualsInPrecision(startPoint2, double1) && !startPoint.EqualsInPrecision(endPoint2, double1))
-                {
-                    return !endPoint.EqualsInPrecision(startPoint2, double1) && !endPoint.EqualsInPrecision(endPoint2, double1)
+                return !startPoint.EqualsInPrecision(startPoint2, double1) && !startPoint.EqualsInPrecision(endPoint2, double1)
+                    ? !endPoint.EqualsInPrecision(startPoint2, double1) && !endPoint.EqualsInPrecision(endPoint2, double1)
                         ? UnitPoint.Empty
-                        : endPoint;
-                }
-                return startPoint;
+                        : endPoint
+                    : startPoint;
             }
             return UnitPoint.Empty;
         }
@@ -9065,7 +8927,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 Dictionary<string, CloseShapeTool> dictionary = [];
                 foreach (CloseShapeTool item in list_0)
                 {
-                    dictionary.TryAdd(item.FamilyId, item);
+                    _ = dictionary.TryAdd(item.FamilyId, item);
                 }
                 List<CloseShapeTool> list = [];
                 List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
@@ -9102,7 +8964,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 Dictionary<string, CloseShapeTool> dictionary = [];
                 foreach (CloseShapeTool item in list_0)
                 {
-                    dictionary.TryAdd(item.FamilyId, item);
+                    _ = dictionary.TryAdd(item.FamilyId, item);
                 }
                 List<CloseShapeTool> list = [];
                 {
@@ -9264,34 +9126,104 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static double smethod_87(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0 == null)
-            {
-                return -1.0;
-            }
-            return idrawObject_0.ObjectType switch
-            {
-                CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).Radius,
-                CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).Radius,
-                CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).Radius,
-                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).Radius,
-                _ => -1.0,
-            };
+            return idrawObject_0 == null
+                ? -1.0
+                : idrawObject_0.ObjectType switch
+                {
+                    CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).Radius,
+                    CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).Radius,
+                    CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).Radius,
+                    CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).Radius,
+                    CommonEnums.eShape.Line => throw new NotImplementedException(),
+                    CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                    CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                    CommonEnums.eShape.Text => throw new NotImplementedException(),
+                    CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                    CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                    CommonEnums.eShape.Remnant => throw new NotImplementedException(),
+                    CommonEnums.eShape.Dimension => throw new NotImplementedException(),
+                    CommonEnums.eShape.Insert => throw new NotImplementedException(),
+                    CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                    CommonEnums.eShape.MText => throw new NotImplementedException(),
+                    CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                    CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Point => throw new NotImplementedException(),
+                    CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                    CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Square => throw new NotImplementedException(),
+                    CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.Image => throw new NotImplementedException(),
+                    CommonEnums.eShape.TextMark => throw new NotImplementedException(),
+                    _ => -1.0,
+                };
         }
 
         internal static UnitPoint smethod_88(IDrawObject idrawObject_0)
         {
-            if (idrawObject_0 == null)
-            {
-                return UnitPoint.Empty;
-            }
-            return idrawObject_0.ObjectType switch
-            {
-                CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).CenterPoint,
-                CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).CenterPoint,
-                CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).CenterPoint,
-                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).CenterPoint,
-                _ => UnitPoint.Empty,
-            };
+            return idrawObject_0 == null
+                ? UnitPoint.Empty
+                : idrawObject_0.ObjectType switch
+                {
+                    CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).CenterPoint,
+                    CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).CenterPoint,
+                    CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).CenterPoint,
+                    CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).CenterPoint,
+                    CommonEnums.eShape.Line => throw new NotImplementedException(),
+                    CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                    CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                    CommonEnums.eShape.Text => throw new NotImplementedException(),
+                    CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                    CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                    CommonEnums.eShape.Remnant => throw new NotImplementedException(),
+                    CommonEnums.eShape.Dimension => throw new NotImplementedException(),
+                    CommonEnums.eShape.Insert => throw new NotImplementedException(),
+                    CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                    CommonEnums.eShape.MText => throw new NotImplementedException(),
+                    CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                    CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                    CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                    CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Point => throw new NotImplementedException(),
+                    CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                    CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                    CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                    CommonEnums.eShape.Square => throw new NotImplementedException(),
+                    CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                    CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                    CommonEnums.eShape.Image => throw new NotImplementedException(),
+                    CommonEnums.eShape.TextMark => throw new NotImplementedException(),
+                    _ => UnitPoint.Empty,
+                };
         }
 
         internal static List<IDrawObject> smethod_89(IDrawObject idrawObject_0)
@@ -9624,11 +9556,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return CommonEnums.DrawingObjectCollectionType.LinesAndArcs;
             }
-            if (flag && !flag2)
-            {
-                return CommonEnums.DrawingObjectCollectionType.OnlyLines;
-            }
-            return !flag && flag2 ? CommonEnums.DrawingObjectCollectionType.OnlyArcs : CommonEnums.DrawingObjectCollectionType.None;
+            return flag && !flag2
+                ? CommonEnums.DrawingObjectCollectionType.OnlyLines
+                : !flag && flag2 ? CommonEnums.DrawingObjectCollectionType.OnlyArcs : CommonEnums.DrawingObjectCollectionType.None;
         }
 
         internal static bool smethod_102(CloseShapeTool closeShapeTool_0, List<IDrawObject> list_0, bool bool_0 = true)
@@ -9719,13 +9649,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 ArcParameter arcParameter = idrawObject0.ShapeParam as ArcParameter;
                 double double_3 = Math.Abs(arcParameter.SweepAngle) % 360.0;
-                return !double_3.EqualsInPrecision(360.0, double_2) ? false : arcParameter.StartPoint.IsConnected(arcParameter.EndPoint, double1);
+                return double_3.EqualsInPrecision(360.0, double_2) && arcParameter.StartPoint.IsConnected(arcParameter.EndPoint, double1);
             }
             if (idrawObject0.ObjectType == CommonEnums.eShape.Arc3)
             {
                 Arc3Parameter arc3Parameter = idrawObject0.ShapeParam as Arc3Parameter;
                 double double_4 = Math.Abs(arc3Parameter.SweepAngle) % 360.0;
-                return !double_4.EqualsInPrecision(360.0, double_2) ? false : arc3Parameter.P1.IsConnected(arc3Parameter.P3, double1);
+                return double_4.EqualsInPrecision(360.0, double_2) && arc3Parameter.P1.IsConnected(arc3Parameter.P3, double1);
             }
             if (idrawObject0.ObjectType == CommonEnums.eShape.Curve)
             {
@@ -9751,7 +9681,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 UnitPoint unitPoint = list0[num];
                 UnitPoint unitPoint2 = list0[index];
                 bool flag2 = unitPoint.Y > unitPoint0.Y != unitPoint2.Y > unitPoint0.Y;
-                bool flag3 = unitPoint0.X < (unitPoint2.X - unitPoint.X) * (unitPoint0.Y - unitPoint.Y) / (unitPoint2.Y - unitPoint.Y) + unitPoint.X;
+                bool flag3 = unitPoint0.X < ((unitPoint2.X - unitPoint.X) * (unitPoint0.Y - unitPoint.Y) / (unitPoint2.Y - unitPoint.Y)) + unitPoint.X;
                 if (flag2 && flag3)
                 {
                     flag = !flag;

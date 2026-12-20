@@ -1189,11 +1189,7 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
-            if (method_35(canvas))
-            {
-                return method_34(point, canvas);
-            }
-            return method_36(canvas) ? method_37(point, canvas) : ContainsMaterialPoint(point);
+            return method_35(canvas) ? method_34(point, canvas) : method_36(canvas) ? method_37(point, canvas) : ContainsMaterialPoint(point);
         }
 
         internal bool ContainsMaterialPoint(UnitPoint point)
@@ -1220,11 +1216,7 @@ namespace SteelsCAM.CadCam
 
         private static bool method_35(ICanvas icanvas_0)
         {
-            if (icanvas_0 is not CommonCanvas wPFCommonCanvas)
-            {
-                return false;
-            }
-            return wPFCommonCanvas.CurrentCommand is BevelCommand || wPFCommonCanvas.CurrentCommand is DeleteBevelCommand;
+            return icanvas_0 is CommonCanvas wPFCommonCanvas && (wPFCommonCanvas.CurrentCommand is BevelCommand || wPFCommonCanvas.CurrentCommand is DeleteBevelCommand);
         }
 
         private static bool method_36(ICanvas icanvas_0)

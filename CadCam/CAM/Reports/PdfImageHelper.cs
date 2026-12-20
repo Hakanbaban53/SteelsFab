@@ -17,14 +17,14 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_2;
             if (flag = boundingBox.Width < boundingBox.Height)
             {
-                unitPoint_ = new UnitPoint(boundingBox.X - 10.0, boundingBox.Y + boundingBox.Height / 2.0);
-                unitPoint_2 = new UnitPoint(boundingBox.X + boundingBox.Width + 10.0, boundingBox.Y + boundingBox.Height / 2.0);
+                unitPoint_ = new UnitPoint(boundingBox.X - 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
+                unitPoint_2 = new UnitPoint(boundingBox.X + boundingBox.Width + 10.0, boundingBox.Y + (boundingBox.Height / 2.0));
                 double1 = boundingBox.Height;
             }
             else
             {
-                unitPoint_ = new UnitPoint(boundingBox.X + boundingBox.Width / 2.0, boundingBox.Y - 10.0);
-                unitPoint_2 = new UnitPoint(boundingBox.X + boundingBox.Width / 2.0, boundingBox.Y + boundingBox.Height + 10.0);
+                unitPoint_ = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y - 10.0);
+                unitPoint_2 = new UnitPoint(boundingBox.X + (boundingBox.Width / 2.0), boundingBox.Y + boundingBox.Height + 10.0);
                 double0 = boundingBox.Width;
             }
             LineTool lineTool = smethod_0(camshapeTool0, unitPoint_, unitPoint_2);
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam
             List<UnitPoint> list = [];
             UnitPoint iP = default;
             UnitPoint iP2 = default;
-            List<CloseShapeTool> list2 = [.. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Union(new List<CloseShapeTool> { camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer })];
+            List<CloseShapeTool> list2 = [.. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Union([camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer])];
             for (int i = 0; i < list2.Count; i++)
             {
                 CloseShapeTool closeShapeTool = list2[i];

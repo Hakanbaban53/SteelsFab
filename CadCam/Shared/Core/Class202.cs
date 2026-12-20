@@ -40,11 +40,7 @@ internal class Class202
     internal static List<IDrawObject> smethod_2(bool bool_0, List<UnitPoint> list_0)
     {
         List<IDrawObject> list = smethod_4(list_0);
-        if (list.IsNullOrEmpty())
-        {
-            return list;
-        }
-        return !bool_0 ? list : smethod_5(list);
+        return list.IsNullOrEmpty() ? list : !bool_0 ? list : smethod_5(list);
     }
 
     internal static List<IDrawObject> smethod_3(List<IDrawObject> list_0)

@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (num3 == -1)
             {
-                num3 = list_.Count / 2 + num2;
+                num3 = (list_.Count / 2) + num2;
                 if (num3 > list_.Count - 1)
                 {
                     num3 = num3 - list_.Count - 1;

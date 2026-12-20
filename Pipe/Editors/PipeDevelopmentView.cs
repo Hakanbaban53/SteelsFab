@@ -64,8 +64,8 @@ namespace SteelsCAM.Pipe
         private double DrawingScale(Size size)
         {
             double padding = Math.Min(32, Math.Min(size.Width, size.Height) * 0.2);
-            double scaleX = drawing.Width > 0 ? Math.Max(1, size.Width - padding * 2) / drawing.Width : double.PositiveInfinity;
-            double scaleY = drawing.Height > 0 ? Math.Max(1, size.Height - padding * 2) / drawing.Height : double.PositiveInfinity;
+            double scaleX = drawing.Width > 0 ? Math.Max(1, size.Width - (padding * 2)) / drawing.Width : double.PositiveInfinity;
+            double scaleY = drawing.Height > 0 ? Math.Max(1, size.Height - (padding * 2)) / drawing.Height : double.PositiveInfinity;
             return Math.Min(scaleX, scaleY) * zoom;
         }
 
@@ -104,8 +104,8 @@ namespace SteelsCAM.Pipe
 
             double scale = DrawingScale(bounds.Size);
             Point translation = bounds.Center + pan;
-            Point origin = translation + new Vector(-(drawing.MinX + drawing.Width * 0.5) * scale,
-                (drawing.MinY + drawing.Height * 0.5) * scale);
+            Point origin = translation + new Vector(-(drawing.MinX + (drawing.Width * 0.5)) * scale,
+                (drawing.MinY + (drawing.Height * 0.5)) * scale);
             Pen axis = new(new SolidColorBrush(gridColor), dashStyle: DashStyle.Dash);
             if (origin.X >= 0 && origin.X <= bounds.Width)
             {
@@ -169,8 +169,8 @@ namespace SteelsCAM.Pipe
                 return;
             }
 
-            double centerX = drawing.MinX + drawing.Width * 0.5;
-            double centerY = drawing.MinY + drawing.Height * 0.5;
+            double centerX = drawing.MinX + (drawing.Width * 0.5);
+            double centerY = drawing.MinY + (drawing.Height * 0.5);
             StreamGeometryContext[] figures = new StreamGeometryContext[paths.Length];
             try
             {
@@ -308,7 +308,7 @@ namespace SteelsCAM.Pipe
             double nextZoom = Math.Clamp(zoom * factor, 0.1, 80);
             double ratio = nextZoom / zoom;
             Vector offset = point - new Rect(Bounds.Size).Center;
-            pan = offset - (offset - pan) * ratio;
+            pan = offset - ((offset - pan) * ratio);
             zoom = nextZoom;
             InvalidateVisual();
         }

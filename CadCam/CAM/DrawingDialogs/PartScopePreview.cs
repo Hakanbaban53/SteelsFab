@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 bool reversed = index % 2 != 0;
                 bool affected = scope == ApplyMode.AllIdenticalParts || !reversed;
-                double left = 7 + 64 * index;
+                double left = 7 + (64 * index);
                 using DrawingContext.PushedState placement = context.PushTransform(reversed
                     ? new Matrix(-1, 0, 0, -1, left + 86, 89)
                     : Matrix.CreateTranslation(left, 5));

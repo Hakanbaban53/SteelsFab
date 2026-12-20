@@ -11,8 +11,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static UnitPoint PointOnCircle(double double0, double double1, double double2, double double3)
         {
-            double double_4 = double1 + Math.Sin(double3) * double2;
-            double double_5 = double0 + Math.Cos(double3) * double2;
+            double double_4 = double1 + (Math.Sin(double3) * double2);
+            double double_5 = double0 + (Math.Cos(double3) * double2);
             return new UnitPoint(double_5, double_4);
         }
 
@@ -38,9 +38,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return 0;
             }
-            double num4 = (double2 * double2 - double5 * double5 + num3 * num3) / (2.0 * num3);
-            double num5 = double0 + num * num4 / num3;
-            double num6 = double1 + num2 * num4 / num3;
+            double num4 = ((double2 * double2) - (double5 * double5) + (num3 * num3)) / (2.0 * num3);
+            double num5 = double0 + (num * num4 / num3);
+            double num6 = double1 + (num2 * num4 / num3);
             double num7 = Math.Sqrt(Math.Pow(double2, 2.0) - Math.Pow(num4, 2.0));
             double num8 = (0.0 - num2) * (num7 / num3);
             double num9 = num * (num7 / num3);

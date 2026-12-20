@@ -92,7 +92,7 @@ namespace SteelsCAM.Simulator
             }
             // Translate the mount so the transformed nozzle axis intersects the programmed entry.
             double travel = -(height + nozzle.Z) / axis.Z;
-            return new Vector(-nozzle.X - axis.X * travel, -nozzle.Y - axis.Y * travel);
+            return new Vector(-nozzle.X - (axis.X * travel), -nozzle.Y - (axis.Y * travel));
         }
 
         internal void AddToScene(List<SceneMeshInstance> meshes, List<SceneLight> lights,
@@ -115,7 +115,7 @@ namespace SteelsCAM.Simulator
                 float nozzleZ = headTransform.Translation.Z;
                 float directionZ = -headTransform.M23;
                 // The lowest point of the tilted rim must stop at the top face.
-                double rimDepth = beamDiameter / 2 * Math.Sqrt(headTransform.M13 * headTransform.M13 + headTransform.M33 * headTransform.M33);
+                double rimDepth = beamDiameter / 2 * Math.Sqrt((headTransform.M13 * headTransform.M13) + (headTransform.M33 * headTransform.M33));
                 if (nozzleZ > sheetTopZ + rimDepth && directionZ < -.0001 * scale)
                 {
                     float length = (float)((sheetTopZ + rimDepth - nozzleZ) / directionZ);

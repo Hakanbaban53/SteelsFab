@@ -35,7 +35,7 @@ namespace SteelsCAM.Data.Providers
             row.CuttingSpeed = cuttingSpeed;
             try
             {
-                _ = store.Save(new[] { row });
+                _ = store.Save([row]);
             }
             catch
             {

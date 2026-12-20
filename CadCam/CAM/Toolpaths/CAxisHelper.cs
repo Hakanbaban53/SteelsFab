@@ -79,8 +79,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     double angle = (edge as LineTool).LineParam.Angle;
                                     num4 = angle;
                                     num5 = angle;
-                                    num4 += 180 - num6 * 180;
-                                    num5 += 180 - num6 * 180;
+                                    num4 += 180 - (num6 * 180);
+                                    num5 += 180 - (num6 * 180);
                                     if (num4 >= 359.9)
                                     {
                                         num4 -= 360.0;
@@ -113,18 +113,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     case CommonEnums.eArc3PDirection.kCW:
                                         if (num5 > num4)
                                         {
-                                            num4 = (num4 * Math.PI / 180.0 + Math.PI * 2.0) * 180.0 / Math.PI;
+                                            num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                                         }
-                                        num4 += 90 - num6 * 180;
-                                        num5 += 90 - num6 * 180;
+                                        num4 += 90 - (num6 * 180);
+                                        num5 += 90 - (num6 * 180);
                                         break;
                                     case CommonEnums.eArc3PDirection.kCCW:
                                         if (num5 < num4)
                                         {
-                                            num5 = (num5 * Math.PI / 180.0 + Math.PI * 2.0) * 180.0 / Math.PI;
+                                            num5 = ((num5 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                                         }
-                                        num4 += 270 - num6 * 180;
-                                        num5 += 270 - num6 * 180;
+                                        num4 += 270 - (num6 * 180);
+                                        num5 += 270 - (num6 * 180);
                                         break;
                                 }
                             }
@@ -135,18 +135,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     case CommonEnums.eArc3PDirection.kCW:
                                         if (num5 > num4)
                                         {
-                                            num4 = (num4 * Math.PI / 180.0 + Math.PI * 2.0) * 180.0 / Math.PI;
+                                            num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                                         }
-                                        num4 += 90 - num6 * 180;
-                                        num5 += 90 - num6 * 180;
+                                        num4 += 90 - (num6 * 180);
+                                        num5 += 90 - (num6 * 180);
                                         break;
                                     case CommonEnums.eArc3PDirection.kCCW:
                                         if (num5 < num4)
                                         {
-                                            num5 = (num5 * Math.PI / 180.0 + Math.PI * 2.0) * 180.0 / Math.PI;
+                                            num5 = ((num5 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                                         }
-                                        num4 -= 90 - num6 * 180;
-                                        num5 -= 90 - num6 * 180;
+                                        num4 -= 90 - (num6 * 180);
+                                        num5 -= 90 - (num6 * 180);
                                         break;
                                 }
                             }
@@ -443,8 +443,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         double angle = (idrawObject_0 as LineTool).LineParam.Angle;
                         num3 = angle;
                         num4 = angle;
-                        num3 += 180 - num5 * 180;
-                        num4 += 180 - num5 * 180;
+                        num3 += 180 - (num5 * 180);
+                        num4 += 180 - (num5 * 180);
                         if (num3 >= 359.9)
                         {
                             num3 -= 360.0;
@@ -471,18 +471,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         case CommonEnums.eArc3PDirection.kCW:
                             if (num4 > num3)
                             {
-                                num3 = (num3 * Math.PI / 180.0 + Math.PI * 2.0) * 180.0 / Math.PI;
+                                num3 = ((num3 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                             }
-                            num3 += 90 - num5 * 180;
-                            num4 += 90 - num5 * 180;
+                            num3 += 90 - (num5 * 180);
+                            num4 += 90 - (num5 * 180);
                             break;
                         case CommonEnums.eArc3PDirection.kCCW:
                             if (num4 < num3)
                             {
-                                num4 = (num4 * Math.PI / 180.0 + Math.PI * 2.0) * 180.0 / Math.PI;
+                                num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                             }
-                            num3 += 270 - num5 * 180;
-                            num4 += 270 - num5 * 180;
+                            num3 += 270 - (num5 * 180);
+                            num4 += 270 - (num5 * 180);
                             break;
                     }
                 }
@@ -493,18 +493,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         case CommonEnums.eArc3PDirection.kCW:
                             if (num4 > num3)
                             {
-                                num3 = (num3 * Math.PI / 180.0 + Math.PI * 2.0) * 180.0 / Math.PI;
+                                num3 = ((num3 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                             }
-                            num3 += 90 - num5 * 180;
-                            num4 += 90 - num5 * 180;
+                            num3 += 90 - (num5 * 180);
+                            num4 += 90 - (num5 * 180);
                             break;
                         case CommonEnums.eArc3PDirection.kCCW:
                             if (num4 < num3)
                             {
-                                num4 = (num4 * Math.PI / 180.0 + Math.PI * 2.0) * 180.0 / Math.PI;
+                                num4 = ((num4 * Math.PI / 180.0) + (Math.PI * 2.0)) * 180.0 / Math.PI;
                             }
-                            num3 -= 90 - num5 * 180;
-                            num4 -= 90 - num5 * 180;
+                            num3 -= 90 - (num5 * 180);
+                            num4 -= 90 - (num5 * 180);
                             break;
                     }
                 }
@@ -818,7 +818,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return null;
             }
-            bool bool_3 = (!flag || !flag2) ? true : false;
+            bool bool_3 = (!flag || !flag2);
             return smethod_7(list0, eRotationDirection0, bool2, flag, flag2, bool_3);
         }
 

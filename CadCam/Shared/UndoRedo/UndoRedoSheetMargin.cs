@@ -50,11 +50,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private static bool method_0(ICanvas icanvas_0)
         {
-            if (icanvas_0 == null)
-            {
-                return false;
-            }
-            return icanvas_0 is CamCanvas;
+            return icanvas_0 is not null and CamCanvas;
         }
 
         private bool method_1(CamCanvas wpfcamCanvas_0)

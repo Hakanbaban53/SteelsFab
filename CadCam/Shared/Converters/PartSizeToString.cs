@@ -6,13 +6,11 @@ namespace SteelsCAM.CadCam.Converters
     {
         internal static string Format(object value, bool brackets)
         {
-            if (value is CAMShapeTool cAMShapeTool && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
-            {
-                return brackets
+            return value is CAMShapeTool cAMShapeTool && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null
+                ? brackets
                     ? $"[{Math.Round(cAMShapeTool.BoundingBox.Width, 2)} X {Math.Round(cAMShapeTool.BoundingBox.Height, 2)}]"
-                    : $"{Math.Round(cAMShapeTool.BoundingBox.Width, 2)} X {Math.Round(cAMShapeTool.BoundingBox.Height, 2)}";
-            }
-            return string.Empty;
+                    : $"{Math.Round(cAMShapeTool.BoundingBox.Width, 2)} X {Math.Round(cAMShapeTool.BoundingBox.Height, 2)}"
+                : string.Empty;
         }
 
     }

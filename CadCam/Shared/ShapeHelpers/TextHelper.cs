@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 Point start = Convert(a);
                 Point middle = Convert(b);
                 Point end = Convert(c);
-                AddCurve(start, start + (middle - start) * (2.0 / 3.0), end + (middle - end) * (2.0 / 3.0), end, 0);
+                AddCurve(start, start + ((middle - start) * (2.0 / 3.0)), end + ((middle - end) * (2.0 / 3.0)), end, 0);
             }
 
             void AddCurve(Point a, Point b, Point c, Point d, int depth)
@@ -205,12 +205,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return;
                 }
 
-                Point ab = a + (b - a) / 2;
-                Point bc = b + (c - b) / 2;
-                Point cd = c + (d - c) / 2;
-                Point left = ab + (bc - ab) / 2;
-                Point right = bc + (cd - bc) / 2;
-                Point middle = left + (right - left) / 2;
+                Point ab = a + ((b - a) / 2);
+                Point bc = b + ((c - b) / 2);
+                Point cd = c + ((d - c) / 2);
+                Point left = ab + ((bc - ab) / 2);
+                Point right = bc + ((cd - bc) / 2);
+                Point middle = left + ((right - left) / 2);
                 AddCurve(a, ab, left, middle, depth + 1);
                 AddCurve(middle, right, cd, d, depth + 1);
             }
@@ -219,9 +219,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 Point chord = end - start;
                 Point offset = point - start;
-                double squaredLength = chord.X * chord.X + chord.Y * chord.Y;
-                double fraction = squaredLength == 0 ? 0 : Math.Clamp((offset.X * chord.X + offset.Y * chord.Y) / squaredLength, 0, 1);
-                Point distance = offset - chord * fraction;
+                double squaredLength = (chord.X * chord.X) + (chord.Y * chord.Y);
+                double fraction = squaredLength == 0 ? 0 : Math.Clamp(((offset.X * chord.X) + (offset.Y * chord.Y)) / squaredLength, 0, 1);
+                Point distance = offset - (chord * fraction);
                 return double.Hypot(distance.X, distance.Y);
             }
         }

@@ -41,7 +41,7 @@ namespace DXFLibrary
         private int int_2;
 
 
-        public int FileLineNumber => (int_1 - 1) * int_0 + CurrentLineNumber;
+        public int FileLineNumber => ((int_1 - 1) * int_0) + CurrentLineNumber;
 
         public int CurrentLineNumber
         {
@@ -427,7 +427,6 @@ namespace DXFLibrary
             return false;
         }
 
-        partial void ReportInvalidFormat();
         partial void ReportReadError(Exception error);
 
         internal static float ReadSingle(string value)

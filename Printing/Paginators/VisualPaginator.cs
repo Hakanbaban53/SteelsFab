@@ -50,14 +50,14 @@ namespace SteelsCAM.Printing.Paginators
         {
             int column = pageNumber % HorizontalPageCount;
             int row = pageNumber / HorizontalPageCount;
-            return _scaleTransform * Matrix.CreateTranslation(ContentFrame.Left - column * ContentFrame.Width,
-                ContentFrame.Top - row * ContentFrame.Height);
+            return _scaleTransform * Matrix.CreateTranslation(ContentFrame.Left - (column * ContentFrame.Width),
+                ContentFrame.Top - (row * ContentFrame.Height));
         }
 
         internal Point GetPageNumberOrigin(Size textSize)
         {
             return new(Math.Max(ContentFrame.Left, ContentFrame.Right - textSize.Width),
-            ContentFrame.Bottom + (PageNumberFooterHeight - textSize.Height) / 2);
+            ContentFrame.Bottom + ((PageNumberFooterHeight - textSize.Height) / 2));
         }
 
         internal Drawing CreatePageDrawing(int pageNumber, Drawing source)

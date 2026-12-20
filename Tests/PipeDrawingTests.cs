@@ -42,13 +42,13 @@ namespace SteelsCAM.Tests
                 [], [], development, []);
 
             Line[] lines = [.. development.Cast<Line>()];
-            double offset = 1000 - radius * 2 * Math.Tan(angle * Math.PI / 180) / 2;
+            double offset = 1000 - (radius * 2 * Math.Tan(angle * Math.PI / 180) / 2);
             double circumferenceRadius = radius;
             double maximumError = lines.Skip(2).Take(lines.Length - 3).Max(line =>
             {
                 double middleY = (line.GetStartPointY + line.GetEndPointY) / 2;
                 double theta = middleY / circumferenceRadius;
-                double linearX = (line.GetStartPointX + line.GetEndPointX) / 2 + offset;
+                double linearX = ((line.GetStartPointX + line.GetEndPointX) / 2) + offset;
                 double exactX = radius * Math.Cos(theta) * Math.Tan(angle * Math.PI / 180);
                 return Math.Abs(linearX - exactX);
             });

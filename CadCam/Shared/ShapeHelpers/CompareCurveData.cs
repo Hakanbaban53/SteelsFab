@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class CompareCurveData : CompareShapeDataBase
+    public class CompareCurveData(IDrawObject idrawObject1, int int1, double double3, double double4, double double5) : CompareShapeDataBase(idrawObject1, int1)
     {
         [field: CompilerGenerated]
         public double Radius
@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = double3;
 
         [field: CompilerGenerated]
         public double Length
@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = double4;
 
         [field: CompilerGenerated]
         public double StartAngle
@@ -26,14 +26,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public CompareCurveData(IDrawObject idrawObject1, int int1, double double3, double double4, double double5)
-            : base(idrawObject1, int1)
-        {
-            Radius = double3;
-            Length = double4;
-            StartAngle = double5;
-        }
+        } = double5;
     }
 }

@@ -19,15 +19,11 @@ internal class Class1276
 
     public static bool smethod_1(string string_0)
     {
-        if (string.IsNullOrEmpty(string_0.Trim()))
-        {
-            return false;
-        }
-        return Path.GetExtension(string_0).ToLowerInvariant() switch
-        {
-            ".jpg" or ".gif" or ".png" or ".bmp" => true,
-            _ => false,
-        };
+        return !string.IsNullOrEmpty(string_0.Trim()) && Path.GetExtension(string_0).ToLowerInvariant() switch
+            {
+                ".jpg" or ".gif" or ".png" or ".bmp" => true,
+                _ => false,
+            };
     }
 
     internal static Size GetCadImageSize(string path)

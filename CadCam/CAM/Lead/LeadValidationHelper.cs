@@ -57,9 +57,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true);
                 }
             }
-            return !(flag5 = (!flag5) ? smethod_0(leadPoint0) : flag5)
-                ? false
-                : !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
+            return (_ = (!flag5) ? smethod_0(leadPoint0) : flag5) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
         }
 
         public static bool HasLeadInOutLength(double double0)
@@ -69,8 +67,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShapeTool0, double double0, double double1, double double2, double double4, ref LeadPoint leadPoint0, double double6 = -1.0)
         {
-            bool flag = leadPoint0.LeadOutLength > 0.0;
-            bool flag2 = leadPoint0.LeadInLength > 0.0;
+            _ = leadPoint0.LeadOutLength > 0.0;
+            _ = leadPoint0.LeadInLength > 0.0;
+            bool flag2;
             if (leadPoint0.IsLeadInAsArcSelected)
             {
                 flag2 = double2 > 0.0;
@@ -83,6 +82,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 flag2 = double0 > 0.0;
             }
+
+            bool flag;
             if (leadPoint0.IsLeadOutAsArcSelected)
             {
                 flag = double4 > 0.0;
@@ -100,9 +101,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 flag3 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadOutPoint, leadPoint0.IsOuterLead, bool1: true);
             }
-            return !(flag3 = (!flag3) ? smethod_0(leadPoint0) : flag3)
-                ? false
-                : !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
+            return (_ = (!flag3) ? smethod_0(leadPoint0) : flag3) && !CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
         }
 
         private static bool smethod_0(LeadPoint leadPoint_0)
@@ -4671,15 +4670,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (bool_0 && bool_1)
             {
-                return !IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0)
-                    ? IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0)
-                    : true;
+                return IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0) || IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0);
             }
-            if (bool_0 && !bool_1)
-            {
-                return IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0);
-            }
-            return !bool_0 && bool_1 ? IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0) : false;
+            return bool_0 && !bool_1
+                ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0)
+                : !bool_0 && bool_1 && IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0);
         }
 
         private static bool smethod_6(CloseShapeTool closeShapeTool_0, IShapeParameter ishapeParameter_0, IShapeParameter ishapeParameter_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, bool bool_1)
@@ -4695,15 +4690,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (bool_0 && bool_1)
             {
-                return !IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0)
-                    ? IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1)
-                    : true;
+                return IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0) || IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1);
             }
-            if (bool_0 && !bool_1)
-            {
-                return IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0);
-            }
-            return !bool_0 && bool_1 ? IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1) : false;
+            return bool_0 && !bool_1
+                ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0)
+                : !bool_0 && bool_1 && IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1);
         }
 
         public static bool IsValidForSharpCornerLeadGeneration(CloseShapeTool closeShapeTool0, int int0, int int1)
@@ -4718,7 +4709,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 LineTool lineTool = closeShapeTool0.CloseShapeParam.DrawingObjects[num] as LineTool;
                 LineTool lineTool2 = closeShapeTool0.CloseShapeParam.DrawingObjects[index] as LineTool;
-                if (Math.Abs(lineTool.LineParam.Angle % 180.0 - lineTool2.LineParam.Angle % 180.0) < 1.0)
+                if (Math.Abs((lineTool.LineParam.Angle % 180.0) - (lineTool2.LineParam.Angle % 180.0)) < 1.0)
                 {
                     return false;
                 }
@@ -4735,11 +4726,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return false;
             }
             CloseShapeTool bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-            if (!bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0))
-            {
-                return false;
-            }
-            return ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, curveParameter_0, curveParameter_1, rectangleF_0);
+            return bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0) && ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, curveParameter_0, curveParameter_1, rectangleF_0);
         }
 
         private static bool smethod_11(CloseShapeTool closeShapeTool_0, RectangleF rectangleF_0, CurveParameter curveParameter_0, LineParameter lineParameter_0)
@@ -4749,11 +4736,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return false;
             }
             CloseShapeTool bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-            if (!bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0))
-            {
-                return false;
-            }
-            return ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, curveParameter_0, lineParameter_0, rectangleF_0);
+            return bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0) && ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, curveParameter_0, lineParameter_0, rectangleF_0);
         }
 
         private static bool smethod_12(CloseShapeTool closeShapeTool_0, RectangleF rectangleF_0, LineParameter lineParameter_0, CurveParameter curveParameter_0)
@@ -4763,11 +4746,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return false;
             }
             CloseShapeTool bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-            if (!bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0))
-            {
-                return false;
-            }
-            return ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, lineParameter_0, curveParameter_0, rectangleF_0);
+            return bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0) && ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, lineParameter_0, curveParameter_0, rectangleF_0);
         }
 
         private static bool smethod_13(CloseShapeTool closeShapeTool_0, RectangleF rectangleF_0, LineParameter lineParameter_0, LineParameter lineParameter_1)
@@ -4777,20 +4756,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 return false;
             }
             CloseShapeTool bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-            if (!bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0))
-            {
-                return false;
-            }
-            return ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, lineParameter_0, lineParameter_1, rectangleF_0);
+            return bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0) && ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, lineParameter_0, lineParameter_1, rectangleF_0);
         }
 
         private static bool smethod_14(CloseShapeTool closeShapeTool_0)
         {
-            if (!BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom))
-            {
-                return false;
-            }
-            return !ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShapeTool_0);
+            return BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom) && !ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShapeTool_0);
         }
 
     }

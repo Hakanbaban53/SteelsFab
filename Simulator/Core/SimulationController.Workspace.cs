@@ -199,8 +199,8 @@ namespace SteelsCAM.Simulator
                 int dashes = Math.Max(1, Math.Min(80, (int)Math.Ceiling(length / step)));
                 for (int index = 0; index < dashes; index++)
                 {
-                    travel.Add(ToVector(start + direction * (index / (double)dashes)));
-                    travel.Add(ToVector(start + direction * ((index + 0.55) / dashes)));
+                    travel.Add(ToVector(start + (direction * (index / (double)dashes))));
+                    travel.Add(ToVector(start + (direction * ((index + 0.55) / dashes))));
                 }
             }
 

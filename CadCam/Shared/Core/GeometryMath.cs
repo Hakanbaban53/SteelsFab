@@ -24,8 +24,8 @@ namespace SteelsCAM.CadCam
                 for (int i = 0; i < level; i++)
                 {
                     points[i] = new UnitPoint(
-                        points[i].X + (points[i + 1].X - points[i].X) * parameter,
-                        points[i].Y + (points[i + 1].Y - points[i].Y) * parameter);
+                        points[i].X + ((points[i + 1].X - points[i].X) * parameter),
+                        points[i].Y + ((points[i + 1].Y - points[i].Y) * parameter));
                 }
             }
 

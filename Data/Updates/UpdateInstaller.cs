@@ -9,23 +9,20 @@ namespace SteelsCAM.Data
     {
         public static ProcessStartInfo CreateStartInfo(string packagePath, string target)
         {
-            if (!File.Exists(packagePath))
-            {
-                throw new FileNotFoundException("The verified update package is missing.", packagePath);
-            }
-
-            return target is null
+            return !File.Exists(packagePath)
+                ? throw new FileNotFoundException("The verified update package is missing.", packagePath)
+                : target is null
                 ? throw new ArgumentNullException(nameof(target))
                 : target switch
-            {
-                "windows-x64" or "windows-arm64" => CreateWindowsStartInfo(packagePath),
-                "windows-x64-msi" or "windows-arm64-msi" => CreateMsiStartInfo(packagePath),
-                "linux-x64" or "linux-arm64" or "linux-x64-deb" or "linux-arm64-deb" => CreateLinuxStartInfo(packagePath, "deb"),
-                "linux-x64-rpm" or "linux-arm64-rpm" => CreateLinuxStartInfo(packagePath, "rpm"),
-                "linux-x64-pacman" or "linux-arm64-pacman" => CreateLinuxStartInfo(packagePath, "pacman"),
-                "macos-x64" or "macos-arm64" => CreateMacOsStartInfo(packagePath),
-                _ => throw new ArgumentException("No desktop installer exists for the update target.", nameof(target))
-            };
+                {
+                    "windows-x64" or "windows-arm64" => CreateWindowsStartInfo(packagePath),
+                    "windows-x64-msi" or "windows-arm64-msi" => CreateMsiStartInfo(packagePath),
+                    "linux-x64" or "linux-arm64" or "linux-x64-deb" or "linux-arm64-deb" => CreateLinuxStartInfo(packagePath, "deb"),
+                    "linux-x64-rpm" or "linux-arm64-rpm" => CreateLinuxStartInfo(packagePath, "rpm"),
+                    "linux-x64-pacman" or "linux-arm64-pacman" => CreateLinuxStartInfo(packagePath, "pacman"),
+                    "macos-x64" or "macos-arm64" => CreateMacOsStartInfo(packagePath),
+                    _ => throw new ArgumentException("No desktop installer exists for the update target.", nameof(target))
+                };
         }
 
         private static ProcessStartInfo CreateWindowsStartInfo(string packagePath)
@@ -33,9 +30,9 @@ namespace SteelsCAM.Data
             return !packagePath.EndsWith(".exe", StringComparison.OrdinalIgnoreCase)
                 ? throw new InvalidDataException("The Windows update package must be an .exe installer.")
                 : new ProcessStartInfo(packagePath, "/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS")
-            {
-                UseShellExecute = true
-            };
+                {
+                    UseShellExecute = true
+                };
         }
 
         private static ProcessStartInfo CreateMsiStartInfo(string packagePath)

@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 
-internal class Class2047
+internal class Class2047(double double_1, string string_2, string string_3)
 {
     [field: CompilerGenerated]
     public double Double_0
@@ -8,7 +8,7 @@ internal class Class2047
         [CompilerGenerated]
         get; [CompilerGenerated]
         set;
-    }
+    } = double_1;
 
     [field: CompilerGenerated]
     public string String_0
@@ -16,7 +16,7 @@ internal class Class2047
         [CompilerGenerated]
         get; [CompilerGenerated]
         set;
-    }
+    } = string_2;
 
     [field: CompilerGenerated]
     public string String_1
@@ -24,12 +24,5 @@ internal class Class2047
         [CompilerGenerated]
         get; [CompilerGenerated]
         set;
-    }
-
-    public Class2047(double double_1, string string_2, string string_3)
-    {
-        Double_0 = double_1;
-        String_0 = string_2;
-        String_1 = string_3;
-    }
+    } = string_3;
 }

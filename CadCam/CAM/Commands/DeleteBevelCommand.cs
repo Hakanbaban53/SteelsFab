@@ -1337,8 +1337,8 @@ namespace SteelsCAM.CadCam.Command
         private List<string> method_28(CloseShapeTool closeShapeTool_0, List<UnitPoint> list_0, CloseShapeTool closeShapeTool_1)
         {
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            double hitWidth = (CurrentCanvas as CamCanvas).CoOrdinateSys.GetHitWidth();
-            hitWidth = 0.1;
+            _ = (CurrentCanvas as CamCanvas).CoOrdinateSys.GetHitWidth();
+            double hitWidth = 0.1;
             List<string> list = [];
             if (!closeShapeTool_1.IsOuterShape && !closeShapeTool_0.IsOuterShape)
             {

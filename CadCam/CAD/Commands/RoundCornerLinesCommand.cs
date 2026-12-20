@@ -254,9 +254,9 @@ namespace SteelsCAM.CadCam.Command
                 double double_6 = LineHelper.LineAngle(unitPoint4, unitPoint5);
                 UnitPoint centerPoint = HitUtil.LineEndpointFloating(unitPoint4, ConversionHelper.DegressToRadians(double_6), double_5, bool0: false);
                 double num7 = LineHelper.LineAngle(centerPoint, unitPoint4);
-                UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(num7 - num4 / 2.0), radius, bool0: false);
+                UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(num7 - (num4 / 2.0)), radius, bool0: false);
                 double num8 = PointHelper.Distance(unitPoint6, unitPoint4);
-                CurveTool curveTool = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(centerPoint, radius, num7 + num4 / 2.0, num7 - num4 / 2.0)) as CurveTool;
+                CurveTool curveTool = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(centerPoint, radius, num7 + (num4 / 2.0), num7 - (num4 / 2.0))) as CurveTool;
                 if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
                 {
                     curveTool.CurveParam.ChangeParameterOrder();

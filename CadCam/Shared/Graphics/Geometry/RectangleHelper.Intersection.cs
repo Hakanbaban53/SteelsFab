@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
     {
         public static UnitPoint RectangleCenterPoint(RectangleF rectangle)
         {
-            return new UnitPoint(rectangle.Left + rectangle.Width / 2.0, rectangle.Top + rectangle.Height / 2.0);
+            return new UnitPoint(rectangle.Left + (rectangle.Width / 2.0), rectangle.Top + (rectangle.Height / 2.0));
         }
 
         public static bool IntersectsWith(RectangleF rectangleF0, RectangleF rectangleF1)

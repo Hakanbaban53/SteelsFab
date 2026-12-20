@@ -1,6 +1,5 @@
 using System.Diagnostics;
 using System.IO;
-using System.Linq;
 using SteelsCAM.Data;
 using Xunit;
 

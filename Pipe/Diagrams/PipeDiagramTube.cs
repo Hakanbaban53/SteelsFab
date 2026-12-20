@@ -82,7 +82,7 @@ namespace SteelsCAM.Pipe
 
             static byte Channel(byte value, double exposure, double highlight)
             {
-                return (byte)Math.Round(value * exposure * (1 - highlight) + byte.MaxValue * highlight);
+                return (byte)Math.Round((value * exposure * (1 - highlight)) + (byte.MaxValue * highlight));
             }
         }
     }

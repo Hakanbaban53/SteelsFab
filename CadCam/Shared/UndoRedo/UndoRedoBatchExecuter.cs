@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.UndoRedo
 {
-    public class UndoRedoBatchExecuter
+    public class UndoRedoBatchExecuter(ICanvas icanvas1, List<IUndoRedoBase> list1)
     {
         [field: CompilerGenerated]
         public bool AnyLeadCommand
@@ -11,11 +11,6 @@ namespace SteelsCAM.CadCam.UndoRedo
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public UndoRedoBatchExecuter(ICanvas icanvas1, List<IUndoRedoBase> list1)
-        {
-            AnyLeadCommand = false;
-        }
+        } = false;
     }
 }

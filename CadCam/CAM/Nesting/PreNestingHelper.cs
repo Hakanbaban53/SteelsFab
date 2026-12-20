@@ -22,11 +22,5 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             double_2 = configuration_0.DistanceBetweenShapes;
             double_3 = (double_2 - 1.0) / 2.0;
         }
-
-        private List<CAMShapeTool> method_1(CAMShapeTool camshapeTool_0)
-        {
-            return [.. list_0.Find(list_0 => list_0.First().Id == camshapeTool_0.Id)];
-        }
-
     }
 }

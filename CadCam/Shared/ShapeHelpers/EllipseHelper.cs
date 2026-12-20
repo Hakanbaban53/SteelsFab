@@ -76,8 +76,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double radius = PolarRadius(ellipseParam.XRadius, ellipseParam.YRadius, sin, cos);
             (double rotationSin, double rotationCos) = Math.SinCos(ConversionHelper.DegressToRadians(ellipseParam.Angle));
             return new UnitPoint(
-                ellipseParam.CenterPoint.XWhole + radius * (cos * rotationCos - sin * rotationSin),
-                ellipseParam.CenterPoint.YWhole + radius * (cos * rotationSin + sin * rotationCos));
+                ellipseParam.CenterPoint.XWhole + (radius * ((cos * rotationCos) - (sin * rotationSin))),
+                ellipseParam.CenterPoint.YWhole + (radius * ((cos * rotationSin) + (sin * rotationCos))));
         }
 
         internal static void Scale(EllipseParameter ellipse, UnitPoint origin, double scaleX, double scaleY)
@@ -103,9 +103,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             vx /= scale;
             vy /= scale;
             // The principal axes are the eigenvectors of the transformed basis times its transpose.
-            double xx = ux * ux + vx * vx;
-            double yy = uy * uy + vy * vy;
-            double xy = ux * uy + vx * vy;
+            double xx = (ux * ux) + (vx * vx);
+            double yy = (uy * uy) + (vy * vy);
+            double xy = (ux * uy) + (vx * vy);
             double semiMajor = Math.Sqrt((xx + yy + double.Hypot(xx - yy, 2 * xy)) / 2);
             double axisAngle = Math.Atan2(2 * xy, xx - yy) / 2;
             (double axisSin, double axisCos) = Math.SinCos(axisAngle);
@@ -119,16 +119,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 ellipse.EndAngleR = mirrored ? start : end;
             }
             ellipse.XRadius = semiMajor * scale;
-            ellipse.YRadius = Math.Abs(ux * vy - uy * vx) / semiMajor * scale;
+            ellipse.YRadius = Math.Abs((ux * vy) - (uy * vx)) / semiMajor * scale;
             ellipse.Angle = netDxf.MathHelper.NormalizeAngle(axisAngle * (180 / Math.PI));
 
             double TransformAngle(double angle)
             {
                 (double angleSin, double angleCos) = Math.SinCos(angle);
                 double radius = PolarRadius(xRadius, yRadius, angleSin, angleCos);
-                double x = radius * (angleCos * cos - angleSin * sin) * scaleX;
-                double y = radius * (angleCos * sin + angleSin * cos) * scaleY;
-                double localAngle = Math.Atan2(y * axisCos - x * axisSin, x * axisCos + y * axisSin);
+                double x = radius * ((angleCos * cos) - (angleSin * sin)) * scaleX;
+                double y = radius * ((angleCos * sin) + (angleSin * cos)) * scaleY;
+                double localAngle = Math.Atan2((y * axisCos) - (x * axisSin), (x * axisCos) + (y * axisSin));
                 return localAngle < 0 ? localAngle + Math.Tau : localAngle;
             }
         }
@@ -221,13 +221,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num2 = num - ellipseParam.Angle;
             double angleR = num2 * (Math.PI / 180.0);
             UnitPoint pointOnEllipse = GetPointOnEllipse(ellipseParam, angleR);
-            if (ellipseParam.IsFullEllipse)
-            {
-                return PointHelper.Distance(pointOnEllipse, point).LessOrEqualsInPrecision4(tolerance);
-            }
-            return !IsAngleOnEllipse(ellipseParam, num2)
-                ? false
-                : PointHelper.Distance(pointOnEllipse, point).LessOrEqualsInPrecision4(tolerance);
+            return ellipseParam.IsFullEllipse
+                ? PointHelper.Distance(pointOnEllipse, point).LessOrEqualsInPrecision4(tolerance)
+                : IsAngleOnEllipse(ellipseParam, num2) && PointHelper.Distance(pointOnEllipse, point).LessOrEqualsInPrecision4(tolerance);
         }
 
         public static bool IsAngleOnEllipse(EllipseParameter ellipseParam, double angleDegree)
@@ -247,7 +243,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     angleDegree += 360.0;
                 }
             }
-            return num.LessOrEqualsInPrecision4(angleDegree) ? angleDegree.LessOrEqualsInPrecision4(num2) : false;
+            return num.LessOrEqualsInPrecision4(angleDegree) && angleDegree.LessOrEqualsInPrecision4(num2);
         }
 
         public static bool IsPointInSideEllipse(EllipseParameter ellipseParam, UnitPoint pointToCheck)
@@ -390,8 +386,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     rectangleF_0.Y = rectangleF_0.Bottom;
                     rectangleF_0.Height = 0.0 - rectangleF_0.Height;
                 }
-                float num = Convert.ToSingle(rectangleF_0.Left + rectangleF_0.Width / 2.0);
-                float num2 = Convert.ToSingle(rectangleF_0.Top + rectangleF_0.Height / 2.0);
+                float num = Convert.ToSingle(rectangleF_0.Left + (rectangleF_0.Width / 2.0));
+                float num2 = Convert.ToSingle(rectangleF_0.Top + (rectangleF_0.Height / 2.0));
                 rectangleF_0.X -= num;
                 rectangleF_0.Y -= num2;
                 unitPoint_0.X -= num;
@@ -400,11 +396,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 unitPoint_1.Y -= num2;
                 float num3 = Convert.ToSingle(rectangleF_0.Width / 2.0);
                 float num4 = Convert.ToSingle(rectangleF_0.Height / 2.0);
-                float num5 = Convert.ToSingle((unitPoint_1.X - unitPoint_0.X) * (unitPoint_1.X - unitPoint_0.X) / (double)num3 / (double)num3 + (unitPoint_1.Y - unitPoint_0.Y) * (unitPoint_1.Y - unitPoint_0.Y) / (double)num4 / (double)num4);
-                float num6 = Convert.ToSingle(2.0 * unitPoint_0.X * (unitPoint_1.X - unitPoint_0.X) / (double)num3 / (double)num3 + 2.0 * unitPoint_0.Y * (unitPoint_1.Y - unitPoint_0.Y) / (double)num4 / (double)num4);
-                float num7 = Convert.ToSingle(unitPoint_0.X * unitPoint_0.X / (double)num3 / (double)num3 + unitPoint_0.Y * unitPoint_0.Y / (double)num4 / (double)num4 - 1.0);
+                float num5 = Convert.ToSingle(((unitPoint_1.X - unitPoint_0.X) * (unitPoint_1.X - unitPoint_0.X) / (double)num3 / (double)num3) + ((unitPoint_1.Y - unitPoint_0.Y) * (unitPoint_1.Y - unitPoint_0.Y) / (double)num4 / (double)num4));
+                float num6 = Convert.ToSingle((2.0 * unitPoint_0.X * (unitPoint_1.X - unitPoint_0.X) / (double)num3 / (double)num3) + (2.0 * unitPoint_0.Y * (unitPoint_1.Y - unitPoint_0.Y) / (double)num4 / (double)num4));
+                float num7 = Convert.ToSingle((unitPoint_0.X * unitPoint_0.X / (double)num3 / (double)num3) + (unitPoint_0.Y * unitPoint_0.Y / (double)num4 / (double)num4) - 1.0);
                 List<float> list = [];
-                float num8 = num6 * num6 - 4f * num5 * num7;
+                float num8 = (num6 * num6) - (4f * num5 * num7);
                 if (num8 == 0f)
                 {
                     list.Add((0f - num6) / 2f / num5);
@@ -421,8 +417,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         float num9 = item;
                         if (!bool_0 || (num9 >= 0f && num9 <= 1f))
                         {
-                            float num10 = Convert.ToSingle(unitPoint_0.X + (unitPoint_1.X - unitPoint_0.X) * (double)num9 + (double)num);
-                            float num11 = Convert.ToSingle(unitPoint_0.Y + (unitPoint_1.Y - unitPoint_0.Y) * (double)num9 + (double)num2);
+                            float num10 = Convert.ToSingle(unitPoint_0.X + ((unitPoint_1.X - unitPoint_0.X) * (double)num9) + (double)num);
+                            float num11 = Convert.ToSingle(unitPoint_0.Y + ((unitPoint_1.Y - unitPoint_0.Y) * (double)num9) + (double)num2);
                             list2.Add(new UnitPoint(num10, num11));
                         }
                     }

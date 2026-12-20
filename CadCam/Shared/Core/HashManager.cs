@@ -12,9 +12,12 @@ namespace SteelsCAM.CadCam
         public static HashManager Instance { get; }
 
         [field: CompilerGenerated]
-        public IxxHash Hash { [CompilerGenerated]
+        public IxxHash Hash
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         static HashManager()
         {

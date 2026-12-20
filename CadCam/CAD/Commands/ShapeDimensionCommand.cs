@@ -32,11 +32,9 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return new PolygonToolDimension(shapeParameter as PolygonParameter);
                 }
-                if (shapeParameter is ArcParameter)
-                {
-                    return new ArcToolDimension(shapeParameter as ArcParameter);
-                }
-                return shapeParameter is EllipseParameter ? new EllipseToolDimension(shapeParameter as EllipseParameter) : (IDrawObjDimension?)null;
+                return shapeParameter is ArcParameter
+                    ? new ArcToolDimension(shapeParameter as ArcParameter)
+                    : shapeParameter is EllipseParameter ? new EllipseToolDimension(shapeParameter as EllipseParameter) : (IDrawObjDimension?)null;
             }
         }
 

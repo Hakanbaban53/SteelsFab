@@ -725,8 +725,8 @@ namespace SteelsCAM.CadCam
             }
             string dimensionText = GetDimensionText(tuple.Item1.Angle, tuple.Item2.Angle);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
-            UnitPoint startPoint3 = new(curveParameter2.ArcCenter.X - dimensionTextBoundingBox.Width / 2.0, curveParameter2.ArcCenter.Y + dimensionTextBoundingBox.Height / 2.0);
-            if ((ArcHelper.GetCurveLenght(curveParameter2) < dimensionTextBoundingBox.Width + 2.0 * GetMinBirdgeLineLength()) ? true : false)
+            UnitPoint startPoint3 = new(curveParameter2.ArcCenter.X - (dimensionTextBoundingBox.Width / 2.0), curveParameter2.ArcCenter.Y + (dimensionTextBoundingBox.Height / 2.0));
+            if ((ArcHelper.GetCurveLenght(curveParameter2) < dimensionTextBoundingBox.Width + (2.0 * GetMinBirdgeLineLength())))
             {
                 double arcSweepAngle = ArcHelper.GetArcSweepAngle(dimensionCurveRadius, GetMinBirdgeLineLength());
                 double startAngle = curveParameter2.StartAngle - arcSweepAngle;
@@ -773,28 +773,28 @@ namespace SteelsCAM.CadCam
                 list.Add(line);
                 if (num == 0.0)
                 {
-                    startPoint3 = new UnitPoint(line.LineParam.EndPoint.X + dimensionTextBoundingBox.Height / 2.0, line.LineParam.EndPoint.Y + dimensionTextBoundingBox.Height / 2.0);
+                    startPoint3 = new UnitPoint(line.LineParam.EndPoint.X + (dimensionTextBoundingBox.Height / 2.0), line.LineParam.EndPoint.Y + (dimensionTextBoundingBox.Height / 2.0));
                 }
                 else if (num == 180.0)
                 {
-                    startPoint3 = new UnitPoint(line.LineParam.EndPoint.X - (dimensionTextBoundingBox.Width + dimensionTextBoundingBox.Height / 2.0), line.LineParam.EndPoint.Y + dimensionTextBoundingBox.Height / 2.0);
+                    startPoint3 = new UnitPoint(line.LineParam.EndPoint.X - (dimensionTextBoundingBox.Width + (dimensionTextBoundingBox.Height / 2.0)), line.LineParam.EndPoint.Y + (dimensionTextBoundingBox.Height / 2.0));
                 }
                 else if (num == 90.0)
                 {
-                    startPoint3 = new UnitPoint(line.LineParam.EndPoint.X - dimensionTextBoundingBox.Width / 2.0, line.LineParam.EndPoint.Y + dimensionTextBoundingBox.Height + dimensionTextBoundingBox.Height / 2.0);
+                    startPoint3 = new UnitPoint(line.LineParam.EndPoint.X - (dimensionTextBoundingBox.Width / 2.0), line.LineParam.EndPoint.Y + dimensionTextBoundingBox.Height + (dimensionTextBoundingBox.Height / 2.0));
                 }
             }
             else
             {
-                double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dimensionCurveRadius, dimensionTextBoundingBox.Width + 4.0 * CommonConstants.MMScan);
+                double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dimensionCurveRadius, dimensionTextBoundingBox.Width + (4.0 * CommonConstants.MMScan));
                 double num2 = LineHelper.LineAngle(intersectionPoint, curveParameter2.ArcCenter);
-                double endAngle2 = num2 - arcSweepAngle2 / 2.0;
+                double endAngle2 = num2 - (arcSweepAngle2 / 2.0);
                 CurveParameter curveParameter5 = new(curveParameter2.CenterPoint, curveParameter2.Radius, curveParameter2.StartAngle, endAngle2)
                 {
                     Direction = curveParameter2.Direction
                 };
                 CurveTool curve3 = CurveTool.GetCurve(curveParameter5);
-                double startAngle2 = num2 + arcSweepAngle2 / 2.0;
+                double startAngle2 = num2 + (arcSweepAngle2 / 2.0);
                 CurveParameter curveParameter6 = new(curveParameter2.CenterPoint, curveParameter2.Radius, startAngle2, curveParameter2.EndAngle)
                 {
                     Direction = curveParameter2.Direction
@@ -828,11 +828,9 @@ namespace SteelsCAM.CadCam
             {
                 return startPoint1;
             }
-            if (endPoint1.EqualsInPrecision4(startPoint2))
-            {
-                return endPoint1;
-            }
-            return endPoint1.EqualsInPrecision4(endPoint2)
+            return endPoint1.EqualsInPrecision4(startPoint2)
+                ? endPoint1
+                : endPoint1.EqualsInPrecision4(endPoint2)
                 ? endPoint1
                 : LineHelper.LinesIntersectPoint(startPoint1, endPoint1, startPoint2, endPoint2, bool0: true, bool1: true);
         }
@@ -856,23 +854,19 @@ namespace SteelsCAM.CadCam
         {
             if (isOppositeLine)
             {
-                if (lineNumber == 1)
-                {
-                    return LineHelper.IsPointInLine(startPoint1, endPoint1, intersectionPoint, 0.0)
+                return lineNumber == 1
+                    ? LineHelper.IsPointInLine(startPoint1, endPoint1, intersectionPoint, 0.0)
                         ? LineTool.GetLine(new LineParameter(startPoint1, targetPoint))
-                        : LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint));
-                }
-                return LineHelper.IsPointInLine(startPoint2, endPoint2, intersectionPoint, 0.0)
+                        : LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint))
+                    : LineHelper.IsPointInLine(startPoint2, endPoint2, intersectionPoint, 0.0)
                     ? LineTool.GetLine(new LineParameter(startPoint2, targetPoint))
                     : LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint));
             }
-            if (lineNumber == 1)
-            {
-                return dimensionCurveRadius < PointHelper.Distance(intersectionPoint, startPoint1)
+            return lineNumber == 1
+                ? dimensionCurveRadius < PointHelper.Distance(intersectionPoint, startPoint1)
                     ? LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint))
-                    : LineTool.GetLine(new LineParameter(endPoint1, targetPoint));
-            }
-            return dimensionCurveRadius < PointHelper.Distance(intersectionPoint, startPoint2)
+                    : LineTool.GetLine(new LineParameter(endPoint1, targetPoint))
+                : dimensionCurveRadius < PointHelper.Distance(intersectionPoint, startPoint2)
                 ? LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint))
                 : LineTool.GetLine(new LineParameter(endPoint2, targetPoint));
         }

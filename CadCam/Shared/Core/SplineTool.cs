@@ -83,12 +83,9 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            if (SplineParam.ControlPoints.Count == 0)
-            {
-                return CustomResourceManager.GetUIMessage("Spline");
-            }
-
-            return SplineParam.ControlPoints.Count < 4
+            return SplineParam.ControlPoints.Count == 0
+                ? CustomResourceManager.GetUIMessage("Spline")
+                : SplineParam.ControlPoints.Count < 4
                 ? string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision())
                 : string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("ControlPoints") + " : " + CustomResourceManager.GetUIMessage("First") + "={2} : {3} " + CustomResourceManager.GetUIMessage("Last") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={6} : {7}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints[1].X.RoundToThreePrecision(), SplineParam.ControlPoints[1].Y.RoundToThreePrecision(), SplineParam.ControlPoints[^2].X.RoundToThreePrecision(), SplineParam.ControlPoints[^2].Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision());
         }

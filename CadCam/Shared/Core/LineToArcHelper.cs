@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam
 
         public static double PerpendicularDistance(PointF pointF0, PointF pointF1, PointF pointF2)
         {
-            double num = Math.Abs(0.5 * (pointF0.X * pointF1.Y + pointF1.X * pointF2.Y + pointF2.X * pointF0.Y - pointF1.X * pointF0.Y - pointF2.X * pointF1.Y - pointF0.X * pointF2.Y));
+            double num = Math.Abs(0.5 * ((pointF0.X * pointF1.Y) + (pointF1.X * pointF2.Y) + (pointF2.X * pointF0.Y) - (pointF1.X * pointF0.Y) - (pointF2.X * pointF1.Y) - (pointF0.X * pointF2.Y)));
             double num2 = Math.Sqrt(Math.Pow(pointF0.X - pointF1.X, 2.0) + Math.Pow(pointF0.Y - pointF1.Y, 2.0));
             return num / num2 * 2.0;
         }

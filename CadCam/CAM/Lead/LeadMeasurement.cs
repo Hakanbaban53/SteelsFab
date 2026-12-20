@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadMeasurement
+    public class LeadMeasurement(double double2, double double3)
     {
         [field: CompilerGenerated]
         public double Length
@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = double2;
 
         [field: CompilerGenerated]
         public double Radius
@@ -18,12 +18,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public LeadMeasurement(double double2, double double3)
-        {
-            Length = double2;
-            Radius = double3;
-        }
+        } = double3;
     }
 }

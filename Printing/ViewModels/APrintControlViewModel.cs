@@ -229,7 +229,7 @@ namespace SteelsCAM.Printing.ViewModels
 
             HasPrinterError = true;
             CurrentPaper ??= new PrintPaper(string.Empty, "A4", new Size(827 * .96, 1169 * .96));
-            PaperSizes ??= new[] { CurrentPaper };
+            PaperSizes ??= [CurrentPaper];
         }
 
         internal async Task ApplyPrinterOptions(PrintDestination printer, PrintPaper paper = null, PageOrientation? orientation = null)

@@ -10,7 +10,7 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public abstract class IConnectionStrategy
+    public abstract class IConnectionStrategy(ConnectionStrategyInput connectionStrategyInput1)
     {
         [CompilerGenerated]
         private sealed class Class798
@@ -64,12 +64,7 @@ namespace SteelsCAM.CadCam.Command
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        protected IConnectionStrategy(ConnectionStrategyInput connectionStrategyInput1)
-        {
-            ConnectionStrategyInput = connectionStrategyInput1;
-        }
+        } = connectionStrategyInput1;
 
         public static CAMShapeTool PerformConnection(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, UnitPoint unitPoint0, UnitPoint unitPoint1, double double0, List<CAMShapeTool> list0 = null)
         {
@@ -404,11 +399,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool smethod_4(IDrawObject idrawObject_0)
         {
-            if (!idrawObject_0.ShapeParam.IsGeneratedObject())
-            {
-                return false;
-            }
-            return idrawObject_0 is CurveTool || idrawObject_0 is ArcTool;
+            return idrawObject_0.ShapeParam.IsGeneratedObject() && (idrawObject_0 is CurveTool || idrawObject_0 is ArcTool);
         }
 
         private static UnitPoint smethod_5(UnitPoint unitPoint_0, double double_0, ConnectingResult connectingResult_0)
@@ -478,11 +469,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 return ExtendObjectForLineLine(drawObject2 as LineTool, drawObject3 as LineTool);
             }
-            if (drawObject2 is CurveTool && drawObject3 is LineTool)
-            {
-                return ExtendObjectForCurveLine(drawObject2 as CurveTool, drawObject3 as LineTool);
-            }
-            return drawObject2 is LineTool && drawObject3 is CurveTool
+            return drawObject2 is CurveTool && drawObject3 is LineTool
+                ? ExtendObjectForCurveLine(drawObject2 as CurveTool, drawObject3 as LineTool)
+                : drawObject2 is LineTool && drawObject3 is CurveTool
                 ? ExtendObjectForLineCurve(drawObject2 as LineTool, drawObject3 as CurveTool)
                 : UnitPoint.Empty;
         }

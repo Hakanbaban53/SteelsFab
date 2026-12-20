@@ -860,7 +860,7 @@ namespace SteelsCAM.CadCam
                         if (item.OffsettedPart == null)
                         {
                             Configuration configuration = Configuration.GetConfiguration();
-                            double double_3 = configuration.DistanceBetweenShapes + configuration.CuttingOffset / 2.0;
+                            double double_3 = configuration.DistanceBetweenShapes + (configuration.CuttingOffset / 2.0);
                             item.OffsettedPart = item.OffsetPart(double_3);
                         }
                         item.OffsettedPart.UpdateShapeLocation();
@@ -985,7 +985,7 @@ namespace SteelsCAM.CadCam
                     if (cAMShapeTool.OffsettedPart == null)
                     {
                         Configuration configuration = Configuration.GetConfiguration();
-                        double double_ = configuration.DistanceBetweenShapes + configuration.CuttingOffset / 2.0;
+                        double double_ = configuration.DistanceBetweenShapes + (configuration.CuttingOffset / 2.0);
                         cAMShapeTool.OffsettedPart = cAMShapeTool.OffsetPart(double_);
                         BevelOffset.OffsetBevelCloseShape(cAMShapeTool.OffsettedPart, BevelCuttingType.Bottom, double_, bool3: false);
                     }
@@ -1357,7 +1357,7 @@ namespace SteelsCAM.CadCam
         public static UnitPoint GetAngleSnapPointsAtInterval(UnitPoint unitPoint3, UnitPoint unitPoint4, double double0)
         {
             double num = LineHelper.LineAngle(unitPoint3, unitPoint4) % 360.0;
-            double double_1 = num - num % double0;
+            double double_1 = num - (num % double0);
             double double_2 = PointHelper.Distance(unitPoint3, unitPoint4);
             return HitUtil.LineEndpointFloating(unitPoint3, ConversionHelper.DegressToRadians(double_1), double_2, bool0: true);
         }
@@ -1430,7 +1430,7 @@ namespace SteelsCAM.CadCam
             bool flag2 = false;
             if (!bool_0)
             {
-                list_8 = [.. source.Select(camshapeTool_0 => PrepareSideData(camshapeTool_0))];
+                list_8 = [.. source.Select(PrepareSideData)];
                 bool_0 = true;
             }
             dictionary_0 ??= [];

@@ -402,11 +402,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return (idrawObject_0 as CurveTool).CurveParam.StartPoint;
             }
-            if (idrawObject_0 is ArcTool)
-            {
-                return (idrawObject_0 as ArcTool).ArcParam.StartPoint;
-            }
-            return idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
+            return idrawObject_0 is ArcTool
+                ? (idrawObject_0 as ArcTool).ArcParam.StartPoint
+                : idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
         }
 
         private static UnitPoint smethod_29(IDrawObject idrawObject_0)
@@ -419,11 +417,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return (idrawObject_0 as CurveTool).CurveParam.EndPoint;
             }
-            if (idrawObject_0 is ArcTool)
-            {
-                return (idrawObject_0 as ArcTool).ArcParam.EndPoint;
-            }
-            return idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
+            return idrawObject_0 is ArcTool
+                ? (idrawObject_0 as ArcTool).ArcParam.EndPoint
+                : idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
         }
 
         private static void smethod_30(LeadPoint leadPoint_0, Configuration configuration_0)
@@ -454,7 +450,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 double num6 = curveParam.Radius * 2.0;
                                 if (!bool_1 && num6.LessOrEqualsInPrecision4(25.0 * CommonConstants.MMScan))
                                 {
-                                    num5 = num6 / 4.0;
+                                    _ = num6 / 4.0;
                                     num = 0.79 * num6;
                                 }
                             }

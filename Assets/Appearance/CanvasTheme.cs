@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam
         {
             byte Channel(byte value)
             {
-                return (byte)((value * (256 - amount) + neutral * amount) / 256);
+                return (byte)(((value * (256 - amount)) + (neutral * amount)) / 256);
             }
 
             return Color.FromArgb(color.A, Channel(color.R), Channel(color.G), Channel(color.B));
@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam
                 double value = channel / 255d;
                 return value <= 0.04045 ? value / 12.92 : Math.Pow((value + 0.055) / 1.055, 2.4);
             }
-            return 0.2126 * Linear(color.R) + 0.7152 * Linear(color.G) + 0.0722 * Linear(color.B);
+            return (0.2126 * Linear(color.R)) + (0.7152 * Linear(color.G)) + (0.0722 * Linear(color.B));
         }
     }
 }

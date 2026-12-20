@@ -101,75 +101,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        [ProtoBeforeSerialization]
-        private void method_5()
-        {
-            if (TopLeadPointsObjectsCollection != null)
-            {
-                Proto_TopLeadPointsObjectsCollection = [];
-                foreach (List<IDrawObject> item in TopLeadPointsObjectsCollection)
-                {
-                    Proto_TopLeadPointsObjectsCollection.Add(new NestedList<IDrawObject>
-                    {
-                        List = item
-                    });
-                }
-            }
-            if (SideLeadPointsObjectsCollection != null)
-            {
-                Proto_SideLeadPointsObjectsCollection = [];
-                foreach (List<IDrawObject> item2 in SideLeadPointsObjectsCollection)
-                {
-                    Proto_SideLeadPointsObjectsCollection.Add(new NestedList<IDrawObject>
-                    {
-                        List = item2
-                    });
-                }
-            }
-            if (BottomLeadPointsObjectsCollection == null)
-            {
-                return;
-            }
-            Proto_BottomLeadPointsObjectsCollection = [];
-            foreach (List<IDrawObject> item3 in BottomLeadPointsObjectsCollection)
-            {
-                Proto_BottomLeadPointsObjectsCollection.Add(new NestedList<IDrawObject>
-                {
-                    List = item3
-                });
-            }
-        }
-
-        [ProtoAfterDeserialization]
-        private void method_6()
-        {
-            if (Proto_TopLeadPointsObjectsCollection != null)
-            {
-                TopLeadPointsObjectsCollection = [];
-                foreach (NestedList<IDrawObject> item in Proto_TopLeadPointsObjectsCollection)
-                {
-                    TopLeadPointsObjectsCollection.Add(item.List);
-                }
-            }
-            if (Proto_SideLeadPointsObjectsCollection != null)
-            {
-                SideLeadPointsObjectsCollection = [];
-                foreach (NestedList<IDrawObject> item2 in Proto_SideLeadPointsObjectsCollection)
-                {
-                    SideLeadPointsObjectsCollection.Add(item2.List);
-                }
-            }
-            if (Proto_BottomLeadPointsObjectsCollection == null)
-            {
-                return;
-            }
-            BottomLeadPointsObjectsCollection = [];
-            foreach (NestedList<IDrawObject> item3 in Proto_BottomLeadPointsObjectsCollection)
-            {
-                BottomLeadPointsObjectsCollection.Add(item3.List);
-            }
-        }
-
         private LastCutEdgeLeadPoint method_8(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0 = false)
         {
             if (bevelCuttingType_0 != BevelCuttingType.Side)
@@ -1910,11 +1841,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         CloseShapeTool closeShapeTool = LastCutEdgeHelper.smethod_0(lastCutCloseShapeLeadPoint_0, lastCutEdgeLeadPoint.Type);
                         closeShapeTool.IsOuterShape = !flag;
                         LeadPoint leadPoint_ = lastCutEdgeLeadPoint;
-                        if (!method_28(closeShapeTool, ref leadPoint_, flag))
-                        {
-                            return false;
-                        }
-                        return !LeadValidationHelper.CheckLeadPointCamShapeIntersection(lastCutEdgeLeadPoint, newLeadPointInput_0.NestedShapes);
+                        return method_28(closeShapeTool, ref leadPoint_, flag) && !LeadValidationHelper.CheckLeadPointCamShapeIntersection(lastCutEdgeLeadPoint, newLeadPointInput_0.NestedShapes);
                     }
                 }
                 return true;
@@ -1966,9 +1893,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     return false;
                 }
             }
-            return !flag5
-                ? false
-                : !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone());
+            return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone());
         }
 
         public static void SetCloseShapeEligibility(bool bool0, bool bool1, bool bool2)

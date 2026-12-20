@@ -306,11 +306,7 @@ namespace SteelsCAM.CadCam
 
             public bool method_0(LeadPoint leadPoint_0)
             {
-                if (leadPoint_0.CamShape != null)
-                {
-                    return leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString();
-                }
-                return false;
+                return leadPoint_0.CamShape != null && (leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString());
             }
 
             public bool method_1(KeyValuePair<string, int> keyValuePair_0)
@@ -357,11 +353,7 @@ namespace SteelsCAM.CadCam
 
             public bool method_0(LeadPoint leadPoint_0)
             {
-                if (leadPoint_0.CamShape != null)
-                {
-                    return leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString();
-                }
-                return false;
+                return leadPoint_0.CamShape != null && (leadPoint_0.CamShape.Id == camshapeTool_0.Id || leadPoint_0.CamShape.Data.ToString() == camshapeTool_0.Data.ToString());
             }
 
             public bool method_1(KeyValuePair<string, int> keyValuePair_0)
@@ -457,11 +449,7 @@ namespace SteelsCAM.CadCam
             {
                 return 7000.0;
             }
-            if (text.Contains(value4))
-            {
-                return 7000.0;
-            }
-            return text.Contains(value) ? 5500.0 : 0.0;
+            return text.Contains(value4) ? 7000.0 : text.Contains(value) ? 5500.0 : 0.0;
         }
 
         internal static bool CanReportSheet(int copies, int toolPathPointCount)
@@ -673,7 +661,7 @@ namespace SteelsCAM.CadCam
 
         public static string AppendTime(TimeSpan timeSpan0)
         {
-            double num = timeSpan0.Seconds + timeSpan0.Milliseconds / 1000.0;
+            double num = timeSpan0.Seconds + (timeSpan0.Milliseconds / 1000.0);
             return $"{CalculateHoursFrom(timeSpan0):d2}:{timeSpan0.Minutes:d2}:{Convert.ToInt32(num.Round()):d2}";
         }
 
@@ -705,7 +693,7 @@ namespace SteelsCAM.CadCam
 
         public static TimeSpan GetDisplayTime(TimeSpan timeSpan0)
         {
-            double num = timeSpan0.Seconds + timeSpan0.Milliseconds / 1000.0;
+            double num = timeSpan0.Seconds + (timeSpan0.Milliseconds / 1000.0);
             int seconds = Convert.ToInt32(num.Round());
             return new TimeSpan(timeSpan0.Days, timeSpan0.Hours, timeSpan0.Minutes, seconds);
         }
@@ -1874,7 +1862,7 @@ namespace SteelsCAM.CadCam
             double num6 = configuration_0.DefaultLeadSettings.IsOuterLeadInAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadInArcLength : configuration_0.DefaultLeadSettings.OuterLeadInLength;
             double num7 = configuration_0.DefaultLeadSettings.IsOuterLeadOutAsArcSelected ? configuration_0.DefaultLeadSettings.OuterLeadOutArcLength : configuration_0.DefaultLeadSettings.OuterLeadOutLength;
             double num8 = num4 + num5 + num6 + num7;
-            TimeSpan ts = TimeSpan.FromSeconds(num * num3 + num8 / cuttingSpeed * 60.0);
+            TimeSpan ts = TimeSpan.FromSeconds((num * num3) + (num8 / cuttingSpeed * 60.0));
             TimeSpan timeSpan = TimeSpan.FromMinutes(0.0);
             if (list2 == null || list2.Count == 0)
             {

@@ -509,11 +509,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (@class.BevelCuttingType_0 == BevelCuttingType.Side)
-            {
-                return false;
-            }
-            return @class.IDrawObject_1 is CloseShapeTool;
+            return @class.BevelCuttingType_0 != BevelCuttingType.Side && @class.IDrawObject_1 is CloseShapeTool;
         }
     }
 }

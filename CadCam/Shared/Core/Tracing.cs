@@ -36,11 +36,6 @@ namespace SteelsCAM.CadCam
             return thread_0 != null && dictionary_0.ContainsKey(int_0);
         }
 
-        private void method_1()
-        {
-            stack_0.Push(Environment.TickCount);
-        }
-
         private void method_3(string string_0, params object[] object_0)
         {
             StringBuilder stringBuilder = new();

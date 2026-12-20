@@ -898,11 +898,11 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case TextCommand.TextToolsCommandType.VectorTextTool:
                     InputParam ??= new TextToolInputData
-                        {
-                            IsVector = true,
-                            IsForCam = true,
-                            IsForRemnantMarking = true
-                        };
+                    {
+                        IsVector = true,
+                        IsForCam = true,
+                        IsForRemnantMarking = true
+                    };
                     break;
             }
         }
@@ -976,7 +976,7 @@ namespace SteelsCAM.CadCam.Command
             CloseShapeTool closeShapeTool = null;
             bool checkBothSideShapes = false;
             bool flag = false;
-            List<CanvasCommandHelper.PreparedDataShape> source2 = [.. source.Select(camshapeTool_0 => CanvasCommandHelper.PrepareSideData(camshapeTool_0))];
+            List<CanvasCommandHelper.PreparedDataShape> source2 = [.. source.Select(CanvasCommandHelper.PrepareSideData)];
             if (flag = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_1, BevelCuttingType.Bottom))
             {
                 closeShapeTool = closeShapeTool_1.BottomBevelCloseShape;

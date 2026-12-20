@@ -208,7 +208,7 @@ namespace SteelsCAM.Simulator
             }
         }
 
-        private double TraceHeight => SheetTopZ + .1 * UnitScale;
+        private double TraceHeight => SheetTopZ + (.1 * UnitScale);
 
         private SceneMesh BuildTraceMesh(IEnumerable<UnitPoint[]> paths, double fraction = 1)
         {

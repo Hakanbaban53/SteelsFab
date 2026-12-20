@@ -73,13 +73,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<IDrawObject> drawObjects = cutEdgeNotCutEdgeLeadPoint0.DrawObjects;
             IDrawObject idrawObject_1 = bool0 ? drawObjects.First() : drawObjects.Last();
             bool flag = MicroJointHelper.HasMicroJoint(closeShapeTool);
-            if (closeShapeTool.IsOuterShape)
-            {
-                return flag
+            return closeShapeTool.IsOuterShape
+                ? flag
                     ? smethod_24(closeShapeTool_, cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, configuration, bool0)
-                    : smethod_35(cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0);
-            }
-            return flag
+                    : smethod_35(cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0)
+                : flag
                 ? smethod_25(closeShapeTool_, cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0)
                 : smethod_38(cutEdgeNotCutEdgeLeadPoint0, idrawObject0, idrawObject_1, bool0);
         }
@@ -163,7 +161,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (num7 > num9)
                 {
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, leadPoint_0.Type);
-                    num7 = 2.0 * num + extraOffsetDistance;
+                    num7 = (2.0 * num) + extraOffsetDistance;
                 }
                 double num10 = num7 / (Math.PI * 2.0 * num8) * 360.0;
                 UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num6 + 90.0), num8, bool0: false);
@@ -238,7 +236,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (num5 > num6)
                 {
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, leadPoint_0.Type);
-                    num5 = 1.5 * num + extraOffsetDistance;
+                    num5 = (1.5 * num) + extraOffsetDistance;
                 }
                 double num7 = num5 / (Math.PI * 2.0 * radius) * 360.0;
                 UnitPoint unitPoint = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num4), radius, bool0: false);
@@ -260,7 +258,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (num10 > num12)
                 {
                     double extraOffsetDistance2 = LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, leadPoint_0.Type);
-                    num10 = 2.0 * num + extraOffsetDistance2;
+                    num10 = (2.0 * num) + extraOffsetDistance2;
                 }
                 double num13 = num10 / (Math.PI * 2.0 * num11) * 360.0;
                 UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num9 + 90.0), num11, bool0: false);
@@ -309,7 +307,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (num2 > num3)
                     {
                         double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(curveTool_0, leadPoint_0.Type);
-                        num2 = 2.0 * num + extraOffsetDistance;
+                        num2 = (2.0 * num) + extraOffsetDistance;
                     }
                     double num4 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, leadPoint_0.LiloPointOnShape);
                     if (!ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_0, curveTool_0))
@@ -355,7 +353,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (num11 > num13)
             {
                 double extraOffsetDistance2 = LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, leadPoint_0.Type);
-                num11 = 1.5 * num + extraOffsetDistance2;
+                num11 = (1.5 * num) + extraOffsetDistance2;
             }
             double num14 = num11 / (Math.PI * 2.0 * num12) * 360.0;
             UnitPoint unitPoint2 = HitUtil.LineEndpoint(leadPoint_0.LiloPointOnShape, ConversionHelper.DegressToRadians(num10 + 90.0), num12, bool0: false);
@@ -406,7 +404,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (num7 > num9)
                 {
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(curveTool_1, leadPoint_0.Type);
-                    num7 = 1.5 * num + extraOffsetDistance;
+                    num7 = (1.5 * num) + extraOffsetDistance;
                 }
                 double num10 = LineHelper.LineAngle(curveTool_1.CurveParam.CenterPoint, leadPoint_0.LiloPointOnShape);
                 if (!ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_0, curveTool_1))
@@ -506,7 +504,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (num9 > num11)
                 {
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, leadPoint_0.Type);
-                    num9 = 1.5 * num + extraOffsetDistance;
+                    num9 = (1.5 * num) + extraOffsetDistance;
                 }
                 if (num9 != 0.0 && num10 != 0.0)
                 {
@@ -602,7 +600,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             if (num10 > num11)
                             {
                                 double extraOffsetDistance2 = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, leadPoint_0.Type);
-                                num10 = double_3 * 2.0 * 3.14 / 5.0 + extraOffsetDistance2;
+                                num10 = (double_3 * 2.0 * 3.14 / 5.0) + extraOffsetDistance2;
                             }
                             double num12 = LineHelper.LineAngle(curveTool.CurveParam.CenterPoint, leadPoint_0.LiloPointOnShape);
                             if (!closeShapeTool_0.IsPointInside(curveTool.CurveParam.CenterPoint))
@@ -655,7 +653,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             if (num2 > num4)
                             {
                                 double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, leadPoint_0.Type);
-                                num2 = num3 * 2.0 * 3.14 / 5.0 + extraOffsetDistance;
+                                num2 = (num3 * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                             }
                             double num5 = LineHelper.LineAngle(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                             double num6 = num2 / (Math.PI * 2.0 * num3) * 360.0;
@@ -896,7 +894,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (num13 > num15)
             {
                 double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, leadPoint_0.Type);
-                num13 = 1.5 * num + extraOffsetDistance;
+                num13 = (1.5 * num) + extraOffsetDistance;
             }
             if (num13 != 0.0 && num14 != 0.0)
             {
@@ -1518,7 +1516,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (num7 > num9)
                 {
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, cutEdgeNotCutEdgeLeadPoint_0.Type);
-                    num7 = 2.0 * num + extraOffsetDistance;
+                    num7 = (2.0 * num) + extraOffsetDistance;
                 }
                 double num10 = num7 / (Math.PI * 2.0 * num8) * 360.0;
                 UnitPoint unitPoint = HitUtil.LineEndpoint(cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(num6 + 90.0), num8, bool0: false);
@@ -1600,7 +1598,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (num7 > num9)
                 {
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(curveTool_0, cutEdgeNotCutEdgeLeadPoint_0.Type);
-                    num7 = 1.5 * num + extraOffsetDistance;
+                    num7 = (1.5 * num) + extraOffsetDistance;
                 }
                 double num10 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, cutEdgeNotCutEdgeLeadPoint_0.LoPointOnShape);
                 CloseShapeTool originalSideCloseShape2 = cutEdgeNotCutEdgeLeadPoint_0.OriginalSideCloseShape;
@@ -1718,7 +1716,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     cutEdgeNotCutEdgeLeadPoint_0.IsLeadInAsArcSelected = true;
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(lineTool_0, cutEdgeNotCutEdgeLeadPoint_0.Type);
                     double num2 = 3.0 * num;
-                    double num3 = num2 * 2.0 * 3.14 / 5.0 + extraOffsetDistance;
+                    double num3 = (num2 * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                     double shapeAngle = ShapeHelper.GetShapeAngle(lineTool_0);
                     double num4 = num3 / (Math.PI * 2.0 * num2) * 360.0;
                     UnitPoint unitPoint = HitUtil.LineEndpoint(cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(shapeAngle + 90.0), num2, bool0: false);
@@ -1742,8 +1740,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 double num9 = num8 * 5.0 / 6.28;
                 double num10 = num8 / (Math.PI * 2.0 * num9) * 360.0;
                 UnitPoint unitPoint2 = HitUtil.LineEndpoint(cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape, ConversionHelper.DegressToRadians(num7 + 90.0), num9, bool0: false);
-                double num11 = LineHelper.LineAngle(unitPoint2, cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape) - num10;
-                num11 = num7 + 90.0;
+                _ = LineHelper.LineAngle(unitPoint2, cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape) - num10;
+                double num11 = num7 + 90.0;
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInPoint = CircleHelper.PointOnCircle(unitPoint2, num9, num11, bool0: true);
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInArcCenterPoint = unitPoint2;
                 cutEdgeNotCutEdgeLeadPoint_0.LeadInLength = num8;
@@ -1770,7 +1768,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     cutEdgeNotCutEdgeLeadPoint_0.IsLeadInAsArcSelected = true;
                     double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(curveTool_0, cutEdgeNotCutEdgeLeadPoint_0.Type);
                     double num2 = 3.0 * num;
-                    double num3 = num2 * 2.0 * 3.14 / 5.0 + extraOffsetDistance;
+                    double num3 = (num2 * 2.0 * 3.14 / 5.0) + extraOffsetDistance;
                     double num4 = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, cutEdgeNotCutEdgeLeadPoint_0.LiPointOnShape);
                     num4 += 180.0;
                     CloseShapeTool originalSideCloseShape = cutEdgeNotCutEdgeLeadPoint_0.OriginalSideCloseShape;

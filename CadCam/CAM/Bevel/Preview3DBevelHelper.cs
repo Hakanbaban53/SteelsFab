@@ -702,7 +702,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static void smethod_5(CloseShapeTool closeShapeTool_0, int int_0)
         {
-            bool isInsideOffset = closeShapeTool_0.IsOuterShape ? true : false;
+            bool isInsideOffset = closeShapeTool_0.IsOuterShape;
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0);
             CloseShapeTool closeShapeTool2 = null;
             closeShapeTool2 = (!bool_1) ? closeShapeTool : (closeShapeTool.ReverseOffset(double_0, isInsideOffset, closeShapeTool) as CloseShapeTool);
@@ -995,7 +995,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private static void smethod_12(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
         {
             double offsetBy = 0.0;
-            bool flag = closeShapeTool_0.IsOuterShape ? true : false;
+            bool flag = closeShapeTool_0.IsOuterShape;
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];
             for (int i = 0; i < closeShapeTool_0.CloseShapeParam.DrawingObjects.Count; i++)
@@ -1832,7 +1832,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 num2 += 360.0;
             }
-            double num3 = (num2 - num) / 2.0 + num;
+            double num3 = ((num2 - num) / 2.0) + num;
             if (num == num2)
             {
                 num3 = num + 90.0;
@@ -1868,11 +1868,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return unitPoint_1;
             }
-            if (!flag && !flag2)
-            {
-                return !flag4 && !flag5 ? unitPoint_0 : unitPoint_1;
-            }
-            return unitPoint_0;
+            return !flag && !flag2 ? !flag4 && !flag5 ? unitPoint_0 : unitPoint_1 : unitPoint_0;
         }
 
         private static UnitPoint smethod_18(LineTool lineTool_0, CurveTool curveTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_4)
@@ -2447,7 +2443,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     LineTool lineTool_2 = smethod_15(curveTool0, bool_4: false);
                     UnitPoint p = smethod_16(lineTool_2, lineTool0, double2, bool4, unitPoint0, eArc3PDirection0);
-                    CurveParameter curveParameter3 = new(curveTool0.CurveParam.EndPoint, p, lineTool0.LineParam.StartPoint)
+                    _ = new CurveParameter(curveTool0.CurveParam.EndPoint, p, lineTool0.LineParam.StartPoint)
                     {
                         IsGenerated = true
                     };
@@ -3129,7 +3125,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 ValidAdjacentEdges = false;
             }
-            return IsTopBevelProper ? IsBottomBevelProper : false;
+            return IsTopBevelProper && IsBottomBevelProper;
         }
 
         private static bool smethod_33(CAMShapeTool camshapeTool_1, Class1311 class1311_3, IBevel ibevel_0, BevelCuttingType bevelCuttingType_0)
@@ -3142,11 +3138,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (!smethod_34(class1311_3))
-            {
-                return false;
-            }
-            return smethod_40(mSideBevelCamShape, class1311_3, bevelCuttingType_0, ibevel_0);
+            return smethod_34(class1311_3) && smethod_40(mSideBevelCamShape, class1311_3, bevelCuttingType_0, ibevel_0);
         }
 
         private static bool smethod_34(Class1311 class1311_3)
@@ -3185,7 +3177,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                 }
             }
-            return !flag ? !flag2 : false;
+            return !flag && !flag2;
         }
 
         private static bool smethod_35(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
@@ -3798,7 +3790,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     list2.Add(list4);
                 }
             }
-            Surface3DHelper surface3DHelper = new();
+
+            _ = new Surface3DHelper();
             Surface3DHelper.Surface3DHelperData surface3DHelperData_ = new(list, list2, num);
             return Surface3DHelper.CreateSurface(surface3DHelperData_);
         }

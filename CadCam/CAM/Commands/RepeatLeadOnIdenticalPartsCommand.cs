@@ -488,9 +488,7 @@ namespace SteelsCAM.CadCam.Command
                 CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!bool_5) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
                 flag5 = LeadHelper.CheckLeadPointInsideCanvasForModifyLead(leadPoint_0, checkLeadPointValidation_);
             }
-            return !flag5
-                ? false
-                : !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone());
+            return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone());
         }
 
         private void method_8(CamCanvas wpfcamCanvas_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_1)

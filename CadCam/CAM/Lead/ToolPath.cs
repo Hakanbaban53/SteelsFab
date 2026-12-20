@@ -934,11 +934,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return leadPoint0;
             }
-            if (value is BevelCloseShapeLeadPoint)
-            {
-                return value as BevelCloseShapeLeadPoint;
-            }
-            return _originalDrawingObjects[leadPoint0.OriginalDrawObject.Id] is CutEdgeNotCutEdgeCloseShapeLeadPoint
+            return value is BevelCloseShapeLeadPoint
+                ? value as BevelCloseShapeLeadPoint
+                : _originalDrawingObjects[leadPoint0.OriginalDrawObject.Id] is CutEdgeNotCutEdgeCloseShapeLeadPoint
                 ? _originalDrawingObjects[leadPoint0.OriginalDrawObject.Id] as CutEdgeNotCutEdgeCloseShapeLeadPoint
                 : leadPoint0;
         }

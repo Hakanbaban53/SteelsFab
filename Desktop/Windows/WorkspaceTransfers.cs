@@ -250,8 +250,8 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            List<IDrawObject> source = [.. (cadCanvas.DataModel.SelectedCount > 0
-                ? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects)];
+            List<IDrawObject> source = [.. cadCanvas.DataModel.SelectedCount > 0
+                ? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects];
             List<IDrawObject> geometry = [.. source.Where(shape => shape is not GuideTool && shape.ObjectType is not
                 (CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool))];
             if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message &&

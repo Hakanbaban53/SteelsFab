@@ -186,37 +186,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             throw new LeadPointFailedException();
         }
 
-        [ProtoBeforeSerialization]
-        private void method_5()
-        {
-            if (LeadPointsObjectsCollection == null || LeadPointsObjectsCollection.Count <= 0)
-            {
-                return;
-            }
-            Proto_LeadPointsObjectsCollection = [];
-            foreach (List<IDrawObject> item in LeadPointsObjectsCollection)
-            {
-                Proto_LeadPointsObjectsCollection.Add(new NestedList<IDrawObject>
-                {
-                    List = item
-                });
-            }
-        }
-
-        [ProtoAfterDeserialization]
-        private void method_6()
-        {
-            LeadPointsObjectsCollection = [];
-            if (Proto_LeadPointsObjectsCollection == null || Proto_LeadPointsObjectsCollection.Count <= 0)
-            {
-                return;
-            }
-            foreach (NestedList<IDrawObject> item in Proto_LeadPointsObjectsCollection)
-            {
-                LeadPointsObjectsCollection.Add(item.List);
-            }
-        }
-
         private bool method_7(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, bool bool_0, List<CAMShapeTool> list_1, bool bool_1)
         {
             List<CloseShapeTool> list = BevelShapeHelper.smethod_14(DrawObjects);
@@ -269,7 +238,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes([.. DrawObjects]);
             LeadPointsObjectsCollection.Add([.. closeShapeTool.CloseShapeParam.DrawingObjects]);
-            closeShapeTool.IsOuterShape = IsOuterLead ? true : false;
+            closeShapeTool.IsOuterShape = IsOuterLead;
             UpdateLeadPointInput updateLeadPointInput = new(closeShapeTool, updateLeadPointInput_0.TargetCamShape, list_1, updateLeadPointInput_0.Validity, updateLeadPointInput_0.WarnIntersectionAction, null, updateLeadPointInput_0.MousePoint, updateLeadPointInput_0.Configuration)
             {
                 OriginalSideCloseShape = updateLeadPointInput_0.OriginalSideCloseShape,

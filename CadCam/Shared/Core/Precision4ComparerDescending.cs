@@ -6,11 +6,7 @@ namespace SteelsCAM.CadCam
     {
         public int Compare(double x, double y)
         {
-            if (x.EqualsInPrecision4(y))
-            {
-                return 0;
-            }
-            return x > y ? 1 : -1;
+            return x.EqualsInPrecision4(y) ? 0 : x > y ? 1 : -1;
         }
     }
 }

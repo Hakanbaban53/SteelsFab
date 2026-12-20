@@ -39,19 +39,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         UnitPoint item = new()
                         {
-                            X = Math.Cos(num8) * radius + xWhole,
-                            Y = Math.Sin(num8) * radius + yWhole
+                            X = (Math.Cos(num8) * radius) + xWhole,
+                            Y = (Math.Sin(num8) * radius) + yWhole
                         };
                         list.Add(item);
                         num8 -= num4;
                     }
-                    double num9 = Math.PI * 2.0 - num4;
+                    double num9 = (Math.PI * 2.0) - num4;
                     while (num9 > num7 && list.Count != num5)
                     {
                         UnitPoint item2 = new()
                         {
-                            X = Math.Cos(num9) * radius + xWhole,
-                            Y = Math.Sin(num9) * radius + yWhole
+                            X = (Math.Cos(num9) * radius) + xWhole,
+                            Y = (Math.Sin(num9) * radius) + yWhole
                         };
                         list.Add(item2);
                         num9 -= num4;
@@ -64,8 +64,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         UnitPoint item3 = new()
                         {
-                            X = Math.Cos(num10) * radius + xWhole,
-                            Y = Math.Sin(num10) * radius + yWhole
+                            X = (Math.Cos(num10) * radius) + xWhole,
+                            Y = (Math.Sin(num10) * radius) + yWhole
                         };
                         list.Add(item3);
                         num10 -= num4;
@@ -82,8 +82,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     UnitPoint item4 = new()
                     {
-                        X = Math.Cos(num11) * radius + xWhole,
-                        Y = Math.Sin(num11) * radius + yWhole
+                        X = (Math.Cos(num11) * radius) + xWhole,
+                        Y = (Math.Sin(num11) * radius) + yWhole
                     };
                     list.Add(item4);
                 }
@@ -95,8 +95,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     UnitPoint item5 = new()
                     {
-                        X = Math.Cos(num12) * radius + xWhole,
-                        Y = Math.Sin(num12) * radius + yWhole
+                        X = (Math.Cos(num12) * radius) + xWhole,
+                        Y = (Math.Sin(num12) * radius) + yWhole
                     };
                     list.Add(item5);
                 }
@@ -111,8 +111,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     UnitPoint item6 = new()
                     {
-                        X = Math.Cos(num13) * radius + xWhole,
-                        Y = Math.Sin(num13) * radius + yWhole
+                        X = (Math.Cos(num13) * radius) + xWhole,
+                        Y = (Math.Sin(num13) * radius) + yWhole
                     };
                     list.Add(item6);
                 }

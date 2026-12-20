@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using SteelsCAM.DrawingGeometry;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
-using System.Linq;
 using System.Runtime.Serialization;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
@@ -413,15 +412,18 @@ namespace SteelsCAM.CadCam
         }
 
         public double PointRadius
-        { get => mPointRadius != 0.0 ? mPointRadius : 0.3; set => mPointRadius = value;
+        {
+            get => mPointRadius != 0.0 ? mPointRadius : 0.3; set => mPointRadius = value;
         }
 
         public int ZoomFactor
-        { get => mZoomFactor != 0 ? mZoomFactor : 20; set => mZoomFactor = value;
+        {
+            get => mZoomFactor != 0 ? mZoomFactor : 20; set => mZoomFactor = value;
         }
 
         public double MicroJointLength
-        { get => mMicroJointLength != 0.0 ? mMicroJointLength : 5.0; set => mMicroJointLength = value;
+        {
+            get => mMicroJointLength != 0.0 ? mMicroJointLength : 5.0; set => mMicroJointLength = value;
         }
 
         public bool IsAdminUseOnly
@@ -649,7 +651,8 @@ namespace SteelsCAM.CadCam
         }
 
         public bool GenerateLeadOppositeToCuttingStrategy
-        { get => mGenerateLeadOppositeToCuttingStrategy.HasValue && mGenerateLeadOppositeToCuttingStrategy.Value; set => mGenerateLeadOppositeToCuttingStrategy = value;
+        {
+            get => mGenerateLeadOppositeToCuttingStrategy.HasValue && mGenerateLeadOppositeToCuttingStrategy.Value; set => mGenerateLeadOppositeToCuttingStrategy = value;
         }
 
         public CommonEnums.eMeasurementUnit MeasurementUnit
@@ -708,11 +711,13 @@ namespace SteelsCAM.CadCam
         }
 
         public bool IsFillPartsWithColor
-        { get => !mIsFillPartsWithColor.HasValue || mIsFillPartsWithColor.Value; set => mIsFillPartsWithColor = value;
+        {
+            get => !mIsFillPartsWithColor.HasValue || mIsFillPartsWithColor.Value; set => mIsFillPartsWithColor = value;
         }
 
         public bool IsCrossHairLinesVisible
-        { get => !mIsCrossHairLinesVisible.HasValue || mIsCrossHairLinesVisible.Value; set => mIsCrossHairLinesVisible = value;
+        {
+            get => !mIsCrossHairLinesVisible.HasValue || mIsCrossHairLinesVisible.Value; set => mIsCrossHairLinesVisible = value;
         }
 
         public string SheetStockHoldingDirectoryPath
@@ -741,15 +746,18 @@ namespace SteelsCAM.CadCam
         }
 
         public bool ShowBevelTopObjects
-        { get => !mShowBevelTopObjects.HasValue || mShowBevelTopObjects.Value; set => mShowBevelTopObjects = value;
+        {
+            get => !mShowBevelTopObjects.HasValue || mShowBevelTopObjects.Value; set => mShowBevelTopObjects = value;
         }
 
         public bool ShowBevelSideObjects
-        { get => !mShowBevelSideObjects.HasValue || mShowBevelSideObjects.Value; set => mShowBevelSideObjects = value;
+        {
+            get => !mShowBevelSideObjects.HasValue || mShowBevelSideObjects.Value; set => mShowBevelSideObjects = value;
         }
 
         public bool ShowBevelBottomObjects
-        { get => !mShowBevelBottomObjects.HasValue || mShowBevelBottomObjects.Value; set => mShowBevelBottomObjects = value;
+        {
+            get => !mShowBevelBottomObjects.HasValue || mShowBevelBottomObjects.Value; set => mShowBevelBottomObjects = value;
         }
 
         public OffsetShapeCadParam OffsetInputCadParam
@@ -1572,42 +1580,12 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        [ProtoBeforeDeserialization]
-        private void OnBeforeProtoDeserilization()
-        {
-            mReduceNodesTolerance = 0.1;
-            mConvertToArcsTolerance = 0.5 * CommonConstants.MMScan;
-            mZoomFactor = 20;
-            mUseOffsetFromDatabase = false;
-        }
-
         [OnDeserializing]
         private void OnDeserializing(StreamingContext context)
         {
             mReduceNodesTolerance = 0.1;
             mConvertToArcsTolerance = 0.5 * CommonConstants.MMScan;
             mZoomFactor = 20;
-        }
-
-        [ProtoAfterDeserialization]
-        private void OnProtoAfterDeserialization()
-        {
-            mPipeSegmentLength = (mPipeSegmentLength == 0.0) ? (2.0 * CommonConstants.MMScan) : mPipeSegmentLength;
-            if (LastNestingShapes != null)
-            {
-                foreach (NestingShape lastNestingShape in LastNestingShapes)
-                {
-                    lastNestingShape.Notes ??= new ExtraInfo
-                        {
-                            Note = string.Empty,
-                            Note1 = string.Empty
-                        };
-                }
-            }
-            if (defaultSaveFileTypeExtension == CommonEnums.FileExtension.DXF)
-            {
-                defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSIPDF;
-            }
         }
 
         private void SetLeadCuttingOffset(double cuttingOffset)
@@ -1629,11 +1607,9 @@ namespace SteelsCAM.CadCam
 
         private double GetValidValue(double input, double defaultValueInMM)
         {
-            if (double.IsInfinity(input))
-            {
-                return defaultValueInMM * CommonConstants.MMScan;
-            }
-            return ApplicationInfo.IsPipeCAM() ? RoundUp(input, 2) : input.Round(2);
+            return double.IsInfinity(input)
+                ? defaultValueInMM * CommonConstants.MMScan
+                : ApplicationInfo.IsPipeCAM() ? RoundUp(input, 2) : input.Round(2);
         }
 
         private static double RoundUp(double input, int places)

@@ -275,11 +275,7 @@ namespace SteelsCAM.CadCam
                 return false;
             }
             wpfcadCanvas_0.UpdateViewPort();
-            if (wpfcadCanvas_0.ViewPort == RectangleF.Empty)
-            {
-                return false;
-            }
-            return RectangleHelper.IsPointInsideRectangle(wpfcadCanvas_0.ViewPort, wpfcadCanvas_0.MousePoint);
+            return wpfcadCanvas_0.ViewPort != RectangleF.Empty && RectangleHelper.IsPointInsideRectangle(wpfcadCanvas_0.ViewPort, wpfcadCanvas_0.MousePoint);
         }
 
         private bool method_8(CadCanvas wpfcadCanvas_0)

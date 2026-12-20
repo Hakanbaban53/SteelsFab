@@ -665,13 +665,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return unitPoint_1;
             }
-            if (!flag && !flag2)
-            {
-                return !flag4 && !flag5
+            return !flag && !flag2
+                ? !flag4 && !flag5
                     ? (PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_0) < PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_1)) ? unitPoint_0 : unitPoint_1
-                    : unitPoint_1;
-            }
-            return unitPoint_0;
+                    : unitPoint_1
+                : unitPoint_0;
         }
 
         private static UnitPoint smethod_13(LineTool lineTool_0, LineTool lineTool_1, double double_0, bool bool_0, UnitPoint unitPoint_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
@@ -694,7 +692,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 num2 += 360.0;
             }
-            double num3 = (num2 - num) / 2.0 + num;
+            double num3 = ((num2 - num) / 2.0) + num;
             if (num == num2)
             {
                 num3 = num + 90.0;

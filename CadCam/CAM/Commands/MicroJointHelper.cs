@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static bool IsValidObjectToGenerateMicroJoint(IDrawObject idrawObject0)
         {
-            return idrawObject0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider || idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore;
+            return idrawObject0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore;
         }
 
         public static bool IsPointsConnected(UnitPoint unitPoint0, UnitPoint unitPoint1)
@@ -117,11 +117,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static bool IsSimillarArcs(ArcTool arcTool0, ArcTool arcTool1, double double1)
         {
-            if (!arcTool0.ArcParam.CenterPoint.IsConnected(arcTool1.ArcParam.CenterPoint, double1))
-            {
-                return false;
-            }
-            return arcTool0.ArcParam.Radius.EqualsInPrecision(arcTool1.ArcParam.Radius, double1);
+            return arcTool0.ArcParam.CenterPoint.IsConnected(arcTool1.ArcParam.CenterPoint, double1) && arcTool0.ArcParam.Radius.EqualsInPrecision(arcTool1.ArcParam.Radius, double1);
         }
 
         public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> list0, bool bool0, int int0 = -1)
@@ -606,11 +602,7 @@ namespace SteelsCAM.CadCam.Command
                     return false;
                 }
                 IBevel bevel = idrawObject0.ShapeParam.Bevel;
-                if (bevel.TopAngle > 0.0 && bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomAngle > 0.0 && bevel.BottomHeight > 0.0)
-                {
-                    return true;
-                }
-                return bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0);
+                return bevel.TopAngle > 0.0 && bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomAngle > 0.0 && bevel.BottomHeight > 0.0 || bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0);
             }
             return false;
         }

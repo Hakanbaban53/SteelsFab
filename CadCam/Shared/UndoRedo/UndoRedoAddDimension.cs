@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.UndoRedo
     public class UndoRedoAddDimension(ICanvasLayer icanvasLayer0, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private List<IDrawObject> _dimensionObjects = [];
+        private readonly List<IDrawObject> _dimensionObjects = [];
 
         [ProtoMember(2, AsReference = true)]
         private readonly List<string> _dimensionObjectsIds = [.. ienumerable0.Select(idrawObject_0 => idrawObject_0.Id)];

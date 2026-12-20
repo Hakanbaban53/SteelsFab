@@ -178,11 +178,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (idrawObject0.ObjectType is not CommonEnums.eShape.Circle and not CommonEnums.eShape.Ellipse)
             {
-                if (idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
-                {
-                    return MicroJointHelper.IsMicroJointUsedForBevel(idrawObject0);
-                }
-                return true;
+                return idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || MicroJointHelper.IsMicroJointUsedForBevel(idrawObject0);
             }
             return false;
         }
@@ -724,12 +720,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return multipleLastCutEdgeClickOrder0 == null
                 ? null
                 : bevelCuttingType0 switch
-            {
-                BevelCuttingType.Side => multipleLastCutEdgeClickOrder0.SideLastCutEdges,
-                BevelCuttingType.Top => multipleLastCutEdgeClickOrder0.TopLastCutEdges,
-                BevelCuttingType.Bottom => multipleLastCutEdgeClickOrder0.BottomLastCutEdges,
-                _ => null,
-            };
+                {
+                    BevelCuttingType.Side => multipleLastCutEdgeClickOrder0.SideLastCutEdges,
+                    BevelCuttingType.Top => multipleLastCutEdgeClickOrder0.TopLastCutEdges,
+                    BevelCuttingType.Bottom => multipleLastCutEdgeClickOrder0.BottomLastCutEdges,
+                    _ => null,
+                };
         }
 
         public static bool HasMultipleLastCutEdges(CloseShapeTool closeShapeTool0)

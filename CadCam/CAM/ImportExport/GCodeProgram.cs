@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam
                 double Axis(char letter, double previous, bool relative)
                 {
                     double coordinate = values.TryGetValue(letter, out double word)
-                        ? word * units + (relative ? previous : 0) : previous;
+                        ? (word * units) + (relative ? previous : 0) : previous;
                     return !double.IsFinite(coordinate) ? throw Error(block, "Program.InvalidWord") : coordinate;
                 }
             }

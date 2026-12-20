@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam
     public class RadiusSlotParameter : IShapeParameter
     {
         [ProtoMember(6, AsReference = true)]
-        private List<IDrawObject> mDrawingObjects = [];
+        private readonly List<IDrawObject> mDrawingObjects = [];
 
         [ProtoMember(1)]
         public UnitPoint CenterPoint { get; set; }

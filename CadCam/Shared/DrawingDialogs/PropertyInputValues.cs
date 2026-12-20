@@ -49,12 +49,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return "ANGLE_VALUE_MESSAGE";
             }
 
-            if (property.Name == "Sides" && value is int sides && sides is < 3 or > 360)
-            {
-                return "SIDES_VALUE_MESSAGE";
-            }
-
-            return value is double distance && ((property.Name == "Radius" && distance < 0.0)
+            return property.Name == "Sides" && value is int sides && sides is < 3 or > 360
+                ? "SIDES_VALUE_MESSAGE"
+                : value is double distance && ((property.Name == "Radius" && distance < 0.0)
                 || (property.Attributes.Matches(new NonZeroPositiveDoubleIndicatorAttribute()) && distance <= 0.0))
                 ? "INVALID_PROPERTY_VALUE_MESSAGE"
                 : null;

@@ -98,7 +98,7 @@ namespace SteelsCAM.Tests
                     document.DrawingVariables.InsUnits = DrawingUnits.Inches;
                     document.AddEntity(Rectangle(0, 0, 8, 4));
                     Hatch hatch = new(HatchPattern.Solid,
-                        [new HatchBoundaryPath(new netDxf.Entities.EntityObject[] { Rectangle(1, 1, 3, 2) }), new HatchBoundaryPath(new netDxf.Entities.EntityObject[] { new DxfCircle(new Vector2(2, 1.5), 0.25) })],
+                        [new HatchBoundaryPath([Rectangle(1, 1, 3, 2)]), new HatchBoundaryPath([new DxfCircle(new Vector2(2, 1.5), 0.25)])],
                         associative: false)
                     {
                         Layer = new Layer("Shading"),
@@ -106,7 +106,7 @@ namespace SteelsCAM.Tests
                     };
                     if (insideBlock)
                     {
-                        Block block = new("Detail", new netDxf.Entities.EntityObject[] { hatch });
+                        Block block = new("Detail", [hatch]);
                         document.AddEntity(new netDxf.Entities.Insert(block, new Vector2(1, 1)) { Scale = new Vector3(1.5, 0.75, 1) });
                     }
                     else
@@ -174,9 +174,9 @@ namespace SteelsCAM.Tests
 
             Point ToCanvas(double xInches, double yInches, UnitPoint offset)
             {
-                double x = insideBlock ? xInches * 1.5 + 1 : xInches;
-                double y = insideBlock ? yInches * 0.75 + 1 : yInches;
-                return new Point(x * 25.4 + offset.XWhole, -(y * 25.4 + offset.YWhole));
+                double x = insideBlock ? (xInches * 1.5) + 1 : xInches;
+                double y = insideBlock ? (yInches * 0.75) + 1 : yInches;
+                return new Point((x * 25.4) + offset.XWhole, -((y * 25.4) + offset.YWhole));
             }
 
             static DxfPolyline Rectangle(double left, double bottom, double right, double top)
@@ -217,7 +217,7 @@ namespace SteelsCAM.Tests
                     Assert.True(importer.Save(reopened, saved));
                     AssertDrawing(importer.Open(saved));
 
-                    netDxf.Entities.Dimension[] dimensions = DxfDocument.Load(saved).Entities.All.OfType<netDxf.Entities.Dimension>().ToArray();
+                    netDxf.Entities.Dimension[] dimensions = [.. DxfDocument.Load(saved).Entities.All.OfType<netDxf.Entities.Dimension>()];
                     Assert.Equal(3, dimensions.Length);
                     Assert.Equal(203.2, dimensions[0].Measurement, 6);
                     Assert.Equal(101.6, dimensions[1].Measurement, 6);
@@ -299,7 +299,7 @@ namespace SteelsCAM.Tests
                 netDxf.Entities.Insert inner = Assert.Single(outer.Block.Entities.OfType<netDxf.Entities.Insert>());
                 Assert.Equal("ByBlock", inner.Linetype.Name, ignoreCase: true);
                 DxfLine[] lines = [.. inner.Block.Entities.OfType<DxfLine>().OrderBy(line => line.StartPoint.Y)];
-                Assert.Equal(new[] { "BYLAYER", "BYBLOCK", "CONTINUOUS" }, lines.Select(line => line.Linetype.Name.ToUpperInvariant()));
+                Assert.Equal(["BYLAYER", "BYBLOCK", "CONTINUOUS"], lines.Select(line => line.Linetype.Name.ToUpperInvariant()));
                 Assert.Equal(10.16, main.Layer.Linetype.Segments[0].Length * main.LinetypeScale * independent.DrawingVariables.LtScale, 8);
                 Assert.Equal(5.08, independent.Linetypes["Dash"].Segments[0].Length * lines[0].LinetypeScale * independent.DrawingVariables.LtScale, 8);
                 Assert.Equal(-20.32, outer.Linetype.Segments[1].Length * lines[1].LinetypeScale * independent.DrawingVariables.LtScale, 8);
@@ -387,7 +387,7 @@ namespace SteelsCAM.Tests
                 Assert.True(inner.Color.IsByBlock);
                 Assert.Equal("0", inner.Layer.Name);
                 List<DxfLine> lines = [.. inner.Block.Entities.OfType<DxfLine>().OrderBy(line => line.StartPoint.Y)];
-                Assert.Equal(new[] { "0", "Cyan", "Cyan", "0", "0" }, lines.Select(line => line.Layer.Name));
+                Assert.Equal(["0", "Cyan", "Cyan", "0", "0"], lines.Select(line => line.Layer.Name));
                 Assert.True(lines[0].Color.IsByLayer);
                 Assert.True(lines[1].Color.IsByBlock);
                 Assert.True(lines[2].Color.IsByLayer);
@@ -409,14 +409,14 @@ namespace SteelsCAM.Tests
             static void AssertModes(List<IDrawObject> drawing)
             {
                 List<LineTool> lines = [.. drawing.ExpandInsertsForTransfer().OfType<LineTool>().OrderBy(line => line.LineParam.StartPoint.YWhole)];
-                Assert.Equal(new[]
-                {
+                Assert.Equal(
+                [
                     CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.Cutting,
                     CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.Cutting,
                     CommonEnums.eOperationMode.OpenShape, CommonEnums.eOperationMode.Cutting,
                     CommonEnums.eOperationMode.Cutting
-                }, lines.Select(line => line.OperationMode.Mode));
-                Assert.Equal(new DxfColor?[] { new(1), new(7), new(1), new(3), new(4), new(7, 0x800080), new(1) },
+                ], lines.Select(line => line.OperationMode.Mode));
+                Assert.Equal([new(1), new(7), new(1), new(3), new(4), new(7, 0x800080), new(1)],
                     lines.Select(line => line.DxfDisplayColor));
                 Assert.Equal(ProductionRole.Cut, lines[^1].EffectiveProductionRole);
             }
@@ -796,7 +796,7 @@ namespace SteelsCAM.Tests
                 DataModel model = new();
                 model.AddObjects(model.ActiveLayer, drawing);
                 model.AddAllToSelectedObjectList();
-                Assert.Equal(new double[] { 10, 12, 100 },
+                Assert.Equal([10, 12, 100],
                     model.SelectedObjects.OfType<CircleTool>().Select(circle => circle.CircleParam.Radius).Order());
                 Assert.Equal(3, model.SelectedCount);
                 Assert.Equal(3, drawing.SelectMany(shape => shape.VisibleDxfObjects()).Count());
@@ -1465,7 +1465,7 @@ namespace SteelsCAM.Tests
                 InsertTool inner = Assert.IsType<InsertTool>(Assert.Single(carrier.InsertParam.InsertObjects));
                 SplineTool spline = Assert.IsType<SplineTool>(Assert.Single(inner.InsertParam.InsertObjects));
                 UnitPoint[] points = spline.GetPolylinePoints(isAllPoints: true);
-                Assert.Equal(centerX + direction * 100, points[0].XWhole, 5);
+                Assert.Equal(centerX + (direction * 100), points[0].XWhole, 5);
                 Assert.Equal(40, points[0].YWhole, 5);
                 Assert.Equal(centerX, points[^1].XWhole, 5);
                 Assert.Equal(140, points[^1].YWhole, 5);
@@ -1523,8 +1523,7 @@ namespace SteelsCAM.Tests
                     Assert.True(duplicate.OverlapErrorParameter.IsFullOverlap);
                     Assert.True(duplicate.HasCoincidentEdges);
                     Assert.Equal(2, duplicate.InspectedSources.Count);
-                    ConnectionErrorTool[] endpoints = model.BackgroundLayer.Objects.OfType<ConnectionErrorTool>()
-                        .OrderBy(marker => marker.ConnectionErrorParameter.TargetPoint.XWhole).ToArray();
+                    ConnectionErrorTool[] endpoints = [.. model.BackgroundLayer.Objects.OfType<ConnectionErrorTool>().OrderBy(marker => marker.ConnectionErrorParameter.TargetPoint.XWhole)];
                     Assert.Equal(2, endpoints.Length);
                     Assert.Equal(0, endpoints[0].ConnectionErrorParameter.TargetPoint.XWhole, 8);
                     Assert.Equal(0.08, endpoints[1].ConnectionErrorParameter.TargetPoint.XWhole, 8);
@@ -1668,8 +1667,8 @@ namespace SteelsCAM.Tests
                     model.AddObjectToSelectedList(shape);
                 }
 
-                IDrawObject[] original = model.ActiveDrawingObjects.ToArray();
-                IDrawObject[] originalSelection = model.SelectedObjects.ToArray();
+                IDrawObject[] original = [.. model.ActiveDrawingObjects];
+                IDrawObject[] originalSelection = [.. model.SelectedObjects];
                 model.UndoRedoBuffer.Clear();
                 model.UndoRedoBuffer.Dirty = false;
 
@@ -2644,7 +2643,7 @@ namespace SteelsCAM.Tests
                 await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                 Assert.Equal(CommandEnums.CommandStatusExtended.Step1, command.CurrentCommandStatusExtended);
                 Assert.Empty(canvas.DataModel.BackgroundLayer.Objects);
-                Assert.Equal(new IDrawObject[] { left, middle, right }, canvas.DataModel.ActiveLayer.Objects);
+                Assert.Equal([left, middle, right], canvas.DataModel.ActiveLayer.Objects);
                 return true;
 
                 CAMShapeTool AddPart(double x, double y, double width, double height)
@@ -3700,7 +3699,7 @@ namespace SteelsCAM.Tests
                     TaskCompletionSource closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
                     void Finish()
                     {
-                        closed.TrySetResult();
+                        _ = closed.TrySetResult();
                     }
 
                     form.Finished += Finish;

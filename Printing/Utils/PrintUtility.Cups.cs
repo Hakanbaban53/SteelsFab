@@ -26,7 +26,7 @@ namespace SteelsCAM.Printing.Utils
                 List<PrintDestination> printers = new(Math.Max(count, 0));
                 for (int i = 0; i < count; i++)
                 {
-                    Cups.Destination destination = Marshal.PtrToStructure<Cups.Destination>(destinations + i * Marshal.SizeOf<Cups.Destination>());
+                    Cups.Destination destination = Marshal.PtrToStructure<Cups.Destination>(destinations + (i * Marshal.SizeOf<Cups.Destination>()));
                     string name = Marshal.PtrToStringUTF8(destination.Name);
                     string instance = Marshal.PtrToStringUTF8(destination.Instance);
                     printers.Add(new PrintDestination(instance == null ? name : name + "/" + instance, destination.IsDefault != 0));

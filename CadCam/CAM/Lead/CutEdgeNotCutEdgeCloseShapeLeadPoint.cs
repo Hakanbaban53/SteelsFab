@@ -249,11 +249,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     CloseShapeTool closeShapeTool = CutEdgeNotCutEdgeHelper.smethod_20(cutEdgeNotCutEdgeCloseShapeLeadPoint0);
                     closeShapeTool.IsOuterShape = !flag;
                     LeadPoint leadPoint_ = current;
-                    if (!IsValidLeadPoints(closeShapeTool, ref leadPoint_, flag))
-                    {
-                        return false;
-                    }
-                    return !LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(current, newLeadPointInput0.NestedShapes);
+                    return IsValidLeadPoints(closeShapeTool, ref leadPoint_, flag) && !LeadValidationHelper.CheckLeadPointCamShapeIntersectionV2(current, newLeadPointInput0.NestedShapes);
                 }
                 return true;
             }
@@ -304,9 +300,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     return false;
                 }
             }
-            return !flag5
-                ? false
-                : !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
+            return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint0, (CloseShapeTool)closeShapeTool0.Clone());
         }
 
         private static void method_9(CloseShapeTool closeShapeTool_0, CommonEnums.eArc3PDirection eArc3PDirection_0)

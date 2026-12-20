@@ -42,8 +42,11 @@ namespace SteelsCAM.CadCam
                 Transform = new MatrixTransform(Matrix.CreateScale(scale, scale) *
                     Matrix.CreateTranslation(-bounds.Left * scale, bounds.Bottom * scale))
             };
-            void addGeometry(IBrush fill, IPen pen, Geometry geometry) =>
+            void addGeometry(IBrush fill, IPen pen, Geometry geometry)
+            {
                 drawing.Children.Add(new GeometryDrawing { Brush = fill, Pen = pen, Geometry = geometry });
+            }
+
             void addImage(ImageTool image)
             {
                 if (image.RecordRaster() is { } raster)
@@ -373,7 +376,7 @@ namespace SteelsCAM.CadCam
             try
             {
                 RectangleF bounds = RectangleHelper.GetFullBoundingRectangle(objects);
-                double scale = Math.Min((width - 2 * padding) / bounds.Width, (height - 2 * padding) / bounds.Height);
+                double scale = Math.Min((width - (2 * padding)) / bounds.Width, (height - (2 * padding)) / bounds.Height);
                 if (double.IsPositiveInfinity(scale))
                 {
                     scale = 1;
@@ -386,7 +389,7 @@ namespace SteelsCAM.CadCam
 
                 UnitPoint center = RectangleHelper.RectangleCenterPoint(bounds);
                 Matrix transform = Matrix.CreateScale(scale, scale)
-                    * Matrix.CreateTranslation(width / 2 - center.X * scale, height / 2 + center.Y * scale);
+                    * Matrix.CreateTranslation((width / 2) - (center.X * scale), (height / 2) + (center.Y * scale));
                 DisplayColors colors = new(Configuration.GetConfiguration(), screen);
                 bitmap = new RenderTargetBitmap(new PixelSize(width, height), new Vector(96, 96));
                 using (DrawingContext context = bitmap.CreateDrawingContext())

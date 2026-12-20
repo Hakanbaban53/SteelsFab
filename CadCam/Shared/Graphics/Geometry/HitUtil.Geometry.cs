@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam
                 int num3 = (i + 1) % num2;
                 double x2 = unitPoint0[num3].X;
                 double y2 = unitPoint0[num3].Y;
-                num += x * y2 - y * x2;
+                num += (x * y2) - (y * x2);
             }
             return !(num < 0.0) ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
         }

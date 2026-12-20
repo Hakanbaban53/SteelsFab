@@ -214,7 +214,7 @@ namespace SteelsCAM.Simulator
 
                 void AddProcess(PlaybackSound phase, TimeSpan duration)
                 {
-                    result.AddStep(contour, -1, line, start, start, cutDepth, cutDepth, duration, phase);
+                    _ = result.AddStep(contour, -1, line, start, start, cutDepth, cutDepth, duration, phase);
                 }
             }
             return result;
@@ -226,7 +226,7 @@ namespace SteelsCAM.Simulator
             int high = steps.Count - 1;
             while (low < high)
             {
-                int middle = low + (high - low) / 2;
+                int middle = low + ((high - low) / 2);
                 if (time < steps[middle].End)
                 {
                     high = middle;
@@ -242,12 +242,9 @@ namespace SteelsCAM.Simulator
         private static TimeSpan TravelTime(double distance, double speed)
         {
             double minutes = distance / speed;
-            if (double.IsNaN(minutes) || minutes <= 0)
-            {
-                return TimeSpan.Zero;
-            }
-
-            return minutes >= TimeSpan.MaxValue.TotalMinutes
+            return double.IsNaN(minutes) || minutes <= 0
+                ? TimeSpan.Zero
+                : minutes >= TimeSpan.MaxValue.TotalMinutes
                 ? throw new System.IO.InvalidDataException("The simulated travel time exceeds the supported duration.")
                 : TimeSpan.FromMinutes(minutes);
         }

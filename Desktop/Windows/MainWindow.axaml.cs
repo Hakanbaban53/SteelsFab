@@ -31,7 +31,6 @@ using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
-using SteelsCAM.Simulator;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -203,13 +202,7 @@ namespace SteelsCAM.Desktop
             get => GetValue(CurrentAppModeProperty); set => _ = SetValue(CurrentAppModeProperty, value);
         }
 
-        private ICommand CurrentCommand
-        {
-            get
-            {
-                return CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas.CurrentCommand : camCanvas.CurrentCommand;
-            }
-        }
+        private ICommand CurrentCommand => CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas.CurrentCommand : camCanvas.CurrentCommand;
 
         public UcSheetInfo SelectedPanel
         {
@@ -1344,7 +1337,7 @@ namespace SteelsCAM.Desktop
             {
                 ConnectionErrorTool endpoint => endpoint.ConnectionErrorParameter.TargetPoint,
                 OverlapErrorTool overlap => overlap.OverlapErrorParameter.OverlappingPoint,
-                _ => new UnitPoint(bounds.X + bounds.Width / 2, bounds.Y + bounds.Height / 2)
+                _ => new UnitPoint(bounds.X + (bounds.Width / 2), bounds.Y + (bounds.Height / 2))
             };
             IEnumerable<string> layers = (focusedContourIssue.InspectedSources ?? focusedContourIssue.ErrorParameter.ErrorDrawingObjects)
                 .Select(shape => shape.DxfLayerName).Where(layer => !string.IsNullOrEmpty(layer)).Distinct(StringComparer.OrdinalIgnoreCase);
@@ -2867,7 +2860,7 @@ namespace SteelsCAM.Desktop
                 }
                 else
                 {
-                    method_73(list_0.ToArray());
+                    method_73([.. list_0]);
                 }
                 pnlMultiSheet.IsVisible = true;
             });
@@ -3061,7 +3054,7 @@ namespace SteelsCAM.Desktop
                 }
                 else
                 {
-                    method_73(list_0.ToArray());
+                    method_73([.. list_0]);
                     if (list_0.Count > 0)
                     {
                         pnlMultiSheet.IsVisible = true;
@@ -5261,6 +5254,7 @@ namespace SteelsCAM.Desktop
                 CommonEnums.eLanguare.Portugese => new CultureInfo("pt-PT"),
                 CommonEnums.eLanguare.Spanish => new CultureInfo("es-ES"),
                 CommonEnums.eLanguare.German => new CultureInfo("de-DE"),
+                CommonEnums.eLanguare.English => throw new NotImplementedException(),
                 _ => new CultureInfo("en-US"),
             };
         }
@@ -5844,9 +5838,9 @@ namespace SteelsCAM.Desktop
                     {
                         continue;
                     }
-                    List<CAMShapeTool> list = [.. (from camshapeTool_0 in wpfcamCanvas_0.GetCamShapes()
+                    List<CAMShapeTool> list = [.. from camshapeTool_0 in wpfcamCanvas_0.GetCamShapes()
                                                where camshapeTool_0.Data != null && camshapeTool_0.Data.Equals(ipartInfo_0.Data)
-                                               select camshapeTool_0)];
+                                               select camshapeTool_0];
                     foreach (CAMShapeTool item2 in list)
                     {
                         item2.Data = item.Data;
@@ -7088,11 +7082,7 @@ namespace SteelsCAM.Desktop
             {
                 return false;
             }
-            if (cadCanvas.CurrentCommand is not SelectCommand and not MoveCommand)
-            {
-                return false;
-            }
-            return cadCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image);
+            return cadCanvas.CurrentCommand is SelectCommand or MoveCommand && cadCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image);
         }
 
         private void method_307()

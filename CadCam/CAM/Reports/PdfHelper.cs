@@ -1636,7 +1636,7 @@ namespace SteelsCAM.CadCam
                 TextFrame textFrame = cell_0.AddTextFrame();
                 textFrame.Height = unit_0;
                 textFrame.Width = unit_1;
-                textFrame.MarginLeft = unit_1.Point / 2 - 7;
+                textFrame.MarginLeft = (unit_1.Point / 2) - 7;
                 textFrame.Orientation = TextOrientation.Upward;
                 Paragraph paragraph = textFrame.AddParagraph();
                 _ = paragraph.AddFormattedText(Convert.ToString(string_5), bool_0 ? TextFormat.Bold : TextFormat.NotBold);

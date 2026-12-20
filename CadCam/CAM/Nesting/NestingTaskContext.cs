@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 {
     public class NestingTaskContext : IDisposable
     {
-        public class NestingCompletedEventArgument : EventArgs
+        public class NestingCompletedEventArgument(object object1, Stopwatch stopwatch1) : EventArgs
         {
             [field: CompilerGenerated]
             public object AddedCamShapes
@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = object1;
 
             [field: CompilerGenerated]
             public Stopwatch StopWatch
@@ -27,15 +27,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = stopwatch1;
 
             public bool IsOutOfSheet { get; set; }
-
-            public NestingCompletedEventArgument(object object1, Stopwatch stopwatch1)
-            {
-                AddedCamShapes = object1;
-                StopWatch = stopwatch1;
-            }
         }
 
         public delegate void NestingProgressChangeHandler(double double0, string string0, string string1);

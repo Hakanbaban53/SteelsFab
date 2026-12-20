@@ -193,7 +193,7 @@ namespace SteelsCAM.Pipe
             bool narrow = width < TabletWidth;
             bool wide = width >= DesktopWidth;
             int gutter = narrow ? 8 : 12;
-            double sidebarWidth = narrow ? 0 : Math.Clamp((width - 2 * gutter) * 0.28, 310, 368);
+            double sidebarWidth = narrow ? 0 : Math.Clamp((width - (2 * gutter)) * 0.28, 310, 368);
 
             Margin = new Thickness(gutter);
             ColumnDefinitions[0].Width = new GridLength(narrow ? 0 : sidebarWidth + gutter);

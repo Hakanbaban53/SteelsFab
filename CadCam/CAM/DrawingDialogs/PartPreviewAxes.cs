@@ -53,19 +53,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Vector3 other = Math.Abs(direction.Z) > 0.9 ? Vector3.UnitY : Vector3.UnitZ;
             Vector3 right = Vector3.Normalize(Vector3.Cross(other, direction));
             Vector3 up = Vector3.Cross(direction, right);
-            Vector3 shoulder = tip - direction * Math.Min(diameter * 3, length);
+            Vector3 shoulder = tip - (direction * Math.Min(diameter * 3, length));
             const int segments = 36;
             for (int i = 0; i < segments; i++)
             {
                 double angle = Math.Tau * i / segments;
-                Vector3 radial = ((float)Math.Cos(angle) * right + (float)Math.Sin(angle) * up) * (diameter / 2);
+                Vector3 radial = (((float)Math.Cos(angle) * right) + ((float)Math.Sin(angle) * up)) * (diameter / 2);
                 double nextAngle = Math.Tau * (i + 1) / segments;
-                Vector3 next = ((float)Math.Cos(nextAngle) * right + (float)Math.Sin(nextAngle) * up) * (diameter / 2);
+                Vector3 next = (((float)Math.Cos(nextAngle) * right) + ((float)Math.Sin(nextAngle) * up)) * (diameter / 2);
                 Triangle(origin + radial, origin + next, shoulder + radial);
                 Triangle(shoulder + radial, origin + next, shoulder + next);
-                Triangle(shoulder + 2 * radial, shoulder + 2 * next, tip);
-                Triangle(shoulder + radial, shoulder + next, shoulder + 2 * radial);
-                Triangle(shoulder + 2 * radial, shoulder + next, shoulder + 2 * next);
+                Triangle(shoulder + (2 * radial), shoulder + (2 * next), tip);
+                Triangle(shoulder + radial, shoulder + next, shoulder + (2 * radial));
+                Triangle(shoulder + (2 * radial), shoulder + next, shoulder + (2 * next));
             }
             return new SceneMesh([.. positions], [], [.. Enumerable.Range(0, positions.Count)]);
 

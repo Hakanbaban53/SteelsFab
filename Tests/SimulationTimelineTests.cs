@@ -183,8 +183,8 @@ namespace SteelsCAM.Tests
             short[] rendered = new short[320 * samplesPerMs];
             new SimulationAudioRenderer().Render(rendered, cues, TimeSpan.Zero, 1, 1);
             int join = 100 * samplesPerMs;
-            double gain = 1.12 + .52 * (1 - .2 / .35);
-            Assert.InRange(Math.Abs(rendered[join] - SimulationSoundBank.Cut[join] * gain), 0, 1);
+            double gain = 1.12 + (.52 * (1 - (.2 / .35)));
+            Assert.InRange(Math.Abs(rendered[join] - (SimulationSoundBank.Cut[join] * gain)), 0, 1);
             Assert.All(rendered[(201 * samplesPerMs)..(260 * samplesPerMs)], sample => Assert.Equal(0, sample));
             Assert.Contains(rendered[(260 * samplesPerMs)..(280 * samplesPerMs)], sample => Math.Abs((int)sample) > 16000);
             Assert.All(rendered[(311 * samplesPerMs)..], sample => Assert.Equal(0, sample));
@@ -317,8 +317,8 @@ namespace SteelsCAM.Tests
             SimulationDocument document = new(file, File.ReadAllText(Fixture(file)));
             SimulationTimeline schedule = document.BuildTimeline(3000);
             TimelineStep[] firstContour = [.. schedule.Steps.Where(step => step.Contour == 0)];
-            Assert.Equal(new[] { PlaybackSound.Traverse, PlaybackSound.Preflow, PlaybackSound.Ignition, PlaybackSound.Piercing,
-                    PlaybackSound.Settling, PlaybackSound.Cutting, PlaybackSound.Postflow },
+            Assert.Equal([ PlaybackSound.Traverse, PlaybackSound.Preflow, PlaybackSound.Ignition, PlaybackSound.Piercing,
+                    PlaybackSound.Settling, PlaybackSound.Cutting, PlaybackSound.Postflow ],
                 firstContour.Select(step => step.Phase).Where(phase => phase != PlaybackSound.Silent).Distinct());
             TimelineStep[] circle = [.. firstContour.Where(step => step.Segment >= 0)];
             Assert.Equal(2, circle.Length);
@@ -362,7 +362,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(new Point(-5, 9), positions[0]);
             Assert.Equal(new Point(4, 13), positions[6]);
             Assert.Equal(new Point(6, 13), positions[7]);
-            Assert.Equal(new[] { 2, 3, 4, 3, 5, 4 }, triangles.Skip(12));
+            Assert.Equal([2, 3, 4, 3, 5, 4], triangles.Skip(12));
 
             SceneMesh mesh = SimulationTrace.BuildMesh(paths, new Avalonia.Vector(-5, 8), 2.5, 2, 0.75);
             Assert.Equal(new Vector3(4, 13, 2.5f), mesh.Vertices[6]);
@@ -409,8 +409,8 @@ namespace SteelsCAM.Tests
             renderer.Draw(size, size, size, second, projection, [piercing, cut], [], default);
 
             Assert.Equal(first, second);
-            Assert.Equal(0xffff0000u, first[80 * size + 110]);
-            Assert.Equal(0xff0000ffu, first[80 * size + 80]);
+            Assert.Equal(0xffff0000u, first[(80 * size) + 110]);
+            Assert.Equal(0xff0000ffu, first[(80 * size) + 80]);
         }
 
         [Theory]
@@ -461,14 +461,14 @@ namespace SteelsCAM.Tests
             Assert.All(bottom.Positions, point => Assert.Equal(-2, point.Z));
             Assert.Equal(new SimulationSheetMesh.Vertex(0, 0, 1), Normal);
             Assert.Equal(new SimulationSheetMesh.Vertex(0, 0, -1), bottom.Normal);
-            Assert.Equal(new[] { 2, 1, 0, 0, 3, 2 }, SimulationSheetMesh.Indices);
+            Assert.Equal([2, 1, 0, 0, 3, 2], SimulationSheetMesh.Indices);
             SceneMesh mesh = SimulationSheetMesh.Create(100, 80, 4);
             Assert.Equal(24, mesh.Vertices.Length);
             Assert.Equal(24, mesh.Normals.Length);
             Assert.Equal(36, mesh.Triangles.Length);
             Assert.Equal(new Vector3(50, -40, 2), mesh.Vertices[16]);
             Assert.Equal(new Vector3(0, 0, 1), mesh.Normals[16]);
-            Assert.Equal(new[] { 18, 17, 16, 16, 19, 18 }, mesh.Triangles.Skip(24).Take(6));
+            Assert.Equal([18, 17, 16, 16, 19, 18], mesh.Triangles.Skip(24).Take(6));
         }
 
         [Theory]
@@ -514,7 +514,7 @@ namespace SteelsCAM.Tests
             Assert.Equal(216, triangles.Length);
             Assert.Equal(new Vector3(0.5f, -1, 0), vertices[0]);
             Assert.Equal(new Vector3(0.5f, 0, 0), vertices[1]);
-            Assert.All(vertices, point => Assert.Equal(0.5, Math.Sqrt(point.X * point.X + point.Z * point.Z), 6));
+            Assert.All(vertices, point => Assert.Equal(0.5, Math.Sqrt((point.X * point.X) + (point.Z * point.Z)), 6));
 
             Vector3 normal = Vector3.Cross(vertices[triangles[1]] - vertices[triangles[0]], vertices[triangles[2]] - vertices[triangles[0]]);
             Assert.True(normal.X > 0);
@@ -538,11 +538,11 @@ namespace SteelsCAM.Tests
             SceneRasterizer renderer = new();
 
             renderer.Draw(40, 40, 42, pixels, projection, [near, far], [], default);
-            Assert.Equal(0xff00ff00u, pixels[20 * 42 + 20]);
-            Assert.Equal(0u, pixels[39 * 42 + 39]);
+            Assert.Equal(0xff00ff00u, pixels[(20 * 42) + 20]);
+            Assert.Equal(0u, pixels[(39 * 42) + 39]);
 
             renderer.Draw(40, 40, 42, pixels, projection, [far, near], [], default);
-            Assert.Equal(0xff00ff00u, pixels[20 * 42 + 20]);
+            Assert.Equal(0xff00ff00u, pixels[(20 * 42) + 20]);
         }
 
         [Fact]
@@ -612,7 +612,7 @@ namespace SteelsCAM.Tests
             Point AtPlane(double z)
             {
                 double travel = (z - nozzle.Z) / axis.Z;
-                return new Point(nozzle.X + axis.X * travel, nozzle.Y + axis.Y * travel);
+                return new Point(nozzle.X + (axis.X * travel), nozzle.Y + (axis.Y * travel));
             }
 
             Rect sheet = new((xMm - 100) * unitScale, -100 * unitScale, 200 * unitScale, 200 * unitScale);
@@ -684,7 +684,7 @@ namespace SteelsCAM.Tests
             }
 
             SceneMeshInstance ring = Trace(-1);
-            SceneMeshInstance[][] blocks = [new[] { Trace(1), Trace(2) }, [], [Trace(3)], [Trace(4)]];
+            SceneMeshInstance[][] blocks = [[Trace(1), Trace(2)], [], [Trace(3)], [Trace(4)]];
 
             ReadOnlyMemory<SceneMeshInstance> AtSegment(SimulationContourMeshPrefix cache, int segment)
             {
@@ -745,7 +745,7 @@ namespace SteelsCAM.Tests
 
             uint[] pixels = new uint[40 * 40];
             new SceneRasterizer().Draw(40, 40, 40, pixels, projection, [stroke], [], default);
-            Assert.Equal(0xff8bbfe3u, pixels[20 * 40 + 20]);
+            Assert.Equal(0xff8bbfe3u, pixels[(20 * 40) + 20]);
 
             strokes.Clear();
             line.Offset = new Vector3(0, 0, 6);
@@ -784,12 +784,12 @@ namespace SteelsCAM.Tests
 
             new SceneRasterizer().Draw(width, height, width, pixels, projection, [instance], [], default);
 
-            Assert.Equal(0u, pixels[10 * width + 300]);
-            uint edge = pixels[27 * width + 300];
+            Assert.Equal(0u, pixels[(10 * width) + 300]);
+            uint edge = pixels[(27 * width) + 300];
             Assert.Equal(0x40404040u, edge);
             for (int y = 28; y < 68; y++)
             {
-                Assert.All(pixels[(y * width + 1)..(y * width + 1196)], pixel => Assert.Equal(0xffffffffu, pixel));
+                Assert.All(pixels[((y * width) + 1)..((y * width) + 1196)], pixel => Assert.Equal(0xffffffffu, pixel));
             }
         }
 
@@ -859,7 +859,7 @@ namespace SteelsCAM.Tests
             ViewportCamera camera = new(new(0, 0, 5), new(0, 0, -5), Vector3.UnitY, OrthographicWidth: width);
             Rect area = new(100, 250, 200, 150);
             (Vector3 origin, Vector3 ray) = camera.Projection(viewport).Ray(area.Center);
-            Vector3 anchor = origin + ray * (-origin.Z / ray.Z);
+            Vector3 anchor = origin + (ray * (-origin.Z / ray.Z));
 
             ViewportCamera zoomed = camera.ZoomToArea(area, viewport);
             Assert.True(zoomed.Projection(viewport).TryProject(anchor, out Point center));

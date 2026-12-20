@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public abstract class LeadPointInput
+    public abstract class LeadPointInput(IDrawObject idrawObject1, CAMShapeTool camshapeTool1, List<CAMShapeTool> list1, LeadPointValidityInput leadPointValidityInput1, Func<bool> func1)
     {
         public BevelCutProcessType BevelCutProcess;
 
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = leadPointValidityInput1;
 
         [field: CompilerGenerated]
         public Func<bool> WarnIntersectionAction
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = func1;
 
         [field: CompilerGenerated]
         public List<CAMShapeTool> NestedShapes
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = list1;
 
         [field: CompilerGenerated]
         public CAMShapeTool TargetCamShape
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = camshapeTool1;
 
         [field: CompilerGenerated]
         public IDrawObject TargetShape
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = idrawObject1;
 
         [field: CompilerGenerated]
         public CommonEnums.TryLeadAt TryLeadAt
@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = CommonEnums.TryLeadAt.PointAt315Angle;
 
         [field: CompilerGenerated]
         public bool ForceChangeCuttingDirection
@@ -112,16 +112,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        protected LeadPointInput(IDrawObject idrawObject1, CAMShapeTool camshapeTool1, List<CAMShapeTool> list1, LeadPointValidityInput leadPointValidityInput1, Func<bool> func1)
-        {
-            TargetShape = idrawObject1;
-            TargetCamShape = camshapeTool1;
-            NestedShapes = list1;
-            Validity = leadPointValidityInput1;
-            WarnIntersectionAction = func1;
-            TryLeadAt = CommonEnums.TryLeadAt.PointAt315Angle;
         }
     }
 }

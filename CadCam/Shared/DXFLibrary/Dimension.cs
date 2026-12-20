@@ -306,7 +306,7 @@ namespace DXFLibrary
                             break;
                         case 10 or 11 or 13 or 14 or 20 or 21 or 23 or 24 or 30 or 31 or 33 or 34:
                             int point = (group % 10) switch { 0 => 0, 1 => 1, 3 => 2, _ => 3 };
-                            coordinates[point, group / 10 - 1] = ReadCoordinate(value);
+                            coordinates[point, (group / 10) - 1] = ReadCoordinate(value);
                             break;
                     }
                 }

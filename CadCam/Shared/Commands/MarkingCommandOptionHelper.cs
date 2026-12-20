@@ -1318,7 +1318,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                     }
                 }
             }
-            return flag ? flag2 : true;
+            return !flag || flag2;
         }
 
         public static bool FilterLeadGeneratedShapesForRevert(ICanvas icanvas0, List<Tuple<string, List<IDrawObject>>> list0, out bool bool0)

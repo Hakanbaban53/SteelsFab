@@ -55,8 +55,8 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             int origin = Convert.ToInt32(originOffset);
             int left = Convert.ToInt32(Math.Max(viewport.Left, 0)) - origin;
             int right = Convert.ToInt32(Math.Min(viewport.Right, size.Width)) - origin;
-            int start = left - left % minor;
-            int end = right + minor + right % minor;
+            int start = left - (left % minor);
+            int end = right + minor + (right % minor);
             for (int tick = start; tick <= end; tick += minor)
             {
                 double x = (tick + originOffset) * zoom;
@@ -76,8 +76,8 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             int origin = Convert.ToInt32(originOffset);
             int bottom = Convert.ToInt32(-Math.Min(viewport.Bottom, size.Height)) - origin;
             int top = Convert.ToInt32(-Math.Max(viewport.Top, 0)) - origin;
-            int start = top - top % minor;
-            int end = -(bottom + bottom % minor);
+            int start = top - (top % minor);
+            int end = -(bottom + (bottom % minor));
             for (int tick = start; tick <= end; tick += minor)
             {
                 double y = (size.Height - tick - originOffset) * zoom;
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
                 }
                 else
                 {
-                    context.DrawLine(minorMark, new Point(size.Width, y), new Point(size.Width - size.Width / (tick % middle == 0 ? MidMarkFactor : divisionMarkFactor), y));
+                    context.DrawLine(minorMark, new Point(size.Width, y), new Point(size.Width - (size.Width / (tick % middle == 0 ? MidMarkFactor : divisionMarkFactor)), y));
                 }
             }
         }
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
         private void DrawHorizontalLabel(DrawingContext context, int tick, int x)
         {
             FormattedText text = FormatLabel(tick);
-            double labelX = tick == size.Width ? x - text.Width : x - text.Width / 2;
+            double labelX = tick == size.Width ? x - text.Width : x - (text.Width / 2);
             double labelY = 0;
             double markTop = 0;
             double markBottom = size.Height;
@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
             const int inset = 2;
             FormattedText text = FormatLabel(tick);
             double labelX = inset;
-            double labelY = tick == size.Height ? y : y - text.Height / 2;
+            double labelY = tick == size.Height ? y : y - (text.Height / 2);
             double markLeft = 0;
             double markRight = size.Width;
             switch (alignment)
@@ -136,13 +136,13 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
                     markRight = labelX - inset;
                     break;
                 case enumRulerAlignment.raMiddle:
-                    labelX = (int)(size.Width / 2 - text.Width / 2);
+                    labelX = (int)((size.Width / 2) - (text.Width / 2));
                     markLeft = labelX + text.Width + inset;
                     markRight = text.Width - inset;
                     break;
                 case enumRulerAlignment.raBottomOrRight:
                     markLeft = size.Width;
-                    markRight = text.Width + inset * 3;
+                    markRight = text.Width + (inset * 3);
                     break;
             }
             if (tick != 0 || originOffset != 0 || tick == size.Height)

@@ -347,11 +347,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool smethod_1(IDrawObject idrawObject_0)
         {
-            if (!idrawObject_0.ShapeParam.IsGeneratedObject())
-            {
-                return false;
-            }
-            return idrawObject_0 is CurveTool || idrawObject_0 is ArcTool;
+            return idrawObject_0.ShapeParam.IsGeneratedObject() && (idrawObject_0 is CurveTool || idrawObject_0 is ArcTool);
         }
 
         private static bool smethod_2(CloseShapeTool closeShapeTool_0, int int_0)

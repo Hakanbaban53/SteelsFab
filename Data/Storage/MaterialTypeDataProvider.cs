@@ -64,8 +64,8 @@ namespace SteelsCAM.Data.Providers
                     return null;
                 }
                 double num = values.First();
-                List<long> list = [.. (from MaterialDataSet.MaterialThicknessRow materialThicknessRow_0 in MaterialDataProvider.MaterialDataSet.MaterialThickness.Select($"Thickness={num} AND MaterialId={int1}")
-                                   select materialThicknessRow_0.MaterialTypeId)];
+                List<long> list = [.. from MaterialDataSet.MaterialThicknessRow materialThicknessRow_0 in MaterialDataProvider.MaterialDataSet.MaterialThickness.Select($"Thickness={num} AND MaterialId={int1}")
+                                   select materialThicknessRow_0.MaterialTypeId];
                 DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialType.DefaultView;
                 if (list != null && list.Count != 0)
                 {

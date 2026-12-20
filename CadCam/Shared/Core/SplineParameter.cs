@@ -318,9 +318,9 @@ namespace SteelsCAM.CadCam
 
                 // Keep positions divided by weight to avoid overflowing X * Weight or Y * Weight.
                 double rightWeight = fraction * right.Weight;
-                double weight = (1 - fraction) * left.Weight + rightWeight;
+                double weight = ((1 - fraction) * left.Weight) + rightWeight;
                 double mix = rightWeight / weight;
-                return new((1 - mix) * left.X + mix * right.X, (1 - mix) * left.Y + mix * right.Y, weight);
+                return new(((1 - mix) * left.X) + (mix * right.X), ((1 - mix) * left.Y) + (mix * right.Y), weight);
             }
         }
 
@@ -393,7 +393,7 @@ namespace SteelsCAM.CadCam
 
                 for (int step = 0; step < stepsPerSpan; step++)
                 {
-                    double parameter = start + (end - start) * ((double)step / stepsPerSpan);
+                    double parameter = start + ((end - start) * ((double)step / stepsPerSpan));
                     mSplinePoints.Add(EvaluateBlossom(knots, weights, span, parameter, parameter, 0, work).Position);
                 }
                 lastSpan = span;

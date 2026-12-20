@@ -40,7 +40,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal((10d, 20d), (edges[0].LineParam.StartPoint.XWhole, edges[0].LineParam.StartPoint.YWhole));
                 Assert.Equal(edges[0].LineParam.StartPoint, edges[^1].LineParam.EndPoint);
                 EssiSimulationContour cut = Assert.Single(GCodeProgram.ReadFile(path, LegacyTriangle).Contours, item => item.ProgramMotion == ProgramMotionKind.Cut);
-                Assert.Equal(new[] { 5, 6, 7 }, cut.Moves.Select(move => move.Line));
+                Assert.Equal([5, 6, 7], cut.Moves.Select(move => move.Line));
             }
             finally
             {

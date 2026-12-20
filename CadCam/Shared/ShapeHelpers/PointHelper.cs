@@ -12,8 +12,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num = ConversionHelper.DegressToRadians(double0);
             double num2 = unitPoint0.XWhole - unitPoint1.XWhole;
             double num3 = unitPoint0.YWhole - unitPoint1.YWhole;
-            double double_1 = Math.Cos(num) * num2 - Math.Sin(num) * num3 + unitPoint1.XWhole;
-            double double_2 = Math.Sin(num) * num2 + Math.Cos(num) * num3 + unitPoint1.YWhole;
+            double double_1 = (Math.Cos(num) * num2) - (Math.Sin(num) * num3) + unitPoint1.XWhole;
+            double double_2 = (Math.Sin(num) * num2) + (Math.Cos(num) * num3) + unitPoint1.YWhole;
             return new UnitPoint(double_1, double_2);
         }
 
@@ -58,21 +58,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static UnitPoint GetSkewPoint(UnitPoint unitPoint0, double double0)
         {
             double num = Math.Tan(ConversionHelper.DegressToRadians(double0));
-            return new UnitPoint(unitPoint0.XWhole + num * unitPoint0.YWhole, unitPoint0.YWhole);
+            return new UnitPoint(unitPoint0.XWhole + (num * unitPoint0.YWhole), unitPoint0.YWhole);
         }
 
         public static CommonEnums.PointDirection GetDirection(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2)
         {
-            double num = (unitPoint1.Y - unitPoint0.Y) * (unitPoint2.X - unitPoint1.X) - (unitPoint2.Y - unitPoint1.Y) * (unitPoint1.X - unitPoint0.X);
+            double num = ((unitPoint1.Y - unitPoint0.Y) * (unitPoint2.X - unitPoint1.X)) - ((unitPoint2.Y - unitPoint1.Y) * (unitPoint1.X - unitPoint0.X));
             if (num == 0.0)
             {
                 return CommonEnums.PointDirection.Collinear;
             }
-            if (num > 0.0)
-            {
-                return CommonEnums.PointDirection.CW;
-            }
-            return num < 0.0 ? CommonEnums.PointDirection.CCW : CommonEnums.PointDirection.Collinear;
+            return num > 0.0 ? CommonEnums.PointDirection.CW : num < 0.0 ? CommonEnums.PointDirection.CCW : CommonEnums.PointDirection.Collinear;
         }
 
         public static void SwapPoints(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1)

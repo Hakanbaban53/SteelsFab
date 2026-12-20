@@ -229,12 +229,12 @@ namespace SteelsCAM.Pipe
             {
                 context.FillRectangle(gradient, studio);
                 Pen grid = new(new SolidColorBrush(ColorFromRgb(colors.Grid), darkTheme ? 88 / 255.0 : 126 / 255.0));
-                for (double x = studio.Left + studio.Width / 2 % 20; x < studio.Right; x += 20)
+                for (double x = studio.Left + (studio.Width / 2 % 20); x < studio.Right; x += 20)
                 {
                     context.DrawLine(grid, new Point(x, studio.Top), new Point(x, studio.Bottom));
                 }
 
-                for (double y = studio.Top + studio.Height / 2 % 20; y < studio.Bottom; y += 20)
+                for (double y = studio.Top + (studio.Height / 2 % 20); y < studio.Bottom; y += 20)
                 {
                     context.DrawLine(grid, new Point(studio.Left, y), new Point(studio.Right, y));
                 }
@@ -242,7 +242,7 @@ namespace SteelsCAM.Pipe
                 WriteableBitmap art = GetArtwork(darkTheme);
                 double ratio = Math.Min(studio.Width / art.Size.Width, studio.Height / art.Size.Height);
                 Size size = art.Size * ratio;
-                context.DrawImage(art, new Rect(studio.Center.X - size.Width / 2, studio.Center.Y - size.Height / 2,
+                context.DrawImage(art, new Rect(studio.Center.X - (size.Width / 2), studio.Center.Y - (size.Height / 2),
                     size.Width, size.Height));
             }
 
@@ -254,10 +254,10 @@ namespace SteelsCAM.Pipe
                 Trimming = TextTrimming.CharacterEllipsis
             };
             double footerCenter = studio.Bottom + 19.5;
-            context.DrawText(text, new Point(14, footerCenter - text.Height / 2));
+            context.DrawText(text, new Point(14, footerCenter - (text.Height / 2)));
             FormattedText arrow = new("›", System.Globalization.CultureInfo.CurrentUICulture,
                 FlowDirection.LeftToRight, new Typeface(FontFamily), FontSize, new SolidColorBrush(ColorFromRgb(colors.Accent)));
-            context.DrawText(arrow, new Point(bounds.Width - 22, footerCenter - arrow.Height / 2));
+            context.DrawText(arrow, new Point(bounds.Width - 22, footerCenter - (arrow.Height / 2)));
         }
 
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)

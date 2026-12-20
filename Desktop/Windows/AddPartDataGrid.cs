@@ -15,9 +15,12 @@ namespace SteelsCAM.Desktop
         private int int_0;
 
         [field: CompilerGenerated]
-        public string ShapeName { [CompilerGenerated]
+        public string ShapeName
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public int Quantity
         {
@@ -35,26 +38,38 @@ namespace SteelsCAM.Desktop
         }
 
         [field: CompilerGenerated]
-        public double Height { [CompilerGenerated]
+        public double Height
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public double Width { [CompilerGenerated]
+        public double Width
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public List<IDrawObject> DrawingShapes { [CompilerGenerated]
+        public List<IDrawObject> DrawingShapes
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public List<IDrawObject> OffsetDrawingShapes { get; private set; } = [];
 
         [field: CompilerGenerated]
-        public string FilePath { [CompilerGenerated]
+        public string FilePath
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         internal string SourceFilePath { get; init; }
 

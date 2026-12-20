@@ -21,8 +21,11 @@ namespace SteelsCAM.CadCam
         public List<LineTool> ConnectingLines { get; set; } = [];
 
         [field: CompilerGenerated]
-        public bool IsNewPart { [CompilerGenerated]
+        public bool IsNewPart
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
     }
 }

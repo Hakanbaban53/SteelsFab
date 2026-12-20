@@ -32,7 +32,7 @@ namespace SteelsCAM.Pipe
 
                 Vector3 offset = branch.Origin - start;
                 double distance = -Vector3.Dot(offset, normal) / incidence;
-                double station = Vector3.Dot(offset, along) + Vector3.Dot(branch.Axis, along) * distance;
+                double station = Vector3.Dot(offset, along) + (Vector3.Dot(branch.Axis, along) * distance);
                 openings.Add(new Opening(station, offset.Z, Math.Abs(incidence), Vector3.Dot(branch.Axis, along),
                     branch.Radius, distance, branch.Length));
             }
@@ -92,7 +92,7 @@ namespace SteelsCAM.Pipe
                 const int steps = 72;
                 for (int i = 0; i <= steps; i++)
                 {
-                    double slice = opening.Side + opening.Radius * Math.Cos(Math.PI * i / steps);
+                    double slice = opening.Side + (opening.Radius * Math.Cos(Math.PI * i / steps));
                     if (slice > -halfWidth && slice < halfWidth)
                     {
                         yield return slice;
@@ -102,7 +102,7 @@ namespace SteelsCAM.Pipe
 
             Vector3 Point(double x, double z)
             {
-                return start + along * (float)x + Vector3.UnitZ * (float)z;
+                return start + (along * (float)x) + (Vector3.UnitZ * (float)z);
             }
         }
 
@@ -127,13 +127,13 @@ namespace SteelsCAM.Pipe
             internal (double Start, double End) SpanAt(double slice, double plateLength)
             {
                 double radial = slice - side;
-                double half = Math.Sqrt(Math.Max(0, radius * radius - radial * radial)) / incidence;
+                double half = Math.Sqrt(Math.Max(0, (radius * radius) - (radial * radial))) / incidence;
                 double low = station - half;
                 double high = station + half;
                 if (Math.Abs(alignment) > 1e-6)
                 {
-                    double near = station - centerDistance / alignment;
-                    double far = station + (branchLength - centerDistance) / alignment;
+                    double near = station - (centerDistance / alignment);
+                    double far = station + ((branchLength - centerDistance) / alignment);
                     low = Math.Max(low, Math.Min(near, far));
                     high = Math.Min(high, Math.Max(near, far));
                 }

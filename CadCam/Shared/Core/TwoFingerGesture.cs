@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam
             Point first = points.Current;
             _ = points.MoveNext();
             Point span = points.Current - first;
-            return (first + span / 2, Math.Sqrt(span.X * span.X + span.Y * span.Y));
+            return (first + (span / 2), Math.Sqrt((span.X * span.X) + (span.Y * span.Y)));
         }
     }
 }

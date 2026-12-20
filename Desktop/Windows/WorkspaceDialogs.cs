@@ -213,7 +213,7 @@ namespace SteelsCAM.Desktop
             TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
             void Finish()
             {
-                completion.TrySetResult();
+                _ = completion.TrySetResult();
             }
 
             subscribeToFinish(Finish);

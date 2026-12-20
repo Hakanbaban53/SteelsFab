@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static UnitPoint RectangleCenterPoint(RectangleLight rectangleLight0)
         {
-            return new UnitPoint(rectangleLight0.Left + rectangleLight0.Width / 2.0, rectangleLight0.Top + rectangleLight0.Height / 2.0);
+            return new UnitPoint(rectangleLight0.Left + (rectangleLight0.Width / 2.0), rectangleLight0.Top + (rectangleLight0.Height / 2.0));
         }
 
         public static RectangleF GetBoundingRectangleCached(List<IDrawObject> list0)
@@ -185,7 +185,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             bool flag2 = (!(rectangleF1.Width > 0.0)) ? (rectangleF0.X.EqualsInPrecision4(rectangleF1.X) || rectangleF0.Right.EqualsInPrecision4(rectangleF1.X)) : (smethod_0(rectangleF0.X, rectangleF1.X + rectangleF1.Width) && rectangleF0.Right.GreaterThanInP4(rectangleF1.X));
             bool flag3 = (!(rectangleF0.Height > 0.0)) ? (rectangleF1.Y.EqualsInPrecision4(rectangleF0.Y) || rectangleF1.Bottom.EqualsInPrecision4(rectangleF0.Y)) : (smethod_0(rectangleF1.Y, rectangleF0.Y + rectangleF0.Height) && rectangleF1.Bottom.GreaterThanInP4(rectangleF0.Y));
             bool result = (rectangleF1.Height > 0.0) ? smethod_0(rectangleF0.Y, rectangleF1.Y + rectangleF1.Height) : (rectangleF0.Y.EqualsInPrecision4(rectangleF1.Y) || rectangleF0.Bottom.EqualsInPrecision4(rectangleF1.Y));
-            return flag && flag2 && flag3 ? result : false;
+            return flag && flag2 && flag3 && result;
         }
 
         private static bool smethod_0(double double_0, double double_1)

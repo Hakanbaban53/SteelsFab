@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override bool CanExecute()
         {
-            return CurrentCanvas is CamCanvas wPFCamCanvas;
+            return CurrentCanvas is CamCanvas;
         }
     }
 }

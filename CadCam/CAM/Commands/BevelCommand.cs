@@ -948,7 +948,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 ShapeHelper.smethod_79(list_2);
             }
-            return !list_0.IsNullOrEmpty() && method_21(camshapeTool_0, list_0, ibevel_0) ? method_22(camshapeTool_0, list_0, ibevel_0) : false;
+            return !list_0.IsNullOrEmpty() && method_21(camshapeTool_0, list_0, ibevel_0) && method_22(camshapeTool_0, list_0, ibevel_0);
         }
 
         private List<string> method_15(List<CloseShapeTool> list_0, Dictionary<int, IDrawObject> dictionary_2, CloseShapeTool closeShapeTool_0)
@@ -1063,9 +1063,9 @@ namespace SteelsCAM.CadCam.Command
         private List<string> method_18(CloseShapeTool closeShapeTool_0, List<UnitPoint> list_0, CloseShapeTool closeShapeTool_1)
         {
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            double hitWidth = (CurrentCanvas as CamCanvas).CoOrdinateSys.GetHitWidth();
+            _ = (CurrentCanvas as CamCanvas).CoOrdinateSys.GetHitWidth();
             List<string> list = [];
-            hitWidth = 0.1;
+            double hitWidth = 0.1;
             if (!closeShapeTool_1.IsOuterShape && !closeShapeTool_0.IsOuterShape)
             {
                 foreach (UnitPoint item3 in list_0)

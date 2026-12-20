@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             geometry.SetBevelGeometry([]);
             UnitPoint center = RectangleHelper.RectangleCenterPoint(bounds);
             Matrix view = Matrix.CreateScale(scale, scale)
-                * Matrix.CreateTranslation(preview.Width / 2 - center.X * scale, preview.Height / 2 + center.Y * scale);
+                * Matrix.CreateTranslation((preview.Width / 2) - (center.X * scale), (preview.Height / 2) + (center.Y * scale));
             PixelSize pixels = PixelSize.FromSize(new Size(preview.Width, preview.Height), renderScaling);
             double dpi = 96 * renderScaling;
             RenderTargetBitmap bitmap = new(pixels, new Vector(dpi, dpi));

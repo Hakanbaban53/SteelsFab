@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                double double_ = StartAngle + SweepAngle / 2.0;
+                double double_ = StartAngle + (SweepAngle / 2.0);
                 return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(double_));
             }
         }
@@ -189,7 +189,7 @@ namespace SteelsCAM.CadCam
 
         public double GetArcBisectorAngle()
         {
-            return StartAngle + SweepAngle / 2.0;
+            return StartAngle + (SweepAngle / 2.0);
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)

@@ -210,7 +210,7 @@ namespace SteelsCAM.Pipe
                 for (int field = 0; field < part.Editors.Length; field++)
                 {
                     int column = compact ? field % 2 : field + 1;
-                    int editorRow = compact ? partRow + 2 + field / 2 * 2 : partRow;
+                    int editorRow = compact ? partRow + 2 + (field / 2 * 2) : partRow;
                     TextBlock label = part.Labels[field];
                     label.IsVisible = compact;
                     Grid.SetColumn(label, column);

@@ -151,8 +151,8 @@ namespace SteelsCAM.CadCam
             // WorkingArea excludes reserved desktop space, but the window still needs room for its frame.
             const double horizontalFrameAllowance = 16;
             const double verticalFrameAllowance = 48;
-            double width = Math.Max(dialog.MinWidth, screen.WorkingArea.Width / screen.Scaling - horizontalFrameAllowance);
-            double height = Math.Max(dialog.MinHeight, screen.WorkingArea.Height / screen.Scaling - verticalFrameAllowance);
+            double width = Math.Max(dialog.MinWidth, (screen.WorkingArea.Width / screen.Scaling) - horizontalFrameAllowance);
+            double height = Math.Max(dialog.MinHeight, (screen.WorkingArea.Height / screen.Scaling) - verticalFrameAllowance);
             dialog.MaxWidth = Math.Min(dialog.MaxWidth, width);
             dialog.MaxHeight = Math.Min(dialog.MaxHeight, height);
             if (dialog.Width > width)

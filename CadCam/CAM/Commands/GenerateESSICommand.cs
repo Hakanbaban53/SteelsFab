@@ -6,7 +6,6 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.Data;
@@ -522,7 +521,7 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint unitPoint = unitPoint_1 - unitPoint_2;
             double num = smethod_4(unitPoint.X);
             double num2 = smethod_4(unitPoint.Y);
-            return num == 0.0 ? num2 == 0.0 : false;
+            return num == 0.0 && num2 == 0.0;
         }
 
         private static double smethod_4(double double_0)
@@ -643,7 +642,7 @@ namespace SteelsCAM.CadCam.Command
             string value5 = "89";
             bool flag = false;
             string_0 = "#+0+0";
-            List<LeadPoint> list = [];
+            _ = [];
             DataSet dataSet = new MaterialThickness().FetchByMaterialThicknessID(configuration.MaterialThicknessId);
             if (dataSet == null || dataSet.Tables.Count == 0)
             {
@@ -652,7 +651,7 @@ namespace SteelsCAM.CadCam.Command
             double num = dataSet.Tables[0].Rows[0]["CuttingSpeed"].ToString().ConvertToDoubleSafe();
             double double_3 = -1.0;
             double double_4 = num;
-            list = LeadHelper.GetLeadPointsForExport(camCanvas.ToolPath);
+            List<LeadPoint> list = LeadHelper.GetLeadPointsForExport(camCanvas.ToolPath);
             if (list != null && list.Count > 0)
             {
                 smethod_9(double_3, double_4, ref stringBuilder_);
@@ -753,7 +752,7 @@ namespace SteelsCAM.CadCam.Command
                                 if (leadPoint2.LeadInObject != null && leadPoint2.LeadInObject.ShapeParam.Bevel != null)
                                 {
                                     double cAxisStartAngle = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisStartAngle;
-                                    double cAxisEndAngle = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisEndAngle;
+                                    _ = leadPoint2.LeadInObject.ShapeParam.Bevel.CAxisEndAngle;
                                     text2 = smethod_12(leadPoint2.LeadInObject, cAxisStartAngle, bevelCuttingType);
                                     if (string.IsNullOrEmpty(text2))
                                     {
@@ -2440,15 +2439,9 @@ namespace SteelsCAM.CadCam.Command
                 double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
                 if (bevel != null && num != 0.0)
                 {
-                    double num2;
-                    if (idrawObject_0 is CircleTool)
-                    {
-                        num2 = double_1;
-                    }
-                    else
-                    {
-                        num2 = idrawObject_0 is ArcTool ? double_1 : (idrawObject_0 is not CurveTool) ? double_1 : double_1;
-                    }
+                    double num2 = idrawObject_0 is CircleTool
+                        ? double_1
+                        : idrawObject_0 is ArcTool ? double_1 : (idrawObject_0 is not CurveTool) ? double_1 : double_1;
                     double num3 = num;
                     string text = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
                     string text2 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
@@ -2488,21 +2481,15 @@ namespace SteelsCAM.CadCam.Command
                 double num = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
                 if (bevel != null && num != 0.0)
                 {
-                    double num2;
-                    if (idrawObject_0 is CircleTool)
-                    {
-                        num2 = double_0;
-                    }
-                    else
-                    {
-                        num2 = idrawObject_0 is ArcTool ? double_0 : (idrawObject_0 is not CurveTool) ? double_0 : double_0;
-                    }
+                    double num2 = idrawObject_0 is CircleTool
+                        ? double_0
+                        : idrawObject_0 is ArcTool ? double_0 : (idrawObject_0 is not CurveTool) ? double_0 : double_0;
                     double num3 = num;
                     string text3 = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
                     string text4 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
                     text2 = "#" + text3 + text4.ToString();
                 }
-                return !(string.IsNullOrEmpty(text2)) ? text + text2 : text2;
+                return !string.IsNullOrEmpty(text2) ? text + text2 : text2;
             }
             return string.Empty;
         }
@@ -2519,24 +2506,24 @@ namespace SteelsCAM.CadCam.Command
                     double num2;
                     if (idrawObject_0 is CircleTool)
                     {
-                        num2 = double_0 + 360.0;
+                        _ = double_0 + 360.0;
                     }
                     else if (idrawObject_0 is ArcTool)
                     {
                         double endAngle = (idrawObject_0.ShapeParam as ArcParameter).EndAngle;
-                        num2 = double_0 + endAngle;
+                        _ = double_0 + endAngle;
                     }
                     else if (idrawObject_0 is CurveTool)
                     {
                         double endAngle2 = (idrawObject_0.ShapeParam as CurveParameter).EndAngle;
-                        num2 = double_0 + endAngle2;
+                        _ = double_0 + endAngle2;
                     }
                     else
                     {
                         num2 = LineHelper.LineAngle(unitPoint_2, unitPoint_1);
                         if (bevelCuttingType_0 == BevelCuttingType.Top)
                         {
-                            num2 = (num2 + 180.0) % 360.0;
+                            _ = (num2 + 180.0) % 360.0;
                         }
                         else
                         {
@@ -2662,21 +2649,15 @@ namespace SteelsCAM.CadCam.Command
                 double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
                 if (bevel != null && num2 != 0.0)
                 {
-                    double num3;
-                    if (idrawObject_0 is CircleTool)
-                    {
-                        num3 = double_0;
-                    }
-                    else
-                    {
-                        num3 = idrawObject_0 is ArcTool ? double_0 : (idrawObject_0 is not CurveTool) ? double_0 : double_0;
-                    }
+                    double num3 = idrawObject_0 is CircleTool
+                        ? double_0
+                        : idrawObject_0 is ArcTool ? double_0 : (idrawObject_0 is not CurveTool) ? double_0 : double_0;
                     double num4 = num2;
                     string text6 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
                     string text7 = (num4 >= 0.0) ? ("+" + num4) : num4.ToString();
                     text5 = "#" + text6 + text7.ToString();
                 }
-                return !(string.IsNullOrEmpty(text5)) ? text + text5 : text5;
+                return !string.IsNullOrEmpty(text5) ? text + text5 : text5;
             }
             return string.Empty;
         }
@@ -2703,15 +2684,9 @@ namespace SteelsCAM.CadCam.Command
                 double num2 = (bevelCuttingType_0 == BevelCuttingType.Top) ? bevel.TopAngle : bevel.BottomAngle;
                 if (bevel != null && num2 != 0.0)
                 {
-                    double num3;
-                    if (idrawObject_0 is CircleTool)
-                    {
-                        num3 = double_1;
-                    }
-                    else
-                    {
-                        num3 = idrawObject_0 is ArcTool ? double_1 : (idrawObject_0 is not CurveTool) ? double_1 : double_1;
-                    }
+                    double num3 = idrawObject_0 is CircleTool
+                        ? double_1
+                        : idrawObject_0 is ArcTool ? double_1 : (idrawObject_0 is not CurveTool) ? double_1 : double_1;
                     double num4 = num2;
                     string text3 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
                     string text4 = (num4 >= 0.0) ? ("+" + num4) : num4.ToString();
@@ -2760,11 +2735,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (idrawObject_0 != null && list_0 != null)
-            {
-                return list_0.Contains(idrawObject_0);
-            }
-            return false;
+            return idrawObject_0 != null && list_0 != null && list_0.Contains(idrawObject_0);
         }
 
         private static bool method_14(IDrawObject idrawObject_0)

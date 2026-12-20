@@ -46,10 +46,10 @@ namespace SteelsCAM.CadCam.Scene3D
                 Vector normal = new(-unit.Y, unit.X);
                 ImmutableSolidColorBrush brush = new(color);
                 context.DrawLine(new Pen(brush, 2), origin, end);
-                Point tail = end - unit * 6;
-                Span<Point> tip = [end, tail + normal * 2.7, tail - normal * 2.7];
+                Point tail = end - (unit * 6);
+                Span<Point> tip = [end, tail + (normal * 2.7), tail - (normal * 2.7)];
                 context.DrawGeometry(brush, null, Polygon(tip, true));
-                Text(context, text, end + unit * 6, 12, labels);
+                Text(context, text, end + (unit * 6), 12, labels);
             }
         }
 
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 context.DrawGeometry(new ImmutableSolidColorBrush(face.Color), null, Polygon(corners, true));
                 _ = projection.TryProject(face.Normal * HalfFace, out Point center);
                 float alignment = Vector3.Dot(-Vector3.Normalize(camera.Look), face.Normal);
-                Text(context, face.Label, center, 11 + 10 * Math.Sqrt(alignment), Colors.White);
+                Text(context, face.Label, center, 11 + (10 * Math.Sqrt(alignment)), Colors.White);
             }
         }
 
@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam.Scene3D
                     Point a = corners[i];
                     Vector edge = corners[(i + 1) % corners.Length] - a;
                     Vector offset = point - a;
-                    if (edge.X * offset.Y - edge.Y * offset.X < 0)
+                    if ((edge.X * offset.Y) - (edge.Y * offset.X) < 0)
                     {
                         inside = false;
                         break;
@@ -151,7 +151,7 @@ namespace SteelsCAM.CadCam.Scene3D
         {
             FormattedText text = new(value, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
                 new Typeface(FontFamily.Default, FontStyle.Normal, FontWeight.Bold), size, new ImmutableSolidColorBrush(color));
-            context.DrawText(text, new Point(center.X - text.Width / 2, center.Y - text.Height / 2));
+            context.DrawText(text, new Point(center.X - (text.Width / 2), center.Y - (text.Height / 2)));
         }
     }
 }

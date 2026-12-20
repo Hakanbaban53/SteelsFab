@@ -201,7 +201,7 @@ namespace SteelsCAM.CadCam.CAMHelper
                 {
                     Avalonia.Point start = contour[i - 1] - origin;
                     Avalonia.Point end = contour[i] - origin;
-                    twiceArea += start.X * end.Y - end.X * start.Y;
+                    twiceArea += (start.X * end.Y) - (end.X * start.Y);
                 }
             }
             return Math.Abs(twiceArea) / 2;

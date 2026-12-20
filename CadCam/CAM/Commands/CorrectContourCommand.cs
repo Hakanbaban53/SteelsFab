@@ -11,7 +11,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class CorrectContourCommand : BaseCommand
+    public class CorrectContourCommand(IBusyIndicator ibusyIndicator1) : BaseCommand
     {
         public delegate void DelUpdateCount(string string0);
 
@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Command
 
         private Avalonia.Controls.Window window_0;
 
-        private readonly IBusyIndicator ibusyIndicator_0;
+        private readonly IBusyIndicator ibusyIndicator_0 = ibusyIndicator1;
         private List<List<IDrawObject>> list_0 = [];
 
         [field: CompilerGenerated]
@@ -33,9 +33,12 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        public double Tolerance { [CompilerGenerated]
+        public double Tolerance
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        } = 1.0;
 
         private Avalonia.Controls.Window ParentWindow
         {
@@ -57,12 +60,6 @@ namespace SteelsCAM.CadCam.Command
         public int ContourCount { get; private set; }
 
         public int NodesCount { get; private set; }
-
-        public CorrectContourCommand(IBusyIndicator ibusyIndicator1)
-        {
-            ibusyIndicator_0 = ibusyIndicator1;
-            Tolerance = 1.0;
-        }
 
         public override void Execute()
         {

@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class CompareEllipseData : CompareShapeDataBase
+    public class CompareEllipseData(IDrawObject idrawObject1, int int1, double double2, double double3) : CompareShapeDataBase(idrawObject1, int1)
     {
         [field: CompilerGenerated]
         public double XRadius
@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = double2;
 
         [field: CompilerGenerated]
         public double YRadius
@@ -18,13 +18,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public CompareEllipseData(IDrawObject idrawObject1, int int1, double double2, double double3)
-            : base(idrawObject1, int1)
-        {
-            XRadius = double2;
-            YRadius = double3;
-        }
+        } = double3;
     }
 }

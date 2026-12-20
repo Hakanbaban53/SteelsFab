@@ -415,7 +415,7 @@ namespace SteelsCAM.CadCam
             List<UnitPoint> list2 = [];
             bool flag = false;
             double num = double_0 - Configuration.GetConfiguration().DistanceBetweenShapes;
-            rectangleF_0 = new RectangleF(rectangleF_0.Left + num, rectangleF_0.Top + num, rectangleF_0.Width - num * 2.0, rectangleF_0.Height - num * 2.0);
+            rectangleF_0 = new RectangleF(rectangleF_0.Left + num, rectangleF_0.Top + num, rectangleF_0.Width - (num * 2.0), rectangleF_0.Height - (num * 2.0));
             for (int i = 0; i < list_0.Count; i++)
             {
                 UnitPoint unitPoint = list_0[i];
@@ -827,9 +827,9 @@ namespace SteelsCAM.CadCam
             List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(outlinedPath));
             return list != null && list.Count != 0
                 ? (from closeShapeTool in list
-                        where closeShapeTool != null
-                        orderby closeShapeTool.BoundingBox.Height descending
-                        select closeShapeTool).FirstOrDefault()
+                   where closeShapeTool != null
+                   orderby closeShapeTool.BoundingBox.Height descending
+                   select closeShapeTool).FirstOrDefault()
                 : null;
         }
 
@@ -984,12 +984,12 @@ namespace SteelsCAM.CadCam
             TextParameter textParameter_ = new(new UnitPoint(0.0, num), t, 0.0, 0.0, new CadFont(CadFont.DefaultFamily, 10f), CadFontStyle.Regular, num, 0.0, 1.0);
             TextTool text = TextTool.GetText(textParameter_);
             RectangleF rectangle = text.GetRectangle();
-            double num2 = line.LineParam.Length - 10.0 * mMScan;
+            double num2 = line.LineParam.Length - (10.0 * mMScan);
             if (num2 >= closeShapeTool.BoundingBox.Width)
             {
                 num2 = closeShapeTool.BoundingBox.Width / 2.0;
             }
-            double num3 = unitPoint_.X - num2 / 2.0;
+            double num3 = unitPoint_.X - (num2 / 2.0);
             double num4 = num3 - closeShapeTool.BoundingBox.Left;
             if (num4 < 0.0)
             {
@@ -1010,7 +1010,7 @@ namespace SteelsCAM.CadCam
             {
                 num8 = closeShapeTool.BoundingBox.Height / 2.0;
             }
-            double num9 = unitPoint_.Y - num8 / 2.0;
+            double num9 = unitPoint_.Y - (num8 / 2.0);
             double num10 = num9 - closeShapeTool.BoundingBox.Top;
             if (num10 < 0.0)
             {
@@ -1054,11 +1054,9 @@ namespace SteelsCAM.CadCam
                 return [.. wpfcamCanvas0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
             }
             StockSheetInfo stockSheetInfo = StockHelper.FindStockSheetInfo(wpfcamCanvas0.StockSheetId);
-            if (stockSheetInfo is null and not StockUsedSheetInfo)
-            {
-                return null;
-            }
-            return stockSheetInfo is not StockUsedSheetInfo stockUsedSheetInfo_ ? null : StockHelper.CreateUsedPortionTools(stockUsedSheetInfo_);
+            return stockSheetInfo is null and not StockUsedSheetInfo
+                ? null
+                : stockSheetInfo is not StockUsedSheetInfo stockUsedSheetInfo_ ? null : StockHelper.CreateUsedPortionTools(stockUsedSheetInfo_);
         }
 
         public static List<RemnantTool> ResolveRemnants(RemnantTool remnantTool0, List<RemnantTool> list0, List<UsedPortionTool> list1, RectangleF rectangleF0, double double1)
@@ -1794,20 +1792,12 @@ namespace SteelsCAM.CadCam
             if (flag && !flag2)
             {
                 List<RemnantTool> list2 = smethod_58(lineTool2.LineParam.EndPoint, list_0);
-                if (list2.IsNullOrEmpty())
-                {
-                    return false;
-                }
-                return list2.Any(remnantTool => remnantTool.IsValidRemnant);
+                return !list2.IsNullOrEmpty() && list2.Any(remnantTool => remnantTool.IsValidRemnant);
             }
             if (!flag && flag2)
             {
                 List<RemnantTool> list3 = smethod_58(lineTool.LineParam.StartPoint, list_0);
-                if (list3.IsNullOrEmpty())
-                {
-                    return false;
-                }
-                return list3.Any(remnantTool => remnantTool.IsValidRemnant);
+                return !list3.IsNullOrEmpty() && list3.Any(remnantTool => remnantTool.IsValidRemnant);
             }
             List<RemnantTool> list4 = smethod_58(lineTool.LineParam.StartPoint, list_0);
             if (list4.IsNullOrEmpty())
@@ -1819,11 +1809,7 @@ namespace SteelsCAM.CadCam
                 return false;
             }
             list4 = smethod_58(lineTool2.LineParam.EndPoint, list_0);
-            if (list4.IsNullOrEmpty())
-            {
-                return false;
-            }
-            return list4.Any(remnantTool => remnantTool.IsValidRemnant);
+            return !list4.IsNullOrEmpty() && list4.Any(remnantTool => remnantTool.IsValidRemnant);
         }
 
         private static List<RemnantTool> smethod_58(UnitPoint unitPoint_0, List<RemnantTool> list_0)
@@ -1858,11 +1844,9 @@ namespace SteelsCAM.CadCam
 
         private static List<LineTool> smethod_59(RemnantTool remnantTool_0)
         {
-            if (remnantTool_0 == null)
-            {
-                return null;
-            }
-            return remnantTool_0.RemnantParam.Remnant.Clone() is not PolyLineTool polyLineTool_
+            return remnantTool_0 == null
+                ? null
+                : remnantTool_0.RemnantParam.Remnant.Clone() is not PolyLineTool polyLineTool_
                 ? null
                 : PolylineHelper.DividePolyLineToLines(polyLineTool_);
         }

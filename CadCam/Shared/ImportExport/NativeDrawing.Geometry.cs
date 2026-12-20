@@ -122,8 +122,10 @@ namespace SteelsCAM.CadCam
             shape.mFamilyId = Guid.NewGuid().ToString("N");
             shape.mIsParent = true;
             shape.mShowNodePoint = true;
-            OperationInfo operation = new(CommonEnums.eOperationMode.Cutting);
-            operation.Mode = OperationInfo.ToOperationMode(entity.Color.Index);
+            OperationInfo operation = new(CommonEnums.eOperationMode.Cutting)
+            {
+                Mode = OperationInfo.ToOperationMode(entity.Color.Index)
+            };
             shape.mOperationMode = operation;
             const string markingPrefix = "MarkGroupId|";
             string comment = DxfExportCompatibility.GetDxfComment(entity);

@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadStrategyInput
+    public class LeadStrategyInput(CommonEnums.CuttingStrategy cuttingStrategy1, CommonEnums.AxisDirection axisDirection2, CommonEnums.AxisDirection axisDirection3)
     {
         [field: CompilerGenerated]
         public CommonEnums.CuttingStrategy CuttingStrategy
@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = cuttingStrategy1;
 
         [field: CompilerGenerated]
         public CommonEnums.AxisDirection XAxisDirection
@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = axisDirection2;
 
         [field: CompilerGenerated]
         public CommonEnums.AxisDirection YAxisDirection
@@ -26,13 +26,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public LeadStrategyInput(CommonEnums.CuttingStrategy cuttingStrategy1, CommonEnums.AxisDirection axisDirection2, CommonEnums.AxisDirection axisDirection3)
-        {
-            CuttingStrategy = cuttingStrategy1;
-            XAxisDirection = axisDirection2;
-            YAxisDirection = axisDirection3;
-        }
+        } = axisDirection3;
     }
 }

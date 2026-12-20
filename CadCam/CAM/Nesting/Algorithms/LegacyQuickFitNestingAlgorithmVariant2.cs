@@ -782,7 +782,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             cAMShapeTool.DistanceOffset = new UnitPoint(0.0, 0.0);
             cAMShapeTool.UpdateMeasurements();
             cAMShapeTool2.UpdateMeasurements();
-            UnitPoint unitPoint = new(closeShapeTool2.CurrentLocation.Left + closeShapeTool2.CurrentLocation.Width / 2.0, closeShapeTool2.CurrentLocation.Top + closeShapeTool2.CurrentLocation.Height / 2.0);
+            UnitPoint unitPoint = new(closeShapeTool2.CurrentLocation.Left + (closeShapeTool2.CurrentLocation.Width / 2.0), closeShapeTool2.CurrentLocation.Top + (closeShapeTool2.CurrentLocation.Height / 2.0));
             offSet3 = unitPoint - cAMShapeTool2.BoundingBoxCenter;
             cAMShapeTool2.Move(offSet3);
             cAMShapeTool2.DistanceOffset = new UnitPoint(0.0, 0.0);
@@ -796,7 +796,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             double num3 = currentLocation.Width * 2.0 * currentLocation.Height;
             List<CAMShapeTool> list2 = [source[0]];
             SizeF sizeF = smethod_2(list2, wpfcamCanvas_0);
-            num3 = (!(sizeF.Width < sizeF.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeF.Height - double_14 * 2.0))) : ((currentLocation.Width + (sizeF.Width - double_14 * 2.0)) * currentLocation.Height);
+            num3 = (!(sizeF.Width < sizeF.Height)) ? (currentLocation.Width * (currentLocation.Height + (sizeF.Height - (double_14 * 2.0)))) : ((currentLocation.Width + (sizeF.Width - (double_14 * 2.0))) * currentLocation.Height);
             if (!(num3.RoundToSmallPrecision() > num2.RoundToSmallPrecision()))
             {
                 List<CAMShapeTool> list3 = [source[0]];
@@ -1042,7 +1042,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             List<CloseShapeTool> list3 = [];
             List<CloseShapeTool> list4 = [];
             List<CloseShapeTool> list5 = [];
-            double num = wPFCamCanvas.ConfigurationSettings.DistanceBetweenShapes / 2.0 + 0.0001;
+            double num = (wPFCamCanvas.ConfigurationSettings.DistanceBetweenShapes / 2.0) + 0.0001;
             foreach (CAMShapeTool item3 in ienumerable_0)
             {
                 item3.UpdateMeasurementsAndLocation();
@@ -1535,7 +1535,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
         private static void method_16(ref List<CAMShapeTool> list_10, UnitPoint unitPoint_1)
         {
             RectangleLight boundingRectangleLight = RectangleHelper.GetBoundingRectangleLight(list_10);
-            UnitPoint unitPoint = new(boundingRectangleLight.Left + boundingRectangleLight.Width / 2.0, boundingRectangleLight.Top + boundingRectangleLight.Height / 2.0);
+            UnitPoint unitPoint = new(boundingRectangleLight.Left + (boundingRectangleLight.Width / 2.0), boundingRectangleLight.Top + (boundingRectangleLight.Height / 2.0));
             UnitPoint offSet = unitPoint_1 - unitPoint;
             List<CAMShapeTool> list = [];
             foreach (CAMShapeTool item in list_10)
@@ -1722,18 +1722,14 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                                            orderby camshapeTool_0.CenterOfGravityPoint.XWhole, camshapeTool_0.CenterOfGravityPoint.YWhole
                                            select camshapeTool_0.Rotation;
             using IEnumerator<int> enumerator2 = enumerable2.GetEnumerator();
-            if (enumerator2.MoveNext())
-            {
-                return enumerator2.Current;
-            }
-            return -1;
+            return enumerator2.MoveNext() ? enumerator2.Current : -1;
         }
 
         public bool FitInsideShapeHoleQuicklyExtendedForExcluded(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, List<CAMShapeTool> list10)
         {
             bool flag = false;
             RectangleF currentLocation = closeShapeTool0.CurrentLocation;
-            int num = (int)currentLocation.Bottom;
+            _ = (int)currentLocation.Bottom;
             while (true)
             {
                 if (closeShapeTool0.CurrentLocation.ContainsIn4Precision(camshapeTool0.CurrentLocation))
@@ -2537,7 +2533,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                 if (num != 0)
                 {
                     RectangleLight boundingRectangleLightCached = RectangleHelper.GetBoundingRectangleLightCached(list2);
-                    UnitPoint referencePoint = new(boundingRectangleLightCached.Left + boundingRectangleLightCached.Width / 2.0, boundingRectangleLightCached.Top + boundingRectangleLightCached.Height / 2.0);
+                    UnitPoint referencePoint = new(boundingRectangleLightCached.Left + (boundingRectangleLightCached.Width / 2.0), boundingRectangleLightCached.Top + (boundingRectangleLightCached.Height / 2.0));
                     for (int num2 = 0; num2 < list_2.Count; num2++)
                     {
                         CAMShapeTool cAMShapeTool4 = list_2[num2];
@@ -3090,7 +3086,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             {
                 for (int j = 0; j < 3; j++)
                 {
-                    UnitPoint unitPoint_ = new(i * double_15 + unitPoint.XWhole, j * double_14 + unitPoint.YWhole);
+                    UnitPoint unitPoint_ = new((i * double_15) + unitPoint.XWhole, (j * double_14) + unitPoint.YWhole);
                     List<CAMShapeTool> list_12 = [];
                     list_10.ForEach(cAMShapeTool4 =>
                     {

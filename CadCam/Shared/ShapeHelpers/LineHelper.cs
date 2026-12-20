@@ -10,11 +10,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsPointOutOfBound(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0)
         {
-            if (!(unitPoint2.X < Math.Min(unitPoint0.X, unitPoint1.X) - double0) && unitPoint2.X <= Math.Max(unitPoint0.X, unitPoint1.X) + double0)
-            {
-                return unitPoint2.Y < Math.Min(unitPoint0.Y, unitPoint1.Y) - double0 || unitPoint2.Y > Math.Max(unitPoint0.Y, unitPoint1.Y) + double0;
-            }
-            return true;
+            return unitPoint2.X < Math.Min(unitPoint0.X, unitPoint1.X) - double0 || unitPoint2.X > Math.Max(unitPoint0.X, unitPoint1.X) + double0 || unitPoint2.Y < Math.Min(unitPoint0.Y, unitPoint1.Y) - double0 || unitPoint2.Y > Math.Max(unitPoint0.Y, unitPoint1.Y) + double0;
         }
 
         public static bool IsPointInLineNew(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0)
@@ -81,13 +77,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         double num5 = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - double0;
                         double num6 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + double0;
-                        return unitPoint_5.XWhole >= num5 ? unitPoint_5.XWhole <= num6 : false;
+                        return unitPoint_5.XWhole >= num5 && unitPoint_5.XWhole <= num6;
                     }
                     if (unitPoint_3.XWhole == unitPoint_4.XWhole)
                     {
                         double num7 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - double0;
                         double num8 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + double0;
-                        return unitPoint_5.YWhole >= num7 ? unitPoint_5.YWhole <= num8 : false;
+                        return unitPoint_5.YWhole >= num7 && unitPoint_5.YWhole <= num8;
                     }
                     double x = Math.Abs(unitPoint_4.XWhole - unitPoint_5.XWhole);
                     double x2 = Math.Abs(unitPoint_4.YWhole - unitPoint_5.YWhole);
@@ -135,13 +131,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         double num5 = Math.Min(double0, double2) - double4;
                         double num6 = Math.Max(double0, double2) + double4;
-                        return unitPoint0.XWhole >= num5 ? unitPoint0.XWhole <= num6 : false;
+                        return unitPoint0.XWhole >= num5 && unitPoint0.XWhole <= num6;
                     }
                     if (double0 == double2)
                     {
                         double num7 = Math.Min(double1, double3) - double4;
                         double num8 = Math.Max(double1, double3) + double4;
-                        return unitPoint0.YWhole >= num7 ? unitPoint0.YWhole <= num8 : false;
+                        return unitPoint0.YWhole >= num7 && unitPoint0.YWhole <= num8;
                     }
                     double x = Math.Abs(double2 - unitPoint0.XWhole);
                     double x2 = Math.Abs(double3 - unitPoint0.YWhole);
@@ -189,13 +185,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         double num5 = Math.Min(double0, double2) - double6;
                         double num6 = Math.Max(double0, double2) + double6;
-                        return double4 >= num5 ? double4 <= num6 : false;
+                        return double4 >= num5 && double4 <= num6;
                     }
                     if (double0 == double2)
                     {
                         double num7 = Math.Min(double1, double3) - double6;
                         double num8 = Math.Max(double1, double3) + double6;
-                        return double5 >= num7 ? double5 <= num8 : false;
+                        return double5 >= num7 && double5 <= num8;
                     }
                     double x = Math.Abs(double2 - double4);
                     double x2 = Math.Abs(double3 - double5);
@@ -243,13 +239,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         iP1 = line1.EndPoint;
                     }
-                    else if (flag3)
-                    {
-                        iP1 = line2.StartPoint;
-                    }
                     else
                     {
-                        iP1 = flag4 ? line2.EndPoint : line1.StartPoint;
+                        iP1 = flag3 ? line2.StartPoint : flag4 ? line2.EndPoint : line1.StartPoint;
                     }
                     return HitUtil.ResolveIntersectionStatus.Overlaps;
                 }
@@ -301,11 +293,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (double0 == double2)
             {
-                if (!(double1 > double3))
-                {
-                    return !(double1 < double3) ? 0.0 : Math.PI / 2.0;
-                }
-                return 4.71238898038469;
+                return !(double1 > double3) ? !(double1 < double3) ? 0.0 : Math.PI / 2.0 : 4.71238898038469;
             }
             double num = double2 - double0;
             double num2 = double3 - double1;
@@ -346,13 +334,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool smethod_1(ref double double_0, ref double double_1, ref double double_2, ref double double_3, ref double double_4, ref double double_5, ref double double_6, ref double double_7, ref double double_8, ref double double_9, bool bool_0, bool bool_1, bool bool_2)
         {
-            double num = (double_7 - double_5) * (double_2 - double_0) - (double_6 - double_4) * (double_3 - double_1);
+            double num = ((double_7 - double_5) * (double_2 - double_0)) - ((double_6 - double_4) * (double_3 - double_1));
             if (num == 0.0)
             {
                 return false;
             }
-            double num2 = (double_6 - double_4) * (double_1 - double_5) - (double_7 - double_5) * (double_0 - double_4);
-            double num3 = (double_2 - double_0) * (double_1 - double_5) - (double_3 - double_1) * (double_0 - double_4);
+            double num2 = ((double_6 - double_4) * (double_1 - double_5)) - ((double_7 - double_5) * (double_0 - double_4));
+            double num3 = ((double_2 - double_0) * (double_1 - double_5)) - ((double_3 - double_1) * (double_0 - double_4));
             double num4 = num2 / num;
             double num5 = num3 / num;
             if (!bool_1 && (num4 < 0.0 || num4 > 1.0))
@@ -369,15 +357,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     if (bool_0)
                     {
-                        double_8 = double_0 + num4 * (double_2 - double_0);
-                        double_9 = double_1 + num4 * (double_3 - double_1);
+                        double_8 = double_0 + (num4 * (double_2 - double_0));
+                        double_9 = double_1 + (num4 * (double_3 - double_1));
                     }
                     return true;
                 }
                 return false;
             }
-            double_8 = double_0 + num4 * (double_2 - double_0);
-            double_9 = double_1 + num4 * (double_3 - double_1);
+            double_8 = double_0 + (num4 * (double_2 - double_0));
+            double_9 = double_1 + (num4 * (double_3 - double_1));
             return true;
         }
 
@@ -385,21 +373,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (double0 == double2)
             {
-                if (!bool0 && double1 < double5 && double3 < double5)
-                {
-                    return new UnitPoint(double0, Math.Max(double1, double3));
-                }
-                return !bool0 && double1 > double5 && double3 > double5
+                return !bool0 && double1 < double5 && double3 < double5
+                    ? new UnitPoint(double0, Math.Max(double1, double3))
+                    : !bool0 && double1 > double5 && double3 > double5
                     ? new UnitPoint(double0, Math.Min(double1, double3))
                     : new UnitPoint(double0, double5);
             }
             if (double1 == double3)
             {
-                if (!bool0 && double0 < double4 && double2 < double4)
-                {
-                    return new UnitPoint(Math.Max(double0, double2), double1);
-                }
-                return !bool0 && double0 > double4 && double2 > double4
+                return !bool0 && double0 < double4 && double2 < double4
+                    ? new UnitPoint(Math.Max(double0, double2), double1)
+                    : !bool0 && double0 > double4 && double2 > double4
                     ? new UnitPoint(Math.Min(double0, double2), double1)
                     : new UnitPoint(double4, double1);
             }
@@ -473,21 +457,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double5 = (float)double5;
             if (double0 == double2)
             {
-                if (!bool0 && double1 < double5 && double3 < double5)
-                {
-                    return new UnitPoint(double0, Math.Max(double1, double3));
-                }
-                return !bool0 && double1 > double5 && double3 > double5
+                return !bool0 && double1 < double5 && double3 < double5
+                    ? new UnitPoint(double0, Math.Max(double1, double3))
+                    : !bool0 && double1 > double5 && double3 > double5
                     ? new UnitPoint(double0, Math.Min(double1, double3))
                     : new UnitPoint(double0, double5);
             }
             if (double1 == double3)
             {
-                if (!bool0 && double0 < double4 && double2 < double4)
-                {
-                    return new UnitPoint(Math.Max(double0, double2), double1);
-                }
-                return !bool0 && double0 > double4 && double2 > double4
+                return !bool0 && double0 < double4 && double2 < double4
+                    ? new UnitPoint(Math.Max(double0, double2), double1)
+                    : !bool0 && double0 > double4 && double2 > double4
                     ? new UnitPoint(Math.Min(double0, double2), double1)
                     : new UnitPoint(double4, double1);
             }
@@ -504,19 +484,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             float num6 = (float)unitPoint2.YWhole;
             if (num == num3)
             {
-                if (!bool0 && num2 < num6 && num4 < num6)
-                {
-                    return new UnitPoint(num, Math.Max(num2, num4));
-                }
-                return !bool0 && num2 > num6 && num4 > num6 ? new UnitPoint(num, Math.Min(num2, num4)) : new UnitPoint(num, num6);
+                return !bool0 && num2 < num6 && num4 < num6
+                    ? new UnitPoint(num, Math.Max(num2, num4))
+                    : !bool0 && num2 > num6 && num4 > num6 ? new UnitPoint(num, Math.Min(num2, num4)) : new UnitPoint(num, num6);
             }
             if (num2 == num4)
             {
-                if (!bool0 && num < num5 && num3 < num5)
-                {
-                    return new UnitPoint(Math.Max(num, num3), num2);
-                }
-                return !bool0 && num > num5 && num3 > num5 ? new UnitPoint(Math.Min(num, num3), num2) : new UnitPoint(num5, num2);
+                return !bool0 && num < num5 && num3 < num5
+                    ? new UnitPoint(Math.Max(num, num3), num2)
+                    : !bool0 && num > num5 && num3 > num5 ? new UnitPoint(Math.Min(num, num3), num2) : new UnitPoint(num5, num2);
             }
             UnitPoint unitPoint = smethod_4(num, num2, num3, num4, num5, num6, 0.0);
             if (!IsFloatingPointInLine(unitPoint0, unitPoint1, unitPoint, CommonConstants.PointTolerance))
@@ -538,21 +514,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double yWhole3 = unitPoint2.YWhole;
             if (xWhole == xWhole2)
             {
-                if (!bool0 && yWhole < yWhole3 && yWhole2 < yWhole3)
-                {
-                    return new UnitPoint(xWhole, Math.Max(yWhole, yWhole2));
-                }
-                return !bool0 && yWhole > yWhole3 && yWhole2 > yWhole3
+                return !bool0 && yWhole < yWhole3 && yWhole2 < yWhole3
+                    ? new UnitPoint(xWhole, Math.Max(yWhole, yWhole2))
+                    : !bool0 && yWhole > yWhole3 && yWhole2 > yWhole3
                     ? new UnitPoint(xWhole, Math.Min(yWhole, yWhole2))
                     : new UnitPoint(xWhole, yWhole3);
             }
             if (yWhole == yWhole2)
             {
-                if (!bool0 && xWhole < xWhole3 && xWhole2 < xWhole3)
-                {
-                    return new UnitPoint(Math.Max(xWhole, xWhole2), yWhole);
-                }
-                return !bool0 && xWhole > xWhole3 && xWhole2 > xWhole3
+                return !bool0 && xWhole < xWhole3 && xWhole2 < xWhole3
+                    ? new UnitPoint(Math.Max(xWhole, xWhole2), yWhole)
+                    : !bool0 && xWhole > xWhole3 && xWhole2 > xWhole3
                     ? new UnitPoint(Math.Min(xWhole, xWhole2), yWhole)
                     : new UnitPoint(xWhole3, yWhole);
             }
@@ -622,13 +594,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         double num5 = Math.Min(unitPoint_3.XWhole, unitPoint_4.XWhole) - double0;
                         double num6 = Math.Max(unitPoint_3.XWhole, unitPoint_4.XWhole) + double0;
-                        return unitPoint_5.XWhole >= num5 ? unitPoint_5.XWhole <= num6 : false;
+                        return unitPoint_5.XWhole >= num5 && unitPoint_5.XWhole <= num6;
                     }
                     if (unitPoint_3.XWhole == unitPoint_4.XWhole)
                     {
                         double num7 = Math.Min(unitPoint_3.YWhole, unitPoint_4.YWhole) - double0;
                         double num8 = Math.Max(unitPoint_3.YWhole, unitPoint_4.YWhole) + double0;
-                        return unitPoint_5.YWhole >= num7 ? unitPoint_5.YWhole <= num8 : false;
+                        return unitPoint_5.YWhole >= num7 && unitPoint_5.YWhole <= num8;
                     }
                     double x = Math.Abs(unitPoint_4.XWhole - unitPoint_5.XWhole);
                     double x2 = Math.Abs(unitPoint_4.YWhole - unitPoint_5.YWhole);
@@ -671,7 +643,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static double AngleBetweenTwoLines(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3)
         {
-            double double_ = Math.Atan2(Math.Abs((unitPoint1.X - unitPoint0.X) * (unitPoint3.Y - unitPoint2.Y) - (unitPoint3.X - unitPoint2.X) * (unitPoint1.Y - unitPoint0.Y)), (unitPoint1.X - unitPoint0.X) * (unitPoint3.X - unitPoint2.X) + (unitPoint1.Y - unitPoint0.Y) * (unitPoint3.Y - unitPoint2.Y));
+            double double_ = Math.Atan2(Math.Abs(((unitPoint1.X - unitPoint0.X) * (unitPoint3.Y - unitPoint2.Y)) - ((unitPoint3.X - unitPoint2.X) * (unitPoint1.Y - unitPoint0.Y))), ((unitPoint1.X - unitPoint0.X) * (unitPoint3.X - unitPoint2.X)) + ((unitPoint1.Y - unitPoint0.Y) * (unitPoint3.Y - unitPoint2.Y)));
             return ConversionHelper.RadiansToDegrees(double_);
         }
 
@@ -716,18 +688,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num2 = unitPoint1.Y - unitPoint0.Y;
             double num3 = unitPoint3.X - unitPoint2.X;
             double num4 = unitPoint3.Y - unitPoint2.Y;
-            double num5 = num2 * num3 - num * num4;
+            double num5 = (num2 * num3) - (num * num4);
             double num6;
             try
             {
-                num6 = ((unitPoint0.X - unitPoint2.X) * num4 + (unitPoint2.Y - unitPoint0.Y) * num3) / num5;
+                num6 = (((unitPoint0.X - unitPoint2.X) * num4) + ((unitPoint2.Y - unitPoint0.Y) * num3)) / num5;
             }
             catch
             {
                 return false;
             }
-            double num7 = ((unitPoint2.X - unitPoint0.X) * num2 + (unitPoint0.Y - unitPoint2.Y) * num) / (0.0 - num5);
-            return num6 >= 0.0 && num6 <= 1.0 && num7 >= 0.0 ? num7 <= 1.0 : false;
+            double num7 = (((unitPoint2.X - unitPoint0.X) * num2) + ((unitPoint0.Y - unitPoint2.Y) * num)) / (0.0 - num5);
+            return num6 >= 0.0 && num6 <= 1.0 && num7 >= 0.0 && num7 <= 1.0;
         }
 
         public static List<LineTool> GetLines(IEnumerable<IDrawObject> ienumerable0)
@@ -762,11 +734,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return CommonEnums.LineOverLapType.Line1FullyInsideLine2;
             }
-            if ((!flag && !flag2) || (!flag3 && !flag4))
-            {
-                return CommonEnums.LineOverLapType.NoOverlap;
-            }
-            return !line1.StartPoint.IsConnected(line2.StartPoint, num) && !line1.StartPoint.IsConnected(line2.EndPoint, num) && !line1.EndPoint.IsConnected(line2.StartPoint, num) && !line1.EndPoint.IsConnected(line2.EndPoint, num)
+            return (!flag && !flag2) || (!flag3 && !flag4)
+                ? CommonEnums.LineOverLapType.NoOverlap
+                : !line1.StartPoint.IsConnected(line2.StartPoint, num) && !line1.StartPoint.IsConnected(line2.EndPoint, num) && !line1.EndPoint.IsConnected(line2.StartPoint, num) && !line1.EndPoint.IsConnected(line2.EndPoint, num)
                 ? CommonEnums.LineOverLapType.PartialOverlap
                 : CommonEnums.LineOverLapType.NoOverlap;
         }

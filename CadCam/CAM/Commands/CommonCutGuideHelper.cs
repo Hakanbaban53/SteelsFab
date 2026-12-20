@@ -223,11 +223,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return true;
             }
-            if (lineTool_0.Id != mCommonCutCombination.SelectedLine.Id)
-            {
-                return true;
-            }
-            return !mGuideArrow.GuideParam.ArrowReferencePoint.EqualsInPrecision(LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint), 0.001);
+            return lineTool_0.Id != mCommonCutCombination.SelectedLine.Id || !mGuideArrow.GuideParam.ArrowReferencePoint.EqualsInPrecision(LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint), 0.001);
         }
 
         private static void smethod_4(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
@@ -344,7 +340,7 @@ namespace SteelsCAM.CadCam.Command
                 return false;
             }
             double num2 = smethod_8(camshapeTool_1, lineTool_1);
-            return num2 == -1.0 ? false : Math.Abs(num - num2).Round() == 180.0;
+            return num2 != -1.0 && Math.Abs(num - num2).Round() == 180.0;
         }
 
         private static double smethod_8(CAMShapeTool camshapeTool_0, LineTool lineTool_0)
@@ -374,11 +370,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return 2;
             }
-            if (num is > 180.0 and <= 270.0)
-            {
-                return 3;
-            }
-            return num is > 270.0 and <= 360.0 or 0.0 ? 4 : -1;
+            return num is > 180.0 and <= 270.0 ? 3 : num is > 270.0 and <= 360.0 or 0.0 ? 4 : -1;
         }
 
         private static List<Class777> smethod_12(List<CAMShapeTool> list_0, LineTool lineTool_1)

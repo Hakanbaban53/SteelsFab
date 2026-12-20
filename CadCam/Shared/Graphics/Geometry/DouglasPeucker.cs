@@ -89,15 +89,15 @@ namespace SteelsCAM.CadCam.CAMHelper
             {
                 num = unitPoint_0.X - unitPoint_1.X;
                 num2 = unitPoint_0.Y - unitPoint_1.Y;
-                return Math.Sqrt(num * num + num2 * num2);
+                return Math.Sqrt((num * num) + (num2 * num2));
             }
-            double num3 = ((unitPoint_0.X - unitPoint_1.X) * num + (unitPoint_0.Y - unitPoint_1.Y) * num2) / (num * num + num2 * num2);
+            double num3 = (((unitPoint_0.X - unitPoint_1.X) * num) + ((unitPoint_0.Y - unitPoint_1.Y) * num2)) / ((num * num) + (num2 * num2));
             UnitPoint empty = num3 < 0.0
                 ? new UnitPoint(unitPoint_1.X, unitPoint_1.Y)
-                : (!(num3 > 1.0)) ? new UnitPoint(unitPoint_1.X + num3 * num, unitPoint_1.Y + num3 * num2) : new UnitPoint(unitPoint_2.X, unitPoint_2.Y);
+                : (!(num3 > 1.0)) ? new UnitPoint(unitPoint_1.X + (num3 * num), unitPoint_1.Y + (num3 * num2)) : new UnitPoint(unitPoint_2.X, unitPoint_2.Y);
             num = unitPoint_0.X - empty.X;
             num2 = unitPoint_0.Y - empty.Y;
-            return Math.Sqrt(num * num + num2 * num2);
+            return Math.Sqrt((num * num) + (num2 * num2));
         }
     }
 }

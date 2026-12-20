@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Scene3D
         internal Point ProjectView(Vector3 point)
         {
             double scale = UnitsAtDepth(point.Z);
-            return new Point(center.X + point.X / scale, center.Y - point.Y / scale);
+            return new Point(center.X + (point.X / scale), center.Y - (point.Y / scale));
         }
 
         internal (Vector3 Origin, Vector3 Direction) Ray(Point pixel)
@@ -148,14 +148,14 @@ namespace SteelsCAM.CadCam.Scene3D
         {
             Vector3 delta = point - position;
             double scale = UnitsAtDepth(depth);
-            return new Point(center.X + Vector3.Dot(delta, right) / scale, center.Y - Vector3.Dot(delta, up) / scale);
+            return new Point(center.X + (Vector3.Dot(delta, right) / scale), center.Y - (Vector3.Dot(delta, up) / scale));
         }
 
         private Vector3 Unproject(Point point, double depth)
         {
             double scale = UnitsAtDepth(depth);
-            return position + forward * (float)depth + right * (float)((point.X - center.X) * scale)
-                + up * (float)((center.Y - point.Y) * scale);
+            return position + (forward * (float)depth) + (right * (float)((point.X - center.X) * scale))
+                + (up * (float)((center.Y - point.Y) * scale));
         }
 
         private double UnitsAtDepth(double depth)
@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam.Scene3D
         {
             if (!Perspective)
             {
-                return depth - offset * (farPlane - nearPlane);
+                return depth - (offset * (farPlane - nearPlane));
             }
 
             double nearScale = double.IsPositiveInfinity(farPlane) ? nearPlane : nearPlane * farPlane / (farPlane - nearPlane);

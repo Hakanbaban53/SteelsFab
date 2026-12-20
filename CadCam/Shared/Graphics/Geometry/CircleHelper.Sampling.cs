@@ -20,8 +20,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 double num2 = i * (Math.PI / 180.0);
                 UnitPoint item = new()
                 {
-                    X = Math.Cos(num2) * radius + x,
-                    Y = Math.Sin(num2) * radius + y
+                    X = (Math.Cos(num2) * radius) + x,
+                    Y = (Math.Sin(num2) * radius) + y
                 };
                 list.Add(item);
             }

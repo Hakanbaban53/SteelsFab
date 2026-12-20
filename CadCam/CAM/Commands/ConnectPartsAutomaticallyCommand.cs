@@ -291,7 +291,7 @@ namespace SteelsCAM.CadCam.Command
                     bool flag = false;
                     List<LineTool> connectingLinesFromPoints = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(centerOfGravityPoint, centerOfGravityPoint2, lineOffset);
                     double distanceBetweenShapes = CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes;
-                    List<LineTool> connectingLinesFromPoints2 = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(centerOfGravityPoint, centerOfGravityPoint2, lineOffset + distanceBetweenShapes * 2.0);
+                    List<LineTool> connectingLinesFromPoints2 = ConnectPartsManuallyCommand.GetConnectingLinesFromPoints(centerOfGravityPoint, centerOfGravityPoint2, lineOffset + (distanceBetweenShapes * 2.0));
                     for (int j = 0; j < list_2.Count; j++)
                     {
                         CAMShapeTool cAMShapeTool4 = list_2[j];
@@ -1005,7 +1005,7 @@ namespace SteelsCAM.CadCam.Command
                                     break;
                                 }
                                 LineParameter lineParameter = idrawObject_0.ShapeParam as LineParameter;
-                                double lineAngleR = LineHelper.LineAngleR(lineParameter.StartPoint, lineParameter.EndPoint, 0.0) + Math.PI / 2.0;
+                                double lineAngleR = LineHelper.LineAngleR(lineParameter.StartPoint, lineParameter.EndPoint, 0.0) + (Math.PI / 2.0);
                                 unitPoint_2 = GetLinePointToConnect(idrawObject_1.ShapeParam as LineParameter, unitPoint_1, lineAngleR);
                                 double double_ = LineHelper.LineAngle(unitPoint_1, unitPoint_2) % 180.0;
                                 double double_2 = ConversionHelper.RadiansToDegrees(lineAngleR) % 180.0;
@@ -1013,7 +1013,7 @@ namespace SteelsCAM.CadCam.Command
                                 {
                                     UnitPoint unitPoint = smethod_0(idrawObject_1);
                                     LineParameter lineParameter2 = idrawObject_1.ShapeParam as LineParameter;
-                                    double lineAngleR2 = LineHelper.LineAngleR(lineParameter2.StartPoint, lineParameter2.EndPoint, 0.0) + Math.PI / 2.0;
+                                    double lineAngleR2 = LineHelper.LineAngleR(lineParameter2.StartPoint, lineParameter2.EndPoint, 0.0) + (Math.PI / 2.0);
                                     UnitPoint linePointToConnect = GetLinePointToConnect(lineParameter, unitPoint, lineAngleR2);
                                     double double_3 = LineHelper.LineAngle(linePointToConnect, unitPoint) % 180.0;
                                     double double_4 = ConversionHelper.RadiansToDegrees(lineAngleR2) % 180.0;

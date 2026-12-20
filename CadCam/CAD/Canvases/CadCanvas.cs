@@ -247,11 +247,9 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return CommonEnums.SnapPointMode.NonCalculative;
             }
-            if (CurrentCommand is SelectCommand && isSelected)
-            {
-                return CommonEnums.SnapPointMode.NonCalculative;
-            }
-            return (CurrentCommand is DrawCommand || CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && isSelected && drawingObject.ObjectType == CommonEnums.eShape.Spline
+            return CurrentCommand is SelectCommand && isSelected
+                ? CommonEnums.SnapPointMode.NonCalculative
+                : (CurrentCommand is DrawCommand || CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && isSelected && drawingObject.ObjectType == CommonEnums.eShape.Spline
                 ? CommonEnums.SnapPointMode.NonCalculative
                 : CommonEnums.SnapPointMode.Calculative;
         }
@@ -307,11 +305,7 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return false;
             }
-            if (NewDrawingObject == null)
-            {
-                return false;
-            }
-            return NewDrawingObject.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.PolyLine;
+            return NewDrawingObject != null && NewDrawingObject.ObjectType is CommonEnums.eShape.Spline or CommonEnums.eShape.PolyLine;
         }
 
         public void UpdateViewPort()

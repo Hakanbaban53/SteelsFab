@@ -308,11 +308,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_0(UnitPoint unitPoint_1)
         {
-            if (camshapeTool_2 == null)
-            {
-                return false;
-            }
-            return camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(unitPoint_1);
+            return camshapeTool_2 != null && camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(unitPoint_1);
         }
 
         private CAMShapeTool method_1(UnitPoint unitPoint_1)
@@ -582,11 +578,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            if (drawObject3 is LineTool && drawObject3.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint && (drawObject3 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_))
-            {
-                return false;
-            }
-            return drawObject4 is not LineTool || drawObject4.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject4 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_);
+            return (drawObject3 is not LineTool || drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject3 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_)) && (drawObject4 is not LineTool || drawObject4.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint || !(drawObject4 as LineTool).LineParam.Angle.EqualsInPrecision(lineTool_4.LineParam.Angle, double_));
         }
 
         private bool method_9(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4, ref UnitPoint unitPoint_1)
@@ -818,10 +810,10 @@ namespace SteelsCAM.CadCam.Command
         private static bool method_10(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4)
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(lineTool_3.LineParam.StartPoint, lineTool_3.LineParam.EndPoint);
-            double double_ = ConversionHelper.DegressToRadians(lineTool_3.LineParam.Angle % 180.0 + 90.0);
+            double double_ = ConversionHelper.DegressToRadians((lineTool_3.LineParam.Angle % 180.0) + 90.0);
             UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(unitPoint, double_, CommonConstants.MMScan, bool0: false);
             UnitPoint unitPoint3 = LineHelper.LineMidpointWhole(lineTool_4.LineParam.StartPoint, lineTool_4.LineParam.EndPoint);
-            double_ = ConversionHelper.DegressToRadians(lineTool_4.LineParam.Angle % 180.0 + 90.0);
+            double_ = ConversionHelper.DegressToRadians((lineTool_4.LineParam.Angle % 180.0) + 90.0);
             UnitPoint unitPoint4 = HitUtil.LineEndpointFloating(unitPoint3, double_, CommonConstants.MMScan, bool0: false);
             CAMShapeTool cAMShapeTool = list_2.FirstOrDefault(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(lineTool_3));
             if (cAMShapeTool == null)
@@ -829,15 +821,13 @@ namespace SteelsCAM.CadCam.Command
                 return false;
             }
             CAMShapeTool cAMShapeTool2 = list_3.FirstOrDefault(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(lineTool_4));
-            return cAMShapeTool2 == null
-                ? false
-                : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint2) != cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint4);
+            return cAMShapeTool2 != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint2) != cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer.IsPointInside(unitPoint4);
         }
 
         private static bool method_11(IDrawObject idrawObject_0)
         {
             CommonEnums.eOperationMode mode = idrawObject_0.OperationMode.Mode;
-            return mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore || mode == CommonEnums.eOperationMode.Cutting;
+            return mode is CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore or CommonEnums.eOperationMode.Cutting;
         }
 
         private UnitPoint method_13(CAMShapeTool camshapeTool_3, LineTool lineTool_3, CAMShapeTool camshapeTool_4, LineTool lineTool_4, bool bool_3)

@@ -61,9 +61,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public UcDrawingPropertyInputControlBase CurrentControl { get; private set; }
 
         [field: CompilerGenerated]
-        public bool IsHidden { [CompilerGenerated]
+        public bool IsHidden
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         private bool initialized;
         private bool populating;

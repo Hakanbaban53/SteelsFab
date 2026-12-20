@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num3 = unitPoint0.Y - double0;
                 double num4 = unitPoint0.Y + double0;
-                return unitPoint1.Y >= num3 ? unitPoint1.Y <= num4 : false;
+                return unitPoint1.Y >= num3 && unitPoint1.Y <= num4;
             }
             return false;
         }
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num3 = unitPoint0.YWhole - double0;
                 double num4 = unitPoint0.YWhole + double0;
-                return unitPoint1.YWhole >= num3 ? unitPoint1.YWhole <= num4 : false;
+                return unitPoint1.YWhole >= num3 && unitPoint1.YWhole <= num4;
             }
             return false;
         }
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num3 = double1 - double2;
                 double num4 = double1 + double2;
-                return unitPoint0.YWhole >= num3 ? unitPoint0.YWhole <= num4 : false;
+                return unitPoint0.YWhole >= num3 && unitPoint0.YWhole <= num4;
             }
             return false;
         }
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 double num3 = double1 - double2;
                 double num4 = double1 + double2;
-                return double4 >= num3 ? double4 <= num4 : false;
+                return double4 >= num3 && double4 <= num4;
             }
             return false;
         }
@@ -91,11 +91,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (!unitPoint0.IsEmpty && !unitPoint1.IsEmpty)
             {
-                if (unitPoint0.X >= unitPoint1.X - double0 && unitPoint0.X <= unitPoint1.X + double0)
-                {
-                    return unitPoint0.Y >= unitPoint1.Y - double0 && unitPoint0.Y <= unitPoint1.Y + double0;
-                }
-                return false;
+                return unitPoint0.X >= unitPoint1.X - double0 && unitPoint0.X <= unitPoint1.X + double0 && unitPoint0.Y >= unitPoint1.Y - double0 && unitPoint0.Y <= unitPoint1.Y + double0;
             }
             return false;
         }
@@ -121,11 +117,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num3 = Math.Sqrt(Math.Pow(num2, 2.0) + Math.Pow(num, 2.0));
             if (num3 == 0.0)
             {
-                if (double2 == double5)
-                {
-                    return 2;
-                }
-                return num3.RoundToThreePrecision() < Math.Abs(double2 - double5).RoundToThreePrecision() ? -1 : 0;
+                return double2 == double5 ? 2 : num3.RoundToThreePrecision() < Math.Abs(double2 - double5).RoundToThreePrecision() ? -1 : 0;
             }
             if (num3 > double2 + double5)
             {
@@ -135,9 +127,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return -1;
             }
-            double num4 = (double2 * double2 - double5 * double5 + num3 * num3) / (2.0 * num3);
-            double num5 = double0 + num * num4 / num3;
-            double num6 = double1 + num2 * num4 / num3;
+            double num4 = ((double2 * double2) - (double5 * double5) + (num3 * num3)) / (2.0 * num3);
+            double num5 = double0 + (num * num4 / num3);
+            double num6 = double1 + (num2 * num4 / num3);
             double num7 = Math.Sqrt(Math.Pow(double2, 2.0) - Math.Pow(num4, 2.0));
             double num8 = (0.0 - num2) * (num7 / num3);
             double num9 = num * (num7 / num3);
@@ -154,10 +146,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num2 = double6 - double4;
             double num3 = double3 - double0;
             double num4 = double4 - double1;
-            double num5 = num * num + num2 * num2;
-            double num6 = 2.0 * (num * num3 + num2 * num4);
-            double num7 = num3 * num3 + num4 * num4 - double2 * double2;
-            double num8 = num6 * num6 - 4.0 * num5 * num7;
+            double num5 = (num * num) + (num2 * num2);
+            double num6 = 2.0 * ((num * num3) + (num2 * num4));
+            double num7 = (num3 * num3) + (num4 * num4) - (double2 * double2);
+            double num8 = (num6 * num6) - (4.0 * num5 * num7);
             if ((num5 <= 0.0001) | (num8 < 0.0))
             {
                 return 0;
@@ -165,22 +157,22 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (num8 == 0.0)
             {
                 double num9 = (0.0 - num6) / (2.0 * num5);
-                double7 = double3 + num9 * num;
-                double8 = double4 + num9 * num2;
+                double7 = double3 + (num9 * num);
+                double8 = double4 + (num9 * num2);
                 return 1;
             }
             double num10 = Math.Sqrt(num8);
             double num11 = 2.0 * num5;
             double num12 = (0.0 - num6 + num10) / num11;
-            double7 = double3 + num12 * num;
-            double8 = double4 + num12 * num2;
+            double7 = double3 + (num12 * num);
+            double8 = double4 + (num12 * num2);
             double num13 = (0.0 - num6 - num10) / num11;
             if (num12 == num13)
             {
                 return 1;
             }
-            double9 = double3 + num13 * num;
-            double10 = double4 + num13 * num2;
+            double9 = double3 + (num13 * num);
+            double10 = double4 + (num13 * num2);
             return 2;
         }
 
@@ -188,10 +180,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             double num = double5 - double3;
             double num2 = double6 - double4;
-            double num3 = num * num + num2 * num2;
-            double num4 = 2.0 * (num * (double3 - double0) + num2 * (double4 - double1));
-            double num5 = (double3 - double0) * (double3 - double0) + (double4 - double1) * (double4 - double1) - double2 * double2;
-            double value = num4 * num4 - 4.0 * num3 * num5;
+            double num3 = (num * num) + (num2 * num2);
+            double num4 = 2.0 * ((num * (double3 - double0)) + (num2 * (double4 - double1)));
+            double num5 = ((double3 - double0) * (double3 - double0)) + ((double4 - double1) * (double4 - double1)) - (double2 * double2);
+            double value = (num4 * num4) - (4.0 * num3 * num5);
             value = Math.Round(value, 6);
             if ((num3 <= 1E-07) | (value < 0.0))
             {
@@ -201,16 +193,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (value == 0.0)
             {
                 num6 = (0.0 - num4) / (2.0 * num3);
-                double7 = double3 + num6 * num;
-                double8 = double4 + num6 * num2;
+                double7 = double3 + (num6 * num);
+                double8 = double4 + (num6 * num2);
                 return 1;
             }
             num6 = (0.0 - num4 + Math.Sqrt(value)) / (2.0 * num3);
-            double7 = double3 + num6 * num;
-            double8 = double4 + num6 * num2;
+            double7 = double3 + (num6 * num);
+            double8 = double4 + (num6 * num2);
             num6 = (0.0 - num4 - Math.Sqrt(value)) / (2.0 * num3);
-            double9 = double3 + num6 * num;
-            double10 = double4 + num6 * num2;
+            double9 = double3 + (num6 * num);
+            double10 = double4 + (num6 * num2);
             return 2;
         }
 
@@ -219,8 +211,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num = ConversionHelper.DegressToRadians(double1);
             return new UnitPoint
             {
-                X = Math.Cos(num) * double0 + unitPoint0.X,
-                Y = Math.Sin(num) * double0 + unitPoint0.Y
+                X = (Math.Cos(num) * double0) + unitPoint0.X,
+                Y = (Math.Sin(num) * double0) + unitPoint0.Y
             };
         }
 

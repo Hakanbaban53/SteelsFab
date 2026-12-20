@@ -37,29 +37,17 @@ internal class Class208
 
     internal static LeadFormulaOutput smethod_3(Class209 class209_0)
     {
-        if (class209_0 == null)
-        {
-            return null;
-        }
-        return class209_0.Boolean_0 ? smethod_8(class209_0) : smethod_11(class209_0);
+        return class209_0 == null ? null : class209_0.Boolean_0 ? smethod_8(class209_0) : smethod_11(class209_0);
     }
 
     internal static LeadFormulaOutput smethod_4(Class209 class209_0)
     {
-        if (class209_0 == null)
-        {
-            return null;
-        }
-        return class209_0.Boolean_0 ? smethod_9(class209_0) : smethod_12(class209_0);
+        return class209_0 == null ? null : class209_0.Boolean_0 ? smethod_9(class209_0) : smethod_12(class209_0);
     }
 
     internal static LeadFormulaOutput smethod_5(Class209 class209_0)
     {
-        if (class209_0 == null)
-        {
-            return null;
-        }
-        return class209_0.Boolean_0 ? smethod_10(class209_0) : smethod_13(class209_0);
+        return class209_0 == null ? null : class209_0.Boolean_0 ? smethod_10(class209_0) : smethod_13(class209_0);
     }
 
     internal static double smethod_6(Configuration configuration_0, bool bool_0)
@@ -75,14 +63,14 @@ internal class Class208
         {
             case CommonEnums.LeadFormulaType.Circle:
                 num2 = 2.0 * class209_0.Double_0;
-                num = num2 * 2.0 * 3.14 / 2.0 + class209_0.Double_1;
+                num = (num2 * 2.0 * 3.14 / 2.0) + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.OnlyArc:
                 num2 = 3.0 * class209_0.Double_0;
-                num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
                 break;
         }
         LeadFormulaOutput leadFormulaOutput = new()
@@ -100,14 +88,14 @@ internal class Class208
         {
             case CommonEnums.LeadFormulaType.Circle:
                 num2 = 2.0 * class209_0.Double_0;
-                num = num2 * 2.0 * 3.14 / 4.0 + class209_0.Double_1;
+                num = (num2 * 2.0 * 3.14 / 4.0) + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.OnlyLine:
                 num = class209_0.Double_0 + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.OnlyArc:
                 num2 = 3.0 * class209_0.Double_0;
-                num = 1.5 * class209_0.Double_0 + class209_0.Double_1;
+                num = (1.5 * class209_0.Double_0) + class209_0.Double_1;
                 break;
         }
         if (class209_0.Boolean_1)
@@ -131,36 +119,36 @@ internal class Class208
         switch (class209_0.LeadFormulaType_0)
         {
             case CommonEnums.LeadFormulaType.LineLine:
-                num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
                 num3 = class209_0.Double_0 + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.LineArc:
-                num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
                 if (class209_0.IDrawObject_1 != null)
                 {
                     num4 = smethod_14(class209_0.IDrawObject_1);
                 }
-                num3 = 1.5 * class209_0.Double_0 + class209_0.Double_1;
+                num3 = (1.5 * class209_0.Double_0) + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.ArcLine:
                 if (class209_0.IDrawObject_0 != null)
                 {
                     num2 = smethod_14(class209_0.IDrawObject_0);
                 }
-                num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
-                num3 = 1.5 * class209_0.Double_0 + class209_0.Double_1;
+                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
+                num3 = (1.5 * class209_0.Double_0) + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.ArcArc:
                 num2 = 3.0 * class209_0.Double_0;
-                num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
                 num4 = 3.0 * class209_0.Double_0;
-                num3 = 1.5 * class209_0.Double_0 + class209_0.Double_1;
+                num3 = (1.5 * class209_0.Double_0) + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.Circle:
                 num2 = 2.0 * class209_0.Double_0;
-                num = num2 * 2.0 * 3.14 / 2.0 + class209_0.Double_1;
+                num = (num2 * 2.0 * 3.14 / 2.0) + class209_0.Double_1;
                 num4 = 2.0 * class209_0.Double_0;
-                num3 = num4 * 2.0 * 3.14 / 4.0 + class209_0.Double_1;
+                num3 = (num4 * 2.0 * 3.14 / 4.0) + class209_0.Double_1;
                 break;
         }
         if (class209_0.Boolean_1)
@@ -184,12 +172,12 @@ internal class Class208
         switch (class209_0.LeadFormulaType_0)
         {
             case CommonEnums.LeadFormulaType.OnlyLine:
-                num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.Circle:
             case CommonEnums.LeadFormulaType.OnlyArc:
                 num2 = 3.0 * class209_0.Double_0;
-                num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
                 if (class209_0.IDrawObject_0 == null)
                 {
                     break;
@@ -260,17 +248,17 @@ internal class Class208
         switch (class209_0.LeadFormulaType_0)
         {
             case CommonEnums.LeadFormulaType.LineLine:
-                num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
                 num3 = mMScan;
                 break;
             case CommonEnums.LeadFormulaType.LineArc:
-                num = 2.0 * class209_0.Double_0 + class209_0.Double_1;
+                num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
                 num4 = mMScan;
                 num3 = mMScan;
                 break;
             case CommonEnums.LeadFormulaType.ArcLine:
                 num2 = 3.0 * class209_0.Double_0;
-                num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
                 if (class209_0.IDrawObject_0 != null)
                 {
                     if (class209_0.Boolean_1)
@@ -298,7 +286,7 @@ internal class Class208
             case CommonEnums.LeadFormulaType.ArcArc:
             case CommonEnums.LeadFormulaType.Circle:
                 num2 = 3.0 * class209_0.Double_0;
-                num = num2 * 2.0 * 3.14 / 5.0 + class209_0.Double_1;
+                num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
                 if (class209_0.IDrawObject_0 != null)
                 {
                     if (class209_0.Boolean_1)
@@ -347,17 +335,52 @@ internal class Class208
 
     internal static double smethod_14(IDrawObject idrawObject_0)
     {
-        if (idrawObject_0 == null)
-        {
-            return 0.0;
-        }
-        return idrawObject_0.ObjectType switch
-        {
-            CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).Radius,
-            CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).Radius,
-            CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).Radius,
-            CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).Radius,
-            _ => 0.0,
-        };
+        return idrawObject_0 == null
+            ? 0.0
+            : idrawObject_0.ObjectType switch
+            {
+                CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).Radius,
+                CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).Radius,
+                CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).Radius,
+                CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).Radius,
+                CommonEnums.eShape.Line => throw new NotImplementedException(),
+                CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
+                CommonEnums.eShape.Polygon => throw new NotImplementedException(),
+                CommonEnums.eShape.Text => throw new NotImplementedException(),
+                CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
+                CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
+                CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
+                CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
+                CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
+                CommonEnums.eShape.Remnant => throw new NotImplementedException(),
+                CommonEnums.eShape.Dimension => throw new NotImplementedException(),
+                CommonEnums.eShape.Insert => throw new NotImplementedException(),
+                CommonEnums.eShape.Spline => throw new NotImplementedException(),
+                CommonEnums.eShape.MText => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
+                CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
+                CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
+                CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Point => throw new NotImplementedException(),
+                CommonEnums.eShape.Oval => throw new NotImplementedException(),
+                CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
+                CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
+                CommonEnums.eShape.Square => throw new NotImplementedException(),
+                CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
+                CommonEnums.eShape.Triangle => throw new NotImplementedException(),
+                CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
+                CommonEnums.eShape.Image => throw new NotImplementedException(),
+                CommonEnums.eShape.TextMark => throw new NotImplementedException(),
+                _ => 0.0,
+            };
     }
 }

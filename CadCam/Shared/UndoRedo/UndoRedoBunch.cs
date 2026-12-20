@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             bool bool_0 = true;
             _lstUndoRedoCommands.ForEach(iundoRedoBase_0 =>
             {
-                bool_0 = (iundoRedoBase_0.DoUndo(canvas) && bool_0) ? true : false;
+                bool_0 = (iundoRedoBase_0.DoUndo(canvas) && bool_0);
             });
             canvas.DataModel.UpdateAllLayerGeometries();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
             _lstUndoRedoCommands.ForEach(iundoRedoBase_0 =>
             {
-                bool_0 = (iundoRedoBase_0.DoRedo(canvas) && bool_0) ? true : false;
+                bool_0 = (iundoRedoBase_0.DoRedo(canvas) && bool_0);
             });
             canvas.DataModel.UpdateAllLayerGeometries();
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: true);

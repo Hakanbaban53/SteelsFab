@@ -14,7 +14,7 @@ using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class SaveCamFileCommand : BaseCommand
+    public class SaveCamFileCommand(CommonEnums.eApplicationMode eApplicationMode1) : BaseCommand
     {
         private string string_0 = "";
 
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Command
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = eApplicationMode1;
 
         internal bool GCodeOnly { get; init; }
         internal bool ExportCurrentSheetOnly { get; init; }
@@ -45,11 +45,6 @@ namespace SteelsCAM.CadCam.Command
             {
                 method_0(CurrentCanvas as CamCanvas);
             }
-        }
-
-        public SaveCamFileCommand(CommonEnums.eApplicationMode eApplicationMode1)
-        {
-            ApplicationMode = eApplicationMode1;
         }
 
         private void method_0(CamCanvas wpfcamCanvas_0)

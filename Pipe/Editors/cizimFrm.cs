@@ -106,7 +106,7 @@ namespace SteelsCAM.Pipe
                 : PipeEditorLayout.PartLabel(label, key);
             caption.Margin = new Thickness(3, 8, 3, 1);
             PipeEditorLayout.Add(fields, caption, index % 2, index / 2 * 2);
-            PipeEditorLayout.Add(fields, field, index % 2, index / 2 * 2 + 1);
+            PipeEditorLayout.Add(fields, field, index % 2, (index / 2 * 2) + 1);
             if (key >= 0)
             {
                 field.GotFocus += (_, _) => { development.SelectPart(key); model.Highlight(key); };

@@ -80,8 +80,8 @@ namespace SteelsCAM.CadCam
             PolygonParam.PolygonPoints.Clear();
             for (int i = 0; i < PolygonParam.Sides; i++)
             {
-                array[i] = PolygonParam.CenterPoint.X + PolygonParam.Radius * Math.Cos(num2);
-                array2[i] = PolygonParam.CenterPoint.Y + PolygonParam.Radius * Math.Sin(num2);
+                array[i] = PolygonParam.CenterPoint.X + (PolygonParam.Radius * Math.Cos(num2));
+                array2[i] = PolygonParam.CenterPoint.Y + (PolygonParam.Radius * Math.Sin(num2));
                 num2 += num;
                 UnitPoint item = new()
                 {

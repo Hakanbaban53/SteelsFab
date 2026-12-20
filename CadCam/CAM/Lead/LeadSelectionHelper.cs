@@ -19,11 +19,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static SelectedLeadPoint GetLeadPoint(CamCanvas wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint0)
         {
-            if (wpfcamCanvas0 == null)
-            {
-                return null;
-            }
-            return !smethod_1(toolPath0) ? null : smethod_2(wpfcamCanvas0, toolPath0, unitPoint0);
+            return wpfcamCanvas0 == null ? null : !smethod_1(toolPath0) ? null : smethod_2(wpfcamCanvas0, toolPath0, unitPoint0);
         }
 
         public static SelectedLeadPoint GetLeadPointBasedOnLeadDrawingObjects(CamCanvas wpfcamCanvas0, UnitPoint unitPoint0)
@@ -38,11 +34,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static SelectedLeadPoint GetLeadPointBasedOnLeadDrawingObjects(CamCanvas wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint0)
         {
-            if (wpfcamCanvas0 == null)
-            {
-                return null;
-            }
-            return !smethod_1(toolPath0) ? null : smethod_3(wpfcamCanvas0, toolPath0, unitPoint0);
+            return wpfcamCanvas0 == null ? null : !smethod_1(toolPath0) ? null : smethod_3(wpfcamCanvas0, toolPath0, unitPoint0);
         }
 
         public static SelectedLeadPoint GetLeadPointBasedOnPiercingHole(CamCanvas wpfcamCanvas0, UnitPoint unitPoint0)
@@ -57,11 +49,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static SelectedLeadPoint GetLeadPointBasedOnPiercingHole(CamCanvas wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint0)
         {
-            if (wpfcamCanvas0 == null)
-            {
-                return null;
-            }
-            return !smethod_1(toolPath0) ? null : smethod_4(wpfcamCanvas0, toolPath0, unitPoint0);
+            return wpfcamCanvas0 == null ? null : !smethod_1(toolPath0) ? null : smethod_4(wpfcamCanvas0, toolPath0, unitPoint0);
         }
 
         internal static ShapeFinder.Class2133 smethod_0(SelectedLeadPoint selectedLeadPoint_0, UnitPoint unitPoint_0)
@@ -482,7 +470,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static SelectedLeadPoint smethod_4(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
         {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             int num = 0;
             SelectedLeadPoint selectedLeadPoint6;
             while (true)
@@ -606,12 +594,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static SelectedLeadPoint smethod_6(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0)
         {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            if (!smethod_5(leadPoint_0, unitPoint_0) && !leadPoint_0.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-            {
-                return leadPoint_0.LeadOutObject.PointInObject(wpfcamCanvas_0, unitPoint_0) ? smethod_9(toolPath_0, leadPoint_0) : null;
-            }
-            return smethod_8(toolPath_0, leadPoint_0);
+            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            return !smethod_5(leadPoint_0, unitPoint_0) && !leadPoint_0.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0)
+                ? leadPoint_0.LeadOutObject.PointInObject(wpfcamCanvas_0, unitPoint_0) ? smethod_9(toolPath_0, leadPoint_0) : null
+                : smethod_8(toolPath_0, leadPoint_0);
         }
 
         private static SelectedLeadPoint smethod_7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0)
@@ -665,7 +651,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static SelectedLeadPoint smethod_10(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
         {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             int num = 0;
             BevelLeadPoint bevelLeadPoint;
             while (true)
@@ -750,7 +736,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static SelectedLeadPoint smethod_14(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
         {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             int num = 0;
             LastCutEdgeLeadPoint lastCutEdgeLeadPoint;
             while (true)
@@ -835,7 +821,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static SelectedLeadPoint smethod_18(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
         {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             int num = 0;
             MicroJointLeadPoint microJointLeadPoint;
             while (true)
@@ -1012,7 +998,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static SelectedLeadPoint smethod_26(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
         {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
+            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             int num = 0;
             CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint;
             while (true)

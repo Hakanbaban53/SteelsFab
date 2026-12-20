@@ -139,8 +139,8 @@ namespace SteelsCAM.CadCam.Command
             }
             CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShapeShadow, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowOffset);
             CanvasCommandHelper.MoveExceptOuter(ManualNesting.CurrentShape, CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.Offset);
-            method_7(new List<CAMShapeTool> { ManualNesting.CurrentShape }, eFlipType_1);
-            method_7(new List<CAMShapeTool> { ManualNesting.CurrentShapeShadow }, eFlipType_1);
+            method_7([ManualNesting.CurrentShape], eFlipType_1);
+            method_7([ManualNesting.CurrentShapeShadow], eFlipType_1);
             UnitPoint offSet = ManualNesting.CurrentShapeShadow.BoundingBoxCenter - RectangleHelper.RectangleCenterPoint(ManualNesting.CurrentShapeOffsetted.BoundingBox);
             ManualNesting.CurrentShapeOffsetted.Move(offSet);
             ManualNesting.CurrentShapeOffsetted.UpdateMeasurementsAndLocation();

@@ -168,18 +168,18 @@ namespace SteelsCAM.CadCam
             {
                 int next = (i + 1) % 4;
                 UnitPoint direction = (corners[next] - corners[i]) * (1 / (i % 2 == 0 ? width : height));
-                UnitPoint start = i < count ? corners[i] + direction * radius : corners[i];
-                UnitPoint end = next < count ? corners[next] - direction * radius : corners[next];
+                UnitPoint start = i < count ? corners[i] + (direction * radius) : corners[i];
+                UnitPoint end = next < count ? corners[next] - (direction * radius) : corners[next];
                 contours.Add(Line(start, end));
             }
         }
 
         private static void AddCross(List<PartContour> contours, double width, double armWidth, double length, double armLength)
         {
-            double left = length / 2 - armLength / 2;
-            double right = length / 2 + armLength / 2;
-            double bottom = width / 2 - armWidth / 2;
-            double top = width / 2 + armWidth / 2;
+            double left = (length / 2) - (armLength / 2);
+            double right = (length / 2) + (armLength / 2);
+            double bottom = (width / 2) - (armWidth / 2);
+            double top = (width / 2) + (armWidth / 2);
             AddEdges(contours, [new(left, 0), new(right, 0), new(right, bottom), new(length, bottom), new(length, top),
                 new(right, top), new(right, width), new(left, width), new(left, top), new(0, top), new(0, bottom), new(left, bottom), new(left, 0)]);
         }
@@ -207,8 +207,8 @@ namespace SteelsCAM.CadCam
                 bool outer = i % 2 == 0;
                 double radius = outer ? outside : inside;
                 double halfAngle = (outer ? outsideAngle : insideAngle) / 2;
-                double start = i * 22.5 - halfAngle;
-                double end = i * 22.5 + halfAngle;
+                double start = (i * 22.5) - halfAngle;
+                double end = (i * 22.5) + halfAngle;
                 UnitPoint point = CircleHelper.PointOnCircle(center, radius, start, true);
                 if (i == 0)
                 {
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam
         private static void AddNotchedRectangle(List<PartContour> contours, double width, double recess, double length, double shoulder)
         {
             double right = length - shoulder;
-            double left = right - (length - shoulder * 2);
+            double left = right - (length - (shoulder * 2));
             AddEdges(contours, [new(0, 0), new(length, 0), new(length, width), new(right, width), new(right, width - recess),
                 new(left, width - recess), new(left, width), new(0, width), new(0, 0)]);
         }
@@ -352,7 +352,7 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint result = UnitPoint.Empty;
             HitUtil.ResolveIntersectionStatus status = LineHelper.LinesIntersect(first, Endpoint(first, leftAngle % 180, 1),
-                second, Endpoint(second, 180 - rightAngle % 180, 1), ref result, true, true, true);
+                second, Endpoint(second, 180 - (rightAngle % 180), 1), ref result, true, true, true);
             return status == HitUtil.ResolveIntersectionStatus.IsIntersecting ? result : first;
         }
     }

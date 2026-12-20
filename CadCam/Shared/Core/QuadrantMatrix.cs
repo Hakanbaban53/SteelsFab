@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
 {
-    public class QuadrantMatrix
+    public class QuadrantMatrix(int int2, int int3, Dictionary<string, Quadrant> dictionary1)
     {
         [field: CompilerGenerated]
         public int TotalRows
@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        }
+        } = int2;
 
         [field: CompilerGenerated]
         public int TotalColumns
@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        }
+        } = int3;
 
         [field: CompilerGenerated]
         public Dictionary<string, Quadrant> Quadrants
@@ -27,13 +27,6 @@ namespace SteelsCAM.CadCam
             [CompilerGenerated]
             get; [CompilerGenerated]
             private set;
-        }
-
-        public QuadrantMatrix(int int2, int int3, Dictionary<string, Quadrant> dictionary1)
-        {
-            TotalRows = int2;
-            TotalColumns = int3;
-            Quadrants = dictionary1;
-        }
+        } = dictionary1;
     }
 }

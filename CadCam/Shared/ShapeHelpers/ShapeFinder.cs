@@ -273,7 +273,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (num != num2)
                 {
-                    drawObject = drawingObjects[num];
+                    _ = drawingObjects[num];
                     flag2 = true;
                 }
                 if (!flag2)

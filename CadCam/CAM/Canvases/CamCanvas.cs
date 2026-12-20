@@ -204,46 +204,70 @@ namespace SteelsCAM.CadCam.Canvases
         public double RemnantSheetArea { get; private set; } = -1.0;
 
         [field: CompilerGenerated]
-        public List<RemnantTool> RemnantShapes { [CompilerGenerated]
+        public List<RemnantTool> RemnantShapes
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public List<TextMarkTool> RemanantMarkingTexts { [CompilerGenerated]
+        public List<TextMarkTool> RemanantMarkingTexts
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         internal IPreparedGeometry LeadValidationRegion => leadValidationRegion ??= CreateLeadValidationRegion();
 
         [field: CompilerGenerated]
-        public ObservableCollection<IPartInfo> PartsCollection { [CompilerGenerated]
+        public ObservableCollection<IPartInfo> PartsCollection
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public ObservableCollection<IPartInfo> ActivePartsCollection { [CompilerGenerated]
+        public ObservableCollection<IPartInfo> ActivePartsCollection
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public UcSheetInfo SelectedPanel { [CompilerGenerated]
+        public UcSheetInfo SelectedPanel
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public bool IsCancelNesting { [CompilerGenerated]
+        public bool IsCancelNesting
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public bool IsAddPart { [CompilerGenerated]
+        public bool IsAddPart
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public List<CAMShapeTool> LstCamShapes { [CompilerGenerated]
+        public List<CAMShapeTool> LstCamShapes
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public string CurrentSheetName
         {
@@ -300,19 +324,28 @@ namespace SteelsCAM.CadCam.Canvases
         public int ActiveWithInformerDrawingObjectsCount => DataModel.ActiveDrawingObjects.Count + DataModel.InformerDrawingObjects.Count;
 
         [field: CompilerGenerated]
-        public int StockSheetId { [CompilerGenerated]
+        public int StockSheetId
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public bool IsStockSheetQtyUpdated { [CompilerGenerated]
+        public bool IsStockSheetQtyUpdated
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         [field: CompilerGenerated]
-        public string CurrentBevelCamShapeId { [CompilerGenerated]
+        public string CurrentBevelCamShapeId
+        {
+            [CompilerGenerated]
             get; [CompilerGenerated]
-            set; }
+            set;
+        }
 
         public bool IsBevelEdgeSelectionModeOn
         {
@@ -696,7 +729,11 @@ namespace SteelsCAM.CadCam.Canvases
                 return sorted.Select(item => item.Part)
                     .Concat(parts.Where(item => item.Shape?.CAMShapeParam?.ClosedShapeOuterLayer == null).Select(item => item.Part));
             }
-            int quantity(IPartInfo part) => partSort == PartSort.Quantity ? part.TotalParts : part.RemainingParts;
+            int quantity(IPartInfo part)
+            {
+                return partSort == PartSort.Quantity ? part.TotalParts : part.RemainingParts;
+            }
+
             IEnumerable<IPartInfo> singleParts = PartsCollection.Where(part => part is SinglePartInfo);
             IOrderedEnumerable<IPartInfo> quantities = partSortAscending ? singleParts.OrderBy(quantity) : singleParts.OrderByDescending(quantity);
             return quantities.Concat(PartsCollection.Where(part => part is not SinglePartInfo));
@@ -1444,11 +1481,9 @@ namespace SteelsCAM.CadCam.Canvases
         public override CommonEnums.SnapPointMode GetSnapPointMode(IDrawObject drawingObject)
         {
             bool isSelected = drawingObject.IsSelected;
-            if (CurrentCommand is NoneCommand && isSelected)
-            {
-                return CommonEnums.SnapPointMode.NonCalculative;
-            }
-            return CurrentCommand is SelectCommand && isSelected
+            return CurrentCommand is NoneCommand && isSelected
+                ? CommonEnums.SnapPointMode.NonCalculative
+                : CurrentCommand is SelectCommand && isSelected
                 ? CommonEnums.SnapPointMode.NonCalculative
                 : CommonEnums.SnapPointMode.Calculative;
         }

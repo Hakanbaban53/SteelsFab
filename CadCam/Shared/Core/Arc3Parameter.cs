@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                double double_ = StartAngle + SweepAngle / 2.0;
+                double double_ = StartAngle + (SweepAngle / 2.0);
                 return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(double_));
             }
         }
@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam
             mType = type;
             mP1 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle), radius, bool0: false);
             mP3 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(endAngle), radius, bool0: false);
-            mP2 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle + GetSweep(startAngle, endAngle, direction) / 2.0), radius, bool0: false);
+            mP2 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle + (GetSweep(startAngle, endAngle, direction) / 2.0)), radius, bool0: false);
             UpdateArcFrom3Points();
         }
 
@@ -181,7 +181,7 @@ namespace SteelsCAM.CadCam
 
         public void UpdateCenterNodeFromAngles()
         {
-            double double_ = StartAngle + SweepAngle / 2.0;
+            double double_ = StartAngle + (SweepAngle / 2.0);
             mP2 = CircleHelper.PointOnCircle(mCenterPoint, mRadius, ConversionHelper.DegressToRadians(double_));
         }
 
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam
             mCenterPoint = ArcHelper.GetCenterPointFrom3Points(mP1, mP2, mP3);
             if (!mCenterPoint.IsEmpty)
             {
-                Direction = ShapeHelper.GetDirection(new List<UnitPoint> { mP1, mP2, mP3, mP1 });
+                Direction = ShapeHelper.GetDirection([mP1, mP2, mP3, mP1]);
                 mRadius = PointHelper.Distance(mCenterPoint, mP1);
                 mStartAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(mCenterPoint, mP1, 0.0));
                 mEndAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(mCenterPoint, mP3, 0.0));
@@ -306,7 +306,7 @@ namespace SteelsCAM.CadCam
 
         public double GetArcBisectorAngle()
         {
-            return StartAngle + SweepAngle / 2.0;
+            return StartAngle + (SweepAngle / 2.0);
         }
     }
 }

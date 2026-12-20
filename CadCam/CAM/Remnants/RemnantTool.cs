@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam
             foreach (UnitPoint point in ShapeParam.Points)
             {
                 Avalonia.Point center = CanvasContour.ToContourPoint(point);
-                context.DrawRectangle(node, new Avalonia.Rect(center.X - side / 2, center.Y - side / 2, side, side));
+                context.DrawRectangle(node, new Avalonia.Rect(center.X - (side / 2), center.Y - (side / 2), side, side));
             }
         }
 

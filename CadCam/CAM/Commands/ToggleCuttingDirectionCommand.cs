@@ -384,11 +384,9 @@ namespace SteelsCAM.CadCam.Command
 
         private static LeadPoint method_4(SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_3)
         {
-            if (selectedLeadPoint_0 == null)
-            {
-                return null;
-            }
-            return selectedLeadPoint_0.LeadPoint is not CloseShapeLeadPoint
+            return selectedLeadPoint_0 == null
+                ? null
+                : selectedLeadPoint_0.LeadPoint is not CloseShapeLeadPoint
                 ? null
                 : LeadPointFactory.smethod_15(updateLeadPointInput_0, double_0, bool_3);
         }
@@ -766,11 +764,9 @@ namespace SteelsCAM.CadCam.Command
 
         private static LeadPoint method_11(SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0)
         {
-            if (selectedLeadPoint_0 == null)
-            {
-                return null;
-            }
-            return selectedLeadPoint_0.LeadPoint is not RemnantLeadPoint ? null : LeadPointFactory.smethod_41(updateLeadPointInput_0);
+            return selectedLeadPoint_0 == null
+                ? null
+                : selectedLeadPoint_0.LeadPoint is not RemnantLeadPoint ? null : LeadPointFactory.smethod_41(updateLeadPointInput_0);
         }
     }
 }

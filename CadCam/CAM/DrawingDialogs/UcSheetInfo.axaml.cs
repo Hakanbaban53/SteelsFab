@@ -286,11 +286,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private bool method_4(double double_0, double double_1)
         {
-            if (!SheetSize.Width.EqualsInPrecision4(double_0))
-            {
-                return true;
-            }
-            return !SheetSize.Height.EqualsInPrecision4(double_1);
+            return !SheetSize.Width.EqualsInPrecision4(double_0) || !SheetSize.Height.EqualsInPrecision4(double_1);
         }
 
         private void method_5()

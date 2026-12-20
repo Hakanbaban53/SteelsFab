@@ -909,11 +909,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public virtual bool IsZeroLeadIn()
         {
             double num = ShapeHelper.smethod_86(LeadInObject);
-            if (num < 0.0)
-            {
-                return false;
-            }
-            return num.EqualsInPrecision4(0.0);
+            return num >= 0.0 && num.EqualsInPrecision4(0.0);
         }
 
         public virtual bool IsMatching(IDrawObject idrawObject0)
@@ -1281,11 +1277,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (!LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
             {
-                if (idrawObject0.ShapeParam.Bevel != null && !idrawObject0.ShapeParam.Bevel.IsTemp && idrawObject0.ShapeParam.Bevel.SideHeight == 0.0)
-                {
-                    return idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 || idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0;
-                }
-                return false;
+                return idrawObject0.ShapeParam.Bevel != null && !idrawObject0.ShapeParam.Bevel.IsTemp && idrawObject0.ShapeParam.Bevel.SideHeight == 0.0 && (idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 || idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0);
             }
             return false;
         }
@@ -1294,11 +1286,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (!LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop && idrawObject0.ShapeParam.Bevel != null && !idrawObject0.ShapeParam.Bevel.IsTemp && idrawObject0.ShapeParam.Bevel.SideHeight == 0.0)
             {
-                if (bool0)
-                {
-                    return idrawObject0.ShapeParam.Bevel.TopHeight != 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0;
-                }
-                return idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight != 0.0;
+                return bool0
+                    ? idrawObject0.ShapeParam.Bevel.TopHeight != 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0
+                    : idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight != 0.0;
             }
             return false;
         }
@@ -1365,11 +1355,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (idrawObject0.ShapeParam.Bevel != null && idrawObject0.ShapeParam.Bevel.SideHeight <= 0.0)
             {
-                if (idrawObject0.ShapeParam.Bevel.TopHeight > 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0)
-                {
-                    return BevelCuttingType.Top;
-                }
-                return idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight > 0.0
+                return idrawObject0.ShapeParam.Bevel.TopHeight > 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0
+                    ? BevelCuttingType.Top
+                    : idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight > 0.0
                     ? BevelCuttingType.Bottom
                     : BevelCuttingType.Side;
             }
@@ -1380,11 +1368,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             if (ibevel0 != null && ibevel0.SideHeight <= 0.0)
             {
-                if (ibevel0.TopHeight > 0.0 && ibevel0.BottomHeight == 0.0)
-                {
-                    return BevelCuttingType.Top;
-                }
-                return ibevel0.TopHeight == 0.0 && ibevel0.BottomHeight > 0.0 ? BevelCuttingType.Bottom : BevelCuttingType.Side;
+                return ibevel0.TopHeight > 0.0 && ibevel0.BottomHeight == 0.0
+                    ? BevelCuttingType.Top
+                    : ibevel0.TopHeight == 0.0 && ibevel0.BottomHeight > 0.0 ? BevelCuttingType.Bottom : BevelCuttingType.Side;
             }
             return BevelCuttingType.Side;
         }
@@ -1396,13 +1382,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return LineHelper.IsFloatingPointInLine(idrawObject_0.ShapeParam as LineParameter, unitPoint_0, num);
             }
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc)
-            {
-                return ArcHelper.IsPointOnArc(idrawObject_0.ShapeParam as ArcParameter, unitPoint_0, num);
-            }
-            return idrawObject_0.ObjectType == CommonEnums.eShape.Curve
-                ? ArcHelper.IsPointOnCurve(idrawObject_0.ShapeParam as CurveParameter, unitPoint_0, num)
-                : false;
+            return idrawObject_0.ObjectType == CommonEnums.eShape.Arc
+                ? ArcHelper.IsPointOnArc(idrawObject_0.ShapeParam as ArcParameter, unitPoint_0, num)
+                : idrawObject_0.ObjectType == CommonEnums.eShape.Curve && ArcHelper.IsPointOnCurve(idrawObject_0.ShapeParam as CurveParameter, unitPoint_0, num);
         }
 
         protected List<IDrawObject> MergeBevelToSideWhileSideIsZero(List<IDrawObject> list0, CloseShapeTool closeShapeTool0)

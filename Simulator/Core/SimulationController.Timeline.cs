@@ -63,16 +63,16 @@ namespace SteelsCAM.Simulator
                 }
             }
 
-            UnitPoint point = step.From + (step.To - step.From) * fraction;
+            UnitPoint point = step.From + ((step.To - step.From) * fraction);
             if (activePath != null && activePath.TryGetPointAtDistance(activePath.ContourLength * fraction, out Point sampled))
             {
                 point = new UnitPoint(sampled.X, sampled.Y);
             }
 
             UnitPoint cutPoint = point;
-            double azimuth = step.AzimuthFrom + (step.AzimuthTo - step.AzimuthFrom) * fraction;
-            double tilt = step.TiltFrom + (step.TiltTo - step.TiltFrom) * fraction;
-            double height = step.FromDepth + (step.ToDepth - step.FromDepth) * fraction;
+            double azimuth = step.AzimuthFrom + ((step.AzimuthTo - step.AzimuthFrom) * fraction);
+            double tilt = step.TiltFrom + ((step.TiltTo - step.TiltFrom) * fraction);
+            double height = step.FromDepth + ((step.ToDepth - step.FromDepth) * fraction);
             Torch1RotationAngle = tilt;
             TorchZAxisRotationAngle = azimuth;
             SetTorchPosition(point);

@@ -272,13 +272,13 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                unitPoint_0.XWhole = unitPoint_1.XWhole + result / 10.0;
+                unitPoint_0.XWhole = unitPoint_1.XWhole + (result / 10.0);
                 if (i != list.Count - 1)
                 {
                     i++;
                     if (TryReadNumber(list[i], out result))
                     {
-                        unitPoint_0.YWhole = unitPoint_1.YWhole + result / 10.0;
+                        unitPoint_0.YWhole = unitPoint_1.YWhole + (result / 10.0);
                         list2.Add(new UnitPoint(unitPoint_0.XWhole, unitPoint_0.YWhole));
                     }
                 }

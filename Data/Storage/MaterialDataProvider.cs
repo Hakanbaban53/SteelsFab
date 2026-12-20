@@ -92,7 +92,7 @@ namespace SteelsCAM.Data.Providers
             }
             edit["IsCalculatedUsingFormulas"] = true;
             edit[column] = value;
-            _ = store.Save(new[] { edit });
+            _ = store.Save([edit]);
             PublishLeadDraft(row, edit);
         }
 

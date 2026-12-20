@@ -182,10 +182,10 @@ namespace SteelsCAM.Simulator
             {
                 double angle = i * Math.PI / 2;
                 double offset = sweep > 0 ? angle - start : start - angle;
-                offset = (offset % Math.Tau + Math.Tau) % Math.Tau;
+                offset = ((offset % Math.Tau) + Math.Tau) % Math.Tau;
                 if (offset < Math.Abs(sweep))
                 {
-                    yield return new UnitPoint(center.XWhole + move.Radius * Math.Cos(angle), center.YWhole + move.Radius * Math.Sin(angle));
+                    yield return new UnitPoint(center.XWhole + (move.Radius * Math.Cos(angle)), center.YWhole + (move.Radius * Math.Sin(angle)));
                 }
             }
         }
@@ -238,7 +238,7 @@ namespace SteelsCAM.Simulator
         internal bool IsCutting => operation is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.OpenShape;
         internal UnitPoint PointAt(double progress)
         {
-            return move.At(from + (to - from) * progress) + offset;
+            return move.At(from + ((to - from) * progress)) + offset;
         }
 
         internal UnitPoint[] Sample(double distance)

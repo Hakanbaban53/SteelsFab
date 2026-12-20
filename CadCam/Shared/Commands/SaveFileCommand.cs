@@ -11,13 +11,13 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 namespace SteelsCAM.CadCam.Command
 {
     [Obsolete]
-    public class SaveFileCommand : BaseCommand
+    public class SaveFileCommand(CommonEnums.eApplicationMode eApplicationMode2, string string1, bool bool4 = true) : BaseCommand
     {
-        private readonly CommonEnums.eApplicationMode eApplicationMode_0;
+        private readonly CommonEnums.eApplicationMode eApplicationMode_0 = eApplicationMode2;
 
-        private string string_0;
+        private string string_0 = string1;
 
-        private readonly bool bool_3;
+        private readonly bool bool_3 = bool4;
 
         [field: CompilerGenerated]
         public CommonEnums.eApplicationMode ApplicationMode
@@ -25,15 +25,7 @@ namespace SteelsCAM.CadCam.Command
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
-
-        public SaveFileCommand(CommonEnums.eApplicationMode eApplicationMode2, string string1, bool bool4 = true)
-        {
-            ApplicationMode = eApplicationMode2;
-            eApplicationMode_0 = eApplicationMode2;
-            string_0 = string1;
-            bool_3 = bool4;
-        }
+        } = eApplicationMode2;
 
         public override void Execute()
         {

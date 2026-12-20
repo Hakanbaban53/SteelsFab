@@ -206,11 +206,7 @@ namespace SteelsCAM.CadCam
 
         public static bool operator ==(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
-            if (unitPoint_0.X == unitPoint_1.X)
-            {
-                return unitPoint_0.Y == unitPoint_1.Y;
-            }
-            return unitPoint_0.IsEmpty && unitPoint_1.IsEmpty;
+            return unitPoint_0.X == unitPoint_1.X ? unitPoint_0.Y == unitPoint_1.Y : unitPoint_0.IsEmpty && unitPoint_1.IsEmpty;
         }
 
         public static UnitPoint operator +(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
@@ -292,7 +288,7 @@ namespace SteelsCAM.CadCam
             localisZero = null;
         }
 
-        public override string ToString()
+        public override readonly string ToString()
         {
             return $"{{X={XmlConvert.ToString(Math.Round(X, 6))}, Y={XmlConvert.ToString(Math.Round(Y, 6))}}}";
         }
@@ -312,22 +308,22 @@ namespace SteelsCAM.CadCam
             return base.GetHashCode();
         }
 
-        public string PosAsString()
+        public readonly string PosAsString()
         {
             return $"[{X:f4}, {Y:f4}]";
         }
 
-        public bool IsConnected(UnitPoint unitPoint0)
+        public readonly bool IsConnected(UnitPoint unitPoint0)
         {
             return unitPoint0.XWhole == XWhole && unitPoint0.YWhole == YWhole;
         }
 
-        public bool IsConnected(UnitPoint unitPoint0, double double0)
+        public readonly bool IsConnected(UnitPoint unitPoint0, double double0)
         {
             return PointHelper.Distance(unitPoint0.XWhole, unitPoint0.YWhole, XWhole, YWhole, bool0: true) <= double0;
         }
 
-        public bool IsConnected(UnitPoint unitPoint0, double double0, ref double double1)
+        public readonly bool IsConnected(UnitPoint unitPoint0, double double0, ref double double1)
         {
             double1 = PointHelper.Distance(unitPoint0.XWhole, unitPoint0.YWhole, XWhole, YWhole, bool0: true);
             return double1 <= double0;
@@ -382,14 +378,14 @@ namespace SteelsCAM.CadCam
             YWhole = 0.0 - YWhole;
         }
 
-        public double sqrLength()
+        public readonly double sqrLength()
         {
-            return XWhole * XWhole + YWhole * YWhole;
+            return (XWhole * XWhole) + (YWhole * YWhole);
         }
 
-        public double length()
+        public readonly double length()
         {
-            return Math.Sqrt(XWhole * XWhole + YWhole * YWhole);
+            return Math.Sqrt((XWhole * XWhole) + (YWhole * YWhole));
         }
 
         public void scale(double double0)
@@ -404,24 +400,24 @@ namespace SteelsCAM.CadCam
             YWhole += unitPoint0.YWhole;
         }
 
-        public UnitPoint diff(UnitPoint unitPoint0)
+        public readonly UnitPoint diff(UnitPoint unitPoint0)
         {
             return new UnitPoint(XWhole - unitPoint0.XWhole, YWhole - unitPoint0.YWhole);
         }
 
-        public double distance(UnitPoint unitPoint0)
+        public readonly double distance(UnitPoint unitPoint0)
         {
             double num = XWhole - unitPoint0.XWhole;
             double num2 = YWhole - unitPoint0.YWhole;
-            return Math.Sqrt(num * num + num2 * num2);
+            return Math.Sqrt((num * num) + (num2 * num2));
         }
 
-        public double dot(UnitPoint unitPoint0)
+        public readonly double dot(UnitPoint unitPoint0)
         {
-            return XWhole * unitPoint0.XWhole + YWhole * unitPoint0.YWhole;
+            return (XWhole * unitPoint0.XWhole) + (YWhole * unitPoint0.YWhole);
         }
 
-        public UnitPoint orthogonal()
+        public readonly UnitPoint orthogonal()
         {
             return new UnitPoint(YWhole, 0.0 - XWhole);
         }
@@ -434,7 +430,7 @@ namespace SteelsCAM.CadCam
                 return distance(unitPoint0);
             }
 
-            double double_ = ((XWhole - unitPoint0.XWhole) * (unitPoint1.XWhole - unitPoint0.XWhole) + (YWhole - unitPoint0.YWhole) * (unitPoint1.YWhole - unitPoint0.YWhole)) / num;
+            double double_ = (((XWhole - unitPoint0.XWhole) * (unitPoint1.XWhole - unitPoint0.XWhole)) + ((YWhole - unitPoint0.YWhole) * (unitPoint1.YWhole - unitPoint0.YWhole))) / num;
             UnitPoint unitPoint_2 = unitPoint1.diff(unitPoint0);
             unitPoint_2.scale(double_);
             UnitPoint unitPoint_3 = unitPoint0.clone();

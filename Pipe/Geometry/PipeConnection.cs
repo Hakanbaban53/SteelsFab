@@ -126,7 +126,7 @@ namespace SteelsCAM.Pipe
                 }
 
                 double minimum = PipeTemplateModel.MinimumBranchLength(values[1] / 2, values[diameters[index]] / 2, axis,
-                    PipeTemplateModel.Direction(values[2 + 5 * index]), Vector3.Zero);
+                    PipeTemplateModel.Direction(values[2 + (5 * index)]), Vector3.Zero);
                 if (!Check(lengths[index], values[lengths[index]] > minimum,
                     $"{PipeText("BranchLengthMustExtendBeyondThe")} ({Format(minimum)} mm)."))
                 {
@@ -202,8 +202,8 @@ namespace SteelsCAM.Pipe
                 Vector3 axis = PipeTemplateModel.Direction(values[21]);
                 Vector3 origin = Vector3.UnitY * (float)values[22];
                 double reference = template == Template.Plane ? values[16] * 0.5 : values[5];
-                Vector3 start = origin - axis * (float)reference;
-                Vector3 end = origin + axis * (float)(values[16] - reference);
+                Vector3 start = origin - (axis * (float)reference);
+                Vector3 end = origin + (axis * (float)(values[16] - reference));
                 float radius = (float)values[6] * .5f;
                 Vector3 planeNormal = Vector3.Cross(Vector3.UnitZ, axis);
                 if (template == Template.Plane)
@@ -228,7 +228,7 @@ namespace SteelsCAM.Pipe
                     {
                         branchEnd = (branch, point) =>
                         {
-                            Vector3 approach = branch.Axis - Vector3.Dot(branch.Axis, axis) * axis;
+                            Vector3 approach = branch.Axis - (Vector3.Dot(branch.Axis, axis) * axis);
                             float contact = PipeTemplateModel.ContactDistance(point, origin, axis, approach, radius, near: true);
                             return Math.Clamp(contact, 0, branch.Length);
                         };

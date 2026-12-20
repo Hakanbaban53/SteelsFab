@@ -286,7 +286,7 @@ namespace SteelsCAM.CadCam.Command
 
                         UnitPoint start = cursor;
                         bool ccw = direction == CommonEnums.eRotationDirection.CCW;
-                        Arc(center * 2 - start, center, ccw, bevel);
+                        Arc((center * 2) - start, center, ccw, bevel);
                         Arc(start, center, ccw, bevel);
                         break;
                     case RemnantTool remnant when !preview:

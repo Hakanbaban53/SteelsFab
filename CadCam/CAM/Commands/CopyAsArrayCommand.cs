@@ -359,7 +359,7 @@ namespace SteelsCAM.CadCam.Command
             List<List<Tuple<string, UnitPoint>>> list2 = [];
             for (int num12 = 0; num12 < num11; num12++)
             {
-                double num13 = unitPoint_1.XWhole + unitPoint2.XWhole * num12;
+                double num13 = unitPoint_1.XWhole + (unitPoint2.XWhole * num12);
                 if ((num13 + (right - left)).GreaterThanInP4(CurrentCanvas.ObjConfiguration.SheetWidth - CurrentCanvas.ObjConfiguration.SheetRightMargin) || num13.LessThanInP4(CurrentCanvas.ObjConfiguration.SheetLeftMargin / 2.0))
                 {
                     break;
@@ -370,7 +370,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         continue;
                     }
-                    double num15 = unitPoint_1.YWhole + unitPoint2.YWhole * num14;
+                    double num15 = unitPoint_1.YWhole + (unitPoint2.YWhole * num14);
                     if ((num15 + (bottom - top)).GreaterThanInP4(CurrentCanvas.ObjConfiguration.SheetHeight - CurrentCanvas.ObjConfiguration.SheetTopMargin) || num15.LessThanInP4(CurrentCanvas.ObjConfiguration.SheetBottomMargin / 2.0))
                     {
                         break;
@@ -385,7 +385,7 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         }
                         Vector2 key2 = new((float)item.XWhole, 0f - (float)item.YWhole);
-                        dictionary3.TryAdd(key2, num14);
+                        _ = dictionary3.TryAdd(key2, num14);
                         list3.Add(new Tuple<string, UnitPoint>(cAMShapeTool.UniqueID, item));
                         dictionary[cAMShapeTool.Data.ToString()]--;
                     }

@@ -26,7 +26,7 @@ namespace SteelsCAM.Pipe
             {
                 return new PipeDrawingResult(2, PipeText("BranchDiameterMustBePositiveAnd"));
             }
-            if (template == 5 && (values[6] <= 0.01 || values[6] >= 179.99 || Math.Abs(values[7]) + values[2] * 0.5 > values[1] * 0.5))
+            if (template == 5 && (values[6] <= 0.01 || values[6] >= 179.99 || Math.Abs(values[7]) + (values[2] * 0.5) > values[1] * 0.5))
             {
                 return new PipeDrawingResult(7, PipeText("TheAngleOrOffsetIsOutside"));
             }
@@ -63,7 +63,7 @@ namespace SteelsCAM.Pipe
                     return ShortPipe(values[4] <= endMinimum ? 4 : 5, endMinimum);
                 }
 
-                double radiusMinimum = values[1] / Math.Cos(halfTurn) - values[1] / 2;
+                double radiusMinimum = (values[1] / Math.Cos(halfTurn)) - (values[1] / 2);
                 if (values[6] <= radiusMinimum)
                 {
                     return new PipeDrawingResult(6,

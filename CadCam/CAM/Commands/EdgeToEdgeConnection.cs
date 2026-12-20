@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     else
                     {
-                        cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange(new List<ConnectionData>(camShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList));
+                        cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.AddRange([.. camShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList]);
                     }
                 }
                 if (cAMShapeTool.CAMShapeParam.ConnectionDataContainer.IsNullOrEmpty())
