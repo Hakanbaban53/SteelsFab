@@ -4,12 +4,12 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
 {
-    public class OpenShapeHelper
+    public static class OpenShapeHelper
     {
-        public static List<CloseShapeTool> GetOpenShapes(List<IDrawObject> list_0)
+        public static List<CloseShapeTool> GetOpenShapes(List<IDrawObject> list0)
         {
-            list_0 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)];
-            List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list_0, CommonConstants.CheckCloseShapeTolerance);
+            list0 = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)];
+            List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list0, CommonConstants.CheckCloseShapeTolerance);
             connectedShapes.ForEach(closeShapeTool_0 =>
             {
                 closeShapeTool_0.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
@@ -17,9 +17,9 @@ namespace SteelsCAM.CadCam
             return connectedShapes;
         }
 
-        public static List<CloseShapeTool> GetOpenCloseShapes(List<IDrawObject> list_0)
+        public static List<CloseShapeTool> GetOpenCloseShapes(List<IDrawObject> list0)
         {
-            List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list_0, CommonConstants.CheckCloseShapeTolerance);
+            List<CloseShapeTool> connectedShapes = MarkingHelper.GetConnectedShapes(list0, CommonConstants.CheckCloseShapeTolerance);
             if (connectedShapes.IsNullOrEmpty())
             {
                 return [];
@@ -31,14 +31,14 @@ namespace SteelsCAM.CadCam
             return connectedShapes;
         }
 
-        public static List<CloseShapeTool> GetOpenShapesForPointTool(List<CloseShapeTool> list_0)
+        public static List<CloseShapeTool> GetOpenShapesForPointTool(List<CloseShapeTool> list0)
         {
-            if (list_0.IsNullOrEmpty())
+            if (list0.IsNullOrEmpty())
             {
                 return null;
             }
             List<CloseShapeTool> list = [];
-            foreach (CloseShapeTool item in list_0)
+            foreach (CloseShapeTool item in list0)
             {
                 if (item.CloseShapeParam.DrawingObjects.Count == 1)
                 {
@@ -52,13 +52,13 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<CloseShapeTool> GetOpenShapesWithoutPointTool(List<CloseShapeTool> list_0)
+        public static List<CloseShapeTool> GetOpenShapesWithoutPointTool(List<CloseShapeTool> list0)
         {
-            if (list_0.IsNullOrEmpty())
+            if (list0.IsNullOrEmpty())
             {
                 return null;
             }
-            List<CloseShapeTool> list = [.. list_0];
+            List<CloseShapeTool> list = [.. list0];
             for (int i = 0; i < list.Count; i++)
             {
                 CloseShapeTool closeShapeTool = list[i];

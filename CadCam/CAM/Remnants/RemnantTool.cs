@@ -34,9 +34,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = remnantParameter_0;
         }
 
-        public static RemnantTool GetRemnantShape(RemnantParameter remnantParameter_0)
+        public static RemnantTool GetRemnantShape(RemnantParameter remnantParameter0)
         {
-            return new RemnantTool(remnantParameter_0);
+            return new RemnantTool(remnantParameter0);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam
             return RemnantParam.Remnant.GetDXFEntity();
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             RemnantParam.Remnant.GetGCodeEntity(sr);
         }

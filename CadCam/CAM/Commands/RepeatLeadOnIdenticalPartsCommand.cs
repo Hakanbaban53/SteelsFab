@@ -52,11 +52,11 @@ namespace SteelsCAM.CadCam.Command
             mApplyOnSamePositionParts = true;
         }
 
-        public RepeatLeadOnIdenticalPartsCommand(bool bool_5)
+        public RepeatLeadOnIdenticalPartsCommand(bool bool5)
         {
             mOperationMode = 0;
             mOperationCompleted = true;
-            mApplyOnSamePositionParts = bool_5;
+            mApplyOnSamePositionParts = bool5;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private SelectedLeadPoint method_3(ToolPath toolPath_0, SelectedLeadPoint selectedLeadPoint_0, LeadPoint leadPoint_0)
+        private static SelectedLeadPoint method_3(ToolPath toolPath_0, SelectedLeadPoint selectedLeadPoint_0, LeadPoint leadPoint_0)
         {
             if (selectedLeadPoint_0.Type == BevelCuttingType.Side)
             {
@@ -329,7 +329,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (selectedLeadPoint_0.IsLeadOutSelected)
             {
-                selectedLeadPoint_0.LeadObject.PointToEdit = selectedLeadPoint_0.LeadObject.ShapeParam.Points.Count() - 1;
+                selectedLeadPoint_0.LeadObject.PointToEdit = selectedLeadPoint_0.LeadObject.ShapeParam.Points.Length - 1;
                 if (selectedLeadPoint_0.LeadObject is ArcTool)
                 {
                     selectedLeadPoint_0.LeadObject.PointToEdit = 3;
@@ -454,7 +454,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (flag2)
                 {
-                    if (!(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+                    if (!(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead, bool1: true)))
                     {
                         return false;
                     }
@@ -463,7 +463,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     flag5 = true;
                 }
-                if (flag5 && flag && !(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+                if (flag5 && flag && !(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool1: true)))
                 {
                     return false;
                 }
@@ -472,7 +472,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (flag4)
                 {
-                    if (!(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+                    if (!(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead, bool1: true)))
                     {
                         return false;
                     }
@@ -481,7 +481,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     flag5 = true;
                 }
-                if (flag5 && flag3 && !(_ = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+                if (flag5 && flag3 && !(_ = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool1: true)))
                 {
                     return false;
                 }
@@ -503,7 +503,7 @@ namespace SteelsCAM.CadCam.Command
             wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void method_9(LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void method_9(LeadPoint leadPoint_0, Configuration configuration_0)
         {
             if (LeadHelper.smethod_108(leadPoint_0))
             {

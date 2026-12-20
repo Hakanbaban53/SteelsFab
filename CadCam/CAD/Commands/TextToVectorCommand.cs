@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void TextToVector()
         {
-            if (CurrentCanvas.DataModel.SelectedObjects.Count() == 0)
+            if (!CurrentCanvas.DataModel.SelectedObjects.Any())
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECT_TEXT_SHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;

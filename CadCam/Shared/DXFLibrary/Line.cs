@@ -46,41 +46,41 @@ namespace DXFLibrary
             set;
         }
 
-        public Line(string string_3, double double_4, double double_5, double double_6, double double_7, short short_1, double double_8, double double_9, double double_10)
-            : this(string_3, double_4, double_5, double_6, double_7, short_1)
+        public Line(string string3, double double4, double double5, double double6, double double7, short short1, double double8, double double9, double double10)
+            : this(string3, double4, double5, double6, double7, short1)
         {
-            _ = method_5(new Data(210, double_8));
-            _ = method_5(new Data(220, double_9));
-            _ = method_5(new Data(230, double_10));
+            _ = method_5(new Data(210, double8));
+            _ = method_5(new Data(220, double9));
+            _ = method_5(new Data(230, double10));
         }
 
-        public Line(string string_3, double double_4, double double_5, double double_6, double double_7, short short_1, string string_4 = "")
-            : base(CommonEnums.eDXFSections.LINE.ToString(), string_3)
+        public Line(string string3, double double4, double double5, double double6, double double7, short short1, string string4 = "")
+            : base(CommonEnums.eDXFSections.LINE.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[10] { 39, 10, 20, 30, 11, 21, 31, 210, 220, 230 });
-            AddReplace(10, double_4);
-            AddReplace(20, double_5);
-            AddReplace(11, double_6);
-            AddReplace(21, double_7);
-            AddReplace(62, short_1);
-            if (!string.IsNullOrEmpty(string_4))
+            AddReplace(10, double4);
+            AddReplace(20, double5);
+            AddReplace(11, double6);
+            AddReplace(21, double7);
+            AddReplace(62, short1);
+            if (!string.IsNullOrEmpty(string4))
             {
-                AddReplace(999, string_4);
+                AddReplace(999, string4);
             }
         }
 
-        public Line(double double_4, double double_5, double double_6, double double_7, short short_1, string string_3 = "")
+        public Line(double double4, double double5, double double6, double double7, short short1, string string3 = "")
         {
             data = null;
             elements = null;
             dataAcceptanceList = null;
             elementAcceptanceList = null;
-            StartX = double_4;
-            StartY = double_5;
-            EndX = double_6;
-            EndY = double_7;
-            Color = short_1;
-            Comment = string_3;
+            StartX = double4;
+            StartY = double5;
+            EndX = double6;
+            EndY = double7;
+            Color = short1;
+            Comment = string3;
         }
 
         public static Line DxfLineRead(Reader reader)

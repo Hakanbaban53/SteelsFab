@@ -16,25 +16,25 @@ namespace SteelsCAM.CadCam.UndoRedo
         [ProtoMember(2, AsReference = true)]
         private List<UndoRedoLeadPoint> _leadObjs = [];
 
-        public UndoRedoRemove(ICanvasLayer icanvasLayer_0, List<IDrawObject> list_0)
+        public UndoRedoRemove(ICanvasLayer icanvasLayer0, List<IDrawObject> list0)
         {
-            _drawObjs.Add(icanvasLayer_0, list_0);
+            _drawObjs.Add(icanvasLayer0, list0);
         }
 
-        public UndoRedoRemove(Dictionary<ICanvasLayer, List<IDrawObject>> dictionary_0)
+        public UndoRedoRemove(Dictionary<ICanvasLayer, List<IDrawObject>> dictionary0)
         {
-            _drawObjs = dictionary_0;
+            _drawObjs = dictionary0;
         }
 
-        public UndoRedoRemove(Dictionary<ICanvasLayer, List<IDrawObject>> dictionary_0, List<UndoRedoLeadPoint> list_0)
+        public UndoRedoRemove(Dictionary<ICanvasLayer, List<IDrawObject>> dictionary0, List<UndoRedoLeadPoint> list0)
         {
-            _drawObjs = dictionary_0;
-            _leadObjs = list_0;
+            _drawObjs = dictionary0;
+            _leadObjs = list0;
         }
 
-        public UndoRedoRemove(ICanvasLayer icanvasLayer_0, IDrawObject idrawObject_0)
+        public UndoRedoRemove(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)
         {
-            _drawObjs.Add(icanvasLayer_0, [idrawObject_0]);
+            _drawObjs.Add(icanvasLayer0, [idrawObject0]);
         }
 
         [ProtoAfterDeserialization]
@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                             }
                         }
                     }
-                    wPFCamCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool_12: true);
+                    wPFCamCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool12: true);
                 }
                 return true;
             }
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                     {
                         _ = camCanvas.ToolPath.Remove(undoRedoLeadPoint_0.LeadPoint);
                     });
-                    camCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool_12: false);
+                    camCanvas.RaiseUndoRedoPartsQuantityChanged(_drawObjs.Values.First().OfType<CAMShapeTool>(), bool12: false);
                 }
                 return true;
             }

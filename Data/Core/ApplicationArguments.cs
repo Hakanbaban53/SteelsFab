@@ -33,6 +33,11 @@ namespace SteelsCAM.Data
                 ArgumentList = { "/x", UninstallProduct }
             };
         }
+
+        public static DesktopArguments Parse(string[] args, Uri activationUri)
+        {
+            throw new NotImplementedException();
+        }
     }
 
     public sealed record SimulatorArguments(string JobPath, string InterfaceCulture, bool IsTemporaryJob, bool OpenFilePicker)

@@ -2,30 +2,30 @@ namespace SteelsCAM.Pipe
 {
     public class ExpertPipes
     {
-        public int pipeno = 0;
+        public int pipeno;
 
-        public double pipelength = 0.0;
+        public double pipelength;
 
-        public double pipediameter = 0.0;
+        public double pipediameter;
 
-        public double zaxisangleW = 0.0;
+        public double zaxisangleW;
 
-        public double radialangleVz = 0.0;
+        public double radialangleVz;
 
-        public double offsetlengthK = 0.0;
+        public double offsetlengthK;
 
         public ExpertPipes()
         {
         }
 
-        public ExpertPipes(int Pipe_No, double Pipe_Length, double Pipe_Diameter, double Zaxis_AngleW, double Radial_AngleVz, double Offset_LengthK)
+        public ExpertPipes(int PipeNo, double PipeLength, double PipeDiameter, double ZaxisAngleW, double RadialAngleVz, double OffsetLengthK)
         {
-            pipeno = Pipe_No;
-            pipelength = Pipe_Length;
-            pipediameter = Pipe_Diameter;
-            zaxisangleW = Zaxis_AngleW;
-            radialangleVz = Radial_AngleVz;
-            offsetlengthK = Offset_LengthK;
+            pipeno = PipeNo;
+            pipelength = PipeLength;
+            pipediameter = PipeDiameter;
+            zaxisangleW = ZaxisAngleW;
+            radialangleVz = RadialAngleVz;
+            offsetlengthK = OffsetLengthK;
         }
     }
 }

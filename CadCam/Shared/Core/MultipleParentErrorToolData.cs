@@ -4,10 +4,10 @@ namespace SteelsCAM.CadCam
 {
     public class MultipleParentErrorToolData : ErrorToolData
     {
-        public MultipleParentErrorToolData(List<IDrawObject> list_1)
+        public MultipleParentErrorToolData(List<IDrawObject> list1)
             : base(ErrorToolType.MultipleParent)
         {
-            ShapesToCheck.AddRange(list_1);
+            ShapesToCheck.AddRange(list1);
         }
     }
 }

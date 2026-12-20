@@ -11,14 +11,14 @@ namespace SteelsCAM.CadCam
     [Serializable]
     public partial class TrackArcTool : ArcTool
     {
-        public TrackArcTool(ArcParameter arcParameter_0)
+        public TrackArcTool(ArcParameter arcParameter0)
         {
-            ShapeParam = new ArcParameter(arcParameter_0);
+            ShapeParam = new ArcParameter(arcParameter0);
         }
 
-        public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter_0)
+        public static TrackArcTool GetExtensionTrackArc(ArcParameter arcParameter0)
         {
-            return smethod_0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter_0, bool_0: false, bool_1: true);
+            return smethod_0(CommonEnums.TrackingTypes.ExtentionTracking, arcParameter0, bool_0: false, bool_1: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)

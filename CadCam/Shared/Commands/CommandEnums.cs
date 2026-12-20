@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.Command
 {
-    public class CommandEnums
+    public static class CommandEnums
     {
         public enum ErrorDisplayCommandType
         {
@@ -93,16 +93,16 @@ namespace SteelsCAM.CadCam.Command
             RoundCornerLinesSelectLine1,
             RoundCornerLinesSelectLine2,
             ShapeDimensionStartSelect,
-            CutManyPartsWithSingleLeadInManually_SelectShape1,
-            CutManyPartsWithSingleLeadInManually_SelectShape2,
+            CutManyPartsWithSingleLeadInManuallySelectShape1,
+            CutManyPartsWithSingleLeadInManuallySelectShape2,
             SelectShapeToEditProperty,
             OperationFailed,
             ExtendSpecifyCuttingEdges,
             ExtendSpecifySegmentToExtend,
             TrimSpecifyCuttingEdges,
             TrimSpecifySegmentToTrim,
-            CorrectContour_CountContourAndNodes,
-            CorrectContour_DoCorrection,
+            CorrectContourCountContourAndNodes,
+            CorrectContourDoCorrection,
             CommonCutEdgeSelect,
             CommonCutEdgeSelected,
             CopyAsArrayCadInit,

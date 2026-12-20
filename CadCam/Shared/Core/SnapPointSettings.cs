@@ -6,37 +6,37 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class SnapPointSettings(bool bool_0)
+    public class SnapPointSettings(bool bool0)
     {
         [ProtoMember(1)]
-        private bool? _VertexSnapPointEnable = bool_0;
+        private bool? _VertexSnapPointEnable = bool0;
 
         [ProtoMember(2)]
-        private bool? _MidPointSnapPointEnable = bool_0;
+        private bool? _MidPointSnapPointEnable = bool0;
 
         [ProtoMember(3)]
-        private bool? _IntersectSnapPointEnable = bool_0;
+        private bool? _IntersectSnapPointEnable = bool0;
 
         [ProtoMember(4)]
-        private bool? _CenterSnapPointEnable = bool_0;
+        private bool? _CenterSnapPointEnable = bool0;
 
         [ProtoMember(5)]
-        private bool? _QuadrantSnapPointEnable = bool_0;
+        private bool? _QuadrantSnapPointEnable = bool0;
 
         [ProtoMember(6)]
-        private bool? _DivisionSnapPointEnable = bool_0;
+        private bool? _DivisionSnapPointEnable = bool0;
 
         [ProtoMember(7)]
-        private bool? _PerpendicularSnapPointEnable = bool_0;
+        private bool? _PerpendicularSnapPointEnable = bool0;
 
         [ProtoMember(8)]
-        private bool? _TangentSnapPointEnable = bool_0;
+        private bool? _TangentSnapPointEnable = bool0;
 
         [ProtoMember(9)]
         private bool? _NearestSnapPointEnable = false;
 
         [ProtoMember(10)]
-        private bool? _NodeSnapPointEnable = bool_0;
+        private bool? _NodeSnapPointEnable = bool0;
 
         [ProtoMember(11)]
         private bool? _TemporaryTrackSnapPointEnable = false;
@@ -285,7 +285,7 @@ namespace SteelsCAM.CadCam
             return SnapPointEnable && (VertexSnapPointEnable || MidPointSnapPointEnable || CenterSnapPointEnable || QuadrantSnapPointEnable || DivisionSnapPointEnable || NodeSnapPointEnable || IntersectSnapPointEnable || PerpendicularSnapPointEnable || TangentSnapPointEnable || NearestSnapPointEnable || TemporaryTrackSnapPointEnable || ExtensionSnapPointEnable);
         }
 
-        internal List<double> method_0()
+        internal static List<double> method_0()
         {
             List<double> list = [90.0];
             return list;

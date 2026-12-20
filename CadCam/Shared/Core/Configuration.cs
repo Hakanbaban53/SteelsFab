@@ -35,9 +35,6 @@ namespace SteelsCAM.CadCam
         public const int MaxSelectedCountToShowSnapPoint = 100;
 
         private static Configuration objConfiguration;
-
-        private static readonly Configuration objCadConfiguration;
-
         private static Configuration objPipeConfiguration;
 
         private static Configuration objCAMConfiguration;
@@ -140,7 +137,7 @@ namespace SteelsCAM.CadCam
         private PdfExportSettings mPdfExportSettings;
 
         [ProtoMember(63, AsReference = true)]
-        private SnapPointSettings mSnapPointSettings = new(bool_0: true);
+        private SnapPointSettings mSnapPointSettings = new(bool0: true);
 
         [ProtoMember(64)]
         private bool mIsRulerVisible;
@@ -267,7 +264,7 @@ namespace SteelsCAM.CadCam
         private double essiCodeXYTolerance = 0.0001;
 
         [ProtoMember(130, IsRequired = true)]
-        private CommonEnums.FileExtension defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSI_PDF;
+        private CommonEnums.FileExtension defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSIPDF;
 
         [ProtoMember(100, AsReference = true)]
         public List<NestingShape> LastNestingShapes { get; set; }
@@ -317,7 +314,7 @@ namespace SteelsCAM.CadCam
                     return _markigOptionValueSetting;
                 }
                 _markigOptionValueSetting = new MarkigOptionSettingValue();
-                _markigOptionValueSetting = _markigOptionValueSetting.GetDefaultSettingValue(mMUnitConverter);
+                _markigOptionValueSetting = MarkigOptionSettingValue.GetDefaultSettingValue(mMUnitConverter);
                 return _markigOptionValueSetting;
             }
 
@@ -863,7 +860,7 @@ namespace SteelsCAM.CadCam
                     configuration.ExportDirectoryPath = ApplicationPaths.DefaultUserDirectory();
                     corrected = true;
                 }
-                if (configuration.LastNestingShapes != null && configuration.LastNestingShapes.Any())
+                if (configuration.LastNestingShapes != null && configuration.LastNestingShapes.Count != 0)
                 {
                     List<NestingShape> list = [];
                     foreach (NestingShape lastNestingShape in configuration.LastNestingShapes)
@@ -901,7 +898,7 @@ namespace SteelsCAM.CadCam
         public static void SetAllSheetStockDetails()
         {
             string text = ApplicationExtensions.SheetStockHoldingDirectory();
-            List<string> list = [.. Directory.GetFiles(text, string.Format("*{0}", ".SSH".ToLower()))];
+            List<string> list = [.. Directory.GetFiles(text, string.Format("*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
             foreach (string item in list)
             {
                 SheetStockDetails sheetStockDetails = SerializationHelper.ProtoDeserialize<SheetStockDetails>(item);
@@ -911,7 +908,7 @@ namespace SteelsCAM.CadCam
                 }
                 Console.Write(sheetStockDetails.SheetFilePath);
                 string directoryName = Path.GetDirectoryName(sheetStockDetails.SheetFilePath);
-                if (!string.IsNullOrEmpty(directoryName) && !string.Equals(text, directoryName, StringComparison.InvariantCultureIgnoreCase))
+                if (!string.IsNullOrEmpty(directoryName) && !string.Equals(text, directoryName, StringComparison.OrdinalIgnoreCase))
                 {
                     string fileName = Path.GetFileName(sheetStockDetails.SheetFilePath);
                     if (!string.IsNullOrEmpty(fileName))
@@ -1059,7 +1056,7 @@ namespace SteelsCAM.CadCam
             destination.SheetBottomMargin = source.SheetBottomMargin;
             destination.SheetHeight = source.SheetHeight;
             destination.SheetLeftMargin = source.SheetLeftMargin;
-            destination.SheetPosition = source.SheetPosition;
+            SheetPosition = SheetPosition;
             destination.SheetRightMargin = source.SheetRightMargin;
             destination.SheetTopMargin = source.SheetTopMargin;
             destination.SheetWidth = source.SheetWidth;
@@ -1550,8 +1547,8 @@ namespace SteelsCAM.CadCam
         {
             if (UseLeadSettingsFromDatabase)
             {
-                DefaultLeadSettings.InitializeSettingsFromDB(MaterialThicknessId, bool_0: false, IsLaserMachine);
-                AlternativeLeadSettings.InitializeSettingsFromDB(MaterialThicknessId, bool_0: true, IsLaserMachine);
+                DefaultLeadSettings.InitializeSettingsFromDB(MaterialThicknessId, bool0: false, IsLaserMachine);
+                AlternativeLeadSettings.InitializeSettingsFromDB(MaterialThicknessId, bool0: true, IsLaserMachine);
             }
             if (!UseOffsetFromDatabase)
             {
@@ -1609,7 +1606,7 @@ namespace SteelsCAM.CadCam
             }
             if (defaultSaveFileTypeExtension == CommonEnums.FileExtension.DXF)
             {
-                defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSI_PDF;
+                defaultSaveFileTypeExtension = CommonEnums.FileExtension.ESSIPDF;
             }
         }
 
@@ -1639,7 +1636,7 @@ namespace SteelsCAM.CadCam
             return ApplicationInfo.IsPipeCAM() ? RoundUp(input, 2) : input.Round(2);
         }
 
-        private double RoundUp(double input, int places)
+        private static double RoundUp(double input, int places)
         {
             double num = Math.Pow(10.0, Convert.ToDouble(places));
             return Math.Ceiling(input * num) / num;

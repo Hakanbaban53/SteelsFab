@@ -9,7 +9,7 @@ using Avalonia.LogicalTree;
 
 namespace SteelsCAM.Desktop
 {
-    public sealed partial class MainWindowTopTools : UserControl
+    internal sealed partial class MainWindowTopTools : UserControl
     {
         private readonly CommandToolButton[] menus;
         private readonly List<CommandToolButton> commands = [];

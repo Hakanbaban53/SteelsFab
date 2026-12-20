@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
     [LocalizedDescription("Expand_to_see_Line_Points")]
     [TypeConverter(typeof(PropertyTypeConvertor))]
     [ProtoContract]
-    public partial struct UnitPoint
+    public partial struct UnitPoint : IEquatable<UnitPoint>
     {
         [NonSerialized]
         public static UnitPoint Empty;
@@ -262,30 +262,30 @@ namespace SteelsCAM.CadCam
             Null.method_6();
         }
 
-        public UnitPoint(double double_0, double double_1)
+        public UnitPoint(double double0, double double1)
         {
-            mdblX = double_0;
-            mdblY = double_1;
+            mdblX = double0;
+            mdblY = double1;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
             localisZero = null;
         }
 
-        public UnitPoint(PointF pointF_0)
+        public UnitPoint(PointF pointF0)
         {
-            mdblX = pointF_0.X;
-            mdblY = pointF_0.Y;
+            mdblX = pointF0.X;
+            mdblY = pointF0.Y;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
             localisZero = null;
         }
 
-        public UnitPoint(UnitPoint unitPoint_0)
+        public UnitPoint(UnitPoint unitPoint0)
         {
-            mdblX = unitPoint_0.XWhole;
-            mdblY = unitPoint_0.YWhole;
+            mdblX = unitPoint0.XWhole;
+            mdblY = unitPoint0.YWhole;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
@@ -302,9 +302,9 @@ namespace SteelsCAM.CadCam
             return obj is UnitPoint && this == (UnitPoint)obj;
         }
 
-        public readonly bool IsEqual(UnitPoint unitPoint_0)
+        public readonly bool IsEqual(UnitPoint unitPoint0)
         {
-            return this.EqualsInPrecision4(unitPoint_0);
+            return this.EqualsInPrecision4(unitPoint0);
         }
 
         public override readonly int GetHashCode()
@@ -317,38 +317,38 @@ namespace SteelsCAM.CadCam
             return $"[{X:f4}, {Y:f4}]";
         }
 
-        public bool IsConnected(UnitPoint unitPoint_0)
+        public bool IsConnected(UnitPoint unitPoint0)
         {
-            return unitPoint_0.XWhole == XWhole && unitPoint_0.YWhole == YWhole;
+            return unitPoint0.XWhole == XWhole && unitPoint0.YWhole == YWhole;
         }
 
-        public bool IsConnected(UnitPoint unitPoint_0, double double_0)
+        public bool IsConnected(UnitPoint unitPoint0, double double0)
         {
-            return PointHelper.Distance(unitPoint_0.XWhole, unitPoint_0.YWhole, XWhole, YWhole, bool_0: true) <= double_0;
+            return PointHelper.Distance(unitPoint0.XWhole, unitPoint0.YWhole, XWhole, YWhole, bool0: true) <= double0;
         }
 
-        public bool IsConnected(UnitPoint unitPoint_0, double double_0, ref double double_1)
+        public bool IsConnected(UnitPoint unitPoint0, double double0, ref double double1)
         {
-            double_1 = PointHelper.Distance(unitPoint_0.XWhole, unitPoint_0.YWhole, XWhole, YWhole, bool_0: true);
-            return double_1 <= double_0;
+            double1 = PointHelper.Distance(unitPoint0.XWhole, unitPoint0.YWhole, XWhole, YWhole, bool0: true);
+            return double1 <= double0;
         }
 
-        public static bool IsConnected(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
+        public static bool IsConnected(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
         {
-            return Math.Abs(unitPoint_0.X - unitPoint_1.X) <= double_0 && Math.Abs(unitPoint_0.Y - unitPoint_1.Y) <= double_0;
+            return Math.Abs(unitPoint0.X - unitPoint1.X) <= double0 && Math.Abs(unitPoint0.Y - unitPoint1.Y) <= double0;
         }
 
-        public UnitPoint Add(UnitPoint unitPoint_0)
+        public UnitPoint Add(UnitPoint unitPoint0)
         {
-            XWhole += unitPoint_0.XWhole;
-            YWhole += unitPoint_0.YWhole;
+            XWhole += unitPoint0.XWhole;
+            YWhole += unitPoint0.YWhole;
             return this;
         }
 
-        public UnitPoint Subtract(UnitPoint unitPoint_0)
+        public UnitPoint Subtract(UnitPoint unitPoint0)
         {
-            XWhole -= unitPoint_0.XWhole;
-            YWhole -= unitPoint_0.YWhole;
+            XWhole -= unitPoint0.XWhole;
+            YWhole -= unitPoint0.YWhole;
             return this;
         }
 
@@ -392,33 +392,33 @@ namespace SteelsCAM.CadCam
             return Math.Sqrt(XWhole * XWhole + YWhole * YWhole);
         }
 
-        public void scale(double double_0)
+        public void scale(double double0)
         {
-            XWhole *= double_0;
-            YWhole *= double_0;
+            XWhole *= double0;
+            YWhole *= double0;
         }
 
-        public void add(UnitPoint unitPoint_0)
+        public void add(UnitPoint unitPoint0)
         {
-            XWhole += unitPoint_0.XWhole;
-            YWhole += unitPoint_0.YWhole;
+            XWhole += unitPoint0.XWhole;
+            YWhole += unitPoint0.YWhole;
         }
 
-        public UnitPoint diff(UnitPoint unitPoint_0)
+        public UnitPoint diff(UnitPoint unitPoint0)
         {
-            return new UnitPoint(XWhole - unitPoint_0.XWhole, YWhole - unitPoint_0.YWhole);
+            return new UnitPoint(XWhole - unitPoint0.XWhole, YWhole - unitPoint0.YWhole);
         }
 
-        public double distance(UnitPoint unitPoint_0)
+        public double distance(UnitPoint unitPoint0)
         {
-            double num = XWhole - unitPoint_0.XWhole;
-            double num2 = YWhole - unitPoint_0.YWhole;
+            double num = XWhole - unitPoint0.XWhole;
+            double num2 = YWhole - unitPoint0.YWhole;
             return Math.Sqrt(num * num + num2 * num2);
         }
 
-        public double dot(UnitPoint unitPoint_0)
+        public double dot(UnitPoint unitPoint0)
         {
-            return XWhole * unitPoint_0.XWhole + YWhole * unitPoint_0.YWhole;
+            return XWhole * unitPoint0.XWhole + YWhole * unitPoint0.YWhole;
         }
 
         public UnitPoint orthogonal()
@@ -426,21 +426,40 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(YWhole, 0.0 - XWhole);
         }
 
-        public double distanceToLine(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        public double distanceToLine(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
-            double num = unitPoint_1.diff(unitPoint_0).sqrLength();
+            double num = unitPoint1.diff(unitPoint0).sqrLength();
             if (!double.IsFinite(num) || num <= double.Epsilon)
             {
-                return distance(unitPoint_0);
+                return distance(unitPoint0);
             }
 
-            double double_ = ((XWhole - unitPoint_0.XWhole) * (unitPoint_1.XWhole - unitPoint_0.XWhole) + (YWhole - unitPoint_0.YWhole) * (unitPoint_1.YWhole - unitPoint_0.YWhole)) / num;
-            UnitPoint unitPoint_2 = unitPoint_1.diff(unitPoint_0);
+            double double_ = ((XWhole - unitPoint0.XWhole) * (unitPoint1.XWhole - unitPoint0.XWhole) + (YWhole - unitPoint0.YWhole) * (unitPoint1.YWhole - unitPoint0.YWhole)) / num;
+            UnitPoint unitPoint_2 = unitPoint1.diff(unitPoint0);
             unitPoint_2.scale(double_);
-            UnitPoint unitPoint_3 = unitPoint_0.clone();
+            UnitPoint unitPoint_3 = unitPoint0.clone();
             unitPoint_3.add(unitPoint_2);
             return distance(unitPoint_3);
         }
 
+        public bool Equals(UnitPoint other)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static UnitPoint Multiply(UnitPoint left, UnitPoint right)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static UnitPoint Multiply(UnitPoint left, UnitPoint right)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static UnitPoint Divide(UnitPoint left, UnitPoint right)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

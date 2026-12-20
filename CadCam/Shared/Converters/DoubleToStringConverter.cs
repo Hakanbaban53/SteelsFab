@@ -37,9 +37,9 @@ namespace SteelsCAM.CadCam.Converters
             return !double.IsInfinity(num) && !double.IsNaN(num) ? num : MixedValueConverter.Label;
         }
 
-        public bool IsDoubleRealNumber(string string_1)
+        public static bool IsDoubleRealNumber(string string1)
         {
-            return double.TryParse(string_1, out double result) && !double.IsNaN(result) && !double.IsInfinity(result);
+            return double.TryParse(string1, out double result) && !double.IsNaN(result) && !double.IsInfinity(result);
         }
     }
 }

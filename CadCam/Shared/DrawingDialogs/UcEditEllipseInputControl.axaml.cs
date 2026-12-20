@@ -21,11 +21,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public UcEditEllipseInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_1)
+        public UcEditEllipseInputControl(CommandEnums.CommandStatusExtended commandStatusExtended1)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended_1);
+            InitializeDrawingInputControl(commandStatusExtended1);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     if (YRadius.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
                         XRadius.SetValue(GetDiameter(PointHelper.Distance(CenterPoint.Point, mousePoint)));
-                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), GetRadius(YRadius.Value), bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), GetRadius(YRadius.Value), bool0: false);
                     }
                     else
                     {
@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     if (XRadius.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), GetRadius(XRadius.Value), bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), GetRadius(XRadius.Value), bool0: false);
                     }
                     else
                     {

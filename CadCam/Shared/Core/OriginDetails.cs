@@ -85,15 +85,15 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public OriginDetails(UnitPoint unitPoint_2)
+        public OriginDetails(UnitPoint unitPoint2)
         {
-            CurrentOriginPoint = unitPoint_2;
-            NewOriginPoint = unitPoint_2;
+            CurrentOriginPoint = unitPoint2;
+            NewOriginPoint = unitPoint2;
         }
 
-        protected void OnPropertyChanged(string string_0)
+        protected void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
     }
 }

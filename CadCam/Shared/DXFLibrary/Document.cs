@@ -28,39 +28,39 @@ namespace DXFLibrary
             blocks_0 = new Blocks();
         }
 
-        public void SetHeader(Header header_1)
+        public void SetHeader(Header header1)
         {
-            header_0 = header_1;
+            header_0 = header1;
         }
 
-        public void SetEntities(Entities entities_0)
+        public void SetEntities(Entities entities0)
         {
-            entities = entities_0;
+            entities = entities0;
         }
 
-        public void SetObjects(Objects objects_1)
+        public void SetObjects(Objects objects1)
         {
-            objects_0 = objects_1;
+            objects_0 = objects1;
         }
 
-        public void SetBlocks(Blocks blocks_1)
+        public void SetBlocks(Blocks blocks1)
         {
-            blocks_0 = blocks_1;
+            blocks_0 = blocks1;
         }
 
-        public void SetTables(Tables tables_1)
+        public void SetTables(Tables tables1)
         {
-            tables_0 = tables_1;
+            tables_0 = tables1;
         }
 
-        public void add(Entity entity_0)
+        public void add(Entity entity0)
         {
-            entities.AddEntity(entity_0);
+            entities.AddEntity(entity0);
         }
 
-        public void add(Block block_0)
+        public void add(Block block0)
         {
-            blocks_0.addBlock(block_0);
+            blocks_0.addBlock(block0);
         }
 
         public Entities getEntities()

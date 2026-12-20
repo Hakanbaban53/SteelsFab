@@ -7,7 +7,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class CadMarkCenterCrossPointCommand(MarkingCommandArgs markingCommandArgs_0) : CadMarkingCommand(markingCommandArgs_0)
+    public class CadMarkCenterCrossPointCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkingCommand(markingCommandArgs0)
     {
         public override void Execute()
         {

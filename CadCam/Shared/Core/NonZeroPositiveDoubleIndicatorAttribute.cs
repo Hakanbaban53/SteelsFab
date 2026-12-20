@@ -2,7 +2,7 @@ using System;
 
 namespace SteelsCAM.CadCam
 {
-    public class NonZeroPositiveDoubleIndicatorAttribute : Attribute
+    public sealed class NonZeroPositiveDoubleIndicatorAttribute : Attribute
     {
     }
 }

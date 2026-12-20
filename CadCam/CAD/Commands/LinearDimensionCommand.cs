@@ -541,7 +541,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private void method_18(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private static void method_18(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
             if (dimensionToolV7_1.ShapeParam is HorizontalDimensionParameter)
             {

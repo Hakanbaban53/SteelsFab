@@ -18,16 +18,16 @@ namespace SteelsCAM.CadCam.Command
         {
         }
 
-        public CornerToEdgeConnectionStrategyInput(ConnectionStrategyInput connectionStrategyInput_0)
+        public CornerToEdgeConnectionStrategyInput(ConnectionStrategyInput connectionStrategyInput0)
         {
-            CamShape1 = connectionStrategyInput_0.CamShape1;
-            CamShape2 = connectionStrategyInput_0.CamShape2;
-            Point1 = connectionStrategyInput_0.Point1;
-            Point2 = connectionStrategyInput_0.Point2;
-            ConnectingResult1 = connectionStrategyInput_0.ConnectingResult1;
-            ConnectingResult2 = connectionStrategyInput_0.ConnectingResult2;
-            LineOffset = connectionStrategyInput_0.LineOffset;
-            CamCanvas = connectionStrategyInput_0.CamCanvas;
+            CamShape1 = connectionStrategyInput0.CamShape1;
+            CamShape2 = connectionStrategyInput0.CamShape2;
+            Point1 = connectionStrategyInput0.Point1;
+            Point2 = connectionStrategyInput0.Point2;
+            ConnectingResult1 = connectionStrategyInput0.ConnectingResult1;
+            ConnectingResult2 = connectionStrategyInput0.ConnectingResult2;
+            LineOffset = connectionStrategyInput0.LineOffset;
+            CamCanvas = connectionStrategyInput0.CamCanvas;
         }
     }
 }

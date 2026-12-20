@@ -9,7 +9,7 @@ using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.Data.Providers
 {
-    public class MaterialDataProvider
+    public static class MaterialDataProvider
     {
         private static MaterialDataSet data;
         private static bool useInch;

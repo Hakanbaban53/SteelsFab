@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    DrawObjParam.Points[DrawObjParam.Points.Count() - 1] = value;
+                    DrawObjParam.Points[DrawObjParam.Points.Length - 1] = value;
                 }
             }
         }
@@ -97,12 +97,12 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public Edge(IDrawObject idrawObject_1)
+        public Edge(IDrawObject idrawObject1)
         {
             Id = Guid.NewGuid().ToString();
             IsAdded = false;
-            BoundingRectangle = idrawObject_1.GetBoundingRect();
-            DrawObject = idrawObject_1;
+            BoundingRectangle = idrawObject1.GetBoundingRect();
+            DrawObject = idrawObject1;
         }
 
         public void SwapDirection()

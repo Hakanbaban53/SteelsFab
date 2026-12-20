@@ -1001,8 +1001,8 @@ namespace SteelsCAM.Tests
                 DXFImportExportExtended exporter = new(CommonEnums.eMeasurementUnit.MM);
                 string legacy = Path.Combine(directory.FullName, "legacy.DXF");
                 File.WriteAllText(legacy, "previous drawing");
-                Assert.False(exporter.SaveInOldFormat(drawing, legacy));
-                Assert.False(exporter.Save_old(drawing, legacy));
+                Assert.False(DXFImportExportExtended.SaveInOldFormat(drawing, legacy));
+                Assert.False(DXFImportExportExtended.SaveOld(drawing, legacy));
                 Assert.Equal("previous drawing", File.ReadAllText(legacy));
 
                 string saved = Path.Combine(directory.FullName, "saved.DXF");
@@ -1334,7 +1334,7 @@ namespace SteelsCAM.Tests
             blocks.addBlock(block);
 
             DXFLibrary.Insert insert = new("ROTATED", 0, 0, 0, 0, 0, 1, 1, 1, -90);
-            InsertTool insertTool = Assert.IsType<InsertTool>(DXFImportExportExtended.DrawInsertDXF(insert, blocks, bool_0: false));
+            InsertTool insertTool = Assert.IsType<InsertTool>(DXFImportExportExtended.DrawInsertDXF(insert, blocks, bool0: false));
             LineTool line = Assert.IsType<LineTool>(Assert.Single(insertTool.InsertParam.InsertObjects));
 
             Assert.Equal(0, line.LineParam.StartPoint.XWhole, 8);

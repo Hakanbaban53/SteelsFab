@@ -18,11 +18,11 @@ using SteelsCAM.CadCam.CAM.Sheets;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class MoveCommand : BaseCommand
+    public class MoveCommand : BaseCommand, IDisposable
     {
         private class Class2078
         {
-            private UnitPoint unitPoint_0 = default;
+            private UnitPoint unitPoint_0;
 
             private double double_0;
 
@@ -96,9 +96,6 @@ namespace SteelsCAM.CadCam.Command
         private readonly EventHandler eventHandler_2;
 
         private EventHandler eventHandler_3;
-
-        private readonly BackgroundWorker backgroundWorker_0 = new();
-
         private UnitPoint unitPoint_3 = new(0.0, 0.0);
 
         private UnitPoint unitPoint_4 = new(0.0, 0.0);
@@ -252,21 +249,21 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public MoveCommand(CommonEnums.eCommandType eCommandType_1)
+        public MoveCommand(CommonEnums.eCommandType eCommandType1)
         {
             CaptureSnapPoint = true;
             CommandParam = new MoveParameter();
-            ParentCommandType = eCommandType_1;
+            ParentCommandType = eCommandType1;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public MoveCommand(CommonEnums.eCommandType eCommandType_1, UcDrawingInputControlBase ucDrawingInputControlBase_1)
+        public MoveCommand(CommonEnums.eCommandType eCommandType1, UcDrawingInputControlBase ucDrawingInputControlBase1)
         {
             CommandParam = new MoveParameter();
-            ParentCommandType = eCommandType_1;
+            ParentCommandType = eCommandType1;
             CanCompleteExecution = true;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-            ucDrawingInputControlBase_0 = ucDrawingInputControlBase_1;
+            ucDrawingInputControlBase_0 = ucDrawingInputControlBase1;
         }
 
         public override void Execute()
@@ -430,7 +427,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (method_6())
                 {
-                    CurrentCanvas.SetCommand(new RotateCommand(bool_4: true));
+                    CurrentCanvas.SetCommand(new RotateCommand(bool4: true));
                     CurrentCanvas.SetCursor(CommonEnums.CursorType.Rotate);
                     return;
                 }
@@ -525,7 +522,7 @@ namespace SteelsCAM.CadCam.Command
                 unitPoint_8 = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, unitPoint_8, null);
             }
             _ = CurrentCanvas.MCommandHelper.HandleMouseMoveForMoveQuick(unitPoint_8);
-            UpdateGuideLine(bool_3: false, unitPoint_8);
+            UpdateGuideLine(bool3: false, unitPoint_8);
         }
 
         private void method_2(Key key_0)
@@ -587,7 +584,7 @@ namespace SteelsCAM.CadCam.Command
             double_ = dialogInputV.Angle;
             num = dialogInputV.Double_2;
             double num2 = ConversionHelper.DegressToRadians(double_);
-            unitPoint_9 = HitUtil.LineEndpointFloating(originPoint, num2, num, bool_0: false);
+            unitPoint_9 = HitUtil.LineEndpointFloating(originPoint, num2, num, bool0: false);
             RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(CurrentCanvas.MCommandHelper.LstCopy);
             UnitPoint unitPoint_10 = unitPoint_9 - new UnitPoint(boundingRectangle2.Left, boundingRectangle2.Top);
             CurrentCanvas.MCommandHelper.LstCopy.ForEach(idrawObject_0 =>
@@ -604,8 +601,8 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> copyOfCAMShapes = CurrentCanvas.MCommandHelper.CopyOfCAMShapes;
             _ = CommandParam.MousePoint;
             double rotationAngle = CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, shadowCopyOfCAMShapes, rotationAngle, unitPoint_1, bool_0: false);
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, copyOfCAMShapes, rotationAngle, unitPoint_2, bool_0: false);
+            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, shadowCopyOfCAMShapes, rotationAngle, unitPoint_1, bool0: false);
+            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, copyOfCAMShapes, rotationAngle, unitPoint_2, bool0: false);
         }
 
         private void method_5()
@@ -615,7 +612,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle = rotationAngle;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.ShadowRotationReferencePoint = unitPoint_1;
             CurrentCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint = unitPoint_2;
-            UpdateGuideLine(bool_3: false, MousePoint);
+            UpdateGuideLine(bool3: false, MousePoint);
         }
 
         private bool method_6()
@@ -760,7 +757,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_9()
+        private static bool method_9()
         {
             return true;
         }
@@ -776,12 +773,12 @@ namespace SteelsCAM.CadCam.Command
         private void method_12()
         {
             double num = LineHelper.LineAngleR(unitPoint_3, unitPoint_4, 0.0);
-            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(unitPoint_3, num, 1.0, bool_0: false);
+            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(unitPoint_3, num, 1.0, bool0: false);
             while (LineHelper.IsPointInLine(unitPoint_3, unitPoint_4, unitPoint_, CommonConstants.PointTolerance))
             {
                 method_8(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, unitPoint_);
                 unitPoint_3 = unitPoint_;
-                unitPoint_ = HitUtil.LineEndpointFloating(unitPoint_3, num, 1.0, bool_0: false);
+                unitPoint_ = HitUtil.LineEndpointFloating(unitPoint_3, num, 1.0, bool0: false);
             }
         }
 
@@ -800,6 +797,11 @@ namespace SteelsCAM.CadCam.Command
                 CommandParam.MousePoint = unitPoint_8;
             }
             return unitPoint_8;
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

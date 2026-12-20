@@ -260,7 +260,7 @@ namespace SteelsCAM.CadCam
                 num3 = 90.0;
             }
             double dimensionTailLineLength = GetDimensionTailLineLength();
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(num3), dimensionTailLineLength, bool_0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpoint(MousePoint, ConversionHelper.DegressToRadians(num3), dimensionTailLineLength, bool0: false);
             List<UnitPoint> list2 = [unitPoint2, MousePoint, unitPoint];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list2));
             list.Add(polyLine);

@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDisplayName("SweepAngle")]
         public double SweepAngle => GetSweep(StartAngle, EndAngle, Direction);
 
-        public bool FitInside => true;
+        public static bool FitInside => true;
 
         public CurveParameter(UnitPoint centerPoint, double radius, double startAngle, double endAngle)
         {
@@ -217,22 +217,22 @@ namespace SteelsCAM.CadCam
             mEndPoint = AnglePoint(endAngle);
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
             double num;
             num = ConversionHelper.DegressToRadians(0.0);
             double startAngle = StartAngle;
             _ = EndAngle;
-            if (pointtochange == 1)
+            if (pointToChange == 1)
             {
                 Radius = PointHelper.Distance(CenterPoint, point);
             }
-            if (pointtochange == 2)
+            if (pointToChange == 2)
             {
                 startAngle = StartAngle = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
                 StartPoint = AnglePoint(startAngle);
             }
-            if (pointtochange == 3)
+            if (pointToChange == 3)
             {
                 double num3 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, point, num));
                 EndPoint = AnglePoint(num3);
@@ -262,7 +262,7 @@ namespace SteelsCAM.CadCam
             return CircleHelper.PointOnCircle(CenterPoint, Radius, ConversionHelper.DegressToRadians(angle));
         }
 
-        public double PointToAngle(UnitPoint CenterPoint, UnitPoint Point)
+        public static double PointToAngle(UnitPoint CenterPoint, UnitPoint Point)
         {
             return ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(CenterPoint, Point, ConversionHelper.DegressToRadians(0.0)));
         }
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam
             (EpExtendedDistance, SpExtendedDistance) = (SpExtendedDistance, EpExtendedDistance);
         }
 
-        public double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
+        public static double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
         {
             double num = 360.0;
             if (start == end)

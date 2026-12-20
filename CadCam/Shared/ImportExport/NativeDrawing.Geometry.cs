@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam
             shape.mIsParent = true;
             shape.mShowNodePoint = true;
             OperationInfo operation = new(CommonEnums.eOperationMode.Cutting);
-            operation.Mode = operation.ToOperationMode(entity.Color.Index);
+            operation.Mode = OperationInfo.ToOperationMode(entity.Color.Index);
             shape.mOperationMode = operation;
             const string markingPrefix = "MarkGroupId|";
             string comment = DxfExportCompatibility.GetDxfComment(entity);

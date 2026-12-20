@@ -5,7 +5,7 @@ namespace SteelsCAM.Data
 {
     public class MachineMaster
     {
-        public string TableName => "MachineMaster";
+        public static string TableName => "MachineMaster";
         public string SortBy { get; set; } = "MachineType";
         public int MachineId { get; set; }
         public string MachineType { get; set; }

@@ -27,10 +27,10 @@ namespace SteelsCAM.CadCam
 
         public override bool IsCloseShape => false;
 
-        public static CurveTool GetCurve(CurveParameter curveParameter_0)
+        public static CurveTool GetCurve(CurveParameter curveParameter0)
         {
-            CurveTool curveTool = new(curveParameter_0);
-            curveParameter_0.CloneExtraPropertiesTo(curveTool.CurveParam);
+            CurveTool curveTool = new(curveParameter0);
+            curveParameter0.CloneExtraPropertiesTo(curveTool.CurveParam);
             return curveTool;
         }
 

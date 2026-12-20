@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam
 {
-    public class SnapPointHelper
+    public static class SnapPointHelper
     {
         internal static bool smethod_0(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_2 = 5.0)
         {
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Line)
                 {
                     LineTool lineTool = idrawObject_1 as LineTool;
-                    UnitPoint unitPoint4 = LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, bool_0: false);
+                    UnitPoint unitPoint4 = LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, unitPoint, bool0: false);
                     return !lineTool.PointInObject(icanvas_0, unitPoint4) ? UnitPoint.Empty : unitPoint4;
                 }
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc)
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Polygon)
                     {
                         PolygonTool polygonTool = idrawObject_1 as PolygonTool;
-                        List<UnitPoint> list_ = [.. polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Count() - 1)];
+                        List<UnitPoint> list_ = [.. polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1)];
                         return smethod_25(list_, unitPoint, unitPoint2, icanvas_0.CoOrdinateSys.GetHitWidth());
                     }
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Rectangle)
@@ -110,8 +110,8 @@ namespace SteelsCAM.CadCam
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc)
                 {
                     ArcTool arcTool = idrawObject_1 as ArcTool;
-                    UnitPoint unitPoint2 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool_0: false);
-                    UnitPoint unitPoint3 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool_0: true);
+                    UnitPoint unitPoint2 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: false);
+                    UnitPoint unitPoint3 = HitUtil.TangentPointOnCircle(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, unitPoint, bool0: true);
                     return PointHelper.Distance(unitPoint_0, unitPoint2).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint3))
                         ? unitPoint2
                         : unitPoint3;
@@ -121,8 +121,8 @@ namespace SteelsCAM.CadCam
                     if (idrawObject_1.ObjectType == CommonEnums.eShape.Circle)
                     {
                         CircleTool circleTool = idrawObject_1 as CircleTool;
-                        UnitPoint unitPoint4 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool_0: false);
-                        UnitPoint unitPoint5 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool_0: true);
+                        UnitPoint unitPoint4 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: false);
+                        UnitPoint unitPoint5 = HitUtil.TangentPointOnCircle(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, unitPoint, bool0: true);
                         return PointHelper.Distance(unitPoint_0, unitPoint4).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint5))
                             ? unitPoint4
                             : unitPoint5;
@@ -136,8 +136,8 @@ namespace SteelsCAM.CadCam
                     return UnitPoint.Empty;
                 }
                 Arc3Tool arc3Tool = idrawObject_1 as Arc3Tool;
-                UnitPoint unitPoint6 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool_0: false);
-                UnitPoint unitPoint7 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool_0: true);
+                UnitPoint unitPoint6 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool0: false);
+                UnitPoint unitPoint7 = HitUtil.TangentPointOnCircle(arc3Tool.Arc3Param.CenterPoint, arc3Tool.Arc3Param.Radius, unitPoint, bool0: true);
                 return PointHelper.Distance(unitPoint_0, unitPoint6).LessOrEqualsInPrecision4(PointHelper.Distance(unitPoint_0, unitPoint7))
                     ? unitPoint6
                     : unitPoint7;
@@ -156,7 +156,7 @@ namespace SteelsCAM.CadCam
             if (idrawObject_1.ObjectType == CommonEnums.eShape.Line)
             {
                 LineTool lineTool = idrawObject_1 as LineTool;
-                UnitPoint unitPoint = LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, endPoint, bool_0: false);
+                UnitPoint unitPoint = LineHelper.NearestPointOnLine(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, endPoint, bool0: false);
                 return !lineTool.PointInObject(icanvas_0, unitPoint) ? UnitPoint.Empty : unitPoint;
             }
             if (idrawObject_1.ObjectType == CommonEnums.eShape.Arc)
@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Polygon)
                 {
                     PolygonTool polygonTool = idrawObject_1 as PolygonTool;
-                    List<UnitPoint> list_ = [.. polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Count() - 1)];
+                    List<UnitPoint> list_ = [.. polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1)];
                     return smethod_25(list_, endPoint, endPoint, icanvas_0.CoOrdinateSys.GetHitWidth());
                 }
                 if (idrawObject_1.ObjectType == CommonEnums.eShape.Rectangle)
@@ -263,7 +263,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Line && item.ObjectType == CommonEnums.eShape.Ellipse)
                     {
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(item as EllipseTool, idrawObject_0, bool_0: false, bool_1: true);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(item as EllipseTool, idrawObject_0, bool0: false, bool1: true);
                         if (intersectionPoint != null && intersectionPoint.Count != 0)
                         {
                             list.AddRange(intersectionPoint);
@@ -329,7 +329,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc && item.ObjectType == CommonEnums.eShape.Ellipse)
                     {
-                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(item as EllipseTool, idrawObject_0, bool_0: true, bool_1: true);
+                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(item as EllipseTool, idrawObject_0, bool0: true, bool1: true);
                         if (intersectionPoint2 != null && intersectionPoint2.Count != 0)
                         {
                             list.AddRange(intersectionPoint2);
@@ -371,7 +371,7 @@ namespace SteelsCAM.CadCam
                         {
                             if ((idrawObject_0.ObjectType == CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3) && item.ObjectType == CommonEnums.eShape.Ellipse)
                             {
-                                List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(item as EllipseTool, idrawObject_0, bool_0: true, bool_1: true);
+                                List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(item as EllipseTool, idrawObject_0, bool0: true, bool1: true);
                                 if (intersectionPoint3 != null && intersectionPoint3.Count != 0)
                                 {
                                     list.AddRange(intersectionPoint3);
@@ -425,7 +425,7 @@ namespace SteelsCAM.CadCam
                             }
                             else if (idrawObject_0.ObjectType == CommonEnums.eShape.Circle && item.ObjectType == CommonEnums.eShape.Ellipse)
                             {
-                                List<UnitPoint> intersectionPoint4 = EllipseHelper.GetIntersectionPoint(item as EllipseTool, idrawObject_0, bool_0: false, bool_1: true);
+                                List<UnitPoint> intersectionPoint4 = EllipseHelper.GetIntersectionPoint(item as EllipseTool, idrawObject_0, bool0: false, bool1: true);
                                 if (intersectionPoint4 != null && intersectionPoint4.Count != 0)
                                 {
                                     list.AddRange(intersectionPoint4);
@@ -473,7 +473,7 @@ namespace SteelsCAM.CadCam
                                     }
                                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && item.ObjectType == CommonEnums.eShape.Ellipse)
                                     {
-                                        List<UnitPoint> intersectionPoint5 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, item, bool_0: true, bool_1: true);
+                                        List<UnitPoint> intersectionPoint5 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, item, bool0: true, bool1: true);
                                         if (intersectionPoint5 != null && intersectionPoint5.Count != 0)
                                         {
                                             list.AddRange(intersectionPoint5);
@@ -481,7 +481,7 @@ namespace SteelsCAM.CadCam
                                     }
                                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && item.ObjectType == CommonEnums.eShape.Line)
                                     {
-                                        List<UnitPoint> intersectionPoint6 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, item, bool_0: true, bool_1: false);
+                                        List<UnitPoint> intersectionPoint6 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, item, bool0: true, bool1: false);
                                         if (intersectionPoint6 != null && intersectionPoint6.Count != 0)
                                         {
                                             list.AddRange(intersectionPoint6);
@@ -489,7 +489,7 @@ namespace SteelsCAM.CadCam
                                     }
                                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && (item.ObjectType == CommonEnums.eShape.Arc || item.ObjectType == CommonEnums.eShape.Arc2 || item.ObjectType == CommonEnums.eShape.Arc3))
                                     {
-                                        List<UnitPoint> intersectionPoint7 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, item, bool_0: true, bool_1: true);
+                                        List<UnitPoint> intersectionPoint7 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, item, bool0: true, bool1: true);
                                         if (intersectionPoint7 != null && intersectionPoint7.Count != 0)
                                         {
                                             list.AddRange(intersectionPoint7);
@@ -497,7 +497,7 @@ namespace SteelsCAM.CadCam
                                     }
                                     else if (idrawObject_0.ObjectType == CommonEnums.eShape.Ellipse && item.ObjectType == CommonEnums.eShape.Circle)
                                     {
-                                        List<UnitPoint> intersectionPoint8 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, item, bool_0: true, bool_1: false);
+                                        List<UnitPoint> intersectionPoint8 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, item, bool0: true, bool1: false);
                                         if (intersectionPoint8 != null && intersectionPoint8.Count != 0)
                                         {
                                             list.AddRange(intersectionPoint8);
@@ -638,12 +638,12 @@ namespace SteelsCAM.CadCam
         internal static UnitPoint smethod_9(double double_2, double double_3, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             List<UnitPoint> list = [];
-            UnitPoint unitPoint = CircleHelper.PointOnCircle(unitPoint_0, double_3, double_2, bool_0: true);
+            UnitPoint unitPoint = CircleHelper.PointOnCircle(unitPoint_0, double_3, double_2, bool0: true);
             if (unitPoint != UnitPoint.Empty)
             {
                 list.Add(unitPoint);
             }
-            unitPoint = CircleHelper.PointOnCircle(unitPoint_0, double_3, double_2 + 180.0, bool_0: true);
+            unitPoint = CircleHelper.PointOnCircle(unitPoint_0, double_3, double_2 + 180.0, bool0: true);
             if (unitPoint != UnitPoint.Empty)
             {
                 list.Add(unitPoint);
@@ -669,7 +669,7 @@ namespace SteelsCAM.CadCam
                 int nextIndex = ShapeHelper.GetNextIndex(i, list_0.Count);
                 UnitPoint unitPoint_2 = list_0[i];
                 UnitPoint unitPoint_3 = list_0[nextIndex];
-                UnitPoint unitPoint = LineHelper.NearestPointOnLine(unitPoint_2, unitPoint_3, unitPoint_0, bool_0: false);
+                UnitPoint unitPoint = LineHelper.NearestPointOnLine(unitPoint_2, unitPoint_3, unitPoint_0, bool0: false);
                 if (LineHelper.IsPointInLine(unitPoint_2, unitPoint_3, unitPoint, double_2))
                 {
                     list.Add(unitPoint);

@@ -29,9 +29,9 @@ namespace SteelsCAM.CadCam
 
         public override int MaxDrawingPoints => 100;
 
-        public SplineTool(SplineParameter splineParameter_0)
+        public SplineTool(SplineParameter splineParameter0)
         {
-            ShapeParam = new SplineParameter(splineParameter_0);
+            ShapeParam = new SplineParameter(splineParameter0);
         }
 
         public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
@@ -74,10 +74,10 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, SplineParam.SplinePoints, closed: false);
+            Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, SplineParam.SplinePoints, closed: false);
             if (IsSelected)
             {
-                Display.Instance.DrawConnectedPoints(target, target.DisplayBrush.ErrorBrush, Avalonia.Media.DashStyle.Dash, strokeWidth, SplineParam.ControlPoints, closed: false);
+                Display.DrawConnectedPoints(target, DisplayBrushes.ErrorBrush, Avalonia.Media.DashStyle.Dash, strokeWidth, SplineParam.ControlPoints, closed: false);
             }
         }
 
@@ -180,7 +180,7 @@ namespace SteelsCAM.CadCam
             return new SpLine(SplineParam.Degree, SplineParam.KnotVector, list, "0", SplineParam.Weights);
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             List<UnitPoint> points = CurvePoints;
             for (int i = 0; i < points.Count; i++)
@@ -236,21 +236,21 @@ namespace SteelsCAM.CadCam
 
         private List<UnitPoint> CurvePoints => SplineParam.SplinePoints.Count == 0 ? SplineParam.ControlPoints : SplineParam.SplinePoints;
 
-        public static SplineTool GetSpline(SplineParameter splineParameter_0)
+        public static SplineTool GetSpline(SplineParameter splineParameter0)
         {
-            return new SplineTool(splineParameter_0);
+            return new SplineTool(splineParameter0);
         }
 
-        public static List<IDrawObject> GetLines(UnitPoint[] unitPoint_0)
+        public static List<IDrawObject> GetLines(UnitPoint[] unitPoint0)
         {
             List<IDrawObject> list = [];
-            if (unitPoint_0.Length < 2)
+            if (unitPoint0.Length < 2)
             {
                 return list;
             }
-            for (int i = 1; i < unitPoint_0.Length; i++)
+            for (int i = 1; i < unitPoint0.Length; i++)
             {
-                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint_0[i - 1], unitPoint_0[i])));
+                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0[i - 1], unitPoint0[i])));
             }
             return list;
         }

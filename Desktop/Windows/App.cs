@@ -19,7 +19,7 @@ using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.Desktop
 {
-    public sealed class App : Application
+    internal sealed class App : Application, IDisposable
     {
         private Mutex instanceMutex;
         private DesktopArguments startup;
@@ -231,6 +231,11 @@ namespace SteelsCAM.Desktop
             byte[] bytes = new byte[checked((int)stream.Length)];
             stream.ReadExactly(bytes);
             return Assembly.Load(bytes);
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

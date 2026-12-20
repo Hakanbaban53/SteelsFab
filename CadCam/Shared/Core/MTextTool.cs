@@ -31,9 +31,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = new MTextParameter(mtextParameter_0);
         }
 
-        public static MTextTool GetMText(MTextParameter mtextParameter_0)
+        public static MTextTool GetMText(MTextParameter mtextParameter0)
         {
-            return new MTextTool(mtextParameter_0);
+            return new MTextTool(mtextParameter0);
         }
 
         public override string GetInfoAsString()
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
             int num = 0;
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
-                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), PointToCheck))
+                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
                     }
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam
                 MTextParam.FontSize, 1, MTextParam.Angle, "0", OperationMode.ToColorCode());
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             throw new Exception("The method or operation is not implemented.");
         }

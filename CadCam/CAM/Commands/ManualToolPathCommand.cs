@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseDown)
                 {
-                    ManualCuttingOrder_MouseDown(mousePoint);
+                    ManualCuttingOrderMouseDown(mousePoint);
                     CurrentOperationStatus = CommandEnums.CommandStatus.ManualCuttingOrder;
                 }
                 if (CaptureSnapPoint)
@@ -30,23 +30,23 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public void ManualCuttingOrder_MouseDown(UnitPoint unitPoint_1)
+        public void ManualCuttingOrderMouseDown(UnitPoint unitPoint1)
         {
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             if (wPFCamCanvas.MCurrentShape != CommonEnums.eShape.LeadInLeadOut)
             {
                 return;
             }
-            ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1, bool_0: false, bool_1: true);
+            ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint1, bool_0: false, bool_1: true);
             if (@class == null)
             {
                 return;
             }
-            unitPoint_1 = @class.UnitPoint_0;
+            unitPoint1 = @class.UnitPoint_0;
             bool boolean_ = @class.Boolean_0;
             IDrawObject iDrawObject_ = @class.IDrawObject_0;
             CAMShapeTool cAMShapeTool_ = @class.CAMShapeTool_0;
-            int num = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, unitPoint_1);
+            int num = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, unitPoint1);
             if (num < 0 && @class.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId)
             {
                 LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindSlicingLeadPoint(@class.CAMShapeTool_0);
@@ -60,12 +60,12 @@ namespace SteelsCAM.CadCam.Command
             bool flag;
             if (num < 0)
             {
-                flag = (!method_0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(iDrawObject_, cAMShapeTool_, unitPoint_1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, null, unitPoint_1);
+                flag = (!method_0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(iDrawObject_, cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, null, unitPoint1);
             }
             else
             {
                 LeadPoint leadPoint2 = wPFCamCanvas.ToolPath[num];
-                flag = (!method_0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.OriginalDrawObject, cAMShapeTool_, unitPoint_1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint_1);
+                flag = (!method_0(@class)) ? LeadHelper.SetLeadPointManuallyAsPerSequence(leadPoint2.OriginalDrawObject, cAMShapeTool_, unitPoint1, wPFCamCanvas, boolean_) : method_1(wPFCamCanvas, @class.CAMShapeTool_0, leadPoint2, unitPoint1);
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             wPFCamCanvas.DoInvalidate();
@@ -76,12 +76,12 @@ namespace SteelsCAM.CadCam.Command
             LeadHelper.smethod_5();
         }
 
-        private bool method_0(ShapeFinder.Class2133 class2133_0)
+        private static bool method_0(ShapeFinder.Class2133 class2133_0)
         {
             return class2133_0.CAMShapeTool_0.CommoncutGroupId != CommonConstants.DefaultCommonCutGroupId && !class2133_0.Boolean_0 && !CutEdgeNotCutEdgeHelper.smethod_2(class2133_0.IDrawObject_0 as CloseShapeTool);
         }
 
-        private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, LeadPoint leadPoint_0, UnitPoint unitPoint_1)
+        private static bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, LeadPoint leadPoint_0, UnitPoint unitPoint_1)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();

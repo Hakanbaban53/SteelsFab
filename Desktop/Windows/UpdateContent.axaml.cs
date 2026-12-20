@@ -10,7 +10,7 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop
 {
-    internal partial class UpdateContent : UserControl
+    internal partial class UpdateContent : UserControl, IDisposable
     {
         private readonly UpdateClient client;
         private readonly string target;
@@ -74,7 +74,7 @@ namespace SteelsCAM.Desktop
             SetStatus("CheckingForUpdates", Text("UpdateServerHint"));
             try
             {
-                availableUpdate = await client.CheckAsync(ProductIdentity.Version, target, cancellationToken: cancellation.Token);
+                availableUpdate = await client.CheckAsync(ProductIdentity.Version, target, cancellationToken: cancellation.Token).ConfigureAwait(false);
                 if (availableUpdate == null)
                 {
                     SetStatus("NoUpdatesAvailable", string.Format(CultureInfo.CurrentUICulture, Text("UpToDateDetails"), ProductIdentity.Version));
@@ -128,7 +128,7 @@ namespace SteelsCAM.Desktop
             try
             {
                 string directory = ApplicationPaths.DefaultOutputDirectory("Updates");
-                downloadedPackage = await client.DownloadAsync(availableUpdate, directory, cancellation.Token);
+                downloadedPackage = await client.DownloadAsync(availableUpdate, directory, cancellation.Token).ConfigureAwait(false);
                 InstallButton.IsVisible = true;
                 SetStatus("UpdateDownloaded", downloadedPackage);
             }
@@ -187,6 +187,11 @@ namespace SteelsCAM.Desktop
             cancellation?.Cancel();
             cancellation?.Dispose();
             base.OnDetachedFromVisualTree(e);
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

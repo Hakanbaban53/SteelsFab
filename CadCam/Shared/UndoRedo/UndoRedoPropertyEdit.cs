@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private bool method_0(IModel imodel_0)
         {
-            IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId));
+            IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
             if (drawObject != null)
             {
                 drawObject.ShapeParam = _oldShapeParam;
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private bool method_1(IModel imodel_0)
         {
-            IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId));
+            IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
             if (drawObject != null)
             {
                 drawObject.ShapeParam = _newShapeParam;

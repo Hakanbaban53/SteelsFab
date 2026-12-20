@@ -29,9 +29,9 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
 
-        public void DeleteLead(UnitPoint unitPoint_1)
+        public void DeleteLead(UnitPoint unitPoint1)
         {
-            MousePoint = unitPoint_1;
+            MousePoint = unitPoint1;
             CamCanvas wPFCamCanvas = (CamCanvas)CurrentCanvas;
             if (wPFCamCanvas.CurrentShape != CommonEnums.eShape.LeadInLeadOut)
             {

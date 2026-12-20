@@ -398,7 +398,7 @@ namespace SteelsCAM.CadCam
     }
 
     [ProtoContract(SkipConstructor = true)]
-    public partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers_0, bool bool_0) : ICanvasLayer
+    public partial class DrawingLayer(CommonEnums.CanvasLayers canvasLayers0, bool bool0) : ICanvasLayer
     {
         [ProtoMember(1)]
         private readonly string mstrId = Guid.NewGuid().ToString();
@@ -422,16 +422,16 @@ namespace SteelsCAM.CadCam
         private HashSet<IDrawObject> _SelectedObjects = [];
 
         [ProtoMember(8)]
-        private readonly bool _CanSuspendResumeRTreeUpdate = bool_0;
+        private readonly bool _CanSuspendResumeRTreeUpdate = bool0;
 
         [ProtoMember(9)]
-        private bool _CanUpdate = bool_0;
+        private bool _CanUpdate = bool0;
 
         [ProtoMember(10)]
         private bool _isSelectionDirty;
 
         [ProtoMember(11)]
-        private readonly CommonEnums.CanvasLayers _Type = canvasLayers_0;
+        private readonly CommonEnums.CanvasLayers _Type = canvasLayers0;
 
         [ProtoMember(12, AsReference = true)]
         private List<IDrawObject> _guideObjects = [];

@@ -20,11 +20,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             set;
         }
 
-        public CompareLineData(IDrawObject idrawObject_1, int int_1, double double_2, double double_3)
-            : base(idrawObject_1, int_1)
+        public CompareLineData(IDrawObject idrawObject1, int int1, double double2, double double3)
+            : base(idrawObject1, int1)
         {
-            Length = double_2;
-            Angle = double_3;
+            Length = double2;
+            Angle = double3;
         }
     }
 }

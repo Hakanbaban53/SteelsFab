@@ -2,9 +2,9 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class CommonConstants
+    public static class CommonConstants
     {
-        public class NestedJobSubDirectories
+        public static class NestedJobSubDirectories
         {
             public const string PDF = "PDF";
 
@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             public const string MPG = "MPG";
         }
 
-        public class FileExtension
+        public static class FileExtension
         {
             public const string DXF = ".DXF";
 
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
         }
 
-        public class MachineTypes
+        public static class MachineTypes
         {
             public const string Plasma = "PLASMA";
 
@@ -84,13 +84,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
             public const string FIB3000 = "FIB3000";
 
-            public static bool IsLaserMachine(string string_0)
+            public static bool IsLaserMachine(string string0)
             {
-                if (string.IsNullOrEmpty(string_0))
+                if (string.IsNullOrEmpty(string0))
                 {
                     return false;
                 }
-                return string_0.ToUpperInvariant() switch
+                return string0.ToUpperInvariant() switch
                 {
                     "FIB210" or "FIB3000" => true,
                     _ => false,
@@ -158,9 +158,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static double MeetTolerance = 0.1;
 
-        public static double PointTolerance = 0.0;
+        public static double PointTolerance;
 
-        public static double ResolveTolerance = 0.0;
+        public static double ResolveTolerance;
 
         public static double CheckCloseShapeTolerance = 0.5;
 
@@ -212,9 +212,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 984.25 : 25000.0;
         }
 
-        public static void SetMMScan(CommonEnums.eMeasurementUnit eMeasurementUnit_0)
+        public static void SetMMScan(CommonEnums.eMeasurementUnit eMeasurementUnit0)
         {
-            MMScan = (eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.MM) ? 1.0 : 0.03937;
+            MMScan = (eMeasurementUnit0 == CommonEnums.eMeasurementUnit.MM) ? 1.0 : 0.03937;
         }
 
         public static void Initialize()
@@ -222,9 +222,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             IsRulerVisibleOnStartup = Configuration.GetConfiguration().IsRulerVisible;
         }
 
-        public static void Update(CommonEnums.eMeasurementUnit eMeasurementUnit_0)
+        public static void Update(CommonEnums.eMeasurementUnit eMeasurementUnit0)
         {
-            if (eMeasurementUnit_0 == CommonEnums.eMeasurementUnit.INCH)
+            if (eMeasurementUnit0 == CommonEnums.eMeasurementUnit.INCH)
             {
                 smethod_2();
             }

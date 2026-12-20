@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
                 bool bool_5 = wpfcamCanvas_0.MultiSheetFileNames.Count > 1;
                 string string_3 = GenerateFileNameToSave(wpfcamCanvas_0, string_1, int_0, bool_5, "dxf", sheetInfo_0);
                 method_3(wpfcamCanvas_0, string_3);
-            }, bool_0: true);
+            }, bool0: true);
             Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }

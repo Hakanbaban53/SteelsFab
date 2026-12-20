@@ -378,7 +378,7 @@ namespace SteelsCAM.CadCam.Command
             return dimensionType_0;
         }
 
-        private bool method_14(UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private static bool method_14(UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
             double num = LineHelper.LineAngle(unitPoint_5, unitPoint_6);
             double double_ = (num + 90.0 + 360.0) % 360.0;
@@ -401,7 +401,7 @@ namespace SteelsCAM.CadCam.Command
             return flag && flag2;
         }
 
-        private bool method_15(IDrawObject idrawObject_2)
+        private static bool method_15(IDrawObject idrawObject_2)
         {
             if (idrawObject_2 == null)
             {
@@ -414,7 +414,7 @@ namespace SteelsCAM.CadCam.Command
             };
         }
 
-        private void method_16(ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5)
+        private static void method_16(ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5)
         {
             if (unitPoint_4.YWhole > unitPoint_5.YWhole)
             {
@@ -545,7 +545,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private void method_20(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_6)
+        private static void method_20(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_6)
         {
             if (dimensionToolV7_1.ShapeParam is RadiusDimensionParameter)
             {

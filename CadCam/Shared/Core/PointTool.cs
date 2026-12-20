@@ -29,15 +29,15 @@ namespace SteelsCAM.CadCam
 
         public override int MaxDrawingPoints => 1;
 
-        public PointTool(PointParameter pointParameter_0)
+        public PointTool(PointParameter pointParameter0)
         {
             isPointAsLine = pointRadius <= CommonConstants.MMScan * 0.3;
-            ShapeParam = new PointParameter(pointParameter_0);
+            ShapeParam = new PointParameter(pointParameter0);
         }
 
-        public static PointTool GetPoint(PointParameter pointParameter_0)
+        public static PointTool GetPoint(PointParameter pointParameter0)
         {
-            return new PointTool(pointParameter_0);
+            return new PointTool(pointParameter0);
         }
 
         public IDrawObject GetIDrawForCAM()
@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam
             {
                 UnitPoint unitPoint_ = new(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole);
                 UnitPoint unitPoint_2 = new(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole);
-                Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, unitPoint_, unitPoint_2);
+                Display.DrawLine(target, lineBrush, strokeStyle, strokeWidth, unitPoint_, unitPoint_2);
                 return;
             }
             Avalonia.Point center = CanvasContour.ToContourPoint(PointParam.Point);
@@ -114,7 +114,7 @@ namespace SteelsCAM.CadCam
             return new DXFLibrary.Point("0", PointParam.X, PointParam.Y, PointParam.Thickness, OperationMode.ToColorCode());
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             sr.Write("G01 X" + Math.Round(ShapeParam.Points[0].X, 1) + " Y" + Math.Round(ShapeParam.Points[0].Y, 1) + " \n");
         }

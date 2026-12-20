@@ -27,7 +27,7 @@ namespace SteelsCAM.Desktop
         private Task ShowPrintPreview(PrintControlView preview)
         {
             preview.Classes.Add("touch");
-            return ShowWorkspaceDialog(preview, preview.PreviewLabel, handler => preview.Finished += handler,
+            return ShowWorkspaceDialog(preview, PrintControlView.PreviewLabel, handler => preview.Finished += handler,
                 focus: null, width: 760, canDismiss: () => preview.CanDismiss);
         }
 
@@ -55,7 +55,7 @@ namespace SteelsCAM.Desktop
             try
             {
                 await ShowWorkspaceDialog(content, dialog.Title, handler =>
-                    dialog.Closed += (_, _) => handler(), focus: null, width: 700);
+                    dialog.Closed += (_, _) => handler(), focus: null, width: 700).ConfigureAwait(false);
             }
             finally
             {
@@ -79,7 +79,7 @@ namespace SteelsCAM.Desktop
                 {
                     form.Init();
                     form.FocusSelection();
-                }, width: 560);
+                }, width: 560).ConfigureAwait(false);
         }
 
         private Task ShowRadiusSlotInput(RadiusSlotInput form)
@@ -100,7 +100,7 @@ namespace SteelsCAM.Desktop
                 {
                     finish = handler;
                     form.Finished += handler;
-                }, form.FocusCancel, width: 620);
+                }, form.FocusCancel, width: 620).ConfigureAwait(false);
             }
             finally
             {
@@ -114,7 +114,7 @@ namespace SteelsCAM.Desktop
             DialogHelper.ApplyLocalizedResources(form, "frminputdialogv2");
             form.UseTouchLayout();
             await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frminputdialogv2.Title"),
-                handler => form.Finished += handler, form.FocusConfirmation, width: 460, compact: true);
+                handler => form.Finished += handler, form.FocusConfirmation, width: 460, compact: true).ConfigureAwait(false);
             return form.Accepted;
         }
 
@@ -126,7 +126,7 @@ namespace SteelsCAM.Desktop
         private Task ShowRemnantSavePreview(RemnantSavePreview preview)
         {
             preview.Classes.Add("touch");
-            return ShowWorkspaceDialog(preview, preview.Title, handler => preview.Finished += handler,
+            return ShowWorkspaceDialog(preview, RemnantSavePreview.Title, handler => preview.Finished += handler,
                 preview.FocusClose, width: 750, canDismiss: preview.TryDismiss);
         }
 
@@ -172,11 +172,11 @@ namespace SteelsCAM.Desktop
             Action finish = null;
             try
             {
-                await ShowWorkspaceDialog(form, form.Title, handler =>
+                await ShowWorkspaceDialog(form, LoopSettingForm.Title, handler =>
                 {
                     finish = handler;
                     form.Finished += handler;
-                }, form.FocusCancel, width: 400, compact: true);
+                }, form.FocusCancel, width: 400, compact: true).ConfigureAwait(false);
             }
             finally
             {
@@ -187,7 +187,7 @@ namespace SteelsCAM.Desktop
         private async Task<Result> ShowWorkspaceMessage(string text, string title, Buttons buttons, IconKind icon)
         {
             DialogMessage message = new(text, buttons, icon, noIsCancel: true);
-            await ShowWorkspaceMessage(message, title ?? ProductIdentity.Name);
+            await ShowWorkspaceMessage(message, title ?? ProductIdentity.Name).ConfigureAwait(false);
             return message.Outcome == Result.None ? message.CloseResult : message.Outcome;
         }
 
@@ -368,7 +368,7 @@ namespace SteelsCAM.Desktop
             surface.Children.Add(layer);
             try
             {
-                await completion.Task;
+                await completion.Task.ConfigureAwait(false);
             }
             finally
             {

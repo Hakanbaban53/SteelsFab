@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class CuttingPathStrategyCommand(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_1) : BaseCommand
+    public class CuttingPathStrategyCommand(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode1) : BaseCommand
     {
         [CompilerGenerated]
         private sealed class Class952
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private readonly CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0 = cuttingPathStragtegyMode_1;
+        private readonly CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0 = cuttingPathStragtegyMode1;
 
         public override void Execute()
         {

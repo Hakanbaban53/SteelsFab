@@ -15,8 +15,8 @@ namespace SteelsCAM.Appearance
         internal uint Hover => dark ? 0x304662u : 0xE6EFFAu;
         internal uint Selected => dark ? 0x314E72u : 0xD7E7FCu;
         internal uint Accent => dark ? 0x8CC1FFu : 0x175CB2u;
-        internal uint AccentFill => 0x2454B9u;
-        internal uint OnAccent => 0xFFFFFFu;
+        internal static uint AccentFill => 0x2454B9u;
+        internal static uint OnAccent => 0xFFFFFFu;
         internal uint Canvas => dark ? 0x10161Fu : 0xF7F9FCu;
         internal uint Sheet => dark ? 0x1B2735u : 0xEDF2F8u;
         internal uint PreviewSheet => dark ? 0x667F99u : 0x9BAEC1u;

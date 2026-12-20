@@ -45,24 +45,24 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public Envelope(int int_0, int int_1, int int_2, int int_3)
+        public Envelope(int int0, int int1, int int2, int int3)
         {
-            X1 = int_0;
-            Y1 = int_1;
-            X2 = int_2;
-            Y2 = int_3;
+            X1 = int0;
+            Y1 = int1;
+            X2 = int2;
+            Y2 = int3;
         }
 
-        public Envelope(double double_4, double double_5, double double_6, double double_7)
+        public Envelope(double double4, double double5, double double6, double double7)
         {
-            X1 = double_4;
-            Y1 = double_5;
-            X2 = double_6;
-            Y2 = double_7;
+            X1 = double4;
+            Y1 = double5;
+            X2 = double6;
+            Y2 = double7;
         }
 
-        public Envelope(Envelope envelope_0)
-            : this(envelope_0.X1, envelope_0.Y1, envelope_0.X2, envelope_0.Y2)
+        public Envelope(Envelope envelope0)
+            : this(envelope0.X1, envelope0.Y1, envelope0.X2, envelope0.Y2)
         {
         }
 
@@ -102,12 +102,12 @@ namespace SteelsCAM.CadCam
             return double_4 <= X2 + double_6 && double_5 <= Y2 + double_6;
         }
 
-        public void Offset(double double_4, double double_5)
+        public void Offset(double double4, double double5)
         {
-            X1 += double_4;
-            Y1 += double_5;
-            X2 += double_4;
-            Y2 += double_5;
+            X1 += double4;
+            Y1 += double5;
+            X2 += double4;
+            Y2 += double5;
         }
     }
 }

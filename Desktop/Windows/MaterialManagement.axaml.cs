@@ -261,7 +261,7 @@ namespace SteelsCAM.Desktop
 
         private void method_12(string cuttingType)
         {
-            bool oxy = cuttingType == MaterialTypeDataProvider.MaterialType_CuttingType.Oxy.ToString();
+            bool oxy = cuttingType == MaterialTypeDataProvider.MaterialTypeCuttingType.Oxy.ToString();
             foreach (MaterialGridColumn column in dgvMaterialThickness.Columns.OfType<MaterialGridColumn>())
             {
                 column.IsVisible = column.Field switch
@@ -487,7 +487,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        internal void FinishSession()
+        internal static void FinishSession()
         {
             MaterialDataProvider.FlushDataSet();
             Configuration configuration = Configuration.GetConfiguration();
@@ -515,11 +515,11 @@ namespace SteelsCAM.Desktop
 
         private async void btnConsumableCosts_Click(object sender, RoutedEventArgs e)
         {
-            await PresentConsumableCosts();
+            await PresentConsumableCosts().ConfigureAwait(false);
         }
     }
 
-    public sealed class MaterialGridColumn : DataGridTemplateColumn
+    internal sealed class MaterialGridColumn : DataGridTemplateColumn
     {
         private string field;
         internal IEnumerable<string> Choices { get; set; }

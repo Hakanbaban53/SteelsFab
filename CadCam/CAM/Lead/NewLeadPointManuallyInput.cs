@@ -16,10 +16,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             set => unitPoint_0 = value;
         }
 
-        public NewLeadPointManuallyInput(IDrawObject idrawObject_1, CAMShapeTool camshapeTool_1, List<CAMShapeTool> list_1, LeadPointValidityInput leadPointValidityInput_1, Func<bool> func_1, Configuration configuration_1, UnitPoint unitPoint_1)
-            : base(idrawObject_1, camshapeTool_1, list_1, leadPointValidityInput_1, func_1, configuration_1)
+        public NewLeadPointManuallyInput(IDrawObject idrawObject1, CAMShapeTool camshapeTool1, List<CAMShapeTool> list1, LeadPointValidityInput leadPointValidityInput1, Func<bool> func1, Configuration configuration1, UnitPoint unitPoint1)
+            : base(idrawObject1, camshapeTool1, list1, leadPointValidityInput1, func1, configuration1)
         {
-            MousePoint = unitPoint_1;
+            MousePoint = unitPoint1;
         }
     }
 }

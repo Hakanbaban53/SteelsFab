@@ -4,26 +4,26 @@ using Point = Avalonia.Point;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class GeometryHelper
+    public static class GeometryHelper
     {
-        public static Point GetAnyPointInside(List<Point> list_0)
+        public static Point GetAnyPointInside(List<Point> list0)
         {
-            Point result = list_0[0];
+            Point result = list0[0];
             double double_ = 0.004;
             int num = 1;
             Point point4;
             while (true)
             {
-                if (num <= list_0.Count)
+                if (num <= list0.Count)
                 {
-                    Point point = list_0[num % list_0.Count];
+                    Point point = list0[num % list0.Count];
                     Point point2 = smethod_3(result.X, result.Y, point.X, point.Y);
                     double num2 = smethod_4(result.X, result.Y, point.X, point.Y, 0.0);
                     Point point3 = smethod_2(point2.X, point2.Y, num2 + Math.PI / 2.0, double_, bool_0: false);
-                    if (!smethod_5(list_0, point3))
+                    if (!smethod_5(list0, point3))
                     {
                         point4 = smethod_2(point2.X, point2.Y, num2 - Math.PI / 2.0, double_, bool_0: false);
-                        if (smethod_5(list_0, point4))
+                        if (smethod_5(list0, point4))
                         {
                             break;
                         }

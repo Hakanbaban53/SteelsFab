@@ -74,9 +74,9 @@ namespace SteelsCAM.CadCam
 
     public partial class JoinTool
     {
-        public override void Move(UnitPoint offset)
+        public override void Move(UnitPoint offSet)
         {
-            JointToolParameter.AddOffset(offset);
+            JointToolParameter.AddOffset(offSet);
         }
     }
 }

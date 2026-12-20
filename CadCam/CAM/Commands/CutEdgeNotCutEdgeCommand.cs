@@ -28,9 +28,9 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public CutEdgeNotCutEdgeCommand(bool bool_4)
+        public CutEdgeNotCutEdgeCommand(bool bool4)
         {
-            _IsCutEdgeMode = bool_4;
+            _IsCutEdgeMode = bool4;
             _SelectionMode = CommonEnums.SelectionMode.Edge;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
@@ -84,9 +84,9 @@ namespace SteelsCAM.CadCam.Command
             return _IsCutEdgeMode;
         }
 
-        public void SetSelectionMode(CommonEnums.SelectionMode selectionMode_1)
+        public void SetSelectionMode(CommonEnums.SelectionMode selectionMode1)
         {
-            _SelectionMode = selectionMode_1;
+            _SelectionMode = selectionMode1;
         }
 
         public CommonEnums.SelectionMode GetSelectionMode()
@@ -284,7 +284,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_2(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
         {
-            List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool_0: true);
+            List<IDrawObject> list = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
             if (!((!_IsCutEdgeMode) ? CutEdgeNotCutEdgeHelper.smethod_10(closeShapeTool_0) : CutEdgeNotCutEdgeHelper.smethod_9(closeShapeTool_0)))
             {
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
@@ -339,7 +339,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<IDrawObject> list = closeShapeTool_.CloseShapeParam.DrawingObjects.CloneWithSameId(bool_0: true);
+            List<IDrawObject> list = closeShapeTool_.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
             bool flag = false;
             if (!((!_IsCutEdgeMode) ? CutEdgeNotCutEdgeHelper.smethod_12(drawObject, closeShapeTool_) : CutEdgeNotCutEdgeHelper.smethod_11(drawObject, closeShapeTool_)))
             {
@@ -372,7 +372,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             continue;
                         }
-                        List<IDrawObject> list5 = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId(bool_0: true);
+                        List<IDrawObject> list5 = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
                         if (drawObject.ObjectType == CommonEnums.eShape.Line && (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore || drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider))
                         {
                             List<LineTool> list6 = [.. from lineTool_1 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>()
@@ -393,11 +393,11 @@ namespace SteelsCAM.CadCam.Command
                                     {
                                         if (_IsCutEdgeMode)
                                         {
-                                            lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: false, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
+                                            lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: false, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                                         }
                                         else
                                         {
-                                            lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: false, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                                            lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: false, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                                         }
                                     }
                                 }

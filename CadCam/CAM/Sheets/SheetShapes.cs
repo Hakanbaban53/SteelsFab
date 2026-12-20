@@ -22,27 +22,27 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public SheetShapes(int int_1)
+        public SheetShapes(int int1)
         {
-            SheetID = int_1;
+            SheetID = int1;
             Shapes = [];
         }
 
-        public SheetShapes(int int_1, List<RectangleF> list_1)
+        public SheetShapes(int int1, List<RectangleF> list1)
         {
-            SheetID = int_1;
-            Shapes = list_1;
+            SheetID = int1;
+            Shapes = list1;
         }
 
-        public SheetShapes(int int_1, RectangleF rectangleF_0)
+        public SheetShapes(int int1, RectangleF rectangleF0)
         {
-            SheetID = int_1;
-            Shapes = [rectangleF_0];
+            SheetID = int1;
+            Shapes = [rectangleF0];
         }
 
-        public void Add(RectangleF rectangleF_0)
+        public void Add(RectangleF rectangleF0)
         {
-            Shapes.Add(rectangleF_0);
+            Shapes.Add(rectangleF0);
         }
     }
 }

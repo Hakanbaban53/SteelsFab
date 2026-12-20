@@ -3,11 +3,11 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam
 {
-    public class DimensionHelper
+    public static class DimensionHelper
     {
-        public static List<CompositeDimensionTool> FindAssociatedDimensions(CommonCanvas wpfcommonCanvas_0, IDrawObject idrawObject_0)
+        public static List<CompositeDimensionTool> FindAssociatedDimensions(CommonCanvas wpfcommonCanvas0, IDrawObject idrawObject0)
         {
-            List<CompositeDimensionTool> allDimensionShapes = wpfcommonCanvas_0.GetAllDimensionShapes();
+            List<CompositeDimensionTool> allDimensionShapes = wpfcommonCanvas0.GetAllDimensionShapes();
             if (allDimensionShapes.IsNullOrEmpty())
             {
                 return [];
@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam
             for (int i = 0; i < allDimensionShapes.Count; i++)
             {
                 CompositeDimensionTool dimensionToolV = allDimensionShapes[i];
-                if (dimensionToolV != null && dimensionToolV.IsAssociated(idrawObject_0))
+                if (dimensionToolV != null && dimensionToolV.IsAssociated(idrawObject0))
                 {
                     list.Add(dimensionToolV);
                 }
@@ -24,15 +24,15 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<CompositeDimensionTool> FindAssociatedDimensions(IDrawObject idrawObject_0, List<CompositeDimensionTool> list_0)
+        public static List<CompositeDimensionTool> FindAssociatedDimensions(IDrawObject idrawObject0, List<CompositeDimensionTool> list0)
         {
-            if (idrawObject_0 != null && !list_0.IsNullOrEmpty())
+            if (idrawObject0 != null && !list0.IsNullOrEmpty())
             {
                 List<CompositeDimensionTool> list = [];
-                for (int i = 0; i < list_0.Count; i++)
+                for (int i = 0; i < list0.Count; i++)
                 {
-                    CompositeDimensionTool dimensionToolV = list_0[i];
-                    if (dimensionToolV != null && dimensionToolV.IsAssociated(idrawObject_0))
+                    CompositeDimensionTool dimensionToolV = list0[i];
+                    if (dimensionToolV != null && dimensionToolV.IsAssociated(idrawObject0))
                     {
                         list.Add(dimensionToolV);
                     }

@@ -10,9 +10,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public UnitPointComparer(double double_1)
+        public UnitPointComparer(double double1)
         {
-            double_0 = double_1;
+            double_0 = double1;
         }
 
         public bool Equals(UnitPoint x, UnitPoint y)

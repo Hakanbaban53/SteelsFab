@@ -201,9 +201,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
-            switch (pointtochange)
+            switch (pointToChange)
             {
                 case 1:
                     XRadius = PointHelper.Distance(CenterPoint, point);

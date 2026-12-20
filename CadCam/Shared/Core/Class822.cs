@@ -65,7 +65,7 @@ internal class Class822
             {
                 continue;
             }
-            List<List<IDrawObject>> list2 = ShapeHelper.ArrangeShapesInContinuousOrder([.. list[i]], num, bool_0: true);
+            List<List<IDrawObject>> list2 = ShapeHelper.ArrangeShapesInContinuousOrder([.. list[i]], num, bool0: true);
             if (list2.IsNullOrEmpty())
             {
                 continue;

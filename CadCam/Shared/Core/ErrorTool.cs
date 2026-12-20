@@ -30,16 +30,16 @@ namespace SteelsCAM.CadCam
 
         public override int MaxDrawingPoints => 0;
 
-        public ErrorTool(ErrorParameter errorParameter_0, ErrorToolType errorToolType_1)
+        public ErrorTool(ErrorParameter errorParameter0, ErrorToolType errorToolType1)
         {
-            ShapeParam = new ErrorParameter(errorParameter_0.ShapesToDrawError, errorParameter_0.ShapesToCheckError);
-            ErrorType = errorToolType_1;
+            ShapeParam = new ErrorParameter(errorParameter0.ShapesToDrawError, errorParameter0.ShapesToCheckError);
+            ErrorType = errorToolType1;
         }
 
-        public ErrorTool(ErrorParameter errorParameter_0, ErrorToolType errorToolType_1, bool bool_1)
-            : this(errorParameter_0, errorToolType_1)
+        public ErrorTool(ErrorParameter errorParameter0, ErrorToolType errorToolType1, bool bool1)
+            : this(errorParameter0, errorToolType1)
         {
-            IsFullOverlap = bool_1;
+            IsFullOverlap = bool1;
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
         }
 

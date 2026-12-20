@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             UpdateStartEndPointLocal();
         }
 
-        private void UpdateStartAndEndPointsV2(UnitPoint startPoint, UnitPoint endPoint, UnitPoint offset, ref UnitPoint newstartPoint, ref UnitPoint newendPoint)
+        private static void UpdateStartAndEndPointsV2(UnitPoint startPoint, UnitPoint endPoint, UnitPoint offset, ref UnitPoint newstartPoint, ref UnitPoint newendPoint)
         {
             startPoint += offset;
             endPoint += offset;
@@ -284,7 +284,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             }
         }
 
-        public double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
+        public static double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
         {
             double result = 360.0;
             if (start == end)

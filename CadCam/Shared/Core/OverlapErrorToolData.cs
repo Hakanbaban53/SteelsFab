@@ -22,13 +22,13 @@ namespace SteelsCAM.CadCam
             set => unitPoint_0 = value;
         }
 
-        public OverlapErrorToolData(bool bool_1, UnitPoint unitPoint_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        public OverlapErrorToolData(bool bool1, UnitPoint unitPoint1, IDrawObject idrawObject0, IDrawObject idrawObject1)
             : base(ErrorToolType.Overlapping)
         {
-            IsFullOverlap = bool_1;
-            TargetPoint = unitPoint_1;
-            ShapesToCheck.Add(idrawObject_0);
-            ShapesToCheck.Add(idrawObject_1);
+            IsFullOverlap = bool1;
+            TargetPoint = unitPoint1;
+            ShapesToCheck.Add(idrawObject0);
+            ShapesToCheck.Add(idrawObject1);
         }
     }
 }

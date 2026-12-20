@@ -303,32 +303,32 @@ namespace SteelsCAM.CadCam.Rendering
         private void DrawingCanvasControl_Loaded(object sender, RoutedEventArgs e)
         {
             CanvasD2D.IsReadyForRendering = false;
-            CanvasD2D.RenderFrame -= CanvasD2D_OnRender;
-            CanvasD2D.RenderFrame += CanvasD2D_OnRender;
-            CanvasD2D.OnMouseLeftDown -= CanvasD2D_OnMouseLeftDown;
-            CanvasD2D.OnMouseLeftDown += CanvasD2D_OnMouseLeftDown;
-            CanvasD2D.OnMouseMiddleDown -= CanvasD2D_OnMouseMiddleDown;
-            CanvasD2D.OnMouseMiddleDown += CanvasD2D_OnMouseMiddleDown;
-            CanvasD2D.OnMouseRightDown -= CanvasD2D_OnMouseRightDown;
-            CanvasD2D.OnMouseRightDown += CanvasD2D_OnMouseRightDown;
-            CanvasD2D.OnMouseLeftDownDoubleClick -= CanvasD2D_OnMouseLeftDownDoubleClick;
-            CanvasD2D.OnMouseLeftDownDoubleClick += CanvasD2D_OnMouseLeftDownDoubleClick;
-            CanvasD2D.OnMouseMiddleDownDoubleClick -= CanvasD2D_OnMouseMiddleDownDoubleClick;
-            CanvasD2D.OnMouseMiddleDownDoubleClick += CanvasD2D_OnMouseMiddleDownDoubleClick;
-            CanvasD2D.OnMouseLeftUp -= CanvasD2D_OnMouseLeftUp;
-            CanvasD2D.OnMouseLeftUp += CanvasD2D_OnMouseLeftUp;
-            CanvasD2D.OnMouseMiddleUp -= CanvasD2D_OnMouseMiddleUp;
-            CanvasD2D.OnMouseMiddleUp += CanvasD2D_OnMouseMiddleUp;
-            CanvasD2D.OnMouseRightUp -= CanvasD2D_OnMouseRightUp;
-            CanvasD2D.OnMouseRightUp += CanvasD2D_OnMouseRightUp;
-            CanvasD2D.OnMouseMoveHandle -= CanvasD2D_OnMouseMoveHandle;
-            CanvasD2D.OnMouseMoveHandle += CanvasD2D_OnMouseMoveHandle;
-            CanvasD2D.OnMouseWheelHandle -= CanvasD2D_OnMouseWheelHandle;
-            CanvasD2D.OnMouseWheelHandle += CanvasD2D_OnMouseWheelHandle;
-            CanvasD2D.OnFrameBuffersReleased -= CanvasD2D_OnFrameBuffersReleased;
-            CanvasD2D.OnFrameBuffersReleased += CanvasD2D_OnFrameBuffersReleased;
-            CanvasD2D.OnRenderTargetChanged -= CanvasD2D_OnRenderTargetChanged;
-            CanvasD2D.OnRenderTargetChanged += CanvasD2D_OnRenderTargetChanged;
+            CanvasD2D.RenderFrame -= CanvasD2DOnRender;
+            CanvasD2D.RenderFrame += CanvasD2DOnRender;
+            CanvasD2D.OnMouseLeftDown -= CanvasD2DOnMouseLeftDown;
+            CanvasD2D.OnMouseLeftDown += CanvasD2DOnMouseLeftDown;
+            CanvasD2D.OnMouseMiddleDown -= CanvasD2DOnMouseMiddleDown;
+            CanvasD2D.OnMouseMiddleDown += CanvasD2DOnMouseMiddleDown;
+            CanvasD2D.OnMouseRightDown -= CanvasD2DOnMouseRightDown;
+            CanvasD2D.OnMouseRightDown += CanvasD2DOnMouseRightDown;
+            CanvasD2D.OnMouseLeftDownDoubleClick -= CanvasD2DOnMouseLeftDownDoubleClick;
+            CanvasD2D.OnMouseLeftDownDoubleClick += CanvasD2DOnMouseLeftDownDoubleClick;
+            CanvasD2D.OnMouseMiddleDownDoubleClick -= CanvasD2DOnMouseMiddleDownDoubleClick;
+            CanvasD2D.OnMouseMiddleDownDoubleClick += CanvasD2DOnMouseMiddleDownDoubleClick;
+            CanvasD2D.OnMouseLeftUp -= CanvasD2DOnMouseLeftUp;
+            CanvasD2D.OnMouseLeftUp += CanvasD2DOnMouseLeftUp;
+            CanvasD2D.OnMouseMiddleUp -= CanvasD2DOnMouseMiddleUp;
+            CanvasD2D.OnMouseMiddleUp += CanvasD2DOnMouseMiddleUp;
+            CanvasD2D.OnMouseRightUp -= CanvasD2DOnMouseRightUp;
+            CanvasD2D.OnMouseRightUp += CanvasD2DOnMouseRightUp;
+            CanvasD2D.OnMouseMoveHandle -= CanvasD2DOnMouseMoveHandle;
+            CanvasD2D.OnMouseMoveHandle += CanvasD2DOnMouseMoveHandle;
+            CanvasD2D.OnMouseWheelHandle -= CanvasD2DOnMouseWheelHandle;
+            CanvasD2D.OnMouseWheelHandle += CanvasD2DOnMouseWheelHandle;
+            CanvasD2D.OnFrameBuffersReleased -= CanvasD2DOnFrameBuffersReleased;
+            CanvasD2D.OnFrameBuffersReleased += CanvasD2DOnFrameBuffersReleased;
+            CanvasD2D.OnRenderTargetChanged -= CanvasD2DOnRenderTargetChanged;
+            CanvasD2D.OnRenderTargetChanged += CanvasD2DOnRenderTargetChanged;
             if (CurrentCanvas != null)
             {
                 UpdateSurfaceSettings(CurrentCanvas.ConfigurationSettings);
@@ -337,18 +337,18 @@ namespace SteelsCAM.CadCam.Rendering
             CanvasD2D.IsReadyForRendering = true;
         }
 
-        protected virtual void CanvasD2D_OnFrameBuffersReleased(CanvasRenderTarget renderTarget)
+        protected virtual void CanvasD2DOnFrameBuffersReleased(CanvasRenderTarget renderTarget)
         {
             CanvasD2D.PanImage?.Dispose();
             CanvasD2D.PanImage = null;
         }
 
-        protected virtual void CanvasD2D_OnRenderTargetChanged(CanvasRenderTarget renderTarget)
+        protected virtual void CanvasD2DOnRenderTargetChanged(CanvasRenderTarget renderTarget)
         {
             _IsBitmapRefreshRequired = true;
         }
 
-        protected virtual void CanvasD2D_OnMouseWheelHandle(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseWheelHandle(object sender, EventArgs e)
         {
             MousePoint = new UnitPoint(CanvasD2D.MousePoint.X, CanvasD2D.MousePoint.Y);
             LastMouseWheelPoint = MousePoint;
@@ -356,19 +356,19 @@ namespace SteelsCAM.CadCam.Rendering
             delegateOnMeasurementChange_0?.Invoke();
         }
 
-        protected virtual void CanvasD2D_OnMouseMiddleDownDoubleClick(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseMiddleDownDoubleClick(object sender, EventArgs e)
         {
             FitSurface(CurrentCanvas.GetObjectsForFitToWindow());
             delegateOnMeasurementChange_0?.Invoke();
             DoInvalidate();
         }
 
-        protected virtual void CanvasD2D_OnMouseLeftDownDoubleClick(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseLeftDownDoubleClick(object sender, EventArgs e)
         {
             CurrentCanvas.OnMouseLeftButtonDownDoubleClick(UpdatePointerPosition());
         }
 
-        protected virtual void CanvasD2D_OnMouseMoveHandle(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseMoveHandle(object sender, EventArgs e)
         {
             if (CanvasD2D.IsPanning)
             {
@@ -381,21 +381,21 @@ namespace SteelsCAM.CadCam.Rendering
             delOnMouseMoveHanldle_0?.Invoke(sender, e);
         }
 
-        protected virtual void CanvasD2D_OnMouseMiddleUp(object sender, bool viewChanged)
+        protected virtual void CanvasD2DOnMouseMiddleUp(object sender, bool viewChanged)
         {
             UpdateViewPort();
             _IsBitmapRefreshRequired = viewChanged;
             delegateOnMeasurementChange_0?.Invoke();
         }
 
-        protected virtual void CanvasD2D_OnMouseLeftUp(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseLeftUp(object sender, EventArgs e)
         {
             DrawingGeometry.PointF position = UpdatePointerPosition();
             CurrentCanvas.MousePoint = MousePoint;
             CurrentCanvas.OnMouseLeftButtonUp(position);
         }
 
-        protected virtual void CanvasD2D_OnMouseRightDown(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseRightDown(object sender, EventArgs e)
         {
             if (CurrentCanvas?.CurrentCommand is ZoomCommand zoom)
             {
@@ -404,7 +404,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        protected virtual void CanvasD2D_OnMouseRightUp(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseRightUp(object sender, EventArgs e)
         {
             if (CurrentCanvas?.CurrentCommand is not ZoomCommand)
             {
@@ -423,11 +423,11 @@ namespace SteelsCAM.CadCam.Rendering
             OpenContextMenu?.Invoke();
         }
 
-        protected virtual void CanvasD2D_OnMouseMiddleDown(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseMiddleDown(object sender, EventArgs e)
         {
         }
 
-        protected virtual void CanvasD2D_OnMouseLeftDown(object sender, EventArgs e)
+        protected virtual void CanvasD2DOnMouseLeftDown(object sender, EventArgs e)
         {
             DrawingGeometry.PointF position = UpdatePointerPosition();
             CurrentCanvas.MousePoint = MousePoint;
@@ -441,7 +441,7 @@ namespace SteelsCAM.CadCam.Rendering
             return new DrawingGeometry.PointF(position.X, -position.Y);
         }
 
-        protected virtual void CanvasD2D_OnRender(CanvasRenderTarget renderTarget, DrawingCanvasSurface.Bitmaps bitmaps)
+        protected virtual void CanvasD2DOnRender(CanvasRenderTarget renderTarget, DrawingCanvasSurface.Bitmaps bitmaps)
         {
         }
 
@@ -458,9 +458,9 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        protected bool CreateResourcesIfNeeded(CanvasRenderTarget renderTargetD2D_0)
+        protected bool CreateResourcesIfNeeded(CanvasRenderTarget renderTargetD2D0)
         {
-            if (!renderTargetD2D_0.IsReady)
+            if (!renderTargetD2D0.IsReady)
             {
                 return false;
             }
@@ -496,33 +496,33 @@ namespace SteelsCAM.CadCam.Rendering
             DrawFallbackFrame(target);
         }
 
-        public virtual System.Drawing.Point PointFromScreen(System.Drawing.Point point_0)
+        public virtual System.Drawing.Point PointFromScreen(System.Drawing.Point point0)
         {
-            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2(point_0.X, point_0.Y));
+            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2(point0.X, point0.Y));
             return new System.Drawing.Point((int)canvasPointFromScreenPoint.X, (int)canvasPointFromScreenPoint.Y);
         }
 
-        public virtual Point PointFromScreen(Point point_0)
+        public virtual Point PointFromScreen(Point point0)
         {
-            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2((float)point_0.X, (float)point_0.Y));
+            Vector2 canvasPointFromScreenPoint = CanvasD2D.GetCanvasPointFromScreenPoint(new Vector2((float)point0.X, (float)point0.Y));
             return new Point(canvasPointFromScreenPoint.X, canvasPointFromScreenPoint.Y);
         }
 
-        public virtual System.Drawing.Point PointToScreen(System.Drawing.Point point_0)
+        public virtual System.Drawing.Point PointToScreen(System.Drawing.Point point0)
         {
-            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(point_0.X, point_0.Y));
+            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2(point0.X, point0.Y));
             return new System.Drawing.Point((int)screenPointFromCanvasPoint.X, (int)screenPointFromCanvasPoint.Y);
         }
 
-        public virtual Point PointToScreen(Point point_0)
+        public virtual Point PointToScreen(Point point0)
         {
-            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2((float)point_0.X, (float)point_0.Y));
+            Vector2 screenPointFromCanvasPoint = CanvasD2D.GetScreenPointFromCanvasPoint(new Vector2((float)point0.X, (float)point0.Y));
             return new Point(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y);
         }
 
-        public virtual void FitToWindow(List<IDrawObject> list_0)
+        public virtual void FitToWindow(List<IDrawObject> list0)
         {
-            FitSurface(list_0);
+            FitSurface(list0);
             UpdateViewPort();
             delegateOnMeasurementChange_0?.Invoke();
         }
@@ -544,21 +544,21 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        public virtual void FitToWindow(DrawingGeometry.RectangleF rectangleF_0)
+        public virtual void FitToWindow(DrawingGeometry.RectangleF rectangleF0)
         {
-            CanvasD2D.SetFitToWindow(rectangleF_0);
+            CanvasD2D.SetFitToWindow(rectangleF0);
             UpdateViewPort();
             delegateOnMeasurementChange_0?.Invoke();
         }
 
-        public virtual void UpdateFromConfigurationSettings(Configuration configuration_0)
+        public virtual void UpdateFromConfigurationSettings(Configuration configuration0)
         {
             if (CanvasD2D != null)
             {
-                UpdateSurfaceSettings(configuration_0);
+                UpdateSurfaceSettings(configuration0);
                 if (CanvasD2D.CanvasRenderTarget.IsReady)
                 {
-                    InitializeDisplayBrushes(configuration_0);
+                    InitializeDisplayBrushes(configuration0);
                     CurrentCanvas.DataModel.ActiveLayer.IsDirty = true;
                 }
             }
@@ -614,9 +614,9 @@ namespace SteelsCAM.CadCam.Rendering
             return CanvasD2D.ViewScale;
         }
 
-        public virtual void Zoom(float float_0, float float_1, float float_2 = 40f)
+        public virtual void Zoom(float float0, float float1, float float2 = 40f)
         {
-            CanvasD2D.Zoom(float_0, float_1, float_2);
+            CanvasD2D.Zoom(float0, float1, float2);
             UpdateViewPort();
             delegateOnMeasurementChange_0?.Invoke();
             DoInvalidate();
@@ -628,11 +628,11 @@ namespace SteelsCAM.CadCam.Rendering
             Zoom(pointer.X, pointer.Y, zoomIn ? 40f : -40f);
         }
 
-        protected RectangleF CalculateViewportForPan(UnitPoint unitPoint_2, out RectangleF rectangleF_0, bool allowRotation = true)
+        protected RectangleF CalculateViewportForPan(UnitPoint unitPoint2, out RectangleF rectangleF0, bool allowRotation = true)
         {
             _ = CanvasD2D.UpdateViewPort();
             RectangleF viewPort = CanvasD2D.ViewPort;
-            Vector2 vector = new((float)unitPoint_2.XWhole, (float)unitPoint_2.YWhole);
+            Vector2 vector = new((float)unitPoint2.XWhole, (float)unitPoint2.YWhole);
             float num = vector.X - viewPort.Width;
             float halfHeight = allowRotation ? viewPort.Width : viewPort.Height;
             float num2 = vector.Y - halfHeight;
@@ -643,7 +643,7 @@ namespace SteelsCAM.CadCam.Rendering
             float width = Math.Abs(screenPointFromCanvasPoint.X - screenPointFromCanvasPoint2.X);
             float height = Math.Abs(screenPointFromCanvasPoint.Y - screenPointFromCanvasPoint2.Y);
             RectangleF result = new(screenPointFromCanvasPoint.X, screenPointFromCanvasPoint.Y, width, height);
-            rectangleF_0 = new RectangleF(num, 0f - num4, num3 - num, num4 - num2);
+            rectangleF0 = new RectangleF(num, 0f - num4, num3 - num, num4 - num2);
             return result;
         }
 
@@ -672,9 +672,9 @@ namespace SteelsCAM.CadCam.Rendering
                 context => selection.Draw(context, brush, strokeWidth), EdgeMode.Antialias);
         }
 
-        public void SetCursor(CommonEnums.CursorType cursorType_0)
+        public void SetCursor(CommonEnums.CursorType cursorType0)
         {
-            CanvasD2D.SetCursor(cursorType_0);
+            CanvasD2D.SetCursor(cursorType0);
         }
 
         public virtual void ResetToNew()

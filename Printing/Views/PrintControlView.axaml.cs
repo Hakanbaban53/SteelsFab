@@ -26,22 +26,22 @@ namespace SteelsCAM.Printing.Views
         public event Action Finished;
         public bool CanDismiss => _viewModel?.IsBusy != true;
 
-        public string PreviewLabel => LocalizedText.Get("PrintPreview.WindowTitle");
-        public string FitPreviewLabel => LocalizedText.Get("PrintPreview.FitPreview");
-        public string PrinterLabel => LocalizedText.Get("PrintPreview.PrinterAndPaper");
-        public string PrinterChoiceLabel => LocalizedText.Get("PrintPreview.Printer");
-        public string PaperChoiceLabel => LocalizedText.Get("PrintPreview.PaperSize");
-        public string OrientationChoiceLabel => LocalizedText.Get("PrintPreview.Orientation");
-        public string PrinterErrorLabel => LocalizedText.Get("PrintPreview.PrinterSettingsError");
-        public string ScaleLabel => LocalizedText.Get("PrintPreview.PrintScale");
-        public string ActualSizeLabel => LocalizedText.Get("PrintPreview.PrintAtActualSize");
-        public string FitPaperLabel => LocalizedText.Get("PrintPreview.FitToPaper");
-        public string ApplyLabel => LocalizedText.Get("Common.Apply");
-        public string PageNumbersLabel => LocalizedText.Get("PrintPreview.PrintPageNumbers");
-        public string LoadingLabel => LocalizedText.Get("PrintPreview.Loading");
-        public string CloseLabel => LocalizedText.Get("PrintPreview.Close");
-        public string SendingToPrinterLabel => LocalizedText.Get("PrintPreview.SendingToPrinter");
-        public string PrintLabel => LocalizedText.Get("PrintPreview.Print");
+        public static string PreviewLabel => LocalizedText.Get("PrintPreview.WindowTitle");
+        public static string FitPreviewLabel => LocalizedText.Get("PrintPreview.FitPreview");
+        public static string PrinterLabel => LocalizedText.Get("PrintPreview.PrinterAndPaper");
+        public static string PrinterChoiceLabel => LocalizedText.Get("PrintPreview.Printer");
+        public static string PaperChoiceLabel => LocalizedText.Get("PrintPreview.PaperSize");
+        public static string OrientationChoiceLabel => LocalizedText.Get("PrintPreview.Orientation");
+        public static string PrinterErrorLabel => LocalizedText.Get("PrintPreview.PrinterSettingsError");
+        public static string ScaleLabel => LocalizedText.Get("PrintPreview.PrintScale");
+        public static string ActualSizeLabel => LocalizedText.Get("PrintPreview.PrintAtActualSize");
+        public static string FitPaperLabel => LocalizedText.Get("PrintPreview.FitToPaper");
+        public static string ApplyLabel => LocalizedText.Get("Common.Apply");
+        public static string PageNumbersLabel => LocalizedText.Get("PrintPreview.PrintPageNumbers");
+        public static string LoadingLabel => LocalizedText.Get("PrintPreview.Loading");
+        public static string CloseLabel => LocalizedText.Get("PrintPreview.Close");
+        public static string SendingToPrinterLabel => LocalizedText.Get("PrintPreview.SendingToPrinter");
+        public static string PrintLabel => LocalizedText.Get("PrintPreview.Print");
 
         public IReadOnlyList<KeyValuePair<PageOrientation, string>> Orientations { get; } =
         [
@@ -60,7 +60,7 @@ namespace SteelsCAM.Printing.Views
             base.OnLoaded(e);
             if (_viewModel != null)
             {
-                await _viewModel.InitializePreviewAsync();
+                await _viewModel.InitializePreviewAsync().ConfigureAwait(false);
             }
         }
 
@@ -101,7 +101,7 @@ namespace SteelsCAM.Printing.Views
             if (!_changingSelection && _viewModel is { IsBusy: false }
                 && PrinterChoice.SelectedItem is PrintDestination printer && printer.FullName != _viewModel.CurrentPrinter?.FullName)
             {
-                await _viewModel.ApplyPrinterOptions(printer);
+                await _viewModel.ApplyPrinterOptions(printer).ConfigureAwait(false);
                 RestorePrinterSelection();
             }
         }
@@ -111,7 +111,7 @@ namespace SteelsCAM.Printing.Views
             if (!_changingSelection && _viewModel is { IsBusy: false }
                 && PaperChoice.SelectedItem is PrintPaper paper && paper != _viewModel.CurrentPaper)
             {
-                await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, paper: paper);
+                await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, paper: paper).ConfigureAwait(false);
                 RestorePrinterSelection();
             }
         }
@@ -122,7 +122,7 @@ namespace SteelsCAM.Printing.Views
                 && OrientationChoice.SelectedItem is KeyValuePair<PageOrientation, string> choice
                 && choice.Key != _viewModel.PageOrientation)
             {
-                await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, orientation: choice.Key);
+                await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, orientation: choice.Key).ConfigureAwait(false);
                 RestorePrinterSelection();
             }
         }

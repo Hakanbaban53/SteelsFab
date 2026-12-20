@@ -12,9 +12,9 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public UndoRedoCommand(CommonEnums.eCommandType eCommandType_1)
+        public UndoRedoCommand(CommonEnums.eCommandType eCommandType1)
         {
-            ParentCommandType = eCommandType_1;
+            ParentCommandType = eCommandType1;
         }
 
         public override void Execute()

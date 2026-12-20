@@ -13,13 +13,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LiloPointOnShape = new UnitPoint(0.0, 0.0);
         }
 
-        public OriginLeadPoint(UnitPoint unitPoint_0)
+        public OriginLeadPoint(UnitPoint unitPoint0)
         {
-            ChangeOrigin(unitPoint_0);
+            ChangeOrigin(unitPoint0);
         }
 
-        public OriginLeadPoint(LeadPoint leadPoint_0)
-            : base(leadPoint_0)
+        public OriginLeadPoint(LeadPoint leadPoint0)
+            : base(leadPoint0)
         {
         }
 
@@ -98,13 +98,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        public void ChangeOrigin(UnitPoint unitPoint_0)
+        public void ChangeOrigin(UnitPoint unitPoint0)
         {
-            LeadInPoint = unitPoint_0;
-            LeadOutPoint = unitPoint_0;
-            LiPointOnShape = unitPoint_0;
-            LoPointOnShape = unitPoint_0;
-            LiloPointOnShape = unitPoint_0;
+            LeadInPoint = unitPoint0;
+            LeadOutPoint = unitPoint0;
+            LiPointOnShape = unitPoint0;
+            LoPointOnShape = unitPoint0;
+            LiloPointOnShape = unitPoint0;
         }
 
         protected override LeadPoint CloneMember()

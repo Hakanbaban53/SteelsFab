@@ -63,29 +63,29 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public DoubleProperty(TextBox textBox_1)
+        public DoubleProperty(TextBox textBox1)
         {
-            TextBox = textBox_1;
+            TextBox = textBox1;
             Status = CommandEnums.InputPropertyStatus.Unlocked;
         }
 
-        protected void OnPropertyChanged(string string_0)
+        protected void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
-        public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus_1)
+        public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus1)
         {
-            Status = inputPropertyStatus_1;
+            Status = inputPropertyStatus1;
         }
 
-        public virtual void SetValue(double double_1)
+        public virtual void SetValue(double double1)
         {
-            if (Status == CommandEnums.InputPropertyStatus.Unlocked && double.IsFinite(double_1))
+            if (Status == CommandEnums.InputPropertyStatus.Unlocked && double.IsFinite(double1))
             {
                 // Keep the model value at drawing precision. The input converter controls
                 // the three-decimal display and must not round the geometry itself.
-                Value = double_1;
+                Value = double1;
             }
         }
 

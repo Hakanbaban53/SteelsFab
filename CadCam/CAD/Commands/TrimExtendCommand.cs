@@ -100,13 +100,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 foreach (LineTool item3 in ilist_0)
                 {
-                    if (trimOperationArgs.Data.OriginalLines.ContainsKey(item3))
+                    if (!trimOperationArgs.Data.OriginalLines.TryAdd(item3, unitPoint_1))
                     {
                         _ = trimOperationArgs.Data.OriginalLines.Remove(item3);
-                    }
-                    else
-                    {
-                        trimOperationArgs.Data.OriginalLines.Add(item3, unitPoint_1);
                     }
                 }
                 return true;
@@ -150,7 +146,7 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint unitPoint2 = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
                 if (unitPoint2 == UnitPoint.Empty)
                 {
-                    UnitPoint unitPoint3 = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool_0: true, bool_1: false);
+                    UnitPoint unitPoint3 = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: false);
                     if (!(unitPoint3 == UnitPoint.Empty))
                     {
                         lineParameter2.ExtendLineToPoint(unitPoint3);

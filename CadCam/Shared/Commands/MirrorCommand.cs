@@ -10,11 +10,11 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class MirrorCommand(CommonEnums.eFlipType eFlipType_1) : BaseCommand
+    public class MirrorCommand(CommonEnums.eFlipType eFlipType1) : BaseCommand
     {
         private EventHandler eventHandler_0;
 
-        private readonly CommonEnums.eFlipType eFlipType_0 = eFlipType_1;
+        private readonly CommonEnums.eFlipType eFlipType_0 = eFlipType1;
 
         public event EventHandler OnManualNestingPartRotated
         {
@@ -218,7 +218,7 @@ namespace SteelsCAM.CadCam.Command
                     item.OffsettedPart.UpdateMeasurementsAndLocation();
                 }
             }
-            CurrentCanvas.MCommandHelper.HandleFlipForCAMWithoutIntersection(list, eFlipType_1);
+            CanvasCommandHelper.HandleFlipForCAMWithoutIntersection(list, eFlipType_1);
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];

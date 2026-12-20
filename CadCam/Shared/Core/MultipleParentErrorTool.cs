@@ -11,9 +11,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public static MultipleParentErrorTool GetErrorTool(MultipleParentErrorParameter multipleParentErrorParameter_0)
+        public static MultipleParentErrorTool GetErrorTool(MultipleParentErrorParameter multipleParentErrorParameter0)
         {
-            return new MultipleParentErrorTool(multipleParentErrorParameter_0);
+            return new MultipleParentErrorTool(multipleParentErrorParameter0);
         }
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam
             }
             foreach (IDrawObject errorDrawingObject in MultipleParentErrorParameter.ErrorDrawingObjects)
             {
-                errorDrawingObject.DrawShapeDx(target, canvas, target.DisplayBrush.ErrorBrush, strokeStyle, strokeWidth);
+                errorDrawingObject.DrawShapeDx(target, canvas, DisplayBrushes.ErrorBrush, strokeStyle, strokeWidth);
             }
         }
 

@@ -9,7 +9,7 @@ using SteelsCAM.CadCam.Command;
 
 namespace SteelsCAM.CadCam.CAM.Nesting
 {
-    public class NestingTaskContext
+    public class NestingTaskContext : IDisposable
     {
         public class NestingCompletedEventArgument : EventArgs
         {
@@ -31,20 +31,20 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
             public bool IsOutOfSheet { get; set; }
 
-            public NestingCompletedEventArgument(object object_1, Stopwatch stopwatch_1)
+            public NestingCompletedEventArgument(object object1, Stopwatch stopwatch1)
             {
-                AddedCamShapes = object_1;
-                StopWatch = stopwatch_1;
+                AddedCamShapes = object1;
+                StopWatch = stopwatch1;
             }
         }
 
-        public delegate void NestingProgressChangeHandler(double double_0, string string_0, string string_1);
+        public delegate void NestingProgressChangeHandler(double double0, string string0, string string1);
 
         public delegate void NestingCancellationHandler();
 
-        public delegate void NestingExceptionHandler(Exception exception_0);
+        public delegate void NestingExceptionHandler(Exception exception0);
 
-        public delegate void NestingCompletionHandler(NestingCompletedEventArgument nestingCompletedEventArgument_0);
+        public delegate void NestingCompletionHandler(NestingCompletedEventArgument nestingCompletedEventArgument0);
 
         private readonly CancellationTokenSource cancellationTokenSource_0 = new();
 
@@ -71,8 +71,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         private Action action_1;
 
         private Action action_2;
-        [CompilerGenerated]
-        private readonly bool bool_0;
 
         [field: CompilerGenerated]
         public Task NestingTask
@@ -320,14 +318,14 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             while ((object)action != action2);
         }
 
-        public NestingTaskContext(TaskScheduler taskScheduler_1)
+        public NestingTaskContext(TaskScheduler taskScheduler1)
         {
             CancellationToken = cancellationTokenSource_0.Token;
         }
 
-        public void StartNestingTask(Action action_5)
+        public void StartNestingTask(Action action5)
         {
-            Start(Task.Factory.StartNew(action_5, CancellationToken));
+            Start(Task.Factory.StartNew(action5, CancellationToken));
         }
 
         internal void StartNestingTaskAsync(Func<Task> action)
@@ -345,15 +343,15 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             ReportProgress(0.0, "", CommonFunction.GetUIMessageByCurrentSettingLanguage("NESTING_PROGRESS_PLEASE_WAIT"));
         }
 
-        public void ReportProgress(double double_0, string string_0, string string_1)
+        public void ReportProgress(double double0, string string0, string string1)
         {
-            if (Debugger.IsAttached && double_0 > 100.0)
+            if (Debugger.IsAttached && double0 > 100.0)
             {
                 Debugger.Break();
             }
-            if (!(double_0 > 100.0) && nestingProgressChangeHandler_0 != null)
+            if (!(double0 > 100.0) && nestingProgressChangeHandler_0 != null)
             {
-                method_10(double_0, string_0, string_1);
+                method_10(double0, string0, string1);
             }
         }
 
@@ -456,9 +454,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             RemoveAllEvents();
         }
 
-        public static void Dispose(NestingTaskContext nestingTaskContext_0)
+        public static void Dispose(NestingTaskContext nestingTaskContext0)
         {
-            nestingTaskContext_0?.Dispose();
+            nestingTaskContext0?.Dispose();
         }
 
         private void method_11()

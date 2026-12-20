@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         {
         }
 
-        public UcDrawLineInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        public UcDrawLineInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
             InitializeComponent();
             SetLanguangeDictionary();
@@ -160,17 +160,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                     }
                     if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool0: false);
                     }
                     else if (Length.Status == CommandEnums.InputPropertyStatus.Locked && Angle.Status == CommandEnums.InputPropertyStatus.Unlocked)
                     {
                         Angle.SetValue(LineHelper.LineAngle(StartPoint.Point, mousePoint));
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool0: false);
                     }
                     else if (Length.Status == CommandEnums.InputPropertyStatus.Unlocked && Angle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
                         Length.SetValue(PointHelper.Distance(StartPoint.Point, mousePoint));
-                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(StartPoint.Point, ConversionHelper.DegressToRadians(Angle.Value), Length.Value, bool0: false);
                     }
                     else
                     {

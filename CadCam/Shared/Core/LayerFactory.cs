@@ -2,7 +2,7 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam
 {
-    public class LayerFactory
+    public static class LayerFactory
     {
         public static LayerGeometryBase CreateLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
         {

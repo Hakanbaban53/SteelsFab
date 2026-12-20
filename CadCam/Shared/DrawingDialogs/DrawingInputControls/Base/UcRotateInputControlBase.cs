@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 unitPointProperty_0 = value;
-                OnPropertyChanged("ReferencePoint");
+                OnPropertyChanged(nameof(ReferencePoint));
             }
         }
 
@@ -25,56 +25,56 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 doubleProperty_0 = value;
-                OnPropertyChanged("Angle");
+                OnPropertyChanged(nameof(Angle));
             }
         }
 
-        protected virtual bool CanMoveFocusFromReferencePointX(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromReferencePointX(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromReferencePointY(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromReferencePointY(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !ReferencePoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromAngle(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromAngle(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (Angle.Status == CommandEnums.InputPropertyStatus.Unlocked || Angle.Status == CommandEnums.InputPropertyStatus.Locked) && !Angle.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual void OnReferencePointXLostFocus(TextBox textBox_0)
+        protected virtual void OnReferencePointXLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 ReferencePoint.UpdatePointX();
             }
         }
 
-        protected virtual void OnReferencePointYLostFocus(TextBox textBox_0)
+        protected virtual void OnReferencePointYLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 ReferencePoint.UpdatePointY();
             }
         }
 
-        protected virtual void OnAngleLostFocus(TextBox textBox_0)
+        protected virtual void OnAngleLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 Angle.UpdateValue();
             }

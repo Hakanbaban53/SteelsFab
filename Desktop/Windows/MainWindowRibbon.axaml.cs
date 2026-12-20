@@ -69,7 +69,7 @@ namespace SteelsCAM.Desktop
             try
             {
                 TopLevel topLevel = TopLevel.GetTopLevel(this);
-                if (topLevel?.Launcher is { } launcher && await launcher.LaunchUriAsync(new Uri(url)))
+                if (topLevel?.Launcher is { } launcher && await launcher.LaunchUriAsync(new Uri(url)).ConfigureAwait(false))
                 {
                     return;
                 }

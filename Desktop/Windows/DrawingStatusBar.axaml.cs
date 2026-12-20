@@ -6,7 +6,7 @@ using Avalonia.Interactivity;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class DrawingStatusBar : UserControl
+    internal partial class DrawingStatusBar : UserControl
     {
         private const double SingleRowHeight = 34;
         private bool commandCanCancel;

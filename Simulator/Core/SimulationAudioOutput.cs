@@ -208,7 +208,7 @@ namespace SteelsCAM.Simulator
                 public uint Maximum, Length, Prebuffer, Minimum, FragmentSize;
             }
 
-            [DllImport(Library, CharSet = CharSet.Ansi)]
+            [DllImport(Library, CharSet = CharSet.Unicode)]
             private static extern nint pa_simple_new(nint server, string client, int direction, nint device, string stream,
                 in SampleSpec format, nint channelMap, in BufferAttributes attributes, out int error);
 

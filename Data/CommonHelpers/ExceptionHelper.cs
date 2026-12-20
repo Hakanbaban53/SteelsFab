@@ -7,9 +7,9 @@ using SteelsCAM.Data;
 
 namespace CommonHelpers
 {
-    public class ExceptionHelper
+    public static class ExceptionHelper
     {
-        public static void LogError(Exception exception_0)
+        public static void LogError(Exception exception0)
         {
             try
             {
@@ -22,7 +22,7 @@ namespace CommonHelpers
                 }
                 using FileStream stream = new(text2, FileMode.Create, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
-                string value = smethod_0(exception_0);
+                string value = smethod_0(exception0);
                 streamWriter.Write(value);
                 streamWriter.Flush();
                 streamWriter.Close();

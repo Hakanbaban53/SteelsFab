@@ -30,47 +30,47 @@ namespace DXFLibrary
             data_0 = new Data(0, CommonEnums.eDXFSections.BLOCK.ToString());
         }
 
-        public Block(string string_3)
-            : base(string_3)
+        public Block(string string3)
+            : base(string3)
         {
         }
 
-        public void AddEntity(Entity entity_0)
+        public void AddEntity(Entity entity0)
         {
             if (data.Count == 0)
             {
-                _ = elements.Add(entity_0);
+                _ = elements.Add(entity0);
             }
             else
             {
-                elements.Insert(elements.Count - 1, entity_0);
+                elements.Insert(elements.Count - 1, entity0);
             }
         }
 
-        public void SetLayer(string string_3)
+        public void SetLayer(string string3)
         {
-            LayerName = string_3;
+            LayerName = string3;
             int num = method_9(8);
             if (num > -1)
             {
                 data.RemoveAt(num);
-                data.Insert(num, new Data(8, string_3));
+                data.Insert(num, new Data(8, string3));
             }
             else
             {
-                _ = data.Add(new Data(8, string_3));
+                _ = data.Add(new Data(8, string3));
             }
         }
 
-        public void SetName(string string_3)
+        public void SetName(string string3)
         {
-            BlockName = string_3;
-            AddReplace(2, string_3);
+            BlockName = string3;
+            AddReplace(2, string3);
         }
 
-        public void SetHandle(string string_3)
+        public void SetHandle(string string3)
         {
-            AddReplace(5, string_3);
+            AddReplace(5, string3);
         }
 
         public static Block ReadBlock(Block block, Reader reader)

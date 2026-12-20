@@ -65,37 +65,37 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public UnitPointProperty(TextBox textBox_2, TextBox textBox_3)
+        public UnitPointProperty(TextBox textBox2, TextBox textBox3)
         {
-            TextBoxX = textBox_2;
-            TextBoxY = textBox_3;
+            TextBoxX = textBox2;
+            TextBoxY = textBox3;
             Status = new PointStatus();
         }
 
-        protected void OnPropertyChanged(string string_0)
+        protected void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
-        public virtual void SetPointXStatus(CommandEnums.InputPropertyStatus inputPropertyStatus_0)
+        public virtual void SetPointXStatus(CommandEnums.InputPropertyStatus inputPropertyStatus0)
         {
-            Status.XStatus = inputPropertyStatus_0;
+            Status.XStatus = inputPropertyStatus0;
         }
 
-        public virtual void SetPointYStatus(CommandEnums.InputPropertyStatus inputPropertyStatus_0)
+        public virtual void SetPointYStatus(CommandEnums.InputPropertyStatus inputPropertyStatus0)
         {
-            Status.YStatus = inputPropertyStatus_0;
+            Status.YStatus = inputPropertyStatus0;
         }
 
-        public virtual void SetPoint(double double_0, double double_1)
+        public virtual void SetPoint(double double0, double double1)
         {
             if (Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked)
             {
-                Point = new UnitPoint(double_0, Point.YWhole);
+                Point = new UnitPoint(double0, Point.YWhole);
             }
             if (Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked)
             {
-                Point = new UnitPoint(Point.XWhole, double_1);
+                Point = new UnitPoint(Point.XWhole, double1);
             }
         }
 

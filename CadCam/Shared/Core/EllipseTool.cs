@@ -23,9 +23,9 @@ namespace SteelsCAM.CadCam
 
         public override bool IsCloseShape => EllipseParam.IsFullEllipse;
 
-        public static EllipseTool GetEllipse(EllipseParameter ellipseParameter_0)
+        public static EllipseTool GetEllipse(EllipseParameter ellipseParameter0)
         {
-            return new EllipseTool(ellipseParameter_0);
+            return new EllipseTool(ellipseParameter0);
         }
 
         private EllipseTool(EllipseParameter ellipseParameter_0)
@@ -58,11 +58,11 @@ namespace SteelsCAM.CadCam
             {
                 UnitPoint startPoint = EllipseParam.StartPoint;
                 UnitPoint endPoint = EllipseParam.EndPoint;
-                Display.Instance.DrawEllipticalArc(target, lineBrush, strokeStyle, strokeWidth, centerPoint, startPoint, endPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle, (float)EllipseParam.SweepAngleR, CommonEnums.eArc3PDirection.kCCW);
+                Display.DrawEllipticalArc(target, lineBrush, strokeStyle, strokeWidth, centerPoint, startPoint, endPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle, (float)EllipseParam.SweepAngleR, CommonEnums.eArc3PDirection.kCCW);
             }
             else
             {
-                Display.Instance.DrawEllipse(target, lineBrush, strokeStyle, strokeWidth, centerPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle);
+                Display.DrawEllipse(target, lineBrush, strokeStyle, strokeWidth, centerPoint, (float)EllipseParam.XRadius, (float)EllipseParam.YRadius, (float)EllipseParam.Angle);
             }
         }
 
@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam
             return CircleHelper.PointInPoint(EllipseParam.CenterPoint, point, canvas.CoOrdinateSys.GetHitWidth()) || EllipseHelper.IsPointOnEllipse(EllipseParam, point, canvas.CoOrdinateSys.GetHitWidth());
         }
 
-        public override int IsHitPoint(ICanvas canvas, UnitPoint pointtocheck)
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
             int num = 1;
@@ -104,13 +104,13 @@ namespace SteelsCAM.CadCam
                 {
                     if (num is not 1 and not 3)
                     {
-                        if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointtocheck))
+                        if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                         {
                             PointToEdit = 4;
                             return PointToEdit;
                         }
                     }
-                    else if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointtocheck))
+                    else if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
                     }
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam
             return EllipseParam.CenterPoint;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             UnitPoint[] polylinePoints = GetPolylinePoints(isAllPoints: false);
             for (int i = 1; i < polylinePoints.Length; i++)

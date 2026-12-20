@@ -7,7 +7,7 @@ namespace SteelsCAM.DrawingGeometry
 {
     [Serializable]
     [ProtoContract]
-    public struct RectangleF
+    public struct RectangleF : IEquatable<RectangleF>
     {
         public static readonly RectangleF Empty = new(0.0, 0.0, 0.0, 0.0);
 
@@ -73,59 +73,59 @@ namespace SteelsCAM.DrawingGeometry
 
         public bool IsNull => pt.IsNull && sz.IsNull;
 
-        public RectangleF(double double_0, double double_1, double double_2, double double_3)
+        public RectangleF(double double0, double double1, double double2, double double3)
         {
             id = int.MinValue;
-            pt = new PointF(double_0, double_1);
-            sz = new SizeF(double_2, double_3);
+            pt = new PointF(double0, double1);
+            sz = new SizeF(double2, double3);
         }
 
-        public RectangleF(PointF pointF_0, SizeF sizeF_0)
+        public RectangleF(PointF pointF0, SizeF sizeF0)
         {
             id = int.MinValue;
-            pt = pointF_0;
-            sz = sizeF_0;
+            pt = pointF0;
+            sz = sizeF0;
         }
 
-        public RectangleF(System.Drawing.RectangleF rectangleF_0)
+        public RectangleF(System.Drawing.RectangleF rectangleF0)
         {
             id = int.MinValue;
-            pt = new PointF(rectangleF_0.Location);
-            sz = new SizeF(rectangleF_0.Size);
+            pt = new PointF(rectangleF0.Location);
+            sz = new SizeF(rectangleF0.Size);
         }
 
-        public RectangleF(int int_0, double double_0, double double_1, double double_2, double double_3)
-            : this(double_0, double_1, double_2, double_3)
+        public RectangleF(int int0, double double0, double double1, double double2, double double3)
+            : this(double0, double1, double2, double3)
         {
-            id = int_0;
+            id = int0;
         }
 
-        public RectangleF(int int_0, PointF pointF_0, SizeF sizeF_0)
-            : this(pointF_0, sizeF_0)
+        public RectangleF(int int0, PointF pointF0, SizeF sizeF0)
+            : this(pointF0, sizeF0)
         {
-            id = int_0;
+            id = int0;
         }
 
-        public RectangleF(int int_0, System.Drawing.RectangleF rectangleF_0)
-            : this(rectangleF_0)
+        public RectangleF(int int0, System.Drawing.RectangleF rectangleF0)
+            : this(rectangleF0)
         {
-            id = int_0;
+            id = int0;
         }
 
-        public static RectangleF FromLTRB(double double_0, double double_1, double double_2, double double_3)
+        public static RectangleF FromLTRB(double double0, double double1, double double2, double double3)
         {
-            return new RectangleF(double_0, double_1, double_2 - double_0, double_3 - double_1);
+            return new RectangleF(double0, double1, double2 - double0, double3 - double1);
         }
 
-        public bool Contains(int int_0, int int_1)
+        public bool Contains(int int0, int int1)
         {
-            return Contains(new PointF(int_0, int_1));
+            return Contains(new PointF(int0, int1));
         }
 
-        public bool Contains(PointF pointF_0)
+        public bool Contains(PointF pointF0)
         {
-            double num = Math.Round(pointF_0.X, 4);
-            double num2 = Math.Round(pointF_0.Y, 4);
+            double num = Math.Round(pointF0.X, 4);
+            double num2 = Math.Round(pointF0.Y, 4);
             if (num < Math.Round(Left, 4))
             {
                 return false;
@@ -137,29 +137,29 @@ namespace SteelsCAM.DrawingGeometry
             return num > Math.Round(Right, 4) ? false : num2 <= Math.Round(Bottom, 4);
         }
 
-        public bool Contains(RectangleF rectangleF_0)
+        public bool Contains(RectangleF rectangleF0)
         {
-            return Contains(rectangleF_0.Location) && Contains(PointF.Add(rectangleF_0.Location, rectangleF_0.Size));
+            return Contains(rectangleF0.Location) && Contains(PointF.Add(rectangleF0.Location, rectangleF0.Size));
         }
 
-        public bool ContainsIn4Precision(RectangleF rectangleF_0)
+        public bool ContainsIn4Precision(RectangleF rectangleF0)
         {
-            return ContainsIn4Precision(rectangleF_0.Location) && ContainsIn4Precision(PointF.Add(rectangleF_0.Location, rectangleF_0.Size));
+            return ContainsIn4Precision(rectangleF0.Location) && ContainsIn4Precision(PointF.Add(rectangleF0.Location, rectangleF0.Size));
         }
 
-        public bool ContainsIn4Precision(PointF pointF_0)
+        public bool ContainsIn4Precision(PointF pointF0)
         {
-            return ContainsIn4Precision(pointF_0.X, pointF_0.Y);
+            return ContainsIn4Precision(pointF0.X, pointF0.Y);
         }
 
-        public bool ContainsIn4Precision(double double_0, double double_1)
+        public bool ContainsIn4Precision(double double0, double double1)
         {
-            double num = Math.Round(double_0, 4);
+            double num = Math.Round(double0, 4);
             if (num < Math.Round(Left, 4))
             {
                 return false;
             }
-            double num2 = Math.Round(double_1, 4);
+            double num2 = Math.Round(double1, 4);
             if (num2 < Math.Round(Top, 4))
             {
                 return false;
@@ -167,24 +167,24 @@ namespace SteelsCAM.DrawingGeometry
             return num > Math.Round(Right, 4) ? false : num2 <= Math.Round(Bottom, 4);
         }
 
-        public bool FullyContains(RectangleF rectangleF_0, double double_0 = 0.001)
+        public bool FullyContains(RectangleF rectangleF0, double double0 = 0.001)
         {
-            if (!rectangleF_0.Left.LessOrEqualsInPrecision(Left, double_0) && !rectangleF_0.Right.GreaterOrEqualsInPrecision(Right, double_0))
+            if (!rectangleF0.Left.LessOrEqualsInPrecision(Left, double0) && !rectangleF0.Right.GreaterOrEqualsInPrecision(Right, double0))
             {
-                return !rectangleF_0.Top.LessOrEqualsInPrecision(Top, double_0) && !rectangleF_0.Bottom.GreaterOrEqualsInPrecision(Bottom, double_0);
+                return !rectangleF0.Top.LessOrEqualsInPrecision(Top, double0) && !rectangleF0.Bottom.GreaterOrEqualsInPrecision(Bottom, double0);
             }
             return false;
         }
 
-        public bool IsOverlapppingAtAnySide(RectangleF rectangleF_0, double double_0 = 0.01)
+        public bool IsOverlapppingAtAnySide(RectangleF rectangleF0, double double0 = 0.01)
         {
-            if (!rectangleF_0.Left.EqualsInPrecision(Left, double_0) && !rectangleF_0.Left.EqualsInPrecision(Right, double_0))
+            if (!rectangleF0.Left.EqualsInPrecision(Left, double0) && !rectangleF0.Left.EqualsInPrecision(Right, double0))
             {
-                if (!rectangleF_0.Right.EqualsInPrecision(Left, double_0) && !rectangleF_0.Right.EqualsInPrecision(Right, double_0))
+                if (!rectangleF0.Right.EqualsInPrecision(Left, double0) && !rectangleF0.Right.EqualsInPrecision(Right, double0))
                 {
-                    if (!rectangleF_0.Top.EqualsInPrecision(Top, double_0) && !rectangleF_0.Top.EqualsInPrecision(Bottom, double_0))
+                    if (!rectangleF0.Top.EqualsInPrecision(Top, double0) && !rectangleF0.Top.EqualsInPrecision(Bottom, double0))
                     {
-                        return rectangleF_0.Bottom.EqualsInPrecision(Top, double_0) || rectangleF_0.Bottom.EqualsInPrecision(Bottom, double_0);
+                        return rectangleF0.Bottom.EqualsInPrecision(Top, double0) || rectangleF0.Bottom.EqualsInPrecision(Bottom, double0);
                     }
                     return true;
                 }
@@ -223,30 +223,30 @@ namespace SteelsCAM.DrawingGeometry
             return pt == rectangleF_0.pt && sz == rectangleF_0.sz;
         }
 
-        public readonly bool IntersectsWith(RectangleF rectangleF_0)
+        public readonly bool IntersectsWith(RectangleF rectangleF0)
         {
-            return RectangleHelper.IntersectsWith(this, rectangleF_0);
+            return RectangleHelper.IntersectsWith(this, rectangleF0);
         }
 
-        public static RectangleF Intersect(RectangleF rectangleF_0, RectangleF rectangleF_1)
+        public static RectangleF Intersect(RectangleF rectangleF0, RectangleF rectangleF1)
         {
-            return rectangleF_0.IntersectsWith(rectangleF_1)
-                ? FromLTRB(Math.Max(rectangleF_0.Left, rectangleF_1.Left), Math.Max(rectangleF_0.Top, rectangleF_1.Top), Math.Min(rectangleF_0.Right, rectangleF_1.Right), Math.Min(rectangleF_0.Bottom, rectangleF_1.Bottom))
+            return rectangleF0.IntersectsWith(rectangleF1)
+                ? FromLTRB(Math.Max(rectangleF0.Left, rectangleF1.Left), Math.Max(rectangleF0.Top, rectangleF1.Top), Math.Min(rectangleF0.Right, rectangleF1.Right), Math.Min(rectangleF0.Bottom, rectangleF1.Bottom))
                 : Empty;
         }
 
-        public void Inflate(double double_0, double double_1)
+        public void Inflate(double double0, double double1)
         {
-            pt.X = Left - double_0 / 2.0;
-            pt.Y = Top - double_1 / 2.0;
-            Height += double_1;
-            Width += double_0;
+            pt.X = Left - double0 / 2.0;
+            pt.Y = Top - double1 / 2.0;
+            Height += double1;
+            Width += double0;
         }
 
-        public void Offset(double double_0, double double_1)
+        public void Offset(double double0, double double1)
         {
-            pt.X += double_0;
-            pt.Y += double_1;
+            pt.X += double0;
+            pt.Y += double1;
         }
 
         public static explicit operator System.Drawing.RectangleF(RectangleF rectangleF_0)
@@ -254,12 +254,12 @@ namespace SteelsCAM.DrawingGeometry
             return new System.Drawing.RectangleF((float)rectangleF_0.X, (float)rectangleF_0.Y, (float)rectangleF_0.Width, (float)rectangleF_0.Height);
         }
 
-        public static RectangleF Union(RectangleF rectangleF_0, RectangleF rectangleF_1)
+        public static RectangleF Union(RectangleF rectangleF0, RectangleF rectangleF1)
         {
-            double num = Math.Min(rectangleF_0.X, rectangleF_1.X);
-            double num2 = Math.Max(rectangleF_0.X + rectangleF_0.Width, rectangleF_1.X + rectangleF_1.Width);
-            double num3 = Math.Min(rectangleF_0.Y, rectangleF_1.Y);
-            double num4 = Math.Max(rectangleF_0.Y + rectangleF_0.Height, rectangleF_1.Y + rectangleF_1.Height);
+            double num = Math.Min(rectangleF0.X, rectangleF1.X);
+            double num2 = Math.Max(rectangleF0.X + rectangleF0.Width, rectangleF1.X + rectangleF1.Width);
+            double num3 = Math.Min(rectangleF0.Y, rectangleF1.Y);
+            double num4 = Math.Max(rectangleF0.Y + rectangleF0.Height, rectangleF1.Y + rectangleF1.Height);
             return new RectangleF(num, num3, num2 - num, num4 - num3);
         }
 
@@ -282,6 +282,16 @@ namespace SteelsCAM.DrawingGeometry
             Y = Math.Round(Y, int_0);
             Height = Math.Round(Height, int_0);
             Width = Math.Round(Width, int_0);
+        }
+
+        public bool Equals(RectangleF other)
+        {
+            throw new NotImplementedException();
+        }
+
+        public static System.Drawing.RectangleF ToRectangleF(RectangleF left, RectangleF right)
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -9,7 +9,7 @@ using SteelsCAM.CadCam.Scene3D;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationWorkspace : UserControl
+    internal partial class SimulationWorkspace : UserControl
     {
         private bool? inspectorOpen;
 
@@ -18,7 +18,7 @@ namespace SteelsCAM.Simulator
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "standalonesimulation");
-            Header.ShareJob.Click += async (_, _) => await ShareCurrentDocument();
+            Header.ShareJob.Click += async (_, _) => await ShareCurrentDocument().ConfigureAwait(false);
             SizeChanged += (_, _) => UpdateLayoutForSize();
             PlaybackControls.PanelToggle.Click += (_, _) => ToggleInspector();
         }
@@ -69,7 +69,7 @@ namespace SteelsCAM.Simulator
             Header.ShareJob.IsEnabled = false;
             try
             {
-                await shareDocument(Document.Name, Document.Contents);
+                await shareDocument(Document.Name, Document.Contents).ConfigureAwait(false);
             }
             catch (Exception error)
             {

@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
             set
             {
                 bool_0 = value;
-                OnPropertyChanged("IsEnableControl");
+                OnPropertyChanged(nameof(IsEnableControl));
             }
         }
 
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucsplineinputcontrol");
             ShapeType = CommonEnums.eShape.Spline;
-            CheckPoint = (drawingObjectParameter.SplineInputParamActual.SplinePoints.Count > 0) ? drawingObjectParameter.SplineInputParamActual.Points.Count() : (-1);
+            CheckPoint = (drawingObjectParameter.SplineInputParamActual.SplinePoints.Count > 0) ? drawingObjectParameter.SplineInputParamActual.Points.Length : (-1);
             DataContext = this;
         }
 

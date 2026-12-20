@@ -11,7 +11,7 @@ using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class FrmOptionDialog : Window
+    internal partial class FrmOptionDialog : Window
     {
         private readonly List<EventHandler> list_0 = [];
 

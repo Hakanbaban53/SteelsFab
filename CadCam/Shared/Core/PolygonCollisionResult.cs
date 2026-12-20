@@ -2,7 +2,7 @@ using Vector2 = nkast.Aether.Physics2D.Common.Vector2;
 
 namespace SteelsCAM.CadCam
 {
-    public struct PolygonCollisionResult(bool bool_0)
+    public struct PolygonCollisionResult(bool bool0)
     {
         public bool WillIntersect = true;
 
@@ -11,5 +11,25 @@ namespace SteelsCAM.CadCam
         public Vector2 MinimumTranslationVector = new(0f, 0f);
 
         public CommonEnums.eIntersectionResult IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
+
+        public override bool Equals(object obj)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override int GetHashCode()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public static bool operator ==(PolygonCollisionResult left, PolygonCollisionResult right)
+        {
+            return left.Equals(right);
+        }
+
+        public static bool operator !=(PolygonCollisionResult left, PolygonCollisionResult right)
+        {
+            return !(left == right);
+        }
     }
 }

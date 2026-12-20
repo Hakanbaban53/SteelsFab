@@ -8,27 +8,27 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam
 {
-    public class ExceptionHelper
+    public static class ExceptionHelper
     {
-        public static void LogError(string string_0, Exception exception_0, bool bool_0 = false)
+        public static void LogError(string string0, Exception exception0, bool bool0 = false)
         {
-            Exception exception_1 = new(string_0, exception_0);
-            LogError(exception_1, bool_0);
+            Exception exception_1 = new(string0, exception0);
+            LogError(exception_1, bool0);
         }
 
-        public static void LogError(Exception exception_0, bool bool_0)
+        public static void LogError(Exception exception0, bool bool0)
         {
-            if (bool_0)
+            if (bool0)
             {
-                smethod_1(exception_0);
+                smethod_1(exception0);
             }
             else
             {
-                LogError(exception_0);
+                LogError(exception0);
             }
         }
 
-        public static void LogError(Exception exception_0)
+        public static void LogError(Exception exception0)
         {
             try
             {
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
                 }
                 using FileStream stream = new(text2, FileMode.Create, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
-                string value = smethod_0(exception_0);
+                string value = smethod_0(exception0);
                 streamWriter.Write(value);
                 streamWriter.Flush();
                 streamWriter.Close();
@@ -79,10 +79,10 @@ namespace SteelsCAM.CadCam
         private static void smethod_1(Exception exception_0)
         {
             string string_ = smethod_0(exception_0);
-            LogErrorWithCreateFileByDate(string_, bool_0: true);
+            LogErrorWithCreateFileByDate(string_, bool0: true);
         }
 
-        public static void LogErrorWithCreateFileByDate(string string_0, bool bool_0 = false)
+        public static void LogErrorWithCreateFileByDate(string string0, bool bool0 = false)
         {
             string text = ApplicationPaths.CreateLogsDirectory();
             try
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam
                 string path2 = Path.Combine(text, path);
                 using FileStream stream = new(path2, FileMode.Append, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
-                streamWriter.WriteLine(string_0);
+                streamWriter.WriteLine(string0);
                 streamWriter.Flush();
                 streamWriter.Close();
             }
@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam
             }
             finally
             {
-                if (bool_0 && Debugger.IsAttached)
+                if (bool0 && Debugger.IsAttached)
                 {
                     Debugger.Break();
                 }

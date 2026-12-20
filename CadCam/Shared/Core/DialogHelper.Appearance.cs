@@ -12,7 +12,7 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam
 {
-    public partial class DialogHelper
+    public static partial class DialogHelper
     {
         public static void ApplyDialogResources(Window window, string section = null)
         {
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam
         {
             FrmMessageBoxExtended dialog = CreateMessage(text, title, buttons, icon, noIsCancel: false);
             FitToWorkingArea(owner, dialog);
-            await dialog.ShowDialog(owner);
+            await dialog.ShowDialog(owner).ConfigureAwait(false);
             return dialog.Outcome;
         }
 

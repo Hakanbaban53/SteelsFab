@@ -16,9 +16,9 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public PropertyCommand(CommonCanvas wpfcommonCanvas_1)
+        public PropertyCommand(CommonCanvas wpfcommonCanvas1)
         {
-            CurrentCanvas = wpfcommonCanvas_1;
+            CurrentCanvas = wpfcommonCanvas1;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.EditProperty;
         }
 
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCanvas is CadCanvas wPFCadCanvas && wPFCadCanvas.DataModel.SelectedCount > 0)
             {
-                await UpdateProperties(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects);
+                await UpdateProperties(wPFCadCanvas, wPFCadCanvas.DataModel.SelectedObjects).ConfigureAwait(false);
                 if (CurrentCanvas.CurrentCommand is not DimensionBaseCommand)
                 {
                     method_2();
@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.Command
             if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.EditProperty)
             {
                 CoOrdinateHelper coOrdinateHelper = new();
-                List<IDrawObject> hitObjects = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, coOrdinateHelper.ToUnit(CurrentCanvas.MouseDownPoint));
+                List<IDrawObject> hitObjects = CurrentCanvas.DataModel.GetHitObjects(CurrentCanvas, CoOrdinateHelper.ToUnit(CurrentCanvas.MouseDownPoint));
                 IDrawObject drawObject = (hitObjects == null || hitObjects.Count <= 0) ? CurrentCanvas.DataModel.SelectedObjects.FirstOrDefault() : hitObjects.FirstOrDefault();
                 if (drawObject == null)
                 {
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.Command
                 if (wpfcadCanvas_0.PresentProperties is { } present)
                 {
                     DrawingProperties form = new(wpfcadCanvas_0, enumerable.ToList());
-                    await present(form);
+                    await present(form).ConfigureAwait(false);
                     if (form.Accepted)
                     {
                         form.UpdateAllSelectedItems();
@@ -136,16 +136,16 @@ namespace SteelsCAM.CadCam.Command
             wpfcadCanvas_0.Focus();
         }
 
-        public bool ShowPropertyDialog(PropertyGridWindow frmPropertyDialogV2_0)
+        public bool ShowPropertyDialog(PropertyGridWindow frmPropertyDialogV20)
         {
-            if (frmPropertyDialogV2_0 == null)
+            if (frmPropertyDialogV20 == null)
             {
                 return false;
             }
             bool value;
-            if (!(value = frmPropertyDialogV2_0.ShowModal()))
+            if (!(value = frmPropertyDialogV20.ShowModal()))
             {
-                if (!frmPropertyDialogV2_0.IsHidden)
+                if (!frmPropertyDialogV20.IsHidden)
                 {
                     method_2();
                 }

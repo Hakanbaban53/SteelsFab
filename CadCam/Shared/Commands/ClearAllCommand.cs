@@ -11,9 +11,9 @@ namespace SteelsCAM.CadCam.Command
     {
         private readonly DeleteCommand deleteCommand_0 = new();
 
-        public ClearAllCommand(EventHandler eventHandler_0)
+        public ClearAllCommand(EventHandler eventHandler0)
         {
-            deleteCommand_0.OnManualNestingPartRemoved += eventHandler_0;
+            deleteCommand_0.OnManualNestingPartRemoved += eventHandler0;
         }
 
         public override void Execute()

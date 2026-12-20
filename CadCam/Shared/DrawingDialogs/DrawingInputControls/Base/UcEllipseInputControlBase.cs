@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 unitPointProperty_0 = value;
-                OnPropertyChanged("CenterPoint");
+                OnPropertyChanged(nameof(CenterPoint));
             }
         }
 
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 doubleProperty_0 = value;
-                OnPropertyChanged("XRadius");
+                OnPropertyChanged(nameof(XRadius));
             }
         }
 
@@ -37,77 +37,77 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 doubleProperty_1 = value;
-                OnPropertyChanged("YRadius");
+                OnPropertyChanged(nameof(YRadius));
             }
         }
 
-        protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromYRadius(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromYRadius(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (YRadius.Status == CommandEnums.InputPropertyStatus.Unlocked || YRadius.Status == CommandEnums.InputPropertyStatus.Locked) && !YRadius.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (YRadius.Status == CommandEnums.InputPropertyStatus.Unlocked || YRadius.Status == CommandEnums.InputPropertyStatus.Locked) && !YRadius.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual void OnCenterPointXLostFocus(TextBox textBox_0)
+        protected virtual void OnCenterPointXLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 CenterPoint.UpdatePointX();
             }
         }
 
-        protected virtual void OnCenterPointYLostFocus(TextBox textBox_0)
+        protected virtual void OnCenterPointYLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 CenterPoint.UpdatePointY();
             }
         }
 
-        protected virtual void OnXRadiusLostFocus(TextBox textBox_0)
+        protected virtual void OnXRadiusLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 XRadius.UpdateValue();
             }
         }
 
-        protected virtual void OnYRadiusLostFocus(TextBox textBox_0)
+        protected virtual void OnYRadiusLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 YRadius.UpdateValue();
             }
         }
 
-        protected double GetRadius(double double_0)
+        protected static double GetRadius(double double0)
         {
-            return (double_0 / 2.0).RoundToThreePrecision();
+            return (double0 / 2.0).RoundToThreePrecision();
         }
 
-        protected double GetDiameter(double double_0)
+        protected static double GetDiameter(double double0)
         {
-            return (double_0 * 2.0).RoundToThreePrecision();
+            return (double0 * 2.0).RoundToThreePrecision();
         }
     }
 }

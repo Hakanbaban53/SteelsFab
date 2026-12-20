@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private DateTime dateTime_0 = DateTime.MinValue;
 
         [field: CompilerGenerated]
-        public bool _InitialFilPartsWithColor
+        public bool InitialFilPartsWithColor
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -150,13 +150,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public FrmSortPartsDialog(List<IPartInfo> list_6, Configuration configuration_1)
+        public FrmSortPartsDialog(List<IPartInfo> list6, Configuration configuration1)
         {
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "frmsortpartsdialog");
-            _PartsCollection = list_6;
-            _Configuration = configuration_1;
+            _PartsCollection = list6;
+            _Configuration = configuration1;
             _IsMinimumPartsQuantityExist = _PartsCollection != null && _PartsCollection.Count >= 6;
             chkFillPartsWithColor.IsChecked = _Configuration.IsFillPartsWithColor;
             int columns = Math.Min(_PartsCollection?.Count ?? 0, 6);
@@ -627,7 +627,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     _InitialPartsDetailsCollection.Add(Tuple.Create(partInfo, partInfo.DrawingFillColor, partInfo.TotalParts, partInfo.Exclude));
                 }
             }
-            _InitialFilPartsWithColor = _Configuration.IsFillPartsWithColor;
+            InitialFilPartsWithColor = _Configuration.IsFillPartsWithColor;
         }
 
         private void method_18(List<IPartInfo> list_6)
@@ -786,7 +786,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            chkFillPartsWithColor.IsChecked = _InitialFilPartsWithColor;
+            chkFillPartsWithColor.IsChecked = InitialFilPartsWithColor;
             _PartsCollection.Clear();
             foreach (Tuple<IPartInfo, string, int, bool> snapshot in _InitialPartsDetailsCollection)
             {
@@ -803,7 +803,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _DeletedPartsCollection?.Clear();
             _UpdatedPartsColorDetailsCollection?.Clear();
             _SortedPartsCollection = null;
-            method_54(_InitialFilPartsWithColor);
+            method_54(InitialFilPartsWithColor);
         }
 
         private void method_22()
@@ -832,7 +832,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return grid;
         }
 
-        private Grid method_24(string string_9)
+        private static Grid method_24(string string_9)
         {
             Grid grid = new()
             {
@@ -845,7 +845,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return grid;
         }
 
-        private Border method_25(string string_9, string string_10)
+        private static Border method_25(string string_9, string string_10)
         {
             Border border = new()
             {
@@ -2034,7 +2034,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return grid_0.Tag.ToString() == text;
         }
 
-        private bool method_59(Grid grid_0)
+        private static bool method_59(Grid grid_0)
         {
             if (grid_0 == null)
             {

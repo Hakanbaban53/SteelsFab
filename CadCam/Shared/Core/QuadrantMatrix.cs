@@ -29,11 +29,11 @@ namespace SteelsCAM.CadCam
             private set;
         }
 
-        public QuadrantMatrix(int int_2, int int_3, Dictionary<string, Quadrant> dictionary_1)
+        public QuadrantMatrix(int int2, int int3, Dictionary<string, Quadrant> dictionary1)
         {
-            TotalRows = int_2;
-            TotalColumns = int_3;
-            Quadrants = dictionary_1;
+            TotalRows = int2;
+            TotalColumns = int3;
+            Quadrants = dictionary1;
         }
     }
 }

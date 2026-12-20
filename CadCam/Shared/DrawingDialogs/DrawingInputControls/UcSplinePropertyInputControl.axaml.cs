@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucsplineinputcontrol");
-            method_3(drawingObjectParameter.Points.Count());
+            method_3(drawingObjectParameter.Points.Length);
             SetButtonEvents(ucButtonsControl);
             DataContext = this;
         }

@@ -5,7 +5,7 @@ using SteelsCAM.CommonResources;
 
 namespace SteelsCAM.CadCam
 {
-    public class LocalizedDisplayNameAttribute : DisplayNameAttribute
+    public sealed class LocalizedDisplayNameAttribute : DisplayNameAttribute
     {
         private readonly string string_0;
 
@@ -20,15 +20,18 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public LocalizedDisplayNameAttribute(string string_2)
+        public LocalizedDisplayNameAttribute(string string2)
         {
-            string_0 = string_2;
+            string_0 = string2;
         }
 
-        public LocalizedDisplayNameAttribute(string string_2, string string_3)
+        public LocalizedDisplayNameAttribute(string string2, string string3)
         {
-            string_0 = string_2;
-            string_1 = string_3;
+            string_0 = string2;
+            string_1 = string3;
         }
+
+        public string String2 { get; }
+        public string String3 { get; }
     }
 }

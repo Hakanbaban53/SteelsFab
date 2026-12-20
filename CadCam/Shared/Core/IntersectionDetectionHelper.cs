@@ -2,7 +2,7 @@ using System;
 
 namespace SteelsCAM.CadCam
 {
-    public class IntersectionDetectionHelper
+    public static class IntersectionDetectionHelper
     {
         public enum IntersectionResult
         {
@@ -12,16 +12,16 @@ namespace SteelsCAM.CadCam
             Parallel
         }
 
-        public static IntersectionResult CheckIntersection(UnitPoint unitPoint_0, double double_0, UnitPoint unitPoint_1, double double_1)
+        public static IntersectionResult CheckIntersection(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, double double1)
         {
-            double num = unitPoint_1.XWhole - unitPoint_0.XWhole;
-            double num2 = unitPoint_1.YWhole - unitPoint_0.YWhole;
+            double num = unitPoint1.XWhole - unitPoint0.XWhole;
+            double num2 = unitPoint1.YWhole - unitPoint0.YWhole;
             double double_2 = Math.Sqrt(num2 * num2 + num * num);
-            if (double_2.GreaterThanInP4(double_0 + double_1))
+            if (double_2.GreaterThanInP4(double0 + double1))
             {
                 return IntersectionResult.NoIntersection;
             }
-            return !double_2.LessThanInP4(Math.Abs(double_0 - double_1)) ? IntersectionResult.Intersection : IntersectionResult.IsInside;
+            return !double_2.LessThanInP4(Math.Abs(double0 - double1)) ? IntersectionResult.Intersection : IntersectionResult.IsInside;
         }
     }
 }

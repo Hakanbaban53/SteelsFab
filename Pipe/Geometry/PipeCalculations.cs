@@ -15,9 +15,9 @@ namespace SteelsCAM.Pipe
 
         protected double ToRadian = 0.0174532925;
 
-        public double HA = 0.0;
+        public double HA;
 
-        public void CalculateCylinder(double Diameter, double alength, ArrayList drwList, ArrayList objIdentifier)
+        public static void CalculateCylinder(double Diameter, double alength, ArrayList drwList, ArrayList objIdentifier)
         {
             int ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * (Diameter / 2.0)));
             _ = objIdentifier.Add(new DrawingObject(2, ix));
@@ -166,7 +166,7 @@ namespace SteelsCAM.Pipe
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
-        public void CalculateMultiPieceElbow(double Diameter, double Angle, double ParcaSayisi, double dlength, double elength, double rlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
+        public static void CalculateMultiPieceElbow(double Diameter, double Angle, double ParcaSayisi, double dlength, double elength, double rlength, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
         {
             double num = Diameter / 2.0;
             double num2;
@@ -230,7 +230,7 @@ namespace SteelsCAM.Pipe
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
         }
 
-        public void CalculateYConnection(double Diameter, double Blength, double Clength, double Dlength, double EAngle, double FAngle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
+        public static void CalculateYConnection(double Diameter, double Blength, double Clength, double Dlength, double EAngle, double FAngle, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3)
         {
             double num = Diameter / 2.0;
             double num2;
@@ -543,7 +543,7 @@ namespace SteelsCAM.Pipe
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
         }
 
-        public void CalculateVesselWithRadialBranches(double diameterA, double hlength, double hassasiyet, ArrayList PipesArray,
+        public static void CalculateVesselWithRadialBranches(double diameterA, double hlength, double hassasiyet, ArrayList PipesArray,
             ArrayList[] drwList, ArrayList[] objIdentifier)
         {
             double radius = diameterA * .5;
@@ -893,24 +893,24 @@ namespace SteelsCAM.Pipe
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
-        public void CalculateAxialConnection(double A_Diamater, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+        public static void CalculateAxialConnection(double ADiamater, double ALength, double k1, double B1Diameter, double B1Thick, double B1Length, double B1Aci, double B2Diameter, double B2Thick, double B2Length, double B2Aci, double B3Diameter, double B3Thick, double B3Length, double B3Aci, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
         {
-            double num = A_Diamater / 2.0;
-            double num2 = B1_Diameter / 2.0 - B1_Thick;
-            double num3 = B1_Diameter / 2.0;
-            double num4 = B2_Diameter / 2.0 - B2_Thick;
-            double num5 = B2_Diameter / 2.0;
-            double num6 = B3_Diameter / 2.0 - B3_Thick;
-            double num7 = B3_Diameter / 2.0;
-            double num8 = A_Length - k1;
-            double num9 = 90.0 - B1_Aci;
-            double num10 = 90.0 - B2_Aci;
-            double num11 = 90.0 - B3_Aci;
+            double num = ADiamater / 2.0;
+            double num2 = B1Diameter / 2.0 - B1Thick;
+            double num3 = B1Diameter / 2.0;
+            double num4 = B2Diameter / 2.0 - B2Thick;
+            double num5 = B2Diameter / 2.0;
+            double num6 = B3Diameter / 2.0 - B3Thick;
+            double num7 = B3Diameter / 2.0;
+            double num8 = ALength - k1;
+            double num9 = 90.0 - B1Aci;
+            double num10 = 90.0 - B2Aci;
+            double num11 = 90.0 - B3Aci;
             double num12 = 0.0;
             double num13;
             double num15;
-            double num19 = 90.0 - (B2_Aci - B1_Aci);
-            double num21 = 90.0 - (B3_Aci - B2_Aci);
+            double num19 = 90.0 - (B2Aci - B1Aci);
+            double num21 = 90.0 - (B3Aci - B2Aci);
             double num25;
             double num27;
             double num30;
@@ -1051,31 +1051,31 @@ namespace SteelsCAM.Pipe
             double num58 = Math.PI * 2.0 * num4;
             double num61 = Math.PI * 2.0 * num6;
             double num70;
-            double num71 = A_Diamater / 2.0;
-            double num72 = B1_Diameter / 2.0;
+            double num71 = ADiamater / 2.0;
+            double num72 = B1Diameter / 2.0;
             num53 = 2.0 * num72 * Math.PI;
             double num73 = num9;
-            double num74 = B2_Diameter;
-            double num75 = B1_Diameter;
-            if (B1_Diameter > B2_Diameter)
+            double num74 = B2Diameter;
+            double num75 = B1Diameter;
+            if (B1Diameter > B2Diameter)
             {
-                num75 = B2_Diameter;
-                num74 = B1_Diameter;
+                num75 = B2Diameter;
+                num74 = B1Diameter;
             }
             num75 /= 2.0;
             num74 /= 2.0;
             double num76 = num19;
             num55 = 2.0 * num75 * Math.PI;
-            double num78 = B1_Diameter;
-            double num79 = B3_Diameter;
-            if (B3_Diameter > B1_Diameter)
+            double num78 = B1Diameter;
+            double num79 = B3Diameter;
+            if (B3Diameter > B1Diameter)
             {
-                num79 = B1_Diameter;
-                num78 = B3_Diameter;
+                num79 = B1Diameter;
+                num78 = B3Diameter;
             }
             num79 /= 2.0;
             num78 /= 2.0;
-            double num80 = 90.0 - (B3_Aci - B1_Aci);
+            double num80 = 90.0 - (B3Aci - B1Aci);
             double num81 = 2.0 * num79 * Math.PI;
             num40 = num53 / 720.0;
             num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(Math.Abs(1.0 - num75 / num74 * (num75 / num74))));
@@ -1090,7 +1090,7 @@ namespace SteelsCAM.Pipe
                 num38 = num72 * Math.Sin(num30 / num72);
                 num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                 num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                if (B1_Diameter > B2_Diameter)
+                if (B1Diameter > B2Diameter)
                 {
                     if (num27 <= num25 && num30 >= num85 - num41 && num30 <= num85 + num41)
                     {
@@ -1115,7 +1115,7 @@ namespace SteelsCAM.Pipe
                         num12 = num13;
                     }
                 }
-                if (B1_Diameter > B3_Diameter)
+                if (B1Diameter > B3Diameter)
                 {
                     if (num30 >= num85 - num84 && num30 <= num85 + num84)
                     {
@@ -1158,7 +1158,7 @@ namespace SteelsCAM.Pipe
                 num38 = num72 * Math.Sin(num30 / num72);
                 num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                 num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                if (B1_Diameter > B2_Diameter)
+                if (B1Diameter > B2Diameter)
                 {
                     if (num27 <= num25 && num30 >= num85 - num41 && num30 <= num85 + num41)
                     {
@@ -1183,7 +1183,7 @@ namespace SteelsCAM.Pipe
                         num12 = num13;
                     }
                 }
-                if (B1_Diameter > B3_Diameter)
+                if (B1Diameter > B3Diameter)
                 {
                     if (num30 >= num85 - num84 && num30 <= num85 + num84)
                     {
@@ -1216,33 +1216,33 @@ namespace SteelsCAM.Pipe
                 startX = num30;
                 startY = 0.0 - num12 + num42;
             }
-            ix = drwList2.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B1_Length + num42, num53, 1));
+            ix = drwList2.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B1Length + num42, num53, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - B1_Length + num42, num53, 0.0 - B1_Length + num42, 0.0, 2));
+            ix = drwList2.Add(new Line(0.0 - B1Length + num42, num53, 0.0 - B1Length + num42, 0.0, 2));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - B1_Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
+            ix = drwList2.Add(new Line(0.0 - B1Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            num71 = A_Diamater / 2.0;
-            num72 = B2_Diameter / 2.0;
+            num71 = ADiamater / 2.0;
+            num72 = B2Diameter / 2.0;
             num53 = 2.0 * num72 * Math.PI;
             num73 = num10;
-            num74 = B2_Diameter;
-            num75 = B1_Diameter;
-            if (B1_Diameter > B2_Diameter)
+            num74 = B2Diameter;
+            num75 = B1Diameter;
+            if (B1Diameter > B2Diameter)
             {
-                num75 = B2_Diameter;
-                num74 = B1_Diameter;
+                num75 = B2Diameter;
+                num74 = B1Diameter;
             }
             num75 /= 2.0;
             num74 /= 2.0;
             num76 = num19;
             num55 = 2.0 * num75 * Math.PI;
-            num78 = B2_Diameter;
-            num79 = B3_Diameter;
-            if (B3_Diameter > B2_Diameter)
+            num78 = B2Diameter;
+            num79 = B3Diameter;
+            if (B3Diameter > B2Diameter)
             {
-                num79 = B2_Diameter;
-                num78 = B3_Diameter;
+                num79 = B2Diameter;
+                num78 = B3Diameter;
             }
             num79 /= 2.0;
             num78 /= 2.0;
@@ -1261,7 +1261,7 @@ namespace SteelsCAM.Pipe
                 num38 = num72 * Math.Sin(num30 / num72);
                 num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                 num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                if (B2_Diameter > B1_Diameter)
+                if (B2Diameter > B1Diameter)
                 {
                     if (num30 >= num83 - num41 && num30 <= num83 + num41)
                     {
@@ -1286,7 +1286,7 @@ namespace SteelsCAM.Pipe
                         num12 = num13;
                     }
                 }
-                if (B2_Diameter > B3_Diameter)
+                if (B2Diameter > B3Diameter)
                 {
                     if (num30 >= num85 - num84 && num30 <= num85 + num84)
                     {
@@ -1329,7 +1329,7 @@ namespace SteelsCAM.Pipe
                 num38 = num72 * Math.Sin(num30 / num72);
                 num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                 num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                if (B2_Diameter > B1_Diameter)
+                if (B2Diameter > B1Diameter)
                 {
                     if (num30 >= num83 - num41 && num30 <= num83 + num41)
                     {
@@ -1354,7 +1354,7 @@ namespace SteelsCAM.Pipe
                         num12 = num13;
                     }
                 }
-                if (B2_Diameter > B3_Diameter)
+                if (B2Diameter > B3Diameter)
                 {
                     if (num30 >= num85 - num84 && num30 <= num85 + num84)
                     {
@@ -1387,37 +1387,37 @@ namespace SteelsCAM.Pipe
                 startX = num30;
                 startY = 0.0 - num12 + num42;
             }
-            ix = drwList3.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B2_Length + num42, num53, 1));
+            ix = drwList3.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B2Length + num42, num53, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - B2_Length + num42, num53, 0.0 - B2_Length + num42, 0.0, 3));
+            ix = drwList3.Add(new Line(0.0 - B2Length + num42, num53, 0.0 - B2Length + num42, 0.0, 3));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - B2_Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
+            ix = drwList3.Add(new Line(0.0 - B2Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            num71 = A_Diamater / 2.0;
-            num72 = B3_Diameter / 2.0;
+            num71 = ADiamater / 2.0;
+            num72 = B3Diameter / 2.0;
             num53 = 2.0 * num72 * Math.PI;
             num73 = num11;
-            num74 = B3_Diameter;
-            num75 = B2_Diameter;
-            if (B2_Diameter > B3_Diameter)
+            num74 = B3Diameter;
+            num75 = B2Diameter;
+            if (B2Diameter > B3Diameter)
             {
-                num75 = B3_Diameter;
-                num74 = B2_Diameter;
+                num75 = B3Diameter;
+                num74 = B2Diameter;
             }
             num75 /= 2.0;
             num74 /= 2.0;
             num76 = num21;
             num55 = 2.0 * num75 * Math.PI;
-            num78 = B3_Diameter;
-            num79 = B1_Diameter;
-            if (B1_Diameter > B3_Diameter)
+            num78 = B3Diameter;
+            num79 = B1Diameter;
+            if (B1Diameter > B3Diameter)
             {
-                num79 = B3_Diameter;
-                num78 = B1_Diameter;
+                num79 = B3Diameter;
+                num78 = B1Diameter;
             }
             num79 /= 2.0;
             num78 /= 2.0;
-            num80 = 90.0 - (B3_Aci - B1_Aci);
+            num80 = 90.0 - (B3Aci - B1Aci);
             num81 = 2.0 * num79 * Math.PI;
             num40 = num53 / 720.0;
             num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(Math.Abs(1.0 - num75 / num74 * (num75 / num74))));
@@ -1432,7 +1432,7 @@ namespace SteelsCAM.Pipe
                 num38 = num72 * Math.Sin(num30 / num72);
                 num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                 num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                if (B3_Diameter > B2_Diameter)
+                if (B3Diameter > B2Diameter)
                 {
                     if (num30 >= num83 - num41 && num30 <= num83 + num41)
                     {
@@ -1457,7 +1457,7 @@ namespace SteelsCAM.Pipe
                         num12 = num13;
                     }
                 }
-                if (B3_Diameter > B1_Diameter)
+                if (B3Diameter > B1Diameter)
                 {
                     if (num30 >= num85 - num84 && num30 <= num85 + num84)
                     {
@@ -1500,7 +1500,7 @@ namespace SteelsCAM.Pipe
                 num38 = num72 * Math.Sin(num30 / num72);
                 num39 = Math.Sqrt(num71 * num71 - num51 * num51);
                 num12 = num38 * Math.Tan(num73 * num36) + 1.0 / Math.Cos(num73 * num36) * num39;
-                if (B3_Diameter > B2_Diameter)
+                if (B3Diameter > B2Diameter)
                 {
                     if (num30 >= num83 - num41 && num30 <= num83 + num41)
                     {
@@ -1525,7 +1525,7 @@ namespace SteelsCAM.Pipe
                         num12 = num13;
                     }
                 }
-                if (B3_Diameter > B1_Diameter)
+                if (B3Diameter > B1Diameter)
                 {
                     if (num30 >= num85 - num84 && num30 <= num85 + num84)
                     {
@@ -1558,11 +1558,11 @@ namespace SteelsCAM.Pipe
                 startX = num30;
                 startY = 0.0 - num12 + num42;
             }
-            ix = drwList4.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B3_Length + num42, num53, 1));
+            ix = drwList4.Add(new Line(0.0 - num48 + num42, num53, 0.0 - B3Length + num42, num53, 1));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - B3_Length + num42, num53, 0.0 - B3_Length + num42, 0.0, 4));
+            ix = drwList4.Add(new Line(0.0 - B3Length + num42, num53, 0.0 - B3Length + num42, 0.0, 4));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - B3_Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
+            ix = drwList4.Add(new Line(0.0 - B3Length + num42, 0.0, 0.0 - num45 + num42, 0.0, 1));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
@@ -1819,23 +1819,23 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        public void CalculateRadialConnection(double A_Diamater, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double StepDaire, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+        public static void CalculateRadialConnection(double ADiamater, double ALength, double k1, double B1Diameter, double B1Thick, double B1Length, double B1Aci, double B2Diameter, double B2Thick, double B2Length, double B2Aci, double B3Diameter, double B3Thick, double B3Length, double B3Aci, double StepDaire, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
         {
-            double num = A_Diamater / 2.0;
-            double num2 = B1_Diameter / 2.0 - B1_Thick;
-            double num3 = B1_Diameter / 2.0;
-            double num4 = B2_Diameter / 2.0 - B2_Thick;
-            double num5 = B2_Diameter / 2.0;
-            double num6 = B3_Diameter / 2.0 - B3_Thick;
-            double num7 = B3_Diameter / 2.0;
-            double num8 = A_Length - k1;
-            double num9 = 90.0 - B1_Aci;
-            double num10 = 90.0 - B2_Aci;
-            double num11 = 90.0 - B3_Aci;
+            double num = ADiamater / 2.0;
+            double num2 = B1Diameter / 2.0 - B1Thick;
+            double num3 = B1Diameter / 2.0;
+            double num4 = B2Diameter / 2.0 - B2Thick;
+            double num5 = B2Diameter / 2.0;
+            double num6 = B3Diameter / 2.0 - B3Thick;
+            double num7 = B3Diameter / 2.0;
+            double num8 = ALength - k1;
+            double num9 = 90.0 - B1Aci;
+            double num10 = 90.0 - B2Aci;
+            double num11 = 90.0 - B3Aci;
             double num12;
-            double num19 = 90.0 - (B2_Aci - B1_Aci);
-            double num20 = 90.0 - (B2_Aci - B1_Aci);
-            double num21 = 90.0 - (B3_Aci - B2_Aci);
+            double num19 = 90.0 - (B2Aci - B1Aci);
+            double num20 = 90.0 - (B2Aci - B1Aci);
+            double num21 = 90.0 - (B3Aci - B2Aci);
             double num30;
             double num31;
             double startX = 0.0;
@@ -1847,7 +1847,7 @@ namespace SteelsCAM.Pipe
             double num40;
             double num41;
             int ix;
-            if (B1_Diameter > 0.0)
+            if (B1Diameter > 0.0)
             {
                 num41 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - num3 / num * (num3 / num)));
                 num37 = num * Math.Sin(0.0 / num);
@@ -1860,11 +1860,11 @@ namespace SteelsCAM.Pipe
                     num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) + 1.0 / Math.Cos(0.0 * num36) * num39;
                     if (num31 - k1 < 0.0 && num30 != -1.0 * num41 && num31 - k1 < 0.0)
                     {
-                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci), 2));
+                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B1Aci), 2));
                         _ = objIdentifier.Add(new DrawingObject(2, ix));
                     }
                     startX = num31 - k1;
-                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci);
+                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B1Aci);
                 }
                 for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
                 {
@@ -1873,20 +1873,20 @@ namespace SteelsCAM.Pipe
                     num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) - 1.0 / Math.Cos(0.0 * num36) * num39;
                     if (num31 - k1 < 0.0)
                     {
-                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci), 2));
+                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B1Aci), 2));
                         _ = objIdentifier.Add(new DrawingObject(2, ix));
                     }
                     startX = num31 - k1;
-                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci);
+                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B1Aci);
                 }
                 num30 = -1.0 * num41;
                 num37 = num * Math.Sin(num30 / num);
                 num39 = Math.Sqrt(Math.Abs(num3 * num3 - num37 * num37));
                 num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) - 1.0 / Math.Cos(0.0 * num36) * num39;
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B1_Aci), 2));
+                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B1Aci), 2));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
             }
-            if (B2_Diameter > 0.0)
+            if (B2Diameter > 0.0)
             {
                 num41 = num * Math.Atan(num5 / num / Math.Sqrt(1.0 - num5 / num * (num5 / num)));
                 num37 = num * Math.Sin(0.0 / num);
@@ -1899,11 +1899,11 @@ namespace SteelsCAM.Pipe
                     num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) + 1.0 / Math.Cos(0.0 * num36) * num39;
                     if (num30 != -1.0 * num41)
                     {
-                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci), 3));
+                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B2Aci), 3));
                         _ = objIdentifier.Add(new DrawingObject(2, ix));
                     }
                     startX = num31 - k1;
-                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci);
+                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B2Aci);
                 }
                 for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
                 {
@@ -1913,19 +1913,19 @@ namespace SteelsCAM.Pipe
                     if (num30 == 0.0)
                     {
                     }
-                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci), 3));
+                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B2Aci), 3));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                     startX = num31 - k1;
-                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci);
+                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B2Aci);
                 }
                 num30 = -1.0 * num41;
                 num37 = num * Math.Sin(num30 / num);
                 num39 = Math.Sqrt(Math.Abs(num5 * num5 - num37 * num37));
                 num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) - 1.0 / Math.Cos(0.0 * num36) * num39;
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci), 3));
+                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B2Aci), 3));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
             }
-            if (B3_Diameter > 0.0)
+            if (B3Diameter > 0.0)
             {
                 num41 = num * Math.Atan(num7 / num / Math.Sqrt(1.0 - num7 / num * (num7 / num)));
                 num37 = num * Math.Sin(0.0 / num);
@@ -1938,11 +1938,11 @@ namespace SteelsCAM.Pipe
                     num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) + 1.0 / Math.Cos(0.0 * num36) * num39;
                     if (num30 != -1.0 * num41)
                     {
-                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci), 4));
+                        ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B3Aci), 4));
                         _ = objIdentifier.Add(new DrawingObject(2, ix));
                     }
                     startX = num31 - k1;
-                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci);
+                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B3Aci);
                 }
                 for (num30 = 1.0 * num41; num30 >= -1.0 * num41; num30 -= num40)
                 {
@@ -1952,16 +1952,16 @@ namespace SteelsCAM.Pipe
                     if (num30 == 0.0)
                     {
                     }
-                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci), 4));
+                    ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B3Aci), 4));
                     _ = objIdentifier.Add(new DrawingObject(2, ix));
                     startX = num31 - k1;
-                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci);
+                    startY = num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B3Aci);
                 }
                 num30 = -1.0 * num41;
                 num37 = num * Math.Sin(num30 / num);
                 num39 = Math.Sqrt(Math.Abs(num7 * num7 - num37 * num37));
                 num31 = num * Math.Cos(num30 / num) * Math.Tan(0.0 * num36) - 1.0 / Math.Cos(0.0 * num36) * num39;
-                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B3_Aci), 4));
+                ix = drwList.Add(new Line(startX, startY, num31 - k1, num30 + Math.PI * 2.0 * num / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B3Aci), 4));
                 _ = objIdentifier.Add(new DrawingObject(2, ix));
             }
             ix = drwList.Add(new Line(0.0, 0.0, 0.0, Math.PI * 2.0 * num, 1));
@@ -1981,31 +1981,31 @@ namespace SteelsCAM.Pipe
             double num57 = Math.PI * 2.0 * num2;
             double num58 = Math.PI * 2.0 * num4;
             double num61 = Math.PI * 2.0 * num6;
-            double num71 = A_Diamater / 2.0;
-            double num72 = B1_Diameter / 2.0;
+            double num71 = ADiamater / 2.0;
+            double num72 = B1Diameter / 2.0;
             double num73 = 0.0;
             num53 = 2.0 * num72 * Math.PI;
-            double num74 = B2_Diameter;
-            double num75 = B1_Diameter;
-            if (B1_Diameter > B2_Diameter)
+            double num74 = B2Diameter;
+            double num75 = B1Diameter;
+            if (B1Diameter > B2Diameter)
             {
-                num75 = B2_Diameter;
-                num74 = B1_Diameter;
+                num75 = B2Diameter;
+                num74 = B1Diameter;
             }
             num75 /= 2.0;
             num74 /= 2.0;
             double num76 = num19;
             num55 = 2.0 * num75 * Math.PI;
-            double num78 = B1_Diameter;
-            double num79 = B3_Diameter;
-            if (B3_Diameter > B1_Diameter)
+            double num78 = B1Diameter;
+            double num79 = B3Diameter;
+            if (B3Diameter > B1Diameter)
             {
-                num79 = B1_Diameter;
-                num78 = B3_Diameter;
+                num79 = B1Diameter;
+                num78 = B3Diameter;
             }
             num79 /= 2.0;
             num78 /= 2.0;
-            double num80 = 90.0 - (B3_Aci - B1_Aci);
+            double num80 = 90.0 - (B3Aci - B1Aci);
             double num81 = 2.0 * num79 * Math.PI;
             num41 = num * Math.Atan(num3 / num / Math.Sqrt(1.0 - num3 / num * (num3 / num)));
             double[] array = new double[722];
@@ -2017,7 +2017,7 @@ namespace SteelsCAM.Pipe
             int num84 = 0;
             double num85;
             num30 = 0.0;
-            if (B1_Diameter > 0.0)
+            if (B1Diameter > 0.0)
             {
                 num40 = num41 / 180.0;
                 for (num85 = 0.0; num85 <= num41 * 4.0; num85 += num40)
@@ -2035,7 +2035,7 @@ namespace SteelsCAM.Pipe
                     array[num84] = num31 - k1;
                     num84++;
                     startX = num31;
-                    startY = num30 + Math.PI * 2.0 * num74 / 2.0 + Math.PI * A_Diamater / 360.0 * (90.0 - B2_Aci);
+                    startY = num30 + Math.PI * 2.0 * num74 / 2.0 + Math.PI * ADiamater / 360.0 * (90.0 - B2Aci);
                     if (num85 + num40 <= num41 || num85 + num40 > num41 * 3.0)
                     {
                         num30 += num40;
@@ -2056,7 +2056,7 @@ namespace SteelsCAM.Pipe
                     array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                     num84++;
                 }
-                if (B2_Diameter > 0.0)
+                if (B2Diameter > 0.0)
                 {
                     num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - num75 / num74 * (num75 / num74)));
                     num84 = 0;
@@ -2086,7 +2086,7 @@ namespace SteelsCAM.Pipe
                         }
                     }
                 }
-                if (B3_Diameter > 0.0)
+                if (B3Diameter > 0.0)
                 {
                     num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - num79 / num78 * (num79 / num78)));
                     num40 = num41 / 180.0;
@@ -2116,9 +2116,9 @@ namespace SteelsCAM.Pipe
                         }
                     }
                 }
-                if (B2_Diameter > 0.0)
+                if (B2Diameter > 0.0)
                 {
-                    if (B2_Diameter < B1_Diameter)
+                    if (B2Diameter < B1Diameter)
                     {
                         num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - num75 / num74 * (num75 / num74)));
                         num84 = 0;
@@ -2140,7 +2140,7 @@ namespace SteelsCAM.Pipe
                             num84++;
                         }
                     }
-                    if (B2_Diameter >= B1_Diameter)
+                    if (B2Diameter >= B1Diameter)
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
@@ -2172,9 +2172,9 @@ namespace SteelsCAM.Pipe
                         }
                     }
                 }
-                if (B3_Diameter > 0.0)
+                if (B3Diameter > 0.0)
                 {
-                    if (B3_Diameter < B1_Diameter)
+                    if (B3Diameter < B1Diameter)
                     {
                         num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - num79 / num78 * (num79 / num78)));
                         num84 = 0;
@@ -2196,7 +2196,7 @@ namespace SteelsCAM.Pipe
                             num84++;
                         }
                     }
-                    if (B3_Diameter >= B1_Diameter)
+                    if (B3Diameter >= B1Diameter)
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
@@ -2237,40 +2237,40 @@ namespace SteelsCAM.Pipe
                     startY = 0.0 - array4[num84];
                     num84++;
                 }
-                ix = drwList2.Add(new Line(0.0 - array4[719], B1_Diameter * Math.PI, 0.0 - B1_Length, B1_Diameter * Math.PI, 1));
+                ix = drwList2.Add(new Line(0.0 - array4[719], B1Diameter * Math.PI, 0.0 - B1Length, B1Diameter * Math.PI, 1));
                 _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                ix = drwList2.Add(new Line(0.0 - B1_Length, B1_Diameter * Math.PI, 0.0 - B1_Length, 0.0, 2));
+                ix = drwList2.Add(new Line(0.0 - B1Length, B1Diameter * Math.PI, 0.0 - B1Length, 0.0, 2));
                 _ = objIdentifier2.Add(new DrawingObject(2, ix));
-                ix = drwList2.Add(new Line(0.0 - B1_Length, 0.0, 0.0 - array4[0], 0.0, 1));
+                ix = drwList2.Add(new Line(0.0 - B1Length, 0.0, 0.0 - array4[0], 0.0, 1));
                 _ = objIdentifier2.Add(new DrawingObject(2, ix));
             }
-            if (B3_Diameter > 0.0)
+            if (B3Diameter > 0.0)
             {
-                num71 = A_Diamater / 2.0;
-                num72 = B3_Diameter / 2.0;
+                num71 = ADiamater / 2.0;
+                num72 = B3Diameter / 2.0;
                 num73 = 0.0;
                 num53 = 2.0 * num72 * Math.PI;
-                num74 = B3_Diameter;
-                num75 = B2_Diameter;
-                if (B2_Diameter > B3_Diameter)
+                num74 = B3Diameter;
+                num75 = B2Diameter;
+                if (B2Diameter > B3Diameter)
                 {
-                    num75 = B3_Diameter;
-                    num74 = B2_Diameter;
+                    num75 = B3Diameter;
+                    num74 = B2Diameter;
                 }
                 num75 /= 2.0;
                 num74 /= 2.0;
                 num76 = num21;
                 num55 = 2.0 * num75 * Math.PI;
-                num78 = B3_Diameter;
-                num79 = B1_Diameter;
-                if (B1_Diameter > B3_Diameter)
+                num78 = B3Diameter;
+                num79 = B1Diameter;
+                if (B1Diameter > B3Diameter)
                 {
-                    num79 = B3_Diameter;
-                    num78 = B1_Diameter;
+                    num79 = B3Diameter;
+                    num78 = B1Diameter;
                 }
                 num79 /= 2.0;
                 num78 /= 2.0;
-                num80 = 90.0 - (B3_Aci - B1_Aci);
+                num80 = 90.0 - (B3Aci - B1Aci);
                 num81 = 2.0 * num79 * Math.PI;
                 num84 = 0;
                 for (num30 = 0.0; num30 < array.Length; num30++)
@@ -2304,7 +2304,7 @@ namespace SteelsCAM.Pipe
                         num30 -= num40;
                     }
                 }
-                if (B2_Diameter > 0.0)
+                if (B2Diameter > 0.0)
                 {
                     num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - num75 / num74 * (num75 / num74)));
                     num40 = num41 / 180.0;
@@ -2334,7 +2334,7 @@ namespace SteelsCAM.Pipe
                         }
                     }
                 }
-                if (B1_Diameter > 0.0)
+                if (B1Diameter > 0.0)
                 {
                     num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - num79 / num78 * (num79 / num78)));
                     num40 = num41 / 180.0;
@@ -2375,9 +2375,9 @@ namespace SteelsCAM.Pipe
                     array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                     num84++;
                 }
-                if (B2_Diameter > 0.0)
+                if (B2Diameter > 0.0)
                 {
-                    if (B2_Diameter < B3_Diameter)
+                    if (B2Diameter < B3Diameter)
                     {
                         num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - num75 / num74 * (num75 / num74)));
                         num84 = 0;
@@ -2399,7 +2399,7 @@ namespace SteelsCAM.Pipe
                             num84++;
                         }
                     }
-                    if (B2_Diameter >= B3_Diameter)
+                    if (B2Diameter >= B3Diameter)
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
@@ -2423,9 +2423,9 @@ namespace SteelsCAM.Pipe
                         }
                     }
                 }
-                if (B1_Diameter > 0.0)
+                if (B1Diameter > 0.0)
                 {
-                    if (B1_Diameter < B3_Diameter)
+                    if (B1Diameter < B3Diameter)
                     {
                         num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - num79 / num78 * (num79 / num78)));
                         num84 = 0;
@@ -2447,7 +2447,7 @@ namespace SteelsCAM.Pipe
                             num84++;
                         }
                     }
-                    if (B1_Diameter >= B3_Diameter)
+                    if (B1Diameter >= B3Diameter)
                     {
                         num84 = 0;
                         num40 = num53 / 720.0;
@@ -2484,38 +2484,38 @@ namespace SteelsCAM.Pipe
                     startY = 0.0 - array4[num84];
                     num84++;
                 }
-                ix = drwList4.Add(new Line(0.0 - array4[719], B3_Diameter * Math.PI, 0.0 - B3_Length, B3_Diameter * Math.PI, 1));
+                ix = drwList4.Add(new Line(0.0 - array4[719], B3Diameter * Math.PI, 0.0 - B3Length, B3Diameter * Math.PI, 1));
                 _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                ix = drwList4.Add(new Line(0.0 - B3_Length, B3_Diameter * Math.PI, 0.0 - B3_Length, 0.0, 4));
+                ix = drwList4.Add(new Line(0.0 - B3Length, B3Diameter * Math.PI, 0.0 - B3Length, 0.0, 4));
                 _ = objIdentifier4.Add(new DrawingObject(2, ix));
-                ix = drwList4.Add(new Line(0.0 - B3_Length, 0.0, 0.0 - array4[0], 0.0, 1));
+                ix = drwList4.Add(new Line(0.0 - B3Length, 0.0, 0.0 - array4[0], 0.0, 1));
                 _ = objIdentifier4.Add(new DrawingObject(2, ix));
             }
-            if (!(B2_Diameter > 0.0))
+            if (!(B2Diameter > 0.0))
             {
                 return;
             }
-            num71 = A_Diamater / 2.0;
-            num72 = B2_Diameter / 2.0;
+            num71 = ADiamater / 2.0;
+            num72 = B2Diameter / 2.0;
             num73 = 0.0;
             num53 = 2.0 * num72 * Math.PI;
-            num74 = B1_Diameter;
-            num75 = B2_Diameter;
-            if (B2_Diameter > B1_Diameter)
+            num74 = B1Diameter;
+            num75 = B2Diameter;
+            if (B2Diameter > B1Diameter)
             {
-                num75 = B1_Diameter;
-                num74 = B2_Diameter;
+                num75 = B1Diameter;
+                num74 = B2Diameter;
             }
             num75 /= 2.0;
             num74 /= 2.0;
             num76 = 0.0 - num20;
             num55 = 2.0 * num75 * Math.PI;
-            num78 = B2_Diameter;
-            num79 = B3_Diameter;
-            if (B3_Diameter > B2_Diameter)
+            num78 = B2Diameter;
+            num79 = B3Diameter;
+            if (B3Diameter > B2Diameter)
             {
-                num79 = B2_Diameter;
-                num78 = B3_Diameter;
+                num79 = B2Diameter;
+                num78 = B3Diameter;
             }
             num79 /= 2.0;
             num78 /= 2.0;
@@ -2553,7 +2553,7 @@ namespace SteelsCAM.Pipe
                     num30 -= num40;
                 }
             }
-            if (B1_Diameter > 0.0)
+            if (B1Diameter > 0.0)
             {
                 num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - num75 / num74 * (num75 / num74)));
                 num40 = num41 / 180.0;
@@ -2583,7 +2583,7 @@ namespace SteelsCAM.Pipe
                     }
                 }
             }
-            if (B3_Diameter > 0.0)
+            if (B3Diameter > 0.0)
             {
                 num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - num79 / num78 * (num79 / num78)));
                 num40 = num41 / 180.0;
@@ -2624,9 +2624,9 @@ namespace SteelsCAM.Pipe
                 array4[num84] = array[num84] <= 0.0 ? num12 : -1.0;
                 num84++;
             }
-            if (B1_Diameter > 0.0)
+            if (B1Diameter > 0.0)
             {
-                if (B1_Diameter < B2_Diameter)
+                if (B1Diameter < B2Diameter)
                 {
                     num41 = num74 * Math.Atan(num75 / num74 / Math.Sqrt(1.0 - num75 / num74 * (num75 / num74)));
                     num84 = 0;
@@ -2648,7 +2648,7 @@ namespace SteelsCAM.Pipe
                         num84++;
                     }
                 }
-                if (B1_Diameter >= B2_Diameter)
+                if (B1Diameter >= B2Diameter)
                 {
                     num84 = 0;
                     num40 = num53 / 720.0;
@@ -2672,9 +2672,9 @@ namespace SteelsCAM.Pipe
                     }
                 }
             }
-            if (B3_Diameter > 0.0)
+            if (B3Diameter > 0.0)
             {
-                if (B3_Diameter < B2_Diameter)
+                if (B3Diameter < B2Diameter)
                 {
                     num41 = num78 * Math.Atan(num79 / num78 / Math.Sqrt(1.0 - num79 / num78 * (num79 / num78)));
                     num84 = 0;
@@ -2696,7 +2696,7 @@ namespace SteelsCAM.Pipe
                         num84++;
                     }
                 }
-                if (B3_Diameter >= B2_Diameter)
+                if (B3Diameter >= B2Diameter)
                 {
                     num84 = 0;
                     num40 = num53 / 720.0;
@@ -2733,32 +2733,32 @@ namespace SteelsCAM.Pipe
                 startY = 0.0 - array4[num84];
                 num84++;
             }
-            ix = drwList3.Add(new Line(0.0 - array4[719], B2_Diameter * Math.PI, 0.0 - B2_Length, B2_Diameter * Math.PI, 1));
+            ix = drwList3.Add(new Line(0.0 - array4[719], B2Diameter * Math.PI, 0.0 - B2Length, B2Diameter * Math.PI, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - B2_Length, B2_Diameter * Math.PI, 0.0 - B2_Length, 0.0, 3));
+            ix = drwList3.Add(new Line(0.0 - B2Length, B2Diameter * Math.PI, 0.0 - B2Length, 0.0, 3));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - B2_Length, 0.0, 0.0 - array4[0], 0.0, 1));
+            ix = drwList3.Add(new Line(0.0 - B2Length, 0.0, 0.0 - array4[0], 0.0, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
         }
 
-        public void CalculateMultiPipeConnection(double A_Diamater, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerCap, double digerAcigelen, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+        public static void CalculateMultiPipeConnection(double ADiamater, double ALength, double k1, double B1Diameter, double B1Thick, double B1Length, double B1Aci, double B2Diameter, double B2Thick, double B2Length, double B2Aci, double B3Diameter, double B3Thick, double B3Length, double B3Aci, double digerCap, double digerAcigelen, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
         {
-            double num = A_Diamater / 2.0;
-            double num2 = B1_Diameter / 2.0 - B1_Thick;
-            double num3 = B1_Diameter / 2.0;
-            double num4 = B2_Diameter / 2.0 - B2_Thick;
-            double num5 = B2_Diameter / 2.0;
-            double num6 = B3_Diameter / 2.0 - B3_Thick;
-            double num7 = B3_Diameter / 2.0;
-            double num8 = A_Length - k1;
-            double num10 = 90.0 - B1_Aci;
-            double num11 = 90.0 - B2_Aci;
-            double num12 = 90.0 - B3_Aci;
+            double num = ADiamater / 2.0;
+            double num2 = B1Diameter / 2.0 - B1Thick;
+            double num3 = B1Diameter / 2.0;
+            double num4 = B2Diameter / 2.0 - B2Thick;
+            double num5 = B2Diameter / 2.0;
+            double num6 = B3Diameter / 2.0 - B3Thick;
+            double num7 = B3Diameter / 2.0;
+            double num8 = ALength - k1;
+            double num10 = 90.0 - B1Aci;
+            double num11 = 90.0 - B2Aci;
+            double num12 = 90.0 - B3Aci;
             double num13 = 0.0;
             double num14;
             double num16;
-            double num20 = 90.0 - (B2_Aci - B1_Aci);
-            double num22 = 90.0 - (B3_Aci - B2_Aci);
+            double num20 = 90.0 - (B2Aci - B1Aci);
+            double num22 = 90.0 - (B3Aci - B2Aci);
             double num26;
             double num28;
             double num31;
@@ -2900,32 +2900,32 @@ namespace SteelsCAM.Pipe
             double num62 = Math.PI * 2.0 * num6;
             double num71;
             double num72 = digerCap / 2.0;
-            double num73 = A_Diamater / 2.0;
-            double num74 = B1_Diameter / 2.0;
+            double num73 = ADiamater / 2.0;
+            double num74 = B1Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
             double num75 = num10;
-            double num76 = 90.0 - (B1_Aci - digerAcigelen);
-            double num77 = B2_Diameter;
-            double num78 = B1_Diameter;
-            if (B1_Diameter > B2_Diameter)
+            double num76 = 90.0 - (B1Aci - digerAcigelen);
+            double num77 = B2Diameter;
+            double num78 = B1Diameter;
+            if (B1Diameter > B2Diameter)
             {
-                num78 = B2_Diameter;
-                num77 = B1_Diameter;
+                num78 = B2Diameter;
+                num77 = B1Diameter;
             }
             num78 /= 2.0;
             num77 /= 2.0;
             double num79 = num20;
             num56 = 2.0 * num78 * Math.PI;
-            double num81 = B1_Diameter;
-            double num82 = B3_Diameter;
-            if (B3_Diameter > B1_Diameter)
+            double num81 = B1Diameter;
+            double num82 = B3Diameter;
+            if (B3Diameter > B1Diameter)
             {
-                num82 = B1_Diameter;
-                num81 = B3_Diameter;
+                num82 = B1Diameter;
+                num81 = B3Diameter;
             }
             num82 /= 2.0;
             num81 /= 2.0;
-            double num83 = 90.0 - (B3_Aci - B1_Aci);
+            double num83 = 90.0 - (B3Aci - B1Aci);
             double num84 = 2.0 * num82 * Math.PI;
             num41 = num54 / 720.0;
             num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - num78 / num77 * (num78 / num77))));
@@ -2940,7 +2940,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B1_Diameter > B2_Diameter)
+                if (B1Diameter > B2Diameter)
                 {
                     if (num28 <= num26 && num31 >= num88 - num42 && num31 <= num88 + num42)
                     {
@@ -2965,7 +2965,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B1_Diameter > B3_Diameter)
+                if (B1Diameter > B3Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3008,7 +3008,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B1_Diameter > B2_Diameter)
+                if (B1Diameter > B2Diameter)
                 {
                     if (num28 <= num26 && num31 >= num88 - num42 && num31 <= num88 + num42)
                     {
@@ -3033,7 +3033,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B1_Diameter > B3_Diameter)
+                if (B1Diameter > B3Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3076,7 +3076,7 @@ namespace SteelsCAM.Pipe
                 num13 = num39 * Math.Tan((0.0 - num76) * num37) + 1.0 / Math.Cos((0.0 - num76) * num37) * num40;
                 if (num31 != 0.0)
                 {
-                    ix = drwList2.Add(new Line(startY, startX, num13 - B1_Length + num43, num31, 2));
+                    ix = drwList2.Add(new Line(startY, startX, num13 - B1Length + num43, num31, 2));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 else
@@ -3084,35 +3084,35 @@ namespace SteelsCAM.Pipe
                     num91 = num13;
                 }
                 startX = num31;
-                startY = num13 - B1_Length + num43;
+                startY = num13 - B1Length + num43;
             }
             num92 = num13;
-            ix = drwList2.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B1_Length - num43 - num92), num54, 1));
+            ix = drwList2.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B1Length - num43 - num92), num54, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - (B1_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
+            ix = drwList2.Add(new Line(0.0 - (B1Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            num73 = A_Diamater / 2.0;
-            num74 = B2_Diameter / 2.0;
+            num73 = ADiamater / 2.0;
+            num74 = B2Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
             num75 = num11;
-            num76 = 90.0 - (B2_Aci - digerAcigelen);
-            num77 = B2_Diameter;
-            num78 = B1_Diameter;
-            if (B1_Diameter > B2_Diameter)
+            num76 = 90.0 - (B2Aci - digerAcigelen);
+            num77 = B2Diameter;
+            num78 = B1Diameter;
+            if (B1Diameter > B2Diameter)
             {
-                num78 = B2_Diameter;
-                num77 = B1_Diameter;
+                num78 = B2Diameter;
+                num77 = B1Diameter;
             }
             num78 /= 2.0;
             num77 /= 2.0;
             num79 = num20;
             num56 = 2.0 * num78 * Math.PI;
-            num81 = B2_Diameter;
-            num82 = B3_Diameter;
-            if (B3_Diameter > B2_Diameter)
+            num81 = B2Diameter;
+            num82 = B3Diameter;
+            if (B3Diameter > B2Diameter)
             {
-                num82 = B2_Diameter;
-                num81 = B3_Diameter;
+                num82 = B2Diameter;
+                num81 = B3Diameter;
             }
             num82 /= 2.0;
             num81 /= 2.0;
@@ -3131,7 +3131,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B2_Diameter > B1_Diameter)
+                if (B2Diameter > B1Diameter)
                 {
                     if (num31 >= num86 - num42 && num31 <= num86 + num42)
                     {
@@ -3156,7 +3156,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B2_Diameter > B3_Diameter)
+                if (B2Diameter > B3Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3199,7 +3199,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B2_Diameter > B1_Diameter)
+                if (B2Diameter > B1Diameter)
                 {
                     if (num31 >= num86 - num42 && num31 <= num86 + num42)
                     {
@@ -3224,7 +3224,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B2_Diameter > B3_Diameter)
+                if (B2Diameter > B3Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3266,7 +3266,7 @@ namespace SteelsCAM.Pipe
                 num13 = num39 * Math.Tan((0.0 - num76) * num37) + 1.0 / Math.Cos((0.0 - num76) * num37) * num40;
                 if (num31 != 0.0)
                 {
-                    ix = drwList3.Add(new Line(startY, startX, num13 - B2_Length + num43, num31, 3));
+                    ix = drwList3.Add(new Line(startY, startX, num13 - B2Length + num43, num31, 3));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 else
@@ -3274,39 +3274,39 @@ namespace SteelsCAM.Pipe
                     num91 = num13;
                 }
                 startX = num31;
-                startY = num13 - B2_Length + num43;
+                startY = num13 - B2Length + num43;
             }
             num92 = num13;
-            ix = drwList3.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B2_Length - num43 - num92), num54, 1));
+            ix = drwList3.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B2Length - num43 - num92), num54, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - (B2_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
+            ix = drwList3.Add(new Line(0.0 - (B2Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            num73 = A_Diamater / 2.0;
-            num74 = B3_Diameter / 2.0;
+            num73 = ADiamater / 2.0;
+            num74 = B3Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
             num75 = num12;
-            num76 = 90.0 - (B3_Aci - digerAcigelen);
-            num77 = B3_Diameter;
-            num78 = B2_Diameter;
-            if (B2_Diameter > B3_Diameter)
+            num76 = 90.0 - (B3Aci - digerAcigelen);
+            num77 = B3Diameter;
+            num78 = B2Diameter;
+            if (B2Diameter > B3Diameter)
             {
-                num78 = B3_Diameter;
-                num77 = B2_Diameter;
+                num78 = B3Diameter;
+                num77 = B2Diameter;
             }
             num78 /= 2.0;
             num77 /= 2.0;
             num79 = num22;
             num56 = 2.0 * num78 * Math.PI;
-            num81 = B3_Diameter;
-            num82 = B1_Diameter;
-            if (B1_Diameter > B3_Diameter)
+            num81 = B3Diameter;
+            num82 = B1Diameter;
+            if (B1Diameter > B3Diameter)
             {
-                num82 = B3_Diameter;
-                num81 = B1_Diameter;
+                num82 = B3Diameter;
+                num81 = B1Diameter;
             }
             num82 /= 2.0;
             num81 /= 2.0;
-            num83 = 90.0 - (B3_Aci - B1_Aci);
+            num83 = 90.0 - (B3Aci - B1Aci);
             num84 = 2.0 * num82 * Math.PI;
             num41 = num54 / 720.0;
             num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - num78 / num77 * (num78 / num77))));
@@ -3321,7 +3321,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B3_Diameter > B2_Diameter)
+                if (B3Diameter > B2Diameter)
                 {
                     if (num31 >= num86 - num42 && num31 <= num86 + num42)
                     {
@@ -3346,7 +3346,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B3_Diameter > B1_Diameter)
+                if (B3Diameter > B1Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3389,7 +3389,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B3_Diameter > B2_Diameter)
+                if (B3Diameter > B2Diameter)
                 {
                     if (num31 >= num86 - num42 && num31 <= num86 + num42)
                     {
@@ -3414,7 +3414,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B3_Diameter > B1_Diameter)
+                if (B3Diameter > B1Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3456,7 +3456,7 @@ namespace SteelsCAM.Pipe
                 num13 = num39 * Math.Tan((0.0 - num76) * num37) + 1.0 / Math.Cos((0.0 - num76) * num37) * num40;
                 if (num31 != 0.0)
                 {
-                    ix = drwList4.Add(new Line(startY, startX, num13 - B3_Length + num43, num31, 4));
+                    ix = drwList4.Add(new Line(startY, startX, num13 - B3Length + num43, num31, 4));
                     _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 else
@@ -3464,33 +3464,33 @@ namespace SteelsCAM.Pipe
                     num91 = num13;
                 }
                 startX = num31;
-                startY = num13 - B3_Length + num43;
+                startY = num13 - B3Length + num43;
             }
             num92 = num13;
-            ix = drwList4.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B3_Length - num43 - num92), num54, 1));
+            ix = drwList4.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B3Length - num43 - num92), num54, 1));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - (B3_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
+            ix = drwList4.Add(new Line(0.0 - (B3Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 
-        public void CalculatePlaneConnection(double A_Diamater, double A_Length, double k1, double B1_Diameter, double B1_Thick, double B1_Length, double B1_Aci, double B2_Diameter, double B2_Thick, double B2_Length, double B2_Aci, double B3_Diameter, double B3_Thick, double B3_Length, double B3_Aci, double digerAcigelen, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
+        public static void CalculatePlaneConnection(double ADiamater, double ALength, double k1, double B1Diameter, double B1Thick, double B1Length, double B1Aci, double B2Diameter, double B2Thick, double B2Length, double B2Aci, double B3Diameter, double B3Thick, double B3Length, double B3Aci, double digerAcigelen, ArrayList drwList, ArrayList objIdentifier, ArrayList drwList2, ArrayList objIdentifier2, ArrayList drwList3, ArrayList objIdentifier3, ArrayList drwList4, ArrayList objIdentifier4)
         {
-            double num = A_Diamater / 2.0;
-            double num2 = B1_Diameter / 2.0 - B1_Thick;
-            double num3 = B1_Diameter / 2.0;
-            double num4 = B2_Diameter / 2.0 - B2_Thick;
-            double num5 = B2_Diameter / 2.0;
-            double num6 = B3_Diameter / 2.0 - B3_Thick;
-            double num7 = B3_Diameter / 2.0;
-            double num8 = A_Length - k1;
-            double num10 = 90.0 - B1_Aci;
-            double num11 = 90.0 - B2_Aci;
-            double num12 = 90.0 - B3_Aci;
+            double num = ADiamater / 2.0;
+            double num2 = B1Diameter / 2.0 - B1Thick;
+            double num3 = B1Diameter / 2.0;
+            double num4 = B2Diameter / 2.0 - B2Thick;
+            double num5 = B2Diameter / 2.0;
+            double num6 = B3Diameter / 2.0 - B3Thick;
+            double num7 = B3Diameter / 2.0;
+            double num8 = ALength - k1;
+            double num10 = 90.0 - B1Aci;
+            double num11 = 90.0 - B2Aci;
+            double num12 = 90.0 - B3Aci;
             double num13 = 0.0;
             double num14;
             double num16;
-            double num20 = 90.0 - (B2_Aci - B1_Aci);
-            double num22 = 90.0 - (B3_Aci - B2_Aci);
+            double num20 = 90.0 - (B2Aci - B1Aci);
+            double num22 = 90.0 - (B3Aci - B2Aci);
             double num26;
             double num28;
             double num31;
@@ -3632,32 +3632,32 @@ namespace SteelsCAM.Pipe
             double num62 = Math.PI * 2.0 * num6;
             double num69;
             double num71;
-            double num73 = A_Diamater / 2.0;
-            double num74 = B1_Diameter / 2.0;
+            double num73 = ADiamater / 2.0;
+            double num74 = B1Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
             double num75 = num10;
-            double num76 = 90.0 - (B1_Aci - digerAcigelen);
-            double num77 = B2_Diameter;
-            double num78 = B1_Diameter;
-            if (B1_Diameter > B2_Diameter)
+            double num76 = 90.0 - (B1Aci - digerAcigelen);
+            double num77 = B2Diameter;
+            double num78 = B1Diameter;
+            if (B1Diameter > B2Diameter)
             {
-                num78 = B2_Diameter;
-                num77 = B1_Diameter;
+                num78 = B2Diameter;
+                num77 = B1Diameter;
             }
             num78 /= 2.0;
             num77 /= 2.0;
             double num79 = num20;
             num56 = 2.0 * num78 * Math.PI;
-            double num81 = B1_Diameter;
-            double num82 = B3_Diameter;
-            if (B3_Diameter > B1_Diameter)
+            double num81 = B1Diameter;
+            double num82 = B3Diameter;
+            if (B3Diameter > B1Diameter)
             {
-                num82 = B1_Diameter;
-                num81 = B3_Diameter;
+                num82 = B1Diameter;
+                num81 = B3Diameter;
             }
             num82 /= 2.0;
             num81 /= 2.0;
-            double num83 = 90.0 - (B3_Aci - B1_Aci);
+            double num83 = 90.0 - (B3Aci - B1Aci);
             double num84 = 2.0 * num82 * Math.PI;
             num41 = num54 / 720.0;
             num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - num78 / num77 * (num78 / num77))));
@@ -3672,7 +3672,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B1_Diameter > B2_Diameter)
+                if (B1Diameter > B2Diameter)
                 {
                     if (num28 <= num26 && num31 >= num88 - num42 && num31 <= num88 + num42)
                     {
@@ -3697,7 +3697,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B1_Diameter > B3_Diameter)
+                if (B1Diameter > B3Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3740,7 +3740,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B1_Diameter > B2_Diameter)
+                if (B1Diameter > B2Diameter)
                 {
                     if (num28 <= num26 && num31 >= num88 - num42 && num31 <= num88 + num42)
                     {
@@ -3765,7 +3765,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B1_Diameter > B3_Diameter)
+                if (B1Diameter > B3Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3809,7 +3809,7 @@ namespace SteelsCAM.Pipe
                 num13 = 1.0 * (num74 * Math.Cos(num93)) * Math.Tan(num76 * 0.0174532925);
                 if (num31 != 90.0)
                 {
-                    ix = drwList2.Add(new Line(startY, startX, num13 - B1_Length + num43, num69 * num86, 2));
+                    ix = drwList2.Add(new Line(startY, startX, num13 - B1Length + num43, num69 * num86, 2));
                     _ = objIdentifier2.Add(new DrawingObject(2, ix));
                 }
                 else
@@ -3817,36 +3817,36 @@ namespace SteelsCAM.Pipe
                     num91 = num13;
                 }
                 startX = num69 * num86;
-                startY = num13 - B1_Length + num43;
+                startY = num13 - B1Length + num43;
                 num69 += 10.0;
             }
             num92 = num13;
-            ix = drwList2.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B1_Length - num43 - num92), num54, 1));
+            ix = drwList2.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B1Length - num43 - num92), num54, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            ix = drwList2.Add(new Line(0.0 - (B1_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
+            ix = drwList2.Add(new Line(0.0 - (B1Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
             _ = objIdentifier2.Add(new DrawingObject(2, ix));
-            num73 = A_Diamater / 2.0;
-            num74 = B2_Diameter / 2.0;
+            num73 = ADiamater / 2.0;
+            num74 = B2Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
             num75 = num11;
-            num76 = 90.0 - (B2_Aci - digerAcigelen);
-            num77 = B2_Diameter;
-            num78 = B1_Diameter;
-            if (B1_Diameter > B2_Diameter)
+            num76 = 90.0 - (B2Aci - digerAcigelen);
+            num77 = B2Diameter;
+            num78 = B1Diameter;
+            if (B1Diameter > B2Diameter)
             {
-                num78 = B2_Diameter;
-                num77 = B1_Diameter;
+                num78 = B2Diameter;
+                num77 = B1Diameter;
             }
             num78 /= 2.0;
             num77 /= 2.0;
             num79 = num20;
             num56 = 2.0 * num78 * Math.PI;
-            num81 = B2_Diameter;
-            num82 = B3_Diameter;
-            if (B3_Diameter > B2_Diameter)
+            num81 = B2Diameter;
+            num82 = B3Diameter;
+            if (B3Diameter > B2Diameter)
             {
-                num82 = B2_Diameter;
-                num81 = B3_Diameter;
+                num82 = B2Diameter;
+                num81 = B3Diameter;
             }
             num82 /= 2.0;
             num81 /= 2.0;
@@ -3865,7 +3865,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B2_Diameter > B1_Diameter)
+                if (B2Diameter > B1Diameter)
                 {
                     if (num31 >= num86 - num42 && num31 <= num86 + num42)
                     {
@@ -3890,7 +3890,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B2_Diameter > B3_Diameter)
+                if (B2Diameter > B3Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -3933,7 +3933,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B2_Diameter > B1_Diameter)
+                if (B2Diameter > B1Diameter)
                 {
                     if (num31 >= num86 - num42 && num31 <= num86 + num42)
                     {
@@ -3958,7 +3958,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B2_Diameter > B3_Diameter)
+                if (B2Diameter > B3Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -4000,7 +4000,7 @@ namespace SteelsCAM.Pipe
                 num13 = 1.0 * (num74 * Math.Cos(num93)) * Math.Tan(num76 * 0.0174532925);
                 if (num31 != 90.0)
                 {
-                    ix = drwList3.Add(new Line(startY, startX, num13 - B2_Length + num43, num69 * num86, 2));
+                    ix = drwList3.Add(new Line(startY, startX, num13 - B2Length + num43, num69 * num86, 2));
                     _ = objIdentifier3.Add(new DrawingObject(2, ix));
                 }
                 else
@@ -4008,40 +4008,40 @@ namespace SteelsCAM.Pipe
                     num91 = num13;
                 }
                 startX = num69 * num86;
-                startY = num13 - B2_Length + num43;
+                startY = num13 - B2Length + num43;
                 num69 += 10.0;
             }
             num92 = num13;
-            ix = drwList3.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B2_Length - num43 - num92), num54, 1));
+            ix = drwList3.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B2Length - num43 - num92), num54, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            ix = drwList3.Add(new Line(0.0 - (B2_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
+            ix = drwList3.Add(new Line(0.0 - (B2Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
             _ = objIdentifier3.Add(new DrawingObject(2, ix));
-            num73 = A_Diamater / 2.0;
-            num74 = B3_Diameter / 2.0;
+            num73 = ADiamater / 2.0;
+            num74 = B3Diameter / 2.0;
             num54 = 2.0 * num74 * Math.PI;
             num75 = num12;
-            num76 = 90.0 - (B3_Aci - digerAcigelen);
-            num77 = B3_Diameter;
-            num78 = B2_Diameter;
-            if (B2_Diameter > B3_Diameter)
+            num76 = 90.0 - (B3Aci - digerAcigelen);
+            num77 = B3Diameter;
+            num78 = B2Diameter;
+            if (B2Diameter > B3Diameter)
             {
-                num78 = B3_Diameter;
-                num77 = B2_Diameter;
+                num78 = B3Diameter;
+                num77 = B2Diameter;
             }
             num78 /= 2.0;
             num77 /= 2.0;
             num79 = num22;
             num56 = 2.0 * num78 * Math.PI;
-            num81 = B3_Diameter;
-            num82 = B1_Diameter;
-            if (B1_Diameter > B3_Diameter)
+            num81 = B3Diameter;
+            num82 = B1Diameter;
+            if (B1Diameter > B3Diameter)
             {
-                num82 = B3_Diameter;
-                num81 = B1_Diameter;
+                num82 = B3Diameter;
+                num81 = B1Diameter;
             }
             num82 /= 2.0;
             num81 /= 2.0;
-            num83 = 90.0 - (B3_Aci - B1_Aci);
+            num83 = 90.0 - (B3Aci - B1Aci);
             num84 = 2.0 * num82 * Math.PI;
             num41 = num54 / 720.0;
             num42 = num77 * Math.Atan(num78 / num77 / Math.Sqrt(Math.Abs(1.0 - num78 / num77 * (num78 / num77))));
@@ -4056,7 +4056,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B3_Diameter > B2_Diameter)
+                if (B3Diameter > B2Diameter)
                 {
                     if (num31 >= num86 - num42 && num31 <= num86 + num42)
                     {
@@ -4081,7 +4081,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B3_Diameter > B1_Diameter)
+                if (B3Diameter > B1Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -4124,7 +4124,7 @@ namespace SteelsCAM.Pipe
                 num39 = num74 * Math.Sin(num31 / num74);
                 num40 = Math.Sqrt(num73 * num73 - num52 * num52);
                 num13 = num39 * Math.Tan(num75 * num37) + 1.0 / Math.Cos(num75 * num37) * num40;
-                if (B3_Diameter > B2_Diameter)
+                if (B3Diameter > B2Diameter)
                 {
                     if (num31 >= num86 - num42 && num31 <= num86 + num42)
                     {
@@ -4149,7 +4149,7 @@ namespace SteelsCAM.Pipe
                         num13 = num14;
                     }
                 }
-                if (B3_Diameter > B1_Diameter)
+                if (B3Diameter > B1Diameter)
                 {
                     if (num31 >= num88 - num87 && num31 <= num88 + num87)
                     {
@@ -4191,7 +4191,7 @@ namespace SteelsCAM.Pipe
                 num13 = 1.0 * (num74 * Math.Cos(num93)) * Math.Tan(num76 * 0.0174532925);
                 if (num31 != 90.0)
                 {
-                    ix = drwList4.Add(new Line(startY, startX, num13 - B3_Length + num43, num69 * num86, 2));
+                    ix = drwList4.Add(new Line(startY, startX, num13 - B3Length + num43, num69 * num86, 2));
                     _ = objIdentifier4.Add(new DrawingObject(2, ix));
                 }
                 else
@@ -4199,13 +4199,13 @@ namespace SteelsCAM.Pipe
                     num91 = num13;
                 }
                 startX = num69 * num86;
-                startY = num13 - B3_Length + num43;
+                startY = num13 - B3Length + num43;
                 num69 += 10.0;
             }
             num92 = num13;
-            ix = drwList4.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B3_Length - num43 - num92), num54, 1));
+            ix = drwList4.Add(new Line(0.0 - num49 + num43, num54, 0.0 - (B3Length - num43 - num92), num54, 1));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
-            ix = drwList4.Add(new Line(0.0 - (B3_Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
+            ix = drwList4.Add(new Line(0.0 - (B3Length - num43 - num91), 0.0, 0.0 - num46 + num43, 0.0, 1));
             _ = objIdentifier4.Add(new DrawingObject(2, ix));
         }
 

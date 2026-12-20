@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.SingleEdge);
+            ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.SingleEdge).ConfigureAwait(false);
             if (ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 return;
@@ -243,7 +243,7 @@ namespace SteelsCAM.CadCam.Command
             bool flag = !closeShapeTool_1.IsOuterShape;
             try
             {
-                BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, flag, bool_1: false);
+                BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, flag, bool1: false);
                 if (bevelCloseShapeLeadPoint == null)
                 {
                     return;
@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private BevelLeadPoint method_3(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, IDrawObject idrawObject_0)
+        private static BevelLeadPoint method_3(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, IDrawObject idrawObject_0)
         {
             if (bevelCloseShapeLeadPoint_0 != null && !bevelCloseShapeLeadPoint_0.BevelLeadPoints.IsNullOrEmpty())
             {
@@ -316,7 +316,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private NewLeadPointInput method_4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+        private static NewLeadPointInput method_4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam.Command
             _ = CurrentCanvas.ShowCommandMessage(CurrentCanvas.GetUIMessage("LEAD_IS_ALREADY_EXIST_FOR_SELECTED_EDGE"), CurrentCanvas.GetUIMessage("ONLY_EDGE_BEVEL"), MessageBoxIcon.Information);
         }
 
-        private List<BevelLeadPoint> method_7(BevelLeadPoint bevelLeadPoint_0, List<BevelLeadPoint> list_0)
+        private static List<BevelLeadPoint> method_7(BevelLeadPoint bevelLeadPoint_0, List<BevelLeadPoint> list_0)
         {
             List<BevelLeadPoint> list = [];
             if (bevelLeadPoint_0 != null && list_0 != null)

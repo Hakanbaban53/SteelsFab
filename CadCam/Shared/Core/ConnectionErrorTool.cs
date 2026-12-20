@@ -9,9 +9,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public static ConnectionErrorTool GetErrorTool(ConnectionErrorParameter connectionErrorParameter_0)
+        public static ConnectionErrorTool GetErrorTool(ConnectionErrorParameter connectionErrorParameter0)
         {
-            return new ConnectionErrorTool(connectionErrorParameter_0);
+            return new ConnectionErrorTool(connectionErrorParameter0);
         }
 
         protected override IDrawObject CloneMembers()

@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (canvas.PresentCopyArrayInput is { } present)
                 {
-                    await present(options);
+                    await present(options).ConfigureAwait(false);
                 }
                 else
                 {
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private CommonEnums.eShape[] method_6()
+        private static CommonEnums.eShape[] method_6()
         {
             List<CommonEnums.eShape> list = [CommonEnums.eShape.Dimension, CommonEnums.eShape.Image];
             return [.. list];

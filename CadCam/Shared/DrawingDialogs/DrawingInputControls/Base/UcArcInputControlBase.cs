@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 unitPointProperty_0 = value;
-                OnPropertyChanged("CenterPoint");
+                OnPropertyChanged(nameof(CenterPoint));
             }
         }
 
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 doubleProperty_0 = value;
-                OnPropertyChanged("Radius");
+                OnPropertyChanged(nameof(Radius));
             }
         }
 
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 doubleProperty_1 = value;
-                OnPropertyChanged("StartAngle");
+                OnPropertyChanged(nameof(StartAngle));
             }
         }
 
@@ -50,81 +50,81 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             protected set
             {
                 doubleProperty_2 = value;
-                OnPropertyChanged("EndAngle");
+                OnPropertyChanged(nameof(EndAngle));
             }
         }
 
-        protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromCenterPointX(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.X.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromCenterPointY(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Unlocked || CenterPoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked) && !CenterPoint.Point.Y.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromRadius(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromRadius(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (Radius.Status == CommandEnums.InputPropertyStatus.Unlocked || Radius.Status == CommandEnums.InputPropertyStatus.Locked) && !Radius.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual bool CanMoveFocusFromStartAngle(TextBox textBox_0)
+        protected virtual bool CanMoveFocusFromStartAngle(TextBox textBox0)
         {
-            if (!IsLostFocusEligible(textBox_0))
+            if (!IsLostFocusEligible(textBox0))
             {
                 return false;
             }
-            return (StartAngle.Status == CommandEnums.InputPropertyStatus.Unlocked || StartAngle.Status == CommandEnums.InputPropertyStatus.Locked) && !StartAngle.Value.EqualsInPrecision4(textBox_0.Text.ConvertToDoubleSafe());
+            return (StartAngle.Status == CommandEnums.InputPropertyStatus.Unlocked || StartAngle.Status == CommandEnums.InputPropertyStatus.Locked) && !StartAngle.Value.EqualsInPrecision4(textBox0.Text.ConvertToDoubleSafe());
         }
 
-        protected virtual void OnCenterPointXLostFocus(TextBox textBox_0)
+        protected virtual void OnCenterPointXLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 CenterPoint.UpdatePointX();
             }
         }
 
-        protected virtual void OnCenterPointYLostFocus(TextBox textBox_0)
+        protected virtual void OnCenterPointYLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 CenterPoint.UpdatePointY();
             }
         }
 
-        protected virtual void OnRadiusLostFocus(TextBox textBox_0)
+        protected virtual void OnRadiusLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 Radius.UpdateValue();
             }
         }
 
-        protected virtual void OnStartAngleLostFocus(TextBox textBox_0)
+        protected virtual void OnStartAngleLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 StartAngle.UpdateValue();
             }
         }
 
-        protected virtual void OnEndAngleLostFocus(TextBox textBox_0)
+        protected virtual void OnEndAngleLostFocus(TextBox textBox0)
         {
-            if (IsLostFocusEligible(textBox_0))
+            if (IsLostFocusEligible(textBox0))
             {
                 EndAngle.UpdateValue();
             }
@@ -132,12 +132,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         protected UnitPoint GetStartPoint()
         {
-            return HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(StartAngle.Value), Radius.Value, bool_0: false);
+            return HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(StartAngle.Value), Radius.Value, bool0: false);
         }
 
         protected UnitPoint GetEndPoint()
         {
-            return HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(EndAngle.Value), Radius.Value, bool_0: false);
+            return HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(EndAngle.Value), Radius.Value, bool0: false);
         }
     }
 }

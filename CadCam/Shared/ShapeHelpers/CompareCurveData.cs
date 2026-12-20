@@ -28,12 +28,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             set;
         }
 
-        public CompareCurveData(IDrawObject idrawObject_1, int int_1, double double_3, double double_4, double double_5)
-            : base(idrawObject_1, int_1)
+        public CompareCurveData(IDrawObject idrawObject1, int int1, double double3, double double4, double double5)
+            : base(idrawObject1, int1)
         {
-            Radius = double_3;
-            Length = double_4;
-            StartAngle = double_5;
+            Radius = double3;
+            Length = double4;
+            StartAngle = double5;
         }
     }
 }

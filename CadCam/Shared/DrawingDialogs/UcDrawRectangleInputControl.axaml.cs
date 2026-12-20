@@ -12,11 +12,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public UcDrawRectangleInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        public UcDrawRectangleInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended_0);
+            InitializeDrawingInputControl(commandStatusExtended0);
             DataContext = this;
         }
 

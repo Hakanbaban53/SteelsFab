@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                mCutEdgeNotCutEdgeInfo ??= new CutEdgeNotCutEdgeInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
+                mCutEdgeNotCutEdgeInfo ??= new CutEdgeNotCutEdgeInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
                 return mCutEdgeNotCutEdgeInfo;
             }
 
@@ -77,29 +77,29 @@ namespace SteelsCAM.CadCam
             {
                 return list;
             }
-            if (snapPointSettings.VertexSnapPointEnable && dicNonCalculativeSnapPoints.ContainsKey(CommonEnums.SnapPointType.VertexSnapPoint))
+            if (snapPointSettings.VertexSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.VertexSnapPoint, out List<ISnapPoint>? value))
             {
-                list.AddRange(dicNonCalculativeSnapPoints[CommonEnums.SnapPointType.VertexSnapPoint]);
+                list.AddRange(value);
             }
-            if (snapPointSettings.MidPointSnapPointEnable && dicNonCalculativeSnapPoints.ContainsKey(CommonEnums.SnapPointType.MidPointSnapPoint))
+            if (snapPointSettings.MidPointSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.MidPointSnapPoint, out List<ISnapPoint>? value1))
             {
-                list.AddRange(dicNonCalculativeSnapPoints[CommonEnums.SnapPointType.MidPointSnapPoint]);
+                list.AddRange(value1);
             }
-            if (snapPointSettings.CenterSnapPointEnable && dicNonCalculativeSnapPoints.ContainsKey(CommonEnums.SnapPointType.CenterSnapPoint))
+            if (snapPointSettings.CenterSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.CenterSnapPoint, out List<ISnapPoint>? value2))
             {
-                list.AddRange(dicNonCalculativeSnapPoints[CommonEnums.SnapPointType.CenterSnapPoint]);
+                list.AddRange(value2);
             }
-            if (snapPointSettings.QuadrantSnapPointEnable && dicNonCalculativeSnapPoints.ContainsKey(CommonEnums.SnapPointType.QuadrantSnapPoint))
+            if (snapPointSettings.QuadrantSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.QuadrantSnapPoint, out List<ISnapPoint>? value3))
             {
-                list.AddRange(dicNonCalculativeSnapPoints[CommonEnums.SnapPointType.QuadrantSnapPoint]);
+                list.AddRange(value3);
             }
-            if (snapPointSettings.DivisionSnapPointEnable && dicNonCalculativeSnapPoints.ContainsKey(CommonEnums.SnapPointType.DivisionSnapPoint))
+            if (snapPointSettings.DivisionSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.DivisionSnapPoint, out List<ISnapPoint>? value4))
             {
-                list.AddRange(dicNonCalculativeSnapPoints[CommonEnums.SnapPointType.DivisionSnapPoint]);
+                list.AddRange(value4);
             }
-            if (snapPointSettings.NodeSnapPointEnable && dicNonCalculativeSnapPoints.ContainsKey(CommonEnums.SnapPointType.NodeSnapPoint))
+            if (snapPointSettings.NodeSnapPointEnable && dicNonCalculativeSnapPoints.TryGetValue(CommonEnums.SnapPointType.NodeSnapPoint, out List<ISnapPoint>? value5))
             {
-                list.AddRange(dicNonCalculativeSnapPoints[CommonEnums.SnapPointType.NodeSnapPoint]);
+                list.AddRange(value5);
             }
             return list;
         }

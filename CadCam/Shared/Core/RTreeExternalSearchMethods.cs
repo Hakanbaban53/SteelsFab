@@ -3,27 +3,27 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
 {
-    public class RTreeExternalSearchMethods
+    public static class RTreeExternalSearchMethods
     {
-        public static bool IsDrawObjectIntersectsWithEnvelope(IDrawObject idrawObject_0, Envelope envelope_0, bool bool_0 = false)
+        public static bool IsDrawObjectIntersectsWithEnvelope(IDrawObject idrawObject0, Envelope envelope0, bool bool0 = false)
         {
             try
             {
                 List<IDrawObject> list =
                 [
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y1))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y2))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y2))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X2, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X2, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y1))),
                 ];
                 List<IDrawObject> list2;
-                if (idrawObject_0 is CAMShapeTool)
+                if (idrawObject0 is CAMShapeTool)
                 {
-                    List<IDrawObject> drawingObjects = (idrawObject_0 as CAMShapeTool).CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                    List<IDrawObject> drawingObjects = (idrawObject0 as CAMShapeTool).CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                     list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
-                    if (bool_0)
+                    if (bool0)
                     {
-                        List<CloseShapeTool> closedShapeInnerObjects = (idrawObject_0 as CAMShapeTool).CAMShapeParam.ClosedShapeInnerObjects;
+                        List<CloseShapeTool> closedShapeInnerObjects = (idrawObject0 as CAMShapeTool).CAMShapeParam.ClosedShapeInnerObjects;
                         foreach (CloseShapeTool item in closedShapeInnerObjects)
                         {
                             list2.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(item.CloseShapeParam.DrawingObjects));
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    List<IDrawObject> list3 = [idrawObject_0];
+                    List<IDrawObject> list3 = [idrawObject0];
                     list2 = ShapeHelper.ConvertShapesToLinesAndCurves(list3);
                 }
                 foreach (IDrawObject item2 in list)
@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam
                         CollisionStatus collisionStatus = IntersectionHelper.CheckIntersection(item3, item2);
                         if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            if (bool_0 && envelope_0.method_1(item3.GetEnvelope()))
+                            if (bool0 && envelope0.method_1(item3.GetEnvelope()))
                             {
                                 return true;
                             }
@@ -59,35 +59,35 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static bool IsDrawObjectIntersectsWithEnvelopeForSelection(IDrawObject idrawObject_0, Envelope envelope_0, bool bool_0 = false)
+        public static bool IsDrawObjectIntersectsWithEnvelopeForSelection(IDrawObject idrawObject0, Envelope envelope0, bool bool0 = false)
         {
             try
             {
                 List<IDrawObject> list =
                 [
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y1))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y1), new UnitPoint(envelope_0.X2, envelope_0.Y2))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X2, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y2))),
-                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope_0.X1, envelope_0.Y2), new UnitPoint(envelope_0.X1, envelope_0.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y1))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X2, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X2, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y2))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y1))),
                 ];
                 List<IDrawObject> list2;
-                if (idrawObject_0 is CAMShapeTool)
+                if (idrawObject0 is CAMShapeTool)
                 {
-                    List<IDrawObject> drawingObjects = (idrawObject_0 as CAMShapeTool).CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
-                    list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool_0: true);
-                    if (bool_0)
+                    List<IDrawObject> drawingObjects = (idrawObject0 as CAMShapeTool).CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                    list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool0: true);
+                    if (bool0)
                     {
-                        List<CloseShapeTool> closedShapeInnerObjects = (idrawObject_0 as CAMShapeTool).CAMShapeParam.ClosedShapeInnerObjects;
+                        List<CloseShapeTool> closedShapeInnerObjects = (idrawObject0 as CAMShapeTool).CAMShapeParam.ClosedShapeInnerObjects;
                         foreach (CloseShapeTool item in closedShapeInnerObjects)
                         {
-                            list2.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(item.CloseShapeParam.DrawingObjects, bool_0: true));
+                            list2.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(item.CloseShapeParam.DrawingObjects, bool0: true));
                         }
                     }
                 }
                 else
                 {
-                    List<IDrawObject> list3 = [idrawObject_0];
-                    list2 = ShapeHelper.ConvertShapesToLinesAndCurves(list3, bool_0: true);
+                    List<IDrawObject> list3 = [idrawObject0];
+                    list2 = ShapeHelper.ConvertShapesToLinesAndCurves(list3, bool0: true);
                 }
                 foreach (IDrawObject item2 in list)
                 {

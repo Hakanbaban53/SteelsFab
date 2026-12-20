@@ -5,7 +5,7 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class ManualNesting
+    public static class ManualNesting
     {
         private static UnitPoint unitPoint_0;
 
@@ -78,21 +78,21 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public static void SetCommand(CommonCanvas wpfcommonCanvas_1)
+        public static void SetCommand(CommonCanvas wpfcommonCanvas1)
         {
-            if (wpfcommonCanvas_1.CommandType != CommonEnums.eCommandType.ManualNesting)
+            if (wpfcommonCanvas1.CommandType != CommonEnums.eCommandType.ManualNesting)
             {
-                wpfcommonCanvas_1.SetCommand(CommonEnums.eCommandType.ManualNesting);
+                wpfcommonCanvas1.SetCommand(CommonEnums.eCommandType.ManualNesting);
             }
-            wpfcommonCanvas_0 = wpfcommonCanvas_1;
+            wpfcommonCanvas_0 = wpfcommonCanvas1;
         }
 
-        public static void SetSheetRectange(CommonCanvas wpfcommonCanvas_1)
+        public static void SetSheetRectange(CommonCanvas wpfcommonCanvas1)
         {
-            double num = wpfcommonCanvas_1.CanvasRect.X + wpfcommonCanvas_1.ConfigurationSettings.SheetLeftMargin;
-            double double_ = wpfcommonCanvas_1.CanvasRect.Y + wpfcommonCanvas_1.ConfigurationSettings.SheetTopMargin;
-            double double_2 = wpfcommonCanvas_1.CanvasRect.Width - wpfcommonCanvas_1.ConfigurationSettings.SheetLeftMargin - wpfcommonCanvas_1.ConfigurationSettings.SheetRightMargin;
-            double double_3 = wpfcommonCanvas_1.CanvasRect.Height - wpfcommonCanvas_1.ConfigurationSettings.SheetBottomMargin - wpfcommonCanvas_1.ConfigurationSettings.SheetTopMargin;
+            double num = wpfcommonCanvas1.CanvasRect.X + wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin;
+            double double_ = wpfcommonCanvas1.CanvasRect.Y + wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
+            double double_2 = wpfcommonCanvas1.CanvasRect.Width - wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin - wpfcommonCanvas1.ConfigurationSettings.SheetRightMargin;
+            double double_3 = wpfcommonCanvas1.CanvasRect.Height - wpfcommonCanvas1.ConfigurationSettings.SheetBottomMargin - wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
             rectangleLight_0 = RectangleLight.New(num, double_, double_2, double_3);
         }
 

@@ -6,7 +6,7 @@ namespace SteelsCAM.Data
 {
     public class MaterialMaster
     {
-        public string TableName => "MaterialMaster";
+        public static string TableName => "MaterialMaster";
         public string SortBy { get; set; } = "MaterialName";
         public string MaterialName { get; set; }
         public float MaterialDensity { get; set; }

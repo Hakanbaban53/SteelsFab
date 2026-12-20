@@ -5,17 +5,17 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
 {
-    public class MarkingHelper
+    public static class MarkingHelper
     {
-        public static List<CloseShapeTool> GetMarkingShapes(List<IDrawObject> list_0)
+        public static List<CloseShapeTool> GetMarkingShapes(List<IDrawObject> list0)
         {
-            list_0 = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking)];
-            return GetMarkingCloseShapes(list_0);
+            list0 = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking)];
+            return GetMarkingCloseShapes(list0);
         }
 
-        public static List<CloseShapeTool> GetMarkingCloseShapes(List<IDrawObject> list_0)
+        public static List<CloseShapeTool> GetMarkingCloseShapes(List<IDrawObject> list0)
         {
-            List<CloseShapeTool> list = smethod_0(list_0, CommonConstants.CheckCloseShapeTolerance);
+            List<CloseShapeTool> list = smethod_0(list0, CommonConstants.CheckCloseShapeTolerance);
             if (!list.IsNullOrEmpty())
             {
                 list.ForEach(closeShapeTool_0 =>
@@ -124,9 +124,9 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<CloseShapeTool> GetConnectedShapes(List<IDrawObject> list_0, double double_0)
+        public static List<CloseShapeTool> GetConnectedShapes(List<IDrawObject> list0, double double0)
         {
-            return smethod_0(list_0, double_0);
+            return smethod_0(list0, double0);
         }
 
     }

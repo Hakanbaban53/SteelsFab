@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam
 {
-    public class ContourHelper
+    public static class ContourHelper
     {
         public enum CorrectContourResult
         {
@@ -21,14 +21,14 @@ namespace SteelsCAM.CadCam
 
             public bool ChangeStartPoint;
 
-            public static ObjectForCorrectContour Create(IDrawObject idrawObject_0, bool bool_0)
+            public static ObjectForCorrectContour Create(IDrawObject idrawObject0, bool bool0)
             {
                 ObjectForCorrectContour objectForCorrectContour = new()
                 {
-                    ChangeStartPoint = bool_0,
-                    Shape = idrawObject_0,
-                    StartPoint = idrawObject_0.ShapeParam.Points[0],
-                    EndPoint = idrawObject_0.ShapeParam.Points[^1]
+                    ChangeStartPoint = bool0,
+                    Shape = idrawObject0,
+                    StartPoint = idrawObject0.ShapeParam.Points[0],
+                    EndPoint = idrawObject0.ShapeParam.Points[^1]
                 };
                 return objectForCorrectContour;
             }
@@ -40,22 +40,22 @@ namespace SteelsCAM.CadCam
 
             public ObjectForCorrectContour Second;
 
-            public static MeetShapesPair Create(ObjectForCorrectContour objectForCorrectContour_0, ObjectForCorrectContour objectForCorrectContour_1)
+            public static MeetShapesPair Create(ObjectForCorrectContour objectForCorrectContour0, ObjectForCorrectContour objectForCorrectContour1)
             {
                 MeetShapesPair meetShapesPair = new()
                 {
-                    First = objectForCorrectContour_0,
-                    Second = objectForCorrectContour_1
+                    First = objectForCorrectContour0,
+                    Second = objectForCorrectContour1
                 };
                 return meetShapesPair;
             }
 
-            public static MeetShapesPair Create(IDrawObject idrawObject_0, IDrawObject idrawObject_1, bool bool_0, bool bool_1)
+            public static MeetShapesPair Create(IDrawObject idrawObject0, IDrawObject idrawObject1, bool bool0, bool bool1)
             {
                 MeetShapesPair meetShapesPair = new()
                 {
-                    First = ObjectForCorrectContour.Create(idrawObject_0, bool_0),
-                    Second = ObjectForCorrectContour.Create(idrawObject_1, bool_1)
+                    First = ObjectForCorrectContour.Create(idrawObject0, bool0),
+                    Second = ObjectForCorrectContour.Create(idrawObject1, bool1)
                 };
                 return meetShapesPair;
             }

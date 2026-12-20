@@ -17,14 +17,14 @@ namespace DXFLibrary
 
         internal bool IsLocked => method_10(70).data is short flags && (flags & 4) != 0;
 
-        public Layer(string string_2, short short_0, string string_3)
+        public Layer(string string2, short short0, string string3)
             : base(CommonEnums.eDXFSections.LAYER.ToString())
         {
             dataAcceptanceList.AddRange(new int[7] { 2, 70, 62, 6, 290, 370, 390 });
             AddReplace(70, (short)0);
-            AddReplace(2, string_2);
-            AddReplace(62, short_0);
-            AddReplace(6, string_3);
+            AddReplace(2, string2);
+            AddReplace(62, short0);
+            AddReplace(6, string3);
         }
 
         internal static Layer ReadLayer(Reader reader)

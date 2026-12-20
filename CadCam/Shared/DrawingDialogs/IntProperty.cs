@@ -63,27 +63,27 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public IntProperty(TextBox textBox_1)
+        public IntProperty(TextBox textBox1)
         {
-            TextBox = textBox_1;
+            TextBox = textBox1;
             Status = CommandEnums.InputPropertyStatus.Unlocked;
         }
 
-        protected void OnPropertyChanged(string string_0)
+        protected void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
-        public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus_1)
+        public virtual void SetStatus(CommandEnums.InputPropertyStatus inputPropertyStatus1)
         {
-            Status = inputPropertyStatus_1;
+            Status = inputPropertyStatus1;
         }
 
-        public virtual void SetValue(int int_1)
+        public virtual void SetValue(int int1)
         {
             if (Status == CommandEnums.InputPropertyStatus.Unlocked)
             {
-                Value = int_1;
+                Value = int1;
             }
         }
 

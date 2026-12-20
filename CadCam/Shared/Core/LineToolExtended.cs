@@ -26,9 +26,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = new LineExtendedParameter(lineExtendedParameter_0);
         }
 
-        public static LineToolExtended GetLine(LineExtendedParameter lineExtendedParameter_0)
+        public static LineToolExtended GetLine(LineExtendedParameter lineExtendedParameter0)
         {
-            return new LineToolExtended(lineExtendedParameter_0);
+            return new LineToolExtended(lineExtendedParameter0);
         }
 
         public override string GetInfoAsString()
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam
             return LineHelper.IsPointInLine(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint, point, canvas.CoOrdinateSys.GetHitWidth());
         }
 
-        public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
             int num = 0;
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
-                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), PointToCheck))
+                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
                     }
@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineExtendedParam.StartPoint, LineExtendedParam.EndPoint);
+            Display.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineExtendedParam.StartPoint, LineExtendedParam.EndPoint);
         }
 
         public override UnitPoint Minimum()
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam
             return new DXFLibrary.Line("0", LineExtendedParam.StartPoint.XWhole, LineExtendedParam.StartPoint.YWhole, LineExtendedParam.EndPoint.XWhole, LineExtendedParam.EndPoint.YWhole, OperationMode.ToColorCode());
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             sr.Write("G00 X" + ShapeParam.Points[0].X + " Y" + ShapeParam.Points[0].Y + " \n");
             double num = 10.0;

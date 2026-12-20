@@ -30,12 +30,12 @@ namespace SteelsCAM.CadCam
 
         public override int MaxDrawingPoints => 0;
 
-        protected double Opacity => 0.2;
+        protected static double Opacity => 0.2;
 
-        protected ContourErrorTool(ErrorToolType errorToolType_1, ContourErrorParameter errorParameterV7_0)
+        protected ContourErrorTool(ErrorToolType errorToolType1, ContourErrorParameter errorParameterV70)
         {
-            ErrorToolType = errorToolType_1;
-            ShapeParam = errorParameterV7_0;
+            ErrorToolType = errorToolType1;
+            ShapeParam = errorParameterV70;
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam
             }
             foreach (IDrawObject item in ErrorParameter.InnerDrawingObjects ?? [])
             {
-                item?.DrawShapeDx(target, canvas, target.DisplayBrush.ErrorBrush, strokeStyle, strokeWidth);
+                item?.DrawShapeDx(target, canvas, DisplayBrushes.ErrorBrush, strokeStyle, strokeWidth);
             }
         }
 
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
         }
 

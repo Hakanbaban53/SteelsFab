@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam
 {
-    public class ApplicationInfo
+    public static class ApplicationInfo
     {
         public static CommonEnums.eApplicationMode applicationMode;
 

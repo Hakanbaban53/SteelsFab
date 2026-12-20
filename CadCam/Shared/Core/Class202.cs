@@ -220,12 +220,12 @@ internal class Class202
         UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(p1, p2);
         double num = LineHelper.LineAngle(p1, p2);
         double double_ = ConversionHelper.DegressToRadians(num - 90.0);
-        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, double_, 1.0, bool_0: false);
+        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(unitPoint_, double_, 1.0, bool0: false);
         UnitPoint unitPoint = LineHelper.LineMidpointWhole(p1, p3);
         double num2 = LineHelper.LineAngle(p1, p3);
         double double_2 = ConversionHelper.DegressToRadians(num2 - 90.0);
-        UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint, double_2, 1.0, bool_0: false);
-        UnitPoint unitPoint2 = LineHelper.FindApparentIntersectPoint(unitPoint_, unitPoint_2, unitPoint, unitPoint_3, bool_0: true, bool_1: true);
+        UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint, double_2, 1.0, bool0: false);
+        UnitPoint unitPoint2 = LineHelper.FindApparentIntersectPoint(unitPoint_, unitPoint_2, unitPoint, unitPoint_3, bool0: true, bool1: true);
         ArcParameter result = null;
         if (unitPoint2.IsNaN)
         {
@@ -280,10 +280,10 @@ internal class Class202
         UnitPoint arcCenter = arcParameter.ArcCenter;
         UnitPoint centerPoint = arcParameter.CenterPoint;
         double radius = arcParameter.Radius;
-        UnitPoint unitPoint_ = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p2, p3, bool_0: true, bool_1: true);
+        UnitPoint unitPoint_ = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p2, p3, bool0: true, bool1: true);
         if (PointHelper.Distance(unitPoint_, centerPoint).Round(3) > radius.Round(3))
         {
-            unitPoint_ = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p1, p2, bool_0: true, bool_1: true);
+            unitPoint_ = LineHelper.FindApparentIntersectPoint(centerPoint, arcCenter, p1, p2, bool0: true, bool1: true);
         }
         return !(Math.Abs(arcParameter.SweepAngle.Round() % 360.0) >= 90.0) && !PointHelper.Distance(unitPoint_, arcCenter).GreaterThanInP4(num3)
             ? arcParameter

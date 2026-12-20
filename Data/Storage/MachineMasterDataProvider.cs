@@ -38,15 +38,15 @@ namespace SteelsCAM.Data.Providers
             machineMasterDataProvider_0 = null;
         }
 
-        public DataView GetMachineMasters()
+        public static DataView GetMachineMasters()
         {
             return MaterialDataProvider.MaterialDataSet.MachineMaster.DefaultView;
         }
 
-        public string GetMachineType(int int_0)
+        public static string GetMachineType(int int0)
         {
-            DataRow[] array = MaterialDataProvider.MaterialDataSet.MachineMaster.Select("MachineId =" + int_0);
-            return array.Count() == 0 ? string.Empty : (array[0] as MaterialDataSet.MachineMasterRow).MachineType;
+            DataRow[] array = MaterialDataProvider.MaterialDataSet.MachineMaster.Select("MachineId =" + int0);
+            return array.Length == 0 ? string.Empty : (array[0] as MaterialDataSet.MachineMasterRow).MachineType;
         }
 
         public Dictionary<int, string> GetMachineMastersMachineNames()

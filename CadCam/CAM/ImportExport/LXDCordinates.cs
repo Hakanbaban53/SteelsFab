@@ -29,18 +29,18 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public LXDCordinates(UnitPoint unitPoint_0)
+        public LXDCordinates(UnitPoint unitPoint0)
         {
-            X = unitPoint_0.X;
-            Y = unitPoint_0.Y;
+            X = unitPoint0.X;
+            Y = unitPoint0.Y;
             Bulge = double.NaN;
         }
 
-        public LXDCordinates(UnitPoint unitPoint_0, double double_3)
+        public LXDCordinates(UnitPoint unitPoint0, double double3)
         {
-            X = unitPoint_0.X;
-            Y = unitPoint_0.Y;
-            Bulge = double_3;
+            X = unitPoint0.X;
+            Y = unitPoint0.Y;
+            Bulge = double3;
         }
 
         public void Rotate(Matrix rotation)

@@ -20,16 +20,16 @@ namespace SteelsCAM.CadCam.UndoRedo
             _Dimensions = [];
         }
 
-        public UndoRedoMoveCompositeDimension(UnitPoint unitPoint_0, CompositeDimensionTool dimensionToolV7_0)
-            : this(unitPoint_0)
+        public UndoRedoMoveCompositeDimension(UnitPoint unitPoint0, CompositeDimensionTool dimensionToolV70)
+            : this(unitPoint0)
         {
-            _Dimensions.Add(dimensionToolV7_0, method_2(dimensionToolV7_0));
+            _Dimensions.Add(dimensionToolV70, method_2(dimensionToolV70));
         }
 
-        public UndoRedoMoveCompositeDimension(UnitPoint unitPoint_0, List<CompositeDimensionTool> list_0)
-            : this(unitPoint_0)
+        public UndoRedoMoveCompositeDimension(UnitPoint unitPoint0, List<CompositeDimensionTool> list0)
+            : this(unitPoint0)
         {
-            foreach (CompositeDimensionTool item in list_0)
+            foreach (CompositeDimensionTool item in list0)
             {
                 _Dimensions.Add(item, method_2(item));
             }
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private void method_1(UnitPoint unitPoint_0, List<DimensionOwnerDetail> list_0)
+        private static void method_1(UnitPoint unitPoint_0, List<DimensionOwnerDetail> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -76,14 +76,14 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
         }
 
-        private List<DimensionOwnerDetail> method_2(CompositeDimensionTool dimensionToolV7_0)
+        private static List<DimensionOwnerDetail> method_2(CompositeDimensionTool dimensionToolV7_0)
         {
             List<DimensionOwnerDetail> list = [];
             foreach (DimensionOwnerDetail dimensionOwnerDetail in dimensionToolV7_0.DimensionParameter.DimensionOwnerDetails)
             {
                 if (dimensionOwnerDetail.OwnerObject != null && dimensionOwnerDetail.OwnerObject.IsSelected)
                 {
-                    list.Add(dimensionOwnerDetail.Clone(bool_0: true));
+                    list.Add(dimensionOwnerDetail.Clone(bool0: true));
                 }
                 else
                 {

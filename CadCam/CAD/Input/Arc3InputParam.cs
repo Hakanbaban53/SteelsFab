@@ -71,11 +71,11 @@ namespace SteelsCAM.CadCam.DrawingHelperForms
             {
                 shapeParam.Radius = value;
                 double double_ = LineHelper.LineAngleR(shapeParam.CenterPoint, shapeParam.P1, 0.0);
-                UnitPoint unitPoint = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_, value, bool_0: false);
+                UnitPoint unitPoint = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_, value, bool0: false);
                 double double_2 = LineHelper.LineAngleR(shapeParam.CenterPoint, shapeParam.P2, 0.0);
-                UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_2, value, bool_0: false);
+                UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_2, value, bool0: false);
                 double double_3 = LineHelper.LineAngleR(shapeParam.CenterPoint, shapeParam.P3, 0.0);
-                UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_3, value, bool_0: false);
+                UnitPoint unitPoint3 = HitUtil.LineEndpointFloating(shapeParam.CenterPoint, double_3, value, bool0: false);
                 shapeParam.Points = [unitPoint, unitPoint2, unitPoint3];
                 NotifyAll();
             }

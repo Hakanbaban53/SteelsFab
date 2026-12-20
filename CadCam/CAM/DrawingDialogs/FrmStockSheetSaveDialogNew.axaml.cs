@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this);
-            Title = preview.Title;
+            Title = RemnantSavePreview.Title;
             FlowDirection = preview.FlowDirection;
             Content = preview;
             preview.Finished += Close;

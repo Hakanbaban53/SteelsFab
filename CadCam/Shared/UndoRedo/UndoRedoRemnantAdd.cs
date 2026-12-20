@@ -6,13 +6,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoRemnantAdd(RemnantTool remnantTool_0, int int_0) : IUndoRedoBase, IUndoRedoLeadBase
+    public class UndoRedoRemnantAdd(RemnantTool remnantTool0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
     {
         [ProtoMember(1, AsReference = true)]
-        private readonly RemnantTool _RemnantTool = remnantTool_0;
+        private readonly RemnantTool _RemnantTool = remnantTool0;
 
         [ProtoMember(2)]
-        private readonly int _RemnantIndex = int_0;
+        private readonly int _RemnantIndex = int0;
 
         public bool DoUndo(ICanvas canvas)
         {

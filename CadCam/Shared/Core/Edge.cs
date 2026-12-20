@@ -41,10 +41,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public void Add(UnitPoint unitPoint_0)
+        public void Add(UnitPoint unitPoint0)
         {
-            StartPoint = StartPoint.Add(unitPoint_0);
-            EndPoint = EndPoint.Add(unitPoint_0);
+            StartPoint = StartPoint.Add(unitPoint0);
+            EndPoint = EndPoint.Add(unitPoint0);
         }
     }
 }

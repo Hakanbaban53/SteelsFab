@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint unitPoint2 = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3);
             if (unitPoint2 == UnitPoint.Empty)
             {
-                UnitPoint unitPoint3 = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool_0: true, bool_1: true);
+                UnitPoint unitPoint3 = LineHelper.FindApparentIntersectPoint(unitPoint, unitPoint_, unitPoint_2, unitPoint_3, bool0: true, bool1: true);
                 if (unitPoint3 == UnitPoint.Empty)
                 {
                     _ = Common.ShowMessage(Localization.LocalizedText.Get("Cad.ParallelLines"));

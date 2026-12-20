@@ -7,7 +7,7 @@ using Avalonia.Media;
 
 namespace SteelsCAM.CadCam.Rendering
 {
-    public class CanvasImageEncoder
+    public static class CanvasImageEncoder
     {
         internal static AvaloniaBitmap CreateCamPanBitmap(CanvasRenderTarget target, RectangleF sheet,
             List<UsedPortionTool> usedPortions, Dictionary<CommonEnums.CanvasLayers, LayerGeometryBase> layers,

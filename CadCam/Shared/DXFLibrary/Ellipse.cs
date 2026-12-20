@@ -63,30 +63,30 @@ namespace DXFLibrary
             set;
         }
 
-        public Ellipse(double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, string string_3, short short_1)
-            : base(CommonEnums.eDXFSections.ELLIPSE.ToString(), string_3)
+        public Ellipse(double double5, double double6, double double7, double double8, double double9, double double10, double double11, string string3, short short1)
+            : base(CommonEnums.eDXFSections.ELLIPSE.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[10] { 10, 20, 11, 21, 40, 41, 42, 210, 220, 230 });
-            AddReplace(10, double_5);
-            AddReplace(20, double_6);
-            AddReplace(11, double_7);
-            AddReplace(21, double_8);
-            AddReplace(40, double_9);
-            AddReplace(41, double_10);
-            AddReplace(42, double_11);
-            AddReplace(62, short_1);
+            AddReplace(10, double5);
+            AddReplace(20, double6);
+            AddReplace(11, double7);
+            AddReplace(21, double8);
+            AddReplace(40, double9);
+            AddReplace(41, double10);
+            AddReplace(42, double11);
+            AddReplace(62, short1);
         }
 
-        public Ellipse(double double_5, double double_6, double double_7, double double_8, double double_9, double double_10, double double_11, short short_1)
+        public Ellipse(double double5, double double6, double double7, double double8, double double9, double double10, double double11, short short1)
         {
-            StartX = double_5;
-            StartY = double_6;
-            EndX = double_7;
-            EndY = double_8;
-            Ratio = double_9;
-            StartParameter = double_10;
-            EndParameter = double_11;
-            Color = short_1;
+            StartX = double5;
+            StartY = double6;
+            EndX = double7;
+            EndY = double8;
+            Ratio = double9;
+            StartParameter = double10;
+            EndParameter = double11;
+            Color = short1;
             data = null;
             elements = null;
             dataAcceptanceList = null;

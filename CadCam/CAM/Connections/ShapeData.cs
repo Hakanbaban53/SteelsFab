@@ -25,9 +25,9 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         [ProtoMember(5, AsReference = true)]
         public IRevertConnectionType RevertConnectionType { get; set; }
 
-        public IDrawObject PeformRevertFor(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, LineTool lineTool_0, LineTool lineTool_1)
+        public IDrawObject PeformRevertFor(CAMShapeTool camshapeTool0, List<CAMShapeTool> list0, LineTool lineTool0, LineTool lineTool1)
         {
-            return RevertConnectionType.PerformRevert(camshapeTool_0, this, list_0, lineTool_0, lineTool_1);
+            return RevertConnectionType.PerformRevert(camshapeTool0, this, list0, lineTool0, lineTool1);
         }
 
         public void Rotate(double degree, UnitPoint referencePoint)

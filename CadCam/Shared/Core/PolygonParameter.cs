@@ -144,15 +144,15 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
-            if (pointtochange >= PolygonPoints.Count)
+            if (pointToChange >= PolygonPoints.Count)
             {
                 PolygonPoints.Add(point);
             }
             else
             {
-                PolygonPoints[pointtochange] = point;
+                PolygonPoints[pointToChange] = point;
             }
             SetDirty(isDirty: true);
         }

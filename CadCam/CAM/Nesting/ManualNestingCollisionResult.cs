@@ -9,9 +9,9 @@ namespace SteelsCAM.CadCam
             IntersectionResult = IntersectionDetectionHelper.IntersectionResult.Intersection;
         }
 
-        public ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult intersectionResult_0)
+        public ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult intersectionResult0)
         {
-            IntersectionResult = intersectionResult_0;
+            IntersectionResult = intersectionResult0;
         }
     }
 }

@@ -11,9 +11,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public static OverlapErrorTool GetErrorTool(OverlapErrorParameter overlapErrorParameter_0)
+        public static OverlapErrorTool GetErrorTool(OverlapErrorParameter overlapErrorParameter0)
         {
-            return new OverlapErrorTool(overlapErrorParameter_0);
+            return new OverlapErrorTool(overlapErrorParameter0);
         }
 
         protected override IDrawObject CloneMembers()

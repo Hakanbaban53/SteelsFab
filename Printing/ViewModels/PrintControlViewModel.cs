@@ -30,7 +30,7 @@ namespace SteelsCAM.Printing.ViewModels
 
         public PrintControlViewModel(PrintControlView view) : base(view)
         {
-            ApplyFitToPaperCommand = new DelegateCommand(async () => await UpdatePreviewAsync(() => _fitToPaper = true));
+            ApplyFitToPaperCommand = new DelegateCommand(async () => await UpdatePreviewAsync(() => _fitToPaper = true).ConfigureAwait(false));
             ApplyFitToScaleRatioCommand = new DelegateCommand(ExecuteFitToScaleRatio);
         }
 
@@ -93,7 +93,7 @@ namespace SteelsCAM.Printing.ViewModels
             {
                 _fitToPaper = false;
                 _scale = scale;
-            });
+            }).ConfigureAwait(false);
         }
 
         public static bool TryParseScale(string input, CultureInfo culture, out double scale)

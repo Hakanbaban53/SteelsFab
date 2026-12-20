@@ -39,9 +39,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             _originalDrawingObjectsEx = [];
         }
 
-        public ToolPath(CamCanvas wpfcamCanvas_0)
+        public ToolPath(CamCanvas wpfcamCanvas0)
         {
-            ParentCamCanvas = wpfcamCanvas_0;
+            ParentCamCanvas = wpfcamCanvas0;
             _originalDrawingObjects = [];
             _originalDrawingObjectsEx = [];
         }
@@ -138,9 +138,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (item is CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
-                    if (item.OriginalDrawObject != null && _originalDrawingObjectsEx.ContainsKey(item.OriginalDrawObject.Id))
+                    if (item.OriginalDrawObject != null && _originalDrawingObjectsEx.TryGetValue(item.OriginalDrawObject.Id, out List<LeadPoint>? list))
                     {
-                        List<LeadPoint> list = _originalDrawingObjectsEx[item.OriginalDrawObject.Id];
                         double halfLineWidth = 0.1;
                         CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = item as CutEdgeNotCutEdgeCloseShapeLeadPoint;
                         for (int i = 0; i < cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Count; i++)
@@ -240,9 +239,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else if (bevelCloseShapeLeadPoint != null && ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
                 {
-                    if (item.OriginalDrawObject != null && _originalDrawingObjectsEx.ContainsKey(item.OriginalDrawObject.Id))
+                    if (item.OriginalDrawObject != null && _originalDrawingObjectsEx.TryGetValue(item.OriginalDrawObject.Id, out List<LeadPoint>? list2))
                     {
-                        List<LeadPoint> list2 = _originalDrawingObjectsEx[item.OriginalDrawObject.Id];
                         double halfLineWidth2 = 0.1;
                         for (int j = 0; j < bevelCloseShapeLeadPoint.BevelLeadPoints.Count; j++)
                         {
@@ -303,9 +301,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else
                 {
                     LeadPoint leadPoint_ = null;
-                    if (_originalDrawingObjects.ContainsKey(item.OriginalDrawObject.Id))
+                    if (_originalDrawingObjects.TryGetValue(item.OriginalDrawObject.Id, out LeadPoint? value))
                     {
-                        leadPoint_ = _originalDrawingObjects[item.OriginalDrawObject.Id];
+                        leadPoint_ = value;
                     }
                     _originalDrawingObjects[item.OriginalDrawObject.Id] = item;
                     method_3(item, leadPoint_);
@@ -324,22 +322,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
             UpdateToolPathDrawing();
         }
 
-        public int FindIndex(Func<LeadPoint, bool> func_0)
+        public int FindIndex(Func<LeadPoint, bool> func0)
         {
             if (this == null)
             {
                 throw new ArgumentNullException("items");
             }
-            if (func_0 == null)
-            {
-                throw new ArgumentNullException("predicate");
-            }
+            ArgumentNullException.ThrowIfNull(func0);
             int num = 0;
             using IEnumerator<LeadPoint> enumerator = GetEnumerator();
             while (enumerator.MoveNext())
             {
                 LeadPoint current = enumerator.Current;
-                if (!func_0(current))
+                if (!func0(current))
                 {
                     num++;
                     continue;
@@ -349,22 +344,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return -1;
         }
 
-        public List<LeadPoint> FindAll(Func<LeadPoint, bool> func_0)
+        public List<LeadPoint> FindAll(Func<LeadPoint, bool> func0)
         {
             if (this == null)
             {
                 throw new ArgumentNullException("items");
             }
-            if (func_0 == null)
-            {
-                throw new ArgumentNullException("predicate");
-            }
+            ArgumentNullException.ThrowIfNull(func0);
             List<LeadPoint> list = [];
             using IEnumerator<LeadPoint> enumerator = GetEnumerator();
             while (enumerator.MoveNext())
             {
                 LeadPoint current = enumerator.Current;
-                if (func_0(current))
+                if (func0(current))
                 {
                     list.Add(current);
                 }
@@ -372,12 +364,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list;
         }
 
-        public void RemoveAll(Predicate<LeadPoint> predicate_0)
+        public void RemoveAll(Predicate<LeadPoint> predicate0)
         {
             for (int i = 0; i < Count; i++)
             {
                 LeadPoint leadPoint = base[i];
-                if (predicate_0(leadPoint))
+                if (predicate0(leadPoint))
                 {
                     _ = Remove(leadPoint);
                     i--;
@@ -386,49 +378,49 @@ namespace SteelsCAM.CadCam.CAM.Lead
             UpdateToolPathDrawing();
         }
 
-        public void AddRange(IEnumerable<LeadPoint> ienumerable_0)
+        public void AddRange(IEnumerable<LeadPoint> ienumerable0)
         {
-            foreach (LeadPoint item in ienumerable_0)
+            foreach (LeadPoint item in ienumerable0)
             {
                 Add(item);
             }
             UpdateToolPathDrawing();
         }
 
-        public void MoveLeadPoint(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0)
+        public void MoveLeadPoint(CAMShapeTool camshapeTool0, UnitPoint unitPoint0)
         {
-            FindAllLeadPoint(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer).ForEach(leadPoint_0 =>
+            FindAllLeadPoint(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer).ForEach(leadPoint_0 =>
             {
-                LeadHelper.MoveLeadPoint(leadPoint_0, unitPoint_0);
+                LeadHelper.MoveLeadPoint(leadPoint_0, unitPoint0);
             });
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null)
+            if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null)
             {
-                int num = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.Id);
+                int num = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.Id);
                 if (num != -1)
                 {
-                    LeadHelper.MoveLeadPoint(base[num], unitPoint_0);
+                    LeadHelper.MoveLeadPoint(base[num], unitPoint0);
                 }
             }
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+            if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
             {
-                int num2 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape.Id);
+                int num2 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape.Id);
                 if (num2 != -1)
                 {
-                    LeadHelper.MoveLeadPoint(base[num2], unitPoint_0);
+                    LeadHelper.MoveLeadPoint(base[num2], unitPoint0);
                 }
             }
-            foreach (CloseShapeTool closeShapeTool_0 in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
+            foreach (CloseShapeTool closeShapeTool_0 in camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 FindAllLeadPoint(closeShapeTool_0).ForEach(leadPoint_0 =>
                 {
-                    LeadHelper.MoveLeadPoint(leadPoint_0, unitPoint_0);
+                    LeadHelper.MoveLeadPoint(leadPoint_0, unitPoint0);
                 });
                 if (closeShapeTool_0.TopBevelCloseShape != null)
                 {
                     int num3 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == closeShapeTool_0.TopBevelCloseShape.Id);
                     if (num3 != -1)
                     {
-                        LeadHelper.MoveLeadPoint(base[num3], unitPoint_0);
+                        LeadHelper.MoveLeadPoint(base[num3], unitPoint0);
                     }
                 }
                 if (closeShapeTool_0.BottomBevelCloseShape != null)
@@ -436,54 +428,54 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     int num4 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == closeShapeTool_0.BottomBevelCloseShape.Id);
                     if (num4 != -1)
                     {
-                        LeadHelper.MoveLeadPoint(base[num4], unitPoint_0);
+                        LeadHelper.MoveLeadPoint(base[num4], unitPoint0);
                     }
                 }
             }
-            foreach (CloseShapeTool markingShape in camshapeTool_0.CAMShapeParam.MarkingShapes)
+            foreach (CloseShapeTool markingShape in camshapeTool0.CAMShapeParam.MarkingShapes)
             {
-                LeadHelper.MoveLeadPoint(FindLeadPoint(markingShape), unitPoint_0);
+                LeadHelper.MoveLeadPoint(FindLeadPoint(markingShape), unitPoint0);
             }
-            foreach (CloseShapeTool openShape in camshapeTool_0.CAMShapeParam.OpenShapes)
+            foreach (CloseShapeTool openShape in camshapeTool0.CAMShapeParam.OpenShapes)
             {
-                LeadHelper.MoveLeadPoint(FindLeadPoint(openShape), unitPoint_0);
+                LeadHelper.MoveLeadPoint(FindLeadPoint(openShape), unitPoint0);
             }
-            foreach (IDrawObject commonCutObject in camshapeTool_0.CAMShapeParam.CommonCutObjects)
+            foreach (IDrawObject commonCutObject in camshapeTool0.CAMShapeParam.CommonCutObjects)
             {
-                LeadHelper.MoveLeadPoint(FindLeadPoint(commonCutObject), unitPoint_0);
+                LeadHelper.MoveLeadPoint(FindLeadPoint(commonCutObject), unitPoint0);
             }
-            camshapeTool_0.UpdateMeasurementsAndLocation();
+            camshapeTool0.UpdateMeasurementsAndLocation();
             UpdateToolPathDrawing();
         }
 
-        public bool RotateLeadPoint(CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0 = null)
+        public bool RotateLeadPoint(CAMShapeTool camshapeTool0, double double0, UnitPoint unitPoint0, CamCanvas wpfcamCanvas0 = null)
         {
             bool result = true;
-            int num = FindIndex(leadPoint_0 => leadPoint_0.IsMatching(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer));
+            int num = FindIndex(leadPoint_0 => leadPoint_0.IsMatching(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer));
             bool bool_ = false;
             if (num != -1 && base[num] is not MicroJointCloseShapeLeadPoint)
             {
                 UnitPoint liloPointOnShape = base[num].LiloPointOnShape;
-                liloPointOnShape = PointHelper.GetRotatedPoint(liloPointOnShape, unitPoint_0, double_0);
-                result = LeadHelper.MoveLeadPointManually(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0, liloPointOnShape, wpfcamCanvas_0, bool_2: false, ref bool_);
+                liloPointOnShape = PointHelper.GetRotatedPoint(liloPointOnShape, unitPoint0, double0);
+                result = LeadHelper.MoveLeadPointManually(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool0, liloPointOnShape, wpfcamCanvas0, bool2: false, ref bool_);
             }
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null)
+            if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null)
             {
-                int num2 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.Id);
+                int num2 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.Id);
                 if (num2 != -1)
                 {
-                    result = LeadHelper.RotateLeadPoint(base[num2], double_0, unitPoint_0);
+                    result = LeadHelper.RotateLeadPoint(base[num2], double0, unitPoint0);
                 }
             }
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+            if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
             {
-                int num3 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape.Id);
+                int num3 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape.Id);
                 if (num3 != -1)
                 {
-                    result = LeadHelper.RotateLeadPoint(base[num3], double_0, unitPoint_0);
+                    result = LeadHelper.RotateLeadPoint(base[num3], double0, unitPoint0);
                 }
             }
-            using (List<CloseShapeTool>.Enumerator enumerator = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.GetEnumerator())
+            using (List<CloseShapeTool>.Enumerator enumerator = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.GetEnumerator())
             {
                 while (enumerator.MoveNext())
                 {
@@ -494,10 +486,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (num != -1)
                     {
                         UnitPoint liloPointOnShape2 = base[num].LiloPointOnShape;
-                        liloPointOnShape2 = PointHelper.GetRotatedPoint(liloPointOnShape2, unitPoint_0, double_0);
+                        liloPointOnShape2 = PointHelper.GetRotatedPoint(liloPointOnShape2, unitPoint0, double0);
                         if (base[num] is not MicroJointCloseShapeLeadPoint)
                         {
-                            result = LeadHelper.MoveLeadPointManually(closeShapeTool_0, camshapeTool_0, liloPointOnShape2, wpfcamCanvas_0, bool_2: true, ref bool_);
+                            result = LeadHelper.MoveLeadPointManually(closeShapeTool_0, camshapeTool0, liloPointOnShape2, wpfcamCanvas0, bool2: true, ref bool_);
                         }
                     }
                     if (closeShapeTool_0.TopBevelCloseShape != null)
@@ -505,7 +497,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         int num4 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == closeShapeTool_0.TopBevelCloseShape.Id);
                         if (num4 != -1)
                         {
-                            result = LeadHelper.RotateLeadPoint(base[num4], double_0, unitPoint_0);
+                            result = LeadHelper.RotateLeadPoint(base[num4], double0, unitPoint0);
                         }
                     }
                     if (closeShapeTool_0.BottomBevelCloseShape != null)
@@ -513,51 +505,51 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         int num5 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == closeShapeTool_0.BottomBevelCloseShape.Id);
                         if (num5 != -1)
                         {
-                            result = LeadHelper.RotateLeadPoint(base[num5], double_0, unitPoint_0);
+                            result = LeadHelper.RotateLeadPoint(base[num5], double0, unitPoint0);
                         }
                     }
                 }
             }
-            foreach (CloseShapeTool markingShape in camshapeTool_0.CAMShapeParam.MarkingShapes)
+            foreach (CloseShapeTool markingShape in camshapeTool0.CAMShapeParam.MarkingShapes)
             {
                 LeadPoint leadPoint = FindLeadPoint(markingShape);
                 if (leadPoint != null)
                 {
-                    result = LeadHelper.RotateLeadPoint(leadPoint, double_0, unitPoint_0);
+                    result = LeadHelper.RotateLeadPoint(leadPoint, double0, unitPoint0);
                 }
             }
-            foreach (CloseShapeTool openShape in camshapeTool_0.CAMShapeParam.OpenShapes)
+            foreach (CloseShapeTool openShape in camshapeTool0.CAMShapeParam.OpenShapes)
             {
                 LeadPoint leadPoint2 = FindLeadPoint(openShape);
                 if (leadPoint2 != null)
                 {
-                    result = LeadHelper.RotateLeadPoint(leadPoint2, double_0, unitPoint_0);
+                    result = LeadHelper.RotateLeadPoint(leadPoint2, double0, unitPoint0);
                 }
             }
-            foreach (IDrawObject commonCutObject in camshapeTool_0.CAMShapeParam.CommonCutObjects)
+            foreach (IDrawObject commonCutObject in camshapeTool0.CAMShapeParam.CommonCutObjects)
             {
                 LeadPoint leadPoint3 = FindLeadPoint(commonCutObject);
                 if (leadPoint3 != null)
                 {
-                    result = LeadHelper.RotateLeadPoint(leadPoint3, double_0, unitPoint_0);
+                    result = LeadHelper.RotateLeadPoint(leadPoint3, double0, unitPoint0);
                 }
             }
             UpdateToolPathDrawing();
             return result;
         }
 
-        public bool RotateLeadPoints(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = true)
+        public bool RotateLeadPoints(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, double double0, UnitPoint unitPoint0, bool bool0, bool bool1 = true)
         {
-            if (!bool_1)
+            if (!bool1)
             {
-                return RotateLeadPoints(wpfcamCanvas_0, camshapeTool_0, double_0, unitPoint_0, bool_0);
+                return RotateLeadPoints(wpfcamCanvas0, camshapeTool0, double0, unitPoint0, bool0);
             }
-            Tuple<bool, Dictionary<int, LeadPoint>> rotatedLeadPoints = RotationHelper.GetRotatedLeadPoints(camshapeTool_0, [.. wpfcamCanvas_0.GetCamShapes()], this, wpfcamCanvas_0.ConfigurationSettings, double_0, unitPoint_0);
+            Tuple<bool, Dictionary<int, LeadPoint>> rotatedLeadPoints = RotationHelper.GetRotatedLeadPoints(camshapeTool0, [.. wpfcamCanvas0.GetCamShapes()], this, wpfcamCanvas0.ConfigurationSettings, double0, unitPoint0);
             if (rotatedLeadPoints.Item1)
             {
                 if (!rotatedLeadPoints.Item2.IsNullOrEmpty())
                 {
-                    LeadHelper.smethod_92(wpfcamCanvas_0, this, rotatedLeadPoints.Item2, bool_0);
+                    LeadHelper.smethod_92(wpfcamCanvas0, this, rotatedLeadPoints.Item2, bool0);
                     UpdateToolPathDrawing();
                 }
                 return true;
@@ -565,7 +557,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public bool RotateLeadPoints(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0, bool bool_0)
+        public bool RotateLeadPoints(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0, double double0, UnitPoint unitPoint0, bool bool0)
         {
             if (Count < 2)
             {
@@ -574,46 +566,46 @@ namespace SteelsCAM.CadCam.CAM.Lead
             _ = Configuration.GetConfiguration();
             Dictionary<int, LeadPoint> dictionary = [];
             int num = -1;
-            foreach (LeadPoint item in FindAllLeadPoint(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer))
+            foreach (LeadPoint item in FindAllLeadPoint(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer))
             {
                 num = IndexOf(item);
                 if (num != -1)
                 {
                     LeadPoint leadPoint = LeadHelper.smethod_94(item);
-                    if (!LeadHelper.RotateLeadPoint(leadPoint, double_0, unitPoint_0))
+                    if (!LeadHelper.RotateLeadPoint(leadPoint, double0, unitPoint0))
                     {
                         return false;
                     }
                     dictionary.Add(num, leadPoint);
                 }
             }
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null)
+            if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null)
             {
-                int num2 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.Id);
+                int num2 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.Id);
                 if (num2 != -1)
                 {
                     LeadPoint leadPoint2 = LeadHelper.smethod_94(base[num2]);
-                    if (!LeadHelper.RotateLeadPoint(leadPoint2, double_0, unitPoint_0))
+                    if (!LeadHelper.RotateLeadPoint(leadPoint2, double0, unitPoint0))
                     {
                         return false;
                     }
                     dictionary.Add(num2, leadPoint2);
                 }
             }
-            if (camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
+            if (camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
             {
-                int num3 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape.Id);
+                int num3 = FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape.Id);
                 if (num3 != -1)
                 {
                     LeadPoint leadPoint3 = LeadHelper.smethod_94(base[num3]);
-                    if (!LeadHelper.RotateLeadPoint(leadPoint3, double_0, unitPoint_0))
+                    if (!LeadHelper.RotateLeadPoint(leadPoint3, double0, unitPoint0))
                     {
                         return false;
                     }
                     dictionary.Add(num3, leadPoint3);
                 }
             }
-            foreach (CloseShapeTool closeShapeTool_0 in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
+            foreach (CloseShapeTool closeShapeTool_0 in camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 foreach (LeadPoint item2 in FindAllLeadPoint(closeShapeTool_0))
                 {
@@ -621,7 +613,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (num != -1)
                     {
                         LeadPoint leadPoint4 = LeadHelper.smethod_94(item2);
-                        if (!LeadHelper.RotateLeadPoint(leadPoint4, double_0, unitPoint_0))
+                        if (!LeadHelper.RotateLeadPoint(leadPoint4, double0, unitPoint0))
                         {
                             return false;
                         }
@@ -634,7 +626,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (num4 != -1)
                     {
                         LeadPoint leadPoint5 = LeadHelper.smethod_94(base[num4]);
-                        if (!LeadHelper.RotateLeadPoint(leadPoint5, double_0, unitPoint_0))
+                        if (!LeadHelper.RotateLeadPoint(leadPoint5, double0, unitPoint0))
                         {
                             return false;
                         }
@@ -649,20 +641,20 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (num5 != -1)
                 {
                     LeadPoint leadPoint6 = LeadHelper.smethod_94(base[num5]);
-                    if (!LeadHelper.RotateLeadPoint(leadPoint6, double_0, unitPoint_0))
+                    if (!LeadHelper.RotateLeadPoint(leadPoint6, double0, unitPoint0))
                     {
                         return false;
                     }
                     dictionary.Add(num5, leadPoint6);
                 }
             }
-            foreach (CloseShapeTool markingShape in camshapeTool_0.CAMShapeParam.MarkingShapes)
+            foreach (CloseShapeTool markingShape in camshapeTool0.CAMShapeParam.MarkingShapes)
             {
                 LeadPoint leadPoint7 = FindLeadPoint(markingShape);
                 if (leadPoint7 != null)
                 {
                     LeadPoint leadPoint8 = LeadHelper.smethod_94(leadPoint7);
-                    if (!LeadHelper.RotateLeadPoint(leadPoint8, double_0, unitPoint_0))
+                    if (!LeadHelper.RotateLeadPoint(leadPoint8, double0, unitPoint0))
                     {
                         return false;
                     }
@@ -670,13 +662,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     dictionary.Add(num, leadPoint8);
                 }
             }
-            foreach (CloseShapeTool openShape in camshapeTool_0.CAMShapeParam.OpenShapes)
+            foreach (CloseShapeTool openShape in camshapeTool0.CAMShapeParam.OpenShapes)
             {
                 LeadPoint leadPoint9 = FindLeadPoint(openShape);
                 if (leadPoint9 != null)
                 {
                     LeadPoint leadPoint10 = LeadHelper.smethod_94(leadPoint9);
-                    if (!LeadHelper.RotateLeadPoint(leadPoint10, double_0, unitPoint_0))
+                    if (!LeadHelper.RotateLeadPoint(leadPoint10, double0, unitPoint0))
                     {
                         return false;
                     }
@@ -684,13 +676,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     dictionary.Add(num, leadPoint10);
                 }
             }
-            foreach (IDrawObject commonCutObject in camshapeTool_0.CAMShapeParam.CommonCutObjects)
+            foreach (IDrawObject commonCutObject in camshapeTool0.CAMShapeParam.CommonCutObjects)
             {
                 LeadPoint leadPoint11 = FindLeadPoint(commonCutObject);
                 if (leadPoint11 != null)
                 {
                     LeadPoint leadPoint12 = LeadHelper.smethod_94(leadPoint11);
-                    if (!LeadHelper.RotateLeadPoint(leadPoint12, double_0, unitPoint_0))
+                    if (!LeadHelper.RotateLeadPoint(leadPoint12, double0, unitPoint0))
                     {
                         return false;
                     }
@@ -700,28 +692,28 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (dictionary != null && dictionary.Count != 0)
             {
-                LeadHelper.smethod_92(wpfcamCanvas_0, this, dictionary, bool_0);
+                LeadHelper.smethod_92(wpfcamCanvas0, this, dictionary, bool0);
                 UpdateToolPathDrawing();
                 return true;
             }
             return true;
         }
 
-        public bool MirrorLeadPoints(CAMShapeTool camshapeTool_0, CommonEnums.eFlipType eFlipType_0, CamCanvas wpfcamCanvas_0 = null, double double_0 = -1.0, bool bool_0 = true)
+        public bool MirrorLeadPoints(CAMShapeTool camshapeTool0, CommonEnums.eFlipType eFlipType0, CamCanvas wpfcamCanvas0 = null, double double0 = -1.0, bool bool0 = true)
         {
             _ = new Dictionary<int, LeadPoint>();
-            RectangleF boundingRectWOThreshold = camshapeTool_0.GetBoundingRectWOThreshold();
+            RectangleF boundingRectWOThreshold = camshapeTool0.GetBoundingRectWOThreshold();
             PointF location = boundingRectWOThreshold.Location;
-            if (double_0 == -1.0)
+            if (double0 == -1.0)
             {
-                double_0 = (eFlipType_0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectWOThreshold.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectWOThreshold.Height)).Y;
+                double0 = (eFlipType0 == CommonEnums.eFlipType.XFlip) ? LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X + boundingRectWOThreshold.Width, location.Y)).X : LineHelper.LineMidpoint(new UnitPoint(location), new UnitPoint(location.X, location.Y + boundingRectWOThreshold.Height)).Y;
             }
-            Tuple<bool, Dictionary<int, LeadPoint>> mirroredLeadPoints = MirrorHelper.GetMirroredLeadPoints(eFlipType_0, camshapeTool_0, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0, double_0, bool_0);
+            Tuple<bool, Dictionary<int, LeadPoint>> mirroredLeadPoints = MirrorHelper.GetMirroredLeadPoints(eFlipType0, camshapeTool0, [.. wpfcamCanvas0.GetCamShapes()], wpfcamCanvas0, double0, bool0);
             if (mirroredLeadPoints.Item1)
             {
                 if (!mirroredLeadPoints.Item2.IsNullOrEmpty())
                 {
-                    LeadHelper.smethod_92(wpfcamCanvas_0, this, mirroredLeadPoints.Item2, bool_2: true);
+                    LeadHelper.smethod_92(wpfcamCanvas0, this, mirroredLeadPoints.Item2, bool_2: true);
                     UpdateToolPathDrawing();
                 }
                 return true;
@@ -729,9 +721,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        public bool DeleteLeadPoint(string string_0)
+        public bool DeleteLeadPoint(string string0)
         {
-            int num = FindLeadInOutPointByCloseShapeID(string_0);
+            int num = FindLeadInOutPointByCloseShapeID(string0);
             if (num < 0)
             {
                 return false;
@@ -758,84 +750,84 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return _toolPathGeometryDrawingObjects;
         }
 
-        public int FindLeadInOutPointByCloseShapeID(string string_0)
+        public int FindLeadInOutPointByCloseShapeID(string string0)
         {
-            return FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == string_0);
+            return FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == string0);
         }
 
-        public LeadPoint FindLeadPointByCloseShapeID(string string_0)
+        public LeadPoint FindLeadPointByCloseShapeID(string string0)
         {
-            _ = _originalDrawingObjects.TryGetValue(string_0, out LeadPoint value);
+            _ = _originalDrawingObjects.TryGetValue(string0, out LeadPoint value);
             return value;
         }
 
-        public int FindLeadPointIndexByCloseShapeID(string string_0, BevelCuttingType bevelCuttingType_0)
+        public int FindLeadPointIndexByCloseShapeID(string string0, BevelCuttingType bevelCuttingType0)
         {
-            return FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == string_0 && leadPoint_0.Type == bevelCuttingType_0);
+            return FindIndex(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject.Id == string0 && leadPoint_0.Type == bevelCuttingType0);
         }
 
-        public LeadPoint FindLeadPointByCloseShapeID(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
+        public LeadPoint FindLeadPointByCloseShapeID(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0)
         {
-            return closeShapeTool_0 == null ? null : FindLeadPointByCloseShapeID(closeShapeTool_0.Id, bevelCuttingType_0);
+            return closeShapeTool0 == null ? null : FindLeadPointByCloseShapeID(closeShapeTool0.Id, bevelCuttingType0);
         }
 
-        public LeadPoint FindLeadPointByCloseShapeID(string string_0, BevelCuttingType bevelCuttingType_0)
+        public LeadPoint FindLeadPointByCloseShapeID(string string0, BevelCuttingType bevelCuttingType0)
         {
-            return _originalDrawingObjects.TryGetValue(string_0, out LeadPoint value) && value.Type == bevelCuttingType_0 ? value : null;
+            return _originalDrawingObjects.TryGetValue(string0, out LeadPoint value) && value.Type == bevelCuttingType0 ? value : null;
         }
 
-        public int FindLeadPointIndex(IDrawObject idrawObject_0)
+        public int FindLeadPointIndex(IDrawObject idrawObject0)
         {
-            return FindIndex(leadPoint_0 => leadPoint_0.IsMatching(idrawObject_0));
+            return FindIndex(leadPoint_0 => leadPoint_0.IsMatching(idrawObject0));
         }
 
-        public int FindLeadPointIndex(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+        public int FindLeadPointIndex(IDrawObject idrawObject0, UnitPoint unitPoint0)
         {
-            return FindIndex(leadPoint_0 => leadPoint_0.IsMatching(idrawObject_0, unitPoint_0));
+            return FindIndex(leadPoint_0 => leadPoint_0.IsMatching(idrawObject0, unitPoint0));
         }
 
-        public LeadPoint FindLeadPoint(IDrawObject idrawObject_0)
+        public LeadPoint FindLeadPoint(IDrawObject idrawObject0)
         {
-            _ = _originalDrawingObjects.TryGetValue(idrawObject_0.Id, out LeadPoint value);
+            _ = _originalDrawingObjects.TryGetValue(idrawObject0.Id, out LeadPoint value);
             return value;
         }
 
-        public List<LeadPoint> FindAllLeadPoint(IDrawObject idrawObject_0)
+        public List<LeadPoint> FindAllLeadPoint(IDrawObject idrawObject0)
         {
-            return _originalDrawingObjectsEx.TryGetValue(idrawObject_0.Id, out List<LeadPoint> value) ? [.. value] : [];
+            return _originalDrawingObjectsEx.TryGetValue(idrawObject0.Id, out List<LeadPoint> value) ? [.. value] : [];
         }
 
-        public void DeleteAllLeadsOfCamShape(CAMShapeTool camshapeTool_0)
+        public void DeleteAllLeadsOfCamShape(CAMShapeTool camshapeTool0)
         {
-            RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && string.Equals(leadPoint_0.CamShape.UniqueID, camshapeTool_0.UniqueID, StringComparison.InvariantCulture));
+            RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && string.Equals(leadPoint_0.CamShape.UniqueID, camshapeTool0.UniqueID, StringComparison.Ordinal));
         }
 
-        public void DeleteAllLeadsOfRemnantShape(RemnantTool remnantTool_0)
+        public void DeleteAllLeadsOfRemnantShape(RemnantTool remnantTool0)
         {
-            RemoveAll(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject == remnantTool_0);
+            RemoveAll(leadPoint_0 => leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject == remnantTool0);
         }
 
-        public LeadPoint FindSlicingLeadPoint(CAMShapeTool camshapeTool_0)
+        public LeadPoint FindSlicingLeadPoint(CAMShapeTool camshapeTool0)
         {
             List<LeadPoint> list = [.. from leadPoint_0 in this.Skip(1)
-                                    where LeadHelper.IsSliceCutLeadPoint(leadPoint_0) && leadPoint_0.CamShape.CommoncutGroupId == camshapeTool_0.CommoncutGroupId
+                                    where LeadHelper.IsSliceCutLeadPoint(leadPoint_0) && leadPoint_0.CamShape.CommoncutGroupId == camshapeTool0.CommoncutGroupId
                                     select leadPoint_0];
             return list.Count != 1 ? null : list[0];
         }
 
-        public List<LeadPoint> GetLeadPoints(CAMShapeTool camshapeTool_0)
+        public List<LeadPoint> GetLeadPoints(CAMShapeTool camshapeTool0)
         {
-            if (camshapeTool_0 == null)
+            if (camshapeTool0 == null)
             {
                 return null;
             }
             List<LeadPoint> list = [];
-            List<LeadPoint> leadPoints = GetLeadPoints(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
+            List<LeadPoint> leadPoints = GetLeadPoints(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
             if (leadPoints != null)
             {
                 list.AddRange(leadPoints);
             }
-            List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
+            List<CloseShapeTool> closedShapeInnerObjects = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects;
             foreach (CloseShapeTool item in closedShapeInnerObjects)
             {
                 List<LeadPoint> leadPoints2 = GetLeadPoints(item);
@@ -844,7 +836,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     list.AddRange(leadPoints2);
                 }
             }
-            List<CloseShapeTool> markingShapes = camshapeTool_0.CAMShapeParam.MarkingShapes;
+            List<CloseShapeTool> markingShapes = camshapeTool0.CAMShapeParam.MarkingShapes;
             foreach (CloseShapeTool item2 in markingShapes)
             {
                 List<LeadPoint> leadPoints3 = GetLeadPoints(item2);
@@ -853,7 +845,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     list.AddRange(leadPoints3);
                 }
             }
-            List<CloseShapeTool> openShapes = camshapeTool_0.CAMShapeParam.OpenShapes;
+            List<CloseShapeTool> openShapes = camshapeTool0.CAMShapeParam.OpenShapes;
             foreach (CloseShapeTool item3 in openShapes)
             {
                 List<LeadPoint> leadPoints4 = GetLeadPoints(item3);
@@ -865,29 +857,29 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list;
         }
 
-        public List<LeadPoint> GetLeadPoints(CloseShapeTool closeShapeTool_0)
+        public List<LeadPoint> GetLeadPoints(CloseShapeTool closeShapeTool0)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return null;
             }
             List<LeadPoint> list = [];
-            LeadPoint leadPoint = FindLeadPoint(closeShapeTool_0);
+            LeadPoint leadPoint = FindLeadPoint(closeShapeTool0);
             if (leadPoint != null)
             {
                 list.Add(leadPoint);
             }
-            if (closeShapeTool_0.TopBevelCloseShape != null)
+            if (closeShapeTool0.TopBevelCloseShape != null)
             {
-                LeadPoint leadPoint2 = FindLeadPointByCloseShapeID(closeShapeTool_0.TopBevelCloseShape, BevelCuttingType.Top);
+                LeadPoint leadPoint2 = FindLeadPointByCloseShapeID(closeShapeTool0.TopBevelCloseShape, BevelCuttingType.Top);
                 if (leadPoint2 != null)
                 {
                     list.Add(leadPoint2);
                 }
             }
-            if (closeShapeTool_0.BottomBevelCloseShape != null)
+            if (closeShapeTool0.BottomBevelCloseShape != null)
             {
-                LeadPoint leadPoint3 = FindLeadPointByCloseShapeID(closeShapeTool_0.BottomBevelCloseShape, BevelCuttingType.Bottom);
+                LeadPoint leadPoint3 = FindLeadPointByCloseShapeID(closeShapeTool0.BottomBevelCloseShape, BevelCuttingType.Bottom);
                 if (leadPoint3 != null)
                 {
                     list.Add(leadPoint3);
@@ -932,23 +924,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public LeadPoint GetleadPointFromDictionary(LeadPoint leadPoint_0)
+        public LeadPoint GetleadPointFromDictionary(LeadPoint leadPoint0)
         {
             if (!ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
             {
-                return leadPoint_0;
+                return leadPoint0;
             }
-            if (!_originalDrawingObjects.ContainsKey(leadPoint_0.OriginalDrawObject.Id))
+            if (!_originalDrawingObjects.TryGetValue(leadPoint0.OriginalDrawObject.Id, out LeadPoint? value))
             {
-                return leadPoint_0;
+                return leadPoint0;
             }
-            if (_originalDrawingObjects[leadPoint_0.OriginalDrawObject.Id] is BevelCloseShapeLeadPoint)
+            if (value is BevelCloseShapeLeadPoint)
             {
-                return _originalDrawingObjects[leadPoint_0.OriginalDrawObject.Id] as BevelCloseShapeLeadPoint;
+                return value as BevelCloseShapeLeadPoint;
             }
-            return _originalDrawingObjects[leadPoint_0.OriginalDrawObject.Id] is CutEdgeNotCutEdgeCloseShapeLeadPoint
-                ? _originalDrawingObjects[leadPoint_0.OriginalDrawObject.Id] as CutEdgeNotCutEdgeCloseShapeLeadPoint
-                : leadPoint_0;
+            return _originalDrawingObjects[leadPoint0.OriginalDrawObject.Id] is CutEdgeNotCutEdgeCloseShapeLeadPoint
+                ? _originalDrawingObjects[leadPoint0.OriginalDrawObject.Id] as CutEdgeNotCutEdgeCloseShapeLeadPoint
+                : leadPoint0;
         }
 
         private static void smethod_1(LeadPoint leadPoint_0)
@@ -984,7 +976,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public void GenerateToolPathAsPerSequence()
         {
-            if (ParentCamCanvas.GetCamShapes().Count() == 0)
+            if (!ParentCamCanvas.GetCamShapes().Any())
             {
                 return;
             }
@@ -994,7 +986,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (item.NeedToPreviewBevel)
                 {
                     BevelOffset.CurrentCanvas ??= ParentCamCanvas;
-                    _ = BevelOffset.ApplyBevelOffset(item, bool_3: true, bool_4: true);
+                    _ = BevelOffset.ApplyBevelOffset(item, bool3: true, bool4: true);
                 }
             }
             List<LeadPoint> list = LeadHelper.GenerateToolPathInParentToChildOrder(ParentCamCanvas.GetCamShapes(), ParentCamCanvas);
@@ -1028,9 +1020,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (leadPoint_0 != null && leadPoint_0.OriginalDrawObject != null)
             {
                 string id = leadPoint_0.OriginalDrawObject.Id;
-                if (_originalDrawingObjectsEx.ContainsKey(id))
+                if (_originalDrawingObjectsEx.TryGetValue(id, out List<LeadPoint>? list))
                 {
-                    List<LeadPoint> list = _originalDrawingObjectsEx[id];
                     for (int i = 0; i < list.Count; i++)
                     {
                         LeadPoint leadPoint = list[i];
@@ -1136,14 +1127,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private void method_5(LeadPoint leadPoint_0)
         {
             string id = leadPoint_0.OriginalDrawObject.Id;
-            if (!_originalDrawingObjectsEx.ContainsKey(id))
+            if (!_originalDrawingObjectsEx.TryGetValue(id, out List<LeadPoint>? value))
             {
                 return;
             }
             int num = method_2(leadPoint_0);
             if (num > -1)
             {
-                _originalDrawingObjectsEx[id].RemoveAt(num);
+                value.RemoveAt(num);
                 if (_originalDrawingObjectsEx[id].Count == 0)
                 {
                     _ = _originalDrawingObjectsEx.Remove(id);
@@ -1153,7 +1144,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal void method_6(CommonEnums.CuttingPathStragtegyMode cuttingPathStragtegyMode_0)
         {
-            if (ParentCamCanvas.GetCamShapes().Count() == 0)
+            if (!ParentCamCanvas.GetCamShapes().Any())
             {
                 return;
             }
@@ -1163,7 +1154,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 if (item.NeedToPreviewBevel)
                 {
                     BevelOffset.CurrentCanvas ??= ParentCamCanvas;
-                    _ = BevelOffset.ApplyBevelOffset(item, bool_3: true, bool_4: true);
+                    _ = BevelOffset.ApplyBevelOffset(item, bool3: true, bool4: true);
                 }
             }
             List<LeadPoint> list = LeadHelper.GenerateToolPathAsPerCuttingPathStrategy(ParentCamCanvas.GetCamShapes(), ParentCamCanvas, cuttingPathStragtegyMode_0);

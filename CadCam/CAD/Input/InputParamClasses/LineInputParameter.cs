@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             {
                 if (ParameterHelper.IsValidStartEndPoint(Xs, Ys, Xe, Ye))
                 {
-                    _length = PointHelper.Distance(new UnitPoint(Xs, Ys), new UnitPoint(Xe, Ye), bool_0: true).RoundToSmallPrecision();
+                    _length = PointHelper.Distance(new UnitPoint(Xs, Ys), new UnitPoint(Xe, Ye), bool0: true).RoundToSmallPrecision();
                 }
                 return _length;
             }
@@ -34,11 +34,11 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                 _length = value;
                 if (ParameterHelper.IsValidStartPoint(Xs, Ys) && ParameterHelper.IsValidValue(_angle))
                 {
-                    UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(_angle), value, bool_0: false);
+                    UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(_angle), value, bool0: false);
                     Xe = unitPoint.XWhole;
                     Ye = unitPoint.YWhole;
                 }
-                OnChange("Length");
+                OnChange(nameof(Length));
             }
         }
 
@@ -59,11 +59,11 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                 _angle = value;
                 if (ParameterHelper.IsValidStartPoint(Xs, Ys) && ParameterHelper.IsValidValue(value) && ParameterHelper.IsValidValue(_length))
                 {
-                    UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(value), _length, bool_0: false);
+                    UnitPoint unitPoint = HitUtil.LineEndpointFloating(new UnitPoint(Xs, Ys), ConversionHelper.DegressToRadians(value), _length, bool0: false);
                     Xe = unitPoint.XWhole;
                     Ye = unitPoint.YWhole;
                 }
-                OnChange("Angle");
+                OnChange(nameof(Angle));
             }
         }
 
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _Xs = value;
-                OnChange("Xs");
+                OnChange(nameof(Xs));
             }
         }
 
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _Ys = value;
-                OnChange("Ys");
+                OnChange(nameof(Ys));
             }
         }
 
@@ -99,9 +99,9 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _Xe = value;
-                OnChange("Xe");
-                OnChange("Angle");
-                OnChange("Length");
+                OnChange(nameof(Xe));
+                OnChange(nameof(Angle));
+                OnChange(nameof(Length));
             }
         }
 
@@ -113,9 +113,9 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _Ye = value;
-                OnChange("Ye");
-                OnChange("Angle");
-                OnChange("Length");
+                OnChange(nameof(Ye));
+                OnChange(nameof(Angle));
+                OnChange(nameof(Length));
             }
         }
 

@@ -11,11 +11,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public UcEditPointInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        public UcEditPointInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended_0);
+            InitializeDrawingInputControl(commandStatusExtended0);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

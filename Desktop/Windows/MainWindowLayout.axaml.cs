@@ -2,7 +2,7 @@ using Avalonia.Controls;
 
 namespace SteelsCAM.Desktop
 {
-    public sealed partial class MainWindowLayout : UserControl
+    internal sealed partial class MainWindowLayout : UserControl
     {
         public MainWindowLayout()
         {

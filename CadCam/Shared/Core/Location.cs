@@ -5,13 +5,13 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract]
-    public struct Location(double double_0, double double_1)
+    public struct Location(double double0, double double1)
     {
         [ProtoMember(1)]
-        private double dblX = double_0;
+        private double dblX = double0;
 
         [ProtoMember(2)]
-        private double dblY = double_1;
+        private double dblY = double1;
 
         public double X
         {
@@ -26,5 +26,25 @@ namespace SteelsCAM.CadCam
         public readonly bool IsEmpty => dblX == double.MinValue && dblY == double.MaxValue;
 
         public static Location Empty => new(double.MinValue, double.MinValue);
+
+        public override bool Equals(object obj)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override int GetHashCode()
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool operator ==(Location left, Location right)
+        {
+            return left.Equals(right);
+        }
+
+        public static bool operator !=(Location left, Location right)
+        {
+            return !(left == right);
+        }
     }
 }

@@ -22,9 +22,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "ucstocksheetsavedialog");
         }
 
-        public void UpdateStockUsedSheetInfo(StockUsedSheetInfo stockUsedSheetInfo_1)
+        public void UpdateStockUsedSheetInfo(StockUsedSheetInfo stockUsedSheetInfo1)
         {
-            _SelectedStockSheetInfo = stockUsedSheetInfo_1;
+            _SelectedStockSheetInfo = stockUsedSheetInfo1;
             DataContext = _SelectedStockSheetInfo;
             imgPrev.SheetInfo = _SelectedStockSheetInfo;
         }
@@ -193,13 +193,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPrev.RemnantTextTools = list;
         }
 
-        private void method_2(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private static void method_2(StockUsedPortionInfo stockUsedPortionInfo_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             MirrorHelper.MirrorDrawingObjects(stockUsedPortionInfo_0.GetUsedSheetDrawObjs(), eFlipType_0, rectangleF_0);
             stockUsedPortionInfo_0.UsedSheetPoints = [.. stockUsedPortionInfo_0.UsedSheetPoints.Select(list_0 => MirrorHelper.MirrorPoints(list_0, eFlipType_0, rectangleF_0))];
         }
 
-        private void method_3(StockUsedPortionInfo stockUsedPortionInfo_0, double double_0, UnitPoint unitPoint_0)
+        private static void method_3(StockUsedPortionInfo stockUsedPortionInfo_0, double double_0, UnitPoint unitPoint_0)
         {
             List<List<UnitPoint>> usedSheetPoints = stockUsedPortionInfo_0.UsedSheetPoints;
             usedSheetPoints = [.. usedSheetPoints.Select(list_0 => list_0.Select(unitPoint_1 =>

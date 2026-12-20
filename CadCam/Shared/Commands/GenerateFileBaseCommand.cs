@@ -52,25 +52,25 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public void SetFileNameUsingDialogMethod(Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func_1)
+        public void SetFileNameUsingDialogMethod(Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func1)
         {
-            func_0 = func_1;
+            func_0 = func1;
         }
 
-        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas_0, string string_3, int int_1, bool bool_4, string string_4, SheetInfo sheetInfo_0)
+        protected string GenerateFileNameToSave(CamCanvas wpfcamCanvas0, string string3, int int1, bool bool4, string string4, SheetInfo sheetInfo0)
         {
             string empty = string.Empty;
-            if (wpfcamCanvas_0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && func_0 != null)
+            if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && func_0 != null)
             {
-                empty = Path.Combine(ExportDirectory, string.Format("{0}.{1}", method_0(wpfcamCanvas_0.ConfigurationSettings.PdfExportSettings, string_3, int_1, bool_4), string_4.Trim(".".ToCharArray())));
+                empty = Path.Combine(ExportDirectory, string.Format("{0}.{1}", method_0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, string3, int1, bool4), string4.Trim(".".ToCharArray())));
             }
-            else if (int_1 == 0)
+            else if (int1 == 0)
             {
-                empty = Path.Combine(ExportDirectory, string.Format("{0}.{1}", string_3, string_4.Trim(".".ToCharArray())));
+                empty = Path.Combine(ExportDirectory, string.Format("{0}.{1}", string3, string4.Trim(".".ToCharArray())));
             }
             else
             {
-                empty = func_0(wpfcamCanvas_0, method_1(string_4), sheetInfo_0);
+                empty = func_0(wpfcamCanvas0, method_1(string4), sheetInfo0);
                 if (string.IsNullOrEmpty(empty))
                 {
                     return string.Empty;
@@ -111,25 +111,25 @@ namespace SteelsCAM.CadCam.Command
                 : stem + settings.SymbolBetweenFileNameAndNumber + suffix;
         }
 
-        protected void UpdateFileCounterV7(string string_3, int int_1, Configuration configuration_0, bool bool_4)
+        protected static void UpdateFileCounterV7(string string3, int int1, Configuration configuration0, bool bool4)
         {
-            PdfExportSettings pdfExportSettings = configuration_0.PdfExportSettings;
+            PdfExportSettings pdfExportSettings = configuration0.PdfExportSettings;
             if (pdfExportSettings.IsAddNumberCounterForFileName)
             {
-                if (pdfExportSettings.IsExcludeFirstFileFromCounting || (int_1 == 1 && !Path.GetFileNameWithoutExtension(string_3).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.InvariantCulture))))
+                if (pdfExportSettings.IsExcludeFirstFileFromCounting || (int1 == 1 && !Path.GetFileNameWithoutExtension(string3).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.InvariantCulture), StringComparison.Ordinal)))
                 {
-                    int_1--;
+                    int1--;
                 }
-                configuration_0.PdfExportSettings.FileCounterV7 += int_1;
-                if (bool_4)
+                configuration0.PdfExportSettings.FileCounterV7 += int1;
+                if (bool4)
                 {
-                    Configuration.Save(configuration_0);
+                    Configuration.Save(configuration0);
                     Configuration.ReadAndUpdateLastJobConfig();
                 }
             }
         }
 
-        private CommonEnums.FileExtension method_1(string string_3)
+        private static CommonEnums.FileExtension method_1(string string_3)
         {
             return string_3.ToLowerInvariant() switch
             {
@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.Command
                 "pdf" => CommonEnums.FileExtension.PDF,
                 ".nc" or "nc" => CommonEnums.FileExtension.NC,
                 "lxd" or ".lxd" => CommonEnums.FileExtension.LXD,
-                _ => CommonEnums.FileExtension.ESSI_PDF,
+                _ => CommonEnums.FileExtension.ESSIPDF,
             };
         }
     }

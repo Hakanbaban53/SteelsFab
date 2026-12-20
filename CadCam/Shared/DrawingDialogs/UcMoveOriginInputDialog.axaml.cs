@@ -16,9 +16,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadText();
         }
 
-        public UcMoveOriginInputDialog(OriginDetails originDetails_1) : this()
+        public UcMoveOriginInputDialog(OriginDetails originDetails1) : this()
         {
-            originDetails_0 = originDetails_1;
+            originDetails_0 = originDetails1;
         }
 
         private void UserControlBase_Loaded(object sender, RoutedEventArgs e)

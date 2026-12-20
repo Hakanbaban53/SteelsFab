@@ -220,9 +220,9 @@ namespace SteelsCAM.CadCam
             OvalParam.Angle += degree;
         }
 
-        public static OvalTool GetOval(OvalParameter ovalParameter_0)
+        public static OvalTool GetOval(OvalParameter ovalParameter0)
         {
-            return new OvalTool(ovalParameter_0);
+            return new OvalTool(ovalParameter0);
         }
 
         private OvalTool(OvalParameter ovalParameter_0)

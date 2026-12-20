@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
-            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool_0: true);
+            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
             newLeadPointInput_0.IsValid = method_7(this, newLeadPointInput_0);
             newLeadPointInput_0.IsAllowedToValidate = isAllowedToValidate;
             if (!newLeadPointInput_0.IsValid.Value)
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
             closeShapeTool.LeadPoint = this;
-            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool_0: true);
+            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
             newLeadPointManuallyInput_0.IsValid = method_7(this, newLeadPointManuallyInput_0);
             newLeadPointManuallyInput_0.IsAllowedToValidate = isAllowedToValidate;
             if (!newLeadPointManuallyInput_0.IsValid.Value)
@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             DrawObjects = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
             OriginalDrawObject = closeShapeTool;
-            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool_0: true);
+            DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
             newLeadPointInput_0.IsValid = method_8(this, newLeadPointInput_0, unitPoint_0);
             newLeadPointInput_0.IsAllowedToValidate = isAllowedToValidate;
             if (!newLeadPointInput_0.IsValid.Value)
@@ -119,12 +119,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private List<CloseShapeTool> method_5(List<IDrawObject> list_0)
+        private static List<CloseShapeTool> method_5(List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.CommoncutIgnore or CommonEnums.eOperationMode.MicroJoint)];
             if (list.Count == 0)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0], bool_0: true);
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0], bool0: true);
                 List<CloseShapeTool> list2 = [item];
                 return list2;
             }
@@ -143,7 +143,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             if (list_0.Count == 1)
             {
-                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0], bool_0: true);
+                CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0], bool0: true);
                 List<CloseShapeTool> list5 = [item2];
                 return list5;
             }
@@ -159,13 +159,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<UnitPoint> source2 = [.. drawObject2.ShapeParam.Points];
                 if (!source.First().EqualsInPrecision(source2.First(), meetTolerance) && !source.First().EqualsInPrecision(source2.Last(), meetTolerance) && !source.Last().EqualsInPrecision(source2.First(), meetTolerance) && !source.Last().EqualsInPrecision(source2.Last(), meetTolerance))
                 {
-                    CloseShapeTool item3 = CloseShapeTool.CreateCloseShapeFromShapes([.. list7], bool_0: true);
+                    CloseShapeTool item3 = CloseShapeTool.CreateCloseShapeFromShapes([.. list7], bool0: true);
                     list6.Add(item3);
                     list7.Clear();
                     if (num3 + 1 == list_0.Count - 1)
                     {
                         list7.Add(drawObject2);
-                        CloseShapeTool item4 = CloseShapeTool.CreateCloseShapeFromShapes([.. list7], bool_0: true);
+                        CloseShapeTool item4 = CloseShapeTool.CreateCloseShapeFromShapes([.. list7], bool0: true);
                         list6.Add(item4);
                         list7.Clear();
                         break;
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (num3 + 1 == list_0.Count - 1)
                 {
                     list7.Add(drawObject2);
-                    CloseShapeTool item5 = CloseShapeTool.CreateCloseShapeFromShapes([.. list7], bool_0: true);
+                    CloseShapeTool item5 = CloseShapeTool.CreateCloseShapeFromShapes([.. list7], bool0: true);
                     list6.Add(item5);
                     list7.Clear();
                     break;
@@ -184,12 +184,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return [.. list6];
         }
 
-        private List<CloseShapeTool> method_6(List<IDrawObject> list_0)
+        private static List<CloseShapeTool> method_6(List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore)];
             if (list.Count == 0)
             {
-                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0], bool_0: true);
+                CloseShapeTool item = CloseShapeTool.CreateCloseShapeFromShapes([.. list_0], bool0: true);
                 List<CloseShapeTool> list2 = [item];
                 return list2;
             }
@@ -211,13 +211,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<UnitPoint> source2 = [.. drawObject2.ShapeParam.Points];
                 if (!source.First().EqualsInPrecision(source2.First(), meetTolerance) && !source.First().EqualsInPrecision(source2.Last(), meetTolerance) && !source.Last().EqualsInPrecision(source2.First(), meetTolerance) && !source.Last().EqualsInPrecision(source2.Last(), meetTolerance))
                 {
-                    CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. list5], bool_0: true);
+                    CloseShapeTool item2 = CloseShapeTool.CreateCloseShapeFromShapes([.. list5], bool0: true);
                     list4.Add(item2);
                     list5.Clear();
                     if (num + 1 == list_0.Count - 1)
                     {
                         list5.Add(drawObject2);
-                        CloseShapeTool item3 = CloseShapeTool.CreateCloseShapeFromShapes([.. list5], bool_0: true);
+                        CloseShapeTool item3 = CloseShapeTool.CreateCloseShapeFromShapes([.. list5], bool0: true);
                         list4.Add(item3);
                         list5.Clear();
                         break;
@@ -226,7 +226,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 else if (num + 1 == list_0.Count - 1)
                 {
                     list5.Add(drawObject2);
-                    CloseShapeTool item4 = CloseShapeTool.CreateCloseShapeFromShapes([.. list5], bool_0: true);
+                    CloseShapeTool item4 = CloseShapeTool.CreateCloseShapeFromShapes([.. list5], bool0: true);
                     list4.Add(item4);
                     list5.Clear();
                     break;
@@ -237,8 +237,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private bool method_7(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0)
         {
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(DrawObjects, bool_0: true);
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: true);
+            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(DrawObjects, bool0: true);
+            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
             ShapeHelper.ConnectShapes(ref list_);
             CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_, [CommonEnums.eOperationMode.Loop]);
             if (direction == CommonEnums.eArc3PDirection.kCCW)
@@ -256,9 +256,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             for (int num = 0; num < list2.Count; num++)
             {
                 CloseShapeTool closeShapeTool2 = list[num];
-                List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool2.CloseShapeParam.DrawingObjects, bool_0: true);
+                List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool2.CloseShapeParam.DrawingObjects, bool0: true);
                 list_2 = GetOrderedShapeForCommoncutCutting(list_2);
-                closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(list_2, bool_0: true);
+                closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(list_2, bool0: true);
                 NewLeadPointInput newLeadPointInput = new(closeShapeTool2, newLeadPointInput_0.TargetCamShape, [], newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration)
                 {
                     OriginalSideCloseShape = OriginalDrawObject as CloseShapeTool
@@ -289,10 +289,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private bool method_8(AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, NewLeadPointInput newLeadPointInput_0, UnitPoint unitPoint_0)
         {
             bool flag = DrawObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Loop);
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(DrawObjects, bool_0: true);
+            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(DrawObjects, bool0: true);
             string id = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool_0: true);
+            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool0: true);
             ShapeHelper.ConnectShapes(ref list_);
             CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_, [CommonEnums.eOperationMode.Loop]);
             if (direction == CommonEnums.eArc3PDirection.kCCW)
@@ -333,7 +333,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             drawObject = drawObject2;
                             UnitPoint unitPoint_1 = drawObject2.ShapeParam.Points[0];
                             UnitPoint unitPoint_2 = drawObject2.ShapeParam.Points[1];
-                            unitPoint = LineHelper.NearestPointOnLineShortExtended(ref unitPoint_1, ref unitPoint_2, ref unitPoint_0, bool_0: false);
+                            unitPoint = LineHelper.NearestPointOnLineShortExtended(ref unitPoint_1, ref unitPoint_2, ref unitPoint_0, bool0: false);
                         }
                         break;
                 }
@@ -450,9 +450,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (num3 < list3.Count)
                     {
                         CloseShapeTool closeShapeTool3 = list3[num3];
-                        List<IDrawObject> list_3 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool3.CloseShapeParam.DrawingObjects, bool_0: true);
+                        List<IDrawObject> list_3 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool3.CloseShapeParam.DrawingObjects, bool0: true);
                         list_3 = GetOrderedShapeForCommoncutCutting(list_3);
-                        closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list_3, bool_0: true);
+                        closeShapeTool3 = CloseShapeTool.CreateCloseShapeFromShapes(list_3, bool0: true);
                         NewLeadPointInput newLeadPointInput_1 = new(closeShapeTool3, newLeadPointInput_0.TargetCamShape, [], newLeadPointInput_0.Validity, newLeadPointInput_0.WarnIntersectionAction, newLeadPointInput_0.Configuration);
                         if (LeadPointFactory.smethod_21(autoOrderedCommonCutCloseShapeLeadPoint_0.IsSliceCut, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, closeShapeTool3) is not AutoOrderedCommonCutLeadPoint item)
                         {
@@ -577,10 +577,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Mirror(axisForFlip, flipType);
         }
 
-        public static List<IDrawObject> GetOrderedShapeForCommoncutCutting(List<IDrawObject> list_0)
+        public static List<IDrawObject> GetOrderedShapeForCommoncutCutting(List<IDrawObject> list0)
         {
-            List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore)];
-            List<IDrawObject> list2 = [.. list_0];
+            List<IDrawObject> list = [.. list0.Where(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore)];
+            List<IDrawObject> list2 = [.. list0];
             for (int num = 0; num < list.Count; num++)
             {
                 int num2 = list2.IndexOf(list[num]);
@@ -616,7 +616,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 List<IDrawObject> list_1 = smethod_24(list_0);
                 CloseShapeTool closeShapeTool = list.Last();
-                List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: true);
+                List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
                 ShapeHelper.ConnectShapes(ref list_2);
                 CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_2, [CommonEnums.eOperationMode.Loop]);
                 if (direction == CommonEnums.eArc3PDirection.kCCW)
@@ -637,7 +637,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (num < list.Count)
                     {
                         CloseShapeTool closeShapeTool_0 = list[num];
-                        List<IDrawObject> list4 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool_0: true);
+                        List<IDrawObject> list4 = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool0: true);
                         if (num == list.Count - 1)
                         {
                             if (!unitPoint_0.IsEmpty && wpfcamCanvas_0 != null)
@@ -661,7 +661,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                             LineParameter lineParameter = drawObject.ShapeParam as LineParameter;
                                             UnitPoint unitPoint_2 = lineParameter.StartPoint;
                                             UnitPoint unitPoint_3 = lineParameter.EndPoint;
-                                            unitPoint_1 = LineHelper.NearestPointOnLineShortExtended(ref unitPoint_2, ref unitPoint_3, ref unitPoint_1, bool_0: false);
+                                            unitPoint_1 = LineHelper.NearestPointOnLineShortExtended(ref unitPoint_2, ref unitPoint_3, ref unitPoint_1, bool0: false);
                                             break;
                                         }
                                     case CommonEnums.eShape.Circle:
@@ -709,7 +709,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         List<CloseShapeTool> list9 = [];
                         for (int num3 = 0; num3 < list8.Count; num3++)
                         {
-                            CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes([.. list8[num3].Cast<IDrawObject>()], bool_0: true);
+                            CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes([.. list8[num3].Cast<IDrawObject>()], bool0: true);
                             if (closeShapeTool2 != null)
                             {
                                 closeShapeTool2.IsOuterShape = closeShapeTool_0.IsOuterShape;
@@ -869,14 +869,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     closeShapeTool.IsOuterShape = false;
                     if (ShapeHelper.GetDirection(closeShapeTool.CloseShapeParam.DrawingObjects) == CommonEnums.eArc3PDirection.kCW)
                     {
-                        closeShapeTool.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCCW, bool_0: true);
+                        closeShapeTool.CloseShapeParam.DrawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCCW, bool0: true);
                     }
                 }
                 List<CloseShapeTool> list_4 = [];
                 List<List<LineTool>> list6 = smethod_36(list_2);
                 list6.ForEach(source4 =>
                 {
-                    list_4.Add(CloseShapeTool.CreateCloseShapeFromShapes([.. source4.Cast<IDrawObject>()], bool_0: true));
+                    list_4.Add(CloseShapeTool.CreateCloseShapeFromShapes([.. source4.Cast<IDrawObject>()], bool0: true));
                 });
                 list_4 = smethod_27(list_4);
                 smethod_30(closedShapeOuterLayer);
@@ -898,7 +898,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return;
             }
-            List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
+            List<IDrawObject> list = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
             if (list == null)
             {
                 return;
@@ -947,7 +947,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool_0: true);
+            ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool0: true);
         }
 
         private static void smethod_31(List<LineTool> list_0, List<LineTool> list_1, CommonEnums.eOperationMode eOperationMode_0 = CommonEnums.eOperationMode.Cutting)

@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        public void DrawArcFromLines(double double_0)
+        public void DrawArcFromLines(double double0)
         {
             List<IDrawObject> list = [.. CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
             IEnumerable<IDrawObject> source = CurrentCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine);
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.Command
             foreach (List<PointF> item2 in enumerable)
             {
                 List<PointF> list2 = item2;
-                List<PointF> list3 = LineToArcHelper.DouglasPeuckerReduction(list2, double_0);
+                List<PointF> list3 = LineToArcHelper.DouglasPeuckerReduction(list2, double0);
                 List<IDrawObject> list4 = [];
                 int num = list3.Count - 1;
                 for (int num2 = 0; num2 < num; num2++)

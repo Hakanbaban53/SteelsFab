@@ -264,8 +264,8 @@ namespace SteelsCAM.CadCam.Command
                     return null;
                 }
                 CloseShapeTool closeShapeTool2 = @class.BevelCuttingType_0 == BevelCuttingType.Side
-                    ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true)
-                    : ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true);
+                    ? ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true)
+                    : ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true);
                 OldSideDrawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
                 OldTopBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
                 OldBottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;

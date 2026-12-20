@@ -18,7 +18,7 @@ using SkiaSharp;
 
 namespace SteelsCAM.CadCam
 {
-    public class StockHelper
+    public static class StockHelper
     {
         public class DummyUsedSheetInfo
         {
@@ -65,9 +65,9 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void SaveStockManager(StockManager stockManager_0)
+        public static void SaveStockManager(StockManager stockManager0)
         {
-            _ = SerializationHelper.XmlSerialize(stockManager_0, UserSettingsPaths.LegacySheetStock);
+            _ = SerializationHelper.XmlSerialize(stockManager0, UserSettingsPaths.LegacySheetStock);
             if (!StockManager.IsStable)
             {
                 StockManager.IsStable = true;
@@ -85,19 +85,19 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            stockManager.Validate();
+            StockManager.Validate();
             return stockManager;
         }
 
-        public static List<UsedPortionTool> CreateUsedPortionTools(StockUsedSheetInfo stockUsedSheetInfo_0)
+        public static List<UsedPortionTool> CreateUsedPortionTools(StockUsedSheetInfo stockUsedSheetInfo0)
         {
-            List<UsedPortionTool> usedPortionTools = stockUsedSheetInfo_0.UsedPortionInfo.GetUsedPortionTools();
+            List<UsedPortionTool> usedPortionTools = stockUsedSheetInfo0.UsedPortionInfo.GetUsedPortionTools();
             return usedPortionTools != null && usedPortionTools.Count != 0 ? usedPortionTools : usedPortionTools;
         }
 
-        public static StockUsedPortionInfo CreateUsedPortionInfo(List<UsedPortionTool> list_0)
+        public static StockUsedPortionInfo CreateUsedPortionInfo(List<UsedPortionTool> list0)
         {
-            return StockUsedPortionInfo.CreateNew([.. list_0.SelectMany(usedPortionTool_0 => usedPortionTool_0.UsedIDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone()))], [.. list_0.Select(usedPortionTool_0 =>
+            return StockUsedPortionInfo.CreateNew([.. list0.SelectMany(usedPortionTool_0 => usedPortionTool_0.UsedIDrawObjs.Select(idrawObject_0 => idrawObject_0.Clone()))], [.. list0.Select(usedPortionTool_0 =>
             {
                 List<UnitPoint> list = [.. usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer.GetPolylinePoints(isAllPoints: true)];
                 list.Reverse();
@@ -105,9 +105,9 @@ namespace SteelsCAM.CadCam
             })]);
         }
 
-        public static StockUsedPortionInfo CreateUsedPortionInfo(List<List<UnitPoint>> list_0, List<IDrawObject> list_1)
+        public static StockUsedPortionInfo CreateUsedPortionInfo(List<List<UnitPoint>> list0, List<IDrawObject> list1)
         {
-            return StockUsedPortionInfo.CreateNew(list_1, list_0);
+            return StockUsedPortionInfo.CreateNew(list1, list0);
         }
 
         private static List<IDrawObject> smethod_2(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0)
@@ -148,16 +148,16 @@ namespace SteelsCAM.CadCam
             {
                 machineId = stockUsedSheetInfo2.MachineId;
             }
-            if (machineMastersMachineNames.Keys.Contains(machineId))
+            if (machineMastersMachineNames.TryGetValue(machineId, out string? value))
             {
-                stockUsedSheetInfo2.MachineName = machineMastersMachineNames[machineId];
+                stockUsedSheetInfo2.MachineName = value;
             }
             stockUsedSheetInfo2.MachineId = machineId;
             MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
             Dictionary<int, string> materialMasterByMachineId = materialMasterDataProvider.GetMaterialMasterByMachineId(machineId);
-            if (materialMasterByMachineId.Keys.Contains(configurationSettings.MaterialId))
+            if (materialMasterByMachineId.TryGetValue(configurationSettings.MaterialId, out string? value1))
             {
-                stockUsedSheetInfo2.MaterialName = materialMasterByMachineId[configurationSettings.MaterialId];
+                stockUsedSheetInfo2.MaterialName = value1;
             }
             stockUsedSheetInfo2.MaterialId = configurationSettings.MaterialId;
             MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam
             stockUsedSheetInfo2.Height = saveRemnantInput_0.Height;
             stockUsedSheetInfo2.Width = saveRemnantInput_0.Width;
             StockUsedPortionInfo stockUsedPortionInfo = CreateUsedPortionInfo(usedPortionInfo.UsedSheetPoints, [.. usedPortionInfo.UsedSheetDrawObjs]);
-            _ = stockUsedPortionInfo.Save();
+            _ = StockUsedPortionInfo.Save();
             stockUsedSheetInfo2.UsedPortionInfo = stockUsedPortionInfo;
             stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
             stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
@@ -194,16 +194,16 @@ namespace SteelsCAM.CadCam
             StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
             MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
             Dictionary<int, string> machineMastersMachineNames = machineMasterDataProvider.GetMachineMastersMachineNames();
-            if (machineMastersMachineNames.Keys.Contains(stockSheetInfo_0.MachineId))
+            if (machineMastersMachineNames.TryGetValue(stockSheetInfo_0.MachineId, out string? value))
             {
-                stockUsedSheetInfo2.MachineName = machineMastersMachineNames[stockSheetInfo_0.MachineId];
+                stockUsedSheetInfo2.MachineName = value;
             }
             stockUsedSheetInfo2.MachineId = stockSheetInfo_0.MachineId;
             MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
             Dictionary<int, string> materialMasterByMachineId = materialMasterDataProvider.GetMaterialMasterByMachineId(stockSheetInfo_0.MachineId);
-            if (materialMasterByMachineId.Keys.Contains(stockSheetInfo_0.MaterialId))
+            if (materialMasterByMachineId.TryGetValue(stockSheetInfo_0.MaterialId, out string? value1))
             {
-                stockUsedSheetInfo2.MaterialName = materialMasterByMachineId[stockSheetInfo_0.MaterialId];
+                stockUsedSheetInfo2.MaterialName = value1;
             }
             stockUsedSheetInfo2.MaterialId = stockSheetInfo_0.MaterialId;
             MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam
             stockUsedSheetInfo2.Height = saveRemnantInput_0.Height;
             stockUsedSheetInfo2.Width = saveRemnantInput_0.Width;
             StockUsedPortionInfo stockUsedPortionInfo = CreateUsedPortionInfo(usedPortionInfo.UsedSheetPoints, [.. usedPortionInfo.UsedSheetDrawObjs]);
-            _ = stockUsedPortionInfo.Save();
+            _ = StockUsedPortionInfo.Save();
             stockUsedSheetInfo2.UsedPortionInfo = stockUsedPortionInfo;
             stockUsedSheetInfo2.RemainingSheetWidth = Math.Round(boundingRectangle.Width, 2);
             stockUsedSheetInfo2.RemainingSheetHeight = Math.Round(boundingRectangle.Height, 2);
@@ -228,9 +228,9 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0)
+        public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas0, SaveRemnantInput saveRemnantInput0)
         {
-            if (!smethod_3(wpfcamCanvas_0, saveRemnantInput_0))
+            if (!smethod_3(wpfcamCanvas0, saveRemnantInput0))
             {
                 return false;
             }
@@ -238,9 +238,9 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas_0, SaveRemnantInput saveRemnantInput_0, StockSheetInfo stockSheetInfo_0)
+        public static bool SaveStockUsedSheet(CamCanvas wpfcamCanvas0, SaveRemnantInput saveRemnantInput0, StockSheetInfo stockSheetInfo0)
         {
-            if (!smethod_4(wpfcamCanvas_0, saveRemnantInput_0, stockSheetInfo_0))
+            if (!smethod_4(wpfcamCanvas0, saveRemnantInput0, stockSheetInfo0))
             {
                 return false;
             }
@@ -260,19 +260,19 @@ namespace SteelsCAM.CadCam
                 : current.StockSheetInfos.Max(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId) + 1;
         }
 
-        public static StockSheetInfo FindStockSheetInfo(int int_0)
+        public static StockSheetInfo FindStockSheetInfo(int int0)
         {
-            return int_0 <= 0 ? null : StockManager.Current.FindStockSheetInfo(int_0);
+            return int0 <= 0 ? null : StockManager.Current.FindStockSheetInfo(int0);
         }
 
-        public static bool IsStockUsedSheetId(int int_0)
+        public static bool IsStockUsedSheetId(int int0)
         {
-            return FindStockSheetInfo(int_0) is StockUsedSheetInfo;
+            return FindStockSheetInfo(int0) is StockUsedSheetInfo;
         }
 
-        public static void UpdateSheetStock(CamCanvas wpfcamCanvas_0, bool bool_0)
+        public static void UpdateSheetStock(CamCanvas wpfcamCanvas0, bool bool0)
         {
-            List<SheetInfo> sheets = GetSheetsPendingStockUpdate(wpfcamCanvas_0, bool_0);
+            List<SheetInfo> sheets = GetSheetsPendingStockUpdate(wpfcamCanvas0, bool0);
             if (sheets.Count == 0)
             {
                 return;
@@ -283,7 +283,7 @@ namespace SteelsCAM.CadCam
             bool deduct = answer == MessageBoxResult.Yes;
             if (deduct)
             {
-                DeductSheetStock(wpfcamCanvas_0, sheets);
+                DeductSheetStock(wpfcamCanvas0, sheets);
             }
 
             _ = Common.ShowMessage(StockUpdateMessage(deduct), title, MessageBoxButtons.Ok, MessageBoxIcon.Information);

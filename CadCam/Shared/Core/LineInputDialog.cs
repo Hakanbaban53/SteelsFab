@@ -36,9 +36,9 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public LineInputDialog(UnitPoint unitPoint_1)
+        public LineInputDialog(UnitPoint unitPoint1)
         {
-            StartPoint = unitPoint_1;
+            StartPoint = unitPoint1;
             Angle = 0.0;
             Length = 100.0;
         }

@@ -20,11 +20,11 @@ namespace SteelsCAM.CadCam.UndoRedo
         [ProtoMember(3)]
         private readonly List<string> _shapeIdList;
 
-        public UndoRedoDrawingPropertyEdit(List<string> list_0, List<IShapeParameter> list_1, List<IShapeParameter> list_2)
+        public UndoRedoDrawingPropertyEdit(List<string> list0, List<IShapeParameter> list1, List<IShapeParameter> list2)
         {
-            _oldShapeParam = list_1;
-            _newShapeParam = list_2;
-            _shapeIdList = list_0;
+            _oldShapeParam = list1;
+            _newShapeParam = list2;
+            _shapeIdList = list0;
             ParameterePairs = [];
             for (int i = 0; i < _shapeIdList.Count; i++)
             {
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 Predicate<IDrawObject> predicate = null;
                 ParameterePair pair = enumerator.Current;
                 List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
-                predicate = idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId);
+                predicate = idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId, StringComparison.Ordinal);
                 IDrawObject drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 else if (!imodel_0.DimensionLayer.Objects.IsNullOrEmpty())
                 {
-                    drawObject = imodel_0.DimensionLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId));
+                    drawObject = imodel_0.DimensionLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId, StringComparison.Ordinal));
                     if (drawObject != null)
                     {
                         drawObject.ShapeParam = pair.OldShapeParam;
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 Predicate<IDrawObject> predicate = null;
                 ParameterePair pair = enumerator.Current;
                 List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
-                predicate = idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId);
+                predicate = idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId, StringComparison.Ordinal);
                 IDrawObject drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 else if (!imodel_0.DimensionLayer.Objects.IsNullOrEmpty())
                 {
-                    drawObject = imodel_0.DimensionLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId));
+                    drawObject = imodel_0.DimensionLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId, StringComparison.Ordinal));
                     if (drawObject != null)
                     {
                         drawObject.ShapeParam = pair.NewShapeParam;

@@ -46,18 +46,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 ZValue = 0.0;
             }
 
-            public Surface3DHelperData(List<Point> list_1, List<List<Point>> list_2, double double_1)
+            public Surface3DHelperData(List<Point> list1, List<List<Point>> list2, double double1)
             {
                 Action<List<Point>> action = null;
                 InnerSurfaces = [];
                 OuterSurface = new Surface();
-                OuterSurface.SetPoints(list_1);
+                OuterSurface.SetPoints(list1);
                 action = list_3 =>
                 {
                     InnerSurfaces.Add(Surface.Create(list_3));
                 };
-                list_2.ForEach(action);
-                ZValue = double_1;
+                list2.ForEach(action);
+                ZValue = double1;
             }
         }
 
@@ -76,23 +76,23 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 Points = [];
             }
 
-            public Surface(List<Point> list_1)
+            public Surface(List<Point> list1)
             {
-                Points = list_1;
+                Points = list1;
             }
 
-            public void SetPoints(List<Point> list_1)
+            public void SetPoints(List<Point> list1)
             {
-                Points = list_1;
+                Points = list1;
             }
 
-            public static Surface Create(List<Point> list_1)
+            public static Surface Create(List<Point> list1)
             {
-                return new Surface(list_1);
+                return new Surface(list1);
             }
         }
 
-        internal SceneMesh CreateSurface(Surface3DHelperData surface3DHelperData_0)
+        internal static SceneMesh CreateSurface(Surface3DHelperData surface3DHelperData_0)
         {
             try
             {

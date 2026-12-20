@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public SaveFileDialogWithPreview(CommonEnums.eApplicationMode eApplicationMode_1, params CommonEnums.FileExtension[] fileExtension_1)
+        public SaveFileDialogWithPreview(CommonEnums.eApplicationMode eApplicationMode1, params CommonEnums.FileExtension[] fileExtension1)
         {
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -70,11 +70,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             txtFileName.TextChanged += (_, _) => UpdateSaveAvailability();
             AppTheme.Changed += ThemeChanged;
             Closed += (_, _) => AppTheme.Changed -= ThemeChanged;
-            ApplicationMode = eApplicationMode_1;
-            FileFilter = FileManager.GetFilters(fileExtension_1);
-            if (FileFilter.ContainsKey(CommonEnums.FileExtension.ESSI_PDF))
+            ApplicationMode = eApplicationMode1;
+            FileFilter = FileManager.GetFilters(fileExtension1);
+            if (FileFilter.ContainsKey(CommonEnums.FileExtension.ESSIPDF))
             {
-                FileFilter[CommonEnums.FileExtension.ESSI_PDF] = "ESSI + PDF (*.MPG, *.PDF)";
+                FileFilter[CommonEnums.FileExtension.ESSIPDF] = "ESSI + PDF (*.MPG, *.PDF)";
             }
             if (FileFilter.ContainsKey(CommonEnums.FileExtension.ESSI))
             {
@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             Configuration settings = canvas.ConfigurationSettings;
             SetOutputPreview(SheetHelper.GetSheetForPreview(canvas, canvas.CanvasRect.Size), settings,
-                settings.SheetPosition == CommonEnums.SheetPosition.Type2, null);
+                Configuration.SheetPosition == CommonEnums.SheetPosition.Type2, null);
         }
 
         private void SetOutputPreview(SheetInfo sheet, Configuration settings, bool rotated, string sheetSize)
@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (fileBrowser != null)
             {
                 fileBrowser.SelectedItemChanged -= RefreshFileList;
-                fileBrowser.OnFileExplorerSelectionChanged -= wpfFileExplorer_OnSelectionChanged;
+                fileBrowser.OnFileExplorerSelectionChanged -= wpfFileExplorerOnSelectionChanged;
                 fileBrowser.CancelRequested -= Close;
                 fileBrowser.Dispose();
                 fileBrowserHost.Content = null;
@@ -270,7 +270,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static bool IsCutOutput(CommonEnums.FileExtension format)
         {
-            return format is CommonEnums.FileExtension.ESSI_PDF or CommonEnums.FileExtension.ESSI
+            return format is CommonEnums.FileExtension.ESSIPDF or CommonEnums.FileExtension.ESSI
                 or CommonEnums.FileExtension.NC or CommonEnums.FileExtension.PDF
                 or CommonEnums.FileExtension.GCODE or CommonEnums.FileExtension.XyGCode;
         }
@@ -328,7 +328,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             fileBrowser.SetSelectedFilePath(Directory.Exists(initialDirectory) ? initialDirectory
                 : ApplicationPaths.DefaultUserDirectory());
             fileBrowser.SelectedItemChanged += RefreshFileList;
-            fileBrowser.OnFileExplorerSelectionChanged += wpfFileExplorer_OnSelectionChanged;
+            fileBrowser.OnFileExplorerSelectionChanged += wpfFileExplorerOnSelectionChanged;
         }
 
         private void RefreshFileList()
@@ -339,7 +339,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void wpfFileExplorer_OnSelectionChanged()
+        public void wpfFileExplorerOnSelectionChanged()
         {
             if (!string.IsNullOrEmpty(fileBrowser.FileExplorer.SelectedFilePath))
             {

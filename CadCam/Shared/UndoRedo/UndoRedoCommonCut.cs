@@ -8,25 +8,25 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoCommonCut(UnitPoint unitPoint_0, IEnumerable<IDrawObject> ienumerable_0, IEnumerable<IDrawObject> ienumerable_1, IEnumerable<IDrawObject> ienumerable_2, int int_0, int int_1) : IUndoRedoBase
+    public class UndoRedoCommonCut(UnitPoint unitPoint0, IEnumerable<IDrawObject> ienumerable0, IEnumerable<IDrawObject> ienumerable1, IEnumerable<IDrawObject> ienumerable2, int int0, int int1) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly int _oldGroupId = int_0;
+        private readonly int _oldGroupId = int0;
 
         [ProtoMember(2)]
-        private readonly int _newGroupId = int_1;
+        private readonly int _newGroupId = int1;
 
         [ProtoMember(3)]
-        private readonly List<IDrawObject> _drawObjects = [.. ienumerable_0];
+        private readonly List<IDrawObject> _drawObjects = [.. ienumerable0];
 
         [ProtoMember(4)]
-        private readonly List<IDrawObject> _commonObjectsConsider = [.. ienumerable_1];
+        private readonly List<IDrawObject> _commonObjectsConsider = [.. ienumerable1];
 
         [ProtoMember(5)]
-        private readonly List<IDrawObject> _commonObjectsIgnore = [.. ienumerable_2];
+        private readonly List<IDrawObject> _commonObjectsIgnore = [.. ienumerable2];
 
         [ProtoMember(6)]
-        private UnitPoint _offset = unitPoint_0;
+        private UnitPoint _offset = unitPoint0;
 
         public bool DoUndo(ICanvas canvas)
         {

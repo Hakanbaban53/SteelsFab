@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 MousePoint = mousePoint;
                 HitList = hitList;
-                await method_0(HitList, MousePoint);
+                await method_0(HitList, MousePoint).ConfigureAwait(false);
                 CurrentCanvas.DoInvalidate();
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -111,12 +111,12 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    await method_2(list2[0], unitPoint_1);
+                    await method_2(list2[0], unitPoint_1).ConfigureAwait(false);
                 }
             }
         }
 
-        private bool method_1(IDrawObject idrawObject_0)
+        private static bool method_1(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3;
         }
@@ -133,14 +133,14 @@ namespace SteelsCAM.CadCam.Command
             list.Add(item);
             IDrawObject item2 = CommandParam.SecondObject.CloneDrawingObjectWithSameId();
             list.Add(item2);
-            if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await method_8() : await method_7()) && CommandParam.RoundCornerArc != null)
+            if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await method_8().ConfigureAwait(false) : await method_7().ConfigureAwait(false)) && CommandParam.RoundCornerArc != null)
             {
                 CurrentCanvas.DataModel.AddObject(CommandParam.RoundCornerArc);
                 List<IDrawObject> list2 = [CommandParam.FirstObject, CommandParam.SecondObject];
                 List<IDrawObject> list3 = list2;
                 UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list3);
                 shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [CommandParam.RoundCornerArc]));
-                if (list_0.Any())
+                if (list_0.Count != 0)
                 {
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1));
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list_0));
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 Distance1 = roundCorner.Radius
             };
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RoundCorner, distanceInputParam))
+            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RoundCorner, distanceInputParam).ConfigureAwait(false))
             {
                 return null;
             }
@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         return false;
                     }
-                    unitPoint4 = LineHelper.LinesIntersectPoint(unitPoint, unitPoint2, unitPoint3, unitPoint_, bool_0: true, bool_1: true);
+                    unitPoint4 = LineHelper.LinesIntersectPoint(unitPoint, unitPoint2, unitPoint3, unitPoint_, bool0: true, bool1: true);
                 }
                 else
                 {
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.Command
             }
             bool flag = PointHelper.Distance(unitPoint2, unitPoint4) > PointHelper.Distance(unitPoint, unitPoint4);
             bool flag2 = PointHelper.Distance(unitPoint3, unitPoint4) > PointHelper.Distance(unitPoint_, unitPoint4);
-            roundCornerLinesInputValues_0 ??= await ReadRadius();
+            roundCornerLinesInputValues_0 ??= await ReadRadius().ConfigureAwait(false);
             if (roundCornerLinesInputValues_0 == null)
             {
                 return false;
@@ -265,33 +265,33 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (!flag)
                 {
-                    lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num5, bool_0: false);
+                    lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num5, bool0: false);
                     line.RotateShape(90.0, lineParameter.EndPoint);
                 }
                 else
                 {
-                    lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num5, bool_0: false);
+                    lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num5, bool0: false);
                     line.RotateShape(90.0, lineParameter.StartPoint);
                 }
                 if (!flag2)
                 {
-                    lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num6, bool_0: false);
+                    lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num6, bool0: false);
                     line2.RotateShape(90.0, lineParameter2.StartPoint);
                 }
                 else
                 {
-                    lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, bool_0: false);
+                    lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, bool0: false);
                     line2.RotateShape(90.0, lineParameter2.EndPoint);
                 }
-                UnitPoint unitPoint5 = LineHelper.FindApparentIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool_0: true, bool_1: true);
+                UnitPoint unitPoint5 = LineHelper.FindApparentIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
                 if (unitPoint5 == UnitPoint.Empty)
                 {
                     return false;
                 }
                 double double_6 = LineHelper.LineAngle(unitPoint4, unitPoint5);
-                UnitPoint centerPoint = HitUtil.LineEndpointFloating(unitPoint4, ConversionHelper.DegressToRadians(double_6), double_5, bool_0: false);
+                UnitPoint centerPoint = HitUtil.LineEndpointFloating(unitPoint4, ConversionHelper.DegressToRadians(double_6), double_5, bool0: false);
                 double num7 = LineHelper.LineAngle(centerPoint, unitPoint4);
-                UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(num7 - num4 / 2.0), radius, bool_0: false);
+                UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(num7 - num4 / 2.0), radius, bool0: false);
                 double num8 = PointHelper.Distance(unitPoint6, unitPoint4);
                 CurveTool curveTool = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(centerPoint, radius, num7 + num4 / 2.0, num7 - num4 / 2.0)) as CurveTool;
                 if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
@@ -306,49 +306,49 @@ namespace SteelsCAM.CadCam.Command
                 {
                     if (!flag)
                     {
-                        lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num5, bool_0: false);
+                        lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num5, bool0: false);
                     }
                     else
                     {
-                        lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num5, bool_0: false);
+                        lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num5, bool0: false);
                     }
                     if (!flag2)
                     {
-                        lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num6, bool_0: false);
+                        lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num6, bool0: false);
                     }
                     else
                     {
-                        lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, bool_0: false);
+                        lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num6, bool0: false);
                     }
                     CommandParam.RoundCornerArc = roundCornerArc;
                     return true;
                 }
                 if (!flag)
                 {
-                    lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num, bool_0: false);
+                    lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num, bool0: false);
                 }
                 else
                 {
-                    lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num, bool_0: false);
+                    lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num, bool0: false);
                 }
                 if (!flag2)
                 {
-                    lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num2, bool_0: false);
+                    lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num2, bool0: false);
                 }
                 else
                 {
-                    lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num2, bool_0: false);
+                    lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num2, bool0: false);
                 }
-                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error);
+                await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(false);
                 return false;
             }
-            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error);
+            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("RADIUS_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(false);
             return false;
         }
 
         private async Task<bool> method_8()
         {
-            roundCornerLinesInputValues_0 ??= await ReadRadius();
+            roundCornerLinesInputValues_0 ??= await ReadRadius().ConfigureAwait(false);
             if (roundCornerLinesInputValues_0 == null)
             {
                 return false;
@@ -509,8 +509,8 @@ namespace SteelsCAM.CadCam.Command
             {
                 double_1 = num + Math.PI / 2.0;
             }
-            UnitPoint p = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, double_1, double_0, bool_0: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, lineTool.LineParam.Length, bool_0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(lineTool.LineParam.StartPoint, double_1, double_0, bool0: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, lineTool.LineParam.Length, bool0: false);
             return LineTool.GetLine(new LineParameter(p, p2));
         }
 
@@ -520,18 +520,18 @@ namespace SteelsCAM.CadCam.Command
             return method_14(curveTool_, unitPoint_1);
         }
 
-        private UnitPoint method_14(CurveTool curveTool_0, UnitPoint unitPoint_1)
+        private static UnitPoint method_14(CurveTool curveTool_0, UnitPoint unitPoint_1)
         {
             double angle = LineHelper.LineAngle(curveTool_0.CurveParam.CenterPoint, unitPoint_1);
             return ArcHelper.GetPointOnCurveAtAngle(curveTool_0.CurveParam, angle);
         }
 
-        private UnitPoint method_15(LineTool lineTool_1, UnitPoint unitPoint_1, double double_0)
+        private static UnitPoint method_15(LineTool lineTool_1, UnitPoint unitPoint_1, double double_0)
         {
             double double_1 = ConversionHelper.DegressToRadians(lineTool_1.LineParam.Angle + 90.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, double_1, double_0, bool_0: false);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, double_1, double_0, bool0: false);
             LineTool line = LineTool.GetLine(new LineParameter(unitPoint_1, p));
-            return LineHelper.FindApparentIntersectPoint(lineTool_1, line, bool_0: true, bool_1: true);
+            return LineHelper.FindApparentIntersectPoint(lineTool_1, line, bool0: true, bool1: true);
         }
 
     }

@@ -31,13 +31,13 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public override void Execute(UnitPoint mousePoint, List<IDrawObject> HitList, CommandEnums.CommandSenderType commandSenderType)
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
             if (CanExecute())
             {
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
                 {
-                    method_0(mousePoint, HitList);
+                    method_0(mousePoint, hitList);
                     CurrentOperationStatus = CommandEnums.CommandStatus.ManuallyAutotoolpathForPart;
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0(UnitPoint unitPoint_1, IEnumerable<IDrawObject> ienumerable_0)
         {
-            if (ienumerable_0.OfType<CAMShapeTool>().Count() == 0)
+            if (!ienumerable_0.OfType<CAMShapeTool>().Any())
             {
                 return;
             }
@@ -91,11 +91,11 @@ namespace SteelsCAM.CadCam.Command
             RectangleF boundingBox = closeShapeTool_0.BoundingBox;
             double double_ = (boundingBox.Height > boundingBox.Width) ? boundingBox.Height : boundingBox.Width;
             double num = LineHelper.LineAngleR(closeShapeTool_0.CenterOfGravityPoint, unitPoint_1, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, num, double_, bool_0: true);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_1, num + Math.PI, double_, bool_0: true);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, num, double_, bool0: true);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_1, num + Math.PI, double_, bool0: true);
             LightLineParameter lightLineParameter_ = new(p, p2);
             IEnumerable<UnitPoint> source = smethod_1(closeShapeTool_0, lightLineParameter_);
-            return source.Count() == 0
+            return !source.Any()
                 ? UnitPoint.Empty
                 : source.OrderBy(unitPoint => PointHelper.Distance(unitPoint, unitPoint_1)).First();
         }

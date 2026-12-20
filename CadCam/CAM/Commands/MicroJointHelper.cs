@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class MicroJointHelper
+    public static class MicroJointHelper
     {
         [CompilerGenerated]
         private sealed class Class1120
@@ -87,53 +87,53 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static readonly double double_0 = 0.01;
+        private const double double_0 = 0.01;
 
-        public static bool IsValidObjectToGenerateMicroJoint(IDrawObject idrawObject_0)
+        public static bool IsValidObjectToGenerateMicroJoint(IDrawObject idrawObject0)
         {
-            return idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore;
+            return idrawObject0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider || idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore;
         }
 
-        public static bool IsPointsConnected(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        public static bool IsPointsConnected(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
-            return IsPointsConnected(unitPoint_0, unitPoint_1, double_0);
+            return IsPointsConnected(unitPoint0, unitPoint1, double_0);
         }
 
-        public static bool IsPointsConnected(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_1)
+        public static bool IsPointsConnected(UnitPoint unitPoint0, UnitPoint unitPoint1, double double1)
         {
-            return unitPoint_0.IsConnected(unitPoint_1, double_1);
+            return unitPoint0.IsConnected(unitPoint1, double1);
         }
 
-        public static bool IsParallelLines(LineTool lineTool_0, LineTool lineTool_1, double double_1)
+        public static bool IsParallelLines(LineTool lineTool0, LineTool lineTool1, double double1)
         {
-            double double_2 = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
-            double double_3 = LineHelper.LineAngle(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint);
-            if (lineTool_0.LineParam.StartPoint.IsConnected(lineTool_1.LineParam.StartPoint, double_1) || lineTool_0.LineParam.EndPoint.IsConnected(lineTool_1.LineParam.EndPoint, double_1))
+            double double_2 = LineHelper.LineAngle(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint);
+            double double_3 = LineHelper.LineAngle(lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint);
+            if (lineTool0.LineParam.StartPoint.IsConnected(lineTool1.LineParam.StartPoint, double1) || lineTool0.LineParam.EndPoint.IsConnected(lineTool1.LineParam.EndPoint, double1))
             {
-                double_3 = LineHelper.LineAngle(lineTool_1.LineParam.EndPoint, lineTool_1.LineParam.StartPoint);
+                double_3 = LineHelper.LineAngle(lineTool1.LineParam.EndPoint, lineTool1.LineParam.StartPoint);
             }
-            return double_2.EqualsInPrecision(double_3, double_1);
+            return double_2.EqualsInPrecision(double_3, double1);
         }
 
-        public static bool IsSimillarArcs(ArcTool arcTool_0, ArcTool arcTool_1, double double_1)
+        public static bool IsSimillarArcs(ArcTool arcTool0, ArcTool arcTool1, double double1)
         {
-            if (!arcTool_0.ArcParam.CenterPoint.IsConnected(arcTool_1.ArcParam.CenterPoint, double_1))
+            if (!arcTool0.ArcParam.CenterPoint.IsConnected(arcTool1.ArcParam.CenterPoint, double1))
             {
                 return false;
             }
-            return arcTool_0.ArcParam.Radius.EqualsInPrecision(arcTool_1.ArcParam.Radius, double_1);
+            return arcTool0.ArcParam.Radius.EqualsInPrecision(arcTool1.ArcParam.Radius, double1);
         }
 
-        public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> list_0, bool bool_0, int int_0 = -1)
+        public static List<IDrawObject> DeleteMicroJoints(List<IDrawObject> list0, bool bool0, int int0 = -1)
         {
-            int int_1 = (int_0 != -1) ? int_0 : list_0.IndexOf(list_0.FirstOrDefault(LeadHelper.HasMicroJoint));
-            int_0 = int_1;
+            int int_1 = (int0 != -1) ? int0 : list0.IndexOf(list0.FirstOrDefault(LeadHelper.HasMicroJoint));
+            int0 = int_1;
             int int_2 = -1;
-            GetIndexies(ref int_1, ref int_2, list_0, bool_0);
+            GetIndexies(ref int_1, ref int_2, list0, bool0);
             if (int_1 != -1 && int_2 != -1)
             {
-                IDrawObject drawObject = list_0[int_1];
-                IDrawObject drawObject2 = list_0[int_2];
+                IDrawObject drawObject = list0[int_1];
+                IDrawObject drawObject2 = list0[int_2];
                 bool flag = drawObject2.ObjectType == drawObject.ObjectType;
                 List<IDrawObject> list = [];
                 switch (flag)
@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.Command
                             {
                                 IDrawObject drawObject3 = ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius));
                                 drawObject3.ShapeParam.CutEdgeNotCutEdgeInfo = arcTool.ShapeParam.CutEdgeNotCutEdgeInfo.Clone();
-                                list_0[int_2] = drawObject3;
+                                list0[int_2] = drawObject3;
                             }
                         }
                         break;
@@ -165,12 +165,12 @@ namespace SteelsCAM.CadCam.Command
                 {
                     foreach (IDrawObject item in list)
                     {
-                        _ = list_0.Remove(item);
+                        _ = list0.Remove(item);
                     }
-                    return list_0;
+                    return list0;
                 }
             }
-            return list_0;
+            return list0;
         }
 
         private static List<IDrawObject> smethod_0(LineTool lineTool_0, LineTool lineTool_1)
@@ -319,27 +319,27 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        public static void GetIndexies(ref int int_0, ref int int_1, List<IDrawObject> list_0, bool bool_0)
+        public static void GetIndexies(ref int int0, ref int int1, List<IDrawObject> list0, bool bool0)
         {
-            if (int_0 != -1)
+            if (int0 != -1)
             {
-                int_1 = ShapeHelper.GetPreviousIndex(int_0, list_0.Count);
-                if (LeadHelper.HasMicroJoint(list_0[int_1]) && !IsMicroJointUsedForBevel(list_0[int_1]))
+                int1 = ShapeHelper.GetPreviousIndex(int0, list0.Count);
+                if (LeadHelper.HasMicroJoint(list0[int1]) && !IsMicroJointUsedForBevel(list0[int1]))
                 {
-                    int_0 = int_1;
-                    GetIndexies(ref int_0, ref int_1, list_0, bool_0);
+                    int0 = int1;
+                    GetIndexies(ref int0, ref int1, list0, bool0);
                 }
             }
         }
 
-        public static bool HasMicroJoint(CloseShapeTool closeShapeTool_0)
+        public static bool HasMicroJoint(CloseShapeTool closeShapeTool0)
         {
-            return HasMicroJoint(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return HasMicroJoint(closeShapeTool0.CloseShapeParam.DrawingObjects);
         }
 
-        public static bool HasMicroJoint(List<IDrawObject> list_0)
+        public static bool HasMicroJoint(List<IDrawObject> list0)
         {
-            return list_0.Any(LeadHelper.HasMicroJoint);
+            return list0.Any(LeadHelper.HasMicroJoint);
         }
 
         private static bool smethod_2(IDrawObject idrawObject_0)
@@ -405,7 +405,7 @@ namespace SteelsCAM.CadCam.Command
             if (microJointCloseShapeLeadPoint_0.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Count != 0)
             {
                 CloseShapeTool closeShapeTool = microJointCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool;
-                CloseShapeTool closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true);
+                CloseShapeTool closeShapeTool_ = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
                 List<List<IDrawObject>> list = smethod_9(microJointCloseShapeLeadPoint_0, closeShapeTool_, bool_0);
                 if (list != null && list.Count != 0)
                 {
@@ -447,7 +447,7 @@ namespace SteelsCAM.CadCam.Command
                 List<List<IDrawObject>> list_0 = [];
                 List<IDrawObject> list_1 = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
                 CommonEnums.eArc3PDirection eArc3PDirection_ = (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
-                list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, eArc3PDirection_, bool_0: true);
+                list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, eArc3PDirection_, bool0: true);
                 List<List<IDrawObject>> list = smethod_15(list_1, bool_0);
                 if (list != null && list.Count != 0)
                 {
@@ -597,15 +597,15 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        public static bool IsMicroJointUsedForBevel(IDrawObject idrawObject_0)
+        public static bool IsMicroJointUsedForBevel(IDrawObject idrawObject0)
         {
-            if (idrawObject_0 != null && idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)
+            if (idrawObject0 != null && idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)
             {
-                if (idrawObject_0.ShapeParam.Bevel == null)
+                if (idrawObject0.ShapeParam.Bevel == null)
                 {
                     return false;
                 }
-                IBevel bevel = idrawObject_0.ShapeParam.Bevel;
+                IBevel bevel = idrawObject0.ShapeParam.Bevel;
                 if (bevel.TopAngle > 0.0 && bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomAngle > 0.0 && bevel.BottomHeight > 0.0)
                 {
                     return true;
@@ -631,7 +631,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         if (item != null && item.Count != 0)
                         {
-                            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item, bool_0: true);
+                            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(item, bool0: true);
                             if (closeShapeTool != null)
                             {
                                 closeShapeTool.IsOuterShape = closeShapeTool_0.IsOuterShape;
@@ -677,7 +677,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     IDrawObject drawObject = list3.FirstOrDefault();
                     IDrawObject drawObject2 = list4.LastOrDefault();
-                    if (drawObject != null && drawObject2 != null && ShapeHelper.IsObjectsConnected(drawObject, drawObject2, bool_0: true, bool_1: false))
+                    if (drawObject != null && drawObject2 != null && ShapeHelper.IsObjectsConnected(drawObject, drawObject2, bool0: true, bool1: false))
                     {
                         list4.AddRange(list3.ToList());
                         _ = list.Remove(list3);

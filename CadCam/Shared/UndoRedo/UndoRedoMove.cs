@@ -9,13 +9,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoMove(UnitPoint unitPoint_0, IEnumerable<IDrawObject> ienumerable_0) : IUndoRedoBase
+    public class UndoRedoMove(UnitPoint unitPoint0, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private readonly List<IDrawObject> _drawObjects = [.. ienumerable_0];
+        private readonly List<IDrawObject> _drawObjects = [.. ienumerable0];
 
         [ProtoMember(2)]
-        private UnitPoint _offset = unitPoint_0;
+        private UnitPoint _offset = unitPoint0;
 
         internal void Apply(bool undo)
         {

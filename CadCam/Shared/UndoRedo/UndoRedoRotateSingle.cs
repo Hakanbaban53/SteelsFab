@@ -25,21 +25,21 @@ namespace SteelsCAM.CadCam.UndoRedo
         [ProtoMember(5)]
         private readonly bool _rotateDimension;
 
-        public UndoRedoRotateSingle(string string_0, double double_0, UnitPoint unitPoint_0, bool bool_0)
+        public UndoRedoRotateSingle(string string0, double double0, UnitPoint unitPoint0, bool bool0)
         {
-            _shapeId = string_0;
-            _degree = double_0;
-            _referencePoint = unitPoint_0;
-            _rotateLeadPoint = bool_0;
+            _shapeId = string0;
+            _degree = double0;
+            _referencePoint = unitPoint0;
+            _rotateLeadPoint = bool0;
         }
 
-        public UndoRedoRotateSingle(string string_0, double double_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1 = false)
+        public UndoRedoRotateSingle(string string0, double double0, UnitPoint unitPoint0, bool bool0, bool bool1 = false)
         {
-            _shapeId = string_0;
-            _degree = double_0;
-            _referencePoint = unitPoint_0;
-            _rotateLeadPoint = bool_0;
-            _rotateDimension = bool_1;
+            _shapeId = string0;
+            _degree = double0;
+            _referencePoint = unitPoint0;
+            _rotateLeadPoint = bool0;
+            _rotateDimension = bool1;
         }
 
         public bool DoUndo(ICanvas canvas)
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             DimensionUpdateHelper.RotationAngle = double_0;
             DimensionUpdateHelper.ReferencePoint = _referencePoint;
-            DimensionUpdateHelper.UpdateDimensions(wpfcamCanvas_0, [idrawObject_0], CommonEnums.eCommandType.Rotate, bool_3: false);
+            DimensionUpdateHelper.UpdateDimensions(wpfcamCanvas_0, [idrawObject_0], CommonEnums.eCommandType.Rotate, bool3: false);
         }
 
     }

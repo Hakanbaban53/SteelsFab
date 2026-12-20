@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class CamSheetStrip : UserControl
+    internal partial class CamSheetStrip : UserControl
     {
         public CamSheetStrip()
         {

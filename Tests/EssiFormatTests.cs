@@ -21,7 +21,7 @@ namespace SteelsCAM.Tests
 
             foreach (IGrouping<string, EssiCloseShape> group in groups)
             {
-                Assert.NotNull(importer.ProcessEssiCloseShapeToCreateCamShapes([.. group], true, out _));
+                Assert.NotNull(ESSIImportExport.ProcessEssiCloseShapeToCreateCamShapes([.. group], true, out _));
             }
         }
 

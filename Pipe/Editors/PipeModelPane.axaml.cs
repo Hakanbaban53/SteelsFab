@@ -79,7 +79,7 @@ namespace SteelsCAM.Pipe
             Resources["PipePaneInput"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Input));
             Resources["PipePaneText"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Text));
             Resources["PipePaneMuted"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.Muted));
-            Resources["PipePaneAccent"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(colors.AccentFill));
+            Resources["PipePaneAccent"] = new SolidColorBrush(PipeCatalogCard.ColorFromRgb(ThemeColors.AccentFill));
             UpdatePartLegend();
         }
 

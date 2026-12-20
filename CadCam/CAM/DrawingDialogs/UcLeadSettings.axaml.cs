@@ -121,36 +121,36 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void Load(LeadSettings leadSettings_2, LeadSettings leadSettings_3, int int_4)
+        public void Load(LeadSettings leadSettings2, LeadSettings leadSettings3, int int4)
         {
-            DefaultLeadSettings = leadSettings_2;
-            AlternativeLeadSettings = leadSettings_3;
-            MaterialThicknessId = int_4;
+            DefaultLeadSettings = leadSettings2;
+            AlternativeLeadSettings = leadSettings3;
+            MaterialThicknessId = int4;
             materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
             materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
             method_1();
         }
 
-        public void Load(int int_4)
+        public void Load(int int4)
         {
-            MaterialThicknessId = int_4;
+            MaterialThicknessId = int4;
             materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
             materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
             UseLeadSettingFromDatabase();
         }
 
-        public void Load(int int_4, int int_5, int int_6, int int_7)
+        public void Load(int int4, int int5, int int6, int int7)
         {
-            MaterialThicknessId = int_7;
-            SelectedMachineId = int_4;
-            SelectedMaterialId = int_5;
-            SelectedMaterialTypeId = int_6;
+            MaterialThicknessId = int7;
+            SelectedMachineId = int4;
+            SelectedMaterialId = int5;
+            SelectedMaterialTypeId = int6;
             materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
             materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
             UseLeadSettingFromDatabase();
         }
 
-        public void Save(bool bool_2 = false)
+        public void Save(bool bool2 = false)
         {
             if (DefaultLeadSettings != null && AlternativeLeadSettings != null)
             {
@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     flag = method_7(leadSettings_2, AlternativeLeadSettings);
                 }
-                if (bool_2 || flag)
+                if (bool2 || flag)
                 {
                     materialLeadSettingsRow_0.IsCalculatedUsingFormulas = true;
                     materialAlternativeLeadSettingsRow_0.IsCalculatedUsingFormulas = true;
@@ -177,31 +177,31 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public bool CheckLeadInLeadOutLength(double double_0)
+        public bool CheckLeadInLeadOutLength(double double0)
         {
             bool? isChecked = rbtnDefaultOuterLeadInLine.IsChecked;
-            if (isChecked != true || !isChecked.HasValue || !(txtDefaultOuterLeadInLineLength.Text.Trim().ConvertToDoubleSafe() > double_0))
+            if (isChecked != true || !isChecked.HasValue || !(txtDefaultOuterLeadInLineLength.Text.Trim().ConvertToDoubleSafe() > double0))
             {
                 bool? isChecked2 = rbtnDefaultOuterLeadOutLine.IsChecked;
-                if (isChecked2 != true || !isChecked2.HasValue || !(txtDefaultOuterLeadOutLineLength.Text.Trim().ConvertToDoubleSafe() > double_0))
+                if (isChecked2 != true || !isChecked2.HasValue || !(txtDefaultOuterLeadOutLineLength.Text.Trim().ConvertToDoubleSafe() > double0))
                 {
                     bool? isChecked3 = rbtnDefaultOuterLeadInArc.IsChecked;
-                    if (isChecked3 != true || !isChecked3.HasValue || !(txtDefaultOuterLeadInArcLength.Text.Trim().ConvertToDoubleSafe() > double_0))
+                    if (isChecked3 != true || !isChecked3.HasValue || !(txtDefaultOuterLeadInArcLength.Text.Trim().ConvertToDoubleSafe() > double0))
                     {
                         bool? isChecked4 = rbtnDefaultOuterLeadOutArc.IsChecked;
-                        if (isChecked4 != true || !isChecked4.HasValue || !(txtDefaultOuterLeadOutArcLength.Text.Trim().ConvertToDoubleSafe() > double_0))
+                        if (isChecked4 != true || !isChecked4.HasValue || !(txtDefaultOuterLeadOutArcLength.Text.Trim().ConvertToDoubleSafe() > double0))
                         {
                             bool? isChecked5 = rbtnAlterOuterLeadInLine.IsChecked;
-                            if (isChecked5 != true || !isChecked5.HasValue || !(txtAlterOuterLeadInLineLength.Text.Trim().ConvertToDoubleSafe() > double_0))
+                            if (isChecked5 != true || !isChecked5.HasValue || !(txtAlterOuterLeadInLineLength.Text.Trim().ConvertToDoubleSafe() > double0))
                             {
                                 bool? isChecked6 = rbtnAlterOuterLeadOutLine.IsChecked;
-                                if (isChecked6 != true || !isChecked6.HasValue || !(txtAlterOuterLeadOutLineLength.Text.Trim().ConvertToDoubleSafe() > double_0))
+                                if (isChecked6 != true || !isChecked6.HasValue || !(txtAlterOuterLeadOutLineLength.Text.Trim().ConvertToDoubleSafe() > double0))
                                 {
                                     bool? isChecked7 = rbtnAlterOuterLeadInArc.IsChecked;
-                                    if (isChecked7 != true || !isChecked7.HasValue || !(txtAlterOuterLeadInArcLength.Text.Trim().ConvertToDoubleSafe() > double_0))
+                                    if (isChecked7 != true || !isChecked7.HasValue || !(txtAlterOuterLeadInArcLength.Text.Trim().ConvertToDoubleSafe() > double0))
                                     {
                                         bool? isChecked8 = rbtnAlterOuterLeadOutArc.IsChecked;
-                                        if (isChecked8 != true || !isChecked8.HasValue || !(txtAlterOuterLeadOutArcLength.Text.Trim().ConvertToDoubleSafe() > double_0))
+                                        if (isChecked8 != true || !isChecked8.HasValue || !(txtAlterOuterLeadOutArcLength.Text.Trim().ConvertToDoubleSafe() > double0))
                                         {
                                             return false;
                                         }
@@ -405,7 +405,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else
             {
-                materialLeadSettingsDataProvider_0.Update();
+                MaterialLeadSettingsDataProvider.Update();
             }
             materialAlternativeLeadSettingsRow_0.OuterLeadInLineAngle = double.Parse(txtAlterOuterLeadInLineAngle.Text);
             materialAlternativeLeadSettingsRow_0.OuterLeadInLineLength = double.Parse(txtAlterOuterLeadInLineLength.Text);
@@ -430,7 +430,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else
             {
-                materialAlternativeLeadSettingsDataProvider_0.Update();
+                MaterialAlternativeLeadSettingsDataProvider.Update();
             }
         }
 
@@ -445,7 +445,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (machineDetailsByMaterialThicknessId != null && machineDetailsByMaterialThicknessId != null && machineDetailsByMaterialThicknessId.Tables.Count > 0 && machineDetailsByMaterialThicknessId.Tables[0].Rows.Count > 0)
                 {
                     DataRow dataRow = machineDetailsByMaterialThicknessId.Tables[0].Rows[0];
-                    if (dataRow != null && dataRow.ItemArray.Count() > 0)
+                    if (dataRow != null && dataRow.ItemArray.Length > 0)
                     {
                         string string_ = Convert.ToString(dataRow.ItemArray[1]);
                         flag = CommonConstants.MachineTypes.IsLaserMachine(string_);
@@ -497,7 +497,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private bool method_7(LeadSettings leadSettings_2, LeadSettings leadSettings_3)
+        private static bool method_7(LeadSettings leadSettings_2, LeadSettings leadSettings_3)
         {
             if (leadSettings_2 != null && leadSettings_3 != null)
             {

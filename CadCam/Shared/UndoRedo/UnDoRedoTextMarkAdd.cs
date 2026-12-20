@@ -6,13 +6,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UnDoRedoTextMarkAdd(TextMarkTool textMarkTool_0, int int_0) : IUndoRedoBase, IUndoRedoLeadBase
+    public class UnDoRedoTextMarkAdd(TextMarkTool textMarkTool0, int int0) : IUndoRedoBase, IUndoRedoLeadBase
     {
         [ProtoMember(1, AsReference = true)]
-        private readonly TextMarkTool _TextMarkTool = textMarkTool_0;
+        private readonly TextMarkTool _TextMarkTool = textMarkTool0;
 
         [ProtoMember(2)]
-        private readonly int _TextMarkToolIndex = int_0;
+        private readonly int _TextMarkToolIndex = int0;
 
         public bool DoUndo(ICanvas canvas)
         {

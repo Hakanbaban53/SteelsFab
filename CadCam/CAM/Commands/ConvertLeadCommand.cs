@@ -27,12 +27,12 @@ namespace SteelsCAM.CadCam.Command
         public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
             ShowCommandStatus();
-            await HandlePointer(mousePoint, commandSenderType);
+            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(false);
         }
 
         public override async void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
-            await HandlePointer(mousePoint, commandSenderType);
+            await HandlePointer(mousePoint, commandSenderType).ConfigureAwait(false);
         }
 
         private async Task HandlePointer(UnitPoint unitPoint_1, CommandEnums.CommandSenderType commandSenderType_0)
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.Command
             if (commandSenderType_0 == CommandEnums.CommandSenderType.MouseDown && CanExecute())
             {
                 MousePoint = unitPoint_1;
-                await ConvertAtPointer();
+                await ConvertAtPointer().ConfigureAwait(false);
                 LeadHelper.smethod_5();
                 CurrentCanvas.DoInvalidate();
             }
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-            CommonEnums.ApplyOperationMode mode = await wPFCamCanvas.SelectPartScope(mApplyOperationMode);
+            CommonEnums.ApplyOperationMode mode = await wPFCamCanvas.SelectPartScope(mApplyOperationMode).ConfigureAwait(false);
             if (mode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
@@ -271,7 +271,7 @@ namespace SteelsCAM.CadCam.Command
             if (flag)
             {
                 flag = false;
-                if (!LeadConvertionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, selectedLeadPoint_0.LeadObject, wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, bool_2: false))
+                if (!LeadConvertionHelper.ConvertCloseShapeLeadUsingManualSettings(leadPoint, selectedLeadPoint_0.LeadObject, wpfcamCanvas_0.ConfigurationSettings.DefaultLeadSettings, !selectedLeadPoint_0.IsLeadOutSelected, closeShapeTool.IsOuterShape, bool2: false))
                 {
                     return;
                 }
@@ -453,7 +453,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_7(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_0, bool bool_3, bool bool_4)
+        private static bool method_7(CloseShapeTool closeShapeTool_0, ref LeadPoint leadPoint_0, bool bool_3, bool bool_4)
         {
             _ = Configuration.GetConfiguration().DefaultLeadSettings;
             bool flag = leadPoint_0.LeadOutLength > 0.0;
@@ -465,7 +465,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (flag2)
                 {
-                    if (!(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+                    if (!(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead, bool1: true)))
                     {
                         return false;
                     }
@@ -474,7 +474,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     flag5 = true;
                 }
-                if (flag5 && flag && !(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+                if (flag5 && flag && !(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool1: true)))
                 {
                     return false;
                 }
@@ -483,7 +483,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (flag4)
                 {
-                    if (!(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+                    if (!(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadInPoint, leadPoint_0.IsOuterLead, bool1: true)))
                     {
                         return false;
                     }
@@ -492,7 +492,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     flag5 = true;
                 }
-                if (flag5 && flag3 && !(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool_1: true)))
+                if (flag5 && flag3 && !(flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_0.LeadOutPoint, leadPoint_0.IsOuterLead, bool1: true)))
                 {
                     return false;
                 }

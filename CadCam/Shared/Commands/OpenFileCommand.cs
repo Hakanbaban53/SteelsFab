@@ -186,10 +186,10 @@ namespace SteelsCAM.CadCam.Command
             SupportedFileTypes = eFileType.DXF;
         }
 
-        public OpenFileCommand(CommonEnums.FileExtension[] fileExtension_1)
+        public OpenFileCommand(CommonEnums.FileExtension[] fileExtension1)
             : this()
         {
-            fileExtension_0 = fileExtension_1;
+            fileExtension_0 = fileExtension1;
         }
 
         public override void Execute()
@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.Command
         {
             try
             {
-                if (await PrepareCadImportAsync(FileManager.SelectFile(fileExtension_0 ?? CadFileTypes())))
+                if (await PrepareCadImportAsync(FileManager.SelectFile(fileExtension_0 ?? CadFileTypes())).ConfigureAwait(false))
                 {
                     return;
                 }
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.Command
                 if (CurrentCanvas.CurrentCommand == this)
                 {
                     await CurrentCanvas.ShowCommandMessage(error.Message, CommonFunction.GetUIMessage("DXF_FILE_IMPORT"),
-                        CommonEnums.MessageBoxIcon.Error);
+                        CommonEnums.MessageBoxIcon.Error).ConfigureAwait(false);
                 }
             }
             if (CurrentCanvas.CurrentCommand == this)
@@ -287,8 +287,8 @@ namespace SteelsCAM.CadCam.Command
                 try
                 {
                     drawing = dxf != null
-                        ? await OpenDxfForPlacementAsync(file, dxf)
-                        : await Task.Run(() => importer.Open(file));
+                        ? await OpenDxfForPlacementAsync(file, dxf).ConfigureAwait(false)
+                        : await Task.Run(() => importer.Open(file)).ConfigureAwait(false);
                 }
                 catch (OperationCanceledException)
                 {
@@ -356,7 +356,7 @@ namespace SteelsCAM.CadCam.Command
                         }
 
                         return choice;
-                    }).GetAwaiter().GetResult()), cancellation.Token);
+                    }).GetAwaiter().GetResult()), cancellation.Token).ConfigureAwait(false);
                 cancellation.Token.ThrowIfCancellationRequested();
                 return drawing;
             }

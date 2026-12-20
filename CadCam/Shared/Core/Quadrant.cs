@@ -68,21 +68,21 @@ namespace SteelsCAM.CadCam
             QuadrantDrawingObjects = [];
         }
 
-        public Quadrant(UnitPoint unitPoint_1, RectangleF rectangleF_1)
+        public Quadrant(UnitPoint unitPoint1, RectangleF rectangleF1)
             : this()
         {
-            unitPoint_0 = unitPoint_1;
-            rectangleF_0 = rectangleF_1;
+            unitPoint_0 = unitPoint1;
+            rectangleF_0 = rectangleF1;
             Level = 0;
             IsInitialQuadrant = true;
         }
 
-        public Quadrant(int int_2, int int_3, RectangleF rectangleF_1)
+        public Quadrant(int int2, int int3, RectangleF rectangleF1)
             : this()
         {
-            rectangleF_0 = rectangleF_1;
-            unitPoint_0 = new UnitPoint(rectangleF_1.Location);
-            Location = new QuadrantLocation(int_2, int_3);
+            rectangleF_0 = rectangleF1;
+            unitPoint_0 = new UnitPoint(rectangleF1.Location);
+            Location = new QuadrantLocation(int2, int3);
         }
 
         private Quadrant(int int_2, double double_1, UnitPoint unitPoint_1, RectangleF rectangleF_1)
@@ -102,13 +102,13 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public bool CanAddDrawingObject(IDrawObject idrawObject_0)
+        public bool CanAddDrawingObject(IDrawObject idrawObject0)
         {
-            if (idrawObject_0 == null)
+            if (idrawObject0 == null)
             {
                 return false;
             }
-            return !QuadrantDrawingObjects.ContainsKey(idrawObject_0);
+            return !QuadrantDrawingObjects.ContainsKey(idrawObject0);
         }
 
         public bool HasChildQuadrants()
@@ -116,21 +116,21 @@ namespace SteelsCAM.CadCam
             return !ChildQuadrants.IsNullOrEmpty();
         }
 
-        public Quadrant GetNewChildQuadrant(CommonEnums.Quadrant quadrant_1)
+        public Quadrant GetNewChildQuadrant(CommonEnums.Quadrant quadrant1)
         {
-            return method_0(quadrant_1);
+            return method_0(quadrant1);
         }
 
-        public void AddChildQuadrant(Quadrant quadrant_1)
+        public void AddChildQuadrant(Quadrant quadrant1)
         {
-            ChildQuadrants.Add(quadrant_1);
+            ChildQuadrants.Add(quadrant1);
         }
 
-        public void AddObject(QuadrantDrawingObject quadrantDrawingObject_0)
+        public void AddObject(QuadrantDrawingObject quadrantDrawingObject0)
         {
-            if (quadrantDrawingObject_0 != null)
+            if (quadrantDrawingObject0 != null)
             {
-                QuadrantDrawingObjects.Add(quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_0);
+                QuadrantDrawingObjects.Add(quadrantDrawingObject0.DrawingObject, quadrantDrawingObject0);
             }
         }
 
@@ -219,9 +219,9 @@ namespace SteelsCAM.CadCam
                 : QuadrantDrawingObjects.Count;
         }
 
-        public void SetSmallestQuadrantSize(double double_1)
+        public void SetSmallestQuadrantSize(double double1)
         {
-            double_0 = double_1;
+            double_0 = double1;
         }
 
         private Quadrant method_0(CommonEnums.Quadrant quadrant_1)

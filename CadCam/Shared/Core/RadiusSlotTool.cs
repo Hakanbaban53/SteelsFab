@@ -209,9 +209,9 @@ namespace SteelsCAM.CadCam
             });
         }
 
-        public static RadiusSlotTool GetRadiusSlot(RadiusSlotParameter radiusSlotParameter_0)
+        public static RadiusSlotTool GetRadiusSlot(RadiusSlotParameter radiusSlotParameter0)
         {
-            return new RadiusSlotTool(radiusSlotParameter_0);
+            return new RadiusSlotTool(radiusSlotParameter0);
         }
 
         private RadiusSlotTool(RadiusSlotParameter radiusSlotParameter_0)

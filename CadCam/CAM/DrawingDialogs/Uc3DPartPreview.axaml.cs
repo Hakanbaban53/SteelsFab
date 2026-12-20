@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
 
                 RectangleF bounds = part.BoundingBox;
-                List<SceneMesh> meshes = await Task.Run(generateMeshes);
+                List<SceneMesh> meshes = await Task.Run(generateMeshes).ConfigureAwait(false);
                 if (version != previewVersion || meshes == null)
                 {
                     return;

@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             {
                 x = value;
                 SplineInputParamActual.ControlPoints[selectIndex] = new UnitPoint(x, y);
-                OnChange("X");
+                OnChange(nameof(X));
             }
         }
 
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             {
                 y = value;
                 SplineInputParamActual.ControlPoints[selectIndex] = new UnitPoint(x, y);
-                OnChange("Y");
+                OnChange(nameof(Y));
             }
         }
 

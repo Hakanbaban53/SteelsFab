@@ -6,16 +6,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoRotateDimensionSingle(string string_0, double double_0, UnitPoint unitPoint_0) : IUndoRedoBase
+    public class UndoRedoRotateDimensionSingle(string string0, double double0, UnitPoint unitPoint0) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly double _degree = double_0;
+        private readonly double _degree = double0;
 
         [ProtoMember(2)]
-        private readonly UnitPoint _referencePoint = unitPoint_0;
+        private readonly UnitPoint _referencePoint = unitPoint0;
 
         [ProtoMember(3)]
-        private readonly string _shapeId = string_0;
+        private readonly string _shapeId = string0;
 
         public bool DoUndo(ICanvas canvas)
         {

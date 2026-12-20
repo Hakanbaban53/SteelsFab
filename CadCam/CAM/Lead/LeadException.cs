@@ -8,13 +8,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
         }
 
-        public LeadException(string string_0)
-            : base(string_0)
+        public LeadException(string string0)
+            : base(string0)
         {
         }
 
-        public LeadException(Exception exception_0)
-            : base(exception_0.Message, exception_0)
+        public LeadException(Exception exception0)
+            : base(exception0.Message, exception0)
+        {
+        }
+
+        public LeadException(string message, Exception innerException) : base(message, innerException)
         {
         }
     }

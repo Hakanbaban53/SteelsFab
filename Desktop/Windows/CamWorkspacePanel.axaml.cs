@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class CamWorkspacePanel : UserControl
+    internal partial class CamWorkspacePanel : UserControl
     {
         private readonly ContextMenu partSortMenu;
         private bool partsEmpty = true;

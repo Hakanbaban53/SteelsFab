@@ -16,15 +16,15 @@ namespace SteelsCAM.CadCam
     {
         public HorizontalDimensionParameter HorizontalDimensionParameter => (HorizontalDimensionParameter)ShapeParam;
 
-        public HorizontalDimensionTool(HorizontalDimensionParameter horizontalDimensionParameter_0)
+        public HorizontalDimensionTool(HorizontalDimensionParameter horizontalDimensionParameter0)
         {
-            ShapeParam = horizontalDimensionParameter_0;
+            ShapeParam = horizontalDimensionParameter0;
             SetDimensionType(CommonEnums.DimensionType.Horizontal);
         }
 
-        public static CompositeDimensionTool GetDimesion(HorizontalDimensionParameter horizontalDimensionParameter_0)
+        public static CompositeDimensionTool GetDimesion(HorizontalDimensionParameter horizontalDimensionParameter0)
         {
-            return new HorizontalDimensionTool(horizontalDimensionParameter_0);
+            return new HorizontalDimensionTool(horizontalDimensionParameter0);
         }
 
         protected override IDrawObject CloneMembers()

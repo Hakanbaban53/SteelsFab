@@ -4,11 +4,11 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class SelectionRectangle(UnitPoint unitPoint_2)
+    public class SelectionRectangle(UnitPoint unitPoint2)
     {
-        private UnitPoint unitPoint_0 = unitPoint_2;
+        private UnitPoint unitPoint_0 = unitPoint2;
 
-        private UnitPoint unitPoint_1 = unitPoint_2;
+        private UnitPoint unitPoint_1 = unitPoint2;
 
         public UnitPoint StartPoint
         {
@@ -39,9 +39,9 @@ namespace SteelsCAM.CadCam
             unitPoint_1 = UnitPoint.Empty;
         }
 
-        public void SetMousePoint(UnitPoint unitPoint_2)
+        public void SetMousePoint(UnitPoint unitPoint2)
         {
-            unitPoint_1 = unitPoint_2;
+            unitPoint_1 = unitPoint2;
         }
 
         internal Avalonia.Rect DrawingBounds

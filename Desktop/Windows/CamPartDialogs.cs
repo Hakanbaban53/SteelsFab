@@ -26,7 +26,7 @@ namespace SteelsCAM.Desktop
         {
             form.UseTouchLayout();
             await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frmeditpartquantitydialog.Title"),
-                handler => form.Finished += handler, form.FocusQuantity, width: 430, compact: true);
+                handler => form.Finished += handler, form.FocusQuantity, width: 430, compact: true).ConfigureAwait(false);
         }
 
         private async Task<bool> StartNewCamJob(Func<AddPart, Task<bool>> prepare = null)
@@ -42,7 +42,7 @@ namespace SteelsCAM.Desktop
             options.CamCanvas = camCanvas;
             options.IsContinuous = false;
             options.IsJobPreparation = true;
-            await OpenOptions(options, "NewJob");
+            await OpenOptions(options, "NewJob").ConfigureAwait(false);
             if (options.PreparedJob is not { } draft)
             {
                 return false;
@@ -53,7 +53,7 @@ namespace SteelsCAM.Desktop
                 JobSettings = draft,
                 JobStock = options.PreparedStock
             };
-            if (prepare != null && !await prepare(parts))
+            if (prepare != null && !await prepare(parts).ConfigureAwait(false))
             {
                 parts.Dispose();
                 return false;
@@ -63,8 +63,8 @@ namespace SteelsCAM.Desktop
                 method_316(CommonEnums.eApplicationMode.CAM);
             }
 
-            await ShowAddPart(parts);
-            return await CompleteNewCamJob(parts);
+            await ShowAddPart(parts).ConfigureAwait(false);
+            return await CompleteNewCamJob(parts).ConfigureAwait(false);
         }
 
         private async Task<bool> CompleteNewCamJob(AddPart parts)
@@ -82,7 +82,7 @@ namespace SteelsCAM.Desktop
                 }
                 else
                 {
-                    await OpenCamNestingDocument();
+                    await OpenCamNestingDocument().ConfigureAwait(false);
                 }
 
                 return true;
@@ -92,7 +92,7 @@ namespace SteelsCAM.Desktop
                 return false;
             }
 
-            if (!await ConfirmNewCamJob())
+            if (!await ConfirmNewCamJob().ConfigureAwait(false))
             {
                 parts.DeleteUncommittedTransferFiles();
                 parts.Dispose();
@@ -108,7 +108,7 @@ namespace SteelsCAM.Desktop
                 ExceptionHelper.LogError(error);
                 parts.DeleteUncommittedTransferFiles();
                 parts.Dispose();
-                await ShowCamJobMessage(LocalizedText.Get("Settings.SaveFailed"), CommonFunction.GetUIMessage("ERROR"), IconKind.Error);
+                await ShowCamJobMessage(LocalizedText.Get("Settings.SaveFailed"), CommonFunction.GetUIMessage("ERROR"), IconKind.Error).ConfigureAwait(false);
                 return false;
             }
 
@@ -147,7 +147,7 @@ namespace SteelsCAM.Desktop
             string title = CommonFunction.GetUIMessage("SAVE_FILE");
             CommonEnums.MessageBoxResult answer = OwnerWindow is { } owner
                 ? DialogHelper.ShowMessage(owner, text, title, Buttons.YesNoCancel, IconKind.Question)
-                : await ShowWorkspaceMessage(text, title, Buttons.YesNoCancel, IconKind.Question);
+                : await ShowWorkspaceMessage(text, title, Buttons.YesNoCancel, IconKind.Question).ConfigureAwait(false);
             if (answer == CommonEnums.MessageBoxResult.No)
             {
                 return true;
@@ -175,7 +175,7 @@ namespace SteelsCAM.Desktop
             {
                 ExceptionHelper.LogError(error);
             }
-            await ShowCamJobMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), title, IconKind.Error);
+            await ShowCamJobMessage(CommonFunction.GetUIMessage("FAILED_TO_SAVE_SHEET"), title, IconKind.Error).ConfigureAwait(false);
             return false;
         }
 
@@ -183,7 +183,7 @@ namespace SteelsCAM.Desktop
         {
             _ = OwnerWindow is { } owner
                 ? DialogHelper.ShowMessage(owner, text, title, Buttons.Ok, icon)
-                : await ShowWorkspaceMessage(text, title, Buttons.Ok, icon);
+                : await ShowWorkspaceMessage(text, title, Buttons.Ok, icon).ConfigureAwait(false);
         }
 
         private bool openingCamDocument;
@@ -212,7 +212,7 @@ namespace SteelsCAM.Desktop
                     {
                         Title = title,
                         FileTypeFilter = [FilePickerFileTypes.All]
-                    });
+                    }).ConfigureAwait(false);
                 }
                 finally
                 {
@@ -236,7 +236,7 @@ namespace SteelsCAM.Desktop
                     throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
                 }
 
-                string path = await PreviewImportedFile(this, file, name, extensions, "ImportedParts");
+                string path = await PreviewImportedFile(this, file, name, extensions, "ImportedParts").ConfigureAwait(false);
                 if (path == null || CurrentAppMode != mode || IsPipeWorkspaceSelected || IsCamBusy)
                 {
                     return;
@@ -266,7 +266,7 @@ namespace SteelsCAM.Desktop
                         throw new InvalidDataException(CommonFunction.GetUIMessage("FILE_FORMAT"));
                     }
 
-                    await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, []);
+                    await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, []).ConfigureAwait(false);
                 }
                 method_17();
                 UpdateDocumentTitle();
@@ -277,7 +277,7 @@ namespace SteelsCAM.Desktop
                 ExceptionHelper.LogError(error);
                 if (this.IsAttachedToVisualTree())
                 {
-                    await ShowCamJobMessage(error.Message, title, IconKind.Warning);
+                    await ShowCamJobMessage(error.Message, title, IconKind.Warning).ConfigureAwait(false);
                 }
             }
             finally
@@ -290,7 +290,7 @@ namespace SteelsCAM.Desktop
         {
             if (OwnerWindow is { } owner)
             {
-                await form.ShowInWindow(owner);
+                await form.ShowInWindow(owner).ConfigureAwait(false);
                 return;
             }
 
@@ -313,12 +313,12 @@ namespace SteelsCAM.Desktop
                 {
                     finish = handler;
                     form.Finished += handler;
-                }, null, width: 840, canDismiss: () => form.CanDismiss);
+                }, null, width: 840, canDismiss: () => form.CanDismiss).ConfigureAwait(false);
             }
             finally
             {
                 form.Finished -= finish;
-                await form.EndPresentation();
+                await form.EndPresentation().ConfigureAwait(false);
             }
         }
 
@@ -348,7 +348,7 @@ namespace SteelsCAM.Desktop
                 Title = form.Title,
                 AllowMultiple = true,
                 FileTypeFilter = [FilePickerFileTypes.All]
-            });
+            }).ConfigureAwait(false);
             try
             {
                 foreach (IStorageFile file in files)
@@ -363,10 +363,10 @@ namespace SteelsCAM.Desktop
                         string name = Path.GetFileName(file.Name);
                         if (!FileManager.HasSupportedExtension(name, AddPart.SupportedPartFileTypes()))
                         {
-                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning);
+                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning).ConfigureAwait(false);
                             continue;
                         }
-                        if (await PreviewImportedFile(form, file, name, AddPart.SupportedPartFileTypes(), "ImportedParts") is { } path)
+                        if (await PreviewImportedFile(form, file, name, AddPart.SupportedPartFileTypes(), "ImportedParts").ConfigureAwait(false) is { } path)
                         {
                             paths.Add(path);
                         }
@@ -376,7 +376,7 @@ namespace SteelsCAM.Desktop
                         ExceptionHelper.LogError(error);
                         if (form.IsAttachedToVisualTree())
                         {
-                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), form.Title, Buttons.Ok, IconKind.Error);
+                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), form.Title, Buttons.Ok, IconKind.Error).ConfigureAwait(false);
                         }
                     }
                 }
@@ -398,10 +398,10 @@ namespace SteelsCAM.Desktop
             try
             {
                 string preview = Path.Combine(folder.FullName, name);
-                await using (Stream input = await file.OpenReadAsync())
-                await using (FileStream output = File.Create(preview))
+                await using (Stream input = (await file.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false))
+                await using (FileStream output = File.Create(preview).ConfigureAwait(false))
                 {
-                    await input.CopyToAsync(output);
+                    await input.CopyToAsync(output).ConfigureAwait(false);
                 }
 
                 if (!form.IsAttachedToVisualTree())
@@ -411,16 +411,16 @@ namespace SteelsCAM.Desktop
 
                 using OpenFileSelection selection = new(null, fileSystemOnly: true, extensions);
                 selection.PreviewDocument(preview);
-                await ShowWorkspaceDialog(selection, name, handler => selection.Finished += handler, selection.FocusCancel, width: 750);
+                await ShowWorkspaceDialog(selection, name, handler => selection.Finished += handler, selection.FocusCancel, width: 750).ConfigureAwait(false);
                 if (selection.SelectedFiles.Count == 0 || !form.IsAttachedToVisualTree())
                 {
                     return null;
                 }
 
                 byte[] hash;
-                await using (FileStream input = File.OpenRead(preview))
+                await using (FileStream input = File.OpenRead(preview).ConfigureAwait(false))
                 {
-                    hash = await SHA256.HashDataAsync(input);
+                    hash = await SHA256.HashDataAsync(input).ConfigureAwait(false);
                 }
 
                 string destination = Path.Combine(ApplicationPaths.ProfileRoot, profileFolder, Convert.ToHexString(hash));

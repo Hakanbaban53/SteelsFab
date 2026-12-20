@@ -47,9 +47,9 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public SaveCamFileCommand(CommonEnums.eApplicationMode eApplicationMode_1)
+        public SaveCamFileCommand(CommonEnums.eApplicationMode eApplicationMode1)
         {
-            ApplicationMode = eApplicationMode_1;
+            ApplicationMode = eApplicationMode1;
         }
 
         private void method_0(CamCanvas wpfcamCanvas_0)
@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 sheetInfo.ToolPath.ParentCamCanvas = wpfcamCanvas_0;
             }
-            bool blankSheet = sheetCount == 1 && !wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Any()
+            bool blankSheet = sheetCount == 1 && wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Count == 0
                 && wpfcamCanvas_0.DataModel.DimensionLayer?.Objects.Any() != true
                 && wpfcamCanvas_0.RemnantShape == null && wpfcamCanvas_0.RemnantShapes.IsNullOrEmpty();
             List<CommonEnums.FileExtension> formats = GCodeOnly
@@ -177,7 +177,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     case ".XLSX":
                         {
-                            ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, bool_5: true)
+                            ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, bool5: true)
                             {
                                 IsQuickExport = true,
                                 ExportDirectory = Path.GetDirectoryName(path),
@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam.Command
             int count = 0;
             foreach (string file in canvas.MultiSheetFileNames)
             {
-                if (string.Equals(file, canvas.SelectedPanel.Name, StringComparison.InvariantCultureIgnoreCase))
+                if (string.Equals(file, canvas.SelectedPanel.Name, StringComparison.OrdinalIgnoreCase))
                 {
                     if (activeSheetIsReportable)
                     {
@@ -383,7 +383,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 path = !flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting
                     ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}")
-                    : (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString())) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
+                    : (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString(), StringComparison.Ordinal)) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
                 if (pdfExportSettings.IsAddNumberCounterForFileName && pdfExportSettings.IsExcludeFirstFileFromCounting)
                 {
                     path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
@@ -471,7 +471,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 text += list.Last();
                 list.RemoveAt(list.Count - 1);
-                if (!list.Any())
+                if (list.Count == 0)
                 {
                     break;
                 }
@@ -484,9 +484,9 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        public string Reverse(string string_1)
+        public static string Reverse(string string1)
         {
-            char[] array = string_1.ToCharArray();
+            char[] array = string1.ToCharArray();
             Array.Reverse(array);
             return new string(array);
         }
@@ -508,7 +508,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 List<CommonEnums.FileExtension> list =
                 [
-                    CommonEnums.FileExtension.ESSI_PDF,
+                    CommonEnums.FileExtension.ESSIPDF,
                     CommonEnums.FileExtension.ESSI,
                     CommonEnums.FileExtension.DXF,
                     CommonEnums.FileExtension.PDF,

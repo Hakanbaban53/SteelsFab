@@ -28,7 +28,7 @@ namespace SteelsCAM.Printing.Utils
         private WindowsPrinterSettings.Selection windowsSelection;
         internal string OutputExtension => OperatingSystem.IsWindows() ? windowsSelection?.OutputExtension : null;
 
-        internal Task<IReadOnlyList<PrintDestination>> GetPrintersAsync()
+        internal static Task<IReadOnlyList<PrintDestination>> GetPrintersAsync()
         {
             return OperatingSystem.IsAndroid()
                 ? Task.FromResult<IReadOnlyList<PrintDestination>>([])
@@ -76,10 +76,10 @@ namespace SteelsCAM.Printing.Utils
             {
                 using (SKDocument document = createDocument(path))
                 {
-                    await VectorPrintDocument.WriteAsync(document, layout, drawing);
+                    await VectorPrintDocument.WriteAsync(document, layout, drawing).ConfigureAwait(false);
                 }
 
-                await submit(path);
+                await submit(path).ConfigureAwait(false);
             }
             finally
             {

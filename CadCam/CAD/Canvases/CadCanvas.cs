@@ -23,9 +23,9 @@ namespace SteelsCAM.CadCam.Canvases
             set;
         }
 
-        public void AddCadImage(string string_4, RectangleF rectangleF_2)
+        public void AddCadImage(string string4, RectangleF rectangleF2)
         {
-            ImageTool imageTool = ImageTool.GetImageTool(new ImageParameter(string_4, rectangleF_2));
+            ImageTool imageTool = ImageTool.GetImageTool(new ImageParameter(string4, rectangleF2));
             if (imageTool != null)
             {
                 imageTool.IsSelected = false;
@@ -33,15 +33,15 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        public void DrawSnapPoints(Action<ISnapPoint> action_0)
+        public void DrawSnapPoints(Action<ISnapPoint> action0)
         {
             if (SnapPoint != null)
             {
-                action_0(SnapPoint);
+                action0(SnapPoint);
             }
             if (SuggestedSnapPoint != null)
             {
-                action_0(SuggestedSnapPoint);
+                action0(SuggestedSnapPoint);
             }
             if (TemporaryTrackPointData == null)
             {
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.Canvases
                         {
                             isnapPoint_0.IsAcquired = SnapPoint.IsAcquired;
                         }
-                        action_0(isnapPoint_0);
+                        action0(isnapPoint_0);
                         list.Add(isnapPoint_0);
                     }
                 }
@@ -86,14 +86,14 @@ namespace SteelsCAM.CadCam.Canvases
                 return;
             }
             MMouseDownPoint = position;
-            UnitPoint point = MCoOrdinateSystem.ToUnit(MMouseDownPoint);
+            UnitPoint point = CoOrdinateHelper.ToUnit(MMouseDownPoint);
             List<IDrawObject> hitObjects = DataModel.GetHitObjects(this, point);
             _ = hitObjects.RemoveAll(shape => !shape.CanEditInCad);
             if (hitObjects.Count != 0)
             {
                 PropertyCommand propertyCommand = new(this);
                 SetCommand(propertyCommand);
-                await propertyCommand.UpdateProperties(this, hitObjects);
+                await propertyCommand.UpdateProperties(this, hitObjects).ConfigureAwait(false);
                 if (CurrentCommand is not DimensionBaseCommand)
                 {
                     SetCommand(new SelectCommand());
@@ -226,17 +226,17 @@ namespace SteelsCAM.CadCam.Canvases
             return list3.IsNullOrEmpty() ? null : SnapPointHelper.smethod_7(list3, mousePoint);
         }
 
-        public bool CanDrawNonCalculativeSnapPoints(IDrawObject idrawObject_0)
+        public bool CanDrawNonCalculativeSnapPoints(IDrawObject idrawObject0)
         {
-            if (CurrentCommand is DrawCommand && NewDrawingObject != null && idrawObject_0 == NewDrawingObject)
+            if (CurrentCommand is DrawCommand && NewDrawingObject != null && idrawObject0 == NewDrawingObject)
             {
                 return true;
             }
-            if ((CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && NewDrawingObject != null && idrawObject_0 == NewDrawingObject)
+            if ((CurrentCommand is EditNodeCommand || CurrentCommand is EditDrawingNodesCommand) && NewDrawingObject != null && idrawObject0 == NewDrawingObject)
             {
                 return true;
             }
-            CommonEnums.SnapPointMode snapPointMode = GetSnapPointMode(idrawObject_0);
+            CommonEnums.SnapPointMode snapPointMode = GetSnapPointMode(idrawObject0);
             return snapPointMode == CommonEnums.SnapPointMode.NonCalculative;
         }
 
@@ -256,16 +256,16 @@ namespace SteelsCAM.CadCam.Canvases
                 : CommonEnums.SnapPointMode.Calculative;
         }
 
-        public void ShowTrackingObjectDetails(double double_0, double double_1, string string_4)
+        public void ShowTrackingObjectDetails(double double0, double double1, string string4)
         {
             string text = string.Empty;
-            if (double_1.GreaterThanInP4(0.0))
+            if (double1.GreaterThanInP4(0.0))
             {
-                text = $"{string_4}: {double_1.RoundToThreePrecision().ToString(CurrentUICulture)} {ConfigurationSettings.MeasurementUnit}";
+                text = $"{string4}: {double1.RoundToThreePrecision().ToString(CurrentUICulture)} {ConfigurationSettings.MeasurementUnit}";
             }
-            if (!double.IsNaN(double_0))
+            if (!double.IsNaN(double0))
             {
-                string angle = double_0.RoundToThreePrecision().ToString(CurrentUICulture);
+                string angle = double0.RoundToThreePrecision().ToString(CurrentUICulture);
                 text = (!string.IsNullOrEmpty(text)) ? string.Format(CurrentUICulture, "{0} | {1}: {2}{3}", text, CommonFunction.GetUIMessage("ANGLE"), angle, '°') : string.Format(CurrentUICulture, "{0}: {1}{2}", CommonFunction.GetUIMessage("ANGLE"), angle, '°');
             }
             if (!string.IsNullOrEmpty(text))

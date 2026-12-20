@@ -12,7 +12,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class ErrorDisplayCommand(IBusyIndicator busyIndicator_1, CommandEnums.ErrorDisplayCommandType errorDisplayCommandType_1, double double_4) : BaseCommand
+    public class ErrorDisplayCommand(IBusyIndicator busyIndicator1, CommandEnums.ErrorDisplayCommandType errorDisplayCommandType1, double double4) : BaseCommand
     {
         [CompilerGenerated]
         private sealed class Class1967
@@ -39,19 +39,19 @@ namespace SteelsCAM.CadCam.Command
                 if (bool_0)
                 {
                     CadCanvas cadCanvas = errorDisplayCommand_0.CurrentCanvas as CadCanvas;
-                    errorDisplayCommand_0.CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                    CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         ShapeHelper.CheckForCloseShape(ref cadCanvas, errorDisplayCommand_0.double_3);
                     });
                 }
                 else
                 {
-                    errorDisplayCommand_0.CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                    CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         _ = Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
                     });
                 }
-                errorDisplayCommand_0.CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                CommonCanvas.Dispatcher.EnsureUIThread(() =>
                 {
                     errorDisplayCommand_0.busyIndicator_0.IsBusy = false;
                     errorDisplayCommand_0.CurrentCanvas.DoInvalidate();
@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     icanvas_0.DataModel.BackgroundLayer.Objects.ElementAt(i).IsSelected = false;
                 }
-                errorDisplayCommand_0.CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                CommonCanvas.Dispatcher.EnsureUIThread(() =>
                 {
                     _ = Common.ShowMessage(errorDisplayCommand_0.string_9, errorDisplayCommand_0.string_1, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 });
@@ -172,11 +172,11 @@ namespace SteelsCAM.CadCam.Command
 
         private readonly double double_2 = 0.01;
 
-        private readonly IBusyIndicator busyIndicator_0 = busyIndicator_1;
+        private readonly IBusyIndicator busyIndicator_0 = busyIndicator1;
 
-        private readonly CommandEnums.ErrorDisplayCommandType errorDisplayCommandType_0 = errorDisplayCommandType_1;
+        private readonly CommandEnums.ErrorDisplayCommandType errorDisplayCommandType_0 = errorDisplayCommandType1;
 
-        private readonly double double_3 = double_4;
+        private readonly double double_3 = double4;
 
         private readonly string string_1 = CommonFunction.GetUIMessage("DETECT_ERROR");
 
@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam.Command
                 ErrorDisplayTaskContext.StartNestingTask(() =>
                 {
                     method_1(CurrentCanvas);
-                    CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                    CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         busyIndicator_0.IsBusy = false;
                         CurrentCanvas.DoInvalidate();
@@ -239,19 +239,19 @@ namespace SteelsCAM.CadCam.Command
                 if (bool_0)
                 {
                     CadCanvas cadCanvas = CurrentCanvas as CadCanvas;
-                    CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                    CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         ShapeHelper.CheckForCloseShape(ref cadCanvas, double_3);
                     });
                 }
                 else
                 {
-                    CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                    CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         _ = Common.ShowMessage(CommonFunction.GetUIMessage("ERROR_SIZE_IS_BIGGER_THAN_GIVEN_TOLERANCE") + Environment.NewLine + CommonFunction.GetUIMessage("PLEASE_INCREASE_TOLERANCE_VALUE"), CommonFunction.GetUIMessage("ERROR_IN_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
                     });
                 }
-                CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                CommonCanvas.Dispatcher.EnsureUIThread(() =>
                 {
                     busyIndicator_0.IsBusy = false;
                     CurrentCanvas.DoInvalidate();
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.Command
             }
             IEnumerable<IDrawObject> source = smethod_2(icanvas_0.DataModel.GetSelectedObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Image));
             List<ErrorTool> list_0 = method_2([.. source]);
-            CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+            CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
                 if (list_0.Count == 0)
                 {
@@ -298,7 +298,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         icanvas_0.DataModel.BackgroundLayer.Objects.ElementAt(i).IsSelected = false;
                     }
-                    CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                    CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         _ = Common.ShowMessage(string_9, string_1, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                     });
@@ -333,7 +333,7 @@ namespace SteelsCAM.CadCam.Command
             return list3;
         }
 
-        private List<CloseShapeTool> method_4(List<CloseShapeTool> list_0)
+        private static List<CloseShapeTool> method_4(List<CloseShapeTool> list_0)
         {
             List<CloseShapeTool> list = [.. list_0.OrderBy(closeShapeTool2 => closeShapeTool2.Area())];
             for (int num = 0; num < list.Count; num++)
@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool smethod_1(string string_10, string string_11)
         {
-            return string.Equals(string_10, string_11, StringComparison.InvariantCulture);
+            return string.Equals(string_10, string_11, StringComparison.Ordinal);
         }
 
         private static IEnumerable<IDrawObject> smethod_2(IEnumerable<IDrawObject> ienumerable_0)
@@ -361,7 +361,7 @@ namespace SteelsCAM.CadCam.Command
         private List<ErrorTool> method_5(IEnumerable<IDrawObject> ienumerable_0, double double_4)
         {
             List<IDrawObject> list = ShapeHelper.ConvertShapesToLinesAndCurvesCAD([.. ienumerable_0]);
-            int num = Enumerable.Count(list);
+            int num = Enumerable.Count;
             _ = new List<UnitPoint>();
             List<ErrorTool> list2 = [];
             for (int i = 0; i < num; i++)
@@ -405,7 +405,7 @@ namespace SteelsCAM.CadCam.Command
         private static List<ErrorTool> smethod_4(IDrawObject idrawObject_0, IEnumerable<IDrawObject> ienumerable_0, double double_4)
         {
             List<IDrawObject> list = [.. ienumerable_0];
-            int num = Enumerable.Count(list);
+            int num = Enumerable.Count;
             List<ErrorParameter> list2 = [];
             for (int i = 0; i < num; i++)
             {
@@ -724,7 +724,7 @@ namespace SteelsCAM.CadCam.Command
         private List<ErrorTool> method_7(IEnumerable<IDrawObject> ienumerable_0, double double_4)
         {
             List<IDrawObject> list = [.. ienumerable_0];
-            int num = Enumerable.Count(list);
+            int num = Enumerable.Count;
             _ = new List<UnitPoint>();
             List<ErrorTool> list2 = [];
             for (int i = 0; i < num; i++)
@@ -784,7 +784,7 @@ namespace SteelsCAM.CadCam.Command
                             cAMShapeTool.DrawingFillColor = "Red";
                             List<IDrawObject> list4 = [cAMShapeTool];
                             ErrorParameter errorParameter_ = new(list4, [idrawObject_0, idrawObject_1]);
-                            list.Add(new ErrorTool(errorParameter_, ErrorToolType.Overlapping, bool_1: true));
+                            list.Add(new ErrorTool(errorParameter_, ErrorToolType.Overlapping, bool1: true));
                             break;
                         }
                     }
@@ -893,7 +893,7 @@ namespace SteelsCAM.CadCam.Command
         {
             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
             double num = 0.0;
-            for (int i = 0; i < polylinePoints.Count() - 1; i++)
+            for (int i = 0; i < polylinePoints.Length - 1; i++)
             {
                 num += PointHelper.Distance(polylinePoints[i], polylinePoints[i + 1]);
             }
@@ -1112,17 +1112,17 @@ namespace SteelsCAM.CadCam.Command
                         {
                             if (ArcHelper.IsPointOnCurve(curveParam, curveParam2.StartPoint, double_4))
                             {
-                                double angle = curveParam.PointToAngle(curveParam.CenterPoint, curveParam2.StartPoint);
+                                double angle = CurveParameter.PointToAngle(curveParam.CenterPoint, curveParam2.StartPoint);
                                 UnitPoint unitPoint = curveParam.AnglePoint(angle);
-                                double angle2 = curveParam2.PointToAngle(curveParam2.CenterPoint, unitPoint);
+                                double angle2 = CurveParameter.PointToAngle(curveParam2.CenterPoint, unitPoint);
                                 UnitPoint unitPoint2 = curveParam2.AnglePoint(angle2);
                                 return !unitPoint.IsConnected(unitPoint2, 0.001) ? UnitPoint.Empty : unitPoint;
                             }
                             if (ArcHelper.IsPointOnCurve(curveParam, curveParam2.EndPoint, double_4))
                             {
-                                double angle3 = curveParam.PointToAngle(curveParam.CenterPoint, curveParam2.EndPoint);
+                                double angle3 = CurveParameter.PointToAngle(curveParam.CenterPoint, curveParam2.EndPoint);
                                 UnitPoint unitPoint3 = curveParam.AnglePoint(angle3);
-                                double angle4 = curveParam2.PointToAngle(curveParam2.CenterPoint, unitPoint3);
+                                double angle4 = CurveParameter.PointToAngle(curveParam2.CenterPoint, unitPoint3);
                                 UnitPoint unitPoint4 = curveParam2.AnglePoint(angle4);
                                 return !unitPoint3.IsConnected(unitPoint4, 0.001) ? UnitPoint.Empty : unitPoint3;
                             }
@@ -1131,7 +1131,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     if (idrawObject_1 is EllipseTool)
                     {
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(idrawObject_1 as EllipseTool, idrawObject_1, bool_0: false, bool_1: false);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(idrawObject_1 as EllipseTool, idrawObject_1, bool0: false, bool1: false);
                         if (intersectionPoint.Count > 0)
                         {
                             return intersectionPoint.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
@@ -1145,7 +1145,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         LineParameter lineParam3 = (idrawObject_1 as LineTool).LineParam;
                         UnitPoint unitPoint_3 = UnitPoint.Empty;
-                        if (!LineHelper.LinesIntersect(lineParam2.StartPoint, lineParam2.EndPoint, lineParam3.StartPoint, lineParam3.EndPoint, ref unitPoint_3, bool_0: true, bool_1: true))
+                        if (!LineHelper.LinesIntersect(lineParam2.StartPoint, lineParam2.EndPoint, lineParam3.StartPoint, lineParam3.EndPoint, ref unitPoint_3, bool0: true, bool1: true))
                         {
                             if (LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.StartPoint, double_4))
                             {
@@ -1174,7 +1174,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     if (idrawObject_1 is EllipseTool)
                     {
-                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(idrawObject_1 as EllipseTool, idrawObject_1, bool_0: false, bool_1: false);
+                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(idrawObject_1 as EllipseTool, idrawObject_1, bool0: false, bool1: false);
                         if (intersectionPoint2.Count > 0)
                         {
                             return intersectionPoint2.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
@@ -1183,7 +1183,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else if (idrawObject_0 is EllipseTool)
                 {
-                    List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, idrawObject_1, bool_0: false, bool_1: false);
+                    List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, idrawObject_1, bool0: false, bool1: false);
                     if (intersectionPoint3.Count > 0)
                     {
                         return intersectionPoint3.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
@@ -1576,32 +1576,32 @@ namespace SteelsCAM.CadCam.Command
                             continue;
                         }
                         EllipseTool ellipse = drawObject as EllipseTool;
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse, drawObject2, bool_0: true, bool_1: true);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse, drawObject2, bool0: true, bool1: true);
                         if (intersectionPoint.Count != 0)
                         {
                             intersectionPoint = [.. intersectionPoint.OrderBy(unitPoint_0 => LineHelper.LineAngle(ellipse.EllipseParam.CenterPoint, unitPoint_0))];
                             UnitPoint ip = intersectionPoint.First();
                             UnitPoint ip2 = intersectionPoint.Last();
-                            UpdateDrawObjectParam(drawObject.ShapeParam, ip, ip2, Enumerable.Count(intersectionPoint));
-                            UpdateDrawObjectParam(drawObject2.ShapeParam, ip, ip2, Enumerable.Count(intersectionPoint));
+                            UpdateDrawObjectParam(drawObject.ShapeParam, ip, ip2, Enumerable.Count);
+                            UpdateDrawObjectParam(drawObject2.ShapeParam, ip, ip2, Enumerable.Count);
                         }
                     }
                 }
             }
         }
 
-        public static List<IDrawObject> CorrectObjectsForCloseshape(List<IDrawObject> list_0, double double_4)
+        public static List<IDrawObject> CorrectObjectsForCloseshape(List<IDrawObject> list0, double double4)
         {
-            List<IDrawObject> collection = [.. list_0.Where(drawObject4 => drawObject4.OperationMode.Mode is CommonEnums.eOperationMode.Marking or CommonEnums.eOperationMode.OpenShape)];
-            List<IDrawObject> list = [.. from idrawObject_2 in list_0.GetFilterCloseShapeIDrawObjects()
+            List<IDrawObject> collection = [.. list0.Where(drawObject4 => drawObject4.OperationMode.Mode is CommonEnums.eOperationMode.Marking or CommonEnums.eOperationMode.OpenShape)];
+            List<IDrawObject> list = [.. from idrawObject_2 in list0.GetFilterCloseShapeIDrawObjects()
                                       where Utils.CalculatePerimeter(idrawObject_2) <= 0.0
                                       select idrawObject_2];
             list.ForEach(item =>
             {
-                _ = list_0.Remove(item);
+                _ = list0.Remove(item);
             });
             List<IDrawObject> list_1 = [];
-            list_0.ToList().GetFilterCloseShapeIDrawObjects().ForEach(drawObject5 =>
+            list0.ToList().GetFilterCloseShapeIDrawObjects().ForEach(drawObject5 =>
             {
                 IDrawObject drawObject4 = drawObject5.Clone();
                 drawObject4.Id = drawObject5.Id;
@@ -1619,13 +1619,13 @@ namespace SteelsCAM.CadCam.Command
             list_1 = list_2;
             list_1 = ShapeHelper.ConvertShapesToLinesAndCurvesCAD(list_1);
             List<IDrawObject> list3 = [.. list_1];
-            int num = Enumerable.Count(list3);
+            int num = Enumerable.Count;
             _ = new List<UnitPoint>();
             List<ErrorTool> list4 = [];
             for (int num2 = 0; num2 < num; num2++)
             {
                 IDrawObject idrawObject_ = list3[num2];
-                List<ErrorTool> list5 = smethod_7(idrawObject_, list3, double_4);
+                List<ErrorTool> list5 = smethod_7(idrawObject_, list3, double4);
                 foreach (ErrorTool item in list5)
                 {
                     if (smethod_3(list4, item))
@@ -1681,7 +1681,7 @@ namespace SteelsCAM.CadCam.Command
                             CurveParameter curveParam = (drawObject3 as CurveTool).CurveParam;
                             UnitPoint iP3 = UnitPoint.Empty;
                             UnitPoint iP4 = UnitPoint.Empty;
-                            int num6 = IntersectionHelper.CurveCircleIntersection(curveParam, circleParam, double_4, ref iP3, ref iP4);
+                            int num6 = IntersectionHelper.CurveCircleIntersection(curveParam, circleParam, double4, ref iP3, ref iP4);
                             if (num6 != 0)
                             {
                                 UpdateDrawObjectParam(curveParam, iP3, iP4, num6);
@@ -1696,7 +1696,7 @@ namespace SteelsCAM.CadCam.Command
                             CircleParameter circleParam2 = (drawObject3 as CircleTool).CircleParam;
                             UnitPoint iP5 = UnitPoint.Empty;
                             UnitPoint iP6 = UnitPoint.Empty;
-                            int num7 = IntersectionHelper.CurveCircleIntersection(curveParam2, circleParam2, double_4, ref iP5, ref iP6);
+                            int num7 = IntersectionHelper.CurveCircleIntersection(curveParam2, circleParam2, double4, ref iP5, ref iP6);
                             if (num7 != 0)
                             {
                                 UpdateDrawObjectParam(curveParam2, iP5, iP6, num7);
@@ -1707,7 +1707,7 @@ namespace SteelsCAM.CadCam.Command
                             LineParameter lineParam2 = (drawObject3 as LineTool).LineParam;
                             UnitPoint iP7 = UnitPoint.Empty;
                             UnitPoint iP8 = UnitPoint.Empty;
-                            int num8 = IntersectionHelper.CurveLineIntersection(curveParam2, lineParam2, double_4, ref iP7, ref iP8);
+                            int num8 = IntersectionHelper.CurveLineIntersection(curveParam2, lineParam2, double4, ref iP7, ref iP8);
                             if (num8 != 0)
                             {
                                 UpdateDrawObjectParam(curveParam2, iP7, iP8, num8);
@@ -1723,19 +1723,19 @@ namespace SteelsCAM.CadCam.Command
                             CurveParameter curveParam3 = (drawObject3 as CurveTool).CurveParam;
                             UnitPoint iP9 = UnitPoint.Empty;
                             UnitPoint iP10 = UnitPoint.Empty;
-                            int num9 = IntersectionHelper.CurveCurveIntersection(curveParam2, curveParam3, double_4, ref iP9, ref iP10);
+                            int num9 = IntersectionHelper.CurveCurveIntersection(curveParam2, curveParam3, double4, ref iP9, ref iP10);
                             if (num9 == 0)
                             {
                                 if (!curveParam2.CenterPoint.IsEqual(curveParam3.CenterPoint) || !curveParam2.Radius.EqualsInPrecision4(curveParam3.Radius))
                                 {
                                     continue;
                                 }
-                                if (curveParam2.IsAngleOnCurve(curveParam3.StartAngle, double_4))
+                                if (curveParam2.IsAngleOnCurve(curveParam3.StartAngle, double4))
                                 {
                                     iP9 = curveParam3.StartPoint;
                                     num9 = 1;
                                 }
-                                else if (curveParam2.IsAngleOnCurve(curveParam3.EndAngle, double_4))
+                                else if (curveParam2.IsAngleOnCurve(curveParam3.EndAngle, double4))
                                 {
                                     iP9 = curveParam3.EndPoint;
                                     num9 = 1;
@@ -1769,12 +1769,12 @@ namespace SteelsCAM.CadCam.Command
                         {
                             LineParameter lineParam4 = (drawObject3 as LineTool).LineParam;
                             UnitPoint iP13 = UnitPoint.Empty;
-                            int num11 = IntersectionHelper.LineLineIntersection(lineParam3, lineParam4, double_4, ref iP13);
+                            int num11 = IntersectionHelper.LineLineIntersection(lineParam3, lineParam4, double4, ref iP13);
                             if (num11 != 0)
                             {
                                 if (num11 == 2)
                                 {
-                                    iP13 = LineHelper.IsFloatingPointInLine(lineParam3, lineParam4.StartPoint, double_4) ? lineParam4.StartPoint : lineParam4.EndPoint;
+                                    iP13 = LineHelper.IsFloatingPointInLine(lineParam3, lineParam4.StartPoint, double4) ? lineParam4.StartPoint : lineParam4.EndPoint;
                                     num11 = 1;
                                 }
                                 UpdateDrawObjectParam(lineParam3, iP13, UnitPoint.Empty, num11);
@@ -1786,7 +1786,7 @@ namespace SteelsCAM.CadCam.Command
                             CurveParameter curveParam4 = (drawObject3 as CurveTool).CurveParam;
                             UnitPoint iP14 = UnitPoint.Empty;
                             UnitPoint iP15 = UnitPoint.Empty;
-                            int num12 = IntersectionHelper.CurveLineIntersection(curveParam4, lineParam3, double_4, ref iP14, ref iP15);
+                            int num12 = IntersectionHelper.CurveLineIntersection(curveParam4, lineParam3, double4, ref iP14, ref iP15);
                             if (num12 != 0)
                             {
                                 UpdateDrawObjectParam(lineParam3, iP14, iP15, num12);
@@ -1797,8 +1797,8 @@ namespace SteelsCAM.CadCam.Command
                 }
             }
             List<ErrorTool> list_3 = [];
-            smethod_16(list_1, ref list_3, double_4);
-            List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(list_1, double_4);
+            smethod_16(list_1, ref list_3, double4);
+            List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(list_1, double4);
             if (closedShapes.Count == 0)
             {
                 return null;

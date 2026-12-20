@@ -38,29 +38,29 @@ namespace SteelsCAM.CadCam
             UpdateBounds();
         }
 
-        public void SetBevelGeometry(ToolPath toolPath_0)
+        public void SetBevelGeometry(ToolPath toolPath0)
         {
             CloseShapeTool closedShapeOuterLayer = CamShape.CAMShapeParam.ClosedShapeOuterLayer;
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];
-            List<IDrawObject> list3 = method_1(BevelCuttingType.Bottom, toolPath_0, closedShapeOuterLayer, closedShapeOuterLayer.BottomBevelCloseShape);
+            List<IDrawObject> list3 = method_1(BevelCuttingType.Bottom, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.BottomBevelCloseShape);
             if (list3 != null && list3.Count > 0)
             {
                 list.AddRange(list3);
             }
-            List<IDrawObject> list4 = method_1(BevelCuttingType.Top, toolPath_0, closedShapeOuterLayer, closedShapeOuterLayer.TopBevelCloseShape);
+            List<IDrawObject> list4 = method_1(BevelCuttingType.Top, toolPath0, closedShapeOuterLayer, closedShapeOuterLayer.TopBevelCloseShape);
             if (list4 != null && list4.Count > 0)
             {
                 list2.AddRange(list4);
             }
             foreach (CloseShapeTool closedShapeInnerObject in CamShape.CAMShapeParam.ClosedShapeInnerObjects)
             {
-                List<IDrawObject> list5 = method_1(BevelCuttingType.Bottom, toolPath_0, closedShapeInnerObject, closedShapeInnerObject.BottomBevelCloseShape);
+                List<IDrawObject> list5 = method_1(BevelCuttingType.Bottom, toolPath0, closedShapeInnerObject, closedShapeInnerObject.BottomBevelCloseShape);
                 if (list5 != null && list5.Count > 0)
                 {
                     list.AddRange(list5);
                 }
-                List<IDrawObject> list6 = method_1(BevelCuttingType.Top, toolPath_0, closedShapeInnerObject, closedShapeInnerObject.TopBevelCloseShape);
+                List<IDrawObject> list6 = method_1(BevelCuttingType.Top, toolPath0, closedShapeInnerObject, closedShapeInnerObject.TopBevelCloseShape);
                 if (list6 != null && list6.Count > 0)
                 {
                     list2.AddRange(list6);
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam
             UpdateBounds();
         }
 
-        private List<IDrawObject> method_1(BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
+        private static List<IDrawObject> method_1(BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
         {
             if (closeShapeTool_1 == null)
             {
@@ -157,10 +157,10 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
-            if (list.Any())
+            if (list.Count != 0)
             {
                 List<IDrawObject> list5 = method_24(camShape.CAMShapeParam.ClosedShapeOuterLayer);
-                if (list5 != null && list5.Any())
+                if (list5 != null && list5.Count != 0)
                 {
                     list4.AddRange(list5);
                 }
@@ -187,7 +187,7 @@ namespace SteelsCAM.CadCam
             Microjoint = CreateGeometry(list, _retainFigures);
             CutEdge = CreateGeometry(list2, _retainFigures);
             NoCutEdge = CreateGeometry(list3, _retainFigures);
-            if (list4.Any())
+            if (list4.Count != 0)
             {
                 MicroJointArrows = CreateGeometry(list4, _retainFigures);
             }
@@ -683,17 +683,17 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public List<IDrawObject> CreateMicroJointArrowLines(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        public static List<IDrawObject> CreateMicroJointArrowLines(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
             double double_ = 5.0 * CommonConstants.MMScan;
             double num = ConversionHelper.DegressToRadians(45.0);
-            double num2 = LineHelper.LineAngleR(unitPoint_0, unitPoint_1, 0.0);
-            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_0, num2 + num + Math.PI, double_, bool_0: false);
-            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_0, num2 - num + Math.PI, double_, bool_0: false);
+            double num2 = LineHelper.LineAngleR(unitPoint0, unitPoint1, 0.0);
+            UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, num2 + num + Math.PI, double_, bool0: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint0, num2 - num + Math.PI, double_, bool0: false);
             List<IDrawObject> list =
             [
-                ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint_0, p)),
-                ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint_0, p2)),
+                ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, p)),
+                ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, p2)),
             ];
             return list;
         }

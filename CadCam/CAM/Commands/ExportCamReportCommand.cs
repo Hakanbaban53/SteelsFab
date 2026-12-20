@@ -74,15 +74,15 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public ExportCamReportCommand(CommonEnums.eApplicationMode eApplicationMode_1)
+        public ExportCamReportCommand(CommonEnums.eApplicationMode eApplicationMode1)
         {
-            ApplicationMode = eApplicationMode_1;
+            ApplicationMode = eApplicationMode1;
         }
 
-        public ExportCamReportCommand(CommonEnums.eApplicationMode eApplicationMode_1, bool bool_5)
+        public ExportCamReportCommand(CommonEnums.eApplicationMode eApplicationMode1, bool bool5)
         {
-            ExportToExcel = bool_5;
-            ApplicationMode = eApplicationMode_1;
+            ExportToExcel = bool5;
+            ApplicationMode = eApplicationMode1;
         }
 
         private void method_0()
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.Command
             PdfExportSettings pdfExportSettings = configuration.PdfExportSettings;
             _ = pdfExportSettings.FileNamePrefix;
             string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration, CommonEnums.FileExtension.PDF);
-            _ = fileNameSuggestion.ToUpper().Equals(ExportFileNameOnly.Trim().ToUpper());
+            _ = fileNameSuggestion.ToUpper(System.Globalization.CultureInfo.CurrentCulture).Equals(ExportFileNameOnly.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture), StringComparison.Ordinal);
             camCanvas.NewDrawingObject = null;
             camCanvas.MCommandHelper.HandleCancelMove();
             string text = string.Empty;
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.Command
             }
             List<string> list_ = list;
             camCanvas.DataModel.RemoveSelectedObjects();
-            camCanvas.SetFitToScreen();
+            CamCanvas.SetFitToScreen();
             string name = camCanvas.SelectedPanel.Name;
             Func<int, string> func_ = null;
             if (!pdfExportSettings.IsAddNumberCounterForFileName)
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam.Command
                 if (saveFileDialogWithPreview2.ShowForSave())
                 {
                     text = saveFileDialogWithPreview2.GetFilePath();
-                    text = Path.ChangeExtension(text, Path.GetExtension(text).ToLower());
+                    text = Path.ChangeExtension(text, Path.GetExtension(text).ToLower(System.Globalization.CultureInfo.CurrentCulture));
                 }
             }
             return text;

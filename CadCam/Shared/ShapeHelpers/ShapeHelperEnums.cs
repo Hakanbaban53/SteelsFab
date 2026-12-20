@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class ShapeHelperEnums
+    public static class ShapeHelperEnums
     {
         public enum IntersectionStatus
         {

@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class CompareShapeHelper
+    public static class CompareShapeHelper
     {
         internal static List<CloseShapeTool> smethod_0(List<CloseShapeTool> list_0, CloseShapeTool closeShapeTool_0)
         {

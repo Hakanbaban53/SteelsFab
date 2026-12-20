@@ -8,75 +8,75 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class BevelShapeHelper
+    public static class BevelShapeHelper
     {
         internal static bool bool_0 = true;
 
-        public static bool HasBevelParameters(CloseShapeTool closeShapeTool_0)
+        public static bool HasBevelParameters(CloseShapeTool closeShapeTool0)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return false;
             }
-            IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects.FirstOrDefault(x => !x.ShapeParam.IsGeneratedObject() && x.ShapeParam.HasBevel());
+            IDrawObject drawObject = closeShapeTool0.CloseShapeParam.DrawingObjects.FirstOrDefault(x => !x.ShapeParam.IsGeneratedObject() && x.ShapeParam.HasBevel());
             return drawObject != null;
         }
 
-        public static bool HasAnyBevelCloseShape(CloseShapeTool closeShapeTool_0)
+        public static bool HasAnyBevelCloseShape(CloseShapeTool closeShapeTool0)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return false;
             }
-            bool flag = HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Top);
-            bool flag2 = HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom);
+            bool flag = HasBevelCloseShape(closeShapeTool0, BevelCuttingType.Top);
+            bool flag2 = HasBevelCloseShape(closeShapeTool0, BevelCuttingType.Bottom);
             return flag || flag2;
         }
 
-        public static bool HasAnyBevelCloseShape(CAMShapeTool camshapeTool_0)
+        public static bool HasAnyBevelCloseShape(CAMShapeTool camshapeTool0)
         {
-            if (camshapeTool_0 == null)
+            if (camshapeTool0 == null)
             {
                 return false;
             }
-            if (HasBevelCloseShape(camshapeTool_0, BevelCuttingType.Top))
+            if (HasBevelCloseShape(camshapeTool0, BevelCuttingType.Top))
             {
                 return true;
             }
-            return HasBevelCloseShape(camshapeTool_0, BevelCuttingType.Bottom);
+            return HasBevelCloseShape(camshapeTool0, BevelCuttingType.Bottom);
         }
 
-        public static bool HasAnyBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool_0)
+        public static bool HasAnyBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool0)
         {
-            if (camshapeTool_0 == null)
+            if (camshapeTool0 == null)
             {
                 return false;
             }
-            if (HasBevelCloseShapeForCommonCut(camshapeTool_0, BevelCuttingType.Top))
+            if (HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Top))
             {
                 return true;
             }
-            return HasBevelCloseShapeForCommonCut(camshapeTool_0, BevelCuttingType.Bottom);
+            return HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Bottom);
         }
 
-        public static bool HasBevelCloseShape(CAMShapeTool camshapeTool_0, BevelCuttingType bevelCuttingType_0)
+        public static bool HasBevelCloseShape(CAMShapeTool camshapeTool0, BevelCuttingType bevelCuttingType0)
         {
-            if (camshapeTool_0 == null)
+            if (camshapeTool0 == null)
             {
                 return false;
             }
-            if (HasBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType_0))
+            if (HasBevelCloseShape(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType0))
             {
                 return true;
             }
-            List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
+            List<CloseShapeTool> closedShapeInnerObjects = camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects;
             int num = 0;
             while (true)
             {
                 if (num < closedShapeInnerObjects.Count)
                 {
                     CloseShapeTool closeShapeTool = closedShapeInnerObjects[num];
-                    if (closeShapeTool != null && HasBevelCloseShape(closeShapeTool, bevelCuttingType_0))
+                    if (closeShapeTool != null && HasBevelCloseShape(closeShapeTool, bevelCuttingType0))
                     {
                         break;
                     }
@@ -88,29 +88,29 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        public static bool HasBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool_0, BevelCuttingType bevelCuttingType_0)
+        public static bool HasBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool0, BevelCuttingType bevelCuttingType0)
         {
-            return camshapeTool_0 != null && HasBevelCloseShape(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType_0);
+            return camshapeTool0 != null && HasBevelCloseShape(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer, bevelCuttingType0);
         }
 
-        public static bool HasBevelCloseShape(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
+        public static bool HasBevelCloseShape(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return false;
             }
-            switch (bevelCuttingType_0)
+            switch (bevelCuttingType0)
             {
                 default:
                     return false;
                 case BevelCuttingType.Top:
-                    if (closeShapeTool_0.TopBevelCloseShape == null)
+                    if (closeShapeTool0.TopBevelCloseShape == null)
                     {
                         return false;
                     }
                     return true;
                 case BevelCuttingType.Bottom:
-                    if (closeShapeTool_0.BottomBevelCloseShape == null)
+                    if (closeShapeTool0.BottomBevelCloseShape == null)
                     {
                         return false;
                     }
@@ -118,21 +118,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static bool IsBevelAppliedOnEdges(CloseShapeTool closeShapeTool_0)
+        public static bool IsBevelAppliedOnEdges(CloseShapeTool closeShapeTool0)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return false;
             }
-            if (closeShapeTool_0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Circle)
+            if (closeShapeTool0.CloseShapeParam.DrawingObjects.Count == 1 && closeShapeTool0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Circle)
             {
-                IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[0];
+                IDrawObject drawObject = closeShapeTool0.CloseShapeParam.DrawingObjects[0];
                 if (drawObject.ShapeParam.Bevel != null && drawObject.ShapeParam.Bevel.AppliedOn == 0)
                 {
                     return false;
                 }
             }
-            foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
+            foreach (IDrawObject drawingObject in closeShapeTool0.CloseShapeParam.DrawingObjects)
             {
                 if (drawingObject.ShapeParam.Bevel != null && drawingObject.ShapeParam.Bevel.AppliedOn == 0)
                 {
@@ -142,16 +142,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        public static bool IsBevelExistOnEdgesOnly(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
+        public static bool IsBevelExistOnEdgesOnly(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return false;
             }
-            List<IDrawObject> list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];
+            List<IDrawObject> list = [.. closeShapeTool0.CloseShapeParam.DrawingObjects];
             if (!bool_0)
             {
-                list = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGeneratedObject())];
+                list = [.. closeShapeTool0.CloseShapeParam.DrawingObjects.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGeneratedObject())];
             }
             if (list == null)
             {
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (item.ShapeParam.Bevel != null)
                 {
-                    switch (bevelCuttingType_0)
+                    switch (bevelCuttingType0)
                     {
                         case BevelCuttingType.Top:
                             if (item.ShapeParam.Bevel.TopAngle != 0.0 || item.ShapeParam.Bevel.TopHeight != 0.0)
@@ -191,9 +191,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        public static bool CanBevelEdgesMakeCloseShapeBasedOnParameters(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_1 = false)
+        public static bool CanBevelEdgesMakeCloseShapeBasedOnParameters(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0, bool bool1 = false)
         {
-            return closeShapeTool_0 != null && CanBevelEdgesMakeCloseShapeBasedOnParametersNew(closeShapeTool_0.CloseShapeParam.DrawingObjects, bevelCuttingType_0, bool_1);
+            return closeShapeTool0 != null && CanBevelEdgesMakeCloseShapeBasedOnParametersNew(closeShapeTool0.CloseShapeParam.DrawingObjects, bevelCuttingType0, bool1);
         }
 
         private static bool CanBevelEdgesMakeCloseShapeBasedOnParameters(List<IDrawObject> drawingObjects, BevelCuttingType bevelType, bool considerGeneratedObjects = false)
@@ -331,21 +331,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        public static bool CanBevelEdgesMakeCloseShapeBasedOnObjectsConnection(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_1 = false)
+        public static bool CanBevelEdgesMakeCloseShapeBasedOnObjectsConnection(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0, bool bool1 = false)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return false;
             }
             bool result;
-            if (!(result = CanBevelEdgesMakeCloseShapeBasedOnParameters(closeShapeTool_0.CloseShapeParam.DrawingObjects, bevelCuttingType_0, bool_1)))
+            if (!(result = CanBevelEdgesMakeCloseShapeBasedOnParameters(closeShapeTool0.CloseShapeParam.DrawingObjects, bevelCuttingType0, bool1)))
             {
-                CloseShapeTool bevelCloseShape = GetBevelCloseShape(closeShapeTool_0, bevelCuttingType_0);
+                CloseShapeTool bevelCloseShape = GetBevelCloseShape(closeShapeTool0, bevelCuttingType0);
                 if (bevelCloseShape == null)
                 {
                     return false;
                 }
-                result = smethod_0(bevelCuttingType_0, bevelCloseShape);
+                result = smethod_0(bevelCuttingType0, bevelCloseShape);
             }
             return result;
         }
@@ -357,12 +357,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            list = ShapeHelper.ConvertShapesToLinesAndCurves(list, bool_0: true);
+            list = ShapeHelper.ConvertShapesToLinesAndCurves(list, bool0: true);
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list);
             foreach (IDrawObject item in list)
             {
                 IDrawObject drawObject = ShapeHelper.smethod_65(item, list, bool_0: false);
-                if (ShapeHelper.IsObjectsConnected(item, drawObject, bool_0: false, bool_1: true))
+                if (ShapeHelper.IsObjectsConnected(item, drawObject, bool0: false, bool1: true))
                 {
                     double num = 0.0;
                     switch (bevelCuttingType_0)
@@ -408,49 +408,49 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        public static CloseShapeTool GetBevelCloseShape(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
+        public static CloseShapeTool GetBevelCloseShape(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0)
         {
-            return bevelCuttingType_0 != BevelCuttingType.Side && closeShapeTool_0 != null
-                ? bevelCuttingType_0 switch
+            return bevelCuttingType0 != BevelCuttingType.Side && closeShapeTool0 != null
+                ? bevelCuttingType0 switch
                 {
-                    BevelCuttingType.Top => closeShapeTool_0.TopBevelCloseShape,
-                    BevelCuttingType.Bottom => closeShapeTool_0.BottomBevelCloseShape,
+                    BevelCuttingType.Top => closeShapeTool0.TopBevelCloseShape,
+                    BevelCuttingType.Bottom => closeShapeTool0.BottomBevelCloseShape,
                     BevelCuttingType.Side => throw new NotImplementedException(),
                     _ => null,
                 }
                 : null;
         }
 
-        public static void UpdateOffsetBevelProperty(CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_1)
+        public static void UpdateOffsetBevelProperty(CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0, bool bool1)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return;
             }
-            List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
+            List<IDrawObject> drawingObjects = closeShapeTool0.CloseShapeParam.DrawingObjects;
             foreach (IDrawObject item in drawingObjects)
             {
                 if (item.ShapeParam.Bevel != null)
                 {
-                    switch (bevelCuttingType_0)
+                    switch (bevelCuttingType0)
                     {
                         case BevelCuttingType.Top:
-                            item.ShapeParam.Bevel.OffsetTopBevel = bool_1;
+                            item.ShapeParam.Bevel.OffsetTopBevel = bool1;
                             break;
                         case BevelCuttingType.Bottom:
-                            item.ShapeParam.Bevel.OffsetBottomBevel = bool_1;
+                            item.ShapeParam.Bevel.OffsetBottomBevel = bool1;
                             break;
                     }
                 }
             }
         }
 
-        public static List<IDrawObject> GetDistinctBevelDrawingObjects(List<IDrawObject> list_0, BevelCuttingType bevelCuttingType_0)
+        public static List<IDrawObject> GetDistinctBevelDrawingObjects(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0)
         {
-            return bevelCuttingType_0 switch
+            return bevelCuttingType0 switch
             {
-                BevelCuttingType.Top => smethod_3(list_0),
-                BevelCuttingType.Bottom => smethod_4(list_0),
+                BevelCuttingType.Top => smethod_3(list0),
+                BevelCuttingType.Bottom => smethod_4(list0),
                 BevelCuttingType.Side => throw new NotImplementedException(),
                 _ => null,
             };
@@ -514,14 +514,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static void AssignBevelOnRemainingObjects(CAMShapeTool camshapeTool_0, int int_1)
+        public static void AssignBevelOnRemainingObjects(CAMShapeTool camshapeTool0, int int1)
         {
-            if (camshapeTool_0 == null || int_1 != 2)
+            if (camshapeTool0 == null || int1 != 2)
             {
                 return;
             }
-            smethod_5(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
-            foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
+            smethod_5(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+            foreach (CloseShapeTool closedShapeInnerObject in camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects)
             {
                 smethod_5(closedShapeInnerObject);
             }
@@ -731,19 +731,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        public static void AdjustCamShapeInsideSheet(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+        public static void AdjustCamShapeInsideSheet(CamCanvas wpfcamCanvas0, CAMShapeTool camshapeTool0)
         {
-            if (wpfcamCanvas_0 == null || camshapeTool_0 == null)
+            if (wpfcamCanvas0 == null || camshapeTool0 == null)
             {
                 return;
             }
-            CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
+            CloseShapeTool closedShapeOuterLayer = camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer;
             if (closedShapeOuterLayer.BottomBevelCloseShape == null)
             {
                 return;
             }
             CloseShapeTool bottomBevelCloseShape = closedShapeOuterLayer.BottomBevelCloseShape;
-            RectangleLight rectangleLight = CanvasCommandHelper.SetSheetRectange(wpfcamCanvas_0);
+            RectangleLight rectangleLight = CanvasCommandHelper.SetSheetRectange(wpfcamCanvas0);
             List<CloseShapeTool> list = [bottomBevelCloseShape];
             RectangleLight rectangleLight2 = RectangleHelper.GetBoundingRectangleLightCachedIncludingBevel(list);
             if (bottomBevelCloseShape.LeadPoint != null)
@@ -806,15 +806,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint move = default;
             ref UnitPoint reference = ref move;
             reference = new UnitPoint(num, num2);
-            camshapeTool_0.UpdateMeasurementsAndLocation();
-            camshapeTool_0.Move(move);
-            camshapeTool_0.UpdateMeasurementsAndLocation();
-            ToolPath toolPath = wpfcamCanvas_0.ToolPath;
+            camshapeTool0.UpdateMeasurementsAndLocation();
+            camshapeTool0.Move(move);
+            camshapeTool0.UpdateMeasurementsAndLocation();
+            ToolPath toolPath = wpfcamCanvas0.ToolPath;
             if (toolPath.Count <= 1)
             {
                 return;
             }
-            List<LeadPoint> leadPoints = toolPath.GetLeadPoints(camshapeTool_0);
+            List<LeadPoint> leadPoints = toolPath.GetLeadPoints(camshapeTool0);
             if (leadPoints != null)
             {
                 leadPoints.ForEach(leadPoint_0 =>
@@ -825,102 +825,102 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static void DisableSideCutting(CAMShapeTool camshapeTool_0)
+        public static void DisableSideCutting(CAMShapeTool camshapeTool0)
         {
-            if (camshapeTool_0 != null)
+            if (camshapeTool0 != null)
             {
-                DisableSideCutting(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
-                camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(DisableSideCutting);
+                DisableSideCutting(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+                camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(DisableSideCutting);
             }
         }
 
-        public static void DisableSideCutting(CloseShapeTool closeShapeTool_0)
+        public static void DisableSideCutting(CloseShapeTool closeShapeTool0)
         {
-            if (closeShapeTool_0 == null)
+            if (closeShapeTool0 == null)
             {
                 return;
             }
-            if (!HasAnyBevelCloseShape(closeShapeTool_0))
+            if (!HasAnyBevelCloseShape(closeShapeTool0))
             {
-                EnableSideCutting(closeShapeTool_0);
+                EnableSideCutting(closeShapeTool0);
                 return;
             }
-            bool bool_0 = closeShapeTool_0.IsOuterShape;
-            closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
+            bool bool_0 = closeShapeTool0.IsOuterShape;
+            closeShapeTool0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
             {
                 DisableSideCutting(idrawObject_0, bool_0);
             });
         }
 
-        public static void DisableSideCutting(IDrawObject idrawObject_0, bool bool_1)
+        public static void DisableSideCutting(IDrawObject idrawObject0, bool bool1)
         {
-            if (idrawObject_0 == null || !idrawObject_0.ShapeParam.HasBevel())
+            if (idrawObject0 == null || !idrawObject0.ShapeParam.HasBevel())
             {
                 return;
             }
             CommonEnums.eOperationMode eOperationMode = CommonEnums.eOperationMode.MicroJoint;
-            IBevel bevel = idrawObject_0.ShapeParam.Bevel;
+            IBevel bevel = idrawObject0.ShapeParam.Bevel;
             if (bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomHeight > 0.0)
             {
-                idrawObject_0.OperationMode = new OperationInfo(eOperationMode);
+                idrawObject0.OperationMode = new OperationInfo(eOperationMode);
             }
             else if (bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0))
             {
-                if (!idrawObject_0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
+                if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
                 {
-                    idrawObject_0.OperationMode.Mode = eOperationMode;
-                    idrawObject_0.OperationMode = new OperationInfo(eOperationMode);
+                    idrawObject0.OperationMode.Mode = eOperationMode;
+                    idrawObject0.OperationMode = new OperationInfo(eOperationMode);
                 }
             }
-            else if (idrawObject_0.OperationMode.Mode == eOperationMode)
+            else if (idrawObject0.OperationMode.Mode == eOperationMode)
             {
-                EnableSideCutting(idrawObject_0, bool_1);
+                EnableSideCutting(idrawObject0, bool1);
             }
         }
 
-        public static void EnableSideCutting(CAMShapeTool camshapeTool_0)
+        public static void EnableSideCutting(CAMShapeTool camshapeTool0)
         {
-            if (camshapeTool_0 != null)
+            if (camshapeTool0 != null)
             {
-                EnableSideCutting(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer);
-                camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(EnableSideCutting);
+                EnableSideCutting(camshapeTool0.CAMShapeParam.ClosedShapeOuterLayer);
+                camshapeTool0.CAMShapeParam.ClosedShapeInnerObjects.ForEach(EnableSideCutting);
             }
         }
 
-        public static void EnableSideCutting(CloseShapeTool closeShapeTool_0)
+        public static void EnableSideCutting(CloseShapeTool closeShapeTool0)
         {
-            if (closeShapeTool_0 != null)
+            if (closeShapeTool0 != null)
             {
-                bool bool_0 = closeShapeTool_0.IsOuterShape;
-                closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
+                bool bool_0 = closeShapeTool0.IsOuterShape;
+                closeShapeTool0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                 {
                     EnableSideCutting(idrawObject_0, bool_0);
                 });
             }
         }
 
-        public static void EnableSideCutting(IDrawObject idrawObject_0, bool bool_1)
+        public static void EnableSideCutting(IDrawObject idrawObject0, bool bool1)
         {
-            if (idrawObject_0 == null || !idrawObject_0.ShapeParam.HasBevel())
+            if (idrawObject0 == null || !idrawObject0.ShapeParam.HasBevel())
             {
                 return;
             }
             CommonEnums.eOperationMode eOperationMode_ = CommonEnums.eOperationMode.Cutting;
-            IBevel bevel = idrawObject_0.ShapeParam.Bevel;
+            IBevel bevel = idrawObject0.ShapeParam.Bevel;
             if (bevel.TopHeight > 0.0 && bevel.SideHeight == 0.0 && bevel.BottomHeight > 0.0)
             {
-                DisableSideCutting(idrawObject_0, bool_1);
+                DisableSideCutting(idrawObject0, bool1);
             }
             else if (bevel.SideHeight == 0.0 && (bevel.TopHeight > 0.0 || bevel.BottomHeight > 0.0))
             {
-                if (!idrawObject_0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
+                if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
                 {
-                    idrawObject_0.OperationMode = new OperationInfo(eOperationMode_);
+                    idrawObject0.OperationMode = new OperationInfo(eOperationMode_);
                 }
             }
-            else if (!idrawObject_0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
+            else if (!idrawObject0.OperationMode.Mode.Equals(CommonEnums.eOperationMode.Loop))
             {
-                idrawObject_0.OperationMode = new OperationInfo(eOperationMode_);
+                idrawObject0.OperationMode = new OperationInfo(eOperationMode_);
             }
         }
 
@@ -1149,42 +1149,42 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static double GetSheetThicknessBasedOnCurrentCuttingSequence(IBevel ibevel_0, BevelCuttingType bevelCuttingType_0, BevelSetting bevelSetting_0)
+        public static double GetSheetThicknessBasedOnCurrentCuttingSequence(IBevel ibevel0, BevelCuttingType bevelCuttingType0, BevelSetting bevelSetting0)
         {
-            double result = ibevel_0.TopHeight + ibevel_0.SideHeight + ibevel_0.BottomHeight;
-            if (!bevelSetting_0.BevelCuttingSequence.IsNullOrEmpty() && bevelSetting_0.BevelCuttingSequence.Count >= 3)
+            double result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
+            if (!bevelSetting0.BevelCuttingSequence.IsNullOrEmpty() && bevelSetting0.BevelCuttingSequence.Count >= 3)
             {
-                List<BevelCuttingType> bevelCuttingSequence = bevelSetting_0.BevelCuttingSequence;
-                switch (bevelCuttingType_0)
+                List<BevelCuttingType> bevelCuttingSequence = bevelSetting0.BevelCuttingSequence;
+                switch (bevelCuttingType0)
                 {
                     default:
                         if ((bevelCuttingSequence[0] == BevelCuttingType.Bottom && bevelCuttingSequence[1] == BevelCuttingType.Side && bevelCuttingSequence[2] == BevelCuttingType.Top) || (bevelCuttingSequence[0] == BevelCuttingType.Bottom && bevelCuttingSequence[1] == BevelCuttingType.Top && bevelCuttingSequence[2] == BevelCuttingType.Side) || (bevelCuttingSequence[0] == BevelCuttingType.Top && bevelCuttingSequence[1] == BevelCuttingType.Bottom && bevelCuttingSequence[2] == BevelCuttingType.Side))
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight;
                         }
                         else if (bevelCuttingSequence[0] == BevelCuttingType.Top && bevelCuttingSequence[1] == BevelCuttingType.Side && bevelCuttingSequence[2] == BevelCuttingType.Bottom)
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight + ibevel_0.BottomHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
                         }
                         break;
                     case BevelCuttingType.Top:
                         if ((bevelCuttingSequence[0] == BevelCuttingType.Top && bevelCuttingSequence[1] == BevelCuttingType.Side && bevelCuttingSequence[2] == BevelCuttingType.Bottom) || (bevelCuttingSequence[0] == BevelCuttingType.Top && bevelCuttingSequence[1] == BevelCuttingType.Bottom && bevelCuttingSequence[2] == BevelCuttingType.Side))
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight + ibevel_0.BottomHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
                         }
                         else if ((bevelCuttingSequence[0] == BevelCuttingType.Bottom && bevelCuttingSequence[1] == BevelCuttingType.Side && bevelCuttingSequence[2] == BevelCuttingType.Top) || (bevelCuttingSequence[0] == BevelCuttingType.Side && bevelCuttingSequence[1] == BevelCuttingType.Bottom && bevelCuttingSequence[2] == BevelCuttingType.Top))
                         {
-                            result = ibevel_0.TopHeight;
+                            result = ibevel0.TopHeight;
                         }
                         else if (bevelCuttingSequence[0] == BevelCuttingType.Bottom && bevelCuttingSequence[1] == BevelCuttingType.Top && bevelCuttingSequence[2] == BevelCuttingType.Side)
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight;
                         }
                         break;
                     case BevelCuttingType.Bottom:
                         if ((bevelCuttingSequence[0] == BevelCuttingType.Top && bevelCuttingSequence[1] == BevelCuttingType.Side && bevelCuttingSequence[2] == BevelCuttingType.Bottom) || (bevelCuttingSequence[0] == BevelCuttingType.Bottom && bevelCuttingSequence[1] == BevelCuttingType.Side && bevelCuttingSequence[2] == BevelCuttingType.Top) || (bevelCuttingSequence[0] == BevelCuttingType.Bottom && bevelCuttingSequence[1] == BevelCuttingType.Top && bevelCuttingSequence[2] == BevelCuttingType.Side) || (bevelCuttingSequence[0] == BevelCuttingType.Top && bevelCuttingSequence[1] == BevelCuttingType.Bottom && bevelCuttingSequence[2] == BevelCuttingType.Side) || (bevelCuttingSequence[0] == BevelCuttingType.Side && bevelCuttingSequence[1] == BevelCuttingType.Bottom && bevelCuttingSequence[2] == BevelCuttingType.Top))
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight + ibevel_0.BottomHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
                         }
                         break;
                 }
@@ -1193,41 +1193,41 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        public static double GetSheetThicknessBasedOnCurrentCuttingSequence(IBevel ibevel_0, BevelCuttingType bevelCuttingType_0, List<BevelCuttingType> list_0)
+        public static double GetSheetThicknessBasedOnCurrentCuttingSequence(IBevel ibevel0, BevelCuttingType bevelCuttingType0, List<BevelCuttingType> list0)
         {
-            double result = ibevel_0.TopHeight + ibevel_0.SideHeight + ibevel_0.BottomHeight;
-            if (!list_0.IsNullOrEmpty() && list_0.Count >= 3)
+            double result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
+            if (!list0.IsNullOrEmpty() && list0.Count >= 3)
             {
-                switch (bevelCuttingType_0)
+                switch (bevelCuttingType0)
                 {
                     default:
-                        if ((list_0[0] == BevelCuttingType.Bottom && list_0[1] == BevelCuttingType.Side && list_0[2] == BevelCuttingType.Top) || (list_0[0] == BevelCuttingType.Bottom && list_0[1] == BevelCuttingType.Top && list_0[2] == BevelCuttingType.Side) || (list_0[0] == BevelCuttingType.Top && list_0[1] == BevelCuttingType.Bottom && list_0[2] == BevelCuttingType.Side))
+                        if ((list0[0] == BevelCuttingType.Bottom && list0[1] == BevelCuttingType.Side && list0[2] == BevelCuttingType.Top) || (list0[0] == BevelCuttingType.Bottom && list0[1] == BevelCuttingType.Top && list0[2] == BevelCuttingType.Side) || (list0[0] == BevelCuttingType.Top && list0[1] == BevelCuttingType.Bottom && list0[2] == BevelCuttingType.Side))
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight;
                         }
-                        else if (list_0[0] == BevelCuttingType.Top && list_0[1] == BevelCuttingType.Side && list_0[2] == BevelCuttingType.Bottom)
+                        else if (list0[0] == BevelCuttingType.Top && list0[1] == BevelCuttingType.Side && list0[2] == BevelCuttingType.Bottom)
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight + ibevel_0.BottomHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
                         }
                         break;
                     case BevelCuttingType.Top:
-                        if ((list_0[0] == BevelCuttingType.Top && list_0[1] == BevelCuttingType.Side && list_0[2] == BevelCuttingType.Bottom) || (list_0[0] == BevelCuttingType.Top && list_0[1] == BevelCuttingType.Bottom && list_0[2] == BevelCuttingType.Side))
+                        if ((list0[0] == BevelCuttingType.Top && list0[1] == BevelCuttingType.Side && list0[2] == BevelCuttingType.Bottom) || (list0[0] == BevelCuttingType.Top && list0[1] == BevelCuttingType.Bottom && list0[2] == BevelCuttingType.Side))
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight + ibevel_0.BottomHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
                         }
-                        else if ((list_0[0] == BevelCuttingType.Bottom && list_0[1] == BevelCuttingType.Side && list_0[2] == BevelCuttingType.Top) || (list_0[0] == BevelCuttingType.Side && list_0[1] == BevelCuttingType.Bottom && list_0[2] == BevelCuttingType.Top))
+                        else if ((list0[0] == BevelCuttingType.Bottom && list0[1] == BevelCuttingType.Side && list0[2] == BevelCuttingType.Top) || (list0[0] == BevelCuttingType.Side && list0[1] == BevelCuttingType.Bottom && list0[2] == BevelCuttingType.Top))
                         {
-                            result = ibevel_0.TopHeight;
+                            result = ibevel0.TopHeight;
                         }
-                        else if (list_0[0] == BevelCuttingType.Bottom && list_0[1] == BevelCuttingType.Top && list_0[2] == BevelCuttingType.Side)
+                        else if (list0[0] == BevelCuttingType.Bottom && list0[1] == BevelCuttingType.Top && list0[2] == BevelCuttingType.Side)
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight;
                         }
                         break;
                     case BevelCuttingType.Bottom:
-                        if ((list_0[0] == BevelCuttingType.Top && list_0[1] == BevelCuttingType.Side && list_0[2] == BevelCuttingType.Bottom) || (list_0[0] == BevelCuttingType.Bottom && list_0[1] == BevelCuttingType.Side && list_0[2] == BevelCuttingType.Top) || (list_0[0] == BevelCuttingType.Bottom && list_0[1] == BevelCuttingType.Top && list_0[2] == BevelCuttingType.Side) || (list_0[0] == BevelCuttingType.Top && list_0[1] == BevelCuttingType.Bottom && list_0[2] == BevelCuttingType.Side) || (list_0[0] == BevelCuttingType.Side && list_0[1] == BevelCuttingType.Bottom && list_0[2] == BevelCuttingType.Top))
+                        if ((list0[0] == BevelCuttingType.Top && list0[1] == BevelCuttingType.Side && list0[2] == BevelCuttingType.Bottom) || (list0[0] == BevelCuttingType.Bottom && list0[1] == BevelCuttingType.Side && list0[2] == BevelCuttingType.Top) || (list0[0] == BevelCuttingType.Bottom && list0[1] == BevelCuttingType.Top && list0[2] == BevelCuttingType.Side) || (list0[0] == BevelCuttingType.Top && list0[1] == BevelCuttingType.Bottom && list0[2] == BevelCuttingType.Side) || (list0[0] == BevelCuttingType.Side && list0[1] == BevelCuttingType.Bottom && list0[2] == BevelCuttingType.Top))
                         {
-                            result = ibevel_0.TopHeight + ibevel_0.SideHeight + ibevel_0.BottomHeight;
+                            result = ibevel0.TopHeight + ibevel0.SideHeight + ibevel0.BottomHeight;
                         }
                         break;
                 }
@@ -1236,16 +1236,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        public static void ApplyBevelForPipeMode(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
+        public static void ApplyBevelForPipeMode(CAMShapeTool camshapeTool0, CamCanvas wpfcamCanvas0)
         {
             if (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam)
             {
-                camshapeTool_0.NeedToPreviewBevel = true;
-                smethod_27(camshapeTool_0, wpfcamCanvas_0);
-                CloseShapeCuttingSequence.SetCloseShapeCuttingSequence(camshapeTool_0, wpfcamCanvas_0.ConfigurationSettings.BevelSetting.BevelCuttingSequence);
-                BevelOffset.CurrentCanvas ??= wpfcamCanvas_0;
-                _ = BevelOffset.ApplyBevelOffset(camshapeTool_0, bool_3: true, bool_4: true);
-                DisableSideCutting(camshapeTool_0);
+                camshapeTool0.NeedToPreviewBevel = true;
+                smethod_27(camshapeTool0, wpfcamCanvas0);
+                CloseShapeCuttingSequence.SetCloseShapeCuttingSequence(camshapeTool0, wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence);
+                BevelOffset.CurrentCanvas ??= wpfcamCanvas0;
+                _ = BevelOffset.ApplyBevelOffset(camshapeTool0, bool3: true, bool4: true);
+                DisableSideCutting(camshapeTool0);
             }
         }
 
@@ -1298,29 +1298,29 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static bool IsSameBevelData(IBevel ibevel_0, IBevel ibevel_1)
+        public static bool IsSameBevelData(IBevel ibevel0, IBevel ibevel1)
         {
-            if (!smethod_28(ibevel_0) && !smethod_28(ibevel_1))
+            if (!smethod_28(ibevel0) && !smethod_28(ibevel1))
             {
                 return true;
             }
-            if (smethod_28(ibevel_0) && !smethod_28(ibevel_1))
+            if (smethod_28(ibevel0) && !smethod_28(ibevel1))
             {
                 return false;
             }
-            if (!smethod_28(ibevel_0) && smethod_28(ibevel_1))
+            if (!smethod_28(ibevel0) && smethod_28(ibevel1))
             {
                 return false;
             }
-            if (ibevel_0.TopAngle == ibevel_1.TopAngle && ibevel_0.BottomAngle == ibevel_1.BottomAngle && ibevel_0.BottomHeight == ibevel_1.BottomHeight && ibevel_0.TopHeight == ibevel_1.TopHeight && ibevel_0.SideHeight == ibevel_1.SideHeight)
+            if (ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight)
             {
                 return true;
             }
-            if (ibevel_0.BottomAngle != 0.0 && ibevel_1.BottomAngle != 0.0 && ibevel_0.BottomAngle == ibevel_1.BottomAngle && ibevel_0.BottomHeight != 0.0 && ibevel_1.BottomHeight != 0.0 && ibevel_0.BottomHeight == ibevel_1.BottomHeight && ibevel_0.SideHeight == ibevel_1.SideHeight)
+            if (ibevel0.BottomAngle != 0.0 && ibevel1.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight != 0.0 && ibevel1.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.SideHeight == ibevel1.SideHeight)
             {
                 return true;
             }
-            return ibevel_0.TopAngle != 0.0 && ibevel_1.TopAngle != 0.0 && ibevel_0.TopAngle == ibevel_1.TopAngle && ibevel_0.TopHeight != 0.0 && ibevel_1.TopHeight != 0.0 && ibevel_0.TopHeight == ibevel_1.TopHeight && ibevel_0.SideHeight == ibevel_1.SideHeight;
+            return ibevel0.TopAngle != 0.0 && ibevel1.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.TopHeight != 0.0 && ibevel1.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight;
         }
 
         private static bool smethod_28(IBevel ibevel_0)
@@ -1336,23 +1336,23 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return ibevel_0.BottomHeight > 0.0;
         }
 
-        public static bool IsValidPart(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, bool bool_1)
+        public static bool IsValidPart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, bool bool1)
         {
-            if (camshapeTool_0 == camshapeTool_1)
+            if (camshapeTool0 == camshapeTool1)
             {
                 return false;
             }
-            if (camshapeTool_0.FamilyId != camshapeTool_1.FamilyId)
+            if (camshapeTool0.FamilyId != camshapeTool1.FamilyId)
             {
                 return false;
             }
-            if (bool_1)
+            if (bool1)
             {
-                double double_ = camshapeTool_0.RotationAngle + camshapeTool_0.RotationAngleAdjusted;
-                double double_2 = camshapeTool_1.RotationAngle + camshapeTool_1.RotationAngleAdjusted;
+                double double_ = camshapeTool0.RotationAngle + camshapeTool0.RotationAngleAdjusted;
+                double double_2 = camshapeTool1.RotationAngle + camshapeTool1.RotationAngleAdjusted;
                 bool result = double_.EqualsInPrecision4Rounded(double_2);
-                _ = camshapeTool_0.RotationAngle % 360.0;
-                _ = camshapeTool_1.RotationAngle % 360.0;
+                _ = camshapeTool0.RotationAngle % 360.0;
+                _ = camshapeTool1.RotationAngle % 360.0;
                 return result;
             }
             return true;

@@ -16,15 +16,15 @@ namespace SteelsCAM.CadCam
     {
         public DiameterDimensionParameter DiameterDimensionParameter => (DiameterDimensionParameter)ShapeParam;
 
-        public DiameterDimensionTool(DiameterDimensionParameter diameterDimensionParameter_0)
+        public DiameterDimensionTool(DiameterDimensionParameter diameterDimensionParameter0)
         {
-            ShapeParam = diameterDimensionParameter_0;
+            ShapeParam = diameterDimensionParameter0;
             SetDimensionType(CommonEnums.DimensionType.Diameter);
         }
 
-        public static CompositeDimensionTool GetDimesion(DiameterDimensionParameter diameterDimensionParameter_0)
+        public static CompositeDimensionTool GetDimesion(DiameterDimensionParameter diameterDimensionParameter0)
         {
-            return new DiameterDimensionTool(diameterDimensionParameter_0);
+            return new DiameterDimensionTool(diameterDimensionParameter0);
         }
 
         protected override IDrawObject CloneMembers()

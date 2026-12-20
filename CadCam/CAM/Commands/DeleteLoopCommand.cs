@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            CloseShapeTool closeShapeTool = @class.BevelCuttingType_0 != BevelCuttingType.Side ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool_0: true);
+            CloseShapeTool closeShapeTool = @class.BevelCuttingType_0 != BevelCuttingType.Side ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool0: true);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             CloseShapeTool topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam.Command
                     BevelShapeHelper.smethod_20(closeShapeTool_);
                 }
                 cAMShapeTool_.UpdateMeasurementsAndLocation();
-                ShapeHelper.ConvertCurveToArc(closeShapeTool_.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertCurveToArc(closeShapeTool_.CloseShapeParam.DrawingObjects, bool0: true);
                 if (flag)
                 {
                     if (@class.BevelCuttingType_0 == BevelCuttingType.Side)
@@ -145,7 +145,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool_.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertCurveToArc(closeShapeTool_.CloseShapeParam.DrawingObjects, bool0: true);
             }
         }
 
@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam.Command
                         return;
                     }
                     bool flag4 = false;
-                    CloseShapeTool closeShapeTool2 = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool_0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool_0: true);
+                    CloseShapeTool closeShapeTool2 = (@class.BevelCuttingType_0 != BevelCuttingType.Side) ? ShapeHelper.CloneCloseShapeWithSameId(@class.IDrawObject_1 as CloseShapeTool, bool0: true) : ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool, bool0: true);
                     List<IDrawObject> drawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
                     CloseShapeTool topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
                     CloseShapeTool bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.Command
                             cAMShapeTool_.UpdateMeasurementsAndLocation();
                         }
                     }
-                    ShapeHelper.ConvertCurveToArc(closeShapeTool.CloseShapeParam.DrawingObjects, bool_0: true);
+                    ShapeHelper.ConvertCurveToArc(closeShapeTool.CloseShapeParam.DrawingObjects, bool0: true);
                     wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                     if (flag4)
                     {
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         CAMShapeTool camShape = leadPointBasedOnLeadDrawingObjects.LeadPoint.CamShape;
                         CloseShapeTool closedShapeOuterLayer = camShape.CAMShapeParam.ClosedShapeOuterLayer;
-                        CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool_0: true);
+                        CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
                         List<IDrawObject> drawingObjects2 = closeShapeTool3.CloseShapeParam.DrawingObjects;
                         string uniqueID = camShape.UniqueID;
                         string id = closedShapeOuterLayer.Id;
@@ -346,7 +346,7 @@ namespace SteelsCAM.CadCam.Command
                             CloseShapeTool closedShapeOuterLayer = selectedLeadPoint_0.LeadPoint.CamShape.CAMShapeParam.ClosedShapeOuterLayer;
                             _ = selectedLeadPoint_0.LeadPoint.CamShape.UniqueID;
                             _ = closedShapeOuterLayer.Id;
-                            CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool_0: true);
+                            CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closedShapeOuterLayer, bool0: true);
                             _ = closeShapeTool2.CloseShapeParam.DrawingObjects;
                             List<IDrawObject> list = [.. closedShapeOuterLayer.CloseShapeParam.DrawingObjects];
                             IDrawObject idrawObject_2 = list.FirstOrDefault(drawObject3 => drawObject3.FamilyId == idrawObject_0.FamilyId);
@@ -391,9 +391,9 @@ namespace SteelsCAM.CadCam.Command
             return CurrentLoop != null && !CurrentLoop.Any(idrawObject_0 => idrawObject_0.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel);
         }
 
-        private void method_5(CloseShapeTool closeShapeTool_0)
+        private static void method_5(CloseShapeTool closeShapeTool_0)
         {
-            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
+            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
             closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
         }

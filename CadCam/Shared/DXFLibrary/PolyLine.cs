@@ -49,44 +49,44 @@ namespace DXFLibrary
 
         public int PolyLineFlag { get; set; }
 
-        public PolyLine(string string_3, short short_1, double double_3, double double_4, double double_5)
-            : this(string_3, short_1)
+        public PolyLine(string string3, short short1, double double3, double double4, double double5)
+            : this(string3, short1)
         {
-            _ = method_5(new Data(210, double_3));
-            _ = method_5(new Data(220, double_4));
-            _ = method_5(new Data(230, double_5));
+            _ = method_5(new Data(210, double3));
+            _ = method_5(new Data(220, double4));
+            _ = method_5(new Data(230, double5));
         }
 
-        public PolyLine(string string_3, short short_1)
-            : base(CommonEnums.eDXFSections.POLYLINE.ToString(), string_3)
+        public PolyLine(string string3, short short1)
+            : base(CommonEnums.eDXFSections.POLYLINE.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[17]
             {
                 66, 10, 20, 30, 39, 70, 40, 41, 71, 72,
                 73, 74, 75, 210, 220, 230, 66
             });
-            _ = method_0(new SeqEnd(string_3));
-            AddReplace(62, short_1);
+            _ = method_0(new SeqEnd(string3));
+            AddReplace(62, short1);
             AddReplace(66, (short)1);
         }
 
-        public PolyLine(short short_1)
+        public PolyLine(short short1)
         {
-            Color = short_1;
+            Color = short1;
             data = null;
             elements = null;
             dataAcceptanceList = null;
             elementAcceptanceList = null;
         }
 
-        public void AddVertex(Vertex vertex_0)
+        public void AddVertex(Vertex vertex0)
         {
-            method_1(method_4() - 1, vertex_0);
+            method_1(method_4() - 1, vertex0);
         }
 
-        public void AddVertex(double double_3, double double_4)
+        public void AddVertex(double double3, double double4)
         {
-            AddVertex(new Vertex(double_3, double_4, layer));
+            AddVertex(new Vertex(double3, double4, layer));
         }
 
         internal const int ClosedFlag = 1;

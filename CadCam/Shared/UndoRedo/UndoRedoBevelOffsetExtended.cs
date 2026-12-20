@@ -9,25 +9,25 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoBevelOffsetExtended(string string_0, string string_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_0, LeadPoint leadPoint_0 = null) : IUndoRedoBase
+    public class UndoRedoBevelOffsetExtended(string string0, string string1, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, List<IDrawObject> list0, LeadPoint leadPoint0 = null) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly string _camShapeUniqId = string_0;
+        private readonly string _camShapeUniqId = string0;
 
         [ProtoMember(2)]
-        private readonly string _closeShapeId = string_1;
+        private readonly string _closeShapeId = string1;
 
         [ProtoMember(3, AsReference = true)]
         private List<IDrawObject> _modifiedShapes;
 
         [ProtoMember(4, AsReference = true)]
-        private List<IDrawObject> _originalShapes = list_0;
+        private List<IDrawObject> _originalShapes = list0;
 
         [ProtoMember(5, AsReference = true)]
-        private CloseShapeTool mOriginalTopBevelCloseShape = closeShapeTool_0;
+        private CloseShapeTool mOriginalTopBevelCloseShape = closeShapeTool0;
 
         [ProtoMember(6, AsReference = true)]
-        private CloseShapeTool mOriginalBottomBevelCloseShape = closeShapeTool_1;
+        private CloseShapeTool mOriginalBottomBevelCloseShape = closeShapeTool1;
 
         [ProtoMember(7, AsReference = true)]
         private CloseShapeTool mModifiedTopBevelCloseShape;
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         private CloseShapeTool mModifiedBottomBevelCloseShape;
 
         [ProtoMember(9, AsReference = true)]
-        private readonly LeadPoint mleadPoint = leadPoint_0;
+        private readonly LeadPoint mleadPoint = leadPoint0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -95,9 +95,9 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private CAMShapeTool method_2(IModel imodel_0, string string_0)
+        private static CAMShapeTool method_2(IModel imodel_0, string string_0)
         {
-            return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase)) as CAMShapeTool;
+            return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
         private CloseShapeTool method_3(IModel imodel_0, string string_0, string string_1)

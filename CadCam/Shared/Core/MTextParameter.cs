@@ -328,8 +328,8 @@ namespace SteelsCAM.CadCam
             {
                 Point1 = new UnitPoint(PreviousP1.Point);
             }
-            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool_0: true);
-            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool_0: true);
+            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool0: true);
+            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool0: true);
             PointToChange = NewPointToAssign;
             if (LineReferencePoint != Point2)
             {
@@ -342,13 +342,13 @@ namespace SteelsCAM.CadCam
             CalculatePoints();
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
-            if (pointtochange == 0)
+            if (pointToChange == 0)
             {
                 SetPointInternal(ref mFirstPoint, ref mThirdPoint, ref mSecondPoint, ref mFourthPoint, ref PreviousPF, ref PreviousPC, point);
             }
-            switch (pointtochange)
+            switch (pointToChange)
             {
                 case 1:
                     ThirdPoint = new UnitPoint(point.X, point.Y);

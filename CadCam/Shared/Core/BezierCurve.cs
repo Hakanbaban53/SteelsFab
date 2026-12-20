@@ -25,9 +25,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = new BezierCurveParameter(bezierCurveparam);
         }
 
-        public BezierCurve(UnitPoint unitPoint_0)
+        public BezierCurve(UnitPoint unitPoint0)
         {
-            ShapeParam = new BezierCurveParameter(unitPoint_0, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty);
+            ShapeParam = new BezierCurveParameter(unitPoint0, UnitPoint.Empty, UnitPoint.Empty, UnitPoint.Empty);
         }
 
         public static BezierCurve GetBezierCurve(BezierCurveParameter bezierCurveParam)
@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam
             return legacySpline;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
             for (int i = 1; i < points.Length; i++)

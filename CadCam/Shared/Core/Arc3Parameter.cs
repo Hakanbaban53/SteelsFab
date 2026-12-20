@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam
             set
             {
                 mStartAngle = value;
-                mP1 = HitUtil.LineEndpointFloating(mCenterPoint, ConversionHelper.DegressToRadians(mStartAngle), Radius, bool_0: false);
+                mP1 = HitUtil.LineEndpointFloating(mCenterPoint, ConversionHelper.DegressToRadians(mStartAngle), Radius, bool0: false);
                 SetDirty(isDirty: true);
             }
         }
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam
             set
             {
                 mEndAngle = value;
-                mP3 = HitUtil.LineEndpointFloating(mCenterPoint, ConversionHelper.DegressToRadians(mEndAngle), Radius, bool_0: false);
+                mP3 = HitUtil.LineEndpointFloating(mCenterPoint, ConversionHelper.DegressToRadians(mEndAngle), Radius, bool0: false);
                 SetDirty(isDirty: true);
             }
         }
@@ -134,9 +134,9 @@ namespace SteelsCAM.CadCam
         public Arc3Parameter(CommonEnums.eArc3Type type, UnitPoint centerPoint, double radius, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
         {
             mType = type;
-            mP1 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle), radius, bool_0: false);
-            mP3 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(endAngle), radius, bool_0: false);
-            mP2 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle + GetSweep(startAngle, endAngle, direction) / 2.0), radius, bool_0: false);
+            mP1 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle), radius, bool0: false);
+            mP3 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(endAngle), radius, bool0: false);
+            mP2 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(startAngle + GetSweep(startAngle, endAngle, direction) / 2.0), radius, bool0: false);
             UpdateArcFrom3Points();
         }
 
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
+        public static double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
         {
             double result = 360.0;
             if (start == end)

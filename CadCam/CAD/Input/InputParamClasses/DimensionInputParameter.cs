@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _Xs = value;
-                OnChange("Xs");
+                OnChange(nameof(Xs));
             }
         }
 
@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _Ys = value;
-                OnChange("Ys");
+                OnChange(nameof(Ys));
             }
         }
 
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _Xe = value;
-                OnChange("Xe");
+                OnChange(nameof(Xe));
                 OnChange("Angle");
                 OnChange("Length");
             }
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _Ye = value;
-                OnChange("Ye");
+                OnChange(nameof(Ye));
                 OnChange("Angle");
                 OnChange("Length");
             }
@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _XLocationPoint = value;
-                OnChange("XLocationPoint");
+                OnChange(nameof(XLocationPoint));
             }
         }
 
@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             set
             {
                 _YLocationPoint = value;
-                OnChange("YLocationPoint");
+                OnChange(nameof(YLocationPoint));
             }
         }
 

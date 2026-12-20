@@ -340,11 +340,11 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public TextCommandCAM(TextCommand.TextToolsCommandType textToolsCommandType_1, CommonEnums.TextMarkOperationType textMarkOperationType_1)
+        public TextCommandCAM(TextCommand.TextToolsCommandType textToolsCommandType1, CommonEnums.TextMarkOperationType textMarkOperationType1)
         {
-            CommandType = textToolsCommandType_1;
+            CommandType = textToolsCommandType1;
             CaptureSnapPoint = true;
-            OperationType = textMarkOperationType_1;
+            OperationType = textMarkOperationType1;
         }
 
         public override bool CanExecute()
@@ -403,7 +403,7 @@ namespace SteelsCAM.CadCam.Command
                 textToolInputData.YLocation = num2;
                 textToolInputData.IsPickLocationPoint = false;
                 InputParam = textToolInputData;
-                if (!await EditTextSettings(InputParam))
+                if (!await EditTextSettings(InputParam).ConfigureAwait(false))
                 {
                     return;
                 }
@@ -411,7 +411,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     if (TextMarkCommandType == TextMarkType.OnPart)
                     {
-                        await MarkPart();
+                        await MarkPart().ConfigureAwait(false);
                     }
                     else
                     {
@@ -447,7 +447,7 @@ namespace SteelsCAM.CadCam.Command
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             method_16();
-            if (!await EditTextSettings(InputParam))
+            if (!await EditTextSettings(InputParam).ConfigureAwait(false))
             {
                 return;
             }
@@ -455,7 +455,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (!(InputParam as TextToolInputData).IsPickLocationPoint)
                 {
-                    await MarkPart();
+                    await MarkPart().ConfigureAwait(false);
                     CurrentCanvas.SetCommand(new SelectCommand());
                 }
             }
@@ -486,7 +486,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            CommonEnums.ApplyOperationMode mode = await ((CamCanvas)CurrentCanvas).SelectPartScope(ApplyOperationMode);
+            CommonEnums.ApplyOperationMode mode = await ((CamCanvas)CurrentCanvas).SelectPartScope(ApplyOperationMode).ConfigureAwait(false);
             if (mode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 return;
@@ -573,7 +573,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(list, textInputParameter, unitPoint));
                     wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    wpfcamCanvas_0.AddTextMark(textmarkShape, bool_12: true);
+                    wpfcamCanvas_0.AddTextMark(textmarkShape, bool12: true);
                     wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
                 }
                 CurrentCanvas.SetCommand(new SelectCommand());
@@ -584,16 +584,16 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public void CreateAndAddRemnantTextsToCanvas(CamCanvas wpfcamCanvas_0, List<RemnantTextMarkInfo> list_0)
+        public void CreateAndAddRemnantTextsToCanvas(CamCanvas wpfcamCanvas0, List<RemnantTextMarkInfo> list0)
         {
-            if (list_0.IsNullOrEmpty())
+            if (list0.IsNullOrEmpty())
             {
                 return;
             }
             try
             {
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                foreach (RemnantTextMarkInfo item in list_0)
+                wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                foreach (RemnantTextMarkInfo item in list0)
                 {
                     List<CloseShapeTool> list = [];
                     try
@@ -624,7 +624,7 @@ namespace SteelsCAM.CadCam.Command
                         if (!list.IsNullOrEmpty())
                         {
                             TextMarkTool textmarkShape = TextMarkTool.GetTextmarkShape(new TextMarkParameters(list, item.TextInputParameter, location));
-                            wpfcamCanvas_0.AddTextMark(textmarkShape, bool_12: true);
+                            wpfcamCanvas0.AddTextMark(textmarkShape, bool12: true);
                         }
                     }
                     catch (Exception exception_)
@@ -632,7 +632,7 @@ namespace SteelsCAM.CadCam.Command
                         ExceptionHelper.LogError(exception_);
                     }
                 }
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }
             catch (Exception exception_2)
             {
@@ -666,13 +666,13 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private List<IDrawObject> method_3(UnitPoint unitPoint_1, VectorTextParam vectorTextParam_0)
+        private static List<IDrawObject> method_3(UnitPoint unitPoint_1, VectorTextParam vectorTextParam_0)
         {
             List<IDrawObject> vectorTextDrawObjs = VectorTextCommand.GetVectorTextDrawObjs(unitPoint_1, vectorTextParam_0);
-            return !vectorTextDrawObjs.Any() ? null : vectorTextDrawObjs;
+            return vectorTextDrawObjs.Count == 0 ? null : vectorTextDrawObjs;
         }
 
-        private bool method_4(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, bool bool_3)
+        private static bool method_4(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1, bool bool_3)
         {
             if (camshapeTool_0.FamilyId != camshapeTool_1.FamilyId)
             {
@@ -869,7 +869,7 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task<bool> EditTextSettings(object input)
         {
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input))
+            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input).ConfigureAwait(false))
             {
                 CurrentCanvas.SetCommand(new SelectCommand());
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Select);
@@ -880,7 +880,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_14(object object_1)
+        private static void method_14(object object_1)
         {
             if (object_1 != null && object_1 is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
             {
@@ -907,7 +907,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private VectorTextParam method_17(TextToolInputData textToolInputData_0)
+        private static VectorTextParam method_17(TextToolInputData textToolInputData_0)
         {
             if (textToolInputData_0 == null)
             {
@@ -1041,7 +1041,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            wPFCamCanvas.DeleteTextMarkShape(textMarkTool, bool_12: true);
+            wPFCamCanvas.DeleteTextMarkShape(textMarkTool, bool12: true);
             foreach (CloseShapeTool textMarkCloseShape in textMarkTool.TextMarkToolParam.TextMarkCloseShapes)
             {
                 LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(textMarkCloseShape);
@@ -1054,7 +1054,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private TextMarkTool method_19(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_1)
+        private static TextMarkTool method_19(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_1)
         {
             if (wpfcamCanvas_0.RemanantMarkingTexts.IsNullOrEmpty())
             {

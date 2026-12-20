@@ -20,9 +20,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadText();
         }
 
-        public UcRoundedCornerInputDialog(DistanceInputParam distanceInputParam_1) : this()
+        public UcRoundedCornerInputDialog(DistanceInputParam distanceInputParam1) : this()
         {
-            _DistanceInputParam = distanceInputParam_1;
+            _DistanceInputParam = distanceInputParam1;
         }
 
         private void UserControlBase_Loaded(object sender, RoutedEventArgs e)

@@ -14,13 +14,13 @@ namespace SteelsCAM.CadCam.UndoRedo
         [ProtoMember(2)]
         public int CommonCutGroupId { get; set; }
 
-        public static void SwapDictionaryValue(Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
+        public static void SwapDictionaryValue(Dictionary<string, UndoRedoPartConnectionData> dictionary0)
         {
-            if (dictionary_0 == null)
+            if (dictionary0 == null)
             {
                 return;
             }
-            foreach (KeyValuePair<string, UndoRedoPartConnectionData> item in dictionary_0)
+            foreach (KeyValuePair<string, UndoRedoPartConnectionData> item in dictionary0)
             {
                 CAMShapeTool camshape = item.Value.Camshape;
                 (item.Value.CommonCutGroupId, camshape.CommoncutGroupId) = (camshape.CommoncutGroupId, item.Value.CommonCutGroupId);

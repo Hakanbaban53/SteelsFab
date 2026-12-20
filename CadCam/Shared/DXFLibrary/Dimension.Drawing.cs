@@ -22,12 +22,12 @@ namespace DXFLibrary
             set;
         }
 
-        public Dimension(string string_5, List<IShapeParameter> list_0, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, CommonEnums.DimensionType dimensionType_1, short short_1)
-            : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string_5)
+        public Dimension(string string5, List<IShapeParameter> list0, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, CommonEnums.DimensionType dimensionType1, short short1)
+            : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string5)
         {
             System.Drawing.PointF pointF = default;
             double num = 0.0;
-            switch (dimensionType_1)
+            switch (dimensionType1)
             {
                 case CommonEnums.DimensionType.Vertical:
                     num = 90.0;
@@ -42,21 +42,21 @@ namespace DXFLibrary
             method_6(1, new Data(100, "AcDbEntity"));
             AddReplace(8, "Dimensions");
             AddData(100, "AcDbDimension");
-            AddReplace(10, pointF_12.X);
-            AddReplace(20, pointF_12.Y);
+            AddReplace(10, pointF12.X);
+            AddReplace(20, pointF12.Y);
             AddReplace(11, pointF.X);
             AddReplace(21, pointF.Y);
             AddData(100, "AcDbAlignedDimension");
-            AddReplace(13, pointF_10.X);
-            AddReplace(23, pointF_10.Y);
-            AddReplace(14, pointF_11.X);
-            AddReplace(24, pointF_11.Y);
+            AddReplace(13, pointF10.X);
+            AddReplace(23, pointF10.Y);
+            AddReplace(14, pointF11.X);
+            AddReplace(24, pointF11.Y);
             AddReplace(50, num);
-            AddReplace(62, short_1);
+            AddReplace(62, short1);
         }
-        public void SetData(CommonEnums.DimensionType dimensionType_1)
+        public void SetData(CommonEnums.DimensionType dimensionType1)
         {
-            switch (dimensionType_1)
+            switch (dimensionType1)
             {
                 case CommonEnums.DimensionType.Angular:
                     {

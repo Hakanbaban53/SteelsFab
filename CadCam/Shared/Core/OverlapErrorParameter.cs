@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void CalculatePolygonPoints(PolygonParameter polygonParameter)
+        private static void CalculatePolygonPoints(PolygonParameter polygonParameter)
         {
             int num = 360 / polygonParameter.Sides;
             UnitPoint[] array = new UnitPoint[polygonParameter.Sides];

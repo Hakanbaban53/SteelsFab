@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.Command
 
         public GenerateLXDCommand()
         {
-            CurrentFileExtension = ".LXD".ToLower()[1..];
+            CurrentFileExtension = ".LXD".ToLower(System.Globalization.CultureInfo.CurrentCulture)[1..];
         }
 
         public override void Execute()
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.Command
                     string string_1 = GenerateFileNameToSave(wpfcamCanvas_0, string_0, int_0, bool_, CurrentFileExtension, sheetInfo_0);
                     method_3(string_1, sheetInfo_0.ToolPath);
                 }
-            }, bool_0: true);
+            }, bool0: true);
             Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
@@ -242,7 +242,7 @@ namespace SteelsCAM.CadCam.Command
             streamWriter_0.WriteLine("</Polyline2D>");
         }
 
-        private void AddArc(List<LXDEntity> list, ArcParameter arc)
+        private static void AddArc(List<LXDEntity> list, ArcParameter arc)
         {
             LXDEntity lXDEntity = new(CommonEnums.eShape.Curve);
             double double_ = ConversionHelper.CalculateBulge(arc.Direction == CommonEnums.eArc3PDirection.kCW, arc.StartAngle, arc.EndAngle);
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.Command
             list.Add(lXDEntity);
         }
 
-        private void method_5(List<LXDEntity> list_0, UnitPoint unitPoint_1)
+        private static void method_5(List<LXDEntity> list_0, UnitPoint unitPoint_1)
         {
             LXDEntity lXDEntity = new(CommonEnums.eShape.Point);
             lXDEntity.AddCordinate(unitPoint_1);
@@ -267,16 +267,16 @@ namespace SteelsCAM.CadCam.Command
             return string_3;
         }
 
-        public static string GetBevelString(IBevel ibevel_0, double double_0, BevelCuttingType bevelCuttingType_0)
+        public static string GetBevelString(IBevel ibevel0, double double0, BevelCuttingType bevelCuttingType0)
         {
-            if (bevelCuttingType_0 != BevelCuttingType.Side && ibevel_0 != null)
+            if (bevelCuttingType0 != BevelCuttingType.Side && ibevel0 != null)
             {
-                double double_1 = (bevelCuttingType_0 == BevelCuttingType.Top) ? ibevel_0.TopAngle : ibevel_0.BottomAngle;
+                double double_1 = (bevelCuttingType0 == BevelCuttingType.Top) ? ibevel0.TopAngle : ibevel0.BottomAngle;
                 double_1 = BevelDAngleRange.ValidateDAngle(double_1);
                 string result = string.Empty;
-                if (ibevel_0 != null && double_1 != 0.0)
+                if (ibevel0 != null && double_1 != 0.0)
                 {
-                    double num = double_0;
+                    double num = double0;
                     double num2 = double_1;
                     string arg = (num >= 0.0) ? ("+" + num) : ("-" + Math.Abs(num));
                     string arg2 = (num2 >= 0.0) ? ("+" + num2) : ("-" + Math.Abs(num2));

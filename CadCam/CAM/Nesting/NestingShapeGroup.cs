@@ -55,9 +55,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
         }
 
-        public NestingShapeGroup(List<CAMShapeTool> list_1)
+        public NestingShapeGroup(List<CAMShapeTool> list1)
         {
-            Shapes = list_1;
+            Shapes = list1;
             double_0 = method_0();
         }
 
@@ -71,26 +71,26 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             return double_0;
         }
 
-        public NestingShapeGroup(CAMShapeTool camshapeTool_0, int int_1)
-            : this(camshapeTool_0, int_1, Configuration.GetConfiguration().DistanceBetweenShapes, new RectangleF(0.0, 0.0, Configuration.GetConfiguration().SheetWidth, Configuration.GetConfiguration().SheetHeight))
+        public NestingShapeGroup(CAMShapeTool camshapeTool0, int int1)
+            : this(camshapeTool0, int1, Configuration.GetConfiguration().DistanceBetweenShapes, new RectangleF(0.0, 0.0, Configuration.GetConfiguration().SheetWidth, Configuration.GetConfiguration().SheetHeight))
         {
         }
 
-        public NestingShapeGroup(CAMShapeTool camshapeTool_0, int int_1, double double_1, RectangleF rectangleF_0)
+        public NestingShapeGroup(CAMShapeTool camshapeTool0, int int1, double double1, RectangleF rectangleF0)
         {
-            Shapes = [camshapeTool_0];
+            Shapes = [camshapeTool0];
             double_0 = method_0();
-            PossibleQuantity = int_1;
+            PossibleQuantity = int1;
         }
 
-        public void CreatePair(double double_1, RectangleF rectangleF_0, CancellationToken cancellationToken_0)
+        public void CreatePair(double double1, RectangleF rectangleF0, CancellationToken cancellationToken0)
         {
             if (!IsPairCreated)
             {
                 IsPairCreated = true;
                 if (PossibleQuantity > 1)
                 {
-                    Shapes = NestingHelper.GetCamshapePair(Shapes[0], double_1, rectangleF_0, PossibleQuantity, cancellationToken_0);
+                    Shapes = NestingHelper.GetCamshapePair(Shapes[0], double1, rectangleF0, PossibleQuantity, cancellationToken0);
                     double_0 = method_0();
                 }
             }

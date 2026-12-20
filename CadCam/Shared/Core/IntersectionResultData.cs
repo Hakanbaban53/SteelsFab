@@ -21,10 +21,10 @@ namespace SteelsCAM.CadCam
             private set;
         }
 
-        public IntersectionResultData(CollisionStatus collisionStatus_1, List<UnitPoint> list_1)
+        public IntersectionResultData(CollisionStatus collisionStatus1, List<UnitPoint> list1)
         {
-            CollisionStatus = collisionStatus_1;
-            IntersectionPoints = list_1;
+            CollisionStatus = collisionStatus1;
+            IntersectionPoints = list1;
         }
     }
 }

@@ -490,7 +490,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private ICanvasLayer method_0(List<IDrawObject> list_3)
+        private static ICanvasLayer method_0(List<IDrawObject> list_3)
         {
             IDrawObject drawObject = list_3.FirstOrDefault();
             if (drawObject != null)
@@ -523,7 +523,7 @@ namespace SteelsCAM.CadCam
         {
             lock (this)
             {
-                if (lstDrawObjs.Count() == 0)
+                if (!lstDrawObjs.Any())
                 {
                     return;
                 }
@@ -536,13 +536,13 @@ namespace SteelsCAM.CadCam
                         if (canvasLayer.Objects.Contains(lstDrawObj))
                         {
                             canvasLayer.DeleteObject(lstDrawObj);
-                            if (!dictionary.ContainsKey(canvasLayer))
+                            if (!dictionary.TryGetValue(canvasLayer, out List<IDrawObject>? value))
                             {
                                 dictionary.Add(canvasLayer, [lstDrawObj]);
                             }
                             else
                             {
-                                dictionary[canvasLayer].Add(lstDrawObj);
+                                value.Add(lstDrawObj);
                             }
                             flag = true;
                             break;
@@ -555,7 +555,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (flag && _undoBuffer.CanCapture)
                 {
-                    UndoRedoRemove iundoRedoBase_ = (lstLeads.Count() > 0) ? new UndoRedoRemove(dictionary, [.. lstLeads]) : new UndoRedoRemove(dictionary);
+                    UndoRedoRemove iundoRedoBase_ = (lstLeads.Any()) ? new UndoRedoRemove(dictionary, [.. lstLeads]) : new UndoRedoRemove(dictionary);
                     _undoBuffer.AddCommand(iundoRedoBase_);
                 }
                 method_10();
@@ -576,7 +576,7 @@ namespace SteelsCAM.CadCam
                 }
                 BackgroundLayer.DeleteAll();
                 method_10();
-                if (_undoBuffer.CanCapture && ActiveLayer.Objects.Count() > 0)
+                if (_undoBuffer.CanCapture && ActiveLayer.Objects.Any())
                 {
                     _undoBuffer.AddCommand(new UndoRedoRemove(ActiveLayer, [.. ActiveLayer.Objects]));
                 }
@@ -677,9 +677,9 @@ namespace SteelsCAM.CadCam
             });
         }
 
-        public bool IsObjectSelected(IDrawObject idrawObject_1)
+        public bool IsObjectSelected(IDrawObject idrawObject1)
         {
-            return dictionary_0.ContainsKey(idrawObject_1);
+            return dictionary_0.ContainsKey(idrawObject1);
         }
 
         public override void AddAllToSelectedObjectList()
@@ -907,7 +907,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private List<IDrawObject> method_3(UnitPoint unitPoint_0, ICanvasLayer icanvasLayer_9, double double_0 = 0.0)
+        private static List<IDrawObject> method_3(UnitPoint unitPoint_0, ICanvasLayer icanvasLayer_9, double double_0 = 0.0)
         {
             IEnumerable<RTreeNode> ienumerable_ = icanvasLayer_9.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, double_0);
             return RTreeHelper.ExtractIDrawObjects(ienumerable_);
@@ -981,7 +981,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private bool method_4(IDrawObject idrawObject_1)
+        private static bool method_4(IDrawObject idrawObject_1)
         {
             return idrawObject_1.OperationMode.Mode != CommonEnums.eOperationMode.Loop;
         }
@@ -1010,7 +1010,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private List<IDrawObject> method_6(ICanvasLayer icanvasLayer_9, RectangleF rectangleF_0, CommonEnums.SelectionRectangleType selectionRectangleType_0, bool bool_0)
+        private static List<IDrawObject> method_6(ICanvasLayer icanvasLayer_9, RectangleF rectangleF_0, CommonEnums.SelectionRectangleType selectionRectangleType_0, bool bool_0)
         {
             List<IDrawObject> list = [];
             Envelope envelope_ = new(rectangleF_0.X, rectangleF_0.Y, rectangleF_0.Right, rectangleF_0.Bottom);
@@ -1177,7 +1177,7 @@ namespace SteelsCAM.CadCam
 
         public override void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.eFlipType flipType)
         {
-            if (_undoBuffer.CanCapture && lstShapeIds.Count() > 0)
+            if (_undoBuffer.CanCapture && lstShapeIds.Any())
             {
                 _undoBuffer.AddCommand(new UndoRedoMirror(lstShapeIds, flipType));
             }

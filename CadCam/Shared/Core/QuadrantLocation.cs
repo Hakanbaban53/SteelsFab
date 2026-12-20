@@ -28,14 +28,14 @@ namespace SteelsCAM.CadCam
             private set;
         }
 
-        public QuadrantLocation(int int_2, int int_3)
+        public QuadrantLocation(int int2, int int3)
         {
-            Row = int_2;
-            Column = int_3;
-            Key = method_0(int_2, int_3);
+            Row = int2;
+            Column = int3;
+            Key = method_0(int2, int3);
         }
 
-        private string method_0(int int_2, int int_3)
+        private static string method_0(int int_2, int int_3)
         {
             return int_2 >= 0 && int_3 >= 0 ? $"{int_2}-{int_3}" : string.Empty;
         }

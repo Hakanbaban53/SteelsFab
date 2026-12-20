@@ -16,9 +16,9 @@ using Vector3 = System.Numerics.Vector3;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationController
+    internal partial class SimulationController : IDisposable
     {
-        public enum NavigationMode
+        internal enum NavigationMode
         {
             Normal,
             Next,
@@ -74,7 +74,7 @@ namespace SteelsCAM.Simulator
         public double TorchScale { get; set; } = 210.09 * configuration_0.SimulationUnitScale;
         public double TorchBeamDiameter { get; set; } = .0045 * configuration_0.SimulationUnitScale;
 
-        public double UnitScale => configuration_0.SimulationUnitScale;
+        public static double UnitScale => configuration_0.SimulationUnitScale;
 
         private double torchAzimuth;
         private double torchTilt;
@@ -521,7 +521,7 @@ namespace SteelsCAM.Simulator
         private static double smethod_24(string string_1)
         {
             double result = 0.0;
-            switch (string_1.Trim().ToUpper())
+            switch (string_1.Trim().ToUpper(System.Globalization.CultureInfo.CurrentCulture))
             {
                 case "PLASMA":
                 case "PLASMA 400AMP":
@@ -678,7 +678,10 @@ namespace SteelsCAM.Simulator
             }
         }
 
-
+        public void Dispose()
+        {
+            throw new NotImplementedException();
+        }
     }
 
     internal sealed class SimulationPalette

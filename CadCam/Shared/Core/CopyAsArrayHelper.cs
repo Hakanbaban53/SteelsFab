@@ -8,7 +8,7 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class CopyAsArrayHelper
+    public static class CopyAsArrayHelper
     {
         [CompilerGenerated]
         private sealed class Class1497
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam
 
         private static void smethod_0(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
         {
-            closeShapeTool_0.MoveShape(unitPoint_0, bool_0: true);
+            closeShapeTool_0.MoveShape(unitPoint_0, bool0: true);
             closeShapeTool_0.UpdateMeasurementsAndLocation();
             closeShapeTool_0.BottomBevelCloseShape?.UpdateMeasurementsAndLocation();
         }
@@ -44,21 +44,21 @@ namespace SteelsCAM.CadCam
             return ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray(list_0, list_1);
         }
 
-        public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable_0, RectangleF rectangleF_0, Action action_0 = null)
+        public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
             double double_0 = configuration.DistanceBetweenShapes;
-            List<CloseShapeTool> list = [.. ienumerable_0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
+            List<CloseShapeTool> list = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
             bool bool_0 = list.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
-            List<CloseShapeTool> list2 = [.. ienumerable_0.Select(camshapeTool_0 =>
+            List<CloseShapeTool> list2 = [.. ienumerable0.Select(camshapeTool_0 =>
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool_0: true);
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true);
                 if (bool_0 && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
                 {
-                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool_3: false);
+                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
                 }
                 return closeShapeTool;
             })];
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_1 = default;
             for (int num = 0; num < list4.Count; num++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 double num2 = rectangleF.Top - list4[num];
                 if (!(num2 < 1.0))
                 {
@@ -124,10 +124,10 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_2 = default;
             for (int num5 = 0; num5 < num4; num5++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 ref UnitPoint reference3 = ref unitPoint_2;
                 reference3 = new UnitPoint(0.0, num3 * num5);
-                List<CAMShapeTool> list7 = [.. ienumerable_0.Select(camshapeTool_0 => camshapeTool_0.Clone() as CAMShapeTool)];
+                List<CAMShapeTool> list7 = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.Clone() as CAMShapeTool)];
                 list7.ForEach(camshapeTool_0 =>
                 {
                     smethod_0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_2);
@@ -139,7 +139,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_3 = RectangleHelper.RectangleCenterPoint(rectangleF_2);
             list5.ForEach(closeShapeTool_0 =>
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 closeShapeTool_0.RotateShape(90.0, unitPoint_3);
                 if (bool_0 && closeShapeTool_0.BottomBevelCloseShape != null)
                 {
@@ -149,12 +149,12 @@ namespace SteelsCAM.CadCam
             rectangleF_2 = smethod_7(list5, bool_0);
             List<CloseShapeTool> list8 = [.. list6.Select(camshapeTool_0 =>
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool_0: true);
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true);
                 if (bool_0 && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
                 {
-                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool_3: false);
+                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
                 }
                 return closeShapeTool;
             })];
@@ -184,7 +184,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_4 = default;
             for (int num6 = 0; num6 < list4.Count; num6++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 double num7 = rectangleF2.Top - list4[num6];
                 if (!(num7 < 1.0))
                 {
@@ -215,24 +215,24 @@ namespace SteelsCAM.CadCam
             return new SizeF(num8, num3);
         }
 
-        public static SizeF GetSizeForCopyAsArrayCommand(IEnumerable<CAMShapeTool> ienumerable_0, RectangleF rectangleF_0, Action action_0 = null)
+        public static SizeF GetSizeForCopyAsArrayCommand(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
             double double_ = configuration.DistanceBetweenShapes / 2.0 - 0.1 * CommonConstants.MMScan;
-            List<CloseShapeTool> source = [.. ienumerable_0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
+            List<CloseShapeTool> source = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
             bool bool_0 = source.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
             List<CloseShapeTool> list = [];
             List<CloseShapeTool> list2 = [];
             List<CloseShapeTool> list3 = [];
-            foreach (CAMShapeTool item2 in ienumerable_0)
+            foreach (CAMShapeTool item2 in ienumerable0)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)item2.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_, bool_0: true);
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_, bool0: true);
                 if (bool_0 && item2.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
                 {
-                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_, bool_3: false);
+                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_, bool3: false);
                 }
                 list.Add(closeShapeTool);
                 CloseShapeTool item = (CloseShapeTool)closeShapeTool.Clone();
@@ -266,7 +266,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_1 = default;
             for (int num = 0; num < list5.Count; num++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 double num2 = rectangleF.Top - list5[num];
                 if (!(num2 < 1.0))
                 {
@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_2 = default;
             for (int num5 = 0; num5 < num4; num5++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 ref UnitPoint reference3 = ref unitPoint_2;
                 reference3 = new UnitPoint(0.0, num3 * num5);
                 list6 = [.. list.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone())];
@@ -313,7 +313,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_3 = RectangleHelper.RectangleCenterPoint(rectangleF_2);
             list6.ForEach(closeShapeTool_0 =>
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 closeShapeTool_0.RotateShape(90.0, unitPoint_3);
                 closeShapeTool_0.ForceUpdate();
                 if (bool_0 && closeShapeTool_0.BottomBevelCloseShape != null)
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam
             rectangleF_2 = smethod_7(list6, bool_0);
             list3 = [.. list6.Select(closeShapeTool_0 =>
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 return (CloseShapeTool)closeShapeTool_0.Clone();
             })];
             RectangleF rectangleF2 = smethod_7(list3, bool_0);
@@ -354,7 +354,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_4 = default;
             for (int num6 = 0; num6 < list5.Count; num6++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 double num7 = rectangleF2.Top - list5[num6];
                 if (!(num7 < 1.0))
                 {
@@ -387,21 +387,21 @@ namespace SteelsCAM.CadCam
             return new SizeF(num8, num3);
         }
 
-        public static SizeF GetSizeForCopyAsArraySingleRow(IEnumerable<CAMShapeTool> ienumerable_0, RectangleF rectangleF_0, Action action_0 = null)
+        public static SizeF GetSizeForCopyAsArraySingleRow(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
             double double_0 = configuration.DistanceBetweenShapes - 0.1 * CommonConstants.MMScan;
-            List<CloseShapeTool> list = [.. ienumerable_0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
+            List<CloseShapeTool> list = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer)];
             bool bool_0 = list.Any(closeShapeTool_0 => BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom));
-            List<CloseShapeTool> list2 = [.. ienumerable_0.Select(camshapeTool_0 =>
+            List<CloseShapeTool> list2 = [.. ienumerable0.Select(camshapeTool_0 =>
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool_0: true);
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true);
                 if (bool_0 && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
                 {
-                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool_3: false);
+                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
                 }
                 return closeShapeTool;
             })];
@@ -433,7 +433,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_1 = default;
             for (int num = 0; num < list4.Count; num++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 double num2 = rectangleF.Top - list4[num];
                 if (!(num2 < 1.0))
                 {
@@ -467,10 +467,10 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_2 = default;
             for (int num5 = 0; num5 < num4; num5++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 ref UnitPoint reference3 = ref unitPoint_2;
                 reference3 = new UnitPoint(0.0, num3 * num5);
-                List<CAMShapeTool> list7 = [.. ienumerable_0.Select(camshapeTool_0 => camshapeTool_0.Clone() as CAMShapeTool)];
+                List<CAMShapeTool> list7 = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.Clone() as CAMShapeTool)];
                 list7.ForEach(camshapeTool_0 =>
                 {
                     smethod_0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_2);
@@ -482,7 +482,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_3 = RectangleHelper.RectangleCenterPoint(rectangleF_2);
             list5.ForEach(closeShapeTool_0 =>
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 closeShapeTool_0.RotateShape(90.0, unitPoint_3);
                 closeShapeTool_0.ForceUpdate();
                 if (bool_0 && closeShapeTool_0.BottomBevelCloseShape != null)
@@ -494,12 +494,12 @@ namespace SteelsCAM.CadCam
             rectangleF_2 = smethod_7(list5, bool_0);
             List<CloseShapeTool> list8 = [.. list6.Select(camshapeTool_0 =>
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
-                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool_0: true);
+                CloseShapeTool closeShapeTool = cAMShapeTool.OffsetPart(double_0, bool0: true);
                 if (bool_0 && camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape != null)
                 {
-                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool_3: false);
+                    BevelOffset.OffsetBevelCloseShape(closeShapeTool, BevelCuttingType.Bottom, double_0, bool3: false);
                 }
                 return closeShapeTool;
             })];
@@ -529,7 +529,7 @@ namespace SteelsCAM.CadCam
             UnitPoint unitPoint_4 = default;
             for (int num6 = 0; num6 < list4.Count; num6++)
             {
-                action_0?.Invoke();
+                action0?.Invoke();
                 double num7 = rectangleF2.Top - list4[num6];
                 if (!(num7 < 1.0))
                 {

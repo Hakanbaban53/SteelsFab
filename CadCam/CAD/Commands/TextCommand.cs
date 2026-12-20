@@ -35,14 +35,14 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public TextCommand(TextToolsCommandType textToolsCommandType_1)
+        public TextCommand(TextToolsCommandType textToolsCommandType1)
         {
-            CommandType = textToolsCommandType_1;
+            CommandType = textToolsCommandType1;
             CaptureSnapPoint = true;
         }
 
-        public TextCommand(TextToolsCommandType textToolsCommandType_1, TextTool textTool_1)
-            : this(textToolsCommandType_1)
+        public TextCommand(TextToolsCommandType textToolsCommandType1, TextTool textTool1)
+            : this(textToolsCommandType1)
         {
         }
 
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.Command
             editingSettings = true;
             try
             {
-                await StartText();
+                await StartText().ConfigureAwait(false);
             }
             finally
             {
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCanvas.DataModel.SelectedObjects.Count() == 1 && CurrentCanvas.DataModel.SelectedObjects.First() is TextTool)
             {
-                await EditSelectedText();
+                await EditSelectedText().ConfigureAwait(false);
                 if (CurrentCanvas.CurrentCommand == this)
                 {
                     CurrentCanvas.SetCommand(new SelectCommand());
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.Command
             _ = CommandType;
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             method_5();
-            if (!await EditTextSettings(InputParam))
+            if (!await EditTextSettings(InputParam).ConfigureAwait(false))
             {
                 return;
             }
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task<bool> EditTextSettings(object input)
         {
-            bool accepted = await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input);
+            bool accepted = await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input).ConfigureAwait(false);
             if (CurrentCanvas.CurrentCommand != this)
             {
                 return false;
@@ -248,7 +248,7 @@ namespace SteelsCAM.CadCam.Command
                 SkewAngle = textTool.TextParam.ObliqueAngle
             };
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            if (!await EditTextSettings(textToolInputData))
+            if (!await EditTextSettings(textToolInputData).ConfigureAwait(false))
             {
                 return;
             }
@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private VectorTextParam method_8(TextToolInputData textToolInputData_0)
+        private static VectorTextParam method_8(TextToolInputData textToolInputData_0)
         {
             if (textToolInputData_0 == null)
             {
@@ -319,7 +319,7 @@ namespace SteelsCAM.CadCam.Command
             return vectorTextParam;
         }
 
-        private void method_9(object object_1)
+        private static void method_9(object object_1)
         {
             if (object_1 != null && object_1 is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
             {

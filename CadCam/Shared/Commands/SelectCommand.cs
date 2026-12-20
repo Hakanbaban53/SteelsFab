@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.Command
             ParentCommand = null;
         }
 
-        public SelectCommand(CommonCanvas wpfcommonCanvas_2)
+        public SelectCommand(CommonCanvas wpfcommonCanvas2)
         {
             CurrentOperationStatus = CommandEnums.CommandStatus.Select;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Select;
@@ -160,7 +160,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     IDrawObject drawObject = CurrentCanvas.DataModel.SelectedObjects.First();
                     string_ = string.Empty;
-                    empty = (drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : (drawObject as PolyLineTool).GetInfoAsString(bool_0: false);
+                    empty = (drawObject.ObjectType != CommonEnums.eShape.PolyLine) ? drawObject.GetInfoAsString() : (drawObject as PolyLineTool).GetInfoAsString(bool0: false);
                 }
             }
             CurrentCanvas.SetStatusBarMessage(string_, empty);
@@ -410,7 +410,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 Envelope envelope = new(rectangleF_0.X, rectangleF_0.Y, rectangleF_0.Right, rectangleF_0.Bottom);
                 Envelope envelope2 = drawObject.GetEnvelope();
-                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelopeForSelection(drawObject, envelope, bool_0: true) || envelope.method_1(envelope2))
+                if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelopeForSelection(drawObject, envelope, bool0: true) || envelope.method_1(envelope2))
                 {
                     if (!((DataModel)CurrentCanvas.DataModel).IsObjectSelected(drawObject))
                     {
@@ -614,7 +614,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private bool method_17(IDrawObject idrawObject_0)
+        private static bool method_17(IDrawObject idrawObject_0)
         {
             return idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Loop && (!LeadHelper.HasMicroJoint(idrawObject_0) || LeadHelper.IsBevelMicroJoint(idrawObject_0));
         }
@@ -722,7 +722,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private bool method_22(IDrawObject idrawObject_0)
+        private static bool method_22(IDrawObject idrawObject_0)
         {
             if (idrawObject_0 == null)
             {

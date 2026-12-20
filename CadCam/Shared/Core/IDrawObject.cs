@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam
             return prefix + "_" + HashManager.Instance.Compute(uniqueId);
         }
 
-        private string GenerateNewID()
+        private static string GenerateNewID()
         {
             string uniqueId = GetUniqueId();
             return HashManager.Instance.Compute(uniqueId);
@@ -259,7 +259,7 @@ namespace SteelsCAM.CadCam
             markingGroupId = GenerateNewID();
         }
 
-        protected string GetMarkgroupIdInCommentFormat(string mGroupId)
+        protected static string GetMarkgroupIdInCommentFormat(string mGroupId)
         {
             return string.IsNullOrEmpty(mGroupId) ? string.Empty : string.Format("{0}|{1}", "MarkGroupId", mGroupId);
         }
@@ -345,10 +345,10 @@ namespace SteelsCAM.CadCam
 
         public virtual void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. ShapeParam.Points], IsCloseShape);
+            Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. ShapeParam.Points], IsCloseShape);
         }
 
-        protected bool CanDrawCADSnapPoints(CadCanvas cadCanvas)
+        protected static bool CanDrawCADSnapPoints(CadCanvas cadCanvas)
         {
             if (!cadCanvas.IsAnySnapPointActive)
             {

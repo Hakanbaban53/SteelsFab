@@ -21,9 +21,9 @@ namespace SteelsCAM.CadCam
             protected set;
         }
 
-        protected ErrorToolData(ErrorToolType errorToolType_1)
+        protected ErrorToolData(ErrorToolType errorToolType1)
         {
-            Type = errorToolType_1;
+            Type = errorToolType1;
             ShapesToCheck = [];
         }
     }

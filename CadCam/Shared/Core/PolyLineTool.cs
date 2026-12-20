@@ -54,14 +54,14 @@ namespace SteelsCAM.CadCam
             ShapeParam = new PolyLineParameter(unitPoint_0);
         }
 
-        public static PolyLineTool GetPolyLine(PolyLineParameter polyLineParameter_0)
+        public static PolyLineTool GetPolyLine(PolyLineParameter polyLineParameter0)
         {
-            return new PolyLineTool(polyLineParameter_0);
+            return new PolyLineTool(polyLineParameter0);
         }
 
-        public static PolyLineTool GetPolyLine(UnitPoint[] unitPoint_0)
+        public static PolyLineTool GetPolyLine(UnitPoint[] unitPoint0)
         {
-            return new PolyLineTool(unitPoint_0);
+            return new PolyLineTool(unitPoint0);
         }
 
         protected override IDrawObject CloneMembers()
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, PolyLineParam.PolylinePoints, closed: false);
+            Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, PolyLineParam.PolylinePoints, closed: false);
         }
 
         public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam
             return text;
         }
 
-        public string GetInfoAsString(bool bool_0)
+        public string GetInfoAsString(bool bool0)
         {
             string text = CustomResourceManager.GetUIMessage("POLY_LINE") + ":";
             List<UnitPoint> list = [.. PolyLineParam.PolylinePoints];
@@ -200,7 +200,7 @@ namespace SteelsCAM.CadCam
             return polyLine;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             UnitPoint[] points = PolyLineParam.Points;
             UnitPoint[] array = points;
@@ -348,31 +348,31 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public static List<IDrawObject> GetLines(IEnumerable<UnitPoint> ienumerable_0)
+        public static List<IDrawObject> GetLines(IEnumerable<UnitPoint> ienumerable0)
         {
-            return GetLines([.. ienumerable_0]);
+            return GetLines([.. ienumerable0]);
         }
 
-        public static List<IDrawObject> GetLines(UnitPoint[] unitPoint_0)
+        public static List<IDrawObject> GetLines(UnitPoint[] unitPoint0)
         {
             List<IDrawObject> list = [];
-            if (unitPoint_0.Length < 2)
+            if (unitPoint0.Length < 2)
             {
                 return list;
             }
-            for (int i = 1; i < unitPoint_0.Length; i++)
+            for (int i = 1; i < unitPoint0.Length; i++)
             {
-                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint_0[i - 1], unitPoint_0[i])));
+                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0[i - 1], unitPoint0[i])));
             }
             return list;
         }
 
-        public static List<IDrawObject> GetLines(UnitPoint[] unitPoint_0, bool bool_0)
+        public static List<IDrawObject> GetLines(UnitPoint[] unitPoint0, bool bool0)
         {
-            List<IDrawObject> lines = GetLines(unitPoint_0);
-            UnitPoint p = unitPoint_0.Last();
-            UnitPoint unitPoint = unitPoint_0.First();
-            if (bool_0 && !p.IsEqual(unitPoint))
+            List<IDrawObject> lines = GetLines(unitPoint0);
+            UnitPoint p = unitPoint0.Last();
+            UnitPoint unitPoint = unitPoint0.First();
+            if (bool0 && !p.IsEqual(unitPoint))
             {
                 lines.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, unitPoint)));
             }

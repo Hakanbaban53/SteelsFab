@@ -3,7 +3,7 @@ using Avalonia.Controls;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationHeader : UserControl
+    internal partial class SimulationHeader : UserControl
     {
         public SimulationHeader()
         {

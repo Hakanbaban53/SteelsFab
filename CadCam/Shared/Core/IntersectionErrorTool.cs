@@ -9,9 +9,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public static IntersectionErrorTool GetErrorTool(IntersectionErrorParameter intersectionErrorParameter_0)
+        public static IntersectionErrorTool GetErrorTool(IntersectionErrorParameter intersectionErrorParameter0)
         {
-            return new IntersectionErrorTool(intersectionErrorParameter_0);
+            return new IntersectionErrorTool(intersectionErrorParameter0);
         }
 
         protected override IDrawObject CloneMembers()

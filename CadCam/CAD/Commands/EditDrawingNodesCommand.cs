@@ -100,10 +100,10 @@ namespace SteelsCAM.CadCam.Command
             CanCompleteExecution = true;
         }
 
-        public EditDrawingNodesCommand(UcDrawingInputControlBase ucDrawingInputControlBase_1)
+        public EditDrawingNodesCommand(UcDrawingInputControlBase ucDrawingInputControlBase1)
             : this()
         {
-            ucDrawingInputControlBase_0 = ucDrawingInputControlBase_1;
+            ucDrawingInputControlBase_0 = ucDrawingInputControlBase1;
         }
 
         public override void Execute()
@@ -561,7 +561,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 method_14();
             }
-            UpdateGuideLine(bool_3: false, MousePoint);
+            UpdateGuideLine(bool3: false, MousePoint);
             CurrentCanvas.SetStatusBarMessage(CurrentCanvas.NewDrawingObject.GetInfoAsString());
             CurrentCanvas.DoInvalidate();
         }
@@ -675,7 +675,7 @@ namespace SteelsCAM.CadCam.Command
             method_22(class997_1);
         }
 
-        private void method_22(Class997 class997_1)
+        private static void method_22(Class997 class997_1)
         {
             if (class997_1 != null)
             {
@@ -699,7 +699,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.HideDrawingInputControl?.Invoke();
         }
 
-        private bool method_25(CommonEnums.eShape eShape_0)
+        private static bool method_25(CommonEnums.eShape eShape_0)
         {
             return eShape_0 != CommonEnums.eShape.JoinTool;
         }
@@ -804,9 +804,9 @@ namespace SteelsCAM.CadCam.Command
                     continue;
                 }
                 bool flag;
-                if (!(flag = ShapeHelper.IsObjectConnected(unitPoint_1, drawObject, bool_0: false)))
+                if (!(flag = ShapeHelper.IsObjectConnected(unitPoint_1, drawObject, bool0: false)))
                 {
-                    flag = ShapeHelper.IsObjectConnected(unitPoint_1, drawObject, bool_0: true);
+                    flag = ShapeHelper.IsObjectConnected(unitPoint_1, drawObject, bool0: true);
                 }
                 if (flag)
                 {
@@ -835,7 +835,7 @@ namespace SteelsCAM.CadCam.Command
             return unitPoint_1;
         }
 
-        private CommonEnums.DrawingObjectPointType method_31(UnitPoint unitPoint_1, IDrawObject idrawObject_0)
+        private static CommonEnums.DrawingObjectPointType method_31(UnitPoint unitPoint_1, IDrawObject idrawObject_0)
         {
             if (ShapeHelper.smethod_66(idrawObject_0, unitPoint_1))
             {
@@ -846,7 +846,7 @@ namespace SteelsCAM.CadCam.Command
                 : CommonEnums.DrawingObjectPointType.MidPoint;
         }
 
-        private bool method_32(CommonEnums.eShape eShape_0)
+        private static bool method_32(CommonEnums.eShape eShape_0)
         {
             return eShape_0 switch
             {
@@ -855,13 +855,13 @@ namespace SteelsCAM.CadCam.Command
             };
         }
 
-        private List<IDrawObject> method_33(IDrawObject idrawObject_0)
+        private static List<IDrawObject> method_33(IDrawObject idrawObject_0)
         {
             CommonEnums.eShape objectType = idrawObject_0.ObjectType;
             return objectType == CommonEnums.eShape.JoinTool ? [.. (idrawObject_0.ShapeParam as JointToolParameter).DrawingObjects] : null;
         }
 
-        private ArcParameter GetUpdatedArcParameter(CommonEnums.DrawingObjectPointType pointToUpdate, UnitPoint newPoint, ArcParameter arcParameter)
+        private static ArcParameter GetUpdatedArcParameter(CommonEnums.DrawingObjectPointType pointToUpdate, UnitPoint newPoint, ArcParameter arcParameter)
         {
             UnitPoint p = UnitPoint.Empty;
             UnitPoint p2 = UnitPoint.Empty;

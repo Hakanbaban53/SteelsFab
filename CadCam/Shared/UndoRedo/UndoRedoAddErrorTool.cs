@@ -7,16 +7,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoAddErrorTool(ICanvasLayer icanvasLayer_0, IEnumerable<IDrawObject> ienumerable_0) : IUndoRedoBase
+    public class UndoRedoAddErrorTool(ICanvasLayer icanvasLayer0, IEnumerable<IDrawObject> ienumerable0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private readonly List<string> _ErrorToolIds = [.. ienumerable_0.Select(idrawObject_0 => idrawObject_0.Id)];
+        private readonly List<string> _ErrorToolIds = [.. ienumerable0.Select(idrawObject_0 => idrawObject_0.Id)];
 
         [ProtoMember(2, AsReference = true)]
         private List<IDrawObject> _ErrorTools = [];
 
         [ProtoMember(3, AsReference = true)]
-        private readonly ICanvasLayer _CanvasLayer = icanvasLayer_0;
+        private readonly ICanvasLayer _CanvasLayer = icanvasLayer0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 _ErrorTools.Clear();
                 _ErrorToolIds.ForEach(string_0 =>
                 {
-                    IDrawObject drawObject = _CanvasLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCulture));
+                    IDrawObject drawObject = _CanvasLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(string_0, StringComparison.Ordinal));
                     if (drawObject != null)
                     {
                         _ErrorTools.Add(drawObject);

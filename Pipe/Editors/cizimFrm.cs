@@ -13,7 +13,7 @@ using static SteelsCAM.Pipe.PipeEditorText;
 
 namespace SteelsCAM.Pipe
 {
-    internal sealed class cizimFrm : UserControl
+    internal sealed class cizimFrm : UserControl, IDisposable
     {
         private readonly int secim;
         private readonly Func<PipeBranchEditor, Task> editBranches;
@@ -213,7 +213,7 @@ namespace SteelsCAM.Pipe
         private async void button7_Click(object sender, RoutedEventArgs e)
         {
             PipeBranchEditor editor = new(radialPipeList.Cast<VesselRadialPipes>());
-            await editBranches(editor);
+            await editBranches(editor).ConfigureAwait(false);
             if (editor.Branches is not { } branches)
             {
                 return;
@@ -222,6 +222,11 @@ namespace SteelsCAM.Pipe
             radialPipeList = new ArrayList(branches);
             development.SetOutdated(true);
             button1_Click(sender, e);
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -12,12 +12,12 @@ namespace SteelsCAM.CadCam
     public static class SerializationHelper
     {
 
-        public static bool ProtoSerialize<T>(T gparam_0, string string_0)
+        public static bool ProtoSerialize<T>(T gparam0, string string0)
         {
             try
             {
-                using FileStream fileStream = new(string_0, FileMode.Create, FileAccess.Write, FileShare.Read);
-                ProtobufDrawingFile.Write(fileStream, gparam_0);
+                using FileStream fileStream = new(string0, FileMode.Create, FileAccess.Write, FileShare.Read);
+                ProtobufDrawingFile.Write(fileStream, gparam0);
                 fileStream.Close();
             }
             catch (Exception exception_)
@@ -28,12 +28,12 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static T ProtoDeserialize<T>(string string_0, FileMode fileMode_0 = FileMode.Open, FileAccess fileAccess_0 = FileAccess.Read, FileShare fileShare_0 = FileShare.Read)
+        public static T ProtoDeserialize<T>(string string0, FileMode fileMode0 = FileMode.Open, FileAccess fileAccess0 = FileAccess.Read, FileShare fileShare0 = FileShare.Read)
         {
             T result = default;
             try
             {
-                using FileStream fileStream = File.Open(string_0, fileMode_0, fileAccess_0, fileShare_0);
+                using FileStream fileStream = File.Open(string0, fileMode0, fileAccess0, fileShare0);
                 if (fileStream.Length == 0L)
                 {
                     fileStream.Close();
@@ -66,13 +66,13 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static bool XmlSerialize<T>(T gparam_0, string string_0)
+        public static bool XmlSerialize<T>(T gparam0, string string0)
         {
             try
             {
                 XmlSerializer xmlSerializer = new(typeof(T));
-                using FileStream stream = File.Create(string_0);
-                xmlSerializer.Serialize(stream, gparam_0);
+                using FileStream stream = File.Create(string0);
+                xmlSerializer.Serialize(stream, gparam0);
             }
             catch (Exception exception_)
             {
@@ -82,12 +82,12 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public static T XmlDeserialize<T>(string string_0) where T : class
+        public static T XmlDeserialize<T>(string string0) where T : class
         {
             try
             {
                 XmlSerializer xmlSerializer = new(typeof(T));
-                using FileStream stream = File.OpenRead(string_0);
+                using FileStream stream = File.OpenRead(string0);
                 return (T)xmlSerializer.Deserialize(stream);
             }
             catch (Exception exception_)

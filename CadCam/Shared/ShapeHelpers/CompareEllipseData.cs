@@ -20,11 +20,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             set;
         }
 
-        public CompareEllipseData(IDrawObject idrawObject_1, int int_1, double double_2, double double_3)
-            : base(idrawObject_1, int_1)
+        public CompareEllipseData(IDrawObject idrawObject1, int int1, double double2, double double3)
+            : base(idrawObject1, int1)
         {
-            XRadius = double_2;
-            YRadius = double_3;
+            XRadius = double2;
+            YRadius = double3;
         }
     }
 }

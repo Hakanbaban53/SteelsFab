@@ -25,7 +25,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class StandardPartGallery : UserControl
+    internal partial class StandardPartGallery : UserControl
     {
         private readonly List<AddPartDataGrid> addedParts = [];
         private readonly StandardPartWindowMode mode;
@@ -63,7 +63,7 @@ namespace SteelsCAM.Desktop
             Window owner = (Window)TopLevel.GetTopLevel(view);
             FrmMessageBoxExtended dialog = new(message, title, buttons, icon);
             DialogHelper.FitToWorkingArea(owner, dialog);
-            await dialog.ShowDialog(owner);
+            await dialog.ShowDialog(owner).ConfigureAwait(false);
         }
 
         internal Task ShowInWindow(Window owner)
@@ -95,7 +95,7 @@ namespace SteelsCAM.Desktop
             DialogHelper.ApplyDialogResources(window);
             subscribeToFinish(window.Close);
             DialogHelper.FitToWorkingArea(owner, window);
-            await window.ShowDialog(owner);
+            await window.ShowDialog(owner).ConfigureAwait(false);
         }
 
         private void LoadCards()
@@ -156,7 +156,7 @@ namespace SteelsCAM.Desktop
         {
             UcStandardPartInfo card = (UcStandardPartInfo)sender;
             _ = card.Focus(NavigationMethod.Pointer);
-            await EditPart(card);
+            await EditPart(card).ConfigureAwait(false);
         }
 
         private async void CardKeyDown(object sender, KeyEventArgs e)
@@ -167,7 +167,7 @@ namespace SteelsCAM.Desktop
             }
 
             e.Handled = true;
-            await EditPart((UcStandardPartInfo)sender);
+            await EditPart((UcStandardPartInfo)sender).ConfigureAwait(false);
         }
 
         private async Task EditPart(UcStandardPartInfo card)
@@ -189,10 +189,10 @@ namespace SteelsCAM.Desktop
             try
             {
                 editor = new AddStandardPart(card.FilePath) { ShowMessage = PresentMessage };
-                await PresentEditor(editor);
+                await PresentEditor(editor).ConfigureAwait(false);
                 if (editor.AddedPartPath is { } path && this.IsAttachedToVisualTree())
                 {
-                    await AddPart(path);
+                    await AddPart(path).ConfigureAwait(false);
                     submitted = true;
                 }
             }
@@ -225,12 +225,12 @@ namespace SteelsCAM.Desktop
                 if (mode == StandardPartWindowMode.CAM)
                 {
                     double double_ = Configuration.GetConfiguration().CuttingOffset / 2.0;
-                    offset = shape.Offset(double_, bool_0: false, bool_1: true);
+                    offset = shape.Offset(double_, bool0: false, bool1: true);
                     if (offset == null)
                     {
                         await PresentMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
                             CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok,
-                            MessageBoxIcon.None);
+                            MessageBoxIcon.None).ConfigureAwait(false);
                         return;
                     }
                     offset.Data = path;
@@ -274,7 +274,7 @@ namespace SteelsCAM.Desktop
                     list[num] = drawObject.GetPolyLine();
                 }
             }
-            list = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list, bool_0: false);
+            list = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list, bool0: false);
             return new CAMShapeTool(list);
         }
 

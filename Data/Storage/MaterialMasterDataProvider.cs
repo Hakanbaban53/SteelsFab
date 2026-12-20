@@ -38,36 +38,36 @@ namespace SteelsCAM.Data.Providers
             materialMasterDataProvider_0 = null;
         }
 
-        public DataView GetMaterialMasters(int int_1)
+        public DataView GetMaterialMasters(int int1)
         {
-            int_0 = int_1;
+            int_0 = int1;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialMaster.DefaultView;
-            defaultView.RowFilter = $"MachineId={int_1}";
+            defaultView.RowFilter = $"MachineId={int1}";
             defaultView.AllowNew = true;
             return defaultView;
         }
 
-        public double GetMaterialDensityMm(int int_1)
+        public static double GetMaterialDensityMm(int int1)
         {
-            return MaterialDataProvider.ReadMaterialDensity(false, int_1);
+            return MaterialDataProvider.ReadMaterialDensity(false, int1);
         }
 
-        public double GetMaterialDensityInch(int int_1)
+        public static double GetMaterialDensityInch(int int1)
         {
-            return MaterialDataProvider.ReadMaterialDensity(true, int_1);
+            return MaterialDataProvider.ReadMaterialDensity(true, int1);
         }
 
-        public string GetMaterialName(int int_1)
+        public static string GetMaterialName(int int1)
         {
-            DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialMaster.Select("MaterialId =" + int_1);
-            return array.Count() == 0 ? string.Empty : (array[0] as MaterialDataSet.MaterialMasterRow).MaterialName;
+            DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialMaster.Select("MaterialId =" + int1);
+            return array.Length == 0 ? string.Empty : (array[0] as MaterialDataSet.MaterialMasterRow).MaterialName;
         }
 
-        public string GetMachineId(int int_1)
+        public static string GetMachineId(int int1)
         {
-            string filterExpression = "MaterialId = " + int_1;
+            string filterExpression = "MaterialId = " + int1;
             DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialMaster.Select(filterExpression);
-            return array.Count() == 0 ? string.Empty : (array[0] as MaterialDataSet.MaterialMasterRow).MachineId.ToString();
+            return array.Length == 0 ? string.Empty : (array[0] as MaterialDataSet.MaterialMasterRow).MachineId.ToString();
         }
 
         public Dictionary<int, string> GetMaterialMastersMaterialNames()
@@ -84,10 +84,10 @@ namespace SteelsCAM.Data.Providers
             return dictionary;
         }
 
-        public Dictionary<int, string> GetMaterialMasterByMachineId(int int_1)
+        public Dictionary<int, string> GetMaterialMasterByMachineId(int int1)
         {
             Dictionary<int, string> dictionary = [];
-            DataView materialMasters = GetMaterialMasters(int_1);
+            DataView materialMasters = GetMaterialMasters(int1);
             if (materialMasters != null)
             {
                 foreach (DataRowView item in materialMasters)

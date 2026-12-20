@@ -62,22 +62,22 @@ namespace DXFLibrary
             set;
         }
 
-        public Circle(double double_6, double double_7, double double_8, string string_3, short short_1)
-            : base(CommonEnums.eDXFSections.CIRCLE.ToString(), string_3)
+        public Circle(double double6, double double7, double double8, string string3, short short1)
+            : base(CommonEnums.eDXFSections.CIRCLE.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[9] { 39, 10, 20, 30, 40, 210, 220, 230, 5 });
-            AddReplace(10, double_6);
-            AddReplace(20, double_7);
-            AddReplace(40, double_8);
-            AddReplace(62, short_1);
+            AddReplace(10, double6);
+            AddReplace(20, double7);
+            AddReplace(40, double8);
+            AddReplace(62, short1);
         }
 
-        public Circle(double double_6, double double_7, double double_8, short short_1)
+        public Circle(double double6, double double7, double double8, short short1)
         {
-            X = double_6;
-            Y = double_7;
-            Radius = double_8;
-            Color = short_1;
+            X = double6;
+            Y = double7;
+            Radius = double8;
+            Color = short1;
             data = null;
             elements = null;
             dataAcceptanceList = null;

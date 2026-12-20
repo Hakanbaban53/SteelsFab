@@ -8,9 +8,9 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class DeletePartConnectionCommand_old : BaseCommand
+    public class DeletePartConnectionCommandOld : BaseCommand
     {
-        public DeletePartConnectionCommand_old()
+        public DeletePartConnectionCommandOld()
         {
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private CAMShapeTool method_2(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1)
+        private static CAMShapeTool method_2(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1)
         {
             if (wpfcommonCanvas_1 is not CamCanvas wPFCamCanvas)
             {
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(camshapeTool_0.Clone() as CAMShapeTool, list2, list3, camCanvas);
                     connectedPartInfo_0.NestedParts = 1;
-                    camCanvas.Dispatcher.EnsureUIThread(() =>
+                    CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         camCanvas.PartsCollection.Add(connectedPartInfo_0);
                     });

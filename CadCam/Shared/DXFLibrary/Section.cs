@@ -10,71 +10,71 @@ namespace DXFLibrary
         {
         }
 
-        public Section(string string_2)
+        public Section(string string2)
         {
             data_0 = new Data(0, CommonEnums.eDXFSections.SECTION.ToString());
             data_1 = new Data(0, CommonEnums.eDXFSections.ENDSEC.ToString());
             data = [];
             elements = [];
-            _ = data.Add(new Data(2, string_2));
+            _ = data.Add(new Data(2, string2));
         }
 
-        public Section(string string_2, bool bool_0)
-            : base(string_2)
+        public Section(string string2, bool bool0)
+            : base(string2)
         {
         }
 
-        public static Element ReadSection(Reader reader_0)
+        public static Element ReadSection(Reader reader0)
         {
-            if (reader_0.IsElementNumberOnCurrentLine(CommonEnums.eDXFSections.SECTION))
+            if (reader0.IsElementNumberOnCurrentLine(CommonEnums.eDXFSections.SECTION))
             {
-                if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.HEADER))
+                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.HEADER))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy2();
+                    reader0.IncreaseCurrentLineNumberBy2();
                     return new Header();
                 }
-                if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.CLASSES))
+                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.CLASSES))
                 {
-                    while (!reader_0.IsEndSection())
+                    while (!reader0.IsEndSection())
                     {
-                        reader_0.ThrowExceptionIfEOFBeforeExpected();
-                        reader_0.IncreaseCurrentLineNumberBy1();
+                        reader0.ThrowExceptionIfEOFBeforeExpected();
+                        reader0.IncreaseCurrentLineNumberBy1();
                     }
                     return null;
                 }
-                if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.TABLES))
+                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.TABLES))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy2();
+                    reader0.IncreaseCurrentLineNumberBy2();
                     return new Tables();
                 }
-                if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.BLOCKS))
+                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.BLOCKS))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy2();
+                    reader0.IncreaseCurrentLineNumberBy2();
                     return new Blocks();
                 }
-                if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.ENTITIES))
+                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.ENTITIES))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy2();
+                    reader0.IncreaseCurrentLineNumberBy2();
                     return new Entities();
                 }
-                if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.OBJECTS))
+                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.OBJECTS))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy2();
+                    reader0.IncreaseCurrentLineNumberBy2();
                     return new Objects(CommonEnums.eDXFSections.OBJECTS.ToString());
                 }
-                if (reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.THUMBNAILIMAGE) || reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.ACDSDATA))
+                if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.THUMBNAILIMAGE) || reader0.IsSectionByNextLine(CommonEnums.eDXFSections.ACDSDATA))
                 {
-                    while (!reader_0.IsEndSection())
+                    while (!reader0.IsEndSection())
                     {
-                        reader_0.ThrowExceptionIfEOFBeforeExpected();
-                        reader_0.IncreaseCurrentLineNumberBy1();
+                        reader0.ThrowExceptionIfEOFBeforeExpected();
+                        reader0.IncreaseCurrentLineNumberBy1();
                     }
                     return null;
                 }
             }
             if (Debugger.IsAttached)
             {
-                Debug.WriteLine(reader_0.NextLineString + " section is not implemented");
+                Debug.WriteLine(reader0.NextLineString + " section is not implemented");
             }
             return null;
         }

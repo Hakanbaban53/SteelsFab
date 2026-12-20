@@ -24,18 +24,18 @@ namespace DXFLibrary
             get => (string)method_10(8).data; set => AddReplace(8, string_0);
         }
 
-        public Entity(string string_3, string string_4)
+        protected Entity(string string3, string string4)
         {
             dataAcceptanceList.AddRange(new int[17]
             {
                 0, 5, 102, 330, 360, 100, 67, 410, 8, 6,
                 62, 370, 48, 60, 92, 310, 999
             });
-            data_0 = new Data(0, string_3);
-            _ = method_5(new Data(8, string_4));
+            data_0 = new Data(0, string3);
+            _ = method_5(new Data(8, string4));
         }
 
-        public Entity()
+        protected Entity()
         {
         }
 

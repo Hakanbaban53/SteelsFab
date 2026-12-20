@@ -55,11 +55,11 @@ namespace SteelsCAM.CadCam.Command
             CaptureSnapPoint = true;
         }
 
-        public RotateCadCommand(UcDrawingInputControlBase ucDrawingInputControlBase_1)
+        public RotateCadCommand(UcDrawingInputControlBase ucDrawingInputControlBase1)
         {
             CaptureSnapPoint = true;
             CanCompleteExecution = true;
-            ucDrawingInputControlBase_0 = ucDrawingInputControlBase_1;
+            ucDrawingInputControlBase_0 = ucDrawingInputControlBase1;
         }
 
         public override void Execute()
@@ -226,7 +226,7 @@ namespace SteelsCAM.CadCam.Command
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                 Rotation rotation = new() { Degree = Math.Round(double_0, 0) };
                 bool accepted = CurrentCanvas.PresentPropertyGrid != null
-                    ? await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RotateWithAngle, rotation)
+                    ? await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RotateWithAngle, rotation).ConfigureAwait(false)
                     : new FrmInputDialog { SelectedObject = rotation }.ShowModal();
                 if (CurrentCanvas.CurrentCommand != this)
                 {
@@ -250,7 +250,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_8()
         {
-            if (CurrentCanvas.DataModel.SelectedObjects.Count() == 0)
+            if (!CurrentCanvas.DataModel.SelectedObjects.Any())
             {
                 return;
             }
@@ -275,7 +275,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 MousePoint = ucDrawingInputControlBase_0.GetMousePoint(CurrentCommandStatusExtended, MousePoint, null);
             }
-            UpdateGuideLine(bool_3: false, MousePoint);
+            UpdateGuideLine(bool3: false, MousePoint);
             if (GuideLine.LineParam.Length <= 0.0)
             {
                 ShowCommandStatus(CurrentCommandStatusExtended);

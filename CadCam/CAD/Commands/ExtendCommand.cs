@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                if (ienumerable_0.Count() == 0)
+                if (!ienumerable_0.Any())
                 {
                     return;
                 }
@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam.Command
                     CurrentCanvas.DoInvalidate();
                 }
             }
-            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 && ienumerable_0.Count() != 0)
+            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 && ienumerable_0.Any())
             {
                 MousePoint = unitPoint_1;
                 SelectedObjectToTrim = ienumerable_0.First();
@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private List<IDrawObject> method_2(IEnumerable<IDrawObject> ienumerable_0)
+        private static List<IDrawObject> method_2(IEnumerable<IDrawObject> ienumerable_0)
         {
             List<IDrawObject> list_0 = [];
             List<IDrawObject> list = [.. ienumerable_0];
@@ -267,10 +267,7 @@ namespace SteelsCAM.CadCam.Command
                             if (num > 0)
                             {
                                 LineTool key = cuttingObject as LineTool;
-                                if (!dictionary.ContainsKey(key))
-                                {
-                                    dictionary.Add(key, iP);
-                                }
+                                dictionary.TryAdd(key, iP);
                             }
                             break;
                         }
@@ -565,7 +562,7 @@ namespace SteelsCAM.CadCam.Command
             List<UnitPoint> list = [];
             foreach (IDrawObject cuttingObject in CuttingObjects)
             {
-                List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool, cuttingObject, bool_0: true, bool_1: true);
+                List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipseTool, cuttingObject, bool0: true, bool1: true);
                 _ = intersectionPoint.RemoveAll(unitPoint_0 => EllipseHelper.IsPointOnEllipse(ellipseTool_0.EllipseParam, unitPoint_0));
                 list.AddRange(intersectionPoint);
             }
@@ -618,7 +615,7 @@ namespace SteelsCAM.CadCam.Command
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
         }
 
-        private int WillCurveLineIntersect(CurveParameter arc, LineParameter line, double tolerance, ref UnitPoint iP1, ref UnitPoint iP2, bool isLineToExtend)
+        private static int WillCurveLineIntersect(CurveParameter arc, LineParameter line, double tolerance, ref UnitPoint iP1, ref UnitPoint iP2, bool isLineToExtend)
         {
             double double_ = 0.0;
             double double_2 = 0.0;
@@ -664,7 +661,7 @@ namespace SteelsCAM.CadCam.Command
             return num3 + (LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP2, 0.0) ? 1 : 0);
         }
 
-        private int WillCircleLineIntersect(CircleParameter circle, LineParameter line, ref UnitPoint iP1, ref UnitPoint iP2)
+        private static int WillCircleLineIntersect(CircleParameter circle, LineParameter line, ref UnitPoint iP1, ref UnitPoint iP2)
         {
             double double_ = 0.0;
             double double_2 = 0.0;
@@ -680,7 +677,7 @@ namespace SteelsCAM.CadCam.Command
             return 2;
         }
 
-        private int WillCircleCurveIntersect(CircleParameter circle, CurveParameter curve, ref UnitPoint iP1, ref UnitPoint iP2)
+        private static int WillCircleCurveIntersect(CircleParameter circle, CurveParameter curve, ref UnitPoint iP1, ref UnitPoint iP2)
         {
             int result = 0;
             double double_ = 0.0;
@@ -696,9 +693,9 @@ namespace SteelsCAM.CadCam.Command
             return 2;
         }
 
-        private int WillLineLineIntersect(LineParameter line1, LineParameter lineToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
+        private static int WillLineLineIntersect(LineParameter line1, LineParameter lineToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
         {
-            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(line1.StartPoint, line1.EndPoint, lineToExtend.StartPoint, lineToExtend.EndPoint, bool_0: true, bool_1: true);
+            UnitPoint unitPoint = LineHelper.FindApparentIntersectPoint(line1.StartPoint, line1.EndPoint, lineToExtend.StartPoint, lineToExtend.EndPoint, bool0: true, bool1: true);
             if (unitPoint == UnitPoint.Empty)
             {
                 return 0;
@@ -708,7 +705,7 @@ namespace SteelsCAM.CadCam.Command
             return 1;
         }
 
-        private int WillCurveCurveIntersect(CurveParameter curve1, CurveParameter curveToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
+        private static int WillCurveCurveIntersect(CurveParameter curve1, CurveParameter curveToExtend, ref UnitPoint iP1, ref UnitPoint iP2)
         {
             int num = 0;
             double double_ = 0.0;
@@ -732,9 +729,9 @@ namespace SteelsCAM.CadCam.Command
             return num;
         }
 
-        private int method_11(EllipseTool ellipseTool_0, IDrawObject idrawObject_3, ref List<UnitPoint> list_1)
+        private static int method_11(EllipseTool ellipseTool_0, IDrawObject idrawObject_3, ref List<UnitPoint> list_1)
         {
-            list_1 = EllipseHelper.GetIntersectionPoint(ellipseTool_0, idrawObject_3, bool_0: true, bool_1: false);
+            list_1 = EllipseHelper.GetIntersectionPoint(ellipseTool_0, idrawObject_3, bool0: true, bool1: false);
             return list_1.Count;
         }
     }

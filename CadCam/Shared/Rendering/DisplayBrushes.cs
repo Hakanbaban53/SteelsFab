@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.Rendering
         public IBrush MarkingBrush => DisplayColor.GetBrush(DisplayColor.MarkingColor);
         public IBrush OpenShapeBrush => DisplayColor.GetBrush(DisplayColor.OpenShapeColor);
         public IBrush GuideLineBrush => DisplayColor.GetBrush(DisplayColor.GuideLineColor);
-        public IBrush ErrorBrush => DisplayColors.ErrorBrush;
+        public static IBrush ErrorBrush => DisplayColors.ErrorBrush;
         public ISolidColorBrush RulerPositiveBrush { get; } = new ImmutableSolidColorBrush(Colors.Red, 0.1);
         public ISolidColorBrush RulerNegativeBrush { get; } = new ImmutableSolidColorBrush(Colors.Blue, 0.1);
     }

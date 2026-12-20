@@ -168,12 +168,12 @@ namespace SteelsCAM.Data
 
         private static string CreateProfileDirectory(params string[] parts)
         {
-            return Directory.CreateDirectory(Path.Combine(ProfileRoot, Path.Combine(parts))).FullName;
+            return Directory.CreateDirectory(Path.Combine(ProfileRoot, parts)).FullName;
         }
 
         private static string CreateInstanceDirectory(params string[] parts)
         {
-            return Directory.CreateDirectory(Path.Combine(InstanceDirectory, Path.Combine(parts))).FullName;
+            return Directory.CreateDirectory(Path.Combine(InstanceDirectory, parts)).FullName;
         }
     }
 }

@@ -20,9 +20,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadText();
         }
 
-        public UcRotateByAngleInputDialog(Rotation rotation_1) : this()
+        public UcRotateByAngleInputDialog(Rotation rotation1) : this()
         {
-            _Rotation = rotation_1;
+            _Rotation = rotation1;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)

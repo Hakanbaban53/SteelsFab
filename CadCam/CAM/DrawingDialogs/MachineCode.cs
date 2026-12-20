@@ -11,5 +11,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             return LineNumber.Equals(other.LineNumber);
         }
+
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as MachineCode);
+        }
     }
 }

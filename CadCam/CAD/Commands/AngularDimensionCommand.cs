@@ -54,10 +54,10 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public AngularDimensionCommand(bool bool_4, CompositeDimensionTool dimensionToolV7_1)
+        public AngularDimensionCommand(bool bool4, CompositeDimensionTool dimensionToolV71)
         {
-            IsEditMode = bool_4;
-            ExistingObject = dimensionToolV7_1;
+            IsEditMode = bool4;
+            ExistingObject = dimensionToolV71;
             CaptureSnapPoint = true;
         }
 
@@ -389,7 +389,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool AreLinesParallel(LineParameter targetLineParameter1, LineParameter targetLineParameter2)
+        private static bool AreLinesParallel(LineParameter targetLineParameter1, LineParameter targetLineParameter2)
         {
             return Convert.ToInt32(targetLineParameter1.Angle) % 180 == Convert.ToInt32(targetLineParameter2.Angle) % 180;
         }
@@ -517,12 +517,12 @@ namespace SteelsCAM.CadCam.Command
             return value;
         }
 
-        public void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        public static void UpdateDimensionPointsOnly(CompositeDimensionTool dimensionToolV71, UnitPoint unitPoint4, UnitPoint unitPoint5, UnitPoint unitPoint6)
         {
-            AngularDimensionParameter angularDimensionParameter = dimensionToolV7_1.ShapeParam as AngularDimensionParameter;
-            angularDimensionParameter.Step1point = unitPoint_4;
-            angularDimensionParameter.Step2point = unitPoint_5;
-            angularDimensionParameter.Step3point = unitPoint_6;
+            AngularDimensionParameter angularDimensionParameter = dimensionToolV71.ShapeParam as AngularDimensionParameter;
+            angularDimensionParameter.Step1point = unitPoint4;
+            angularDimensionParameter.Step2point = unitPoint5;
+            angularDimensionParameter.Step3point = unitPoint6;
         }
 
         public void UpdateDimensionToolAndParameter()

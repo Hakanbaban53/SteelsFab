@@ -13,4 +13,6 @@ internal sealed class Attribute0 : Attribute
         }
         Int32_0 = int_1;
     }
+
+    public int Int_1 { get; }
 }

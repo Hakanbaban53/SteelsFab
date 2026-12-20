@@ -11,7 +11,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class CamPartStrip : UserControl
+    internal partial class CamPartStrip : UserControl
     {
         public CamPartStrip()
         {

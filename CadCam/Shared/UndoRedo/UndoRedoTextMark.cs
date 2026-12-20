@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> dictionary_0) : IUndoRedoBase
+    public class UndoRedoTextMark(Dictionary<string, List<CloseShapeTool>> dictionary0) : IUndoRedoBase
     {
         [CompilerGenerated]
         private sealed class Class1486
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
             public bool method_0(CAMShapeTool camshapeTool_0)
             {
-                return camshapeTool_0.UniqueID.Equals(string_0);
+                return camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal);
             }
 
             public bool method_1(CloseShapeTool closeShapeTool_0)
@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         }
 
         [ProtoMember(1)]
-        private readonly Dictionary<string, List<CloseShapeTool>> _camShapeMarkingShapesPair = dictionary_0;
+        private readonly Dictionary<string, List<CloseShapeTool>> _camShapeMarkingShapesPair = dictionary0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     string string_0 = item.Key;
                     List<CloseShapeTool> list_0 = item.Value;
-                    CAMShapeTool cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0));
+                    CAMShapeTool cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                     if (cAMShapeTool == null || list_0 == null)
                     {
                         continue;
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 {
                     string string_0 = item.Key;
                     List<CloseShapeTool> value = item.Value;
-                    CAMShapeTool cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0));
+                    CAMShapeTool cAMShapeTool = wPFCamCanvas.GetCamShapes().FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                     if (cAMShapeTool != null && value != null)
                     {
                         cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(value);

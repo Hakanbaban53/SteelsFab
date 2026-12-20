@@ -151,9 +151,9 @@ namespace SteelsCAM.CadCam.CAM.Parts
         [field: NonSerialized]
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public void RaisePropertyChanged(string string_0)
+        public void RaisePropertyChanged(string string0)
         {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string_0));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
         public virtual void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount)

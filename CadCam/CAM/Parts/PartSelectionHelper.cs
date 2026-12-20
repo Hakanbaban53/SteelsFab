@@ -5,18 +5,18 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class PartSelectionHelper
+    public static class PartSelectionHelper
     {
-        public static bool IsCommandEligible(ICommand icommand_0)
+        public static bool IsCommandEligible(ICommand icommand0)
         {
-            return icommand_0 is CutEdgeNotCutEdgeCommand;
+            return icommand0 is CutEdgeNotCutEdgeCommand;
         }
 
-        public static void ChangeSelectionMode(CommonEnums.SelectionMode selectionMode_0, ICommand icommand_0)
+        public static void ChangeSelectionMode(CommonEnums.SelectionMode selectionMode0, ICommand icommand0)
         {
-            if (icommand_0 != null && IsCommandEligible(icommand_0))
+            if (icommand0 != null && IsCommandEligible(icommand0))
             {
-                smethod_1(selectionMode_0, icommand_0);
+                smethod_1(selectionMode0, icommand0);
             }
         }
 
@@ -28,26 +28,26 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void HandleRectangleSelectionWithEdges(List<IDrawObject> list_0, RectangleF rectangleF_0, ref List<IDrawObject> list_1)
+        public static void HandleRectangleSelectionWithEdges(List<IDrawObject> list0, RectangleF rectangleF0, ref List<IDrawObject> list1)
         {
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < list0.Count; i++)
             {
-                IDrawObject idrawObject_0 = list_0[i];
-                if (!idrawObject_0.GetBoundingRect().IntersectsWith(rectangleF_0))
+                IDrawObject idrawObject_0 = list0[i];
+                if (!idrawObject_0.GetBoundingRect().IntersectsWith(rectangleF0))
                 {
                     continue;
                 }
-                Envelope envelope = new(rectangleF_0.X, rectangleF_0.Y, rectangleF_0.Right, rectangleF_0.Bottom);
+                Envelope envelope = new(rectangleF0.X, rectangleF0.Y, rectangleF0.Right, rectangleF0.Bottom);
                 Envelope envelope2 = idrawObject_0.GetEnvelope();
                 if (RTreeExternalSearchMethods.IsDrawObjectIntersectsWithEnvelope(idrawObject_0, envelope) || envelope.method_1(envelope2))
                 {
-                    if (!list_1.Any(drawObject => drawObject.Id == idrawObject_0.Id))
+                    if (!list1.Any(drawObject => drawObject.Id == idrawObject_0.Id))
                     {
-                        list_1.Add(idrawObject_0);
+                        list1.Add(idrawObject_0);
                     }
                     else
                     {
-                        _ = list_1.Remove(idrawObject_0);
+                        _ = list1.Remove(idrawObject_0);
                     }
                 }
             }

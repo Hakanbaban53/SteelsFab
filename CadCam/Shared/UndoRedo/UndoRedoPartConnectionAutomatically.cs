@@ -8,16 +8,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoPartConnectionAutomatically(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0) : IUndoRedoBase
+    public class UndoRedoPartConnectionAutomatically(List<CAMShapeTool> list0, CAMShapeTool camshapeTool0, Dictionary<string, UndoRedoPartConnectionData> dictionary0) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private readonly List<CAMShapeTool> _shapes = list_0;
+        private readonly List<CAMShapeTool> _shapes = list0;
 
         [ProtoMember(2, AsReference = true)]
-        private readonly CAMShapeTool _newConnectedShape = camshapeTool_0;
+        private readonly CAMShapeTool _newConnectedShape = camshapeTool0;
 
         [ProtoMember(3)]
-        private readonly Dictionary<string, UndoRedoPartConnectionData> _dicShapeWithCommonCutGroupId = dictionary_0;
+        private readonly Dictionary<string, UndoRedoPartConnectionData> _dicShapeWithCommonCutGroupId = dictionary0;
 
         public bool DoUndo(ICanvas canvas)
         {

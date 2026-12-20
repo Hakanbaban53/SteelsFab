@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SetBusy(LocalizedText.Get("Common.PleaseWait"));
             try
             {
-                List<SheetStockDetails> list = await Task.Run(smethod_0);
+                List<SheetStockDetails> list = await Task.Run(smethod_0).ConfigureAwait(false);
                 if (disposed)
                 {
                     return;
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             dgSheetStock.Columns[0].IsVisible = CanDeleteRow;
             gbPreview.IsVisible = PreviewSheet;
             btnImport.IsVisible = btnExport.IsVisible = PreviewSheet;
-            await method_0();
+            await method_0().ConfigureAwait(false);
         }
 
         private void method_1(object sender, RoutedEventArgs e)
@@ -259,17 +259,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     Title = title,
                     AllowMultiple = false,
                     FileTypeFilter = [ArchiveFileType]
-                })).FirstOrDefault();
+                }).ConfigureAwait(false)).FirstOrDefault();
                 if (file == null || !this.IsAttachedToVisualTree())
                 {
                     return;
                 }
 
                 temporaryArchive = Path.Combine(Path.GetTempPath(), $"steelscam-sheet-stock-{Guid.NewGuid():N}.zip");
-                await using (Stream input = await file.OpenReadAsync())
-                await using (FileStream output = File.Create(temporaryArchive))
+                await using (Stream input = (await file.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false))
+                await using (FileStream output = File.Create(temporaryArchive).ConfigureAwait(false))
                 {
-                    await input.CopyToAsync(output);
+                    await input.CopyToAsync(output).ConfigureAwait(false);
                 }
 
                 archive = temporaryArchive;
@@ -293,7 +293,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     Directory.Delete(staging, recursive: true);
                 }
-            }, refresh: true);
+            }, refresh: true).ConfigureAwait(false);
             }
             finally
             {
@@ -351,7 +351,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     SuggestedFileName = $"SheetStockHolding_{DateTime.Now:ddMMyyy_HHmmss}.zip",
                     DefaultExtension = "zip",
                     FileTypeChoices = [ArchiveFileType]
-                });
+                }).ConfigureAwait(false);
                 if (target == null || !this.IsAttachedToVisualTree())
                 {
                     return;
@@ -375,15 +375,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 zip.Save(archive);
             }, refresh: false, afterOperation: target == null ? null : async () =>
             {
-                await using global::System.IO.FileStream input = File.OpenRead(archive);
-                await using global::System.IO.Stream output = await target.OpenWriteAsync();
+                await using FileStream input = File.OpenRead(archive).ConfigureAwait(false);
+                await using Stream output = (await target.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);
                 }
 
-                await input.CopyToAsync(output);
-            });
+                await input.CopyToAsync(output).ConfigureAwait(false);
+            }).ConfigureAwait(false);
             }
             finally
             {
@@ -409,7 +409,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SetBusy(status);
             try
             {
-                await Task.Run(() => operation(cancellation.Token), cancellation.Token);
+                await Task.Run(() => operation(cancellation.Token), cancellation.Token).ConfigureAwait(false);
                 if (disposed)
                 {
                     return;
@@ -417,13 +417,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
                 if (afterOperation != null)
                 {
-                    await afterOperation();
+                    await afterOperation().ConfigureAwait(false);
                 }
 
                 _ = ShowMessage(completed, title, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 if (refresh)
                 {
-                    await method_0();
+                    await method_0().ConfigureAwait(false);
                 }
             }
             catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
@@ -499,7 +499,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             string text = ApplicationExtensions.SheetStockHoldingDirectory();
             DirectoryInfo directoryInfo = new(string_1);
-            List<FileInfo> list = [.. directoryInfo.GetFiles(string.Format("*{0}", ".SSH".ToLower()))];
+            List<FileInfo> list = [.. directoryInfo.GetFiles(string.Format("*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
             int num = 0;
             int count = list.Count;
             foreach (FileInfo item in list)
@@ -552,7 +552,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return text;
         }
 
-        private string method_8(int int_0, string string_1, string string_2)
+        private static string method_8(int int_0, string string_1, string string_2)
         {
             return Path.ChangeExtension(string_1 + "-" + int_0, string_2);
         }

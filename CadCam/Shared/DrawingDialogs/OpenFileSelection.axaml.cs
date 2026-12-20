@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void btnOpen_Click(object sender, RoutedEventArgs e)
         {
-            await ConfirmSelection();
+            await ConfirmSelection().ConfigureAwait(false);
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void ActivateSelection()
         {
-            await ConfirmSelection();
+            await ConfirmSelection().ConfigureAwait(false);
         }
 
         private bool OpenTypedFile(string path)
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             if (selectedDocument != null)
             {
-                await wPFExplorerTree1.PreviewCompletion;
+                await wPFExplorerTree1.PreviewCompletion.ConfigureAwait(false);
                 if (!closing)
                 {
                     AcceptSelection([selectedDocument], null);
@@ -190,7 +190,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (!fileSystemOnly)
                 {
                     Task preview = wPFExplorerTree1.PreviewCompletion;
-                    await preview;
+                    await preview.ConfigureAwait(false);
                     if (closing || !Equals(cmbFileTypes.SelectedItem, item) || preview != wPFExplorerTree1.PreviewCompletion
                         || (!item.IsImage && !wPFExplorerTree1.PreviewHasDrawing))
                     {

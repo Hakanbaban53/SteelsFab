@@ -7,16 +7,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoSheetMargin(CommonEnums.MarginType marginType_0, double double_0, double double_1) : IUndoRedoBase
+    public class UndoRedoSheetMargin(CommonEnums.MarginType marginType0, double double0, double double1) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private CommonEnums.MarginType _marginType { get; set; } = marginType_0;
+        private CommonEnums.MarginType _marginType { get; set; } = marginType0;
 
         [ProtoMember(2)]
-        private double _oldMarginValue { get; set; } = double_0;
+        private double _oldMarginValue { get; set; } = double0;
 
         [ProtoMember(3)]
-        private double _newMarginValue { get; set; } = double_1;
+        private double _newMarginValue { get; set; } = double1;
 
         public static IEnumerable<UndoRedoSheetMargin> Changes(SheetMargins previous, SheetMargins next)
         {
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return method_0(canvas) && method_2(canvas as CamCanvas);
         }
 
-        private bool method_0(ICanvas icanvas_0)
+        private static bool method_0(ICanvas icanvas_0)
         {
             if (icanvas_0 == null)
             {

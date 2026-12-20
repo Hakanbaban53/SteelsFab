@@ -106,30 +106,30 @@ namespace SteelsCAM.CadCam
 
         private List<List<QuadrantDrawingObject>> list_0;
 
-        public CloseShapeTestResult IsCloseShape(double double_1, QuadrantMatrix quadrantMatrix_0)
+        public CloseShapeTestResult IsCloseShape(double double1, QuadrantMatrix quadrantMatrix0)
         {
-            return quadrantMatrix_0.Quadrants.IsNullOrEmpty() ? new CloseShapeTestResult() : method_1(double_1, quadrantMatrix_0);
+            return quadrantMatrix0.Quadrants.IsNullOrEmpty() ? new CloseShapeTestResult() : method_1(double1, quadrantMatrix0);
         }
 
-        public List<List<IDrawObject>> GetContours(bool bool_0, double double_1, QuadrantMatrix quadrantMatrix_0, CancellationToken cancellationToken_0)
+        public List<List<IDrawObject>> GetContours(bool bool0, double double1, QuadrantMatrix quadrantMatrix0, CancellationToken cancellationToken0)
         {
             dictionary_0 = [];
             list_0 = [];
             List<List<QuadrantDrawingObject>> list_ = [];
-            foreach (KeyValuePair<string, Quadrant> quadrant in quadrantMatrix_0.Quadrants)
+            foreach (KeyValuePair<string, Quadrant> quadrant in quadrantMatrix0.Quadrants)
             {
                 quadrant.Value.IsProcessed = true;
                 if (!quadrant.Value.QuadrantDrawingObjects.IsNullOrEmpty())
                 {
-                    if (smethod_0(cancellationToken_0))
+                    if (smethod_0(cancellationToken0))
                     {
                         return null;
                     }
-                    method_3(double_1, quadrant.Value, list_, cancellationToken_0);
+                    method_3(double1, quadrant.Value, list_, cancellationToken0);
                 }
             }
 
-            if (!method_5(bool_0, double_1, list_, cancellationToken_0))
+            if (!method_5(bool0, double1, list_, cancellationToken0))
             {
                 dictionary_0 = null;
                 list_0 = null;
@@ -151,26 +151,26 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public List<CloseShapeTool> GetCloseShapes(List<IDrawObject> list_1)
+        public List<CloseShapeTool> GetCloseShapes(List<IDrawObject> list1)
         {
-            return GetCloseShapes(Configuration.GetConfiguration().ToleranceValue, list_1);
+            return GetCloseShapes(Configuration.GetConfiguration().ToleranceValue, list1);
         }
 
-        public List<CloseShapeTool> GetCloseShapes(double double_1, List<IDrawObject> list_1)
+        public List<CloseShapeTool> GetCloseShapes(double double1, List<IDrawObject> list1)
         {
-            return GetCloseShapes(double_1, bool_0: false, bool_1: false, list_1);
+            return GetCloseShapes(double1, bool0: false, bool1: false, list1);
         }
 
-        public List<CloseShapeTool> GetCloseShapes(double double_1, bool bool_0, bool bool_1, List<IDrawObject> list_1)
+        public List<CloseShapeTool> GetCloseShapes(double double1, bool bool0, bool bool1, List<IDrawObject> list1)
         {
-            List<IDrawObject> ienumerable_ = list_1.ExcludeDrawingObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Insert, CommonEnums.eShape.MText);
-            if (!bool_0)
+            List<IDrawObject> ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.eShape.Dimension, CommonEnums.eShape.Insert, CommonEnums.eShape.MText);
+            if (!bool0)
             {
-                ienumerable_ = bool_1 ? list_1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking) : list_1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.OpenShape);
+                ienumerable_ = bool1 ? list1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking) : list1.ExcludeDrawingObjects(CommonEnums.eOperationMode.Marking, CommonEnums.eOperationMode.OpenShape);
             }
-            else if (!bool_1)
+            else if (!bool1)
             {
-                ienumerable_ = list_1.ExcludeDrawingObjects(CommonEnums.eOperationMode.OpenShape);
+                ienumerable_ = list1.ExcludeDrawingObjects(CommonEnums.eOperationMode.OpenShape);
             }
             if (ienumerable_.IsNullOrEmpty())
             {
@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             QuadrantMatrix quadrantMatrix = QuadrantMatrixHelper.DistributeDrawingObjects(ienumerable_2);
-            return quadrantMatrix == null ? null : method_0(double_1, quadrantMatrix);
+            return quadrantMatrix == null ? null : method_0(double1, quadrantMatrix);
         }
 
         private List<CloseShapeTool> method_0(double double_1, QuadrantMatrix quadrantMatrix_0)
@@ -535,7 +535,7 @@ namespace SteelsCAM.CadCam
             });
         }
 
-        private Class1239 method_10(Enum12 enum12_0, Class1239[] class1239_0)
+        private static Class1239 method_10(Enum12 enum12_0, Class1239[] class1239_0)
         {
             Class1239 @class = null;
             foreach (Class1239 class2 in class1239_0)
@@ -559,7 +559,7 @@ namespace SteelsCAM.CadCam
             return @class;
         }
 
-        private Class1240 method_11(Class1240[] class1240_0)
+        private static Class1240 method_11(Class1240[] class1240_0)
         {
             Class1240 @class = null;
             foreach (Class1240 class2 in class1240_0)
@@ -579,7 +579,7 @@ namespace SteelsCAM.CadCam
             return @class;
         }
 
-        private bool method_12(QuadrantDrawingObject quadrantDrawingObject_0)
+        private static bool method_12(QuadrantDrawingObject quadrantDrawingObject_0)
         {
             if (quadrantDrawingObject_0.CloseShapeData.IsLeftOverObject)
             {
@@ -660,7 +660,7 @@ namespace SteelsCAM.CadCam
             return unitPoint.IsConnected(unitPoint_, double_1);
         }
 
-        private bool method_14(double double_1, StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1)
+        private static bool method_14(double double_1, StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1)
         {
             UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
             _ = startPointEndPointPair_0.EndPoint;
@@ -673,7 +673,7 @@ namespace SteelsCAM.CadCam
             return startPoint.IsConnected(endPoint, double_1) || startPoint.IsConnected(startPoint2, double_1);
         }
 
-        private bool method_15(StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1)
+        private static bool method_15(StartPointEndPointPair startPointEndPointPair_0, StartPointEndPointPair startPointEndPointPair_1)
         {
             UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
             UnitPoint endPoint = startPointEndPointPair_0.EndPoint;
@@ -690,7 +690,7 @@ namespace SteelsCAM.CadCam
             return startPoint.IsConnected(endPoint2) ? true : startPoint.IsConnected(startPoint2);
         }
 
-        private Class1239 method_16(int int_0, double double_1, StartPointEndPointPair startPointEndPointPair_0, QuadrantDrawingObject quadrantDrawingObject_0)
+        private static Class1239 method_16(int int_0, double double_1, StartPointEndPointPair startPointEndPointPair_0, QuadrantDrawingObject quadrantDrawingObject_0)
         {
             StartPointEndPointPair startPointEndPointPair = quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair;
             UnitPoint startPoint = startPointEndPointPair_0.StartPoint;
@@ -900,7 +900,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_23(List<QuadrantDrawingObject> list_1, List<List<QuadrantDrawingObject>> list_2)
+        private static void method_23(List<QuadrantDrawingObject> list_1, List<List<QuadrantDrawingObject>> list_2)
         {
             if (!list_1.IsNullOrEmpty())
             {
@@ -963,7 +963,7 @@ namespace SteelsCAM.CadCam
             return [.. dictionary.Keys];
         }
 
-        private List<IShapeParameter> CheckSelfIntersection(double tolerance, IShapeParameter targetLightWeightParameter, List<IShapeParameter> lightWeightDrawingObjectParameters)
+        private static List<IShapeParameter> CheckSelfIntersection(double tolerance, IShapeParameter targetLightWeightParameter, List<IShapeParameter> lightWeightDrawingObjectParameters)
         {
             IShapeParameter[] selfIntersectionDrawingObjects = new IShapeParameter[lightWeightDrawingObjectParameters.Count];
             _ = Parallel.For(0, lightWeightDrawingObjectParameters.Count, int_0 =>
@@ -1015,7 +1015,7 @@ namespace SteelsCAM.CadCam
             return [.. list_2];
         }
 
-        private List<IDrawObject> method_28(List<QuadrantDrawingObject> list_1)
+        private static List<IDrawObject> method_28(List<QuadrantDrawingObject> list_1)
         {
             return [.. list_1.Select(quadrantDrawingObject_0 => quadrantDrawingObject_0.DrawingObject)];
         }
@@ -1034,12 +1034,12 @@ namespace SteelsCAM.CadCam
             return [.. closeShapeTool_0];
         }
 
-        private CloseShapeTool method_30(List<QuadrantDrawingObject> list_1)
+        private static CloseShapeTool method_30(List<QuadrantDrawingObject> list_1)
         {
-            return CloseShapeTool.CreateCloseShapeFromShapes(bool_0: false, [.. list_1.Select(quadrantDrawingObject_0 => quadrantDrawingObject_0.DrawingObject)]);
+            return CloseShapeTool.CreateCloseShapeFromShapes(bool0: false, [.. list_1.Select(quadrantDrawingObject_0 => quadrantDrawingObject_0.DrawingObject)]);
         }
 
-        private List<CloseShapeTool> method_31(List<IDrawObject> list_1)
+        private static List<CloseShapeTool> method_31(List<IDrawObject> list_1)
         {
             CloseShapeTool[] closeShapeTool_0 = new CloseShapeTool[list_1.Count];
             _ = Parallel.For(0, list_1.Count, int_0 =>

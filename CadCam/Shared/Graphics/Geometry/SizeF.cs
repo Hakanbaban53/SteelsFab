@@ -5,7 +5,7 @@ namespace SteelsCAM.DrawingGeometry
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public struct SizeF
+    public struct SizeF : IEquatable<SizeF>
     {
         [NonSerialized]
         public static readonly SizeF Empty;
@@ -126,28 +126,28 @@ namespace SteelsCAM.DrawingGeometry
             Empty.method_4();
         }
 
-        public SizeF(PointF pointF_0)
+        public SizeF(PointF pointF0)
         {
-            width = pointF_0.X;
-            height = pointF_0.Y;
+            width = pointF0.X;
+            height = pointF0.Y;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
         }
 
-        public SizeF(System.Drawing.SizeF sizeF_0)
+        public SizeF(System.Drawing.SizeF sizeF0)
         {
-            width = sizeF_0.Width;
-            height = sizeF_0.Height;
+            width = sizeF0.Width;
+            height = sizeF0.Height;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
         }
 
-        public SizeF(double double_0, double double_1)
+        public SizeF(double double0, double double1)
         {
-            width = double_0;
-            height = double_1;
+            width = double0;
+            height = double1;
             localisEmpty = null;
             localisNaN = null;
             localisNull = null;
@@ -181,6 +181,11 @@ namespace SteelsCAM.DrawingGeometry
         public readonly bool Equals(SizeF sizeF_0)
         {
             return width == sizeF_0.width && height == sizeF_0.height;
+        }
+
+        public bool Equals(SizeF other)
+        {
+            throw new NotImplementedException();
         }
     }
 }

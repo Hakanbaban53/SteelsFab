@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         public double BrowsableWidth
         {
             get => ParameterHelper.IsValidUnitPoint(mFirstPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint)
-                    ? PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision()
+                    ? PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool0: true).RoundToThreePrecision()
                     : _browsableWidth;
             set
             {
@@ -163,7 +163,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         public double BrowsableHeight
         {
             get => ParameterHelper.IsValidUnitPoint(mSecondPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint)
-                    ? PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision()
+                    ? PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool0: true).RoundToThreePrecision()
                     : _browsableHeight;
             set
             {
@@ -319,12 +319,12 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
         {
             if (ParameterHelper.IsValidUnitPoint(mFirstPoint) && ParameterHelper.IsValidUnitPoint(mStartPoint) && ParameterHelper.IsValidUnitPoint(mEndPoint))
             {
-                mHeight = PointHelper.Distance(mFirstPoint, mEndPoint, bool_0: true);
-                mWidth = PointHelper.Distance(mStartPoint, mFirstPoint, bool_0: true);
+                mHeight = PointHelper.Distance(mFirstPoint, mEndPoint, bool0: true);
+                mWidth = PointHelper.Distance(mStartPoint, mFirstPoint, bool0: true);
             }
         }
 
-        private void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
+        private static void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
         {
             if (LineReferencePoint == Point2 && PreviousP2 != UnitPoint.Empty)
             {
@@ -334,8 +334,8 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             {
                 Point1 = new UnitPoint(PreviousP1.Point);
             }
-            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool_0: true);
-            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool_0: true);
+            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool0: true);
+            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool0: true);
             PointToChange = NewPointToAssign;
             if (LineReferencePoint != Point2)
             {

@@ -30,10 +30,10 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public ModifyLeadParentCommand(CommonEnums.ApplyOperationMode applyOperationMode_1)
+        public ModifyLeadParentCommand(CommonEnums.ApplyOperationMode applyOperationMode1)
         {
             CaptureSnapPoint = true;
-            mApplyOperationMode = applyOperationMode_1;
+            mApplyOperationMode = applyOperationMode1;
         }
 
         public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.Command
             switch (commandSenderType)
             {
                 case CommandEnums.CommandSenderType.MouseDown:
-                    await HandleClick(mousePoint);
+                    await HandleClick(mousePoint).ConfigureAwait(false);
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
                     if (RunningCommand != null && RunningCommand is ModifyLeadOnCanvasCommand && RunningCommand.CurrentOperationStatus == CommandEnums.CommandStatus.ModifyLeadCommandStartEdit)
@@ -77,9 +77,9 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(string.Empty, CurrentCanvas.GetStatusBarMessage(key));
         }
 
-        public void SetOperationMode(CommonEnums.ApplyOperationMode applyOperationMode_1)
+        public void SetOperationMode(CommonEnums.ApplyOperationMode applyOperationMode1)
         {
-            mApplyOperationMode = applyOperationMode_1;
+            mApplyOperationMode = applyOperationMode1;
         }
 
         public CommonEnums.ApplyOperationMode GetOperationMode()
@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.Command
             RunningCommand = null;
             if (LeadSelectionHelper.GetLeadPointBasedOnPiercingHole(canvas, point) is { } lead)
             {
-                await CreateLeadEditor().ModifyLeadViaInputDialog(lead);
+                await CreateLeadEditor().ModifyLeadViaInputDialog(lead).ConfigureAwait(false);
             }
 
             return true;
@@ -121,20 +121,20 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (editor.CurrentOperationStatus == CommandEnums.CommandStatus.ModifyLeadCommandStartEdit)
                 {
-                    await editor.HandlePointer(point, CommandEnums.CommandSenderType.MouseDown);
+                    await editor.HandlePointer(point, CommandEnums.CommandSenderType.MouseDown).ConfigureAwait(false);
                 }
 
                 RunningCommand = null;
                 return;
             }
             CamCanvas canvas = (CamCanvas)CurrentCanvas;
-            if (canvas.PresentPartScope != null && await ModifyLeadViaInputDialog(point))
+            if (canvas.PresentPartScope != null && await ModifyLeadViaInputDialog(point).ConfigureAwait(false))
             {
                 return;
             }
 
             ModifyLeadOnCanvasCommand pending = CreateLeadEditor();
-            await pending.HandlePointer(point, CommandEnums.CommandSenderType.MouseDown);
+            await pending.HandlePointer(point, CommandEnums.CommandSenderType.MouseDown).ConfigureAwait(false);
             if (pending.CurrentOperationStatus != CommandEnums.CommandStatus.ModifyLeadCommandStartSelection)
             {
                 LeadHelper.InitializeLeadValidationParameters(canvas);
@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.Command
                 LeadHelper.InitializeLeadValidationParameters(canvas);
                 canvas.SetDrawingShape(CommonEnums.eShape.LeadInLeadOut);
                 MoveLeadCommand move = new(mApplyOperationMode) { CurrentCanvas = canvas };
-                await move.MoveAt(point);
+                await move.MoveAt(point).ConfigureAwait(false);
             }
         }
     }

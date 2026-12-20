@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
         }
 
-        public void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end)
+        public static void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end)
         {
             DrawStroke(target, brush, style, width, new LineGeometry(ToContourPoint(start), ToContourPoint(end)));
         }
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.Rendering
             DrawArcByDirection(target, brush, style, width, start, end, radius, sweep, CommonEnums.eArc3PDirection.kCCW);
         }
 
-        public void DrawArcByDirection(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start,
+        public static void DrawArcByDirection(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start,
             UnitPoint end, float radius, float sweep, CommonEnums.eArc3PDirection direction)
         {
             CanvasContour contour = new(ToContourPoint(end),
@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.Rendering
             DrawEllipse(target, brush, style, width, center, radius, radius, 0);
         }
 
-        public void DrawEllipse(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width,
+        public static void DrawEllipse(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width,
             UnitPoint center, float radiusX, float radiusY, float angle)
         {
             Point origin = ToContourPoint(center);
@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Rendering
             DrawStroke(target, brush, style, width, contour.CreateGeometry());
         }
 
-        public void DrawEllipticalArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center,
+        public static void DrawEllipticalArc(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint center,
             UnitPoint start, UnitPoint end, float radiusX, float radiusY, float angle, float sweepRadians, CommonEnums.eArc3PDirection direction)
         {
             CanvasContour contour = new(ToContourPoint(end),
@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.Rendering
             return Matrix.CreateRotation(-ConversionHelper.DegressToRadians(angle), center);
         }
 
-        public void DrawConnectedPoints(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, List<UnitPoint> points, bool closed)
+        public static void DrawConnectedPoints(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, List<UnitPoint> points, bool closed)
         {
             if (points is { Count: >= 2 })
             {
@@ -119,18 +119,18 @@ namespace SteelsCAM.CadCam.Rendering
             target.DrawSnapPoint(type, point.X, point.Y);
         }
 
-        public void DrawImage(CanvasRenderTarget target, AvMedia.Imaging.Bitmap bitmap, RectangleF rectangle, float opacity)
+        public static void DrawImage(CanvasRenderTarget target, AvMedia.Imaging.Bitmap bitmap, RectangleF rectangle, float opacity)
         {
             target.DrawBitmap(bitmap, rectangle, opacity);
         }
 
-        public void DrawRectangle(CanvasRenderTarget target, float x, float y, float width, float height, IBrush brush, float strokeWidth)
+        public static void DrawRectangle(CanvasRenderTarget target, float x, float y, float width, float height, IBrush brush, float strokeWidth)
         {
             RectangleGeometry geometry = new(new Rect(x, y, width, height));
             DrawStroke(target, brush, null, strokeWidth, geometry);
         }
 
-        internal void DrawCamSheet(CanvasRenderTarget target, RectangleF sheet, List<UsedPortionTool> usedPortions, float strokeWidth)
+        internal static void DrawCamSheet(CanvasRenderTarget target, RectangleF sheet, List<UsedPortionTool> usedPortions, float strokeWidth)
         {
             Rect bounds = new(sheet.X, sheet.Y, sheet.Width, sheet.Height);
             Geometry geometry = CreateCamSheetGeometry(bounds, usedPortions);

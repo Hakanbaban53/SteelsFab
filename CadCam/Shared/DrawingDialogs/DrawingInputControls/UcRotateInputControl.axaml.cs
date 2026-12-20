@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         {
         }
 
-        public UcRotateInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        public UcRotateInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
             InitializeComponent();
             SetLanguangeDictionary();
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         {
             if (enterAngleAsync is { } action)
             {
-                await action();
+                await action().ConfigureAwait(false);
             }
         }
 
@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                 case CommandEnums.CommandStatusExtended.Step2:
                     if (Angle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), PointHelper.Distance(ReferencePoint.Point, mousePoint), bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), PointHelper.Distance(ReferencePoint.Point, mousePoint), bool0: false);
                     }
                     else
                     {

@@ -2,12 +2,12 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.ExceptionHandling
 {
-    public class CCException
+    public static class CCException
     {
 
-        public static void ThrowException(string string_0, List<IDrawObject> list_0)
+        public static void ThrowException(string string0, List<IDrawObject> list0)
         {
-            throw new CustomException(string_0, list_0);
+            throw new CustomException(string0, list0);
         }
     }
 }

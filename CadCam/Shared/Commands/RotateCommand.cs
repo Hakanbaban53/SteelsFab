@@ -12,7 +12,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class RotateCommand(bool bool_4) : BaseCommand
+    public class RotateCommand(bool bool4) : BaseCommand
     {
         private class Class2090
         {
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public bool IsRotateWithMouse = bool_4;
+        public bool IsRotateWithMouse = bool4;
         private UnitPoint unitPoint_1;
         private EventHandler eventHandler_0;
 
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam.Command
 
         private UnitPoint unitPoint_3 = UnitPoint.Null;
 
-        private bool bool_3 = false;
+        private bool bool_3;
 
         private List<Class2090> list_0;
 
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.Command
             if (unitPoint_3.IsNull)
             {
                 List<UnitPoint> list2 = [source.ElementAt(0).CenterOfGravityPoint];
-                for (int num = 1; num < Enumerable.Count(source); num++)
+                for (int num = 1; num < Enumerable.Count; num++)
                 {
                     list2.Add(source.ElementAt(num).CenterOfGravityPoint);
                 }
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.Command
             if (unitPoint_3.IsNull)
             {
                 List<UnitPoint> list = [source.ElementAt(0).CenterOfGravityPoint];
-                for (int i = 1; i < Enumerable.Count(source); i++)
+                for (int i = 1; i < Enumerable.Count; i++)
                 {
                     list.Add(source.ElementAt(i).CenterOfGravityPoint);
                 }
@@ -225,7 +225,7 @@ namespace SteelsCAM.CadCam.Command
             double_1 += num2;
             if (IsRotateWithMouse)
             {
-                UpdateGuideLine(bool_3: false, MousePoint);
+                UpdateGuideLine(bool3: false, MousePoint);
             }
             CurrentCanvas.DoInvalidate();
         }
@@ -240,11 +240,11 @@ namespace SteelsCAM.CadCam.Command
             List<CAMShapeTool> list = [.. wPFCamCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             double_1 = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
             UnitPoint rotationReferencePoint = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint;
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, double_1, rotationReferencePoint, bool_0: false, bool_1: false, bool_2: false);
+            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, double_1, rotationReferencePoint, bool0: false, bool1: false, bool2: false);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             DimensionUpdateHelper.RotationAngle = 0.0;
             DimensionUpdateHelper.ReferencePoint = unitPoint_2;
-            DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, [.. CurrentCanvas.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate, bool_3: false);
+            DimensionUpdateHelper.UpdateDimensions(CurrentCanvas, [.. CurrentCanvas.DataModel.SelectedObjects], CommonEnums.eCommandType.Rotate, bool3: false);
             List<CompositeDimensionTool> list2 = [];
             for (int i = 0; i < list.Count; i++)
             {
@@ -327,7 +327,7 @@ namespace SteelsCAM.CadCam.Command
                 Degree = CurrentCanvas.ConfigurationSettings.RotationAngle
             };
             List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
-            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, rotation.Degree, bool_0: true);
+            RotationHelper.RotateParts(CurrentCanvas as CamCanvas, list, rotation.Degree, bool0: true);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
             CurrentCanvas.SetCommand(new NoneCommand());
         }

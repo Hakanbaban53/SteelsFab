@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     Configuration configurationSettings = wpfcommonCanvas_0.ConfigurationSettings;
                     MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
-                    string materialName = materialMasterDataProvider.GetMaterialName(configurationSettings.MaterialId);
+                    string materialName = MaterialMasterDataProvider.GetMaterialName(configurationSettings.MaterialId);
                     MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.GetMaterialTypeDataProvider();
                     string materialTypeName = materialTypeDataProvider.GetMaterialTypeName(configurationSettings.MaterialTypeId);
                     double num = 0.0;
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void btnApply_Click(object sender, RoutedEventArgs e)
         {
-            await Apply();
+            await Apply().ConfigureAwait(false);
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = TryClose();
             if (task_0 != null)
             {
-                await task_0;
+                await task_0.ConfigureAwait(false);
             }
 
             Preview3DBevelHelper.Dispose();
@@ -333,7 +333,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = !method_2(text.Remove(start, length).Insert(start, e.Text ?? string.Empty));
         }
 
-        private bool method_2(string string_0)
+        private static bool method_2(string string_0)
         {
             return double.TryParse(string_0, out _);
         }
@@ -377,13 +377,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 if (!method_15())
                 {
-                    await ShowInvalidBevel();
+                    await ShowInvalidBevel().ConfigureAwait(false);
                     return;
                 }
 
                 BevelScopePreview.Operation preview = ddlMode.SelectedIndex == 2 ? BevelScopePreview.Operation.AllEdges : BevelScopePreview.Operation.InnerEdge;
                 CommonEnums.ApplyOperationMode scope = await wpfcommonCanvas_0.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, preview,
-                    TopLevel.GetTopLevel(this) as Window);
+                    TopLevel.GetTopLevel(this) as Window).ConfigureAwait(false);
                 if (scope == CommonEnums.ApplyOperationMode.Cancel || closePending)
                 {
                     return;
@@ -503,7 +503,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             };
             try
             {
-                await Task.Run(() => method_13(input));
+                await Task.Run(() => method_13(input)).ConfigureAwait(false);
                 if (closePending || bool_3)
                 {
                     return;
@@ -511,10 +511,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
                 if (!method_15())
                 {
-                    await ShowInvalidBevel();
+                    await ShowInvalidBevel().ConfigureAwait(false);
                     return;
                 }
-                if (!await method_16() || closePending)
+                if (!await method_16().ConfigureAwait(false) || closePending)
                 {
                     return;
                 }
@@ -568,7 +568,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return ShowMessage(new DialogMessage(message, MessageBoxButtons.Ok, MessageBoxIcon.Warning));
         }
 
-        private bool method_15()
+        private static bool method_15()
         {
             return Preview3DBevelHelper.IsTopBevelProper && Preview3DBevelHelper.IsBottomBevelProper;
         }
@@ -579,7 +579,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return bool_2;
             }
-            return Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion();
+            return Preview3DBevelHelper.ValidAdjacentEdges || await ConfirmBevelDistortion().ConfigureAwait(false);
         }
 
         private async Task<bool> ConfirmBevelDistortion()
@@ -588,7 +588,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 CommonFunction.GetUIMessage("DO_YOU_WANT_TO_CONTINUE");
             DialogMessage confirmation = new(message, MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
                 CommonFunction.GetUIMessage("DO_NOT_SHOW_THIS_MESSAGE_AGAIN"));
-            await ShowMessage(confirmation);
+            await ShowMessage(confirmation).ConfigureAwait(false);
             bool_2 = confirmation.Outcome == CommonEnums.MessageBoxResult.Yes;
             bool_1 = !confirmation.IsDoNotShowChecked;
             return bool_2;
@@ -599,14 +599,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             string title = CommonFunction.GetUIMessage("BEVEL");
             if (PresentMessage != null)
             {
-                await PresentMessage(message, title);
+                await PresentMessage(message, title).ConfigureAwait(false);
             }
             else if (TopLevel.GetTopLevel(this) is Window owner)
             {
                 FrmMessageBoxExtended dialog = new(message, title);
                 DialogHelper.ApplyDialogResources(dialog);
                 DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner);
+                await dialog.ShowDialog(owner).ConfigureAwait(false);
             }
         }
 

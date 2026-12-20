@@ -80,9 +80,9 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DirectXCanvas.DoInvalidate();
         }
 
-        public void ZoomParticularBoundingArea(RectangleF rectangleF_0)
+        public void ZoomParticularBoundingArea(RectangleF rectangleF0)
         {
-            method_3(rectangleF_0);
+            method_3(rectangleF0);
         }
     }
 }

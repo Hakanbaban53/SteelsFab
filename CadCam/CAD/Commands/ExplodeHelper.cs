@@ -5,18 +5,18 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command.CommandHelper
 {
-    public class ExplodeHelper
+    public static class ExplodeHelper
     {
-        public static List<IDrawObject> ExplodeObjects(List<IDrawObject> list_0, bool bool_0 = false)
+        public static List<IDrawObject> ExplodeObjects(List<IDrawObject> list0, bool bool0 = false)
         {
             List<IDrawObject> list = [];
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < list0.Count; i++)
             {
-                IDrawObject drawObject = list_0[i];
+                IDrawObject drawObject = list0[i];
                 if (drawObject is PolygonTool)
                 {
                     PolygonTool polygonTool = drawObject as PolygonTool;
-                    list.AddRange(smethod_0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Count() - 1), bool_0: true));
+                    list.AddRange(smethod_0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
                 }
                 else if (drawObject is PolyLineTool)
                 {
@@ -54,11 +54,11 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 }
                 else
                 {
-                    if (bool_0)
+                    if (bool0)
                     {
                         list.Add(drawObject);
                     }
-                    list_0.RemoveAt(i);
+                    list0.RemoveAt(i);
                     i--;
                 }
             }
@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
         private static IEnumerable<LineTool> smethod_0(IEnumerable<UnitPoint> ienumerable_0, bool bool_0)
         {
             List<LineTool> list = [];
-            if (ienumerable_0.Count() == 0)
+            if (!ienumerable_0.Any())
             {
                 return list;
             }
@@ -92,17 +92,17 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return list;
         }
 
-        public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas_0, List<IDrawObject> list_0)
+        public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list0)
         {
-            List<IDrawObject> list = smethod_1(list_0);
+            List<IDrawObject> list = smethod_1(list0);
             if (list.Count > 0)
             {
-                lock (wpfcommonCanvas_0.DataModel.UndoRedoBuffer)
+                lock (wpfcommonCanvas0.DataModel.UndoRedoBuffer)
                 {
-                    wpfcommonCanvas_0.DataModel.UndoRedoBuffer.CanCapture = false;
-                    wpfcommonCanvas_0.DataModel.DeleteObjects(list_0);
-                    list.ForEach(wpfcommonCanvas_0.DataModel.AddObject);
-                    wpfcommonCanvas_0.DataModel.UndoRedoBuffer.CanCapture = true;
+                    wpfcommonCanvas0.DataModel.UndoRedoBuffer.CanCapture = false;
+                    wpfcommonCanvas0.DataModel.DeleteObjects(list0);
+                    list.ForEach(wpfcommonCanvas0.DataModel.AddObject);
+                    wpfcommonCanvas0.DataModel.UndoRedoBuffer.CanCapture = true;
                 }
             }
             return list;
@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 else if (drawObject is PolygonTool)
                 {
                     PolygonTool polygonTool = drawObject as PolygonTool;
-                    list.AddRange(smethod_0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Count() - 1), bool_0: true));
+                    list.AddRange(smethod_0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
                 }
                 else if (drawObject is PolyLineTool)
                 {

@@ -29,17 +29,17 @@ namespace SteelsCAM.CadCam.Command
             CurrentOperationStatus = CommandEnums.CommandStatus.SLTextDrawingStarted;
         }
 
-        public VectorTextCommand(VectorTextParam vectorTextParam_1)
+        public VectorTextCommand(VectorTextParam vectorTextParam1)
         {
-            CommandParam = vectorTextParam_1;
+            CommandParam = vectorTextParam1;
             bool_3 = true;
             CurrentOperationStatus = CommandEnums.CommandStatus.SLTextDrawingStarted;
         }
 
-        public VectorTextCommand(VectorTextParam vectorTextParam_1, UnitPoint unitPoint_2)
-            : this(vectorTextParam_1)
+        public VectorTextCommand(VectorTextParam vectorTextParam1, UnitPoint unitPoint2)
+            : this(vectorTextParam1)
         {
-            unitPoint_1 = unitPoint_2;
+            unitPoint_1 = unitPoint2;
         }
 
         public override void Execute()
@@ -75,18 +75,18 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public static List<IDrawObject> GetVectorTextDrawObjs(UnitPoint unitPoint_2, VectorTextParam vectorTextParam_1)
+        public static List<IDrawObject> GetVectorTextDrawObjs(UnitPoint unitPoint2, VectorTextParam vectorTextParam1)
         {
             List<IDrawObject> list = [];
-            double num = vectorTextParam_1.FontHeight / 5.0;
+            double num = vectorTextParam1.FontHeight / 5.0;
             double num2 = 0.0;
             int num3 = 0;
-            char[] array = vectorTextParam_1.Text.ToCharArray();
+            char[] array = vectorTextParam1.Text.ToCharArray();
             UnitPoint unitPoint_3 = default;
             foreach (char c in array)
             {
-                double fontHeight = vectorTextParam_1.FontHeight;
-                List<IDrawObject> list2 = vectorTextParam_1.IsContinuousDrawing ? smethod_0(c, fontHeight) : smethod_1(c, fontHeight);
+                double fontHeight = vectorTextParam1.FontHeight;
+                List<IDrawObject> list2 = vectorTextParam1.IsContinuousDrawing ? smethod_0(c, fontHeight) : smethod_1(c, fontHeight);
                 if (list2.Count != 0 || c == ' ')
                 {
                     list2.ForEach(idrawObject_0 =>
@@ -95,10 +95,10 @@ namespace SteelsCAM.CadCam.Command
                     });
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list2);
                     ref UnitPoint reference = ref unitPoint_3;
-                    reference = new UnitPoint(0.0, unitPoint_2.YWhole);
+                    reference = new UnitPoint(0.0, unitPoint2.YWhole);
                     if (num3 == 0)
                     {
-                        unitPoint_3 = unitPoint_2;
+                        unitPoint_3 = unitPoint2;
                     }
                     else
                     {
@@ -120,11 +120,11 @@ namespace SteelsCAM.CadCam.Command
                 List<PolyLineTool> list3 = [.. list.Select(idrawObject_0 => idrawObject_0.GetPolyLine())];
                 foreach (PolyLineTool item in list3)
                 {
-                    item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint2 => PointHelper.GetSkewPoint(unitPoint2, vectorTextParam_1.SkewAngle))];
+                    item.PolyLineParam.PolylinePoints = [.. item.PolyLineParam.PolylinePoints.Select(unitPoint2 => PointHelper.GetSkewPoint(unitPoint2, vectorTextParam1.SkewAngle))];
                 }
                 RectangleF boundingRectangle2 = RectangleHelper.GetBoundingRectangle(list3.Cast<IDrawObject>().ToList());
-                double double_ = (vectorTextParam_1.TextWidth.RoundToSmallPrecision() > 0.0) ? GeometryMath.SafeRatio(vectorTextParam_1.TextWidth, boundingRectangle2.Width) : 1.0;
-                double double_2 = GeometryMath.SafeRatio(vectorTextParam_1.FontHeight, boundingRectangle2.Height);
+                double double_ = (vectorTextParam1.TextWidth.RoundToSmallPrecision() > 0.0) ? GeometryMath.SafeRatio(vectorTextParam1.TextWidth, boundingRectangle2.Width) : 1.0;
+                double double_2 = GeometryMath.SafeRatio(vectorTextParam1.FontHeight, boundingRectangle2.Height);
                 list3 = [.. ScaleCommand.ScaleShapes(list3, new UnitPoint(boundingRectangle2.Location), double_, double_2).Cast<PolyLineTool>()];
                 list = [.. list3.Cast<IDrawObject>()];
                 UnitPoint unitPoint_4 = unitPoint - new UnitPoint(boundingRectangle2.Location);
@@ -133,11 +133,11 @@ namespace SteelsCAM.CadCam.Command
                     idrawObject_0.Move(unitPoint_4);
                 });
             }
-            if (vectorTextParam_1.FontAngle != 0.0)
+            if (vectorTextParam1.FontAngle != 0.0)
             {
                 list.ForEach(idrawObject_0 =>
                 {
-                    idrawObject_0.RotateShape(vectorTextParam_1.FontAngle, unitPoint_2);
+                    idrawObject_0.RotateShape(vectorTextParam1.FontAngle, unitPoint2);
                 });
             }
             List<IDrawObject> list4 = Class202.smethod_0(list);
@@ -145,13 +145,13 @@ namespace SteelsCAM.CadCam.Command
             return list4;
         }
 
-        public static void AssignMarkGroupToText(List<IDrawObject> list_0)
+        public static void AssignMarkGroupToText(List<IDrawObject> list0)
         {
-            if (!list_0.IsNullOrEmpty())
+            if (!list0.IsNullOrEmpty())
             {
-                IDrawObject idrawObject_0 = list_0.FirstOrDefault();
+                IDrawObject idrawObject_0 = list0.FirstOrDefault();
                 idrawObject_0.AssignNewIdForgroup();
-                list_0.ForEach(drawObject =>
+                list0.ForEach(drawObject =>
                 {
                     drawObject.MarkingGroupId = idrawObject_0.MarkingGroupId;
                 });

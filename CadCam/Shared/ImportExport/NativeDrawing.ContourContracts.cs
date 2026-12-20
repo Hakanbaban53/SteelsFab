@@ -55,10 +55,6 @@ namespace SteelsCAM.CadCam
 
         [ProtoMember(5, AsReference = true)]
         private CloseShapeTool mBottomBevelCloseShape;
-
-        [ProtoMember(6)]
-        private RectangleF mCurrentLocation = RectangleF.Null;
-
         [ProtoMember(9)]
         private bool mIsCogAreaPositive = true;
 
@@ -159,10 +155,6 @@ namespace SteelsCAM.CadCam
 
         [ProtoMember(13)]
         private int mHoleIndex = -1;
-
-        [ProtoMember(14)]
-        private readonly int mIDIndex = -1;
-
         [ProtoMember(15)]
         private string mUniqueID = string.Empty;
 

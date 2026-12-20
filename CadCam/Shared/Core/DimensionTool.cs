@@ -72,9 +72,9 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static DimensionTool GetDimesion(DimensionParameter dimensionParameter_0)
+        public static DimensionTool GetDimesion(DimensionParameter dimensionParameter0)
         {
-            return new DimensionTool(dimensionParameter_0);
+            return new DimensionTool(dimensionParameter0);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam
             StringBuilder stringBuilder = new();
             _ = stringBuilder.Append("ENDBLK\n");
             _ = stringBuilder.Append("5\n");
-            _ = stringBuilder.Append(blockID.ToString());
+            _ = stringBuilder.Append(blockID);
             _ = stringBuilder.Append("\n100\n");
             _ = stringBuilder.Append("AcDbEntity\n");
             _ = stringBuilder.Append("8\n");
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam
             System.Drawing.PointF pointF_3 = new((float)DimensionParam.DimensionLocationPoint.XWhole, (float)DimensionParam.DimensionLocationPoint.YWhole);
             System.Drawing.PointF pointF_4 = new(0f, 0f);
             string string_ = "*D" + blockID;
-            DXFLibrary.Dimension dimension = new("Dimensions", string_, pointF_, pointF_2, pointF_3, pointF_4, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText, bool_1: false);
+            DXFLibrary.Dimension dimension = new("Dimensions", string_, pointF_, pointF_2, pointF_3, pointF_4, DimensionParam.DimensionType, OperationMode.ToColorCode(), DimensionParam.DimensionText, bool1: false);
             if (DimensionParam.DimensionType == CommonEnums.DimensionType.Angular)
             {
                 if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)
@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam
             return dimension;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
         }
 
@@ -267,9 +267,9 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public EntityObject GetNetDxfDimension(string string_0)
+        public EntityObject GetNetDxfDimension(string string0)
         {
-            netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string_0);
+            netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string0);
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
             {
                 if (dimensionObject is TextTool textTool)
@@ -378,14 +378,14 @@ namespace SteelsCAM.CadCam
             {
                 TextParameter textParam = textTool.TextParam;
                 double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
-                Size textBoundingBox = DimensionParam.GetTextSize(textParam.Text, dimensionTextSize);
+                Size textBoundingBox = DimensionParameter.GetTextSize(textParam.Text, dimensionTextSize);
                 UnitPoint unitPoint = new(textParam.FirstPoint.X + textBoundingBox.Width / 2.0, textParam.FirstPoint.Y - textBoundingBox.Height / 2.0);
                 if (DimensionParam.DimensionObjects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Curve) is not CurveTool curveTool)
                 {
                     return unitPoint;
                 }
                 double double_ = LineHelper.LineAngleR(curveTool.CurveParam.CenterPoint, unitPoint, 0.0);
-                return HitUtil.LineEndpointFloating(curveTool.CurveParam.CenterPoint, double_, curveTool.CurveParam.Radius, bool_0: false);
+                return HitUtil.LineEndpointFloating(curveTool.CurveParam.CenterPoint, double_, curveTool.CurveParam.Radius, bool0: false);
             }
             return UnitPoint.Null;
         }

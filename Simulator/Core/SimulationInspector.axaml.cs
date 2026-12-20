@@ -7,7 +7,7 @@ using Avalonia.VisualTree;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationInspector : UserControl
+    internal partial class SimulationInspector : UserControl
     {
         public SimulationInspector()
         {

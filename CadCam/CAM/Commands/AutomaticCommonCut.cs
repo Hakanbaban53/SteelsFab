@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.Command
             CommonCutTypes = tuple.Item2;
         }
 
-        private Tuple<CAMShapeTool, List<CommonCutType>> method_1(CAMShapeTool camshapeTool_2, List<CommonCutType> list_1)
+        private static Tuple<CAMShapeTool, List<CommonCutType>> method_1(CAMShapeTool camshapeTool_2, List<CommonCutType> list_1)
         {
             UnitPoint unitPoint_0 = camshapeTool_2.BoundingBoxCenter;
             CAMShapeTool cAMShapeTool = camshapeTool_2.Clone() as CAMShapeTool;

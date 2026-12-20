@@ -1,6 +1,6 @@
 namespace SteelsCAM.Desktop
 {
-    public enum StandardPartWindowMode
+    internal enum StandardPartWindowMode
     {
         CAD,
         CAM

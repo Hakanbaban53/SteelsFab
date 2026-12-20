@@ -27,9 +27,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public JointToolParameter(IDrawObject idrawObject_0)
+        public JointToolParameter(IDrawObject idrawObject0)
         {
-            mDrawingObjects.Add(idrawObject_0);
+            mDrawingObjects.Add(idrawObject0);
         }
 
         public override void SetPoint(int pointToChange, UnitPoint point)

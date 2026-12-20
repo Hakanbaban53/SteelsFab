@@ -15,35 +15,35 @@ namespace SteelsCAM.CadCam
             Overlaps
         }
 
-        public static UnitPoint LineEndpointFloating(UnitPoint unitPoint_0, double double_0, double double_1, bool bool_0)
+        public static UnitPoint LineEndpointFloating(UnitPoint unitPoint0, double double0, double double1, bool bool0)
         {
-            return LineEndpointFloating(unitPoint_0.XWhole, unitPoint_0.YWhole, double_0, double_1, bool_0);
+            return LineEndpointFloating(unitPoint0.XWhole, unitPoint0.YWhole, double0, double1, bool0);
         }
 
-        public static UnitPoint LineEndpointFloating(double double_0, double double_1, double double_2, double double_3, bool bool_0)
+        public static UnitPoint LineEndpointFloating(double double0, double double1, double double2, double double3, bool bool0)
         {
-            if (bool_0)
+            if (bool0)
             {
-                double num = Math.Round(Math.Cos(double_2) * double_3);
-                double num2 = Math.Round(Math.Sin(double_2) * double_3);
-                return new UnitPoint(double_0 + num, double_1 + num2);
+                double num = Math.Round(Math.Cos(double2) * double3);
+                double num2 = Math.Round(Math.Sin(double2) * double3);
+                return new UnitPoint(double0 + num, double1 + num2);
             }
-            double num3 = Math.Round(Math.Cos(double_2) * double_3, 4);
-            double num4 = Math.Round(Math.Sin(double_2) * double_3, 4);
-            return new UnitPoint(double_0 + num3, double_1 + num4);
+            double num3 = Math.Round(Math.Cos(double2) * double3, 4);
+            double num4 = Math.Round(Math.Sin(double2) * double3, 4);
+            return new UnitPoint(double0 + num3, double1 + num4);
         }
 
-        public static CommonEnums.eRotationDirection GetDirection(UnitPoint[] unitPoint_0)
+        public static CommonEnums.eRotationDirection GetDirection(UnitPoint[] unitPoint0)
         {
             double num = 0.0;
-            int num2 = unitPoint_0.Length;
+            int num2 = unitPoint0.Length;
             for (int i = 0; i < num2; i++)
             {
-                double x = unitPoint_0[i].X;
-                double y = unitPoint_0[i].Y;
+                double x = unitPoint0[i].X;
+                double y = unitPoint0[i].Y;
                 int num3 = (i + 1) % num2;
-                double x2 = unitPoint_0[num3].X;
-                double y2 = unitPoint_0[num3].Y;
+                double x2 = unitPoint0[num3].X;
+                double y2 = unitPoint0[num3].Y;
                 num += x * y2 - y * x2;
             }
             return !(num < 0.0) ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;

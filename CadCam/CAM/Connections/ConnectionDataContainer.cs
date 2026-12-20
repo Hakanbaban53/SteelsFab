@@ -20,9 +20,9 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             ConnectionsList = [];
         }
 
-        public ConnectionDataContainer(List<ConnectionData> list_0)
+        public ConnectionDataContainer(List<ConnectionData> list0)
         {
-            ConnectionsList = list_0;
+            ConnectionsList = list0;
         }
 
         public void Rotate(double degree, UnitPoint referencePoint)

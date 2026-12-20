@@ -27,12 +27,12 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public SaveFileCommand(CommonEnums.eApplicationMode eApplicationMode_2, string string_1, bool bool_4 = true)
+        public SaveFileCommand(CommonEnums.eApplicationMode eApplicationMode2, string string1, bool bool4 = true)
         {
-            ApplicationMode = eApplicationMode_2;
-            eApplicationMode_0 = eApplicationMode_2;
-            string_0 = string_1;
-            bool_3 = bool_4;
+            ApplicationMode = eApplicationMode2;
+            eApplicationMode_0 = eApplicationMode2;
+            string_0 = string1;
+            bool_3 = bool4;
         }
 
         public override void Execute()

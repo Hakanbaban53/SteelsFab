@@ -87,12 +87,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public MarkingOptionValueModel(MarkigOptionSettingValue markigOptionSettingValue_0)
+        public MarkingOptionValueModel(MarkigOptionSettingValue markigOptionSettingValue0)
         {
-            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue_0.MarkDrillingPoint.ToString())} {configuration_0.MeasurementUnit}";
-            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue_0.PierceDrillingPoint.ToString())} {configuration_0.MeasurementUnit}";
-            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue_0.MarkCirclePoint.ToString())} {configuration_0.MeasurementUnit}";
-            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue_0.MarkCenterCross.ToString())} {configuration_0.MeasurementUnit}";
+            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.MarkDrillingPoint.ToString())} {configuration_0.MeasurementUnit}";
+            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.PierceDrillingPoint.ToString())} {configuration_0.MeasurementUnit}";
+            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue0.MarkCirclePoint.ToString())} {configuration_0.MeasurementUnit}";
+            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue0.MarkCenterCross.ToString())} {configuration_0.MeasurementUnit}";
         }
 
         public MarkigOptionSettingValue GetConfigurableValue()
@@ -107,9 +107,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return markigOptionSettingValue;
         }
 
-        public string GetValidValue(string string_5)
+        public static string GetValidValue(string string5)
         {
-            string text = Regex.Replace(string_5, "[^0-9.]", string.Empty);
+            string text = Regex.Replace(string5, "[^0-9.]", string.Empty);
             if (text.Length == 1 && !char.IsNumber(text[0]))
             {
                 text = "0" + text;
@@ -117,9 +117,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return text;
         }
 
-        protected void OnPropertyChanged(string string_5)
+        protected void OnPropertyChanged(string string5)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_5));
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string5));
         }
     }
 }

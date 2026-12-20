@@ -5,7 +5,7 @@ using System.Threading;
 
 namespace SteelsCAM.CadCam
 {
-    public class Tracing
+    public class Tracing : IDisposable
     {
         private static readonly Tracing tracing_0 = new();
 
@@ -19,11 +19,11 @@ namespace SteelsCAM.CadCam
 
         private readonly ManualResetEvent manualResetEvent_0 = new(initialState: false);
 
-        public static void WriteLine(int int_0, string string_0, params object[] object_0)
+        public static void WriteLine(int int0, string string0, params object[] object0)
         {
-            if (tracing_0.method_0(int_0))
+            if (tracing_0.method_0(int0))
             {
-                tracing_0.method_3(string_0, object_0);
+                tracing_0.method_3(string0, object0);
             }
         }
 
@@ -59,6 +59,11 @@ namespace SteelsCAM.CadCam
                 queue_0.Enqueue(stringBuilder);
                 _ = manualResetEvent_0.Set();
             }
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

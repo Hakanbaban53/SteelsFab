@@ -7,22 +7,22 @@ using ZXing.Rendering;
 
 namespace SteelsCAM.CadCam
 {
-    public class BarcodeHelper
+    public static class BarcodeHelper
     {
-        public static unsafe void GenerateBarcode(string string_0, string string_1)
+        public static unsafe void GenerateBarcode(string string0, string string1)
         {
-            if (string.IsNullOrEmpty(string_0))
+            if (string.IsNullOrEmpty(string0))
             {
                 return;
             }
             try
             {
-                PixelData pixels = new BarcodeWriterPixelData { Format = BarcodeFormat.CODE_128 }.Write(string_0);
+                PixelData pixels = new BarcodeWriterPixelData { Format = BarcodeFormat.CODE_128 }.Write(string0);
                 fixed (byte* address = pixels.Pixels)
                 {
                     using Bitmap bitmap = new(PixelFormat.Bgra8888, AlphaFormat.Opaque, (nint)address,
                         new PixelSize(pixels.Width, pixels.Height), new Vector(96, 96), pixels.Width * 4);
-                    bitmap.Save(string_1, PngBitmapEncoderOptions.Default);
+                    bitmap.Save(string1, PngBitmapEncoderOptions.Default);
                 }
             }
             catch (Exception exception_)

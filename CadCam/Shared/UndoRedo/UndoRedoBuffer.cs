@@ -94,58 +94,58 @@ namespace SteelsCAM.CadCam.UndoRedo
             _canCapture = true;
         }
 
-        public void AddCommand(IUndoRedoBase iundoRedoBase_0)
+        public void AddCommand(IUndoRedoBase iundoRedoBase0)
         {
-            if (_canCapture && iundoRedoBase_0 != null)
+            if (_canCapture && iundoRedoBase0 != null)
             {
                 if (_isCommandBunchStarted)
                 {
-                    _commandBunchBuffer.Add(iundoRedoBase_0);
+                    _commandBunchBuffer.Add(iundoRedoBase0);
                 }
                 else
                 {
-                    _undoBuffer.Add(iundoRedoBase_0);
+                    _undoBuffer.Add(iundoRedoBase0);
                     _redoBuffer = [];
                     method_2();
                 }
                 Dirty = true;
-                RecordGeometryChange(iundoRedoBase_0);
+                RecordGeometryChange(iundoRedoBase0);
             }
         }
 
-        public void AddRedoCommand(IUndoRedoBase iundoRedoBase_0)
+        public void AddRedoCommand(IUndoRedoBase iundoRedoBase0)
         {
-            if (_canCapture && iundoRedoBase_0 != null)
+            if (_canCapture && iundoRedoBase0 != null)
             {
                 if (_isCommandBunchStarted)
                 {
-                    _commandBunchBuffer.Add(iundoRedoBase_0);
+                    _commandBunchBuffer.Add(iundoRedoBase0);
                 }
                 else
                 {
-                    _redoBuffer.Add(iundoRedoBase_0);
+                    _redoBuffer.Add(iundoRedoBase0);
                     method_2();
                 }
                 Dirty = true;
-                RecordGeometryChange(iundoRedoBase_0);
+                RecordGeometryChange(iundoRedoBase0);
             }
         }
 
-        public void AddUndoCommand(IUndoRedoBase iundoRedoBase_0)
+        public void AddUndoCommand(IUndoRedoBase iundoRedoBase0)
         {
-            if (_canCapture && iundoRedoBase_0 != null)
+            if (_canCapture && iundoRedoBase0 != null)
             {
                 if (_isCommandBunchStarted)
                 {
-                    _commandBunchBuffer.Add(iundoRedoBase_0);
+                    _commandBunchBuffer.Add(iundoRedoBase0);
                 }
                 else
                 {
-                    _undoBuffer.Add(iundoRedoBase_0);
+                    _undoBuffer.Add(iundoRedoBase0);
                     method_2();
                 }
                 Dirty = true;
-                RecordGeometryChange(iundoRedoBase_0);
+                RecordGeometryChange(iundoRedoBase0);
             }
         }
 
@@ -197,7 +197,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return list2;
         }
 
-        public bool DoUndo(ICanvas icanvas_0)
+        public bool DoUndo(ICanvas icanvas0)
         {
             if (_undoBuffer.Count == 0)
             {
@@ -207,7 +207,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             IUndoRedoBase command = _undoBuffer[^1];
             method_0(() =>
             {
-                bool_0 = command.DoUndo(icanvas_0);
+                bool_0 = command.DoUndo(icanvas0);
                 _undoBuffer.RemoveAt(_undoBuffer.Count - 1);
                 _redoBuffer.Add(command);
             });
@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return bool_0;
         }
 
-        public bool DoRedo(ICanvas icanvas_0)
+        public bool DoRedo(ICanvas icanvas0)
         {
             if (_redoBuffer.Count == 0)
             {
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             IUndoRedoBase command = _redoBuffer[^1];
             method_0(() =>
             {
-                bool_0 = command.DoRedo(icanvas_0);
+                bool_0 = command.DoRedo(icanvas0);
                 _redoBuffer.RemoveAt(_redoBuffer.Count - 1);
                 _undoBuffer.Add(command);
             });
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
         }
 
-        public void CompleteCommandBunch(bool bool_0 = false)
+        public void CompleteCommandBunch(bool bool0 = false)
         {
             if (!_canCapture)
             {
@@ -277,7 +277,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _isCommandBunchStarted = false;
             if (_commandBunchBuffer.Count > 0)
             {
-                if (bool_0)
+                if (bool0)
                 {
                     _commandBunchBuffer.Reverse();
                 }
@@ -291,12 +291,12 @@ namespace SteelsCAM.CadCam.UndoRedo
             _commandBunchBuffer = [];
         }
 
-        public void ExecuteUnnotifiable(Action action_0)
+        public void ExecuteUnnotifiable(Action action0)
         {
             lock (syncObj)
             {
                 CanCapture = false;
-                action_0();
+                action0();
                 CanCapture = true;
             }
         }

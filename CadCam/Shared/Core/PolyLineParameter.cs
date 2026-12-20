@@ -80,15 +80,15 @@ namespace SteelsCAM.CadCam
             return polyLineParameter;
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
-            if (pointtochange >= PolylinePoints.Count)
+            if (pointToChange >= PolylinePoints.Count)
             {
                 PolylinePoints.Add(point);
             }
             else
             {
-                PolylinePoints[pointtochange] = point;
+                PolylinePoints[pointToChange] = point;
             }
             SetDirty(isDirty: true);
         }

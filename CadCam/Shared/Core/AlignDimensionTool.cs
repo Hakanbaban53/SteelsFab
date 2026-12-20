@@ -16,15 +16,15 @@ namespace SteelsCAM.CadCam
     {
         public AlignDimensionParameter AlignDimensionParameter => (AlignDimensionParameter)ShapeParam;
 
-        public AlignDimensionTool(AlignDimensionParameter alignDimensionParameter_0)
+        public AlignDimensionTool(AlignDimensionParameter alignDimensionParameter0)
         {
-            ShapeParam = alignDimensionParameter_0;
+            ShapeParam = alignDimensionParameter0;
             SetDimensionType(CommonEnums.DimensionType.Align);
         }
 
-        public static CompositeDimensionTool GetDimesion(AlignDimensionParameter alignDimensionParameter_0)
+        public static CompositeDimensionTool GetDimesion(AlignDimensionParameter alignDimensionParameter0)
         {
-            return new AlignDimensionTool(alignDimensionParameter_0);
+            return new AlignDimensionTool(alignDimensionParameter0);
         }
 
         protected override IDrawObject CloneMembers()

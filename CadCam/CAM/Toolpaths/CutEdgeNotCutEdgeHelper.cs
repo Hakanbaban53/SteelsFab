@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
 {
-    public class CutEdgeNotCutEdgeHelper
+    public static class CutEdgeNotCutEdgeHelper
     {
         public enum RemoveCutEdgeNotCutEdgeMode
         {
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam
             }
             list_0.ForEach(drawObject =>
             {
-                drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, cutEdgeNotCutEdgeMode_0);
+                drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, cutEdgeNotCutEdgeMode_0);
             });
         }
 
@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam
                     return;
                 }
             }
-            idrawObject_2.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, mode);
+            idrawObject_2.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, mode);
         }
 
         internal static void smethod_17(CAMShapeTool camshapeTool_0)
@@ -242,7 +242,7 @@ namespace SteelsCAM.CadCam
                     {
                         if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore)
                         {
-                            drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                            drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                         }
                     }
                     else
@@ -273,7 +273,7 @@ namespace SteelsCAM.CadCam
                         {
                             list_2.Add([idrawObject_0]);
                         });
-                        list_2 = ShapeHelper.MergeShapesAccordingToConnection(list_2, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
+                        list_2 = ShapeHelper.MergeShapesAccordingToConnection(list_2, bool0: false, bool1: true, CommonConstants.MeetTolerance);
                         if (list_2 != null && list_2.Count > 0)
                         {
                             list_2.ForEach(list_1.Add);
@@ -313,7 +313,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    List<List<IDrawObject>> list6 = ShapeHelper.MergeShapesAccordingToConnection(tuple.Item2, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
+                    List<List<IDrawObject>> list6 = ShapeHelper.MergeShapesAccordingToConnection(tuple.Item2, bool0: false, bool1: true, CommonConstants.MeetTolerance);
                     if (list6 != null && list6.Count > 0)
                     {
                         list6.ForEach(list_1.Add);
@@ -365,7 +365,7 @@ namespace SteelsCAM.CadCam
                 {
                     return false;
                 }
-                drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: false, cutEdgeNotCutEdgeMode_0);
+                drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: false, cutEdgeNotCutEdgeMode_0);
                 List<IDrawObject> list2 = [.. list.Where(drawObject2 => drawObject2.Id != idrawObject_0.Id)];
                 if (list2 != null && list2.Count > 0)
                 {
@@ -408,7 +408,7 @@ namespace SteelsCAM.CadCam
                         {
                             list4.ForEach(drawObject2 =>
                             {
-                                drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, cutEdgeNotCutEdgeMode_1);
+                                drawObject2.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, cutEdgeNotCutEdgeMode_1);
                             });
                         }
                     }
@@ -514,7 +514,7 @@ namespace SteelsCAM.CadCam
             {
                 if (idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint)
                 {
-                    idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                    idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                 }
                 else if (idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.IsAppliedAutomatically)
                 {
@@ -548,12 +548,12 @@ namespace SteelsCAM.CadCam
                                 if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore && drawObject.OperationMode.PreviousMode == CommonEnums.eOperationMode.CommonCutConsider && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge)
                                 {
                                     flag4 = true;
-                                    drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                                    drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                                 }
                                 else if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider && drawObject.OperationMode.PreviousMode == CommonEnums.eOperationMode.CommoncutIgnore && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.IsAppliedAutomatically && drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge)
                                 {
                                     flag4 = true;
-                                    drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
+                                    drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                                 }
                             }
                         }
@@ -581,7 +581,7 @@ namespace SteelsCAM.CadCam
                                 }
                                 list6.ForEach(drawObject8 =>
                                 {
-                                    drawObject8.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                                    drawObject8.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                                 });
                             }
                         }
@@ -604,7 +604,7 @@ namespace SteelsCAM.CadCam
                                     }
                                     else
                                     {
-                                        drawObject4.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                                        drawObject4.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                                     }
                                 }
                             }
@@ -649,7 +649,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (list != null && list.Count != 0)
                 {
-                    List<List<IDrawObject>> list8 = ShapeHelper.MergeShapesAccordingToConnection(list, bool_0: false, bool_1: true, CommonConstants.MeetTolerance);
+                    List<List<IDrawObject>> list8 = ShapeHelper.MergeShapesAccordingToConnection(list, bool0: false, bool1: true, CommonConstants.MeetTolerance);
                     if (list8 != null && list8.Count != 0)
                     {
                         List<List<IDrawObject>> list9 = list3;
@@ -680,11 +680,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void RemoveCutEdgeNotCutEdge(RemoveCutEdgeNotCutEdgeMode removeCutEdgeNotCutEdgeMode_0, CloseShapeTool closeShapeTool_0)
+        public static void RemoveCutEdgeNotCutEdge(RemoveCutEdgeNotCutEdgeMode removeCutEdgeNotCutEdgeMode0, CloseShapeTool closeShapeTool0)
         {
-            if (closeShapeTool_0 != null)
+            if (closeShapeTool0 != null)
             {
-                smethod_30(removeCutEdgeNotCutEdgeMode_0, closeShapeTool_0.CloseShapeParam.DrawingObjects);
+                smethod_30(removeCutEdgeNotCutEdgeMode0, closeShapeTool0.CloseShapeParam.DrawingObjects);
             }
         }
 
@@ -702,7 +702,7 @@ namespace SteelsCAM.CadCam
                     CommonEnums.CutEdgeNotCutEdgeMode mode = drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.Mode;
                     if ((removeCutEdgeNotCutEdgeMode_0 != RemoveCutEdgeNotCutEdgeMode.CutEdge || mode == CommonEnums.CutEdgeNotCutEdgeMode.CutEdge) && (removeCutEdgeNotCutEdgeMode_0 != RemoveCutEdgeNotCutEdgeMode.NotCutEdge || mode == CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge))
                     {
-                        drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
+                        drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: true, CommonEnums.CutEdgeNotCutEdgeMode.None);
                     }
                 }
             }

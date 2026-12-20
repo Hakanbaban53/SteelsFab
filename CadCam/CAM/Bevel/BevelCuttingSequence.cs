@@ -29,11 +29,11 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public BevelCuttingSequence(KeyValuePair<BevelCuttingType, string> keyValuePair_3, KeyValuePair<BevelCuttingType, string> keyValuePair_4, KeyValuePair<BevelCuttingType, string> keyValuePair_5)
+        public BevelCuttingSequence(KeyValuePair<BevelCuttingType, string> keyValuePair3, KeyValuePair<BevelCuttingType, string> keyValuePair4, KeyValuePair<BevelCuttingType, string> keyValuePair5)
         {
-            First = keyValuePair_3;
-            Second = keyValuePair_4;
-            Third = keyValuePair_5;
+            First = keyValuePair3;
+            Second = keyValuePair4;
+            Third = keyValuePair5;
         }
     }
 }

@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             try
             {
                 return [.. new DirectoryInfo(directory).EnumerateDirectories()
-                    .Where(folder => !folder.Name.StartsWith(".", StringComparison.Ordinal)
+                    .Where(folder => !folder.Name.StartsWith('.')
                         && folder.Name.StartsWith(prefix, PathComparison)
                         && (folder.Attributes & FileAttributes.Hidden) == 0)
                     .Select(folder => directory + folder.Name)];

@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam
             throw new NotImplementedException();
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
             throw new NotImplementedException();
         }

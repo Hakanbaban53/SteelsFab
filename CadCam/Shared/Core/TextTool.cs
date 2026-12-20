@@ -33,9 +33,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = new TextParameter(textParameter_0);
         }
 
-        public static TextTool GetText(TextParameter textParameter_0)
+        public static TextTool GetText(TextParameter textParameter0)
         {
-            return new TextTool(textParameter_0);
+            return new TextTool(textParameter0);
         }
 
         public override string GetInfoAsString()
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
             int num = 0;
@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
-                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), PointToCheck))
+                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
                     }
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam
             return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d").Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, TextParam.FontSize, TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode());
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             throw new Exception("The method or operation is not implemented.");
         }

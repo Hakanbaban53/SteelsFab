@@ -5,14 +5,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class LeadObjectCuttingDirection(CommonEnums.eRotationDirection eRotationDirection_0)
+    public class LeadObjectCuttingDirection(CommonEnums.eRotationDirection eRotationDirection0)
     {
         [ProtoMember(1)]
-        public CommonEnums.eRotationDirection ManualCuttingDirection { get; set; } = eRotationDirection_0;
+        public CommonEnums.eRotationDirection ManualCuttingDirection { get; set; } = eRotationDirection0;
 
-        public void SetDirection(CommonEnums.eRotationDirection eRotationDirection_0)
+        public void SetDirection(CommonEnums.eRotationDirection eRotationDirection0)
         {
-            ManualCuttingDirection = eRotationDirection_0;
+            ManualCuttingDirection = eRotationDirection0;
         }
     }
 }

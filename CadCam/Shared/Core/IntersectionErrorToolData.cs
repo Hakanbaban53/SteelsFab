@@ -25,24 +25,24 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public IntersectionErrorToolData(IDrawObject idrawObject_0, IDrawObject idrawObject_1, List<UnitPoint> list_2)
+        public IntersectionErrorToolData(IDrawObject idrawObject0, IDrawObject idrawObject1, List<UnitPoint> list2)
             : base(ErrorToolType.Intersection)
         {
-            IntersectionPoints = list_2;
-            ShapesToCheck.Add(idrawObject_0);
-            ShapesToCheck.Add(idrawObject_1);
+            IntersectionPoints = list2;
+            ShapesToCheck.Add(idrawObject0);
+            ShapesToCheck.Add(idrawObject1);
             IsMultipleConnectionError = false;
         }
 
-        public IntersectionErrorToolData(IDrawObject idrawObject_0, IDrawObject idrawObject_1, QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_2, QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_3, List<UnitPoint> list_2, bool bool_1 = false)
+        public IntersectionErrorToolData(IDrawObject idrawObject0, IDrawObject idrawObject1, QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData2, QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData3, List<UnitPoint> list2, bool bool1 = false)
             : base(ErrorToolType.Intersection)
         {
-            quadrantDrawingObjectConnectionData_0 = quadrantDrawingObjectConnectionData_2;
-            quadrantDrawingObjectConnectionData_1 = quadrantDrawingObjectConnectionData_3;
-            IntersectionPoints = list_2;
-            ShapesToCheck.Add(idrawObject_0);
-            ShapesToCheck.Add(idrawObject_1);
-            IsMultipleConnectionError = bool_1;
+            quadrantDrawingObjectConnectionData_0 = quadrantDrawingObjectConnectionData2;
+            quadrantDrawingObjectConnectionData_1 = quadrantDrawingObjectConnectionData3;
+            IntersectionPoints = list2;
+            ShapesToCheck.Add(idrawObject0);
+            ShapesToCheck.Add(idrawObject1);
+            IsMultipleConnectionError = bool1;
         }
 
         public ConnectionStatus GetTargetObjectConnectionStatus()
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam
             return method_0(quadrantDrawingObjectConnectionData_1);
         }
 
-        private ConnectionStatus method_0(QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_2)
+        private static ConnectionStatus method_0(QuadrantDrawingObjectConnectionData quadrantDrawingObjectConnectionData_2)
         {
             return quadrantDrawingObjectConnectionData_2 != null && quadrantDrawingObjectConnectionData_2.ConnectionStatus != null
                 ? quadrantDrawingObjectConnectionData_2.ConnectionStatus

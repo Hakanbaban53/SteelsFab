@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2()
         {
-            if (CurrentOperationStatus == CommandEnums.CommandStatus.CopyAsArrayCadInited && CurrentCanvas.DataModel.SelectedObjects.Count() != 0)
+            if (CurrentOperationStatus == CommandEnums.CommandStatus.CopyAsArrayCadInited && CurrentCanvas.DataModel.SelectedObjects.Any())
             {
                 if (CurrentCanvas.CanDrawStraight)
                 {
@@ -229,7 +229,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private void method_3(List<List<IDrawObject>> list_1, UnitPoint unitPoint_3, bool bool_3)
+        private static void method_3(List<List<IDrawObject>> list_1, UnitPoint unitPoint_3, bool bool_3)
         {
             for (int i = 1; i <= list_1.Count; i++)
             {
@@ -266,7 +266,7 @@ namespace SteelsCAM.CadCam.Command
                 double angle = dialogInputV.Angle;
                 double double_ = dialogInputV.Double_0;
                 double double_2 = ConversionHelper.DegressToRadians(angle);
-                UnitPoint mousePoint = HitUtil.LineEndpointFloating(unitPoint, double_2, double_, bool_0: false);
+                UnitPoint mousePoint = HitUtil.LineEndpointFloating(unitPoint, double_2, double_, bool0: false);
                 unitPoint_2 = MousePoint;
                 MousePoint = mousePoint;
                 method_2();

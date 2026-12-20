@@ -3,7 +3,7 @@ using SteelsCAM.CadCam;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class CommonCutInput : Window
+    internal partial class CommonCutInput : Window
     {
         public CommonCutInput() : this(new CommonCutSelection())
         {

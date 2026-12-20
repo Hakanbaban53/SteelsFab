@@ -22,12 +22,12 @@ namespace SteelsCAM.CadCam.Command
 
         private static readonly ResourceManager resourceManager_0 = CustomResourceManager.CResourceManager();
 
-        public static string GetUIMessage(string string_0)
+        public static string GetUIMessage(string string0)
         {
-            return resourceManager_0.GetString(string_0, Thread.CurrentThread.CurrentUICulture);
+            return resourceManager_0.GetString(string0, Thread.CurrentThread.CurrentUICulture);
         }
 
-        public static string GetUIMessageByCurrentSettingLanguage(string string_0)
+        public static string GetUIMessageByCurrentSettingLanguage(string string0)
         {
             CultureInfo culture = new("en-US");
             Configuration configuration = Configuration.GetConfiguration();
@@ -58,93 +58,93 @@ namespace SteelsCAM.CadCam.Command
                     culture = new CultureInfo("de-DE");
                     break;
             }
-            return resourceManager_0.GetString(string_0, culture);
+            return resourceManager_0.GetString(string0, culture);
         }
 
-        public static void HandleSelection(ICollection<IDrawObject> icollection_0, CommonCanvas wpfcommonCanvas_0)
+        public static void HandleSelection(ICollection<IDrawObject> icollection0, CommonCanvas wpfcommonCanvas0)
         {
-            bool flag = wpfcommonCanvas_0.InputModifiers == KeyModifiers.Shift;
-            bool flag2 = wpfcommonCanvas_0.InputModifiers == KeyModifiers.Control;
+            bool flag = wpfcommonCanvas0.InputModifiers == KeyModifiers.Shift;
+            bool flag2 = wpfcommonCanvas0.InputModifiers == KeyModifiers.Control;
             bool flag3 = false;
             int num = 0;
-            if (icollection_0 != null)
+            if (icollection0 != null)
             {
-                num = icollection_0.Count;
+                num = icollection0.Count;
             }
-            bool flag4 = wpfcommonCanvas_0.DataModel.SelectedObjects.Any();
+            bool flag4 = wpfcommonCanvas0.DataModel.SelectedObjects.Any();
             if (flag2 && num > 0)
             {
                 flag3 = true;
-                foreach (IDrawObject item in icollection_0)
+                foreach (IDrawObject item in icollection0)
                 {
-                    if (((DataModel)wpfcommonCanvas_0.DataModel).IsObjectSelected(item))
+                    if (((DataModel)wpfcommonCanvas0.DataModel).IsObjectSelected(item))
                     {
-                        wpfcommonCanvas_0.DataModel.RemoveFromSelectedObjectList(item);
+                        wpfcommonCanvas0.DataModel.RemoveFromSelectedObjectList(item);
                     }
                     else
                     {
-                        wpfcommonCanvas_0.DataModel.AddObjectToSelectedList(item);
+                        wpfcommonCanvas0.DataModel.AddObjectToSelectedList(item);
                     }
                 }
             }
             if (flag && num > 0)
             {
                 flag3 = true;
-                foreach (IDrawObject item2 in icollection_0)
+                foreach (IDrawObject item2 in icollection0)
                 {
-                    wpfcommonCanvas_0.DataModel.AddObjectToSelectedList(item2);
+                    wpfcommonCanvas0.DataModel.AddObjectToSelectedList(item2);
                 }
             }
             if (!flag && !flag2 && num > 0)
             {
                 flag3 = true;
-                wpfcommonCanvas_0.DataModel.RemoveSelectedObjects();
-                foreach (IDrawObject item3 in icollection_0)
+                wpfcommonCanvas0.DataModel.RemoveSelectedObjects();
+                foreach (IDrawObject item3 in icollection0)
                 {
-                    wpfcommonCanvas_0.DataModel.AddObjectToSelectedList(item3);
+                    wpfcommonCanvas0.DataModel.AddObjectToSelectedList(item3);
                 }
             }
             if (!flag && !flag2 && num == 0 && flag4)
             {
                 flag3 = true;
-                wpfcommonCanvas_0.DataModel.RemoveSelectedObjects();
+                wpfcommonCanvas0.DataModel.RemoveSelectedObjects();
             }
             if (flag3)
             {
-                wpfcommonCanvas_0.DoInvalidate();
+                wpfcommonCanvas0.DoInvalidate();
             }
         }
 
-        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType_0, string string_0, ref string string_1, ref string string_2)
+        public static bool GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string string0, ref string string1, ref string string2)
         {
-            CommonEnums.FileExtension extension = outputFileType_0 switch
+            CommonEnums.FileExtension extension = outputFileType0 switch
             {
                 CommandEnums.OutputFileType.DXF => CommonEnums.FileExtension.DXF,
                 CommandEnums.OutputFileType.ESSI => CommonEnums.FileExtension.ESSI,
                 CommandEnums.OutputFileType.GCode => CommonEnums.FileExtension.GCODE,
-                _ => throw new ArgumentOutOfRangeException(nameof(outputFileType_0))
+                _ => throw new ArgumentOutOfRangeException(nameof(outputFileType0))
             };
-            string fileName = FileManager.SelectSaveFile(string_0, string.Empty, extension);
+            string fileName = FileManager.SelectSaveFile(string0, string.Empty, extension);
             if (fileName == null)
             {
                 return false;
             }
 
-            string_1 = Path.GetDirectoryName(fileName);
-            string_2 += Path.GetFileNameWithoutExtension(fileName);
+            string1 = Path.GetDirectoryName(fileName);
+            string2 += Path.GetFileNameWithoutExtension(fileName);
             return true;
         }
 
-        public static string GetOutputDirectory(CommandEnums.OutputFileType outputFileType_0, string string_0)
+        public static string GetOutputDirectory(CommandEnums.OutputFileType outputFileType0, string string0)
         {
             string text = string.Empty;
             try
             {
-                text = outputFileType_0 switch
+                text = outputFileType0 switch
                 {
-                    CommandEnums.OutputFileType.DXF => string.IsNullOrEmpty(string_0) ? DefaultDXFOutputDirectory : string_0,
-                    CommandEnums.OutputFileType.ESSI => string.IsNullOrEmpty(string_0) ? DefaultESSIOutputDirectory : string_0,
-                    CommandEnums.OutputFileType.GCode => string.IsNullOrEmpty(string_0) ? DefaultGCodeOutputDirectory : string_0,
+                    CommandEnums.OutputFileType.DXF => string.IsNullOrEmpty(string0) ? DefaultDXFOutputDirectory : string0,
+                    CommandEnums.OutputFileType.ESSI => string.IsNullOrEmpty(string0) ? DefaultESSIOutputDirectory : string0,
+                    CommandEnums.OutputFileType.GCode => string.IsNullOrEmpty(string0) ? DefaultGCodeOutputDirectory : string0,
                     _ => string.Empty,
                 };
                 if (!Directory.Exists(text))

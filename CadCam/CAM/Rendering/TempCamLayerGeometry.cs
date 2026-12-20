@@ -15,7 +15,7 @@ using Avalonia;
 
 namespace SteelsCAM.CadCam
 {
-    public class TempCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0) : CamLayerGeometryBase(target, canvas, icanvasLayer_0), ITempCamLayerGeometry
+    public class TempCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0), ITempCamLayerGeometry
     {
         public override void Draw()
         {

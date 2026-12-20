@@ -31,9 +31,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = new PolygonParameter(polygonParameter_0);
         }
 
-        public static PolygonTool GetPolygon(PolygonParameter polygonParameter_0)
+        public static PolygonTool GetPolygon(PolygonParameter polygonParameter0)
         {
-            return new PolygonTool(polygonParameter_0);
+            return new PolygonTool(polygonParameter0);
         }
 
         protected override IDrawObject CloneMembers()
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam
         {
             PolygonParam.InclinedAngle = LineHelper.LineAngle(PolygonParam.CenterPoint, PolygonParam.PolygonPoints[0]);
             method_0(PolygonParam.PolygonPoints[0]);
-            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1)], closed: true);
+            Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. PolygonParam.PolygonPoints.Take(PolygonParam.PolygonPoints.Count - 1)], closed: true);
         }
 
         public override string GetInfoAsString()
@@ -185,7 +185,7 @@ namespace SteelsCAM.CadCam
             return polyLine;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             int num = PolygonParam.PolygonPoints.Count - 1;
             for (int i = 1; i < num; i++)
@@ -303,7 +303,7 @@ namespace SteelsCAM.CadCam
             List<ISnapPoint> list = [];
             if (snapPointSettings.VertexSnapPointEnable)
             {
-                IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Count() - 1);
+                IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Length - 1);
                 foreach (UnitPoint item3 in enumerable)
                 {
                     VertextSnapPoint item = new(this, item3);
@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam
             }
             if (snapPointSettings.MidPointSnapPointEnable)
             {
-                List<UnitPoint> list2 = [.. PolygonParam.Points.Take(PolygonParam.Points.Count() - 1)];
+                List<UnitPoint> list2 = [.. PolygonParam.Points.Take(PolygonParam.Points.Length - 1)];
                 for (int i = 0; i < list2.Count; i++)
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(i, list2.Count);
@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam
         protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
-            IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Count() - 1);
+            IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Length - 1);
             foreach (UnitPoint item3 in enumerable)
             {
                 VertextSnapPoint item = new(this, item3);
@@ -374,7 +374,7 @@ namespace SteelsCAM.CadCam
             CenterSnapPoint item2 = new(this, PolygonParam.CenterPoint);
             list.Add(item2);
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.CenterSnapPoint, list);
-            List<UnitPoint> list2 = [.. PolygonParam.Points.Take(PolygonParam.Points.Count() - 1)];
+            List<UnitPoint> list2 = [.. PolygonParam.Points.Take(PolygonParam.Points.Length - 1)];
             list = [];
             for (int i = 0; i < list2.Count; i++)
             {

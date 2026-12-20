@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_14(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        private static void method_14(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
             AlignDimensionParameter alignDimensionParameter = dimensionToolV7_1.ShapeParam as AlignDimensionParameter;
             alignDimensionParameter.Step1point = unitPoint_4;

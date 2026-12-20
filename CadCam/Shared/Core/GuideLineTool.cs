@@ -13,10 +13,10 @@ namespace SteelsCAM.CadCam
             ShapeParam = new LineParameter(lineParameter_0);
         }
 
-        public static GuideLineTool GetGuideLine(LineParameter lineParameter_0)
+        public static GuideLineTool GetGuideLine(LineParameter lineParameter0)
         {
-            GuideLineTool guideLineTool = new(lineParameter_0);
-            lineParameter_0.CloneExtraPropertiesTo(guideLineTool.LineParam);
+            GuideLineTool guideLineTool = new(lineParameter0);
+            lineParameter0.CloneExtraPropertiesTo(guideLineTool.LineParam);
             return guideLineTool;
         }
 
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineParam.StartPoint, LineParam.EndPoint);
+            Display.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineParam.StartPoint, LineParam.EndPoint);
         }
 
         public override bool IsGuideObject()

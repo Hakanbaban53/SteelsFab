@@ -112,14 +112,14 @@ namespace SteelsCAM.CadCam.Command
             bool accepted;
             if (canvas.PresentScaleInput is { } present)
             {
-                accepted = await present(draft);
+                accepted = await present(draft).ConfigureAwait(false);
             }
             else if (canvas.GetOwnerWindow() is { IsVisible: true } owner)
             {
                 DrawingInputWindow window = new(draft, showMouseInput: true, inlineActions: false);
                 DialogHelper.ApplyDialogResources(window, "frminputdialogv2");
                 DialogHelper.FitToWorkingArea(owner, window);
-                await window.ShowDialog(owner);
+                await window.ShowDialog(owner).ConfigureAwait(false);
                 accepted = window.Accepted;
             }
             else
@@ -170,9 +170,9 @@ namespace SteelsCAM.CadCam.Command
             ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
         }
 
-        public static List<IDrawObject> ScaleShapes(IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_2, double double_0, double double_1)
+        public static List<IDrawObject> ScaleShapes(IEnumerable<IDrawObject> ienumerable0, UnitPoint unitPoint2, double double0, double double1)
         {
-            return [.. ienumerable_0.Select(idrawObject_0 => smethod_0(idrawObject_0, unitPoint_2, double_0, double_1))];
+            return [.. ienumerable0.Select(idrawObject_0 => smethod_0(idrawObject_0, unitPoint2, double0, double1))];
         }
 
         private static IDrawObject smethod_0(IDrawObject idrawObject_0, UnitPoint unitPoint_2, double double_0, double double_1)

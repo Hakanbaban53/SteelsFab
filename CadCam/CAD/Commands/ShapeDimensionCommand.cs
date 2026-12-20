@@ -60,15 +60,15 @@ namespace SteelsCAM.CadCam.Command
                 set;
             }
 
-            public LineToolDimension(LineParameter lineParameter_0)
+            public LineToolDimension(LineParameter lineParameter0)
             {
-                SetValues(lineParameter_0);
+                SetValues(lineParameter0);
             }
 
-            public void SetValues(LineParameter lineParameter_0)
+            public void SetValues(LineParameter lineParameter0)
             {
-                Angle = LineHelper.LineAngle(lineParameter_0.StartPoint, lineParameter_0.EndPoint);
-                Length = PointHelper.Distance(lineParameter_0.StartPoint, lineParameter_0.EndPoint);
+                Angle = LineHelper.LineAngle(lineParameter0.StartPoint, lineParameter0.EndPoint);
+                Length = PointHelper.Distance(lineParameter0.StartPoint, lineParameter0.EndPoint);
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
                 if (shapeParameter is LineParameter lineParameter)
                 {
                     double num = ConversionHelper.DegressToRadians(Angle);
-                    lineParameter.EndPoint = HitUtil.LineEndpoint(lineParameter.StartPoint, num, Length, bool_0: false);
+                    lineParameter.EndPoint = HitUtil.LineEndpoint(lineParameter.StartPoint, num, Length, bool0: false);
                 }
             }
         }
@@ -101,15 +101,15 @@ namespace SteelsCAM.CadCam.Command
                 set;
             }
 
-            public RectangleToolDimension(RectangleParameter rectangleParameter_0)
+            public RectangleToolDimension(RectangleParameter rectangleParameter0)
             {
-                SetValues(rectangleParameter_0);
+                SetValues(rectangleParameter0);
             }
 
-            public void SetValues(RectangleParameter rectangleParameter_0)
+            public void SetValues(RectangleParameter rectangleParameter0)
             {
-                Height = rectangleParameter_0.Height;
-                Width = rectangleParameter_0.Width;
+                Height = rectangleParameter0.Height;
+                Width = rectangleParameter0.Width;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -132,14 +132,14 @@ namespace SteelsCAM.CadCam.Command
                 set;
             }
 
-            public CircleToolDimension(CircleParameter circleParameter_0)
+            public CircleToolDimension(CircleParameter circleParameter0)
             {
-                SetValues(circleParameter_0);
+                SetValues(circleParameter0);
             }
 
-            public void SetValues(CircleParameter circleParameter_0)
+            public void SetValues(CircleParameter circleParameter0)
             {
-                Diameter = circleParameter_0.Radius * 2.0;
+                Diameter = circleParameter0.Radius * 2.0;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -173,15 +173,15 @@ namespace SteelsCAM.CadCam.Command
                 set;
             }
 
-            public PolygonToolDimension(PolygonParameter polygonParameter_0)
+            public PolygonToolDimension(PolygonParameter polygonParameter0)
             {
-                SetValues(polygonParameter_0);
+                SetValues(polygonParameter0);
             }
 
-            public void SetValues(PolygonParameter polygonParameter_0)
+            public void SetValues(PolygonParameter polygonParameter0)
             {
-                Radius = polygonParameter_0.Radius;
-                Sides = polygonParameter_0.Sides;
+                Radius = polygonParameter0.Radius;
+                Sides = polygonParameter0.Sides;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -224,16 +224,16 @@ namespace SteelsCAM.CadCam.Command
                 set;
             }
 
-            public ArcToolDimension(ArcParameter arcParameter_0)
+            public ArcToolDimension(ArcParameter arcParameter0)
             {
-                SetValues(arcParameter_0);
+                SetValues(arcParameter0);
             }
 
-            public void SetValues(ArcParameter arcParameter_0)
+            public void SetValues(ArcParameter arcParameter0)
             {
-                Radius = arcParameter_0.Radius;
-                StartAngle = arcParameter_0.StartAngle;
-                EndAngle = arcParameter_0.EndAngle;
+                Radius = arcParameter0.Radius;
+                StartAngle = arcParameter0.StartAngle;
+                EndAngle = arcParameter0.EndAngle;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -267,15 +267,15 @@ namespace SteelsCAM.CadCam.Command
                 set;
             }
 
-            public EllipseToolDimension(EllipseParameter ellipseParameter_0)
+            public EllipseToolDimension(EllipseParameter ellipseParameter0)
             {
-                SetValues(ellipseParameter_0);
+                SetValues(ellipseParameter0);
             }
 
-            public void SetValues(EllipseParameter ellipseParameter_0)
+            public void SetValues(EllipseParameter ellipseParameter0)
             {
-                Height = ellipseParameter_0.YRadius;
-                Width = ellipseParameter_0.XRadius;
+                Height = ellipseParameter0.YRadius;
+                Width = ellipseParameter0.XRadius;
             }
 
             public void GetValues(ref IShapeParameter shapeParameter)
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.DataModel.RemoveSelectedObjects();
                 CurrentCanvas.DataModel.AddObjectToSelectedList(hitList.First());
                 CurrentCanvas.DoInvalidate();
-                smethod_0(CurrentCanvas.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(hitList.First().Id)));
+                smethod_0(CurrentCanvas.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(hitList.First().Id, System.StringComparison.Ordinal)));
                 CurrentOperationStatus = CommandEnums.CommandStatus.ShapeDimensionStartSelect;
                 CurrentCanvas.DoInvalidate();
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);

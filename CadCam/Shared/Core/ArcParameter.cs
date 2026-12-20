@@ -192,12 +192,12 @@ namespace SteelsCAM.CadCam
             return StartAngle + SweepAngle / 2.0;
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
             double num = ConversionHelper.DegressToRadians(0.0);
             double angle = StartAngle;
             double num2 = EndAngle;
-            switch (pointtochange)
+            switch (pointToChange)
             {
                 case 1:
                     if ((int)StartAngle == 0)
@@ -324,7 +324,7 @@ namespace SteelsCAM.CadCam
             SetDirty(isDirty: true);
         }
 
-        public double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
+        public static double GetSweep(double start, double end, CommonEnums.eArc3PDirection direction)
         {
             double result = 360.0;
             if (start == end)

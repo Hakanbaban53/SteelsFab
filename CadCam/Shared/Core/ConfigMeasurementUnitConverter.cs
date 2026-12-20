@@ -12,43 +12,43 @@ namespace SteelsCAM.CadCam
         [ProtoMember(1)]
         public CommonEnums.eMeasurementUnit CurrentMeasurementUnit;
 
-        public static double InchToMm(double double_0)
+        public static double InchToMm(double double0)
         {
-            return Math.Round(double_0 / InchesPerMillimeter, 0);
+            return Math.Round(double0 / InchesPerMillimeter, 0);
         }
 
-        public static double InchToMm(double double_0, int int_0)
+        public static double InchToMm(double double0, int int0)
         {
-            return Math.Round(double_0 / InchesPerMillimeter, int_0);
+            return Math.Round(double0 / InchesPerMillimeter, int0);
         }
 
-        public static double MmToInch(double double_0)
+        public static double MmToInch(double double0)
         {
-            return Math.Round(double_0 * InchesPerMillimeter, 2);
+            return Math.Round(double0 * InchesPerMillimeter, 2);
         }
 
-        public static double MmToInch(double double_0, int int_0)
+        public static double MmToInch(double double0, int int0)
         {
-            return Math.Round(double_0 * InchesPerMillimeter, int_0);
+            return Math.Round(double0 * InchesPerMillimeter, int0);
         }
 
-        public double GetConvertedValue(double double_0)
+        public double GetConvertedValue(double double0)
         {
             return CurrentMeasurementUnit switch
             {
-                CommonEnums.eMeasurementUnit.MM => InchToMm(double_0),
-                CommonEnums.eMeasurementUnit.INCH => MmToInch(double_0),
-                _ => double_0,
+                CommonEnums.eMeasurementUnit.MM => InchToMm(double0),
+                CommonEnums.eMeasurementUnit.INCH => MmToInch(double0),
+                _ => double0,
             };
         }
 
-        public double GetConvertedValue(double double_0, int int_0, int int_1)
+        public double GetConvertedValue(double double0, int int0, int int1)
         {
             return CurrentMeasurementUnit switch
             {
-                CommonEnums.eMeasurementUnit.MM => InchToMm(double_0, int_0),
-                CommonEnums.eMeasurementUnit.INCH => MmToInch(double_0, int_1),
-                _ => double_0,
+                CommonEnums.eMeasurementUnit.MM => InchToMm(double0, int0),
+                CommonEnums.eMeasurementUnit.INCH => MmToInch(double0, int1),
+                _ => double0,
             };
         }
     }

@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 finally
                 {
-                    CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                    Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
                     {
                         _BusyIndicator.IsBusy = false;
                         CurrentCanvas.DoInvalidate();
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.Command
                     .Select(shape => origins[shape]).Distinct().ToArray();
             }
 
-            CurrentCanvas.Dispatcher.EnsureUIThreadSync(() =>
+            Canvases.CommonCanvas.Dispatcher.EnsureUIThreadSync(() =>
             {
                 ErrorDisplayTaskContext.CancellationToken.ThrowIfCancellationRequested();
                 if (CurrentCanvas.CurrentCommand != this)

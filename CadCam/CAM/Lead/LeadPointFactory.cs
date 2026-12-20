@@ -5,7 +5,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
-    public class LeadPointFactory
+    public static class LeadPointFactory
     {
         internal static LeadPoint smethod_0(NewLeadPointInput newLeadPointInput_0)
         {
@@ -390,7 +390,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return smethod_48(updateLeadPointInput =>
                 {
-                    LeadPoint leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0, bool_0: true) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool_0: true));
+                    LeadPoint leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0, bool0: true) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool0: true));
                     if (leadPoint != null && !((!updateLeadPointInput.IsValid) ?? false))
                     {
                         leadPoint.SetLeadObject();

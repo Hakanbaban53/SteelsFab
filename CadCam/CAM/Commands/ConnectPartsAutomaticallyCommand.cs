@@ -145,7 +145,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            LineOffset = await ConnectPartCommandHelper.GetLineOffset(CurrentCanvas);
+            LineOffset = await ConnectPartCommandHelper.GetLineOffset(CurrentCanvas).ConfigureAwait(false);
             if (LineOffset == -1.0)
             {
                 ConnectPartTaskContext.StartNestingTask(ConnectPartTaskContext.CancelTask);
@@ -209,7 +209,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<CAMShapeTool> method_3(CloseShapeTool closeShapeTool_0, List<CAMShapeTool> list_2)
+        private static List<CAMShapeTool> method_3(CloseShapeTool closeShapeTool_0, List<CAMShapeTool> list_2)
         {
             List<CAMShapeTool> list =
             [
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private void method_4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, UnitPoint unitPoint_1, out List<IDrawObject> list_3, out List<IDrawObject> list_4)
+        private static void method_4(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<IDrawObject> list_2, UnitPoint unitPoint_1, out List<IDrawObject> list_3, out List<IDrawObject> list_4)
         {
             if (unitPoint_1.IsEmpty)
             {
@@ -349,7 +349,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private bool method_7(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_2, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5, bool bool_3)
+        private static bool method_7(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_2, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5, bool bool_3)
         {
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             if (closeShapes != null && closeShapes.Count != 0)
@@ -376,7 +376,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private List<IDrawObject> method_8(CAMShapeTool camshapeTool_0, List<LineTool> list_2, UnitPoint unitPoint_1)
+        private static List<IDrawObject> method_8(CAMShapeTool camshapeTool_0, List<LineTool> list_2, UnitPoint unitPoint_1)
         {
             List<IDrawObject> list_3 = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
             List<IDrawObject> list = [.. list_3.Where(idrawObject_0 => list_2.Any(lineTool_0 => lineTool_0.FamilyId == idrawObject_0.FamilyId))];
@@ -665,7 +665,7 @@ namespace SteelsCAM.CadCam.Command
                                                select cAMShapeTool6.CommoncutGroupId into num4
                                                where num4 != CommonConstants.DefaultCommonCutGroupId
                                                select num4).Distinct();
-                if (enumerable != null && enumerable.Count() > 0)
+                if (enumerable != null && enumerable.Any())
                 {
                     Dictionary<string, UndoRedoPartConnectionData> dictionary3 = list9[int_0];
                     if (dictionary3 == null)
@@ -705,7 +705,7 @@ namespace SteelsCAM.CadCam.Command
                 method_16(dictionary_0: (list9.Count <= int_0) ? null : list9[int_0], camshapeTool_0: list_3[int_0], list_2: list[int_0], list_3: list_7);
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            CurrentCanvas.Dispatcher.EnsureUIThread(CurrentCanvas.DoInvalidate);
+            CommonCanvas.Dispatcher.EnsureUIThread(CurrentCanvas.DoInvalidate);
         }
 
         private List<IDrawObject> method_10(List<IDrawObject> list_2, List<IDrawObject> list_3)
@@ -731,7 +731,7 @@ namespace SteelsCAM.CadCam.Command
             })];
         }
 
-        private void method_12(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
+        private static void method_12(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, Dictionary<string, UndoRedoPartConnectionData> dictionary_0)
         {
             IEnumerable<CAMShapeTool> enumerable = from cAMShapeTool in wpfcamCanvas_0.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                    where cAMShapeTool.CommoncutGroupId == camshapeTool_0.CommoncutGroupId
@@ -819,7 +819,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private void method_15(List<CAMShapeTool> list_2, CAMShapeTool camshapeTool_0)
+        private static void method_15(List<CAMShapeTool> list_2, CAMShapeTool camshapeTool_0)
         {
             if (list_2.Contains(camshapeTool_0))
             {
@@ -855,7 +855,7 @@ namespace SteelsCAM.CadCam.Command
             CamCanvas camCanvas = CurrentCanvas as CamCanvas;
             ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(camshapeTool_1, list, list2, camCanvas);
             connectedPartInfo_0.NestedParts = 1;
-            CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+            CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
                 camCanvas.PartsCollection.Add(connectedPartInfo_0);
             });
@@ -1293,19 +1293,19 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_19(double double_1, double double_2)
+        private static bool method_19(double double_1, double double_2)
         {
             return (double_1 % 180.0).EqualsInPrecision(double_2 % 180.0, 0.1);
         }
 
-        private UnitPoint method_20(LineTool lineTool_1, LineTool lineTool_2, bool bool_3)
+        private static UnitPoint method_20(LineTool lineTool_1, LineTool lineTool_2, bool bool_3)
         {
             double num = ConversionHelper.DegressToRadians(lineTool_1.LineParam.Angle + 90.0);
             double double_ = 1.0;
             UnitPoint p = bool_3 ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint;
-            UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, double_, bool_0: false);
+            UnitPoint p2 = HitUtil.LineEndpointFloating(p, num, double_, bool0: false);
             LineTool line = LineTool.GetLine(new LineParameter(p, p2));
-            return LineHelper.FindApparentIntersectPoint(line, lineTool_2, bool_0: true, bool_1: false);
+            return LineHelper.FindApparentIntersectPoint(line, lineTool_2, bool0: true, bool1: false);
         }
 
         private static UnitPoint smethod_0(IDrawObject idrawObject_0)
@@ -1370,18 +1370,18 @@ namespace SteelsCAM.CadCam.Command
         private UnitPoint GetLinePointToConnect(LineParameter lineParam, UnitPoint referancePoint, double lineAngleR)
         {
             double sheetWidth = CurrentCanvas.ConfigurationSettings.SheetWidth;
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, sheetWidth, bool_0: false);
-            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, 0.0 - sheetWidth, bool_0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, sheetWidth, bool0: false);
+            UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(referancePoint, lineAngleR, 0.0 - sheetWidth, bool0: false);
             UnitPoint result = LineHelper.LinesIntersectPoint(unitPoint, unitPoint_, lineParam.StartPoint, lineParam.EndPoint);
             return result.IsEmpty ? LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint) : result;
         }
 
-        private UnitPoint GetPolyLinePointToConnect(PolyLineParameter polylinePram, UnitPoint referancePoint)
+        private static UnitPoint GetPolyLinePointToConnect(PolyLineParameter polylinePram, UnitPoint referancePoint)
         {
             return polylinePram.PolylinePoints.OrderBy(unitPoint_1 => PointHelper.Distance(unitPoint_1, referancePoint)).First();
         }
 
-        private UnitPoint GetPolyLinePointToConnect(PolyLineParameter polylinePram, IDrawObject object2)
+        private static UnitPoint GetPolyLinePointToConnect(PolyLineParameter polylinePram, IDrawObject object2)
         {
             List<UnitPoint> list = [.. object2.GetPolylinePoints(isAllPoints: false)];
             List<UnitPoint> polylinePoints = polylinePram.PolylinePoints;

@@ -4,7 +4,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationWindow : Window
+    internal partial class SimulationWindow : Window
     {
         public SimulationWindow()
         {

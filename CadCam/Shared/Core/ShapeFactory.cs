@@ -2,7 +2,7 @@ using System;
 
 namespace SteelsCAM.CadCam
 {
-    public class ShapeFactory
+    public static class ShapeFactory
     {
         public static IDrawObject CreateShape(CommonEnums.eShape enShape, IShapeParameter shapeParam)
         {
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam
         public static IDrawObject CreateShape(CommonEnums.eShape enShape, IShapeParameter shapeParam, short color)
         {
             IDrawObject drawObject = CreateShape(enShape, shapeParam);
-            drawObject.OperationMode.Mode = drawObject.OperationMode.ToOperationMode(color);
+            drawObject.OperationMode.Mode = OperationInfo.ToOperationMode(color);
             return drawObject;
         }
 

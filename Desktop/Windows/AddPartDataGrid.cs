@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.Desktop
 {
-    public class AddPartDataGrid : INotifyPropertyChanged
+    internal class AddPartDataGrid : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler PropertyChanged;
 

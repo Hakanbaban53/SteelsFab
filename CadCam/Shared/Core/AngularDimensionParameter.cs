@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private string GetDimensionText(double startAngle, double endAngle)
+        private static string GetDimensionText(double startAngle, double endAngle)
         {
             endAngle = (endAngle < startAngle) ? (endAngle + 360.0) : endAngle;
             double num = Math.Round(Math.Abs(startAngle - endAngle), 0);
@@ -743,9 +743,9 @@ namespace SteelsCAM.CadCam
                 CurveTool curve2 = CurveTool.GetCurve(curveParameter4);
                 list.Add(curve);
                 list.Add(curve2);
-                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool_0: false);
+                LineTool lineSegmentFragmentFromCurve = ShapeHelper.GetLineSegmentFragmentFromCurve(curve, bool0: false);
                 IDrawObject arrow = GetArrow(lineSegmentFragmentFromCurve.LineParam.EndPoint, lineSegmentFragmentFromCurve.LineParam.StartPoint);
-                LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve2, bool_0: true);
+                LineTool lineSegmentFragmentFromCurve2 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve2, bool0: true);
                 IDrawObject arrow2 = GetArrow(lineSegmentFragmentFromCurve2.LineParam.StartPoint, lineSegmentFragmentFromCurve2.LineParam.EndPoint);
                 list.Add(arrow);
                 list.Add(arrow2);
@@ -768,7 +768,7 @@ namespace SteelsCAM.CadCam
                 {
                     num = 90.0;
                 }
-                UnitPoint p = HitUtil.LineEndpoint(curve.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num), GetDimensionTailLineLength(), bool_0: false);
+                UnitPoint p = HitUtil.LineEndpoint(curve.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num), GetDimensionTailLineLength(), bool0: false);
                 LineTool line = LineTool.GetLine(new LineParameter(curve.CurveParam.StartPoint, p));
                 list.Add(line);
                 if (num == 0.0)
@@ -802,9 +802,9 @@ namespace SteelsCAM.CadCam
                 CurveTool curve4 = CurveTool.GetCurve(curveParameter6);
                 list.Add(curve3);
                 list.Add(curve4);
-                LineTool lineSegmentFragmentFromCurve3 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve3, bool_0: true);
+                LineTool lineSegmentFragmentFromCurve3 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve3, bool0: true);
                 IDrawObject arrow3 = GetArrow(lineSegmentFragmentFromCurve3.LineParam.StartPoint, lineSegmentFragmentFromCurve3.LineParam.EndPoint);
-                LineTool lineSegmentFragmentFromCurve4 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve4, bool_0: false);
+                LineTool lineSegmentFragmentFromCurve4 = ShapeHelper.GetLineSegmentFragmentFromCurve(curve4, bool0: false);
                 IDrawObject arrow4 = GetArrow(lineSegmentFragmentFromCurve4.LineParam.EndPoint, lineSegmentFragmentFromCurve4.LineParam.StartPoint);
                 list.Add(arrow3);
                 list.Add(arrow4);
@@ -818,7 +818,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private UnitPoint GetIntersectionPoint(UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
+        private static UnitPoint GetIntersectionPoint(UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
         {
             if (startPoint1.EqualsInPrecision4(startPoint2))
             {
@@ -834,10 +834,10 @@ namespace SteelsCAM.CadCam
             }
             return endPoint1.EqualsInPrecision4(endPoint2)
                 ? endPoint1
-                : LineHelper.LinesIntersectPoint(startPoint1, endPoint1, startPoint2, endPoint2, bool_0: true, bool_1: true);
+                : LineHelper.LinesIntersectPoint(startPoint1, endPoint1, startPoint2, endPoint2, bool0: true, bool1: true);
         }
 
-        private void SwapPointsAccordingToIntersectionPoint(UnitPoint intersectionPoint, ref UnitPoint startPoint, ref UnitPoint endPoint)
+        private static void SwapPointsAccordingToIntersectionPoint(UnitPoint intersectionPoint, ref UnitPoint startPoint, ref UnitPoint endPoint)
         {
             if (PointHelper.Distance(intersectionPoint, endPoint) < PointHelper.Distance(intersectionPoint, startPoint))
             {
@@ -845,14 +845,14 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private bool IsDimensionLineRequired(int lineNumber, UnitPoint targetPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
+        private static bool IsDimensionLineRequired(int lineNumber, UnitPoint targetPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
         {
             return lineNumber == 1
                 ? !LineHelper.IsPointInLine(startPoint1, endPoint1, targetPoint, 0.0)
                 : !LineHelper.IsPointInLine(startPoint2, endPoint2, targetPoint, 0.0);
         }
 
-        private IDrawObject GetDimensionLine(bool isOppositeLine, int lineNumber, double dimensionCurveRadius, UnitPoint targetPoint, UnitPoint intersectionPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
+        private static IDrawObject GetDimensionLine(bool isOppositeLine, int lineNumber, double dimensionCurveRadius, UnitPoint targetPoint, UnitPoint intersectionPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
         {
             if (isOppositeLine)
             {
@@ -877,7 +877,7 @@ namespace SteelsCAM.CadCam
                 : LineTool.GetLine(new LineParameter(endPoint2, targetPoint));
         }
 
-        private Tuple<LineData, LineData> FindPairOfLines(UnitPoint intersectionPoint, UnitPoint mousePoint, UnitPoint endPoint1, UnitPoint endPoint2, UnitPoint oppositeEndPoint1, UnitPoint oppositeEndPoint2)
+        private static Tuple<LineData, LineData> FindPairOfLines(UnitPoint intersectionPoint, UnitPoint mousePoint, UnitPoint endPoint1, UnitPoint endPoint2, UnitPoint oppositeEndPoint1, UnitPoint oppositeEndPoint2)
         {
             double num = LineHelper.LineAngle(intersectionPoint, mousePoint);
             List<LineData> list =

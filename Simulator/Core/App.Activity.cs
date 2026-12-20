@@ -12,7 +12,7 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.Simulator
 {
-    public sealed partial class App
+    internal sealed partial class App
     {
         internal static Func<string, string, Task> ActivityShareHandler { get; set; }
         private static string pendingActivityPath;
@@ -77,7 +77,7 @@ namespace SteelsCAM.Simulator
             {
                 try
                 {
-                    string contents = await File.ReadAllTextAsync(path);
+                    string contents = await File.ReadAllTextAsync(path).ConfigureAwait(false);
                     ShowWorkspace(SimulationController.ReadDocument(Path.GetFileName(path), contents));
                 }
                 catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
@@ -113,15 +113,15 @@ namespace SteelsCAM.Simulator
                             Patterns = ["*.mpg", "*.nc", "*.cam", "*.gcode"],
                             MimeTypes = ["video/mpeg", "application/octet-stream", "text/plain"]
                         }]
-                    });
+                    }).ConfigureAwait(false);
                     if (selected.Count == 0 || !host.IsLoaded)
                     {
                         return;
                     }
 
                     using IStorageFile file = selected[0];
-                    using StreamReader reader = new(await file.OpenReadAsync());
-                    SimulationDocument document = SimulationController.ReadDocument(file.Name, await reader.ReadToEndAsync());
+                    using StreamReader reader = new(await file.OpenReadAsync().ConfigureAwait(false));
+                    SimulationDocument document = SimulationController.ReadDocument(file.Name, await reader.ReadToEndAsync().ConfigureAwait(false));
                     if (host.IsLoaded)
                     {
                         ShowWorkspace(document);

@@ -126,7 +126,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        protected List<UnitPoint> GetTargetPoints(IDrawObject targetParentObject, IDrawObject targetChildObject = null)
+        protected static List<UnitPoint> GetTargetPoints(IDrawObject targetParentObject, IDrawObject targetChildObject = null)
         {
             if (targetParentObject.ObjectType == CommonEnums.eShape.CAMShape)
             {
@@ -242,7 +242,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        protected void OrderPointsAccordingToYValues(ref UnitPoint targetPoint1, ref UnitPoint targetPoint2)
+        protected static void OrderPointsAccordingToYValues(ref UnitPoint targetPoint1, ref UnitPoint targetPoint2)
         {
             if (targetPoint1.YWhole > targetPoint2.YWhole)
             {
@@ -250,22 +250,22 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        protected double GetMinBirdgeLineLength()
+        protected static double GetMinBirdgeLineLength()
         {
             return 10.0 * CommonConstants.MMScan;
         }
 
-        protected double GetDimensionTailLineLength()
+        protected static double GetDimensionTailLineLength()
         {
             return 5.0 * CommonConstants.MMScan;
         }
 
-        protected IDrawObject GetArrow(UnitPoint targetPoint, UnitPoint anotherPoint)
+        protected static IDrawObject GetArrow(UnitPoint targetPoint, UnitPoint anotherPoint)
         {
             double double_ = 2.5 * CommonConstants.MMScan;
             double num = LineHelper.LineAngle(targetPoint, anotherPoint);
-            UnitPoint item = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num + 30.0), double_, bool_0: false);
-            UnitPoint item2 = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num - 30.0), double_, bool_0: false);
+            UnitPoint item = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num + 30.0), double_, bool0: false);
+            UnitPoint item2 = HitUtil.LineEndpoint(targetPoint, ConversionHelper.DegressToRadians(num - 30.0), double_, bool0: false);
             List<UnitPoint> list = [item, targetPoint, item2, item];
             PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter(list));
             return CloseShapeTool.CreateCloseShapeFromDrawObject(polyLine);
@@ -295,7 +295,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        protected bool IsNullOrEmpty(DimensionOwnerDetail dimensionOwnerDetail)
+        protected static bool IsNullOrEmpty(DimensionOwnerDetail dimensionOwnerDetail)
         {
             return dimensionOwnerDetail?.Points.IsNullOrEmpty() ?? true;
         }
@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam
             return [.. points];
         }
 
-        private double GetDimensionTextSize()
+        private static double GetDimensionTextSize()
         {
             double double_ = 10.0 * CommonConstants.MMScan;
             if (!ApplicationInfo.IsCad() && Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
@@ -327,7 +327,7 @@ namespace SteelsCAM.CadCam
             return DipHelper.PtToDip(double_);
         }
 
-        private TextParameter GetDimensionTextParameter(List<IDrawObject> drawingObjects)
+        private static TextParameter GetDimensionTextParameter(List<IDrawObject> drawingObjects)
         {
             if (drawingObjects.IsNullOrEmpty())
             {

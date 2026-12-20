@@ -5,7 +5,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
 {
-    public class IntersectionHelper
+    public static class IntersectionHelper
     {
         public enum IntersectionResult
         {
@@ -19,10 +19,10 @@ namespace SteelsCAM.CadCam
 
         }
 
-        public static CollisionStatus CheckIntersection(List<IDrawObject> list_0, List<IDrawObject> list_1)
+        public static CollisionStatus CheckIntersection(List<IDrawObject> list0, List<IDrawObject> list1)
         {
-            List<IDrawObject> list = [.. list_0];
-            List<IDrawObject> list2 = [.. list_1];
+            List<IDrawObject> list = [.. list0];
+            List<IDrawObject> list2 = [.. list1];
             List<IDrawObject> list3 = [];
             List<IDrawObject> list4 = [];
             for (int i = 0; i < list.Count; i++)
@@ -111,11 +111,11 @@ namespace SteelsCAM.CadCam
             return new CollisionStatus();
         }
 
-        public static CollisionStatus CheckIntersection(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        public static CollisionStatus CheckIntersection(IDrawObject idrawObject0, IDrawObject idrawObject1)
         {
             CollisionStatus result = null;
-            IDrawObject drawObject = idrawObject_0 is not ArcTool ? idrawObject_0 : ArcHelper.ConvertArcToCurve(idrawObject_0 as ArcTool);
-            IDrawObject drawObject2 = idrawObject_1 is not ArcTool ? idrawObject_1 : ArcHelper.ConvertArcToCurve(idrawObject_1 as ArcTool);
+            IDrawObject drawObject = idrawObject0 is not ArcTool ? idrawObject0 : ArcHelper.ConvertArcToCurve(idrawObject0 as ArcTool);
+            IDrawObject drawObject2 = idrawObject1 is not ArcTool ? idrawObject1 : ArcHelper.ConvertArcToCurve(idrawObject1 as ArcTool);
             if (drawObject is LineTool && drawObject2 is LineTool)
             {
                 result = LineLineIntersection(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter, CommonConstants.LineIntersectionTolerance);
@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam
             }
             else if (drawObject is LineTool && drawObject2 is EllipseTool)
             {
-                IntersectionResultData intersectionResultData = LineEllipseIntersection(drawObject as LineTool, drawObject2 as EllipseTool, bool_0: true);
+                IntersectionResultData intersectionResultData = LineEllipseIntersection(drawObject as LineTool, drawObject2 as EllipseTool, bool0: true);
                 result = intersectionResultData.CollisionStatus;
             }
             else if (drawObject is CurveTool && drawObject2 is LineTool)
@@ -159,85 +159,85 @@ namespace SteelsCAM.CadCam
             }
             else if (drawObject is EllipseTool && drawObject2 is LineTool)
             {
-                IntersectionResultData intersectionResultData2 = LineEllipseIntersection(drawObject2 as LineTool, drawObject as EllipseTool, bool_0: true);
+                IntersectionResultData intersectionResultData2 = LineEllipseIntersection(drawObject2 as LineTool, drawObject as EllipseTool, bool0: true);
                 result = intersectionResultData2.CollisionStatus;
             }
             return result;
         }
 
-        public static CollisionStatus QuickCheckIntersectionOnly(IDrawObject idrawObject_0, IDrawObject idrawObject_1, double double_0)
+        public static CollisionStatus QuickCheckIntersectionOnly(IDrawObject idrawObject0, IDrawObject idrawObject1, double double0)
         {
             CollisionStatus result = null;
-            if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
+            if (idrawObject0 is LineTool && idrawObject1 is LineTool)
             {
-                result = QuickLineLineIntersectionOnly(idrawObject_0.ShapeParam as LineParameter, idrawObject_1.ShapeParam as LineParameter, double_0);
+                result = QuickLineLineIntersectionOnly(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as LineParameter, double0);
             }
-            else if (idrawObject_0 is LineTool && idrawObject_1 is CurveTool)
+            else if (idrawObject0 is LineTool && idrawObject1 is CurveTool)
             {
-                result = QuickLineCurveIntersection(idrawObject_0.ShapeParam as LineParameter, idrawObject_1.ShapeParam as CurveParameter, double_0);
+                result = QuickLineCurveIntersection(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as CurveParameter, double0);
             }
-            else if (idrawObject_0 is LineTool && idrawObject_1 is CircleTool)
+            else if (idrawObject0 is LineTool && idrawObject1 is CircleTool)
             {
-                result = QuickLineCircleIntersectionOnly(idrawObject_0.ShapeParam as LineParameter, idrawObject_1.ShapeParam as CircleParameter);
+                result = QuickLineCircleIntersectionOnly(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as CircleParameter);
             }
-            else if (idrawObject_0 is LineTool && idrawObject_1 is EllipseTool)
+            else if (idrawObject0 is LineTool && idrawObject1 is EllipseTool)
             {
-                result = QuickLineEllipseIntersectionOnly(idrawObject_0 as LineTool, idrawObject_1 as EllipseTool, bool_0: true);
+                result = QuickLineEllipseIntersectionOnly(idrawObject0 as LineTool, idrawObject1 as EllipseTool, bool0: true);
             }
-            else if (idrawObject_0 is LineTool && idrawObject_1 is RectangleTool)
+            else if (idrawObject0 is LineTool && idrawObject1 is RectangleTool)
             {
-                result = QuickLineRectangleIntersectionOnly(idrawObject_0.ShapeParam as LineParameter, idrawObject_1.ShapeParam as RectangleParameter, double_0);
+                result = QuickLineRectangleIntersectionOnly(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as RectangleParameter, double0);
             }
-            else if (idrawObject_0 is RectangleTool && idrawObject_1 is LineTool)
+            else if (idrawObject0 is RectangleTool && idrawObject1 is LineTool)
             {
-                result = QuickLineRectangleIntersectionOnly(idrawObject_1.ShapeParam as LineParameter, idrawObject_0.ShapeParam as RectangleParameter, double_0);
+                result = QuickLineRectangleIntersectionOnly(idrawObject1.ShapeParam as LineParameter, idrawObject0.ShapeParam as RectangleParameter, double0);
             }
-            else if (idrawObject_0 is CurveTool && idrawObject_1 is LineTool)
+            else if (idrawObject0 is CurveTool && idrawObject1 is LineTool)
             {
-                result = QuickCurveLineIntersectionOnly(idrawObject_0.ShapeParam as CurveParameter, idrawObject_1.ShapeParam as LineParameter, double_0);
+                result = QuickCurveLineIntersectionOnly(idrawObject0.ShapeParam as CurveParameter, idrawObject1.ShapeParam as LineParameter, double0);
             }
-            else if (idrawObject_0 is CurveTool && idrawObject_1 is CurveTool)
+            else if (idrawObject0 is CurveTool && idrawObject1 is CurveTool)
             {
-                result = QuickCurveCurveIntersectionOnly(idrawObject_0.ShapeParam as CurveParameter, idrawObject_1.ShapeParam as CurveParameter, double_0);
+                result = QuickCurveCurveIntersectionOnly(idrawObject0.ShapeParam as CurveParameter, idrawObject1.ShapeParam as CurveParameter, double0);
             }
-            else if (idrawObject_0 is CurveTool && idrawObject_1 is CircleTool)
+            else if (idrawObject0 is CurveTool && idrawObject1 is CircleTool)
             {
-                result = QuickCurveCircleIntersectionOnly(idrawObject_0.ShapeParam as CurveParameter, idrawObject_1.ShapeParam as CircleParameter, double_0);
+                result = QuickCurveCircleIntersectionOnly(idrawObject0.ShapeParam as CurveParameter, idrawObject1.ShapeParam as CircleParameter, double0);
             }
-            else if (idrawObject_0 is CircleTool && idrawObject_1 is LineTool)
+            else if (idrawObject0 is CircleTool && idrawObject1 is LineTool)
             {
-                result = QuickCircleLineIntersectionOnly(idrawObject_0.ShapeParam as CircleParameter, idrawObject_1.ShapeParam as LineParameter);
+                result = QuickCircleLineIntersectionOnly(idrawObject0.ShapeParam as CircleParameter, idrawObject1.ShapeParam as LineParameter);
             }
-            else if (idrawObject_0 is CircleTool && idrawObject_1 is CurveTool)
+            else if (idrawObject0 is CircleTool && idrawObject1 is CurveTool)
             {
-                result = QuickCircleCurveIntersectionOnly(idrawObject_0.ShapeParam as CircleParameter, idrawObject_1.ShapeParam as CurveParameter, double_0);
+                result = QuickCircleCurveIntersectionOnly(idrawObject0.ShapeParam as CircleParameter, idrawObject1.ShapeParam as CurveParameter, double0);
             }
-            else if (idrawObject_0 is CircleTool && idrawObject_1 is CircleTool)
+            else if (idrawObject0 is CircleTool && idrawObject1 is CircleTool)
             {
-                result = QuickCircleCircleIntersectionOnly(idrawObject_0.ShapeParam as CircleParameter, idrawObject_1.ShapeParam as CircleParameter);
+                result = QuickCircleCircleIntersectionOnly(idrawObject0.ShapeParam as CircleParameter, idrawObject1.ShapeParam as CircleParameter);
             }
-            else if (idrawObject_0 is EllipseTool && idrawObject_1 is LineTool)
+            else if (idrawObject0 is EllipseTool && idrawObject1 is LineTool)
             {
-                result = QuickLineEllipseIntersectionOnly(idrawObject_1 as LineTool, idrawObject_0 as EllipseTool, bool_0: true);
+                result = QuickLineEllipseIntersectionOnly(idrawObject1 as LineTool, idrawObject0 as EllipseTool, bool0: true);
             }
             return result;
         }
 
-        public static bool CheckObjectsIntersectingOrConnected(IDrawObject idrawObject_0, IDrawObject idrawObject_1, double double_0 = 0.01)
+        public static bool CheckObjectsIntersectingOrConnected(IDrawObject idrawObject0, IDrawObject idrawObject1, double double0 = 0.01)
         {
-            switch (idrawObject_0.ObjectType)
+            switch (idrawObject0.ObjectType)
             {
                 case CommonEnums.eShape.Curve:
-                    switch (idrawObject_1.ObjectType)
+                    switch (idrawObject1.ObjectType)
                     {
                         case CommonEnums.eShape.Line:
-                            if (LineCurveIntersectionOrConnected(idrawObject_1.ShapeParam as LineParameter, idrawObject_0.ShapeParam as CurveParameter, double_0))
+                            if (LineCurveIntersectionOrConnected(idrawObject1.ShapeParam as LineParameter, idrawObject0.ShapeParam as CurveParameter, double0))
                             {
                                 return true;
                             }
                             break;
                         case CommonEnums.eShape.Arc:
-                            if (CurveCurveIntersectionOrConnected(idrawObject_0.ShapeParam as CurveParameter, (idrawObject_1.ShapeParam as ArcParameter).GetCurveParameter(), double_0))
+                            if (CurveCurveIntersectionOrConnected(idrawObject0.ShapeParam as CurveParameter, (idrawObject1.ShapeParam as ArcParameter).GetCurveParameter(), double0))
                             {
                                 return true;
                             }
@@ -245,16 +245,16 @@ namespace SteelsCAM.CadCam
                     }
                     break;
                 case CommonEnums.eShape.Line:
-                    switch (idrawObject_1.ObjectType)
+                    switch (idrawObject1.ObjectType)
                     {
                         case CommonEnums.eShape.Line:
-                            if (LineLineIntersectionOrConnected(idrawObject_0.ShapeParam as LineParameter, idrawObject_1.ShapeParam as LineParameter, double_0))
+                            if (LineLineIntersectionOrConnected(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as LineParameter, double0))
                             {
                                 return true;
                             }
                             break;
                         case CommonEnums.eShape.Arc:
-                            if (LineCurveIntersectionOrConnected(idrawObject_0.ShapeParam as LineParameter, (idrawObject_1.ShapeParam as ArcParameter).GetCurveParameter(), double_0))
+                            if (LineCurveIntersectionOrConnected(idrawObject0.ShapeParam as LineParameter, (idrawObject1.ShapeParam as ArcParameter).GetCurveParameter(), double0))
                             {
                                 return true;
                             }
@@ -262,16 +262,16 @@ namespace SteelsCAM.CadCam
                     }
                     break;
                 case CommonEnums.eShape.Arc:
-                    switch (idrawObject_1.ObjectType)
+                    switch (idrawObject1.ObjectType)
                     {
                         case CommonEnums.eShape.Line:
-                            if (LineCurveIntersectionOrConnected(idrawObject_1.ShapeParam as LineParameter, (idrawObject_0.ShapeParam as ArcParameter).GetCurveParameter(), double_0))
+                            if (LineCurveIntersectionOrConnected(idrawObject1.ShapeParam as LineParameter, (idrawObject0.ShapeParam as ArcParameter).GetCurveParameter(), double0))
                             {
                                 return true;
                             }
                             break;
                         case CommonEnums.eShape.Arc:
-                            if (CurveCurveIntersectionOrConnected((idrawObject_0.ShapeParam as ArcParameter).GetCurveParameter(), (idrawObject_1.ShapeParam as ArcParameter).GetCurveParameter(), double_0))
+                            if (CurveCurveIntersectionOrConnected((idrawObject0.ShapeParam as ArcParameter).GetCurveParameter(), (idrawObject1.ShapeParam as ArcParameter).GetCurveParameter(), double0))
                             {
                                 return true;
                             }
@@ -351,18 +351,18 @@ namespace SteelsCAM.CadCam
             return (double_0.EqualsInPrecision(double_2, double_4) && double_0.EqualsInPrecision(double_3, double_4)) || (double_1.EqualsInPrecision(double_2, double_4) && double_1.EqualsInPrecision(double_3, double_4));
         }
 
-        public static CollisionStatus CheckIntersection(UnitPoint unitPoint_0, double double_0, UnitPoint unitPoint_1, double double_1, double double_2)
+        public static CollisionStatus CheckIntersection(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, double double1, double double2)
         {
             CollisionStatus collisionStatus = new();
-            if (unitPoint_0.X == unitPoint_1.X && unitPoint_0.Y == unitPoint_1.Y && double_0 == double_1)
+            if (unitPoint0.X == unitPoint1.X && unitPoint0.Y == unitPoint1.Y && double0 == double1)
             {
                 collisionStatus.Intersection = CollisionStatus.IntersectionStatus.Intersection;
-                collisionStatus.CollisionRemovalDistanceY = double_0 * 2.0 + double_2;
+                collisionStatus.CollisionRemovalDistanceY = double0 * 2.0 + double2;
                 return collisionStatus;
             }
-            double num = unitPoint_1.Y - unitPoint_0.Y;
-            double num2 = unitPoint_1.X - unitPoint_0.X;
-            double num3 = double_0 + double_1;
+            double num = unitPoint1.Y - unitPoint0.Y;
+            double num2 = unitPoint1.X - unitPoint0.X;
+            double num3 = double0 + double1;
             double num4 = num2 * num2;
             double num5 = num * num;
             double num6 = num4 + num5;
@@ -370,10 +370,10 @@ namespace SteelsCAM.CadCam
             if (num6 <= num7)
             {
                 double num8 = Math.Sqrt(num7 - num4);
-                double num9 = Math.Abs(double_0 - double_1);
-                double num10 = Math.Abs(PointHelper.Distance(unitPoint_0, unitPoint_1));
+                double num9 = Math.Abs(double0 - double1);
+                double num10 = Math.Abs(PointHelper.Distance(unitPoint0, unitPoint1));
                 collisionStatus.Intersection = (!(num10 < num9)) ? CollisionStatus.IntersectionStatus.Intersection : CollisionStatus.IntersectionStatus.IsInside;
-                collisionStatus.CollisionRemovalDistanceY = num8 + double_2;
+                collisionStatus.CollisionRemovalDistanceY = num8 + double2;
             }
             else
             {
@@ -382,7 +382,7 @@ namespace SteelsCAM.CadCam
             return collisionStatus;
         }
 
-        public static CollisionStatus CheckIntersection(UnitPoint unitPoint_0, double double_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1)
+        public static CollisionStatus CheckIntersection(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double1)
         {
             CollisionStatus collisionStatus = null;
             double num = 0.0;
@@ -391,7 +391,7 @@ namespace SteelsCAM.CadCam
             {
                 UnitPoint unitPoint_3 = default;
                 UnitPoint unitPoint_4 = default;
-                CollisionStatus collisionStatus2 = smethod_1(unitPoint_0, double_0, unitPoint_1, unitPoint_2, ref unitPoint_3, ref unitPoint_4);
+                CollisionStatus collisionStatus2 = smethod_1(unitPoint0, double0, unitPoint1, unitPoint2, ref unitPoint_3, ref unitPoint_4);
                 if (collisionStatus == null)
                 {
                     CollisionStatus collisionStatus3 = new()
@@ -410,27 +410,27 @@ namespace SteelsCAM.CadCam
                 UnitPoint unitPoint_8 = default;
                 UnitPoint unitPoint_9 = default;
                 UnitPoint unitPoint_10 = default;
-                double num3 = Math.Round(ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_0, unitPoint_3, 0.0)));
-                double num4 = Math.Round(ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_0, unitPoint_4, 0.0)));
+                double num3 = Math.Round(ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint0, unitPoint_3, 0.0)));
+                double num4 = Math.Round(ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint0, unitPoint_4, 0.0)));
                 if (num3 >= 0.0 && num3 <= 180.0 && num4 >= 0.0 && num4 <= 180.0)
                 {
                     UnitPoint unitPoint_11 = default;
                     bool flag = false;
                     bool flag2 = false;
                     bool flag3 = true;
-                    if (unitPoint_3.X == unitPoint_1.X && unitPoint_3.Y == unitPoint_1.Y)
+                    if (unitPoint_3.X == unitPoint1.X && unitPoint_3.Y == unitPoint1.Y)
                     {
                         flag = true;
                     }
-                    if (unitPoint_4.X == unitPoint_1.X && unitPoint_4.Y == unitPoint_1.Y)
+                    if (unitPoint_4.X == unitPoint1.X && unitPoint_4.Y == unitPoint1.Y)
                     {
                         flag2 = true;
                     }
-                    if (unitPoint_3.X == unitPoint_2.X && unitPoint_3.Y == unitPoint_2.Y)
+                    if (unitPoint_3.X == unitPoint2.X && unitPoint_3.Y == unitPoint2.Y)
                     {
                         flag = true;
                     }
-                    if (unitPoint_4.X == unitPoint_2.X && unitPoint_4.Y == unitPoint_2.Y)
+                    if (unitPoint_4.X == unitPoint2.X && unitPoint_4.Y == unitPoint2.Y)
                     {
                         flag2 = true;
                     }
@@ -440,14 +440,14 @@ namespace SteelsCAM.CadCam
                         double num6 = 0.0;
                         UnitPoint unitPoint_12 = unitPoint_3;
                         unitPoint_11.X = unitPoint_3.X;
-                        unitPoint_11.Y = unitPoint_3.Y + double_0 * 2.0;
-                        CollisionStatus collisionStatus4 = smethod_1(unitPoint_0, double_0, unitPoint_12, unitPoint_11, ref unitPoint_5, ref unitPoint_6);
+                        unitPoint_11.Y = unitPoint_3.Y + double0 * 2.0;
+                        CollisionStatus collisionStatus4 = smethod_1(unitPoint0, double0, unitPoint_12, unitPoint_11, ref unitPoint_5, ref unitPoint_6);
                         if (collisionStatus4.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
                             num5 = PointHelper.Distance(unitPoint_5, unitPoint_6);
                         }
                         UnitPoint unitPoint_13 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
-                        CollisionStatus collisionStatus5 = smethod_1(unitPoint_0, double_0, unitPoint_13, new UnitPoint(unitPoint_13.X, unitPoint_13.Y + double_0 * 2.0), ref unitPoint_9, ref unitPoint_10);
+                        CollisionStatus collisionStatus5 = smethod_1(unitPoint0, double0, unitPoint_13, new UnitPoint(unitPoint_13.X, unitPoint_13.Y + double0 * 2.0), ref unitPoint_9, ref unitPoint_10);
                         if (collisionStatus5.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
                             num6 = PointHelper.Distance(unitPoint_9, unitPoint_10);
@@ -460,14 +460,14 @@ namespace SteelsCAM.CadCam
                         double num8 = 0.0;
                         UnitPoint unitPoint_12 = unitPoint_4;
                         unitPoint_11.X = unitPoint_4.X;
-                        unitPoint_11.Y = unitPoint_4.Y + double_0 * 2.0;
-                        CollisionStatus collisionStatus6 = smethod_1(unitPoint_0, double_0, unitPoint_12, unitPoint_11, ref unitPoint_5, ref unitPoint_6);
+                        unitPoint_11.Y = unitPoint_4.Y + double0 * 2.0;
+                        CollisionStatus collisionStatus6 = smethod_1(unitPoint0, double0, unitPoint_12, unitPoint_11, ref unitPoint_5, ref unitPoint_6);
                         if (collisionStatus6.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
                             num7 = PointHelper.Distance(unitPoint_5, unitPoint_6);
                         }
                         UnitPoint unitPoint_14 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
-                        CollisionStatus collisionStatus7 = smethod_1(unitPoint_0, double_0, unitPoint_14, new UnitPoint(unitPoint_14.X, unitPoint_14.Y + double_0 * 2.0), ref unitPoint_9, ref unitPoint_10);
+                        CollisionStatus collisionStatus7 = smethod_1(unitPoint0, double0, unitPoint_14, new UnitPoint(unitPoint_14.X, unitPoint_14.Y + double0 * 2.0), ref unitPoint_9, ref unitPoint_10);
                         if (collisionStatus7.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
                             num8 = PointHelper.Distance(unitPoint_9, unitPoint_10);
@@ -479,17 +479,17 @@ namespace SteelsCAM.CadCam
                         double num9 = 0.0;
                         double num10 = 0.0;
                         UnitPoint unitPoint_15 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
-                        if (PointHelper.Distance(unitPoint_0, unitPoint_3) < double_0)
+                        if (PointHelper.Distance(unitPoint0, unitPoint_3) < double0)
                         {
-                            _ = smethod_1(unitPoint_0, double_0, unitPoint_3, new UnitPoint(unitPoint_3.X, unitPoint_3.Y + double_0 * 2.0), ref unitPoint_5, ref unitPoint_6);
+                            _ = smethod_1(unitPoint0, double0, unitPoint_3, new UnitPoint(unitPoint_3.X, unitPoint_3.Y + double0 * 2.0), ref unitPoint_5, ref unitPoint_6);
                             num9 = PointHelper.Distance(unitPoint_5, unitPoint_6);
                         }
-                        if (PointHelper.Distance(unitPoint_0, unitPoint_4) < double_0)
+                        if (PointHelper.Distance(unitPoint0, unitPoint_4) < double0)
                         {
-                            _ = smethod_1(unitPoint_0, double_0, unitPoint_4, new UnitPoint(unitPoint_4.X, unitPoint_4.Y + double_0 * 2.0), ref unitPoint_9, ref unitPoint_10);
+                            _ = smethod_1(unitPoint0, double0, unitPoint_4, new UnitPoint(unitPoint_4.X, unitPoint_4.Y + double0 * 2.0), ref unitPoint_9, ref unitPoint_10);
                             num10 = PointHelper.Distance(unitPoint_9, unitPoint_10);
                         }
-                        _ = smethod_1(unitPoint_0, double_0, unitPoint_15, new UnitPoint(unitPoint_15.X, unitPoint_15.Y + double_0 * 2.0), ref unitPoint_7, ref unitPoint_8);
+                        _ = smethod_1(unitPoint0, double0, unitPoint_15, new UnitPoint(unitPoint_15.X, unitPoint_15.Y + double0 * 2.0), ref unitPoint_7, ref unitPoint_8);
                         double num11 = PointHelper.Distance(unitPoint_7, unitPoint_8);
                         if (num2 != 0.0 && num11 > num2)
                         {
@@ -505,24 +505,24 @@ namespace SteelsCAM.CadCam
                     }
                     else if (unitPoint_3.X == unitPoint_4.X && unitPoint_4.Y == unitPoint_3.Y)
                     {
-                        if (unitPoint_1.Y != unitPoint_2.Y)
+                        if (unitPoint1.Y != unitPoint2.Y)
                         {
-                            collisionStatus2.CollisionRemovalDistanceY = (unitPoint_1.Y > unitPoint_2.Y) ? PointHelper.Distance(unitPoint_2, unitPoint_3) : PointHelper.Distance(unitPoint_1, unitPoint_3);
+                            collisionStatus2.CollisionRemovalDistanceY = (unitPoint1.Y > unitPoint2.Y) ? PointHelper.Distance(unitPoint2, unitPoint_3) : PointHelper.Distance(unitPoint1, unitPoint_3);
                         }
                         flag3 = false;
                     }
                     else
                     {
                         UnitPoint unitPoint_16 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
-                        _ = smethod_1(unitPoint_0, double_0, unitPoint_16, new UnitPoint(unitPoint_16.X, unitPoint_16.Y + double_0 * 2.0), ref unitPoint_7, ref unitPoint_8);
+                        _ = smethod_1(unitPoint0, double0, unitPoint_16, new UnitPoint(unitPoint_16.X, unitPoint_16.Y + double0 * 2.0), ref unitPoint_7, ref unitPoint_8);
                         collisionStatus2.CollisionRemovalDistanceY = PointHelper.Distance(unitPoint_7, unitPoint_8);
                     }
                     if (flag3)
                     {
-                        unitPoint_1.X = unitPoint_1.X;
-                        unitPoint_1.Y = unitPoint_1.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
-                        unitPoint_2.X = unitPoint_2.X;
-                        unitPoint_2.Y = unitPoint_2.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
+                        unitPoint1.X = unitPoint1.X;
+                        unitPoint1.Y = unitPoint1.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
+                        unitPoint2.X = unitPoint2.X;
+                        unitPoint2.Y = unitPoint2.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
                         num += collisionStatus2.CollisionRemovalDistanceY;
                         num2 = collisionStatus2.CollisionRemovalDistanceY;
                         continue;
@@ -535,15 +535,15 @@ namespace SteelsCAM.CadCam
                 UnitPoint unitPoint_17 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
                 if (num3 > 180.0)
                 {
-                    _ = smethod_1(unitPoint_0, double_0, unitPoint_3, new UnitPoint(unitPoint_3.X, unitPoint_3.Y + double_0 * 2.0), ref unitPoint_5, ref unitPoint_6);
+                    _ = smethod_1(unitPoint0, double0, unitPoint_3, new UnitPoint(unitPoint_3.X, unitPoint_3.Y + double0 * 2.0), ref unitPoint_5, ref unitPoint_6);
                     num13 = PointHelper.Distance(unitPoint_5, unitPoint_6);
                 }
                 if (num4 > 180.0)
                 {
-                    _ = smethod_1(unitPoint_0, double_0, unitPoint_4, new UnitPoint(unitPoint_4.X, unitPoint_4.Y + double_0 * 2.0), ref unitPoint_9, ref unitPoint_10);
+                    _ = smethod_1(unitPoint0, double0, unitPoint_4, new UnitPoint(unitPoint_4.X, unitPoint_4.Y + double0 * 2.0), ref unitPoint_9, ref unitPoint_10);
                     num14 = PointHelper.Distance(unitPoint_9, unitPoint_10);
                 }
-                _ = smethod_1(unitPoint_0, double_0, unitPoint_17, new UnitPoint(unitPoint_17.X, unitPoint_17.Y + double_0 * 2.0), ref unitPoint_7, ref unitPoint_8);
+                _ = smethod_1(unitPoint0, double0, unitPoint_17, new UnitPoint(unitPoint_17.X, unitPoint_17.Y + double0 * 2.0), ref unitPoint_7, ref unitPoint_8);
                 double num15 = PointHelper.Distance(unitPoint_7, unitPoint_8);
                 double num16 = (num13 >= num14) ? num13 : num14;
                 if (num16 < num15)
@@ -554,21 +554,21 @@ namespace SteelsCAM.CadCam
                 bool flag4 = true;
                 if (unitPoint_3.X == unitPoint_4.X && unitPoint_4.Y == unitPoint_3.Y)
                 {
-                    if (unitPoint_1.Y == unitPoint_2.Y)
+                    if (unitPoint1.Y == unitPoint2.Y)
                     {
                         flag4 = false;
                     }
-                    else if (unitPoint_2.Y >= unitPoint_3.Y && unitPoint_1.Y >= unitPoint_3.Y)
+                    else if (unitPoint2.Y >= unitPoint_3.Y && unitPoint1.Y >= unitPoint_3.Y)
                     {
                         flag4 = false;
                     }
                 }
                 if (flag4)
                 {
-                    unitPoint_1.X = unitPoint_1.X;
-                    unitPoint_1.Y = unitPoint_1.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
-                    unitPoint_2.X = unitPoint_2.X;
-                    unitPoint_2.Y = unitPoint_2.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
+                    unitPoint1.X = unitPoint1.X;
+                    unitPoint1.Y = unitPoint1.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
+                    unitPoint2.X = unitPoint2.X;
+                    unitPoint2.Y = unitPoint2.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
                     num += collisionStatus2.CollisionRemovalDistanceY;
                     num2 = collisionStatus2.CollisionRemovalDistanceY;
                     continue;
@@ -578,7 +578,7 @@ namespace SteelsCAM.CadCam
             }
             if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
             {
-                collisionStatus.CollisionRemovalDistanceY = num + double_1 + 2.0;
+                collisionStatus.CollisionRemovalDistanceY = num + double1 + 2.0;
             }
             return collisionStatus;
         }
@@ -660,19 +660,19 @@ namespace SteelsCAM.CadCam
             return collisionStatus;
         }
 
-        public static CollisionStatus CheckIntersection(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_0, double double_1)
+        public static CollisionStatus CheckIntersection(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, double double0, double double1)
         {
             CollisionStatus collisionStatus = null;
             double num = 0.0;
             double num2 = 0.0;
             int num3 = 0;
-            UnitPoint unitPoint = unitPoint_2;
+            UnitPoint unitPoint = unitPoint2;
             while (true)
             {
                 UnitPoint unitPoint_3 = default;
                 UnitPoint unitPoint_4 = default;
                 num3++;
-                CollisionStatus collisionStatus2 = smethod_1(unitPoint_2, double_0, unitPoint_0, unitPoint_1, ref unitPoint_3, ref unitPoint_4);
+                CollisionStatus collisionStatus2 = smethod_1(unitPoint2, double0, unitPoint0, unitPoint1, ref unitPoint_3, ref unitPoint_4);
                 if (collisionStatus == null)
                 {
                     CollisionStatus collisionStatus3 = new()
@@ -680,9 +680,9 @@ namespace SteelsCAM.CadCam
                         Intersection = collisionStatus2.Intersection
                     };
                     collisionStatus = collisionStatus3;
-                    if (collisionStatus2.Intersection != CollisionStatus.IntersectionStatus.NoIntersection && unitPoint_0.X == unitPoint_1.X && unitPoint_3.X == unitPoint_4.X && unitPoint_4.Y == unitPoint_3.Y)
+                    if (collisionStatus2.Intersection != CollisionStatus.IntersectionStatus.NoIntersection && unitPoint0.X == unitPoint1.X && unitPoint_3.X == unitPoint_4.X && unitPoint_4.Y == unitPoint_3.Y)
                     {
-                        num = PointHelper.Distance(unitPoint_3, (unitPoint_0.Y > unitPoint_1.Y) ? unitPoint_0 : unitPoint_1);
+                        num = PointHelper.Distance(unitPoint_3, (unitPoint0.Y > unitPoint1.Y) ? unitPoint0 : unitPoint1);
                         break;
                     }
                 }
@@ -696,27 +696,27 @@ namespace SteelsCAM.CadCam
                 UnitPoint unitPoint_8 = default;
                 UnitPoint unitPoint_9 = default;
                 UnitPoint unitPoint_10 = default;
-                double num4 = Math.Round(ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_2, unitPoint_3, 0.0)));
-                double num5 = Math.Round(ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint_2, unitPoint_4, 0.0)));
+                double num4 = Math.Round(ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint2, unitPoint_3, 0.0)));
+                double num5 = Math.Round(ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(unitPoint2, unitPoint_4, 0.0)));
                 if ((num4 >= 180.0 && num4 <= 360.0 && num5 >= 180.0 && num5 <= 360.0) || (Math.Round(num4) == 0.0 && Math.Round(num5) == 0.0))
                 {
                     UnitPoint unitPoint_11 = default;
                     bool flag = false;
                     bool flag2 = false;
                     bool flag3 = true;
-                    if (unitPoint_3.X == unitPoint_0.X && unitPoint_3.Y == unitPoint_0.Y)
+                    if (unitPoint_3.X == unitPoint0.X && unitPoint_3.Y == unitPoint0.Y)
                     {
                         flag = true;
                     }
-                    if (unitPoint_4.X == unitPoint_0.X && unitPoint_4.Y == unitPoint_0.Y)
+                    if (unitPoint_4.X == unitPoint0.X && unitPoint_4.Y == unitPoint0.Y)
                     {
                         flag2 = true;
                     }
-                    if (unitPoint_3.X == unitPoint_1.X && unitPoint_3.Y == unitPoint_1.Y)
+                    if (unitPoint_3.X == unitPoint1.X && unitPoint_3.Y == unitPoint1.Y)
                     {
                         flag = true;
                     }
-                    if (unitPoint_4.X == unitPoint_1.X && unitPoint_4.Y == unitPoint_1.Y)
+                    if (unitPoint_4.X == unitPoint1.X && unitPoint_4.Y == unitPoint1.Y)
                     {
                         flag2 = true;
                     }
@@ -726,14 +726,14 @@ namespace SteelsCAM.CadCam
                         double num7 = 0.0;
                         UnitPoint unitPoint_12 = unitPoint_3;
                         unitPoint_11.X = unitPoint_3.X;
-                        unitPoint_11.Y = unitPoint_3.Y - double_0 * 2.0;
-                        CollisionStatus collisionStatus4 = smethod_1(unitPoint_2, double_0, unitPoint_12, unitPoint_11, ref unitPoint_5, ref unitPoint_6);
+                        unitPoint_11.Y = unitPoint_3.Y - double0 * 2.0;
+                        CollisionStatus collisionStatus4 = smethod_1(unitPoint2, double0, unitPoint_12, unitPoint_11, ref unitPoint_5, ref unitPoint_6);
                         if (collisionStatus4.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
                             num6 = PointHelper.Distance(unitPoint_5, unitPoint_6);
                         }
                         UnitPoint unitPoint_13 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
-                        CollisionStatus collisionStatus5 = smethod_1(unitPoint_2, double_0, unitPoint_13, new UnitPoint(unitPoint_13.X, unitPoint_13.Y - double_0 * 2.0), ref unitPoint_9, ref unitPoint_10);
+                        CollisionStatus collisionStatus5 = smethod_1(unitPoint2, double0, unitPoint_13, new UnitPoint(unitPoint_13.X, unitPoint_13.Y - double0 * 2.0), ref unitPoint_9, ref unitPoint_10);
                         if (collisionStatus5.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
                             num7 = PointHelper.Distance(unitPoint_9, unitPoint_10);
@@ -746,14 +746,14 @@ namespace SteelsCAM.CadCam
                         double num9 = 0.0;
                         UnitPoint unitPoint_12 = unitPoint_4;
                         unitPoint_11.X = unitPoint_4.X;
-                        unitPoint_11.Y = unitPoint_4.Y - double_0 * 2.0;
-                        CollisionStatus collisionStatus6 = smethod_1(unitPoint_2, double_0, unitPoint_12, unitPoint_11, ref unitPoint_5, ref unitPoint_6);
+                        unitPoint_11.Y = unitPoint_4.Y - double0 * 2.0;
+                        CollisionStatus collisionStatus6 = smethod_1(unitPoint2, double0, unitPoint_12, unitPoint_11, ref unitPoint_5, ref unitPoint_6);
                         if (collisionStatus6.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
                             num8 = PointHelper.Distance(unitPoint_5, unitPoint_6);
                         }
                         UnitPoint unitPoint_14 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
-                        CollisionStatus collisionStatus7 = smethod_1(unitPoint_2, double_0, unitPoint_14, new UnitPoint(unitPoint_14.X, unitPoint_14.Y - double_0 * 2.0), ref unitPoint_9, ref unitPoint_10);
+                        CollisionStatus collisionStatus7 = smethod_1(unitPoint2, double0, unitPoint_14, new UnitPoint(unitPoint_14.X, unitPoint_14.Y - double0 * 2.0), ref unitPoint_9, ref unitPoint_10);
                         if (collisionStatus7.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
                             num9 = PointHelper.Distance(unitPoint_9, unitPoint_10);
@@ -765,17 +765,17 @@ namespace SteelsCAM.CadCam
                         double num10 = 0.0;
                         double num11 = 0.0;
                         UnitPoint unitPoint_15 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
-                        if (PointHelper.Distance(unitPoint_2, unitPoint_3) < double_0)
+                        if (PointHelper.Distance(unitPoint2, unitPoint_3) < double0)
                         {
-                            _ = smethod_1(unitPoint_2, double_0, unitPoint_3, new UnitPoint(unitPoint_3.X, unitPoint_3.Y - double_0 * 2.0), ref unitPoint_5, ref unitPoint_6);
+                            _ = smethod_1(unitPoint2, double0, unitPoint_3, new UnitPoint(unitPoint_3.X, unitPoint_3.Y - double0 * 2.0), ref unitPoint_5, ref unitPoint_6);
                             num10 = PointHelper.Distance(unitPoint_5, unitPoint_6);
                         }
-                        if (PointHelper.Distance(unitPoint_2, unitPoint_4) < double_0)
+                        if (PointHelper.Distance(unitPoint2, unitPoint_4) < double0)
                         {
-                            _ = smethod_1(unitPoint_2, double_0, unitPoint_4, new UnitPoint(unitPoint_4.X, unitPoint_4.Y - double_0 * 2.0), ref unitPoint_9, ref unitPoint_10);
+                            _ = smethod_1(unitPoint2, double0, unitPoint_4, new UnitPoint(unitPoint_4.X, unitPoint_4.Y - double0 * 2.0), ref unitPoint_9, ref unitPoint_10);
                             num11 = PointHelper.Distance(unitPoint_9, unitPoint_10);
                         }
-                        _ = smethod_1(unitPoint_2, double_0, unitPoint_15, new UnitPoint(unitPoint_15.X, unitPoint_15.Y - double_0 * 2.0), ref unitPoint_7, ref unitPoint_8);
+                        _ = smethod_1(unitPoint2, double0, unitPoint_15, new UnitPoint(unitPoint_15.X, unitPoint_15.Y - double0 * 2.0), ref unitPoint_7, ref unitPoint_8);
                         double num12 = PointHelper.Distance(unitPoint_7, unitPoint_8);
                         if (num2 != 0.0 && num12 > num2)
                         {
@@ -791,22 +791,22 @@ namespace SteelsCAM.CadCam
                     }
                     else if (unitPoint_3.X == unitPoint_4.X && unitPoint_4.Y == unitPoint_3.Y)
                     {
-                        if (unitPoint_0.Y != unitPoint_1.Y)
+                        if (unitPoint0.Y != unitPoint1.Y)
                         {
-                            collisionStatus2.CollisionRemovalDistanceY = (unitPoint_0.Y > unitPoint_1.Y) ? PointHelper.Distance(unitPoint_1, unitPoint_3) : PointHelper.Distance(unitPoint_0, unitPoint_3);
+                            collisionStatus2.CollisionRemovalDistanceY = (unitPoint0.Y > unitPoint1.Y) ? PointHelper.Distance(unitPoint1, unitPoint_3) : PointHelper.Distance(unitPoint0, unitPoint_3);
                         }
                         flag3 = false;
                     }
                     else
                     {
                         UnitPoint unitPoint_16 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
-                        _ = smethod_1(unitPoint_2, double_0, unitPoint_16, new UnitPoint(unitPoint_16.X, unitPoint_16.Y - double_0 * 2.0), ref unitPoint_7, ref unitPoint_8);
+                        _ = smethod_1(unitPoint2, double0, unitPoint_16, new UnitPoint(unitPoint_16.X, unitPoint_16.Y - double0 * 2.0), ref unitPoint_7, ref unitPoint_8);
                         collisionStatus2.CollisionRemovalDistanceY = PointHelper.Distance(unitPoint_7, unitPoint_8);
                     }
                     if (flag3)
                     {
-                        unitPoint_2.X = unitPoint_2.X;
-                        unitPoint_2.Y = unitPoint_2.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
+                        unitPoint2.X = unitPoint2.X;
+                        unitPoint2.Y = unitPoint2.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
                         num += collisionStatus2.CollisionRemovalDistanceY;
                         num2 = collisionStatus2.CollisionRemovalDistanceY;
                         continue;
@@ -819,15 +819,15 @@ namespace SteelsCAM.CadCam
                 UnitPoint unitPoint_17 = LineHelper.LineMidpoint(unitPoint_3, unitPoint_4);
                 if (num4 < 180.0)
                 {
-                    _ = smethod_1(unitPoint_2, double_0, unitPoint_3, new UnitPoint(unitPoint_3.X, unitPoint_3.Y - double_0 * 2.0), ref unitPoint_5, ref unitPoint_6);
+                    _ = smethod_1(unitPoint2, double0, unitPoint_3, new UnitPoint(unitPoint_3.X, unitPoint_3.Y - double0 * 2.0), ref unitPoint_5, ref unitPoint_6);
                     num14 = PointHelper.Distance(unitPoint_5, unitPoint_6);
                 }
                 if (num5 < 180.0)
                 {
-                    _ = smethod_1(unitPoint_2, double_0, unitPoint_4, new UnitPoint(unitPoint_4.X, unitPoint_4.Y - double_0 * 2.0), ref unitPoint_9, ref unitPoint_10);
+                    _ = smethod_1(unitPoint2, double0, unitPoint_4, new UnitPoint(unitPoint_4.X, unitPoint_4.Y - double0 * 2.0), ref unitPoint_9, ref unitPoint_10);
                     num15 = PointHelper.Distance(unitPoint_9, unitPoint_10);
                 }
-                _ = smethod_1(unitPoint_2, double_0, unitPoint_17, new UnitPoint(unitPoint_17.X, unitPoint_17.Y - double_0 * 2.0), ref unitPoint_7, ref unitPoint_8);
+                _ = smethod_1(unitPoint2, double0, unitPoint_17, new UnitPoint(unitPoint_17.X, unitPoint_17.Y - double0 * 2.0), ref unitPoint_7, ref unitPoint_8);
                 double num16 = PointHelper.Distance(unitPoint_7, unitPoint_8);
                 double num17 = (num14 >= num15) ? num14 : num15;
                 if (num17 < num16)
@@ -838,19 +838,19 @@ namespace SteelsCAM.CadCam
                 bool flag4 = true;
                 if (unitPoint_3.X == unitPoint_4.X && unitPoint_4.Y == unitPoint_3.Y)
                 {
-                    if (unitPoint_0.Y == unitPoint_1.Y)
+                    if (unitPoint0.Y == unitPoint1.Y)
                     {
                         flag4 = false;
                     }
-                    else if (unitPoint_1.Y >= unitPoint_3.Y && unitPoint_0.Y >= unitPoint_3.Y)
+                    else if (unitPoint1.Y >= unitPoint_3.Y && unitPoint0.Y >= unitPoint_3.Y)
                     {
                         flag4 = false;
                     }
                 }
                 if (flag4)
                 {
-                    unitPoint_2.X = unitPoint_2.X;
-                    unitPoint_2.Y = unitPoint_2.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
+                    unitPoint2.X = unitPoint2.X;
+                    unitPoint2.Y = unitPoint2.Y + collisionStatus2.CollisionRemovalDistanceY + 1.0;
                     num += collisionStatus2.CollisionRemovalDistanceY;
                     num2 = collisionStatus2.CollisionRemovalDistanceY;
                     continue;
@@ -860,44 +860,44 @@ namespace SteelsCAM.CadCam
             }
             if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
             {
-                collisionStatus.CollisionRemovalDistanceY = num + double_1 + 2.0;
+                collisionStatus.CollisionRemovalDistanceY = num + double1 + 2.0;
             }
-            if (unitPoint.Y + collisionStatus.CollisionRemovalDistanceY < unitPoint_2.Y)
+            if (unitPoint.Y + collisionStatus.CollisionRemovalDistanceY < unitPoint2.Y)
             {
-                double num18 = unitPoint_2.Y - (unitPoint.Y + collisionStatus.CollisionRemovalDistanceY);
+                double num18 = unitPoint2.Y - (unitPoint.Y + collisionStatus.CollisionRemovalDistanceY);
                 collisionStatus.CollisionRemovalDistanceY += num18;
             }
             return collisionStatus;
         }
 
-        public static bool CheckIntersection(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7)
+        public static bool CheckIntersection(double double0, double double1, double double2, double double3, double double4, double double5, double double6, double double7)
         {
-            double num = double_4;
-            double num2 = double_6;
-            if (double_4 > double_6)
+            double num = double4;
+            double num2 = double6;
+            if (double4 > double6)
             {
-                num = double_6;
-                num2 = double_4;
+                num = double6;
+                num2 = double4;
             }
-            if (num2 > double_2)
+            if (num2 > double2)
             {
-                num2 = double_2;
+                num2 = double2;
             }
-            if (num < double_0)
+            if (num < double0)
             {
-                num = double_0;
+                num = double0;
             }
             if (num > num2)
             {
                 return false;
             }
-            double num3 = double_5;
-            double num4 = double_7;
-            double num5 = double_6 - double_4;
+            double num3 = double5;
+            double num4 = double7;
+            double num5 = double6 - double4;
             if (Math.Abs(num5) > 1E-07)
             {
-                double num6 = (double_7 - double_5) / num5;
-                double num7 = double_5 - num6 * double_4;
+                double num6 = (double7 - double5) / num5;
+                double num7 = double5 - num6 * double4;
                 num3 = num6 * num + num7;
                 num4 = num6 * num2 + num7;
             }
@@ -905,32 +905,32 @@ namespace SteelsCAM.CadCam
             {
                 (num3, num4) = (num4, num3);
             }
-            if (num4 > double_3)
+            if (num4 > double3)
             {
-                num4 = double_3;
+                num4 = double3;
             }
-            if (num3 < double_1)
+            if (num3 < double1)
             {
-                num3 = double_1;
+                num3 = double1;
             }
             return num3 <= num4;
         }
 
-        public static IntersectionResult LineSegmentsIntersect(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7, ref double double_8, ref double double_9)
+        public static IntersectionResult LineSegmentsIntersect(double double0, double double1, double double2, double double3, double double4, double double5, double double6, double double7, ref double double8, ref double double9)
         {
-            double num = (double_7 - double_5) * (double_2 - double_0) - (double_6 - double_4) * (double_3 - double_1);
+            double num = (double7 - double5) * (double2 - double0) - (double6 - double4) * (double3 - double1);
             if ((float)num == 0f)
             {
                 return IntersectionResult.Parallel;
             }
-            double num2 = (double_6 - double_4) * (double_1 - double_5) - (double_7 - double_5) * (double_0 - double_4);
-            double num3 = (double_2 - double_0) * (double_1 - double_5) - (double_3 - double_1) * (double_0 - double_4);
+            double num2 = (double6 - double4) * (double1 - double5) - (double7 - double5) * (double0 - double4);
+            double num3 = (double2 - double0) * (double1 - double5) - (double3 - double1) * (double0 - double4);
             double num4 = num2 / num;
             double num5 = num3 / num;
             if (!((double)(float)num4 < 0.0) && !((double)(float)num4 > 1.0) && !((double)(float)num5 < 0.0) && (double)(float)num5 <= 1.0)
             {
-                double_8 = double_0 + num4 * (double_2 - double_0);
-                double_9 = double_1 + num4 * (double_3 - double_1);
+                double8 = double0 + num4 * (double2 - double0);
+                double9 = double1 + num4 * (double3 - double1);
                 return IntersectionResult.Intersection;
             }
             return IntersectionResult.NoIntersection;
@@ -941,112 +941,112 @@ namespace SteelsCAM.CadCam
             return LineSegmentsIntersect(line1.StartPoint.XWhole, line1.StartPoint.YWhole, line1.EndPoint.XWhole, line1.EndPoint.YWhole, line2.StartPoint.XWhole, line2.StartPoint.YWhole, line2.EndPoint.XWhole, line2.EndPoint.YWhole, ref ix, ref iy);
         }
 
-        public static UnitPoint LineSegmentsIntersectAt(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6, double double_7)
+        public static UnitPoint LineSegmentsIntersectAt(double double0, double double1, double double2, double double3, double double4, double double5, double double6, double double7)
         {
-            double num = (double_7 - double_5) * (double_2 - double_0) - (double_6 - double_4) * (double_3 - double_1);
+            double num = (double7 - double5) * (double2 - double0) - (double6 - double4) * (double3 - double1);
             if ((float)num == 0f)
             {
                 return UnitPoint.Empty;
             }
-            double num2 = (double_6 - double_4) * (double_1 - double_5) - (double_7 - double_5) * (double_0 - double_4);
-            double num3 = (double_2 - double_0) * (double_1 - double_5) - (double_3 - double_1) * (double_0 - double_4);
+            double num2 = (double6 - double4) * (double1 - double5) - (double7 - double5) * (double0 - double4);
+            double num3 = (double2 - double0) * (double1 - double5) - (double3 - double1) * (double0 - double4);
             double num4 = num2 / num;
             double num5 = num3 / num;
             if (!((double)(float)num4 < 0.0) && !((double)(float)num4 > 1.0) && !((double)(float)num5 < 0.0) && (double)(float)num5 <= 1.0)
             {
-                double double_8 = double_0 + num4 * (double_2 - double_0);
-                double double_9 = double_1 + num4 * (double_3 - double_1);
+                double double_8 = double0 + num4 * (double2 - double0);
+                double double_9 = double1 + num4 * (double3 - double1);
                 return new UnitPoint(double_8, double_9);
             }
             return UnitPoint.Empty;
         }
 
-        public static double FindTranslationDistance(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, double double_0)
+        public static double FindTranslationDistance(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, UnitPoint unitPoint3, UnitPoint unitPoint4, double double0)
         {
             UnitPoint unitPoint = UnitPoint.Null;
             UnitPoint unitPoint2 = UnitPoint.Null;
             UnitPoint unitPoint3 = UnitPoint.Null;
             UnitPoint unitPoint4 = UnitPoint.Null;
-            if (unitPoint_2.X == unitPoint_3.X)
+            if (unitPoint2.X == unitPoint3.X)
             {
-                return unitPoint_4.Y - Math.Min(unitPoint_2.Y, unitPoint_3.Y);
+                return unitPoint4.Y - Math.Min(unitPoint2.Y, unitPoint3.Y);
             }
-            if (unitPoint_0.X == unitPoint_1.X)
+            if (unitPoint0.X == unitPoint1.X)
             {
-                return Math.Max(unitPoint_0.Y, unitPoint_1.Y) - unitPoint_4.Y;
+                return Math.Max(unitPoint0.Y, unitPoint1.Y) - unitPoint4.Y;
             }
-            if (unitPoint_2.IsEqual(unitPoint_4))
+            if (unitPoint2.IsEqual(unitPoint4))
             {
-                if (unitPoint_3.X < unitPoint_4.X)
+                if (unitPoint3.X < unitPoint4.X)
                 {
-                    unitPoint = unitPoint_3;
+                    unitPoint = unitPoint3;
                 }
                 else
                 {
-                    unitPoint2 = unitPoint_3;
+                    unitPoint2 = unitPoint3;
                 }
             }
-            else if (unitPoint_3.IsEqual(unitPoint_4))
+            else if (unitPoint3.IsEqual(unitPoint4))
             {
-                if (unitPoint_2.X < unitPoint_4.X)
+                if (unitPoint2.X < unitPoint4.X)
                 {
-                    unitPoint = unitPoint_2;
+                    unitPoint = unitPoint2;
                 }
                 else
                 {
-                    unitPoint2 = unitPoint_2;
+                    unitPoint2 = unitPoint2;
                 }
             }
-            else if (unitPoint_2.X < unitPoint_4.X)
+            else if (unitPoint2.X < unitPoint4.X)
             {
-                unitPoint = unitPoint_2;
-                unitPoint2 = unitPoint_3;
+                unitPoint = unitPoint2;
+                unitPoint2 = unitPoint3;
             }
             else
             {
-                unitPoint = unitPoint_3;
-                unitPoint2 = unitPoint_2;
+                unitPoint = unitPoint3;
+                unitPoint2 = unitPoint2;
             }
-            if (unitPoint_0.IsEqual(unitPoint_4))
+            if (unitPoint0.IsEqual(unitPoint4))
             {
-                if (unitPoint_1.X < unitPoint_4.X)
+                if (unitPoint1.X < unitPoint4.X)
                 {
-                    unitPoint3 = unitPoint_1;
+                    unitPoint3 = unitPoint1;
                 }
                 else
                 {
-                    unitPoint4 = unitPoint_1;
+                    unitPoint4 = unitPoint1;
                 }
             }
-            else if (unitPoint_1.IsEqual(unitPoint_4))
+            else if (unitPoint1.IsEqual(unitPoint4))
             {
-                if (unitPoint_0.X < unitPoint_4.X)
+                if (unitPoint0.X < unitPoint4.X)
                 {
-                    unitPoint3 = unitPoint_0;
+                    unitPoint3 = unitPoint0;
                 }
                 else
                 {
-                    unitPoint4 = unitPoint_0;
+                    unitPoint4 = unitPoint0;
                 }
             }
-            else if (unitPoint_0.X < unitPoint_4.X)
+            else if (unitPoint0.X < unitPoint4.X)
             {
-                unitPoint3 = unitPoint_0;
-                unitPoint4 = unitPoint_1;
+                unitPoint3 = unitPoint0;
+                unitPoint4 = unitPoint1;
             }
             else
             {
-                unitPoint3 = unitPoint_1;
-                unitPoint4 = unitPoint_0;
+                unitPoint3 = unitPoint1;
+                unitPoint4 = unitPoint0;
             }
             if (!unitPoint.IsNull && !unitPoint3.IsNull && unitPoint.Y < unitPoint3.Y)
             {
-                double num = LineSegmentsIntersectAt(unitPoint.X, unitPoint.Y, unitPoint.X, double_0, unitPoint_0.X, unitPoint_0.Y, unitPoint_1.X, unitPoint_1.Y).Y - unitPoint.Y;
+                double num = LineSegmentsIntersectAt(unitPoint.X, unitPoint.Y, unitPoint.X, double0, unitPoint0.X, unitPoint0.Y, unitPoint1.X, unitPoint1.Y).Y - unitPoint.Y;
                 if (!double.IsNaN(num))
                 {
                     return num;
                 }
-                num = unitPoint3.Y - LineSegmentsIntersectAt(unitPoint3.X, unitPoint3.Y, unitPoint3.X, 0.0 - double_0, unitPoint_2.X, unitPoint_2.Y, unitPoint_3.X, unitPoint_3.Y).Y;
+                num = unitPoint3.Y - LineSegmentsIntersectAt(unitPoint3.X, unitPoint3.Y, unitPoint3.X, 0.0 - double0, unitPoint2.X, unitPoint2.Y, unitPoint3.X, unitPoint3.Y).Y;
                 if (!double.IsNaN(num))
                 {
                     return num;
@@ -1054,12 +1054,12 @@ namespace SteelsCAM.CadCam
             }
             if (!unitPoint2.IsNull && !unitPoint4.IsNull)
             {
-                double num = LineSegmentsIntersectAt(unitPoint2.X, unitPoint2.Y, unitPoint2.X, double_0, unitPoint_0.X, unitPoint_0.Y, unitPoint_1.X, unitPoint_1.Y).Y - unitPoint2.Y;
+                double num = LineSegmentsIntersectAt(unitPoint2.X, unitPoint2.Y, unitPoint2.X, double0, unitPoint0.X, unitPoint0.Y, unitPoint1.X, unitPoint1.Y).Y - unitPoint2.Y;
                 if (!double.IsNaN(num))
                 {
                     return num;
                 }
-                num = unitPoint4.Y - LineSegmentsIntersectAt(unitPoint4.X, unitPoint4.Y, unitPoint4.X, 0.0 - double_0, unitPoint_2.X, unitPoint_2.Y, unitPoint_3.X, unitPoint_3.Y).Y;
+                num = unitPoint4.Y - LineSegmentsIntersectAt(unitPoint4.X, unitPoint4.Y, unitPoint4.X, 0.0 - double0, unitPoint2.X, unitPoint2.Y, unitPoint3.X, unitPoint3.Y).Y;
                 if (!double.IsNaN(num))
                 {
                     return num;
@@ -1239,19 +1239,19 @@ namespace SteelsCAM.CadCam
             return num;
         }
 
-        public static int CurveCurveIntersectionByConsideringCircles(CurveTool curveTool_0, CurveTool curveTool_1, ref UnitPoint unitPoint_0, ref UnitPoint unitPoint_1)
+        public static int CurveCurveIntersectionByConsideringCircles(CurveTool curveTool0, CurveTool curveTool1, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1)
         {
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
-            int num = CircleHelper.CircleCirlceIntersection(curveTool_0.CurveParam.CenterPoint.XWhole, curveTool_0.CurveParam.CenterPoint.YWhole, curveTool_0.CurveParam.Radius, curveTool_1.CurveParam.CenterPoint.XWhole, curveTool_1.CurveParam.CenterPoint.YWhole, curveTool_1.CurveParam.Radius, ref double_, ref double_2, ref double_3, ref double_4);
+            int num = CircleHelper.CircleCirlceIntersection(curveTool0.CurveParam.CenterPoint.XWhole, curveTool0.CurveParam.CenterPoint.YWhole, curveTool0.CurveParam.Radius, curveTool1.CurveParam.CenterPoint.XWhole, curveTool1.CurveParam.CenterPoint.YWhole, curveTool1.CurveParam.Radius, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
                 return 0;
             }
-            unitPoint_0 = new UnitPoint(double_, double_2);
-            unitPoint_1 = new UnitPoint(double_3, double_4);
+            unitPoint0 = new UnitPoint(double_, double_2);
+            unitPoint1 = new UnitPoint(double_3, double_4);
             return num;
         }
 
@@ -1366,22 +1366,22 @@ namespace SteelsCAM.CadCam
             return num2 + ((ArcHelper.IsPointOnCurve(arc, iP2, tolerance) && LineHelper.IsFloatingPointInLine(line.StartPoint, line.EndPoint, iP2, tolerance)) ? 1 : 0);
         }
 
-        public static int CurveLineIntersection(CurveTool curveTool_0, LineTool lineTool_0, ref UnitPoint unitPoint_0, ref UnitPoint unitPoint_1, bool bool_0)
+        public static int CurveLineIntersection(CurveTool curveTool0, LineTool lineTool0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, bool bool0)
         {
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
-            int num = CircleHelper.FindLineCircleIntersections(curveTool_0.CurveParam.CenterPoint.XWhole, curveTool_0.CurveParam.CenterPoint.YWhole, curveTool_0.CurveParam.Radius, lineTool_0.LineParam.StartPoint.XWhole, lineTool_0.LineParam.StartPoint.YWhole, lineTool_0.LineParam.EndPoint.XWhole, lineTool_0.LineParam.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
+            int num = CircleHelper.FindLineCircleIntersections(curveTool0.CurveParam.CenterPoint.XWhole, curveTool0.CurveParam.CenterPoint.YWhole, curveTool0.CurveParam.Radius, lineTool0.LineParam.StartPoint.XWhole, lineTool0.LineParam.StartPoint.YWhole, lineTool0.LineParam.EndPoint.XWhole, lineTool0.LineParam.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
                 return 0;
             }
-            unitPoint_0 = new UnitPoint(double_, double_2);
-            unitPoint_1 = new UnitPoint(double_3, double_4);
+            unitPoint0 = new UnitPoint(double_, double_2);
+            unitPoint1 = new UnitPoint(double_3, double_4);
             if (num == 2)
             {
-                unitPoint_0 = ShapeHelper.SelectLineAndArcIntersectionPointExtended(lineTool_0, curveTool_0, unitPoint_0, unitPoint_1, bool_0);
+                unitPoint0 = ShapeHelper.SelectLineAndArcIntersectionPointExtended(lineTool0, curveTool0, unitPoint0, unitPoint1, bool0);
             }
             return num;
         }
@@ -1768,7 +1768,7 @@ namespace SteelsCAM.CadCam
 
         private static double GetIntersectionRemovalVerticalDistance(CircleParameter fixedCircle, CurveParameter movingCurve, UnitPoint c1, UnitPoint c2)
         {
-            bool fitInside = movingCurve.FitInside;
+            bool fitInside = CurveParameter.FitInside;
             List<double> list = [];
             double num = fixedCircle.CenterPoint.YWhole + fixedCircle.Radius;
             double num2 = movingCurve.CenterPoint.YWhole + movingCurve.Radius;
@@ -1915,7 +1915,7 @@ namespace SteelsCAM.CadCam
 
         private static double GetIntersectionRemovalVerticalDistance(CurveParameter fixedCurve, CurveParameter movingCurve)
         {
-            bool fitInside = fixedCurve.FitInside;
+            bool fitInside = CurveParameter.FitInside;
             List<double> list = [];
             double num = fixedCurve.CenterPoint.YWhole - fixedCurve.Radius;
             double num2 = movingCurve.CenterPoint.YWhole - movingCurve.Radius;
@@ -1987,7 +1987,7 @@ namespace SteelsCAM.CadCam
 
         private static double GetIntersectionRemovalVerticalDistance(CurveParameter fixedCurve, LineParameter movingLine, UnitPoint p1, UnitPoint p2)
         {
-            bool fitInside = fixedCurve.FitInside;
+            bool fitInside = CurveParameter.FitInside;
             List<double> list = [];
             double num = fixedCurve.CenterPoint.YWhole - fixedCurve.Radius;
             double num2 = (movingLine.StartPoint.YWhole > movingLine.EndPoint.YWhole) ? movingLine.StartPoint.YWhole : movingLine.EndPoint.YWhole;
@@ -2058,7 +2058,7 @@ namespace SteelsCAM.CadCam
 
         private static double GetIntersectionRemovalVerticalDistance(CurveParameter fixedCurve, CircleParameter movingCircle)
         {
-            bool fitInside = fixedCurve.FitInside;
+            bool fitInside = CurveParameter.FitInside;
             List<double> list = [];
             double num = fixedCurve.CenterPoint.YWhole - fixedCurve.Radius;
             double num2 = movingCircle.CenterPoint.YWhole - movingCircle.Radius;
@@ -2114,7 +2114,7 @@ namespace SteelsCAM.CadCam
 
         private static double GetIntersectionRemovalVerticalDistance(LineParameter fixedLine, CurveParameter movingCurve, UnitPoint c1, UnitPoint c2)
         {
-            bool fitInside = movingCurve.FitInside;
+            bool fitInside = CurveParameter.FitInside;
             List<double> list = [];
             double num = (fixedLine.StartPoint.YWhole < fixedLine.EndPoint.YWhole) ? fixedLine.StartPoint.YWhole : fixedLine.EndPoint.YWhole;
             double num2 = movingCurve.CenterPoint.YWhole - movingCurve.Radius;
@@ -2509,7 +2509,7 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool_0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
@@ -2532,7 +2532,7 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool_0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
@@ -2563,7 +2563,7 @@ namespace SteelsCAM.CadCam
 
         public static double CurveCurveVerticalDistance(CurveParameter fixedCurve, CurveParameter movingCurve)
         {
-            if (fixedCurve.FitInside && !(fixedCurve.Radius <= movingCurve.Radius) && movingCurve.CenterPoint.YWhole <= fixedCurve.CenterPoint.YWhole)
+            if (CurveParameter.FitInside && !(fixedCurve.Radius <= movingCurve.Radius) && movingCurve.CenterPoint.YWhole <= fixedCurve.CenterPoint.YWhole)
             {
                 double num = fixedCurve.CenterPoint.XWhole - fixedCurve.Radius;
                 double num2 = fixedCurve.CenterPoint.XWhole + fixedCurve.Radius;
@@ -2587,15 +2587,15 @@ namespace SteelsCAM.CadCam
             return CircleCircleVerticalDistance(fixedCircle.CenterPoint, fixedCircle.Radius, movingCircle.CenterPoint, movingCircle.Radius);
         }
 
-        public static double CircleCircleVerticalDistance(UnitPoint unitPoint_0, double double_0, UnitPoint unitPoint_1, double double_1)
+        public static double CircleCircleVerticalDistance(UnitPoint unitPoint0, double double0, UnitPoint unitPoint1, double double1)
         {
-            double x = Math.Abs(unitPoint_0.XWhole - unitPoint_1.XWhole);
-            double num = Math.Sqrt(Math.Pow(unitPoint_0.XWhole - unitPoint_1.XWhole, 2.0) + Math.Pow(unitPoint_0.YWhole - unitPoint_1.YWhole, 2.0));
-            double num2 = double_0 + double_1;
+            double x = Math.Abs(unitPoint0.XWhole - unitPoint1.XWhole);
+            double num = Math.Sqrt(Math.Pow(unitPoint0.XWhole - unitPoint1.XWhole, 2.0) + Math.Pow(unitPoint0.YWhole - unitPoint1.YWhole, 2.0));
+            double num2 = double0 + double1;
             if (num < num2)
             {
-                double num3 = unitPoint_0.YWhole + Math.Abs(Math.Sqrt(Math.Pow(num2, 2.0) - Math.Pow(x, 2.0)));
-                return num3 - unitPoint_1.YWhole;
+                double num3 = unitPoint0.YWhole + Math.Abs(Math.Sqrt(Math.Pow(num2, 2.0) - Math.Pow(x, 2.0)));
+                return num3 - unitPoint1.YWhole;
             }
             return 0.0;
         }
@@ -2604,7 +2604,7 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool_0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
@@ -2620,7 +2620,7 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool_0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
@@ -2634,7 +2634,7 @@ namespace SteelsCAM.CadCam
 
         private static double CurveToCircleVerticalDistance(CurveParameter fixedCurve, CircleParameter movingCircle)
         {
-            if (fixedCurve.FitInside && !(fixedCurve.Radius <= movingCircle.Radius) && movingCircle.CenterPoint.YWhole <= fixedCurve.CenterPoint.YWhole)
+            if (CurveParameter.FitInside && !(fixedCurve.Radius <= movingCircle.Radius) && movingCircle.CenterPoint.YWhole <= fixedCurve.CenterPoint.YWhole)
             {
                 double num = fixedCurve.CenterPoint.XWhole - fixedCurve.Radius;
                 double num2 = fixedCurve.CenterPoint.XWhole + fixedCurve.Radius;
@@ -2657,7 +2657,7 @@ namespace SteelsCAM.CadCam
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(p1, p2);
             double num = LineHelper.LineAngleR(p1, p2, 0.0);
-            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool_0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + Math.PI / 2.0, 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
@@ -2959,18 +2959,18 @@ namespace SteelsCAM.CadCam
             return list_0;
         }
 
-        public static CollisionStatus QuickLineEllipseIntersectionOnly(LineTool lineTool_0, EllipseTool ellipseTool_0, bool bool_0)
+        public static CollisionStatus QuickLineEllipseIntersectionOnly(LineTool lineTool0, EllipseTool ellipseTool0, bool bool0)
         {
             UnitPoint rotationReferencePoint = UnitPoint.Empty;
-            double angle = ellipseTool_0.EllipseParam.Angle;
+            double angle = ellipseTool0.EllipseParam.Angle;
             bool applyRotation;
             if (applyRotation = !angle.EqualsInPrecision4(0.0))
             {
-                List<IDrawObject> list = [lineTool_0, ellipseTool_0];
+                List<IDrawObject> list = [lineTool0, ellipseTool0];
                 DrawingGeometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
                 rotationReferencePoint = RectangleHelper.RectangleCenterPoint(empty);
             }
-            return QuickLineEllipseIntersectionOnly(applyRotation, angle, rotationReferencePoint, lineTool_0.LineParam, ellipseTool_0.EllipseParam, bool_0);
+            return QuickLineEllipseIntersectionOnly(applyRotation, angle, rotationReferencePoint, lineTool0.LineParam, ellipseTool0.EllipseParam, bool0);
         }
 
         private static CollisionStatus QuickLineEllipseIntersectionOnly(bool applyRotation, double rotationAngle, UnitPoint rotationReferencePoint, LineParameter lineParameter, EllipseParameter ellipseParameter, bool checkForSegmentOnly)
@@ -3017,18 +3017,18 @@ namespace SteelsCAM.CadCam
             return collisionStatus;
         }
 
-        public static IntersectionResultData LineEllipseIntersection(LineTool lineTool_0, EllipseTool ellipseTool_0, bool bool_0)
+        public static IntersectionResultData LineEllipseIntersection(LineTool lineTool0, EllipseTool ellipseTool0, bool bool0)
         {
             UnitPoint rotationReferencePoint = UnitPoint.Empty;
-            double angle = ellipseTool_0.EllipseParam.Angle;
+            double angle = ellipseTool0.EllipseParam.Angle;
             bool applyRotation;
             if (applyRotation = !angle.EqualsInPrecision4(0.0))
             {
-                List<IDrawObject> list = [lineTool_0, ellipseTool_0];
+                List<IDrawObject> list = [lineTool0, ellipseTool0];
                 DrawingGeometry.RectangleF empty = RectangleHelper.GetFullBoundingRectangle(list);
                 rotationReferencePoint = RectangleHelper.RectangleCenterPoint(empty);
             }
-            return LineEllipseIntersection(applyRotation, angle, rotationReferencePoint, lineTool_0.LineParam, ellipseTool_0.EllipseParam, bool_0);
+            return LineEllipseIntersection(applyRotation, angle, rotationReferencePoint, lineTool0.LineParam, ellipseTool0.EllipseParam, bool0);
         }
 
         private static IntersectionResultData LineEllipseIntersection(bool applyRotation, double rotationAngle, UnitPoint rotationReferencePoint, LineParameter lineParameter, EllipseParameter ellipseParameter, bool checkForSegmentOnly)

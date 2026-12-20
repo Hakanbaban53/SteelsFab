@@ -101,11 +101,11 @@ namespace SteelsCAM.CadCam
                     CloseShapeTool closeShapeTool_0 = closeShapeTool.CloseShapeParam.MarkingMappingShapes[num2];
                     if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
                     {
-                        list.AddRange(cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture)).ToList());
+                        list.AddRange(cloneParameter.OpenShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal)).ToList());
                     }
                     else if (closeShapeTool_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking)
                     {
-                        list.AddRange(cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.InvariantCulture)).ToList());
+                        list.AddRange(cloneParameter.MarkingShapes.Where(closeShapeTool4 => closeShapeTool4.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal)).ToList());
                     }
                 }
                 closeShapeTool2.CloseShapeParam.MarkingMappingShapes = list;
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam
             method_1(closeShapeTool_0, closeShapeTool, bevelCuttingType_0);
         }
 
-        private List<CloseShapeTool> GetClonedCloseShapes(List<CloseShapeTool> closeShapes)
+        private static List<CloseShapeTool> GetClonedCloseShapes(List<CloseShapeTool> closeShapes)
         {
             List<CloseShapeTool> list = [];
             if (closeShapes.IsNullOrEmpty())
@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void SyncObjectIds(List<IDrawObject> sideDrawingObjects, List<IDrawObject> clonedBevelDrawingObjects, BevelCuttingType bevelType)
+        private static void SyncObjectIds(List<IDrawObject> sideDrawingObjects, List<IDrawObject> clonedBevelDrawingObjects, BevelCuttingType bevelType)
         {
             List<IDrawObject> distinctBevelDrawingObjects = BevelShapeHelper.GetDistinctBevelDrawingObjects(sideDrawingObjects, bevelType);
             for (int i = 0; i < distinctBevelDrawingObjects.Count; i++)

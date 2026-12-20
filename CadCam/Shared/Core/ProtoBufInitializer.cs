@@ -7,7 +7,7 @@ using ProtoBuf.Meta;
 
 namespace SteelsCAM.CadCam
 {
-    public class ProtoBufInitializer
+    public static class ProtoBufInitializer
     {
         private static readonly object Sync = new();
         private static bool initialized;

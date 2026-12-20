@@ -5,7 +5,7 @@ using Avalonia.Media;
 
 namespace SteelsCAM.CadCam
 {
-    public class InformerCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0) : CamLayerGeometryBase(target, canvas, icanvasLayer_0)
+    public class InformerCamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0)
     {
         public override void Draw()
         {

@@ -40,14 +40,14 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             ParticipantCamShapes = [];
         }
 
-        public List<CloseShapeTool> RemoveConnection(CAMShapeTool camshapeTool_0)
+        public List<CloseShapeTool> RemoveConnection(CAMShapeTool camshapeTool0)
         {
-            List<CAMShapeTool> participantCamShapes = camshapeTool_0.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
-            if (ShapeData1.PeformRevertFor(camshapeTool_0, participantCamShapes, ConnectionLine1, ConnectionLine2) is not CloseShapeTool item)
+            List<CAMShapeTool> participantCamShapes = camshapeTool0.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
+            if (ShapeData1.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2) is not CloseShapeTool item)
             {
                 return null;
             }
-            if (ShapeData2.PeformRevertFor(camshapeTool_0, participantCamShapes, ConnectionLine1, ConnectionLine2) is not CloseShapeTool item2)
+            if (ShapeData2.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2) is not CloseShapeTool item2)
             {
                 return null;
             }

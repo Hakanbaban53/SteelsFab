@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.Command
                 else
                 {
                     SheetHelper.ExecuteOnSheets(canvas, (_, sheet, index, multiple) => Collect(sheet, index, multiple),
-                        (_, sheet, index) => Collect(sheet, index, true), bool_0: true);
+                        (_, sheet, index) => Collect(sheet, index, true), bool0: true);
                 }
 
                 if (invalidSheets.Count > 0)
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.Command
                 }
 
                 settings.ExportDirectoryPath = Path.GetDirectoryName(written[^1]);
-                UpdateFileCounterV7(targets[0].Path, written.Count, settings, bool_4: false);
+                UpdateFileCounterV7(targets[0].Path, written.Count, settings, bool4: false);
                 Configuration.Save(settings);
                 Configuration.ReadAndUpdateLastJobConfig();
                 string message = string.Format(LocalizedText.Get("Program.ExportResult"), written.Count, skipped);

@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.Command
             camCanvas.ToolPath[selectedLeadPoint_0.LeadPointIndex] = selectedLeadPoint_0.LeadPoint;
         }
 
-        private bool method_1(LeadPoint leadPoint_0)
+        private static bool method_1(LeadPoint leadPoint_0)
         {
             if (leadPoint_0 == null)
             {

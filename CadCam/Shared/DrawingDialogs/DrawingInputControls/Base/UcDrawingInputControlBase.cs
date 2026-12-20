@@ -60,7 +60,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             }
         }
 
-        protected void EnableDisableControls(bool enabled, params Control[] controls)
+        protected static void EnableDisableControls(bool enabled, params Control[] controls)
         {
             foreach (Control control in controls)
             {
@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             return TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
         }
 
-        protected void SetFocus(Control control)
+        protected static void SetFocus(Control control)
         {
             _ = (control?.Focus());
         }
@@ -152,12 +152,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             _ = (TopLevel.GetTopLevel(this)?.FocusManager?.TryMoveFocus(direction, new FindNextElementOptions { FocusedElement = current }));
         }
 
-        protected bool IsLostFocusEligible(Control control)
+        protected static bool IsLostFocusEligible(Control control)
         {
             return control?.IsEnabled == true;
         }
 
-        protected void SelectAllText(Control control)
+        protected static void SelectAllText(Control control)
         {
             if (control is TextBox textBox)
             {

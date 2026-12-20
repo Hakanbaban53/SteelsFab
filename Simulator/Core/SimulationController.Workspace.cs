@@ -210,7 +210,7 @@ namespace SteelsCAM.Simulator
             }
         }
 
-        private string FormatAlternateUnit(double value, bool includeUnit = false)
+        private static string FormatAlternateUnit(double value, bool includeUnit = false)
         {
             bool metric = configuration_0.SimulationMeasurementUnit == CommonEnums.eMeasurementUnit.MM;
             double converted = metric ? ConfigMeasurementUnitConverter.MmToInch(value) : ConfigMeasurementUnitConverter.InchToMm(value);

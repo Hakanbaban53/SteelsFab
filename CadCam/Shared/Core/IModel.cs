@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        icanvasLayer_0 = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool_0: true);
+                        icanvasLayer_0 = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool0: true);
                         CanvasLayers.Add(icanvasLayer_0);
                         AllCanvasLayers.Add(icanvasLayer_0);
                     }
@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        icanvasLayer_1 = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool_0: false);
+                        icanvasLayer_1 = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool0: false);
                         if (ActiveLayer != null)
                         {
                             CanvasLayers.Insert(1, icanvasLayer_1);
@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam
             {
                 if (icanvasLayer_2 == null)
                 {
-                    icanvasLayer_2 = new DrawingLayer(CommonEnums.CanvasLayers.BackgroundLayer, bool_0: false);
+                    icanvasLayer_2 = new DrawingLayer(CommonEnums.CanvasLayers.BackgroundLayer, bool0: false);
                     AllCanvasLayers.Add(icanvasLayer_2);
                 }
                 return icanvasLayer_2;
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam
             {
                 if (icanvasLayer_3 == null)
                 {
-                    icanvasLayer_3 = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, bool_0: false);
+                    icanvasLayer_3 = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, bool0: false);
                     AllCanvasLayers.Add(icanvasLayer_3);
                 }
                 return icanvasLayer_3;
@@ -143,7 +143,7 @@ namespace SteelsCAM.CadCam
             {
                 if (icanvasLayer_7 == null)
                 {
-                    icanvasLayer_7 = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, bool_0: true);
+                    icanvasLayer_7 = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, bool0: true);
                     AllCanvasLayers.Add(icanvasLayer_7);
                 }
                 return icanvasLayer_7;
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam
             {
                 if (icanvasLayer_8 == null)
                 {
-                    icanvasLayer_8 = new DrawingLayer(CommonEnums.CanvasLayers.ImageLayer, bool_0: false);
+                    icanvasLayer_8 = new DrawingLayer(CommonEnums.CanvasLayers.ImageLayer, bool0: false);
                     AllCanvasLayers.Add(icanvasLayer_8);
                 }
                 return icanvasLayer_8;
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam
             {
                 if (icanvasLayer_4 == null)
                 {
-                    icanvasLayer_4 = new DrawingLayer(CommonEnums.CanvasLayers.SnapPointLayer, bool_0: true);
+                    icanvasLayer_4 = new DrawingLayer(CommonEnums.CanvasLayers.SnapPointLayer, bool0: true);
                     AllCanvasLayers.Add(icanvasLayer_4);
                 }
                 return icanvasLayer_4;
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam
             {
                 if (icanvasLayer_5 == null)
                 {
-                    icanvasLayer_5 = new DrawingLayer(CommonEnums.CanvasLayers.CrossHairLinesLayer, bool_0: false)
+                    icanvasLayer_5 = new DrawingLayer(CommonEnums.CanvasLayers.CrossHairLinesLayer, bool0: false)
                     {
                         Visible = false
                     };
@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam
             {
                 if (icanvasLayer_6 == null)
                 {
-                    icanvasLayer_6 = new DrawingLayer(CommonEnums.CanvasLayers.TemporaryLayer, bool_0: false);
+                    icanvasLayer_6 = new DrawingLayer(CommonEnums.CanvasLayers.TemporaryLayer, bool0: false);
                     AllCanvasLayers.Add(icanvasLayer_6);
                 }
                 return icanvasLayer_6;
@@ -231,9 +231,9 @@ namespace SteelsCAM.CadCam
             });
         }
 
-        public void SetUndoRedoBuffer(UndoRedoBuffer undoRedoBuffer_0)
+        public void SetUndoRedoBuffer(UndoRedoBuffer undoRedoBuffer0)
         {
-            _undoBuffer = undoRedoBuffer_0;
+            _undoBuffer = undoRedoBuffer0;
         }
 
         public abstract void Insert(ICanvasLayer layer, int index, IDrawObject drawObject, bool isSilent = false);
@@ -356,9 +356,9 @@ namespace SteelsCAM.CadCam
 
         public abstract void UpdateRTree();
 
-        public ICanvasLayer GetLayer(CommonEnums.CanvasLayers canvasLayers_0)
+        public ICanvasLayer GetLayer(CommonEnums.CanvasLayers canvasLayers0)
         {
-            return canvasLayers_0 switch
+            return canvasLayers0 switch
             {
                 CommonEnums.CanvasLayers.ActiveLayer => ActiveLayer,
                 CommonEnums.CanvasLayers.BackgroundLayer => BackgroundLayer,

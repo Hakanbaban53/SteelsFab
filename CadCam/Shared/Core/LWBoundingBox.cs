@@ -20,15 +20,15 @@ namespace SteelsCAM.CadCam
         [ProtoMember(4)]
         public double Bottom { get; set; }
 
-        public static LWBoundingBox GetLWBoundingBox(RectangleF rectangleF_0)
+        public static LWBoundingBox GetLWBoundingBox(RectangleF rectangleF0)
         {
-            rectangleF_0.Inflate(2.0, 2.0);
+            rectangleF0.Inflate(2.0, 2.0);
             LWBoundingBox lWBoundingBox = new()
             {
-                Left = rectangleF_0.Left,
-                Top = rectangleF_0.Top,
-                Right = rectangleF_0.Right,
-                Bottom = rectangleF_0.Bottom
+                Left = rectangleF0.Left,
+                Top = rectangleF0.Top,
+                Right = rectangleF0.Right,
+                Bottom = rectangleF0.Bottom
             };
             return lWBoundingBox;
         }

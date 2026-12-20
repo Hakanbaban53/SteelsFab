@@ -134,67 +134,67 @@ namespace DXFLibrary
             set;
         }
 
-        public Text(string string_5, double double_11, double double_12, double double_13, double double_14, double double_15, double double_16, double double_17, double double_18, string string_6, short short_3, string string_7, double double_19, double double_20, double double_21, short short_4, short short_5)
-            : this(string_5, double_11, double_12, double_15, double_16, double_17, double_18, string_6, short_3, string_7)
+        public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17, double double18, string string6, short short3, string string7, double double19, double double20, double double21, short short4, short short5)
+            : this(string5, double11, double12, double15, double16, double17, double18, string6, short3, string7)
         {
-            AddReplace(11, double_13);
-            AddReplace(21, double_14);
-            AddReplace(72, short_4);
-            AddReplace(73, short_5);
-            AddReplace(210, double_19);
-            AddReplace(220, double_20);
-            AddReplace(230, double_21);
+            AddReplace(11, double13);
+            AddReplace(21, double14);
+            AddReplace(72, short4);
+            AddReplace(73, short5);
+            AddReplace(210, double19);
+            AddReplace(220, double20);
+            AddReplace(230, double21);
         }
 
-        public Text(string string_5, double double_11, double double_12, double double_13, double double_14, double double_15, double double_16, string string_6, short short_3, string string_7)
-            : this(string_5, double_11, double_12, double_13, double_14, double_15, double_16, string_6, short_3)
+        public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, string string6, short short3, string string7)
+            : this(string5, double11, double12, double13, double14, double15, double16, string6, short3)
         {
-            AddReplace(7, string_7);
+            AddReplace(7, string7);
         }
 
-        public Text(string string_5, double double_11, double double_12, double double_13, double double_14, double double_15, double double_16, string string_6, short short_3)
-            : base(CommonEnums.eDXFSections.TEXT.ToString(), string_6)
+        public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, string string6, short short3)
+            : base(CommonEnums.eDXFSections.TEXT.ToString(), string6)
         {
             dataAcceptanceList.AddRange(new int[19]
             {
                 39, 10, 20, 30, 40, 1, 50, 41, 51, 7,
                 71, 72, 73, 11, 21, 31, 210, 220, 230
             });
-            AddReplace(10, double_11);
-            AddReplace(20, double_12);
-            AddReplace(1, string_5);
-            AddReplace(40, double_13);
-            AddReplace(41, double_14);
-            AddReplace(50, double_15);
-            AddReplace(51, double_16);
-            AddReplace(62, short_3);
+            AddReplace(10, double11);
+            AddReplace(20, double12);
+            AddReplace(1, string5);
+            AddReplace(40, double13);
+            AddReplace(41, double14);
+            AddReplace(50, double15);
+            AddReplace(51, double16);
+            AddReplace(62, short3);
         }
 
-        public Text(string string_5, double double_11, double double_12, double double_13, double double_14, double double_15, double double_16, double double_17, double double_18, short short_3, string string_6, double double_19, double double_20, double double_21, short short_4, short short_5)
+        public Text(string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17, double double18, short short3, string string6, double double19, double double20, double double21, short short4, short short5)
         {
             data = null;
             elements = null;
             dataAcceptanceList = null;
             elementAcceptanceList = null;
-            TextString = string_5;
-            X = double_11;
-            Y = double_12;
-            SecondAlignmentX = double_13;
-            SecondAlignmentY = double_14;
-            Height = double_15;
-            XScaleFactor = double_16;
-            Angle = double_17;
-            ObliqueAngle = double_18;
-            Color = short_3;
-            StyleName = string_6;
-            ExtrusionX = double_19;
-            ExtrusionY = double_20;
-            ExtrusionZ = double_21;
-            HorizontalAlignment = short_4;
-            VerticalAlignment = short_5;
+            TextString = string5;
+            X = double11;
+            Y = double12;
+            SecondAlignmentX = double13;
+            SecondAlignmentY = double14;
+            Height = double15;
+            XScaleFactor = double16;
+            Angle = double17;
+            ObliqueAngle = double18;
+            Color = short3;
+            StyleName = string6;
+            ExtrusionX = double19;
+            ExtrusionY = double20;
+            ExtrusionZ = double21;
+            HorizontalAlignment = short4;
+            VerticalAlignment = short5;
         }
 
-        public static Text DxfTextRead(Reader reader_0)
+        public static Text DxfTextRead(Reader reader0)
         {
             string string_ = string.Empty;
             string string_2 = string.Empty;
@@ -214,110 +214,110 @@ namespace DXFLibrary
             short short_3 = 0;
             while (true)
             {
-                if (!Expressions.NumericRegex.IsMatch(reader_0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader_0.CurrentLineString)))
+                if (!Expressions.NumericRegex.IsMatch(reader0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader0.CurrentLineString)))
                 {
-                    if (reader_0.IsExtendedData())
+                    if (reader0.IsExtendedData())
                     {
-                        reader_0.IncreaseCurrentLineNumberBy2();
+                        reader0.IncreaseCurrentLineNumberBy2();
                         continue;
                     }
-                    if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
+                    if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
                     {
                         break;
                     }
-                    reader_0.IncreaseCurrentLineNumberBy1();
+                    reader0.IncreaseCurrentLineNumberBy1();
                     continue;
                 }
-                switch ((CommonEnums.eDXFCodes)Enum.Parse(typeof(CommonEnums.eDXFCodes), reader_0.CurrentLineString.ToString()))
+                switch (Enum.Parse<CommonEnums.eDXFCodes>(reader0.CurrentLineString.ToString()))
                 {
-                    case CommonEnums.eDXFCodes.Y_20:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_6 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.Y20:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_6 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.Y_21:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_11 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.Y21:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_11 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.DEFAULT_TEXT_1:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        string_ = reader_0.CurrentLineStringWithoutTrim;
+                    case CommonEnums.eDXFCodes.DEFAULTTEXT1:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        string_ = reader0.CurrentLineStringWithoutTrim;
                         break;
-                    case CommonEnums.eDXFCodes.TEXT_STYLE_NAME_7:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        string_2 = reader_0.CurrentLineString;
+                    case CommonEnums.eDXFCodes.TEXTSTYLENAME7:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        string_2 = reader0.CurrentLineString;
                         break;
-                    case CommonEnums.eDXFCodes.LAYER_8:
-                        reader_0.IncreaseCurrentLineNumberBy1();
+                    case CommonEnums.eDXFCodes.LAYER8:
+                        reader0.IncreaseCurrentLineNumberBy1();
                         break;
-                    case CommonEnums.eDXFCodes.X_10:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_5 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.X10:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_5 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.X_11:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_10 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.X11:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_10 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.COLOR_62:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        short_ = Convert.ToInt16(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.COLOR62:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        short_ = Convert.ToInt16(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.START_ANGLE_50:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_ = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.STARTANGLE50:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_ = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.END_ANGLE_51:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_2 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.ENDANGLE51:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_2 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.RADIUS_40:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_4 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.RADIUS40:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_4 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.START_PARAM:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_3 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.STARTPARAM:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_3 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.HZ_TEXT_JUST_72:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        short_2 = Convert.ToInt16(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.HZTEXTJUST72:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        short_2 = Convert.ToInt16(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.VT_TEXT_JUST_73:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        short_3 = Convert.ToInt16(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.VTTEXTJUST73:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        short_3 = Convert.ToInt16(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.HANDLE_5:
-                    case CommonEnums.eDXFCodes.THICKNESS_39:
-                    case CommonEnums.eDXFCodes.OPTIONAL_66:
-                    case CommonEnums.eDXFCodes.TEXT_FLAG_71:
-                    case CommonEnums.eDXFCodes.SUBCLASS_MARKER_100:
-                        reader_0.IncreaseCurrentLineNumberBy1();
+                    case CommonEnums.eDXFCodes.HANDLE5:
+                    case CommonEnums.eDXFCodes.THICKNESS39:
+                    case CommonEnums.eDXFCodes.OPTIONAL66:
+                    case CommonEnums.eDXFCodes.TEXTFLAG71:
+                    case CommonEnums.eDXFCodes.SUBCLASSMARKER100:
+                        reader0.IncreaseCurrentLineNumberBy1();
                         break;
                     default:
-                        reader_0.IncreaseCurrentLineNumberBy1();
+                        reader0.IncreaseCurrentLineNumberBy1();
                         break;
-                    case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Z_230:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_9 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.EXTRUSIONDIRECTIONZ230:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_9 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_Y_220:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_8 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.EXTRUSIONDIRECTIONY220:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_8 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.EXTRUSION_DIRECTION_X_210:
-                        reader_0.IncreaseCurrentLineNumberBy1();
-                        double_7 = Reader.ReadSingle(reader_0.CurrentLineString);
+                    case CommonEnums.eDXFCodes.EXTRUSIONDIRECTIONX210:
+                        reader0.IncreaseCurrentLineNumberBy1();
+                        double_7 = Reader.ReadSingle(reader0.CurrentLineString);
                         break;
-                    case CommonEnums.eDXFCodes.START_ELEMENT_0:
+                    case CommonEnums.eDXFCodes.STARTELEMENT0:
                         return new Text(string_, double_5, double_6, double_10, double_11, double_4, double_3, double_, double_2, short_, string_2, double_7, double_8, double_9, short_2, short_3);
                 }
-                if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
+                if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDSEC))
                 {
                     break;
                 }
-                reader_0.ThrowExceptionIfEOFBeforeExpected();
-                reader_0.IncreaseCurrentLineNumberBy1();
+                reader0.ThrowExceptionIfEOFBeforeExpected();
+                reader0.IncreaseCurrentLineNumberBy1();
             }
-            throw new Exception(reader_0.CurrentLineString + " is not implemented in Text shape...");
+            throw new Exception(reader0.CurrentLineString + " is not implemented in Text shape...");
         }
     }
 }

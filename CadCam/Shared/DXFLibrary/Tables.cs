@@ -9,29 +9,29 @@ namespace DXFLibrary
         {
         }
 
-        public void addTable(Table table_0)
+        public void addTable(Table table0)
         {
-            _ = method_0(table_0);
+            _ = method_0(table0);
         }
 
-        public static Tables ReadTables(Reader reader_0, Tables tables_0)
+        public static Tables ReadTables(Reader reader0, Tables tables0)
         {
             while (true)
             {
-                if (reader_0.IsStartElement() && reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.TABLE))
+                if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.eDXFSections.TABLE))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy2();
-                    Table table = Table.ReadTable(reader_0);
-                    tables_0.addTable(table);
+                    reader0.IncreaseCurrentLineNumberBy2();
+                    Table table = Table.ReadTable(reader0);
+                    tables0.addTable(table);
                 }
-                if (reader_0.IsEndSection())
+                if (reader0.IsEndSection())
                 {
                     break;
                 }
-                reader_0.ThrowExceptionIfEOFBeforeExpected();
-                reader_0.IncreaseCurrentLineNumberBy1();
+                reader0.ThrowExceptionIfEOFBeforeExpected();
+                reader0.IncreaseCurrentLineNumberBy1();
             }
-            return tables_0;
+            return tables0;
         }
     }
 }

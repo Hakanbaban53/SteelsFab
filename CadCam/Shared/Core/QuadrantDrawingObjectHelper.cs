@@ -5,18 +5,18 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
 {
-    public class QuadrantDrawingObjectHelper
+    public static class QuadrantDrawingObjectHelper
     {
-        public static List<QuadrantDrawingObject> ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType quadrantWiseOperationType_0, List<IDrawObject> list_0)
+        public static List<QuadrantDrawingObject> ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType quadrantWiseOperationType0, List<IDrawObject> list0)
         {
-            return list_0.IsNullOrEmpty()
+            return list0.IsNullOrEmpty()
                 ? null
-                : quadrantWiseOperationType_0 switch
+                : quadrantWiseOperationType0 switch
                 {
-                    CommonEnums.QuadrantWiseOperationType.DetectError => smethod_0(list_0),
-                    CommonEnums.QuadrantWiseOperationType.DetectErrorAndCreateCloseShape => smethod_2(list_0),
-                    CommonEnums.QuadrantWiseOperationType.CreateCloseShape => smethod_4(list_0),
-                    CommonEnums.QuadrantWiseOperationType.GetContour => smethod_8(list_0),
+                    CommonEnums.QuadrantWiseOperationType.DetectError => smethod_0(list0),
+                    CommonEnums.QuadrantWiseOperationType.DetectErrorAndCreateCloseShape => smethod_2(list0),
+                    CommonEnums.QuadrantWiseOperationType.CreateCloseShape => smethod_4(list0),
+                    CommonEnums.QuadrantWiseOperationType.GetContour => smethod_8(list0),
                     CommonEnums.QuadrantWiseOperationType.CreateCamShape => throw new System.NotImplementedException(),
                     _ => null,
                 };

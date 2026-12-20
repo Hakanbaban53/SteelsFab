@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public override void Execute(UnitPoint mousePoint, List<IDrawObject> HitList, CommandEnums.CommandSenderType commandSenderType)
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
             if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
             {

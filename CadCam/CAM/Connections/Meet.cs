@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         public IDrawObject PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
         {
             List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
-            ShapeHelper.ConvertArcToCurve(list_, bool_0: true);
+            ShapeHelper.ConvertArcToCurve(list_, bool0: true);
             list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.eArc3PDirection.kCW);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
             UnitPoint unitPoint_2 = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
@@ -113,8 +113,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                             List<IDrawObject> list4 = method_1(list2, connectionLine1, connectionLine2, shapeData);
                             if (list4 != null)
                             {
-                                ShapeHelper.ConvertCurveToArc(list4, bool_0: true);
-                                return CloseShapeTool.CreateCloseShapeFromShapes(list4, bool_0: false);
+                                ShapeHelper.ConvertCurveToArc(list4, bool0: true);
+                                return CloseShapeTool.CreateCloseShapeFromShapes(list4, bool0: false);
                             }
                         }
                         else
@@ -122,8 +122,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                             List<IDrawObject> list5 = method_1(list3, connectionLine1, connectionLine2, shapeData);
                             if (list5 != null)
                             {
-                                ShapeHelper.ConvertCurveToArc(list5, bool_0: true);
-                                return CloseShapeTool.CreateCloseShapeFromShapes(list5, bool_0: false);
+                                ShapeHelper.ConvertCurveToArc(list5, bool0: true);
+                                return CloseShapeTool.CreateCloseShapeFromShapes(list5, bool0: false);
                             }
                         }
                     }
@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             method_6(idrawObject_0, idrawObject_1, unitPoint_0, unitPoint_1, unitPoint_2, unitPoint_3);
         }
 
-        private void method_6(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3)
+        private static void method_6(IDrawObject idrawObject_0, IDrawObject idrawObject_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3)
         {
             if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
             {

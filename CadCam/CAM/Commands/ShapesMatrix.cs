@@ -18,7 +18,7 @@ namespace SteelsCAM.CadCam.Command
 
                 public bool method_0(UnitPoint unitPoint_0)
                 {
-                    return !closeShapeTool_0.IsPointOn(unitPoint_0, bool_0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0);
+                    return !closeShapeTool_0.IsPointOn(unitPoint_0, bool0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0);
                 }
             }
 
@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.Command
 
             public bool method_0(CloseShapeTool closeShapeTool_0)
             {
-                return ienumerable_0.Any(unitPoint_0 => !closeShapeTool_0.IsPointOn(unitPoint_0, bool_0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0));
+                return ienumerable_0.Any(unitPoint_0 => !closeShapeTool_0.IsPointOn(unitPoint_0, bool0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0));
             }
         }
 
@@ -97,26 +97,26 @@ namespace SteelsCAM.CadCam.Command
             TempHoles = [];
         }
 
-        public void AddShapesMatrixEntry(UnitPoint unitPoint_0, List<string> list_4, CloseShapeTool closeShapeTool_1, CAMShapeTool camshapeTool_0, CommonCutType commonCutType_0, List<string> list_5 = null)
+        public void AddShapesMatrixEntry(UnitPoint unitPoint0, List<string> list4, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string> list5 = null)
         {
-            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint_0, list_4, closeShapeTool_1, camshapeTool_0, commonCutType_0, list_5));
+            ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint0, list4, closeShapeTool1, camshapeTool0, commonCutType0, list5));
         }
 
-        public bool CheckIsAllotedCenterPoint(UnitPoint unitPoint_0)
+        public bool CheckIsAllotedCenterPoint(UnitPoint unitPoint0)
         {
-            int num = ShapesMatrixEntries.FindIndex(shapesMatrixEntry_0 => shapesMatrixEntry_0.AllotedCenterPoint.EqualsInPrecision(unitPoint_0, 0.09));
+            int num = ShapesMatrixEntries.FindIndex(shapesMatrixEntry_0 => shapesMatrixEntry_0.AllotedCenterPoint.EqualsInPrecision(unitPoint0, 0.09));
             return num > -1;
         }
 
-        public bool CheckIsAllotedLocation(UnitPoint unitPoint_0)
+        public bool CheckIsAllotedLocation(UnitPoint unitPoint0)
         {
-            int num = GetOriginalShapeLocations.FindIndex(unitPoint_1 => unitPoint_1.EqualsInPrecision(unitPoint_0, 0.09));
+            int num = GetOriginalShapeLocations.FindIndex(unitPoint_1 => unitPoint_1.EqualsInPrecision(unitPoint0, 0.09));
             return num > -1;
         }
 
-        public bool IsIntersectWithEntries(CloseShapeTool closeShapeTool_1)
+        public bool IsIntersectWithEntries(CloseShapeTool closeShapeTool1)
         {
-            UnitPoint[] ienumerable_ = [.. closeShapeTool_1.CloseShapeParam.DrawingObjects.Select(idrawObject_0 =>
+            UnitPoint[] ienumerable_ = [.. closeShapeTool1.CloseShapeParam.DrawingObjects.Select(idrawObject_0 =>
             {
                 if (idrawObject_0 is LineTool)
                 {
@@ -130,9 +130,9 @@ namespace SteelsCAM.CadCam.Command
             return IsIntersectWithEntries(ienumerable_);
         }
 
-        public bool IsIntersectWithEntries(IEnumerable<UnitPoint> ienumerable_0)
+        public bool IsIntersectWithEntries(IEnumerable<UnitPoint> ienumerable0)
         {
-            return ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.ClosedShapeOuterLayer).Any(closeShapeTool_0 => ienumerable_0.Any(unitPoint_0 => !closeShapeTool_0.IsPointOn(unitPoint_0, bool_0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0)));
+            return ShapesMatrixEntries.Select(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCamShape.CAMShapeParam.ClosedShapeOuterLayer).Any(closeShapeTool_0 => ienumerable0.Any(unitPoint_0 => !closeShapeTool_0.IsPointOn(unitPoint_0, bool0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0)));
         }
 
     }

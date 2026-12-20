@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0(IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_1)
         {
-            if (ienumerable_0.Count() != 0)
+            if (ienumerable_0.Any())
             {
                 MousePoint = unitPoint_1;
                 SelectedObjectToTrim = ienumerable_0.First();
@@ -784,9 +784,9 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        public static List<IDrawObject> GetObjectInLineCurveForm(IEnumerable<IDrawObject> ienumerable_0)
+        public static List<IDrawObject> GetObjectInLineCurveForm(IEnumerable<IDrawObject> ienumerable0)
         {
-            IEnumerable<IShapeParameter> lineCurvesLightWeightWithoutOrder = CloseShapeTool.GetLineCurvesLightWeightWithoutOrder(ienumerable_0.ToList().GetFilterCloseShapeIDrawObjects());
+            IEnumerable<IShapeParameter> lineCurvesLightWeightWithoutOrder = CloseShapeTool.GetLineCurvesLightWeightWithoutOrder(ienumerable0.ToList().GetFilterCloseShapeIDrawObjects());
             List<IDrawObject> list = [];
             foreach (IShapeParameter item2 in lineCurvesLightWeightWithoutOrder)
             {
@@ -1183,7 +1183,7 @@ namespace SteelsCAM.CadCam.Command
             return list2;
         }
 
-        private bool method_17(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static bool method_17(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
         {
             return unitPoint_1.IsConnected(unitPoint_2, CommonConstants.IntersectionTestTolerance);
         }

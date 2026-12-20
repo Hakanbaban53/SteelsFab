@@ -9,7 +9,7 @@ using Avalonia.LogicalTree;
 
 namespace SteelsCAM.Desktop
 {
-    public sealed partial class MainWindowSideTools : UserControl
+    internal sealed partial class MainWindowSideTools : UserControl
     {
         private readonly CommandToolButton[] menus;
         private readonly (CommandToolButton Tool, Panel Origin, int Index, ContentControl Slot)[] bottomCommands;
@@ -278,7 +278,7 @@ namespace SteelsCAM.Desktop
         }
     }
 
-    public sealed class CommandToolButton : ToggleButton
+    internal sealed class CommandToolButton : ToggleButton
     {
         public static readonly StyledProperty<string> HeaderProperty =
             AvaloniaProperty.Register<CommandToolButton, string>(nameof(Header));

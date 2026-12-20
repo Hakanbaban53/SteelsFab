@@ -22,23 +22,23 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public RTree(int int_2 = 9)
+        public RTree(int int2 = 9)
         {
             UpdateItems = [];
-            int_0 = Math.Max(4, int_2);
+            int_0 = Math.Max(4, int2);
             int_1 = (int)Math.Max(2.0, Math.Ceiling(int_0 * 0.4));
             Clear();
         }
 
-        public RTree(bool bool_1)
+        public RTree(bool bool1)
             : this()
         {
-            bool_0 = bool_1;
+            bool_0 = bool1;
         }
 
-        public void AddToUpdateList(IDrawObject idrawObject_0)
+        public void AddToUpdateList(IDrawObject idrawObject0)
         {
-            UpdateItems.Add(idrawObject_0);
+            UpdateItems.Add(idrawObject0);
         }
 
         public void UpdateTree()
@@ -57,23 +57,23 @@ namespace SteelsCAM.CadCam
             UpdateItems = [];
         }
 
-        public void Insert(RTreeNode rtreeNode_1, bool bool_1 = true)
+        public void Insert(RTreeNode rtreeNode1, bool bool1 = true)
         {
-            method_1(rtreeNode_1, rtreeNode_0.Height - 1);
-            if (bool_1)
+            method_1(rtreeNode1, rtreeNode_0.Height - 1);
+            if (bool1)
             {
                 smethod_4(rtreeNode_0);
             }
         }
 
-        public void Insert(IEnumerable<RTreeNode> ienumerable_0)
+        public void Insert(IEnumerable<RTreeNode> ienumerable0)
         {
-            List<RTreeNode> list = [.. ienumerable_0];
+            List<RTreeNode> list = [.. ienumerable0];
             if (list.Count < int_1)
             {
                 foreach (RTreeNode item in list)
                 {
-                    Insert(item, bool_1: false);
+                    Insert(item, bool1: false);
                 }
                 smethod_4(rtreeNode_0);
                 return;
@@ -98,19 +98,19 @@ namespace SteelsCAM.CadCam
             smethod_4(rtreeNode_0);
         }
 
-        public void Remove(IDrawObject idrawObject_0)
+        public void Remove(IDrawObject idrawObject0)
         {
-            if (idrawObject_0.RTreeNode != null)
+            if (idrawObject0.RTreeNode != null)
             {
                 RTreeNode rTreeNode = null;
-                RTreeNode parent = idrawObject_0.RTreeNode.Parent;
+                RTreeNode parent = idrawObject0.RTreeNode.Parent;
                 if (parent == null)
                 {
                     Clear();
                 }
                 else
                 {
-                    _ = parent.Children.Remove(idrawObject_0.RTreeNode);
+                    _ = parent.Children.Remove(idrawObject0.RTreeNode);
                     rTreeNode = parent;
                 }
                 if (rTreeNode != null)
@@ -120,10 +120,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public void Remove(List<IDrawObject> list_1)
+        public void Remove(List<IDrawObject> list1)
         {
             Dictionary<RTreeNode, object> dictionary = [];
-            foreach (IDrawObject item in list_1)
+            foreach (IDrawObject item in list1)
             {
                 if (item.RTreeNode == null)
                 {
@@ -147,10 +147,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public IEnumerable<RTreeNode> SearchContaining(Envelope envelope_0)
+        public IEnumerable<RTreeNode> SearchContaining(Envelope envelope0)
         {
             RTreeNode rTreeNode = rtreeNode_0;
-            if (!envelope_0.method_0(rTreeNode.Envelope))
+            if (!envelope0.method_0(rTreeNode.Envelope))
             {
                 return [];
             }
@@ -162,18 +162,18 @@ namespace SteelsCAM.CadCam
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (!envelope_0.method_0(envelope))
+                    if (!envelope0.method_0(envelope))
                     {
                         continue;
                     }
                     if (rTreeNode.IsLeaf)
                     {
-                        if (envelope_0.method_1(envelope))
+                        if (envelope0.method_1(envelope))
                         {
                             list.Add(rTreeNode2);
                         }
                     }
-                    else if (envelope_0.method_1(envelope))
+                    else if (envelope0.method_1(envelope))
                     {
                         smethod_0(rTreeNode2, list);
                     }
@@ -187,10 +187,10 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public IEnumerable<RTreeNode> SearchIntersectingOrContaining(Envelope envelope_0, Func<IDrawObject, Envelope, bool, bool> func_0, bool bool_1)
+        public IEnumerable<RTreeNode> SearchIntersectingOrContaining(Envelope envelope0, Func<IDrawObject, Envelope, bool, bool> func0, bool bool1)
         {
             RTreeNode rTreeNode = rtreeNode_0;
-            if (!envelope_0.method_0(rTreeNode.Envelope))
+            if (!envelope0.method_0(rTreeNode.Envelope))
             {
                 return [];
             }
@@ -202,13 +202,13 @@ namespace SteelsCAM.CadCam
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope_0.method_0(envelope))
+                    if (envelope0.method_0(envelope))
                     {
-                        if (rTreeNode.IsLeaf && (envelope_0.method_1(envelope) || (func_0 != null && func_0(rTreeNode2.Data, envelope_0, bool_1))))
+                        if (rTreeNode.IsLeaf && (envelope0.method_1(envelope) || (func0 != null && func0(rTreeNode2.Data, envelope0, bool1))))
                         {
                             list.Add(rTreeNode2);
                         }
-                        else if (envelope_0.method_1(envelope))
+                        else if (envelope0.method_1(envelope))
                         {
                             smethod_0(rTreeNode2, list);
                         }
@@ -223,10 +223,10 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public IEnumerable<RTreeNode> SearchIntersecting(Envelope envelope_0)
+        public IEnumerable<RTreeNode> SearchIntersecting(Envelope envelope0)
         {
             RTreeNode rTreeNode = rtreeNode_0;
-            if (!envelope_0.method_0(rTreeNode.Envelope))
+            if (!envelope0.method_0(rTreeNode.Envelope))
             {
                 return [];
             }
@@ -238,13 +238,13 @@ namespace SteelsCAM.CadCam
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope_0.method_0(envelope))
+                    if (envelope0.method_0(envelope))
                     {
                         if (rTreeNode.IsLeaf)
                         {
                             list.Add(rTreeNode2);
                         }
-                        else if (envelope_0.method_1(envelope))
+                        else if (envelope0.method_1(envelope))
                         {
                             smethod_0(rTreeNode2, list);
                         }
@@ -259,10 +259,10 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        public IEnumerable<RTreeNode> Search(double double_0, double double_1, double double_2)
+        public IEnumerable<RTreeNode> Search(double double0, double double1, double double2)
         {
             RTreeNode rTreeNode = rtreeNode_0;
-            if (!rTreeNode.Envelope.method_3(double_0, double_1, double_2))
+            if (!rTreeNode.Envelope.method_3(double0, double1, double2))
             {
                 return [];
             }
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam
                 {
                     RTreeNode rTreeNode2 = rTreeNode.Children[i];
                     Envelope envelope = rTreeNode2.Envelope;
-                    if (envelope.method_3(double_0, double_1, double_2))
+                    if (envelope.method_3(double0, double1, double2))
                     {
                         if (rTreeNode.IsLeaf)
                         {
@@ -411,7 +411,7 @@ namespace SteelsCAM.CadCam
             return Math.Max(0.0, num3 - num) * Math.Max(0.0, num4 - num2);
         }
 
-        private RTreeNode method_2(Envelope envelope_0, RTreeNode rtreeNode_1, int int_2, List<RTreeNode> list_1)
+        private static RTreeNode method_2(Envelope envelope_0, RTreeNode rtreeNode_1, int int_2, List<RTreeNode> list_1)
         {
             if (rtreeNode_1 == null)
             {
@@ -496,7 +496,7 @@ namespace SteelsCAM.CadCam
             smethod_4(rtreeNode_0);
         }
 
-        private int method_5(RTreeNode rtreeNode_1, int int_2, int int_3)
+        private static int method_5(RTreeNode rtreeNode_1, int int_2, int int_3)
         {
             double num = double.MaxValue;
             double num2 = double.MaxValue;

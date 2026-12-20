@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam
         {
             if (((Control)sender).FindAncestorOfType<DrawingInputForm>()?.SelectStock is { } select)
             {
-                await select();
+                await select().ConfigureAwait(false);
             }
         }
 
@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam
         {
             if (((Control)sender).FindAncestorOfType<DrawingInputForm>()?.ImportSheet is { } import)
             {
-                await import();
+                await import().ConfigureAwait(false);
             }
         }
 
@@ -129,13 +129,13 @@ namespace SteelsCAM.CadCam
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {
                 CloseShapeTool closeShapeTool_ = usedOuterCloseShapes[i];
-                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, bool_0: true);
+                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, bool0: true);
                 list2.Add(item);
             }
             for (int j = 0; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
             {
                 CloseShapeTool closeShapeTool_2 = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
-                UsedPortionTool item2 = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_2, bool_0: true);
+                UsedPortionTool item2 = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_2, bool0: true);
                 list2.Add(item2);
             }
             Geometry geometry = Display.CreateCamSheetGeometry(

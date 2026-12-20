@@ -78,35 +78,35 @@ namespace DXFLibrary
             set;
         }
 
-        public Arc(double double_8, double double_9, double double_10, double double_11, double double_12, string string_3, short short_1, string string_4 = "")
-            : base(CommonEnums.eDXFSections.ARC.ToString(), string_3)
+        public Arc(double double8, double double9, double double10, double double11, double double12, string string3, short short1, string string4 = "")
+            : base(CommonEnums.eDXFSections.ARC.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[10] { 39, 10, 20, 30, 40, 50, 51, 210, 220, 230 });
-            AddReplace(10, double_8);
-            AddReplace(20, double_9);
-            AddReplace(40, double_10);
-            AddReplace(50, double_11);
-            AddReplace(51, double_12);
-            AddReplace(62, short_1);
-            if (!string.IsNullOrEmpty(string_4))
+            AddReplace(10, double8);
+            AddReplace(20, double9);
+            AddReplace(40, double10);
+            AddReplace(50, double11);
+            AddReplace(51, double12);
+            AddReplace(62, short1);
+            if (!string.IsNullOrEmpty(string4))
             {
-                AddReplace(999, string_4);
+                AddReplace(999, string4);
             }
         }
 
-        public Arc(double double_8, double double_9, double double_10, double double_11, double double_12, short short_1, string string_3 = "")
+        public Arc(double double8, double double9, double double10, double double11, double double12, short short1, string string3 = "")
         {
-            X = double_8;
-            Y = double_9;
-            Radius = double_10;
-            StartAngle = double_11;
-            EndAngle = double_12;
-            Color = short_1;
+            X = double8;
+            Y = double9;
+            Radius = double10;
+            StartAngle = double11;
+            EndAngle = double12;
+            Color = short1;
             data = null;
             elements = null;
             dataAcceptanceList = null;
             elementAcceptanceList = null;
-            Comment = string_3;
+            Comment = string3;
         }
 
         public static Arc DxfArcRead(Reader reader)

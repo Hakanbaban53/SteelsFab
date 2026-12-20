@@ -54,11 +54,11 @@ namespace SteelsCAM.CadCam.Command
                 private set;
             }
 
-            public IntersectionData(IntersectionResultData intersectionResultData_1, QuadrantDrawingObject quadrantDrawingObject_2, QuadrantDrawingObject quadrantDrawingObject_3)
+            public IntersectionData(IntersectionResultData intersectionResultData1, QuadrantDrawingObject quadrantDrawingObject2, QuadrantDrawingObject quadrantDrawingObject3)
             {
-                IntersectionResultData = intersectionResultData_1;
-                TargetQuadrantDrawingObject = quadrantDrawingObject_2;
-                IntersectingQuadrantDrawingObject = quadrantDrawingObject_3;
+                IntersectionResultData = intersectionResultData1;
+                TargetQuadrantDrawingObject = quadrantDrawingObject2;
+                IntersectingQuadrantDrawingObject = quadrantDrawingObject3;
             }
         }
 
@@ -294,14 +294,14 @@ namespace SteelsCAM.CadCam.Command
         {
         }
 
-        protected DetectErrorResult GetErrorTools(double double_2, List<IDrawObject> list_0, double? connectionTolerance = null)
+        protected DetectErrorResult GetErrorTools(double double2, List<IDrawObject> list0, double? connectionTolerance = null)
         {
             DetectErrorResult detectErrorResult = new();
             double toleranceValue = connectionTolerance ?? _Tolerance;
             double double_3 = toleranceValue;
             double double_4 = toleranceValue;
-            double double_5 = double_2 * CommonConstants.MMScan;
-            List<QuadrantDrawingObject> list = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.DetectError, list_0);
+            double double_5 = double2 * CommonConstants.MMScan;
+            List<QuadrantDrawingObject> list = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.DetectError, list0);
             Quadrant quadrant = QuadrantHelper.DistributeDrawingObjectsAccordingToQuadrants(toleranceValue, list);
             if (quadrant == null)
             {
@@ -314,7 +314,7 @@ namespace SteelsCAM.CadCam.Command
             dictionary_1 = [];
             dictionary_2 = [];
             HashSet<Class982> hashSet_ = [];
-            method_3(hashSet_, double_4, double_3, double_2, double_5, quadrant);
+            method_3(hashSet_, double_4, double_3, double2, double_5, quadrant);
             quadrant = null;
             if (method_23())
             {
@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.Command
             else
             {
                 method_28();
-                List<QuadrantDrawingObject> list2 = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.CreateCloseShape, list_0);
+                List<QuadrantDrawingObject> list2 = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.CreateCloseShape, list0);
                 if (list2.IsNullOrEmpty())
                 {
                     return detectErrorResult;
@@ -349,7 +349,7 @@ namespace SteelsCAM.CadCam.Command
                     if (list3.IsNullOrEmpty())
                     {
                         detectErrorResult.IsCloseShapeTestPassed = true;
-                        CAMShapeTool cAMShapeTool = new(closeShapeTestResult.CloseShapes, MarkingHelper.GetMarkingShapes([.. list_0]), OpenShapeHelper.GetOpenShapes([.. list_0]), null, bool_0: true);
+                        CAMShapeTool cAMShapeTool = new(closeShapeTestResult.CloseShapes, MarkingHelper.GetMarkingShapes([.. list0]), OpenShapeHelper.GetOpenShapes([.. list0]), null, bool0: true);
                         if (cAMShapeTool != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer != null)
                         {
                             detectErrorResult.IsCamShapeTestPassed = true;
@@ -456,10 +456,10 @@ namespace SteelsCAM.CadCam.Command
                  firstPoints.Zip(secondPoints.Reverse()).All(pair => pair.First.IsConnected(pair.Second, precision)));
         }
 
-        protected List<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable_0)
+        protected List<IDrawObject> GetValidDrawingObjectsToErrorCheck(IEnumerable<IDrawObject> ienumerable0)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject item in ienumerable_0)
+            foreach (IDrawObject item in ienumerable0)
             {
                 if (method_2(item))
                 {
@@ -469,17 +469,17 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected List<IDrawObject> ExplodeDrawingObjects(List<IDrawObject> list_0)
+        protected static List<IDrawObject> ExplodeDrawingObjects(List<IDrawObject> list0)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject idrawObject_0 in list_0)
+            foreach (IDrawObject idrawObject_0 in list0)
             {
                 switch (idrawObject_0.ObjectType)
                 {
                     case CommonEnums.eShape.Rectangle:
                         {
                             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: true);
-                            List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool_0: true);
+                            List<IDrawObject> lines = PolyLineTool.GetLines(polylinePoints, bool0: true);
                             lines.ForEach(drawObject2 =>
                             {
                                 drawObject2.SetProperties(idrawObject_0);
@@ -545,24 +545,24 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected List<IDrawObject> ConvertArcsToCurves(List<IDrawObject> list_0)
+        protected static List<IDrawObject> ConvertArcsToCurves(List<IDrawObject> list0)
         {
             List<IDrawObject> list = [];
-            foreach (IDrawObject item in list_0)
+            foreach (IDrawObject item in list0)
             {
                 switch (item.ObjectType)
                 {
                     case CommonEnums.eShape.Arc3:
                         {
                             ArcTool arc = ArcTool.GetArc((item as Arc3Tool).Arc3Param.GetArcParameter());
-                            IDrawObject drawObject = ArcHelper.ConvertArcToCurve(arc, bool_0: true);
+                            IDrawObject drawObject = ArcHelper.ConvertArcToCurve(arc, bool0: true);
                             drawObject.ShapeParam.OriginalDrawing = item;
                             list.Add(drawObject);
                             break;
                         }
                     case CommonEnums.eShape.Arc:
                         {
-                            IDrawObject drawObject = ArcHelper.ConvertArcToCurve(item as ArcTool, bool_0: true);
+                            IDrawObject drawObject = ArcHelper.ConvertArcToCurve(item as ArcTool, bool0: true);
                             drawObject.ShapeParam.OriginalDrawing = item;
                             list.Add(drawObject);
                             break;
@@ -578,22 +578,22 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected void AddErrorToolsToCanvas(List<IDrawObject> list_0)
+        protected void AddErrorToolsToCanvas(List<IDrawObject> list0)
         {
-            foreach (IDrawObject item in list_0)
+            foreach (IDrawObject item in list0)
             {
                 item.IsSelected = false;
             }
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.BackgroundLayer, list_0);
-            CurrentCanvas.DataModel.RemoveFromSelectedObjectList(list_0);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.BackgroundLayer, list0);
+            CurrentCanvas.DataModel.RemoveFromSelectedObjectList(list0);
         }
 
-        protected void DeleteErrorToolsFromCanvas(List<ContourErrorTool> list_0)
+        protected void DeleteErrorToolsFromCanvas(List<ContourErrorTool> list0)
         {
-            CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list_0);
+            CurrentCanvas.DataModel.DeleteObjects(CurrentCanvas.DataModel.BackgroundLayer, list0);
         }
 
-        private bool method_2(IDrawObject idrawObject_0)
+        private static bool method_2(IDrawObject idrawObject_0)
         {
             if (!idrawObject_0.IsProductionGeometry || idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
             {
@@ -730,7 +730,7 @@ namespace SteelsCAM.CadCam.Command
                     Class1182 @class = method_22(item2.QuadrantDrawingObject_0, item2.QuadrantDrawingObject_1);
                     if (method_20(@class.String_0) && (!@class.Boolean_0 || method_20(@class.String_1)))
                     {
-                        dictionary_1.Add(@class.String_0, new IntersectionErrorToolData(item2.QuadrantDrawingObject_0.DrawingObject, item2.QuadrantDrawingObject_1.DrawingObject, item2.QuadrantDrawingObject_0.DetectErrorData.ConnectionData, item2.QuadrantDrawingObject_1.DetectErrorData.ConnectionData, [item2.UnitPoint_0], bool_1: true));
+                        dictionary_1.Add(@class.String_0, new IntersectionErrorToolData(item2.QuadrantDrawingObject_0.DrawingObject, item2.QuadrantDrawingObject_1.DrawingObject, item2.QuadrantDrawingObject_0.DetectErrorData.ConnectionData, item2.QuadrantDrawingObject_1.DetectErrorData.ConnectionData, [item2.UnitPoint_0], bool1: true));
                         continue;
                     }
                     return;
@@ -738,7 +738,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_7(Dictionary<UnitPoint, List<Class983>> dictionary_3, Class984 class984_0, UnitPoint unitPoint_1)
+        private static void method_7(Dictionary<UnitPoint, List<Class983>> dictionary_3, Class984 class984_0, UnitPoint unitPoint_1)
         {
             if (!dictionary_3.TryGetValue(unitPoint_1, out List<Class983> value))
             {
@@ -748,7 +748,7 @@ namespace SteelsCAM.CadCam.Command
             value.Add(new Class983(class984_0.QuadrantDrawingObject_0, class984_0.QuadrantDrawingObject_1, unitPoint_1));
         }
 
-        private bool method_8(CommonEnums.eShape eShape_0, CommonEnums.eShape eShape_1)
+        private static bool method_8(CommonEnums.eShape eShape_0, CommonEnums.eShape eShape_1)
         {
             if (eShape_0 == eShape_1)
             {
@@ -851,7 +851,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<MultipleParentErrorToolData> method_11(List<CloseShapeTool> list_0)
+        private static List<MultipleParentErrorToolData> method_11(List<CloseShapeTool> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -972,7 +972,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return true;
                 }
-                dictionary_0.Add(@class.String_0, new OverlapErrorToolData(bool_1: true, empty, quadrantDrawingObject_1.DrawingObject, quadrantDrawingObject_0.DrawingObject));
+                dictionary_0.Add(@class.String_0, new OverlapErrorToolData(bool1: true, empty, quadrantDrawingObject_1.DrawingObject, quadrantDrawingObject_0.DrawingObject));
                 return true;
             }
             return false;
@@ -999,13 +999,13 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return true;
                 }
-                dictionary_0.Add(@class.String_0, new OverlapErrorToolData(bool_1: false, unitPoint_1, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_1.DrawingObject));
+                dictionary_0.Add(@class.String_0, new OverlapErrorToolData(bool1: false, unitPoint_1, quadrantDrawingObject_0.DrawingObject, quadrantDrawingObject_1.DrawingObject));
                 return true;
             }
             return false;
         }
 
-        private int method_17(HashSet<Class982> hashSet_0, double double_2, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
+        private static int method_17(HashSet<Class982> hashSet_0, double double_2, QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
         {
             List<UnitPoint> polyPointsToCheck = quadrantDrawingObject_0.DetectErrorData.PolyPointsToCheck;
             List<UnitPoint> polyPointsToCheck2 = quadrantDrawingObject_1.DetectErrorData.PolyPointsToCheck;
@@ -1053,7 +1053,7 @@ namespace SteelsCAM.CadCam.Command
             return 0;
         }
 
-        private bool method_19(double double_2, List<UnitPoint> list_0, QuadrantDrawingObject quadrantDrawingObject_0)
+        private static bool method_19(double double_2, List<UnitPoint> list_0, QuadrantDrawingObject quadrantDrawingObject_0)
         {
             CommonEnums.eShape objectType = quadrantDrawingObject_0.ObjectType;
             if (objectType is not CommonEnums.eShape.Circle and not CommonEnums.eShape.Ellipse)
@@ -1097,7 +1097,7 @@ namespace SteelsCAM.CadCam.Command
             return !dictionary_2.ContainsKey(string_4);
         }
 
-        private Class1182 method_22(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
+        private static Class1182 method_22(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
         {
             string id = quadrantDrawingObject_0.Id;
             string id2 = quadrantDrawingObject_1.Id;
@@ -1287,7 +1287,7 @@ namespace SteelsCAM.CadCam.Command
             return new IntersectionResultData(new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection), [iP]);
         }
 
-        private IntersectionResultData method_31(double double_2, LineTool lineTool_1, CurveTool curveTool_0)
+        private static IntersectionResultData method_31(double double_2, LineTool lineTool_1, CurveTool curveTool_0)
         {
             CollisionStatus collisionStatus = new();
             UnitPoint iP = UnitPoint.Empty;
@@ -1306,7 +1306,7 @@ namespace SteelsCAM.CadCam.Command
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private IntersectionResultData method_32(LineTool lineTool_1, CircleTool circleTool_0)
+        private static IntersectionResultData method_32(LineTool lineTool_1, CircleTool circleTool_0)
         {
             CollisionStatus collisionStatus = new();
             UnitPoint iP = UnitPoint.Empty;
@@ -1327,12 +1327,12 @@ namespace SteelsCAM.CadCam.Command
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private IntersectionResultData method_33(LineTool lineTool_1, EllipseTool ellipseTool_0)
+        private static IntersectionResultData method_33(LineTool lineTool_1, EllipseTool ellipseTool_0)
         {
-            return IntersectionHelper.LineEllipseIntersection(lineTool_1, ellipseTool_0, bool_0: true);
+            return IntersectionHelper.LineEllipseIntersection(lineTool_1, ellipseTool_0, bool0: true);
         }
 
-        private IntersectionResultData method_34(double double_2, double double_3, CurveTool curveTool_0, CurveTool curveTool_1)
+        private static IntersectionResultData method_34(double double_2, double double_3, CurveTool curveTool_0, CurveTool curveTool_1)
         {
             CollisionStatus collisionStatus = new();
             UnitPoint iP = UnitPoint.Empty;
@@ -1369,7 +1369,7 @@ namespace SteelsCAM.CadCam.Command
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private IntersectionResultData method_35(double double_2, CurveTool curveTool_0, CircleTool circleTool_0)
+        private static IntersectionResultData method_35(double double_2, CurveTool curveTool_0, CircleTool circleTool_0)
         {
             CollisionStatus collisionStatus = new();
             UnitPoint iP = UnitPoint.Empty;
@@ -1396,7 +1396,7 @@ namespace SteelsCAM.CadCam.Command
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private IntersectionResultData method_36(CircleTool circleTool_0, CircleTool circleTool_1)
+        private static IntersectionResultData method_36(CircleTool circleTool_0, CircleTool circleTool_1)
         {
             CollisionStatus collisionStatus = new();
             double double_3 = 0.0;
@@ -1423,7 +1423,7 @@ namespace SteelsCAM.CadCam.Command
             return new IntersectionResultData(collisionStatus, list);
         }
 
-        private IntersectionResultData method_37()
+        private static IntersectionResultData method_37()
         {
             return new IntersectionResultData(new CollisionStatus(), []);
         }

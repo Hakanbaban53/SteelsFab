@@ -716,21 +716,21 @@ namespace SteelsCAM.CadCam
             double num2 = LineHelper.LineAngle(startPoint, MousePoint);
             int num3 = num.GreaterThanInP4(num2) ? (-90) : 90;
             double double_ = Math.Cos(ConversionHelper.DegressToRadians(90.0 - Math.Abs(num - num2))) * PointHelper.Distance(startPoint, MousePoint);
-            UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + num3), double_, bool_0: false);
-            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), double_, bool_0: false);
+            UnitPoint unitPoint = HitUtil.LineEndpointFloating(startPoint, ConversionHelper.DegressToRadians(num + num3), double_, bool0: false);
+            UnitPoint unitPoint2 = HitUtil.LineEndpointFloating(endPoint, ConversionHelper.DegressToRadians(num + num3), double_, bool0: false);
             double num4 = LineHelper.LineAngle(unitPoint, unitPoint2);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(unitPoint, unitPoint2);
             string dimensionText = GetDimensionText(startPoint, endPoint);
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
             UnitPoint startPoint2 = new(unitPoint_.X - dimensionTextBoundingBox.Width / 2.0, unitPoint_.Y + dimensionTextBoundingBox.Height / 2.0);
             double double_2 = dimensionTextBoundingBox.Width / 2.0 + 1.0 * CommonConstants.MMScan;
-            UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4 + 180.0), double_2, bool_0: false);
-            UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4), double_2, bool_0: false);
+            UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4 + 180.0), double_2, bool0: false);
+            UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num4), double_2, bool0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
             if ((PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Width + 2.0 * minBirdgeLineLength) ? true : false)
             {
-                unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num4 + 180.0), minBirdgeLineLength, bool_0: false);
-                unitPoint4 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num4), minBirdgeLineLength, bool_0: false);
+                unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num4 + 180.0), minBirdgeLineLength, bool0: false);
+                unitPoint4 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num4), minBirdgeLineLength, bool0: false);
                 double num5 = 0.0;
                 double num6 = LineHelper.LineAngle(unitPoint, unitPoint3);
                 if (num6 is not 0.0 and not 180.0)
@@ -752,7 +752,7 @@ namespace SteelsCAM.CadCam
                     num5 = 90.0;
                 }
                 double dimensionTailLineLength = GetDimensionTailLineLength();
-                UnitPoint p = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(num5), dimensionTailLineLength, bool_0: false);
+                UnitPoint p = HitUtil.LineEndpoint(unitPoint3, ConversionHelper.DegressToRadians(num5), dimensionTailLineLength, bool0: false);
                 list.Add(LineTool.GetLine(new LineParameter(unitPoint3, p)));
                 if (num5 == 0.0)
                 {

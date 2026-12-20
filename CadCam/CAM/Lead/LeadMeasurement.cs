@@ -20,10 +20,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             set;
         }
 
-        public LeadMeasurement(double double_2, double double_3)
+        public LeadMeasurement(double double2, double double3)
         {
-            Length = double_2;
-            Radius = double_3;
+            Length = double2;
+            Radius = double3;
         }
     }
 }

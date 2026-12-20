@@ -48,9 +48,9 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public CommonCutLeadPatternRemoveCommand(bool bool_4)
+        public CommonCutLeadPatternRemoveCommand(bool bool4)
         {
-            mRemoveAllPattern = bool_4;
+            mRemoveAllPattern = bool4;
         }
 
         public override void Execute()

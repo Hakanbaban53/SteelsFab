@@ -284,7 +284,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        internal Avalonia.Size GetTextSize(string text, double fontSize)
+        internal static Avalonia.Size GetTextSize(string text, double fontSize)
         {
             return CommonDimensionHelper.GetTextSize(text, fontSize);
         }

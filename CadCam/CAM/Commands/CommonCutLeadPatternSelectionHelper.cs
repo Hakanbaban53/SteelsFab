@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class CommonCutLeadPatternSelectionHelper
+    public static class CommonCutLeadPatternSelectionHelper
     {
         public class LeadObjectDetail
         {
@@ -184,19 +184,19 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public static bool Initialize(CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_6, UnitPoint unitPoint_1)
+        public static bool Initialize(CommonCanvas wpfcommonCanvas1, List<IDrawObject> list6, UnitPoint unitPoint1)
         {
-            if (list_6 != null && list_6.Count != 0)
+            if (list6 != null && list6.Count != 0)
             {
-                mCurrentCanvas = wpfcommonCanvas_1;
-                mMousePoint = unitPoint_1;
+                mCurrentCanvas = wpfcommonCanvas1;
+                mMousePoint = unitPoint1;
                 SetNewLeadGroupId();
-                return smethod_3(list_6);
+                return smethod_3(list6);
             }
             return false;
         }
 
-        public static bool ProcessInitialObjectSelection(UnitPoint unitPoint_1)
+        public static bool ProcessInitialObjectSelection(UnitPoint unitPoint1)
         {
             if (mCommonCutShape == null)
             {
@@ -204,11 +204,11 @@ namespace SteelsCAM.CadCam.Command
             }
             if (mCommonCutOuterCloseShapes != null && mCommonCutOuterCloseShapes.Count != 0)
             {
-                if (!smethod_5(unitPoint_1))
+                if (!smethod_5(unitPoint1))
                 {
                     return false;
                 }
-                mMousePoint = unitPoint_1;
+                mMousePoint = unitPoint1;
                 IDrawObject drawObject = null;
                 List<IDrawObject> list = [.. mAllDrawingObjects];
                 foreach (IDrawObject item in list)
@@ -232,13 +232,13 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        public static void ProcessObject(UnitPoint unitPoint_1, CommonEnums.eShape eShape_0)
+        public static void ProcessObject(UnitPoint unitPoint1, CommonEnums.eShape eShape0)
         {
-            if (!smethod_5(unitPoint_1))
+            if (!smethod_5(unitPoint1))
             {
                 return;
             }
-            GuideTool guideTool = smethod_18(unitPoint_1, eShape_0);
+            GuideTool guideTool = smethod_18(unitPoint1, eShape0);
             if (guideTool != null)
             {
                 Class781 @class = smethod_33(guideTool.GuideParam.SelectedObject, list_0);
@@ -256,12 +256,12 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public static void ModifyMouseCursor(UnitPoint unitPoint_1, CommonEnums.eShape eShape_0)
+        public static void ModifyMouseCursor(UnitPoint unitPoint1, CommonEnums.eShape eShape0)
         {
             CommonCutGuideHelper.SetArrowCursor(mCurrentCanvas);
-            foreach (IDrawObject item in mCurrentCanvas.DataModel.InformerLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape_0).ToList())
+            foreach (IDrawObject item in mCurrentCanvas.DataModel.InformerLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape0).ToList())
             {
-                if (CommonCutGuideHelper.IsMousePointInArrowRange(item as GuideTool, unitPoint_1))
+                if (CommonCutGuideHelper.IsMousePointInArrowRange(item as GuideTool, unitPoint1))
                 {
                     CommonCutGuideHelper.SetHandCursor(mCurrentCanvas);
                     break;
@@ -291,13 +291,13 @@ namespace SteelsCAM.CadCam.Command
             CommonCutLeadDetailList.Clear();
         }
 
-        public static void DeleteCommonCutPattern(CommonCanvas wpfcommonCanvas_1, List<CAMShapeTool> list_6)
+        public static void DeleteCommonCutPattern(CommonCanvas wpfcommonCanvas1, List<CAMShapeTool> list6)
         {
             if (CommonCutLeadDetailList == null || CommonCutLeadDetailList.Count == 0)
             {
                 return;
             }
-            List<int> list = [.. list_6.Select(camshapeTool_0 => camshapeTool_0.CommoncutGroupId).Distinct()];
+            List<int> list = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CommoncutGroupId).Distinct()];
             if (list == null)
             {
                 return;
@@ -315,7 +315,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 foreach (LeadObjectDetail leadObject in commonCutLeadDetail.LeadObjects)
                 {
-                    GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas_1, leadObject.LeadDirectionGuideArrow);
+                    GuideTool.RemoveGuideFromCanvas(wpfcommonCanvas1, leadObject.LeadDirectionGuideArrow);
                 }
                 _ = CommonCutLeadDetailList.Remove(commonCutLeadDetail);
             }
@@ -326,11 +326,11 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        public static bool IsPatternExist(List<CAMShapeTool> list_6)
+        public static bool IsPatternExist(List<CAMShapeTool> list6)
         {
             if (CommonCutLeadDetailList != null && CommonCutLeadDetailList.Count != 0)
             {
-                List<int> list = [.. list_6.Select(camshapeTool_0 => camshapeTool_0.CommoncutGroupId).Distinct()];
+                List<int> list = [.. list6.Select(camshapeTool_0 => camshapeTool_0.CommoncutGroupId).Distinct()];
                 if (list == null)
                 {
                     return false;

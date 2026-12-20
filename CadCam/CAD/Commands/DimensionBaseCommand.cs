@@ -32,14 +32,14 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        protected virtual void CompleteDimensionTool(CommonCanvas wpfcommonCanvas_1)
+        protected virtual void CompleteDimensionTool(CommonCanvas wpfcommonCanvas1)
         {
-            if (wpfcommonCanvas_1 != null && wpfcommonCanvas_1.NewDrawingObject != null)
+            if (wpfcommonCanvas1 != null && wpfcommonCanvas1.NewDrawingObject != null)
             {
-                wpfcommonCanvas_1.NewDrawingObject.CompleteDrawingOperation();
-                wpfcommonCanvas_1.DataModel.AddObject(wpfcommonCanvas_1.DataModel.DimensionLayer, wpfcommonCanvas_1.NewDrawingObject);
-                wpfcommonCanvas_1.NewDrawingObject = null;
-                wpfcommonCanvas_1.DoInvalidate();
+                wpfcommonCanvas1.NewDrawingObject.CompleteDrawingOperation();
+                wpfcommonCanvas1.DataModel.AddObject(wpfcommonCanvas1.DataModel.DimensionLayer, wpfcommonCanvas1.NewDrawingObject);
+                wpfcommonCanvas1.NewDrawingObject = null;
+                wpfcommonCanvas1.DoInvalidate();
             }
         }
 
@@ -76,38 +76,38 @@ namespace SteelsCAM.CadCam.Command
             dialog.Close();
         }
 
-        protected virtual IDrawObject GetDrawingObjectToMeasure(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1)
+        protected virtual IDrawObject GetDrawingObjectToMeasure(UnitPoint unitPoint1, CommonCanvas wpfcommonCanvas1)
         {
-            if (!unitPoint_1.IsEmpty && wpfcommonCanvas_1 != null)
+            if (!unitPoint1.IsEmpty && wpfcommonCanvas1 != null)
             {
-                if (wpfcommonCanvas_1 is CadCanvas)
+                if (wpfcommonCanvas1 is CadCanvas)
                 {
-                    foreach (IDrawObject activeDrawingObject in wpfcommonCanvas_1.DataModel.ActiveDrawingObjects)
+                    foreach (IDrawObject activeDrawingObject in wpfcommonCanvas1.DataModel.ActiveDrawingObjects)
                     {
-                        if (activeDrawingObject.PointInObject(wpfcommonCanvas_1, unitPoint_1))
+                        if (activeDrawingObject.PointInObject(wpfcommonCanvas1, unitPoint1))
                         {
                             return activeDrawingObject;
                         }
                     }
                 }
-                else if (wpfcommonCanvas_1 is CamCanvas)
+                else if (wpfcommonCanvas1 is CamCanvas)
                 {
-                    return ShapeFinder.smethod_9(wpfcommonCanvas_1 as CamCanvas, unitPoint_1)?.CAMShapeTool_0;
+                    return ShapeFinder.smethod_9(wpfcommonCanvas1 as CamCanvas, unitPoint1)?.CAMShapeTool_0;
                 }
                 return null;
             }
             return null;
         }
 
-        protected IDrawObject GetChildDrawingObject(UnitPoint unitPoint_1, IDrawObject idrawObject_0, CommonCanvas wpfcommonCanvas_1)
+        protected IDrawObject GetChildDrawingObject(UnitPoint unitPoint1, IDrawObject idrawObject0, CommonCanvas wpfcommonCanvas1)
         {
-            if (idrawObject_0 != null && wpfcommonCanvas_1 != null)
+            if (idrawObject0 != null && wpfcommonCanvas1 != null)
             {
-                switch (idrawObject_0.ObjectType)
+                switch (idrawObject0.ObjectType)
                 {
                     case CommonEnums.eShape.JoinTool:
                         {
-                            IDrawObject drawObject2 = method_0(unitPoint_1, wpfcommonCanvas_1, (idrawObject_0 as JoinTool).JointToolParameter.DrawingObjects);
+                            IDrawObject drawObject2 = method_0(unitPoint1, wpfcommonCanvas1, (idrawObject0 as JoinTool).JointToolParameter.DrawingObjects);
                             if (drawObject2 != null)
                             {
                                 switch (drawObject2.ObjectType)
@@ -117,15 +117,15 @@ namespace SteelsCAM.CadCam.Command
                                     case CommonEnums.eShape.Polygon:
                                     case CommonEnums.eShape.CAMShape:
                                     case CommonEnums.eShape.JoinTool:
-                                        return GetChildDrawingObject(unitPoint_1, drawObject2, wpfcommonCanvas_1);
+                                        return GetChildDrawingObject(unitPoint1, drawObject2, wpfcommonCanvas1);
                                 }
                             }
                             return drawObject2;
                         }
                     case CommonEnums.eShape.CAMShape:
                         {
-                            CAMShapeTool cAMShapeTool = idrawObject_0 as CAMShapeTool;
-                            IDrawObject drawObject = method_1(unitPoint_1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas_1);
+                            CAMShapeTool cAMShapeTool = idrawObject0 as CAMShapeTool;
+                            IDrawObject drawObject = method_1(unitPoint1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas1);
                             if (drawObject != null)
                             {
                                 return drawObject;
@@ -139,7 +139,7 @@ namespace SteelsCAM.CadCam.Command
                                     return null;
                                 }
                                 CloseShapeTool closeShapeTool_ = closedShapeInnerObjects[num];
-                                drawObject = method_1(unitPoint_1, closeShapeTool_, wpfcommonCanvas_1);
+                                drawObject = method_1(unitPoint1, closeShapeTool_, wpfcommonCanvas1);
                                 if (drawObject != null)
                                 {
                                     break;
@@ -154,14 +154,14 @@ namespace SteelsCAM.CadCam.Command
                     case CommonEnums.eShape.PolyLine:
                     case CommonEnums.eShape.Polygon:
                         {
-                            List<IDrawObject> lines = PolyLineTool.GetLines(idrawObject_0.GetPolylinePoints(isAllPoints: true));
+                            List<IDrawObject> lines = PolyLineTool.GetLines(idrawObject0.GetPolylinePoints(isAllPoints: true));
                             if (lines.IsNullOrEmpty())
                             {
                                 return null;
                             }
                             foreach (IDrawObject item in lines)
                             {
-                                if (item.PointInObject(wpfcommonCanvas_1, unitPoint_1))
+                                if (item.PointInObject(wpfcommonCanvas1, unitPoint1))
                                 {
                                     return item;
                                 }
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private IDrawObject method_0(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
+        private static IDrawObject method_0(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -232,9 +232,9 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        protected void SetUpdatedParameter(CompositeDimensionTool dimensionToolV7_1)
+        protected void SetUpdatedParameter(CompositeDimensionTool dimensionToolV71)
         {
-            LocalDimensionInputParameter.UpdatedDimensionParameter = dimensionToolV7_1.ShapeParam;
+            LocalDimensionInputParameter.UpdatedDimensionParameter = dimensionToolV71.ShapeParam;
         }
 
         protected DimensionInputParameter GetDataFromPropertyDialog()
@@ -242,9 +242,9 @@ namespace SteelsCAM.CadCam.Command
             return propertyDialog.CurrentControl == null ? null : propertyDialog.CurrentControl.GetUpdatedParameters() as DimensionInputParameter;
         }
 
-        protected bool IsPointChanged(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        protected static bool IsPointChanged(UnitPoint unitPoint1, UnitPoint unitPoint2)
         {
-            return !unitPoint_1.EqualsInPrecision(unitPoint_2, 0.1);
+            return !unitPoint1.EqualsInPrecision(unitPoint2, 0.1);
         }
 
         public void ResetData()

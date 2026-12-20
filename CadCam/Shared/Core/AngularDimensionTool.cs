@@ -17,15 +17,15 @@ namespace SteelsCAM.CadCam
     {
         public AngularDimensionParameter AngularDimensionParameter => (AngularDimensionParameter)ShapeParam;
 
-        public AngularDimensionTool(AngularDimensionParameter angularDimensionParameter_0)
+        public AngularDimensionTool(AngularDimensionParameter angularDimensionParameter0)
         {
-            ShapeParam = angularDimensionParameter_0;
+            ShapeParam = angularDimensionParameter0;
             SetDimensionType(CommonEnums.DimensionType.Angular);
         }
 
-        public static CompositeDimensionTool GetDimesion(AngularDimensionParameter angularDimensionParameter_0)
+        public static CompositeDimensionTool GetDimesion(AngularDimensionParameter angularDimensionParameter0)
         {
-            return new AngularDimensionTool(angularDimensionParameter_0);
+            return new AngularDimensionTool(angularDimensionParameter0);
         }
 
         protected override IDrawObject CloneMembers()

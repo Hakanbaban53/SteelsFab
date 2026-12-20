@@ -46,11 +46,11 @@ namespace SteelsCAM.CadCam
             StartPoint = new UnitPoint(0.0, 0.0);
         }
 
-        public EllipseWithWidthHeight(UnitPoint unitPoint_1, double double_2, double double_3)
+        public EllipseWithWidthHeight(UnitPoint unitPoint1, double double2, double double3)
         {
-            Height = double_3;
-            Width = double_2;
-            StartPoint = unitPoint_1;
+            Height = double3;
+            Width = double2;
+            StartPoint = unitPoint1;
         }
     }
 }

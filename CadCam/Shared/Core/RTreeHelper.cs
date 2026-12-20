@@ -2,16 +2,16 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam
 {
-    public class RTreeHelper
+    public static class RTreeHelper
     {
-        public static List<IDrawObject> ExtractIDrawObjects(IEnumerable<RTreeNode> ienumerable_0)
+        public static List<IDrawObject> ExtractIDrawObjects(IEnumerable<RTreeNode> ienumerable0)
         {
             List<IDrawObject> list = [];
-            if (ienumerable_0.IsNullOrEmpty())
+            if (ienumerable0.IsNullOrEmpty())
             {
                 return list;
             }
-            foreach (RTreeNode item in ienumerable_0)
+            foreach (RTreeNode item in ienumerable0)
             {
                 list.Add(item.Data);
             }

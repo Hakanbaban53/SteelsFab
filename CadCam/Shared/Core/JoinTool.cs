@@ -143,9 +143,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = jointToolParameter_0;
         }
 
-        public static JoinTool GetJoinTool(JointToolParameter jointToolParameter_0)
+        public static JoinTool GetJoinTool(JointToolParameter jointToolParameter0)
         {
-            return new JoinTool(jointToolParameter_0);
+            return new JoinTool(jointToolParameter0);
         }
 
         protected override IDrawObject CloneMembers()
@@ -251,10 +251,7 @@ namespace SteelsCAM.CadCam
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            if (canvas == null)
-            {
-                throw new ArgumentNullException("canvas");
-            }
+            ArgumentNullException.ThrowIfNull(canvas);
             PointToEdit = -1;
             int num = 0;
             while (true)
@@ -457,21 +454,21 @@ namespace SteelsCAM.CadCam
             return JointToolParameter.DrawingObjects.Count != 1 ? method_3() : JointToolParameter.DrawingObjects[0].CenterOfGravity();
         }
 
-        public static JoinTool CreateJoinToolFromShapes(List<IDrawObject> list_0)
+        public static JoinTool CreateJoinToolFromShapes(List<IDrawObject> list0)
         {
-            if (list_0.Count == 0)
+            if (list0.Count == 0)
             {
                 return null;
             }
             JointToolParameter jointToolParameter_0 = new();
-            list_0.ForEach(idrawObject_0 =>
+            list0.ForEach(idrawObject_0 =>
             {
                 IDrawObject item = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_0);
                 jointToolParameter_0.DrawingObjects.Add(item);
             });
             JoinTool joinTool = (JoinTool)ShapeFactory.CreateShape(CommonEnums.eShape.JoinTool, jointToolParameter_0);
-            joinTool.OperationMode = list_0[0].OperationMode;
-            joinTool.MarkingGroupId = list_0[0].MarkingGroupId;
+            joinTool.OperationMode = list0[0].OperationMode;
+            joinTool.MarkingGroupId = list0[0].MarkingGroupId;
             return joinTool;
         }
 
@@ -627,7 +624,7 @@ namespace SteelsCAM.CadCam
             return lwPolyline;
         }
 
-        private List<IDrawObject> method_7(List<IDrawObject> list_0)
+        private static List<IDrawObject> method_7(List<IDrawObject> list_0)
         {
             return ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_0);
         }
@@ -659,12 +656,12 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private double method_9(double double_0)
+        private static double method_9(double double_0)
         {
             return Math.Tan(ConversionHelper.DegressToRadians(double_0 / 4.0));
         }
 
-        private double method_10(IDrawObject idrawObject_0)
+        private static double method_10(IDrawObject idrawObject_0)
         {
             switch (idrawObject_0.ObjectType)
             {

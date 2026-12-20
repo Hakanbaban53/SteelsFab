@@ -13,9 +13,9 @@ namespace SteelsCAM.CadCam.Command
 {
     public class CorrectContourCommand : BaseCommand
     {
-        public delegate void DelUpdateCount(string string_0);
+        public delegate void DelUpdateCount(string string0);
 
-        public delegate void DelAssignContourNodes(int int_0, int int_1);
+        public delegate void DelAssignContourNodes(int int0, int int1);
 
         public DelAssignContourNodes HandleAssignContourNodes;
 
@@ -58,9 +58,9 @@ namespace SteelsCAM.CadCam.Command
 
         public int NodesCount { get; private set; }
 
-        public CorrectContourCommand(IBusyIndicator ibusyIndicator_1)
+        public CorrectContourCommand(IBusyIndicator ibusyIndicator1)
         {
-            ibusyIndicator_0 = ibusyIndicator_1;
+            ibusyIndicator_0 = ibusyIndicator1;
             Tolerance = 1.0;
         }
 
@@ -149,9 +149,9 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public static List<IDrawObject> CorrectShapesForCam(List<IDrawObject> list_1)
+        public static List<IDrawObject> CorrectShapesForCam(List<IDrawObject> list1)
         {
-            return smethod_0(list_1);
+            return smethod_0(list1);
         }
 
         private static List<IDrawObject> smethod_0(List<IDrawObject> list_1)
@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.Command
             catch (Exception exception_)
             {
                 ExceptionHelper.LogError(exception_);
-                CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
                 {
                     _ = DialogHelper.ShowMessage(ParentWindow, CommonFunction.GetUIMessage("CORRECT_CONTOUR_FAIL"), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 });
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam.Command
             }
             CurrentCanvas.DataModel.DeselectedAllShapes();
             CurrentCanvas.DoInvalidate();
-            CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+            Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
                 _ = DialogHelper.ShowMessage(ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, NodesCount), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
             });
@@ -451,7 +451,7 @@ namespace SteelsCAM.CadCam.Command
         {
             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
             double num = 0.0;
-            for (int i = 0; i < polylinePoints.Count() - 1; i++)
+            for (int i = 0; i < polylinePoints.Length - 1; i++)
             {
                 num += PointHelper.Distance(polylinePoints[i], polylinePoints[i + 1]);
             }

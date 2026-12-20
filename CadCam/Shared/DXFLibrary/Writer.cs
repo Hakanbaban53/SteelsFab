@@ -5,7 +5,7 @@ using SteelsCAM.Data;
 
 namespace DXFLibrary
 {
-    public class Writer
+    public static class Writer
     {
         internal static Document CreateR12Document()
         {
@@ -35,14 +35,14 @@ namespace DXFLibrary
             return document;
         }
 
-        public static void Write(Document document_0, Stream stream_0)
+        public static void Write(Document document0, Stream stream0)
         {
-            using StreamWriter streamWriter = new(stream_0);
+            using StreamWriter streamWriter = new(stream0);
             smethod_5(new Data(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
-            smethod_0(document_0.header_0, streamWriter);
-            smethod_3(document_0.tables_0, streamWriter);
-            smethod_2(document_0.blocks_0, streamWriter);
-            smethod_1(document_0.entities, streamWriter);
+            smethod_0(document0.header_0, streamWriter);
+            smethod_3(document0.tables_0, streamWriter);
+            smethod_2(document0.blocks_0, streamWriter);
+            smethod_1(document0.entities, streamWriter);
             smethod_5(new Data(0, "EOF"), streamWriter);
             streamWriter.Close();
         }

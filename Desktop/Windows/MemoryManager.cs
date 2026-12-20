@@ -2,7 +2,7 @@ using System;
 
 namespace SteelsCAM.Desktop
 {
-    public class MemoryManager
+    internal static class MemoryManager
     {
         public static void Clean()
         {

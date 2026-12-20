@@ -32,7 +32,7 @@ namespace SteelsCAM.Data
             }
 
             this.httpClient = httpClient ?? new HttpClient();
-            if (!this.httpClient.DefaultRequestHeaders.UserAgent.Any())
+            if (this.httpClient.DefaultRequestHeaders.UserAgent.Count == 0)
             {
                 this.httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue("SteelsCAM", ProductIdentity.Version));
             }
@@ -159,10 +159,7 @@ namespace SteelsCAM.Data
 
         public async Task<string> DownloadAsync(AvailableUpdate update, string directory, CancellationToken cancellationToken = default)
         {
-            if (update is null)
-            {
-                throw new ArgumentNullException(nameof(update));
-            }
+            ArgumentNullException.ThrowIfNull(update);
 
             byte[] bytes = await httpClient.GetByteArrayAsync(update.DownloadUri, cancellationToken).ConfigureAwait(false);
             update.Catalog.VerifyPayload(update.Artifact, bytes);

@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam
             return list_2;
         }
 
-        public bool Open(string string_3, ref CamCanvas wpfcamCanvas_0, ref bool bool_0)
+        public bool Open(string string3, ref CamCanvas wpfcamCanvas0, ref bool bool0)
         {
             try
             {
@@ -46,11 +46,11 @@ namespace SteelsCAM.CadCam
                 List<LeadPoint> list3 = [];
                 List<LeadPoint> list4 = [];
                 bool flag = false;
-                ToolPath toolPath = new(wpfcamCanvas_0);
-                List<EssiCloseShape> list_2 = method_3(string_3, ref list_, out EssiHeaderDetail essiHeaderDetail_0);
+                ToolPath toolPath = new(wpfcamCanvas0);
+                List<EssiCloseShape> list_2 = method_3(string3, ref list_, out EssiHeaderDetail essiHeaderDetail_0);
                 List<CAMShapeTool> list_3 = [];
                 bool bool_1 = false;
-                if (!list_2.IsNullOrEmpty() && list_2.FirstOrDefault().CamShapeId.Contains("|"))
+                if (!list_2.IsNullOrEmpty() && list_2.FirstOrDefault().CamShapeId.Contains('|'))
                 {
                     flag = true;
                 }
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam
                         {
                             _ = list_2.Remove(essiCloseShape_0);
                         });
-                        List<CAMShapeTool> list9 = ProcessEssiCloseShapeToCreateCamShapes(list8, bool_0: false, out bool_1);
+                        List<CAMShapeTool> list9 = ProcessEssiCloseShapeToCreateCamShapes(list8, bool0: false, out bool_1);
                         if (!list9.IsNullOrEmpty())
                         {
                             list_3.AddRange(list9);
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam
                     return false;
                 }
 
-                wpfcamCanvas_0.DataModel.DeleteAllObject();
+                wpfcamCanvas0.DataModel.DeleteAllObject();
                 Dictionary<string, CAMShapeTool> dictionary = [];
                 foreach (CAMShapeTool item in list_3)
                 {
@@ -109,10 +109,10 @@ namespace SteelsCAM.CadCam
                     item.UniqueID = IDrawObject.GenerateNewID("UID");
                     string empty = string.Empty;
                     string text;
-                    if (dictionary.ContainsKey(item.Id))
+                    if (dictionary.TryGetValue(item.Id, out CAMShapeTool? value))
                     {
-                        text = dictionary[item.Id].Data as string;
-                        empty = dictionary[item.Id].DrawingFillColor;
+                        text = value.Data as string;
+                        empty = value.DrawingFillColor;
                         item.Data = text;
                         item.DrawingFillColor = empty;
                     }
@@ -125,9 +125,9 @@ namespace SteelsCAM.CadCam
                         dictionary.Add(item.Id, item);
                     }
                     _ = new CCAImportExport().Save([item], text);
-                    wpfcamCanvas_0.DataModel.AddObject(item);
+                    wpfcamCanvas0.DataModel.AddObject(item);
                 }
-                bool_0 = bool_1;
+                bool0 = bool_1;
                 toolPath.AddRange(list_);
                 foreach (LeadPoint item2 in toolPath)
                 {
@@ -148,35 +148,35 @@ namespace SteelsCAM.CadCam
                         list4.Add(item2);
                     }
                 }
-                smethod_22(ref list_3, ref wpfcamCanvas_0, list, list2, list3, list4);
+                smethod_22(ref list_3, ref wpfcamCanvas0, list, list2, list3, list4);
                 if (essiHeaderDetail_0 != null)
                 {
                     Configuration configuration = Configuration.GetConfiguration();
                     if (essiHeaderDetail_0.SheetWidth.HasValue && essiHeaderDetail_0.SheetHeight.HasValue)
                     {
-                        SheetHelper.SetCanvasSize(wpfcamCanvas_0, essiHeaderDetail_0.SheetWidth.Value, essiHeaderDetail_0.SheetHeight.Value);
-                        wpfcamCanvas_0.SetSizeOfCanvas(new SizeF(essiHeaderDetail_0.SheetWidth.Value, essiHeaderDetail_0.SheetHeight.Value));
+                        SheetHelper.SetCanvasSize(wpfcamCanvas0, essiHeaderDetail_0.SheetWidth.Value, essiHeaderDetail_0.SheetHeight.Value);
+                        wpfcamCanvas0.SetSizeOfCanvas(new SizeF(essiHeaderDetail_0.SheetWidth.Value, essiHeaderDetail_0.SheetHeight.Value));
                     }
                     else
                     {
                         RectangleF fullBoundingRectangle = RectangleHelper.GetFullBoundingRectangle([.. (IEnumerable<IDrawObject>)list_3]);
-                        SheetHelper.SetCanvasSize(wpfcamCanvas_0, fullBoundingRectangle.Width, fullBoundingRectangle.Height);
-                        wpfcamCanvas_0.SetSizeOfCanvas(new SizeF(fullBoundingRectangle.Width, fullBoundingRectangle.Height));
+                        SheetHelper.SetCanvasSize(wpfcamCanvas0, fullBoundingRectangle.Width, fullBoundingRectangle.Height);
+                        wpfcamCanvas0.SetSizeOfCanvas(new SizeF(fullBoundingRectangle.Width, fullBoundingRectangle.Height));
                     }
                     if (!string.IsNullOrEmpty(essiHeaderDetail_0.MaterialName))
                     {
                         MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
                         Dictionary<int, string> materialMastersMaterialNames = materialMasterDataProvider.GetMaterialMastersMaterialNames();
-                        if (Enumerable.Count(materialMastersMaterialNames, keyValuePair_0 => keyValuePair_0.Value.Equals(essiHeaderDetail_0.MaterialName, StringComparison.InvariantCultureIgnoreCase)) > 0)
+                        if (Enumerable.Any(materialMastersMaterialNames, keyValuePair_0 => keyValuePair_0.Value.Equals(essiHeaderDetail_0.MaterialName, StringComparison.OrdinalIgnoreCase)))
                         {
-                            configuration.MaterialId = materialMastersMaterialNames.First(keyValuePair_0 => keyValuePair_0.Value.Equals(essiHeaderDetail_0.MaterialName, StringComparison.InvariantCultureIgnoreCase)).Key;
+                            configuration.MaterialId = materialMastersMaterialNames.First(keyValuePair_0 => keyValuePair_0.Value.Equals(essiHeaderDetail_0.MaterialName, StringComparison.OrdinalIgnoreCase)).Key;
                             if (!string.IsNullOrEmpty(essiHeaderDetail_0.MaterialType))
                             {
                                 MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.GetMaterialTypeDataProvider();
                                 Dictionary<int, string> materialTypeNames = materialTypeDataProvider.GetMaterialTypeNames(configuration.MaterialId);
-                                if (Enumerable.Count(materialTypeNames, keyValuePair_0 => keyValuePair_0.Value.Equals(essiHeaderDetail_0.MaterialType, StringComparison.InvariantCultureIgnoreCase)) > 0)
+                                if (Enumerable.Any(materialTypeNames, keyValuePair_0 => keyValuePair_0.Value.Equals(essiHeaderDetail_0.MaterialType, StringComparison.OrdinalIgnoreCase)))
                                 {
-                                    configuration.MaterialTypeId = materialTypeNames.First(keyValuePair_0 => keyValuePair_0.Value.Equals(essiHeaderDetail_0.MaterialType, StringComparison.InvariantCultureIgnoreCase)).Key;
+                                    configuration.MaterialTypeId = materialTypeNames.First(keyValuePair_0 => keyValuePair_0.Value.Equals(essiHeaderDetail_0.MaterialType, StringComparison.OrdinalIgnoreCase)).Key;
                                     if (essiHeaderDetail_0.MaterialThickness.HasValue)
                                     {
                                         MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
@@ -194,39 +194,39 @@ namespace SteelsCAM.CadCam
                     {
                         configuration.CuttingOffset = essiHeaderDetail_0.CuttingOffset.Value;
                     }
-                    wpfcamCanvas_0.UpdateOriginPoint(essiHeaderDetail_0.OriginPoint);
+                    wpfcamCanvas0.UpdateOriginPoint(essiHeaderDetail_0.OriginPoint);
                 }
                 else
                 {
                     RectangleF fullBoundingRectangle2 = RectangleHelper.GetFullBoundingRectangle([.. (IEnumerable<IDrawObject>)list_3]);
-                    SheetHelper.SetCanvasSize(wpfcamCanvas_0, fullBoundingRectangle2.Width, fullBoundingRectangle2.Height);
-                    wpfcamCanvas_0.SetSizeOfCanvas(new SizeF(fullBoundingRectangle2.Width, fullBoundingRectangle2.Height));
+                    SheetHelper.SetCanvasSize(wpfcamCanvas0, fullBoundingRectangle2.Width, fullBoundingRectangle2.Height);
+                    wpfcamCanvas0.SetSizeOfCanvas(new SizeF(fullBoundingRectangle2.Width, fullBoundingRectangle2.Height));
                 }
-                wpfcamCanvas_0.ToolPath.Clear();
-                wpfcamCanvas_0.DeselectShapes();
+                wpfcamCanvas0.ToolPath.Clear();
+                wpfcamCanvas0.DeselectShapes();
             }
             catch (Exception exception_)
             {
                 ExceptionHelper.LogError(exception_);
                 return false;
             }
-            wpfcamCanvas_0.DoInvalidate();
+            wpfcamCanvas0.DoInvalidate();
             return true;
         }
 
-        public List<CAMShapeTool> ProcessEssiCloseShapeToCreateCamShapes(List<EssiCloseShape> list_0, bool bool_0, out bool bool_1)
+        public static List<CAMShapeTool> ProcessEssiCloseShapeToCreateCamShapes(List<EssiCloseShape> list0, bool bool0, out bool bool1)
         {
             List<CAMShapeTool> list = [];
-            bool_1 = false;
+            bool1 = false;
             List<CloseShapeTool> list2 = [];
             List<CloseShapeTool> list3 = [];
             List<CloseShapeTool> list4 = [];
             List<EssiCloseShape> list5 = [];
             string empty = string.Empty;
-            foreach (EssiCloseShape item in list_0)
+            foreach (EssiCloseShape item in list0)
             {
                 empty = item.CamShapeId;
-                if (bool_0)
+                if (bool0)
                 {
                     empty = item.CamShapeId.Split('|', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? string.Empty;
                 }
@@ -257,8 +257,8 @@ namespace SteelsCAM.CadCam
                 {
                     if (!string.IsNullOrEmpty(item.CamShapeId))
                     {
-                        camshapeTool_0.Id = bool_0 ? empty : item.CamShapeId;
-                        bool_1 = true;
+                        camshapeTool_0.Id = bool0 ? empty : item.CamShapeId;
+                        bool1 = true;
                     }
                     list5.ForEach(essiCloseShape_0 =>
                     {
@@ -291,18 +291,18 @@ namespace SteelsCAM.CadCam
             throw new NotImplementedException();
         }
 
-        public List<EssiCloseShape> OpenAllEssiShapes(string string_3)
+        public List<EssiCloseShape> OpenAllEssiShapes(string string3)
         {
             List<LeadPoint> list_ = [];
-            return method_3(string_3, ref list_, out _);
+            return method_3(string3, ref list_, out _);
         }
 
-        public static List<string> ResolvedESSIFileDAngleData(StringBuilder stringBuilder_0)
+        public static List<string> ResolvedESSIFileDAngleData(StringBuilder stringBuilder0)
         {
             double dAngleIncreaseByValue = Configuration.GetConfiguration().DAngleIncreaseByValue;
             try
             {
-                List<string> list = stringBuilder_0.ToList();
+                List<string> list = stringBuilder0.ToList();
                 if (!list.IsNullOrEmpty())
                 {
                     string empty = string.Empty;
@@ -317,7 +317,7 @@ namespace SteelsCAM.CadCam
                         empty3 = (list.Count - 1 > i) ? list[i + 1] : list[i];
                         empty2 = (i == 0) ? list[i] : list[i - 1];
                         string empty4 = string.Empty;
-                        if (empty.Contains("#") && empty3.Contains("#"))
+                        if (empty.Contains('#') && empty3.Contains('#'))
                         {
                             if (flag && !string.IsNullOrEmpty(text))
                             {
@@ -407,7 +407,7 @@ namespace SteelsCAM.CadCam
                             }
                             flag = false;
                         }
-                        else if (empty.StartsWith("39") && empty2.Contains("#"))
+                        else if (empty.StartsWith("39") && empty2.Contains('#'))
                         {
                             text = empty2;
                             flag = true;
@@ -423,24 +423,24 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public static List<string> SetCAngleForSideVerticalLines(List<string> list_0)
+        public static List<string> SetCAngleForSideVerticalLines(List<string> list0)
         {
             List<string> list = [];
             Dictionary<int, string> dictionary = null;
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < list0.Count; i++)
             {
-                string text = list_0[i];
+                string text = list0[i];
                 if (text.Trim() == "3")
                 {
                     list.Add(text);
                     while (text.Trim() != "4")
                     {
                         i++;
-                        if (i >= list_0.Count)
+                        if (i >= list0.Count)
                         {
                             break;
                         }
-                        text = list_0[i];
+                        text = list0[i];
                         list.Add(text);
                     }
                     continue;
@@ -452,11 +452,11 @@ namespace SteelsCAM.CadCam
                     while (text.Trim() != "6")
                     {
                         i++;
-                        if (i >= list_0.Count)
+                        if (i >= list0.Count)
                         {
                             break;
                         }
-                        text = list_0[i];
+                        text = list0[i];
                         list.Add(smethod_5(text));
                         dictionary[i] = text;
                     }
@@ -471,11 +471,11 @@ namespace SteelsCAM.CadCam
                     while (text.Trim() != "8")
                     {
                         i++;
-                        if (i >= list_0.Count)
+                        if (i >= list0.Count)
                         {
                             break;
                         }
-                        text = list_0[i];
+                        text = list0[i];
                         list.Add(text);
                         dictionary2[i] = text;
                         if (!flag)
@@ -539,30 +539,30 @@ namespace SteelsCAM.CadCam
             return result != 0.0;
         }
 
-        public static bool IsDebugFile(string string_3)
+        public static bool IsDebugFile(string string3)
         {
-            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_3);
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string3);
             return fileNameWithoutExtension.EndsWith("-Debug", StringComparison.OrdinalIgnoreCase);
         }
 
-        public static string GenerateFileNameWithoutDebug(string string_3)
+        public static string GenerateFileNameWithoutDebug(string string3)
         {
-            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_3);
-            fileNameWithoutExtension = fileNameWithoutExtension.ToLowerInvariant().Replace("-debug", string.Empty) + Path.GetExtension(string_3);
-            string directoryName = Path.GetDirectoryName(string_3);
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string3);
+            fileNameWithoutExtension = fileNameWithoutExtension.ToLowerInvariant().Replace("-debug", string.Empty) + Path.GetExtension(string3);
+            string directoryName = Path.GetDirectoryName(string3);
             return Path.Combine(directoryName, fileNameWithoutExtension);
         }
 
-        public static List<string> ProcessXAndYInterpolation(List<string> list_0)
+        public static List<string> ProcessXAndYInterpolation(List<string> list0)
         {
             List<string> list = [];
             Configuration configuration = Configuration.GetConfiguration();
             double num2 = configuration.PipeSegmentLength * 10.0;
             int selectedEssiFileMethodType = configuration.SelectedEssiFileMethodType;
             double num3 = double.NaN;
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < list0.Count; i++)
             {
-                string text2 = list_0[i];
+                string text2 = list0[i];
                 if (text2.Trim() == "3")
                 {
                     num3 = double.NaN;
@@ -570,11 +570,11 @@ namespace SteelsCAM.CadCam
                     while (text2.Trim() != "4")
                     {
                         i++;
-                        if (i >= list_0.Count)
+                        if (i >= list0.Count)
                         {
                             break;
                         }
-                        text2 = list_0[i];
+                        text2 = list0[i];
                         list.Add(text2);
                     }
                     continue;
@@ -586,11 +586,11 @@ namespace SteelsCAM.CadCam
                     while (text2.Trim() != "6")
                     {
                         i++;
-                        if (i >= list_0.Count)
+                        if (i >= list0.Count)
                         {
                             break;
                         }
-                        text2 = list_0[i];
+                        text2 = list0[i];
                         list.Add(smethod_5(text2));
                     }
                     continue;
@@ -657,11 +657,11 @@ namespace SteelsCAM.CadCam
             return string.IsNullOrEmpty(string_3.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{string_3}";
         }
 
-        public static string GetFormattedStringV1(double double_0, double double_1, string string_3)
+        public static string GetFormattedStringV1(double double0, double double1, string string3)
         {
-            string arg = (double_0 >= 0.0) ? ("+" + double_0) : double_0.ToString();
-            string arg2 = (double_1 >= 0.0) ? ("+" + double_1) : double_1.ToString();
-            return string.IsNullOrEmpty(string_3.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{string_3}";
+            string arg = (double0 >= 0.0) ? ("+" + double0) : double0.ToString();
+            string arg2 = (double1 >= 0.0) ? ("+" + double1) : double1.ToString();
+            return string.IsNullOrEmpty(string3.Trim()) ? $"{arg}{arg2}" : $"{arg}{arg2}#{string3}";
         }
 
         private static List<string> smethod_8(double double_0, double double_1, double double_2, double double_3, string string_3, int int_0)
@@ -783,26 +783,26 @@ namespace SteelsCAM.CadCam
             return Math.Abs(double_0 - double_1).RoundToThreePrecision();
         }
 
-        public static double ExtractDAngleFromEssiCode(string string_3)
+        public static double ExtractDAngleFromEssiCode(string string3)
         {
             double result = 999.0;
-            int num = string_3.LastIndexOfAny(['+', '-']);
+            int num = string3.LastIndexOfAny(['+', '-']);
             if (num > -1)
             {
-                _ = double.TryParse(string_3[num..], out result);
+                _ = double.TryParse(string3[num..], out result);
             }
             return result;
         }
 
-        public static double ExtractCAngleFromEssiCode(string string_3)
+        public static double ExtractCAngleFromEssiCode(string string3)
         {
             double result = 999.0;
-            int num = string_3.IndexOfAny(['+', '-']);
-            int num2 = string_3.LastIndexOfAny(['+', '-']);
+            int num = string3.IndexOfAny(['+', '-']);
+            int num2 = string3.LastIndexOfAny(['+', '-']);
             if (num > -1 && num2 > -1)
             {
                 int length = num2 - num;
-                _ = double.TryParse(string_3.Substring(num, length), out result);
+                _ = double.TryParse(string3.AsSpan(num, length), out result);
             }
             return result;
         }
@@ -824,7 +824,7 @@ namespace SteelsCAM.CadCam
         private static void smethod_22(ref List<CAMShapeTool> list_0, ref CamCanvas wpfcamCanvas_0, List<LeadPoint> list_1, List<LeadPoint> list_2, List<LeadPoint> list_3, List<LeadPoint> list_4)
         {
             wpfcamCanvas_0.ToolPath.Clear();
-            for (int i = 0; i < Enumerable.Count(list_0); i++)
+            for (int i = 0; i < Enumerable.Count; i++)
             {
                 CAMShapeTool cAMShapeTool = list_0[i];
                 if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer == null)
@@ -1005,11 +1005,11 @@ namespace SteelsCAM.CadCam
                     {
                         break;
                     }
-                    if (text.Trim().Equals("5"))
+                    if (text.Trim().Equals("5", StringComparison.Ordinal))
                     {
                         text = streamReader.ReadLine();
                         int_++;
-                        while (!text.Trim().Equals("6"))
+                        while (!text.Trim().Equals("6", StringComparison.Ordinal))
                         {
                             List<UnitPoint> list5 = ReadMove(text, ref unitPoint_, out unitPoint_4);
                             if (list5.Count == 0)
@@ -1025,13 +1025,13 @@ namespace SteelsCAM.CadCam
                             int_++;
                         }
                     }
-                    else if (text.Trim().Equals("7"))
+                    else if (text.Trim().Equals("7", StringComparison.Ordinal))
                     {
                         for (int i = 0; i < 2 && list2.Count == 0; i++)
                         {
                             text = streamReader.ReadLine();
                             int_++;
-                            if (text.Trim().Equals("8".ToString()))
+                            if (text.Trim().Equals("8".ToString(), StringComparison.Ordinal))
                             {
                                 break;
                             }
@@ -1071,7 +1071,7 @@ namespace SteelsCAM.CadCam
                                 UnitPoint unitPoint5 = list6[1];
                                 UnitPoint unitPoint6 = list6[0];
                                 UnitPoint unitPoint7 = unitPoint;
-                                double num = PointHelper.Distance(list6[0], list6[1], bool_0: true);
+                                double num = PointHelper.Distance(list6[0], list6[1], bool0: true);
                                 unitPoint5 = list6[1];
                                 unitPoint6 = unitPoint;
                                 unitPoint7 = list6[0];
@@ -1108,13 +1108,13 @@ namespace SteelsCAM.CadCam
                             }
                             unitPoint = leadPoint.LiloPointOnShape;
                         }
-                        if (text.Trim().Equals("8".ToString()))
+                        if (text.Trim().Equals("8".ToString(), StringComparison.Ordinal))
                         {
                             continue;
                         }
                         text = streamReader.ReadLine();
                         int_++;
-                        while (!text.Trim().Equals("8"))
+                        while (!text.Trim().Equals("8", StringComparison.Ordinal))
                         {
                             List<UnitPoint> list7 = ReadMove(text, ref unitPoint_, out unitPoint_4);
                             if (list7.Count == 0)
@@ -1129,7 +1129,7 @@ namespace SteelsCAM.CadCam
                                 UnitPoint unitPoint9 = list7[1];
                                 UnitPoint unitPoint10 = list7[0];
                                 UnitPoint unitPoint11 = unitPoint;
-                                double num2 = PointHelper.Distance(list7[0], list7[1], bool_0: true);
+                                double num2 = PointHelper.Distance(list7[0], list7[1], bool0: true);
                                 unitPoint9 = list7[1];
                                 unitPoint10 = unitPoint;
                                 unitPoint11 = list7[0];
@@ -1295,7 +1295,7 @@ namespace SteelsCAM.CadCam
                         eArc3PDirection = null;
                         leadPoint = new OuterCloseShapeLeadPoint();
                     }
-                    else if (text.Trim().Equals(9.ToString()))
+                    else if (text.Trim().Equals(9.ToString(), StringComparison.Ordinal))
                     {
                         leadPoint.OperationMode = CommonEnums.eOperationMode.Marking;
                         for (int num3 = 0; num3 < 2; num3++)
@@ -1306,7 +1306,7 @@ namespace SteelsCAM.CadCam
                             }
                             text = streamReader.ReadLine();
                             int_++;
-                            if (text.Trim().Equals(10.ToString()))
+                            if (text.Trim().Equals(10.ToString(), StringComparison.Ordinal))
                             {
                                 break;
                             }
@@ -1336,7 +1336,7 @@ namespace SteelsCAM.CadCam
                             UnitPoint unitPoint14 = list9[1];
                             UnitPoint unitPoint15 = list9[0];
                             UnitPoint unitPoint16 = unitPoint;
-                            double num4 = PointHelper.Distance(list9[0], list9[1], bool_0: true);
+                            double num4 = PointHelper.Distance(list9[0], list9[1], bool0: true);
                             unitPoint14 = list9[1];
                             unitPoint15 = unitPoint;
                             unitPoint16 = list9[0];
@@ -1374,13 +1374,13 @@ namespace SteelsCAM.CadCam
                             }
                             unitPoint = leadPoint.LiloPointOnShape;
                         }
-                        if (text.Trim().Equals(10.ToString()))
+                        if (text.Trim().Equals(10.ToString(), StringComparison.Ordinal))
                         {
                             continue;
                         }
                         text = streamReader.ReadLine();
                         int_++;
-                        while (!text.Trim().Equals(10.ToString()))
+                        while (!text.Trim().Equals(10.ToString(), StringComparison.Ordinal))
                         {
                             List<UnitPoint> list10 = ReadMove(text, ref unitPoint_, out unitPoint_4);
                             if (list10.Count == 0)
@@ -1395,7 +1395,7 @@ namespace SteelsCAM.CadCam
                                 UnitPoint unitPoint18 = list10[1];
                                 UnitPoint unitPoint19 = list10[0];
                                 UnitPoint unitPoint20 = unitPoint;
-                                double num5 = PointHelper.Distance(list10[0], list10[1], bool_0: true);
+                                double num5 = PointHelper.Distance(list10[0], list10[1], bool0: true);
                                 unitPoint18 = list10[1];
                                 unitPoint19 = unitPoint;
                                 unitPoint20 = list10[0];
@@ -1464,7 +1464,7 @@ namespace SteelsCAM.CadCam
                         camShapeId = string.Empty;
                         leadPoint = new OuterCloseShapeLeadPoint();
                     }
-                    if (!text.Trim().Equals("3"))
+                    if (!text.Trim().Equals("3", StringComparison.Ordinal))
                     {
                         continue;
                     }
@@ -1483,7 +1483,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private void method_4()
+        private static void method_4()
         {
         }
 

@@ -5,13 +5,13 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class PdfImageHelper
+    public static class PdfImageHelper
     {
-        public static UnitPoint GetInnerPointToDrawText(CAMShapeTool camshapeTool_0, out double double_0, out double double_1)
+        public static UnitPoint GetInnerPointToDrawText(CAMShapeTool camshapeTool0, out double double0, out double double1)
         {
-            double_0 = 0.0;
-            double_1 = 0.0;
-            RectangleF boundingBox = camshapeTool_0.BoundingBox;
+            double0 = 0.0;
+            double1 = 0.0;
+            RectangleF boundingBox = camshapeTool0.BoundingBox;
             bool flag;
             UnitPoint unitPoint_;
             UnitPoint unitPoint_2;
@@ -19,26 +19,26 @@ namespace SteelsCAM.CadCam
             {
                 unitPoint_ = new UnitPoint(boundingBox.X - 10.0, boundingBox.Y + boundingBox.Height / 2.0);
                 unitPoint_2 = new UnitPoint(boundingBox.X + boundingBox.Width + 10.0, boundingBox.Y + boundingBox.Height / 2.0);
-                double_1 = boundingBox.Height;
+                double1 = boundingBox.Height;
             }
             else
             {
                 unitPoint_ = new UnitPoint(boundingBox.X + boundingBox.Width / 2.0, boundingBox.Y - 10.0);
                 unitPoint_2 = new UnitPoint(boundingBox.X + boundingBox.Width / 2.0, boundingBox.Y + boundingBox.Height + 10.0);
-                double_0 = boundingBox.Width;
+                double0 = boundingBox.Width;
             }
-            LineTool lineTool = smethod_0(camshapeTool_0, unitPoint_, unitPoint_2);
+            LineTool lineTool = smethod_0(camshapeTool0, unitPoint_, unitPoint_2);
             if (lineTool == null)
             {
                 return UnitPoint.Empty;
             }
             if (flag)
             {
-                double_0 = lineTool.LineParam.Length;
+                double0 = lineTool.LineParam.Length;
             }
             else
             {
-                double_1 = lineTool.LineParam.Length;
+                double1 = lineTool.LineParam.Length;
             }
             return LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
         }

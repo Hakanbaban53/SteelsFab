@@ -157,12 +157,12 @@ namespace SteelsCAM.CadCam
             get => menmDefaultDirection; set => menmDefaultDirection = value;
         }
 
-        public void InitializeSettingsFromDB(int int_0, bool bool_0, bool bool_1)
+        public void InitializeSettingsFromDB(int int0, bool bool0, bool bool1)
         {
-            if (!bool_0)
+            if (!bool0)
             {
                 MaterialLeadSettingsDataProvider materialLeadSettingsDataProvider = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
-                MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingRow = materialLeadSettingsDataProvider.GetMaterialLeadSettingRow(int_0);
+                MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingRow = materialLeadSettingsDataProvider.GetMaterialLeadSettingRow(int0);
                 if (materialLeadSettingRow != null)
                 {
                     if (materialLeadSettingRow.IsCalculatedUsingFormulas)
@@ -186,13 +186,13 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        method_2(int_0, bool_1);
+                        method_2(int0, bool1);
                     }
                 }
                 return;
             }
             MaterialAlternativeLeadSettingsDataProvider materialAlternativeLeadSettingsDataProvider = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
-            MaterialDataSet.MaterialAlternativeLeadSettingsRow materialLeadSettingRow2 = materialAlternativeLeadSettingsDataProvider.GetMaterialLeadSettingRow(int_0);
+            MaterialDataSet.MaterialAlternativeLeadSettingsRow materialLeadSettingRow2 = materialAlternativeLeadSettingsDataProvider.GetMaterialLeadSettingRow(int0);
             if (materialLeadSettingRow2 != null)
             {
                 if (materialLeadSettingRow2.IsCalculatedUsingFormulas)
@@ -216,7 +216,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    method_2(int_0, bool_1);
+                    method_2(int0, bool1);
                 }
             }
         }

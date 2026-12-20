@@ -27,9 +27,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = textMarkParameters_0;
         }
 
-        public static TextMarkTool GetTextmarkShape(TextMarkParameters textMarkParameters_0)
+        public static TextMarkTool GetTextmarkShape(TextMarkParameters textMarkParameters0)
         {
-            return new TextMarkTool(textMarkParameters_0);
+            return new TextMarkTool(textMarkParameters0);
         }
 
         public override void RotateShape(double degree, UnitPoint referencePoint)
@@ -152,7 +152,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
         }
 

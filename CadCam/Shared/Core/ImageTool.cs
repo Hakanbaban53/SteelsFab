@@ -27,14 +27,14 @@ namespace SteelsCAM.CadCam
 
         public override int MaxDrawingPoints => 4;
 
-        public ImageTool(ImageParameter imageParameter_0)
+        public ImageTool(ImageParameter imageParameter0)
         {
-            ShapeParam = imageParameter_0;
+            ShapeParam = imageParameter0;
         }
 
-        public static ImageTool GetImageTool(ImageParameter imageParameter_0)
+        public static ImageTool GetImageTool(ImageParameter imageParameter0)
         {
-            return new ImageTool(imageParameter_0);
+            return new ImageTool(imageParameter0);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -119,14 +119,14 @@ namespace SteelsCAM.CadCam
             ImageParameter.Rotate(degree, referencePoint);
         }
 
-        public void Scale(double double_0, double double_1)
+        public void Scale(double double0, double double1)
         {
-            ImageParameter.Scale(double_0, double_1);
+            ImageParameter.Scale(double0, double1);
         }
 
-        public void Scale(UnitPoint unitPoint_0, double double_0, double double_1)
+        public void Scale(UnitPoint unitPoint0, double double0, double double1)
         {
-            ImageParameter.Scale(unitPoint_0, double_0, double_1);
+            ImageParameter.Scale(unitPoint0, double0, double1);
         }
 
         public override Entity GetDXFEntity()
@@ -134,7 +134,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
         }
 
@@ -209,9 +209,9 @@ namespace SteelsCAM.CadCam
             ImageParameter.ResetOpacity();
         }
 
-        public void UpdateOpacity(double double_0)
+        public void UpdateOpacity(double double0)
         {
-            ImageParameter.UpdateOpacity(double_0);
+            ImageParameter.UpdateOpacity(double0);
         }
 
         public void CommitOpacity()

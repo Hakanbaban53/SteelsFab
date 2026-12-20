@@ -1,12 +1,10 @@
 namespace SteelsCAM.CadCam
 {
-    public class EndPointsInfo(UnitPoint unitPoint_2, UnitPoint unitPoint_3, CommonEnums.eShape eShape_1)
+    public class EndPointsInfo(UnitPoint unitPoint2, UnitPoint unitPoint3, CommonEnums.eShape eShape1)
     {
-        private UnitPoint unitPoint_0 = unitPoint_2;
+        private UnitPoint unitPoint_0 = unitPoint2;
 
-        private UnitPoint unitPoint_1 = unitPoint_3;
-
-        private readonly CommonEnums.eShape eShape_0 = eShape_1;
+        private UnitPoint unitPoint_1 = unitPoint3;
 
         public UnitPoint StartPoint
         {

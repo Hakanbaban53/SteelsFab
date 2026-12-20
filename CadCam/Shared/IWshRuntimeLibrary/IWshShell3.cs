@@ -9,10 +9,10 @@ namespace IWshRuntimeLibrary
     [TypeIdentifier]
     public interface IWshShell3 : IWshShell2, IWshShell
     {
-        void _VtblGap1_4();
+        void VtblGap14();
 
         [DispId(1002)]
         [return: MarshalAs(UnmanagedType.IDispatch)]
-        object CreateShortcut([In][MarshalAs(UnmanagedType.BStr)] string string_0);
+        object CreateShortcut([In][MarshalAs(UnmanagedType.BStr)] string string0);
     }
 }

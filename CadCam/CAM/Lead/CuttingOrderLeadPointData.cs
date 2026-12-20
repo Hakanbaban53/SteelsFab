@@ -22,10 +22,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             set;
         }
 
-        public CuttingOrderLeadPointData(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_1)
+        public CuttingOrderLeadPointData(UnitPoint unitPoint1, CloseShapeTool closeShapeTool1)
         {
-            LeadPoint = unitPoint_1;
-            CloseShape = closeShapeTool_1;
+            LeadPoint = unitPoint1;
+            CloseShape = closeShapeTool1;
         }
     }
 }

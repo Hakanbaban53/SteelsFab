@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam
         {
             if (UsedPortionInfo != null)
             {
-                _ = UsedPortionInfo.Remove();
+                _ = StockUsedPortionInfo.Remove();
             }
             return base.Delete();
         }
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam
                 return weight;
             }
             MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
-            double num = (MeasurementUnit != CommonEnums.eMeasurementUnit.INCH) ? materialMasterDataProvider.GetMaterialDensityMm(MaterialId) : materialMasterDataProvider.GetMaterialDensityInch(MaterialId);
+            double num = (MeasurementUnit != CommonEnums.eMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId);
             List<IDrawObject> list = [.. (IEnumerable<IDrawObject>)UsedPortionInfo.UsedSheetPoints.Select(list_1 => PolyLineTool.GetPolyLine(new PolyLineParameter([.. list_1])))];
             List<IDrawObject> list2 = [];
             foreach (IDrawObject item in list)

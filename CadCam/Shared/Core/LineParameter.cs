@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Line")]
         public double Length
         {
-            get => PointHelper.Distance(StartPoint, EndPoint, bool_0: true).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(Angle), value, bool_0: false);
+            get => PointHelper.Distance(StartPoint, EndPoint, bool0: true).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(Angle), value, bool0: false);
         }
 
         [LocalizedDisplayName("Angle")]
@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("Angle")]
         public double Angle
         {
-            get => LineHelper.LineAngle(StartPoint, EndPoint).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(value), Length, bool_0: false);
+            get => LineHelper.LineAngle(StartPoint, EndPoint).RoundToSmallPrecision(); set => EndPoint = HitUtil.LineEndpointFloating(StartPoint, ConversionHelper.DegressToRadians(value), Length, bool0: false);
         }
 
         [LocCategory("Points")]
@@ -102,9 +102,9 @@ namespace SteelsCAM.CadCam
             return lineParameter;
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
-            if (pointtochange == 0)
+            if (pointToChange == 0)
             {
                 StartPoint = new UnitPoint(point.X, point.Y);
             }
@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam
 
         public void ExtendLineToPoint(UnitPoint newpoint)
         {
-            UnitPoint unitPoint = LineHelper.NearestPointOnLine(StartPoint, EndPoint, newpoint, bool_0: true);
+            UnitPoint unitPoint = LineHelper.NearestPointOnLine(StartPoint, EndPoint, newpoint, bool0: true);
             if (PointHelper.Distance(unitPoint, StartPoint) < PointHelper.Distance(unitPoint, EndPoint))
             {
                 StartPoint = unitPoint;
@@ -138,7 +138,7 @@ namespace SteelsCAM.CadCam
 
         public void ExtendLineToPoint(UnitPoint newpoint, bool extendToStartPoint)
         {
-            UnitPoint unitPoint = LineHelper.NearestPointOnLine(StartPoint, EndPoint, newpoint, bool_0: true);
+            UnitPoint unitPoint = LineHelper.NearestPointOnLine(StartPoint, EndPoint, newpoint, bool0: true);
             if (extendToStartPoint)
             {
                 StartPoint = unitPoint;

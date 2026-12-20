@@ -54,12 +54,12 @@ namespace SteelsCAM.CadCam
             StartPoint = new UnitPoint(0.0, 0.0);
         }
 
-        public RectangleWithWidthHeight(UnitPoint unitPoint_1)
+        public RectangleWithWidthHeight(UnitPoint unitPoint1)
         {
             Height = 100.0;
             Width = 100.0;
             Angle = 0.0;
-            StartPoint = unitPoint_1;
+            StartPoint = unitPoint1;
         }
     }
 }

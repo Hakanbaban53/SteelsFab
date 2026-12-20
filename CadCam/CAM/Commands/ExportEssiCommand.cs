@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam.Command
 
         public ExportEssiCommand()
         {
-            CurrentFileExtension = ".MPG".ToLower()[1..];
+            CurrentFileExtension = ".MPG".ToLower(CultureInfo.CurrentCulture)[1..];
         }
 
         public override void Execute()
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return;
                 }
-                if (!camCanvas.FileName.Equals(camCanvas.GetUIMessage("DEFAULT_FILE_NAME")))
+                if (!camCanvas.FileName.Equals(camCanvas.GetUIMessage("DEFAULT_FILE_NAME"), StringComparison.Ordinal))
                 {
                     string text = Path.GetExtension(camCanvas.FileName).ToUpperInvariant();
                     if (text == camCanvas.GetUIMessage("ESSI_FILE_EXT"))
@@ -98,12 +98,12 @@ namespace SteelsCAM.CadCam.Command
             _ = configuration.PdfExportSettings.FileNamePrefix;
             string exportDirectory = ExportDirectory;
             string exportFileNameOnly = ExportFileNameOnly;
-            StockHelper.UpdateSheetStock(camCanvas, bool_0: false);
+            StockHelper.UpdateSheetStock(camCanvas, bool0: false);
             List<string> list = method_4(exportFileNameOnly);
             if (!list.All(string_4 => string.IsNullOrEmpty(string_4)))
             {
                 camCanvas.DataModel.RemoveSelectedObjects();
-                camCanvas.SetFitToScreen();
+                CamCanvas.SetFitToScreen();
                 string name = camCanvas.SelectedPanel.Name;
                 exportFileNameOnly = list.First(string_4 => !string.IsNullOrEmpty(string_4));
                 string text = Path.Combine(exportDirectory, FileManager.GetFileNameWithoutExtension(exportFileNameOnly) + ".pdf");
@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.Command
             configuration_0.RoundESSI = false;
             _ = configuration_0.PdfExportSettings.FileNamePrefix;
             string fileNameSuggestion = FileManager.GetFileNameSuggestion(configuration_0, CommonEnums.FileExtension.ESSI);
-            _ = fileNameSuggestion.ToUpper().Equals(string_5.Trim().ToUpper());
+            _ = fileNameSuggestion.ToUpper(CultureInfo.CurrentCulture).Equals(string_5.Trim().ToUpper(CultureInfo.CurrentCulture), StringComparison.Ordinal);
             string[] string_6 = new string[camCanvas.MultiSheetFileNames.Count];
             string string_7 = string.Empty;
             SheetHelper.ExecuteOnSheetsInSquence(camCanvas, (wpfcamCanvas_0, sheetInfo_0, int_0, bool_0) =>
@@ -143,7 +143,7 @@ namespace SteelsCAM.CadCam.Command
                     SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
                     camCanvas.RebuildCanvasGeometry();
                 }
-                string_7 = GenerateFileNameToSave(wpfcamCanvas_0, string_5, int_0, bool_0, CurrentFileExtension.ToLower(), sheetInfo_0);
+                string_7 = GenerateFileNameToSave(wpfcamCanvas_0, string_5, int_0, bool_0, CurrentFileExtension.ToLower(CultureInfo.CurrentCulture), sheetInfo_0);
                 if (!string.IsNullOrEmpty(string_7))
                 {
                     ExportDirectory = Path.GetDirectoryName(string_7);
@@ -162,8 +162,8 @@ namespace SteelsCAM.CadCam.Command
                 wpfcamCanvas_0.ClearAll();
                 SheetHelper.LoadCanvasFromSheetInfo(sheetInfo_0, wpfcamCanvas_0);
                 camCanvas.RebuildCanvasGeometry();
-            }, bool_0: true);
-            UpdateFileCounterV7(string_7, string_6.Length, configuration_0, bool_4: false);
+            }, bool0: true);
+            UpdateFileCounterV7(string_7, string_6.Length, configuration_0, bool4: false);
             Configuration.Save(configuration_0);
             Configuration.ReadAndUpdateLastJobConfig();
             return [.. string_6];
@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.Command
             generateEssiCommandV.GenerateEssiCodeAsPerV6OrV7(string_4);
         }
 
-        public void GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(string string_4)
+        public void GenerateEssiCodeWithLeadInLeadOutWithOriginalShapesExtended(string string4)
         {
             camCanvas ??= (CamCanvas)CurrentCanvas;
             if (camCanvas.ToolPath.Count <= 0 || camCanvas.CurrentSheetReplicateCount == 0)
@@ -446,8 +446,8 @@ namespace SteelsCAM.CadCam.Command
                 }
                 _ = stringBuilder.AppendLine("8");
             }
-            using Stream stream = new FileStream(string_4, FileMode.Create);
-            if (File.Exists(string_4))
+            using Stream stream = new FileStream(string4, FileMode.Create);
+            if (File.Exists(string4))
             {
                 using StreamWriter streamWriter = new(stream);
                 streamWriter.Write(stringBuilder.ToString());
@@ -582,7 +582,7 @@ namespace SteelsCAM.CadCam.Command
                 string text6 = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
                 string text7 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
                 string text5 = "#" + text6 + text7.ToString();
-                return !(text5 == string.Empty) ? text + text5 : text5;
+                return !(string.IsNullOrEmpty(text5)) ? text + text5 : text5;
             }
             return string.Empty;
         }
@@ -613,20 +613,20 @@ namespace SteelsCAM.CadCam.Command
                 string text3 = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
                 string text4 = (num3 >= 0.0) ? ("+" + num3) : num3.ToString();
                 string text2 = "#" + text3 + text4.ToString();
-                return !(text2 == string.Empty) ? text + text2 : text2;
+                return !(string.IsNullOrEmpty(text2)) ? text + text2 : text2;
             }
             return string.Empty;
         }
 
-        public void GenerateEssiCodeAsPerV6OrV7(string string_4)
+        public void GenerateEssiCodeAsPerV6OrV7(string string4)
         {
             if (method_31())
             {
-                method_8(string_4);
+                method_8(string4);
             }
             else
             {
-                method_20(string_4);
+                method_20(string4);
             }
         }
 
@@ -648,12 +648,12 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public double GetBevelCuttingSpeedForSide(double double_0, Configuration configuration_0)
+        public double GetBevelCuttingSpeedForSide(double double0, Configuration configuration0)
         {
             if (MaterialThicknessDetails != null && MaterialThicknessDetails.Rows.Count != 0)
             {
-                DataRow[] array = MaterialThicknessDetails.Select("Thickness >= " + double_0.ToString(CultureInfo.InvariantCulture));
-                return array != null && array.Count() != 0
+                DataRow[] array = MaterialThicknessDetails.Select("Thickness >= " + double0.ToString(CultureInfo.InvariantCulture));
+                return array != null && array.Length != 0
                     ? array.First()["CuttingSpeed"].ConvertToDoubleSafe()
                     : MaterialThicknessDetails.Rows[^1]["CuttingSpeed"].ConvertToDoubleSafe();
             }
@@ -2574,12 +2574,12 @@ namespace SteelsCAM.CadCam.Command
             method_26(string_4, stringBuilder_3);
         }
 
-        public void TestsimulationFile(string string_4)
+        public void TestsimulationFile(string string4)
         {
             try
             {
                 StringBuilder stringBuilder = new();
-                using (StreamReader streamReader = new(string_4))
+                using (StreamReader streamReader = new(string4))
                 {
                     _ = stringBuilder.Append(streamReader.ReadToEnd());
                 }
@@ -2589,8 +2589,8 @@ namespace SteelsCAM.CadCam.Command
                 list_ = method_11(list_);
                 string value = string.Join(Environment.NewLine, list_.ToArray());
                 StringBuilder stringBuilder_ = new(value);
-                string directoryName = Path.GetDirectoryName(string_4);
-                string path = Path.GetFileNameWithoutExtension(string_4) + "_Modified_" + DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff") + ".mpg";
+                string directoryName = Path.GetDirectoryName(string4);
+                string path = Path.GetFileNameWithoutExtension(string4) + "_Modified_" + DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff") + ".mpg";
                 string text = Path.Combine(directoryName, path);
                 method_26(text, stringBuilder_);
                 _ = Common.ShowMessage(string.Format(Localization.LocalizedText.Get("Diagnostics.SavedFile"), text));
@@ -2601,7 +2601,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<string> method_11(List<string> list_0)
+        private static List<string> method_11(List<string> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -2615,7 +2615,7 @@ namespace SteelsCAM.CadCam.Command
                     string text = list_0[i];
                     double result = 0.0;
                     double result2 = 0.0;
-                    if (text.Contains("#"))
+                    if (text.Contains('#'))
                     {
                         string[] array = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
                         if (array.Length <= 1)
@@ -2655,7 +2655,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<string> method_12(StringBuilder stringBuilder_0)
+        private static List<string> method_12(StringBuilder stringBuilder_0)
         {
             List<string> list = stringBuilder_0.ToList();
             if (list.IsNullOrEmpty())
@@ -2666,7 +2666,7 @@ namespace SteelsCAM.CadCam.Command
             for (int i = 0; i < list.Count; i++)
             {
                 string text = list[i];
-                if (text.Contains("#"))
+                if (text.Contains('#'))
                 {
                     string[] array = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
                     double num;
@@ -2692,7 +2692,7 @@ namespace SteelsCAM.CadCam.Command
             return list2;
         }
 
-        private List<string> method_13(List<string> list_0)
+        private static List<string> method_13(List<string> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -2707,7 +2707,7 @@ namespace SteelsCAM.CadCam.Command
                     string text = list_0[i];
                     double result = 0.0;
                     double result2 = 0.0;
-                    if (text.Contains("#"))
+                    if (text.Contains('#'))
                     {
                         string[] array = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
                         if (array.Length <= 1)
@@ -2817,7 +2817,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         break;
                     }
-                    if (!text.Contains("#"))
+                    if (!text.Contains('#'))
                     {
                         continue;
                     }
@@ -2873,7 +2873,7 @@ namespace SteelsCAM.CadCam.Command
             return list2;
         }
 
-        private void method_15(List<string> list_0, CAngleData cangleData_0)
+        private static void method_15(List<string> list_0, CAngleData cangleData_0)
         {
             int index = cangleData_0.Index;
             if (index != -1)
@@ -2900,7 +2900,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private CAngleData method_16(List<string> list_0, int int_1)
+        private static CAngleData method_16(List<string> list_0, int int_1)
         {
             CAngleData cAngleData = new()
             {
@@ -2923,7 +2923,7 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     }
                     text = list_0[num];
-                    if (text.Contains("#"))
+                    if (text.Contains('#'))
                     {
                         string[] array = text.Split(['#'], StringSplitOptions.RemoveEmptyEntries);
                         if (array.Length > 1)
@@ -3511,7 +3511,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private string method_22(IDrawObject idrawObject_0)
+        private static string method_22(IDrawObject idrawObject_0)
         {
             int num = 0;
             double num2 = BevelDAngleRange.ValidateDAngle(idrawObject_0.ShapeParam.DAngle);
@@ -3538,7 +3538,7 @@ namespace SteelsCAM.CadCam.Command
             _ = stringBuilder_0.AppendLine("4");
         }
 
-        private void method_25(StringBuilder stringBuilder_0, StringBuilder stringBuilder_1, StringBuilder stringBuilder_2, StringBuilder stringBuilder_3)
+        private static void method_25(StringBuilder stringBuilder_0, StringBuilder stringBuilder_1, StringBuilder stringBuilder_2, StringBuilder stringBuilder_3)
         {
             if (stringBuilder_1.IsNullOrEmpty())
             {
@@ -3560,7 +3560,7 @@ namespace SteelsCAM.CadCam.Command
             _ = stringBuilder_1.Clear();
         }
 
-        private void method_26(string string_4, StringBuilder stringBuilder_0)
+        private static void method_26(string string_4, StringBuilder stringBuilder_0)
         {
             if (string.IsNullOrEmpty(string_4) || stringBuilder_0.IsNullOrEmpty())
             {
@@ -3722,7 +3722,7 @@ namespace SteelsCAM.CadCam.Command
                     string text4 = (num2 >= 0.0) ? ("+" + num2) : num2.ToString();
                     text2 = "#" + text3 + text4.ToString();
                 }
-                return !(text2 == string.Empty) ? text + text2 : text2;
+                return !(string.IsNullOrEmpty(text2)) ? text + text2 : text2;
             }
             return string.Empty;
         }
@@ -3965,7 +3965,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_30(IDrawObject idrawObject_0)
+        private static bool method_30(IDrawObject idrawObject_0)
         {
             if (idrawObject_0 == null)
             {

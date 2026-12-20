@@ -5,13 +5,13 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public abstract class CadMarkingCommand(MarkingCommandArgs markingCommandArgs_0) : MarkingCommand(markingCommandArgs_0)
+    public abstract class CadMarkingCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
     {
-        protected List<CircleTool> GetDistinctCircles(List<CircleTool> list_0)
+        protected List<CircleTool> GetDistinctCircles(List<CircleTool> list0)
         {
             List<CircleTool> list = [];
             List<UnitPoint> list2 = [];
-            using IEnumerator<CircleTool> enumerator = list_0.OrderByDescending(circleTool_0 => circleTool_0.CircleParam.Radius).GetEnumerator();
+            using IEnumerator<CircleTool> enumerator = list0.OrderByDescending(circleTool_0 => circleTool_0.CircleParam.Radius).GetEnumerator();
             while (enumerator.MoveNext())
             {
                 CircleTool circle = enumerator.Current;
@@ -25,35 +25,35 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool_0, List<LineTool> list_0)
+        protected List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool0, List<LineTool> list0)
         {
-            return list_0.IsNullOrEmpty() ? null : [.. list_0.Where((LineTool lineTool_0) => IsLineBelongToCircle(lineTool_0, circleTool_0))];
+            return list0.IsNullOrEmpty() ? null : [.. list0.Where((LineTool lineTool_0) => IsLineBelongToCircle(lineTool_0, circleTool0))];
         }
 
-        protected bool IsLineBelongToCircle(LineTool lineTool_1, CircleTool circleTool_0)
+        protected bool IsLineBelongToCircle(LineTool lineTool1, CircleTool circleTool0)
         {
-            double double_ = circleTool_0.CircleParam.Radius * 2.0;
-            if (!IsMatching(lineTool_1.LineParam.Length, double_))
+            double double_ = circleTool0.CircleParam.Radius * 2.0;
+            if (!IsMatching(lineTool1.LineParam.Length, double_))
             {
                 return false;
             }
-            UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint);
-            return IsMatching(unitPoint_, circleTool_0.CircleParam.CenterPoint);
+            UnitPoint unitPoint_ = LineHelper.LineMidpointWhole(lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint);
+            return IsMatching(unitPoint_, circleTool0.CircleParam.CenterPoint);
         }
 
-        protected bool IsSmallerThan(double double_0, double double_1)
+        protected static bool IsSmallerThan(double double0, double double1)
         {
-            return double_0.LessThanInPrecision(double_1, 2);
+            return double0.LessThanInPrecision(double1, 2);
         }
 
-        protected bool IsMatching(double double_0, double double_1)
+        protected static bool IsMatching(double double0, double double1)
         {
-            return double_0.EqualsInPrecision(double_1, 2.0);
+            return double0.EqualsInPrecision(double1, 2.0);
         }
 
-        protected bool IsMatching(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        protected static bool IsMatching(UnitPoint unitPoint1, UnitPoint unitPoint2)
         {
-            return unitPoint_1.IsConnected(unitPoint_2, 0.001);
+            return unitPoint1.IsConnected(unitPoint2, 0.001);
         }
     }
 }

@@ -2,7 +2,7 @@ using SteelsCAM.CadCam;
 
 namespace DXFLibrary
 {
-    public class SeqEnd(string string_3) : Entity(CommonEnums.eDXFSections.SEQEND.ToString(), string_3)
+    public class SeqEnd(string string3) : Entity(CommonEnums.eDXFSections.SEQEND.ToString(), string3)
     {
     }
 }

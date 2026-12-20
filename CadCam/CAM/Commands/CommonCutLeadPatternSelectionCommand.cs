@@ -71,9 +71,9 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
         }
 
-        public void ModifyCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended_1)
+        public void ModifyCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended1)
         {
-            ShowCommandStatus(commandStatusExtended_1);
+            ShowCommandStatus(commandStatusExtended1);
         }
     }
 }

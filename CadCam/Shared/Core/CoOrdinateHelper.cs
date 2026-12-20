@@ -47,9 +47,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public CoOrdinateHelper(CommonCanvas wpfcommonCanvas_1)
+        public CoOrdinateHelper(CommonCanvas wpfcommonCanvas1)
         {
-            CurrentCanvas = wpfcommonCanvas_1;
+            CurrentCanvas = wpfcommonCanvas1;
         }
 
         public void ZoomIn()
@@ -91,17 +91,17 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public void ZoomPercentage(int int_1)
+        public void ZoomPercentage(int int1)
         {
             RectangleF viewRectangle = GetViewRectangle();
-            double double_ = 100.0 / int_1 - double_0;
-            double_0 = 100.0 / int_1;
+            double double_ = 100.0 / int1 - double_0;
+            double_0 = 100.0 / int1;
             method_0();
         }
 
-        public void ZoomBy(double double_2)
+        public void ZoomBy(double double2)
         {
-            double_0 += double_2;
+            double_0 += double2;
             if (double_0 <= 0.20000000298023224)
             {
                 double_0 = 0.20000000298023224;
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private void method_0()
+        private static void method_0()
         {
         }
 
@@ -124,20 +124,20 @@ namespace SteelsCAM.CadCam
             pointF_1 = new PointF(0.0, 0.0);
         }
 
-        public double ToUnitX(double double_2)
+        public double ToUnitX(double double2)
         {
-            return double_2 * double_0;
+            return double2 * double_0;
         }
 
-        public double ToUnitY(double double_2)
+        public double ToUnitY(double double2)
         {
-            return double_2 * double_0;
+            return double2 * double_0;
         }
 
-        public UnitPoint ToUnit(PointF pointF_2)
+        public static UnitPoint ToUnit(PointF pointF2)
         {
-            double x = pointF_2.X;
-            double num = 0.0 - pointF_2.Y;
+            double x = pointF2.X;
+            double num = 0.0 - pointF2.Y;
             return new UnitPoint(x, num);
         }
 
@@ -146,38 +146,38 @@ namespace SteelsCAM.CadCam
             return new RectangleF(ToUnit(rectangleF_0.Location).Point, new SizeF(ToUnitX(rectangleF_0.Size.Width), 0.0 - ToUnitY(rectangleF_0.Size.Height)));
         }
 
-        public void SetInitialRectangle(RectangleF rectangleF_2)
+        public void SetInitialRectangle(RectangleF rectangleF2)
         {
-            rectangleF_0 = rectangleF_2;
+            rectangleF_0 = rectangleF2;
         }
 
-        public void SetUnitRectangle(RectangleF rectangleF_2)
+        public void SetUnitRectangle(RectangleF rectangleF2)
         {
-            if (rectangleF_2.IsEmpty)
+            if (rectangleF2.IsEmpty)
             {
-                rectangleF_2 = rectangleF_0;
+                rectangleF2 = rectangleF_0;
             }
             PointF pointF = default;
             SizeF sizeF_ = default;
-            if (rectangleF_2.Left > rectangleF_2.Right)
+            if (rectangleF2.Left > rectangleF2.Right)
             {
-                pointF.X = rectangleF_2.Right;
-                sizeF_.Width = rectangleF_2.Left - rectangleF_2.Right;
+                pointF.X = rectangleF2.Right;
+                sizeF_.Width = rectangleF2.Left - rectangleF2.Right;
             }
             else
             {
-                pointF.X = rectangleF_2.Left;
-                sizeF_.Width = rectangleF_2.Right - rectangleF_2.Left;
+                pointF.X = rectangleF2.Left;
+                sizeF_.Width = rectangleF2.Right - rectangleF2.Left;
             }
-            if (rectangleF_2.Top > rectangleF_2.Bottom)
+            if (rectangleF2.Top > rectangleF2.Bottom)
             {
-                pointF.Y = rectangleF_2.Top;
-                sizeF_.Height = rectangleF_2.Top - rectangleF_2.Bottom;
+                pointF.Y = rectangleF2.Top;
+                sizeF_.Height = rectangleF2.Top - rectangleF2.Bottom;
             }
             else
             {
-                pointF.Y = rectangleF_2.Bottom;
-                sizeF_.Height = rectangleF_2.Top - rectangleF_2.Bottom;
+                pointF.Y = rectangleF2.Bottom;
+                sizeF_.Height = rectangleF2.Top - rectangleF2.Bottom;
             }
             rectangleF_1 = new RectangleF(pointF, sizeF_);
             UnitPerPixel = 0.0;
@@ -195,38 +195,38 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public void SetUnitRectangle(RectangleF rectangleF_2, int int_1, int int_2)
+        public void SetUnitRectangle(RectangleF rectangleF2, int int1, int int2)
         {
-            if (rectangleF_2.IsEmpty)
+            if (rectangleF2.IsEmpty)
             {
-                rectangleF_2 = rectangleF_0;
+                rectangleF2 = rectangleF_0;
             }
             PointF pointF = default;
             SizeF sizeF_ = default;
-            if (rectangleF_2.Left > rectangleF_2.Right)
+            if (rectangleF2.Left > rectangleF2.Right)
             {
-                pointF.X = rectangleF_2.Right;
-                sizeF_.Width = rectangleF_2.Left - rectangleF_2.Right;
+                pointF.X = rectangleF2.Right;
+                sizeF_.Width = rectangleF2.Left - rectangleF2.Right;
             }
             else
             {
-                pointF.X = rectangleF_2.Left;
-                sizeF_.Width = rectangleF_2.Right - rectangleF_2.Left;
+                pointF.X = rectangleF2.Left;
+                sizeF_.Width = rectangleF2.Right - rectangleF2.Left;
             }
-            if (rectangleF_2.Top > rectangleF_2.Bottom)
+            if (rectangleF2.Top > rectangleF2.Bottom)
             {
-                pointF.Y = rectangleF_2.Top;
-                sizeF_.Height = rectangleF_2.Top - rectangleF_2.Bottom;
+                pointF.Y = rectangleF2.Top;
+                sizeF_.Height = rectangleF2.Top - rectangleF2.Bottom;
             }
             else
             {
-                pointF.Y = rectangleF_2.Bottom;
-                sizeF_.Height = rectangleF_2.Top - rectangleF_2.Bottom;
+                pointF.Y = rectangleF2.Bottom;
+                sizeF_.Height = rectangleF2.Top - rectangleF2.Bottom;
             }
             rectangleF_1 = new RectangleF(pointF, sizeF_);
             UnitPerPixel = 0.0;
-            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, int_2));
-            double num2 = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, int_1));
+            double num = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Width, int2));
+            double num2 = Math.Abs(GeometryMath.SafeRatio(rectangleF_1.Height, int1));
             if (num > num2)
             {
                 UnitPerPixel = num;

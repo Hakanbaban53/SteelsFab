@@ -32,10 +32,10 @@ namespace SteelsCAM.CadCam.Command
             CaptureSnapPoint = true;
         }
 
-        public DrawCommand(UcDrawingInputControlBase ucDrawingInputControlBase_1)
+        public DrawCommand(UcDrawingInputControlBase ucDrawingInputControlBase1)
         {
             CaptureSnapPoint = true;
-            ucDrawingInputControlBase_0 = ucDrawingInputControlBase_1;
+            ucDrawingInputControlBase_0 = ucDrawingInputControlBase1;
         }
 
         public override void Execute()
@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public override void Execute(UnitPoint mousePoint, List<IDrawObject> HitList, CommandEnums.CommandSenderType commandSenderType)
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
         {
             if (CanExecute())
             {
@@ -443,17 +443,17 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (!unitPoint_2.IsEmpty)
                 {
-                    UpdateGuideLine(bool_3: true, unitPoint_);
-                    UpdateGuideLine(bool_3: false, unitPoint_2);
+                    UpdateGuideLine(bool3: true, unitPoint_);
+                    UpdateGuideLine(bool3: false, unitPoint_2);
                 }
                 else
                 {
-                    UpdateGuideLine(bool_3: true, unitPoint_);
+                    UpdateGuideLine(bool3: true, unitPoint_);
                 }
             }
             else if (!unitPoint_2.IsEmpty)
             {
-                UpdateGuideLine(bool_3: false, unitPoint_2);
+                UpdateGuideLine(bool3: false, unitPoint_2);
             }
         }
 
@@ -1274,7 +1274,7 @@ namespace SteelsCAM.CadCam.Command
                 radiusSlotInputOpen = true;
                 try
                 {
-                    await present(form);
+                    await present(form).ConfigureAwait(false);
                 }
                 finally
                 {

@@ -35,5 +35,15 @@ namespace SteelsCAM.CadCam
             _ = float.TryParse(s2, NumberStyles.Any, CultureInfo.InvariantCulture, out float result2);
             return new SizeF(result, result2);
         }
+
+        public SizeSurrogate ToSizeSurrogate()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public SizeF ToSizeF()
+        {
+            throw new System.NotImplementedException();
+        }
     }
 }

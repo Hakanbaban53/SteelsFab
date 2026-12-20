@@ -41,11 +41,11 @@ namespace SteelsCAM.CadCam.Command
             CAMShapeTool cAMShapeTool = method_1(CurrentCanvas, unitPoint_1, out ConnectionData connectionData_);
             if (connectionData_ == null)
             {
-                DeletePartConnectionCommand_old deletePartConnectionCommand_old = new()
+                DeletePartConnectionCommandOld deletePartConnectionCommand_old = new()
                 {
                     CurrentCanvas = CurrentCanvas
                 };
-                DeletePartConnectionCommand_old deletePartConnectionCommand_old2 = deletePartConnectionCommand_old;
+                DeletePartConnectionCommandOld deletePartConnectionCommand_old2 = deletePartConnectionCommand_old;
                 deletePartConnectionCommand_old2.Execute(unitPoint_1, CommandEnums.CommandSenderType.MouseDown);
                 return;
             }
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private CAMShapeTool method_1(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1, out ConnectionData connectionData_0)
+        private static CAMShapeTool method_1(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1, out ConnectionData connectionData_0)
         {
             connectionData_0 = null;
             if (wpfcommonCanvas_1 is not CamCanvas wPFCamCanvas)
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.Command
                 List<LineTool> list_ = [.. cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.SelectMany(method_7)];
                 ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(cAMShapeTool, participantCamShapes, list_, camCanvas);
                 connectedPartInfo_0.NestedParts = 1;
-                camCanvas.Dispatcher.EnsureUIThread(() =>
+                CommonCanvas.Dispatcher.EnsureUIThread(() =>
                 {
                     camCanvas.PartsCollection.Add(connectedPartInfo_0);
                 });

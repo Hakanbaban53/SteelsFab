@@ -14,16 +14,16 @@ namespace SteelsCAM.CadCam.UndoRedo
         [ProtoMember(2, AsReference = true)]
         private readonly ICanvasLayer _canvasLayer;
 
-        public UndoRedoRemoveDimension(ICanvasLayer icanvasLayer_0, List<IDrawObject> list_0)
+        public UndoRedoRemoveDimension(ICanvasLayer icanvasLayer0, List<IDrawObject> list0)
         {
-            _canvasLayer = icanvasLayer_0;
-            _dimensionObjects = [.. list_0];
+            _canvasLayer = icanvasLayer0;
+            _dimensionObjects = [.. list0];
         }
 
-        public UndoRedoRemoveDimension(ICanvasLayer icanvasLayer_0, IDrawObject idrawObject_0)
+        public UndoRedoRemoveDimension(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)
         {
-            _canvasLayer = icanvasLayer_0;
-            _dimensionObjects = [.. new List<IDrawObject> { idrawObject_0 }];
+            _canvasLayer = icanvasLayer0;
+            _dimensionObjects = [.. new List<IDrawObject> { idrawObject0 }];
         }
 
         private bool method_0(IModel imodel_0)

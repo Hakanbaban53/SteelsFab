@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.Scene3D;
 
 namespace SteelsCAM.Simulator
 {
-    public partial class SimulationViewport : UserControl
+    internal partial class SimulationViewport : UserControl
     {
         public SimulationViewport()
         {

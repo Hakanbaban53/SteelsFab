@@ -137,23 +137,23 @@ namespace SteelsCAM.CadCam
             return [.. SheetDrawObjs];
         }
 
-        public bool Save()
+        public static bool Save()
         {
             return true;
         }
 
-        public bool Remove()
+        public static bool Remove()
         {
             return true;
         }
 
-        public static StockUsedPortionInfo CreateNew(List<IDrawObject> list_2, List<List<UnitPoint>> list_3)
+        public static StockUsedPortionInfo CreateNew(List<IDrawObject> list2, List<List<UnitPoint>> list3)
         {
             StockUsedPortionInfo stockUsedPortionInfo = new()
             {
-                list_0 = [.. list_2]
+                list_0 = [.. list2]
             };
-            stockUsedPortionInfo.UsedSheetPoints.AddRange(list_3);
+            stockUsedPortionInfo.UsedSheetPoints.AddRange(list3);
             return stockUsedPortionInfo;
         }
 

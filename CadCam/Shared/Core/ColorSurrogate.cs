@@ -29,5 +29,15 @@ namespace SteelsCAM.CadCam
         {
             return Color.FromName(colorSurrogate_0.ColorValue);
         }
+
+        public ColorSurrogate ToColorSurrogate()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public Color ToColor()
+        {
+            throw new System.NotImplementedException();
+        }
     }
 }

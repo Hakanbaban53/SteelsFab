@@ -10,9 +10,6 @@ namespace SteelsCAM.CadCam.CAM.Sheets
     [Serializable]
     public partial class SheetInfo
     {
-        [ProtoMember(18, AsReference = true)]
-        private Collection<LeadPoint> Proto_ToolPath;
-
         [ProtoMember(12, AsReference = true)]
         public RemnantTool RemnantTool { get; set; }
 
@@ -51,12 +48,12 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             return DimensionLayer != null ? [.. DimensionLayer.Objects.OfType<CompositeDimensionTool>()] : null;
         }
 
-        public void AddRemnants(List<RemnantTool> list_0)
+        public void AddRemnants(List<RemnantTool> list0)
         {
-            if (list_0 != null)
+            if (list0 != null)
             {
                 RemnantTools ??= [];
-                RemnantTools.AddRange(list_0);
+                RemnantTools.AddRange(list0);
             }
         }
 

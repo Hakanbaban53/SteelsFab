@@ -143,7 +143,7 @@ namespace SteelsCAM.CadCam.Command
                     list4 = MicroJointHelper.DeleteMicroJoints(list4, closeShapeTool_0.IsOuterShape, int_);
                 }
                 list3.Add(new Class1132(item, closeShapeTool_0, list4, list_));
-                if (list5.Any())
+                if (list5.Count != 0)
                 {
                     item.InvalidateOverlayGeometry();
                     item.SetDirtyFlagOn();

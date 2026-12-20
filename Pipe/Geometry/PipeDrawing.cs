@@ -139,14 +139,14 @@ namespace SteelsCAM.Pipe
                         break;
                     }
                 case 2:
-                    calculator.CalculateCylinder(values[1], values[2], geometry[0], indices[0]);
+                    PipeCalculations.CalculateCylinder(values[1], values[2], geometry[0], indices[0]);
                     break;
                 case 3:
-                    calculator.CalculateMultiPieceElbow(values[1], values[2], values[3], values[4], values[5], values[6],
+                    PipeCalculations.CalculateMultiPieceElbow(values[1], values[2], values[3], values[4], values[5], values[6],
                         geometry[0], indices[0], geometry[1], indices[1], geometry[2], indices[2]);
                     break;
                 case 4:
-                    calculator.CalculateYConnection(values[1], values[2], values[4], values[3], values[5], values[6],
+                    PipeCalculations.CalculateYConnection(values[1], values[2], values[4], values[3], values[5], values[6],
                         geometry[0], indices[0], geometry[1], indices[1], geometry[2], indices[2]);
                     break;
                 case 5:
@@ -180,7 +180,7 @@ namespace SteelsCAM.Pipe
                         values[7], values[8], values[9], geometry[0], indices[0], geometry[1], indices[1], geometry[2], indices[2], geometry[3], indices[3]);
                     break;
                 case 9:
-                    calculator.CalculateVesselWithRadialBranches(values[1], values[2], values[16], radialBranches, geometry, indices);
+                    PipeCalculations.CalculateVesselWithRadialBranches(values[1], values[2], values[16], radialBranches, geometry, indices);
                     break;
                 case 10:
                     calculator.CalculateExpertPipeConnection(values[1], values[2], expertBranches, geometry, indices);

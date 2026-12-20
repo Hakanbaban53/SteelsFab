@@ -24,9 +24,9 @@ namespace SteelsCAM.CadCam
 
         public override bool IsCloseShape => true;
 
-        public static CircleTool GetCircle(CircleParameter circleParameter_0)
+        public static CircleTool GetCircle(CircleParameter circleParameter0)
         {
-            return new CircleTool(circleParameter_0);
+            return new CircleTool(circleParameter0);
         }
 
         private CircleTool(CircleParameter circleParameter_0)
@@ -100,23 +100,23 @@ namespace SteelsCAM.CadCam
             return new DXFLibrary.Circle(CircleParam.CenterPoint.XWhole, CircleParam.CenterPoint.YWhole, CircleParam.Radius, "0", OperationMode.ToColorCode());
         }
 
-        public override void GetGCodeEntity(StreamWriter streamWriter, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             UnitPoint unitPoint_ = CircleParam.AnglePoint(0.0);
             UnitPoint unitPoint_2 = CircleParam.AnglePoint(90.0);
             UnitPoint unitPoint_3 = CircleParam.AnglePoint(180.0);
             UnitPoint unitPoint_4 = CircleParam.AnglePoint(270.0);
-            streamWriter.WriteGcodeLine("G00 X" + Convert.ToDouble(CircleParam.CenterPoint.X) + " Y" + Convert.ToSingle(CircleParam.CenterPoint.Y));
-            streamWriter.WriteGcodeLine("G00 X" + Convert.ToDouble(unitPoint_4.X) + " Y" + Convert.ToSingle(unitPoint_4.Y));
+            sr.WriteGcodeLine("G00 X" + Convert.ToDouble(CircleParam.CenterPoint.X) + " Y" + Convert.ToSingle(CircleParam.CenterPoint.Y));
+            sr.WriteGcodeLine("G00 X" + Convert.ToDouble(unitPoint_4.X) + " Y" + Convert.ToSingle(unitPoint_4.Y));
             UnitPoint unitPoint = CircleParam.CenterPoint.Subtract(unitPoint_4);
-            streamWriter.WriteGcodeLine("G03 X" + Math.Round(unitPoint_.X, 1) + " Y" + Math.Round(unitPoint_.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+            sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint_.X, 1) + " Y" + Math.Round(unitPoint_.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
             unitPoint = CircleParam.CenterPoint.Subtract(unitPoint_);
-            streamWriter.WriteGcodeLine("G03 X" + Math.Round(unitPoint_2.X, 1) + " Y" + Math.Round(unitPoint_2.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+            sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint_2.X, 1) + " Y" + Math.Round(unitPoint_2.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
             unitPoint = CircleParam.CenterPoint.Subtract(unitPoint_2);
-            streamWriter.WriteGcodeLine("G03 X" + Math.Round(unitPoint_3.X, 1) + " Y" + Math.Round(unitPoint_3.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+            sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint_3.X, 1) + " Y" + Math.Round(unitPoint_3.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
             unitPoint = CircleParam.CenterPoint.Subtract(unitPoint_3);
-            streamWriter.WriteGcodeLine("G03 X" + Math.Round(unitPoint_4.X, 1) + " Y" + Math.Round(unitPoint_4.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
-            streamWriter.WriteGcodeLine("G00 X" + Convert.ToDouble(CircleParam.CenterPoint.X) + " Y" + Convert.ToSingle(CircleParam.CenterPoint.Y));
+            sr.WriteGcodeLine("G03 X" + Math.Round(unitPoint_4.X, 1) + " Y" + Math.Round(unitPoint_4.Y, 1) + " I" + Math.Round(unitPoint.X, 1) + " J" + Math.Round(unitPoint.Y, 1));
+            sr.WriteGcodeLine("G00 X" + Convert.ToDouble(CircleParam.CenterPoint.X) + " Y" + Convert.ToSingle(CircleParam.CenterPoint.Y));
         }
 
         public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)
@@ -279,7 +279,7 @@ namespace SteelsCAM.CadCam
                 for (; i < 359; i += num)
                 {
                     double double_ = ConversionHelper.DegressToRadians(i);
-                    UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, bool_0: false);
+                    UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, bool0: false);
                     ISnapPoint snapPoint = (snapPointMode != CommonEnums.SnapPointMode.Calculative) ? new VertextSnapPoint(this, unitPoint_) : ((SnapPointBase)new QuadrantSnapPoint(this, unitPoint_));
                     list.Add(snapPoint);
                 }
@@ -330,7 +330,7 @@ namespace SteelsCAM.CadCam
             for (int num = 90; i < 359; i += num)
             {
                 double double_ = ConversionHelper.DegressToRadians(i);
-                UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, bool_0: false);
+                UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_, CircleParam.Radius, bool0: false);
                 ISnapPoint snapPoint = new VertextSnapPoint(this, unitPoint_);
                 list.Add(snapPoint);
             }
@@ -340,7 +340,7 @@ namespace SteelsCAM.CadCam
             for (int num = 45; i < 359; i += num)
             {
                 double double_2 = ConversionHelper.DegressToRadians(i);
-                UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_2, CircleParam.Radius, bool_0: false);
+                UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(CircleParam.CenterPoint, double_2, CircleParam.Radius, bool0: false);
                 ISnapPoint snapPoint2 = new VertextSnapPoint(this, unitPoint_2);
                 list.Add(snapPoint2);
             }
@@ -354,12 +354,12 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void GetLXDEntity(List<LXDEntity> list, UnitPoint leadInPointOnShape)
+        public override void GetLXDEntity(List<LXDEntity> list, UnitPoint pointOnShape)
         {
             LXDEntity lXDEntity = new(CommonEnums.eShape.Circle);
-            double num = LineHelper.LineAngleR(CircleParam.CenterPoint, leadInPointOnShape, 0.0);
+            double num = LineHelper.LineAngleR(CircleParam.CenterPoint, pointOnShape, 0.0);
             double double_ = 0.414213562373095;
-            lXDEntity.AddCordinate(leadInPointOnShape, double_);
+            lXDEntity.AddCordinate(pointOnShape, double_);
             num += 1.5708;
             UnitPoint unitPoint_ = CircleHelper.PointOnCircle(CircleParam.CenterPoint, CircleParam.Radius, num);
             lXDEntity.AddCordinate(unitPoint_, double_);
@@ -369,7 +369,7 @@ namespace SteelsCAM.CadCam
             num += 1.5708;
             unitPoint_ = CircleHelper.PointOnCircle(CircleParam.CenterPoint, CircleParam.Radius, num);
             lXDEntity.AddCordinate(unitPoint_, double_);
-            lXDEntity.AddCordinate(leadInPointOnShape);
+            lXDEntity.AddCordinate(pointOnShape);
             list.Add(lXDEntity);
         }
     }

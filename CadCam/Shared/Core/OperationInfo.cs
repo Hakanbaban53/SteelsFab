@@ -35,9 +35,9 @@ namespace SteelsCAM.CadCam
 
         public CommonEnums.eOperationMode PreviousMode => mPreviousMode;
 
-        public OperationInfo(CommonEnums.eOperationMode eOperationMode_0)
+        public OperationInfo(CommonEnums.eOperationMode eOperationMode0)
         {
-            Mode = eOperationMode_0;
+            Mode = eOperationMode0;
         }
 
         public OperationInfo Clone()
@@ -60,9 +60,9 @@ namespace SteelsCAM.CadCam
             };
         }
 
-        public CommonEnums.eOperationMode ToOperationMode(short short_0)
+        public static CommonEnums.eOperationMode ToOperationMode(short short0)
         {
-            return short_0 switch
+            return short0 switch
             {
                 1 or 100 => CommonEnums.eOperationMode.Marking,
                 4 or 40 => CommonEnums.eOperationMode.OpenShape,

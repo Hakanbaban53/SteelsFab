@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.Command
             for (int i = 0; i < selectedCAMShapes.Count; i++)
             {
                 CAMShapeTool camshapeTool_0 = selectedCAMShapes[i];
-                IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault(ipartInfo_0 => string.Equals(ipartInfo_0.Data.ToUpperInvariant(), camshapeTool_0.Data.ToString().ToUpperInvariant()));
+                IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault(ipartInfo_0 => string.Equals(ipartInfo_0.Data.ToUpperInvariant(), camshapeTool_0.Data.ToString().ToUpperInvariant(), System.StringComparison.Ordinal));
                 if (partInfo == null)
                 {
                     continue;

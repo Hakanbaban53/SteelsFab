@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void Apply(object sender, RoutedEventArgs e)
         {
-            await Confirm();
+            await Confirm().ConfigureAwait(false);
         }
 
         internal async Task Confirm()
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             btnApply.IsEnabled = false;
             try
             {
-                Result = await SelectScope(operation);
+                Result = await SelectScope(operation).ConfigureAwait(false);
                 if (Result != ApplyMode.Cancel)
                 {
                     Finished?.Invoke();

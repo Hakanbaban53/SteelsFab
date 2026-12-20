@@ -22,7 +22,7 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class AddStandardPart : UserControl
+    internal partial class AddStandardPart : UserControl, IDisposable
     {
         internal string Title => (string)Resources["AddStandardPart"];
         internal string AddedPartPath { get; private set; }
@@ -56,7 +56,7 @@ namespace SteelsCAM.Desktop
 
             string path = Directory.EnumerateFiles(directory).FirstOrDefault(candidate =>
                 string.Equals(Path.GetFileNameWithoutExtension(candidate), Path.GetFileNameWithoutExtension(file),
-                    StringComparison.InvariantCultureIgnoreCase));
+                    StringComparison.OrdinalIgnoreCase));
             method_3(path);
         }
 
@@ -207,7 +207,7 @@ namespace SteelsCAM.Desktop
             List<IDrawObject> shapes = StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart);
             if (CAMShapeTool.CreateCAMShape(shapes) == null)
             {
-                await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("INVALID_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                await ShowMessage(CommonFunction.GetUIMessage("CAM_SHAPE_CHECK_EEROR"), CommonFunction.GetUIMessage("INVALID_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
                 return;
             }
 
@@ -226,11 +226,11 @@ namespace SteelsCAM.Desktop
 
             if (StandardPartLibHelper.SerializePart(SelectedPart, string_0))
             {
-                await ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                await ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Information).ConfigureAwait(false);
             }
             else
             {
-                await ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVING_FAILED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                await ShowMessage(CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS_SAVING_FAILED"), CommonFunction.GetUIMessage("STANDARD_PART_SETTINGS"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
             }
         }
 
@@ -248,6 +248,11 @@ namespace SteelsCAM.Desktop
 
             CreateDimensionFields();
             method_7(StandardPartLibHelper.GetCamShapeOfPartLibShape(SelectedPart));
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

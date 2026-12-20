@@ -30,9 +30,9 @@ namespace SteelsCAM.CadCam
             return Path.Combine(ApplicationPaths.GroupPartsDirectory, GetNextBaseIndex() + ".CCA");
         }
 
-        public static string GetUniqueTmpGroupPartFileName(string string_6)
+        public static string GetUniqueTmpGroupPartFileName(string string6)
         {
-            return Path.Combine(ApplicationPaths.GroupPartsDirectory, GetNextBaseIndex() + string_6);
+            return Path.Combine(ApplicationPaths.GroupPartsDirectory, GetNextBaseIndex() + string6);
         }
 
         public static string GetUniqueTmpStandardPartFileName()
@@ -40,14 +40,14 @@ namespace SteelsCAM.CadCam
             return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, GetNextBaseIndex() + ".CCA");
         }
 
-        public static string GetUniqueTmpStandardPartFileNameWithPrefix(string string_6)
+        public static string GetUniqueTmpStandardPartFileNameWithPrefix(string string6)
         {
-            return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, $"{string_6}-{GetNextBaseIndex()}.CCA");
+            return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, $"{string6}-{GetNextBaseIndex()}.CCA");
         }
 
-        public static string GetUniqueTmpStandardPartFileName(string string_6)
+        public static string GetUniqueTmpStandardPartFileName(string string6)
         {
-            return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, GetNextBaseIndex() + string_6);
+            return Path.Combine(ApplicationPaths.TempStandardPartsDirectory, GetNextBaseIndex() + string6);
         }
 
         public static string GetSimulationFileName()
@@ -90,20 +90,16 @@ namespace SteelsCAM.CadCam
             return int_0;
         }
 
-        public static void SetBaseIndex(int int_1)
+        public static void SetBaseIndex(int int1)
         {
-            int_0 = int_1;
+            int_0 = int1;
         }
 
-        public static void AddToDictionaryToIncrease<T>(this Dictionary<T, int> dictionary_0, T gparam_0, int int_1)
+        public static void AddToDictionaryToIncrease<T>(this Dictionary<T, int> dictionary0, T gparam0, int int1)
         {
-            if (dictionary_0.ContainsKey(gparam_0))
+            if (!dictionary0.TryAdd(gparam0, int1))
             {
-                dictionary_0[gparam_0] += int_1;
-            }
-            else
-            {
-                dictionary_0.Add(gparam_0, int_1);
+                dictionary0[gparam0] += int1;
             }
         }
 
@@ -132,9 +128,9 @@ namespace SteelsCAM.CadCam
             ApplicationPaths.DeleteUnusedInstanceDirectories(retained);
         }
 
-        public static List<string> ToList(this StringBuilder stringBuilder_0)
+        public static List<string> ToList(this StringBuilder stringBuilder0)
         {
-            return [.. stringBuilder_0.ToString().Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries)];
+            return [.. stringBuilder0.ToString().Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries)];
         }
     }
 }

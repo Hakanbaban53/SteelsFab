@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Command
             if (CanExecute())
             {
                 ShowCommandStatus();
-                await EditOrigin();
+                await EditOrigin().ConfigureAwait(false);
             }
         }
 
@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.Command
                     _OriginDetails.NewOriginPoint = mousePoint;
                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                     ShowCommandStatus();
-                    await EditOrigin();
+                    await EditOrigin().ConfigureAwait(false);
                 }
                 ShowCommandStatus();
                 CurrentCanvas.DoInvalidate();
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.Command
         private async Task EditOrigin()
         {
             _OriginDetails ??= new OriginDetails(CurrentCanvas.OriginPoint);
-            while (await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.MoveOrigin, _OriginDetails))
+            while (await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.MoveOrigin, _OriginDetails).ConfigureAwait(false))
             {
                 if (_OriginDetails.PickOriginPoint)
                 {
@@ -103,7 +103,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 }
                 await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("INVALID_ORIGIN_POINT"),
-                    CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxIcon.Warning);
+                    CommonFunction.GetUIMessage("ORIGIN_POINT"), MessageBoxIcon.Warning).ConfigureAwait(false);
             }
             method_3();
             CurrentCanvas.SetCommand(new NoneCommand());

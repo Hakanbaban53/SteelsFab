@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcBevelCuttingSequence : UserControl
     {
-        public delegate void OnCuttingSequenceChanged(List<BevelCuttingType> list_0);
+        public delegate void OnCuttingSequenceChanged(List<BevelCuttingType> list0);
 
         private bool updating;
         private BevelCuttingSequence cuttingSequence;

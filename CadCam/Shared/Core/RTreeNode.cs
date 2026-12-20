@@ -46,14 +46,14 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public RTreeNode(IDrawObject idrawObject_1, Envelope envelope_1)
+        public RTreeNode(IDrawObject idrawObject1, Envelope envelope1)
         {
-            Data = idrawObject_1;
+            Data = idrawObject1;
             if (Data != null)
             {
                 Data.RTreeNode = this;
             }
-            Envelope = envelope_1;
+            Envelope = envelope1;
             Children = [];
         }
     }

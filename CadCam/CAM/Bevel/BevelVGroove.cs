@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam
             return result;
         }
 
-        private double method_0(double double_0, double double_1, double double_2)
+        private static double method_0(double double_0, double double_1, double double_2)
         {
             double result = 0.0;
             double num = ConversionHelper.DegressToRadians(double_0);

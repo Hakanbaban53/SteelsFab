@@ -20,12 +20,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadText();
         }
 
-        public UcConvertToArcsInputDialog(ConvertToArcsInputParam convertToArcsInputParam_1) : this()
+        public UcConvertToArcsInputDialog(ConvertToArcsInputParam convertToArcsInputParam1) : this()
         {
 
             Configuration configuration = Configuration.GetConfiguration();
-            tbMeasurementUnit.Text = configuration.MeasurementUnit.ToString().ToUpper();
-            _ConvertToArcsInputParam = convertToArcsInputParam_1;
+            tbMeasurementUnit.Text = configuration.MeasurementUnit.ToString().ToUpper(System.Globalization.CultureInfo.CurrentCulture);
+            _ConvertToArcsInputParam = convertToArcsInputParam1;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)

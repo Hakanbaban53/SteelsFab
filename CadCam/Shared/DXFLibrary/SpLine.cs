@@ -98,30 +98,30 @@ namespace DXFLibrary
             set;
         }
 
-        public SpLine(short short_1, int int_1, int int_2, int int_3, List<float> list_2, List<PointF> list_3, double double_5, double double_6, double double_7)
+        public SpLine(short short1, int int1, int int2, int int3, List<float> list2, List<PointF> list3, double double5, double double6, double double7)
         {
-            Color = short_1;
-            Degree = int_1;
-            KnotPointCount = int_2;
-            ControlPointCount = int_3;
-            KnotPoints = list_2;
-            ControlPoints = list_3;
+            Color = short1;
+            Degree = int1;
+            KnotPointCount = int2;
+            ControlPointCount = int3;
+            KnotPoints = list2;
+            ControlPoints = list3;
             Weights = [];
-            ExtrusionX = double_5;
-            ExtrusionY = double_6;
-            ExtrusionZ = double_7;
+            ExtrusionX = double5;
+            ExtrusionY = double6;
+            ExtrusionZ = double7;
         }
 
-        public SpLine(double double_5, int int_1, int int_2, List<float> list_2, List<PointF> list_3, string string_3, double double_6, double double_7, double double_8)
-            : this(double_5, list_2, list_3, string_3)
+        public SpLine(double double5, int int1, int int2, List<float> list2, List<PointF> list3, string string3, double double6, double double7, double double8)
+            : this(double5, list2, list3, string3)
         {
-            _ = method_5(new Data(210, double_6));
-            _ = method_5(new Data(220, double_7));
-            _ = method_5(new Data(230, double_8));
+            _ = method_5(new Data(210, double6));
+            _ = method_5(new Data(220, double7));
+            _ = method_5(new Data(230, double8));
         }
 
-        public SpLine(double double_5, List<float> list_2, List<PointF> list_3, string string_3, List<float> weights = null)
-            : base(CommonEnums.eDXFSections.SPLINE.ToString(), string_3)
+        public SpLine(double double5, List<float> list2, List<PointF> list3, string string3, List<float> weights = null)
+            : base(CommonEnums.eDXFSections.SPLINE.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[21]
             {
@@ -131,9 +131,9 @@ namespace DXFLibrary
             });
             _ = data.Add(new Data(100, "AcDbSpline"));
             _ = data.Add(new Data(70, 4));
-            _ = data.Add(new Data(71, double_5));
+            _ = data.Add(new Data(71, double5));
             Weights = weights == null ? [] : [.. weights];
-            if (Weights.Count != 0 && Weights.Count != list_3.Count)
+            if (Weights.Count != 0 && Weights.Count != list3.Count)
             {
                 throw new ArgumentException("A SPLINE weight must be provided for every control point.", nameof(weights));
             }
@@ -143,19 +143,19 @@ namespace DXFLibrary
             }
             if (Weights.Count == 0)
             {
-                Weights.AddRange(new float[list_3.Count]);
+                Weights.AddRange(new float[list3.Count]);
                 for (int i = 0; i < Weights.Count; i++)
                 {
                     Weights[i] = 1f;
                 }
             }
-            for (int i = 0; i < list_2.Count; i++)
+            for (int i = 0; i < list2.Count; i++)
             {
-                AddData(40, list_2[i]);
+                AddData(40, list2[i]);
             }
-            for (int j = 0; j < list_3.Count; j++)
+            for (int j = 0; j < list3.Count; j++)
             {
-                PointF pointF = list_3[j];
+                PointF pointF = list3[j];
                 AddData(41, Weights[j]);
                 AddData(10, pointF.X);
                 AddData(20, pointF.Y);

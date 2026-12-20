@@ -41,15 +41,6 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        [CompilerGenerated]
-        private readonly List<IDrawObject> list_0;
-
-        [CompilerGenerated]
-        private readonly List<IDrawObject> list_1;
-
-        [CompilerGenerated]
-        private readonly List<IDrawObject> list_2;
-
         [field: CompilerGenerated]
         private CommonEnums.ApplyOperationMode ApplyOperationMode
         {
@@ -85,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return;
                 }
-                ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.LastCutEdge);
+                ApplyOperationMode = await wPFCamCanvas.SelectPartScope(CommonEnums.ApplyOperationMode.Cancel, BevelScopePreview.Operation.LastCutEdge).ConfigureAwait(false);
                 if (ApplyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
                 {
                     return;
@@ -146,7 +137,7 @@ namespace SteelsCAM.CadCam.Command
             return CurrentCanvas is CamCanvas;
         }
 
-        private bool method_3(CloseShapeTool closeShapeTool_0)
+        private static bool method_3(CloseShapeTool closeShapeTool_0)
         {
             if (closeShapeTool_0 == null)
             {
@@ -474,12 +465,12 @@ namespace SteelsCAM.CadCam.Command
                     flag6 = true;
                 }
             }
-            CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool_0: true);
+            CloseShapeTool closeShapeTool2 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool0: true);
             List<IDrawObject> drawingObjects = closeShapeTool2.CloseShapeParam.DrawingObjects;
             CloseShapeTool topBevelCloseShape = closeShapeTool2.TopBevelCloseShape;
             CloseShapeTool bottomBevelCloseShape = closeShapeTool2.BottomBevelCloseShape;
             CAMShapeTool camshapeTool_0 = class2.CAMShapeTool_0;
-            CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool_0: true);
+            CloseShapeTool closeShapeTool3 = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_, bool0: true);
             bool flag8 = false;
             bool flag9 = false;
             bool flag10 = true;
@@ -576,14 +567,14 @@ namespace SteelsCAM.CadCam.Command
                     }
                 }
             }
-            ShapeHelper.ConvertCurveToArc(closeShapeTool3.CloseShapeParam.DrawingObjects, bool_0: true);
+            ShapeHelper.ConvertCurveToArc(closeShapeTool3.CloseShapeParam.DrawingObjects, bool0: true);
             if (flag3)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool3.TopBevelCloseShape.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertCurveToArc(closeShapeTool3.TopBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
             }
             if (flag4)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool3.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertCurveToArc(closeShapeTool3.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
             }
             foreach (KeyValuePair<int, LeadPoint> item in dictionary2)
             {

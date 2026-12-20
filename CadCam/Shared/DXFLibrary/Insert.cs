@@ -88,47 +88,47 @@ namespace DXFLibrary
             set;
         }
 
-        public Insert(string string_4, double double_9, double double_10, string string_5, double double_11, double double_12, double double_13, double double_14, double double_15, double double_16, double double_17)
-            : this(string_4, double_9, double_10, string_5)
+        public Insert(string string4, double double9, double double10, string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17)
+            : this(string4, double9, double10, string5)
         {
-            _ = method_5(new Data(210, double_11));
-            _ = method_5(new Data(220, double_12));
-            _ = method_5(new Data(230, double_13));
-            _ = method_5(new Data(41, double_14));
-            _ = method_5(new Data(42, double_15));
-            _ = method_5(new Data(43, double_16));
-            _ = method_5(new Data(50, double_17));
+            _ = method_5(new Data(210, double11));
+            _ = method_5(new Data(220, double12));
+            _ = method_5(new Data(230, double13));
+            _ = method_5(new Data(41, double14));
+            _ = method_5(new Data(42, double15));
+            _ = method_5(new Data(43, double16));
+            _ = method_5(new Data(50, double17));
         }
 
-        public Insert(string string_4, double double_9, double double_10, string string_5)
-            : base(CommonEnums.eDXFSections.INSERT.ToString(), string_5)
+        public Insert(string string4, double double9, double double10, string string5)
+            : base(CommonEnums.eDXFSections.INSERT.ToString(), string5)
         {
             dataAcceptanceList.AddRange(new int[16]
             {
                 66, 2, 10, 20, 30, 41, 42, 43, 50, 70,
                 71, 44, 45, 210, 220, 230
             });
-            _ = method_5(new Data(2, string_4));
-            _ = method_5(new Data(10, double_9));
-            _ = method_5(new Data(20, double_10));
+            _ = method_5(new Data(2, string4));
+            _ = method_5(new Data(10, double9));
+            _ = method_5(new Data(20, double10));
         }
 
-        public Insert(string string_4, double double_9, double double_10, double double_11, double double_12, double double_13, double double_14, double double_15, double double_16, double double_17)
+        public Insert(string string4, double double9, double double10, double double11, double double12, double double13, double double14, double double15, double double16, double double17)
         {
             data = null;
             elements = null;
             dataAcceptanceList = null;
             elementAcceptanceList = null;
-            Block = string_4;
-            X = double_9;
-            Y = double_10;
-            ExtrusionX = double_11;
-            ExtrusionY = double_12;
-            ExtrusionZ = double_13;
-            XScale = double_14;
-            YScale = double_15;
-            ZScale = double_16;
-            RotationAngle = double_17;
+            Block = string4;
+            X = double9;
+            Y = double10;
+            ExtrusionX = double11;
+            ExtrusionY = double12;
+            ExtrusionZ = double13;
+            XScale = double14;
+            YScale = double15;
+            ZScale = double16;
+            RotationAngle = double17;
         }
 
         public static Insert DxfInsertRead(Reader reader)

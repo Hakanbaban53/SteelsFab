@@ -10,7 +10,7 @@ using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class FrmPipeOptionDialog : Window
+    internal partial class FrmPipeOptionDialog : Window
     {
         private readonly List<EventHandler> list_0 = [];
 

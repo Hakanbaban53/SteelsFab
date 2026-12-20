@@ -14,13 +14,13 @@ namespace SteelsCAM.CadCam
 
         private readonly DoubleValue doubleValue_1 = 21.0;
 
-        public bool CreateSheetPlan(string string_0, List<StockSheetInfo> list_0, Dictionary<string, string> dictionary_0)
+        public bool CreateSheetPlan(string string0, List<StockSheetInfo> list0, Dictionary<string, string> dictionary0)
         {
             SpreadsheetDocument spreadsheetDocument = null;
             class2230_0 = new Class2230(0, 0);
             try
             {
-                spreadsheetDocument = SpreadsheetDocument.Create(string_0, SpreadsheetDocumentType.Workbook);
+                spreadsheetDocument = SpreadsheetDocument.Create(string0, SpreadsheetDocumentType.Workbook);
                 WorkbookPart workbookPart = spreadsheetDocument.AddWorkbookPart();
                 method_0(workbookPart);
                 method_1(workbookPart);
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
                 Worksheet worksheet = method_2();
                 SheetData sheetData = new();
                 worksheetPart.Worksheet = worksheet;
-                method_3(list_0, sheetData, dictionary_0);
+                method_3(list0, sheetData, dictionary0);
                 worksheetPart.Worksheet.Append(sheetData);
             }
             catch (Exception exception_)
@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        private void method_0(WorkbookPart workbookPart_0)
+        private static void method_0(WorkbookPart workbookPart_0)
         {
             Workbook workbook = new();
             workbook.AddNamespaceDeclaration("r", "http://schemas.openxmlformats.org/officeDocument/2006/relationships");
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam
             workbookPart_0.Workbook = workbook;
         }
 
-        private void method_1(WorkbookPart workbookPart_0)
+        private static void method_1(WorkbookPart workbookPart_0)
         {
             WorkbookStylesPart workbookStylesPart = workbookPart_0.AddNewPart<WorkbookStylesPart>("rId3");
             Stylesheet stylesheet = new()
@@ -429,7 +429,7 @@ namespace SteelsCAM.CadCam
             workbookStylesPart.Stylesheet = stylesheet2;
         }
 
-        private Worksheet method_2()
+        private static Worksheet method_2()
         {
             Worksheet worksheet = new()
             {
@@ -660,7 +660,7 @@ namespace SteelsCAM.CadCam
             return method_6(string_0, int_0, CellValues.String, string_1);
         }
 
-        private Cell method_6(string string_0, int int_0, CellValues cellValues_0, string string_1)
+        private static Cell method_6(string string_0, int int_0, CellValues cellValues_0, string string_1)
         {
             Cell cell = new()
             {

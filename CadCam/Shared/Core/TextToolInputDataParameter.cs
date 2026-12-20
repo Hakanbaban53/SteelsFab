@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam
                 TextParameter textParameter = item.ShapeParam as TextParameter;
                 if (!IsVector)
                 {
-                    if (!string.IsNullOrEmpty(Text) && !Text.Equals("*VARIES*"))
+                    if (!string.IsNullOrEmpty(Text) && !Text.Equals("*VARIES*", StringComparison.Ordinal))
                     {
                         textParameter.Text = Text;
                     }
@@ -181,11 +181,11 @@ namespace SteelsCAM.CadCam
                     {
                         textParameter.Angle = FontAngle;
                     }
-                    if (!string.IsNullOrEmpty(FontStyleValue) && !FontStyleValue.Equals("*VARIES*"))
+                    if (!string.IsNullOrEmpty(FontStyleValue) && !FontStyleValue.Equals("*VARIES*", StringComparison.Ordinal))
                     {
-                        textParameter.FontStyle = (CadFontStyle)Enum.Parse(typeof(CadFontStyle), FontStyleValue);
+                        textParameter.FontStyle = Enum.Parse<CadFontStyle>(FontStyleValue);
                     }
-                    if (!string.IsNullOrEmpty(FontFamilyValue) && !FontFamilyValue.Equals("*VARIES*") &&
+                    if (!string.IsNullOrEmpty(FontFamilyValue) && !FontFamilyValue.Equals("*VARIES*", StringComparison.Ordinal) &&
                         TextHelper.IsStyleAvailable(FontFamilyValue, textParameter.FontStyle))
                     {
                         textParameter.TextFont = new CadFont(FontFamilyValue, (float)textParameter.FontSize, textParameter.FontStyle);
@@ -198,7 +198,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    if (!string.IsNullOrEmpty(vectorTextParam.Text) && vectorTextParam.Text.Equals("*VARIES*"))
+                    if (!string.IsNullOrEmpty(vectorTextParam.Text) && vectorTextParam.Text.Equals("*VARIES*", StringComparison.Ordinal))
                     {
                         vectorTextParam.Text = textParameter.Text;
                     }
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private VectorTextParam method_0(TextToolInputDataParameter textToolInputDataParameter_0)
+        private static VectorTextParam method_0(TextToolInputDataParameter textToolInputDataParameter_0)
         {
             if (textToolInputDataParameter_0 == null)
             {

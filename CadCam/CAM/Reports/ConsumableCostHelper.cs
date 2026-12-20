@@ -10,7 +10,7 @@ using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam
 {
-    public class ConsumableCostHelper
+    public static class ConsumableCostHelper
     {
         public static ConsumableCostInfo GetConsumableCostInfo()
         {
@@ -42,23 +42,23 @@ namespace SteelsCAM.CadCam
             ConfigurationOverrides.Save(path, prices, new ConsumableCostInfo());
         }
 
-        public static double GetCuttingCost(NestingReportSheet nestingReportSheet_0, CamCanvas wpfcamCanvas_0)
+        public static double GetCuttingCost(NestingReportSheet nestingReportSheet0, CamCanvas wpfcamCanvas0)
         {
             Configuration configuration = Configuration.GetConfiguration();
             _ = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
             MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
             MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.GetMaterialTypeDataProvider();
-            MaterialDataSet.MaterialTypeRow materialTypeRow = materialTypeDataProvider.GetMaterialTypeRow(configuration.MaterialTypeId);
+            MaterialDataSet.MaterialTypeRow materialTypeRow = MaterialTypeDataProvider.GetMaterialTypeRow(configuration.MaterialTypeId);
             if (materialTypeRow == null)
             {
                 return -1.0;
             }
-            int num = wpfcamCanvas_0.ToolPath.Count - 1 - Enumerable.Count(wpfcamCanvas_0.ToolPath, leadPoint_0 => leadPoint_0.OperationMode == CommonEnums.eOperationMode.Marking);
-            TimeSpan timeSpan = TimeSpan.FromMinutes(nestingReportSheet_0.CuttingLength / nestingReportSheet_0.CuttingSpeed);
-            TimeSpan timeSpan2 = timeSpan.Add(nestingReportSheet_0.RapidTraversingTime);
+            int num = wpfcamCanvas0.ToolPath.Count - 1 - Enumerable.Count(wpfcamCanvas0.ToolPath, leadPoint_0 => leadPoint_0.OperationMode == CommonEnums.eOperationMode.Marking);
+            TimeSpan timeSpan = TimeSpan.FromMinutes(nestingReportSheet0.CuttingLength / nestingReportSheet0.CuttingSpeed);
+            TimeSpan timeSpan2 = timeSpan.Add(nestingReportSheet0.RapidTraversingTime);
             double totalHours = timeSpan.TotalHours;
             double totalHours2 = timeSpan2.TotalHours;
-            if (materialTypeRow.CuttingType.ToLowerInvariant().Equals(MaterialTypeDataProvider.MaterialType_CuttingType.Oxy.ToString().ToLowerInvariant()))
+            if (materialTypeRow.CuttingType.ToLowerInvariant().Equals(MaterialTypeDataProvider.MaterialTypeCuttingType.Oxy.ToString().ToLowerInvariant(), StringComparison.Ordinal))
             {
                 double oxygen = materialThicknessDataProvider.GetOxygen(configuration.MaterialThicknessId);
                 double propane = materialThicknessDataProvider.GetPropane(configuration.MaterialThicknessId);
@@ -78,7 +78,7 @@ namespace SteelsCAM.CadCam
             double num10 = num / 25000.0;
             double num11 = (num / 900.0 + totalHours) / 1500.0;
             double num12 = num / 25000.0;
-            double num13 = materialGasFlow * (nestingReportSheet_0.CuttingLength / nestingReportSheet_0.CuttingSpeed);
+            double num13 = materialGasFlow * (nestingReportSheet0.CuttingLength / nestingReportSheet0.CuttingSpeed);
             double num14 = num * 4.0 / 3600.0 + totalHours;
             ConsumableCostInfo consumableCostInfo = GetConsumableCostInfo();
             double num15 = num6 * consumableCostInfo.NozzlePrice;
@@ -94,13 +94,13 @@ namespace SteelsCAM.CadCam
             return num16 + num15 + num17 + num18 + num19 + num20 + num21 + num22 + num23 + num24;
         }
 
-        public static double GetMetalCost(NestingReportSheet nestingReportSheet_0)
+        public static double GetMetalCost(NestingReportSheet nestingReportSheet0)
         {
-            if (nestingReportSheet_0 == null)
+            if (nestingReportSheet0 == null)
             {
                 return 0.0;
             }
-            List<PartInfo> parts = nestingReportSheet_0.Parts;
+            List<PartInfo> parts = nestingReportSheet0.Parts;
             if (parts == null)
             {
                 return 0.0;
@@ -115,9 +115,9 @@ namespace SteelsCAM.CadCam
             return num;
         }
 
-        public static double GetScrapMetalCost(double double_0)
+        public static double GetScrapMetalCost(double double0)
         {
-            return double_0.Round(2) * GetConsumableCostInfo().MetalPerKGPrice;
+            return double0.Round(2) * GetConsumableCostInfo().MetalPerKGPrice;
         }
 
         public static string GetCurrencyCulture()

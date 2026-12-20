@@ -36,81 +36,81 @@ namespace SteelsCAM.DrawingGeometry
 
         public bool IsNull => double.IsPositiveInfinity(Left) && double.IsPositiveInfinity(Top) && double.IsPositiveInfinity(Right) && double.IsPositiveInfinity(Bottom);
 
-        public RectangleLight(double double_0, double double_1, double double_2, double double_3)
+        public RectangleLight(double double0, double double1, double double2, double double3)
         {
-            Left = double_0;
-            Top = double_1;
-            Right = double_0 + double_2;
-            Bottom = double_1 + double_3;
+            Left = double0;
+            Top = double1;
+            Right = double0 + double2;
+            Bottom = double1 + double3;
         }
 
-        public RectangleLight(int int_0, double double_0, double double_1, double double_2, double double_3)
+        public RectangleLight(int int0, double double0, double double1, double double2, double double3)
         {
-            Left = double_0;
-            Top = double_1;
-            Right = double_2;
-            Bottom = double_3;
+            Left = double0;
+            Top = double1;
+            Right = double2;
+            Bottom = double3;
         }
 
-        public static RectangleLight New(double double_0, double double_1, double double_2, double double_3)
+        public static RectangleLight New(double double0, double double1, double double2, double double3)
         {
-            return new RectangleLight(double_0, double_1, double_2, double_3);
+            return new RectangleLight(double0, double1, double2, double3);
         }
 
-        public static RectangleLight New(RectangleF rectangleF_0)
+        public static RectangleLight New(RectangleF rectangleF0)
         {
-            return new RectangleLight(rectangleF_0.X, rectangleF_0.Y, rectangleF_0.Width, rectangleF_0.Height);
+            return new RectangleLight(rectangleF0.X, rectangleF0.Y, rectangleF0.Width, rectangleF0.Height);
         }
 
-        public static RectangleLight FromLTRB(double double_0, double double_1, double double_2, double double_3)
+        public static RectangleLight FromLTRB(double double0, double double1, double double2, double double3)
         {
-            return new RectangleLight(1, double_0, double_1, double_2, double_3);
+            return new RectangleLight(1, double0, double1, double2, double3);
         }
 
-        public bool Contains(double double_0, double double_1)
+        public bool Contains(double double0, double double1)
         {
-            if (double_0 < Left)
+            if (double0 < Left)
             {
                 return false;
             }
-            if (double_1 < Top)
+            if (double1 < Top)
             {
                 return false;
             }
-            return double_0 <= Right && double_1 <= Bottom;
+            return double0 <= Right && double1 <= Bottom;
         }
 
-        public bool Contains(RectangleLight rectangleLight_0)
+        public bool Contains(RectangleLight rectangleLight0)
         {
-            return Contains(rectangleLight_0.Left, rectangleLight_0.Top) && Contains(rectangleLight_0.Right, rectangleLight_0.Bottom);
+            return Contains(rectangleLight0.Left, rectangleLight0.Top) && Contains(rectangleLight0.Right, rectangleLight0.Bottom);
         }
 
-        public bool Contains(ref double double_0, ref double double_1)
+        public bool Contains(ref double double0, ref double double1)
         {
-            if (double_0 < Left)
+            if (double0 < Left)
             {
                 return false;
             }
-            if (double_1 < Top)
+            if (double1 < Top)
             {
                 return false;
             }
-            return double_0 <= Right && double_1 <= Bottom;
+            return double0 <= Right && double1 <= Bottom;
         }
 
-        public bool Contains(ref RectangleLight rectangleLight_0)
+        public bool Contains(ref RectangleLight rectangleLight0)
         {
-            return Contains(ref rectangleLight_0.Left, ref rectangleLight_0.Top) && Contains(ref rectangleLight_0.Right, ref rectangleLight_0.Bottom);
+            return Contains(ref rectangleLight0.Left, ref rectangleLight0.Top) && Contains(ref rectangleLight0.Right, ref rectangleLight0.Bottom);
         }
 
-        public bool ContainsIn4Precision(ref double double_0, ref double double_1)
+        public bool ContainsIn4Precision(ref double double0, ref double double1)
         {
-            double num = Math.Round(double_0, 4);
+            double num = Math.Round(double0, 4);
             if (num < Math.Round(Left, 4))
             {
                 return false;
             }
-            double num2 = Math.Round(double_1, 4);
+            double num2 = Math.Round(double1, 4);
             if (num2 < Math.Round(Top, 4))
             {
                 return false;
@@ -118,60 +118,60 @@ namespace SteelsCAM.DrawingGeometry
             return num > Math.Round(Right, 4) ? false : num2 <= Math.Round(Bottom, 4);
         }
 
-        public bool ContainsIn4Precision(ref RectangleLight rectangleLight_0)
+        public bool ContainsIn4Precision(ref RectangleLight rectangleLight0)
         {
-            return ContainsIn4Precision(ref rectangleLight_0.Left, ref rectangleLight_0.Top) && ContainsIn4Precision(ref rectangleLight_0.Right, ref rectangleLight_0.Bottom);
+            return ContainsIn4Precision(ref rectangleLight0.Left, ref rectangleLight0.Top) && ContainsIn4Precision(ref rectangleLight0.Right, ref rectangleLight0.Bottom);
         }
 
-        public bool IntersectsWith(RectangleLight rectangleLight_0)
+        public bool IntersectsWith(RectangleLight rectangleLight0)
         {
-            return rectangleLight_0.Left < Right && Left < rectangleLight_0.Right && rectangleLight_0.Top < Bottom && Top < rectangleLight_0.Bottom;
+            return rectangleLight0.Left < Right && Left < rectangleLight0.Right && rectangleLight0.Top < Bottom && Top < rectangleLight0.Bottom;
         }
 
-        public static RectangleLight Intersect(RectangleLight rectangleLight_0, RectangleLight rectangleLight_1)
+        public static RectangleLight Intersect(RectangleLight rectangleLight0, RectangleLight rectangleLight1)
         {
-            return rectangleLight_0.IntersectsWith(rectangleLight_1)
-                ? FromLTRB(Math.Max(rectangleLight_0.Left, rectangleLight_1.Left), Math.Max(rectangleLight_0.Top, rectangleLight_1.Top), Math.Min(rectangleLight_0.Right, rectangleLight_1.Right), Math.Min(rectangleLight_0.Bottom, rectangleLight_1.Bottom))
+            return rectangleLight0.IntersectsWith(rectangleLight1)
+                ? FromLTRB(Math.Max(rectangleLight0.Left, rectangleLight1.Left), Math.Max(rectangleLight0.Top, rectangleLight1.Top), Math.Min(rectangleLight0.Right, rectangleLight1.Right), Math.Min(rectangleLight0.Bottom, rectangleLight1.Bottom))
                 : Empty;
         }
 
-        public void Offset(double double_0, double double_1)
+        public void Offset(double double0, double double1)
         {
-            Left += double_0;
-            Top += double_1;
-            Right += double_0;
-            Bottom += double_1;
+            Left += double0;
+            Top += double1;
+            Right += double0;
+            Bottom += double1;
         }
 
-        public void Offset(ref double double_0, ref double double_1)
+        public void Offset(ref double double0, ref double double1)
         {
-            Left += double_0;
-            Top += double_1;
-            Right += double_0;
-            Bottom += double_1;
+            Left += double0;
+            Top += double1;
+            Right += double0;
+            Bottom += double1;
         }
 
-        public static RectangleLight Union(RectangleLight rectangleLight_0, RectangleLight rectangleLight_1)
+        public static RectangleLight Union(RectangleLight rectangleLight0, RectangleLight rectangleLight1)
         {
-            double double_ = Math.Min(rectangleLight_0.Left, rectangleLight_1.Left);
-            double double_2 = Math.Max(rectangleLight_0.Right, rectangleLight_1.Right);
-            double double_3 = Math.Min(rectangleLight_0.Top, rectangleLight_1.Top);
-            double double_4 = Math.Max(rectangleLight_0.Bottom, rectangleLight_1.Bottom);
+            double double_ = Math.Min(rectangleLight0.Left, rectangleLight1.Left);
+            double double_2 = Math.Max(rectangleLight0.Right, rectangleLight1.Right);
+            double double_3 = Math.Min(rectangleLight0.Top, rectangleLight1.Top);
+            double double_4 = Math.Max(rectangleLight0.Bottom, rectangleLight1.Bottom);
             return FromLTRB(double_, double_3, double_2, double_4);
         }
 
-        public static RectangleLight UnionAll(List<RectangleLight> list_0)
+        public static RectangleLight UnionAll(List<RectangleLight> list0)
         {
-            if (list_0.Count == 0)
+            if (list0.Count == 0)
             {
                 return Zero;
             }
-            RectangleLight rectangleLight = list_0[0];
+            RectangleLight rectangleLight = list0[0];
             double left = rectangleLight.Left;
             double top = rectangleLight.Top;
             double right = rectangleLight.Right;
             double bottom = rectangleLight.Bottom;
-            foreach (RectangleLight item in list_0)
+            foreach (RectangleLight item in list0)
             {
                 if (item.Left < left)
                 {

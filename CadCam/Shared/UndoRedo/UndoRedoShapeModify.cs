@@ -7,19 +7,19 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoShapeModify(string string_0, string string_1, List<IDrawObject> list_0) : IUndoRedoBase
+    public class UndoRedoShapeModify(string string0, string string1, List<IDrawObject> list0) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private readonly string _camShapeUniqId = string_0;
+        private readonly string _camShapeUniqId = string0;
 
         [ProtoMember(2)]
-        private readonly string _closeShapeId = string_1;
+        private readonly string _closeShapeId = string1;
 
         [ProtoMember(3, AsReference = true)]
         private List<IDrawObject> _modifiedShapes;
 
         [ProtoMember(4, AsReference = true)]
-        private List<IDrawObject> _originalShapes = list_0;
+        private List<IDrawObject> _originalShapes = list0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         private static CAMShapeTool smethod_0(IModel imodel_0, string string_0)
         {
-            return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase)) as CAMShapeTool;
+            return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
         private static CloseShapeTool smethod_1(IModel imodel_0, string string_0, string string_1)

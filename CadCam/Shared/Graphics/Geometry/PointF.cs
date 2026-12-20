@@ -8,7 +8,7 @@ namespace SteelsCAM.DrawingGeometry
     [Description("Expand to see X and Y value for point.")]
     [TypeConverter(typeof(Class2123))]
     [ProtoContract]
-    public struct PointF
+    public struct PointF : IEquatable<PointF>
     {
         [ProtoMember(1)]
         private double x;
@@ -127,37 +127,37 @@ namespace SteelsCAM.DrawingGeometry
             Empty.method_3();
         }
 
-        public PointF(double double_0, double double_1)
+        public PointF(double double0, double double1)
         {
-            x = double_0;
-            y = double_1;
+            x = double0;
+            y = double1;
             localisEmpty = null;
             localisZero = null;
             localisNull = null;
         }
 
-        public PointF(PointF pointF_0)
+        public PointF(PointF pointF0)
         {
-            x = pointF_0.x;
-            y = pointF_0.y;
+            x = pointF0.x;
+            y = pointF0.y;
             localisEmpty = null;
             localisZero = null;
             localisNull = null;
         }
 
-        public PointF(SizeF sizeF_0)
+        public PointF(SizeF sizeF0)
         {
-            x = sizeF_0.Width;
-            y = sizeF_0.Height;
+            x = sizeF0.Width;
+            y = sizeF0.Height;
             localisEmpty = null;
             localisZero = null;
             localisNull = null;
         }
 
-        public PointF(System.Drawing.PointF pointF_0)
+        public PointF(System.Drawing.PointF pointF0)
         {
-            x = pointF_0.X;
-            y = pointF_0.Y;
+            x = pointF0.X;
+            y = pointF0.Y;
             localisEmpty = null;
             localisZero = null;
             localisNull = null;
@@ -193,9 +193,14 @@ namespace SteelsCAM.DrawingGeometry
             return x == pointF_0.x && y == pointF_0.y;
         }
 
-        public static PointF Add(PointF pointF_0, SizeF sizeF_0)
+        public static PointF Add(PointF pointF0, SizeF sizeF0)
         {
-            return new PointF(pointF_0.x + sizeF_0.Width, pointF_0.y + sizeF_0.Height);
+            return new PointF(pointF0.x + sizeF0.Width, pointF0.y + sizeF0.Height);
+        }
+
+        public bool Equals(PointF other)
+        {
+            throw new NotImplementedException();
         }
     }
 }

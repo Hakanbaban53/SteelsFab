@@ -7,7 +7,7 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam
 {
-    public partial class StandardPartLibHelper
+    public static partial class StandardPartLibHelper
     {
         public static string Stdpartpath = ApplicationPaths.StandardPartsDirectory;
 

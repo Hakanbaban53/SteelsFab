@@ -5,27 +5,27 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class CutEdgeNotCutEdgeInfo(bool bool_0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_0)
+    public class CutEdgeNotCutEdgeInfo(bool bool0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
     {
         [ProtoMember(1)]
-        private bool _IsAppliedAutomatically { get; set; } = bool_0;
+        private bool _IsAppliedAutomatically { get; set; } = bool0;
 
         [ProtoMember(2)]
-        private CommonEnums.CutEdgeNotCutEdgeMode _Mode { get; set; } = cutEdgeNotCutEdgeMode_0;
+        private CommonEnums.CutEdgeNotCutEdgeMode _Mode { get; set; } = cutEdgeNotCutEdgeMode0;
 
         public bool IsAppliedAutomatically => _IsAppliedAutomatically;
 
         public CommonEnums.CutEdgeNotCutEdgeMode Mode => _Mode;
 
-        public void SetInfo(CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_0)
+        public void SetInfo(CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
         {
-            _Mode = cutEdgeNotCutEdgeMode_0;
+            _Mode = cutEdgeNotCutEdgeMode0;
         }
 
-        public void SetInfo(bool bool_0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode_0)
+        public void SetInfo(bool bool0, CommonEnums.CutEdgeNotCutEdgeMode cutEdgeNotCutEdgeMode0)
         {
-            _IsAppliedAutomatically = bool_0;
-            _Mode = cutEdgeNotCutEdgeMode_0;
+            _IsAppliedAutomatically = bool0;
+            _Mode = cutEdgeNotCutEdgeMode0;
         }
 
         public CutEdgeNotCutEdgeInfo Clone()

@@ -28,11 +28,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             set;
         }
 
-        public LeadStrategyInput(CommonEnums.CuttingStrategy cuttingStrategy_1, CommonEnums.AxisDirection axisDirection_2, CommonEnums.AxisDirection axisDirection_3)
+        public LeadStrategyInput(CommonEnums.CuttingStrategy cuttingStrategy1, CommonEnums.AxisDirection axisDirection2, CommonEnums.AxisDirection axisDirection3)
         {
-            CuttingStrategy = cuttingStrategy_1;
-            XAxisDirection = axisDirection_2;
-            YAxisDirection = axisDirection_3;
+            CuttingStrategy = cuttingStrategy1;
+            XAxisDirection = axisDirection2;
+            YAxisDirection = axisDirection3;
         }
     }
 }

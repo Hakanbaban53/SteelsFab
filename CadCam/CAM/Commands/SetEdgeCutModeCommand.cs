@@ -41,9 +41,9 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public SetEdgeCutModeCommand(bool bool_6)
+        public SetEdgeCutModeCommand(bool bool6)
         {
-            _IsCutEdgeMode = bool_6;
+            _IsCutEdgeMode = bool6;
             _SelectionMode = CommonEnums.SelectionMode.Edge;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
@@ -337,7 +337,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_2(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0)
         {
-            List<IDrawObject> collection = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool_0: true);
+            List<IDrawObject> collection = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
             if (!((!_IsCutEdgeMode) ? CutEdgeNotCutEdgeHelper.smethod_10(closeShapeTool_0) : CutEdgeNotCutEdgeHelper.smethod_9(closeShapeTool_0)))
             {
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
@@ -402,7 +402,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            List<IDrawObject> collection = closeShapeTool_.CloseShapeParam.DrawingObjects.CloneWithSameId(bool_0: true);
+            List<IDrawObject> collection = closeShapeTool_.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
             bool flag = false;
             if (!((!_IsCutEdgeMode) ? CutEdgeNotCutEdgeHelper.smethod_12(drawObject, closeShapeTool_) : CutEdgeNotCutEdgeHelper.smethod_11(drawObject, closeShapeTool_)))
             {
@@ -435,7 +435,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             continue;
                         }
-                        List<IDrawObject> collection2 = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId(bool_0: true);
+                        List<IDrawObject> collection2 = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
                         if (drawObject.ObjectType == CommonEnums.eShape.Line && (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommoncutIgnore || drawObject.OperationMode.Mode == CommonEnums.eOperationMode.CommonCutConsider))
                         {
                             List<LineTool> list4 = [.. from lineTool_1 in closedShapeOuterLayer.CloseShapeParam.DrawingObjects.OfType<LineTool>()
@@ -456,11 +456,11 @@ namespace SteelsCAM.CadCam.Command
                                     {
                                         if (_IsCutEdgeMode)
                                         {
-                                            lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: false, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
+                                            lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: false, CommonEnums.CutEdgeNotCutEdgeMode.CutEdge);
                                         }
                                         else
                                         {
-                                            lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool_0: false, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
+                                            lineTool.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(bool0: false, CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge);
                                         }
                                     }
                                 }
@@ -544,7 +544,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private bool method_7(CAMShapeTool camshapeTool_0, ToolPath toolPath_0)
+        private static bool method_7(CAMShapeTool camshapeTool_0, ToolPath toolPath_0)
         {
             List<CAMShapeTool> list = [camshapeTool_0];
             return LoopHelper.IsToolPathExist(list, toolPath_0);
@@ -560,7 +560,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private bool method_9(CloseShapeTool closeShapeTool_0)
+        private static bool method_9(CloseShapeTool closeShapeTool_0)
         {
             return LeadPoint.smethod_3(closeShapeTool_0);
         }

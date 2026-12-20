@@ -14,7 +14,7 @@ using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.CadCam.Scene3D
 {
-    internal sealed class GlSceneControl(SceneRenderingMode mode, string viewName) : OpenGlControlBase
+    internal sealed class GlSceneControl(SceneRenderingMode mode, string viewName) : OpenGlControlBase, IDisposable
     {
         private GlSceneRenderer renderer;
         private SceneFrame frame;
@@ -251,6 +251,11 @@ namespace SteelsCAM.CadCam.Scene3D
             {
                 Trace.TraceWarning($"Unable to write the 3D rendering log: {error.Message}");
             }
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

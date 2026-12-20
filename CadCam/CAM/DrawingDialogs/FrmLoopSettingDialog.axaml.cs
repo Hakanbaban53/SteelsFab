@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this);
             this.form = form;
-            Title = form.Title;
+            Title = LoopSettingForm.Title;
             Content = form;
             FlowDirection = form.FlowDirection;
             Opened += (_, _) => form.FocusRadius();

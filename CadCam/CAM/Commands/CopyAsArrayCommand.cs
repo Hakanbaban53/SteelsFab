@@ -385,10 +385,7 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         }
                         Vector2 key2 = new((float)item.XWhole, 0f - (float)item.YWhole);
-                        if (!dictionary3.ContainsKey(key2))
-                        {
-                            dictionary3.Add(key2, num14);
-                        }
+                        dictionary3.TryAdd(key2, num14);
                         list3.Add(new Tuple<string, UnitPoint>(cAMShapeTool.UniqueID, item));
                         dictionary[cAMShapeTool.Data.ToString()]--;
                     }
@@ -429,7 +426,7 @@ namespace SteelsCAM.CadCam.Command
                             CAMShapeTool cAMShapeTool2 = (CAMShapeTool)cAMShapeTool.Clone();
                             UnitPoint item = tuple_0.Item2;
                             cAMShapeTool2.Move(item);
-                            cAMShapeTool2.OffsettedPart = cAMShapeTool.OffsettedPart?.CloneWithSameId(bool_0: true);
+                            cAMShapeTool2.OffsettedPart = cAMShapeTool.OffsettedPart?.CloneWithSameId(bool0: true);
                             if (cAMShapeTool2.OffsettedPart != null)
                             {
                                 cAMShapeTool2.OffsettedPart.Move(item);
@@ -463,8 +460,8 @@ namespace SteelsCAM.CadCam.Command
                 CAMShapeTool cAMShapeTool3 = item3;
                 if (cAMShapeTool3.OffsettedPart == null)
                 {
-                    cAMShapeTool3.OffsettedPart = cAMShapeTool3.OffsetPart(num, bool_0: true);
-                    BevelOffset.OffsetBevelCloseShape(cAMShapeTool3.OffsettedPart, BevelCuttingType.Bottom, num, bool_3: false);
+                    cAMShapeTool3.OffsettedPart = cAMShapeTool3.OffsetPart(num, bool0: true);
+                    BevelOffset.OffsetBevelCloseShape(cAMShapeTool3.OffsettedPart, BevelCuttingType.Bottom, num, bool3: false);
                 }
                 cAMShapeTool3.OffsettedPart.UpdateMeasurementsAndLocation();
                 bool flag = false;
@@ -473,8 +470,8 @@ namespace SteelsCAM.CadCam.Command
                     CAMShapeTool cAMShapeTool4 = (CAMShapeTool)list4[num3];
                     if (cAMShapeTool4.OffsettedPart == null)
                     {
-                        cAMShapeTool4.OffsettedPart = cAMShapeTool4.OffsetPart(num2, bool_0: true);
-                        BevelOffset.OffsetBevelCloseShape(cAMShapeTool4.OffsettedPart, BevelCuttingType.Bottom, num, bool_3: false);
+                        cAMShapeTool4.OffsettedPart = cAMShapeTool4.OffsetPart(num2, bool0: true);
+                        BevelOffset.OffsetBevelCloseShape(cAMShapeTool4.OffsettedPart, BevelCuttingType.Bottom, num, bool3: false);
                     }
                     cAMShapeTool4.OffsettedPart.UpdateMeasurementsAndLocation();
                     CAMShapeTool cAMShapeTool5 = cAMShapeTool3;
@@ -498,8 +495,8 @@ namespace SteelsCAM.CadCam.Command
                             CloseShapeTool closeShapeTool = cAMShapeTool6.CAMShapeParam.ClosedShapeInnerObjects[num4];
                             if (closeShapeTool.OffsettedInner == null)
                             {
-                                closeShapeTool.OffsettedInner = closeShapeTool.OffsetPartInside(num, bool_0: true);
-                                BevelOffset.OffsetBevelCloseShape(closeShapeTool.OffsettedInner, BevelCuttingType.Bottom, num, bool_3: true);
+                                closeShapeTool.OffsettedInner = closeShapeTool.OffsetPartInside(num, bool0: true);
+                                BevelOffset.OffsetBevelCloseShape(closeShapeTool.OffsettedInner, BevelCuttingType.Bottom, num, bool3: true);
                             }
                             closeShapeTool.OffsettedInner.UpdateMeasurementsAndLocation();
                             CloseShapeTool offsettedPart = cAMShapeTool5.OffsettedPart;
@@ -590,7 +587,7 @@ namespace SteelsCAM.CadCam.Command
             list_1.Clear();
         }
 
-        private ManualNestingCollisionResult method_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3)
+        private static ManualNestingCollisionResult method_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3)
         {
             CloseShapeTool closeShapeTool_4 = null;
             bool flag = false;
@@ -617,17 +614,17 @@ namespace SteelsCAM.CadCam.Command
                 if (flag3)
                 {
                     flag5 = true;
-                    manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, bool_0: true, bool_1: true);
+                    manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, bool0: true, bool1: true);
                     if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_3, flag5, bool_1: false);
+                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_3, flag5, bool1: false);
                     }
                     if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, bool_0: false, bool_1: true);
+                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, bool0: false, bool1: true);
                         if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, bool_0: false, bool_1: false);
+                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, bool0: false, bool1: false);
                         }
                     }
                 }
@@ -636,16 +633,16 @@ namespace SteelsCAM.CadCam.Command
                     flag6 = false;
                     if (flag4)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, bool_0: true, flag6);
+                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, bool0: true, flag6);
                         if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, bool_0: false, flag6);
+                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, bool0: false, flag6);
                         }
                     }
                     else
                     {
-                        IntersectionDetectionHelper.IntersectionResult intersectionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_3, bool_0: true, flag6).IntersectionResult;
-                        IntersectionDetectionHelper.IntersectionResult intersectionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, bool_0: false, flag6).IntersectionResult;
+                        IntersectionDetectionHelper.IntersectionResult intersectionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_3, bool0: true, flag6).IntersectionResult;
+                        IntersectionDetectionHelper.IntersectionResult intersectionResult2 = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, bool0: false, flag6).IntersectionResult;
                         manualNestingCollisionResult = intersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection && intersectionResult2 == IntersectionDetectionHelper.IntersectionResult.NoIntersection
                             ? new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                             : (intersectionResult != IntersectionDetectionHelper.IntersectionResult.IsInside || intersectionResult2 != IntersectionDetectionHelper.IntersectionResult.IsInside) ? new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.Intersection) : new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
@@ -659,10 +656,10 @@ namespace SteelsCAM.CadCam.Command
                 {
                     if (flag3)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, flag5, bool_1: true);
+                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, flag5, bool1: true);
                         if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                         {
-                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, flag5, bool_1: false);
+                            manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_4, closeShapeTool_5, flag5, bool1: false);
                         }
                     }
                     else
@@ -673,10 +670,10 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else if (flag3)
                 {
-                    manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, flag5, bool_1: true);
+                    manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_5, flag5, bool1: true);
                     if (manualNestingCollisionResult.IntersectionResult == IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
-                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, flag5, bool_1: false);
+                        manualNestingCollisionResult = ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(closeShapeTool_1, closeShapeTool_3, flag5, bool1: false);
                     }
                 }
                 else
@@ -749,7 +746,7 @@ namespace SteelsCAM.CadCam.Command
             Dictionary<IPartInfo, int> dictionary_2 = dictionary_0;
             List<string> list = [.. from keyValuePair_0 in dictionary_1
                                  select keyValuePair_0.Key into string_0
-                                 where Enumerable.Count(dictionary_2, keyValuePair_0 => keyValuePair_0.Key.Data == string_0) == 0
+                                 where !Enumerable.Any(dictionary_2, keyValuePair_0 => keyValuePair_0.Key.Data == string_0)
                                  select string_0];
             list.ForEach(string_0 =>
             {
@@ -774,7 +771,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         string data = ipartInfo_0.Data;
                         KeyValuePair<string, int> keyValuePair2 = part;
-                        return data.Equals(keyValuePair2.Key);
+                        return data.Equals(keyValuePair2.Key, StringComparison.Ordinal);
                     };
                     IPartInfo partInfo = partsCollection.FirstOrDefault(func);
                     if (partInfo != null)
@@ -818,9 +815,9 @@ namespace SteelsCAM.CadCam.Command
             Dictionary<string, int> dictionary = [];
             foreach (string item in enumerable)
             {
-                if (dictionary.ContainsKey(item))
+                if (dictionary.TryGetValue(item, out int value))
                 {
-                    dictionary[item] = Convert.ToInt32(dictionary[item]) + 1;
+                    dictionary[item] = Convert.ToInt32(value) + 1;
                 }
                 else
                 {
@@ -830,7 +827,7 @@ namespace SteelsCAM.CadCam.Command
             return dictionary;
         }
 
-        private CommonEnums.eShape[] method_12()
+        private static CommonEnums.eShape[] method_12()
         {
             List<CommonEnums.eShape> list = [CommonEnums.eShape.Dimension, CommonEnums.eShape.Image];
             return [.. list];

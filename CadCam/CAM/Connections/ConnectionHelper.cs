@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam
 {
-    public class ConnectionHelper
+    public static class ConnectionHelper
     {
         private enum Enum13
         {
@@ -58,25 +58,25 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static List<List<IDrawObject>> GetConnectedObjectsCollection(double double_0, List<IDrawObject> list_0)
+        public static List<List<IDrawObject>> GetConnectedObjectsCollection(double double0, List<IDrawObject> list0)
         {
             IDrawObject drawObject = null;
             StartPointEndPointPair startPointEndPointPair = null;
             List<IDrawObject> list = [];
             List<List<IDrawObject>> list2 = [];
-            List<StartPointEndPointPair> startPointEdnPointPairCollection = ShapeHelper.GetStartPointEdnPointPairCollection(list_0);
+            List<StartPointEndPointPair> startPointEdnPointPairCollection = ShapeHelper.GetStartPointEdnPointPairCollection(list0);
             List<UnitPoint> list3 = [];
-            while (list_0.Count > 0)
+            while (list0.Count > 0)
             {
                 if (drawObject == null)
                 {
-                    drawObject = list_0[0];
+                    drawObject = list0[0];
                     startPointEndPointPair = startPointEdnPointPairCollection[0];
-                    list_0.RemoveAt(0);
+                    list0.RemoveAt(0);
                     startPointEdnPointPairCollection.RemoveAt(0);
                     list.Add(drawObject);
                 }
-                Class1249 @class = smethod_0(double_0, startPointEndPointPair, startPointEdnPointPairCollection, list_0, list3);
+                Class1249 @class = smethod_0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, list3);
                 if (@class == null)
                 {
                     drawObject = null;
@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam
                 }
                 drawObject = @class.IDrawObject_0;
                 startPointEndPointPair = startPointEdnPointPairCollection[@class.Index];
-                list_0.RemoveAt(@class.Index);
+                list0.RemoveAt(@class.Index);
                 startPointEdnPointPairCollection.RemoveAt(@class.Index);
                 switch (@class.Enum13_0)
                 {

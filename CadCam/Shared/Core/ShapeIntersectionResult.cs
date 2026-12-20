@@ -26,15 +26,15 @@ namespace SteelsCAM.CadCam
             VerticalDistance = 0.0;
         }
 
-        public ShapeIntersectionResult(CommonEnums.eIntersectionResult eIntersectionResult_1, double double_1)
+        public ShapeIntersectionResult(CommonEnums.eIntersectionResult eIntersectionResult1, double double1)
         {
-            IntersectionResult = eIntersectionResult_1;
-            VerticalDistance = double_1;
+            IntersectionResult = eIntersectionResult1;
+            VerticalDistance = double1;
         }
 
-        public ShapeIntersectionResult(CommonEnums.eIntersectionResult eIntersectionResult_1)
+        public ShapeIntersectionResult(CommonEnums.eIntersectionResult eIntersectionResult1)
         {
-            IntersectionResult = eIntersectionResult_1;
+            IntersectionResult = eIntersectionResult1;
             VerticalDistance = 0.0;
         }
     }

@@ -16,10 +16,7 @@ namespace SteelsCAM.Data.Storage
             {
                 normalized = normalized.ToUpperInvariant();
             }
-
-            using SHA256 hash = SHA256.Create();
-            string mutexName = ProductIdentity.ProfileName + ".UserFile." + BitConverter.ToString(
-                hash.ComputeHash(Encoding.UTF8.GetBytes(normalized))).Replace("-", "");
+            string mutexName = ProductIdentity.ProfileName + ".UserFile." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(normalized)));
             using Mutex mutex = new(false, mutexName);
             try
             {

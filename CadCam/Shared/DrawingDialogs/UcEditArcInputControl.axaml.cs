@@ -21,11 +21,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public UcEditArcInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_1)
+        public UcEditArcInputControl(CommandEnums.CommandStatusExtended commandStatusExtended1)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended_1);
+            InitializeDrawingInputControl(commandStatusExtended1);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 case CommandEnums.CommandStatusExtended.Step2:
                     if (Radius.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, bool0: false);
                     }
                     else
                     {
@@ -178,21 +178,21 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     Radius.SetValue(arcParameter.Radius);
                     if (StartAngle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(StartAngle.Value), Radius.Value, bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(StartAngle.Value), Radius.Value, bool0: false);
                         break;
                     }
                     StartAngle.SetValue(arcParameter.StartAngle);
-                    mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, bool_0: false);
+                    mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, bool0: false);
                     break;
                 case CommandEnums.CommandStatusExtended.Step4:
                     Radius.SetValue(arcParameter.Radius);
                     if (EndAngle.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(EndAngle.Value), Radius.Value, bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(EndAngle.Value), Radius.Value, bool0: false);
                         break;
                     }
                     EndAngle.SetValue(arcParameter.EndAngle);
-                    mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, bool_0: false);
+                    mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, bool0: false);
                     break;
             }
             SelectAllText(GetFocusedElement());

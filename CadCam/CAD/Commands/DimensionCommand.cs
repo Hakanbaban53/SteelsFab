@@ -32,11 +32,11 @@ namespace SteelsCAM.CadCam.Command
             CommandParam = new DimensionParameter();
         }
 
-        public DimensionCommand(CommandEnums.CommandType commandType_0)
+        public DimensionCommand(CommandEnums.CommandType commandType0)
         {
             CaptureSnapPoint = true;
             CommandParam = new DimensionParameter();
-            switch (commandType_0)
+            switch (commandType0)
             {
                 case CommandEnums.CommandType.DimensionPolar:
                     DimensionType = CommonEnums.DimensionType.Align;

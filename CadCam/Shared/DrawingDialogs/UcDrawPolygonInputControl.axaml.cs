@@ -12,11 +12,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public UcDrawPolygonInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        public UcDrawPolygonInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended_0);
+            InitializeDrawingInputControl(commandStatusExtended0);
             DataContext = this;
         }
 
@@ -175,7 +175,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     if (Radius.Status == CommandEnums.InputPropertyStatus.Locked)
                     {
-                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, bool_0: false);
+                        mousePoint = HitUtil.LineEndpointFloating(CenterPoint.Point, ConversionHelper.DegressToRadians(LineHelper.LineAngle(CenterPoint.Point, mousePoint)), Radius.Value, bool0: false);
                     }
                     else
                     {

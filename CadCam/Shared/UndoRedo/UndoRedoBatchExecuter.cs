@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             set;
         }
 
-        public UndoRedoBatchExecuter(ICanvas icanvas_1, List<IUndoRedoBase> list_1)
+        public UndoRedoBatchExecuter(ICanvas icanvas1, List<IUndoRedoBase> list1)
         {
             AnyLeadCommand = false;
         }

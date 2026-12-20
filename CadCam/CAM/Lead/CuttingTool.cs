@@ -89,15 +89,15 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public CuttingTool(CAMShapeTool camshapeTool_0)
+        public CuttingTool(CAMShapeTool camshapeTool0)
         {
-            CuttingToolParam.CAMShape = camshapeTool_0;
+            CuttingToolParam.CAMShape = camshapeTool0;
             FillColor = IdleColor;
         }
 
-        public static CuttingTool GetCuttingTool(CuttingToolParameter cuttingToolParameter_0)
+        public static CuttingTool GetCuttingTool(CuttingToolParameter cuttingToolParameter0)
         {
-            return new CuttingTool(cuttingToolParameter_0.CAMShape);
+            return new CuttingTool(cuttingToolParameter0.CAMShape);
         }
 
         protected override IDrawObject CloneMembers()
@@ -138,9 +138,9 @@ namespace SteelsCAM.CadCam
             return CuttingToolParam.CAMShape.GetPointInShape(canvas, point);
         }
 
-        public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
-            return CuttingToolParam.CAMShape.IsHitPoint(canvas, PointToCheck);
+            return CuttingToolParam.CAMShape.IsHitPoint(canvas, pointToCheck);
         }
 
         public override UnitPoint GetCenterPoint()

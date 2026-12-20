@@ -28,8 +28,8 @@ namespace SteelsCAM.CadCam.Command
         {
         }
 
-        public CornerToCornerConnectionStrategyInput(ConnectionStrategyInput connectionStrategyInput_0)
-            : base(connectionStrategyInput_0)
+        public CornerToCornerConnectionStrategyInput(ConnectionStrategyInput connectionStrategyInput0)
+            : base(connectionStrategyInput0)
         {
         }
     }

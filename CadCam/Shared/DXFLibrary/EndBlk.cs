@@ -10,16 +10,16 @@ namespace DXFLibrary
             data_0 = new Data(0, CommonEnums.eDXFSections.ENDBLK.ToString());
         }
 
-        public EndBlk(Block block_0)
+        public EndBlk(Block block0)
             : this()
         {
-            if (block_0.method_9(5) != -1)
+            if (block0.method_9(5) != -1)
             {
-                _ = method_5(block_0.method_10(5));
+                _ = method_5(block0.method_10(5));
             }
-            if (block_0.method_9(8) != -1)
+            if (block0.method_9(8) != -1)
             {
-                _ = method_5(block_0.method_10(8));
+                _ = method_5(block0.method_10(8));
             }
         }
     }

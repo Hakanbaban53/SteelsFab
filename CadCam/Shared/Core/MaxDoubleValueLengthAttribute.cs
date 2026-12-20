@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
 {
-    public class MaxDoubleValueLengthAttribute : Attribute
+    public sealed class MaxDoubleValueLengthAttribute : Attribute
     {
         [field: CompilerGenerated]
         public int MaxLength
@@ -13,9 +13,11 @@ namespace SteelsCAM.CadCam
             private set;
         }
 
-        public MaxDoubleValueLengthAttribute(int int_1)
+        public MaxDoubleValueLengthAttribute(int int1)
         {
-            MaxLength = int_1;
+            MaxLength = int1;
         }
+
+        public int Int1 { get; }
     }
 }

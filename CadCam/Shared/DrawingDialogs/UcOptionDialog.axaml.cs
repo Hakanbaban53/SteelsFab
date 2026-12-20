@@ -140,8 +140,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public char[] InvalidFileNameChar;
 
         private PropertyChangedEventHandler propertyChangedEventHandler_0;
-        [CompilerGenerated]
-        private readonly bool bool_13;
 
         [field: CompilerGenerated]
         public bool IsShowBevelTopChanged
@@ -657,14 +655,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return tabControl.Items[index] is TabItem { IsVisible: true, IsEnabled: true };
         }
 
-        public void LoadTabs(List<CommonEnums.OptionDialogTabs> list_3)
+        public void LoadTabs(List<CommonEnums.OptionDialogTabs> list3)
         {
-            if (list_3 == null)
+            if (list3 == null)
             {
                 return;
             }
             method_1(false);
-            List<CommonEnums.OptionDialogTabs> collection = [.. list_3.OrderBy(optionDialogTabs_0 => optionDialogTabs_0)];
+            List<CommonEnums.OptionDialogTabs> collection = [.. list3.OrderBy(optionDialogTabs_0 => optionDialogTabs_0)];
             OptionDialogTabs = [.. collection];
             foreach (CommonEnums.OptionDialogTabs optionDialogTab in OptionDialogTabs)
             {
@@ -787,24 +785,24 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return true;
         }
 
-        public void SetSimulationKerfValueInDropDown(Configuration configuration_0)
+        public void SetSimulationKerfValueInDropDown(Configuration configuration0)
         {
             if (cmbSimulationKurf == null || cmbSimulationKurf.Items == null)
             {
                 return;
             }
-            if (configuration_0.SimulationKerf < 0.0)
+            if (configuration0.SimulationKerf < 0.0)
             {
-                cmbSimulationKurf.SelectedIndex = configuration_0.IsLaserMachine ? 3 : 0;
+                cmbSimulationKurf.SelectedIndex = configuration0.IsLaserMachine ? 3 : 0;
             }
-            if (configuration_0.SimulationKerfIsReal)
+            if (configuration0.SimulationKerfIsReal)
             {
                 cmbSimulationKurf.SelectedIndex = 0;
                 return;
             }
             foreach (ComboBoxItem item in cmbSimulationKurf.Items.Cast<ComboBoxItem>())
             {
-                if (item.Content.ToString() == configuration_0.SimulationKerf.ToString())
+                if (item.Content.ToString() == configuration0.SimulationKerf.ToString())
                 {
                     cmbSimulationKurf.SelectedItem = item;
                     break;
@@ -817,7 +815,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             cmbSimulationKurf.Items.Clear();
             ComboBoxItem comboBoxItem = new() { Content = OptionText("Real") };
             _ = cmbSimulationKurf.Items.Add(comboBoxItem);
-            CommonEnums.eMeasurementUnit eMeasurementUnit_ = (CommonEnums.eMeasurementUnit)Enum.Parse(typeof(CommonEnums.eMeasurementUnit), cmbMeasurementUnit.SelectedItem.ToString());
+            CommonEnums.eMeasurementUnit eMeasurementUnit_ = Enum.Parse<CommonEnums.eMeasurementUnit>(cmbMeasurementUnit.SelectedItem.ToString());
             for (int i = 1; i < 6; i++)
             {
                 ComboBoxItem comboBoxItem2 = new()
@@ -992,7 +990,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.BottomBevelColor = cpBottomBevelColor.Color;
             configuration.CutEdgeColor = cpCutEdgeColor.Color;
             configuration.NotCutEdgeColor = cpNotCutEdgeColor.Color;
-            configuration.SnapPointSettings ??= new SnapPointSettings(bool_0: true);
+            configuration.SnapPointSettings ??= new SnapPointSettings(bool0: true);
             configuration.SnapPointSettings.VertexSnapPointEnable = cbVertexSnapPoint.IsChecked.Value;
             configuration.SnapPointSettings.MidPointSnapPointEnable = cbMidSnapPoint.IsChecked.Value;
             configuration.SnapPointSettings.IntersectSnapPointEnable = cbIntersectSnapPoint.IsChecked.Value;
@@ -1075,7 +1073,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             configuration.IsFillPartsWithColor = chkIsFillPartsDisplay.IsChecked ?? false;
             configuration.IsNewTorch = chkNewTorchType.IsChecked.Value;
             configuration.EssiCodeXYTolerance = txtEssiTolerance.Text.Trim().ConvertToDoubleSafe().RoundToSmallPrecision();
-            CommonEnums.eLanguare eLanguare = (CommonEnums.eLanguare)Enum.Parse(typeof(CommonEnums.eLanguare), cmbLanguage.SelectedValue.ToString());
+            CommonEnums.eLanguare eLanguare = Enum.Parse<CommonEnums.eLanguare>(cmbLanguage.SelectedValue.ToString());
             if (eLanguare != configuration.CurrentLanguage)
             {
                 configuration.CurrentLanguage = eLanguare;
@@ -1117,7 +1115,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             double num2 = txtDAIBValue.Text.Trim().ConvertToDoubleSafe();
             configuration.DAngleIncreaseByValue = (num2 <= 0.0) ? configuration.DAngleIncreaseByValue : num2;
             configuration.MergeLinesHavingSameDAngle = chkMergeLinesHavingSameDangle.IsChecked ?? false;
-            CommonEnums.eMeasurementUnit eMeasurementUnit = (CommonEnums.eMeasurementUnit)Enum.Parse(typeof(CommonEnums.eMeasurementUnit), cmbMeasurementUnit.SelectedItem.ToString());
+            CommonEnums.eMeasurementUnit eMeasurementUnit = Enum.Parse<CommonEnums.eMeasurementUnit>(cmbMeasurementUnit.SelectedItem.ToString());
             if (eMeasurementUnit != configuration.MeasurementUnit)
             {
                 configuration.SetDraftMeasurementUnit(eMeasurementUnit);
@@ -1367,7 +1365,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             else
             {
                 method_36(bool_16: true);
-                configuration_0.SnapPointSettings = new SnapPointSettings(bool_0: true)
+                configuration_0.SnapPointSettings = new SnapPointSettings(bool0: true)
                 {
                     VertexSnapPointEnable = cbVertexSnapPoint.IsChecked.Value,
                     MidPointSnapPointEnable = cbMidSnapPoint.IsChecked.Value,
@@ -1489,12 +1487,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void btnNext_Click(object sender, RoutedEventArgs e)
         {
-            await NavigateOptions(forward: true);
+            await NavigateOptions(forward: true).ConfigureAwait(false);
         }
 
         private async void btnBack_Click(object sender, RoutedEventArgs e)
         {
-            await NavigateOptions(forward: false);
+            await NavigateOptions(forward: false).ConfigureAwait(false);
         }
 
         private async Task NavigateOptions(bool forward)
@@ -1508,7 +1506,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             try
             {
                 int selected = tabControl.SelectedIndex;
-                if (selected >= 0 && ((tabControl.Items[selected] == tabSheetSize && !await ValidateJobSheet())
+                if (selected >= 0 && ((tabControl.Items[selected] == tabSheetSize && !await ValidateJobSheet().ConfigureAwait(false))
                     || (tabControl.Items[selected] == tabSheetMargins && !ValidateSheetMargins())))
                 {
                     return;
@@ -1548,7 +1546,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
 
                 tabSheetSize.IsSelected = true;
-                _ = await ShowOptionMessage($"{OptionText(key)} {OptionText("Required")}", CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Error);
+                _ = await ShowOptionMessage($"{OptionText(key)} {OptionText("Required")}", CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Error).ConfigureAwait(false);
                 _ = picker.Focus();
                 return false;
             }
@@ -1560,7 +1558,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
 
                 tabSheetSize.IsSelected = true;
-                _ = await ShowOptionMessage(CommonFunction.GetUIMessage("INVALID_PROPERTY_VALUE_MESSAGE"), CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Warning);
+                _ = await ShowOptionMessage(CommonFunction.GetUIMessage("INVALID_PROPERTY_VALUE_MESSAGE"), CommonFunction.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(false);
                 DialogHelper.ReportInvalidNumber(field);
                 return false;
             }
@@ -1583,7 +1581,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return true;
         }
 
-        public async void btnUpdate_Click(object sender, RoutedEventArgs e)
+        public async void btnUpdateClick(object sender, RoutedEventArgs e)
         {
             if (applying)
             {
@@ -1593,12 +1591,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             applying = true;
             try
             {
-                if (!await ValidateJobSheet())
+                if (!await ValidateJobSheet().ConfigureAwait(false))
                 {
                     return;
                 }
 
-                if (!await ValidateLeadSpacing())
+                if (!await ValidateLeadSpacing().ConfigureAwait(false))
                 {
                     tabLeadInLeadOut.IsSelected = true;
                     return;
@@ -1632,12 +1630,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private async void btnExportDirctoryBrowse_Click(object sender, RoutedEventArgs e)
         {
-            await BrowseSettingsDirectoryAsync(txtExportDirectoryPath, "ExportDirectory", saveExportDirectory);
+            await BrowseSettingsDirectoryAsync(txtExportDirectoryPath, "ExportDirectory", saveExportDirectory).ConfigureAwait(false);
         }
 
         private async void btnNestFileLocation_Click(object sender, RoutedEventArgs e)
         {
-            await BrowseSettingsDirectoryAsync(txtNestFileLocation, "NestFileLocation", saveNestDirectory);
+            await BrowseSettingsDirectoryAsync(txtNestFileLocation, "NestFileLocation", saveNestDirectory).ConfigureAwait(false);
         }
 
         private async Task BrowseSettingsDirectoryAsync(SheetTextBox field, string titleKey, Action save)
@@ -1646,7 +1644,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             string path;
             if (TopLevel.GetTopLevel(this) is Window owner)
             {
-                path = await DialogHelper.SelectDirectoryAsync(owner, title, field.Text);
+                path = await DialogHelper.SelectDirectoryAsync(owner, title, field.Text).ConfigureAwait(false);
             }
             else
             {
@@ -1656,7 +1654,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
 
-                IReadOnlyList<IStorageFolder> folders = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = title });
+                IReadOnlyList<IStorageFolder> folders = await storage.OpenFolderPickerAsync(new FolderPickerOpenOptions { Title = title }).ConfigureAwait(false);
                 if (folders.Count == 0 || !this.IsAttachedToVisualTree())
                 {
                     return;
@@ -1807,7 +1805,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (bool_6)
                 {
                     object obj = OptionText("ThisWillCancelTheAutomaticKerfValueComingFromTheDatabase");
-                    MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning);
+                    MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(false);
                     if (dialogResult == MessageBoxResult.Cancel)
                     {
                         chkUseOffsetFromDatabase.IsCheckedChanged -= chkUseOffsetFromDatabase_Unchecked;
@@ -1849,13 +1847,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             StockSheetInfo selected;
             if (SelectJobStock != null)
             {
-                selected = await SelectJobStock();
+                selected = await SelectJobStock().ConfigureAwait(false);
             }
             else if (TopLevel.GetTopLevel(this) is Window owner)
             {
                 FrmStockSheetSelection dialog = new();
                 DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner);
+                await dialog.ShowDialog(owner).ConfigureAwait(false);
                 selected = dialog.Accepted ? dialog.SelectedStockSheetInfo : null;
             }
             else
@@ -1941,7 +1939,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (ImportJobSheet != null)
             {
-                await ImportJobSheet(TryImportJobSheet);
+                await ImportJobSheet(TryImportJobSheet).ConfigureAwait(false);
                 return;
             }
             if (TopLevel.GetTopLevel(this) is not Window owner)
@@ -1951,10 +1949,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             using OpenFileDialogWithPreview dialog = new(CommonEnums.FileExtension.DXF);
             DialogHelper.FitToWorkingArea(owner, dialog);
-            await dialog.ShowDialog(owner);
+            await dialog.ShowDialog(owner).ConfigureAwait(false);
             if (dialog.SelectedFiles.Count > 0 && !TryImportJobSheet(dialog.SelectedFiles[0]))
             {
-                _ = await ShowOptionMessage(OptionText("FailedToAddDXFSheet"), OptionText("ImportDxf"), MessageBoxIcon.Warning);
+                _ = await ShowOptionMessage(OptionText("FailedToAddDXFSheet"), OptionText("ImportDxf"), MessageBoxIcon.Warning).ConfigureAwait(false);
             }
         }
 
@@ -1985,13 +1983,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             for (int i = 0; i < usedOuterCloseShapes.Count; i++)
             {
                 CloseShapeTool closeShapeTool_ = usedOuterCloseShapes[i];
-                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, bool_0: true);
+                UsedPortionTool item = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_, bool0: true);
                 list2.Add(item);
             }
             for (int j = 0; j < cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.Count; j++)
             {
                 CloseShapeTool closeShapeTool_2 = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects[j];
-                UsedPortionTool item2 = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_2, bool_0: true);
+                UsedPortionTool item2 = ImportDxfHelper.CreateUsedPortionTool(closeShapeTool_2, bool0: true);
                 list2.Add(item2);
             }
             StockUsedSheetInfo stockUsedSheetInfo = new()
@@ -2048,7 +2046,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void method_25()
         {
-            string[] names = Enum.GetNames(typeof(CommonEnums.eMeasurementUnit));
+            string[] names = Enum.GetNames<CommonEnums.eMeasurementUnit>();
             foreach (string newItem in names)
             {
                 _ = cmbMeasurementUnit.Items.Add(newItem);
@@ -2105,14 +2103,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         Title = OptionText("Logo"),
                         FileTypeFilter = [FilePickerFileTypes.ImageAll]
-                    });
+                    }).ConfigureAwait(false);
                     if (files.Count == 0 || !this.IsAttachedToVisualTree())
                     {
                         return;
                     }
 
                     using IStorageFile item = files[0];
-                    await using Stream stream = await item.OpenReadAsync();
+                    await using Stream stream = (await item.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false);
                     image = ReadPdfLogo(stream);
                 }
                 if (autosaveWorkspace)
@@ -2248,7 +2246,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (bool_6)
             {
                 object obj = OptionText("ThisWillCancelAutomaticLeadInLeadOut");
-                MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning);
+                MessageBoxResult dialogResult = await ShowOptionMessage(obj.ToString(), CustomResourceManager.GetUIMessage("Warning"), MessageBoxIcon.Warning).ConfigureAwait(false);
                 if (dialogResult == MessageBoxResult.Cancel)
                 {
                     chkManualLeadInput.IsCheckedChanged -= chkManualLeadInput_Checked;
@@ -2270,15 +2268,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void LoadPartInfo(List<IPartInfo> list_3)
+        public void LoadPartInfo(List<IPartInfo> list3)
         {
-            if (list_3 == null)
+            if (list3 == null)
             {
                 return;
             }
-            mPartInfos = list_3;
+            mPartInfos = list3;
             mPartInfosList = [];
-            foreach (IPartInfo item in list_3)
+            foreach (IPartInfo item in list3)
             {
                 if (item is SinglePartInfo singlePartInfo)
                 {
@@ -2364,7 +2362,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             ItemCollection angles = lbIncrementTrackAngles.Items;
             if (angles.Contains(normalized))
             {
-                _ = await ShowOptionMessage(OptionText("AngleAlreadyPresent"), CommonFunction.GetUIMessage("INVALID"), MessageBoxIcon.Warning);
+                _ = await ShowOptionMessage(OptionText("AngleAlreadyPresent"), CommonFunction.GetUIMessage("INVALID"), MessageBoxIcon.Warning).ConfigureAwait(false);
             }
             else
             {
@@ -2492,7 +2490,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             tbkInvalidFileNameChar.Text = stringBuilder_0.ToString();
         }
 
-        private string method_42(char char_0)
+        private static string method_42(char char_0)
         {
             return char.IsWhiteSpace(char_0) ? string.Empty : $"{char_0:c}";
         }
@@ -2505,9 +2503,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void OnPropertyChanged(string string_3)
+        public void OnPropertyChanged(string string3)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_3));
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string3));
         }
 
         public void Dispose()

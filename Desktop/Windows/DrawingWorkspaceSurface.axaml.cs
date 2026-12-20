@@ -5,7 +5,7 @@ using SteelsCAM.CadCam.Controls.RulerControl;
 
 namespace SteelsCAM.Desktop
 {
-    public sealed partial class DrawingWorkspaceSurface : UserControl
+    internal sealed partial class DrawingWorkspaceSurface : UserControl
     {
         public DrawingWorkspaceSurface()
         {

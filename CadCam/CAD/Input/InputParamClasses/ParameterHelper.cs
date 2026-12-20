@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 {
-    public class ParameterHelper
+    public static class ParameterHelper
     {
         public static bool IsValidStartEndPoint(double xs, double ys, double xe, double ye)
         {

@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.Command
             Configuration configuration = Configuration.GetConfiguration();
             double num = configuration.SheetWidth;
             _ = configuration.SheetHeight;
-            if (wPFCamCanvas.GetCamShapes().Count() != 0)
+            if (wPFCamCanvas.GetCamShapes().Any())
             {
                 foreach (CAMShapeTool camShape in wPFCamCanvas.GetCamShapes())
                 {
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.Command
                 Width = num,
                 UsedWidth = num2
             };
-            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.PipeSheetSize, newSheetSize))
+            if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.PipeSheetSize, newSheetSize).ConfigureAwait(false))
             {
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;

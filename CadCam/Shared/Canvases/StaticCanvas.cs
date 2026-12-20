@@ -19,23 +19,23 @@ namespace SteelsCAM.CadCam.Canvases
 {
     public static class StaticCanvas
     {
-        public static List<IDrawObject> OpenFile(string string_0)
+        public static List<IDrawObject> OpenFile(string string0)
         {
-            return Class2453.smethod_0(string_0).Open(string_0);
+            return Class2453.smethod_0(string0).Open(string0);
         }
 
-        public static List<IDrawObject> OpenFile(string string_0, CancellationToken cancellationToken_1)
+        public static List<IDrawObject> OpenFile(string string0, CancellationToken cancellationToken1)
         {
-            return Class2453.smethod_1(string_0, cancellationToken_1).Open(string_0);
+            return Class2453.smethod_1(string0, cancellationToken1).Open(string0);
         }
 
-        public static CAMShapeTool GetCamShapeFromFile(string string_0)
+        public static CAMShapeTool GetCamShapeFromFile(string string0)
         {
-            List<IDrawObject> list_ = OpenFile(string_0);
+            List<IDrawObject> list_ = OpenFile(string0);
             list_ = list_.FilterIdrawObjectsForInsertTool();
             _ = list_.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.MText or CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool);
             list_ = ShapeHelper.ConvertSplinesToPolylines(list_);
-            if (Path.GetExtension(string_0).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
+            if (Path.GetExtension(string0).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
             {
                 list_ = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_);
             }

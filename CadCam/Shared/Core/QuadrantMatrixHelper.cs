@@ -7,15 +7,15 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class QuadrantMatrixHelper
+    public static class QuadrantMatrixHelper
     {
-        public static QuadrantMatrix DistributeDrawingObjects(List<QuadrantDrawingObject> list_0)
+        public static QuadrantMatrix DistributeDrawingObjects(List<QuadrantDrawingObject> list0)
         {
-            if (list_0.IsNullOrEmpty())
+            if (list0.IsNullOrEmpty())
             {
                 return null;
             }
-            RectangleF rectangleF_ = smethod_5(list_0);
+            RectangleF rectangleF_ = smethod_5(list0);
             if (rectangleF_.IsEmpty)
             {
                 return null;
@@ -25,26 +25,26 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            smethod_1(quadrantMatrix.Quadrants, list_0);
+            smethod_1(quadrantMatrix.Quadrants, list0);
             return quadrantMatrix;
         }
 
-        public static List<QuadrantDrawingObject> GetSharedQuadrantDrawingObjects(Quadrant quadrant_0, QuadrantDrawingObject quadrantDrawingObject_0, Dictionary<string, object> dictionary_0)
+        public static List<QuadrantDrawingObject> GetSharedQuadrantDrawingObjects(Quadrant quadrant0, QuadrantDrawingObject quadrantDrawingObject0, Dictionary<string, object> dictionary0)
         {
-            if (quadrantDrawingObject_0.Quadrants.Count < 2)
+            if (quadrantDrawingObject0.Quadrants.Count < 2)
             {
                 return [];
             }
             Dictionary<string, QuadrantDrawingObject> dictionary = [];
-            foreach (Quadrant quadrant in quadrantDrawingObject_0.Quadrants)
+            foreach (Quadrant quadrant in quadrantDrawingObject0.Quadrants)
             {
-                if (quadrant.IsProcessed || quadrant.QuadrantDrawingObjects.IsNullOrEmpty() || ReferenceEquals(quadrant, quadrant_0))
+                if (quadrant.IsProcessed || quadrant.QuadrantDrawingObjects.IsNullOrEmpty() || ReferenceEquals(quadrant, quadrant0))
                 {
                     continue;
                 }
                 foreach (QuadrantDrawingObject value in quadrant.QuadrantDrawingObjects.Values)
                 {
-                    if (!value.CloseShapeData.IsLeftOverObject && !dictionary_0.ContainsKey(value.Id) && !dictionary.ContainsKey(value.Id))
+                    if (!value.CloseShapeData.IsLeftOverObject && !dictionary0.ContainsKey(value.Id) && !dictionary.ContainsKey(value.Id))
                     {
                         dictionary.Add(value.Id, value);
                     }

@@ -2,7 +2,7 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.CadCam
 {
-    public class TemporaryTrackingPointLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0) : LayerGeometryBase(target, canvas, icanvasLayer_0)
+    public class TemporaryTrackingPointLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : LayerGeometryBase(target, canvas, icanvasLayer0)
     {
         public override void Draw()
         {

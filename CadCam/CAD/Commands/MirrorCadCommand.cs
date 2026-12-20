@@ -24,9 +24,9 @@ namespace SteelsCAM.CadCam.Command
         private readonly CommonEnums.eFlipType eFlipType_0;
 
 
-        public MirrorCadCommand(CommonEnums.eFlipType eFlipType_1)
+        public MirrorCadCommand(CommonEnums.eFlipType eFlipType1)
         {
-            eFlipType_0 = eFlipType_1;
+            eFlipType_0 = eFlipType1;
             CaptureSnapPoint = true;
         }
 
@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam.Command
                 return false;
             }
 
-            UpdateGuideLine(bool_3: false, end);
+            UpdateGuideLine(bool3: false, end);
             if (GuideLine.LineParam.Length == 0.0)
             {
                 return false;
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam.Command
             try
             {
                 answer = await CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_KEEP_ORIGINAL_SHAPES"),
-                    CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                    CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question).ConfigureAwait(false);
             }
             finally
             {

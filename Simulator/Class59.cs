@@ -36,7 +36,7 @@ internal class Class59
         sheetHeight = height;
         sheetThickness = thickness;
         double_4 = configuration.BevelSetting.WorkDistance;
-        sheetPosition = configuration.SheetPosition;
+        sheetPosition = Configuration.SheetPosition;
         double_5 = double_4 + 20.0;
         Double_1 = double_4;
         Double_2 = double_5;

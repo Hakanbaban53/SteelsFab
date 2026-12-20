@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.Compat
                 {
                     throw new IOException("Geçersiz zip girdisi (dizin dışına çıkıyor): " + entry.FullName);
                 }
-                if (entry.FullName.EndsWith("/", StringComparison.Ordinal) || entry.FullName.EndsWith("\\", StringComparison.Ordinal))
+                if (entry.FullName.EndsWith('/') || entry.FullName.EndsWith('\\'))
                 {
                     _ = Directory.CreateDirectory(target);
                     continue;

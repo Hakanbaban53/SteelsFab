@@ -32,12 +32,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             set;
         }
 
-        public UpdateLeadPointInput(IDrawObject idrawObject_1, CAMShapeTool camshapeTool_1, List<CAMShapeTool> list_1, LeadPointValidityInput leadPointValidityInput_1, Func<bool> func_1, LeadPoint leadPoint_1, UnitPoint unitPoint_1, Configuration configuration_1)
-            : base(idrawObject_1, camshapeTool_1, list_1, leadPointValidityInput_1, func_1)
+        public UpdateLeadPointInput(IDrawObject idrawObject1, CAMShapeTool camshapeTool1, List<CAMShapeTool> list1, LeadPointValidityInput leadPointValidityInput1, Func<bool> func1, LeadPoint leadPoint1, UnitPoint unitPoint1, Configuration configuration1)
+            : base(idrawObject1, camshapeTool1, list1, leadPointValidityInput1, func1)
         {
-            MousePoint = unitPoint_1;
-            OldLeadPoint = leadPoint_1;
-            Configuration = configuration_1;
+            MousePoint = unitPoint1;
+            OldLeadPoint = leadPoint1;
+            Configuration = configuration1;
         }
     }
 }

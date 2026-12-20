@@ -60,26 +60,26 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public UcTextToolsInputShapeDialog(ShapeEditInputParameters baseInputParameterV2_0)
+        public UcTextToolsInputShapeDialog(ShapeEditInputParameters baseInputParameterV20)
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "uctexttoolsinputdialog");
             ShapeType = CommonEnums.eShape.Text;
             ListFonts = [];
-            TextToolInputData = (TextToolInputDataParameter)baseInputParameterV2_0;
+            TextToolInputData = (TextToolInputDataParameter)baseInputParameterV20;
             if (string.IsNullOrEmpty(TextToolInputData.Text))
             {
                 TextToolInputData.Text = "*VARIES*";
             }
-            if (string.IsNullOrEmpty(TextToolInputData.FontFamilyValue) || TextToolInputData.FontFamilyValue.Equals("*VARIES*"))
+            if (string.IsNullOrEmpty(TextToolInputData.FontFamilyValue) || TextToolInputData.FontFamilyValue.Equals("*VARIES*", StringComparison.Ordinal))
             {
                 TextToolInputData.FontFamilyValue = string.Empty;
             }
-            if (string.IsNullOrEmpty(TextToolInputData.FontStyleValue) || TextToolInputData.FontStyleValue.Equals("*VARIES*"))
+            if (string.IsNullOrEmpty(TextToolInputData.FontStyleValue) || TextToolInputData.FontStyleValue.Equals("*VARIES*", StringComparison.Ordinal))
             {
                 TextToolInputData.FontStyleValue = string.Empty;
             }
-            ListFontStyle = [.. Enum.GetNames(typeof(CadFontStyle))];
+            ListFontStyle = [.. Enum.GetNames<CadFontStyle>()];
             ListFonts = TextHelper.SystemFontNames(TextToolInputData.FontFamilyValue);
             if (string.IsNullOrEmpty(TextToolInputData.FontStyleValue))
             {
@@ -100,9 +100,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Dispatcher.UIThread.Post(() => txtText.Focus(), DispatcherPriority.Render);
         }
 
-        private List<string> method_0()
+        private static List<string> method_0()
         {
-            return [.. Enum.GetNames(typeof(VectorTextParam.VectorType))];
+            return [.. Enum.GetNames<VectorTextParam.VectorType>()];
         }
 
         private void cbTextStyle2_GotFocus(object sender, RoutedEventArgs e)
@@ -129,11 +129,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (sender is ComboBox comboBox)
             {
-                if (comboBox.Name.Equals("cbTextStyle2"))
+                if (comboBox.Name.Equals("cbTextStyle2", StringComparison.Ordinal))
                 {
                     FontStyleOldValue = comboBox.SelectedItem as string;
                 }
-                else if (comboBox.Name.Equals("cbFontFamily"))
+                else if (comboBox.Name.Equals("cbFontFamily", StringComparison.Ordinal))
                 {
                     FontFamilyOldValue = comboBox.SelectedItem as string;
                 }
@@ -147,17 +147,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             string string_0 = comboBox.SelectedItem as string;
-            if (comboBox.Name.Equals("cbTextStyle2"))
+            if (comboBox.Name.Equals("cbTextStyle2", StringComparison.Ordinal))
             {
-                bool flag = ListFontStyle.Any(text => text.Equals(string_0));
+                bool flag = ListFontStyle.Any(text => text.Equals(string_0, StringComparison.Ordinal));
                 if (string.IsNullOrEmpty(string_0) || !flag)
                 {
                     comboBox.SelectedItem = FontStyleOldValue;
                 }
             }
-            else if (comboBox.Name.Equals("cbFontFamily"))
+            else if (comboBox.Name.Equals("cbFontFamily", StringComparison.Ordinal))
             {
-                bool flag2 = ListFonts.Any(text => text.Equals(string_0));
+                bool flag2 = ListFonts.Any(text => text.Equals(string_0, StringComparison.Ordinal));
                 if (string.IsNullOrEmpty(string_0) || !flag2)
                 {
                     comboBox.SelectedItem = FontFamilyOldValue;

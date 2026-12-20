@@ -1,6 +1,6 @@
 namespace SteelsCAM.CadCam
 {
-    public class FromSnapPoint(ICanvas icanvas_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0) : SnapPointBase(idrawObject_0, unitPoint_0)
+    public class FromSnapPoint(ICanvas icanvas0, IDrawObject idrawObject0, UnitPoint unitPoint0) : SnapPointBase(idrawObject0, unitPoint0)
     {
     }
 }

@@ -40,10 +40,10 @@ namespace SteelsCAM.Data.Providers
             materialLeadSettingsDataProvider_0 = null;
         }
 
-        public MaterialDataSet.MaterialLeadSettingsRow GetMaterialLeadSettingRow(int int_1)
+        public MaterialDataSet.MaterialLeadSettingsRow GetMaterialLeadSettingRow(int int1)
         {
-            int_0 = int_1;
-            string filterExpression = $"MaterialThicknessId={int_1}";
+            int_0 = int1;
+            string filterExpression = $"MaterialThicknessId={int1}";
             DataRow[] array = MaterialDataProvider.MaterialDataSet.MaterialLeadSettings.Select(filterExpression);
             if (array.Length > 0)
             {
@@ -71,13 +71,13 @@ namespace SteelsCAM.Data.Providers
             return materialLeadSettingsRow;
         }
 
-        public void InsertMaterialLeadSettingsRow(MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingsRow_0)
+        public void InsertMaterialLeadSettingsRow(MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingsRow0)
         {
-            MaterialDataProvider.MaterialDataSet.MaterialLeadSettings.AddMaterialLeadSettingsRow(materialLeadSettingsRow_0);
+            MaterialDataProvider.MaterialDataSet.MaterialLeadSettings.AddMaterialLeadSettingsRow(materialLeadSettingsRow0);
             Update();
         }
 
-        public void Update()
+        public static void Update()
         {
             try
             {

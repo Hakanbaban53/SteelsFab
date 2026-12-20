@@ -101,18 +101,18 @@ namespace SteelsCAM.CadCam.UndoRedo
             };
         }
 
-        public static UndoRedoBunch GetShapeChangesInUndoRedoBunch(List<IDrawObject> list_0, List<IDrawObject> list_1)
+        public static UndoRedoBunch GetShapeChangesInUndoRedoBunch(List<IDrawObject> list0, List<IDrawObject> list1)
         {
             List<IUndoRedoBase> list = [];
-            if (list_0.Count != list_1.Count)
+            if (list0.Count != list1.Count)
             {
                 return null;
             }
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < list0.Count; i++)
             {
-                if (list_0[i] is LineTool && list_1[i] is LineTool)
+                if (list0[i] is LineTool && list1[i] is LineTool)
                 {
-                    if (list_0[i] is LineTool lineTool && list_1[i] is LineTool lineTool2)
+                    if (list0[i] is LineTool lineTool && list1[i] is LineTool lineTool2)
                     {
                         if (!lineTool.LineParam.StartPoint.Equals(lineTool2.LineParam.StartPoint))
                         {
@@ -124,9 +124,9 @@ namespace SteelsCAM.CadCam.UndoRedo
                         }
                     }
                 }
-                else if (list_0[i] is ArcTool && list_1[i] is ArcTool)
+                else if (list0[i] is ArcTool && list1[i] is ArcTool)
                 {
-                    if (list_0[i] is ArcTool arcTool && list_1[i] is ArcTool arcTool2)
+                    if (list0[i] is ArcTool arcTool && list1[i] is ArcTool arcTool2)
                     {
                         if (!arcTool.ArcParam.StartPoint.Equals(arcTool2.ArcParam.StartPoint))
                         {
@@ -140,11 +140,11 @@ namespace SteelsCAM.CadCam.UndoRedo
                 }
                 else
                 {
-                    if (list_0[i] is not Arc3Tool || list_1[i] is not Arc3Tool)
+                    if (list0[i] is not Arc3Tool || list1[i] is not Arc3Tool)
                     {
                         continue;
                     }
-                    if (list_0[i] is Arc3Tool arc3Tool && list_1[i] is Arc3Tool arc3Tool2)
+                    if (list0[i] is Arc3Tool arc3Tool && list1[i] is Arc3Tool arc3Tool2)
                     {
                         if (!arc3Tool.Arc3Param.P1.Equals(arc3Tool2.Arc3Param.P1))
                         {

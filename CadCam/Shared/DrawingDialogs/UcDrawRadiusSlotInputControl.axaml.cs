@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             private set
             {
                 unitPointProperty_0 = value;
-                OnPropertyChanged("CenterPoint");
+                OnPropertyChanged(nameof(CenterPoint));
             }
         }
 
@@ -23,11 +23,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public UcDrawRadiusSlotInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        public UcDrawRadiusSlotInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended_0);
+            InitializeDrawingInputControl(commandStatusExtended0);
         }
 
         private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)

@@ -47,46 +47,46 @@ namespace SteelsCAM.Data.Providers
             materialThicknessDataProvider_0 = null;
         }
 
-        public DataView GetMaterialThicknesses(int int_2, int int_3)
+        public DataView GetMaterialThicknesses(int int2, int int3)
         {
-            int_0 = int_2;
-            int_1 = int_3;
+            int_0 = int2;
+            int_1 = int3;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
-            defaultView.RowFilter = $"MaterialId={int_2} AND MaterialTypeId={int_3} ";
+            defaultView.RowFilter = $"MaterialId={int2} AND MaterialTypeId={int3} ";
             return defaultView;
         }
 
-        public DataView GetMaterialThicknesses(int int_2)
+        public DataView GetMaterialThicknesses(int int2)
         {
-            if (int_2 < 0)
+            if (int2 < 0)
             {
                 return null;
             }
-            int_0 = int_2;
+            int_0 = int2;
             int_1 = -1;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
-            defaultView.RowFilter = $"MaterialId={int_2}";
+            defaultView.RowFilter = $"MaterialId={int2}";
             defaultView.Sort = "Thickness Asc";
             return defaultView;
         }
 
-        public DataView GetMaterialThickness(int int_2)
+        public DataView GetMaterialThickness(int int2)
         {
-            if (int_2 < 0)
+            if (int2 < 0)
             {
                 return null;
             }
             int_0 = -1;
             int_1 = -1;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialThickness.DefaultView;
-            defaultView.RowFilter = $"MaterialThicknessId={int_2}";
+            defaultView.RowFilter = $"MaterialThicknessId={int2}";
             return defaultView;
         }
 
-        public Dictionary<int, double> GetMaterialThicknessValues(int int_2, int int_3)
+        public Dictionary<int, double> GetMaterialThicknessValues(int int2, int int3)
         {
             Dictionary<int, double> dictionary = [];
-            DataView materialThicknesses = GetMaterialThicknesses(int_2, int_3);
+            DataView materialThicknesses = GetMaterialThicknesses(int2, int3);
             if (materialThicknesses != null)
             {
                 foreach (DataRowView item in materialThicknesses)
@@ -97,10 +97,10 @@ namespace SteelsCAM.Data.Providers
             return dictionary;
         }
 
-        public Dictionary<int, double> GetMaterialThicknessValues(int int_2)
+        public Dictionary<int, double> GetMaterialThicknessValues(int int2)
         {
             Dictionary<int, double> dictionary = [];
-            DataView materialThicknesses = GetMaterialThicknesses(int_2);
+            DataView materialThicknesses = GetMaterialThicknesses(int2);
             if (materialThicknesses != null)
             {
                 foreach (DataRowView item in materialThicknesses)
@@ -114,10 +114,10 @@ namespace SteelsCAM.Data.Providers
             return dictionary;
         }
 
-        public Dictionary<int, double> GetMaterialThicknessValue(int int_2)
+        public Dictionary<int, double> GetMaterialThicknessValue(int int2)
         {
             Dictionary<int, double> dictionary = [];
-            DataView materialThickness = GetMaterialThickness(int_2);
+            DataView materialThickness = GetMaterialThickness(int2);
             if (materialThickness != null)
             {
                 foreach (DataRowView item in materialThickness)
@@ -128,39 +128,39 @@ namespace SteelsCAM.Data.Providers
             return dictionary;
         }
 
-        public int GetMaterialArcVoltage(int int_2)
+        public int GetMaterialArcVoltage(int int2)
         {
-            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int_2);
+            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsArcVoltageNull() ? (int)materialThicknessRow.ArcVoltage : 0;
         }
 
-        public double GetMaterialGasFlow(int int_2)
+        public double GetMaterialGasFlow(int int2)
         {
-            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int_2);
+            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsGasFlowNull() ? materialThicknessRow.GasFlow : 0.0;
         }
 
-        public double GetOxygen(int int_2)
+        public double GetOxygen(int int2)
         {
-            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int_2);
+            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsOxygenNull() ? materialThicknessRow.Oxygen : 0.0;
         }
 
-        public double GetPropane(int int_2)
+        public double GetPropane(int int2)
         {
-            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int_2);
+            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsPropaneNull() ? materialThicknessRow.Propane : 0.0;
         }
 
-        public double GetCuttingSpeed(int int_2)
+        public double GetCuttingSpeed(int int2)
         {
-            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int_2);
+            MaterialDataSet.MaterialThicknessRow materialThicknessRow = method_2(int2);
             return materialThicknessRow != null && !materialThicknessRow.IsCuttingSpeedNull() ? materialThicknessRow.CuttingSpeed : 0.0;
         }
 
-        private MaterialDataSet.MaterialThicknessRow method_2(int int_2)
+        private static MaterialDataSet.MaterialThicknessRow method_2(int int_2)
         {
-            return Enumerable.Count(MaterialDataProvider.MaterialDataSet.MaterialThickness, materialThicknessRow_0 => materialThicknessRow_0.MaterialThicknessId == int_2) == 0
+            return !Enumerable.Any(MaterialDataProvider.MaterialDataSet.MaterialThickness, materialThicknessRow_0 => materialThicknessRow_0.MaterialThicknessId == int_2)
                 ? null
                 : MaterialDataProvider.MaterialDataSet.MaterialThickness.Single(materialThicknessRow_0 => materialThicknessRow_0.MaterialThicknessId == int_2);
         }

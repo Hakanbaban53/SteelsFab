@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam
               ]; set => throw new NotImplementedException();
         }
 
-        public bool FitInside => true;
+        public static bool FitInside => true;
 
         private LightCurveParameter(UnitPoint centerPoint, double radius, UnitPoint startPoint, UnitPoint endPoint, double startAngle, double endAngle, CommonEnums.eArc3PDirection direction)
             : this(centerPoint.XWhole, centerPoint.YWhole, radius, startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, startAngle, endAngle, direction)
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam
             throw new NotImplementedException();
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
             throw new NotImplementedException();
         }

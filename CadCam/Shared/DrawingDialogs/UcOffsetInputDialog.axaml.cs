@@ -20,9 +20,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadText();
         }
 
-        public UcOffsetInputDialog(OffsetShapeCadParam offsetShapeCadParam_1) : this()
+        public UcOffsetInputDialog(OffsetShapeCadParam offsetShapeCadParam1) : this()
         {
-            _OffsetShapeCadParam = offsetShapeCadParam_1;
+            _OffsetShapeCadParam = offsetShapeCadParam1;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)

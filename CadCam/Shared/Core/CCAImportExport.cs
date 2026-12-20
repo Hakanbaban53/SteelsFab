@@ -70,14 +70,14 @@ namespace SteelsCAM.CadCam
             throw new Exception("The method or operation is not implemented.");
         }
 
-        public bool SaveCamShapes(List<CAMShapeTool> list_0, string string_0)
+        public static bool SaveCamShapes(List<CAMShapeTool> list0, string string0)
         {
-            return SerializationHelper.ProtoSerialize(list_0, string_0);
+            return SerializationHelper.ProtoSerialize(list0, string0);
         }
 
-        public List<CAMShapeTool> OpenCamShapes(string string_0)
+        public static List<CAMShapeTool> OpenCamShapes(string string0)
         {
-            List<CAMShapeTool> list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(string_0);
+            List<CAMShapeTool> list = SerializationHelper.ProtoDeserialize<List<CAMShapeTool>>(string0);
             list?.ForEach(camshapeTool_0 =>
             {
                 camshapeTool_0.IsSelected = false;

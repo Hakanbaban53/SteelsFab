@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam
         public bool IsLaserMachine { get; set; }
 
         [ProtoMember(97)]
-        public CommonEnums.SheetPosition SheetPosition
+        public static CommonEnums.SheetPosition SheetPosition
         {
             get => CommonEnums.SheetPosition.Type1;
             set

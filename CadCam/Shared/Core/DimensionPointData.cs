@@ -22,10 +22,10 @@ namespace SteelsCAM.CadCam
             set => unitPoint_0 = value;
         }
 
-        public DimensionPointData(CommonEnums.DrawingObjectPointType drawingObjectPointType_1, UnitPoint unitPoint_1)
+        public DimensionPointData(CommonEnums.DrawingObjectPointType drawingObjectPointType1, UnitPoint unitPoint1)
         {
-            PointType = drawingObjectPointType_1;
-            Point = unitPoint_1;
+            PointType = drawingObjectPointType1;
+            Point = unitPoint1;
         }
     }
 }

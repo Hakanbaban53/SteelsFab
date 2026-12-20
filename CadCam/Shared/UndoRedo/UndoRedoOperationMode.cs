@@ -7,13 +7,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoOperationMode(List<IDrawObject> list_0, List<CommonEnums.eOperationMode> list_1) : IUndoRedoBase
+    public class UndoRedoOperationMode(List<IDrawObject> list0, List<CommonEnums.eOperationMode> list1) : IUndoRedoBase
     {
         [ProtoMember(1, AsReference = true)]
-        private readonly List<IDrawObject> _DrawingObjects = list_0;
+        private readonly List<IDrawObject> _DrawingObjects = list0;
 
         [ProtoMember(2)]
-        private readonly List<CommonEnums.eOperationMode> _OldOperationModes = list_1;
+        private readonly List<CommonEnums.eOperationMode> _OldOperationModes = list1;
 
         [ProtoMember(3)]
         private List<CommonEnums.eOperationMode> _NewOperationModes;

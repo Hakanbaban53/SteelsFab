@@ -24,19 +24,19 @@ namespace SteelsCAM.CadCam.UndoRedo
             _DrawingObjects = [];
         }
 
-        public UndoRedoRotateCAD(double double_0, UnitPoint unitPoint_0, IDrawObject idrawObject_0)
-            : this(double_0, unitPoint_0)
+        public UndoRedoRotateCAD(double double0, UnitPoint unitPoint0, IDrawObject idrawObject0)
+            : this(double0, unitPoint0)
         {
-            _Degree = double_0;
-            _ReferencePoint = unitPoint_0;
-            _DrawingObjects.Add(idrawObject_0);
+            _Degree = double0;
+            _ReferencePoint = unitPoint0;
+            _DrawingObjects.Add(idrawObject0);
         }
 
-        public UndoRedoRotateCAD(double double_0, UnitPoint unitPoint_0, List<IDrawObject> list_0)
+        public UndoRedoRotateCAD(double double0, UnitPoint unitPoint0, List<IDrawObject> list0)
         {
-            _Degree = double_0;
-            _ReferencePoint = unitPoint_0;
-            _DrawingObjects = list_0;
+            _Degree = double0;
+            _ReferencePoint = unitPoint0;
+            _DrawingObjects = list0;
         }
 
         public bool DoUndo(ICanvas canvas)

@@ -54,8 +54,8 @@ namespace SteelsCAM.Appearance
                 string fill = (string?)path.Attribute("fill") ?? (string?)root.Attribute("fill") ?? "black";
                 string? stroke = (string?)path.Attribute("stroke");
                 Fill = fill != "none";
-                FillColor = fill.StartsWith("#", StringComparison.Ordinal) ? fill : null;
-                StrokeColor = stroke?.StartsWith("#", StringComparison.Ordinal) == true ? stroke : null;
+                FillColor = fill.StartsWith('#') ? fill : null;
+                StrokeColor = stroke?.StartsWith('#') == true ? stroke : null;
                 Width = stroke is null or "none" ? 0 : (double?)path.Attribute("stroke-width") ?? 1;
                 Opacity = (double?)path.Attribute("opacity") ?? 1;
                 Transform = transform == null ? null : Numbers(transform[7..^1]);

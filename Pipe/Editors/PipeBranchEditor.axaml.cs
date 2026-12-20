@@ -80,11 +80,11 @@ namespace SteelsCAM.Pipe
             BranchDimensions.CellEditEnding += ValidateBranchCell;
             BranchDimensions.AddHandler(KeyDownEvent, BranchGrid_KeyDown, RoutingStrategies.Tunnel);
             MenuItem copy = new() { Header = PipeText("Copy") };
-            copy.Click += async (_, _) => await CopyCells(false);
+            copy.Click += async (_, _) => await CopyCells(false).ConfigureAwait(false);
             MenuItem cut = new() { Header = PipeText("Cut") };
-            cut.Click += async (_, _) => await CopyCells(true);
+            cut.Click += async (_, _) => await CopyCells(true).ConfigureAwait(false);
             MenuItem paste = new() { Header = PipeText("Paste") };
-            paste.Click += async (_, _) => await PasteCells();
+            paste.Click += async (_, _) => await PasteCells().ConfigureAwait(false);
             BranchDimensions.ContextMenu = new ContextMenu { ItemsSource = new[] { cut, copy, paste } };
             ActualThemeVariantChanged += (_, _) => ApplyPalette();
 
@@ -245,11 +245,11 @@ namespace SteelsCAM.Pipe
             e.Handled = true;
             if (e.Key == Key.V)
             {
-                await PasteCells();
+                await PasteCells().ConfigureAwait(false);
             }
             else
             {
-                await CopyCells(e.Key == Key.X);
+                await CopyCells(e.Key == Key.X).ConfigureAwait(false);
             }
         }
 
@@ -266,7 +266,7 @@ namespace SteelsCAM.Pipe
             string text = selected.Length > 1
                 ? string.Join(Environment.NewLine, selected.Select(row => string.Join("\t", row)))
                 : active[column];
-            await clipboard.SetTextAsync(text);
+            await clipboard.SetTextAsync(text).ConfigureAwait(false);
             if (!cut)
             {
                 return;
@@ -298,7 +298,7 @@ namespace SteelsCAM.Pipe
             }
 
             int column = BranchDimensions.CurrentColumn?.DisplayIndex ?? 0;
-            string text = await clipboard.TryGetTextAsync();
+            string text = await clipboard.TryGetTextAsync().ConfigureAwait(false);
             int firstRow = rows.IndexOf(origin);
             if (string.IsNullOrEmpty(text) || firstRow < 0)
             {

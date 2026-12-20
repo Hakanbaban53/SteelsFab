@@ -20,9 +20,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadText();
         }
 
-        public UcSheetMarginsInputDialog(SheetMargins sheetMargins_1) : this()
+        public UcSheetMarginsInputDialog(SheetMargins sheetMargins1) : this()
         {
-            _SheetMargins = sheetMargins_1;
+            _SheetMargins = sheetMargins1;
         }
 
         private void UcTextToolsInputDialog_Loaded(object sender, RoutedEventArgs e)

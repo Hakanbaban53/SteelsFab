@@ -11,7 +11,7 @@ using SteelsCAM.Localization;
 
 namespace DXFLibrary
 {
-    public partial class Reader
+    public partial class Reader : IDisposable
     {
         private const int HeaderProbeBytes = 64 * 1024;
         private static readonly Encoding LegacyEncoding = CodePagesEncodingProvider.Instance.GetEncoding(1252);
@@ -111,10 +111,7 @@ namespace DXFLibrary
 
         public static Document Read(Stream stream, CancellationToken cancellationToken = default)
         {
-            if (stream == null)
-            {
-                throw new ArgumentNullException(nameof(stream));
-            }
+            ArgumentNullException.ThrowIfNull(stream);
 
             Reader reader = new() { stream_0 = stream, leaveOpen = true, readCancellation = cancellationToken };
             try
@@ -314,7 +311,7 @@ namespace DXFLibrary
                 switch (code)
                 {
                     case "999":
-                        legacySteelCam |= value?.StartsWith(Common.DXF_CREATED_BY, StringComparison.OrdinalIgnoreCase) == true;
+                        legacySteelCam |= value?.StartsWith(Common.DXFCREATEDBY, StringComparison.OrdinalIgnoreCase) == true;
                         continue;
                     case "9":
                         variable = value;
@@ -483,27 +480,27 @@ namespace DXFLibrary
             return CurrentLineString == "999";
         }
 
-        public bool IsSectionByNextLine(CommonEnums.eDXFSections eDXFSections_0)
+        public bool IsSectionByNextLine(CommonEnums.eDXFSections eDXFSections0)
         {
-            return NextLineString == eDXFSections_0.ToString();
+            return NextLineString == eDXFSections0.ToString();
         }
 
-        public bool IsSectionByCurrentLine(CommonEnums.eDXFSections eDXFSections_0)
+        public bool IsSectionByCurrentLine(CommonEnums.eDXFSections eDXFSections0)
         {
-            string text = eDXFSections_0.ToString();
+            string text = eDXFSections0.ToString();
             return CurrentLineString.Length == text.Length && CurrentLineString == text;
         }
 
-        public bool IsElementNumberOnCurrentLine(CommonEnums.eDXFSections eDXFSections_0)
+        public bool IsElementNumberOnCurrentLine(CommonEnums.eDXFSections eDXFSections0)
         {
             string currentLineString = CurrentLineString;
-            int num = (int)eDXFSections_0;
+            int num = (int)eDXFSections0;
             return currentLineString == num.ToString();
         }
 
         public bool IsStartElement()
         {
-            return CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.START_ELEMENT_0));
+            return CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.STARTELEMENT0));
         }
 
         public void ThrowExceptionIfEOFBeforeExpected()
@@ -545,17 +542,17 @@ namespace DXFLibrary
             CurrentLineNumber++;
         }
 
-        public void GetPointsFromComment(string string_1, out PointF pointF_0, out PointF pointF_1, out PointF pointF_2)
+        public void GetPointsFromComment(string string1, out PointF pointF0, out PointF pointF1, out PointF pointF2)
         {
-            pointF_0 = pointF_1 = pointF_2 = PointF.Empty;
-            if (string.IsNullOrEmpty(string_1))
+            pointF0 = pointF1 = pointF2 = PointF.Empty;
+            if (string.IsNullOrEmpty(string1))
             {
                 return;
             }
             char[] char_ = [':', ','];
             try
             {
-                string[] array = string_1.Split(['|'], StringSplitOptions.RemoveEmptyEntries);
+                string[] array = string1.Split(['|'], StringSplitOptions.RemoveEmptyEntries);
                 if (array.Length <= 0)
                 {
                     return;
@@ -567,7 +564,7 @@ namespace DXFLibrary
                     {
                         float x = ReadSingle(array2[1]);
                         float y = ReadSingle(array2[2]);
-                        pointF_0 = new PointF(x, y);
+                        pointF0 = new PointF(x, y);
                     }
                 }
                 if (array.Length > 1)
@@ -577,7 +574,7 @@ namespace DXFLibrary
                     {
                         float x2 = ReadSingle(array3[1]);
                         float y2 = ReadSingle(array3[2]);
-                        pointF_1 = new PointF(x2, y2);
+                        pointF1 = new PointF(x2, y2);
                     }
                 }
                 if (array.Length > 2)
@@ -587,7 +584,7 @@ namespace DXFLibrary
                     {
                         float x3 = ReadSingle(array4[1]);
                         float y3 = ReadSingle(array4[2]);
-                        pointF_2 = new PointF(x3, y3);
+                        pointF2 = new PointF(x3, y3);
                     }
                 }
             }
@@ -597,10 +594,14 @@ namespace DXFLibrary
             }
         }
 
-        private string[] method_2(string string_1, char[] char_0)
+        private static string[] method_2(string string_1, char[] char_0)
         {
             return !string.IsNullOrEmpty(string_1) ? string_1.Split(char_0, StringSplitOptions.RemoveEmptyEntries) : null;
         }
 
+        public void Dispose()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

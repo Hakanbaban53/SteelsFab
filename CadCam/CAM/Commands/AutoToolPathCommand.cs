@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class AutoToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode_1) : BaseCommand
+    public class AutoToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode1) : BaseCommand
     {
         [CompilerGenerated]
         private sealed class Class1860
@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.Command
                         wpfcamCanvas_1.RebuildCanvasGeometry();
                     });
                 }
-                autoToolPathCommand_0.method_1(wpfcamCanvas_1, ref sheetInfo_0);
+                AutoToolPathCommand.method_1(wpfcamCanvas_1, ref sheetInfo_0);
                 wpfcamCanvas_1.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wpfcamCanvas_1.ToolPath = sheetInfo_0.ToolPath;
                 wpfcamCanvas_1.ToolPath.GenerateToolPathAsPerSequence();
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
                     wpfcamCanvas_1.LoadRemnantFromSheetInfo(sheetInfo_0);
                     wpfcamCanvas_1.RebuildCanvasGeometry();
                 });
-                autoToolPathCommand_0.method_1(wpfcamCanvas_1, ref sheetInfo_0);
+                AutoToolPathCommand.method_1(wpfcamCanvas_1, ref sheetInfo_0);
                 wpfcamCanvas_1.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wpfcamCanvas_1.ToolPath = sheetInfo_0.ToolPath;
                 wpfcamCanvas_1.ToolPath.GenerateToolPathAsPerSequence();
@@ -94,7 +94,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private readonly CommonEnums.SheetOperationMode sheetOperationMode_0 = sheetOperationMode_1;
+        private readonly CommonEnums.SheetOperationMode sheetOperationMode_0 = sheetOperationMode1;
 
         public override void Execute()
         {
@@ -126,30 +126,30 @@ namespace SteelsCAM.CadCam.Command
             CurrentOperationStatus = CommandEnums.CommandStatus.AutoToolPathGenerated;
         }
 
-        public void GenerateToolPathForSelectedSheet(CamCanvas wpfcamCanvas_0)
+        public void GenerateToolPathForSelectedSheet(CamCanvas wpfcamCanvas0)
         {
-            _ = wpfcamCanvas_0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
+            _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
             LeadHelper.smethod_112(bool_2: false);
             LeadHelper.smethod_4(bool_2: false, bool_3: true);
-            LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas_0);
+            LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             LeadHelper.SetLeadValidationParameters();
-            wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            wpfcamCanvas_0.ToolPath.GenerateToolPathAsPerSequence();
-            wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+            wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+            wpfcamCanvas0.ToolPath.GenerateToolPathAsPerSequence();
+            wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             LeadHelper.smethod_5(CurrentCanvas);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 
-        public void GenerateToolPathForAllSheet(CamCanvas wpfcamCanvas_0)
+        public void GenerateToolPathForAllSheet(CamCanvas wpfcamCanvas0)
         {
-            _ = wpfcamCanvas_0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
+            _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
             LeadHelper.smethod_112(bool_2: false);
             LeadHelper.smethod_4(bool_2: false, bool_3: true);
-            LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas_0);
-            SheetHelper.ExecuteOnSheets(wpfcamCanvas_0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
+            LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
+            SheetHelper.ExecuteOnSheets(wpfcamCanvas0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
             {
                 LeadHelper.SetLeadValidationParameters();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 if (bool_0)
                 {
                     wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
@@ -165,11 +165,11 @@ namespace SteelsCAM.CadCam.Command
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
                 wPFCamCanvas.ToolPath.GenerateToolPathAsPerSequence();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             }, (wPFCamCanvas, sheetInfo_0, int_0) =>
             {
                 LeadHelper.SetLeadValidationParameters();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 wPFCamCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                 {
                     wPFCamCanvas.DataModel.DeleteAllObject();
@@ -182,13 +182,13 @@ namespace SteelsCAM.CadCam.Command
                 wPFCamCanvas.UpdateOriginPoint(sheetInfo_0.OriginPoint);
                 wPFCamCanvas.ToolPath = sheetInfo_0.ToolPath;
                 wPFCamCanvas.ToolPath.GenerateToolPathAsPerSequence();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });
             LeadHelper.smethod_5(CurrentCanvas);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 
-        private void method_1(CamCanvas wpfcamCanvas_0, ref SheetInfo sheetInfo_0)
+        private static void method_1(CamCanvas wpfcamCanvas_0, ref SheetInfo sheetInfo_0)
         {
             if (!ApplicationInfo.IsPipeCAM())
             {

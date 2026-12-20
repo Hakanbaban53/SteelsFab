@@ -14,14 +14,22 @@ namespace SteelsCAM.CadCam.ExceptionHandling
             set;
         }
 
-        public CustomException(string string_0, List<IDrawObject> list_1)
-            : base(string_0)
+        public CustomException(string string0, List<IDrawObject> list1)
+            : base(string0)
         {
-            Shapes = list_1;
+            Shapes = list1;
         }
 
-        public CustomException(string string_0)
-            : base(string_0)
+        public CustomException(string string0)
+            : base(string0)
+        {
+        }
+
+        public CustomException()
+        {
+        }
+
+        public CustomException(string message, Exception innerException) : base(message, innerException)
         {
         }
     }

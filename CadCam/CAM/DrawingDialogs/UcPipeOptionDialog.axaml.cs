@@ -304,19 +304,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void OnPropertyChanged(string string_0)
+        public void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
-        public void LoadTabs(List<CommonEnums.PipeOptionDialogTabs> list_3)
+        public void LoadTabs(List<CommonEnums.PipeOptionDialogTabs> list3)
         {
-            if (list_3 == null)
+            if (list3 == null)
             {
                 return;
             }
             method_2(false);
-            List<CommonEnums.PipeOptionDialogTabs> collection = [.. list_3.OrderBy(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0)];
+            List<CommonEnums.PipeOptionDialogTabs> collection = [.. list3.OrderBy(pipeOptionDialogTabs_0 => pipeOptionDialogTabs_0)];
             OptionDialogTabs = [.. collection];
             foreach (CommonEnums.PipeOptionDialogTabs optionDialogTab in OptionDialogTabs)
             {
@@ -385,7 +385,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             method_6(tabControl.SelectedIndex, bool_3: false);
         }
 
-        public void btnUpdate_Click(object sender, RoutedEventArgs e)
+        public void btnUpdateClick(object sender, RoutedEventArgs e)
         {
             if (!method_8())
             {
@@ -578,7 +578,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void method_9()
         {
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineMastersMachineNames();
-            Dictionary<int, string> itemsSource = machineMastersMachineNames.Where(keyValuePair_0 => keyValuePair_0.Value.ToLower() == "PLASMA".ToLower()).ToDictionary(keyValuePair_0 => keyValuePair_0.Key, keyValuePair_0 => keyValuePair_0.Value);
+            Dictionary<int, string> itemsSource = machineMastersMachineNames.Where(keyValuePair_0 => keyValuePair_0.Value.Equals("PLASMA", StringComparison.CurrentCultureIgnoreCase)).ToDictionary(keyValuePair_0 => keyValuePair_0.Key, keyValuePair_0 => keyValuePair_0.Value);
             cmbMachine.ItemsSource = itemsSource;
         }
 

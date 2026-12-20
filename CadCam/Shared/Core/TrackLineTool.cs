@@ -21,19 +21,19 @@ namespace SteelsCAM.CadCam
             ShapeParam = new LineParameter(lineParameter_0);
         }
 
-        public static TrackLineTool GetTrackLine(LineParameter lineParameter_0)
+        public static TrackLineTool GetTrackLine(LineParameter lineParameter0)
         {
-            return smethod_1(CommonEnums.TrackingTypes.TemporaryTracking, lineParameter_0, bool_0: false, bool_1: true);
+            return smethod_1(CommonEnums.TrackingTypes.TemporaryTracking, lineParameter0, bool_0: false, bool_1: true);
         }
 
-        public static TrackLineTool GetCrossHairTrackLine(LineParameter lineParameter_0)
+        public static TrackLineTool GetCrossHairTrackLine(LineParameter lineParameter0)
         {
-            return smethod_1(CommonEnums.TrackingTypes.CrossHairTracking, lineParameter_0, bool_0: false, bool_1: false);
+            return smethod_1(CommonEnums.TrackingTypes.CrossHairTracking, lineParameter0, bool_0: false, bool_1: false);
         }
 
-        public static TrackLineTool GetExtensionTrackLine(LineParameter lineParameter_0)
+        public static TrackLineTool GetExtensionTrackLine(LineParameter lineParameter0)
         {
-            return smethod_1(CommonEnums.TrackingTypes.ExtentionTracking, lineParameter_0, bool_0: false, bool_1: true);
+            return smethod_1(CommonEnums.TrackingTypes.ExtentionTracking, lineParameter0, bool_0: false, bool_1: true);
         }
 
         public override void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            UnitPoint empty = !LineHelper.IsPointInLine(LineParam, cadCanvas.MousePoint, 0.0001) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, cadCanvas.MousePoint, bool_0: true) : cadCanvas.MousePoint;
+            UnitPoint empty = !LineHelper.IsPointInLine(LineParam, cadCanvas.MousePoint, 0.0001) ? LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, cadCanvas.MousePoint, bool0: true) : cadCanvas.MousePoint;
             if (empty == UnitPoint.Empty)
             {
                 return;
@@ -211,7 +211,7 @@ namespace SteelsCAM.CadCam
             }
             if (flag)
             {
-                empty = HitUtil.LineEndpointFloating(LineParam.StartPoint, ConversionHelper.DegressToRadians(double_), num, bool_0: false);
+                empty = HitUtil.LineEndpointFloating(LineParam.StartPoint, ConversionHelper.DegressToRadians(double_), num, bool0: false);
             }
             LineParam.EndPoint = empty;
             SetMouseHover(isTrue: true);
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private bool method_7(CadCanvas wpfcadCanvas_0)
+        private static bool method_7(CadCanvas wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {
@@ -360,7 +360,7 @@ namespace SteelsCAM.CadCam
             UnitPoint cursorPoint = mousePoint;
             if (!LineHelper.IsPointInLine(LineParam, mousePoint, 0.0001))
             {
-                mousePoint = LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, mousePoint, bool_0: false);
+                mousePoint = LineHelper.NearestPointOnLine(LineParam.StartPoint, LineParam.EndPoint, mousePoint, bool0: false);
             }
             if (mousePoint == UnitPoint.Empty || mousePoint == UnitPoint.Null)
             {
@@ -386,7 +386,7 @@ namespace SteelsCAM.CadCam
                     distanceValue -= remainder;
                 }
                 distance = Convert.ToDouble(distanceValue).RoundToSmallPrecision();
-                mousePoint = HitUtil.LineEndpointFloating(sourcePoint.SnapPoint, ConversionHelper.DegressToRadians(angle), distance, bool_0: false);
+                mousePoint = HitUtil.LineEndpointFloating(sourcePoint.SnapPoint, ConversionHelper.DegressToRadians(angle), distance, bool0: false);
             }
 
             return mousePoint;

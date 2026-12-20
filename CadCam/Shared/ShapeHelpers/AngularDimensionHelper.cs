@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.Command.CommandHelper;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class AngularDimensionHelper
+    public static class AngularDimensionHelper
     {
         private class Class1253
         {
@@ -65,7 +65,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return list;
             }
-            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool_0: true, bool_1: true);
+            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
             if (unitPoint.IsEmpty)
             {
                 return list;
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     num21 = 90.0;
                 }
-                UnitPoint p = HitUtil.LineEndpoint(curve2.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num21), double_, bool_0: false);
+                UnitPoint p = HitUtil.LineEndpoint(curve2.CurveParam.StartPoint, ConversionHelper.DegressToRadians(num21), double_, bool0: false);
                 LineParameter lineParameter_ = new(curve2.CurveParam.StartPoint, p);
                 LineTool line11 = LineTool.GetLine(lineParameter_);
                 if (num21 == 0.0)
@@ -344,20 +344,20 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static LineTool GetLineObjectFromIdrawObject(IDrawObject idrawObject_0, UnitPoint unitPoint_0, double double_0)
+        public static LineTool GetLineObjectFromIdrawObject(IDrawObject idrawObject0, UnitPoint unitPoint0, double double0)
         {
             LineTool result = null;
-            if (idrawObject_0.ObjectType == CommonEnums.eShape.Line)
+            if (idrawObject0.ObjectType == CommonEnums.eShape.Line)
             {
-                result = idrawObject_0 as LineTool;
+                result = idrawObject0 as LineTool;
             }
             else
             {
-                List<IDrawObject> list = [idrawObject_0];
+                List<IDrawObject> list = [idrawObject0];
                 List<IDrawObject> list2 = ExplodeHelper.ExplodeObjects(list);
                 if (list2 != null && list2.Count > 0)
                 {
-                    result = smethod_2(list2, unitPoint_0, double_0);
+                    result = smethod_2(list2, unitPoint0, double0);
                 }
             }
             return result;

@@ -62,37 +62,37 @@ namespace DXFLibrary
             set;
         }
 
-        public Point(string string_3, double double_6, double double_7, double double_8, short short_1, double double_9, double double_10, double double_11)
-            : this(string_3, double_6, double_7, double_8, short_1)
+        public Point(string string3, double double6, double double7, double double8, short short1, double double9, double double10, double double11)
+            : this(string3, double6, double7, double8, short1)
         {
-            _ = method_5(new Data(210, double_9));
-            _ = method_5(new Data(220, double_10));
-            _ = method_5(new Data(230, double_11));
+            _ = method_5(new Data(210, double9));
+            _ = method_5(new Data(220, double10));
+            _ = method_5(new Data(230, double11));
         }
 
-        public Point(string string_3, double double_6, double double_7, double double_8, short short_1)
-            : base(CommonEnums.eDXFSections.POINT.ToString(), string_3)
+        public Point(string string3, double double6, double double7, double double8, short short1)
+            : base(CommonEnums.eDXFSections.POINT.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[8] { 39, 10, 20, 30, 50, 210, 220, 230 });
-            AddReplace(10, double_6);
-            AddReplace(20, double_7);
-            AddReplace(39, double_8);
-            AddReplace(62, short_1);
+            AddReplace(10, double6);
+            AddReplace(20, double7);
+            AddReplace(39, double8);
+            AddReplace(62, short1);
         }
 
-        public Point(double double_6, double double_7, double double_8, short short_1, double double_9, double double_10, double double_11)
+        public Point(double double6, double double7, double double8, short short1, double double9, double double10, double double11)
         {
             data = null;
             elements = null;
             dataAcceptanceList = null;
             elementAcceptanceList = null;
-            X = double_6;
-            Y = double_7;
-            Thickness = double_8;
-            Color = short_1;
-            ExtrusionX = double_9;
-            ExtrusionY = double_10;
-            ExtrusionZ = double_11;
+            X = double6;
+            Y = double7;
+            Thickness = double8;
+            Color = short1;
+            ExtrusionX = double9;
+            ExtrusionY = double10;
+            ExtrusionZ = double11;
         }
 
         public static Point DxfPointRead(Reader reader)

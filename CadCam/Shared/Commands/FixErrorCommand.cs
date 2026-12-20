@@ -43,11 +43,11 @@ namespace SteelsCAM.CadCam.Command
                 try
                 {
                     RepairPlan plan = ProposeRepair(source, layer);
-                    await CurrentCanvas.Dispatcher.InvokeAsync(() => ReviewRepair(plan, model));
+                    await Canvases.CommonCanvas.Dispatcher.InvokeAsync(() => ReviewRepair(plan, model)).ConfigureAwait(false);
                 }
                 finally
                 {
-                    await CurrentCanvas.Dispatcher.InvokeAsync(() =>
+                    await Canvases.CommonCanvas.Dispatcher.InvokeAsync(() =>
                     {
                         _BusyIndicator.IsBusy = false;
                         if (CurrentCanvas.CurrentCommand == this)
@@ -225,7 +225,7 @@ namespace SteelsCAM.CadCam.Command
                     plan.Changes.Length, plan.Changes.Count(change => change.Replacement.Length == 0),
                     plan.MaximumDisplacement, unit, plan.BeforeLength, plan.AfterLength);
                 bool approved = ConfirmRepair != null
-                    ? await ConfirmRepair(text)
+                    ? await ConfirmRepair(text).ConfigureAwait(false)
                     : DialogHelper.ShowMessage(GetParentWindow(), text, title, CommonEnums.MessageBoxButtons.YesNo,
                         MessageBoxIcon.Question) == CommonEnums.MessageBoxResult.Yes;
                 token.ThrowIfCancellationRequested();
@@ -272,7 +272,7 @@ namespace SteelsCAM.CadCam.Command
                 UnitPoint point = UnitPoint.Empty;
                 LineParameter a = firstLine.LineParam;
                 LineParameter b = secondLine.LineParam;
-                if (LineHelper.LinesIntersect(a.StartPoint, a.EndPoint, b.StartPoint, b.EndPoint, ref point, bool_0: true, bool_1: true))
+                if (LineHelper.LinesIntersect(a.StartPoint, a.EndPoint, b.StartPoint, b.EndPoint, ref point, bool0: true, bool1: true))
                 {
                     return point;
                 }
@@ -302,12 +302,12 @@ namespace SteelsCAM.CadCam.Command
         {
             if (first is EllipseTool firstEllipse)
             {
-                return EllipseHelper.GetIntersectionPoint(firstEllipse, second, bool_0: false, bool_1: false);
+                return EllipseHelper.GetIntersectionPoint(firstEllipse, second, bool0: false, bool1: false);
             }
 
             if (second is EllipseTool secondEllipse)
             {
-                return EllipseHelper.GetIntersectionPoint(secondEllipse, first, bool_0: false, bool_1: false);
+                return EllipseHelper.GetIntersectionPoint(secondEllipse, first, bool0: false, bool1: false);
             }
 
             UnitPoint point = UnitPoint.Empty;

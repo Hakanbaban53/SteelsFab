@@ -184,13 +184,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 else
                 {
-                    UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(CurrentControl.ShapeType.ToString())).Value.MatchedObjectParameter = null;
+                    UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
                     method_7(keyValuePair_);
                 }
             }
             if (ucPropertyGridControlBase_0 != null)
             {
-                UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(ucPropertyGridControlBase_0.ShapeType.ToString())).Value.MatchedObjectParameter = null;
+                UpdateDrawingItems.FirstOrDefault(keyValuePair => keyValuePair.Key.Equals(ucPropertyGridControlBase_0.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = null;
                 method_7(keyValuePair_);
             }
         }
@@ -200,7 +200,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (!populating && sender is ComboBox { SelectedItem: not null } comboBox)
             {
                 KeyValuePair<string, DrawingItem> keyValuePair_ = (KeyValuePair<string, DrawingItem>)comboBox.SelectedItem;
-                if (keyValuePair_.Key.Equals("All"))
+                if (keyValuePair_.Key.Equals("All", StringComparison.Ordinal))
                 {
                     gridContainer.Children.Clear();
                     method_1(bool_2: false);
@@ -219,14 +219,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             BtnReset.IsEnabled = bool_2;
         }
 
-        public void SetButtonEvents(UcButtonsControl ucButtonsControl_0)
+        public void SetButtonEvents(UcButtonsControl ucButtonsControl0)
         {
-            if (ucButtonsControl_0 != null)
+            if (ucButtonsControl0 != null)
             {
-                ucButtonsControl_0.OnOkButtonClcik -= method_3;
-                ucButtonsControl_0.OnCancelButtonClcik -= method_4;
-                ucButtonsControl_0.OnOkButtonClcik += method_3;
-                ucButtonsControl_0.OnCancelButtonClcik += method_4;
+                ucButtonsControl0.OnOkButtonClcik -= method_3;
+                ucButtonsControl0.OnCancelButtonClcik -= method_4;
+                ucButtonsControl0.OnOkButtonClcik += method_3;
+                ucButtonsControl0.OnCancelButtonClcik += method_4;
             }
         }
 
@@ -370,16 +370,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public static string FormatTextAsPerCulture(string string_0, int int_0)
+        public static string FormatTextAsPerCulture(string string0, int int0)
         {
-            string arg = $"({int_0})";
+            string arg = $"({int0})";
             CommonEnums.eLanguare currentLanguage = Configuration.GetConfiguration().CurrentLanguage;
             if (currentLanguage == CommonEnums.eLanguare.Arabic)
             {
                 string arg2 = '\u200f'.ToString(CultureInfo.InvariantCulture);
-                return $"{string_0} {arg}{arg2}";
+                return $"{string0} {arg}{arg2}";
             }
-            return $"{string_0} {arg}";
+            return $"{string0} {arg}";
         }
 
         private void method_7(KeyValuePair<string, DrawingItem> keyValuePair_0)
@@ -390,12 +390,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             CurrentControl = null;
             try
             {
-                if (!list.Any())
+                if (list.Count == 0)
                 {
                     return;
                 }
                 DrawingItem value = keyValuePair_0.Value;
-                if (value.ShapeType.Equals(CommonEnums.eShape.Text.ToString()))
+                if (value.ShapeType.Equals(CommonEnums.eShape.Text.ToString(), StringComparison.Ordinal))
                 {
                     List<TextParameter> selectedObjectShapeParamList = [.. list.Cast<TextParameter>()];
                     ucPropertyGridControlBase_0 = GetTextPropertyControlWithMatchedValues(selectedObjectShapeParamList, value.MatchedObjectParameter);
@@ -524,9 +524,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SelectPoint?.Invoke();
         }
 
-        private bool method_13(DrawingItem drawingItem_0)
+        private static bool method_13(DrawingItem drawingItem_0)
         {
-            return drawingItem_0.ShapeType.Equals(CommonEnums.eShape.JoinTool.ToString()) || drawingItem_0.ShapeType.Equals(CommonEnums.eShape.PolyLine.ToString()) || drawingItem_0.ShapeType.Equals(CommonEnums.eShape.MText.ToString());
+            return drawingItem_0.ShapeType.Equals(CommonEnums.eShape.JoinTool.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.eShape.PolyLine.ToString(), StringComparison.Ordinal) || drawingItem_0.ShapeType.Equals(CommonEnums.eShape.MText.ToString(), StringComparison.Ordinal);
         }
 
         private void method_14()
@@ -534,7 +534,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (ucPropertyGridControlBase_0 != null)
             {
                 TextToolInputDataParameter textToolInputData = ((UcTextToolsInputShapeDialog)ucPropertyGridControlBase_0).TextToolInputData;
-                UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(ucPropertyGridControlBase_0.ShapeType.ToString())).Value.MatchedObjectParameter = textToolInputData;
+                UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(ucPropertyGridControlBase_0.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = textToolInputData;
             }
             else
             {
@@ -553,7 +553,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 else
                 {
-                    UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(CurrentControl.ShapeType.ToString())).Value.MatchedObjectParameter = matchedObjectParameter;
+                    UpdateDrawingItems.First(keyValuePair_0 => keyValuePair_0.Key.Equals(CurrentControl.ShapeType.ToString(), StringComparison.Ordinal)).Value.MatchedObjectParameter = matchedObjectParameter;
                 }
             }
         }
@@ -565,39 +565,39 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return null;
             }
-            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Line.ToString()))
+            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Line.ToString(), StringComparison.Ordinal))
             {
                 List<LineParameter> selectedObjectShapeParamList2 = [.. selectedObjectShapeParamList.Cast<LineParameter>()];
                 return GetLinePropertyInputControlWithMatchedValue(selectedObjectShapeParamList2, existingParam);
             }
-            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Circle.ToString()))
+            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Circle.ToString(), StringComparison.Ordinal))
             {
                 List<CircleParameter> selectedObjectShapeParamList3 = [.. selectedObjectShapeParamList.Cast<CircleParameter>()];
                 return GetCirclePropertyInputControlWithMatchedValue(selectedObjectShapeParamList3, existingParam);
             }
-            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Rectangle.ToString()))
+            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Rectangle.ToString(), StringComparison.Ordinal))
             {
                 List<RectangleParameter> selectedObjectShapeParamList4 = [.. selectedObjectShapeParamList.Cast<RectangleParameter>()];
                 return GetRectanglePropertyInputControlWithMatchedValue(selectedObjectShapeParamList4, existingParam);
             }
-            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Polygon.ToString()))
+            if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Polygon.ToString(), StringComparison.Ordinal))
             {
                 List<PolygonParameter> selectedObjectShapeParamList5 = [.. selectedObjectShapeParamList.Cast<PolygonParameter>()];
                 return GetPolygonPropertyInputControlWithMatchedValue(selectedObjectShapeParamList5, existingParam);
             }
-            if (!selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc.ToString()) && !selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc3.ToString()) && !selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc2.ToString()))
+            if (!selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc.ToString(), StringComparison.Ordinal) && !selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc3.ToString(), StringComparison.Ordinal) && !selectedObject.ShapeType.Equals(CommonEnums.eShape.Arc2.ToString(), StringComparison.Ordinal))
             {
-                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Ellipse.ToString()))
+                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Ellipse.ToString(), StringComparison.Ordinal))
                 {
                     List<EllipseParameter> selectedObjectShapeParamList6 = [.. selectedObjectShapeParamList.Cast<EllipseParameter>()];
                     return GetEllipsePropertyInputControlWithMatchedValue(selectedObjectShapeParamList6, existingParam);
                 }
-                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Spline.ToString()))
+                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Spline.ToString(), StringComparison.Ordinal))
                 {
                     List<SplineParameter> selectedObjectShapeParamList7 = [.. selectedObjectShapeParamList.Cast<SplineParameter>()];
                     return GetSplinePropertyInputControlWithMatchedValue(selectedObjectShapeParamList7, existingParam);
                 }
-                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Point.ToString()))
+                if (selectedObject.ShapeType.Equals(CommonEnums.eShape.Point.ToString(), StringComparison.Ordinal))
                 {
                     List<PointParameter> selectedObjectShapeParamList8 = [.. selectedObjectShapeParamList.Cast<PointParameter>()];
                     return GetPointPropertyInputControlWithMatchedValue(selectedObjectShapeParamList8, existingParam);
@@ -605,7 +605,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (selectedObject.ShapeType.StartsWith(CommonEnums.eShape.Dimension.ToString()))
                 {
                     List<CompositeDimensionParameter> dimensionParameterlist = [.. selectedObjectShapeParamList.Cast<CompositeDimensionParameter>()];
-                    return selectedObject.ShapeType.Contains("-")
+                    return selectedObject.ShapeType.Contains('-')
                         ? GetDimensionPropertyInputControlWithMatchedValue(dimensionParameterlist, existingParam)
                         : null;
                 }
@@ -668,7 +668,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, existingParam);
         }
 
-        private UcPropertyGridControlBase GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
+        private static UcPropertyGridControlBase GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
         {
             TextParameter firstObjectfromList = selectedObjectShapeParamList.FirstOrDefault();
             if (firstObjectfromList == null)
@@ -678,7 +678,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (existinglineInputParam == null)
             {
                 TextToolInputDataParameter textToolInputDataParameter = new();
-                if (selectedObjectShapeParamList.All(x => x.Text.Equals(firstObjectfromList.Text)))
+                if (selectedObjectShapeParamList.All(x => x.Text.Equals(firstObjectfromList.Text, StringComparison.Ordinal)))
                 {
                     textToolInputDataParameter.Text = firstObjectfromList.Text;
                 }
@@ -695,7 +695,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     textToolInputDataParameter.FontStyleValue = firstObjectfromList.FontStyle.ToString();
                     textToolInputDataParameter.FontStyle = firstObjectfromList.FontStyle;
                 }
-                if (selectedObjectShapeParamList.All(x => x.TextFont.FamilyName.Equals(firstObjectfromList.TextFont.FamilyName)))
+                if (selectedObjectShapeParamList.All(x => x.TextFont.FamilyName.Equals(firstObjectfromList.TextFont.FamilyName, StringComparison.Ordinal)))
                 {
                     textToolInputDataParameter.FontFamilyValue = firstObjectfromList.TextFont.FamilyName;
                     textToolInputDataParameter.FontFamily = firstObjectfromList.TextFont.FamilyName;
@@ -1026,7 +1026,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             foreach (KeyValuePair<string, DrawingItem> updateDrawingItem in UpdateDrawingItems)
             {
                 ShapeEditInputParameters matchedObjectParameter = updateDrawingItem.Value.MatchedObjectParameter;
-                if (updateDrawingItem.Key.Equals("All"))
+                if (updateDrawingItem.Key.Equals("All", StringComparison.Ordinal))
                 {
                     continue;
                 }

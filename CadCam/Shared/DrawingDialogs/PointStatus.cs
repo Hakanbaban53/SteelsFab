@@ -66,15 +66,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Reset();
         }
 
-        public PointStatus(CommandEnums.InputPropertyStatus inputPropertyStatus_2, CommandEnums.InputPropertyStatus inputPropertyStatus_3)
+        public PointStatus(CommandEnums.InputPropertyStatus inputPropertyStatus2, CommandEnums.InputPropertyStatus inputPropertyStatus3)
         {
-            XStatus = inputPropertyStatus_2;
-            YStatus = inputPropertyStatus_3;
+            XStatus = inputPropertyStatus2;
+            YStatus = inputPropertyStatus3;
         }
 
-        protected void OnPropertyChanged(string string_0)
+        protected void OnPropertyChanged(string string0)
         {
-            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string_0));
+            propertyChangedEventHandler_0?.Invoke(this, new PropertyChangedEventArgs(string0));
         }
 
         public void Reset()

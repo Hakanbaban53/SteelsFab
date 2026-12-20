@@ -7,27 +7,27 @@ namespace SteelsCAM.CadCam.ShapeHelpers
     public partial class PointHelper
     {
 
-        public static UnitPoint GetRotatedPoint(UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0)
+        public static UnitPoint GetRotatedPoint(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0)
         {
-            double num = ConversionHelper.DegressToRadians(double_0);
-            double num2 = unitPoint_0.XWhole - unitPoint_1.XWhole;
-            double num3 = unitPoint_0.YWhole - unitPoint_1.YWhole;
-            double double_1 = Math.Cos(num) * num2 - Math.Sin(num) * num3 + unitPoint_1.XWhole;
-            double double_2 = Math.Sin(num) * num2 + Math.Cos(num) * num3 + unitPoint_1.YWhole;
+            double num = ConversionHelper.DegressToRadians(double0);
+            double num2 = unitPoint0.XWhole - unitPoint1.XWhole;
+            double num3 = unitPoint0.YWhole - unitPoint1.YWhole;
+            double double_1 = Math.Cos(num) * num2 - Math.Sin(num) * num3 + unitPoint1.XWhole;
+            double double_2 = Math.Sin(num) * num2 + Math.Cos(num) * num3 + unitPoint1.YWhole;
             return new UnitPoint(double_1, double_2);
         }
 
-        public static UnitPoint GetScallingOffset(UnitPoint unitPoint_0, SizeF sizeF_0, UnitPoint unitPoint_1)
+        public static UnitPoint GetScallingOffset(UnitPoint unitPoint0, SizeF sizeF0, UnitPoint unitPoint1)
         {
-            UnitPoint unitPoint = unitPoint_0;
-            unitPoint -= unitPoint_1;
-            unitPoint *= sizeF_0;
-            return unitPoint + unitPoint_1;
+            UnitPoint unitPoint = unitPoint0;
+            unitPoint -= unitPoint1;
+            unitPoint *= sizeF0;
+            return unitPoint + unitPoint1;
         }
 
-        public static UnitPoint GetScaledPoint(UnitPoint unitPoint_0, double double_0, double double_1)
+        public static UnitPoint GetScaledPoint(UnitPoint unitPoint0, double double0, double double1)
         {
-            return new UnitPoint(unitPoint_0.XWhole * double_0, unitPoint_0.YWhole * double_1);
+            return new UnitPoint(unitPoint0.XWhole * double0, unitPoint0.YWhole * double1);
         }
 
         public static UnitPoint GetScaledPoint(UnitPoint origin, UnitPoint point, double scaleX, double scaleY)
@@ -35,19 +35,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return origin + GetScaledPoint(point - origin, scaleX, scaleY);
         }
 
-        public static UnitPoint GetNearestPoint(UnitPoint unitPoint_0, List<UnitPoint> list_0)
+        public static UnitPoint GetNearestPoint(UnitPoint unitPoint0, List<UnitPoint> list0)
         {
             UnitPoint result = default;
-            if (list_0.Count > 0)
+            if (list0.Count > 0)
             {
-                result = list_0[0];
-                double num = Distance(unitPoint_0, list_0[0]);
-                for (int i = 1; i < list_0.Count; i++)
+                result = list0[0];
+                double num = Distance(unitPoint0, list0[0]);
+                for (int i = 1; i < list0.Count; i++)
                 {
-                    double num2 = Distance(unitPoint_0, list_0[i]);
+                    double num2 = Distance(unitPoint0, list0[i]);
                     if (num2 < num)
                     {
-                        result = list_0[i];
+                        result = list0[i];
                         num = num2;
                     }
                 }
@@ -55,15 +55,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        public static UnitPoint GetSkewPoint(UnitPoint unitPoint_0, double double_0)
+        public static UnitPoint GetSkewPoint(UnitPoint unitPoint0, double double0)
         {
-            double num = Math.Tan(ConversionHelper.DegressToRadians(double_0));
-            return new UnitPoint(unitPoint_0.XWhole + num * unitPoint_0.YWhole, unitPoint_0.YWhole);
+            double num = Math.Tan(ConversionHelper.DegressToRadians(double0));
+            return new UnitPoint(unitPoint0.XWhole + num * unitPoint0.YWhole, unitPoint0.YWhole);
         }
 
-        public static CommonEnums.PointDirection GetDirection(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        public static CommonEnums.PointDirection GetDirection(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2)
         {
-            double num = (unitPoint_1.Y - unitPoint_0.Y) * (unitPoint_2.X - unitPoint_1.X) - (unitPoint_2.Y - unitPoint_1.Y) * (unitPoint_1.X - unitPoint_0.X);
+            double num = (unitPoint1.Y - unitPoint0.Y) * (unitPoint2.X - unitPoint1.X) - (unitPoint2.Y - unitPoint1.Y) * (unitPoint1.X - unitPoint0.X);
             if (num == 0.0)
             {
                 return CommonEnums.PointDirection.Collinear;
@@ -75,15 +75,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num < 0.0 ? CommonEnums.PointDirection.CCW : CommonEnums.PointDirection.Collinear;
         }
 
-        public static void SwapPoints(ref UnitPoint unitPoint_0, ref UnitPoint unitPoint_1)
+        public static void SwapPoints(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1)
         {
-            (unitPoint_0, unitPoint_1) = (unitPoint_1, unitPoint_0);
+            (unitPoint0, unitPoint1) = (unitPoint1, unitPoint0);
         }
 
-        public static UnitPoint GetRoundToThreePrecisionUnitPoint(UnitPoint unitPoint_0)
+        public static UnitPoint GetRoundToThreePrecisionUnitPoint(UnitPoint unitPoint0)
         {
-            return !unitPoint_0.IsNullOrEmpty() && !unitPoint_0.IsNaN
-                ? new UnitPoint(unitPoint_0.X.RoundToThreePrecision(), unitPoint_0.Y.RoundToThreePrecision())
+            return !unitPoint0.IsNullOrEmpty() && !unitPoint0.IsNaN
+                ? new UnitPoint(unitPoint0.X.RoundToThreePrecision(), unitPoint0.Y.RoundToThreePrecision())
                 : new UnitPoint(0.0, 0.0);
         }
     }

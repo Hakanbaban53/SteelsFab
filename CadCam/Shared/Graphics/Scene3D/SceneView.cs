@@ -13,7 +13,7 @@ using SteelsCAM.Localization;
 
 namespace SteelsCAM.CadCam.Scene3D
 {
-    public abstract class SceneView : Control
+    public abstract class SceneView : Control, IDisposable
     {
         private readonly Overlay overlay;
         private GlSceneControl gpu;
@@ -335,6 +335,11 @@ namespace SteelsCAM.CadCam.Scene3D
                 context.FillRectangle(background as IBrush ?? Brushes.White, new Rect(x, 4, text.Width + 8, text.Height + 8));
                 context.DrawText(text, new Point(x + 4, 8));
             }
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

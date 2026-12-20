@@ -9,34 +9,34 @@ namespace DXFLibrary
         {
         }
 
-        public void AddEntity(Entity entity_0)
+        public void AddEntity(Entity entity0)
         {
-            _ = method_0(entity_0);
+            _ = method_0(entity0);
         }
 
-        public static Entities ReadEntities(Reader reader_0, Entities entities_0)
+        public static Entities ReadEntities(Reader reader0, Entities entities0)
         {
             while (true)
             {
-                if (reader_0.IsStartElement())
+                if (reader0.IsStartElement())
                 {
-                    Entity entity = Entity.ReadEntity(reader_0);
+                    Entity entity = Entity.ReadEntity(reader0);
                     if (entity != null)
                     {
-                        entities_0.AddEntity(entity);
+                        entities0.AddEntity(entity);
                     }
                 }
-                if (reader_0.IsEndSection())
+                if (reader0.IsEndSection())
                 {
                     break;
                 }
-                reader_0.ThrowExceptionIfEOFBeforeExpected();
-                if (!reader_0.IsStartElement() || reader_0.IsSectionByNextLine(CommonEnums.eDXFSections.ENDSEC))
+                reader0.ThrowExceptionIfEOFBeforeExpected();
+                if (!reader0.IsStartElement() || reader0.IsSectionByNextLine(CommonEnums.eDXFSections.ENDSEC))
                 {
-                    reader_0.IncreaseCurrentLineNumberBy1();
+                    reader0.IncreaseCurrentLineNumberBy1();
                 }
             }
-            return entities_0;
+            return entities0;
         }
     }
 }

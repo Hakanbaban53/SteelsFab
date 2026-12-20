@@ -7,7 +7,7 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class ShapeFinder
+    public static class ShapeFinder
     {
         internal class Class2133
         {
@@ -635,7 +635,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static CAMShapeTool smethod_23(CamCanvas wpfcamCanvas_0, string string_0)
         {
-            return wpfcamCanvas_0.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase)) as CAMShapeTool;
+            return wpfcamCanvas_0.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
     }
 }

@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly List<Action> refreshLeadEditors = [];
         public event EventHandler WorkspaceLanguageChanged;
 
-        private bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey;
+        private static bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey;
         private string SettingsText(string key)
         {
             return Localization.LocalizedText.Get(key,
@@ -619,7 +619,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         else if (!saved.Equals(value))
                         {
                             box.Text = value.ToString(CultureInfo.CurrentCulture);
-                            if (await ValidateLeadSpacing() && TrySaveSetting(() =>
+                            if (await ValidateLeadSpacing().ConfigureAwait(false) && TrySaveSetting(() =>
                                 MaterialDataProvider.SaveLeadSetting(row, thicknessId, field.Key, value, defaults)))
                             {
                                 saved = value;
@@ -688,7 +688,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     ShowInvalidSetting();
                     return;
                 }
-                saved = await ValidateLeadSpacing() && TrySaveSetting(() => MaterialDataProvider.SaveCalculatedLeadValues(
+                saved = await ValidateLeadSpacing().ConfigureAwait(false) && TrySaveSetting(() => MaterialDataProvider.SaveCalculatedLeadValues(
                     standard, alternative, leadSettings.MaterialThicknessId, standardValues, alternativeValues));
                 if (saved)
                 {

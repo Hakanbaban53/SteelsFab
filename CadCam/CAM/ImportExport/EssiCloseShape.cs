@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam
             {
                 return MarkingHelper.GetConnectedShapes(DrawingShapes, CommonConstants.CheckCloseShapeTolerance).Last();
             }
-            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, CommonConstants.CheckCloseShapeTolerance, bool_0: false, bool_1: false);
+            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, CommonConstants.CheckCloseShapeTolerance, bool0: false, bool1: false);
             CloseShapeTool closeShapeTool = closedShape.Count > 1
                 ? closedShape.OrderByDescending(closeShapeTool_0 => closeShapeTool_0.GetNetArea()).First()
                 : (closedShape.Count != 1) ? CloseShapeTool.CreateCloseShapeFromShapes(DrawingShapes) : closedShape.First();
@@ -144,7 +144,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, 0.1, bool_0: false, bool_1: false);
+            List<CloseShapeTool> closedShape = CloseShapeTool.GetClosedShape(DrawingShapes, 0.1, bool0: false, bool1: false);
             if (closedShape != null && closedShape.Count != 0)
             {
                 return;

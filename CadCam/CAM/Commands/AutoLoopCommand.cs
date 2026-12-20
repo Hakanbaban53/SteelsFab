@@ -22,19 +22,19 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
-                await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
+                await canvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(false);
                 CurrentCanvas.SetCommand(new NoneCommand());
                 return;
             }
             if (!bool_3 && LoopHelper.IsToolPathExist(canvas))
             {
-                await canvas.ShowCommandMessage(canvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), canvas.GetUIMessage("INVALID_OPERATION"), MessageBoxIcon.Information);
+                await canvas.ShowCommandMessage(canvas.GetUIMessage("DELETE_LEAD_TO_PERFORM_THIS_OPERATION"), canvas.GetUIMessage("INVALID_OPERATION"), MessageBoxIcon.Information).ConfigureAwait(false);
                 canvas.DataModel.RemoveSelectedObjects();
                 canvas.DoInvalidate();
                 return;
             }
             Configuration configuration = Configuration.GetConfiguration();
-            bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting);
+            bool accepted = await canvas.EditLoopSettings(configuration.LoopSetting).ConfigureAwait(false);
             if (canvas.CurrentCommand != this)
             {
                 return;
@@ -88,28 +88,28 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
+        private static bool method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0)
         {
             bool flag2 = false;
             bool flag3 = false;
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true);
+            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             CloseShapeTool topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
             bool flag4 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Top);
             bool flag5 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom);
-            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
+            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
             closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
             if (flag4)
             {
-                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
+                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
                 closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection2);
             }
             if (flag5)
             {
-                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
+                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
                 closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection3);
             }
@@ -122,14 +122,14 @@ namespace SteelsCAM.CadCam.Command
             {
                 flag3 = LoopHelper.CreateLoopsAutomatic(closeShapeTool_0.BottomBevelCloseShape, loopSetting_0, list_0);
             }
-            ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool_0: true);
+            ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool0: true);
             if (flag4)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
             }
             if (flag5)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
             }
             if (flag && !flag4 && !flag5)
             {
@@ -312,24 +312,24 @@ namespace SteelsCAM.CadCam.Command
 
             bool flag6 = false;
             bool flag7 = false;
-            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true);
+            CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             CloseShapeTool topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
             CloseShapeTool bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
             bool flag8 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Top);
             bool flag9 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom);
-            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
+            List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
             closeShapeTool_0.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool_0.CloseShapeParam.DrawingObjects.AddRange(collection);
             if (flag8)
             {
-                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
+                List<IDrawObject> collection2 = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
                 closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection2);
             }
             if (flag9)
             {
-                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool_0: true);
+                List<IDrawObject> collection3 = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
                 closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects.AddRange(collection3);
             }
@@ -356,14 +356,14 @@ namespace SteelsCAM.CadCam.Command
                     flag7 = LoopHelper.CreateLoopsAutomatic(closeShapeTool_0.BottomBevelCloseShape, loopSetting_0, list_0);
                 }
             }
-            ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool_0: true);
+            ShapeHelper.ConvertCurveToArc(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool0: true);
             if (flag8)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.TopBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
             }
             if (flag9)
             {
-                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertCurveToArc(closeShapeTool_0.BottomBevelCloseShape.CloseShapeParam.DrawingObjects, bool0: true);
             }
             if (flag5 && !flag8 && !flag9)
             {
@@ -378,7 +378,7 @@ namespace SteelsCAM.CadCam.Command
             return flag5 || flag6 || flag7;
         }
 
-        private bool method_4(LeadPoint leadPoint_0, ref CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0, List<CAMShapeTool> list_0, bool bool_4)
+        private static bool method_4(LeadPoint leadPoint_0, ref CloseShapeTool closeShapeTool_0, LoopSetting loopSetting_0, List<CAMShapeTool> list_0, bool bool_4)
         {
             if (leadPoint_0 == null)
             {
@@ -394,7 +394,7 @@ namespace SteelsCAM.CadCam.Command
             bool result;
             if (result = LoopHelper.CreateLoopsAutomaticOnLeadPoint(closeShapeTool_0, loopSetting_0, list_0, bool_4))
             {
-                ShapeHelper.ConvertArcToCurve(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool_0: true);
+                ShapeHelper.ConvertArcToCurve(closeShapeTool_0.CloseShapeParam.DrawingObjects, bool0: true);
                 List<LoopDetails> loopDetails = LeadHelper.GetLoopDetails(closeShapeTool_0);
                 if (loopDetails == null || loopDetails.Count == 0)
                 {

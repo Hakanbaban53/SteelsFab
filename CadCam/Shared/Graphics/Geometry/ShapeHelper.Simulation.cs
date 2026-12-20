@@ -2,7 +2,7 @@ using System;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public partial class ShapeHelper
+    public static partial class ShapeHelper
     {
         public static double GetConvertedSimulationKerf(double kerf, CommonEnums.eMeasurementUnit unit)
         {

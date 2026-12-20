@@ -6,8 +6,8 @@ namespace SteelsCAM.Data
 {
     public class MaterialThickness
     {
-        public string TableName => "MaterialThickness";
-        public string MaterialIdCol => "MaterialId";
+        public static string TableName => "MaterialThickness";
+        public static string MaterialIdCol => "MaterialId";
         public string SortBy { get; set; } = "MaterialThicknessId";
         public int MaterialThicknessId { get; private set; }
         public int MaterialId { get; set; }

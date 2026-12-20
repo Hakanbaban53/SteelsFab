@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 namespace SteelsCAM.CadCam
 {
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
-    public class GreaterThanZeroValueAttribute : ValidationAttribute
+    public sealed class GreaterThanZeroValueAttribute : ValidationAttribute
     {
         public override bool IsValid(object value)
         {

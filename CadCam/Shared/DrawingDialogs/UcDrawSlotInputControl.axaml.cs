@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             private set
             {
                 unitPointProperty_0 = value;
-                OnPropertyChanged("StartPoint");
+                OnPropertyChanged(nameof(StartPoint));
             }
         }
 
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             private set
             {
                 doubleProperty_0 = value;
-                OnPropertyChanged("SlotWidth");
+                OnPropertyChanged(nameof(SlotWidth));
             }
         }
 
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             private set
             {
                 doubleProperty_1 = value;
-                OnPropertyChanged("SlotHeight");
+                OnPropertyChanged(nameof(SlotHeight));
             }
         }
 
@@ -48,11 +48,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        public UcDrawSlotInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        public UcDrawSlotInputControl(CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
             InitializeComponent();
             SetLanguangeDictionary();
-            InitializeDrawingInputControl(commandStatusExtended_0);
+            InitializeDrawingInputControl(commandStatusExtended0);
             DataContext = this;
         }
 

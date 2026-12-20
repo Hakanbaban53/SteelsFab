@@ -8,7 +8,7 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class TemporaryTrackSnapPointHelper
+    public static class TemporaryTrackSnapPointHelper
     {
         internal static void smethod_0(CommonCanvas wpfcommonCanvas_0)
         {
@@ -56,39 +56,39 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void ClearAllTrackingPointsAndObjects(CommonCanvas wpfcommonCanvas_0)
+        public static void ClearAllTrackingPointsAndObjects(CommonCanvas wpfcommonCanvas0)
         {
-            if (wpfcommonCanvas_0 is CadCanvas)
+            if (wpfcommonCanvas0 is CadCanvas)
             {
-                CadCanvas wpfcadCanvas_ = wpfcommonCanvas_0 as CadCanvas;
+                CadCanvas wpfcadCanvas_ = wpfcommonCanvas0 as CadCanvas;
                 ClearAllTrackingPointsAndObjects(wpfcadCanvas_);
             }
         }
 
-        public static void ClearAllTrackingPointsAndObjects(CadCanvas wpfcadCanvas_0)
+        public static void ClearAllTrackingPointsAndObjects(CadCanvas wpfcadCanvas0)
         {
-            if (wpfcadCanvas_0 == null)
+            if (wpfcadCanvas0 == null)
             {
                 return;
             }
-            wpfcadCanvas_0.TemporaryTrackPointData?.Clear();
-            if (wpfcadCanvas_0.DataModel.SnapPointLayer != null)
+            wpfcadCanvas0.TemporaryTrackPointData?.Clear();
+            if (wpfcadCanvas0.DataModel.SnapPointLayer != null)
             {
-                wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(wpfcadCanvas_0.DataModel.SnapPointLayer.DeleteAll);
+                wpfcadCanvas0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(wpfcadCanvas0.DataModel.SnapPointLayer.DeleteAll);
             }
         }
 
-        public static void ClearTemporaryTrackingPointsAndObjects(CadCanvas wpfcadCanvas_0)
+        public static void ClearTemporaryTrackingPointsAndObjects(CadCanvas wpfcadCanvas0)
         {
-            if (wpfcadCanvas_0 == null)
+            if (wpfcadCanvas0 == null)
             {
                 return;
             }
-            if (wpfcadCanvas_0.TemporaryTrackPointData != null)
+            if (wpfcadCanvas0.TemporaryTrackPointData != null)
             {
-                for (int i = 0; i < wpfcadCanvas_0.TemporaryTrackPointData.Count; i++)
+                for (int i = 0; i < wpfcadCanvas0.TemporaryTrackPointData.Count; i++)
                 {
-                    TemporaryTrackPointData temporaryTrackPointData = wpfcadCanvas_0.TemporaryTrackPointData[i];
+                    TemporaryTrackPointData temporaryTrackPointData = wpfcadCanvas0.TemporaryTrackPointData[i];
                     if (temporaryTrackPointData != null && temporaryTrackPointData.TemporaryTrackPoints != null && temporaryTrackPointData.TemporaryTrackPoints.Count != 0)
                     {
                         for (int j = 0; j < temporaryTrackPointData.TemporaryTrackPoints.Count; j++)
@@ -105,28 +105,28 @@ namespace SteelsCAM.CadCam
                         }
                         if (temporaryTrackPointData.TemporaryTrackPoints == null || temporaryTrackPointData.TemporaryTrackPoints.Count == 0)
                         {
-                            wpfcadCanvas_0.TemporaryTrackPointData.RemoveAt(i);
+                            wpfcadCanvas0.TemporaryTrackPointData.RemoveAt(i);
                             i--;
                         }
                     }
                     else
                     {
-                        wpfcadCanvas_0.TemporaryTrackPointData.RemoveAt(i);
+                        wpfcadCanvas0.TemporaryTrackPointData.RemoveAt(i);
                         i--;
                     }
                 }
             }
-            if (wpfcadCanvas_0.DataModel.SnapPointLayer == null)
+            if (wpfcadCanvas0.DataModel.SnapPointLayer == null)
             {
                 return;
             }
-            wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
+            wpfcadCanvas0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
             {
-                foreach (IDrawObject item in wpfcadCanvas_0.DataModel.SnapPointLayer.Objects.ToList())
+                foreach (IDrawObject item in wpfcadCanvas0.DataModel.SnapPointLayer.Objects.ToList())
                 {
                     if ((item is not TrackLineTool || (item as TrackLineTool).TrackingType == CommonEnums.TrackingTypes.TemporaryTracking) && (item is not TrackArcTool || (item as TrackArcTool).TrackingType == CommonEnums.TrackingTypes.TemporaryTracking))
                     {
-                        wpfcadCanvas_0.DataModel.SnapPointLayer.DeleteObject(item);
+                        wpfcadCanvas0.DataModel.SnapPointLayer.DeleteObject(item);
                     }
                 }
             });
@@ -245,14 +245,14 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void InitializeCursorCrossHairLines(CadCanvas wpfcadCanvas_0)
+        public static void InitializeCursorCrossHairLines(CadCanvas wpfcadCanvas0)
         {
-            if (wpfcadCanvas_0 == null || wpfcadCanvas_0.DataModel == null || !wpfcadCanvas_0.ConfigurationSettings.IsCrossHairLinesVisible || (wpfcadCanvas_0.DataModel.CrossHairLinesLayer != null && wpfcadCanvas_0.DataModel.CrossHairLinesLayer.Objects != null && wpfcadCanvas_0.DataModel.CrossHairLinesLayer.Objects.Count() > 0))
+            if (wpfcadCanvas0 == null || wpfcadCanvas0.DataModel == null || !wpfcadCanvas0.ConfigurationSettings.IsCrossHairLinesVisible || (wpfcadCanvas0.DataModel.CrossHairLinesLayer != null && wpfcadCanvas0.DataModel.CrossHairLinesLayer.Objects != null && wpfcadCanvas0.DataModel.CrossHairLinesLayer.Objects.Any()))
             {
                 return;
             }
-            wpfcadCanvas_0.UpdateViewPort();
-            List<IDrawObject> list = smethod_14(wpfcadCanvas_0.ViewPort, [180.0, 270.0], wpfcadCanvas_0.MousePoint, bool_0: true);
+            wpfcadCanvas0.UpdateViewPort();
+            List<IDrawObject> list = smethod_14(wpfcadCanvas0.ViewPort, [180.0, 270.0], wpfcadCanvas0.MousePoint, bool_0: true);
             if (list == null || list.Count == 0)
             {
                 return;
@@ -262,9 +262,9 @@ namespace SteelsCAM.CadCam
                 IDrawObject idrawObject_0 = list[i];
                 if (idrawObject_0 != null)
                 {
-                    wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
+                    wpfcadCanvas0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
                     {
-                        wpfcadCanvas_0.DataModel.AddObject(wpfcadCanvas_0.DataModel.CrossHairLinesLayer, idrawObject_0);
+                        wpfcadCanvas0.DataModel.AddObject(wpfcadCanvas0.DataModel.CrossHairLinesLayer, idrawObject_0);
                     });
                 }
             }
@@ -285,11 +285,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void ClearCrossHairLines(CadCanvas wpfcadCanvas_0)
+        public static void ClearCrossHairLines(CadCanvas wpfcadCanvas0)
         {
-            if (wpfcadCanvas_0 != null && wpfcadCanvas_0.DataModel.CrossHairLinesLayer != null)
+            if (wpfcadCanvas0 != null && wpfcadCanvas0.DataModel.CrossHairLinesLayer != null)
             {
-                wpfcadCanvas_0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(wpfcadCanvas_0.DataModel.CrossHairLinesLayer.DeleteAll);
+                wpfcadCanvas0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(wpfcadCanvas0.DataModel.CrossHairLinesLayer.DeleteAll);
             }
         }
 
@@ -588,7 +588,7 @@ namespace SteelsCAM.CadCam
                 {
                     num += 180.0;
                 }
-                UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num), double_, bool_0: false);
+                UnitPoint p = HitUtil.LineEndpointFloating(unitPoint, ConversionHelper.DegressToRadians(num), double_, bool0: false);
                 return TrackLineTool.GetExtensionTrackLine(new LineParameter(unitPoint, p));
             }
             if (idrawObject_0.ObjectType is not CommonEnums.eShape.Arc and not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3)

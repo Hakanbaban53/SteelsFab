@@ -17,7 +17,7 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class MainWorkspace
+    internal partial class MainWorkspace
     {
         public bool IsCompactBottomPanel { get; private set; }
         public bool IsNarrowBottomPanel { get; private set; }
@@ -57,7 +57,7 @@ namespace SteelsCAM.Desktop
 
             camWorkspacePanel.AddPartRequested += () => Run(btnAddPart_Click);
             camWorkspacePanel.AddSheetRequested += () => Run(CamAddSheet_Click);
-            camWorkspacePanel.DeleteSheetRequested += () => Run(async (_, _) => await DeleteSelectedCamSheets());
+            camWorkspacePanel.DeleteSheetRequested += () => Run(async (_, _) => await DeleteSelectedCamSheets().ConfigureAwait(false));
             camWorkspacePanel.SheetSizeRequested += () => Run(CamSheetSize_Click);
             camWorkspacePanel.SheetMarginsRequested += () => Run(CamSheetMargins_Click);
             camWorkspacePanel.CuttingStrategyRequested += () => Run(CamCuttingStrategy_Click);
@@ -122,17 +122,17 @@ namespace SteelsCAM.Desktop
                     {
                         parts.QueuePartFiles(paths);
                         return Task.FromResult(true);
-                    });
+                    }).ConfigureAwait(false);
                 }
                 else if (GCodeProgram.IsProgramExtension(paths[0]))
                 {
-                    await ReadCadProgram(paths[0]);
+                    await ReadCadProgram(paths[0]).ConfigureAwait(false);
                 }
                 else if (Path.GetExtension(paths[0]).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (await ConfirmCadReplacement())
+                    if (await ConfirmCadReplacement().ConfigureAwait(false))
                     {
-                        await OpenCadDxf(paths[0]);
+                        await OpenCadDxf(paths[0]).ConfigureAwait(false);
                     }
                 }
                 else

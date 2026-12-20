@@ -59,11 +59,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Unloaded += (_, _) => SetPreviewBitmap(null);
         }
 
-        public UcSheetInfo(string string_1, ref CamCanvas wpfcamCanvas_1) : this()
+        public UcSheetInfo(string string1, ref CamCanvas wpfcamCanvas1) : this()
         {
-            wpfcamCanvas_0 = wpfcamCanvas_1;
-            Name = string_1;
-            method_2(string_1);
+            wpfcamCanvas_0 = wpfcamCanvas1;
+            Name = string1;
+            method_2(string1);
         }
 
         public void SetDynamicSheetImage()
@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     SheetInfo sheet = SheetHelper.GetSheetForPreview(wpfcamCanvas_0, SheetSize);
                     Configuration settings = wpfcamCanvas_0.ConfigurationSettings;
-                    ShowSheetPreview(sheet, settings, settings.SheetPosition == CommonEnums.SheetPosition.Type2);
+                    ShowSheetPreview(sheet, settings, Configuration.SheetPosition == CommonEnums.SheetPosition.Type2);
                 }
                 else if (!string.IsNullOrEmpty(Name) && SheetHelper.LoadSheet(Name, out SheetInfo sheet))
                 {
@@ -113,9 +113,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             tbNoDataMessage.IsVisible = bitmap == null;
         }
 
-        public void UpdateSheetSize(System.Drawing.SizeF sizeF_1)
+        public void UpdateSheetSize(System.Drawing.SizeF sizeF1)
         {
-            SheetSize = new SizeF(sizeF_1.Width, sizeF_1.Height);
+            SheetSize = new SizeF(sizeF1.Width, sizeF1.Height);
         }
 
         private void pnlCanvas_MouseLeftButtonDown(object sender, PointerPressedEventArgs e)
@@ -298,10 +298,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             ToolTip.SetTip(this, "[ " + SheetSize.Width + " X " + SheetSize.Height + " ] X " + SheetRepeatCount);
         }
 
-        public void UpdateSheetSize(double double_0, double double_1, bool bool_1 = true)
+        public void UpdateSheetSize(double double0, double double1, bool bool1 = true)
         {
-            sizeF_0 = new SizeF(double_0.Round(2), double_1.Round(2));
-            if (bool_1)
+            sizeF_0 = new SizeF(double0.Round(2), double1.Round(2));
+            if (bool1)
             {
                 txtSheetWidth.Text = sizeF_0.Width.ToString();
                 txtSheetHeight.Text = sizeF_0.Height.ToString();

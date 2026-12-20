@@ -3,14 +3,14 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.ImportExport
 {
-    public class CAngleProcessor
+    public static class CAngleProcessor
     {
-        public static bool Process(List<List<CAngleData>> list_0)
+        public static bool Process(List<List<CAngleData>> list0)
         {
             bool result = false;
-            for (int i = 0; i < list_0.Count; i++)
+            for (int i = 0; i < list0.Count; i++)
             {
-                List<CAngleData> list_1 = list_0[i];
+                List<CAngleData> list_1 = list0[i];
                 List<CAngleData> value = ProcessForward(list_1, out bool bool_);
                 if (bool_)
                 {
@@ -19,15 +19,15 @@ namespace SteelsCAM.CadCam.ImportExport
                 if (!bool_)
                 {
                     result = true;
-                    list_0[i] = value;
+                    list0[i] = value;
                 }
             }
             return result;
         }
 
-        public static List<CAngleData> ProcessForward(List<CAngleData> list_0, out bool bool_0)
+        public static List<CAngleData> ProcessForward(List<CAngleData> list0, out bool bool0)
         {
-            List<CAngleData> list = CAngleData.CloneCAngleDataList(list_0);
+            List<CAngleData> list = CAngleData.CloneCAngleDataList(list0);
             int num = 0;
             while (true)
             {
@@ -45,8 +45,8 @@ namespace SteelsCAM.CadCam.ImportExport
                         startAngle = list[num + 1].StartAngle;
                         if (!(Math.Abs(startAngle - endAngle) <= 200.0))
                         {
-                            bool_0 = true;
-                            return list_0;
+                            bool0 = true;
+                            return list0;
                         }
                     }
                     num++;
@@ -64,14 +64,14 @@ namespace SteelsCAM.CadCam.ImportExport
                         num2++;
                         continue;
                     }
-                    bool_0 = false;
+                    bool0 = false;
                     return list;
                 }
-                bool_0 = true;
-                return list_0;
+                bool0 = true;
+                return list0;
             }
-            bool_0 = true;
-            return list_0;
+            bool0 = true;
+            return list0;
         }
 
         private static bool smethod_0(double double_0)
@@ -84,9 +84,9 @@ namespace SteelsCAM.CadCam.ImportExport
             return double_0 >= -90.0 && double_0 <= 450.0;
         }
 
-        public static List<CAngleData> ProcessBackward(List<CAngleData> list_0, out bool bool_0)
+        public static List<CAngleData> ProcessBackward(List<CAngleData> list0, out bool bool0)
         {
-            List<CAngleData> list = CAngleData.CloneCAngleDataList(list_0);
+            List<CAngleData> list = CAngleData.CloneCAngleDataList(list0);
             int num = list.Count - 1;
             while (true)
             {
@@ -104,8 +104,8 @@ namespace SteelsCAM.CadCam.ImportExport
                         endAngle = list[num - 1].EndAngle;
                         if (!(Math.Abs(endAngle - startAngle) <= 200.0))
                         {
-                            bool_0 = true;
-                            return list_0;
+                            bool0 = true;
+                            return list0;
                         }
                     }
                     num--;
@@ -123,82 +123,82 @@ namespace SteelsCAM.CadCam.ImportExport
                         num2++;
                         continue;
                     }
-                    bool_0 = false;
+                    bool0 = false;
                     return list;
                 }
-                bool_0 = true;
-                return list_0;
+                bool0 = true;
+                return list0;
             }
-            bool_0 = true;
-            return list_0;
+            bool0 = true;
+            return list0;
         }
 
-        public static void UpdateNext(List<CAngleData> list_0, int int_0)
+        public static void UpdateNext(List<CAngleData> list0, int int0)
         {
-            double startAngle = list_0[int_0].StartAngle;
-            double endAngle = list_0[int_0 - 1].EndAngle;
+            double startAngle = list0[int0].StartAngle;
+            double endAngle = list0[int0 - 1].EndAngle;
             double num = Math.Abs(startAngle + 360.0 - endAngle);
             double num2 = Math.Abs(startAngle - 360.0 - endAngle);
             if (num < num2)
             {
-                if (list_0[int_0].IsArc)
+                if (list0[int0].IsArc)
                 {
-                    double num3 = list_0[int_0].EndAngle - list_0[int_0].StartAngle;
-                    list_0[int_0].StartAngle = startAngle + 360.0;
-                    list_0[int_0].EndAngle = startAngle + 360.0 + num3;
+                    double num3 = list0[int0].EndAngle - list0[int0].StartAngle;
+                    list0[int0].StartAngle = startAngle + 360.0;
+                    list0[int0].EndAngle = startAngle + 360.0 + num3;
                 }
                 else
                 {
-                    list_0[int_0].StartAngle = startAngle + 360.0;
-                    list_0[int_0].EndAngle = startAngle + 360.0;
+                    list0[int0].StartAngle = startAngle + 360.0;
+                    list0[int0].EndAngle = startAngle + 360.0;
                 }
             }
-            else if (list_0[int_0].IsArc)
+            else if (list0[int0].IsArc)
             {
-                double num4 = list_0[int_0].EndAngle - list_0[int_0].StartAngle;
-                list_0[int_0].StartAngle = startAngle - 360.0;
-                list_0[int_0].EndAngle = startAngle - 360.0 + num4;
+                double num4 = list0[int0].EndAngle - list0[int0].StartAngle;
+                list0[int0].StartAngle = startAngle - 360.0;
+                list0[int0].EndAngle = startAngle - 360.0 + num4;
             }
             else
             {
-                list_0[int_0].StartAngle = startAngle - 360.0;
-                list_0[int_0].EndAngle = startAngle - 360.0;
+                list0[int0].StartAngle = startAngle - 360.0;
+                list0[int0].EndAngle = startAngle - 360.0;
             }
-            list_0[int_0].IsChanged = true;
+            list0[int0].IsChanged = true;
         }
 
-        public static void UpdatePrev(List<CAngleData> list_0, int int_0)
+        public static void UpdatePrev(List<CAngleData> list0, int int0)
         {
-            double startAngle = list_0[int_0 + 1].StartAngle;
-            double endAngle = list_0[int_0].EndAngle;
+            double startAngle = list0[int0 + 1].StartAngle;
+            double endAngle = list0[int0].EndAngle;
             double num = Math.Abs(endAngle + 360.0 - startAngle);
             double num2 = Math.Abs(endAngle - 360.0 - startAngle);
             if (num < num2)
             {
-                if (list_0[int_0].IsArc)
+                if (list0[int0].IsArc)
                 {
-                    double num3 = list_0[int_0].StartAngle - list_0[int_0].EndAngle;
-                    list_0[int_0].EndAngle = endAngle + 360.0;
-                    list_0[int_0].StartAngle = endAngle + 360.0 + num3;
+                    double num3 = list0[int0].StartAngle - list0[int0].EndAngle;
+                    list0[int0].EndAngle = endAngle + 360.0;
+                    list0[int0].StartAngle = endAngle + 360.0 + num3;
                 }
                 else
                 {
-                    list_0[int_0].StartAngle = endAngle + 360.0;
-                    list_0[int_0].EndAngle = endAngle + 360.0;
+                    list0[int0].StartAngle = endAngle + 360.0;
+                    list0[int0].EndAngle = endAngle + 360.0;
                 }
             }
-            else if (list_0[int_0].IsArc)
+            else if (list0[int0].IsArc)
             {
-                double num4 = list_0[int_0].StartAngle - list_0[int_0].EndAngle;
-                list_0[int_0].EndAngle = endAngle - 360.0;
-                list_0[int_0].StartAngle = endAngle - 360.0 + num4;
+                double num4 = list0[int0].StartAngle - list0[int0].EndAngle;
+                list0[int0].EndAngle = endAngle - 360.0;
+                list0[int0].StartAngle = endAngle - 360.0 + num4;
             }
             else
             {
-                list_0[int_0].StartAngle = endAngle - 360.0;
-                list_0[int_0].EndAngle = endAngle - 360.0;
+                list0[int0].StartAngle = endAngle - 360.0;
+                list0[int0].EndAngle = endAngle - 360.0;
             }
-            list_0[int_0].IsChanged = true;
+            list0[int0].IsChanged = true;
         }
     }
 }

@@ -4,7 +4,7 @@ using SteelsCAM.CadCam.DrawingDialogs;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class ToolPathDialogWindow : Window
+    internal partial class ToolPathDialogWindow : Window
     {
         public ToolPathDialogWindow() : this(new ToolPathScope())
         {

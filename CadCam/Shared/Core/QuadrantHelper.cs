@@ -6,17 +6,17 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class QuadrantHelper
+    public static class QuadrantHelper
     {
         private static double double_2;
 
-        public static Quadrant DistributeDrawingObjectsAccordingToQuadrants(double double_3, List<QuadrantDrawingObject> list_0)
+        public static Quadrant DistributeDrawingObjectsAccordingToQuadrants(double double3, List<QuadrantDrawingObject> list0)
         {
-            if (list_0.IsNullOrEmpty())
+            if (list0.IsNullOrEmpty())
             {
                 return null;
             }
-            RectangleF rectangleF = smethod_10(list_0);
+            RectangleF rectangleF = smethod_10(list0);
             if (rectangleF.IsEmpty)
             {
                 return null;
@@ -31,9 +31,9 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            double_2 = double_3;
+            double_2 = double3;
             quadrant.SetSmallestQuadrantSize(smethod_0(rectangleF));
-            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = smethod_3(unitPoint, list_0, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
+            Dictionary<CommonEnums.Quadrant, List<QuadrantDrawingObject>> dictionary = smethod_3(unitPoint, list0, quadrant.GetQuadrantBoundingBoxes(), quadrant.GetInnerQuadrantLines(), quadrant.GetOuterQuadrantLines());
             if (!smethod_2(dictionary))
             {
                 return null;

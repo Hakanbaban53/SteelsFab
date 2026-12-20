@@ -60,16 +60,16 @@ namespace SteelsCAM.CadCam.UndoRedo
             _drawObjects = [];
         }
 
-        public UndoRedoAdd(ICanvasLayer icanvasLayer_0, IDrawObject idrawObject_0)
-            : this(icanvasLayer_0)
+        public UndoRedoAdd(ICanvasLayer icanvasLayer0, IDrawObject idrawObject0)
+            : this(icanvasLayer0)
         {
-            _drawObjects.Add(idrawObject_0);
+            _drawObjects.Add(idrawObject0);
         }
 
-        public UndoRedoAdd(ICanvasLayer icanvasLayer_0, List<IDrawObject> list_0)
-            : this(icanvasLayer_0)
+        public UndoRedoAdd(ICanvasLayer icanvasLayer0, List<IDrawObject> list0)
+            : this(icanvasLayer0)
         {
-            _drawObjects.AddRange(list_0);
+            _drawObjects.AddRange(list0);
         }
 
         public IDrawObject GetFirstDrawingObject()
@@ -176,7 +176,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _leadObjs.Clear();
         }
 
-        private void method_4(bool bool_0, CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
+        private static void method_4(bool bool_0, CamCanvas wpfcamCanvas_0, IEnumerable<CAMShapeTool> ienumerable_0)
         {
             wpfcamCanvas_0.RaiseUndoRedoPartsQuantityChanged(ienumerable_0, !bool_0);
         }

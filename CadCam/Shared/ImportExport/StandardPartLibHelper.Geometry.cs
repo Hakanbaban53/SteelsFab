@@ -313,7 +313,7 @@ namespace SteelsCAM.CadCam
 
         public static bool TryReadDimension(string text, out double number)
         {
-            if (text != null && text.IndexOf(',') >= 0 && text.IndexOf('.') < 0)
+            if (text != null && text.Contains(',') && text.IndexOf('.') < 0)
             {
                 text = text.Replace(',', '.');
             }

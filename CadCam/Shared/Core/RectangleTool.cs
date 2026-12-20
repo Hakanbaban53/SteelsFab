@@ -29,9 +29,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = new RectangleParameter(rectangleParameter_0);
         }
 
-        public static RectangleTool GetRectangle(RectangleParameter rectangleParameter_0)
+        public static RectangleTool GetRectangle(RectangleParameter rectangleParameter0)
         {
-            return new RectangleTool(rectangleParameter_0);
+            return new RectangleTool(rectangleParameter0);
         }
 
         protected override IDrawObject CloneMembers()
@@ -47,12 +47,12 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. ShapeParam.Points], closed: true);
+            Display.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, [.. ShapeParam.Points], closed: true);
         }
 
         public override string GetInfoAsString()
         {
-            return string.Format(CustomResourceManager.GetUIMessage("RECTANGLE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("HEIGHT") + "= {4} | " + CustomResourceManager.GetUIMessage("WIDTH") + "= {5}", RectangleParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.FirstPoint, RectangleParam.EndPoint, bool_0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.StartPoint, RectangleParam.FirstPoint, bool_0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(CustomResourceManager.GetUIMessage("RECTANGLE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("HEIGHT") + "= {4} | " + CustomResourceManager.GetUIMessage("WIDTH") + "= {5}", RectangleParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.FirstPoint, RectangleParam.EndPoint, bool0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.StartPoint, RectangleParam.FirstPoint, bool0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         public override RectangleF GetRectangle()
@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
             int num = 0;
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
-                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), PointToCheck))
+                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
                     }
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam
             return polyLine;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             for (int i = 1; i < RectangleParam.Points.Length; i++)
             {

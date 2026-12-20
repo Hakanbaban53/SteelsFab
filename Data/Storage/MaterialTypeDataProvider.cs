@@ -8,7 +8,7 @@ namespace SteelsCAM.Data.Providers
 {
     public class MaterialTypeDataProvider
     {
-        public enum MaterialType_CuttingType
+        public enum MaterialTypeCuttingType
         {
             Steel,
             Oxy
@@ -35,7 +35,7 @@ namespace SteelsCAM.Data.Providers
             {
                 materialTypeRow.MaterialId = int_0;
                 materialTypeRow.MaterialTypeName = "MaterialTypeName";
-                materialTypeRow.CuttingType = MaterialType_CuttingType.Steel.ToString();
+                materialTypeRow.CuttingType = MaterialTypeCuttingType.Steel.ToString();
             }
         }
 
@@ -44,32 +44,32 @@ namespace SteelsCAM.Data.Providers
             materialTypeDataProvider_0 = null;
         }
 
-        public DataView GetMaterialTypes(int int_1)
+        public DataView GetMaterialTypes(int int1)
         {
-            int_0 = int_1;
+            int_0 = int1;
             DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialType.DefaultView;
-            defaultView.RowFilter = $"MaterialId={int_1}";
+            defaultView.RowFilter = $"MaterialId={int1}";
             defaultView.AllowNew = true;
             return defaultView;
         }
 
-        public DataView GetMaterialTypes(int int_1, int int_2)
+        public DataView GetMaterialTypes(int int1, int int2)
         {
-            if (int_1 >= 0 && int_2 >= 0)
+            if (int1 >= 0 && int2 >= 0)
             {
-                int_0 = int_1;
-                Dictionary<int, double>.ValueCollection values = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider().GetMaterialThicknessValue(int_2).Values;
+                int_0 = int1;
+                Dictionary<int, double>.ValueCollection values = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider().GetMaterialThicknessValue(int2).Values;
                 if (values.Count == 0)
                 {
                     return null;
                 }
                 double num = values.First();
-                List<long> list = [.. (from MaterialDataSet.MaterialThicknessRow materialThicknessRow_0 in MaterialDataProvider.MaterialDataSet.MaterialThickness.Select($"Thickness={num} AND MaterialId={int_1}")
+                List<long> list = [.. (from MaterialDataSet.MaterialThicknessRow materialThicknessRow_0 in MaterialDataProvider.MaterialDataSet.MaterialThickness.Select($"Thickness={num} AND MaterialId={int1}")
                                    select materialThicknessRow_0.MaterialTypeId)];
                 DataView defaultView = MaterialDataProvider.MaterialDataSet.MaterialType.DefaultView;
                 if (list != null && list.Count != 0)
                 {
-                    defaultView.RowFilter = string.Format("MaterialTypeId in ({1}) ", int_1, list.Select(long_0 => long_0.ToString()).Aggregate((string_0, string_1) => string_0 + "," + string_1));
+                    defaultView.RowFilter = string.Format("MaterialTypeId in ({1}) ", int1, list.Select(long_0 => long_0.ToString()).Aggregate((string_0, string_1) => string_0 + "," + string_1));
                     defaultView.AllowNew = true;
                     return defaultView;
                 }
@@ -78,17 +78,17 @@ namespace SteelsCAM.Data.Providers
             return null;
         }
 
-        public MaterialDataSet.MaterialTypeRow GetMaterialTypeRow(int int_1)
+        public static MaterialDataSet.MaterialTypeRow GetMaterialTypeRow(int int1)
         {
-            return Enumerable.Count(MaterialDataProvider.MaterialDataSet.MaterialType, materialTypeRow_0 => materialTypeRow_0.MaterialTypeId == int_1) == 0
+            return !Enumerable.Any(MaterialDataProvider.MaterialDataSet.MaterialType, materialTypeRow_0 => materialTypeRow_0.MaterialTypeId == int1)
                 ? null
-                : MaterialDataProvider.MaterialDataSet.MaterialType.Single(materialTypeRow_0 => materialTypeRow_0.MaterialTypeId == int_1);
+                : MaterialDataProvider.MaterialDataSet.MaterialType.Single(materialTypeRow_0 => materialTypeRow_0.MaterialTypeId == int1);
         }
 
-        public Dictionary<int, string> GetMaterialTypeNames(int int_1)
+        public Dictionary<int, string> GetMaterialTypeNames(int int1)
         {
             Dictionary<int, string> dictionary = [];
-            DataView materialTypes = GetMaterialTypes(int_1);
+            DataView materialTypes = GetMaterialTypes(int1);
             if (materialTypes != null)
             {
                 foreach (DataRowView item in materialTypes)
@@ -99,10 +99,10 @@ namespace SteelsCAM.Data.Providers
             return dictionary;
         }
 
-        public Dictionary<int, string> GetMaterialTypeNames(int int_1, int int_2)
+        public Dictionary<int, string> GetMaterialTypeNames(int int1, int int2)
         {
             Dictionary<int, string> dictionary = [];
-            DataView materialTypes = GetMaterialTypes(int_1, int_2);
+            DataView materialTypes = GetMaterialTypes(int1, int2);
             if (materialTypes != null)
             {
                 foreach (DataRowView item in materialTypes)
@@ -113,15 +113,15 @@ namespace SteelsCAM.Data.Providers
             return dictionary;
         }
 
-        public string GetMaterialTypeName(int int_1)
+        public string GetMaterialTypeName(int int1)
         {
-            MaterialDataSet.MaterialTypeRow materialTypeRow = GetMaterialTypeRow(int_1);
+            MaterialDataSet.MaterialTypeRow materialTypeRow = GetMaterialTypeRow(int1);
             return materialTypeRow == null ? string.Empty : materialTypeRow.MaterialTypeName;
         }
 
-        public List<string> GetCuttingTypes()
+        public static List<string> GetCuttingTypes()
         {
-            return [.. Enum.GetNames(typeof(MaterialType_CuttingType))];
+            return [.. Enum.GetNames<MaterialTypeCuttingType>()];
         }
     }
 }

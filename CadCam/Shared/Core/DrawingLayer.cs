@@ -159,19 +159,19 @@ namespace SteelsCAM.CadCam
             _IsDirty = true;
         }
 
-        public void ClearDrawingObjectsLayerReference(IEnumerable<IDrawObject> ienumerable_0)
+        public void ClearDrawingObjectsLayerReference(IEnumerable<IDrawObject> ienumerable0)
         {
-            foreach (IDrawObject item in ienumerable_0)
+            foreach (IDrawObject item in ienumerable0)
             {
                 ClearDrawingObjectLayerReference(item);
             }
         }
 
-        public void ClearDrawingObjectLayerReference(IDrawObject idrawObject_0)
+        public static void ClearDrawingObjectLayerReference(IDrawObject idrawObject0)
         {
-            if (idrawObject_0 != null)
+            if (idrawObject0 != null)
             {
-                idrawObject_0.ShapeParam.Layer = null;
+                idrawObject0.ShapeParam.Layer = null;
             }
         }
 
@@ -249,7 +249,7 @@ namespace SteelsCAM.CadCam
         {
             if (_CanUpdate)
             {
-                if (Objects.Count() == Enumerable.Count(list_0))
+                if (Objects.Count() == Enumerable.Count)
                 {
                     ClearRTree();
                 }

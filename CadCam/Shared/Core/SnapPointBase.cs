@@ -48,20 +48,20 @@ namespace SteelsCAM.CadCam
             set => bool_0 = value;
         }
 
-        public SnapPointBase(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+        public SnapPointBase(IDrawObject idrawObject0, UnitPoint unitPoint0)
         {
             double num = 14.0;
-            mOwner = idrawObject_0;
-            mSnapPoint = unitPoint_0;
-            mBoundingRect.X = unitPoint_0.X - 7.0;
-            mBoundingRect.Y = unitPoint_0.Y - 7.0;
+            mOwner = idrawObject0;
+            mSnapPoint = unitPoint0;
+            mBoundingRect.X = unitPoint0.X - 7.0;
+            mBoundingRect.Y = unitPoint0.Y - 7.0;
             mBoundingRect.Width = num;
             mBoundingRect.Height = num;
         }
 
-        protected void SetText(string string_1)
+        protected void SetText(string string1)
         {
-            Text = CommonFunction.GetUIMessage(string_1);
+            Text = CommonFunction.GetUIMessage(string1);
         }
     }
 }

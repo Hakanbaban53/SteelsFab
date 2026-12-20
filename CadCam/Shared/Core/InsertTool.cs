@@ -31,9 +31,9 @@ namespace SteelsCAM.CadCam
             ShapeParam = new InsertParameter(insertParameter_0);
         }
 
-        public static InsertTool GetInsert(InsertParameter insertParameter_0)
+        public static InsertTool GetInsert(InsertParameter insertParameter0)
         {
-            return new InsertTool(insertParameter_0);
+            return new InsertTool(insertParameter0);
         }
 
         public override List<EndPointsInfo> GetEndPointsInfo()
@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam
             return new DXFLibrary.Insert(string_, InsertParam.StartX, InsertParam.StartY, "0");
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             if (sr == null || InsertParam.InsertObjects == null)
             {
@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam
 
             foreach (IDrawObject insertObject in InsertParam.InsertObjects)
             {
-                insertObject?.GetGCodeEntity(sr, isCircle, bevelCutting);
+                insertObject?.GetGCodeEntity(sr, hasBevelLead, bevelCutting);
             }
         }
 

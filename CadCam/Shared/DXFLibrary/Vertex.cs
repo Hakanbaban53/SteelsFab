@@ -30,50 +30,50 @@ namespace DXFLibrary
             set;
         }
 
-        public Vertex(double double_3, double double_4, string string_3)
-            : base(CommonEnums.eDXFSections.VERTEX.ToString(), string_3)
+        public Vertex(double double3, double double4, string string3)
+            : base(CommonEnums.eDXFSections.VERTEX.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[12]
             {
                 10, 20, 30, 70, 40, 41, 42, 50, 71, 72,
                 73, 74
             });
-            AddReplace(10, double_3);
-            AddReplace(20, double_4);
+            AddReplace(10, double3);
+            AddReplace(20, double4);
         }
 
-        public Vertex(double double_3, double double_4, string string_3, double double_5)
-            : base(CommonEnums.eDXFSections.VERTEX.ToString(), string_3)
+        public Vertex(double double3, double double4, string string3, double double5)
+            : base(CommonEnums.eDXFSections.VERTEX.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[12]
             {
                 10, 20, 30, 70, 40, 41, 42, 50, 71, 72,
                 73, 74
             });
-            AddReplace(10, double_3);
-            AddReplace(20, double_4);
-            AddReplace(42, double_5);
+            AddReplace(10, double3);
+            AddReplace(20, double4);
+            AddReplace(42, double5);
         }
 
-        public Vertex(double double_3, double double_4, double double_5)
+        public Vertex(double double3, double double4, double double5)
         {
             data = null;
             elements = null;
             dataAcceptanceList = null;
             elementAcceptanceList = null;
-            X = double_3;
-            Y = double_4;
-            Bulge = double_5;
+            X = double3;
+            Y = double4;
+            Bulge = double5;
         }
 
-        public Vertex(double double_3, double double_4)
+        public Vertex(double double3, double double4)
         {
             data = null;
             elements = null;
             dataAcceptanceList = null;
             elementAcceptanceList = null;
-            X = double_3;
-            Y = double_4;
+            X = double3;
+            Y = double4;
         }
 
         internal static Vertex DxfVertexRead(Reader reader, bool wcsPolyline)

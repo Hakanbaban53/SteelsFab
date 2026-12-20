@@ -24,9 +24,9 @@ namespace SteelsCAM.CadCam
 
         public override bool IsCloseShape => false;
 
-        public static Arc3Tool GetArc(Arc3Parameter arc3Parameter_0)
+        public static Arc3Tool GetArc(Arc3Parameter arc3Parameter0)
         {
-            return new Arc3Tool(arc3Parameter_0);
+            return new Arc3Tool(arc3Parameter0);
         }
 
         private Arc3Tool(Arc3Parameter arc3Parameter_0)
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
             Arc3Parameter arc3Param = Arc3Param;
             if (!arc3Param.IsPointsInLine() && arc3Param.Radius > 0.0 && arc3Param.Radius < 100000000.0)
             {
-                Display.Instance.DrawArcByDirection(target, lineBrush, strokeStyle, strokeWidth, arc3Param.P1, arc3Param.P3, (float)arc3Param.Radius, (float)arc3Param.SweepAngle, arc3Param.Direction);
+                Display.DrawArcByDirection(target, lineBrush, strokeStyle, strokeWidth, arc3Param.P1, arc3Param.P3, (float)arc3Param.Radius, (float)arc3Param.SweepAngle, arc3Param.Direction);
             }
         }
 
@@ -73,15 +73,15 @@ namespace SteelsCAM.CadCam
             return ArcHelper.IsPointInCurve(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, point, canvas.CoOrdinateSys.GetHitWidth(), Arc3Param.Direction);
         }
 
-        public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
-            if (CircleHelper.PointInPoint(Arc3Param.P1, PointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
+            if (CircleHelper.PointInPoint(Arc3Param.P1, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
             {
                 PointToEdit = 0;
                 return PointToEdit;
             }
-            if (CircleHelper.PointInPoint(Arc3Param.P3, PointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
+            if (CircleHelper.PointInPoint(Arc3Param.P3, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
             {
                 PointToEdit = Arc3Param.IsArc2() ? 1 : 2;
                 return PointToEdit;
@@ -90,13 +90,13 @@ namespace SteelsCAM.CadCam
             {
                 if (Arc3Param.IsArc2())
                 {
-                    if (ArcHelper.IsPointInCurve(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, PointToCheck, canvas.CoOrdinateSys.GetHitWidth(), Arc3Param.Direction))
+                    if (ArcHelper.IsPointInCurve(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, pointToCheck, canvas.CoOrdinateSys.GetHitWidth(), Arc3Param.Direction))
                     {
                         PointToEdit = 2;
                         return PointToEdit;
                     }
                 }
-                else if (CircleHelper.PointInPoint(Arc3Param.P2, PointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
+                else if (CircleHelper.PointInPoint(Arc3Param.P2, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
                 {
                     PointToEdit = 1;
                     return PointToEdit;
@@ -324,7 +324,7 @@ namespace SteelsCAM.CadCam
                 double num = LineHelper.LineAngle(Arc3Param.CenterPoint, Arc3Param.P2);
                 if (arcParameter.IsAngleOnArc(num, 0.0))
                 {
-                    UnitPoint p = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(num), arcParameter.Radius, bool_0: false);
+                    UnitPoint p = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(num), arcParameter.Radius, bool0: false);
                     arc3Parameter = new Arc3Parameter(Arc3Param.Arc3Type, arcParameter.StartPoint, p, arcParameter.EndPoint);
                 }
                 else
@@ -342,7 +342,7 @@ namespace SteelsCAM.CadCam
                 : new DXFLibrary.Arc(Arc3Param.CenterPoint.XWhole, Arc3Param.CenterPoint.YWhole, Arc3Param.Radius, Arc3Param.EndAngle, Arc3Param.StartAngle, "0", OperationMode.ToColorCode());
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             sr.WriteGcodeLine("G00 X" + Convert.ToDouble(Arc3Param.P1.X) + " Y" + Convert.ToSingle(Arc3Param.P1.Y));
             sr.WriteGcodeLine("G03 X" + Convert.ToDouble(Arc3Param.P3.X) + " Y" + Convert.ToSingle(Arc3Param.P3.Y) + " I" + Convert.ToSingle(Arc3Param.CenterPoint.X) + " J" + Convert.ToSingle(Arc3Param.CenterPoint.Y));
@@ -402,7 +402,7 @@ namespace SteelsCAM.CadCam
                     for (num2 = 90; num < Arc3Param.EndAngle; num += num2)
                     {
                         double double_ = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_, Arc3Param.Radius, bool_0: false);
+                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_, Arc3Param.Radius, bool0: false);
                         QuadrantSnapPoint item4 = new(this, unitPoint_);
                         list.Add(item4);
                     }
@@ -410,7 +410,7 @@ namespace SteelsCAM.CadCam
                     for (num = arcBisectorAngle - -90.0; num > Arc3Param.StartAngle; num += num2)
                     {
                         double double_2 = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_2, Arc3Param.Radius, bool_0: false);
+                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(Arc3Param.CenterPoint, double_2, Arc3Param.Radius, bool0: false);
                         QuadrantSnapPoint item5 = new(this, unitPoint_2);
                         list.Add(item5);
                     }

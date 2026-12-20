@@ -13,7 +13,7 @@ using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.Pipe
 {
-    public sealed class PipeConnectionDiagram : Canvas
+    public sealed class PipeConnectionDiagram : Canvas, IDisposable
     {
         private const int DiagramWidth = 380;
         private const int DiagramHeight = 250;
@@ -224,6 +224,11 @@ namespace SteelsCAM.Pipe
             SetLeft(label, Math.Clamp(point.X - label.Width / 2, 0, DiagramWidth - label.Width));
             SetTop(label, Math.Clamp(point.Y - label.Height / 2, 0, DiagramHeight - label.Height));
             Children.Add(label);
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

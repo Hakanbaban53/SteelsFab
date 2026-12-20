@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam
 {
-    public class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0) : CamLayerGeometryBase(target, canvas, icanvasLayer_0)
+    public class CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer0) : CamLayerGeometryBase(target, canvas, icanvasLayer0)
     {
         private HashSet<IDrawObject> hashSet_0 = [];
 

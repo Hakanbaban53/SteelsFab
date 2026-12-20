@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute() && commandSenderType == CommandEnums.CommandSenderType.MouseDown && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                await MoveAt(mousePoint);
+                await MoveAt(mousePoint).ConfigureAwait(false);
             }
         }
 
@@ -41,9 +41,9 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        public MoveLeadCommand(CommonEnums.ApplyOperationMode applyOperationMode_1)
+        public MoveLeadCommand(CommonEnums.ApplyOperationMode applyOperationMode1)
         {
-            applyOperationMode_0 = applyOperationMode_1;
+            applyOperationMode_0 = applyOperationMode1;
         }
 
         internal async Task MoveAt(UnitPoint unitPoint_1)
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-            CommonEnums.ApplyOperationMode mode = await wPFCamCanvas.SelectPartScope(applyOperationMode_0);
+            CommonEnums.ApplyOperationMode mode = await wPFCamCanvas.SelectPartScope(applyOperationMode_0).ConfigureAwait(false);
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             if (mode == CommonEnums.ApplyOperationMode.Cancel)
             {
@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam.Command
             CAxisHelper.ShowInvalidCAxisWarningMessage(wPFCamCanvas);
         }
 
-        private bool method_2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, ref bool bool_4)
+        private static bool method_2(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, ref bool bool_4)
         {
             return LeadHelper.MoveLeadPointManually(idrawObject_0, camshapeTool_0, unitPoint_1, wpfcamCanvas_0, bool_3, ref bool_4);
         }
@@ -572,7 +572,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_9(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0)
+        private static bool method_9(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0)
         {
             if (bevelCloseShapeLeadPoint_0 == null)
             {
@@ -581,7 +581,7 @@ namespace SteelsCAM.CadCam.Command
             return !BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape);
         }
 
-        private Tuple<UnitPoint, UnitPoint, UnitPoint, UnitPoint> method_10(Configuration configuration_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, double double_0, int int_0)
+        private static Tuple<UnitPoint, UnitPoint, UnitPoint, UnitPoint> method_10(Configuration configuration_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_1, double double_0, int int_0)
         {
             closeShapeTool_0.UpdateMeasurementsAndLocation();
             UnitPoint centerOfGravityPoint = closeShapeTool_0.CenterOfGravityPoint;

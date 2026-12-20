@@ -43,9 +43,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public void SetLayerGeometryUpdateRequired(bool bool_0)
+        public void SetLayerGeometryUpdateRequired(bool bool0)
         {
-            LayerGeometryUpdateRequired = bool_0;
+            LayerGeometryUpdateRequired = bool0;
         }
 
         public void UpdateGeometry()

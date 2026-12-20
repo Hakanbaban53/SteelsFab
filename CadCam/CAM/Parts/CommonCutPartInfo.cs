@@ -16,10 +16,10 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
         }
 
-        public CommonCutPartInfo(CAMShapeTool camshapeTool_0, Dictionary<IPartInfo, int> dictionary_0)
+        public CommonCutPartInfo(CAMShapeTool camshapeTool0, Dictionary<IPartInfo, int> dictionary0)
         {
-            base.ParentParts = dictionary_0;
-            foreach (KeyValuePair<IPartInfo, int> item in dictionary_0)
+            base.ParentParts = dictionary0;
+            foreach (KeyValuePair<IPartInfo, int> item in dictionary0)
             {
                 if (item.Key.DependentParts == null)
                 {
@@ -27,10 +27,10 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 }
                 _ = item.Key.DependentParts.Add(this);
             }
-            string data = camshapeTool_0.Data as string;
-            base.Title = camshapeTool_0.ShapeName;
+            string data = camshapeTool0.Data as string;
+            base.Title = camshapeTool0.ShapeName;
             base.Data = data;
-            base.Part = camshapeTool_0;
+            base.Part = camshapeTool0;
         }
 
         public override void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount)

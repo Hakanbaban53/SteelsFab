@@ -9,21 +9,21 @@ namespace SteelsCAM.CadCam.CAM.Lead
     [ProtoContract(SkipConstructor = true)]
     public class ManualCommonCutLeadPoint : CommonCutLeadPoint
     {
-        public ManualCommonCutLeadPoint(LeadPoint leadPoint_0)
-            : base(leadPoint_0)
+        public ManualCommonCutLeadPoint(LeadPoint leadPoint0)
+            : base(leadPoint0)
         {
         }
 
-        public ManualCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0)
-            : base(newLeadPointInput_0.GetLeadSettings())
+        public ManualCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
+            : base(newLeadPointInput0.GetLeadSettings())
         {
-            method_5(newLeadPointInput_0, bool_0: false);
+            method_5(newLeadPointInput0, bool_0: false);
         }
 
-        public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0)
-            : base(updateLeadPointInput_0.OldLeadPoint)
+        public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
+            : base(updateLeadPointInput0.OldLeadPoint)
         {
-            method_5(updateLeadPointInput_0, bool_0);
+            method_5(updateLeadPointInput0, bool0);
         }
 
         private void method_5(LeadPointInput leadPointInput_0, bool bool_0)
@@ -54,18 +54,18 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (isAllowedToValidate)
             {
                 LeadPoint leadPoint_ = this;
-                leadPointInput_0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closedShapeOuterLayer, ref leadPoint_, bool_0: false);
+                leadPointInput_0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closedShapeOuterLayer, ref leadPoint_, bool0: false);
             }
         }
 
-        public static bool GetCommonCutLeadPoint(UnitPoint[] unitPoint_0, LeadPoint leadPoint_0)
+        public static bool GetCommonCutLeadPoint(UnitPoint[] unitPoint0, LeadPoint leadPoint0)
         {
-            UnitPoint liPointOnShape = unitPoint_0.First();
-            UnitPoint loPointOnShape = unitPoint_0.Last();
-            leadPoint_0.LiPointOnShape = liPointOnShape;
-            leadPoint_0.LoPointOnShape = loPointOnShape;
-            leadPoint_0.IsLiloPointOnShapeDifferent = true;
-            (leadPoint_0 as CommonCutLeadPoint).SetLeadObject();
+            UnitPoint liPointOnShape = unitPoint0.First();
+            UnitPoint loPointOnShape = unitPoint0.Last();
+            leadPoint0.LiPointOnShape = liPointOnShape;
+            leadPoint0.LoPointOnShape = loPointOnShape;
+            leadPoint0.IsLiloPointOnShapeDifferent = true;
+            (leadPoint0 as CommonCutLeadPoint).SetLeadObject();
             return true;
         }
 

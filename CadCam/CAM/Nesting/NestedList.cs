@@ -15,9 +15,9 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public NestedList(List<T> list_0)
+        public NestedList(List<T> list0)
         {
-            List = list_0;
+            List = list0;
         }
     }
 }

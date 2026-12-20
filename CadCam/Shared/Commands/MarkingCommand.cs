@@ -1,45 +1,45 @@
 namespace SteelsCAM.CadCam.Command
 {
-    public abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs_0) : BaseCommand
+    public abstract class MarkingCommand(MarkingCommandArgs markingCommandArgs0) : BaseCommand
     {
-        protected MarkingCommandArgs MarkingCommandArgs = markingCommandArgs_0;
+        protected MarkingCommandArgs MarkingCommandArgs = markingCommandArgs0;
 
-        public static MarkingCommand CreateInstance(MarkingOptions markingOptions_0, MarkingCommandArgs markingCommandArgs_0)
+        public static MarkingCommand CreateInstance(MarkingOptions markingOptions0, MarkingCommandArgs markingCommandArgs0)
         {
             MarkingCommand result = null;
-            if (markingCommandArgs_0.IsCAD)
+            if (markingCommandArgs0.IsCAD)
             {
-                switch (markingOptions_0)
+                switch (markingOptions0)
                 {
                     case MarkingOptions.MarkDrillingPoint:
-                        result = new CadMarkDrillingCommand(markingCommandArgs_0);
+                        result = new CadMarkDrillingCommand(markingCommandArgs0);
                         break;
                     case MarkingOptions.PierceDrillingPoint:
-                        result = new CadPierceDrillingCommand(markingCommandArgs_0);
+                        result = new CadPierceDrillingCommand(markingCommandArgs0);
                         break;
                     case MarkingOptions.MarkCirclePoint:
-                        result = new CadMarkCirclePointCommand(markingCommandArgs_0);
+                        result = new CadMarkCirclePointCommand(markingCommandArgs0);
                         break;
                     case MarkingOptions.MarkCenterCross:
-                        result = new CadMarkCenterCrossPointCommand(markingCommandArgs_0);
+                        result = new CadMarkCenterCrossPointCommand(markingCommandArgs0);
                         break;
                 }
             }
             else
             {
-                switch (markingOptions_0)
+                switch (markingOptions0)
                 {
                     case MarkingOptions.MarkDrillingPoint:
-                        result = new MarkDrillingCommand(markingCommandArgs_0);
+                        result = new MarkDrillingCommand(markingCommandArgs0);
                         break;
                     case MarkingOptions.PierceDrillingPoint:
-                        result = new PierceDrillingCommand(markingCommandArgs_0);
+                        result = new PierceDrillingCommand(markingCommandArgs0);
                         break;
                     case MarkingOptions.MarkCirclePoint:
-                        result = new MarkCirclePointCommand(markingCommandArgs_0);
+                        result = new MarkCirclePointCommand(markingCommandArgs0);
                         break;
                     case MarkingOptions.MarkCenterCross:
-                        result = new MarkCenterCrossPointCommand(markingCommandArgs_0);
+                        result = new MarkCenterCrossPointCommand(markingCommandArgs0);
                         break;
                 }
             }

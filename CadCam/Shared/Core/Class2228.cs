@@ -28,7 +28,7 @@ internal class Class2228
 
     public int Int32_3 => method_0(int_5, float_0);
 
-    private int method_0(int int_6, float float_2)
+    private static int method_0(int int_6, float float_2)
     {
         return (int)(914400 * int_6 / float_2);
     }

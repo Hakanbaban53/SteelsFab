@@ -23,13 +23,13 @@ namespace SteelsCAM.Desktop
             {
                 ToolPathDialogWindow dialog = new(scope);
                 DialogHelper.FitToWorkingArea(owner, dialog);
-                await dialog.ShowDialog(owner);
+                await dialog.ShowDialog(owner).ConfigureAwait(false);
             }
             else
             {
                 scope.Classes.Add("touch");
                 await ShowWorkspaceDialog(scope, scope.Title, handler => scope.Finished += handler,
-                    scope.FocusSelectedChoice, width: 512, compact: true);
+                    scope.FocusSelectedChoice, width: 512, compact: true).ConfigureAwait(false);
             }
             return scope.Selection;
         }
@@ -41,7 +41,7 @@ namespace SteelsCAM.Desktop
             form.UseTouchLayout();
             form.SelectStock = async () =>
             {
-                if (await SelectCamStockSheet() is { } stock)
+                if (await SelectCamStockSheet().ConfigureAwait(false) is { } stock)
                 {
                     sheet.SelectStock(stock);
                     form.Accept();
@@ -49,14 +49,14 @@ namespace SteelsCAM.Desktop
             };
             form.ImportSheet = async () =>
             {
-                if (await ImportCamSheet(form, sheet.TryImportDxf))
+                if (await ImportCamSheet(form, sheet.TryImportDxf).ConfigureAwait(false))
                 {
                     form.Accept();
                 }
             };
 
             await ShowWorkspaceDialog(form, FindText("AddSheet"), handler => form.Finished += handler,
-                form.FocusConfirmation, width: 450, compact: true);
+                form.FocusConfirmation, width: 450, compact: true).ConfigureAwait(false);
             return form.Accepted;
         }
 
@@ -69,12 +69,12 @@ namespace SteelsCAM.Desktop
             {
                 StockSheetEditor editor = new(sheet, creating);
                 editor.UseTouchLayout();
-                await ShowWorkspaceDialog(editor, editor.Title, handler => editor.Finished += handler, null, width: 700);
+                await ShowWorkspaceDialog(editor, editor.Title, handler => editor.Finished += handler, null, width: 700).ConfigureAwait(false);
                 return editor.Accepted;
             };
             selection.ExportStock = (name, write) => ExportStockSheet(name, (string)selection.Resources["ExportExcel"], write);
             await ShowWorkspaceDialog(selection, selection.Title, handler => selection.Finished += handler,
-                selection.FocusSelection, width: 1000);
+                selection.FocusSelection, width: 1000).ConfigureAwait(false);
             return selection.Accepted ? selection.SelectedStockSheetInfo : null;
         }
 
@@ -96,7 +96,7 @@ namespace SteelsCAM.Desktop
                     Patterns = ["*.xlsx"],
                     MimeTypes = ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]
                 }]
-            });
+            }).ConfigureAwait(false);
             if (document == null)
             {
                 return null;
@@ -106,19 +106,19 @@ namespace SteelsCAM.Desktop
             try
             {
                 string path = Path.Combine(folder.FullName, "stock.xlsx");
-                if (!await write(path))
+                if (!await write(path).ConfigureAwait(false))
                 {
                     return false;
                 }
 
-                await using FileStream input = File.OpenRead(path);
-                await using Stream output = await document.OpenWriteAsync();
+                await using FileStream input = File.OpenRead(path).ConfigureAwait(false);
+                await using Stream output = (await document.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);
                 }
 
-                await input.CopyToAsync(output);
+                await input.CopyToAsync(output).ConfigureAwait(false);
                 return true;
             }
             finally
@@ -145,7 +145,7 @@ namespace SteelsCAM.Desktop
                     Title = title,
                     // Android providers may publish DXF files with bytestream MIME types.
                     FileTypeFilter = [FilePickerFileTypes.All]
-                });
+                }).ConfigureAwait(false);
                 if (documents.Count == 0)
                 {
                     return false;
@@ -163,16 +163,16 @@ namespace SteelsCAM.Desktop
                     try
                     {
                         string path = Path.Combine(folder.FullName, "drawing.dxf");
-                        await using (Stream input = await document.OpenReadAsync())
-                        await using (FileStream output = File.Create(path))
+                        await using (Stream input = (await document.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false))
+                        await using (FileStream output = File.Create(path).ConfigureAwait(false))
                         {
-                            await input.CopyToAsync(output);
+                            await input.CopyToAsync(output).ConfigureAwait(false);
                         }
 
                         using OpenFileSelection selection = new(null, fileSystemOnly: false, CommonEnums.FileExtension.DXF);
                         selection.PreviewDocument(path);
                         await ShowWorkspaceDialog(selection, $"{title} · {document.Name}", handler => selection.Finished += handler,
-                            selection.FocusCancel, width: 750);
+                            selection.FocusCancel, width: 750).ConfigureAwait(false);
                         if (selection.SelectedFiles.Count == 0)
                         {
                             return false;
@@ -199,7 +199,7 @@ namespace SteelsCAM.Desktop
                 _ = (previousFocus?.Focus());
             }
 
-            _ = await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning);
+            _ = await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning).ConfigureAwait(false);
             return false;
         }
     }

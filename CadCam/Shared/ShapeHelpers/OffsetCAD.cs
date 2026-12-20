@@ -9,7 +9,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class OffsetCAD
+    public static class OffsetCAD
     {
         internal class Class1296
         {
@@ -35,24 +35,24 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static void ProcessOffset_SharpCorner(CommonCanvas wpfcommonCanvas_0, CAMShapeTool camshapeTool_0, OffsetShape offsetShape_0)
+        public static void ProcessOffsetSharpCorner(CommonCanvas wpfcommonCanvas0, CAMShapeTool camshapeTool0, OffsetShape offsetShape0)
         {
-            if (offsetShape_0 == null)
+            if (offsetShape0 == null)
             {
                 return;
             }
-            if (camshapeTool_0 == null)
+            if (camshapeTool0 == null)
             {
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 return;
             }
-            CAMShapeTool cAMShapeTool = smethod_1(camshapeTool_0, offsetShape_0.OffsetBy, offsetShape_0.OffsetInside, out bool bool_);
+            CAMShapeTool cAMShapeTool = smethod_1(camshapeTool0, offsetShape0.OffsetBy, offsetShape0.OffsetInside, out bool bool_);
             if (bool_)
             {
-                wpfcommonCanvas_0.DataModel.AddObjects(wpfcommonCanvas_0.DataModel.ActiveLayer, cAMShapeTool.GetDrawingObjects());
-                if (bool_ && !offsetShape_0.KeepOriginalShape)
+                wpfcommonCanvas0.DataModel.AddObjects(wpfcommonCanvas0.DataModel.ActiveLayer, cAMShapeTool.GetDrawingObjects());
+                if (bool_ && !offsetShape0.KeepOriginalShape)
                 {
-                    wpfcommonCanvas_0.DataModel.DeleteObjects(wpfcommonCanvas_0.DataModel.SelectedObjects);
+                    wpfcommonCanvas0.DataModel.DeleteObjects(wpfcommonCanvas0.DataModel.SelectedObjects);
                 }
             }
             else
@@ -192,7 +192,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         private static List<IDrawObject> Offset(OffsetShape offsetShape_0, CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
-            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawingObjects, bool_0: false);
+            List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(drawingObjects, bool0: false);
             List<CloseShapeTool> closedShapes = CloseShapeTool.GetClosedShapes(list_);
             if (closedShapes.Count == 0)
             {
@@ -424,7 +424,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return list;
             }
             UnitPoint unitPoint_1 = UnitPoint.Empty;
-            bool flag = LineHelper.LinesIntersect(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint, ref unitPoint_1, bool_0: true, bool_1: true);
+            bool flag = LineHelper.LinesIntersect(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint, ref unitPoint_1, bool0: true, bool1: true);
             UnitPoint unitPoint_2 = (PointHelper.Distance(lineTool_0.LineParam.StartPoint, unitPoint_1) < PointHelper.Distance(lineTool_0.LineParam.EndPoint, unitPoint_1)) ? lineTool_0.LineParam.StartPoint : lineTool_0.LineParam.EndPoint;
             UnitPoint unitPoint_3 = (PointHelper.Distance(lineTool_1.LineParam.StartPoint, unitPoint_1) < PointHelper.Distance(lineTool_1.LineParam.EndPoint, unitPoint_1)) ? lineTool_1.LineParam.StartPoint : lineTool_1.LineParam.EndPoint;
             if (PointHelper.Distance(unitPoint_2, unitPoint_1) > lineTool_0.LineParam.Length || PointHelper.Distance(unitPoint_3, unitPoint_1) > lineTool_1.LineParam.Length)
@@ -707,13 +707,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 num3 -= 360.0;
             }
-            return HitUtil.LineEndpointFloating(unitPoint_0, ConversionHelper.DegressToRadians(num3), double_0, bool_0: false);
+            return HitUtil.LineEndpointFloating(unitPoint_0, ConversionHelper.DegressToRadians(num3), double_0, bool0: false);
         }
 
         private static LineTool smethod_14(CurveTool curveTool_0, bool bool_0)
         {
             UnitPoint[] polylinePoints = curveTool_0.GetPolylinePoints(isAllPoints: false);
-            List<UnitPoint> list = bool_0 ? [.. polylinePoints.Take(2)] : [.. polylinePoints.Skip(polylinePoints.Count() - 2)];
+            List<UnitPoint> list = bool_0 ? [.. polylinePoints.Take(2)] : [.. polylinePoints.Skip(polylinePoints.Length - 2)];
             return (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(list[0], list[1]));
         }
 

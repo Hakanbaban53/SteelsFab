@@ -10,17 +10,17 @@ namespace SteelsCAM.CadCam.CAM.Lead
     [ProtoContract(SkipConstructor = true)]
     public class AutoCommonCutLeadPoint : CommonCutLeadPoint
     {
-        public AutoCommonCutLeadPoint(LeadPoint leadPoint_0)
-            : base(leadPoint_0)
+        public AutoCommonCutLeadPoint(LeadPoint leadPoint0)
+            : base(leadPoint0)
         {
         }
 
-        public AutoCommonCutLeadPoint(NewLeadPointInput newLeadPointInput_0)
-            : base(newLeadPointInput_0.GetLeadSettings())
+        public AutoCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
+            : base(newLeadPointInput0.GetLeadSettings())
         {
-            CAMShapeTool targetCamShape = newLeadPointInput_0.TargetCamShape;
-            IDrawObject targetShape = newLeadPointInput_0.TargetShape;
-            Configuration configuration = newLeadPointInput_0.Configuration;
+            CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
+            IDrawObject targetShape = newLeadPointInput0.TargetShape;
+            Configuration configuration = newLeadPointInput0.Configuration;
             CamShape = targetCamShape;
             CloseShapeTool closeShapeTool = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Clone() as CloseShapeTool;
             closeShapeTool.Id = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Id;
@@ -33,10 +33,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 throw new LeadPointFailedException();
             }
             SetLeadObject();
-            if (newLeadPointInput_0.IsAllowedToValidate)
+            if (newLeadPointInput0.IsAllowedToValidate)
             {
                 LeadPoint leadPoint_ = this;
-                newLeadPointInput_0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_, bool_0: false);
+                newLeadPointInput0.IsValid = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_, bool0: false);
             }
         }
 

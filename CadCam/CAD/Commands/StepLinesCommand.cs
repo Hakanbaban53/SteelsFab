@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 MousePoint = mousePoint;
                 HitList = hitList;
-                await method_0(HitList, MousePoint);
+                await method_0(HitList, MousePoint).ConfigureAwait(false);
                 CurrentCanvas.DoInvalidate();
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -104,11 +104,11 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else if (list2.Count > 1)
                 {
-                    await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
+                    await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("MULTIPLE_LINES_SELECTED"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error).ConfigureAwait(false);
                 }
                 else
                 {
-                    await method_1(list2[0], unitPoint_1);
+                    await method_1(list2[0], unitPoint_1).ConfigureAwait(false);
                 }
             }
         }
@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam.Command
             drawObject2.Id = CommandParam.SecondLine.Id;
             list.Add(drawObject2);
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
-            _ = await method_3();
+            _ = await method_3().ConfigureAwait(false);
             if (CommandParam.NewLines != null && CommandParam.NewLines.Count > 0)
             {
                 CommandParam.NewLines.ForEach(CurrentCanvas.DataModel.AddObject);
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.Command
                 List<IDrawObject> list3 = list2;
                 UndoRedoBunch shapeChangesInUndoRedoBunch = UndoRedoHelper.GetShapeChangesInUndoRedoBunch(list, list3);
                 shapeChangesInUndoRedoBunch.AddUndoRedoCommand(new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, [.. CommandParam.NewLines.OfType<IDrawObject>()]));
-                if (list_0.Any())
+                if (list_0.Count != 0)
                 {
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoAdd(CurrentCanvas.DataModel.ActiveLayer, list_1));
                     shapeChangesInUndoRedoBunch.InsertUndoRedoCommand(0, new UndoRedoRemove(CurrentCanvas.DataModel.ActiveLayer, list_0));
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         return false;
                     }
-                    unitPoint4 = LineHelper.LinesIntersectPoint(unitPoint, unitPoint2, unitPoint3, unitPoint_, bool_0: true, bool_1: true);
+                    unitPoint4 = LineHelper.LinesIntersectPoint(unitPoint, unitPoint2, unitPoint3, unitPoint_, bool0: true, bool1: true);
                 }
                 else
                 {
@@ -218,7 +218,7 @@ namespace SteelsCAM.CadCam.Command
                     Distance1 = stepLine.XDim,
                     Distance2 = stepLine.YDim
                 };
-                if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.StepLine, distanceInputParam))
+                if (!await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.StepLine, distanceInputParam).ConfigureAwait(false))
                 {
                     return false;
                 }
@@ -238,25 +238,25 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (!flag)
                 {
-                    lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num3, bool_0: false);
+                    lineParameter.EndPoint = HitUtil.LineEndpointFloating(lineParameter.StartPoint, ConversionHelper.DegressToRadians(double_), num3, bool0: false);
                     line.RotateShape(90.0, lineParameter.EndPoint);
                 }
                 else
                 {
-                    lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num3, bool_0: false);
+                    lineParameter.StartPoint = HitUtil.LineEndpointFloating(lineParameter.EndPoint, ConversionHelper.DegressToRadians(double_3), num3, bool0: false);
                     line.RotateShape(90.0, lineParameter.StartPoint);
                 }
                 if (!flag2)
                 {
-                    lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num4, bool_0: false);
+                    lineParameter2.StartPoint = HitUtil.LineEndpointFloating(lineParameter2.EndPoint, ConversionHelper.DegressToRadians(double_2), num4, bool0: false);
                     line2.RotateShape(90.0, lineParameter2.StartPoint);
                 }
                 else
                 {
-                    lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num4, bool_0: false);
+                    lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num4, bool0: false);
                     line2.RotateShape(90.0, lineParameter2.EndPoint);
                 }
-                UnitPoint unitPoint5 = LineHelper.FindApparentIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool_0: true, bool_1: true);
+                UnitPoint unitPoint5 = LineHelper.FindApparentIntersectPoint(line.LineParam.StartPoint, line.LineParam.EndPoint, line2.LineParam.StartPoint, line2.LineParam.EndPoint, bool0: true, bool1: true);
                 if (unitPoint5 == UnitPoint.Empty)
                 {
                     return false;
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.Command
                 ];
                 return true;
             }
-            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error);
+            await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(false);
             return false;
         }
     }

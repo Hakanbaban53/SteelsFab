@@ -135,7 +135,7 @@ namespace SteelsCAM.CadCam
 
                     UnitPoint end = points[0];
                     UnitPoint? center = (entry ? points.Count > 1 : points.Count == 2) ? points[1] : null;
-                    bool counterClockwise = center.HasValue && line.Split('#')[0].TrimEnd().EndsWith("+", StringComparison.Ordinal);
+                    bool counterClockwise = center.HasValue && line.Split('#')[0].TrimEnd().EndsWith('+');
                     if (entry)
                     {
                         contour.Contact = end;
@@ -293,5 +293,25 @@ namespace SteelsCAM.CadCam
         }
 
         private double StartAngle => Math.Atan2(Start.YWhole - Center.Value.YWhole, Start.XWhole - Center.Value.XWhole);
+
+        public override bool Equals(object obj)
+        {
+            throw new NotImplementedException();
+        }
+
+        public override int GetHashCode()
+        {
+            throw new NotImplementedException();
+        }
+
+        public static bool operator ==(EssiSimulationMove left, EssiSimulationMove right)
+        {
+            return left.Equals(right);
+        }
+
+        public static bool operator !=(EssiSimulationMove left, EssiSimulationMove right)
+        {
+            return !(left == right);
+        }
     }
 }

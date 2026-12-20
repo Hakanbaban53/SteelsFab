@@ -11,7 +11,7 @@ namespace IWshRuntimeLibrary
     [DefaultMember("FullName")]
     public interface IWshShortcut
     {
-        void _VtblGap1_10();
+        void VtblGap110();
 
         string TargetPath
         {

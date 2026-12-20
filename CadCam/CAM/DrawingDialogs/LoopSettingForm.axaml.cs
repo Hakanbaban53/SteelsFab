@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal bool Accepted { get; private set; }
         internal event Action Finished;
-        internal string Title => LocalizedText.Get("Wpf.frmloopsettingdialog.LoopCutSettingDialog");
+        internal static string Title => LocalizedText.Get("Wpf.frmloopsettingdialog.LoopCutSettingDialog");
 
         internal LoopSettingForm(LoopSetting loopSetting)
         {

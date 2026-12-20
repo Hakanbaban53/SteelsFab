@@ -4,42 +4,42 @@ using SteelsCAM.DrawingGeometry;
 
 namespace SteelsCAM.CadCam
 {
-    public class LineToArcHelper
+    public static class LineToArcHelper
     {
-        public static Arc3Tool LineToArc(LineParameter lineParameter_0, LineParameter lineParameter_1)
+        public static Arc3Tool LineToArc(LineParameter lineParameter0, LineParameter lineParameter1)
         {
             Arc3Tool result = null;
             UnitPoint unitPoint_;
             UnitPoint unitPoint_2;
             UnitPoint unitPoint_3;
-            if (lineParameter_0.StartPoint == lineParameter_1.StartPoint)
+            if (lineParameter0.StartPoint == lineParameter1.StartPoint)
             {
-                unitPoint_ = lineParameter_0.EndPoint;
-                unitPoint_2 = lineParameter_0.StartPoint;
-                unitPoint_3 = lineParameter_1.EndPoint;
+                unitPoint_ = lineParameter0.EndPoint;
+                unitPoint_2 = lineParameter0.StartPoint;
+                unitPoint_3 = lineParameter1.EndPoint;
             }
-            else if (lineParameter_0.StartPoint == lineParameter_1.EndPoint)
+            else if (lineParameter0.StartPoint == lineParameter1.EndPoint)
             {
-                unitPoint_ = lineParameter_0.EndPoint;
-                unitPoint_2 = lineParameter_0.StartPoint;
-                unitPoint_3 = lineParameter_1.StartPoint;
+                unitPoint_ = lineParameter0.EndPoint;
+                unitPoint_2 = lineParameter0.StartPoint;
+                unitPoint_3 = lineParameter1.StartPoint;
             }
-            else if (lineParameter_0.EndPoint == lineParameter_1.StartPoint)
+            else if (lineParameter0.EndPoint == lineParameter1.StartPoint)
             {
-                unitPoint_ = lineParameter_0.StartPoint;
-                unitPoint_2 = lineParameter_0.EndPoint;
-                unitPoint_3 = lineParameter_1.EndPoint;
+                unitPoint_ = lineParameter0.StartPoint;
+                unitPoint_2 = lineParameter0.EndPoint;
+                unitPoint_3 = lineParameter1.EndPoint;
             }
             else
             {
-                if (!(lineParameter_0.EndPoint == lineParameter_1.EndPoint))
+                if (!(lineParameter0.EndPoint == lineParameter1.EndPoint))
                 {
-                    _ = Common.ShowMessage(lineParameter_0.ToString() + "\n" + lineParameter_1.ToString() + "\nLine 1 and Line 2 above are not connected lines");
+                    _ = Common.ShowMessage(lineParameter0.ToString() + "\n" + lineParameter1.ToString() + "\nLine 1 and Line 2 above are not connected lines");
                     return result;
                 }
-                unitPoint_ = lineParameter_0.StartPoint;
-                unitPoint_2 = lineParameter_0.EndPoint;
-                unitPoint_3 = lineParameter_1.StartPoint;
+                unitPoint_ = lineParameter0.StartPoint;
+                unitPoint_2 = lineParameter0.EndPoint;
+                unitPoint_3 = lineParameter1.StartPoint;
             }
             return smethod_0(unitPoint_, unitPoint_2, unitPoint_3);
         }
@@ -49,29 +49,29 @@ namespace SteelsCAM.CadCam
             return (Arc3Tool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc3, new Arc3Parameter(CommonEnums.eArc3Type.kArc3P123, unitPoint_0, unitPoint_1, unitPoint_2));
         }
 
-        public static List<PointF> DouglasPeuckerReduction(List<PointF> list_0, double double_0)
+        public static List<PointF> DouglasPeuckerReduction(List<PointF> list0, double double0)
         {
-            if (list_0 != null && list_0.Count >= 3)
+            if (list0 != null && list0.Count >= 3)
             {
                 int num = 0;
-                int num2 = list_0.Count - 1;
+                int num2 = list0.Count - 1;
                 List<int> list_1 = [0, num2];
-                while (list_0[num].Equals(list_0[num2]))
+                while (list0[num].Equals(list0[num2]))
                 {
                     num2--;
                 }
-                smethod_1(list_0, num, num2, double_0, ref list_1);
+                smethod_1(list0, num, num2, double0, ref list_1);
                 List<PointF> list = [];
                 list_1.Sort();
                 {
                     foreach (int item in list_1)
                     {
-                        list.Add(list_0[item]);
+                        list.Add(list0[item]);
                     }
                     return list;
                 }
             }
-            return list_0;
+            return list0;
         }
 
         private static void smethod_1(List<PointF> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
@@ -95,10 +95,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static double PerpendicularDistance(PointF pointF_0, PointF pointF_1, PointF pointF_2)
+        public static double PerpendicularDistance(PointF pointF0, PointF pointF1, PointF pointF2)
         {
-            double num = Math.Abs(0.5 * (pointF_0.X * pointF_1.Y + pointF_1.X * pointF_2.Y + pointF_2.X * pointF_0.Y - pointF_1.X * pointF_0.Y - pointF_2.X * pointF_1.Y - pointF_0.X * pointF_2.Y));
-            double num2 = Math.Sqrt(Math.Pow(pointF_0.X - pointF_1.X, 2.0) + Math.Pow(pointF_0.Y - pointF_1.Y, 2.0));
+            double num = Math.Abs(0.5 * (pointF0.X * pointF1.Y + pointF1.X * pointF2.Y + pointF2.X * pointF0.Y - pointF1.X * pointF0.Y - pointF2.X * pointF1.Y - pointF0.X * pointF2.Y));
+            double num2 = Math.Sqrt(Math.Pow(pointF0.X - pointF1.X, 2.0) + Math.Pow(pointF0.Y - pointF1.Y, 2.0));
             return num / num2 * 2.0;
         }
     }

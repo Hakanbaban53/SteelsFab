@@ -126,30 +126,30 @@ namespace SteelsCAM.CadCam.Command
         {
         }
 
-        public virtual void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended_1)
+        public virtual void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended1)
         {
-            CurrentCommandStatusExtended = commandStatusExtended_1;
+            CurrentCommandStatusExtended = commandStatusExtended1;
             ShowCommandStatus();
         }
 
-        protected void IsCancellationRequested(NestingTaskContext nestingTaskContext_0)
+        protected static void IsCancellationRequested(NestingTaskContext nestingTaskContext0)
         {
-            if (nestingTaskContext_0 != null && nestingTaskContext_0.CancellationToken.IsCancellationRequested && nestingTaskContext_0.NestingTask.Status != TaskStatus.Canceled)
+            if (nestingTaskContext0 != null && nestingTaskContext0.CancellationToken.IsCancellationRequested && nestingTaskContext0.NestingTask.Status != TaskStatus.Canceled)
             {
-                nestingTaskContext_0.CancellationToken.ThrowIfCancellationRequested();
+                nestingTaskContext0.CancellationToken.ThrowIfCancellationRequested();
             }
         }
 
-        protected void CreateGuideLine(UnitPoint unitPoint_1)
+        protected void CreateGuideLine(UnitPoint unitPoint1)
         {
-            CreateGuideLine(unitPoint_1, unitPoint_1);
+            CreateGuideLine(unitPoint1, unitPoint1);
         }
 
-        protected void CreateGuideLine(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        protected void CreateGuideLine(UnitPoint unitPoint1, UnitPoint unitPoint2)
         {
-            if (!unitPoint_1.IsNullOrEmpty() && !unitPoint_2.IsNullOrEmpty())
+            if (!unitPoint1.IsNullOrEmpty() && !unitPoint2.IsNullOrEmpty())
             {
-                GuideLine = GuideLineTool.GetGuideLine(new LineParameter(unitPoint_1, unitPoint_2));
+                GuideLine = GuideLineTool.GetGuideLine(new LineParameter(unitPoint1, unitPoint2));
                 if (GuideLine != null)
                 {
                     GuideLine.IsSelected = false;
@@ -159,17 +159,17 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        protected void UpdateGuideLine(bool bool_3, UnitPoint unitPoint_1)
+        protected void UpdateGuideLine(bool bool3, UnitPoint unitPoint1)
         {
-            if (!unitPoint_1.IsNullOrEmpty() && GuideLine != null)
+            if (!unitPoint1.IsNullOrEmpty() && GuideLine != null)
             {
-                if (bool_3)
+                if (bool3)
                 {
-                    GuideLine.LineParam.StartPoint = unitPoint_1;
+                    GuideLine.LineParam.StartPoint = unitPoint1;
                 }
                 else
                 {
-                    GuideLine.LineParam.EndPoint = unitPoint_1;
+                    GuideLine.LineParam.EndPoint = unitPoint1;
                 }
             }
         }

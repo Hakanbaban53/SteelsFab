@@ -9,7 +9,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class MarkCirclePointCommand(MarkingCommandArgs markingCommandArgs_0) : MarkingCommand(markingCommandArgs_0)
+    public class MarkCirclePointCommand(MarkingCommandArgs markingCommandArgs0) : MarkingCommand(markingCommandArgs0)
     {
         public override void Execute()
         {
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.Command
                         : Common.ShowMessage(string.Format("{0}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 }
             }
-            else if (!MarkingCommandOptionHelper.PerformRevertOperation(CurrentCanvas, selectedMarkingOption, shapesToPerformMarking, selectedMarkingValue, isCAD, bool_1: true, out bool_))
+            else if (!MarkingCommandOptionHelper.PerformRevertOperation(CurrentCanvas, selectedMarkingOption, shapesToPerformMarking, selectedMarkingValue, isCAD, bool1: true, out bool_))
             {
                 _ = bool_
                     ? Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Command
             if (!bool_3)
             {
                 List<CAMShapeTool> list = [.. list_0.OfType<CAMShapeTool>()];
-                List<Tuple<string, List<CloseShapeTool>>> list2 = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, double_0, bool_0: true);
+                List<Tuple<string, List<CloseShapeTool>>> list2 = MarkingCommandOptionHelper.FindElligibleMarkingCloseShapes(list, double_0, bool0: true);
                 if (list2.IsNullOrEmpty())
                 {
                     return false;
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             continue;
                         }
-                        CAMShapeTool cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0));
+                        CAMShapeTool cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
                         {
                             closeShapeTool_0.SetOperationMode(CommonEnums.eOperationMode.Marking);
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     }
                 }
-                if (dictionary.Any())
+                if (dictionary.Count != 0)
                 {
                     CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoAddMarkingOption(MarkingOptions.MarkCirclePoint, dictionary));
                 }
@@ -142,7 +142,7 @@ namespace SteelsCAM.CadCam.Command
                         dictionary2.Add(item3.Id, list4);
                     }
                 }
-                if (dictionary2.Any())
+                if (dictionary2.Count != 0)
                 {
                     CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoAddMarkingOption(MarkingOptions.MarkCirclePoint, dictionary2));
                 }
@@ -150,7 +150,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private List<IDrawObject> AddMark(IDrawObject drawObject)
+        private static List<IDrawObject> AddMark(IDrawObject drawObject)
         {
             if (drawObject == null)
             {

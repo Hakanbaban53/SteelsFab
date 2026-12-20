@@ -7,7 +7,7 @@ using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class CadMarkDrillingCommand(MarkingCommandArgs markingCommandArgs_0) : CadMarkingCommand(markingCommandArgs_0)
+    public class CadMarkDrillingCommand(MarkingCommandArgs markingCommandArgs0) : CadMarkingCommand(markingCommandArgs0)
     {
         public override void Execute()
         {
@@ -167,10 +167,10 @@ namespace SteelsCAM.CadCam.Command
         {
             return list_0.IsNullOrEmpty()
                 ? null
-                : [.. list_0.Select((CircleTool circleTool_0) => method_1(circleTool_0.CircleParam.CenterPoint))];
+                : [.. list_0.Select((CircleTool circleTool_0) => global::SteelsCAM.CadCam.Command.CadMarkDrillingCommand.method_1(circleTool_0.CircleParam.CenterPoint))];
         }
 
-        private IDrawObject method_1(UnitPoint unitPoint_1)
+        private static IDrawObject method_1(UnitPoint unitPoint_1)
         {
             PointTool pointTool = ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(unitPoint_1)) as PointTool;
             pointTool.OperationMode.Mode = CommonEnums.eOperationMode.Marking;

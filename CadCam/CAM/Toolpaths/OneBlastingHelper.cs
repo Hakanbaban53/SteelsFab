@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class OneBlastingHelper
+    public static class OneBlastingHelper
     {
         internal static void smethod_0(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, BevelCuttingType bevelCuttingType_0)
         {
@@ -13,15 +13,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return;
             }
             List<IDrawObject> list = closeShapeTool_1.CloseShapeParam.DrawingObjects.CloneWithSameId();
-            ShapeHelper.ConvertArcToCurve(list, bool_0: true);
+            ShapeHelper.ConvertArcToCurve(list, bool0: true);
             bool isOuterShape;
             CommonEnums.eArc3PDirection eArc3PDirection_ = (!(isOuterShape = closeShapeTool_0.IsOuterShape)) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
             List<IDrawObject> list2 = [];
             if (LoopHelper.HasLoops(closeShapeTool_0))
             {
-                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool_0: true);
+                CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true);
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-                drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_, bool_0: true);
+                drawingObjects = ShapeHelper.ArrangeShapesInContinuousOrder(drawingObjects, eArc3PDirection_, bool0: true);
                 closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(drawingObjects);
                 _ = LoopHelper.DeleteLoopsAutomatic(closeShapeTool);
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 list2 = closeShapeTool_0.CloseShapeParam.DrawingObjects.CloneWithSameId();
             }
-            list2 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, eArc3PDirection_, bool_0: true);
+            list2 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, eArc3PDirection_, bool0: true);
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject idrawObject_0 = list[i];
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 if (list != null && list.Count > 0)
                 {
-                    ShapeHelper.ConvertCurveToArc(list, bool_0: true);
+                    ShapeHelper.ConvertCurveToArc(list, bool0: true);
                 }
                 closeShapeTool_1.CloseShapeParam.DrawingObjects.Clear();
                 closeShapeTool_1.CloseShapeParam.DrawingObjects.AddRange(list);
@@ -175,7 +175,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint, bool_0: true, bool_1: true);
+            UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool_1.LineParam.StartPoint, lineTool_1.LineParam.EndPoint, bool0: true, bool1: true);
             if (unitPoint == UnitPoint.Empty)
             {
                 return false;
@@ -197,7 +197,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             UnitPoint unitPoint_ = UnitPoint.Empty;
             UnitPoint unitPoint_2 = UnitPoint.Empty;
-            if (IntersectionHelper.CurveLineIntersection(curveTool_0, lineTool_0, ref unitPoint_, ref unitPoint_2, bool_0: true) != 0 && !(unitPoint_ == UnitPoint.Empty))
+            if (IntersectionHelper.CurveLineIntersection(curveTool_0, lineTool_0, ref unitPoint_, ref unitPoint_2, bool0: true) != 0 && !(unitPoint_ == UnitPoint.Empty))
             {
                 UnitPoint unitPoint = unitPoint_;
                 lineTool_0.LineParam.EndPoint = unitPoint;
@@ -211,7 +211,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             UnitPoint unitPoint_ = UnitPoint.Empty;
             UnitPoint unitPoint_2 = UnitPoint.Empty;
-            if (IntersectionHelper.CurveLineIntersection(curveTool_0, lineTool_0, ref unitPoint_, ref unitPoint_2, bool_0: false) != 0 && !(unitPoint_ == UnitPoint.Empty))
+            if (IntersectionHelper.CurveLineIntersection(curveTool_0, lineTool_0, ref unitPoint_, ref unitPoint_2, bool0: false) != 0 && !(unitPoint_ == UnitPoint.Empty))
             {
                 UnitPoint unitPoint = unitPoint_;
                 curveTool_0.CurveParam.EndPoint = unitPoint;
@@ -276,7 +276,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 LineTool lineTool = drawObject as LineTool;
                 LineTool lineTool2 = drawObject2 as LineTool;
-                UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint, bool_0: false, bool_1: false);
+                UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint, bool0: false, bool1: false);
                 if (unitPoint == UnitPoint.Empty)
                 {
                     return collisionStatus2;
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 CurveTool curveTool_ = drawObject2 as CurveTool;
                 UnitPoint unitPoint_ = UnitPoint.Empty;
                 UnitPoint unitPoint_2 = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(curveTool_, lineTool_, ref unitPoint_, ref unitPoint_2, bool_0: true) == 0 || unitPoint_ == UnitPoint.Empty)
+                if (IntersectionHelper.CurveLineIntersection(curveTool_, lineTool_, ref unitPoint_, ref unitPoint_2, bool0: true) == 0 || unitPoint_ == UnitPoint.Empty)
                 {
                     return collisionStatus2;
                 }
@@ -301,7 +301,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 LineTool lineTool_2 = drawObject2 as LineTool;
                 UnitPoint unitPoint_3 = UnitPoint.Empty;
                 UnitPoint unitPoint_4 = UnitPoint.Empty;
-                if (IntersectionHelper.CurveLineIntersection(curveTool_2, lineTool_2, ref unitPoint_3, ref unitPoint_4, bool_0: false) == 0 || unitPoint_3 == UnitPoint.Empty)
+                if (IntersectionHelper.CurveLineIntersection(curveTool_2, lineTool_2, ref unitPoint_3, ref unitPoint_4, bool0: false) == 0 || unitPoint_3 == UnitPoint.Empty)
                 {
                     return collisionStatus2;
                 }
@@ -399,7 +399,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     if (drawObject2 != null)
                     {
                         int num4 = -1;
-                        num4 = (!ShapeHelper.IsObjectsConnected(drawObject2, item2, bool_0: true)) ? ShapeHelper.GetNextIndex(num3, list_1.Count) : num3;
+                        num4 = (!ShapeHelper.IsObjectsConnected(drawObject2, item2, bool0: true)) ? ShapeHelper.GetNextIndex(num3, list_1.Count) : num3;
                         if (num4 >= 0)
                         {
                             list_1.Insert(num4, item2);
@@ -613,7 +613,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 LineTool lineTool = ShapeHelper.CloneDrawingObjectWithSameId(idrawObject_1) as LineTool;
                 ShapeHelper.OrderShape(idrawObject_0, lineTool_0);
-                UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, bool_0: true, bool_1: false);
+                UnitPoint unitPoint = LineHelper.LinesIntersectPoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint, bool0: true, bool1: false);
                 if (unitPoint == UnitPoint.Empty)
                 {
                     return false;

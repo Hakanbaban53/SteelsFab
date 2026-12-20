@@ -3,20 +3,20 @@ using System.Collections.Generic;
 
 namespace SteelsCAM.CadCam.CAMHelper
 {
-    public class DouglasPeucker
+    public static class DouglasPeucker
     {
-        public static List<IDrawObject> DouglasPeuckerSimplify(List<IDrawObject> list_0, float float_0)
+        public static List<IDrawObject> DouglasPeuckerSimplify(List<IDrawObject> list0, float float0)
         {
             List<UnitPoint> list = [];
             List<IDrawObject> list2 = [];
             List<IDrawObject> list3 = [];
-            foreach (IDrawObject item in list_0)
+            foreach (IDrawObject item in list0)
             {
                 if (item is not LineTool and not PolyLineTool)
                 {
                     if (list.Count > 0)
                     {
-                        list2.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float_0)]));
+                        list2.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float0)]));
                         list.Clear();
                     }
                     list2.Add(item);
@@ -29,30 +29,30 @@ namespace SteelsCAM.CadCam.CAMHelper
             }
             if (list.Count > 0)
             {
-                list2.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float_0)]));
+                list2.Add(PolyLineTool.GetPolyLine([.. DouglasPeuckerReduction(list, float0)]));
                 list.Clear();
             }
             return list2;
         }
 
-        public static List<UnitPoint> DouglasPeuckerReduction(List<UnitPoint> list_0, double double_0)
+        public static List<UnitPoint> DouglasPeuckerReduction(List<UnitPoint> list0, double double0)
         {
-            if (list_0 != null && list_0.Count >= 3)
+            if (list0 != null && list0.Count >= 3)
             {
-                int num = list_0.Count - 1;
+                int num = list0.Count - 1;
                 List<int> list_1 = [0, num];
-                smethod_0(list_0, 0, num, double_0, ref list_1);
+                smethod_0(list0, 0, num, double0, ref list_1);
                 List<UnitPoint> list = [];
                 list_1.Sort();
                 {
                     foreach (int item in list_1)
                     {
-                        list.Add(list_0[item]);
+                        list.Add(list0[item]);
                     }
                     return list;
                 }
             }
-            return list_0;
+            return list0;
         }
 
         private static void smethod_0(List<UnitPoint> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)

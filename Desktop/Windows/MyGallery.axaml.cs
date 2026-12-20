@@ -12,7 +12,7 @@ using SteelsCAM.Data;
 
 namespace SteelsCAM.Desktop
 {
-    public partial class MyGallery : Window
+    internal partial class MyGallery : Window
     {
         private readonly string galleryPath;
         private UcGalleryPart selectedPanel;

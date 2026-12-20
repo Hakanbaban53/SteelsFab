@@ -50,14 +50,14 @@ namespace SteelsCAM.CadCam
             return stockManager;
         }
 
-        public void AddStockSheet(StockSheetInfo stockSheetInfo_1)
+        public void AddStockSheet(StockSheetInfo stockSheetInfo1)
         {
-            StockSheetInfos.Add(stockSheetInfo_1);
+            StockSheetInfos.Add(stockSheetInfo1);
         }
 
-        public StockSheetInfo FindStockSheetInfo(int int_0)
+        public StockSheetInfo FindStockSheetInfo(int int0)
         {
-            return StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == int_0);
+            return StockSheetInfos.FirstOrDefault(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == int0);
         }
 
         public void Save()
@@ -70,11 +70,11 @@ namespace SteelsCAM.CadCam
             StockHelper.SaveStockManager(this);
         }
 
-        public void Validate()
+        public static void Validate()
         {
         }
 
-        public static StockSheetInfo GetStockSheetInfo(ref int int_0)
+        public static StockSheetInfo GetStockSheetInfo(ref int int0)
         {
             if (SelectedSheetInfo != null)
             {
@@ -86,29 +86,29 @@ namespace SteelsCAM.CadCam
                 }
                 if (stockUsedSheetInfo != null && stockUsedSheetInfo.Quantity > 0)
                 {
-                    if (SelectedSheetInfo.Quantity >= int_0)
+                    if (SelectedSheetInfo.Quantity >= int0)
                     {
-                        SelectedSheetInfo.Quantity -= int_0;
+                        SelectedSheetInfo.Quantity -= int0;
                     }
                     else
                     {
-                        int_0 = SelectedSheetInfo.Quantity;
+                        int0 = SelectedSheetInfo.Quantity;
                         SelectedSheetInfo.Quantity = 0;
                     }
                 }
                 else if (stockSheetInfo.Quantity == 0)
                 {
-                    int_0 = 1;
+                    int0 = 1;
                     SelectedSheetInfo = stockSheetInfo;
                 }
-                else if (stockSheetInfo.Quantity >= int_0)
+                else if (stockSheetInfo.Quantity >= int0)
                 {
-                    stockSheetInfo.Quantity -= int_0;
+                    stockSheetInfo.Quantity -= int0;
                     SelectedSheetInfo = stockSheetInfo;
                 }
                 else
                 {
-                    int_0 = stockSheetInfo.Quantity;
+                    int0 = stockSheetInfo.Quantity;
                     stockSheetInfo.Quantity = 0;
                     SelectedSheetInfo = stockSheetInfo;
                 }
@@ -140,9 +140,9 @@ namespace SteelsCAM.CadCam
             stockManager_0 = null;
         }
 
-        public void UpdateSheetInfo(List<SheetInfo> list_1)
+        public void UpdateSheetInfo(List<SheetInfo> list1)
         {
-            list_1.ForEach(sheetInfo_0 =>
+            list1.ForEach(sheetInfo_0 =>
             {
                 StockSheetInfo stockSheetInfo = StockSheetInfos.Find(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
                 if (stockSheetInfo != null)

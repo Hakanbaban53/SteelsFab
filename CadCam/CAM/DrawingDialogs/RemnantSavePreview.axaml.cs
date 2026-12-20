@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal Func<StockUsedSheetInfo, Task<bool>> SaveStock { get; set; }
         internal event Action Finished;
-        internal string Title => LocalizedText.Get("Wpf.frmstocksheetsavedialognew.SaveRemnant");
+        internal static string Title => LocalizedText.Get("Wpf.frmstocksheetsavedialognew.SaveRemnant");
 
         internal RemnantSavePreview(StockHelper.DummyUsedSheetInfo sheets)
         {
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             activeEditor.IsEnabled = false;
             try
             {
-                if (await SaveStock(draft) && editor == activeEditor)
+                if (await SaveStock(draft).ConfigureAwait(false) && editor == activeEditor)
                 {
                     selectedRegion.Shape.DrawingFillColor = Colors.LightYellow.ToString("X", null);
                     CloseEditor();
@@ -312,7 +312,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Size viewport = previewViewport.Bounds.Size;
             RectangleF sheetBounds = source.SheetRectangle;
             Rect sheet = new(sheetBounds.Left, -sheetBounds.Bottom, sheetBounds.Width, sheetBounds.Height);
-            bool rotated = configuration.SheetPosition == CommonEnums.SheetPosition.Type2;
+            bool rotated = Configuration.SheetPosition == CommonEnums.SheetPosition.Type2;
             previewTransform = StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
             previewReady = double.IsFinite(scale) && scale > 0;
             if (!previewReady)
@@ -364,7 +364,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             previewCamCanvas.Source = new DrawingImage { Drawing = drawing };
         }
 
-        private StockUsedSheetInfo MoveUsedPortionsToLocalOrigin(StockUsedSheetInfo stockUsedSheetInfo_0)
+        private static StockUsedSheetInfo MoveUsedPortionsToLocalOrigin(StockUsedSheetInfo stockUsedSheetInfo_0)
         {
             UnitPoint unitPoint = new(0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Left, 0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Top);
             for (int i = 0; i < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints.Count; i++)
@@ -377,7 +377,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return stockUsedSheetInfo_0;
         }
 
-        private List<UsedPortionTool> FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
+        private static List<UsedPortionTool> FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
         {
             if (list_1.IsNullOrEmpty())
             {
@@ -388,7 +388,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(item.BoundingBox.Left, item.BoundingBox.Top), item.BoundingBox.Width, item.BoundingBox.Height));
                 CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-                if (closeShapeTool != null && CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShapeTool_0, null, bool_1: false, bool_2: false, bool_3: false, bool_4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                if (closeShapeTool != null && CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShapeTool_0, null, bool1: false, bool2: false, bool3: false, bool4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                 {
                     list.Add(item);
                 }

@@ -28,10 +28,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             set;
         }
 
-        public CompareShapeDataBase(IDrawObject idrawObject_1, int int_1)
+        public CompareShapeDataBase(IDrawObject idrawObject1, int int1)
         {
-            DrawingObject = idrawObject_1;
-            Index = int_1;
+            DrawingObject = idrawObject1;
+            Index = int1;
         }
     }
 }

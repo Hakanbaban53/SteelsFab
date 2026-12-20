@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 
 namespace SteelsCAM.CadCam
 {
-    public partial class MostRecentlyUsedList
+    public static partial class MostRecentlyUsedList
     {
         private const uint SHARD_PATHW = 3;
 

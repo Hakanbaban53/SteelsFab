@@ -236,18 +236,18 @@ namespace SteelsCAM.CadCam.Command
             bool flag5;
             if (bool_4)
             {
-                flag5 = !flag2 || closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadInPoint, leadPoint_2.IsOuterLead, bool_1: true);
+                flag5 = !flag2 || closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadInPoint, leadPoint_2.IsOuterLead, bool1: true);
                 if (flag5 && flag)
                 {
-                    flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadOutPoint, leadPoint_2.IsOuterLead, bool_1: true);
+                    flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadOutPoint, leadPoint_2.IsOuterLead, bool1: true);
                 }
             }
             else
             {
-                flag5 = !flag4 || closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadInPoint, leadPoint_2.IsOuterLead, bool_1: true);
+                flag5 = !flag4 || closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadInPoint, leadPoint_2.IsOuterLead, bool1: true);
                 if (flag5 && flag3)
                 {
-                    flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadOutPoint, leadPoint_2.IsOuterLead, bool_1: true);
+                    flag5 = closeShapeTool_0.IsLeadPointValid(leadPoint_2.LeadOutPoint, leadPoint_2.IsOuterLead, bool1: true);
                 }
             }
             return !flag5
@@ -310,10 +310,10 @@ namespace SteelsCAM.CadCam.Command
                     return;
                 }
                 double double_ = ConversionHelper.DegressToRadians(arcTool.ArcParam.StartAngle + 180.0);
-                UnitPoint c = HitUtil.LineEndpointFloating(leadPoint_0.LiloPointOnShape, double_, dialogInput3.Radius, bool_0: false);
+                UnitPoint c = HitUtil.LineEndpointFloating(leadPoint_0.LiloPointOnShape, double_, dialogInput3.Radius, bool0: false);
                 double arcSweepAngle = ArcHelper.GetArcSweepAngle(dialogInput3.Radius, dialogInput3.Double_0);
                 double double_2 = (arcTool.ArcParam.StartAngle + arcSweepAngle) % 360.0;
-                UnitPoint a = CircleHelper.PointOnCircle(c, dialogInput3.Radius, double_2, bool_0: true);
+                UnitPoint a = CircleHelper.PointOnCircle(c, dialogInput3.Radius, double_2, bool0: true);
                 SelectedLead.ShapeParam = new ArcParameter(c, dialogInput3.Radius, arcTool.ArcParam.StartPoint, a, arcTool.ArcParam.Direction);
             }
             else
@@ -332,10 +332,10 @@ namespace SteelsCAM.CadCam.Command
                     return;
                 }
                 double double_3 = ConversionHelper.DegressToRadians(arcTool2.ArcParam.EndAngle + 180.0);
-                UnitPoint c2 = HitUtil.LineEndpointFloating(leadPoint_0.LiloPointOnShape, double_3, dialogInput4.Radius, bool_0: false);
+                UnitPoint c2 = HitUtil.LineEndpointFloating(leadPoint_0.LiloPointOnShape, double_3, dialogInput4.Radius, bool0: false);
                 double arcSweepAngle2 = ArcHelper.GetArcSweepAngle(dialogInput4.Radius, dialogInput4.Double_0);
                 double double_4 = (360.0 + arcTool2.ArcParam.EndAngle - arcSweepAngle2) % 360.0;
-                UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, double_4, bool_0: true);
+                UnitPoint a2 = CircleHelper.PointOnCircle(c2, dialogInput4.Radius, double_4, bool0: true);
                 SelectedLead.ShapeParam = new ArcParameter(c2, dialogInput4.Radius, a2, arcTool2.ArcParam.EndPoint, arcTool2.ArcParam.Direction);
             }
             method_2();

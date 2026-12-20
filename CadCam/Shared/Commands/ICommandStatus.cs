@@ -4,6 +4,6 @@ namespace SteelsCAM.CadCam.Command
     {
         void ShowCommandStatus();
 
-        void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended_0);
+        void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended0);
     }
 }

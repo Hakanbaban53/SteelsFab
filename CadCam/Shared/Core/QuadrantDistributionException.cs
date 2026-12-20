@@ -8,13 +8,17 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public QuadrantDistributionException(string string_0)
-            : base(string_0)
+        public QuadrantDistributionException(string string0)
+            : base(string0)
         {
         }
 
-        public QuadrantDistributionException(Exception exception_0)
-            : base(exception_0.Message, exception_0)
+        public QuadrantDistributionException(Exception exception0)
+            : base(exception0.Message, exception0)
+        {
+        }
+
+        public QuadrantDistributionException(string message, Exception innerException) : base(message, innerException)
         {
         }
     }

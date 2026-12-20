@@ -33,10 +33,10 @@ namespace SteelsCAM.CadCam
             ShapeParam = new LineParameter(lineParameter_0);
         }
 
-        public static LineTool GetLine(LineParameter lineParameter_0)
+        public static LineTool GetLine(LineParameter lineParameter0)
         {
-            LineTool lineTool = new(lineParameter_0);
-            lineParameter_0.CloneExtraPropertiesTo(lineTool.LineParam);
+            LineTool lineTool = new(lineParameter0);
+            lineParameter0.CloneExtraPropertiesTo(lineTool.LineParam);
             return lineTool;
         }
 
@@ -96,7 +96,7 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineParam.StartPoint, LineParam.EndPoint);
+            Display.DrawLine(target, lineBrush, strokeStyle, strokeWidth, LineParam.StartPoint, LineParam.EndPoint);
         }
 
         public override UnitPoint GetCenterPoint()
@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam
             return new DXFLibrary.Line("0", LineParam.StartPoint.XWhole, LineParam.StartPoint.YWhole, LineParam.EndPoint.XWhole, LineParam.EndPoint.YWhole, OperationMode.ToColorCode(), markgroupIdInCommentFormat);
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             string text = string.Empty;
             if (ShapeParam.HasBevel())

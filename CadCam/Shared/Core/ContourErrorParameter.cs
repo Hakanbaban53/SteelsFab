@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        protected double GetToolLength()
+        protected static double GetToolLength()
         {
             return 5.0 * CommonConstants.MMScan;
         }

@@ -172,8 +172,8 @@ namespace DXFLibrary
             set => pointF_9 = value;
         }
 
-        public Dimension(string string_5, string string_6, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, CommonEnums.DimensionType dimensionType_1, short short_1, string string_7, bool bool_1)
-            : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string_5)
+        public Dimension(string string5, string string6, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, CommonEnums.DimensionType dimensionType1, short short1, string string7, bool bool1)
+            : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string5)
         {
             dataAcceptanceList.AddRange(new int[22]
             {
@@ -183,16 +183,16 @@ namespace DXFLibrary
             });
             method_6(0, new Data(5, "0"));
             AddReplace(8, "Dimensions");
-            AddReplace(2, string_6);
-            AddReplace(10, pointF_12.X);
-            AddReplace(20, pointF_12.Y);
-            AddReplace(11, pointF_13.X);
-            AddReplace(21, pointF_13.Y);
-            AddReplace(13, pointF_10.X);
-            AddReplace(23, pointF_10.Y);
-            AddReplace(14, pointF_11.X);
-            AddReplace(24, pointF_11.Y);
-            switch (dimensionType_1)
+            AddReplace(2, string6);
+            AddReplace(10, pointF12.X);
+            AddReplace(20, pointF12.Y);
+            AddReplace(11, pointF13.X);
+            AddReplace(21, pointF13.Y);
+            AddReplace(13, pointF10.X);
+            AddReplace(23, pointF10.Y);
+            AddReplace(14, pointF11.X);
+            AddReplace(24, pointF11.Y);
+            switch (dimensionType1)
             {
                 case CommonEnums.DimensionType.Vertical:
                     AddReplace(50, 90.0);
@@ -215,32 +215,32 @@ namespace DXFLibrary
                     AddReplace(70, (short)1);
                     break;
             }
-            AddReplace(62, short_1);
-            AddReplace(1, bool_1 ? string.Empty : string_7);
+            AddReplace(62, short1);
+            AddReplace(1, bool1 ? string.Empty : string7);
         }
 
-        public Dimension(string string_5, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType_1, short short_1, string string_6, bool bool_1)
+        public Dimension(string string5, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, System.Drawing.PointF pointF14, System.Drawing.PointF pointF15, System.Drawing.PointF pointF16, CommonEnums.DimensionType dimensionType1, short short1, string string6, bool bool1)
         {
-            BlockName = string_5;
-            DimensionReferencePoint1 = pointF_10;
-            DimensionReferencePoint2 = pointF_11;
-            DimensionLocationPoint = pointF_12;
-            DimensionTextMidPoint = pointF_13;
-            DimensionType = dimensionType_1;
-            Color = short_1;
-            DimensionText = string_6;
-            SuppressText = bool_1;
-            Step1Point = pointF_14;
-            Step2Point = pointF_15;
-            Step3Point = pointF_16;
+            BlockName = string5;
+            DimensionReferencePoint1 = pointF10;
+            DimensionReferencePoint2 = pointF11;
+            DimensionLocationPoint = pointF12;
+            DimensionTextMidPoint = pointF13;
+            DimensionType = dimensionType1;
+            Color = short1;
+            DimensionText = string6;
+            SuppressText = bool1;
+            Step1Point = pointF14;
+            Step2Point = pointF15;
+            Step3Point = pointF16;
         }
 
-        public Dimension(string string_5, string string_6, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, CommonEnums.DimensionType dimensionType_1, short short_1)
-            : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string_5)
+        public Dimension(string string5, string string6, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, CommonEnums.DimensionType dimensionType1, short short1)
+            : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string5)
         {
             System.Drawing.PointF pointF = default;
             double num = 0.0;
-            switch (dimensionType_1)
+            switch (dimensionType1)
             {
                 case CommonEnums.DimensionType.Vertical:
                     num = 90.0;
@@ -255,18 +255,18 @@ namespace DXFLibrary
             method_6(1, new Data(100, "AcDbEntity"));
             AddReplace(8, "Dimensions");
             AddData(100, "AcDbDimension");
-            AddReplace(2, string_6);
-            AddReplace(10, pointF_12.X);
-            AddReplace(20, pointF_12.Y);
+            AddReplace(2, string6);
+            AddReplace(10, pointF12.X);
+            AddReplace(20, pointF12.Y);
             AddReplace(11, pointF.X);
             AddReplace(21, pointF.Y);
             AddData(100, "AcDbAlignedDimension");
-            AddReplace(13, pointF_10.X);
-            AddReplace(23, pointF_10.Y);
-            AddReplace(14, pointF_11.X);
-            AddReplace(24, pointF_11.Y);
+            AddReplace(13, pointF10.X);
+            AddReplace(23, pointF10.Y);
+            AddReplace(14, pointF11.X);
+            AddReplace(24, pointF11.Y);
             AddReplace(50, num);
-            AddReplace(62, short_1);
+            AddReplace(62, short1);
         }
 
         public static Dimension DxfDimensionRead(Reader reader)
@@ -367,7 +367,7 @@ namespace DXFLibrary
                 bool_ = true;
             }
             string_6 = string_6.Trim();
-            if (string_6.ToLowerInvariant() == "null" || string_6 == "<>")
+            if (string_6.Equals("null", StringComparison.InvariantCultureIgnoreCase) || string_6 == "<>")
             {
                 string_6 = smethod_2(pointF_10, pointF_11, dimensionType_1);
             }

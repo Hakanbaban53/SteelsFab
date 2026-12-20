@@ -13,7 +13,7 @@ using static SteelsCAM.Pipe.PipeEditorText;
 
 namespace SteelsCAM.Pipe
 {
-    internal sealed class PipeConnectionEditor : UserControl
+    internal sealed class PipeConnectionEditor : UserControl, IDisposable
     {
         private const int MeasurementTableWidth = 420;
         private readonly ConnectionTemplate template;
@@ -328,6 +328,11 @@ namespace SteelsCAM.Pipe
                 ConnectionTemplate.Expert => throw new NotImplementedException(),
                 _ => "ExpertConnection"
             });
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

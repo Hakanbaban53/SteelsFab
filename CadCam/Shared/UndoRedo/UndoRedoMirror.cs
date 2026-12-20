@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoMirror(IEnumerable<string> ienumerable_0, CommonEnums.eFlipType eFlipType_0) : IUndoRedoBase
+    public class UndoRedoMirror(IEnumerable<string> ienumerable0, CommonEnums.eFlipType eFlipType0) : IUndoRedoBase
     {
         [CompilerGenerated]
         private sealed class Class2211
@@ -28,8 +28,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
                 public bool method_0(IDrawObject idrawObject_0)
                 {
-                    return idrawObject_0 is not CAMShapeTool ? idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCultureIgnoreCase)
-                        : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
+                    return idrawObject_0 is not CAMShapeTool ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase)
+                        : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase);
                 }
             }
 
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             public void method_0(string string_0)
             {
                 Class2211 class2211_0 = this.class2211_0;
-                IDrawObject drawObject = this.class2211_0.imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCultureIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase));
+                IDrawObject drawObject = this.class2211_0.imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                 if (drawObject != null)
                 {
                     list_0.Add(drawObject);
@@ -67,8 +67,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
                 public bool method_0(IDrawObject idrawObject_0)
                 {
-                    return idrawObject_0 is not CAMShapeTool ? idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCultureIgnoreCase)
-                        : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase);
+                    return idrawObject_0 is not CAMShapeTool ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase)
+                        : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase);
                 }
             }
 
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             public void method_0(string string_0)
             {
                 Class2214 class2214_0 = this.class2214_0;
-                IDrawObject drawObject = this.class2214_0.imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCultureIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase));
+                IDrawObject drawObject = this.class2214_0.imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                 if (drawObject != null)
                 {
                     list_0.Add(drawObject);
@@ -88,10 +88,10 @@ namespace SteelsCAM.CadCam.UndoRedo
         }
 
         [ProtoMember(1, AsReference = true)]
-        private readonly List<string> _drawObjectsIds = [.. ienumerable_0];
+        private readonly List<string> _drawObjectsIds = [.. ienumerable0];
 
         [ProtoMember(2)]
-        private readonly CommonEnums.eFlipType _flipType = eFlipType_0;
+        private readonly CommonEnums.eFlipType _flipType = eFlipType0;
 
         public bool DoUndo(ICanvas canvas)
         {
@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 List<IDrawObject> list_0 = [];
                 _drawObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCultureIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase));
+                    IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         list_0.Add(drawObject);
@@ -144,7 +144,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 List<IDrawObject> list_0 = [];
                 _drawObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.InvariantCultureIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase));
+                    IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         list_0.Add(drawObject);

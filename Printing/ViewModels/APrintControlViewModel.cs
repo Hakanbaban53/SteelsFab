@@ -130,8 +130,8 @@ namespace SteelsCAM.Printing.ViewModels
             PrintControlView = view;
             CancelPrintCommand = new DelegateCommand(view.RequestClose);
             PrintDocumentCommand = new DelegateCommand(ExecutePrint);
-            MarkPageNumbersCommand = new DelegateCommand(async () => await UpdatePreviewAsync());
-            ActualPageSizeCommand = new DelegateCommand(async () => await UpdatePreviewAsync(ResetScale));
+            MarkPageNumbersCommand = new DelegateCommand(async () => await UpdatePreviewAsync().ConfigureAwait(false));
+            ActualPageSizeCommand = new DelegateCommand(async () => await UpdatePreviewAsync(ResetScale).ConfigureAwait(false));
         }
 
         private void SetBusyProperty(ref bool field, bool value, string property)
@@ -196,7 +196,7 @@ namespace SteelsCAM.Printing.ViewModels
             try
             {
                 await Dispatcher.Yield(DispatcherPriority.Background);
-                await update();
+                await update().ConfigureAwait(false);
                 if (PrintControlView.IsLoaded)
                 {
                     ReloadPreview();
@@ -213,11 +213,11 @@ namespace SteelsCAM.Printing.ViewModels
             ResetScale();
             try
             {
-                Printers = await _printUtility.GetPrintersAsync();
+                Printers = await PrintUtility.GetPrintersAsync().ConfigureAwait(false);
                 PrintDestination printer = Printers.FirstOrDefault(item => item.IsDefault) ?? Printers.FirstOrDefault();
                 if (printer != null)
                 {
-                    SetPrinterProperties(printer, await _printUtility.GetSettingsAsync(printer));
+                    SetPrinterProperties(printer, await _printUtility.GetSettingsAsync(printer).ConfigureAwait(false));
                     HasPrinterError = false;
                     return;
                 }
@@ -241,7 +241,7 @@ namespace SteelsCAM.Printing.ViewModels
 
             if (printer == null)
             {
-                await UpdatePreviewAsync(() => PageOrientation = orientation ?? PageOrientation);
+                await UpdatePreviewAsync(() => PageOrientation = orientation ?? PageOrientation).ConfigureAwait(false);
                 return;
             }
 
@@ -249,7 +249,7 @@ namespace SteelsCAM.Printing.ViewModels
             try
             {
                 await Dispatcher.Yield(DispatcherPriority.Background);
-                PrintSettings settings = await _printUtility.GetSettingsAsync(printer, paper, orientation, save: true);
+                PrintSettings settings = await _printUtility.GetSettingsAsync(printer, paper, orientation, save: true).ConfigureAwait(false);
                 SetPrinterProperties(printer, settings);
                 HasPrinterError = false;
                 if (PrintControlView.IsLoaded)
@@ -299,7 +299,7 @@ namespace SteelsCAM.Printing.ViewModels
                     }
                 }
                 await _printUtility.SubmitDocumentAsync(printer, CurrentPaper, PageOrientation, layout, _printDrawing,
-                    PrintControlView.PreviewLabel, output);
+                    PrintControlView.PreviewLabel, output).ConfigureAwait(false);
             }
             catch (OperationCanceledException)
             {

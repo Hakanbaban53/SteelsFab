@@ -30,10 +30,10 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
         }
 
-        public GroupedPartInfo(string string_0, Dictionary<IPartInfo, int> dictionary_0)
+        public GroupedPartInfo(string string0, Dictionary<IPartInfo, int> dictionary0)
         {
-            base.ParentParts = dictionary_0;
-            foreach (KeyValuePair<IPartInfo, int> item in dictionary_0)
+            base.ParentParts = dictionary0;
+            foreach (KeyValuePair<IPartInfo, int> item in dictionary0)
             {
                 if (item.Key.DependentParts == null)
                 {
@@ -44,12 +44,12 @@ namespace SteelsCAM.CadCam.CAM.Parts
                     _ = item.Key.DependentParts.Add(this);
                 }
             }
-            List<CAMShapeTool> list = new CCAImportExport().OpenCamShapes(string_0);
+            List<CAMShapeTool> list = new CCAImportExport().OpenCamShapes(string0);
             if (list != null)
             {
                 Parts = [.. list.Cast<IDrawObject>()];
-                base.Title = Path.GetFileNameWithoutExtension(string_0);
-                base.Data = string_0;
+                base.Title = Path.GetFileNameWithoutExtension(string0);
+                base.Data = string0;
             }
         }
 

@@ -581,11 +581,11 @@ namespace SteelsCAM.CadCam.Rendering
             DoInvalidate();
         }
 
-        public void Zoom(float float_2, float float_3, float float_4 = 40f)
+        public void Zoom(float float2, float float3, float float4 = 40f)
         {
             if (CanvasRenderTarget is { IsReady: true } target)
             {
-                SetViewTransform(CanvasViewport.Zoom(target.Transform, new Vector2(float_2, float_3), float_4));
+                SetViewTransform(CanvasViewport.Zoom(target.Transform, new Vector2(float2, float3), float4));
                 _ = UpdateViewPort();
             }
         }
@@ -600,15 +600,15 @@ namespace SteelsCAM.CadCam.Rendering
             return result;
         }
 
-        public void SetFitToWindow(DrawingGeometry.RectangleF rectangleF_1)
+        public void SetFitToWindow(DrawingGeometry.RectangleF rectangleF1)
         {
             if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
             {
-                pendingFit = rectangleF_1;
+                pendingFit = rectangleF1;
                 return;
             }
             pendingFit = null;
-            if (CanvasViewport.Fit(rectangleF_1, ClientSize.Width, ClientSize.Height) is { } transform)
+            if (CanvasViewport.Fit(rectangleF1, ClientSize.Width, ClientSize.Height) is { } transform)
             {
                 SetViewTransform(transform);
                 _ = UpdateViewPort();
@@ -620,10 +620,10 @@ namespace SteelsCAM.CadCam.Rendering
             SetDefaultTransform(new Vector2(50f, 50f));
         }
 
-        public void SetDefaultTransform(Vector2 vector2_3)
+        public void SetDefaultTransform(Vector2 vector23)
         {
             pendingFit = null;
-            SetViewTransform(Matrix3x2.CreateTranslation(vector2_3.X, ClientSize.Height - vector2_3.Y));
+            SetViewTransform(Matrix3x2.CreateTranslation(vector23.X, ClientSize.Height - vector23.Y));
         }
 
         private void SetViewTransform(Matrix3x2 transform)
@@ -634,21 +634,21 @@ namespace SteelsCAM.CadCam.Rendering
             CanvasRenderTarget.Transform = transform;
         }
 
-        public Vector2 GetCanvasPointFromScreenPoint(Vector2 vector2_3)
+        public Vector2 GetCanvasPointFromScreenPoint(Vector2 vector23)
         {
             if (CanvasRenderTarget is { IsReady: true } target)
             {
-                Vector2 point = CanvasViewport.ToDrawingPoint(target.Transform, new Vector2(vector2_3.X, vector2_3.Y));
+                Vector2 point = CanvasViewport.ToDrawingPoint(target.Transform, new Vector2(vector23.X, vector23.Y));
                 return new Vector2(point.X, point.Y);
             }
             return Vector2.Zero;
         }
 
-        public Vector2 GetScreenPointFromCanvasPoint(Vector2 vector2_3)
+        public Vector2 GetScreenPointFromCanvasPoint(Vector2 vector23)
         {
             if (CanvasRenderTarget is { IsReady: true } target)
             {
-                Vector2 point = CanvasViewport.ToScreenPoint(target.Transform, new Vector2(vector2_3.X, vector2_3.Y));
+                Vector2 point = CanvasViewport.ToScreenPoint(target.Transform, new Vector2(vector23.X, vector23.Y));
                 return new Vector2(point.X, point.Y);
             }
             return Vector2.Zero;

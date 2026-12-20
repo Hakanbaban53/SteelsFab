@@ -26,11 +26,11 @@ namespace SteelsCAM.CadCam
             Hash = xxHashFactory.Instance.Create(new xxHashConfig { HashSizeInBits = 32, Seed = ulong_0 });
         }
 
-        public string Compute(string string_0)
+        public string Compute(string string0)
         {
             try
             {
-                byte[] bytes = Encoding.Unicode.GetBytes(string_0);
+                byte[] bytes = Encoding.Unicode.GetBytes(string0);
                 byte[] inArray = Hash.ComputeHash(bytes).Hash;
                 string text = Convert.ToBase64String(inArray);
                 return text.Length > 2 ? text[..^2] : text;

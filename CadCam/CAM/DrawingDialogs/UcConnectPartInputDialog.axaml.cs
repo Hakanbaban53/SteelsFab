@@ -21,9 +21,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadText();
         }
 
-        public UcConnectPartInputDialog(ConnectPartCommandHelper connectPartCommandHelper_1) : this()
+        public UcConnectPartInputDialog(ConnectPartCommandHelper connectPartCommandHelper1) : this()
         {
-            _ConnectPartCommandHelper = connectPartCommandHelper_1;
+            _ConnectPartCommandHelper = connectPartCommandHelper1;
         }
 
         public override void SetPropertyNameAndDescription(string controlName)

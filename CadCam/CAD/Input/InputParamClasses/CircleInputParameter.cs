@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                 if (!ParameterHelper.IsNegative(value))
                 {
                     _Radius = value;
-                    OnChange("Diameter");
+                    OnChange(nameof(Diameter));
                 }
             }
         }
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                 {
                     _Diameter = value;
                 }
-                OnChange("Radius");
+                OnChange(nameof(Radius));
             }
         }
 

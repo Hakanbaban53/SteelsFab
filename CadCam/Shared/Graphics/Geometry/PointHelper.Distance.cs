@@ -2,28 +2,28 @@ using System;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public partial class PointHelper
+    public static partial class PointHelper
     {
-        public static double Distance(double double_0, double double_1, double double_2, double double_3)
+        public static double Distance(double double0, double double1, double double2, double double3)
         {
-            return Distance(double_0, double_1, double_2, double_3, bool_0: true);
+            return Distance(double0, double1, double2, double3, bool0: true);
         }
 
-        public static double Distance(ref double double_0, ref double double_1, ref UnitPoint unitPoint_0)
+        public static double Distance(ref double double0, ref double double1, ref UnitPoint unitPoint0)
         {
-            return Distance(double_0, double_1, unitPoint_0.XWhole, unitPoint_0.YWhole, bool_0: true);
+            return Distance(double0, double1, unitPoint0.XWhole, unitPoint0.YWhole, bool0: true);
         }
 
-        public static double Distance(UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        public static double Distance(UnitPoint unitPoint0, UnitPoint unitPoint1)
         {
-            return Distance(unitPoint_0, unitPoint_1, bool_0: true);
+            return Distance(unitPoint0, unitPoint1, bool0: true);
         }
 
-        public static double Distance(double double_0, double double_1, double double_2, double double_3, bool bool_0)
+        public static double Distance(double double0, double double1, double double2, double double3, bool bool0)
         {
-            double num = double_0 - double_2;
-            double num2 = double_1 - double_3;
-            if (bool_0)
+            double num = double0 - double2;
+            double num2 = double1 - double3;
+            if (bool0)
             {
                 num = Math.Abs(num);
                 num2 = Math.Abs(num2);
@@ -35,9 +35,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num2 == 0.0 ? num : Math.Sqrt(Math.Pow(num, 2.0) + Math.Pow(num2, 2.0));
         }
 
-        public static double Distance(UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
+        public static double Distance(UnitPoint unitPoint0, UnitPoint unitPoint1, bool bool0)
         {
-            return Distance(unitPoint_0.XWhole, unitPoint_0.YWhole, unitPoint_1.XWhole, unitPoint_1.YWhole, bool_0);
+            return Distance(unitPoint0.XWhole, unitPoint0.YWhole, unitPoint1.XWhole, unitPoint1.YWhole, bool0);
         }
     }
 }

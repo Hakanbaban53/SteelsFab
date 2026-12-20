@@ -57,9 +57,9 @@ namespace SteelsCAM.CadCam
             return new LineExtendedParameter(this);
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
-            switch (pointtochange)
+            switch (pointToChange)
             {
                 case 0:
                     StartPoint = new UnitPoint(point.X, point.Y);

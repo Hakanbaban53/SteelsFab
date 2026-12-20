@@ -178,7 +178,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private void method_5(IDrawObject idrawObject_0, UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref UnitPoint unitPoint_3, ref bool bool_3)
+        private static void method_5(IDrawObject idrawObject_0, UnitPoint unitPoint_1, ref UnitPoint unitPoint_2, ref UnitPoint unitPoint_3, ref bool bool_3)
         {
             switch (idrawObject_0.ObjectType)
             {

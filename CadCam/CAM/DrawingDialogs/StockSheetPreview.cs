@@ -174,10 +174,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return list;
         }
 
-        private List<IDrawObject> method_0(UnitPoint unitPoint_0, VectorTextParam vectorTextParam_0)
+        private static List<IDrawObject> method_0(UnitPoint unitPoint_0, VectorTextParam vectorTextParam_0)
         {
             List<IDrawObject> vectorTextDrawObjs = VectorTextCommand.GetVectorTextDrawObjs(unitPoint_0, vectorTextParam_0);
-            return !vectorTextDrawObjs.Any() ? null : vectorTextDrawObjs;
+            return vectorTextDrawObjs.Count == 0 ? null : vectorTextDrawObjs;
         }
     }
 }

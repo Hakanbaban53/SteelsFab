@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public void ToggleRotation(UnitPoint unitPoint_4)
+        public void ToggleRotation(UnitPoint unitPoint4)
         {
             bool_3 = !bool_3;
             if (bool_3)

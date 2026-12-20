@@ -334,7 +334,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void txtPathInfo_KeyUp(object sender, KeyEventArgs e)
+        public void txtPathInfoKeyUp(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Enter || !txtPathInfo.IsKeyboardFocusWithin)
             {
@@ -410,7 +410,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             GetFolderName folderName = new();
             Window owner = TopLevel.GetTopLevel(this) as Window;
-            while ((folderName = DialogHelper.GetDialogInputV2(folderName, bool_0: false, CommonFunction.GetUIMessage("FOLDER_NAME"), owner)) != null)
+            while ((folderName = DialogHelper.GetDialogInputV2(folderName, bool0: false, CommonFunction.GetUIMessage("FOLDER_NAME"), owner)) != null)
             {
                 string name = folderName.FolderName;
                 if (string.IsNullOrWhiteSpace(name) || name.Trim() is "." or ".." || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
@@ -543,7 +543,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 else if (isNesting)
                 {
-                    SheetInfo sheet = await Task.Run(() => SheetHelper.LoadSheet(filePath), token);
+                    SheetInfo sheet = await Task.Run(() => SheetHelper.LoadSheet(filePath), token).ConfigureAwait(false);
                     if (token.IsCancellationRequested)
                     {
                         return;
@@ -569,7 +569,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                             };
                         }
                         finally { culture.ResetCulture(); }
-                    }, token);
+                    }, token).ConfigureAwait(false);
                     if (token.IsCancellationRequested)
                     {
                         return;

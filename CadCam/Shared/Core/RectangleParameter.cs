@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
         [LocCategory("Rectangle")]
         public double BrowsableHeight
         {
-            get => PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision();
+            get => PointHelper.Distance(mSecondPoint.XWhole, mSecondPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool0: true).RoundToThreePrecision();
             set
             {
                 _browsableHeight = Math.Abs(value);
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam
         [LocalizedDescription("Width")]
         public double BrowsableWidth
         {
-            get => PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool_0: true).RoundToThreePrecision();
+            get => PointHelper.Distance(mFirstPoint.XWhole, mFirstPoint.YWhole, mStartPoint.XWhole, mStartPoint.YWhole, bool0: true).RoundToThreePrecision();
             set
             {
                 _browsableWidth = Math.Abs(value);
@@ -220,11 +220,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public RectangleParameter(UnitPoint _BrowsableStartPoint, double _Width, double _Height)
+        public RectangleParameter(UnitPoint BrowsableStartPoint, double _Width, double _Height)
         {
             mHeight = _Height;
             mWidth = _Width;
-            mStartPoint = _BrowsableStartPoint;
+            mStartPoint = BrowsableStartPoint;
             mEndPoint = new UnitPoint(StartPoint.XWhole + _Width, StartPoint.YWhole + _Height);
             FirstPoint = new UnitPoint(EndPoint.X, StartPoint.Y);
             SecondPoint = new UnitPoint(StartPoint.X, EndPoint.Y);
@@ -266,11 +266,11 @@ namespace SteelsCAM.CadCam
 
         private void SetHeightWidth()
         {
-            mHeight = PointHelper.Distance(FirstPoint, EndPoint, bool_0: true);
-            mWidth = PointHelper.Distance(StartPoint, FirstPoint, bool_0: true);
+            mHeight = PointHelper.Distance(FirstPoint, EndPoint, bool0: true);
+            mWidth = PointHelper.Distance(StartPoint, FirstPoint, bool0: true);
         }
 
-        private void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
+        private static void SetPointInternal(ref UnitPoint PointToChange, ref UnitPoint LineReferencePoint, ref UnitPoint Point1, ref UnitPoint Point2, ref UnitPoint PreviousP1, ref UnitPoint PreviousP2, UnitPoint NewPointToAssign)
         {
             if (LineReferencePoint == Point2 && PreviousP2 != UnitPoint.Empty)
             {
@@ -280,8 +280,8 @@ namespace SteelsCAM.CadCam
             {
                 Point1 = new UnitPoint(PreviousP1.Point);
             }
-            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool_0: true);
-            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool_0: true);
+            Point1 = LineHelper.NearestPointOnLine(LineReferencePoint, Point1, NewPointToAssign, bool0: true);
+            Point2 = LineHelper.NearestPointOnLine(LineReferencePoint, Point2, NewPointToAssign, bool0: true);
             PointToChange = NewPointToAssign;
             if (LineReferencePoint != Point2)
             {
@@ -293,9 +293,9 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public override void SetPoint(int pointtochange, UnitPoint point)
+        public override void SetPoint(int pointToChange, UnitPoint point)
         {
-            switch (pointtochange)
+            switch (pointToChange)
             {
                 case 0:
                     SetPointInternal(ref mStartPoint, ref mEndPoint, ref mFirstPoint, ref mSecondPoint, ref PreviousPF, ref PreviousPC, point);

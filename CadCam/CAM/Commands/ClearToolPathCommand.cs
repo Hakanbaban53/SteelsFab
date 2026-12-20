@@ -5,7 +5,7 @@ using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command
 {
-    public class ClearToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode_1) : BaseCommand
+    public class ClearToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode1) : BaseCommand
     {
         [CompilerGenerated]
         private sealed class Class1864
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.Command
                     });
                 }
                 wpfcamCanvas_1.ToolPath.Clear();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool_0: true);
+                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
             }
 
             public void method_1(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
@@ -82,11 +82,11 @@ namespace SteelsCAM.CadCam.Command
                     wpfcamCanvas_1.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
                 });
                 wpfcamCanvas_1.ToolPath.Clear();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool_0: true);
+                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
             }
         }
 
-        private readonly CommonEnums.SheetOperationMode sheetOperationMode_0 = sheetOperationMode_1;
+        private readonly CommonEnums.SheetOperationMode sheetOperationMode_0 = sheetOperationMode1;
 
         public override void Execute()
         {
@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.Command
                     });
                 }
                 wPFCamCanvas.ToolPath.Clear();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool_0: true);
+                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
             }, (wPFCamCanvas, sheetInfo_0, int_0) =>
             {
                 wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
@@ -143,7 +143,7 @@ namespace SteelsCAM.CadCam.Command
                     wPFCamCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
                 });
                 wPFCamCanvas.ToolPath.Clear();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool_0: true);
+                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
             });
             CurrentOperationStatus = CommandEnums.CommandStatus.CleardToolPath;
         }
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.Command
             LeadHelper.smethod_4(bool_2: false, bool_3: true);
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wPFCamCanvas.ToolPath.Clear();
-            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool_0: true);
+            wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
             CurrentOperationStatus = CommandEnums.CommandStatus.CleardToolPath;
         }
     }

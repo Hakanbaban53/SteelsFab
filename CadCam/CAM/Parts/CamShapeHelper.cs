@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam
             return dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_0);
         }
 
-        private Class1182 method_6(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
+        private static Class1182 method_6(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
         {
             string id = quadrantDrawingObject_0.Id;
             string id2 = quadrantDrawingObject_1.Id;

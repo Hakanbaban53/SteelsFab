@@ -25,10 +25,10 @@ namespace SteelsCAM.CadCam
 
         public override bool IsCloseShape => false;
 
-        public static ArcTool GetArc(ArcParameter arcParameter_0)
+        public static ArcTool GetArc(ArcParameter arcParameter0)
         {
-            ArcTool arcTool = new(arcParameter_0);
-            arcParameter_0.CloneExtraPropertiesTo(arcTool.ArcParam);
+            ArcTool arcTool = new(arcParameter0);
+            arcParameter0.CloneExtraPropertiesTo(arcTool.ArcParam);
             return arcTool;
         }
 
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
         {
-            Display.Instance.DrawArcByDirection(target, lineBrush, strokeStyle, strokeWidth, ArcParam.StartPoint, ArcParam.EndPoint, (float)ArcParam.Radius, (float)ArcParam.SweepAngle, ArcParam.Direction);
+            Display.DrawArcByDirection(target, lineBrush, strokeStyle, strokeWidth, ArcParam.StartPoint, ArcParam.EndPoint, (float)ArcParam.Radius, (float)ArcParam.SweepAngle, ArcParam.Direction);
         }
 
         public override string GetInfoAsString()
@@ -274,7 +274,7 @@ namespace SteelsCAM.CadCam
             return new DXFLibrary.Arc(ArcParam.CenterPoint.XWhole, ArcParam.CenterPoint.YWhole, ArcParam.Radius, ArcParam.StartAngle, ArcParam.EndAngle, "0", OperationMode.ToColorCode(), markgroupIdInCommentFormat);
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
             UnitPoint offset = ArcParam.CenterPoint - ArcParam.StartPoint;
             string direction = ArcParam.SweepAngle < 0 ? "G02" : "G03";
@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam
                     for (num2 = 90; num < ArcParam.EndAngle; num += num2)
                     {
                         double double_ = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, double_, ArcParam.Radius, bool_0: false);
+                        UnitPoint unitPoint_ = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, double_, ArcParam.Radius, bool0: false);
                         QuadrantSnapPoint item4 = new(this, unitPoint_);
                         list.Add(item4);
                     }
@@ -371,7 +371,7 @@ namespace SteelsCAM.CadCam
                     for (num = arcBisectorAngle - -90.0; num > ArcParam.StartAngle; num += num2)
                     {
                         double double_2 = ConversionHelper.DegressToRadians(num);
-                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, double_2, ArcParam.Radius, bool_0: false);
+                        UnitPoint unitPoint_2 = HitUtil.LineEndpointFloating(ArcParam.CenterPoint, double_2, ArcParam.Radius, bool0: false);
                         QuadrantSnapPoint item5 = new(this, unitPoint_2);
                         list.Add(item5);
                     }

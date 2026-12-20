@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.Command
                 MousePoint = mousePoint;
                 if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
                 {
-                    await DeleteAt(mousePoint);
+                    await DeleteAt(mousePoint).ConfigureAwait(false);
                 }
             }
         }
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-            CommonEnums.ApplyOperationMode applyOperationMode = await wPFCamCanvas.SelectPartScope(mApplyOperationMode);
+            CommonEnums.ApplyOperationMode applyOperationMode = await wPFCamCanvas.SelectPartScope(mApplyOperationMode).ConfigureAwait(false);
             if (applyOperationMode == CommonEnums.ApplyOperationMode.Cancel)
             {
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_5(bool bool_3, int int_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
+        private static bool method_5(bool bool_3, int int_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0)
         {
             if (int_0 < 0)
             {
@@ -304,7 +304,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_7(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
+        private static void method_7(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
         {
             selectedLeadPoint_0?.OriginalLeadPoint.DeleteLead(wpfcamCanvas_0, !selectedLeadPoint_0.IsLeadOutSelected, selectedLeadPoint_0.ChildLeadPointIndex);
         }

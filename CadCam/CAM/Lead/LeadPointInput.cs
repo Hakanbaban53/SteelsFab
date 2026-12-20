@@ -114,13 +114,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             set;
         }
 
-        public LeadPointInput(IDrawObject idrawObject_1, CAMShapeTool camshapeTool_1, List<CAMShapeTool> list_1, LeadPointValidityInput leadPointValidityInput_1, Func<bool> func_1)
+        protected LeadPointInput(IDrawObject idrawObject1, CAMShapeTool camshapeTool1, List<CAMShapeTool> list1, LeadPointValidityInput leadPointValidityInput1, Func<bool> func1)
         {
-            TargetShape = idrawObject_1;
-            TargetCamShape = camshapeTool_1;
-            NestedShapes = list_1;
-            Validity = leadPointValidityInput_1;
-            WarnIntersectionAction = func_1;
+            TargetShape = idrawObject1;
+            TargetCamShape = camshapeTool1;
+            NestedShapes = list1;
+            Validity = leadPointValidityInput1;
+            WarnIntersectionAction = func1;
             TryLeadAt = CommonEnums.TryLeadAt.PointAt315Angle;
         }
     }

@@ -12,33 +12,33 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
         }
 
-        public OpenShapeLeadPoint(LeadPoint leadPoint_0)
-            : base(leadPoint_0)
+        public OpenShapeLeadPoint(LeadPoint leadPoint0)
+            : base(leadPoint0)
         {
         }
 
-        public OpenShapeLeadPoint(NewLeadPointInput newLeadPointInput_0)
-            : base(newLeadPointInput_0)
+        public OpenShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
+            : base(newLeadPointInput0)
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
-            method_13(newLeadPointInput_0.Configuration);
+            method_13(newLeadPointInput0.Configuration);
         }
 
-        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput_0)
-            : base(updateLeadPointInput_0)
+        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0)
+            : base(updateLeadPointInput0)
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
-            method_13(updateLeadPointInput_0.Configuration);
+            method_13(updateLeadPointInput0.Configuration);
         }
 
-        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0)
-            : base(updateLeadPointInput_0, bool_0)
+        public OpenShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
+            : base(updateLeadPointInput0, bool0)
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
-            method_13(updateLeadPointInput_0.Configuration);
+            method_13(updateLeadPointInput0.Configuration);
         }
 
         private void method_13(Configuration configuration_0)

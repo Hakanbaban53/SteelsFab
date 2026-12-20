@@ -77,16 +77,16 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        public DisplayTimeDetails(TimeSpan timeSpan_9, TimeSpan timeSpan_10, TimeSpan timeSpan_11, TimeSpan timeSpan_12, TimeSpan timeSpan_13, TimeSpan timeSpan_14, TimeSpan timeSpan_15, TimeSpan timeSpan_16)
+        public DisplayTimeDetails(TimeSpan timeSpan9, TimeSpan timeSpan10, TimeSpan timeSpan11, TimeSpan timeSpan12, TimeSpan timeSpan13, TimeSpan timeSpan14, TimeSpan timeSpan15, TimeSpan timeSpan16)
         {
-            TotalPiercingTime = ReportHelper.GetDisplayTime(timeSpan_9);
-            TotalLeadInOutTime = ReportHelper.GetDisplayTime(timeSpan_10);
-            TotalPartCuttingTime = ReportHelper.GetDisplayTime(timeSpan_11);
-            TotalRapidTraverseTime = ReportHelper.GetDisplayTime(timeSpan_12);
-            TotalLoopsCuttingTime = ReportHelper.GetDisplayTime(timeSpan_13);
-            TotalMicroJointCuttingTime = ReportHelper.GetDisplayTime(timeSpan_14);
-            TotalCommoncutLinesCuttingTime = ReportHelper.GetDisplayTime(timeSpan_15);
-            TotalMarkingTime = ReportHelper.GetDisplayTime(timeSpan_16);
+            TotalPiercingTime = ReportHelper.GetDisplayTime(timeSpan9);
+            TotalLeadInOutTime = ReportHelper.GetDisplayTime(timeSpan10);
+            TotalPartCuttingTime = ReportHelper.GetDisplayTime(timeSpan11);
+            TotalRapidTraverseTime = ReportHelper.GetDisplayTime(timeSpan12);
+            TotalLoopsCuttingTime = ReportHelper.GetDisplayTime(timeSpan13);
+            TotalMicroJointCuttingTime = ReportHelper.GetDisplayTime(timeSpan14);
+            TotalCommoncutLinesCuttingTime = ReportHelper.GetDisplayTime(timeSpan15);
+            TotalMarkingTime = ReportHelper.GetDisplayTime(timeSpan16);
             TotalCuttingTime = default;
             TotalCuttingTime = TotalCuttingTime.Add(TotalPiercingTime);
             TotalCuttingTime = TotalCuttingTime.Add(TotalLeadInOutTime);

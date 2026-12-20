@@ -6,13 +6,13 @@ using NetTopologySuite.Geometries;
 
 namespace SteelsCAM.CadCam.RotatingCalipers
 {
-    public partial class CCOMBBGenerator
+    public static partial class CCOMBBGenerator
     {
-        public static OBBData CreateOrientedBoundingBox(List<UnitPoint> list_0)
+        public static OBBData CreateOrientedBoundingBox(List<UnitPoint> list0)
         {
             try
             {
-                return smethod_0(list_0);
+                return smethod_0(list0);
             }
             catch (Exception)
             {

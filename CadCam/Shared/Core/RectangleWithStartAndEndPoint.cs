@@ -24,15 +24,15 @@ namespace SteelsCAM.CadCam
             set => unitPoint_1 = value;
         }
 
-        public RectangleWithStartAndEndPoint(UnitPoint unitPoint_2, UnitPoint unitPoint_3)
+        public RectangleWithStartAndEndPoint(UnitPoint unitPoint2, UnitPoint unitPoint3)
         {
-            StartPoint = unitPoint_2;
-            EndPoint = unitPoint_3;
+            StartPoint = unitPoint2;
+            EndPoint = unitPoint3;
         }
 
-        public RectangleWithStartAndEndPoint(UnitPoint unitPoint_2)
+        public RectangleWithStartAndEndPoint(UnitPoint unitPoint2)
         {
-            StartPoint = unitPoint_2;
+            StartPoint = unitPoint2;
             EndPoint = new UnitPoint(0.0, 0.0);
         }
 

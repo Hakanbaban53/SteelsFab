@@ -11,11 +11,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
 {
     public partial class UcDimensionInputControl : UcDrawingPropertyInputControlBase
     {
-        public delegate void OnFirstPointButtonClick(object object_0);
+        public delegate void OnFirstPointButtonClick(object object0);
 
-        public delegate void OnSecondPointButtonClick(object object_0);
+        public delegate void OnSecondPointButtonClick(object object0);
 
-        public delegate void OnThirdPointButtonClick(object object_0);
+        public delegate void OnThirdPointButtonClick(object object0);
 
         private OnFirstPointButtonClick onFirstPointButtonClick_0;
 
@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
             method_4(BtnThirdPoint.IsVisible, BtnFirstPoint, BtnSecondPoint);
         }
 
-        private void method_4(bool visibility_0, params Control[] frameworkElement_0)
+        private static void method_4(bool visibility_0, params Control[] frameworkElement_0)
         {
             if (!frameworkElement_0.IsNullOrEmpty())
             {

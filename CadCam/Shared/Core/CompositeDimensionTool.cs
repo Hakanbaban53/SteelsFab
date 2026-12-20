@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam
             return UnitPoint.Empty;
         }
 
-        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
         }
 
@@ -176,56 +176,56 @@ namespace SteelsCAM.CadCam
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
         }
 
-        protected void SetDimensionType(CommonEnums.DimensionType dimensionType_0)
+        protected void SetDimensionType(CommonEnums.DimensionType dimensionType0)
         {
-            _DimensionType = dimensionType_0;
+            _DimensionType = dimensionType0;
         }
 
         public virtual void UpdateDimensionTool(UnitPoint mousePoint)
         {
         }
 
-        public bool IsAssociated(IDrawObject idrawObject_0)
+        public bool IsAssociated(IDrawObject idrawObject0)
         {
-            DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject_0);
+            DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject0);
             return dimensionOwnerDetail != null;
         }
 
-        public void UpdateOwnerObject(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        public void UpdateOwnerObject(IDrawObject idrawObject0, IDrawObject idrawObject1)
         {
-            if (idrawObject_1 != null)
+            if (idrawObject1 != null)
             {
-                DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject_0);
+                DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject0);
                 if (dimensionOwnerDetail != null)
                 {
-                    dimensionOwnerDetail.OwnerObject = idrawObject_1;
+                    dimensionOwnerDetail.OwnerObject = idrawObject1;
                 }
             }
         }
 
-        public void UpdateOwnerObjects(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        public void UpdateOwnerObjects(IDrawObject idrawObject0, IDrawObject idrawObject1)
         {
-            if (idrawObject_1 == null)
+            if (idrawObject1 == null)
             {
                 return;
             }
             if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                List<DimensionOwnerDetail> list = method_1(idrawObject_0);
+                List<DimensionOwnerDetail> list = method_1(idrawObject0);
                 if (!list.IsNullOrEmpty())
                 {
                     list.ForEach(dimensionOwnerDetail_0 =>
                     {
-                        dimensionOwnerDetail_0.OwnerObject = idrawObject_1;
+                        dimensionOwnerDetail_0.OwnerObject = idrawObject1;
                     });
                 }
             }
             else
             {
-                DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject_0);
+                DimensionOwnerDetail dimensionOwnerDetail = method_0(idrawObject0);
                 if (dimensionOwnerDetail != null)
                 {
-                    dimensionOwnerDetail.OwnerObject = idrawObject_1;
+                    dimensionOwnerDetail.OwnerObject = idrawObject1;
                 }
             }
         }
@@ -260,13 +260,13 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        protected netDxf.Blocks.Block GetDimensionBlock(string string_0)
+        protected netDxf.Blocks.Block GetDimensionBlock(string string0)
         {
             if (DimensionParameter.DimensionObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string_0);
+            netDxf.Blocks.Block block = DxfExportCompatibility.CreateDimensionBlock(string0);
             List<IDrawObject> list = [.. DimensionParameter.DimensionObjects];
             for (int i = 0; i < list.Count; i++)
             {

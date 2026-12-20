@@ -18,7 +18,7 @@ using RasterColor = System.Drawing.Color;
 
 namespace SteelsCAM.Pipe
 {
-    internal sealed class PipePreviewControl : SceneView
+    internal sealed class PipePreviewControl : SceneView, IDisposable
     {
         private static readonly Cursor OrbitCursor = new(StandardCursorType.Hand);
         private static readonly Cursor PanCursor = new(StandardCursorType.SizeAll);
@@ -486,6 +486,11 @@ namespace SteelsCAM.Pipe
             {
                 return AutomationControlType.Pane;
             }
+        }
+
+        public void Dispose()
+        {
+            throw new NotImplementedException();
         }
     }
 }

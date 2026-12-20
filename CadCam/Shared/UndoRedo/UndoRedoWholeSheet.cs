@@ -8,10 +8,10 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoWholeSheet(string string_0) : IUndoRedoBase
+    public class UndoRedoWholeSheet(string string0) : IUndoRedoBase
     {
         [ProtoMember(1)]
-        private string _OldSheetInfoPath { get; set; } = string_0;
+        private string _OldSheetInfoPath { get; set; } = string0;
 
         public string OldSheetInfoPath => _OldSheetInfoPath;
 
@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             return method_0(canvas) && method_2(canvas as CamCanvas);
         }
 
-        private bool method_0(ICanvas icanvas_0)
+        private static bool method_0(ICanvas icanvas_0)
         {
             if (icanvas_0 == null)
             {
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                     string currentSheetName = wpfcamCanvas_0.CurrentSheetName;
                     string fileName = SheetHelper.GetFileName();
                     _ = SheetHelper.SaveSheet(wpfcamCanvas_0, fileName);
-                    SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, wpfcamCanvas_0, bool_0: true);
+                    SheetHelper.LoadCanvasFromSheetInfo(sheetInfo, wpfcamCanvas_0, bool0: true);
                     ManualNesting.SetSheetRectange(wpfcamCanvas_0);
                     _OldSheetInfoPath = string.Empty;
                     wpfcamCanvas_0.DataModel.UndoRedoBuffer.EnableCapture();

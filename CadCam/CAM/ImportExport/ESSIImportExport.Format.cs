@@ -71,41 +71,41 @@ namespace SteelsCAM.CadCam
                 set => unitPoint_0 = value;
             }
 
-            public static bool TryParse(List<string> list_0, out EssiHeaderDetail essiHeaderDetail_0)
+            public static bool TryParse(List<string> list0, out EssiHeaderDetail essiHeaderDetail0)
             {
                 try
                 {
-                    essiHeaderDetail_0 = new EssiHeaderDetail();
-                    if (list_0.Count > 1)
+                    essiHeaderDetail0 = new EssiHeaderDetail();
+                    if (list0.Count > 1)
                     {
-                        string string_ = list_0[1];
+                        string string_ = list0[1];
                         List<string> source = smethod_2("Sheet {0}X{1}", string_);
-                        essiHeaderDetail_0.SheetWidth = smethod_0(source.First());
-                        essiHeaderDetail_0.SheetHeight = smethod_0(source.Last());
+                        essiHeaderDetail0.SheetWidth = smethod_0(source.First());
+                        essiHeaderDetail0.SheetHeight = smethod_0(source.Last());
                     }
-                    if (list_0.Count > 2)
+                    if (list0.Count > 2)
                     {
-                        essiHeaderDetail_0.MaterialName = list_0[2];
+                        essiHeaderDetail0.MaterialName = list0[2];
                     }
-                    if (list_0.Count > 3)
+                    if (list0.Count > 3)
                     {
-                        essiHeaderDetail_0.MaterialType = list_0[3];
+                        essiHeaderDetail0.MaterialType = list0[3];
                     }
-                    if (list_0.Count > 4)
+                    if (list0.Count > 4)
                     {
-                        essiHeaderDetail_0.MaterialThickness = smethod_0(list_0[4]);
+                        essiHeaderDetail0.MaterialThickness = smethod_0(list0[4]);
                     }
-                    if (list_0.Count > 5)
+                    if (list0.Count > 5)
                     {
-                        essiHeaderDetail_0.CuttingOffset = smethod_0(list_0[5]);
+                        essiHeaderDetail0.CuttingOffset = smethod_0(list0[5]);
                     }
-                    string string_2 = list_0.FirstOrDefault(text => text.Contains("Origin"));
-                    essiHeaderDetail_0.OriginPoint = smethod_1(string_2);
+                    string string_2 = list0.FirstOrDefault(text => text.Contains("Origin"));
+                    essiHeaderDetail0.OriginPoint = smethod_1(string_2);
                     return true;
                 }
                 catch
                 {
-                    essiHeaderDetail_0 = null;
+                    essiHeaderDetail0 = null;
                 }
                 return false;
             }
@@ -180,7 +180,7 @@ namespace SteelsCAM.CadCam
         internal static bool TryReadNumber(string text, out double value)
         {
             // ESSI files can use a dot or comma for decimals, independent of the machine's locale.
-            if (text != null && text.IndexOf(',') >= 0 && text.IndexOf('.') < 0)
+            if (text != null && text.Contains(',') && text.IndexOf('.') < 0)
             {
                 text = text.Replace(',', '.');
             }
@@ -195,21 +195,21 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public static List<string> ReadLine(string string_3)
+        public static List<string> ReadLine(string string3)
         {
             List<string> list = [];
-            if (string_3.Length == 0)
+            if (string3.Length == 0)
             {
                 return list;
             }
-            int length = string_3.Length;
+            int length = string3.Length;
             string text = string.Empty;
             for (int i = 0; i < length; i++)
             {
-                char c = string_3[i];
+                char c = string3[i];
                 if (i < length - 1)
                 {
-                    char c2 = string_3[i + 1];
+                    char c2 = string3[i + 1];
                     if (c2 is '+' or '-')
                     {
                         if (!string.IsNullOrEmpty(text))

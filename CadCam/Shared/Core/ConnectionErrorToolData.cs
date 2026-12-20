@@ -30,13 +30,13 @@ namespace SteelsCAM.CadCam
             private set => unitPoint_0 = value;
         }
 
-        public ConnectionErrorToolData(CommonEnums.DisConnectedPoint disConnectedPoint_1, UnitPoint unitPoint_1, IDrawObject idrawObject_0, ConnectionStatus connectionStatus_1)
+        public ConnectionErrorToolData(CommonEnums.DisConnectedPoint disConnectedPoint1, UnitPoint unitPoint1, IDrawObject idrawObject0, ConnectionStatus connectionStatus1)
             : base(ErrorToolType.NotConnectedPoint)
         {
-            ConnectionStatus = connectionStatus_1;
-            DisConnectedPointType = disConnectedPoint_1;
-            TargetPoint = unitPoint_1;
-            ShapesToCheck.Add(idrawObject_0);
+            ConnectionStatus = connectionStatus1;
+            DisConnectedPointType = disConnectedPoint1;
+            TargetPoint = unitPoint1;
+            ShapesToCheck.Add(idrawObject0);
         }
     }
 }

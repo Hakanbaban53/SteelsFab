@@ -2,7 +2,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
 {
-    public class BevelDAngleRange
+    public static class BevelDAngleRange
     {
         [field: CompilerGenerated]
         public static double Min
@@ -26,17 +26,17 @@ namespace SteelsCAM.CadCam
             Max = Configuration.GetConfiguration().PipeMaxDAxis;
         }
 
-        public static double ValidateDAngle(double double_2)
+        public static double ValidateDAngle(double double2)
         {
-            if (double_2 < Min)
+            if (double2 < Min)
             {
-                double_2 = Min;
+                double2 = Min;
             }
-            else if (double_2 > Max)
+            else if (double2 > Max)
             {
-                double_2 = Max;
+                double2 = Max;
             }
-            return double_2.RoundToThreePrecision();
+            return double2.RoundToThreePrecision();
         }
     }
 }

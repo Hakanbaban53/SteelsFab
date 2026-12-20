@@ -732,13 +732,13 @@ namespace SteelsCAM.CadCam
             Size dimensionTextBoundingBox = GetDimensionTextBounds(dimensionText);
             UnitPoint startPoint2 = new(unitPoint_.X - dimensionTextBoundingBox.Width / 2.0, unitPoint_.Y + dimensionTextBoundingBox.Height / 2.0);
             double num2 = dimensionTextBoundingBox.Width / 2.0 + 1.0 * CommonConstants.MMScan;
-            UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num + 180.0), num2, bool_0: false);
-            UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num), num2, bool_0: false);
+            UnitPoint unitPoint3 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num + 180.0), num2, bool0: false);
+            UnitPoint unitPoint4 = HitUtil.LineEndpoint(unitPoint_, ConversionHelper.DegressToRadians(num), num2, bool0: false);
             double minBirdgeLineLength = GetMinBirdgeLineLength();
             if ((PointHelper.Distance(unitPoint, unitPoint2) < dimensionTextBoundingBox.Width + 2.0 * minBirdgeLineLength) ? true : false)
             {
-                unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num + 180.0), minBirdgeLineLength, bool_0: false);
-                unitPoint4 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num), minBirdgeLineLength, bool_0: false);
+                unitPoint3 = HitUtil.LineEndpoint(unitPoint, ConversionHelper.DegressToRadians(num + 180.0), minBirdgeLineLength, bool0: false);
+                unitPoint4 = HitUtil.LineEndpoint(unitPoint2, ConversionHelper.DegressToRadians(num), minBirdgeLineLength, bool0: false);
                 double double_ = LineHelper.LineAngle(unitPoint, unitPoint3) % 360.0;
                 if (double_.EqualsInPrecision4(0.0))
                 {

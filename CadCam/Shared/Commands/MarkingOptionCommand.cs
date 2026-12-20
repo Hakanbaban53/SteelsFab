@@ -26,10 +26,10 @@ namespace SteelsCAM.CadCam.Command
             set;
         }
 
-        public MarkingOptionCommand(CommonEnums.eApplicationMode eApplicationMode_1)
+        public MarkingOptionCommand(CommonEnums.eApplicationMode eApplicationMode1)
         {
-            IsCAD = eApplicationMode_1 == CommonEnums.eApplicationMode.CAD;
-            ApplicationMode = eApplicationMode_1;
+            IsCAD = eApplicationMode1 == CommonEnums.eApplicationMode.CAD;
+            ApplicationMode = eApplicationMode1;
         }
 
         public override void Execute()
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0(List<IDrawObject> list_0)
         {
-            if (!list_0.Any())
+            if (list_0.Count == 0)
             {
                 return;
             }
