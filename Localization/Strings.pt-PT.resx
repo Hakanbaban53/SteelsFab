@@ -253,6 +253,9 @@ No Windows 7, s?o necess?rios o Service Pack 1 e a atualiza??o da plataforma.</v
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Usinagens cônicas são sobrepostos.</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>O desvio do chanfro inferior é demasiado pequeno. Altura inferior × tan(ângulo inferior) tem de ser pelo menos {0}.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>Desenhos CAD/CAM (*.CCA)|*.CCA</value>
   </data>
@@ -1295,6 +1298,9 @@ Verifique o tamanho do maior forma fora de lista de formas selecionadas para o a
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Usinagens cônicas são sobrepostos.</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>O desvio do chanfro superior é demasiado pequeno. Altura superior × tan(ângulo superior) tem de ser pelo menos {0}.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>Transparência</value>

@@ -552,10 +552,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private Task ShowInvalidBevel()
         {
-            string key = Preview3DBevelHelper.IsTopBevelProper
-                ? "BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"
-                : "TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS";
-            return ShowMessage(new DialogMessage(CommonFunction.GetUIMessage(key), MessageBoxButtons.Ok, MessageBoxIcon.Warning));
+            bool topFailed = !Preview3DBevelHelper.IsTopBevelProper;
+            string message = topFailed
+                ? BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Top, double_2, double_1)
+                : BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Bottom, double_5, double_4);
+            message ??= CommonFunction.GetUIMessage(topFailed
+                ? "TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"
+                : "BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS");
+            return ShowMessage(new DialogMessage(message, MessageBoxButtons.Ok, MessageBoxIcon.Warning));
         }
 
         private bool method_15()

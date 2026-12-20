@@ -253,6 +253,9 @@ Windows 7 i?in Service Pack 1 ve Platform G?ncellemesi gerekir.</value>
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Açılı kesim için takım yolları çakışmaktadır.</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Alt açılı kesim ofseti çok küçük. Alt yükseklik × tan(alt açı) en az {0} olmalıdır.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>CAD/CAM çizimleri (*.CCA)|*.CCA</value>
   </data>
@@ -1283,6 +1286,9 @@ Seçilen İş Yükleniyor mevcut Izgara temizler.</value>
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Açılı kesim için takım yolları çakışmaktadır.</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Üst açılı kesim ofseti çok küçük. Üst yükseklik × tan(üst açı) en az {0} olmalıdır.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>Şeffaflık</value>

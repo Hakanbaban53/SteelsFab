@@ -253,6 +253,9 @@ Windows 7 eset?n a Service Pack 1 ?s a platformfriss?t?s sz?ks?ges.</value>
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Fazetta szerszámutakat átfedő.</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Az alsó letörés eltolása túl kicsi. Az alsó magasság × tan(alsó szög) értékének legalább {0}-nak kell lennie.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>CAD/CAM-rajzok (*.CCA)|*.CCA</value>
   </data>
@@ -1283,6 +1286,9 @@ Ellenőrizze legnagyobb alakja túlméretezett lista formák kiválasztott fész
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Fazetta szerszámutakat átfedő.</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>A felső letörés eltolása túl kicsi. A felső magasság × tan(felső szög) értékének legalább {0}-nak kell lennie.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>Átláthatóság</value>

@@ -13,7 +13,6 @@ using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
-using Supercluster.KDTree;
 using NetTopologySuite.Geometries.Utilities;
 using ContourRegion = NetTopologySuite.Geometries.Geometry;
 
@@ -1855,7 +1854,6 @@ namespace SteelsCAM.CadCam
             }
             Dictionary<int, PointOfShape> dictionary_0 = new();
             List<CloseShapeTool> list_1 = new();
-            List<double[]> list = new();
             List<PointOfShape> list2 = new();
             int num3 = 0;
             foreach (IDrawObject item3 in list_0)
@@ -1868,19 +1866,9 @@ namespace SteelsCAM.CadCam
                 {
                     PointOfShape[] array = smethod_6(item3.Clone(), ++num3, ++num3);
                     PointOfShape pointOfShape = array[0];
-                    list.Add(new double[2]
-                    {
-                        pointOfShape.PointOfObject.XWhole,
-                        pointOfShape.PointOfObject.YWhole
-                    });
                     list2.Add(pointOfShape);
                     dictionary_0.Add(pointOfShape.Id, pointOfShape);
                     PointOfShape pointOfShape2 = array[1];
-                    list.Add(new double[2]
-                    {
-                        pointOfShape2.PointOfObject.XWhole,
-                        pointOfShape2.PointOfObject.YWhole
-                    });
                     list2.Add(pointOfShape2);
                     dictionary_0.Add(pointOfShape2.Id, pointOfShape2);
                 }
@@ -1890,10 +1878,10 @@ namespace SteelsCAM.CadCam
             CommonEnums.eShapePoints eShapePoints_0 = CommonEnums.eShapePoints.Start;
             CloseShapeTool closeShapeTool = null;
             bool flag = true;
-            KDTree<double, PointOfShape> kDTree = null;
+            PointOfShapeIndex pointIndex = null;
             if (dictionary_0.Count > 0)
             {
-                kDTree = new KDTree<double, PointOfShape>(2, list.ToArray(), list2.ToArray(), PointHelper.L2Norm_Squared_Double, 0.0, 0.0);
+                pointIndex = new PointOfShapeIndex(list2);
             }
             while (dictionary_0.Count > 0)
             {
@@ -1916,18 +1904,17 @@ namespace SteelsCAM.CadCam
                 PointOfShape pointOfShape3 = null;
                 int num4 = -1;
                 int num5 = -1;
-                if (kDTree != null)
+                if (pointIndex != null)
                 {
-                    Tuple<double[], PointOfShape>[] array2 = kDTree.NearestNeighbors(new double[2] { unitPoint.XWhole, unitPoint.YWhole }, 10);
+                    PointOfShape[] array2 = pointIndex.Nearest(unitPoint.XWhole, unitPoint.YWhole, 10);
                     for (int i = 0; i < array2.Length; i++)
                     {
-                        PointOfShape item = array2[i].Item2;
+                        PointOfShape item = array2[i];
                         if (!dictionary_0.ContainsKey(item.Id))
                         {
                             continue;
                         }
-                        double[] item2 = array2[i].Item1;
-                        double num6 = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, item2[0], item2[1], bool_0: true);
+                        double num6 = PointHelper.Distance(unitPoint.XWhole, unitPoint.YWhole, item.PointOfObject.XWhole, item.PointOfObject.YWhole, bool_0: true);
                         if (num6 <= double_1)
                         {
                             if (num4 == -1)
@@ -1949,11 +1936,11 @@ namespace SteelsCAM.CadCam
                     {
                         if (num4 > -1)
                         {
-                            pointOfShape3 = array2[num4].Item2;
+                            pointOfShape3 = array2[num4];
                         }
                         else if (num5 > -1)
                         {
-                            pointOfShape3 = array2[num5].Item2;
+                            pointOfShape3 = array2[num5];
                         }
                     }
                 }

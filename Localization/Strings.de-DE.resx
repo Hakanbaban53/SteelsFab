@@ -253,6 +253,9 @@ Unter Windows 7 sind Service Pack 1 und das Plattformupdate erforderlich.</value
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Bevel Werkzeugwege überlappen.</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Der Versatz der unteren Fase ist zu klein. Untere Höhe × tan(unterer Winkel) muss mindestens {0} betragen.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>CAD/CAM-Zeichnungen (*.CCA)|*.CCA</value>
   </data>
@@ -1291,6 +1294,9 @@ Wenn Sie auf [CANCEL] klicken, wird keine Operation ausgeführt.</value>
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Bevel Werkzeugwege überlappen.</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Der Versatz der oberen Fase ist zu klein. Obere Höhe × tan(oberer Winkel) muss mindestens {0} betragen.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>Transparenz</value>

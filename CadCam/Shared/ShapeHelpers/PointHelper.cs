@@ -86,16 +86,6 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             unitPoint_0 = unitPoint;
         }
 
-        public static double L2Norm_Squared_Double(double[] double_0, double[] double_1)
-        {
-            double num = 0.0;
-            for (int i = 0; i < double_0.Length; i++)
-            {
-                num += (double_0[i] - double_1[i]) * (double_0[i] - double_1[i]);
-            }
-            return num;
-        }
-
         public static UnitPoint GetRoundToThreePrecisionUnitPoint(UnitPoint unitPoint_0)
         {
             if (!unitPoint_0.IsNullOrEmpty() && !unitPoint_0.IsNaN)

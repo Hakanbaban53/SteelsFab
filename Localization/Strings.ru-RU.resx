@@ -253,6 +253,9 @@
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Конические траектории перекрываются</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Смещение нижней фаски слишком мало. Нижняя высота × tan(нижний угол) должна быть не менее {0}.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>Чертежи CAD/CAM (*.CCA)|*.CCA</value>
   </data>
@@ -1283,6 +1286,9 @@
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Конические траектории перекрываются</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Смещение верхней фаски слишком мало. Верхняя высота × tan(верхний угол) должна быть не менее {0}.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>прозрачность</value>

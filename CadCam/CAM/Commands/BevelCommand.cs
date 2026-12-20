@@ -1403,7 +1403,10 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return true;
                 }
-                _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS"), CommonFunction.GetUIMessage("BEVEL"), MessageBoxIcon.Warning);
+                string message = BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Top, ibevel_0.TopHeight, ibevel_0.TopAngle)
+                    ?? BevelOffsetLimit.GetTooSmallOffsetMessage(BevelCuttingType.Bottom, ibevel_0.BottomHeight, ibevel_0.BottomAngle)
+                    ?? CommonFunction.GetUIMessage("TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS");
+                _ = CurrentCanvas.ShowCommandMessage(message, CommonFunction.GetUIMessage("BEVEL"), MessageBoxIcon.Warning);
                 return false;
             }
             catch (Exception exception_)

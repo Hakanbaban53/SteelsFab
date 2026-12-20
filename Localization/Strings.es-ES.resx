@@ -253,6 +253,9 @@ Windows 7 requiere el Service Pack 1 y la actualizaci?n de plataforma.</value>
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Trayectorias de bisel se superponen.</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>El desfase del bisel inferior es demasiado pequeño. Altura inferior × tan(ángulo inferior) debe ser como mínimo {0}.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>Dibujos CAD/CAM (*.CCA)|*.CCA</value>
   </data>
@@ -1295,6 +1298,9 @@ Compruebe mayor tamaño de la forma de lista de las formas seleccionadas para an
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Trayectorias de bisel se superponen.</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>El desfase del bisel superior es demasiado pequeño. Altura superior × tan(ángulo superior) debe ser como mínimo {0}.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>Transparencia</value>

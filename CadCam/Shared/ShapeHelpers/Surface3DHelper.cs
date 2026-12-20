@@ -5,8 +5,10 @@ using System.Runtime.CompilerServices;
 using Point = Avalonia.Point;
 using System.Numerics;
 using SteelsCAM.CadCam.Scene3D;
-using TriangleNet.Geometry;
-using TriangleNet.Meshing;
+using NetTopologySuite;
+using NetTopologySuite.Algorithm;
+using NetTopologySuite.Geometries;
+using NetTopologySuite.Triangulate.Polygon;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
@@ -131,32 +133,42 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             try
             {
-                List<Point> points = surface3DHelperData_0.OuterSurface.Points;
-                int boundary = 0;
-                Polygon polygon = new(points.Count);
-                foreach (Point item in points)
+                GeometryFactory factory = NtsGeometryServices.Instance.CreateGeometryFactory();
+                LinearRing shell = CreateRing(factory, surface3DHelperData_0.OuterSurface.Points);
+                List<LinearRing> holes = new();
+                foreach (Surface innerSurface in surface3DHelperData_0.InnerSurfaces)
                 {
-                    polygon.Add(new Vertex(item.X, item.Y));
+                    if (innerSurface.Points.Count == 0)
+                    {
+                        break;
+                    }
+                    holes.Add(CreateRing(factory, innerSurface.Points));
                 }
-                for (int i = 0; i < points.Count - 1; i++)
+                Polygon polygon = factory.CreatePolygon(shell, holes.ToArray());
+                Geometry triangles = ConstrainedDelaunayTriangulator.Triangulate(polygon);
+
+                float z = (float)surface3DHelperData_0.ZValue;
+                List<Vector3> positions = new();
+                Dictionary<(double X, double Y), int> vertexIndices = new();
+                List<int> indices = new(triangles.NumGeometries * 3);
+                for (int i = 0; i < triangles.NumGeometries; i++)
                 {
-                    polygon.Segments.Add(new Segment(polygon.Points[i], polygon.Points[i + 1], boundary));
-                }
-                polygon.Segments.Add(new Segment(polygon.Points[points.Count - 1], polygon.Points[0], boundary));
-                method_0(polygon, surface3DHelperData_0);
-                GenericMesher genericMesher = new();
-                IMesh mesh = genericMesher.Triangulate(polygon);
-                List<Vector3> positions = new(mesh.Vertices.Count);
-                foreach (Vertex vertex in mesh.Vertices)
-                {
-                    positions.Add(new Vector3((float)vertex.X, (float)vertex.Y, (float)surface3DHelperData_0.ZValue));
-                }
-                List<int> indices = new(mesh.Triangles.Count * 3);
-                foreach (TriangleNet.Topology.Triangle triangle in mesh.Triangles)
-                {
-                    indices.Add(triangle.GetVertexID(0));
-                    indices.Add(triangle.GetVertexID(1));
-                    indices.Add(triangle.GetVertexID(2));
+                    Coordinate[] corners = triangles.GetGeometryN(i).Coordinates;
+                    if (Orientation.Index(corners[0], corners[1], corners[2]) == OrientationIndex.Clockwise)
+                    {
+                        (corners[1], corners[2]) = (corners[2], corners[1]);
+                    }
+                    for (int corner = 0; corner < 3; corner++)
+                    {
+                        (double X, double Y) key = (corners[corner].X, corners[corner].Y);
+                        if (!vertexIndices.TryGetValue(key, out int index))
+                        {
+                            index = positions.Count;
+                            vertexIndices.Add(key, index);
+                            positions.Add(new Vector3((float)key.X, (float)key.Y, z));
+                        }
+                        indices.Add(index);
+                    }
                 }
                 return new SceneMesh(positions.ToArray(), [], indices.ToArray());
             }
@@ -167,39 +179,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        private void method_0(Polygon polygon_0, Surface3DHelperData surface3DHelperData_0)
+        private static LinearRing CreateRing(GeometryFactory factory, List<Point> points)
         {
-            int num = surface3DHelperData_0.OuterSurface.Points.Count;
-            int num2 = 1;
-            foreach (Surface innerSurface in surface3DHelperData_0.InnerSurfaces)
+            Coordinate[] coordinates = new Coordinate[points.Count + 1];
+            for (int i = 0; i < points.Count; i++)
             {
-                List<Point> points = innerSurface.Points;
-                if (points.Count != 0)
-                {
-                    method_1(polygon_0, num, points, num2);
-                    num += points.Count;
-                    num2++;
-                    continue;
-                }
-                break;
+                coordinates[i] = new Coordinate(points[i].X, points[i].Y);
             }
+            coordinates[points.Count] = coordinates[0].Copy();
+            return factory.CreateLinearRing(coordinates);
         }
-
-        private void method_1(Polygon polygon_0, int int_0, List<Point> list_0, int int_1)
-        {
-            foreach (Point item in list_0)
-            {
-                polygon_0.Add(new Vertex(item.X, item.Y));
-            }
-            int num = int_0 + list_0.Count - 1;
-            for (int i = int_0; i < num; i++)
-            {
-                polygon_0.Segments.Add(new Segment(polygon_0.Points[i], polygon_0.Points[i + 1], int_1));
-            }
-            polygon_0.Segments.Add(new Segment(polygon_0.Points[num], polygon_0.Points[int_0], int_1));
-            Point anyPointInside = GeometryHelper.GetAnyPointInside(list_0.ToList());
-            polygon_0.Holes.Add(new TriangleNet.Geometry.Point(anyPointInside.X, anyPointInside.Y));
-        }
-
     }
 }

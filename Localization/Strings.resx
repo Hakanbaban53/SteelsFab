@@ -556,6 +556,9 @@ On Windows 7, Service Pack 1 and the Platform Update are required.</value>
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Bevel toolpaths are overlapping.</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>The bottom bevel offset is too small. Bottom height × tan(bottom angle) must be at least {0}.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>CAD/CAM drawings (*.CCA)|*.CCA</value>
   </data>
@@ -1604,6 +1607,9 @@ Check largest shape size out of list of shapes selected for nesting!</value>
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Bevel toolpaths are overlapping.</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>The top bevel offset is too small. Top height × tan(top angle) must be at least {0}.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>Transparency</value>

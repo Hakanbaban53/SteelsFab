@@ -250,6 +250,9 @@ System Windows 7 wymaga dodatku Service Pack 1 i aktualizacji platformy.</value>
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Ścieżki narzędzia stożkowe są nakładających.</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Przesunięcie dolnego ukosu jest zbyt małe. Wysokość dolna × tan(kąt dolny) musi wynosić co najmniej {0}.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>Rysunki CAD/CAM (*.CCA)|*.CCA</value>
   </data>
@@ -1280,6 +1283,9 @@ Sprawdź największy rozmiar kształt z listy kształtów wybranych do gniazdowa
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>Ścieżki narzędzia stożkowe są nakładających.</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>Przesunięcie górnego ukosu jest zbyt małe. Wysokość górna × tan(kąt górny) musi wynosić co najmniej {0}.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>Przezroczystość</value>

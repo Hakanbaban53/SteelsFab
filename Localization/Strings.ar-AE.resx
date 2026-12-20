@@ -253,6 +253,9 @@
   <data name="Messages.BOTTOM_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>.مسارات أداة شطبة ومتداخلة</value>
   </data>
+  <data name="Messages.BOTTOM_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>إزاحة الشطبة السفلية صغيرة جدًا. يجب أن يكون الارتفاع السفلي × tan(الزاوية السفلية) {0} على الأقل.</value>
+  </data>
   <data name="Messages.CAD_CAM_FILE_FILTER" xml:space="preserve">
     <value>رسومات CAD/CAM (*.CCA)|*.CCA</value>
   </data>
@@ -1277,6 +1280,9 @@ English to Arabic translation
   </data>
   <data name="Messages.TOP_BEVEL_IS_NOT_POSSIBLE_FOR_GIVEN_PARAMETERS" xml:space="preserve">
     <value>.مسارات أداة شطبة ومتداخلة</value>
+  </data>
+  <data name="Messages.TOP_BEVEL_OFFSET_TOO_SMALL" xml:space="preserve">
+    <value>إزاحة الشطبة العلوية صغيرة جدًا. يجب أن يكون الارتفاع العلوي × tan(الزاوية العلوية) {0} على الأقل.</value>
   </data>
   <data name="Messages.TRANSPARENCY" xml:space="preserve">
     <value>شفافية</value>
