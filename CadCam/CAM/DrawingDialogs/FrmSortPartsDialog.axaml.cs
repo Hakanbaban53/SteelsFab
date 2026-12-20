@@ -2033,22 +2033,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private bool method_60(Grid grid_0, Grid grid_1)
         {
-            if (!method_56(grid_0))
-            {
-                return false;
-            }
-            return method_56(grid_1) && grid_0.Name != grid_1.Name;
+            return !method_56(grid_0) ? false : method_56(grid_1) && grid_0.Name != grid_1.Name;
         }
 
         private static Tuple<Grid, Border, UcPartPreview> method_63(Grid grid_0)
         {
-            if (grid_0 != null && !method_59(grid_0))
-            {
-                return grid_0.Children[0] is not Border border
+            return grid_0 != null && !method_59(grid_0)
+                ? grid_0.Children[0] is not Border border
                     ? null
-                    : border.Child is not UcPartPreview item ? null : Tuple.Create(grid_0, border, item);
-            }
-            return null;
+                    : border.Child is not UcPartPreview item ? null : Tuple.Create(grid_0, border, item)
+                : null;
         }
 
         private void method_64()

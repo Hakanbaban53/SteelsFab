@@ -1381,11 +1381,9 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return smethod_5(objectForCorrectContour_1, objectForCorrectContour_0);
             }
-            if (objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc)
-            {
-                return smethod_6(objectForCorrectContour_0, objectForCorrectContour_1);
-            }
-            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
+            return objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.PolyLine && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc
+                ? smethod_6(objectForCorrectContour_0, objectForCorrectContour_1)
+                : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.PolyLine
                 ? smethod_6(objectForCorrectContour_1, objectForCorrectContour_0)
                 : objectForCorrectContour_0.Shape.ObjectType == CommonEnums.eShape.Arc && objectForCorrectContour_1.Shape.ObjectType == CommonEnums.eShape.Arc && smethod_4(objectForCorrectContour_0, objectForCorrectContour_1);
         }

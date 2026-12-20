@@ -292,12 +292,9 @@ namespace SteelsCAM.Data.Storage
                 return cell.GetInt64();
             }
 
-            if (type == typeof(double))
-            {
-                return cell.GetDouble();
-            }
-
-            return type == typeof(bool) ? cell.GetBoolean() : type == typeof(string) ? cell.GetString() : cell.Deserialize(type);
+            return type == typeof(double)
+                ? cell.GetDouble()
+                : type == typeof(bool) ? cell.GetBoolean() : type == typeof(string) ? cell.GetString() : cell.Deserialize(type);
         }
 
         private sealed class ChangeDocument

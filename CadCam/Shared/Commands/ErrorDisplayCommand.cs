@@ -1139,13 +1139,11 @@ namespace SteelsCAM.CadCam.Command
                     {
                         LineParameter lineParam3 = (idrawObject_1 as LineTool).LineParam;
                         UnitPoint unitPoint_3 = UnitPoint.Empty;
-                        if (!LineHelper.LinesIntersect(lineParam2.StartPoint, lineParam2.EndPoint, lineParam3.StartPoint, lineParam3.EndPoint, ref unitPoint_3, bool0: true, bool1: true))
-                        {
-                            return LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.StartPoint, double_4)
+                        return !LineHelper.LinesIntersect(lineParam2.StartPoint, lineParam2.EndPoint, lineParam3.StartPoint, lineParam3.EndPoint, ref unitPoint_3, bool0: true, bool1: true)
+                            ? LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.StartPoint, double_4)
                                 ? lineParam2.StartPoint
-                                : LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.EndPoint, double_4) ? lineParam2.EndPoint : UnitPoint.Empty;
-                        }
-                        return unitPoint_3;
+                                : LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.EndPoint, double_4) ? lineParam2.EndPoint : UnitPoint.Empty
+                            : unitPoint_3;
                     }
                     if (idrawObject_1 is CurveTool)
                     {

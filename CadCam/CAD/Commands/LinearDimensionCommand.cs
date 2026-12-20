@@ -335,11 +335,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 flag2 = unitPoint_4.Y.GreaterThanInP4(unitPoint_6.Y) && unitPoint_4.Y.LessThanInP4(unitPoint_5.Y);
             }
-            if (dimensionType_0 == CommonEnums.DimensionType.Horizontal && flag)
-            {
-                return CommonEnums.DimensionType.Horizontal;
-            }
-            return dimensionType_0 == CommonEnums.DimensionType.Vertical && flag2
+            return dimensionType_0 == CommonEnums.DimensionType.Horizontal && flag
+                ? CommonEnums.DimensionType.Horizontal
+                : dimensionType_0 == CommonEnums.DimensionType.Vertical && flag2
                 ? CommonEnums.DimensionType.Vertical
                 : flag ? CommonEnums.DimensionType.Horizontal : CommonEnums.DimensionType.Vertical;
         }

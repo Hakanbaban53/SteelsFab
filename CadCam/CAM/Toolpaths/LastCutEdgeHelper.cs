@@ -176,11 +176,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (idrawObject0.ObjectType is not CommonEnums.eShape.Circle and not CommonEnums.eShape.Ellipse)
-            {
-                return idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || MicroJointHelper.IsMicroJointUsedForBevel(idrawObject0);
-            }
-            return false;
+            return idrawObject0.ObjectType is not CommonEnums.eShape.Circle and not CommonEnums.eShape.Ellipse
+                ? idrawObject0.OperationMode.Mode == CommonEnums.eOperationMode.Cutting || MicroJointHelper.IsMicroJointUsedForBevel(idrawObject0)
+                : false;
         }
 
         public static bool ApplyMultipleLastCut(LeadPoint leadPoint0, IDrawObject idrawObject0, CloseShapeTool closeShapeTool0, ref MultipleLastCutEdgeClickOrder multipleLastCutEdgeClickOrder0)

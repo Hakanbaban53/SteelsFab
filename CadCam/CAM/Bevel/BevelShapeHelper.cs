@@ -35,20 +35,16 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool HasAnyBevelCloseShape(CAMShapeTool camshapeTool0)
         {
-            if (camshapeTool0 == null)
-            {
-                return false;
-            }
-            return HasBevelCloseShape(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShape(camshapeTool0, BevelCuttingType.Bottom);
+            return camshapeTool0 == null
+                ? false
+                : HasBevelCloseShape(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShape(camshapeTool0, BevelCuttingType.Bottom);
         }
 
         public static bool HasAnyBevelCloseShapeForCommonCut(CAMShapeTool camshapeTool0)
         {
-            if (camshapeTool0 == null)
-            {
-                return false;
-            }
-            return HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Bottom);
+            return camshapeTool0 == null
+                ? false
+                : HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Top) || HasBevelCloseShapeForCommonCut(camshapeTool0, BevelCuttingType.Bottom);
         }
 
         public static bool HasBevelCloseShape(CAMShapeTool camshapeTool0, BevelCuttingType bevelCuttingType0)
@@ -678,11 +674,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static double smethod_11(IDrawObject idrawObject_0)
         {
-            if (!LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_0))
-            {
-                return 0.0;
-            }
-            return idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
+            return !LeadPoint.IsSideAndBevelTransitionApplicable(idrawObject_0)
+                ? 0.0
+                : idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
                 ? idrawObject_0.ShapeParam.Bevel.BottomOffsetValue
                 : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0 ? idrawObject_0.ShapeParam.Bevel.TopOffsetValue : 0.0;
         }
@@ -1302,20 +1296,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight)
-            {
-                return true;
-            }
-            return ibevel0.BottomAngle != 0.0 && ibevel1.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight != 0.0 && ibevel1.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.SideHeight == ibevel1.SideHeight || ibevel0.TopAngle != 0.0 && ibevel1.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.TopHeight != 0.0 && ibevel1.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight;
+            return ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight
+                ? true
+                : ibevel0.BottomAngle != 0.0 && ibevel1.BottomAngle != 0.0 && ibevel0.BottomAngle == ibevel1.BottomAngle && ibevel0.BottomHeight != 0.0 && ibevel1.BottomHeight != 0.0 && ibevel0.BottomHeight == ibevel1.BottomHeight && ibevel0.SideHeight == ibevel1.SideHeight || ibevel0.TopAngle != 0.0 && ibevel1.TopAngle != 0.0 && ibevel0.TopAngle == ibevel1.TopAngle && ibevel0.TopHeight != 0.0 && ibevel1.TopHeight != 0.0 && ibevel0.TopHeight == ibevel1.TopHeight && ibevel0.SideHeight == ibevel1.SideHeight;
         }
 
         private static bool smethod_28(IBevel ibevel_0)
         {
-            if (ibevel_0 == null)
-            {
-                return false;
-            }
-            return ibevel_0.TopHeight > 0.0 || ibevel_0.BottomHeight > 0.0;
+            return ibevel_0 == null ? false : ibevel_0.TopHeight > 0.0 || ibevel_0.BottomHeight > 0.0;
         }
 
         public static bool IsValidPart(CAMShapeTool camshapeTool0, CAMShapeTool camshapeTool1, bool bool1)

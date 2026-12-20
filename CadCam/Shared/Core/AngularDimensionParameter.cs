@@ -824,11 +824,9 @@ namespace SteelsCAM.CadCam
             {
                 return startPoint1;
             }
-            if (startPoint1.EqualsInPrecision4(endPoint2))
-            {
-                return startPoint1;
-            }
-            return endPoint1.EqualsInPrecision4(startPoint2)
+            return startPoint1.EqualsInPrecision4(endPoint2)
+                ? startPoint1
+                : endPoint1.EqualsInPrecision4(startPoint2)
                 ? endPoint1
                 : endPoint1.EqualsInPrecision4(endPoint2)
                 ? endPoint1
@@ -852,17 +850,15 @@ namespace SteelsCAM.CadCam
 
         private static IDrawObject GetDimensionLine(bool isOppositeLine, int lineNumber, double dimensionCurveRadius, UnitPoint targetPoint, UnitPoint intersectionPoint, UnitPoint startPoint1, UnitPoint endPoint1, UnitPoint startPoint2, UnitPoint endPoint2)
         {
-            if (isOppositeLine)
-            {
-                return lineNumber == 1
+            return isOppositeLine
+                ? lineNumber == 1
                     ? LineHelper.IsPointInLine(startPoint1, endPoint1, intersectionPoint, 0.0)
                         ? LineTool.GetLine(new LineParameter(startPoint1, targetPoint))
                         : LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint))
                     : LineHelper.IsPointInLine(startPoint2, endPoint2, intersectionPoint, 0.0)
                     ? LineTool.GetLine(new LineParameter(startPoint2, targetPoint))
-                    : LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint));
-            }
-            return lineNumber == 1
+                    : LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint))
+                : lineNumber == 1
                 ? dimensionCurveRadius < PointHelper.Distance(intersectionPoint, startPoint1)
                     ? LineTool.GetLine(new LineParameter(intersectionPoint, targetPoint))
                     : LineTool.GetLine(new LineParameter(endPoint1, targetPoint))

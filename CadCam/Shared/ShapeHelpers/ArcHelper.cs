@@ -196,11 +196,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             angle = angle.RoundToSmallPrecision() % 360.0;
             double num = arc.StartAngle % 360.0;
             double num2 = arc.EndAngle % 360.0;
-            if (num > num2)
-            {
-                return angle.GreaterOrEqualsInPrecision(num, tolerance) && angle.LessOrEqualsInPrecision(360.0, tolerance) || angle.GreaterOrEqualsInPrecision(0.0, tolerance) && angle.LessOrEqualsInPrecision(num2, tolerance);
-            }
-            return angle.GreaterOrEqualsInPrecision(num, tolerance) && angle.LessOrEqualsInPrecision(num2, tolerance);
+            return num > num2
+                ? angle.GreaterOrEqualsInPrecision(num, tolerance) && angle.LessOrEqualsInPrecision(360.0, tolerance) || angle.GreaterOrEqualsInPrecision(0.0, tolerance) && angle.LessOrEqualsInPrecision(num2, tolerance)
+                : angle.GreaterOrEqualsInPrecision(num, tolerance) && angle.LessOrEqualsInPrecision(num2, tolerance);
         }
 
         public static bool IsAngleOnCurve(CurveTool curveTool0, double double0, double double1)
@@ -219,11 +217,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double double_2 = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(first.CenterPoint, iP1, 0.0));
             double startAngle = first.StartAngle;
             double endAngle = first.EndAngle;
-            if (endAngle > 360.0)
-            {
-                return double_2.GreaterOrEqualsInPrecision4(startAngle) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(endAngle - 360.0);
-            }
-            return double_2.GreaterOrEqualsInPrecision4(startAngle) && double_2.LessOrEqualsInPrecision4(endAngle);
+            return endAngle > 360.0
+                ? double_2.GreaterOrEqualsInPrecision4(startAngle) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(endAngle - 360.0)
+                : double_2.GreaterOrEqualsInPrecision4(startAngle) && double_2.LessOrEqualsInPrecision4(endAngle);
         }
 
         public static bool IsPointOnCurve(CurveParameter first, UnitPoint iP1)
@@ -238,19 +234,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num2 = first.EndAngle % 360.0;
             if (first.Direction == CommonEnums.eArc3PDirection.kCCW)
             {
-                if (num > num2)
-                {
-                    return double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num2);
-                }
-                return double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(num2);
+                return num > num2
+                    ? double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num2)
+                    : double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(num2);
             }
             if (first.Direction == CommonEnums.eArc3PDirection.kCW)
             {
-                if (num > num2)
-                {
-                    return double_2.LessOrEqualsInPrecision4(num) && double_2.GreaterOrEqualsInPrecision4(num2);
-                }
-                return double_2.GreaterOrEqualsInPrecision4(num2) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num);
+                return num > num2
+                    ? double_2.LessOrEqualsInPrecision4(num) && double_2.GreaterOrEqualsInPrecision4(num2)
+                    : double_2.GreaterOrEqualsInPrecision4(num2) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num);
             }
             return false;
         }
@@ -268,19 +260,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num2 = first.EndAngle % 360.0;
             if (first.Direction == CommonEnums.eArc3PDirection.kCCW)
             {
-                if (num > num2)
-                {
-                    return double_2.GreaterOrEqualsInPrecision(num, tolerance) && double_2.LessOrEqualsInPrecision(360.0, tolerance) || double_2.GreaterOrEqualsInPrecision(0.0, tolerance) && double_2.LessOrEqualsInPrecision(num2, tolerance);
-                }
-                return double_2.GreaterOrEqualsInPrecision(num, tolerance) && double_2.LessOrEqualsInPrecision(num2, tolerance);
+                return num > num2
+                    ? double_2.GreaterOrEqualsInPrecision(num, tolerance) && double_2.LessOrEqualsInPrecision(360.0, tolerance) || double_2.GreaterOrEqualsInPrecision(0.0, tolerance) && double_2.LessOrEqualsInPrecision(num2, tolerance)
+                    : double_2.GreaterOrEqualsInPrecision(num, tolerance) && double_2.LessOrEqualsInPrecision(num2, tolerance);
             }
             if (first.Direction == CommonEnums.eArc3PDirection.kCW)
             {
-                if (num > num2)
-                {
-                    return double_2.LessOrEqualsInPrecision(num, tolerance) && double_2.GreaterOrEqualsInPrecision(num2, tolerance);
-                }
-                return double_2.GreaterOrEqualsInPrecision(num2, tolerance) && double_2.LessOrEqualsInPrecision(360.0, tolerance) || double_2.GreaterOrEqualsInPrecision(0.0, tolerance) && double_2.LessOrEqualsInPrecision(num, tolerance);
+                return num > num2
+                    ? double_2.LessOrEqualsInPrecision(num, tolerance) && double_2.GreaterOrEqualsInPrecision(num2, tolerance)
+                    : double_2.GreaterOrEqualsInPrecision(num2, tolerance) && double_2.LessOrEqualsInPrecision(360.0, tolerance) || double_2.GreaterOrEqualsInPrecision(0.0, tolerance) && double_2.LessOrEqualsInPrecision(num, tolerance);
             }
             return false;
         }
@@ -297,19 +285,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num2 = first.EndAngle % 360.0;
             if (first.Direction == CommonEnums.eArc3PDirection.kCCW)
             {
-                if (num > num2)
-                {
-                    return double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num2);
-                }
-                return double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(num2);
+                return num > num2
+                    ? double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num2)
+                    : double_2.GreaterOrEqualsInPrecision4(num) && double_2.LessOrEqualsInPrecision4(num2);
             }
             if (first.Direction == CommonEnums.eArc3PDirection.kCW)
             {
-                if (num > num2)
-                {
-                    return double_2.LessOrEqualsInPrecision4(num) && double_2.GreaterOrEqualsInPrecision4(num2);
-                }
-                return double_2.GreaterOrEqualsInPrecision4(num2) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num);
+                return num > num2
+                    ? double_2.LessOrEqualsInPrecision4(num) && double_2.GreaterOrEqualsInPrecision4(num2)
+                    : double_2.GreaterOrEqualsInPrecision4(num2) && double_2.LessOrEqualsInPrecision4(360.0) || double_2.GreaterOrEqualsInPrecision4(0.0) && double_2.LessOrEqualsInPrecision4(num);
             }
             return false;
         }

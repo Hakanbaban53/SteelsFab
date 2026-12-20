@@ -64,11 +64,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static CommonEnums.PointDirection GetDirection(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2)
         {
             double num = ((unitPoint1.Y - unitPoint0.Y) * (unitPoint2.X - unitPoint1.X)) - ((unitPoint2.Y - unitPoint1.Y) * (unitPoint1.X - unitPoint0.X));
-            if (num == 0.0)
-            {
-                return CommonEnums.PointDirection.Collinear;
-            }
-            return num > 0.0 ? CommonEnums.PointDirection.CW : num < 0.0 ? CommonEnums.PointDirection.CCW : CommonEnums.PointDirection.Collinear;
+            return num == 0.0
+                ? CommonEnums.PointDirection.Collinear
+                : num > 0.0 ? CommonEnums.PointDirection.CW : num < 0.0 ? CommonEnums.PointDirection.CCW : CommonEnums.PointDirection.Collinear;
         }
 
         public static void SwapPoints(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1)

@@ -4668,11 +4668,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 list = closeShapeTool_0.LineCurvesLight;
             }
-            if (bool_0 && bool_1)
-            {
-                return IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0) || IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0);
-            }
-            return bool_0 && !bool_1
+            return bool_0 && bool_1
+                ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0) || IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0)
+                : bool_0 && !bool_1
                 ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0)
                 : !bool_0 && bool_1 && IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_0);
         }
@@ -4688,11 +4686,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 list = closeShapeTool_0.LineCurvesLight;
             }
-            if (bool_0 && bool_1)
-            {
-                return IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0) || IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1);
-            }
-            return bool_0 && !bool_1
+            return bool_0 && bool_1
+                ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0) || IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1)
+                : bool_0 && !bool_1
                 ? IsLeadIntersectWithShape(ishapeParameter_0, list, unitPoint_0)
                 : !bool_0 && bool_1 && IsLeadIntersectWithShape(ishapeParameter_1, list, unitPoint_1);
         }

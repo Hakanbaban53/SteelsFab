@@ -69,11 +69,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public bool Contains(double double0, double double1)
         {
-            if (double0 < Left)
-            {
-                return false;
-            }
-            return double1 >= Top && double0 <= Right && double1 <= Bottom;
+            return double0 < Left ? false : double1 >= Top && double0 <= Right && double1 <= Bottom;
         }
 
         public bool Contains(RectangleLight rectangleLight0)
@@ -83,11 +79,7 @@ namespace SteelsCAM.DrawingGeometry
 
         public bool Contains(ref double double0, ref double double1)
         {
-            if (double0 < Left)
-            {
-                return false;
-            }
-            return double1 >= Top && double0 <= Right && double1 <= Bottom;
+            return double0 < Left ? false : double1 >= Top && double0 <= Right && double1 <= Bottom;
         }
 
         public bool Contains(ref RectangleLight rectangleLight0)

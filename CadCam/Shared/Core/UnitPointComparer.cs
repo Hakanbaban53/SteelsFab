@@ -17,11 +17,7 @@ namespace SteelsCAM.CadCam
 
         public bool Equals(UnitPoint x, UnitPoint y)
         {
-            if (double_0 > 0.0)
-            {
-                return x.X.EqualsInPrecision(y.X, double_0) ? x.Y.EqualsInPrecision(y.Y, double_0) : x.IsEmpty && x.IsEmpty;
-            }
-            return x == y;
+            return double_0 > 0.0 ? x.X.EqualsInPrecision(y.X, double_0) ? x.Y.EqualsInPrecision(y.Y, double_0) : x.IsEmpty && x.IsEmpty : x == y;
         }
 
         public int GetHashCode(UnitPoint obj)

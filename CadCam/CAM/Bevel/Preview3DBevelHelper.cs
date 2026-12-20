@@ -1864,11 +1864,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return unitPoint_0;
             }
-            if (flag6)
-            {
-                return unitPoint_1;
-            }
-            return !flag && !flag2 ? !flag4 && !flag5 ? unitPoint_0 : unitPoint_1 : unitPoint_0;
+            return flag6 ? unitPoint_1 : !flag && !flag2 ? !flag4 && !flag5 ? unitPoint_0 : unitPoint_1 : unitPoint_0;
         }
 
         private static UnitPoint smethod_18(LineTool lineTool_0, CurveTool curveTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_4)
@@ -3134,11 +3130,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (!BevelOffset.ValidateBevelOffset(mCurrentCanvas, camshapeTool_1, bevelCuttingType_0, bool3: false))
-            {
-                return false;
-            }
-            return smethod_34(class1311_3) && smethod_40(mSideBevelCamShape, class1311_3, bevelCuttingType_0, ibevel_0);
+            return !BevelOffset.ValidateBevelOffset(mCurrentCanvas, camshapeTool_1, bevelCuttingType_0, bool3: false)
+                ? false
+                : smethod_34(class1311_3) && smethod_40(mSideBevelCamShape, class1311_3, bevelCuttingType_0, ibevel_0);
         }
 
         private static bool smethod_34(Class1311 class1311_3)

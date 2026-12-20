@@ -1777,11 +1777,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
 
         private bool method_28(CAMShapeTool camshapeTool_0)
         {
-            if ((camshapeTool_0.BoundingBox.Width > rectangleF_0.Height && camshapeTool_0.BoundingBox.Height > rectangleF_0.Height) || (camshapeTool_0.BoundingBox.Width > rectangleF_0.Width && !(camshapeTool_0.BoundingBox.Height <= rectangleF_0.Width)))
-            {
-                return false;
-            }
-            return (camshapeTool_0.BoundingBox.Width <= rectangleF_0.Height || camshapeTool_0.BoundingBox.Width <= rectangleF_0.Width) && (camshapeTool_0.BoundingBox.Height <= rectangleF_0.Height || !(camshapeTool_0.BoundingBox.Height > rectangleF_0.Width));
+            return (camshapeTool_0.BoundingBox.Width > rectangleF_0.Height && camshapeTool_0.BoundingBox.Height > rectangleF_0.Height) || (camshapeTool_0.BoundingBox.Width > rectangleF_0.Width && !(camshapeTool_0.BoundingBox.Height <= rectangleF_0.Width))
+                ? false
+                : (camshapeTool_0.BoundingBox.Width <= rectangleF_0.Height || camshapeTool_0.BoundingBox.Width <= rectangleF_0.Width) && (camshapeTool_0.BoundingBox.Height <= rectangleF_0.Height || !(camshapeTool_0.BoundingBox.Height > rectangleF_0.Width));
         }
 
         private static bool method_29(RectangleF rectangleF_2, CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_10)

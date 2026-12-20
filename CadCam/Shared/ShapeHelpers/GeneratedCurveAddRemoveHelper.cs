@@ -864,13 +864,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return false;
             }
-            if (idrawObject_0.ShapeParam.Bevel.SideHeight == 0.0)
-            {
-                return idrawObject_0.ShapeParam.Bevel.AppliedOn != 2 && (idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
+            return idrawObject_0.ShapeParam.Bevel.SideHeight == 0.0
+                ? idrawObject_0.ShapeParam.Bevel.AppliedOn != 2 && (idrawObject_0.ShapeParam.Bevel.TopHeight == 0.0
                     ? idrawObject_0.ShapeParam.Bevel.BottomHeight != 0.0
-                    : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0);
-            }
-            return false;
+                    : idrawObject_0.ShapeParam.Bevel.BottomHeight == 0.0)
+                : false;
         }
 
         public static void RemoveReplaceGeneratedCurves(BevelCuttingType bevelCuttingType0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1 = false)

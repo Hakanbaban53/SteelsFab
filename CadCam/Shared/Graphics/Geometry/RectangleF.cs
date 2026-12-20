@@ -126,11 +126,7 @@ namespace SteelsCAM.DrawingGeometry
         {
             double num = Math.Round(pointF0.X, 4);
             double num2 = Math.Round(pointF0.Y, 4);
-            if (num < Math.Round(Left, 4))
-            {
-                return false;
-            }
-            return num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
+            return num < Math.Round(Left, 4) ? false : num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
         public bool Contains(RectangleF rectangleF0)
@@ -168,11 +164,9 @@ namespace SteelsCAM.DrawingGeometry
         {
             if (!rectangleF0.Left.EqualsInPrecision(Left, double0) && !rectangleF0.Left.EqualsInPrecision(Right, double0))
             {
-                if (!rectangleF0.Right.EqualsInPrecision(Left, double0) && !rectangleF0.Right.EqualsInPrecision(Right, double0))
-                {
-                    return rectangleF0.Top.EqualsInPrecision(Top, double0) || rectangleF0.Top.EqualsInPrecision(Bottom, double0) || rectangleF0.Bottom.EqualsInPrecision(Top, double0) || rectangleF0.Bottom.EqualsInPrecision(Bottom, double0);
-                }
-                return true;
+                return !rectangleF0.Right.EqualsInPrecision(Left, double0) && !rectangleF0.Right.EqualsInPrecision(Right, double0)
+                    ? rectangleF0.Top.EqualsInPrecision(Top, double0) || rectangleF0.Top.EqualsInPrecision(Bottom, double0) || rectangleF0.Bottom.EqualsInPrecision(Top, double0) || rectangleF0.Bottom.EqualsInPrecision(Bottom, double0)
+                    : true;
             }
             return true;
         }

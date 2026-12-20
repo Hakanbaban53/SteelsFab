@@ -1840,11 +1840,7 @@ namespace SteelsCAM.CadCam
 
         public static bool CanDeleteLoopsFromCloseShape(CloseShapeTool closeShapeTool0)
         {
-            if (closeShapeTool0 == null)
-            {
-                return false;
-            }
-            return closeShapeTool0.IsOuterShape && HasLoops(closeShapeTool0);
+            return closeShapeTool0 == null ? false : closeShapeTool0.IsOuterShape && HasLoops(closeShapeTool0);
         }
 
         public static bool CanDeleteLoopsFromLeadPoint(SelectedLeadPoint selectedLeadPoint0)
@@ -1853,11 +1849,9 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (!(selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape)
-            {
-                return false;
-            }
-            return selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint
+            return !(selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape
+                ? false
+                : selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint
                 ? HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects)
                 : selectedLeadPoint0.LeadPoint is not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint ? HasLoops(selectedLeadPoint0.LeadPoint.DrawObjects)
                 : HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects);
@@ -1883,11 +1877,9 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (!(selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape)
-            {
-                return false;
-            }
-            return selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint
+            return !(selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape
+                ? false
+                : selectedLeadPoint0.LeadPoint is BevelCloseShapeLeadPoint
                 ? HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects)
                 : selectedLeadPoint0.LeadPoint is not LastCutCloseShapeLeadPoint and not MicroJointCloseShapeLeadPoint and not CutEdgeNotCutEdgeCloseShapeLeadPoint and not AutoOrderedCommonCutCloseShapeLeadPoint ? HasLoops(selectedLeadPoint0.LeadPoint.DrawObjects)
                 : HasLoops(selectedLeadPoint0.ChildLeadPoint.DrawObjects);
@@ -1897,11 +1889,9 @@ namespace SteelsCAM.CadCam
         {
             if (idrawObject_0 != null && idrawObject_1 != null)
             {
-                if (idrawObject_0.ShapeParam.IsReplacementObject && !idrawObject_1.ShapeParam.IsReplacementObject)
-                {
-                    return false;
-                }
-                return (idrawObject_0.ShapeParam.IsReplacementObject || !idrawObject_1.ShapeParam.IsReplacementObject) && idrawObject_0 != idrawObject_1;
+                return idrawObject_0.ShapeParam.IsReplacementObject && !idrawObject_1.ShapeParam.IsReplacementObject
+                    ? false
+                    : (idrawObject_0.ShapeParam.IsReplacementObject || !idrawObject_1.ShapeParam.IsReplacementObject) && idrawObject_0 != idrawObject_1;
             }
             return false;
         }
@@ -2671,13 +2661,11 @@ namespace SteelsCAM.CadCam
 
         public static UnitPoint GetConnectionPoint(List<IDrawObject> list0)
         {
-            if (list0 != null && list0.Count >= 3)
-            {
-                return list0.Count == 3
+            return list0 != null && list0.Count >= 3
+                ? list0.Count == 3
                     ? ShapeHelper.GetStartPoint(list0.First())
-                    : list0.Count == 5 ? ShapeHelper.GetStartPoint(list0[1]) : UnitPoint.Empty;
-            }
-            return UnitPoint.Empty;
+                    : list0.Count == 5 ? ShapeHelper.GetStartPoint(list0[1]) : UnitPoint.Empty
+                : UnitPoint.Empty;
         }
 
         public static void DeleteLoopCollectionFromParentLeadPoint(LeadPoint leadPoint0)

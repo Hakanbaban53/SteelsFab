@@ -379,15 +379,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     ? new UnitPoint(double0, Math.Min(double1, double3))
                     : new UnitPoint(double0, double5);
             }
-            if (double1 == double3)
-            {
-                return !bool0 && double0 < double4 && double2 < double4
+            return double1 == double3
+                ? !bool0 && double0 < double4 && double2 < double4
                     ? new UnitPoint(Math.Max(double0, double2), double1)
                     : !bool0 && double0 > double4 && double2 > double4
                     ? new UnitPoint(Math.Min(double0, double2), double1)
-                    : new UnitPoint(double4, double1);
-            }
-            return smethod_3(double0, double1, double2, double3, double4, double5, 0.0);
+                    : new UnitPoint(double4, double1)
+                : smethod_3(double0, double1, double2, double3, double4, double5, 0.0);
         }
 
         public static UnitPoint NearestPointOnLine(UnitPoint unitPoint0, UnitPoint unitPoint1, UnitPoint unitPoint2, bool bool0)
@@ -463,15 +461,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     ? new UnitPoint(double0, Math.Min(double1, double3))
                     : new UnitPoint(double0, double5);
             }
-            if (double1 == double3)
-            {
-                return !bool0 && double0 < double4 && double2 < double4
+            return double1 == double3
+                ? !bool0 && double0 < double4 && double2 < double4
                     ? new UnitPoint(Math.Max(double0, double2), double1)
                     : !bool0 && double0 > double4 && double2 > double4
                     ? new UnitPoint(Math.Min(double0, double2), double1)
-                    : new UnitPoint(double4, double1);
-            }
-            return smethod_4(double0, double1, double2, double3, double4, double5, 0.0);
+                    : new UnitPoint(double4, double1)
+                : smethod_4(double0, double1, double2, double3, double4, double5, 0.0);
         }
 
         public static UnitPoint NearestPointOnLineShortExtended(ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, ref UnitPoint unitPoint2, bool bool0)
@@ -730,11 +726,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return CommonEnums.LineOverLapType.Line2FullyInsideLine1;
             }
-            if ((!flag || !flag2) && flag3 && flag4)
-            {
-                return CommonEnums.LineOverLapType.Line1FullyInsideLine2;
-            }
-            return (!flag && !flag2) || (!flag3 && !flag4)
+            return (!flag || !flag2) && flag3 && flag4
+                ? CommonEnums.LineOverLapType.Line1FullyInsideLine2
+                : (!flag && !flag2) || (!flag3 && !flag4)
                 ? CommonEnums.LineOverLapType.NoOverlap
                 : !line1.StartPoint.IsConnected(line2.StartPoint, num) && !line1.StartPoint.IsConnected(line2.EndPoint, num) && !line1.EndPoint.IsConnected(line2.StartPoint, num) && !line1.EndPoint.IsConnected(line2.EndPoint, num)
                 ? CommonEnums.LineOverLapType.PartialOverlap

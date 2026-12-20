@@ -43,13 +43,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return "INVALID_PROPERTY_VALUE_MESSAGE";
             }
 
-            if ((property.Name is "Angle" or "StartAngle" or "EndAngle")
-                && !(Convert.ToSingle(value, CultureInfo.CurrentCulture) is >= 0f and <= 360f))
-            {
-                return "ANGLE_VALUE_MESSAGE";
-            }
-
-            return property.Name == "Sides" && value is int sides && sides is < 3 or > 360
+            return (property.Name is "Angle" or "StartAngle" or "EndAngle")
+                && !(Convert.ToSingle(value, CultureInfo.CurrentCulture) is >= 0f and <= 360f)
+                ? "ANGLE_VALUE_MESSAGE"
+                : property.Name == "Sides" && value is int sides && sides is < 3 or > 360
                 ? "SIDES_VALUE_MESSAGE"
                 : value is double distance && ((property.Name == "Radius" && distance < 0.0)
                 || (property.Attributes.Matches(new NonZeroPositiveDoubleIndicatorAttribute()) && distance <= 0.0))

@@ -219,11 +219,9 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     }
                 }
-                if (drawObject == null)
-                {
-                    return false;
-                }
-                return drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop && !smethod_13(drawObject) && smethod_15(drawObject);
+                return drawObject == null
+                    ? false
+                    : drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop && !smethod_13(drawObject) && smethod_15(drawObject);
             }
             return false;
         }

@@ -465,11 +465,9 @@ namespace SteelsCAM.CadCam.Command
                     }
                 }
             }
-            if (drawObject2 is LineTool && drawObject3 is LineTool)
-            {
-                return ExtendObjectForLineLine(drawObject2 as LineTool, drawObject3 as LineTool);
-            }
-            return drawObject2 is CurveTool && drawObject3 is LineTool
+            return drawObject2 is LineTool && drawObject3 is LineTool
+                ? ExtendObjectForLineLine(drawObject2 as LineTool, drawObject3 as LineTool)
+                : drawObject2 is CurveTool && drawObject3 is LineTool
                 ? ExtendObjectForCurveLine(drawObject2 as CurveTool, drawObject3 as LineTool)
                 : drawObject2 is LineTool && drawObject3 is CurveTool
                 ? ExtendObjectForLineCurve(drawObject2 as LineTool, drawObject3 as CurveTool)

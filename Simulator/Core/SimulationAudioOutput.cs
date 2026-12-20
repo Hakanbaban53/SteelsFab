@@ -18,12 +18,9 @@ namespace SteelsCAM.Simulator
                 return new WindowsOutput();
             }
 
-            if (OperatingSystem.IsMacOS())
-            {
-                return new MacOutput();
-            }
-
-            return OperatingSystem.IsAndroid() && AndroidOutputFactory is { } open
+            return OperatingSystem.IsMacOS()
+                ? new MacOutput()
+                : OperatingSystem.IsAndroid() && AndroidOutputFactory is { } open
                 ? open()
                 : OperatingSystem.IsLinux()
                 ? (SimulationAudioOutput)new PulseOutput()

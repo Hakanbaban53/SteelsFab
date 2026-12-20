@@ -94,11 +94,9 @@ namespace SteelsCAM.CadCam
             }
             double1 %= 360.0;
             double2 %= 360.0;
-            if (double1.EqualsInPrecision4(double2))
-            {
-                return true;
-            }
-            return double1.EqualsInPrecision4(360.0)
+            return double1.EqualsInPrecision4(double2)
+                ? true
+                : double1.EqualsInPrecision4(360.0)
                 ? 0.0.EqualsInPrecision4(double2)
                 : double2.EqualsInPrecision4(360.0) && 0.0.EqualsInPrecision4(double1);
         }

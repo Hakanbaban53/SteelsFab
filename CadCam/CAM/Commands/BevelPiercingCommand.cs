@@ -75,11 +75,9 @@ namespace SteelsCAM.CadCam.Command
                 return false;
             }
             IDrawObject drawObject = leadPoint_0.DrawObjects.FirstOrDefault();
-            if (drawObject != null && drawObject.ShapeParam.Bevel != null)
-            {
-                return (drawObject.ShapeParam.Bevel.TopAngle != 0.0 || drawObject.ShapeParam.Bevel.TopHeight != 0.0 || drawObject.ShapeParam.Bevel.BottomAngle != 0.0 || drawObject.ShapeParam.Bevel.BottomHeight != 0.0) && (leadPoint_0.Type != BevelCuttingType.Side || drawObject.ShapeParam.Bevel.SideHeight <= 0.0);
-            }
-            return false;
+            return drawObject != null && drawObject.ShapeParam.Bevel != null
+                ? (drawObject.ShapeParam.Bevel.TopAngle != 0.0 || drawObject.ShapeParam.Bevel.TopHeight != 0.0 || drawObject.ShapeParam.Bevel.BottomAngle != 0.0 || drawObject.ShapeParam.Bevel.BottomHeight != 0.0) && (leadPoint_0.Type != BevelCuttingType.Side || drawObject.ShapeParam.Bevel.SideHeight <= 0.0)
+                : false;
         }
     }
 }

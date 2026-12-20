@@ -107,12 +107,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return "OuterRadiusIsZero";
             }
 
-            if (inner.EqualsInPrecision4(0.0))
-            {
-                return "InnerRadiusIsZero";
-            }
-
-            return outer.EqualsInPrecision4(inner)
+            return inner.EqualsInPrecision4(0.0)
+                ? "InnerRadiusIsZero"
+                : outer.EqualsInPrecision4(inner)
                 ? "BothRadiusAreSame"
                 : inner.GreaterThanInP4(outer)
                 ? "InnerRadiusIsMore"

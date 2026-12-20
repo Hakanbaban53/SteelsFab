@@ -761,11 +761,9 @@ namespace SteelsCAM.CadCam.Command
 
         private static bool method_8(CommonEnums.eShape eShape_0, CommonEnums.eShape eShape_1)
         {
-            if (eShape_0 == eShape_1)
-            {
-                return true;
-            }
-            return eShape_0 == CommonEnums.eShape.Circle && eShape_1 == CommonEnums.eShape.Curve || eShape_0 == CommonEnums.eShape.Curve && eShape_1 == CommonEnums.eShape.Circle;
+            return eShape_0 == eShape_1
+                ? true
+                : eShape_0 == CommonEnums.eShape.Circle && eShape_1 == CommonEnums.eShape.Curve || eShape_0 == CommonEnums.eShape.Curve && eShape_1 == CommonEnums.eShape.Circle;
         }
 
         private void method_9(QuadrantDrawingObject quadrantDrawingObject_0)
@@ -1076,20 +1074,14 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_20(string string_4)
         {
-            if (string.IsNullOrEmpty(string_4))
-            {
-                return false;
-            }
-            return (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_4)) && (dictionary_1.IsNullOrEmpty() || !dictionary_1.ContainsKey(string_4));
+            return string.IsNullOrEmpty(string_4)
+                ? false
+                : (dictionary_0.IsNullOrEmpty() || !dictionary_0.ContainsKey(string_4)) && (dictionary_1.IsNullOrEmpty() || !dictionary_1.ContainsKey(string_4));
         }
 
         private bool method_21(string string_4)
         {
-            if (string.IsNullOrEmpty(string_4))
-            {
-                return false;
-            }
-            return dictionary_2.IsNullOrEmpty() || !dictionary_2.ContainsKey(string_4);
+            return string.IsNullOrEmpty(string_4) ? false : dictionary_2.IsNullOrEmpty() || !dictionary_2.ContainsKey(string_4);
         }
 
         private static Class1182 method_22(QuadrantDrawingObject quadrantDrawingObject_0, QuadrantDrawingObject quadrantDrawingObject_1)
@@ -1105,11 +1097,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_23()
         {
-            if (dictionary_0.Count > 0)
-            {
-                return true;
-            }
-            return dictionary_1.Count > 0 || dictionary_2.Count > 0;
+            return dictionary_0.Count > 0 ? true : dictionary_1.Count > 0 || dictionary_2.Count > 0;
         }
 
         private List<OverlapErrorTool> method_24()

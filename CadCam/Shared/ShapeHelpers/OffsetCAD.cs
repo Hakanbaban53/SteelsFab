@@ -661,11 +661,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return unitPoint_0;
             }
-            if (flag6)
-            {
-                return unitPoint_1;
-            }
-            return !flag && !flag2
+            return flag6
+                ? unitPoint_1
+                : !flag && !flag2
                 ? !flag4 && !flag5
                     ? (PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_0) < PointHelper.Distance(curveTool_0.CurveParam.EndPoint, unitPoint_1)) ? unitPoint_0 : unitPoint_1
                     : unitPoint_1

@@ -1177,11 +1177,9 @@ namespace SteelsCAM.CadCam.Command
                 }
                 List<UnitPoint> list = [.. from lineTool in source2.Where(lineTool =>
                 {
-                        if (!smethod_8(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_8(double_1, double_2, lineTool.LineParam.EndPoint.YWhole))
-                        {
-                            return lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2; }
-                    return true;
-                    })
+                        return !smethod_8(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_8(double_1, double_2, lineTool.LineParam.EndPoint.YWhole)
+                            ? lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2
+                            : true; })
                                         select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
                 if (list.Count > 0)
                 {
@@ -1354,11 +1352,9 @@ namespace SteelsCAM.CadCam.Command
                         {
                             return edge;
                         }
-                        if (num8.EqualsInPrecision4(num6))
-                        {
-                            return edge2;
-                        }
-                        return (Math.Round(num4, 3) % 180.0).EqualsInPrecision(0.0, 0.1)
+                        return num8.EqualsInPrecision4(num6)
+                            ? edge2
+                            : (Math.Round(num4, 3) % 180.0).EqualsInPrecision(0.0, 0.1)
                             ? edge
                             : (Math.Round(num5, 3) % 180.0).EqualsInPrecision(0.0, 0.1) ? edge2 : (num4 < num5) ? edge2 : edge;
                     });

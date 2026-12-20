@@ -1252,11 +1252,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return unitPoint0;
             }
-            if (flag6)
-            {
-                return unitPoint1;
-            }
-            return !flag && !flag2 ? !flag4 && !flag5 ? unitPoint0 : unitPoint1 : unitPoint0;
+            return flag6 ? unitPoint1 : !flag && !flag2 ? !flag4 && !flag5 ? unitPoint0 : unitPoint1 : unitPoint0;
         }
 
         public static UnitPoint FindOffsetCenterPoint(LineTool lineTool0, LineTool lineTool1, double double1, bool bool0, UnitPoint unitPoint0, CommonEnums.eArc3PDirection eArc3PDirection0)
@@ -4069,15 +4065,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     ? bevelCloseShapeLeadPoint.BevelLeadPoints.First().LeadInPoint
                     : empty;
             }
-            if (leadPoint_0 is MicroJointCloseShapeLeadPoint)
-            {
-                return leadPoint_0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
+            return leadPoint_0 is MicroJointCloseShapeLeadPoint
+                ? leadPoint_0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
                     ? empty
                     : microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0
                     ? microJointCloseShapeLeadPoint.MicroJointLeadPoints.First().LeadInPoint
-                    : empty;
-            }
-            return leadPoint_0.LeadInPoint;
+                    : empty
+                : leadPoint_0.LeadInPoint;
         }
 
         public static UnitPoint GetLeadOutPoint(LeadPoint leadPoint0)
@@ -4091,15 +4085,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     ? bevelCloseShapeLeadPoint.BevelLeadPoints.Last().LeadOutPoint
                     : empty;
             }
-            if (leadPoint0 is MicroJointCloseShapeLeadPoint)
-            {
-                return leadPoint0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
+            return leadPoint0 is MicroJointCloseShapeLeadPoint
+                ? leadPoint0 is not MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint
                     ? empty
                     : microJointCloseShapeLeadPoint.MicroJointLeadPoints != null && microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count != 0
                     ? microJointCloseShapeLeadPoint.MicroJointLeadPoints.Last().LeadOutPoint
-                    : empty;
-            }
-            return leadPoint0.LeadOutPoint;
+                    : empty
+                : leadPoint0.LeadOutPoint;
         }
 
         private static UnitPoint smethod_31(LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, bool bool_0, bool bool_1, bool bool_2)
@@ -9552,11 +9544,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             bool flag = list_0.Exists(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line);
             bool flag2 = false;
             flag2 = (!bool_0) ? list_0.Exists(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Curve) : list_0.Exists(idrawObject_0 => !idrawObject_0.ShapeParam.IsGeneratedObject() && (idrawObject_0.ObjectType == CommonEnums.eShape.Arc || idrawObject_0.ObjectType == CommonEnums.eShape.Arc2 || idrawObject_0.ObjectType == CommonEnums.eShape.Arc3 || idrawObject_0.ObjectType == CommonEnums.eShape.Curve));
-            if (flag && flag2)
-            {
-                return CommonEnums.DrawingObjectCollectionType.LinesAndArcs;
-            }
-            return flag && !flag2
+            return flag && flag2
+                ? CommonEnums.DrawingObjectCollectionType.LinesAndArcs
+                : flag && !flag2
                 ? CommonEnums.DrawingObjectCollectionType.OnlyLines
                 : !flag && flag2 ? CommonEnums.DrawingObjectCollectionType.OnlyArcs : CommonEnums.DrawingObjectCollectionType.None;
         }

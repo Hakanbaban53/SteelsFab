@@ -1563,11 +1563,9 @@ namespace SteelsCAM.CadCam.Command
                 }
                 List<UnitPoint> list = [.. from lineTool in source2.Where(lineTool =>
                 {
-                        if (!smethod_11(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_11(double_1, double_2, lineTool.LineParam.EndPoint.YWhole))
-                        {
-                            return lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2; }
-                    return true;
-                    })
+                        return !smethod_11(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_11(double_1, double_2, lineTool.LineParam.EndPoint.YWhole)
+                            ? lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2
+                            : true; })
                                         select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
                 if (list.Count > 0)
                 {
@@ -1615,11 +1613,9 @@ namespace SteelsCAM.CadCam.Command
                 }
                 List<UnitPoint> list = [.. from lineTool in source.Where(lineTool =>
                 {
-                        if (!smethod_11(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_11(double_1, double_2, lineTool.LineParam.EndPoint.YWhole))
-                        {
-                            return lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2; }
-                    return true;
-                    })
+                        return !smethod_11(double_1, double_2, lineTool.LineParam.StartPoint.YWhole) && !smethod_11(double_1, double_2, lineTool.LineParam.EndPoint.YWhole)
+                            ? lineTool.LineParam.StartPoint.YWhole <= double_1 && !(lineTool.LineParam.EndPoint.YWhole < double_2) || lineTool.LineParam.EndPoint.YWhole <= double_1 && lineTool.LineParam.StartPoint.YWhole >= double_2
+                            : true; })
                                         select LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint)];
                 if (list.Count > 0)
                 {
@@ -1752,11 +1748,9 @@ namespace SteelsCAM.CadCam.Command
             camshapeTool_1 ??= camshapeTool_0;
             double num = MousePoint.XWhole - camshapeTool_1.CurrentLocation.X;
             double num2 = MousePoint.YWhole - camshapeTool_1.CurrentLocation.Y;
-            if (num > 0.0 && num2 > 0.0)
-            {
-                return new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * camshapeTool_1.BoundingBox.Height), rectangleF_0.Width, camshapeTool_1.BoundingBox.Height);
-            }
-            return num > 0.0 && num2 < 0.0
+            return num > 0.0 && num2 > 0.0
+                ? new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * camshapeTool_1.BoundingBox.Height), rectangleF_0.Width, camshapeTool_1.BoundingBox.Height)
+                : num > 0.0 && num2 < 0.0
                 ? new RectangleF(rectangleF_0.Left, camshapeTool_1.BoundingBox.Top - (int_8 * camshapeTool_1.BoundingBox.Height), rectangleF_0.Width, camshapeTool_1.BoundingBox.Height)
                 : num < 0.0 && num2 > 0.0
                 ? new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * camshapeTool_1.BoundingBox.Height), rectangleF_0.Width, camshapeTool_1.BoundingBox.Height)
@@ -1768,11 +1762,9 @@ namespace SteelsCAM.CadCam.Command
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0);
             double num = MousePoint.XWhole - boundingRectangle.X;
             double num2 = MousePoint.YWhole - boundingRectangle.Y;
-            if (num > 0.0 && num2 > 0.0)
-            {
-                return new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height);
-            }
-            return num > 0.0 && num2 < 0.0
+            return num > 0.0 && num2 > 0.0
+                ? new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height)
+                : num > 0.0 && num2 < 0.0
                 ? new RectangleF(rectangleF_0.Left, boundingRectangle.Top - (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height)
                 : num < 0.0 && num2 > 0.0
                 ? new RectangleF(rectangleF_0.Left, rectangleF_0.Top + (int_8 * boundingRectangle.Height), rectangleF_0.Width, boundingRectangle.Height)

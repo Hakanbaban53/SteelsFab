@@ -63,11 +63,9 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            if (idrawObject_0.ObjectType is not CommonEnums.eShape.Line and not CommonEnums.eShape.Arc and not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3 and not CommonEnums.eShape.Curve and not CommonEnums.eShape.Circle)
-            {
-                return false;
-            }
-            return idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore && !idrawObject_0.ShapeParam.IsGenerated;
+            return idrawObject_0.ObjectType is not CommonEnums.eShape.Line and not CommonEnums.eShape.Arc and not CommonEnums.eShape.Arc2 and not CommonEnums.eShape.Arc3 and not CommonEnums.eShape.Curve and not CommonEnums.eShape.Circle
+                ? false
+                : idrawObject_0.OperationMode.Mode is CommonEnums.eOperationMode.Cutting or CommonEnums.eOperationMode.CommonCutConsider or CommonEnums.eOperationMode.CommoncutIgnore && !idrawObject_0.ShapeParam.IsGenerated;
         }
 
         internal static bool smethod_1(CloseShapeTool closeShapeTool_0)

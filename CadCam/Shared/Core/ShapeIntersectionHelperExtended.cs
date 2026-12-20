@@ -220,13 +220,11 @@ namespace SteelsCAM.CadCam
                     ? upperPointY - point.YWhole
                     : 0.0;
             }
-            if (IsPointOnCurveExtended(curve, ref point, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point, ref tolerance))
-            {
-                return IsPointOnCurveExtended(curve, ref point2, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point2, ref tolerance)
+            return IsPointOnCurveExtended(curve, ref point, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point, ref tolerance)
+                ? IsPointOnCurveExtended(curve, ref point2, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point2, ref tolerance)
                     ? !(point.YWhole < point2.YWhole) ? upperPointY - point2.YWhole : upperPointY - point.YWhole
-                    : upperPointY - point.YWhole;
-            }
-            return IsPointOnCurveExtended(curve, ref point2, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point2, ref tolerance)
+                    : upperPointY - point.YWhole
+                : IsPointOnCurveExtended(curve, ref point2, tolerance) && LineHelper.IsFloatingPointInLine(ref upperPointX, ref upperPointY, ref lowerPointX, ref lowerPointY, ref point2, ref tolerance)
                 ? upperPointY - point2.YWhole
                 : 0.0;
         }
@@ -368,13 +366,11 @@ namespace SteelsCAM.CadCam
                     ? 0.0
                     : lineUpperY - unitPoint_.YWhole;
             }
-            if (LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_, ref double_5))
-            {
-                return LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_2, ref double_5)
+            return LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_, ref double_5)
+                ? LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_2, ref double_5)
                     ? !(unitPoint_.YWhole < unitPoint_2.YWhole) ? lineUpperY - unitPoint_2.YWhole : lineUpperY - unitPoint_.YWhole
-                    : lineUpperY - unitPoint_.YWhole;
-            }
-            return !LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_2, ref double_5)
+                    : lineUpperY - unitPoint_.YWhole
+                : !LineHelper.IsFloatingPointInLine(ref lineUpperX, ref lineUpperY, ref lineLowerX, ref lineLowerY, ref unitPoint_2, ref double_5)
                 ? 0.0
                 : lineUpperY - unitPoint_2.YWhole;
         }
@@ -1241,13 +1237,11 @@ namespace SteelsCAM.CadCam
                     ? 0.0
                     : unitPoint_.YWhole - ly1;
             }
-            if (LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_, ref tolerance))
-            {
-                return LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_2, ref tolerance)
+            return LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_, ref tolerance)
+                ? LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_2, ref tolerance)
                     ? !(unitPoint_.YWhole < unitPoint_2.YWhole) ? unitPoint_2.YWhole - ly1 : unitPoint_.YWhole - ly1
-                    : unitPoint_.YWhole - ly1;
-            }
-            return !LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_2, ref tolerance)
+                    : unitPoint_.YWhole - ly1
+                : !LineHelper.IsFloatingPointInLine(ref ux2, ref uy2, ref lx1, ref ly1, ref unitPoint_2, ref tolerance)
                 ? 0.0
                 : unitPoint_2.YWhole - ly1;
         }
@@ -1677,11 +1671,9 @@ namespace SteelsCAM.CadCam
             }
             if (num2 == 2)
             {
-                if (IsPointOnCurveExtended(first, ref second.X1, ref second.Y1, tolerance))
-                {
-                    return 3;
-                }
-                return IsPointOnCurveExtended(first, ref second.X2, ref second.Y2, tolerance)
+                return IsPointOnCurveExtended(first, ref second.X1, ref second.Y1, tolerance)
+                    ? 3
+                    : IsPointOnCurveExtended(first, ref second.X2, ref second.Y2, tolerance)
                     ? 3
                     : IsPointOnCurveExtended(second, ref first.X1, ref first.Y1, tolerance) ? 3 : 0;
             }
@@ -2240,15 +2232,13 @@ namespace SteelsCAM.CadCam
                     ? verticalLineUpperPoint.YWhole - unitPoint.YWhole
                     : 0.0;
             }
-            if (IsPointOnCurve(curve, unitPoint, tolerance) && LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint, tolerance))
-            {
-                return IsPointOnCurve(curve, unitPoint2, tolerance) && LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint2, tolerance)
+            return IsPointOnCurve(curve, unitPoint, tolerance) && LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint, tolerance)
+                ? IsPointOnCurve(curve, unitPoint2, tolerance) && LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint2, tolerance)
                     ? !(unitPoint.YWhole < unitPoint2.YWhole)
                         ? verticalLineUpperPoint.YWhole - unitPoint2.YWhole
                         : verticalLineUpperPoint.YWhole - unitPoint.YWhole
-                    : verticalLineUpperPoint.YWhole - unitPoint.YWhole;
-            }
-            return IsPointOnCurve(curve, unitPoint2, tolerance) && LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint2, tolerance)
+                    : verticalLineUpperPoint.YWhole - unitPoint.YWhole
+                : IsPointOnCurve(curve, unitPoint2, tolerance) && LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint2, tolerance)
                 ? verticalLineUpperPoint.YWhole - unitPoint2.YWhole
                 : 0.0;
         }
@@ -2375,15 +2365,13 @@ namespace SteelsCAM.CadCam
                     ? 0.0
                     : verticalLineUpperPoint.YWhole - unitPoint_.YWhole;
             }
-            if (LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_, CommonConstants.IntersectionTestTolerance))
-            {
-                return LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_2, CommonConstants.IntersectionTestTolerance)
+            return LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_, CommonConstants.IntersectionTestTolerance)
+                ? LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_2, CommonConstants.IntersectionTestTolerance)
                     ? !(unitPoint_.YWhole < unitPoint_2.YWhole)
                         ? verticalLineUpperPoint.YWhole - unitPoint_2.YWhole
                         : verticalLineUpperPoint.YWhole - unitPoint_.YWhole
-                    : verticalLineUpperPoint.YWhole - unitPoint_.YWhole;
-            }
-            return !LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_2, CommonConstants.IntersectionTestTolerance)
+                    : verticalLineUpperPoint.YWhole - unitPoint_.YWhole
+                : !LineHelper.IsFloatingPointInLine(verticalLineUpperPoint, verticalLineLowerPoint, unitPoint_2, CommonConstants.IntersectionTestTolerance)
                 ? 0.0
                 : verticalLineUpperPoint.YWhole - unitPoint_2.YWhole;
         }
@@ -2781,19 +2769,15 @@ namespace SteelsCAM.CadCam
             angleToTest %= 360.0;
             if (curve.Direction == CommonEnums.eArc3PDirection.kCCW)
             {
-                if (num > num2)
-                {
-                    return angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(360.0, tolerance) || angleToTest.GreaterOrEqualsInPrecision(0.0, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance);
-                }
-                return angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance);
+                return num > num2
+                    ? angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(360.0, tolerance) || angleToTest.GreaterOrEqualsInPrecision(0.0, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance)
+                    : angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance);
             }
             if (curve.Direction == CommonEnums.eArc3PDirection.kCW)
             {
-                if (num > num2)
-                {
-                    return angleToTest.LessOrEqualsInPrecision(num, tolerance) && angleToTest.GreaterOrEqualsInPrecision(num2, tolerance);
-                }
-                return angleToTest.GreaterOrEqualsInPrecision(num2, tolerance) && angleToTest.LessOrEqualsInPrecision(360.0, tolerance) || angleToTest.GreaterOrEqualsInPrecision(0.0, tolerance) && angleToTest.LessOrEqualsInPrecision(num, tolerance);
+                return num > num2
+                    ? angleToTest.LessOrEqualsInPrecision(num, tolerance) && angleToTest.GreaterOrEqualsInPrecision(num2, tolerance)
+                    : angleToTest.GreaterOrEqualsInPrecision(num2, tolerance) && angleToTest.LessOrEqualsInPrecision(360.0, tolerance) || angleToTest.GreaterOrEqualsInPrecision(0.0, tolerance) && angleToTest.LessOrEqualsInPrecision(num, tolerance);
             }
             return false;
         }
@@ -2881,11 +2865,9 @@ namespace SteelsCAM.CadCam
             }
             if (num2 == 2)
             {
-                if (IsPointOnCurve(first, second.StartPoint, tolerance))
-                {
-                    return 3;
-                }
-                return IsPointOnCurve(first, second.EndPoint, tolerance) ? 3 : IsPointOnCurve(second, first.StartPoint, tolerance) ? 3 : 0;
+                return IsPointOnCurve(first, second.StartPoint, tolerance)
+                    ? 3
+                    : IsPointOnCurve(first, second.EndPoint, tolerance) ? 3 : IsPointOnCurve(second, first.StartPoint, tolerance) ? 3 : 0;
             }
             iP1 = new UnitPoint(double_, double_2);
             iP2 = new UnitPoint(double_3, double_4);

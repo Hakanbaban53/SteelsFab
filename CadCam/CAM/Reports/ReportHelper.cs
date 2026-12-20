@@ -445,11 +445,7 @@ namespace SteelsCAM.CadCam
             {
                 return 5000.0;
             }
-            if (text.Contains(value3))
-            {
-                return 7000.0;
-            }
-            return text.Contains(value4) ? 7000.0 : text.Contains(value) ? 5500.0 : 0.0;
+            return text.Contains(value3) ? 7000.0 : text.Contains(value4) ? 7000.0 : text.Contains(value) ? 5500.0 : 0.0;
         }
 
         internal static bool CanReportSheet(int copies, int toolPathPointCount)

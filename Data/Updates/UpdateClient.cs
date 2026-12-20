@@ -71,12 +71,9 @@ namespace SteelsCAM.Data
                 System.Runtime.InteropServices.Architecture.RiscV64 => throw new NotImplementedException(),
                 _ => "x64"
             };
-            if (OperatingSystem.IsWindows())
-            {
-                return $"windows-{architecture}";
-            }
-
-            return OperatingSystem.IsLinux() ? $"linux-{architecture}-deb" : OperatingSystem.IsMacOS() ? $"macos-{architecture}" : string.Empty;
+            return OperatingSystem.IsWindows()
+                ? $"windows-{architecture}"
+                : OperatingSystem.IsLinux() ? $"linux-{architecture}-deb" : OperatingSystem.IsMacOS() ? $"macos-{architecture}" : string.Empty;
         }
 
         public static UpdateClient CreateDefault(HttpClient httpClient = null)
@@ -227,12 +224,9 @@ namespace SteelsCAM.Data
                 }
 
                 result = Patch.CompareTo(other.Patch);
-                if (result != 0)
-                {
-                    return result;
-                }
-
-                return Prerelease.Length == 0 && other.Prerelease.Length != 0
+                return result != 0
+                    ? result
+                    : Prerelease.Length == 0 && other.Prerelease.Length != 0
                     ? 1
                     : Prerelease.Length != 0 && other.Prerelease.Length == 0 ? -1 : string.CompareOrdinal(Prerelease, other.Prerelease);
             }

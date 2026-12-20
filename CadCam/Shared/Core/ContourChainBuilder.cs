@@ -671,11 +671,9 @@ namespace SteelsCAM.CadCam
             UnitPoint endPoint = startPointEndPointPair_0.EndPoint;
             UnitPoint startPoint2 = startPointEndPointPair_1.StartPoint;
             UnitPoint endPoint2 = startPointEndPointPair_1.EndPoint;
-            if (endPoint.IsConnected(startPoint2))
-            {
-                return true;
-            }
-            return endPoint.IsConnected(endPoint2) || startPoint.IsConnected(endPoint2) || startPoint.IsConnected(startPoint2);
+            return endPoint.IsConnected(startPoint2)
+                ? true
+                : endPoint.IsConnected(endPoint2) || startPoint.IsConnected(endPoint2) || startPoint.IsConnected(startPoint2);
         }
 
         private static Class1239 method_16(int int_0, double double_1, StartPointEndPointPair startPointEndPointPair_0, QuadrantDrawingObject quadrantDrawingObject_0)
@@ -738,11 +736,9 @@ namespace SteelsCAM.CadCam
             {
                 return (Enum11)1;
             }
-            if (method_15(quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3.CloseShapeData.StartPointEndPointPair))
-            {
-                return (Enum11)2;
-            }
-            return method_15(quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2.CloseShapeData.StartPointEndPointPair)
+            return method_15(quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3.CloseShapeData.StartPointEndPointPair)
+                ? (Enum11)2
+                : method_15(quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_2.CloseShapeData.StartPointEndPointPair)
                 ? (Enum11)3
                 : method_15(quadrantDrawingObject_1.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_3.CloseShapeData.StartPointEndPointPair)
                 ? (Enum11)4

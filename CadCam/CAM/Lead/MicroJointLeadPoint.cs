@@ -398,11 +398,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return (idrawObject_0 as LineTool).LineParam.StartPoint;
             }
-            if (idrawObject_0 is CurveTool)
-            {
-                return (idrawObject_0 as CurveTool).CurveParam.StartPoint;
-            }
-            return idrawObject_0 is ArcTool
+            return idrawObject_0 is CurveTool
+                ? (idrawObject_0 as CurveTool).CurveParam.StartPoint
+                : idrawObject_0 is ArcTool
                 ? (idrawObject_0 as ArcTool).ArcParam.StartPoint
                 : idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
         }
@@ -413,11 +411,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return (idrawObject_0 as LineTool).LineParam.EndPoint;
             }
-            if (idrawObject_0 is CurveTool)
-            {
-                return (idrawObject_0 as CurveTool).CurveParam.EndPoint;
-            }
-            return idrawObject_0 is ArcTool
+            return idrawObject_0 is CurveTool
+                ? (idrawObject_0 as CurveTool).CurveParam.EndPoint
+                : idrawObject_0 is ArcTool
                 ? (idrawObject_0 as ArcTool).ArcParam.EndPoint
                 : idrawObject_0 is CircleTool ? (idrawObject_0 as CircleTool).CircleParam.CenterPoint : UnitPoint.Null;
         }

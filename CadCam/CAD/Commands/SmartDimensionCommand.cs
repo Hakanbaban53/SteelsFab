@@ -365,11 +365,9 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return CommonEnums.DimensionType.Vertical;
                 }
-                if (dimensionType_0 == CommonEnums.DimensionType.Align && method_14(unitPoint_4, unitPoint_5, unitPoint_6))
-                {
-                    return CommonEnums.DimensionType.Align;
-                }
-                return flag ? CommonEnums.DimensionType.Horizontal : flag2 ? CommonEnums.DimensionType.Vertical : CommonEnums.DimensionType.Align;
+                return dimensionType_0 == CommonEnums.DimensionType.Align && method_14(unitPoint_4, unitPoint_5, unitPoint_6)
+                    ? CommonEnums.DimensionType.Align
+                    : flag ? CommonEnums.DimensionType.Horizontal : flag2 ? CommonEnums.DimensionType.Vertical : CommonEnums.DimensionType.Align;
             }
             return dimensionType_0;
         }

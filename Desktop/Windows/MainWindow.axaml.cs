@@ -7078,11 +7078,9 @@ namespace SteelsCAM.Desktop
 
         private bool method_306()
         {
-            if (cadCanvas.DataModel.SelectedCount == 0)
-            {
-                return false;
-            }
-            return cadCanvas.CurrentCommand is SelectCommand or MoveCommand && cadCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image);
+            return cadCanvas.DataModel.SelectedCount == 0
+                ? false
+                : cadCanvas.CurrentCommand is SelectCommand or MoveCommand && cadCanvas.DataModel.SelectedObjects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Image);
         }
 
         private void method_307()

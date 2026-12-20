@@ -117,12 +117,9 @@ namespace SteelsCAM.CadCam.Scene3D
 
         internal static string Rejection(SceneRenderingMode mode, bool embedded, int major, int minor, string glsl, string renderer)
         {
-            if (mode == SceneRenderingMode.Cpu)
-            {
-                return "CpuSelected";
-            }
-
-            return major < 3 || (!embedded && major == 3 && minor < 3) || !SupportsShaderVersion(embedded, glsl)
+            return mode == SceneRenderingMode.Cpu
+                ? "CpuSelected"
+                : major < 3 || (!embedded && major == 3 && minor < 3) || !SupportsShaderVersion(embedded, glsl)
                 ? "UnsupportedProfile"
                 : IsSoftwareRenderer(renderer) ? "SoftwareContext" : null;
         }
