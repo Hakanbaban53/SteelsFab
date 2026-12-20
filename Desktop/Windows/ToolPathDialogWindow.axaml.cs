@@ -2,21 +2,22 @@ using Avalonia.Controls;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
 
-namespace SteelsCAM.Desktop;
-
-public partial class ToolPathDialogWindow : Window
+namespace SteelsCAM.Desktop
 {
-	public ToolPathDialogWindow() : this(new ToolPathScope())
-	{
-	}
+    public partial class ToolPathDialogWindow : Window
+    {
+        public ToolPathDialogWindow() : this(new ToolPathScope())
+        {
+        }
 
-	internal ToolPathDialogWindow(ToolPathScope scope)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		Title = scope.Title;
-		FlowDirection = scope.FlowDirection;
-		Content = scope;
-		scope.Finished += Close;
-	}
+        internal ToolPathDialogWindow(ToolPathScope scope)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            Title = scope.Title;
+            FlowDirection = scope.FlowDirection;
+            Content = scope;
+            scope.Finished += Close;
+        }
+    }
 }

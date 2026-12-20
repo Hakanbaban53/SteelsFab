@@ -3,25 +3,26 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam.DrawingHelperForms;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class UcCirclePropertyInputControl : UcDrawingPropertyInputControlBase
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public UcCirclePropertyInputControl() : this(new CircleParameter(new UnitPoint(0, 0), 1))
-	{
-	}
+    public partial class UcCirclePropertyInputControl : UcDrawingPropertyInputControlBase
+    {
+        public UcCirclePropertyInputControl() : this(new CircleParameter(new UnitPoint(0, 0), 1))
+        {
+        }
 
-	public UcCirclePropertyInputControl(IShapeParameter drawingObjectParameter)
-		: base(new CircleInputParam(drawingObjectParameter.CloneParameter() as CircleParameter))
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "uccircleinputcontrol");
-		SetButtonEvents(ucButtonsControl);
-	}
+        public UcCirclePropertyInputControl(IShapeParameter drawingObjectParameter)
+            : base(new CircleInputParam(drawingObjectParameter.CloneParameter() as CircleParameter))
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "uccircleinputcontrol");
+            SetButtonEvents(ucButtonsControl);
+        }
 
-	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
-	{
-		DataContext = this;
-		FocusControl(txtCenterPointX, DispatcherPriority.Render);
-	}
+        private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
+        {
+            DataContext = this;
+            FocusControl(txtCenterPointX, DispatcherPriority.Render);
+        }
+    }
 }

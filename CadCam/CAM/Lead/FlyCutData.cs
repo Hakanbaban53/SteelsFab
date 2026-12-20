@@ -1,12 +1,13 @@
 using System;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Lead;
-
-[Serializable]
-[ProtoContract(SkipConstructor = true)]
-public class FlyCutData
+namespace SteelsCAM.CadCam.CAM.Lead
 {
-	[ProtoMember(1)]
-	public bool HasLeadGeneratedByFlyCut { get; set; }
+    [Serializable]
+    [ProtoContract(SkipConstructor = true)]
+    public class FlyCutData
+    {
+        [ProtoMember(1)]
+        public bool HasLeadGeneratedByFlyCut { get; set; }
+    }
 }

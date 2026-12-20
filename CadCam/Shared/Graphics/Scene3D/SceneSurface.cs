@@ -12,461 +12,526 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.CadCam.Scene3D;
-
-public sealed class SceneSurface : SceneView, IDisposable
+namespace SteelsCAM.CadCam.Scene3D
 {
-	public static readonly StyledProperty<IBrush> BackgroundProperty =
-		Panel.BackgroundProperty.AddOwner<SceneSurface>();
+    public sealed class SceneSurface : SceneView, IDisposable
+    {
+        public static readonly StyledProperty<IBrush> BackgroundProperty =
+            Panel.BackgroundProperty.AddOwner<SceneSurface>();
 
-	private readonly SceneRasterizer rasterizer = new();
-	private readonly ViewportInteraction interaction;
-	private readonly List<SceneMeshInstance> lastMeshes = [];
-	private readonly List<SceneLight> lastLights = [];
-	private readonly List<SceneStroke> lastStrokes = [];
-	private SceneMeshInstance[] gpuMeshes = [];
-	private SceneLight[] gpuLights = [];
-	private SceneStroke[] gpuStrokes = [];
-	private int lastStrokeInsertionIndex;
-	private ReadOnlyMemory<SceneMeshInstance> lastCompletedMeshes;
-	private ReadOnlyMemory<SceneMeshInstance> lastContourMeshes;
-	private bool backendChanged;
-	private double lastScale;
-	private bool disposed;
-	private ViewportProjection cpuStrokeProjection;
-	private float cpuStrokeScale;
-	private readonly List<(SceneStroke Stroke, SceneMeshInstance? Mesh)> cpuStrokeCache = [];
-	private readonly List<SceneMeshInstance> cpuMeshes = [];
-	private object lastBufferScope;
-	private ViewportProjection lastProjection;
-	private Vector3 lastAmbient;
-	private ViewportCamera pose = new(new(0, 0, 10), new(0, 0, -10), new(0, 1, 1));
-	private static readonly Pen TargetPen = new(Brushes.Gray, 1);
-	private static readonly Pen SelectionPen = new(Brushes.DodgerBlue, 1, DashStyle.Dash);
-	private Rect? selection;
-	private SceneOverlay overlay;
-	private (string Text, Vector3 Position)[] labels = [];
+        private readonly SceneRasterizer rasterizer = new();
+        private readonly ViewportInteraction interaction;
+        private readonly List<SceneMeshInstance> lastMeshes = [];
+        private readonly List<SceneLight> lastLights = [];
+        private readonly List<SceneStroke> lastStrokes = [];
+        private SceneMeshInstance[] gpuMeshes = [];
+        private SceneLight[] gpuLights = [];
+        private SceneStroke[] gpuStrokes = [];
+        private int lastStrokeInsertionIndex;
+        private ReadOnlyMemory<SceneMeshInstance> lastCompletedMeshes;
+        private ReadOnlyMemory<SceneMeshInstance> lastContourMeshes;
+        private bool backendChanged;
+        private double lastScale;
+        private bool disposed;
+        private ViewportProjection cpuStrokeProjection;
+        private float cpuStrokeScale;
+        private readonly List<(SceneStroke Stroke, SceneMeshInstance? Mesh)> cpuStrokeCache = [];
+        private readonly List<SceneMeshInstance> cpuMeshes = [];
+        private object lastBufferScope;
+        private ViewportProjection lastProjection;
+        private Vector3 lastAmbient;
+        private ViewportCamera pose = new(new(0, 0, 10), new(0, 0, -10), new(0, 1, 1));
+        private static readonly Pen TargetPen = new(Brushes.Gray, 1);
+        private static readonly Pen SelectionPen = new(Brushes.DodgerBlue, 1, DashStyle.Dash);
+        private Rect? selection;
+        private SceneOverlay overlay;
+        private (string Text, Vector3 Position)[] labels = [];
 
-	private readonly record struct SceneOverlay(ViewportCamera Camera, ViewportProjection Projection,
-		bool ShowTarget, bool ShowAxes, bool ShowCube, Color LabelColor);
+        private readonly record struct SceneOverlay(ViewportCamera Camera, ViewportProjection Projection,
+            bool ShowTarget, bool ShowAxes, bool ShowCube, Color LabelColor);
 
-	static SceneSurface() => AffectsRender<SceneSurface>(BackgroundProperty);
+        static SceneSurface()
+        {
+            AffectsRender<SceneSurface>(BackgroundProperty);
+        }
 
-	public SceneSurface()
-	{
-		Focusable = true;
-		ClipToBounds = true;
-		interaction = new ViewportInteraction(() => Pose, value => Pose = value, () => ViewSize,
-			() => InsertTraceMeshes(lastMeshes, lastStrokeInsertionIndex, lastCompletedMeshes, lastContourMeshes),
-			ZoomExtents, SetSelection);
-	}
+        public SceneSurface()
+        {
+            Focusable = true;
+            ClipToBounds = true;
+            interaction = new ViewportInteraction(() => Pose, value => Pose = value, () => ViewSize,
+                () => InsertTraceMeshes(lastMeshes, lastStrokeInsertionIndex, lastCompletedMeshes, lastContourMeshes),
+                ZoomExtents, SetSelection);
+        }
 
-	internal Size ViewSize => Bounds.Size;
-	public IBrush Background
-	{
-		get => GetValue(BackgroundProperty);
-		set => SetValue(BackgroundProperty, value);
-	}
+        internal Size ViewSize => Bounds.Size;
+        public IBrush Background
+        {
+            get => GetValue(BackgroundProperty);
+            set => SetValue(BackgroundProperty, value);
+        }
 
-	internal List<SceneMeshInstance> Meshes { get; } = [];
-	internal List<SceneLight> Lights { get; } = [];
-	internal List<SceneStroke> Strokes { get; } = [];
-	internal int StrokeInsertionIndex { get; set; }
-	internal ReadOnlyMemory<SceneMeshInstance> CompletedMeshes { get; set; }
-	internal ReadOnlyMemory<SceneMeshInstance> ContourMeshes { get; set; }
-	internal object BufferScope { get; set; }
-	internal Vector3 AmbientLight { get; set; }
-	internal Color CoordinateSystemLabelForeground { get; set; } = Colors.Black;
-	internal bool ShowCoordinateSystem { get; set; } = true;
-	internal bool ShowCameraTarget { get; set; }
-	internal (string Text, Vector3 Position)[] SceneLabels { get; set; } = [];
-	internal event EventHandler CameraChanged;
+        internal List<SceneMeshInstance> Meshes { get; } = [];
+        internal List<SceneLight> Lights { get; } = [];
+        internal List<SceneStroke> Strokes { get; } = [];
+        internal int StrokeInsertionIndex { get; set; }
+        internal ReadOnlyMemory<SceneMeshInstance> CompletedMeshes { get; set; }
+        internal ReadOnlyMemory<SceneMeshInstance> ContourMeshes { get; set; }
+        internal object BufferScope { get; set; }
+        internal Vector3 AmbientLight { get; set; }
+        internal Color CoordinateSystemLabelForeground { get; set; } = Colors.Black;
+        internal bool ShowCoordinateSystem { get; set; } = true;
+        internal bool ShowCameraTarget { get; set; }
+        internal (string Text, Vector3 Position)[] SceneLabels { get; set; } = [];
+        internal event EventHandler CameraChanged;
 
-	internal void AddDefaultLights()
-	{
-		Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(1, 1, 1)), LightColor(180)));
-		Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-1, 1, 0.1f)), LightColor(120)));
-		Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-0.1f, -1, 1)), LightColor(60)));
-		Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-0.1f, -0.1f, -1)), LightColor(50)));
-		AmbientLight = LightColor(30);
+        internal void AddDefaultLights()
+        {
+            Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(1, 1, 1)), LightColor(180)));
+            Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-1, 1, 0.1f)), LightColor(120)));
+            Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-0.1f, -1, 1)), LightColor(60)));
+            Lights.Add(new SceneLight(Vector3.Normalize(new Vector3(-0.1f, -0.1f, -1)), LightColor(50)));
+            AmbientLight = LightColor(30);
 
-		static Vector3 LightColor(byte level) => SceneMaterial.LinearRgb(Color.FromRgb(level, level, level));
-	}
+            static Vector3 LightColor(byte level) => SceneMaterial.LinearRgb(Color.FromRgb(level, level, level));
+        }
 
-	internal void AddMesh(SceneMesh mesh, SceneMaterial material) =>
-		Meshes.Add(new SceneMeshInstance(mesh, Matrix4x4.Identity, material, material));
+        internal void AddMesh(SceneMesh mesh, SceneMaterial material) =>
+            Meshes.Add(new SceneMeshInstance(mesh, Matrix4x4.Identity, material, material));
 
-	internal ViewportCamera Pose
-	{
-		get => pose;
-		set
-		{
-			if (pose == value)
-				return;
-			pose = value;
-			CameraChanged?.Invoke(this, EventArgs.Empty);
-		}
-	}
+        internal ViewportCamera Pose
+        {
+            get => pose;
+            set
+            {
+                if (pose == value)
+                {
+                    return;
+                }
 
-	internal bool ShowViewCube
-	{
-		get => interaction.ShowViewCube;
-		set => interaction.ShowViewCube = value;
-	}
+                pose = value;
+                CameraChanged?.Invoke(this, EventArgs.Empty);
+            }
+        }
 
-	internal bool IsRotationEnabled
-	{
-		get => interaction.IsRotationEnabled;
-		set => interaction.IsRotationEnabled = value;
-	}
+        internal bool ShowViewCube
+        {
+            get => interaction.ShowViewCube;
+            set => interaction.ShowViewCube = value;
+        }
 
-	internal bool Orthographic
-	{
-		get => Pose.OrthographicWidth > 0;
-		set
-		{
-			if (Orthographic != value)
-				Pose = Pose with
-				{
-					OrthographicWidth = value ? Math.Max(1e-6, 2 * Pose.Look.Length() * Math.Tan(Pose.FieldOfView * Math.PI / 360)) : 0
-				};
-		}
-	}
+        internal bool IsRotationEnabled
+        {
+            get => interaction.IsRotationEnabled;
+            set => interaction.IsRotationEnabled = value;
+        }
 
-	internal void ZoomExtents()
-	{
-		var min = new Vector3(float.PositiveInfinity);
-		var max = new Vector3(float.NegativeInfinity);
-		foreach (var instance in InsertTraceMeshes(Meshes, StrokeInsertionIndex, CompletedMeshes, ContourMeshes))
-		{
-			if (!instance.IncludeInFit)
-				continue;
-			foreach (var vertex in instance.Mesh.Vertices)
-			{
-				var point = Vector3.Transform(vertex, instance.Transform);
-				min = Vector3.Min(min, point);
-				max = Vector3.Max(max, point);
-			}
-		}
-		if (min.X <= max.X)
-			Pose = Pose.Fit((min + max) / 2, (max - min).Length() / 2, ViewSize);
-	}
+        internal bool Orthographic
+        {
+            get => Pose.OrthographicWidth > 0;
+            set
+            {
+                if (Orthographic != value)
+                {
+                    Pose = Pose with
+                    {
+                        OrthographicWidth = value ? Math.Max(1e-6, 2 * Pose.Look.Length() * Math.Tan(Pose.FieldOfView * Math.PI / 360)) : 0
+                    };
+                }
+            }
+        }
 
-	internal void Zoom(double delta) => Pose = Pose.Zoom(delta, Pose.Target);
+        internal void ZoomExtents()
+        {
+            Vector3 min = new(float.PositiveInfinity);
+            Vector3 max = new(float.NegativeInfinity);
+            foreach (SceneMeshInstance instance in InsertTraceMeshes(Meshes, StrokeInsertionIndex, CompletedMeshes, ContourMeshes))
+            {
+                if (!instance.IncludeInFit)
+                {
+                    continue;
+                }
 
-	internal void RememberInitialPose() => interaction.RememberInitialPose();
+                foreach (Vector3 vertex in instance.Mesh.Vertices)
+                {
+                    Vector3 point = Vector3.Transform(vertex, instance.Transform);
+                    min = Vector3.Min(min, point);
+                    max = Vector3.Max(max, point);
+                }
+            }
+            if (min.X <= max.X)
+            {
+                Pose = Pose.Fit((min + max) / 2, (max - min).Length() / 2, ViewSize);
+            }
+        }
 
-	protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
-	{
-		base.OnPointerWheelChanged(e);
-		interaction.ZoomAt(e.GetPosition(this), -e.Delta.Y * .12);
-		e.Handled = true;
-	}
+        internal void Zoom(double delta) => Pose = Pose.Zoom(delta, Pose.Target);
 
-	protected override void OnPointerPressed(PointerPressedEventArgs e)
-	{
-		base.OnPointerPressed(e);
-		Focus(NavigationMethod.Pointer);
-		var button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
-		{
-			PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
-			PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
-			PointerUpdateKind.RightButtonPressed => MouseButton.Right,
-			_ => (MouseButton?)null
-		};
-		if (button == null || !interaction.Press(e.GetPosition(this), button.Value, e.KeyModifiers, e.ClickCount))
-			return;
-		if (interaction.IsDragging)
-			e.Pointer.Capture(this);
-		e.Handled = true;
-	}
+        internal void RememberInitialPose() => interaction.RememberInitialPose();
 
-	protected override void OnPointerMoved(PointerEventArgs e)
-	{
-		base.OnPointerMoved(e);
-		if (interaction.Move(e.GetPosition(this)))
-			e.Handled = true;
-	}
+        protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
+        {
+            base.OnPointerWheelChanged(e);
+            interaction.ZoomAt(e.GetPosition(this), -e.Delta.Y * .12);
+            e.Handled = true;
+        }
 
-	protected override void OnPointerReleased(PointerReleasedEventArgs e)
-	{
-		base.OnPointerReleased(e);
-		if (e.InitialPressMouseButton is not (MouseButton.Middle or MouseButton.Right) || !interaction.Release(e.GetPosition(this)))
-			return;
-		e.Pointer.Capture(null);
-		e.Handled = true;
-	}
+        protected override void OnPointerPressed(PointerPressedEventArgs e)
+        {
+            base.OnPointerPressed(e);
+            Focus(NavigationMethod.Pointer);
+            MouseButton? button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
+            {
+                PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
+                PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
+                PointerUpdateKind.RightButtonPressed => MouseButton.Right,
+                _ => (MouseButton?)null
+            };
+            if (button == null || !interaction.Press(e.GetPosition(this), button.Value, e.KeyModifiers, e.ClickCount))
+            {
+                return;
+            }
 
-	protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
-	{
-		base.OnPointerCaptureLost(e);
-		interaction.CancelDrag();
-	}
+            if (interaction.IsDragging)
+            {
+                e.Pointer.Capture(this);
+            }
 
-	protected override void OnKeyDown(KeyEventArgs e)
-	{
-		base.OnKeyDown(e);
-		if (!e.Handled && interaction.HandleKey(e.Key, e.KeyModifiers))
-			e.Handled = true;
-	}
+            e.Handled = true;
+        }
 
-	protected override AutomationPeer OnCreateAutomationPeer() => new SceneSurfaceAutomationPeer(this);
+        protected override void OnPointerMoved(PointerEventArgs e)
+        {
+            base.OnPointerMoved(e);
+            if (interaction.Move(e.GetPosition(this)))
+            {
+                e.Handled = true;
+            }
+        }
 
-	private sealed class SceneSurfaceAutomationPeer(SceneSurface owner) : ControlAutomationPeer(owner)
-	{
-		protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Pane;
-	}
+        protected override void OnPointerReleased(PointerReleasedEventArgs e)
+        {
+            base.OnPointerReleased(e);
+            if (e.InitialPressMouseButton is not (MouseButton.Middle or MouseButton.Right) || !interaction.Release(e.GetPosition(this)))
+            {
+                return;
+            }
 
-	internal WriteableBitmap Frame { get; private set; }
+            e.Pointer.Capture(null);
+            e.Handled = true;
+        }
 
-	internal void UpdateFrame()
-	{
-		if (disposed || !IsEffectivelyVisible || ViewSize.Width <= 0 || ViewSize.Height <= 0)
-			return;
-		var scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-		var size = GlSceneControl.FramebufferSize(ViewSize, scale);
-		var projection = Pose.Projection(new Size(size.Width, size.Height));
-		if (!projection.IsValid)
-			return;
+        protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+        {
+            base.OnPointerCaptureLost(e);
+            interaction.CancelDrag();
+        }
 
-		bool meshesChanged = !Meshes.SequenceEqual(lastMeshes);
-		bool lightsChanged = !Lights.SequenceEqual(lastLights);
-		bool strokesChanged = !Strokes.SequenceEqual(lastStrokes);
-		bool changed = projection != lastProjection || scale != lastScale || AmbientLight != lastAmbient || meshesChanged ||
-			lightsChanged || strokesChanged || StrokeInsertionIndex != lastStrokeInsertionIndex || BufferScope != lastBufferScope ||
-			!CompletedMeshes.Equals(lastCompletedMeshes) || !ContourMeshes.Equals(lastContourMeshes);
-		if (meshesChanged)
-		{
-			lastMeshes.Clear();
-			lastMeshes.AddRange(Meshes);
-			gpuMeshes = CanSubmitGpuFrame ? Meshes.ToArray() : [];
-		}
-		if (lightsChanged)
-		{
-			lastLights.Clear();
-			lastLights.AddRange(Lights);
-			gpuLights = CanSubmitGpuFrame ? Lights.ToArray() : [];
-		}
-		if (strokesChanged)
-		{
-			lastStrokes.Clear();
-			lastStrokes.AddRange(Strokes);
-			gpuStrokes = CanSubmitGpuFrame ? Strokes.ToArray() : [];
-		}
-		if (CanSubmitGpuFrame && (changed || backendChanged))
-		{
-			if (backendChanged)
-			{
-				gpuMeshes = Meshes.ToArray();
-				gpuLights = Lights.ToArray();
-				gpuStrokes = Strokes.ToArray();
-			}
-			SubmitGpuFrame(new SceneFrame(projection.ToSceneProjection(), gpuMeshes, gpuLights, AmbientLight,
-				gpuStrokes, StrokeInsertionIndex, (float)scale, BufferScope, CompletedMeshes, ContourMeshes));
-		}
-		if (!IsGpuActive && (changed || backendChanged || Frame?.PixelSize != size))
-			UpdateFrame(size, projection, CpuMeshes(projection, (float)scale), Lights, AmbientLight);
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (!e.Handled && interaction.HandleKey(e.Key, e.KeyModifiers))
+            {
+                e.Handled = true;
+            }
+        }
 
-		lastProjection = projection;
-		lastScale = scale;
-		lastAmbient = AmbientLight;
-		lastStrokeInsertionIndex = StrokeInsertionIndex;
-		lastCompletedMeshes = CompletedMeshes;
-		lastContourMeshes = ContourMeshes;
-		lastBufferScope = BufferScope;
-		backendChanged = false;
-		UpdateOverlays(Pose, Pose.Projection(ViewSize), ShowCameraTarget, ShowCoordinateSystem, ShowViewCube,
-			CoordinateSystemLabelForeground, SceneLabels);
-	}
+        protected override AutomationPeer OnCreateAutomationPeer() => new SceneSurfaceAutomationPeer(this);
 
-	private IReadOnlyList<SceneMeshInstance> CpuMeshes(ViewportProjection projection, float scale)
-	{
-		if (Strokes.Count == 0)
-			return InsertTraceMeshes(Meshes, StrokeInsertionIndex, CompletedMeshes, ContourMeshes);
-		if (cpuStrokeProjection != projection || cpuStrokeScale != scale || cpuStrokeCache.Count != Strokes.Count)
-		{
-			cpuStrokeCache.Clear();
-			foreach (var stroke in Strokes)
-				cpuStrokeCache.Add((stroke, BuildCpuStroke(projection, stroke, scale)));
-			cpuStrokeProjection = projection;
-			cpuStrokeScale = scale;
-		}
-		cpuMeshes.Clear();
-		int insertionIndex = StrokeInsertionIndex;
-		for (int i = 0; i <= Meshes.Count; i++)
-		{
-			if (i == StrokeInsertionIndex)
-			{
-				for (int j = 0; j < Strokes.Count; j++)
-				{
-					var stroke = Strokes[j];
-					var cached = cpuStrokeCache[j];
-					if (cached.Stroke != stroke)
-						cpuStrokeCache[j] = cached = (stroke, BuildCpuStroke(projection, stroke, scale));
-					if (cached.Mesh is { } mesh)
-						cpuMeshes.Add(mesh);
-				}
-				insertionIndex = cpuMeshes.Count;
-			}
-			if (i < Meshes.Count)
-				cpuMeshes.Add(Meshes[i]);
-		}
-		return InsertTraceMeshes(cpuMeshes, insertionIndex, CompletedMeshes, ContourMeshes);
-	}
+        private sealed class SceneSurfaceAutomationPeer(SceneSurface owner) : ControlAutomationPeer(owner)
+        {
+            protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.Pane;
+        }
 
-	private static IReadOnlyList<SceneMeshInstance> InsertTraceMeshes(IReadOnlyList<SceneMeshInstance> meshes, int index,
-		ReadOnlyMemory<SceneMeshInstance> completed, ReadOnlyMemory<SceneMeshInstance> contour) =>
-		completed.IsEmpty && contour.IsEmpty ? meshes : new SceneMeshSequence(meshes, index, completed, contour);
+        internal WriteableBitmap Frame { get; private set; }
 
-	internal static SceneMeshInstance? BuildCpuStroke(ViewportProjection projection, SceneStroke stroke, float scale = 1)
-	{
-		var endpoints = stroke.Segments.Endpoints;
-		var vertices = new List<Vector3>(endpoints.Length * 2);
-		var indices = new List<int>(endpoints.Length * 3);
-		Span<Vector3> corners = stackalloc Vector3[4];
-		for (int i = 1; i < endpoints.Length; i += 2)
-		{
-			if (!projection.TryStroke(endpoints[i - 1] + stroke.Offset, endpoints[i] + stroke.Offset,
-				stroke.Thickness * scale, stroke.DepthOffset, corners))
-				continue;
-			int index = vertices.Count;
-			indices.Add(index + 2);
-			indices.Add(index + 1);
-			indices.Add(index);
-			indices.Add(index + 2);
-			indices.Add(index + 3);
-			indices.Add(index + 1);
-			foreach (var corner in corners)
-				vertices.Add(corner);
-		}
-		if (vertices.Count == 0)
-			return null;
-		var color = Color.FromRgb((byte)MathF.Round(stroke.Color.X * 255), (byte)MathF.Round(stroke.Color.Y * 255),
-			(byte)MathF.Round(stroke.Color.Z * 255));
-		var material = SceneMaterial.Emissive(color);
-		return new SceneMeshInstance(new SceneMesh(vertices.ToArray(), [], indices.ToArray()),
-			Matrix4x4.Identity, material, material, IncludeInFit: false);
-	}
+        internal void UpdateFrame()
+        {
+            if (disposed || !IsEffectivelyVisible || ViewSize.Width <= 0 || ViewSize.Height <= 0)
+            {
+                return;
+            }
 
-	protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
-	{
-		base.OnAttachedToVisualTree(e);
-		OnRenderingChanged();
-	}
+            double scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+            PixelSize size = GlSceneControl.FramebufferSize(ViewSize, scale);
+            ViewportProjection projection = Pose.Projection(new Size(size.Width, size.Height));
+            if (!projection.IsValid)
+            {
+                return;
+            }
 
-	protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
-	{
-		base.OnDetachedFromVisualTree(e);
-		ReleaseBitmap();
-		gpuMeshes = [];
-		gpuLights = [];
-		gpuStrokes = [];
-	}
+            bool meshesChanged = !Meshes.SequenceEqual(lastMeshes);
+            bool lightsChanged = !Lights.SequenceEqual(lastLights);
+            bool strokesChanged = !Strokes.SequenceEqual(lastStrokes);
+            bool changed = projection != lastProjection || scale != lastScale || AmbientLight != lastAmbient || meshesChanged ||
+                lightsChanged || strokesChanged || StrokeInsertionIndex != lastStrokeInsertionIndex || BufferScope != lastBufferScope ||
+                !CompletedMeshes.Equals(lastCompletedMeshes) || !ContourMeshes.Equals(lastContourMeshes);
+            if (meshesChanged)
+            {
+                lastMeshes.Clear();
+                lastMeshes.AddRange(Meshes);
+                gpuMeshes = CanSubmitGpuFrame ? Meshes.ToArray() : [];
+            }
+            if (lightsChanged)
+            {
+                lastLights.Clear();
+                lastLights.AddRange(Lights);
+                gpuLights = CanSubmitGpuFrame ? Lights.ToArray() : [];
+            }
+            if (strokesChanged)
+            {
+                lastStrokes.Clear();
+                lastStrokes.AddRange(Strokes);
+                gpuStrokes = CanSubmitGpuFrame ? Strokes.ToArray() : [];
+            }
+            if (CanSubmitGpuFrame && (changed || backendChanged))
+            {
+                if (backendChanged)
+                {
+                    gpuMeshes = Meshes.ToArray();
+                    gpuLights = Lights.ToArray();
+                    gpuStrokes = Strokes.ToArray();
+                }
+                SubmitGpuFrame(new SceneFrame(projection.ToSceneProjection(), gpuMeshes, gpuLights, AmbientLight,
+                    gpuStrokes, StrokeInsertionIndex, (float)scale, BufferScope, CompletedMeshes, ContourMeshes));
+            }
+            if (!IsGpuActive && (changed || backendChanged || Frame?.PixelSize != size))
+            {
+                UpdateFrame(size, projection, CpuMeshes(projection, (float)scale), Lights, AmbientLight);
+            }
 
-	protected override void OnRenderingChanged()
-	{
-		if (IsGpuActive)
-		{
-			ReleaseBitmap();
-			InvalidateVisual();
-		}
-		else
-		{
-			backendChanged = true;
-		}
-		UpdateFrame();
-	}
+            lastProjection = projection;
+            lastScale = scale;
+            lastAmbient = AmbientLight;
+            lastStrokeInsertionIndex = StrokeInsertionIndex;
+            lastCompletedMeshes = CompletedMeshes;
+            lastContourMeshes = ContourMeshes;
+            lastBufferScope = BufferScope;
+            backendChanged = false;
+            UpdateOverlays(Pose, Pose.Projection(ViewSize), ShowCameraTarget, ShowCoordinateSystem, ShowViewCube,
+                CoordinateSystemLabelForeground, SceneLabels);
+        }
 
-	private unsafe void UpdateFrame(PixelSize size, ViewportProjection projection, IReadOnlyList<SceneMeshInstance> meshes,
-		IReadOnlyList<SceneLight> lights, Vector3 ambient)
-	{
-		if (Frame?.PixelSize != size)
-		{
-			Frame?.Dispose();
-			Frame = new WriteableBitmap(size, new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Premul);
-		}
+        private IReadOnlyList<SceneMeshInstance> CpuMeshes(ViewportProjection projection, float scale)
+        {
+            if (Strokes.Count == 0)
+            {
+                return InsertTraceMeshes(Meshes, StrokeInsertionIndex, CompletedMeshes, ContourMeshes);
+            }
 
-		using (var buffer = Frame.Lock())
-		{
-			int stride = buffer.RowBytes / sizeof(uint);
-			var pixels = new Span<uint>(buffer.Address.ToPointer(), checked(stride * size.Height));
-			rasterizer.Draw(size.Width, size.Height, stride, pixels, projection, meshes, lights, ambient);
-		}
-		RecordCpuDraw();
-		InvalidateVisual();
-	}
+            if (cpuStrokeProjection != projection || cpuStrokeScale != scale || cpuStrokeCache.Count != Strokes.Count)
+            {
+                cpuStrokeCache.Clear();
+                foreach (SceneStroke stroke in Strokes)
+                {
+                    cpuStrokeCache.Add((stroke, BuildCpuStroke(projection, stroke, scale)));
+                }
 
-	private void UpdateOverlays(ViewportCamera camera, ViewportProjection projection, bool showTarget,
-		bool showAxes, bool showCube, Color labelColor, (string Text, Vector3 Position)[] sceneLabels)
-	{
-		var next = new SceneOverlay(camera, projection, showTarget, showAxes, showCube, labelColor);
-		if (next == overlay && labels == sceneLabels)
-			return;
-		overlay = next;
-		labels = sceneLabels;
-		InvalidateSceneOverlay();
-	}
+                cpuStrokeProjection = projection;
+                cpuStrokeScale = scale;
+            }
+            cpuMeshes.Clear();
+            int insertionIndex = StrokeInsertionIndex;
+            for (int i = 0; i <= Meshes.Count; i++)
+            {
+                if (i == StrokeInsertionIndex)
+                {
+                    for (int j = 0; j < Strokes.Count; j++)
+                    {
+                        SceneStroke stroke = Strokes[j];
+                        (SceneStroke Stroke, SceneMeshInstance? Mesh) cached = cpuStrokeCache[j];
+                        if (cached.Stroke != stroke)
+                        {
+                            cpuStrokeCache[j] = cached = (stroke, BuildCpuStroke(projection, stroke, scale));
+                        }
 
-	internal void SetSelection(Rect? bounds)
-	{
-		selection = bounds;
-		InvalidateSceneOverlay();
-	}
+                        if (cached.Mesh is { } mesh)
+                        {
+                            cpuMeshes.Add(mesh);
+                        }
+                    }
+                    insertionIndex = cpuMeshes.Count;
+                }
+                if (i < Meshes.Count)
+                {
+                    cpuMeshes.Add(Meshes[i]);
+                }
+            }
+            return InsertTraceMeshes(cpuMeshes, insertionIndex, CompletedMeshes, ContourMeshes);
+        }
 
-	public override void Render(DrawingContext context)
-	{
-		base.Render(context);
-		var bounds = new Rect(Bounds.Size);
-		context.FillRectangle(Background ?? Brushes.Transparent, bounds);
-		if (!IsGpuActive && Frame != null)
-			context.DrawImage(Frame, bounds);
-	}
+        private static IReadOnlyList<SceneMeshInstance> InsertTraceMeshes(IReadOnlyList<SceneMeshInstance> meshes, int index,
+            ReadOnlyMemory<SceneMeshInstance> completed, ReadOnlyMemory<SceneMeshInstance> contour) =>
+            completed.IsEmpty && contour.IsEmpty ? meshes : new SceneMeshSequence(meshes, index, completed, contour);
 
-	protected override void RenderSceneOverlay(DrawingContext context)
-	{
-		var bounds = new Rect(Bounds.Size);
-		if (overlay.ShowAxes)
-		{
-			using var offset = context.PushTransform(Matrix.CreateTranslation(0, bounds.Height - ViewportGizmos.AxesSize));
-			ViewportGizmos.DrawAxes(context, overlay.Camera, overlay.LabelColor);
-		}
-		if (overlay.ShowCube)
-		{
-			using var offset = context.PushTransform(Matrix.CreateTranslation(bounds.Width - ViewportGizmos.CubeSize,
-				bounds.Height - ViewportGizmos.CubeSize));
-			ViewportGizmos.DrawCube(context, overlay.Camera);
-		}
-		if (overlay.ShowTarget)
-		{
-			var center = bounds.Center;
-			context.DrawLine(TargetPen, center - new Vector(6, 0), center + new Vector(6, 0));
-			context.DrawLine(TargetPen, center - new Vector(0, 6), center + new Vector(0, 6));
-		}
-		foreach (var (text, position) in labels)
-		{
-			if (!overlay.Projection.TryProject(position, out var point))
-				continue;
-			var caption = new FormattedText(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
-				new Typeface("Segoe UI", weight: FontWeight.SemiBold), 12, new SolidColorBrush(overlay.LabelColor));
-			context.DrawText(caption, point - new Vector(caption.Width / 2, caption.Height / 2));
-		}
-		if (selection is { } rectangle)
-			context.DrawRectangle(null, SelectionPen, rectangle);
-	}
+        internal static SceneMeshInstance? BuildCpuStroke(ViewportProjection projection, SceneStroke stroke, float scale = 1)
+        {
+            Vector3[] endpoints = stroke.Segments.Endpoints;
+            List<Vector3> vertices = new(endpoints.Length * 2);
+            List<int> indices = new(endpoints.Length * 3);
+            Span<Vector3> corners = stackalloc Vector3[4];
+            for (int i = 1; i < endpoints.Length; i += 2)
+            {
+                if (!projection.TryStroke(endpoints[i - 1] + stroke.Offset, endpoints[i] + stroke.Offset,
+                    stroke.Thickness * scale, stroke.DepthOffset, corners))
+                {
+                    continue;
+                }
 
-	private void ReleaseBitmap()
-	{
-		Frame?.Dispose();
-		Frame = null;
-		rasterizer.ReleaseBuffers();
-		cpuStrokeCache.Clear();
-		cpuMeshes.Clear();
-	}
+                int index = vertices.Count;
+                indices.Add(index + 2);
+                indices.Add(index + 1);
+                indices.Add(index);
+                indices.Add(index + 2);
+                indices.Add(index + 3);
+                indices.Add(index + 1);
+                foreach (Vector3 corner in corners)
+                {
+                    vertices.Add(corner);
+                }
+            }
+            if (vertices.Count == 0)
+            {
+                return null;
+            }
 
-	public void Dispose()
-	{
-		disposed = true;
-		ReleaseGpu();
-		ReleaseBitmap();
-	}
+            Color color = Color.FromRgb((byte)MathF.Round(stroke.Color.X * 255), (byte)MathF.Round(stroke.Color.Y * 255),
+                (byte)MathF.Round(stroke.Color.Z * 255));
+            SceneMaterial material = SceneMaterial.Emissive(color);
+            return new SceneMeshInstance(new SceneMesh(vertices.ToArray(), [], indices.ToArray()),
+                Matrix4x4.Identity, material, material, IncludeInFit: false);
+        }
+
+        protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnAttachedToVisualTree(e);
+            OnRenderingChanged();
+        }
+
+        protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+        {
+            base.OnDetachedFromVisualTree(e);
+            ReleaseBitmap();
+            gpuMeshes = [];
+            gpuLights = [];
+            gpuStrokes = [];
+        }
+
+        protected override void OnRenderingChanged()
+        {
+            if (IsGpuActive)
+            {
+                ReleaseBitmap();
+                InvalidateVisual();
+            }
+            else
+            {
+                backendChanged = true;
+            }
+            UpdateFrame();
+        }
+
+        private unsafe void UpdateFrame(PixelSize size, ViewportProjection projection, IReadOnlyList<SceneMeshInstance> meshes,
+            IReadOnlyList<SceneLight> lights, Vector3 ambient)
+        {
+            if (Frame?.PixelSize != size)
+            {
+                Frame?.Dispose();
+                Frame = new WriteableBitmap(size, new Vector(96, 96), PixelFormat.Bgra8888, AlphaFormat.Premul);
+            }
+
+            using (ILockedFramebuffer buffer = Frame.Lock())
+            {
+                int stride = buffer.RowBytes / sizeof(uint);
+                Span<uint> pixels = new(buffer.Address.ToPointer(), checked(stride * size.Height));
+                rasterizer.Draw(size.Width, size.Height, stride, pixels, projection, meshes, lights, ambient);
+            }
+            RecordCpuDraw();
+            InvalidateVisual();
+        }
+
+        private void UpdateOverlays(ViewportCamera camera, ViewportProjection projection, bool showTarget,
+            bool showAxes, bool showCube, Color labelColor, (string Text, Vector3 Position)[] sceneLabels)
+        {
+            SceneOverlay next = new(camera, projection, showTarget, showAxes, showCube, labelColor);
+            if (next == overlay && labels == sceneLabels)
+            {
+                return;
+            }
+
+            overlay = next;
+            labels = sceneLabels;
+            InvalidateSceneOverlay();
+        }
+
+        internal void SetSelection(Rect? bounds)
+        {
+            selection = bounds;
+            InvalidateSceneOverlay();
+        }
+
+        public override void Render(DrawingContext context)
+        {
+            base.Render(context);
+            Rect bounds = new(Bounds.Size);
+            context.FillRectangle(Background ?? Brushes.Transparent, bounds);
+            if (!IsGpuActive && Frame != null)
+            {
+                context.DrawImage(Frame, bounds);
+            }
+        }
+
+        protected override void RenderSceneOverlay(DrawingContext context)
+        {
+            Rect bounds = new(Bounds.Size);
+            if (overlay.ShowAxes)
+            {
+                using DrawingContext.PushedState offset = context.PushTransform(Matrix.CreateTranslation(0, bounds.Height - ViewportGizmos.AxesSize));
+                ViewportGizmos.DrawAxes(context, overlay.Camera, overlay.LabelColor);
+            }
+            if (overlay.ShowCube)
+            {
+                using DrawingContext.PushedState offset = context.PushTransform(Matrix.CreateTranslation(bounds.Width - ViewportGizmos.CubeSize,
+                    bounds.Height - ViewportGizmos.CubeSize));
+                ViewportGizmos.DrawCube(context, overlay.Camera);
+            }
+            if (overlay.ShowTarget)
+            {
+                Point center = bounds.Center;
+                context.DrawLine(TargetPen, center - new Vector(6, 0), center + new Vector(6, 0));
+                context.DrawLine(TargetPen, center - new Vector(0, 6), center + new Vector(0, 6));
+            }
+            foreach ((string text, Vector3 position) in labels)
+            {
+                if (!overlay.Projection.TryProject(position, out Point point))
+                {
+                    continue;
+                }
+
+                FormattedText caption = new(text, CultureInfo.CurrentUICulture, FlowDirection.LeftToRight,
+                    new Typeface("Segoe UI", weight: FontWeight.SemiBold), 12, new SolidColorBrush(overlay.LabelColor));
+                context.DrawText(caption, point - new Vector(caption.Width / 2, caption.Height / 2));
+            }
+            if (selection is { } rectangle)
+            {
+                context.DrawRectangle(null, SelectionPen, rectangle);
+            }
+        }
+
+        private void ReleaseBitmap()
+        {
+            Frame?.Dispose();
+            Frame = null;
+            rasterizer.ReleaseBuffers();
+            cpuStrokeCache.Clear();
+            cpuMeshes.Clear();
+        }
+
+        public void Dispose()
+        {
+            disposed = true;
+            ReleaseGpu();
+            ReleaseBitmap();
+        }
+    }
 }

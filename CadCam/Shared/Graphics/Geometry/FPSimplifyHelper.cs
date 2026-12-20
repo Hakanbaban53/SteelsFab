@@ -1,574 +1,74 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using nkast.Aether.Physics2D.Common;
 using nkast.Aether.Physics2D.Common.PolygonManipulation;
 using Vector2 = nkast.Aether.Physics2D.Common.Vector2;
 
-namespace SteelsCAM.CadCam.CAMHelper;
-
-public class FPSimplifyHelper
+namespace SteelsCAM.CadCam.CAMHelper
 {
-	public static List<PolyLineTool> Simplify(List<PolyLineTool> list_0, float float_0)
-	{
-		List<PolyLineTool> list = new List<PolyLineTool>();
-		foreach (PolyLineTool item in list_0)
-		{
-			Vertices vertices = new Vertices();
-			vertices.AddRange(item.PolyLineParam.PolylinePoints.ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-			Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float_0);
-			list.Add(PolyLineTool.GetPolyLine(vertices2.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray()));
-		}
-		return list;
-	}
+    public class FPSimplifyHelper
+    {
+        public static List<PolyLineTool> Simplify(List<PolyLineTool> list_0, float float_0)
+        {
+            List<PolyLineTool> list = new();
+            foreach (PolyLineTool item in list_0)
+            {
+                Vertices vertices = new();
+                vertices.AddRange(item.PolyLineParam.PolylinePoints.ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
+                Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float_0);
+                list.Add(PolyLineTool.GetPolyLine(vertices2.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray()));
+            }
+            return list;
+        }
 
-	public static IEnumerable<UnitPoint> Simplify(List<UnitPoint> list_0, float float_0)
-	{
-		Vertices vertices = new Vertices();
-		vertices.AddRange(list_0.ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float_0);
-		return vertices2.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-	}
+        public static IEnumerable<UnitPoint> Simplify(List<UnitPoint> list_0, float float_0)
+        {
+            Vertices vertices = new();
+            vertices.AddRange(list_0.ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
+            Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float_0);
+            return vertices2.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
+        }
 
-	public static PolyLineTool Simplify(List<IDrawObject> list_0, float float_0)
-	{
-		Vertices vertices_0 = new Vertices();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		});
-		Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(vertices_0, float_0);
-		return PolyLineTool.GetPolyLine(vertices.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray());
-	}
+        public static PolyLineTool Simplify(List<IDrawObject> list_0, float float_0)
+        {
+            Vertices vertices_0 = new();
+            list_0.ForEach((IDrawObject idrawObject_0) =>
+            {
+                vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
+            });
+            Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(vertices_0, float_0);
+            return PolyLineTool.GetPolyLine(vertices.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray());
+        }
 
-	public static CloseShapeTool Simplify(CloseShapeTool closeShapeTool_0, float float_0)
-	{
-		List<IDrawObject> list = new List<IDrawObject>();
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
-		{
-			if (drawingObject is CircleTool)
-			{
-				continue;
-			}
-			if (drawingObject is LineTool)
-			{
-				list2.Add(drawingObject);
-			}
-			else if (drawingObject is PolyLineTool)
-			{
-				list2.Add(drawingObject);
-			}
-			else if (drawingObject is ArcTool || drawingObject is CurveTool)
-			{
-				if (list2.Count > 0)
-				{
-					list.Add(Simplify(list2, float_0));
-				}
-				list.Add(drawingObject);
-				list2.Clear();
-			}
-		}
-		return CloseShapeTool.CreateCloseShapeFromShapes(list);
-	}
+        public static CloseShapeTool Simplify(CloseShapeTool closeShapeTool_0, float float_0)
+        {
+            List<IDrawObject> list = new();
+            List<IDrawObject> list2 = new();
+            foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
+            {
+                if (drawingObject is CircleTool)
+                {
+                    continue;
+                }
+                if (drawingObject is LineTool)
+                {
+                    list2.Add(drawingObject);
+                }
+                else if (drawingObject is PolyLineTool)
+                {
+                    list2.Add(drawingObject);
+                }
+                else if (drawingObject is ArcTool || drawingObject is CurveTool)
+                {
+                    if (list2.Count > 0)
+                    {
+                        list.Add(Simplify(list2, float_0));
+                    }
+                    list.Add(drawingObject);
+                    list2.Clear();
+                }
+            }
+            return CloseShapeTool.CreateCloseShapeFromShapes(list);
+        }
 
-	public static IEnumerable<UnitPoint> SimplifyPoints(eFPSimplifyTools eFPSimplifyTools_0, List<UnitPoint> list_0, float float_0)
-	{
-		switch (eFPSimplifyTools_0)
-		{
-		case eFPSimplifyTools.DouglasPeucker:
-			return SimplifyTools.DouglasPeuckerSimplify(new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole))), float_0).ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		case eFPSimplifyTools.Collinear:
-			return SimplifyTools.CollinearSimplify(new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole))), float_0).ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		case eFPSimplifyTools.MergeIdenticalPoints:
-			return SimplifyTools.MergeIdenticalPoints(new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole)))).ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		case eFPSimplifyTools.MergeParallelEdges:
-			return SimplifyTools.MergeIdenticalPoints(new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole)))).ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		case eFPSimplifyTools.ReduceByArea:
-			return SimplifyTools.ReduceByArea(new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole))), float_0).ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		case eFPSimplifyTools.ReduceByDistance:
-			return SimplifyTools.ReduceByDistance(new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole))), float_0).ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		case eFPSimplifyTools.ReduceByNth:
-			return SimplifyTools.ReduceByNth(new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole))), (int)float_0).ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		case (eFPSimplifyTools)5:
-		{
-			Vertices source = SimplifyTools.DouglasPeuckerSimplify(new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole))), float_0);
-			Vector2 item = source.Last();
-			UnitPoint unitPoint = new UnitPoint(source.First().X, source.First().Y);
-			UnitPoint unitPoint_ = new UnitPoint(item.X, item.Y);
-			if (unitPoint.IsConnected(unitPoint_, float_0))
-			{
-				return from vector2_0 in source.Distinct().Concat(new List<Vector2> { item })
-					select new UnitPoint(vector2_0.X, vector2_0.Y);
-			}
-			return from vector2_0 in source.Distinct()
-				select new UnitPoint(vector2_0.X, vector2_0.Y);
-		}
-		default:
-			if (eFPSimplifyTools_0 == eFPSimplifyTools.MergeParallelEdges)
-			{
-				Vertices vertices = new Vertices(list_0.ConvertAll((UnitPoint unitPoint2) => new Vector2((float)unitPoint2.XWhole, (float)unitPoint2.YWhole)));
-				SimplifyTools.MergeParallelEdges(vertices, float_0);
-				return SimplifyTools.DouglasPeuckerSimplify(vertices, float_0).ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-			}
-			return null;
-		}
-	}
-
-	public static PolyLineTool DouglasPeuckerSimplifyPoints(List<UnitPoint> list_0, float float_0)
-	{
-		Vertices vertices = new Vertices();
-		vertices.AddRange(list_0.ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		Vertices vertices2 = SimplifyTools.DouglasPeuckerSimplify(vertices, float_0);
-		List<UnitPoint> list = vertices2.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		return PolyLineTool.GetPolyLine(list.ToArray());
-	}
-
-	public static List<IDrawObject> DouglasPeuckerSimplify(List<IDrawObject> list_0, float float_0)
-	{
-		List<UnitPoint> list = new List<UnitPoint>();
-		List<IDrawObject> list2 = new List<IDrawObject>();
-		List<IDrawObject> list3 = new List<IDrawObject>();
-		foreach (IDrawObject item in list_0)
-		{
-			if (!(item is LineTool) && !(item is PolyLineTool))
-			{
-				if (list.Count > 0)
-				{
-					list2.Add(PolyLineTool.GetPolyLine(SimplifyPoints((eFPSimplifyTools)5, list, float_0).ToArray()));
-					list.Clear();
-				}
-				list2.Add(item);
-			}
-			else
-			{
-				list.AddRange(item.GetPolylinePoints(isAllPoints: false).ToList());
-				list3.Add(item);
-			}
-		}
-		if (list.Count > 0)
-		{
-			list2.Add(PolyLineTool.GetPolyLine(SimplifyPoints((eFPSimplifyTools)5, list, float_0).ToArray()));
-			list.Clear();
-		}
-		return list2;
-	}
-
-	public static PolyLineTool DouglasPeuckerSimplify_OLD(List<IDrawObject> list_0, float float_0)
-	{
-		Vertices vertices_0 = new Vertices();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			List<UnitPoint> list2 = idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList();
-			vertices_0.AddRange(list2.ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		});
-		Vertices vertices = SimplifyTools.DouglasPeuckerSimplify(vertices_0, float_0);
-		List<UnitPoint> list = vertices.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y));
-		list.Add(list.First());
-		return PolyLineTool.GetPolyLine(list.ToArray());
-	}
-
-	public static PolyLineTool CollinearSimplify(List<IDrawObject> list_0, float float_0)
-	{
-		Vertices vertices_0 = new Vertices();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			List<UnitPoint> list = idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList();
-			list.Remove(list.Last());
-			vertices_0.AddRange(list.ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		});
-		Vertices vertices = SimplifyTools.CollinearSimplify(vertices_0, float_0);
-		return PolyLineTool.GetPolyLine(vertices.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray());
-	}
-
-	public static PolyLineTool MergeIdenticalPoints(List<IDrawObject> list_0, float float_0)
-	{
-		Vertices vertices_0 = new Vertices();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		});
-		Vertices vertices = SimplifyTools.MergeIdenticalPoints(vertices_0);
-		return PolyLineTool.GetPolyLine(vertices.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray());
-	}
-
-	public static PolyLineTool MergeParallelEdges(List<IDrawObject> list_0, float float_0)
-	{
-		Vertices vertices_0 = new Vertices();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		});
-		SimplifyTools.MergeParallelEdges(vertices_0, float_0);
-		return PolyLineTool.GetPolyLine(vertices_0.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray());
-	}
-
-	public static PolyLineTool ReduceByArea(List<IDrawObject> list_0, float float_0)
-	{
-		Vertices vertices_0 = new Vertices();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		});
-		Vertices vertices = SimplifyTools.ReduceByArea(vertices_0, float_0);
-		return PolyLineTool.GetPolyLine(vertices.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray());
-	}
-
-	public static PolyLineTool ReduceByDistance(List<IDrawObject> list_0, float float_0)
-	{
-		Vertices vertices_0 = new Vertices();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		});
-		Vertices vertices = SimplifyTools.ReduceByDistance(vertices_0, float_0);
-		return PolyLineTool.GetPolyLine(vertices.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray());
-	}
-
-	public static PolyLineTool ReduceByNth(List<IDrawObject> list_0, int int_0)
-	{
-		Vertices vertices_0 = new Vertices();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll((UnitPoint unitPoint_0) => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
-		});
-		Vertices vertices = SimplifyTools.ReduceByNth(vertices_0, int_0);
-		return PolyLineTool.GetPolyLine(vertices.ConvertAll((Vector2 vector2_0) => new UnitPoint(vector2_0.X, vector2_0.Y)).ToArray());
-	}
-
-	public static CAMShapeTool DouglasPeuckerSimplify(CAMShapeTool camshapeTool_0, float float_0)
-	{
-		List<CloseShapeTool> list = new List<CloseShapeTool>();
-		foreach (CloseShapeTool closedShapeInnerObject in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects)
-		{
-			CloseShapeTool closeShapeTool = DouglasPeuckerSimplify(closedShapeInnerObject, float_0);
-			if (closeShapeTool != null)
-			{
-				list.Add(closeShapeTool);
-			}
-		}
-		List<CloseShapeTool> list2 = new List<CloseShapeTool>();
-		foreach (CloseShapeTool markingShape in camshapeTool_0.CAMShapeParam.MarkingShapes)
-		{
-			CloseShapeTool closeShapeTool2 = DouglasPeuckerSimplify(markingShape, float_0);
-			if (closeShapeTool2 != null)
-			{
-				list2.Add(closeShapeTool2);
-			}
-		}
-		List<CloseShapeTool> list3 = new List<CloseShapeTool>();
-		foreach (CloseShapeTool openShape in camshapeTool_0.CAMShapeParam.OpenShapes)
-		{
-			CloseShapeTool closeShapeTool3 = DouglasPeuckerSimplify(openShape, float_0);
-			if (closeShapeTool3 != null)
-			{
-				list3.Add(closeShapeTool3);
-			}
-		}
-		CloseShapeTool item = DouglasPeuckerSimplify(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, float_0);
-		list.Add(item);
-		CAMShapeTool cAMShapeTool = CAMShapeTool.CreateCAMShape(list, list2, list3);
-		cAMShapeTool.Id = camshapeTool_0.Id;
-		return cAMShapeTool;
-	}
-
-	public static CloseShapeTool DouglasPeuckerSimplify(CloseShapeTool closeShapeTool_0, float float_0)
-	{
-		List<IDrawObject> list_ = DouglasPeuckerSimplify(closeShapeTool_0.CloseShapeParam.DrawingObjects, float_0);
-		return CloseShapeTool.CreateCloseShapeFromShapes(list_);
-	}
-
-	public static CloseShapeTool DouglasPeuckerSimplify_OLD(CloseShapeTool closeShapeTool_0, float float_0)
-	{
-		PolyLineTool item = DouglasPeuckerSimplify_OLD(closeShapeTool_0.CloseShapeParam.DrawingObjects, float_0);
-		List<IDrawObject> list = new List<IDrawObject>();
-		list.Add(item);
-		return CloseShapeTool.CreateCloseShapeFromShapes(list);
-	}
-
-	public static List<CloseShapeTool> ArrangeShapesInSequence(List<IDrawObject> list_0, double double_0)
-	{
-		list_0 = list_0.Where((IDrawObject drawObject3) => drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.Marking).ToList();
-		list_0 = list_0.Where((IDrawObject drawObject3) => drawObject3.OperationMode.Mode != CommonEnums.eOperationMode.OpenShape).ToList();
-		list_0 = list_0.Where((IDrawObject drawObject3) => drawObject3.ObjectType != CommonEnums.eShape.Dimension).ToList();
-		list_0 = list_0.Where((IDrawObject drawObject3) => drawObject3.ObjectType != CommonEnums.eShape.Insert).ToList();
-		list_0 = list_0.Where((IDrawObject drawObject3) => drawObject3.ObjectType != CommonEnums.eShape.MText).ToList();
-		List<CloseShapeTool> list_1 = new List<CloseShapeTool>();
-		List<IDrawObject> list = new List<IDrawObject>();
-		list.AddRange(list_0);
-		for (int num = 0; num < list_0.Count; num++)
-		{
-			IDrawObject drawObject = list_0[num];
-			if (drawObject.ObjectType == CommonEnums.eShape.Arc)
-			{
-				ArcParameter arcParameter = (ArcParameter)drawObject.ShapeParam;
-				CurveParameter shapeParam = new CurveParameter(arcParameter.CenterPoint, arcParameter.Radius, arcParameter.StartPoint, arcParameter.EndPoint, arcParameter.Direction);
-				list_0[num] = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, shapeParam);
-				list_0[num].ShapeParam.OriginalDrawing = list[num];
-			}
-		}
-		List<PointOfShape> list_2 = new List<PointOfShape>();
-		list_0.ForEach((IDrawObject drawObject3) =>
-		{
-			if (drawObject3.IsCloseShape)
-			{
-				list_1.Add(CloseShapeTool.CreateCloseShapeFromDrawObject(drawObject3));
-			}
-			else if (drawObject3.ObjectType != CommonEnums.eShape.Line || PointHelper.Distance(drawObject3.ShapeParam.Points[0], drawObject3.ShapeParam.Points[1]) != 0.0)
-			{
-				smethod_0(list_2, drawObject3.Clone());
-			}
-		});
-		IDrawObject idrawObject_0 = null;
-		UnitPoint unitPoint_0 = UnitPoint.Empty;
-		CommonEnums.eShapePoints eShapePoints = CommonEnums.eShapePoints.Start;
-		CloseShapeTool closeShapeTool = null;
-		List<string> list2 = new List<string>();
-		while (list_2.Count > 0)
-		{
-			bool flag = true;
-			if (idrawObject_0 == null)
-			{
-				idrawObject_0 = list_2[0].DrawObject;
-				unitPoint_0 = list_2[0].PointOfObject;
-				eShapePoints = list_2[0].WhichPoint;
-				list_2.RemoveAt(0);
-				if (!list2.Contains(idrawObject_0.Id))
-				{
-					closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(idrawObject_0);
-					list_1.Add(closeShapeTool);
-					list2.Add(idrawObject_0.Id);
-				}
-				else
-				{
-					CloseShapeParameter closeShapeParameter = new CloseShapeParameter();
-					closeShapeParameter.DrawingObjects = new List<IDrawObject>();
-					CloseShapeParameter shapeParam2 = closeShapeParameter;
-					closeShapeTool = (CloseShapeTool)ShapeFactory.CreateShape(CommonEnums.eShape.ClosedShape, shapeParam2);
-					list_1.Add(closeShapeTool);
-					flag = false;
-				}
-			}
-			int num2 = list_2.FindIndex((PointOfShape pointOfShape_0) => pointOfShape_0.PointOfObject.IsConnected(unitPoint_0));
-			if (num2 == -1)
-			{
-				List<ShapeHelper.VertexConnection2> points = new List<ShapeHelper.VertexConnection2>();
-				for (int num3 = 0; num3 < list_2.Count; num3++)
-				{
-					PointOfShape pointOfShape = list_2[num3];
-					double double_1 = double.NaN;
-					if (pointOfShape.PointOfObject.IsConnected(unitPoint_0, double_0, ref double_1))
-					{
-						points.Add(new ShapeHelper.VertexConnection2
-						{
-							Index = num3,
-							Distance = double_1
-						});
-					}
-				}
-				ShapeHelper.VertexConnection2 vertexConnection = points.FirstOrDefault((ShapeHelper.VertexConnection2 vertexConnection2_0) => vertexConnection2_0.Distance == points.Min((ShapeHelper.VertexConnection2 vertexConnection2) => vertexConnection2.Distance));
-				if (vertexConnection != null)
-				{
-					num2 = vertexConnection.Index;
-				}
-			}
-			if (num2 != -1)
-			{
-				IDrawObject idrawObject_1 = list_2[num2].DrawObject;
-				if (eShapePoints == list_2[num2].WhichPoint && flag)
-				{
-					idrawObject_1.ShapeParam.ChangeParameterOrder();
-				}
-				list_2.RemoveAt(num2);
-				if (list_2.Count == 0)
-				{
-					break;
-				}
-				int num4 = list_2.FindIndex((PointOfShape pointOfShape_0) => pointOfShape_0.DrawObject.Id.Equals(idrawObject_1.Id, StringComparison.InvariantCultureIgnoreCase));
-				if (num4 < 0)
-				{
-					idrawObject_0 = null;
-					continue;
-				}
-				closeShapeTool.CloseShapeParam.DrawingObjects.Insert(0, idrawObject_1);
-				PointOfShape pointOfShape2 = list_2[num4];
-				idrawObject_0 = pointOfShape2.DrawObject;
-				unitPoint_0 = pointOfShape2.PointOfObject;
-				if (!flag)
-				{
-					eShapePoints = pointOfShape2.WhichPoint;
-				}
-				list_2.Remove(pointOfShape2);
-			}
-			else
-			{
-				int num5 = list_2.FindIndex((PointOfShape pointOfShape_0) => pointOfShape_0.DrawObject.Id.Equals(idrawObject_0.Id));
-				if (num5 > -1)
-				{
-					list_2.RemoveAt(num5);
-				}
-				idrawObject_0 = null;
-			}
-		}
-		foreach (CloseShapeTool item in list_1)
-		{
-			for (int num6 = 0; num6 < item.CloseShapeParam.DrawingObjects.Count; num6++)
-			{
-				IDrawObject drawObject2 = item.CloseShapeParam.DrawingObjects[num6];
-				if (drawObject2.ObjectType == CommonEnums.eShape.Curve)
-				{
-					CurveParameter curveParameter = (CurveParameter)drawObject2.ShapeParam;
-					if (curveParameter.Direction == CommonEnums.eArc3PDirection.kCW)
-					{
-						curveParameter.ChangeParameterOrder();
-					}
-					item.CloseShapeParam.DrawingObjects[num6] = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartAngle, curveParameter.EndAngle));
-				}
-			}
-		}
-		return list_1;
-	}
-
-	private static void smethod_0(List<PointOfShape> list_0, IDrawObject idrawObject_0)
-	{
-		PointOfShape pointOfShape = new PointOfShape();
-		pointOfShape.DrawObject = idrawObject_0;
-		pointOfShape.PointOfObject = idrawObject_0.ShapeParam.Points[0];
-		pointOfShape.WhichPoint = CommonEnums.eShapePoints.Start;
-		PointOfShape item = pointOfShape;
-		list_0.Add(item);
-		PointOfShape pointOfShape2 = new PointOfShape();
-		pointOfShape2.DrawObject = idrawObject_0;
-		pointOfShape2.PointOfObject = idrawObject_0.ShapeParam.Points[idrawObject_0.ShapeParam.Points.Length - 1];
-		pointOfShape2.WhichPoint = CommonEnums.eShapePoints.End;
-		PointOfShape item2 = pointOfShape2;
-		list_0.Add(item2);
-	}
-
-	public static void ArrangeShapesInStartEndFormat(ref List<IDrawObject> list_0)
-	{
-		List<PolyLineTool> list_1 = new List<PolyLineTool>();
-		list_0.ForEach((IDrawObject idrawObject_0) =>
-		{
-			if (idrawObject_0.ObjectType != CommonEnums.eShape.Dimension && idrawObject_0.ObjectType != CommonEnums.eShape.Text && idrawObject_0.ObjectType != CommonEnums.eShape.Insert && idrawObject_0.ObjectType != CommonEnums.eShape.MText)
-			{
-				UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
-				PolyLineTool item = ShapeFactory.CreateShape(CommonEnums.eShape.PolyLine, new PolyLineParameter(polylinePoints)) as PolyLineTool;
-				list_1.Add(item);
-			}
-		});
-		for (int num = 0; num < list_1.Count - 1; num++)
-		{
-			PolyLineTool polyLineTool_ = list_1[num];
-			PolyLineTool polyLineTool_2 = list_1[(num + 1) % list_1.Count];
-			bool flag = smethod_1(ref polyLineTool_, ref polyLineTool_2);
-			int num2 = num;
-			while (!flag)
-			{
-				num2++;
-				if (num2 > list_1.Count)
-				{
-					break;
-				}
-				polyLineTool_2 = list_1[(num2 + 1) % list_1.Count];
-				flag = smethod_1(ref polyLineTool_, ref polyLineTool_2);
-			}
-			if (flag)
-			{
-				list_1.Remove(polyLineTool_2);
-				list_1.Insert(num + 1, polyLineTool_2);
-			}
-		}
-		list_0.Clear();
-		list_1.ForEach(list_0.Add);
-	}
-
-	private static bool smethod_1(ref PolyLineTool polyLineTool_0, ref PolyLineTool polyLineTool_1)
-	{
-		if (!polyLineTool_1.GetBoundingRectWOThreshold().IntersectsWith(polyLineTool_1.GetBoundingRectWOThreshold()))
-		{
-			return false;
-		}
-		UnitPoint[] polylinePoints = polyLineTool_0.GetPolylinePoints(isAllPoints: false);
-		UnitPoint[] polylinePoints2 = polyLineTool_1.GetPolylinePoints(isAllPoints: false);
-		if (polylinePoints.Last().IsConnected(polylinePoints2.Last()))
-		{
-			polyLineTool_1.PolyLineParam.PolylinePoints = polylinePoints2.Reverse().ToList();
-			return true;
-		}
-		if (polylinePoints.Last().IsConnected(polylinePoints2.First()))
-		{
-			return true;
-		}
-		if (polylinePoints.First().IsConnected(polylinePoints2.First()))
-		{
-			polyLineTool_0.PolyLineParam.PolylinePoints = polylinePoints.Reverse().ToList();
-			return true;
-		}
-		if (polylinePoints.First().IsConnected(polylinePoints2.Last()))
-		{
-			polyLineTool_0.PolyLineParam.PolylinePoints = polylinePoints.Reverse().ToList();
-			polyLineTool_1.PolyLineParam.PolylinePoints = polylinePoints2.Reverse().ToList();
-			return true;
-		}
-		List<ShapeHelperExtended.VertexConnection> list_0 = new List<ShapeHelperExtended.VertexConnection>();
-		double double_ = double.NaN;
-		if (polylinePoints.First().IsConnected(polylinePoints2.Last(), CommonConstants.ArrangeTolerance, ref double_))
-		{
-			list_0.Add(new ShapeHelperExtended.VertexConnection
-			{
-				Type = ShapeHelperExtended.VertexConnection.ConnectionType.StartEnd,
-				Distance = double_
-			});
-		}
-		if (polylinePoints.First().IsConnected(polylinePoints2.First(), CommonConstants.ArrangeTolerance, ref double_))
-		{
-			list_0.Add(new ShapeHelperExtended.VertexConnection
-			{
-				Type = ShapeHelperExtended.VertexConnection.ConnectionType.StartStart,
-				Distance = double_
-			});
-		}
-		if (polylinePoints.Last().IsConnected(polylinePoints2.Last(), CommonConstants.ArrangeTolerance, ref double_))
-		{
-			list_0.Add(new ShapeHelperExtended.VertexConnection
-			{
-				Type = ShapeHelperExtended.VertexConnection.ConnectionType.EndEnd,
-				Distance = double_
-			});
-		}
-		if (polylinePoints.Last().IsConnected(polylinePoints2.First(), CommonConstants.ArrangeTolerance, ref double_))
-		{
-			list_0.Add(new ShapeHelperExtended.VertexConnection
-			{
-				Type = ShapeHelperExtended.VertexConnection.ConnectionType.EndStart,
-				Distance = double_
-			});
-		}
-		if (list_0.Count == 0)
-		{
-			return false;
-		}
-		ShapeHelperExtended.VertexConnection vertexConnection = list_0.FirstOrDefault((ShapeHelperExtended.VertexConnection vertexConnection_0) => vertexConnection_0.Distance == list_0.Min((ShapeHelperExtended.VertexConnection vertexConnection2) => vertexConnection2.Distance));
-		if (vertexConnection == null)
-		{
-			return false;
-		}
-		switch (vertexConnection.Type)
-		{
-		case ShapeHelperExtended.VertexConnection.ConnectionType.StartStart:
-			polyLineTool_0.PolyLineParam.PolylinePoints = polylinePoints.Reverse().ToList();
-			break;
-		case ShapeHelperExtended.VertexConnection.ConnectionType.StartEnd:
-			polyLineTool_0.PolyLineParam.PolylinePoints = polylinePoints.Reverse().ToList();
-			polyLineTool_1.PolyLineParam.PolylinePoints = polylinePoints2.Reverse().ToList();
-			break;
-		case ShapeHelperExtended.VertexConnection.ConnectionType.EndEnd:
-			polyLineTool_1.PolyLineParam.PolylinePoints = polylinePoints2.Reverse().ToList();
-			break;
-		}
-		return true;
-	}
-
+    }
 }

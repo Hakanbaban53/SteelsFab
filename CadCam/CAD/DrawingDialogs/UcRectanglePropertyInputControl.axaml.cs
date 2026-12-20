@@ -3,25 +3,26 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam.DrawingHelperForms;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class UcRectanglePropertyInputControl : UcDrawingPropertyInputControlBase
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public UcRectanglePropertyInputControl() : this(new RectangleParameter(new UnitPoint(0, 0), 2, 1))
-	{
-	}
+    public partial class UcRectanglePropertyInputControl : UcDrawingPropertyInputControlBase
+    {
+        public UcRectanglePropertyInputControl() : this(new RectangleParameter(new UnitPoint(0, 0), 2, 1))
+        {
+        }
 
-	public UcRectanglePropertyInputControl(IShapeParameter drawingObjectParameter)
-		: base(new RectangleInputParam(drawingObjectParameter.CloneParameter() as RectangleParameter))
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "ucrectangleinputcontrol");
-		SetButtonEvents(ucButtonsControl);
-	}
+        public UcRectanglePropertyInputControl(IShapeParameter drawingObjectParameter)
+            : base(new RectangleInputParam(drawingObjectParameter.CloneParameter() as RectangleParameter))
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "ucrectangleinputcontrol");
+            SetButtonEvents(ucButtonsControl);
+        }
 
-	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
-	{
-		DataContext = this;
-		FocusControl(txtStartPointX, DispatcherPriority.Render);
-	}
+        private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
+        {
+            DataContext = this;
+            FocusControl(txtStartPointX, DispatcherPriority.Render);
+        }
+    }
 }

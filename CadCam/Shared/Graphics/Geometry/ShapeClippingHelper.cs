@@ -13,190 +13,220 @@ using Geometry = Avalonia.Media.Geometry;
 using Region = NetTopologySuite.Geometries.Geometry;
 using NtsLocation = NetTopologySuite.Geometries.Location;
 
-namespace SteelsCAM.CadCam.CAMHelper;
-
-internal enum ContourRelation
+namespace SteelsCAM.CadCam.CAMHelper
 {
-	Disjoint,
-	Contains,
-	Within,
-	Overlaps
-}
+    internal enum ContourRelation
+    {
+        Disjoint,
+        Contains,
+        Within,
+        Overlaps
+    }
 
-internal static class ShapeClippingHelper
-{
-	private static readonly GeometryFactory RegionFactory = GeometryFactory.Default;
+    internal static class ShapeClippingHelper
+    {
+        private static readonly GeometryFactory RegionFactory = GeometryFactory.Default;
 
-	internal static List<List<UnitPoint>> Union(UnitPoint[] first, UnitPoint[] second)
-	{
-		// Skia uses single-precision vertices. Keep their origin on the drawing.
-		var origin = first[0];
-		using var firstPath = CreatePolygon(first, origin);
-		using var secondPath = CreatePolygon(second, origin);
-		using var result = firstPath.Op(secondPath, SKPathOp.Union);
-		if (result == null)
-			throw new InvalidOperationException("Could not combine the stock sheet contours.");
+        internal static List<List<UnitPoint>> Union(UnitPoint[] first, UnitPoint[] second)
+        {
+            // Skia uses single-precision vertices. Keep their origin on the drawing.
+            UnitPoint origin = first[0];
+            using SKPath firstPath = CreatePolygon(first, origin);
+            using SKPath secondPath = CreatePolygon(second, origin);
+            using SKPath result = firstPath.Op(secondPath, SKPathOp.Union);
+            if (result == null)
+            {
+                throw new InvalidOperationException("Could not combine the stock sheet contours.");
+            }
 
-		return GetContours(result, Matrix.CreateTranslation(origin.XWhole, origin.YWhole));
-	}
+            return GetContours(result, Matrix.CreateTranslation(origin.XWhole, origin.YWhole));
+        }
 
-	internal static SKPath Rectangle(Rect bounds)
-	{
-		var path = new SKPath();
-		path.AddRect(new SKRect((float)bounds.Left, (float)bounds.Top, (float)bounds.Right, (float)bounds.Bottom));
-		return path;
-	}
+        internal static SKPath Rectangle(Rect bounds)
+        {
+            SKPath path = new();
+            path.AddRect(new SKRect((float)bounds.Left, (float)bounds.Top, (float)bounds.Right, (float)bounds.Bottom));
+            return path;
+        }
 
-	internal static SKPath CreatePath(IEnumerable<CanvasContour> contours)
-	{
-		var path = new SKPath { FillType = SKPathFillType.EvenOdd };
-		foreach (var contour in contours)
-			contour.AppendFilledPath(path);
-		return path;
-	}
+        internal static SKPath CreatePath(IEnumerable<CanvasContour> contours)
+        {
+            SKPath path = new() { FillType = SKPathFillType.EvenOdd };
+            foreach (CanvasContour contour in contours)
+            {
+                contour.AppendFilledPath(path);
+            }
 
-	internal static void Exclude(SKPath source, SKPath cut)
-	{
-		if (!source.Op(cut, SKPathOp.Difference, source))
-			throw new InvalidOperationException("Could not subtract the stock sheet contour.");
-	}
+            return path;
+        }
 
-	internal static IPreparedGeometry PrepareRegion(SKPath path) =>
-		PreparedGeometryFactory.Prepare(ToPolygonalRegion(path));
+        internal static void Exclude(SKPath source, SKPath cut)
+        {
+            if (!source.Op(cut, SKPathOp.Difference, source))
+            {
+                throw new InvalidOperationException("Could not subtract the stock sheet contour.");
+            }
+        }
 
-	internal static Region CreateRegion(CanvasContour contour, double tolerance)
-	{
-		if (contour == null)
-			return RegionFactory.CreatePolygon();
+        internal static IPreparedGeometry PrepareRegion(SKPath path) =>
+            PreparedGeometryFactory.Prepare(ToPolygonalRegion(path));
 
-		var origin = contour.Start;
-		using var path = new SKPath { FillType = SKPathFillType.EvenOdd };
-		contour.AppendFilledPath(path, origin);
-		var region = ToPolygonalRegion(path, tolerance);
-		return AffineTransformation.TranslationInstance(origin.X, origin.Y).Transform(region);
-	}
+        internal static Region CreateRegion(CanvasContour contour, double tolerance)
+        {
+            if (contour == null)
+            {
+                return RegionFactory.CreatePolygon();
+            }
 
-	internal static ContourRelation Classify(Region first, Region second)
-	{
-		if (!first.EnvelopeInternal.Intersects(second.EnvelopeInternal))
-			return ContourRelation.Disjoint;
+            Avalonia.Point origin = contour.Start;
+            using SKPath path = new() { FillType = SKPathFillType.EvenOdd };
+            contour.AppendFilledPath(path, origin);
+            Region region = ToPolygonalRegion(path, tolerance);
+            return AffineTransformation.TranslationInstance(origin.X, origin.Y).Transform(region);
+        }
 
-		var relation = first.Relate(second);
-		if (relation.Get(NtsLocation.Interior, NtsLocation.Interior) != Dimension.Surface)
-			return ContourRelation.Disjoint;
+        internal static ContourRelation Classify(Region first, Region second)
+        {
+            if (!first.EnvelopeInternal.Intersects(second.EnvelopeInternal))
+            {
+                return ContourRelation.Disjoint;
+            }
 
-		bool contains = relation.IsContains();
-		bool within = relation.IsWithin();
-		if (contains == within)
-			return ContourRelation.Overlaps;
-		return contains ? ContourRelation.Contains : ContourRelation.Within;
-	}
+            IntersectionMatrix relation = first.Relate(second);
+            if (relation.Get(NtsLocation.Interior, NtsLocation.Interior) != Dimension.Surface)
+            {
+                return ContourRelation.Disjoint;
+            }
 
-	internal static bool ContainsPoint(Region region, Avalonia.Point point, double boundaryTolerance) =>
-		region.IsWithinDistance(RegionFactory.CreatePoint(new Coordinate(point.X, point.Y)), boundaryTolerance);
+            bool contains = relation.IsContains();
+            bool within = relation.IsWithin();
+            if (contains == within)
+            {
+                return ContourRelation.Overlaps;
+            }
 
-	internal static Region CircleRegion(Avalonia.Point center, double radius) =>
-		RegionFactory.CreatePoint(new Coordinate(center.X, center.Y)).Buffer(radius, 32);
+            return contains ? ContourRelation.Contains : ContourRelation.Within;
+        }
 
-	internal static bool ContainsLead(IPreparedGeometry sheet, CanvasContour contour)
-	{
-		if (contour.Segments is [var segment] && segment.Radius == null)
-		{
-			var line = RegionFactory.CreateLineString(
-				[new Coordinate(contour.Start.X, contour.Start.Y), new Coordinate(segment.End.X, segment.End.Y)]);
-			return sheet.Contains(line);
-		}
+        internal static bool ContainsPoint(Region region, Avalonia.Point point, double boundaryTolerance) =>
+            region.IsWithinDistance(RegionFactory.CreatePoint(new Coordinate(point.X, point.Y)), boundaryTolerance);
 
-		using var path = CreatePath([contour]);
-		return sheet.Contains(ToPolygonalRegion(path));
-	}
+        internal static Region CircleRegion(Avalonia.Point center, double radius) =>
+            RegionFactory.CreatePoint(new Coordinate(center.X, center.Y)).Buffer(radius, 32);
 
-	private static Region ToPolygonalRegion(SKPath path, double tolerance = 0.001)
-	{
-		using var boundary = path.Simplify();
-		if (boundary == null)
-			throw new InvalidOperationException("Could not resolve the stock contours.");
+        internal static bool ContainsLead(IPreparedGeometry sheet, CanvasContour contour)
+        {
+            if (contour.Segments is [var segment] && segment.Radius == null)
+            {
+                LineString line = RegionFactory.CreateLineString(
+                    [new Coordinate(contour.Start.X, contour.Start.Y), new Coordinate(segment.End.X, segment.End.Y)]);
+                return sheet.Contains(line);
+            }
 
-		var polygonizer = new Polygonizer();
-		foreach (var contour in TextHelper.FlattenOutline(boundary, Matrix.Identity, tolerance))
-			polygonizer.Add(RegionFactory.CreateLineString(contour.Select(point => new Coordinate(point.X, point.Y)).ToArray()));
+            using SKPath path = CreatePath([contour]);
+            return sheet.Contains(ToPolygonalRegion(path));
+        }
 
-		var regions = polygonizer.GetPolygons().Where(polygon =>
-		{
-			// Polygonizer returns the bounded faces, including holes.
-			var point = polygon.InteriorPoint.Coordinate;
-			return point != null && boundary.Contains((float)point.X, (float)point.Y);
-		});
-		return RegionFactory.BuildGeometry(regions.ToList());
-	}
+        private static Region ToPolygonalRegion(SKPath path, double tolerance = 0.001)
+        {
+            using SKPath boundary = path.Simplify();
+            if (boundary == null)
+            {
+                throw new InvalidOperationException("Could not resolve the stock contours.");
+            }
 
-	internal static SKPath Widen(SKPath path, double width, SKStrokeJoin join = SKStrokeJoin.Miter)
-	{
-		using var pen = new SKPaint
-		{
-			Style = SKPaintStyle.Stroke,
-			StrokeWidth = (float)width,
-			StrokeCap = SKStrokeCap.Butt,
-			StrokeJoin = join,
-			StrokeMiter = 10
-		};
-		return pen.GetFillPath(path);
-	}
+            Polygonizer polygonizer = new();
+            foreach (List<Avalonia.Point> contour in TextHelper.FlattenOutline(boundary, Matrix.Identity, tolerance))
+            {
+                polygonizer.Add(RegionFactory.CreateLineString(contour.Select(point => new Coordinate(point.X, point.Y)).ToArray()));
+            }
 
-	internal static bool IsInside(SKPath shape, SKPath container)
-	{
-		if (shape.IsEmpty || !container.TightBounds.Contains(shape.TightBounds))
-			return false;
+            IEnumerable<Region> regions = polygonizer.GetPolygons().Where(polygon =>
+            {
+                // Polygonizer returns the bounded faces, including holes.
+                Coordinate point = polygon.InteriorPoint.Coordinate;
+                return point != null && boundary.Contains((float)point.X, (float)point.Y);
+            });
+            return RegionFactory.BuildGeometry(regions.ToList());
+        }
 
-		using var outside = shape.Op(container, SKPathOp.Difference);
-		if (outside is not { IsEmpty: true })
-			return false;
-		if (shape.TightBounds != container.TightBounds)
-			return true;
+        internal static SKPath Widen(SKPath path, double width, SKStrokeJoin join = SKStrokeJoin.Miter)
+        {
+            using SKPaint pen = new()
+            {
+                Style = SKPaintStyle.Stroke,
+                StrokeWidth = (float)width,
+                StrokeCap = SKStrokeCap.Butt,
+                StrokeJoin = join,
+                StrokeMiter = 10
+            };
+            return pen.GetFillPath(path);
+        }
 
-		using var remainder = container.Op(shape, SKPathOp.Difference);
-		return remainder is { IsEmpty: false };
-	}
+        internal static bool IsInside(SKPath shape, SKPath container)
+        {
+            if (shape.IsEmpty || !container.TightBounds.Contains(shape.TightBounds))
+            {
+                return false;
+            }
 
-	internal static Geometry ToGeometry(SKPath path) =>
-		path.IsEmpty ? new StreamGeometry() :
-			Geometry.Parse((path.FillType == SKPathFillType.EvenOdd ? "F0 " : "F1 ") + path.ToSvgPathData());
+            using SKPath outside = shape.Op(container, SKPathOp.Difference);
+            if (outside is not { IsEmpty: true })
+            {
+                return false;
+            }
 
-	internal static List<List<UnitPoint>> GetStockContours(SKPath path, double scale = 1) =>
-		GetContours(path, Matrix.CreateScale(scale, -scale));
+            if (shape.TightBounds != container.TightBounds)
+            {
+                return true;
+            }
 
-	internal static double GetArea(SKPath path)
-	{
-		using var simplified = path.Simplify();
-		using var winding = simplified?.ToWinding();
-		if (winding == null)
-			throw new InvalidOperationException("Could not measure the stock sheet contour.");
+            using SKPath remainder = container.Op(shape, SKPathOp.Difference);
+            return remainder is { IsEmpty: false };
+        }
 
-		double twiceArea = 0;
-		foreach (var contour in TextHelper.FlattenOutline(winding, Matrix.Identity))
-		{
-			var origin = contour[0];
-			for (int i = 1; i < contour.Count; i++)
-			{
-				var start = contour[i - 1] - origin;
-				var end = contour[i] - origin;
-				twiceArea += start.X * end.Y - end.X * start.Y;
-			}
-		}
-		return Math.Abs(twiceArea) / 2;
-	}
+        internal static Geometry ToGeometry(SKPath path) =>
+            path.IsEmpty ? new StreamGeometry() :
+                Geometry.Parse((path.FillType == SKPathFillType.EvenOdd ? "F0 " : "F1 ") + path.ToSvgPathData());
 
-	private static List<List<UnitPoint>> GetContours(SKPath path, Matrix transform) =>
-		TextHelper.FlattenOutline(path, transform)
-			.Select(contour => contour.Select(point => new UnitPoint(Math.Round(point.X, 3), Math.Round(point.Y, 3))).ToList())
-			.ToList();
+        internal static List<List<UnitPoint>> GetStockContours(SKPath path, double scale = 1) =>
+            GetContours(path, Matrix.CreateScale(scale, -scale));
 
-	private static SKPath CreatePolygon(UnitPoint[] points, UnitPoint origin)
-	{
-		var vertices = points.Select(point => new SKPoint(
-			(float)(point.XWhole - origin.XWhole), (float)(point.YWhole - origin.YWhole))).ToArray();
-		var polygon = new SKPath { FillType = SKPathFillType.EvenOdd };
-		polygon.AddPoly(vertices, close: true);
-		return polygon;
-	}
+        internal static double GetArea(SKPath path)
+        {
+            using SKPath simplified = path.Simplify();
+            using SKPath winding = simplified?.ToWinding();
+            if (winding == null)
+            {
+                throw new InvalidOperationException("Could not measure the stock sheet contour.");
+            }
+
+            double twiceArea = 0;
+            foreach (List<Avalonia.Point> contour in TextHelper.FlattenOutline(winding, Matrix.Identity))
+            {
+                Avalonia.Point origin = contour[0];
+                for (int i = 1; i < contour.Count; i++)
+                {
+                    Avalonia.Point start = contour[i - 1] - origin;
+                    Avalonia.Point end = contour[i] - origin;
+                    twiceArea += start.X * end.Y - end.X * start.Y;
+                }
+            }
+            return Math.Abs(twiceArea) / 2;
+        }
+
+        private static List<List<UnitPoint>> GetContours(SKPath path, Matrix transform) =>
+            TextHelper.FlattenOutline(path, transform)
+                .Select(contour => contour.Select(point => new UnitPoint(Math.Round(point.X, 3), Math.Round(point.Y, 3))).ToList())
+                .ToList();
+
+        private static SKPath CreatePolygon(UnitPoint[] points, UnitPoint origin)
+        {
+            SKPoint[] vertices = points.Select(point => new SKPoint(
+                (float)(point.XWhole - origin.XWhole), (float)(point.YWhole - origin.YWhole))).ToArray();
+            SKPath polygon = new() { FillType = SKPathFillType.EvenOdd };
+            polygon.AddPoly(vertices, close: true);
+            return polygon;
+        }
+    }
 }

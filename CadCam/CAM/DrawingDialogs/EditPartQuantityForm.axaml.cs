@@ -6,80 +6,83 @@ using Avalonia.Media;
 using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Command;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class EditPartQuantityForm : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	internal bool IsCancel { get; private set; } = true;
-	internal IPartInfo PartInfo { get; }
-	internal event Action Finished;
+    public partial class EditPartQuantityForm : UserControl
+    {
+        internal bool IsCancel { get; private set; } = true;
+        internal IPartInfo PartInfo { get; }
+        internal event Action Finished;
 
-	public EditPartQuantityForm()
-	{
-		InitializeComponent();
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-	}
+        public EditPartQuantityForm()
+        {
+            InitializeComponent();
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        }
 
-	public EditPartQuantityForm(IPartInfo partInfo) : this()
-	{
-		PartInfo = partInfo;
-		DataContext = partInfo;
-		txtQuantity.Text = partInfo.TotalParts.ToString(CultureInfo.CurrentCulture);
-		rbtnInclude.IsChecked = !partInfo.Exclude;
-		rbtnExclude.IsChecked = partInfo.Exclude;
-		btnOk.IsEnabled = true;
-		DialogHelper.ApplyLocalizedResources(this, "frmeditpartquantitydialog");
-	}
+        public EditPartQuantityForm(IPartInfo partInfo) : this()
+        {
+            PartInfo = partInfo;
+            DataContext = partInfo;
+            txtQuantity.Text = partInfo.TotalParts.ToString(CultureInfo.CurrentCulture);
+            rbtnInclude.IsChecked = !partInfo.Exclude;
+            rbtnExclude.IsChecked = partInfo.Exclude;
+            btnOk.IsEnabled = true;
+            DialogHelper.ApplyLocalizedResources(this, "frmeditpartquantitydialog");
+        }
 
-	internal void UseTouchLayout() => Classes.Add("touch");
-	internal void SetSideActions(bool useSideActions) => Classes.Set("side-actions", useSideActions);
-	internal void FocusQuantity() => txtQuantity.Focus();
+        internal void UseTouchLayout() => Classes.Add("touch");
+        internal void SetSideActions(bool useSideActions) => Classes.Set("side-actions", useSideActions);
+        internal void FocusQuantity() => txtQuantity.Focus();
 
-	private void btnOk_Click(object sender, RoutedEventArgs e)
-	{
-		if (!int.TryParse(txtQuantity.Text, out int quantity))
-		{
-			ShowQuantityError("INVALID_PROPERTY_VALUE_MESSAGE");
-			return;
-		}
-		if (quantity < PartInfo.NestedParts)
-		{
-			ShowQuantityError("EditManualQuantity");
-			return;
-		}
+        private void btnOk_Click(object sender, RoutedEventArgs e)
+        {
+            if (!int.TryParse(txtQuantity.Text, out int quantity))
+            {
+                ShowQuantityError("INVALID_PROPERTY_VALUE_MESSAGE");
+                return;
+            }
+            if (quantity < PartInfo.NestedParts)
+            {
+                ShowQuantityError("EditManualQuantity");
+                return;
+            }
 
-		PartInfo.TotalParts = quantity;
-		PartInfo.Exclude = rbtnExclude.IsChecked == true;
-		IsCancel = false;
-		Finished?.Invoke();
-	}
+            PartInfo.TotalParts = quantity;
+            PartInfo.Exclude = rbtnExclude.IsChecked == true;
+            IsCancel = false;
+            Finished?.Invoke();
+        }
 
-	private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
 
-	private void Quantity_GotFocus(object sender, RoutedEventArgs e) => txtQuantity.SelectAll();
+        private void Quantity_GotFocus(object sender, RoutedEventArgs e) => txtQuantity.SelectAll();
 
-	private void Quantity_LostFocus(object sender, RoutedEventArgs e)
-	{
-		if (string.IsNullOrEmpty(txtQuantity.Text))
-			txtQuantity.Text = "0";
-	}
+        private void Quantity_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtQuantity.Text))
+            {
+                txtQuantity.Text = "0";
+            }
+        }
 
-	private void Quantity_TextChanged(object sender, TextChangedEventArgs e)
-	{
-		if (QuantityError != null)
-		{
-			QuantityError.IsVisible = false;
-			txtQuantity.Classes.Set("invalid", false);
-			QuantityError.Text = string.Empty;
-		}
-	}
+        private void Quantity_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (QuantityError != null)
+            {
+                QuantityError.IsVisible = false;
+                txtQuantity.Classes.Set("invalid", false);
+                QuantityError.Text = string.Empty;
+            }
+        }
 
-	private void ShowQuantityError(string key)
-	{
-		QuantityError.Text = CommonFunction.GetUIMessage(key);
-		QuantityError.IsVisible = true;
-		txtQuantity.Classes.Set("invalid", true);
-		txtQuantity.Focus();
-		txtQuantity.SelectAll();
-	}
+        private void ShowQuantityError(string key)
+        {
+            QuantityError.Text = CommonFunction.GetUIMessage(key);
+            QuantityError.IsVisible = true;
+            txtQuantity.Classes.Set("invalid", true);
+            txtQuantity.Focus();
+            txtQuantity.SelectAll();
+        }
+    }
 }

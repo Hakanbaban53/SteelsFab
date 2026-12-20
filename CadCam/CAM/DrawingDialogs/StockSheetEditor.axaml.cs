@@ -7,141 +7,164 @@ using Avalonia.Input;
 using Avalonia.Input.TextInput;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using SteelsCAM.CadCam.DrawingDialogs.Base;
 using SteelsCAM.Data.Providers;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-internal partial class StockSheetEditor : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public StockSheetInfo StockSheetInfo { get; }
-	public bool CanEditSheetProperties => StockSheetInfo is not StockUsedSheetInfo;
-	public bool Accepted { get; private set; }
-	internal string Title { get; }
-	internal event Action Finished;
+    internal partial class StockSheetEditor : UserControl
+    {
+        public StockSheetInfo StockSheetInfo { get; }
+        public bool CanEditSheetProperties => StockSheetInfo is not StockUsedSheetInfo;
+        public bool Accepted { get; private set; }
+        internal string Title { get; }
+        internal event Action Finished;
 
-	public StockSheetEditor() : this(new StockSheetInfo(), true)
-	{
-	}
+        public StockSheetEditor() : this(new StockSheetInfo(), true)
+        {
+        }
 
-	internal StockSheetEditor(StockSheetInfo stockSheetInfo_1, bool creating)
-	{
-		StockSheetInfo = stockSheetInfo_1;
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "frmstocksheetcreatemodify");
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		Title = (string)Resources[creating ? "CreateStockSheet" : "EditStockSheet"];
-		method_1();
-		if (stockSheetInfo_1.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
-		{
-			lblUnitPrice.Content = Resources["UnitPriceLbs"];
-		}
-		DataContext = StockSheetInfo;
-	}
+        internal StockSheetEditor(StockSheetInfo stockSheetInfo_1, bool creating)
+        {
+            StockSheetInfo = stockSheetInfo_1;
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "frmstocksheetcreatemodify");
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            Title = (string)Resources[creating ? "CreateStockSheet" : "EditStockSheet"];
+            method_1();
+            if (stockSheetInfo_1.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
+            {
+                lblUnitPrice.Content = Resources["UnitPriceLbs"];
+            }
+            DataContext = StockSheetInfo;
+        }
 
-	internal void UseTouchLayout()
-	{
-		Classes.Add("touch");
-		foreach (var input in new[] { txtWidth, txtHeight, txtQuantity, txtCost })
-		{
-			TextInputOptions.SetContentType(input, TextInputContentType.Number);
-			input.FlowDirection = FlowDirection.LeftToRight;
-		}
-	}
+        internal void UseTouchLayout()
+        {
+            Classes.Add("touch");
+            foreach (PropertyInputBox input in new[] { txtWidth, txtHeight, txtQuantity, txtCost })
+            {
+                TextInputOptions.SetContentType(input, TextInputContentType.Number);
+                input.FlowDirection = FlowDirection.LeftToRight;
+            }
+        }
 
-	private void method_1()
-	{
-		int materialId = StockSheetInfo.MaterialId;
-		int thicknessId = StockSheetInfo.MaterialThicknessId;
-		cmbMachine.ItemsSource = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineMastersMachineNames();
-		cmbMachine.SelectedValue = StockSheetInfo.MachineId;
-		cmbMaterial.SelectedValue = materialId;
-		cmbThickness.SelectedValue = thicknessId;
-		if (cmbThickness.SelectedItem == null)
-		{
-			int key = cmbThickness.Items.Cast<KeyValuePair<int, double>>()
-				.FirstOrDefault(thickness => thickness.Value == StockSheetInfo.MaterialThickness).Key;
-			if (key > 0)
-				StockSheetInfo.MaterialThicknessId = key;
-		}
-	}
+        private void method_1()
+        {
+            int materialId = StockSheetInfo.MaterialId;
+            int thicknessId = StockSheetInfo.MaterialThicknessId;
+            cmbMachine.ItemsSource = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineMastersMachineNames();
+            cmbMachine.SelectedValue = StockSheetInfo.MachineId;
+            cmbMaterial.SelectedValue = materialId;
+            cmbThickness.SelectedValue = thicknessId;
+            if (cmbThickness.SelectedItem == null)
+            {
+                int key = cmbThickness.Items.Cast<KeyValuePair<int, double>>()
+                    .FirstOrDefault(thickness => thickness.Value == StockSheetInfo.MaterialThickness).Key;
+                if (key > 0)
+                {
+                    StockSheetInfo.MaterialThicknessId = key;
+                }
+            }
+        }
 
-	private void btnOK_Click(object sender, RoutedEventArgs e)
-	{
-		foreach (var input in new[] { txtWidth, txtHeight, txtQuantity, txtCost })
-		{
-			if (!input.IsEnabled)
-				continue;
-			if (string.IsNullOrEmpty(input.Text))
-				input.SetCurrentValue(TextBox.TextProperty, "0");
-			if (!input.TryCommit())
-			{
-				DialogHelper.ReportInvalidNumber(input);
-				return;
-			}
-		}
-		if (CanEditSheetProperties)
-		{
-			StockSheetInfo.MachineId = cmbMachine.SelectedValue is int machineId ? machineId : -1;
-			StockSheetInfo.MaterialId = cmbMaterial.SelectedValue is int materialId ? materialId : -1;
-			StockSheetInfo.MaterialThicknessId = cmbThickness.SelectedValue is int thicknessId ? thicknessId : -1;
-		}
-		foreach (var (field, property) in new (Control, string)[]
-		{
-			(txtCode, nameof(StockSheetInfo.Code)),
-			(cmbMachine, nameof(StockSheetInfo.MachineId)),
-			(cmbMaterial, nameof(StockSheetInfo.MaterialId)),
-			(cmbThickness, nameof(StockSheetInfo.MaterialThicknessId)),
-			(txtWidth, nameof(StockSheetInfo.Width)),
-			(txtHeight, nameof(StockSheetInfo.Height)),
-			(txtCost, nameof(StockSheetInfo.Cost)),
-		})
-		{
-			string error = StockSheetInfo[property];
-			ToolTip.SetTip(field, error);
-			if (string.IsNullOrEmpty(error))
-				continue;
-			field.Focus();
-			ToolTip.SetIsOpen(field, true);
-			return;
-		}
-		if (CanEditSheetProperties)
-		{
-			if (cmbMachine.SelectedItem is KeyValuePair<int, string> machine)
-				StockSheetInfo.MachineName = machine.Value;
-			if (cmbMaterial.SelectedItem is KeyValuePair<int, string> material)
-				StockSheetInfo.MaterialName = material.Value;
-			if (cmbThickness.SelectedItem is KeyValuePair<int, double> thickness)
-				StockSheetInfo.MaterialThickness = thickness.Value;
-		}
-		Accepted = true;
-		Finished?.Invoke();
-	}
+        private void btnOK_Click(object sender, RoutedEventArgs e)
+        {
+            foreach (PropertyInputBox input in new[] { txtWidth, txtHeight, txtQuantity, txtCost })
+            {
+                if (!input.IsEnabled)
+                {
+                    continue;
+                }
 
-	private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+                if (string.IsNullOrEmpty(input.Text))
+                {
+                    input.SetCurrentValue(TextBox.TextProperty, "0");
+                }
 
-	private void cmbMachine_SelectionChanged(object sender, SelectionChangedEventArgs e)
-	{
-		cmbMaterial.ItemsSource = cmbMachine.SelectedItem is KeyValuePair<int, string> machine
-			? MaterialMasterDataProvider.GetMaterialMasterDataProvider().GetMaterialMasterByMachineId(machine.Key)
-			: null;
-	}
+                if (!input.TryCommit())
+                {
+                    DialogHelper.ReportInvalidNumber(input);
+                    return;
+                }
+            }
+            if (CanEditSheetProperties)
+            {
+                StockSheetInfo.MachineId = cmbMachine.SelectedValue is int machineId ? machineId : -1;
+                StockSheetInfo.MaterialId = cmbMaterial.SelectedValue is int materialId ? materialId : -1;
+                StockSheetInfo.MaterialThicknessId = cmbThickness.SelectedValue is int thicknessId ? thicknessId : -1;
+            }
+            foreach ((Control field, string property) in new (Control, string)[]
+            {
+                (txtCode, nameof(StockSheetInfo.Code)),
+                (cmbMachine, nameof(StockSheetInfo.MachineId)),
+                (cmbMaterial, nameof(StockSheetInfo.MaterialId)),
+                (cmbThickness, nameof(StockSheetInfo.MaterialThicknessId)),
+                (txtWidth, nameof(StockSheetInfo.Width)),
+                (txtHeight, nameof(StockSheetInfo.Height)),
+                (txtCost, nameof(StockSheetInfo.Cost)),
+            })
+            {
+                string error = StockSheetInfo[property];
+                ToolTip.SetTip(field, error);
+                if (string.IsNullOrEmpty(error))
+                {
+                    continue;
+                }
 
-	private void cmbMaterial_SelectionChanged(object sender, SelectionChangedEventArgs e)
-	{
-		cmbThickness.ItemsSource = cmbMaterial.SelectedItem is KeyValuePair<int, string> material
-			? MaterialThicknessDataProvider.GetMaterialThicknessDataProvider().GetMaterialThicknessValues(material.Key)
-			: null;
-	}
+                field.Focus();
+                ToolTip.SetIsOpen(field, true);
+                return;
+            }
+            if (CanEditSheetProperties)
+            {
+                if (cmbMachine.SelectedItem is KeyValuePair<int, string> machine)
+                {
+                    StockSheetInfo.MachineName = machine.Value;
+                }
 
-	private void Window_Loaded(object sender, RoutedEventArgs e)
-	{
-		if (cmbMachine.SelectedIndex < 0 && cmbMachine.Items.Count > 0)
-		{
-			cmbMachine.SelectedIndex = 0;
-		}
-		if (!Classes.Contains("touch"))
-			txtCode.Focus();
-	}
+                if (cmbMaterial.SelectedItem is KeyValuePair<int, string> material)
+                {
+                    StockSheetInfo.MaterialName = material.Value;
+                }
 
-	private void textbox_GotFocus(object sender, FocusChangedEventArgs e) => ((TextBox)sender).SelectAll();
+                if (cmbThickness.SelectedItem is KeyValuePair<int, double> thickness)
+                {
+                    StockSheetInfo.MaterialThickness = thickness.Value;
+                }
+            }
+            Accepted = true;
+            Finished?.Invoke();
+        }
+
+        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+
+        private void cmbMachine_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            cmbMaterial.ItemsSource = cmbMachine.SelectedItem is KeyValuePair<int, string> machine
+                ? MaterialMasterDataProvider.GetMaterialMasterDataProvider().GetMaterialMasterByMachineId(machine.Key)
+                : null;
+        }
+
+        private void cmbMaterial_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            cmbThickness.ItemsSource = cmbMaterial.SelectedItem is KeyValuePair<int, string> material
+                ? MaterialThicknessDataProvider.GetMaterialThicknessDataProvider().GetMaterialThicknessValues(material.Key)
+                : null;
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            if (cmbMachine.SelectedIndex < 0 && cmbMachine.Items.Count > 0)
+            {
+                cmbMachine.SelectedIndex = 0;
+            }
+            if (!Classes.Contains("touch"))
+            {
+                txtCode.Focus();
+            }
+        }
+
+        private void textbox_GotFocus(object sender, FocusChangedEventArgs e) => ((TextBox)sender).SelectAll();
+    }
 }

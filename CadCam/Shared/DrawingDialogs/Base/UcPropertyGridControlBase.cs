@@ -1,8 +1,9 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.Base;
-
-public class UcPropertyGridControlBase : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs.Base
 {
-	public CommonEnums.eShape ShapeType { get; set; }
+    public class UcPropertyGridControlBase : UserControl
+    {
+        public CommonEnums.eShape ShapeType { get; set; }
+    }
 }

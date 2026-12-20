@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Security;
 using Avalonia;
@@ -10,132 +11,150 @@ using SteelsCAM.Appearance;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.CadCam;
-
-public enum AppThemeMode
+namespace SteelsCAM.CadCam
 {
-	System,
-	Light,
-	Dark
-}
+    public enum AppThemeMode
+    {
+        System,
+        Light,
+        Dark
+    }
 
-public static partial class AppTheme
-{
-	private static Application application;
-	private static ResourceDictionary palette;
+    public static partial class AppTheme
+    {
+        private static Application application;
+        private static ResourceDictionary palette;
 
-	public static event EventHandler Changed;
-	public static AppThemeMode Mode { get; private set; }
-	public static bool IsDark { get; private set; }
+        public static event EventHandler Changed;
+        public static AppThemeMode Mode { get; private set; }
+        public static bool IsDark { get; private set; }
 
-	public static AppThemeMode ReadMode() => ReadMode(UserSettingsPaths.ThemePreference, ApplicationPaths.HasProfileOverride);
+        public static AppThemeMode ReadMode() => ReadMode(UserSettingsPaths.ThemePreference, ApplicationPaths.HasProfileOverride);
 
-	internal static AppThemeMode ReadMode(string path, bool hasProfileOverride)
-	{
-		if (OperatingSystem.IsWindows() && !hasProfileOverride)
-			return ParseMode(WindowsThemeSettings.ReadMode());
+        internal static AppThemeMode ReadMode(string path, bool hasProfileOverride)
+        {
+            if (OperatingSystem.IsWindows() && !hasProfileOverride)
+            {
+                return ParseMode(WindowsThemeSettings.ReadMode());
+            }
 
-		try
-		{
-			using var reader = new StreamReader(AtomicUserFile.OpenRead(path));
-			return ParseMode(reader.ReadToEnd().Trim());
-		}
-		catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
-		{
-			return AppThemeMode.System;
-		}
-	}
+            try
+            {
+                using StreamReader reader = new(AtomicUserFile.OpenRead(path));
+                return ParseMode(reader.ReadToEnd().Trim());
+            }
+            catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)
+            {
+                return AppThemeMode.System;
+            }
+        }
 
-	private static AppThemeMode ParseMode(object value) => value switch
-	{
-		"Light" => AppThemeMode.Light,
-		"Dark" => AppThemeMode.Dark,
-		_ => AppThemeMode.System
-	};
+        private static AppThemeMode ParseMode(object value) => value switch
+        {
+            "Light" => AppThemeMode.Light,
+            "Dark" => AppThemeMode.Dark,
+            _ => AppThemeMode.System
+        };
 
-	internal static void SaveMode(string path, AppThemeMode mode, bool hasProfileOverride)
-	{
-		if (OperatingSystem.IsWindows() && !hasProfileOverride)
-		{
-			WindowsThemeSettings.SaveMode(mode.ToString());
-			return;
-		}
+        internal static void SaveMode(string path, AppThemeMode mode, bool hasProfileOverride)
+        {
+            if (OperatingSystem.IsWindows() && !hasProfileOverride)
+            {
+                WindowsThemeSettings.SaveMode(mode.ToString());
+                return;
+            }
 
-		AtomicUserFile.Update(path, () => AtomicUserFile.Replace(path, stream =>
-		{
-			using var writer = new StreamWriter(stream, leaveOpen: true);
-			writer.WriteLine(mode);
-		}));
-	}
+            AtomicUserFile.Update(path, () => AtomicUserFile.Replace(path, stream =>
+            {
+                using StreamWriter writer = new(stream, leaveOpen: true);
+                writer.WriteLine(mode);
+            }));
+        }
 
-	internal static void Initialize(Application app)
-	{
-		application = app;
-		Mode = ReadMode();
-		app.RequestedThemeVariant = GetRequestedVariant(Mode);
-		app.ActualThemeVariantChanged += OnThemeChanged;
-		OnThemeChanged(null, EventArgs.Empty);
-	}
+        internal static void Initialize(Application app)
+        {
+            application = app;
+            Mode = ReadMode();
+            app.RequestedThemeVariant = GetRequestedVariant(Mode);
+            app.ActualThemeVariantChanged += OnThemeChanged;
+            OnThemeChanged(null, EventArgs.Empty);
+        }
 
-	internal static void Shutdown()
-	{
-		if (application == null)
-			return;
+        internal static void Shutdown()
+        {
+            if (application == null)
+            {
+                return;
+            }
 
-		application.ActualThemeVariantChanged -= OnThemeChanged;
-		application.Resources.MergedDictionaries.Remove(palette);
-		application = null;
-		palette = null;
-	}
+            application.ActualThemeVariantChanged -= OnThemeChanged;
+            application.Resources.MergedDictionaries.Remove(palette);
+            application = null;
+            palette = null;
+        }
 
-	internal static void Select(AppThemeMode mode)
-	{
-		if (Mode == mode)
-			return;
+        internal static void Select(AppThemeMode mode)
+        {
+            if (Mode == mode)
+            {
+                return;
+            }
 
-		SaveMode(UserSettingsPaths.ThemePreference, mode, ApplicationPaths.HasProfileOverride);
+            SaveMode(UserSettingsPaths.ThemePreference, mode, ApplicationPaths.HasProfileOverride);
 
-		Mode = mode;
-		application.RequestedThemeVariant = GetRequestedVariant(mode);
-	}
+            Mode = mode;
+            application.RequestedThemeVariant = GetRequestedVariant(mode);
+        }
 
-	internal static ThemeVariant GetRequestedVariant(AppThemeMode mode) => mode switch
-	{
-		AppThemeMode.Light => ThemeVariant.Light,
-		AppThemeMode.Dark => ThemeVariant.Dark,
-		_ => ThemeVariant.Default
-	};
+        internal static ThemeVariant GetRequestedVariant(AppThemeMode mode) => mode switch
+        {
+            AppThemeMode.Light => ThemeVariant.Light,
+            AppThemeMode.Dark => ThemeVariant.Dark,
+            _ => ThemeVariant.Default
+        };
 
-	internal static void ApplyResources(Control control)
-	{
-		var resources = palette ?? CreatePalette(IsDark);
-		foreach (var resource in resources)
-			control.Resources[resource.Key] = resource.Value;
-	}
+        internal static void ApplyResources(Control control)
+        {
+            ResourceDictionary resources = palette ?? CreatePalette(IsDark);
+            foreach (KeyValuePair<object, object> resource in resources)
+            {
+                control.Resources[resource.Key] = resource.Value;
+            }
+        }
 
-	private static ResourceDictionary CreatePalette(bool dark)
-	{
-		var resources = new ResourceDictionary();
-		foreach (var (key, color) in new ThemeColors(dark).GetResources())
-			resources[key] = new ImmutableSolidColorBrush(Color.FromUInt32(0xff000000u | color));
-		return resources;
-	}
+        private static ResourceDictionary CreatePalette(bool dark)
+        {
+            ResourceDictionary resources = new();
+            foreach ((string key, uint color) in new ThemeColors(dark).GetResources())
+            {
+                resources[key] = new ImmutableSolidColorBrush(Color.FromUInt32(0xff000000u | color));
+            }
 
-	private static void OnThemeChanged(object sender, EventArgs args)
-	{
-		bool dark = application.ActualThemeVariant == ThemeVariant.Dark;
-		if (palette != null && IsDark == dark)
-			return;
+            return resources;
+        }
 
-		var next = CreatePalette(dark);
-		var dictionaries = application.Resources.MergedDictionaries;
-		if (palette == null)
-			dictionaries.Add(next);
-		else
-			dictionaries[dictionaries.IndexOf(palette)] = next;
+        private static void OnThemeChanged(object sender, EventArgs args)
+        {
+            bool dark = application.ActualThemeVariant == ThemeVariant.Dark;
+            if (palette != null && IsDark == dark)
+            {
+                return;
+            }
 
-		palette = next;
-		IsDark = dark;
-		Changed?.Invoke(null, EventArgs.Empty);
-	}
+            ResourceDictionary next = CreatePalette(dark);
+            IList<IResourceProvider> dictionaries = application.Resources.MergedDictionaries;
+            if (palette == null)
+            {
+                dictionaries.Add(next);
+            }
+            else
+            {
+                dictionaries[dictionaries.IndexOf(palette)] = next;
+            }
+
+            palette = next;
+            IsDark = dark;
+            Changed?.Invoke(null, EventArgs.Empty);
+        }
+    }
 }

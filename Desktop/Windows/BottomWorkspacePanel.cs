@@ -13,274 +13,304 @@ using SteelsCAM.CadCam.Canvases;
 using AvaloniaDragDrop = Avalonia.Input.DragDrop;
 using DrawingKey = Avalonia.Input.Key;
 using DrawingModifiers = Avalonia.Input.KeyModifiers;
+using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.Desktop;
-
-public partial class MainWorkspace
+namespace SteelsCAM.Desktop
 {
-	public bool IsCompactBottomPanel { get; private set; }
-	public bool IsNarrowBottomPanel { get; private set; }
-	public int CamPartsCount => camCanvas.ActivePartsCollection.Count;
-	public int CamSheetsCount => pnlMultiSheet?.Children.Count ?? 0;
+    public partial class MainWorkspace
+    {
+        public bool IsCompactBottomPanel { get; private set; }
+        public bool IsNarrowBottomPanel { get; private set; }
+        public int CamPartsCount => camCanvas.ActivePartsCollection.Count;
+        public int CamSheetsCount => pnlMultiSheet?.Children.Count ?? 0;
 
-	public bool PartSortingAvailable => CamPartsCount > 1;
+        public bool PartSortingAvailable => CamPartsCount > 1;
 
-	private bool wideCamPanelExpanded = true;
-	private bool constrainedCamPanelExpanded;
-	private bool camPanelConstrained;
-	private DrawingStatusBar drawingStatusBar;
-	private CamWorkspacePanel camWorkspacePanel;
-	private CamPartStrip camPartStrip;
-	private CamSheetStrip camSheetStrip;
-	private Avalonia.Controls.StackPanel pnlMultiSheet;
+        private bool wideCamPanelExpanded = true;
+        private bool constrainedCamPanelExpanded;
+        private bool camPanelConstrained;
+        private DrawingStatusBar drawingStatusBar;
+        private CamWorkspacePanel camWorkspacePanel;
+        private CamPartStrip camPartStrip;
+        private CamSheetStrip camSheetStrip;
+        private Avalonia.Controls.StackPanel pnlMultiSheet;
 
-	private void InitializeCamWorkspacePanel()
-	{
-		camWorkspacePanel = new CamWorkspacePanel { DataContext = this };
-		camPartStrip = camWorkspacePanel.Parts;
-		camSheetStrip = camWorkspacePanel.Sheets;
-		pnlMultiSheet = camSheetStrip.SheetCards;
-		camPartStrip.SetParts(camCanvas.ActivePartsCollection);
-		drawingSurface.CamTools.Content = camWorkspacePanel;
-		camCanvas.ActivePartsCollection.CollectionChanged += (_, _) => Dispatcher.UIThread.EnsureUIThread(() =>
-		{
-			camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
-			OnCamPartsCountChanged();
-		});
-		camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
+        private void InitializeCamWorkspacePanel()
+        {
+            camWorkspacePanel = new CamWorkspacePanel { DataContext = this };
+            camPartStrip = camWorkspacePanel.Parts;
+            camSheetStrip = camWorkspacePanel.Sheets;
+            pnlMultiSheet = camSheetStrip.SheetCards;
+            camPartStrip.SetParts(camCanvas.ActivePartsCollection);
+            drawingSurface.CamTools.Content = camWorkspacePanel;
+            camCanvas.ActivePartsCollection.CollectionChanged += (_, _) => Dispatcher.UIThread.EnsureUIThread(() =>
+            {
+                camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
+                OnCamPartsCountChanged();
+            });
+            camWorkspacePanel.SetPartsEmpty(camCanvas.ActivePartsCollection.Count == 0);
 
-		void Run(EventHandler<RoutedEventArgs> command) => Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
-		camWorkspacePanel.AddPartRequested += () => Run(btnAddPart_Click);
-		camWorkspacePanel.AddSheetRequested += () => Run(CamAddSheet_Click);
-		camWorkspacePanel.DeleteSheetRequested += () => Run(async (_, _) => await DeleteSelectedCamSheets());
-		camWorkspacePanel.SheetSizeRequested += () => Run(CamSheetSize_Click);
-		camWorkspacePanel.SheetMarginsRequested += () => Run(CamSheetMargins_Click);
-		camWorkspacePanel.CuttingStrategyRequested += () => Run(CamCuttingStrategy_Click);
-		camWorkspacePanel.CustomPartSortRequested += () => Run(method_221);
-		camWorkspacePanel.PartSortRequested += camCanvas.SetPartSort;
-		camWorkspacePanel.PartSpacingCommitRequested += CommitCamPartSpacing;
+            void Run(EventHandler<RoutedEventArgs> command) => Dispatcher.UIThread.Post(() => command(this, new RoutedEventArgs()), DispatcherPriority.Normal);
+            camWorkspacePanel.AddPartRequested += () => Run(btnAddPart_Click);
+            camWorkspacePanel.AddSheetRequested += () => Run(CamAddSheet_Click);
+            camWorkspacePanel.DeleteSheetRequested += () => Run(async (_, _) => await DeleteSelectedCamSheets());
+            camWorkspacePanel.SheetSizeRequested += () => Run(CamSheetSize_Click);
+            camWorkspacePanel.SheetMarginsRequested += () => Run(CamSheetMargins_Click);
+            camWorkspacePanel.CuttingStrategyRequested += () => Run(CamCuttingStrategy_Click);
+            camWorkspacePanel.CustomPartSortRequested += () => Run(method_221);
+            camWorkspacePanel.PartSortRequested += camCanvas.SetPartSort;
+            camWorkspacePanel.PartSpacingCommitRequested += CommitCamPartSpacing;
 
-		camPartStrip.PartSelected += method_49;
-		camPartStrip.PartDeleted += method_50;
-		camPartStrip.CopyToCadRequested += CopyCamPartToCad;
-		camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog);
-		camPartStrip.EmbeddedEditPartRequested += form => _ = PresentEditPartQuantity(form);
-		pnlMultiSheet.Children.CollectionChanged += (_, _) => method_0(nameof(CamSheetsCount));
-	}
+            camPartStrip.PartSelected += method_49;
+            camPartStrip.PartDeleted += method_50;
+            camPartStrip.CopyToCadRequested += CopyCamPartToCad;
+            camPartStrip.EditPartRequested += dialog => DialogHelper.ShowOwnedAvaloniaDialog(OwnerWindow, dialog);
+            camPartStrip.EmbeddedEditPartRequested += form => _ = PresentEditPartQuantity(form);
+            pnlMultiSheet.Children.CollectionChanged += (_, _) => method_0(nameof(CamSheetsCount));
+        }
 
-	private void OnCamPartsCountChanged()
-	{
-		method_0(nameof(CamPartsCount));
-		method_0(nameof(PartSortingAvailable));
-	}
+        private void OnCamPartsCountChanged()
+        {
+            method_0(nameof(CamPartsCount));
+            method_0(nameof(PartSortingAvailable));
+        }
 
-	private void ConnectWorkspaceFileDrops(Avalonia.Controls.Control workspace)
-	{
-		List<string> SupportedPaths(Avalonia.Input.DragEventArgs e)
-		{
-			if (IsPipeWorkspaceSelected || cadBeforeCorrection != null || transferringParts || e.DataTransfer.TryGetFiles() is not { Length: > 0 } files)
-				return [];
-			var paths = files.Select(file => file.TryGetLocalPath()).ToList();
-			if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
-				return !IsCamBusy && paths.All(path => File.Exists(path) &&
-					FileManager.HasSupportedExtension(path, AddPart.SupportedPartFileTypes())) ? paths : [];
-			return paths.Count == 1 && File.Exists(paths[0]) &&
-				(GCodeProgram.IsProgramExtension(paths[0]) || Path.GetExtension(paths[0]).ToLowerInvariant()
-					is ".dxf" or ".jpeg" or ".jpg" or ".gif" or ".png" or ".bmp")
-				? paths : [];
-		}
+        private void ConnectWorkspaceFileDrops(Avalonia.Controls.Control workspace)
+        {
+            List<string> SupportedPaths(DragEventArgs e)
+            {
+                if (IsPipeWorkspaceSelected || cadBeforeCorrection != null || transferringParts || e.DataTransfer.TryGetFiles() is not { Length: > 0 } files)
+                {
+                    return [];
+                }
 
-		void OnDragOver(object sender, Avalonia.Input.DragEventArgs e) =>
-			e.DragEffects = SupportedPaths(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+                List<string> paths = files.Select(file => file.TryGetLocalPath()).ToList();
+                if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
+                {
+                    return !IsCamBusy && paths.All(path => File.Exists(path) &&
+                        FileManager.HasSupportedExtension(path, AddPart.SupportedPartFileTypes())) ? paths : [];
+                }
 
-		AvaloniaDragDrop.SetAllowDrop(workspace, true);
-		AvaloniaDragDrop.AddDragEnterHandler(workspace, OnDragOver);
-		AvaloniaDragDrop.AddDragOverHandler(workspace, OnDragOver);
-		AvaloniaDragDrop.AddDropHandler(workspace, async (_, e) =>
-		{
-			var paths = SupportedPaths(e);
-			e.DragEffects = paths.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
-			e.Handled = true;
-			if (paths.Count == 0)
-				return;
-			if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
-			{
-				await AddWorkspaceParts(parts =>
-				{
-					parts.QueuePartFiles(paths);
-					return Task.FromResult(true);
-				});
-			}
-			else if (GCodeProgram.IsProgramExtension(paths[0]))
-				await ReadCadProgram(paths[0]);
-			else if (Path.GetExtension(paths[0]).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
-			{
-				if (await ConfirmCadReplacement())
-					await OpenCadDxf(paths[0]);
-			}
-			else
-				method_151(paths[0]);
-		});
-	}
+                return paths.Count == 1 && File.Exists(paths[0]) &&
+                    (GCodeProgram.IsProgramExtension(paths[0]) || Path.GetExtension(paths[0]).ToLowerInvariant()
+                        is ".dxf" or ".jpeg" or ".jpg" or ".gif" or ".png" or ".bmp")
+                    ? paths : [];
+            }
 
-	private void RefreshCamWorkspaceResources()
-	{
-		DialogHelper.ApplyThemeResources(camWorkspacePanel);
-		foreach (string key in new[] {
-			"Parts", "Sheets", "CuttingStrategy", "PipeCuttingDirection", "CamPanelShow", "CamPanelHide", "AddPart",
-			"CamSortParts", "CamSortShort", "PartSpacing", "CamPartSpacingInvalid", "AddSheet", "CamSheetActions",
-			"CamDeleteSelectedSheet", "SortByName", "SortBySize", "SortByQuantity", "SortByRemainingQuantity",
-			"Ascending", "Descending", "CustomSort", "CamEmptyParts", "CamPartPlace", "CamPartExcluded", "CamPartPlaced",
-			"CamPartRemaining", "NoDataFound", "Edit", "Delete", "CamSelectSheet", "CamSheetWidth", "CamSheetHeight", "CamSheetCopies"
-		})
-		{
-			if (TryFindText(key) is string label)
-				camWorkspacePanel.Resources[key] = label;
-		}
-		camWorkspacePanel.Resources["CamPanelUnit"] = CamPanelUnit;
-		RefreshCamSheetActionCaptions();
-	}
+            void OnDragOver(object sender, DragEventArgs e) =>
+                e.DragEffects = SupportedPaths(e).Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
 
-	private void RefreshCamSheetActionCaptions()
-	{
-		if (camWorkspacePanel == null)
-			return;
-		camWorkspacePanel.Resources["CamSelectedSheetSize"] = TryFindText(IsPipeCamPanel ? "PipeSheetSize" : "SheetSize");
-		camWorkspacePanel.Resources["CamSelectedSheetMargins"] = TryFindText(IsPipeCamPanel ? "PipeSheetMargins" : "SheetMargins");
-	}
+            AvaloniaDragDrop.SetAllowDrop(workspace, true);
+            AvaloniaDragDrop.AddDragEnterHandler(workspace, OnDragOver);
+            AvaloniaDragDrop.AddDragOverHandler(workspace, OnDragOver);
+            AvaloniaDragDrop.AddDropHandler(workspace, async (_, e) =>
+            {
+                List<string> paths = SupportedPaths(e);
+                e.DragEffects = paths.Count > 0 ? DragDropEffects.Copy : DragDropEffects.None;
+                e.Handled = true;
+                if (paths.Count == 0)
+                {
+                    return;
+                }
 
-	private void InitializeStatusBar()
-	{
-		drawingStatusBar = drawingSurface.StatusBar;
-		drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null);
-		drawingStatusBar.SnapToggleRequested += (_, _) => method_230(this, null);
-		drawingStatusBar.OrthogonalToggleRequested += (_, _) => ToggleOrthogonalMode();
-		drawingStatusBar.TrackingToggleRequested += (_, _) => ToggleTrackingMode();
-		drawingStatusBar.ConnectZoomButtons(
-			() => stbtnZoomWindow_Click(this, null), () => stbtnFitToWindow_Click(this, null),
-			() => btnZoomWindowZoomOut_Click(this, null), () => btnZoomWindowZoomIn_Click(this, null));
-	}
+                if (CurrentAppMode == CommonEnums.eApplicationMode.CAM)
+                {
+                    await AddWorkspaceParts(parts =>
+                    {
+                        parts.QueuePartFiles(paths);
+                        return Task.FromResult(true);
+                    });
+                }
+                else if (GCodeProgram.IsProgramExtension(paths[0]))
+                {
+                    await ReadCadProgram(paths[0]);
+                }
+                else if (Path.GetExtension(paths[0]).Equals(".dxf", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (await ConfirmCadReplacement())
+                    {
+                        await OpenCadDxf(paths[0]);
+                    }
+                }
+                else
+                {
+                    method_151(paths[0]);
+                }
+            });
+        }
 
-	private void ToggleOrthogonalMode()
-	{
-		CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
-		canvas.HandleDrawingKeyDown(DrawingKey.F8, DrawingModifiers.None);
-		UpdateInteractionModes();
-	}
+        private void RefreshCamWorkspaceResources()
+        {
+            DialogHelper.ApplyThemeResources(camWorkspacePanel);
+            foreach (string key in new[] {
+                "Parts", "Sheets", "CuttingStrategy", "PipeCuttingDirection", "CamPanelShow", "CamPanelHide", "AddPart",
+                "CamSortParts", "CamSortShort", "PartSpacing", "CamPartSpacingInvalid", "AddSheet", "CamSheetActions",
+                "CamDeleteSelectedSheet", "SortByName", "SortBySize", "SortByQuantity", "SortByRemainingQuantity",
+                "Ascending", "Descending", "CustomSort", "CamEmptyParts", "CamPartPlace", "CamPartExcluded", "CamPartPlaced",
+                "CamPartRemaining", "NoDataFound", "Edit", "Delete", "CamSelectSheet", "CamSheetWidth", "CamSheetHeight", "CamSheetCopies"
+            })
+            {
+                if (TryFindText(key) is string label)
+                {
+                    camWorkspacePanel.Resources[key] = label;
+                }
+            }
+            camWorkspacePanel.Resources["CamPanelUnit"] = CamPanelUnit;
+            RefreshCamSheetActionCaptions();
+        }
 
-	private void ToggleTrackingMode()
-	{
-		if (CurrentAppMode != CommonEnums.eApplicationMode.CAD)
-			return;
+        private void RefreshCamSheetActionCaptions()
+        {
+            if (camWorkspacePanel == null)
+            {
+                return;
+            }
 
-		TemporaryTrackSnapPointHelper.ToggleTemporaryTracking(cadCanvas);
-		cadCanvas.EnableMouseMove();
-		UpdateInteractionModes();
-	}
+            camWorkspacePanel.Resources["CamSelectedSheetSize"] = TryFindText(IsPipeCamPanel ? "PipeSheetSize" : "SheetSize");
+            camWorkspacePanel.Resources["CamSelectedSheetMargins"] = TryFindText(IsPipeCamPanel ? "PipeSheetMargins" : "SheetMargins");
+        }
 
-	private void RefreshStatusBarResources()
-	{
-		DialogHelper.ApplyLocalizedResources(drawingStatusBar, "ucoptiondialog");
-		DialogHelper.ApplyThemeResources(drawingStatusBar);
-		foreach (string key in new[] { "ZoomWindow", "FitToWindow", "ZoomOut", "ZoomIn" })
-		{
-			if (TryFindText(key) is string label)
-				drawingStatusBar.Resources[key] = label;
-		}
-	}
+        private void InitializeStatusBar()
+        {
+            drawingStatusBar = drawingSurface.StatusBar;
+            drawingStatusBar.CancelRequested += (_, _) => CancelCommand(this, null);
+            drawingStatusBar.SnapToggleRequested += (_, _) => method_230(this, null);
+            drawingStatusBar.OrthogonalToggleRequested += (_, _) => ToggleOrthogonalMode();
+            drawingStatusBar.TrackingToggleRequested += (_, _) => ToggleTrackingMode();
+            drawingStatusBar.ConnectZoomButtons(
+                () => stbtnZoomWindow_Click(this, null), () => stbtnFitToWindow_Click(this, null),
+                () => btnZoomWindowZoomOut_Click(this, null), () => btnZoomWindowZoomIn_Click(this, null));
+        }
 
-	private void UpdateStatusMessage(string text)
-	{
-		drawingStatusBar.SetOperationStatus(text);
-		UpdateCommandCancellation();
-		UpdateInteractionModes();
-	}
+        private void ToggleOrthogonalMode()
+        {
+            CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD ? cadCanvas : camCanvas;
+            canvas.HandleDrawingKeyDown(DrawingKey.F8, DrawingModifiers.None);
+            UpdateInteractionModes();
+        }
 
-	private void UpdateInteractionModes()
-	{
-		if (drawingStatusBar == null)
-			return;
+        private void ToggleTrackingMode()
+        {
+            if (CurrentAppMode != CommonEnums.eApplicationMode.CAD)
+            {
+                return;
+            }
 
-		SteelsCAM.CadCam.Canvases.CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
-			? cadCanvas
-			: camCanvas;
-		var snapSettings = canvas?.ConfigurationSettings?.SnapPointSettings;
-		drawingStatusBar.SetInteractionModes(
-			snapSettings?.SnapPointEnable == true,
-			canvas?.CanDrawStraight == true,
-			canvas is CadCanvas && snapSettings?.TemporaryTrackSnapPointEnable == true);
-	}
+            TemporaryTrackSnapPointHelper.ToggleTemporaryTracking(cadCanvas);
+            cadCanvas.EnableMouseMove();
+            UpdateInteractionModes();
+        }
 
-	private void InitializeBottomPanel()
-	{
-		RefreshStatusBarResources();
-		RefreshCamWorkspaceResources();
-		ResetBottomCoordinates();
-		UpdateBottomZoom();
-		UpdateInteractionModes();
-	}
+        private void RefreshStatusBarResources()
+        {
+            DialogHelper.ApplyLocalizedResources(drawingStatusBar, "ucoptiondialog");
+            DialogHelper.ApplyThemeResources(drawingStatusBar);
+            foreach (string key in new[] { "ZoomWindow", "FitToWindow", "ZoomOut", "ZoomIn" })
+            {
+                if (TryFindText(key) is string label)
+                {
+                    drawingStatusBar.Resources[key] = label;
+                }
+            }
+        }
 
-	private void ResetBottomCoordinates()
-	{
-		var drawing = CurrentAppMode == CommonEnums.eApplicationMode.CAD
-			? (SteelsCAM.CadCam.Canvases.CommonCanvas)cadCanvas : camCanvas;
-		if (drawingStatusBar != null && drawing?.ConfigurationSettings != null)
-		{
-			method_14(0.0, 0.0, drawing.ConfigurationSettings.MeasurementUnit);
-		}
-	}
+        private void UpdateStatusMessage(string text)
+        {
+            drawingStatusBar.SetOperationStatus(text);
+            UpdateCommandCancellation();
+            UpdateInteractionModes();
+        }
 
-	private void UpdateBottomPanelLayout(double width, double height)
-	{
-		if (width <= 0 || height <= 0)
-			return;
+        private void UpdateInteractionModes()
+        {
+            if (drawingStatusBar == null)
+            {
+                return;
+            }
 
-		IsCompactBottomPanel = width < 640;
-		IsNarrowBottomPanel = width < 465;
-		bool shortWorkspace = height < 480;
-		bool constrainCamPanel = IsNarrowBottomPanel || shortWorkspace;
-		if (constrainCamPanel != camPanelConstrained && camWorkspacePanel != null)
-		{
-			if (constrainCamPanel)
-			{
-				wideCamPanelExpanded = camWorkspacePanel.IsExpanded;
-				camWorkspacePanel.IsExpanded = constrainedCamPanelExpanded;
-			}
-			else
-			{
-				constrainedCamPanelExpanded = camWorkspacePanel.IsExpanded;
-				camWorkspacePanel.IsExpanded = wideCamPanelExpanded;
-			}
-			camPanelConstrained = constrainCamPanel;
-		}
-		drawingStatusBar?.SetResponsive(IsCompactBottomPanel, IsNarrowBottomPanel);
-		double bodyMaxHeight = shortWorkspace ? height * 0.18
-			: IsNarrowBottomPanel ? height * 0.30 : double.PositiveInfinity;
-		camWorkspacePanel?.SetLayout(IsCompactBottomPanel, IsNarrowBottomPanel, bodyMaxHeight);
-	}
+            CommonCanvas canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+                ? cadCanvas
+                : camCanvas;
+            SnapPointSettings snapSettings = canvas?.ConfigurationSettings?.SnapPointSettings;
+            drawingStatusBar.SetInteractionModes(
+                snapSettings?.SnapPointEnable == true,
+                canvas?.CanDrawStraight == true,
+                canvas is CadCanvas && snapSettings?.TemporaryTrackSnapPointEnable == true);
+        }
 
-	private void CadViewportPanned(object sender, EventArgs e)
-	{
-		if (CurrentAppMode != CommonEnums.eApplicationMode.CAD)
-		{
-			return;
-		}
+        private void InitializeBottomPanel()
+        {
+            RefreshStatusBarResources();
+            RefreshCamWorkspaceResources();
+            ResetBottomCoordinates();
+            UpdateBottomZoom();
+            UpdateInteractionModes();
+        }
 
-		var point = cadCanvasDx.MousePoint;
-		method_14(Math.Round(point.X, 3), Math.Round(point.Y, 3), cadCanvas.ConfigurationSettings.MeasurementUnit);
-		RefreshCadRulers();
-	}
+        private void ResetBottomCoordinates()
+        {
+            CommonCanvas drawing = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+                ? (CommonCanvas)cadCanvas : camCanvas;
+            if (drawingStatusBar != null && drawing?.ConfigurationSettings != null)
+            {
+                method_14(0.0, 0.0, drawing.ConfigurationSettings.MeasurementUnit);
+            }
+        }
 
-	private void UpdateBottomZoom()
-	{
-		if (drawingStatusBar == null)
-		{
-			return;
-		}
+        private void UpdateBottomPanelLayout(double width, double height)
+        {
+            if (width <= 0 || height <= 0)
+            {
+                return;
+            }
 
-		var canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
-			? (SteelsCAM.CadCam.Rendering.DrawingCanvasControl)cadCanvasDx : camCanvasDx;
-		double scale = canvas?.GetZoomValue() ?? 1.0;
-		drawingStatusBar.SetZoomText((scale * 100).ToString("0.##", CultureInfo.CurrentUICulture) + "%");
-	}
+            IsCompactBottomPanel = width < 640;
+            IsNarrowBottomPanel = width < 465;
+            bool shortWorkspace = height < 480;
+            bool constrainCamPanel = IsNarrowBottomPanel || shortWorkspace;
+            if (constrainCamPanel != camPanelConstrained && camWorkspacePanel != null)
+            {
+                if (constrainCamPanel)
+                {
+                    wideCamPanelExpanded = camWorkspacePanel.IsExpanded;
+                    camWorkspacePanel.IsExpanded = constrainedCamPanelExpanded;
+                }
+                else
+                {
+                    constrainedCamPanelExpanded = camWorkspacePanel.IsExpanded;
+                    camWorkspacePanel.IsExpanded = wideCamPanelExpanded;
+                }
+                camPanelConstrained = constrainCamPanel;
+            }
+            drawingStatusBar?.SetResponsive(IsCompactBottomPanel, IsNarrowBottomPanel);
+            double bodyMaxHeight = shortWorkspace ? height * 0.18
+                : IsNarrowBottomPanel ? height * 0.30 : double.PositiveInfinity;
+            camWorkspacePanel?.SetLayout(IsCompactBottomPanel, IsNarrowBottomPanel, bodyMaxHeight);
+        }
+
+        private void CadViewportPanned(object sender, EventArgs e)
+        {
+            if (CurrentAppMode != CommonEnums.eApplicationMode.CAD)
+            {
+                return;
+            }
+
+            UnitPoint point = cadCanvasDx.MousePoint;
+            method_14(Math.Round(point.X, 3), Math.Round(point.Y, 3), cadCanvas.ConfigurationSettings.MeasurementUnit);
+            RefreshCadRulers();
+        }
+
+        private void UpdateBottomZoom()
+        {
+            if (drawingStatusBar == null)
+            {
+                return;
+            }
+
+            DrawingCanvasControl canvas = CurrentAppMode == CommonEnums.eApplicationMode.CAD
+                ? (CadCam.Rendering.DrawingCanvasControl)cadCanvasDx : camCanvasDx;
+            double scale = canvas?.GetZoomValue() ?? 1.0;
+            drawingStatusBar.SetZoomText((scale * 100).ToString("0.##", CultureInfo.CurrentUICulture) + "%");
+        }
+    }
 }

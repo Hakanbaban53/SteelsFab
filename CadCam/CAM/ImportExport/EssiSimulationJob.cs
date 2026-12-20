@@ -3,237 +3,289 @@ using System.Collections.Generic;
 using System.IO;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam;
-
-public sealed class EssiSimulationJob
+namespace SteelsCAM.CadCam
 {
-	private readonly List<EssiSimulationContour> contours = new();
+    public sealed class EssiSimulationJob
+    {
+        private readonly List<EssiSimulationContour> contours = new();
 
-	public ESSIImportExport.EssiHeaderDetail Header { get; private set; }
-	public IReadOnlyList<EssiSimulationContour> Contours => contours;
-	public bool IsIncomplete { get; private set; }
-	internal bool IsGCode { get; init; }
-	internal bool IsAjan { get; init; }
-	internal void Add(EssiSimulationContour contour) => contours.Add(contour);
+        public ESSIImportExport.EssiHeaderDetail Header { get; private set; }
+        public IReadOnlyList<EssiSimulationContour> Contours => contours;
+        public bool IsIncomplete { get; private set; }
+        internal bool IsGCode { get; init; }
+        internal bool IsAjan { get; init; }
+        internal void Add(EssiSimulationContour contour) => contours.Add(contour);
 
-	public static EssiSimulationJob Read(TextReader input)
-	{
-		var job = new EssiSimulationJob();
-		var position = new UnitPoint(0, 0);
-		var current = position;
-		var leadIn = new UnitPoint(0, 0);
-		int lineNumber = 0;
-		int travelLine = 0;
-		double feed = -1;
-		string shapeId = string.Empty;
-		string command;
-		while ((command = ReadLine()) != null)
-		{
-			switch (command.Trim())
-			{
-				case "3":
-					var header = ESSIImportExport.ReadEssiComment(input, ref command, ref lineNumber, ref shapeId);
-					if (header != null)
-					{
-						job.Header = header;
-						current = position = header.OriginPoint;
-					}
-					if (command == null)
-						return Incomplete();
-					break;
-				case "5":
-					travelLine = lineNumber + 1;
-					while ((command = ReadLine()) != null && command.Trim() != "6")
-					{
-						var points = ESSIImportExport.ReadMove(command, ref position, out _);
-						if (points.Count > 0)
-						{
-							current = points[points.Count - 1];
-							leadIn = position;
-						}
-					}
-					if (command == null)
-						return Incomplete();
-					break;
-				case "7":
-				case "9":
-					bool marking = command.Trim() == "9";
-					var contour = new EssiSimulationContour(marking, shapeId, feed, travelLine, leadIn);
-					if (!ReadContour(contour, marking ? "10" : "8"))
-						return Incomplete();
-					if (contour.Moves.Count == 0)
-						break;
-					job.contours.Add(contour);
-					shapeId = string.Empty;
-					leadIn = new UnitPoint(0, 0);
-					travelLine = 0;
-					break;
-				case "39":
-					var programmedFeed = ReadLine();
-					if (programmedFeed == null)
-						return Incomplete();
-					ESSIImportExport.TryReadNumber(programmedFeed, out feed);
-					break;
-			}
-		}
-		return job;
+        public static EssiSimulationJob Read(TextReader input)
+        {
+            EssiSimulationJob job = new();
+            UnitPoint position = new(0, 0);
+            UnitPoint current = position;
+            UnitPoint leadIn = new(0, 0);
+            int lineNumber = 0;
+            int travelLine = 0;
+            double feed = -1;
+            string shapeId = string.Empty;
+            string command;
+            while ((command = ReadLine()) != null)
+            {
+                switch (command.Trim())
+                {
+                    case "3":
+                        ESSIImportExport.EssiHeaderDetail header = ESSIImportExport.ReadEssiComment(input, ref command, ref lineNumber, ref shapeId);
+                        if (header != null)
+                        {
+                            job.Header = header;
+                            current = position = header.OriginPoint;
+                        }
+                        if (command == null)
+                        {
+                            return Incomplete();
+                        }
 
-		string ReadLine()
-		{
-			var line = input.ReadLine();
-			if (line != null)
-				lineNumber++;
-			return line;
-		}
+                        break;
+                    case "5":
+                        travelLine = lineNumber + 1;
+                        while ((command = ReadLine()) != null && command.Trim() != "6")
+                        {
+                            List<UnitPoint> points = ESSIImportExport.ReadMove(command, ref position, out _);
+                            if (points.Count > 0)
+                            {
+                                current = points[points.Count - 1];
+                                leadIn = position;
+                            }
+                        }
+                        if (command == null)
+                        {
+                            return Incomplete();
+                        }
 
-		bool ReadContour(EssiSimulationContour contour, string endCommand)
-		{
-			int entryAttempts = 0;
-			string line;
-			while ((line = ReadLine()) != null && line.Trim() != endCommand)
-			{
-				// The existing simulator treats up to two leading rows as the lead-in.
-				bool entry = contour.Moves.Count == 0 && entryAttempts++ < 2;
-				var points = ESSIImportExport.ReadMove(line, ref position, out var bevel);
-				if (points.Count == 0)
-				{
-					if (!entry && !contour.IsMarking && line.Trim().ConvertToInt32Safe() == 39)
-					{
-						var programmedFeed = ReadLine();
-						if (programmedFeed == null)
-							return false;
-						ESSIImportExport.TryReadNumber(programmedFeed, out double feedValue);
-						int overrideFeed = feedValue.ConvertToInt32Safe();
-						contour.Add(new EssiSimulationMove(position, position, null, false, UnitPoint.Empty, lineNumber, overrideFeed));
-					}
-					continue;
-				}
+                        break;
+                    case "7":
+                    case "9":
+                        bool marking = command.Trim() == "9";
+                        EssiSimulationContour contour = new(marking, shapeId, feed, travelLine, leadIn);
+                        if (!ReadContour(contour, marking ? "10" : "8"))
+                        {
+                            return Incomplete();
+                        }
 
-				var end = points[0];
-				UnitPoint? center = (entry ? points.Count > 1 : points.Count == 2) ? points[1] : (UnitPoint?)null;
-				bool counterClockwise = center.HasValue && line.Split('#')[0].TrimEnd().EndsWith("+", StringComparison.Ordinal);
-				if (entry)
-				{
-					contour.Contact = end;
-					if (center.HasValue)
-						contour.LeadInArcCenter = center.Value;
-				}
-				else
-				{
-					contour.LeadOut = end;
-					contour.LeadOutArcCenter = center ?? new UnitPoint(0, 0);
-				}
+                        if (contour.Moves.Count == 0)
+                        {
+                            break;
+                        }
 
-				if (!entry || center.HasValue || !current.IsEqual(end))
-				{
-					// In a marking block the legacy reader keeps the bevel only for an entry circle.
-					if (contour.IsMarking && (!entry || !center.HasValue || !current.IsEqual(end)))
-						bevel = UnitPoint.Empty;
-					contour.Add(new EssiSimulationMove(current, end, center, counterClockwise, bevel, lineNumber));
-					if (center.HasValue && current.IsEqual(end) && (!contour.IsMarking || entry))
-						contour.CircleCounterClockwise = counterClockwise;
-				}
-				current = end;
-			}
-			if (contour.IsMarking)
-				contour.Contact = contour.LeadIn;
-			return line != null;
-		}
+                        job.contours.Add(contour);
+                        shapeId = string.Empty;
+                        leadIn = new UnitPoint(0, 0);
+                        travelLine = 0;
+                        break;
+                    case "39":
+                        string programmedFeed = ReadLine();
+                        if (programmedFeed == null)
+                        {
+                            return Incomplete();
+                        }
 
-		EssiSimulationJob Incomplete()
-		{
-			job.IsIncomplete = true;
-			return job;
-		}
-	}
-}
+                        ESSIImportExport.TryReadNumber(programmedFeed, out feed);
+                        break;
+                }
+            }
+            return job;
 
-public sealed class EssiSimulationContour
-{
-	private readonly List<EssiSimulationMove> moves = new();
+            string ReadLine()
+            {
+                string line = input.ReadLine();
+                if (line != null)
+                {
+                    lineNumber++;
+                }
 
-	internal EssiSimulationContour(bool marking, string shapeId, double feedRate, int travelLine, UnitPoint leadIn)
-	{
-		IsMarking = marking;
-		ShapeId = shapeId;
-		FeedRate = feedRate;
-		TravelLine = travelLine;
-		LeadIn = leadIn;
-	}
+                return line;
+            }
 
-	public bool IsMarking { get; }
-	internal ProgramMotionKind? ProgramMotion { get; init; }
-	public string ShapeId { get; }
-	public double FeedRate { get; }
-	public int TravelLine { get; }
-	public UnitPoint LeadIn { get; }
-	public UnitPoint LeadOut { get; internal set; }
-	public UnitPoint Contact { get; internal set; }
-	public UnitPoint LeadInArcCenter { get; internal set; }
-	public UnitPoint LeadOutArcCenter { get; internal set; }
-	internal bool? CircleCounterClockwise { get; set; }
-	public IReadOnlyList<EssiSimulationMove> Moves => moves;
+            bool ReadContour(EssiSimulationContour contour, string endCommand)
+            {
+                int entryAttempts = 0;
+                string line;
+                while ((line = ReadLine()) != null && line.Trim() != endCommand)
+                {
+                    // The existing simulator treats up to two leading rows as the lead-in.
+                    bool entry = contour.Moves.Count == 0 && entryAttempts++ < 2;
+                    List<UnitPoint> points = ESSIImportExport.ReadMove(line, ref position, out UnitPoint bevel);
+                    if (points.Count == 0)
+                    {
+                        if (!entry && !contour.IsMarking && line.Trim().ConvertToInt32Safe() == 39)
+                        {
+                            string programmedFeed = ReadLine();
+                            if (programmedFeed == null)
+                            {
+                                return false;
+                            }
 
-	internal void Add(EssiSimulationMove move) => moves.Add(move);
-}
+                            ESSIImportExport.TryReadNumber(programmedFeed, out double feedValue);
+                            int overrideFeed = feedValue.ConvertToInt32Safe();
+                            contour.Add(new EssiSimulationMove(position, position, null, false, UnitPoint.Empty, lineNumber, overrideFeed));
+                        }
+                        continue;
+                    }
 
-public readonly struct EssiSimulationMove
-{
-	internal EssiSimulationMove(UnitPoint start, UnitPoint end, UnitPoint? center, bool counterClockwise,
-		UnitPoint bevel, int line, int? feedOverride = null)
-	{
-		Start = start;
-		End = end;
-		Center = center;
-		CounterClockwise = counterClockwise;
-		Bevel = bevel;
-		Line = line;
-		FeedOverride = feedOverride;
-	}
+                    UnitPoint end = points[0];
+                    UnitPoint? center = (entry ? points.Count > 1 : points.Count == 2) ? points[1] : null;
+                    bool counterClockwise = center.HasValue && line.Split('#')[0].TrimEnd().EndsWith("+", StringComparison.Ordinal);
+                    if (entry)
+                    {
+                        contour.Contact = end;
+                        if (center.HasValue)
+                        {
+                            contour.LeadInArcCenter = center.Value;
+                        }
+                    }
+                    else
+                    {
+                        contour.LeadOut = end;
+                        contour.LeadOutArcCenter = center ?? new UnitPoint(0, 0);
+                    }
 
-	public UnitPoint Start { get; }
-	public UnitPoint End { get; }
-	public UnitPoint? Center { get; }
-	public bool CounterClockwise { get; }
-	public UnitPoint Bevel { get; }
-	public int Line { get; }
-	public int? FeedOverride { get; }
-	public bool IsCircle => Center.HasValue && Start.XWhole == End.XWhole && Start.YWhole == End.YWhole;
-	public double Radius => Center.HasValue ? PointHelper.Distance(End, Center.Value) : 0;
+                    if (!entry || center.HasValue || !current.IsEqual(end))
+                    {
+                        // In a marking block the legacy reader keeps the bevel only for an entry circle.
+                        if (contour.IsMarking && (!entry || !center.HasValue || !current.IsEqual(end)))
+                        {
+                            bevel = UnitPoint.Empty;
+                        }
 
-	public double Length => Center.HasValue ? Radius * Math.Abs(Sweep) : PointHelper.Distance(Start, End);
+                        contour.Add(new EssiSimulationMove(current, end, center, counterClockwise, bevel, lineNumber));
+                        if (center.HasValue && current.IsEqual(end) && (!contour.IsMarking || entry))
+                        {
+                            contour.CircleCounterClockwise = counterClockwise;
+                        }
+                    }
+                    current = end;
+                }
+                if (contour.IsMarking)
+                {
+                    contour.Contact = contour.LeadIn;
+                }
 
-	public UnitPoint At(double fraction)
-	{
-		if (fraction <= 0)
-			return Start;
-		if (fraction >= 1)
-			return End;
-		if (!Center.HasValue)
-			return Start + (End - Start) * fraction;
-		var center = Center.Value;
-		double angle = StartAngle + Sweep * fraction;
-		double radius = Radius;
-		return new UnitPoint(center.XWhole + radius * Math.Cos(angle), center.YWhole + radius * Math.Sin(angle));
-	}
+                return line != null;
+            }
 
-	public double Sweep
-	{
-		get
-		{
-			if (!Center.HasValue)
-				return 0;
-			if (IsCircle)
-				return CounterClockwise ? Math.PI * 2 : -Math.PI * 2;
-			var center = Center.Value;
-			double delta = Math.Atan2(End.YWhole - center.YWhole, End.XWhole - center.XWhole) - StartAngle;
-			if (CounterClockwise && delta < 0)
-				delta += Math.PI * 2;
-			else if (!CounterClockwise && delta > 0)
-				delta -= Math.PI * 2;
-			return delta;
-		}
-	}
+            EssiSimulationJob Incomplete()
+            {
+                job.IsIncomplete = true;
+                return job;
+            }
+        }
+    }
 
-	private double StartAngle => Math.Atan2(Start.YWhole - Center.Value.YWhole, Start.XWhole - Center.Value.XWhole);
+    public sealed class EssiSimulationContour
+    {
+        private readonly List<EssiSimulationMove> moves = new();
+
+        internal EssiSimulationContour(bool marking, string shapeId, double feedRate, int travelLine, UnitPoint leadIn)
+        {
+            IsMarking = marking;
+            ShapeId = shapeId;
+            FeedRate = feedRate;
+            TravelLine = travelLine;
+            LeadIn = leadIn;
+        }
+
+        public bool IsMarking { get; }
+        internal ProgramMotionKind? ProgramMotion { get; init; }
+        public string ShapeId { get; }
+        public double FeedRate { get; }
+        public int TravelLine { get; }
+        public UnitPoint LeadIn { get; }
+        public UnitPoint LeadOut { get; internal set; }
+        public UnitPoint Contact { get; internal set; }
+        public UnitPoint LeadInArcCenter { get; internal set; }
+        public UnitPoint LeadOutArcCenter { get; internal set; }
+        internal bool? CircleCounterClockwise { get; set; }
+        public IReadOnlyList<EssiSimulationMove> Moves => moves;
+
+        internal void Add(EssiSimulationMove move) => moves.Add(move);
+    }
+
+    public readonly struct EssiSimulationMove
+    {
+        internal EssiSimulationMove(UnitPoint start, UnitPoint end, UnitPoint? center, bool counterClockwise,
+            UnitPoint bevel, int line, int? feedOverride = null)
+        {
+            Start = start;
+            End = end;
+            Center = center;
+            CounterClockwise = counterClockwise;
+            Bevel = bevel;
+            Line = line;
+            FeedOverride = feedOverride;
+        }
+
+        public UnitPoint Start { get; }
+        public UnitPoint End { get; }
+        public UnitPoint? Center { get; }
+        public bool CounterClockwise { get; }
+        public UnitPoint Bevel { get; }
+        public int Line { get; }
+        public int? FeedOverride { get; }
+        public bool IsCircle => Center.HasValue && Start.XWhole == End.XWhole && Start.YWhole == End.YWhole;
+        public double Radius => Center.HasValue ? PointHelper.Distance(End, Center.Value) : 0;
+
+        public double Length => Center.HasValue ? Radius * Math.Abs(Sweep) : PointHelper.Distance(Start, End);
+
+        public UnitPoint At(double fraction)
+        {
+            if (fraction <= 0)
+            {
+                return Start;
+            }
+
+            if (fraction >= 1)
+            {
+                return End;
+            }
+
+            if (!Center.HasValue)
+            {
+                return Start + (End - Start) * fraction;
+            }
+
+            UnitPoint center = Center.Value;
+            double angle = StartAngle + Sweep * fraction;
+            double radius = Radius;
+            return new UnitPoint(center.XWhole + radius * Math.Cos(angle), center.YWhole + radius * Math.Sin(angle));
+        }
+
+        public double Sweep
+        {
+            get
+            {
+                if (!Center.HasValue)
+                {
+                    return 0;
+                }
+
+                if (IsCircle)
+                {
+                    return CounterClockwise ? Math.PI * 2 : -Math.PI * 2;
+                }
+
+                UnitPoint center = Center.Value;
+                double delta = Math.Atan2(End.YWhole - center.YWhole, End.XWhole - center.XWhole) - StartAngle;
+                if (CounterClockwise && delta < 0)
+                {
+                    delta += Math.PI * 2;
+                }
+                else if (!CounterClockwise && delta > 0)
+                {
+                    delta -= Math.PI * 2;
+                }
+
+                return delta;
+            }
+        }
+
+        private double StartAngle => Math.Atan2(Start.YWhole - Center.Value.YWhole, Start.XWhole - Center.Value.XWhole);
+    }
 }

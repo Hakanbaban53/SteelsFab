@@ -1,28 +1,29 @@
 using System.Globalization;
 
-namespace SteelsCAM.Pipe;
-
-internal static class PipeEditorText
+namespace SteelsCAM.Pipe
 {
-    internal static string PipeText(string key) =>
-        Localization.LocalizedText.Get("Pipe." + key);
-
-    internal static bool IsFinite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
-
-    internal static bool TryNumber(string text, out double value)
+    internal static class PipeEditorText
     {
-        // The host keeps CurrentCulture invariant for the legacy calculators.
-        // Dimension fields use the display language and never accept grouped numbers.
-        if ((double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture, out value)
-            || double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
-            || double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)) && IsFinite(value))
+        internal static string PipeText(string key) =>
+            Localization.LocalizedText.Get("Pipe." + key);
+
+        internal static bool IsFinite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
+
+        internal static bool TryNumber(string text, out double value)
         {
-            return true;
+            // The host keeps CurrentCulture invariant for the legacy calculators.
+            // Dimension fields use the display language and never accept grouped numbers.
+            if ((double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentUICulture, out value)
+                || double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value)
+                || double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value)) && IsFinite(value))
+            {
+                return true;
+            }
+
+            value = 0;
+            return false;
         }
 
-        value = 0;
-        return false;
+        internal static string Format(double value) => value.ToString("0.###", CultureInfo.CurrentUICulture);
     }
-
-    internal static string Format(double value) => value.ToString("0.###", CultureInfo.CurrentUICulture);
 }

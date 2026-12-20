@@ -3,25 +3,26 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam.DrawingHelperForms;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class UcPolygonPropertyInputControl : UcDrawingPropertyInputControlBase
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public UcPolygonPropertyInputControl() : this(new PolygonParameter(new UnitPoint(0, 0), 1, 3))
-	{
-	}
+    public partial class UcPolygonPropertyInputControl : UcDrawingPropertyInputControlBase
+    {
+        public UcPolygonPropertyInputControl() : this(new PolygonParameter(new UnitPoint(0, 0), 1, 3))
+        {
+        }
 
-	public UcPolygonPropertyInputControl(IShapeParameter drawingObjectParameter)
-		: base(new PolygonInputParam(drawingObjectParameter.CloneParameter() as PolygonParameter))
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "ucpolygoninputcontrol");
-		SetButtonEvents(ucButtonsControl);
-	}
+        public UcPolygonPropertyInputControl(IShapeParameter drawingObjectParameter)
+            : base(new PolygonInputParam(drawingObjectParameter.CloneParameter() as PolygonParameter))
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "ucpolygoninputcontrol");
+            SetButtonEvents(ucButtonsControl);
+        }
 
-	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
-	{
-		DataContext = this;
-		FocusControl(txtSides, DispatcherPriority.Render);
-	}
+        private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
+        {
+            DataContext = this;
+            FocusControl(txtSides, DispatcherPriority.Render);
+        }
+    }
 }

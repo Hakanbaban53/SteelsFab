@@ -12,520 +12,547 @@ using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.CadCam.Command;
-
-public class SaveCamFileCommand : BaseCommand
+namespace SteelsCAM.CadCam.Command
 {
-	private string string_0 = "";
+    public class SaveCamFileCommand : BaseCommand
+    {
+        private string string_0 = "";
 
-	private int int_0;
+        private int int_0;
 
-	public bool WorkspaceOnly { get; set; }
+        public bool WorkspaceOnly { get; set; }
 
-	public bool WorkspaceSaved { get; private set; }
+        public bool WorkspaceSaved { get; private set; }
 
-	public Func<string, bool> SaveNesting { get; set; }
+        public Func<string, bool> SaveNesting { get; set; }
 
-	[CompilerGenerated]
-	private CommonEnums.eApplicationMode eApplicationMode_0;
+        [CompilerGenerated]
+        private CommonEnums.eApplicationMode eApplicationMode_0;
 
-	public CommonEnums.eApplicationMode ApplicationMode
-	{
-		[CompilerGenerated]
-		get
-		{
-			return eApplicationMode_0;
-		}
-		[CompilerGenerated]
-		set
-		{
-			eApplicationMode_0 = value;
-		}
-	}
+        public CommonEnums.eApplicationMode ApplicationMode
+        {
+            [CompilerGenerated]
+            get
+            {
+                return eApplicationMode_0;
+            }
+            [CompilerGenerated]
+            set
+            {
+                eApplicationMode_0 = value;
+            }
+        }
 
-	internal bool GCodeOnly { get; init; }
-	internal bool ExportCurrentSheetOnly { get; init; }
-	internal Action<IReadOnlyList<string>, int> GCodeWritten { get; init; }
+        internal bool GCodeOnly { get; init; }
+        internal bool ExportCurrentSheetOnly { get; init; }
+        internal Action<IReadOnlyList<string>, int> GCodeWritten { get; init; }
 
-	public override void Execute()
-	{
-		WorkspaceSaved = false;
-		if (CurrentCanvas is CamCanvas)
-		{
-			method_0(CurrentCanvas as CamCanvas);
-		}
-	}
+        public override void Execute()
+        {
+            WorkspaceSaved = false;
+            if (CurrentCanvas is CamCanvas)
+            {
+                method_0(CurrentCanvas as CamCanvas);
+            }
+        }
 
-	public SaveCamFileCommand(CommonEnums.eApplicationMode eApplicationMode_1)
-	{
-		ApplicationMode = eApplicationMode_1;
-	}
+        public SaveCamFileCommand(CommonEnums.eApplicationMode eApplicationMode_1)
+        {
+            ApplicationMode = eApplicationMode_1;
+        }
 
-	private void method_0(CamCanvas wpfcamCanvas_0)
-	{
-		if (GCodeOnly && (!wpfcamCanvas_0.IsToolPathCurrent || wpfcamCanvas_0.SelectedPanel == null ||
-			((ExportCurrentSheetOnly || wpfcamCanvas_0.MultiSheetFileNames.Count <= 1) &&
-				wpfcamCanvas_0.ToolPath.Count < 2)))
-		{
-			Common.ShowMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE", "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			return;
-		}
-		if (wpfcamCanvas_0.SelectedPanel == null)
-			return;
-		string initialDirectory = wpfcamCanvas_0.ConfigurationSettings.ExportDirectoryPath;
-		if (ApplicationMode == CommonEnums.eApplicationMode.CAD)
-		{
-			initialDirectory = wpfcamCanvas_0.ConfigurationSettings.OpenFileDialogFolderPath;
-		}
-		else if (ApplicationMode == CommonEnums.eApplicationMode.CAM)
-		{
-			initialDirectory = wpfcamCanvas_0.ConfigurationSettings.ExportDirectoryPath;
-		}
-		string path = "";
-		bool exportEssiOnly = false;
-		CommonEnums.FileExtension? selectedFormat;
-		string text = "";
-		if (wpfcamCanvas_0.MultiSheetFileNames.Count <= 1)
-		{
-			wpfcamCanvas_0.SaveShapesToMultiSheetDirectory();
-		}
-		int sheetCount = wpfcamCanvas_0.MultiSheetFileNames.Count;
-		SheetInfo sheetInfo = SheetHelper.GetSheet(wpfcamCanvas_0);
-		if (sheetInfo?.ToolPath != null && sheetInfo.ToolPath.ParentCamCanvas == null)
-		{
-			sheetInfo.ToolPath.ParentCamCanvas = wpfcamCanvas_0;
-		}
-		bool blankSheet = sheetCount == 1 && !wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Any()
-			&& wpfcamCanvas_0.DataModel.DimensionLayer?.Objects.Any() != true
-			&& wpfcamCanvas_0.RemnantShape == null && wpfcamCanvas_0.RemnantShapes.IsNullOrEmpty();
-		List<CommonEnums.FileExtension> formats = GCodeOnly
-			? [CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC]
-			: WorkspaceOnly ? GetSaveFormats(hasToolPath: false, blankSheet: true)
-			: GetSaveFormats(wpfcamCanvas_0.ToolPath.Count > 1, blankSheet);
-		SaveFileDialogWithPreview saveFileDialogWithPreview = new SaveFileDialogWithPreview(ApplicationMode, formats.ToArray());
-		saveFileDialogWithPreview.FileName = "";
-		saveFileDialogWithPreview.InitialDirectory = initialDirectory;
-		using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
-		{
-			if (!ExportCurrentSheetOnly && CurrentCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
-			{
-				saveFileDialogWithPreview2.IsExecuteDefaultConfirmSave = false;
-				saveFileDialogWithPreview2.FuncCustomConfirmSave = method_1;
-			}
-			saveFileDialogWithPreview2.SetStockDestination(ApplicationExtensions.SheetStockHoldingDirectory(), blankSheet);
-			if (sheetInfo != null)
-			{
-				string unit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? "mm" : "in";
-				saveFileDialogWithPreview2.SetOutputPreview(sheetInfo,
-					$"{sheetInfo.SheetSize.Width:0.###} × {sheetInfo.SheetSize.Height:0.###} {unit}");
-			}
-			if (!saveFileDialogWithPreview2.ShowForSave())
-			{
-				return;
-			}
-			path = saveFileDialogWithPreview2.GetFilePath();
-			selectedFormat = saveFileDialogWithPreview2.SelectedFormat;
-			exportEssiOnly = saveFileDialogWithPreview2.ExportEssiOnly;
-			text = Path.GetExtension(path).ToUpperInvariant();
-			string_0 = Path.GetDirectoryName(path);
-		}
-		try
-		{
-			if (text == ".MPG" && ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
-			{
-				Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
-			}
-			using var cursor = new OverrideCursor(wpfcamCanvas_0);
-			switch (text)
-			{
-			case ".DXF":
-			{
-				ExportDxfCommand generateDXFCommandV = new ExportDxfCommand();
-				generateDXFCommandV.IsQuickExport = true;
-				generateDXFCommandV.ExportDirectory = Path.GetDirectoryName(path);
-				generateDXFCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
-				generateDXFCommandV.SetFileNameUsingDialogMethod(method_7);
-				generateDXFCommandV.ExistingCounter = int_0;
-				wpfcamCanvas_0.SetCommand(generateDXFCommandV);
-				wpfcamCanvas_0.CurrentCommand.Execute();
-				break;
-			}
-			case ".MPG":
-			{
-				ExportEssiCommand generateEssiCommandV = new ExportEssiCommand();
-				generateEssiCommandV.IsQuickExport = false;
-				generateEssiCommandV.ExportEssiOnly = exportEssiOnly;
-				generateEssiCommandV.ExportDirectory = string_0;
-				generateEssiCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
-				generateEssiCommandV.SetFileNameUsingDialogMethod(method_7);
-				generateEssiCommandV.ExistingCounter = int_0;
-				wpfcamCanvas_0.SetCommand(generateEssiCommandV);
-				wpfcamCanvas_0.CurrentCommand.Execute();
-				break;
-			}
-			case ".PDF":
-			{
-				ExportCamReportCommand generatePDFCommandV2 = new ExportCamReportCommand(ApplicationMode);
-				generatePDFCommandV2.IsQuickExport = true;
-				generatePDFCommandV2.ExportDirectory = Path.GetDirectoryName(path);
-				generatePDFCommandV2.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
-				wpfcamCanvas_0.SetCommand(generatePDFCommandV2);
-				wpfcamCanvas_0.CurrentCommand.Execute();
-				break;
-			}
-			case ".XLSX":
-			{
-				ExportCamReportCommand generatePDFCommandV = new ExportCamReportCommand(ApplicationMode, bool_5: true);
-				generatePDFCommandV.IsQuickExport = true;
-				generatePDFCommandV.ExportDirectory = Path.GetDirectoryName(path);
-				generatePDFCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
-				wpfcamCanvas_0.SetCommand(generatePDFCommandV);
-				wpfcamCanvas_0.CurrentCommand.Execute();
-				break;
-			}
-			case ".GCODE":
-			case ".CAM":
-			case ".NC":
-			{
-				ExportGCodeCommand generateGCodeCommandV = new()
-				{
-					IsXyPreview = selectedFormat == CommonEnums.FileExtension.XyGCode,
-					OutputWritten = GCodeWritten,
-					CurrentSheetOnly = ExportCurrentSheetOnly
-				};
-				generateGCodeCommandV.IsQuickExport = true;
-				generateGCodeCommandV.ExportDirectory = Path.GetDirectoryName(path);
-				generateGCodeCommandV.ExportFileNameOnly = Path.GetFileNameWithoutExtension(path);
-				generateGCodeCommandV.SetFileNameUsingDialogMethod(method_7);
-				generateGCodeCommandV.ExistingCounter = int_0;
-				generateGCodeCommandV.CurrentFileExtension = Path.GetExtension(path)[1..];
-				wpfcamCanvas_0.SetCommand(generateGCodeCommandV);
-				wpfcamCanvas_0.CurrentCommand.Execute();
-				return;
-			}
-			case ".CCA":
-			case ".NEST":
-				WorkspaceSaved = SaveNesting?.Invoke(Path.GetFileNameWithoutExtension(path)) == true;
-				if (!WorkspaceSaved)
-				{
-					return;
-				}
-				break;
-			case ".LXD":
-			{
-				GenerateLXDCommand generateLXDCommand = new GenerateLXDCommand();
-				generateLXDCommand.IsQuickExport = true;
-				generateLXDCommand.ExportDirectory = Path.GetDirectoryName(path);
-				generateLXDCommand.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
-				generateLXDCommand.SetFileNameUsingDialogMethod(method_7);
-				generateLXDCommand.ExistingCounter = int_0;
-				generateLXDCommand.CurrentFileExtension = text;
-				wpfcamCanvas_0.SetCommand(generateLXDCommand);
-				wpfcamCanvas_0.CurrentCommand.Execute();
-				break;
-			}
-			}
-			MostRecentlyUsedList.AddToRecentCategory(path);
-			Configuration.Save(wpfcamCanvas_0.ConfigurationSettings);
-			Configuration.ReadAndUpdateLastJobConfig();
-		}
-		catch (IOException ex)
-		{
-			Common.ShowMessage(ex.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-		}
-		catch (Exception ex2)
-		{
-			ExceptionHelper.LogError(ex2);
-			Common.ShowMessage(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
-		}
-	}
+        private void method_0(CamCanvas wpfcamCanvas_0)
+        {
+            if (GCodeOnly && (!wpfcamCanvas_0.IsToolPathCurrent || wpfcamCanvas_0.SelectedPanel == null ||
+                ((ExportCurrentSheetOnly || wpfcamCanvas_0.MultiSheetFileNames.Count <= 1) &&
+                    wpfcamCanvas_0.ToolPath.Count < 2)))
+            {
+                Common.ShowMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE", "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                return;
+            }
+            if (wpfcamCanvas_0.SelectedPanel == null)
+            {
+                return;
+            }
 
-	private bool method_1(SaveFileDialogWithPreview saveFileDialogWithPreview_0)
-	{
-		int_0 = 0;
-		CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
-		string filePath = saveFileDialogWithPreview_0.GetFilePath();
-		string extension = Path.GetExtension(filePath).ToUpperInvariant();
-		if (extension is ".PDF" or ".XLSX")
-			return ConfirmReportSave(saveFileDialogWithPreview_0, wPFCamCanvas, filePath, extension == ".XLSX");
-		return method_2(saveFileDialogWithPreview_0, wPFCamCanvas.MultiSheetFileNames.Count, filePath, wPFCamCanvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
-	}
+            string initialDirectory = wpfcamCanvas_0.ConfigurationSettings.ExportDirectoryPath;
+            if (ApplicationMode == CommonEnums.eApplicationMode.CAD)
+            {
+                initialDirectory = wpfcamCanvas_0.ConfigurationSettings.OpenFileDialogFolderPath;
+            }
+            else if (ApplicationMode == CommonEnums.eApplicationMode.CAM)
+            {
+                initialDirectory = wpfcamCanvas_0.ConfigurationSettings.ExportDirectoryPath;
+            }
+            string path = "";
+            bool exportEssiOnly = false;
+            CommonEnums.FileExtension? selectedFormat;
+            string text = "";
+            if (wpfcamCanvas_0.MultiSheetFileNames.Count <= 1)
+            {
+                wpfcamCanvas_0.SaveShapesToMultiSheetDirectory();
+            }
+            int sheetCount = wpfcamCanvas_0.MultiSheetFileNames.Count;
+            SheetInfo sheetInfo = SheetHelper.GetSheet(wpfcamCanvas_0);
+            if (sheetInfo?.ToolPath != null && sheetInfo.ToolPath.ParentCamCanvas == null)
+            {
+                sheetInfo.ToolPath.ParentCamCanvas = wpfcamCanvas_0;
+            }
+            bool blankSheet = sheetCount == 1 && !wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Any()
+                && wpfcamCanvas_0.DataModel.DimensionLayer?.Objects.Any() != true
+                && wpfcamCanvas_0.RemnantShape == null && wpfcamCanvas_0.RemnantShapes.IsNullOrEmpty();
+            List<CommonEnums.FileExtension> formats = GCodeOnly
+                ? [CommonEnums.FileExtension.XyGCode, CommonEnums.FileExtension.GCODE, CommonEnums.FileExtension.NC]
+                : WorkspaceOnly ? GetSaveFormats(hasToolPath: false, blankSheet: true)
+                : GetSaveFormats(wpfcamCanvas_0.ToolPath.Count > 1, blankSheet);
+            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, formats.ToArray());
+            saveFileDialogWithPreview.FileName = "";
+            saveFileDialogWithPreview.InitialDirectory = initialDirectory;
+            using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
+            {
+                if (!ExportCurrentSheetOnly && CurrentCanvas.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName)
+                {
+                    saveFileDialogWithPreview2.IsExecuteDefaultConfirmSave = false;
+                    saveFileDialogWithPreview2.FuncCustomConfirmSave = method_1;
+                }
+                saveFileDialogWithPreview2.SetStockDestination(ApplicationExtensions.SheetStockHoldingDirectory(), blankSheet);
+                if (sheetInfo != null)
+                {
+                    string unit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.MM ? "mm" : "in";
+                    saveFileDialogWithPreview2.SetOutputPreview(sheetInfo,
+                        $"{sheetInfo.SheetSize.Width:0.###} × {sheetInfo.SheetSize.Height:0.###} {unit}");
+                }
+                if (!saveFileDialogWithPreview2.ShowForSave())
+                {
+                    return;
+                }
+                path = saveFileDialogWithPreview2.GetFilePath();
+                selectedFormat = saveFileDialogWithPreview2.SelectedFormat;
+                exportEssiOnly = saveFileDialogWithPreview2.ExportEssiOnly;
+                text = Path.GetExtension(path).ToUpperInvariant();
+                string_0 = Path.GetDirectoryName(path);
+            }
+            try
+            {
+                if (text == ".MPG" && ApplicationInfo.ApplicationMode.Equals(CommonEnums.eApplicationMode.PipeCam))
+                {
+                    Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
+                }
+                using OverrideCursor cursor = new(wpfcamCanvas_0);
+                switch (text)
+                {
+                    case ".DXF":
+                        {
+                            ExportDxfCommand generateDXFCommandV = new();
+                            generateDXFCommandV.IsQuickExport = true;
+                            generateDXFCommandV.ExportDirectory = Path.GetDirectoryName(path);
+                            generateDXFCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            generateDXFCommandV.SetFileNameUsingDialogMethod(method_7);
+                            generateDXFCommandV.ExistingCounter = int_0;
+                            wpfcamCanvas_0.SetCommand(generateDXFCommandV);
+                            wpfcamCanvas_0.CurrentCommand.Execute();
+                            break;
+                        }
+                    case ".MPG":
+                        {
+                            ExportEssiCommand generateEssiCommandV = new();
+                            generateEssiCommandV.IsQuickExport = false;
+                            generateEssiCommandV.ExportEssiOnly = exportEssiOnly;
+                            generateEssiCommandV.ExportDirectory = string_0;
+                            generateEssiCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            generateEssiCommandV.SetFileNameUsingDialogMethod(method_7);
+                            generateEssiCommandV.ExistingCounter = int_0;
+                            wpfcamCanvas_0.SetCommand(generateEssiCommandV);
+                            wpfcamCanvas_0.CurrentCommand.Execute();
+                            break;
+                        }
+                    case ".PDF":
+                        {
+                            ExportCamReportCommand generatePDFCommandV2 = new(ApplicationMode);
+                            generatePDFCommandV2.IsQuickExport = true;
+                            generatePDFCommandV2.ExportDirectory = Path.GetDirectoryName(path);
+                            generatePDFCommandV2.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            wpfcamCanvas_0.SetCommand(generatePDFCommandV2);
+                            wpfcamCanvas_0.CurrentCommand.Execute();
+                            break;
+                        }
+                    case ".XLSX":
+                        {
+                            ExportCamReportCommand generatePDFCommandV = new(ApplicationMode, bool_5: true);
+                            generatePDFCommandV.IsQuickExport = true;
+                            generatePDFCommandV.ExportDirectory = Path.GetDirectoryName(path);
+                            generatePDFCommandV.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            wpfcamCanvas_0.SetCommand(generatePDFCommandV);
+                            wpfcamCanvas_0.CurrentCommand.Execute();
+                            break;
+                        }
+                    case ".GCODE":
+                    case ".CAM":
+                    case ".NC":
+                        {
+                            ExportGCodeCommand generateGCodeCommandV = new()
+                            {
+                                IsXyPreview = selectedFormat == CommonEnums.FileExtension.XyGCode,
+                                OutputWritten = GCodeWritten,
+                                CurrentSheetOnly = ExportCurrentSheetOnly
+                            };
+                            generateGCodeCommandV.IsQuickExport = true;
+                            generateGCodeCommandV.ExportDirectory = Path.GetDirectoryName(path);
+                            generateGCodeCommandV.ExportFileNameOnly = Path.GetFileNameWithoutExtension(path);
+                            generateGCodeCommandV.SetFileNameUsingDialogMethod(method_7);
+                            generateGCodeCommandV.ExistingCounter = int_0;
+                            generateGCodeCommandV.CurrentFileExtension = Path.GetExtension(path)[1..];
+                            wpfcamCanvas_0.SetCommand(generateGCodeCommandV);
+                            wpfcamCanvas_0.CurrentCommand.Execute();
+                            return;
+                        }
+                    case ".CCA":
+                    case ".NEST":
+                        WorkspaceSaved = SaveNesting?.Invoke(Path.GetFileNameWithoutExtension(path)) == true;
+                        if (!WorkspaceSaved)
+                        {
+                            return;
+                        }
+                        break;
+                    case ".LXD":
+                        {
+                            GenerateLXDCommand generateLXDCommand = new();
+                            generateLXDCommand.IsQuickExport = true;
+                            generateLXDCommand.ExportDirectory = Path.GetDirectoryName(path);
+                            generateLXDCommand.ExportFileNameOnly = FileManager.GetFileNameWithoutExtension(path);
+                            generateLXDCommand.SetFileNameUsingDialogMethod(method_7);
+                            generateLXDCommand.ExistingCounter = int_0;
+                            generateLXDCommand.CurrentFileExtension = text;
+                            wpfcamCanvas_0.SetCommand(generateLXDCommand);
+                            wpfcamCanvas_0.CurrentCommand.Execute();
+                            break;
+                        }
+                }
+                MostRecentlyUsedList.AddToRecentCategory(path);
+                Configuration.Save(wpfcamCanvas_0.ConfigurationSettings);
+                Configuration.ReadAndUpdateLastJobConfig();
+            }
+            catch (IOException ex)
+            {
+                Common.ShowMessage(ex.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+            }
+            catch (Exception ex2)
+            {
+                ExceptionHelper.LogError(ex2);
+                Common.ShowMessage(ex2.Message, "EXPORT_ERROR", MessageBoxButtons.Ok, MessageBoxIcon.Error);
+            }
+        }
 
-	private static bool ConfirmReportSave(SaveFileDialogWithPreview dialog, CamCanvas canvas, string path, bool excel)
-	{
-		var settings = canvas.ConfigurationSettings;
-		var naming = settings.PdfExportSettings;
-		var report = excel ? settings.ExcelExportSettings : naming;
-		string extension = excel ? ".xlsx" : report.SavePdfSeparately ? ".pdf" : ".PDF";
-		path = Path.ChangeExtension(path, extension);
-		bool multipleSheets = canvas.MultiSheetFileNames.Count > 1;
-		int reportSheetCount = report.SavePdfSeparately ? CountReportSheets(canvas, multipleSheets) : 0;
-		string conflict = FindReportConflict(path, naming, report, reportSheetCount, multipleSheets);
-		if (conflict != null)
-		{
-			switch (AskToReplace(dialog, conflict))
-			{
-				case MessageBoxResult.Yes:
-					break;
-				case MessageBoxResult.No:
-					if (!AskForNumberedName(dialog))
-						return false;
-					path = FindNumberedReportPath(path, naming, report, reportSheetCount, multipleSheets);
-					break;
-				default:
-					return false;
-			}
-		}
-		dialog.SetConfirmedFilePath(path);
-		return true;
-	}
+        private bool method_1(SaveFileDialogWithPreview saveFileDialogWithPreview_0)
+        {
+            int_0 = 0;
+            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            string filePath = saveFileDialogWithPreview_0.GetFilePath();
+            string extension = Path.GetExtension(filePath).ToUpperInvariant();
+            if (extension is ".PDF" or ".XLSX")
+            {
+                return ConfirmReportSave(saveFileDialogWithPreview_0, wPFCamCanvas, filePath, extension == ".XLSX");
+            }
 
-	private static int CountReportSheets(CamCanvas canvas, bool multipleSheets)
-	{
-		bool activeSheetIsReportable = ReportHelper.CanReportSheet(canvas.CurrentSheetReplicateCount, canvas.ToolPath.Count);
-		if (!multipleSheets)
-			return activeSheetIsReportable ? 1 : 0;
+            return method_2(saveFileDialogWithPreview_0, wPFCamCanvas.MultiSheetFileNames.Count, filePath, wPFCamCanvas.ConfigurationSettings.PdfExportSettings.SymbolBetweenFileNameAndNumber);
+        }
 
-		int count = 0;
-		foreach (string file in canvas.MultiSheetFileNames)
-		{
-			if (string.Equals(file, canvas.SelectedPanel.Name, StringComparison.InvariantCultureIgnoreCase))
-			{
-				if (activeSheetIsReportable)
-					count++;
-			}
-			else if (SheetHelper.LoadSheet(file, out var sheet) && ReportHelper.CanReportSheet(sheet.ReplicationCount, sheet.ToolPath.Count))
-			{
-				count++;
-			}
-		}
-		return count;
-	}
+        private static bool ConfirmReportSave(SaveFileDialogWithPreview dialog, CamCanvas canvas, string path, bool excel)
+        {
+            Configuration settings = canvas.ConfigurationSettings;
+            PdfExportSettings naming = settings.PdfExportSettings;
+            PdfExportSettings report = excel ? settings.ExcelExportSettings : naming;
+            string extension = excel ? ".xlsx" : report.SavePdfSeparately ? ".pdf" : ".PDF";
+            path = Path.ChangeExtension(path, extension);
+            bool multipleSheets = canvas.MultiSheetFileNames.Count > 1;
+            int reportSheetCount = report.SavePdfSeparately ? CountReportSheets(canvas, multipleSheets) : 0;
+            string conflict = FindReportConflict(path, naming, report, reportSheetCount, multipleSheets);
+            if (conflict != null)
+            {
+                switch (AskToReplace(dialog, conflict))
+                {
+                    case MessageBoxResult.Yes:
+                        break;
+                    case MessageBoxResult.No:
+                        if (!AskForNumberedName(dialog))
+                        {
+                            return false;
+                        }
 
-	internal static string FindNumberedReportPath(string path, PdfExportSettings naming, PdfExportSettings report,
-		int reportSheetCount, bool multipleSheets)
-	{
-		string directory = Path.GetDirectoryName(path);
-		string stem = Path.GetFileNameWithoutExtension(path);
-		string extension = Path.GetExtension(path);
-		for (long number = Math.Max(1, naming.FileCounterV7); ; number++)
-		{
-			string suffix = number.ToString(CultureInfo.InvariantCulture);
-			string candidate = Path.Combine(directory, stem + naming.SymbolBetweenFileNameAndNumber + suffix + extension);
-			if (FindReportConflict(candidate, naming, report, reportSheetCount, multipleSheets) == null)
-				return candidate;
-		}
-	}
+                        path = FindNumberedReportPath(path, naming, report, reportSheetCount, multipleSheets);
+                        break;
+                    default:
+                        return false;
+                }
+            }
+            dialog.SetConfirmedFilePath(path);
+            return true;
+        }
 
-	private static string FindReportConflict(string path, PdfExportSettings naming, PdfExportSettings report,
-		int reportSheetCount, bool multipleSheets)
-	{
-		if (!report.SavePdfSeparately)
-			return File.Exists(path) ? path : null;
-		if (reportSheetCount == 0)
-			return null;
+        private static int CountReportSheets(CamCanvas canvas, bool multipleSheets)
+        {
+            bool activeSheetIsReportable = ReportHelper.CanReportSheet(canvas.CurrentSheetReplicateCount, canvas.ToolPath.Count);
+            if (!multipleSheets)
+            {
+                return activeSheetIsReportable ? 1 : 0;
+            }
 
-		string directory = Path.GetDirectoryName(path);
-		string stem = Path.GetFileNameWithoutExtension(path);
-		string extension = Path.GetExtension(path);
-		for (int index = 0; index < reportSheetCount; index++)
-		{
-			string sheetStem = PdfHelper.GenerateFileNameOnly(naming, stem, index, multipleSheets);
-			string sheetPath = Path.Combine(directory, sheetStem + extension);
-			if (File.Exists(sheetPath))
-				return sheetPath;
-		}
+            int count = 0;
+            foreach (string file in canvas.MultiSheetFileNames)
+            {
+                if (string.Equals(file, canvas.SelectedPanel.Name, StringComparison.InvariantCultureIgnoreCase))
+                {
+                    if (activeSheetIsReportable)
+                    {
+                        count++;
+                    }
+                }
+                else if (SheetHelper.LoadSheet(file, out SheetInfo sheet) && ReportHelper.CanReportSheet(sheet.ReplicationCount, sheet.ToolPath.Count))
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
 
-		string summaryStem = stem + naming.SymbolBetweenFileNameAndNumber;
-		string jobSummary = Path.Combine(directory, summaryStem + "JobSummary" + extension);
-		if ((report.ShowTotalCutList || report.ShowTotalJobList) && File.Exists(jobSummary))
-			return jobSummary;
+        internal static string FindNumberedReportPath(string path, PdfExportSettings naming, PdfExportSettings report,
+            int reportSheetCount, bool multipleSheets)
+        {
+            string directory = Path.GetDirectoryName(path);
+            string stem = Path.GetFileNameWithoutExtension(path);
+            string extension = Path.GetExtension(path);
+            for (long number = Math.Max(1, naming.FileCounterV7); ; number++)
+            {
+                string suffix = number.ToString(CultureInfo.InvariantCulture);
+                string candidate = Path.Combine(directory, stem + naming.SymbolBetweenFileNameAndNumber + suffix + extension);
+                if (FindReportConflict(candidate, naming, report, reportSheetCount, multipleSheets) == null)
+                {
+                    return candidate;
+                }
+            }
+        }
 
-		string bevelSummary = Path.Combine(directory, summaryStem + "BevelSummary" + extension);
-		return File.Exists(bevelSummary) ? bevelSummary : null;
-	}
+        private static string FindReportConflict(string path, PdfExportSettings naming, PdfExportSettings report,
+            int reportSheetCount, bool multipleSheets)
+        {
+            if (!report.SavePdfSeparately)
+            {
+                return File.Exists(path) ? path : null;
+            }
 
-	private bool method_2(SaveFileDialogWithPreview saveFileDialogWithPreview_0, int int_1, string string_1, string string_2)
-	{
-		string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
-		string extension = Path.GetExtension(string_1);
-		string directoryName = Path.GetDirectoryName(string_1);
-		bool flag = false;
-		PdfExportSettings pdfExportSettings = CurrentCanvas.ConfigurationSettings.PdfExportSettings;
-		int fileCounterV = pdfExportSettings.FileCounterV7;
-		bool flag2 = int_1 > 1;
-		string path = string.Empty;
-		for (int i = fileCounterV; i <= fileCounterV + int_1; i++)
-		{
-			if (!flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting)
-			{
-				path = Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
-			}
-			else
-			{
-				path = (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString())) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
-			}
-			if (pdfExportSettings.IsAddNumberCounterForFileName && pdfExportSettings.IsExcludeFirstFileFromCounting)
-			{
-				path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
-			}
-			if (File.Exists(path))
-			{
-				flag = true;
-				break;
-			}
-		}
-		if (!flag)
-		{
-			return true;
-		}
-		MessageBoxResult dialogResult = AskToReplace(saveFileDialogWithPreview_0, path);
-		if (dialogResult == MessageBoxResult.Yes)
-		{
-			return true;
-		}
-		if (dialogResult != MessageBoxResult.No)
-			return false;
+            if (reportSheetCount == 0)
+            {
+                return null;
+            }
 
-		if (!AskForNumberedName(saveFileDialogWithPreview_0))
-		{
-			return false;
-		}
-		int_0 = method_3(string_1, string_2);
-		return true;
-	}
+            string directory = Path.GetDirectoryName(path);
+            string stem = Path.GetFileNameWithoutExtension(path);
+            string extension = Path.GetExtension(path);
+            for (int index = 0; index < reportSheetCount; index++)
+            {
+                string sheetStem = PdfHelper.GenerateFileNameOnly(naming, stem, index, multipleSheets);
+                string sheetPath = Path.Combine(directory, sheetStem + extension);
+                if (File.Exists(sheetPath))
+                {
+                    return sheetPath;
+                }
+            }
 
-	private static MessageBoxResult AskToReplace(SaveFileDialogWithPreview dialog, string path)
-	{
-		string name = Path.GetFileName(path);
-		string message = $"{name} {dialog.ResourceText("FileAlreadyExists")}{Environment.NewLine}{dialog.ResourceText("DoYouWantToReplaceIt")}";
-		return DialogHelper.ShowMessage(dialog, message, dialog.ResourceText("ConfirmSave"),
-			MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
-	}
+            string summaryStem = stem + naming.SymbolBetweenFileNameAndNumber;
+            string jobSummary = Path.Combine(directory, summaryStem + "JobSummary" + extension);
+            if ((report.ShowTotalCutList || report.ShowTotalJobList) && File.Exists(jobSummary))
+            {
+                return jobSummary;
+            }
 
-	private static bool AskForNumberedName(SaveFileDialogWithPreview dialog)
-		=> DialogHelper.ShowMessage(dialog, dialog.ResourceText("AddNumberCounterForFileName"),
-			dialog.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, noIsCancel: true)
-			== MessageBoxResult.Yes;
+            string bevelSummary = Path.Combine(directory, summaryStem + "BevelSummary" + extension);
+            return File.Exists(bevelSummary) ? bevelSummary : null;
+        }
 
-	private int method_3(string string_1, string string_2)
-	{
-		string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
-		string extension = Path.GetExtension(string_1);
-		string directoryName = Path.GetDirectoryName(string_1);
-		string text = Regex.IsMatch(fileNameWithoutExtension, "^\\d+") ? $"{string_2}*" : $"{fileNameWithoutExtension}{string_2}*";
-		bool flag = Regex.IsMatch(fileNameWithoutExtension, "^\\d+");
-		DirectoryInfo directoryInfo = new DirectoryInfo(directoryName);
-		IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending((FileInfo fileInfo_0) => fileInfo_0.Name);
-		if (flag)
-		{
-			source = source.Where((FileInfo fileInfo_0) => Regex.IsMatch(Path.GetFileName(fileInfo_0.Name), "^[0-9]+"));
-		}
-		IEnumerable<string> source2 = source.Select((FileInfo fileInfo_0) => fileInfo_0.FullName);
-		IEnumerable<string> source3 = source2.Select(Path.GetFileNameWithoutExtension).Where(method_5);
-		if (!source3.Any())
-		{
-			return -1;
-		}
-		int int_0 = source3.ElementAt(0).Length;
-		IEnumerable<string> source4 = source3.Where((string text2) => text2.Length == int_0);
-		string string_3 = source4.OrderBy((string result) => result).Last();
-		return method_4(string_3, string_2);
-	}
+        private bool method_2(SaveFileDialogWithPreview saveFileDialogWithPreview_0, int int_1, string string_1, string string_2)
+        {
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
+            string extension = Path.GetExtension(string_1);
+            string directoryName = Path.GetDirectoryName(string_1);
+            bool flag = false;
+            PdfExportSettings pdfExportSettings = CurrentCanvas.ConfigurationSettings.PdfExportSettings;
+            int fileCounterV = pdfExportSettings.FileCounterV7;
+            bool flag2 = int_1 > 1;
+            string path = string.Empty;
+            for (int i = fileCounterV; i <= fileCounterV + int_1; i++)
+            {
+                if (!flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting)
+                {
+                    path = Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
+                }
+                else
+                {
+                    path = (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString())) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
+                }
+                if (pdfExportSettings.IsAddNumberCounterForFileName && pdfExportSettings.IsExcludeFirstFileFromCounting)
+                {
+                    path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
+                }
+                if (File.Exists(path))
+                {
+                    flag = true;
+                    break;
+                }
+            }
+            if (!flag)
+            {
+                return true;
+            }
+            MessageBoxResult dialogResult = AskToReplace(saveFileDialogWithPreview_0, path);
+            if (dialogResult == MessageBoxResult.Yes)
+            {
+                return true;
+            }
+            if (dialogResult != MessageBoxResult.No)
+            {
+                return false;
+            }
 
-	private int method_4(string string_1, string string_2)
-	{
-		int result;
-		if (!string.IsNullOrEmpty(string_2))
-		{
-			string s = string_1.Split(string_2.ToArray()).Last();
-			int.TryParse(s, out result);
-			return result;
-		}
-		List<char> list = string_1.ToCharArray().ToList();
-		string text = string.Empty;
-		while (int.TryParse(list.Last().ToString(), out result))
-		{
-			text += list.Last();
-			list.RemoveAt(list.Count - 1);
-			if (!list.Any())
-			{
-				break;
-			}
-		}
-		if (!text.IsNullOrEmpty())
-		{
-			text = Reverse(text);
-			int.TryParse(text, out result);
-		}
-		return result;
-	}
+            if (!AskForNumberedName(saveFileDialogWithPreview_0))
+            {
+                return false;
+            }
+            int_0 = method_3(string_1, string_2);
+            return true;
+        }
 
-	public string Reverse(string string_1)
-	{
-		char[] array = string_1.ToCharArray();
-		Array.Reverse(array);
-		return new string(array);
-	}
+        private static MessageBoxResult AskToReplace(SaveFileDialogWithPreview dialog, string path)
+        {
+            string name = Path.GetFileName(path);
+            string message = $"{name} {dialog.ResourceText("FileAlreadyExists")}{Environment.NewLine}{dialog.ResourceText("DoYouWantToReplaceIt")}";
+            return DialogHelper.ShowMessage(dialog, message, dialog.ResourceText("ConfirmSave"),
+                MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+        }
 
-	private bool method_5(string string_1)
-	{
-		Regex regex = new Regex("(\\d+)$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
-		Match match = regex.Match(string_1);
-		return match.Success;
-	}
+        private static bool AskForNumberedName(SaveFileDialogWithPreview dialog)
+            => DialogHelper.ShowMessage(dialog, dialog.ResourceText("AddNumberCounterForFileName"),
+                dialog.ResourceText("ConfirmSave"), MessageBoxButtons.YesNo, MessageBoxIcon.Question, noIsCancel: true)
+                == MessageBoxResult.Yes;
 
-	internal static List<CommonEnums.FileExtension> GetSaveFormats(bool hasToolPath, bool blankSheet)
-	{
-		if (blankSheet)
-		{
-			return new List<CommonEnums.FileExtension> { CommonEnums.FileExtension.CCA };
-		}
-		if (hasToolPath)
-		{
-			List<CommonEnums.FileExtension> list = new List<CommonEnums.FileExtension>();
-			list.Add(CommonEnums.FileExtension.ESSI_PDF);
-			list.Add(CommonEnums.FileExtension.ESSI);
-			list.Add(CommonEnums.FileExtension.DXF);
-			list.Add(CommonEnums.FileExtension.PDF);
-			list.Add(CommonEnums.FileExtension.XyGCode);
-			list.Add(CommonEnums.FileExtension.GCODE);
-			list.Add(CommonEnums.FileExtension.EXCEL);
-			list.Add(CommonEnums.FileExtension.CCA);
-			list.Add(CommonEnums.FileExtension.NC);
-			list.Add(CommonEnums.FileExtension.LXD);
-			return list;
-		}
-		return new List<CommonEnums.FileExtension> { CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.DXF };
-	}
+        private int method_3(string string_1, string string_2)
+        {
+            string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
+            string extension = Path.GetExtension(string_1);
+            string directoryName = Path.GetDirectoryName(string_1);
+            string text = Regex.IsMatch(fileNameWithoutExtension, "^\\d+") ? $"{string_2}*" : $"{fileNameWithoutExtension}{string_2}*";
+            bool flag = Regex.IsMatch(fileNameWithoutExtension, "^\\d+");
+            DirectoryInfo directoryInfo = new(directoryName);
+            IEnumerable<FileInfo> source = directoryInfo.EnumerateFiles(text + extension, SearchOption.TopDirectoryOnly).OrderByNaturalDescending((FileInfo fileInfo_0) => fileInfo_0.Name);
+            if (flag)
+            {
+                source = source.Where((FileInfo fileInfo_0) => Regex.IsMatch(Path.GetFileName(fileInfo_0.Name), "^[0-9]+"));
+            }
+            IEnumerable<string> source2 = source.Select((FileInfo fileInfo_0) => fileInfo_0.FullName);
+            IEnumerable<string> source3 = source2.Select(Path.GetFileNameWithoutExtension).Where(method_5);
+            if (!source3.Any())
+            {
+                return -1;
+            }
+            int int_0 = source3.ElementAt(0).Length;
+            IEnumerable<string> source4 = source3.Where((string text2) => text2.Length == int_0);
+            string string_3 = source4.OrderBy((string result) => result).Last();
+            return method_4(string_3, string_2);
+        }
 
-	private string method_7(CamCanvas wpfcamCanvas_0, CommonEnums.FileExtension fileExtension_0, SheetInfo sheetInfo_0)
-	{
-		string initialDirectory = string_0;
-		using var cursor = new OverrideCursor(wpfcamCanvas_0, Avalonia.Input.StandardCursorType.Arrow);
-		string result = string.Empty;
-		SaveFileDialogWithPreview saveFileDialogWithPreview = new SaveFileDialogWithPreview(ApplicationMode, fileExtension_0);
-		saveFileDialogWithPreview.FileName = "";
-		saveFileDialogWithPreview.InitialDirectory = initialDirectory;
-		using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
-		{
-			saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;
-			if (sheetInfo_0 == null)
-			{
-				saveFileDialogWithPreview2.SetOutputPreview(wpfcamCanvas_0);
-			}
-			else
-			{
-				saveFileDialogWithPreview2.SetOutputPreview(sheetInfo_0);
-			}
-			if (saveFileDialogWithPreview2.ShowForSave())
-			{
-				string filePath = saveFileDialogWithPreview2.GetFilePath();
-				string_0 = Path.GetDirectoryName(filePath);
-				result = filePath;
-			}
-		}
-		return result;
-	}
+        private int method_4(string string_1, string string_2)
+        {
+            int result;
+            if (!string.IsNullOrEmpty(string_2))
+            {
+                string s = string_1.Split(string_2.ToArray()).Last();
+                int.TryParse(s, out result);
+                return result;
+            }
+            List<char> list = string_1.ToCharArray().ToList();
+            string text = string.Empty;
+            while (int.TryParse(list.Last().ToString(), out result))
+            {
+                text += list.Last();
+                list.RemoveAt(list.Count - 1);
+                if (!list.Any())
+                {
+                    break;
+                }
+            }
+            if (!text.IsNullOrEmpty())
+            {
+                text = Reverse(text);
+                int.TryParse(text, out result);
+            }
+            return result;
+        }
 
+        public string Reverse(string string_1)
+        {
+            char[] array = string_1.ToCharArray();
+            Array.Reverse(array);
+            return new string(array);
+        }
+
+        private bool method_5(string string_1)
+        {
+            Regex regex = new("(\\d+)$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+            Match match = regex.Match(string_1);
+            return match.Success;
+        }
+
+        internal static List<CommonEnums.FileExtension> GetSaveFormats(bool hasToolPath, bool blankSheet)
+        {
+            if (blankSheet)
+            {
+                return new List<CommonEnums.FileExtension> { CommonEnums.FileExtension.CCA };
+            }
+            if (hasToolPath)
+            {
+                List<CommonEnums.FileExtension> list = new();
+                list.Add(CommonEnums.FileExtension.ESSI_PDF);
+                list.Add(CommonEnums.FileExtension.ESSI);
+                list.Add(CommonEnums.FileExtension.DXF);
+                list.Add(CommonEnums.FileExtension.PDF);
+                list.Add(CommonEnums.FileExtension.XyGCode);
+                list.Add(CommonEnums.FileExtension.GCODE);
+                list.Add(CommonEnums.FileExtension.EXCEL);
+                list.Add(CommonEnums.FileExtension.CCA);
+                list.Add(CommonEnums.FileExtension.NC);
+                list.Add(CommonEnums.FileExtension.LXD);
+                return list;
+            }
+            return new List<CommonEnums.FileExtension> { CommonEnums.FileExtension.CCA, CommonEnums.FileExtension.DXF };
+        }
+
+        private string method_7(CamCanvas wpfcamCanvas_0, CommonEnums.FileExtension fileExtension_0, SheetInfo sheetInfo_0)
+        {
+            string initialDirectory = string_0;
+            using OverrideCursor cursor = new(wpfcamCanvas_0, Avalonia.Input.StandardCursorType.Arrow);
+            string result = string.Empty;
+            SaveFileDialogWithPreview saveFileDialogWithPreview = new(ApplicationMode, fileExtension_0);
+            saveFileDialogWithPreview.FileName = "";
+            saveFileDialogWithPreview.InitialDirectory = initialDirectory;
+            using (SaveFileDialogWithPreview saveFileDialogWithPreview2 = saveFileDialogWithPreview)
+            {
+                saveFileDialogWithPreview2.cmbFileTypes.IsEnabled = false;
+                if (sheetInfo_0 == null)
+                {
+                    saveFileDialogWithPreview2.SetOutputPreview(wpfcamCanvas_0);
+                }
+                else
+                {
+                    saveFileDialogWithPreview2.SetOutputPreview(sheetInfo_0);
+                }
+                if (saveFileDialogWithPreview2.ShowForSave())
+                {
+                    string filePath = saveFileDialogWithPreview2.GetFilePath();
+                    string_0 = Path.GetDirectoryName(filePath);
+                    result = filePath;
+                }
+            }
+            return result;
+        }
+
+    }
 }

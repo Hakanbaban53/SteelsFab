@@ -1,9 +1,10 @@
-namespace SteelsCAM.CadCam;
-
-public enum ErrorToolType
+namespace SteelsCAM.CadCam
 {
-	Intersection = 1,
-	NotConnectedPoint,
-	Overlapping,
-	MultipleParent
+    public enum ErrorToolType
+    {
+        Intersection = 1,
+        NotConnectedPoint,
+        Overlapping,
+        MultipleParent
+    }
 }

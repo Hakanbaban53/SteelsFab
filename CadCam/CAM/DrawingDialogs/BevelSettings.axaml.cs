@@ -1,8 +1,12 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class BevelSettings : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public BevelSettings() => InitializeComponent();
+    public partial class BevelSettings : UserControl
+    {
+        public BevelSettings()
+        {
+            InitializeComponent();
+        }
+    }
 }

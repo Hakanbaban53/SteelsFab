@@ -1,11 +1,12 @@
 using System.Linq;
 using System.Reflection;
 
-namespace SteelsCAM.Branding;
-
-internal static class ProductBuildMetadata
+namespace SteelsCAM.Branding
 {
-    internal static string Get(string name) =>
-        typeof(ProductBuildMetadata).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
-            .FirstOrDefault(attribute => attribute.Key == name)?.Value ?? string.Empty;
+    internal static class ProductBuildMetadata
+    {
+        internal static string Get(string name) =>
+            typeof(ProductBuildMetadata).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+                .FirstOrDefault(attribute => attribute.Key == name)?.Value ?? string.Empty;
+    }
 }

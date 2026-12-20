@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -9,280 +10,348 @@ using SteelsCAM.Localization;
 using Coordinate = NetTopologySuite.Geometries.Coordinate;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command;
-
-public class FixErrorCommand : ErrorBaseCommand
+namespace SteelsCAM.CadCam.Command
 {
-	private sealed record RepairChange(IDrawObject Original, ICanvasLayer Layer, IDrawObject[] Replacement);
-	private sealed record RepairPlan(RepairChange[] Changes, double MaximumDisplacement, double BeforeLength, double AfterLength);
+    public class FixErrorCommand : ErrorBaseCommand
+    {
+        private sealed record RepairChange(IDrawObject Original, ICanvasLayer Layer, IDrawObject[] Replacement);
+        private sealed record RepairPlan(RepairChange[] Changes, double MaximumDisplacement, double BeforeLength, double AfterLength);
 
-	internal Func<string, Task<bool>> ConfirmRepair { get; set; }
+        internal Func<string, Task<bool>> ConfirmRepair { get; set; }
 
-	public FixErrorCommand(double tolerance, IBusyIndicator busyIndicator)
-	{
-		_Tolerance = tolerance;
-		_BusyIndicator = busyIndicator;
-	}
+        public FixErrorCommand(double tolerance, IBusyIndicator busyIndicator)
+        {
+            _Tolerance = tolerance;
+            _BusyIndicator = busyIndicator;
+        }
 
-	public override void Execute()
-	{
-		if (!CanExecute())
-			return;
+        public override void Execute()
+        {
+            if (!CanExecute())
+            {
+                return;
+            }
 
-		var model = CurrentCanvas.DataModel;
-		var layer = model.ActiveLayer;
-		var source = GetValidDrawingObjectsToErrorCheck(model.SelectedObjects)
-			.Where(shape => shape is not GuideTool && shape.ShapeParam.Layer == layer)
-			.ToDictionary(shape => shape, shape => shape.Clone());
-		_BusyIndicator.IsBusy = true;
-		ErrorDisplayTaskContext.StartNestingTaskAsync(async () =>
-		{
-			try
-			{
-				var plan = ProposeRepair(source, layer);
-				await CurrentCanvas.Dispatcher.InvokeAsync(() => ReviewRepair(plan, model));
-			}
-			finally
-			{
-				await CurrentCanvas.Dispatcher.InvokeAsync(() =>
-				{
-					_BusyIndicator.IsBusy = false;
-					if (CurrentCanvas.CurrentCommand == this)
-						CurrentCanvas.SetCommand(new SelectCommand());
-					CurrentCanvas.DoInvalidate();
-				});
-			}
-		});
-	}
+            IModel model = CurrentCanvas.DataModel;
+            ICanvasLayer layer = model.ActiveLayer;
+            Dictionary<IDrawObject, IDrawObject> source = GetValidDrawingObjectsToErrorCheck(model.SelectedObjects)
+                .Where(shape => shape is not GuideTool && shape.ShapeParam.Layer == layer)
+                .ToDictionary(shape => shape, shape => shape.Clone());
+            _BusyIndicator.IsBusy = true;
+            ErrorDisplayTaskContext.StartNestingTaskAsync(async () =>
+            {
+                try
+                {
+                    RepairPlan plan = ProposeRepair(source, layer);
+                    await CurrentCanvas.Dispatcher.InvokeAsync(() => ReviewRepair(plan, model));
+                }
+                finally
+                {
+                    await CurrentCanvas.Dispatcher.InvokeAsync(() =>
+                    {
+                        _BusyIndicator.IsBusy = false;
+                        if (CurrentCanvas.CurrentCommand == this)
+                        {
+                            CurrentCanvas.SetCommand(new SelectCommand());
+                        }
 
-	private RepairPlan ProposeRepair(Dictionary<IDrawObject, IDrawObject> source, ICanvasLayer layer)
-	{
-		var paths = source.ToDictionary(pair => pair.Key,
-			pair => ConvertArcsToCurves(ExplodeDrawingObjects([pair.Value])));
-		var geometry = paths.Values.SelectMany(path => path).ToList();
-		if (geometry.Count == 0)
-			return null;
+                        CurrentCanvas.DoInvalidate();
+                    });
+                }
+            });
+        }
 
-		var token = ErrorDisplayTaskContext.CancellationToken;
-		// The user's value limits a repair. Closure itself is checked at geometric precision.
-		double precision = CommonConstants.ConnectionTolerance * CommonConstants.MMScan;
-		var errors = GetErrorTools(_OverlappingTolerance, geometry, precision).ErrorTools;
-		var retained = RetainDistinctEdges(geometry, errors.OverlapErrorTools, precision);
+        private RepairPlan ProposeRepair(Dictionary<IDrawObject, IDrawObject> source, ICanvasLayer layer)
+        {
+            Dictionary<IDrawObject, List<IDrawObject>> paths = source.ToDictionary(pair => pair.Key,
+                pair => ConvertArcsToCurves(ExplodeDrawingObjects([pair.Value])));
+            List<IDrawObject> geometry = paths.Values.SelectMany(path => path).ToList();
+            if (geometry.Count == 0)
+            {
+                return null;
+            }
 
-		var candidates = geometry.Where(retained.Contains).ToList();
-		if (candidates.Count != geometry.Count)
-			errors = GetErrorTools(_OverlappingTolerance, candidates, precision).ErrorTools;
+            CancellationToken token = ErrorDisplayTaskContext.CancellationToken;
+            // The user's value limits a repair. Closure itself is checked at geometric precision.
+            double precision = CommonConstants.ConnectionTolerance * CommonConstants.MMScan;
+            ErrorTools errors = GetErrorTools(_OverlappingTolerance, geometry, precision).ErrorTools;
+            HashSet<IDrawObject> retained = RetainDistinctEdges(geometry, errors.OverlapErrorTools, precision);
 
-		Dictionary<IDrawObject, IDrawObject> replacements = [];
-		double maximumDisplacement = 0;
-		foreach (var (first, second) in PairOpenEndpoints(errors.ConnectionErrorTools))
-			JoinEnds(first.ConnectionErrorParameter, second.ConnectionErrorParameter, replacements, precision, ref maximumDisplacement);
+            List<IDrawObject> candidates = geometry.Where(retained.Contains).ToList();
+            if (candidates.Count != geometry.Count)
+            {
+                errors = GetErrorTools(_OverlappingTolerance, candidates, precision).ErrorTools;
+            }
 
-		if (replacements.Count == 0 && retained.Count == geometry.Count)
-			return null;
+            Dictionary<IDrawObject, IDrawObject> replacements = [];
+            double maximumDisplacement = 0;
+            foreach ((ConnectionErrorTool first, ConnectionErrorTool second) in PairOpenEndpoints(errors.ConnectionErrorTools))
+            {
+                JoinEnds(first.ConnectionErrorParameter, second.ConnectionErrorParameter, replacements, precision, ref maximumDisplacement);
+            }
 
-		var result = GetErrorTools(_OverlappingTolerance,
-			candidates.Select(shape => replacements.GetValueOrDefault(shape, shape)).ToList(), precision);
-		if (!result.IsCloseShapeTestPassed)
-			return null;
+            if (replacements.Count == 0 && retained.Count == geometry.Count)
+            {
+                return null;
+            }
 
-		var changes = new List<RepairChange>();
-		foreach (var (original, segments) in paths)
-		{
-			if (segments.All(segment => retained.Contains(segment) && !replacements.ContainsKey(segment)))
-				continue;
-			var after = segments.Where(retained.Contains)
-				.Select(segment => ToDrawingObject(replacements.GetValueOrDefault(segment, segment))).ToArray();
-			if (segments.Count == 1 && after.Length == 1)
-				ShapeHelper.AssignExistingObjectId(original, after[0]);
-			changes.Add(new RepairChange(original, layer, after));
-		}
-		return new RepairPlan(changes.ToArray(), maximumDisplacement, geometry.Sum(Utils.CalculatePerimeter),
-			candidates.Sum(shape => Utils.CalculatePerimeter(replacements.GetValueOrDefault(shape, shape))));
-	}
+            DetectErrorResult result = GetErrorTools(_OverlappingTolerance,
+                candidates.Select(shape => replacements.GetValueOrDefault(shape, shape)).ToList(), precision);
+            if (!result.IsCloseShapeTestPassed)
+            {
+                return null;
+            }
+
+            List<RepairChange> changes = new();
+            foreach ((IDrawObject original, List<IDrawObject> segments) in paths)
+            {
+                if (segments.All(segment => retained.Contains(segment) && !replacements.ContainsKey(segment)))
+                {
+                    continue;
+                }
+
+                IDrawObject[] after = segments.Where(retained.Contains)
+                    .Select(segment => ToDrawingObject(replacements.GetValueOrDefault(segment, segment))).ToArray();
+                if (segments.Count == 1 && after.Length == 1)
+                {
+                    ShapeHelper.AssignExistingObjectId(original, after[0]);
+                }
+
+                changes.Add(new RepairChange(original, layer, after));
+            }
+            return new RepairPlan(changes.ToArray(), maximumDisplacement, geometry.Sum(Utils.CalculatePerimeter),
+                candidates.Sum(shape => Utils.CalculatePerimeter(replacements.GetValueOrDefault(shape, shape))));
+        }
 
 
-	private void JoinEnds(ConnectionErrorParameter first, ConnectionErrorParameter second,
-		Dictionary<IDrawObject, IDrawObject> replacements, double precision, ref double maximumDisplacement)
-	{
-		var firstShape = replacements.GetValueOrDefault(first.DrawingObject, first.DrawingObject).Clone();
-		var secondShape = replacements.GetValueOrDefault(second.DrawingObject, second.DrawingObject).Clone();
-		UnitPoint target = FindJoiningPoint(first.TargetPoint, second.TargetPoint, firstShape, secondShape, precision);
-		bool firstAtStart = first.DisConnectedPointType == CommonEnums.DisConnectedPoint.FirstPoint;
-		bool secondAtStart = second.DisConnectedPointType == CommonEnums.DisConnectedPoint.FirstPoint;
+        private void JoinEnds(ConnectionErrorParameter first, ConnectionErrorParameter second,
+            Dictionary<IDrawObject, IDrawObject> replacements, double precision, ref double maximumDisplacement)
+        {
+            IDrawObject firstShape = replacements.GetValueOrDefault(first.DrawingObject, first.DrawingObject).Clone();
+            IDrawObject secondShape = replacements.GetValueOrDefault(second.DrawingObject, second.DrawingObject).Clone();
+            UnitPoint target = FindJoiningPoint(first.TargetPoint, second.TargetPoint, firstShape, secondShape, precision);
+            bool firstAtStart = first.DisConnectedPointType == CommonEnums.DisConnectedPoint.FirstPoint;
+            bool secondAtStart = second.DisConnectedPointType == CommonEnums.DisConnectedPoint.FirstPoint;
 
-		if (target.IsEmpty || !first.TargetPoint.IsConnected(target, _Tolerance) ||
-			!second.TargetPoint.IsConnected(target, _Tolerance))
-			return;
-		SetEnd(firstShape, firstAtStart, target);
-		SetEnd(secondShape, secondAtStart, target);
-		UnitPoint firstEnd = firstAtStart ? ShapeHelper.GetStartPoint(firstShape) : ShapeHelper.GetEndPoint(firstShape);
-		UnitPoint secondEnd = secondAtStart ? ShapeHelper.GetStartPoint(secondShape) : ShapeHelper.GetEndPoint(secondShape);
-		if (!firstEnd.IsConnected(secondEnd, precision) || Utils.CalculatePerimeter(firstShape) <= precision ||
-			Utils.CalculatePerimeter(secondShape) <= precision)
-			return;
-		maximumDisplacement = Math.Max(maximumDisplacement,
-			Math.Max(PointHelper.Distance(first.TargetPoint, firstEnd), PointHelper.Distance(second.TargetPoint, secondEnd)));
-		if (!first.TargetPoint.IsConnected(firstEnd, precision))
-			replacements[first.DrawingObject] = firstShape;
-		if (!second.TargetPoint.IsConnected(secondEnd, precision))
-			replacements[second.DrawingObject] = secondShape;
-	}
+            if (target.IsEmpty || !first.TargetPoint.IsConnected(target, _Tolerance) ||
+                !second.TargetPoint.IsConnected(target, _Tolerance))
+            {
+                return;
+            }
 
-	private static void SetEnd(IDrawObject shape, bool start, UnitPoint point)
-	{
-		switch (shape.ShapeParam)
-		{
-			case LineParameter line when start: line.StartPoint = point; break;
-			case LineParameter line: line.EndPoint = point; break;
-			case CurveParameter arc when start: arc.StartPoint = point; break;
-			case CurveParameter arc: arc.EndPoint = point; break;
-			case EllipseParameter ellipse when start: ellipse.StartAngleR = LineHelper.LineAngleR(ellipse.CenterPoint, point, 0); break;
-			case EllipseParameter ellipse: ellipse.EndAngleR = LineHelper.LineAngleR(ellipse.CenterPoint, point, 0); break;
-		}
-	}
+            SetEnd(firstShape, firstAtStart, target);
+            SetEnd(secondShape, secondAtStart, target);
+            UnitPoint firstEnd = firstAtStart ? ShapeHelper.GetStartPoint(firstShape) : ShapeHelper.GetEndPoint(firstShape);
+            UnitPoint secondEnd = secondAtStart ? ShapeHelper.GetStartPoint(secondShape) : ShapeHelper.GetEndPoint(secondShape);
+            if (!firstEnd.IsConnected(secondEnd, precision) || Utils.CalculatePerimeter(firstShape) <= precision ||
+                Utils.CalculatePerimeter(secondShape) <= precision)
+            {
+                return;
+            }
 
-	private static IDrawObject ToDrawingObject(IDrawObject shape)
-	{
-		if (shape is not CurveTool curve)
-			return shape;
-		var parameter = (CurveParameter)curve.CurveParam.CloneParameter();
-		if (parameter.Direction == CommonEnums.eArc3PDirection.kCW)
-			parameter.ChangeParameterOrder();
-		var arc = ArcTool.GetArc(new ArcParameter(parameter.CenterPoint, parameter.Radius, parameter.StartAngle, parameter.EndAngle));
-		arc.SetProperties(shape);
-		return arc;
-	}
+            maximumDisplacement = Math.Max(maximumDisplacement,
+                Math.Max(PointHelper.Distance(first.TargetPoint, firstEnd), PointHelper.Distance(second.TargetPoint, secondEnd)));
+            if (!first.TargetPoint.IsConnected(firstEnd, precision))
+            {
+                replacements[first.DrawingObject] = firstShape;
+            }
 
-	private async Task ReviewRepair(RepairPlan plan, IModel model)
-	{
-		var token = ErrorDisplayTaskContext.CancellationToken;
-		token.ThrowIfCancellationRequested();
-		if (CurrentCanvas.CurrentCommand != this)
-			return;
-		_BusyIndicator.IsBusy = false;
+            if (!second.TargetPoint.IsConnected(secondEnd, precision))
+            {
+                replacements[second.DrawingObject] = secondShape;
+            }
+        }
 
-		string title = CommonFunction.GetUIMessage("FIX_ERROR");
-		if (plan == null)
-		{
-			ShowResult(LocalizedText.Get("ContourRepair.NoProposal"), title, MessageBoxIcon.Information);
-			return;
-		}
+        private static void SetEnd(IDrawObject shape, bool start, UnitPoint point)
+        {
+            switch (shape.ShapeParam)
+            {
+                case LineParameter line when start: line.StartPoint = point; break;
+                case LineParameter line: line.EndPoint = point; break;
+                case CurveParameter arc when start: arc.StartPoint = point; break;
+                case CurveParameter arc: arc.EndPoint = point; break;
+                case EllipseParameter ellipse when start: ellipse.StartAngleR = LineHelper.LineAngleR(ellipse.CenterPoint, point, 0); break;
+                case EllipseParameter ellipse: ellipse.EndAngleR = LineHelper.LineAngleR(ellipse.CenterPoint, point, 0); break;
+            }
+        }
 
-		var preview = plan.Changes.SelectMany(change => change.Replacement).Select(shape =>
-		{
-			var copy = shape.Clone();
-			copy.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
-			return copy;
-		}).ToList();
-		model.AddObjects(model.TemporaryLayer, preview);
-		CurrentCanvas.DoInvalidate();
-		try
-		{
-			string unit = CurrentCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
-			string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("ContourRepair.Preview"),
-				plan.Changes.Length, plan.Changes.Count(change => change.Replacement.Length == 0),
-				plan.MaximumDisplacement, unit, plan.BeforeLength, plan.AfterLength);
-			bool approved = ConfirmRepair != null
-				? await ConfirmRepair(text)
-				: DialogHelper.ShowMessage(GetParentWindow(), text, title, CommonEnums.MessageBoxButtons.YesNo,
-					MessageBoxIcon.Question) == CommonEnums.MessageBoxResult.Yes;
-			token.ThrowIfCancellationRequested();
-			if (approved && CurrentCanvas.CurrentCommand == this && ReferenceEquals(model, CurrentCanvas.DataModel) &&
-				plan.Changes.All(change => change.Layer.Objects.Contains(change.Original)))
-				ApplyRepair(plan, model);
-		}
-		finally
-		{
-			model.TemporaryLayer.DeleteObjects(preview);
-			CurrentCanvas.DoInvalidate();
-		}
-	}
+        private static IDrawObject ToDrawingObject(IDrawObject shape)
+        {
+            if (shape is not CurveTool curve)
+            {
+                return shape;
+            }
 
-	private void ApplyRepair(RepairPlan plan, IModel model)
-	{
-		model.UndoRedoBuffer.StartNewCommandBunch();
-		foreach (var change in plan.Changes)
-		{
-			model.RemoveFromSelectedObjectList(change.Original);
-			model.DeleteObject(change.Layer, change.Original);
-			model.AddObjects(change.Layer, change.Replacement.ToList());
-			foreach (var replacement in change.Replacement)
-				model.AddObjectToSelectedList(replacement);
-		}
-		var changed = plan.Changes.Select(change => change.Original).ToHashSet();
-		var obsolete = model.BackgroundLayer.Objects.OfType<ContourErrorTool>()
-			.Where(marker => (marker.InspectedSources ?? marker.ErrorParameter.ErrorDrawingObjects).Any(changed.Contains)).ToList();
-		if (obsolete.Count > 0)
-			DeleteErrorToolsFromCanvas(obsolete);
-		model.UndoRedoBuffer.CompleteCommandBunch();
-	}
+            CurveParameter parameter = (CurveParameter)curve.CurveParam.CloneParameter();
+            if (parameter.Direction == CommonEnums.eArc3PDirection.kCW)
+            {
+                parameter.ChangeParameterOrder();
+            }
 
-	private UnitPoint FindJoiningPoint(UnitPoint firstEnd, UnitPoint secondEnd, IDrawObject first, IDrawObject second, double precision)
-	{
-		if (first is LineTool firstLine && second is LineTool secondLine)
-		{
-			var point = UnitPoint.Empty;
-			var a = firstLine.LineParam;
-			var b = secondLine.LineParam;
-			if (LineHelper.LinesIntersect(a.StartPoint, a.EndPoint, b.StartPoint, b.EndPoint, ref point, bool_0: true, bool_1: true))
-				return point;
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(parameter.CenterPoint, parameter.Radius, parameter.StartAngle, parameter.EndAngle));
+            arc.SetProperties(shape);
+            return arc;
+        }
 
-			// A collinear gap has no single support-line intersection. Keep the edges on that line.
-			var middle = LineHelper.LineMidpoint(firstEnd, secondEnd);
-			var coordinate = new Coordinate(middle.XWhole, middle.YWhole);
-			return DistanceToLine(coordinate, a) <= precision && DistanceToLine(coordinate, b) <= precision
-				? middle : UnitPoint.Empty;
-		}
+        private async Task ReviewRepair(RepairPlan plan, IModel model)
+        {
+            CancellationToken token = ErrorDisplayTaskContext.CancellationToken;
+            token.ThrowIfCancellationRequested();
+            if (CurrentCanvas.CurrentCommand != this)
+            {
+                return;
+            }
 
-		var intersections = GetJoiningIntersections(first, second).Where(point => !point.IsEmpty &&
-			firstEnd.IsConnected(point, _Tolerance) && secondEnd.IsConnected(point, _Tolerance)).ToArray();
-		if (intersections.Length == 1 || intersections.Length == 2 && intersections[0].IsConnected(intersections[1], precision))
-			return intersections[0];
-		return UnitPoint.Empty;
-	}
+            _BusyIndicator.IsBusy = false;
 
-	private static double DistanceToLine(Coordinate point, LineParameter line) =>
-		NetTopologySuite.Algorithm.DistanceComputer.PointToLinePerpendicular(point,
-			new Coordinate(line.StartPoint.XWhole, line.StartPoint.YWhole),
-			new Coordinate(line.EndPoint.XWhole, line.EndPoint.YWhole));
+            string title = CommonFunction.GetUIMessage("FIX_ERROR");
+            if (plan == null)
+            {
+                ShowResult(LocalizedText.Get("ContourRepair.NoProposal"), title, MessageBoxIcon.Information);
+                return;
+            }
 
-	private static List<UnitPoint> GetJoiningIntersections(IDrawObject first, IDrawObject second)
-	{
-		if (first is EllipseTool firstEllipse)
-			return EllipseHelper.GetIntersectionPoint(firstEllipse, second, bool_0: false, bool_1: false);
-		if (second is EllipseTool secondEllipse)
-			return EllipseHelper.GetIntersectionPoint(secondEllipse, first, bool_0: false, bool_1: false);
+            List<IDrawObject> preview = plan.Changes.SelectMany(change => change.Replacement).Select(shape =>
+            {
+                IDrawObject copy = shape.Clone();
+                copy.OperationMode.Mode = CommonEnums.eOperationMode.OpenShape;
+                return copy;
+            }).ToList();
+            model.AddObjects(model.TemporaryLayer, preview);
+            CurrentCanvas.DoInvalidate();
+            try
+            {
+                string unit = CurrentCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
+                string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("ContourRepair.Preview"),
+                    plan.Changes.Length, plan.Changes.Count(change => change.Replacement.Length == 0),
+                    plan.MaximumDisplacement, unit, plan.BeforeLength, plan.AfterLength);
+                bool approved = ConfirmRepair != null
+                    ? await ConfirmRepair(text)
+                    : DialogHelper.ShowMessage(GetParentWindow(), text, title, CommonEnums.MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question) == CommonEnums.MessageBoxResult.Yes;
+                token.ThrowIfCancellationRequested();
+                if (approved && CurrentCanvas.CurrentCommand == this && ReferenceEquals(model, CurrentCanvas.DataModel) &&
+                    plan.Changes.All(change => change.Layer.Objects.Contains(change.Original)))
+                {
+                    ApplyRepair(plan, model);
+                }
+            }
+            finally
+            {
+                model.TemporaryLayer.DeleteObjects(preview);
+                CurrentCanvas.DoInvalidate();
+            }
+        }
 
-		var point = UnitPoint.Empty;
-		var secondPoint = UnitPoint.Empty;
-		int count;
-		if (first is CurveTool firstCurve && second is CurveTool secondCurve)
-			count = IntersectionHelper.CurveCurveIntersectionByConsideringCircles(firstCurve, secondCurve, ref point, ref secondPoint);
-		else if (first is CurveTool curve && second is LineTool line)
-			count = IntersectLineAndCircle(curve, line, out point, out secondPoint);
-		else if (first is LineTool otherLine && second is CurveTool otherCurve)
-			count = IntersectLineAndCircle(otherCurve, otherLine, out point, out secondPoint);
-		else
-			return [];
-		return count switch
-		{
-			1 => [point],
-			2 => [point, secondPoint],
-			_ => []
-		};
-	}
+        private void ApplyRepair(RepairPlan plan, IModel model)
+        {
+            model.UndoRedoBuffer.StartNewCommandBunch();
+            foreach (RepairChange change in plan.Changes)
+            {
+                model.RemoveFromSelectedObjectList(change.Original);
+                model.DeleteObject(change.Layer, change.Original);
+                model.AddObjects(change.Layer, change.Replacement.ToList());
+                foreach (IDrawObject replacement in change.Replacement)
+                {
+                    model.AddObjectToSelectedList(replacement);
+                }
+            }
+            HashSet<IDrawObject> changed = plan.Changes.Select(change => change.Original).ToHashSet();
+            List<ContourErrorTool> obsolete = model.BackgroundLayer.Objects.OfType<ContourErrorTool>()
+                .Where(marker => (marker.InspectedSources ?? marker.ErrorParameter.ErrorDrawingObjects).Any(changed.Contains)).ToList();
+            if (obsolete.Count > 0)
+            {
+                DeleteErrorToolsFromCanvas(obsolete);
+            }
 
-	private static int IntersectLineAndCircle(CurveTool curve, LineTool line, out UnitPoint first, out UnitPoint second)
-	{
-		var arc = curve.CurveParam;
-		var a = line.LineParam.StartPoint;
-		var b = line.LineParam.EndPoint;
-		double firstX = 0, firstY = 0, secondX = 0, secondY = 0;
-		int count = CircleHelper.FindLineCircleIntersections(arc.CenterPoint.XWhole, arc.CenterPoint.YWhole, arc.Radius,
-			a.XWhole, a.YWhole, b.XWhole, b.YWhole, ref firstX, ref firstY, ref secondX, ref secondY);
-		first = new UnitPoint(firstX, firstY);
-		second = new UnitPoint(secondX, secondY);
-		return count;
-	}
+            model.UndoRedoBuffer.CompleteCommandBunch();
+        }
+
+        private UnitPoint FindJoiningPoint(UnitPoint firstEnd, UnitPoint secondEnd, IDrawObject first, IDrawObject second, double precision)
+        {
+            if (first is LineTool firstLine && second is LineTool secondLine)
+            {
+                UnitPoint point = UnitPoint.Empty;
+                LineParameter a = firstLine.LineParam;
+                LineParameter b = secondLine.LineParam;
+                if (LineHelper.LinesIntersect(a.StartPoint, a.EndPoint, b.StartPoint, b.EndPoint, ref point, bool_0: true, bool_1: true))
+                {
+                    return point;
+                }
+
+                // A collinear gap has no single support-line intersection. Keep the edges on that line.
+                UnitPoint middle = LineHelper.LineMidpoint(firstEnd, secondEnd);
+                Coordinate coordinate = new(middle.XWhole, middle.YWhole);
+                return DistanceToLine(coordinate, a) <= precision && DistanceToLine(coordinate, b) <= precision
+                    ? middle : UnitPoint.Empty;
+            }
+
+            UnitPoint[] intersections = GetJoiningIntersections(first, second).Where(point => !point.IsEmpty &&
+                firstEnd.IsConnected(point, _Tolerance) && secondEnd.IsConnected(point, _Tolerance)).ToArray();
+            if (intersections.Length == 1 || intersections.Length == 2 && intersections[0].IsConnected(intersections[1], precision))
+            {
+                return intersections[0];
+            }
+
+            return UnitPoint.Empty;
+        }
+
+        private static double DistanceToLine(Coordinate point, LineParameter line) =>
+            NetTopologySuite.Algorithm.DistanceComputer.PointToLinePerpendicular(point,
+                new Coordinate(line.StartPoint.XWhole, line.StartPoint.YWhole),
+                new Coordinate(line.EndPoint.XWhole, line.EndPoint.YWhole));
+
+        private static List<UnitPoint> GetJoiningIntersections(IDrawObject first, IDrawObject second)
+        {
+            if (first is EllipseTool firstEllipse)
+            {
+                return EllipseHelper.GetIntersectionPoint(firstEllipse, second, bool_0: false, bool_1: false);
+            }
+
+            if (second is EllipseTool secondEllipse)
+            {
+                return EllipseHelper.GetIntersectionPoint(secondEllipse, first, bool_0: false, bool_1: false);
+            }
+
+            UnitPoint point = UnitPoint.Empty;
+            UnitPoint secondPoint = UnitPoint.Empty;
+            int count;
+            if (first is CurveTool firstCurve && second is CurveTool secondCurve)
+            {
+                count = IntersectionHelper.CurveCurveIntersectionByConsideringCircles(firstCurve, secondCurve, ref point, ref secondPoint);
+            }
+            else if (first is CurveTool curve && second is LineTool line)
+            {
+                count = IntersectLineAndCircle(curve, line, out point, out secondPoint);
+            }
+            else if (first is LineTool otherLine && second is CurveTool otherCurve)
+            {
+                count = IntersectLineAndCircle(otherCurve, otherLine, out point, out secondPoint);
+            }
+            else
+            {
+                return [];
+            }
+
+            return count switch
+            {
+                1 => [point],
+                2 => [point, secondPoint],
+                _ => []
+            };
+        }
+
+        private static int IntersectLineAndCircle(CurveTool curve, LineTool line, out UnitPoint first, out UnitPoint second)
+        {
+            CurveParameter arc = curve.CurveParam;
+            UnitPoint a = line.LineParam.StartPoint;
+            UnitPoint b = line.LineParam.EndPoint;
+            double firstX = 0, firstY = 0, secondX = 0, secondY = 0;
+            int count = CircleHelper.FindLineCircleIntersections(arc.CenterPoint.XWhole, arc.CenterPoint.YWhole, arc.Radius,
+                a.XWhole, a.YWhole, b.XWhole, b.YWhole, ref firstX, ref firstY, ref secondX, ref secondY);
+            first = new UnitPoint(firstX, firstY);
+            second = new UnitPoint(secondX, secondY);
+            return count;
+        }
+    }
 }

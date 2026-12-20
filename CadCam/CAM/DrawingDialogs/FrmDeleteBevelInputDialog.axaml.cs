@@ -1,18 +1,19 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-internal partial class FrmDeleteBevelInputDialog : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	internal FrmDeleteBevelInputDialog(DeleteBevelInput form)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		Title = form.Title;
-		Content = form;
-		FlowDirection = form.FlowDirection;
-		Opened += (_, _) => form.FocusType();
-		form.Finished += Close;
-		Closed += (_, _) => form.Finished -= Close;
-	}
+    internal partial class FrmDeleteBevelInputDialog : Window
+    {
+        internal FrmDeleteBevelInputDialog(DeleteBevelInput form)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            Title = form.Title;
+            Content = form;
+            FlowDirection = form.FlowDirection;
+            Opened += (_, _) => form.FocusType();
+            form.Finished += Close;
+            Closed += (_, _) => form.Finished -= Close;
+        }
+    }
 }

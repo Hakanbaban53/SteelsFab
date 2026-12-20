@@ -1,20 +1,21 @@
 using Avalonia.Controls;
 using SteelsCAM.CadCam;
 
-namespace SteelsCAM.Desktop;
-
-public partial class CommonCutInput : Window
+namespace SteelsCAM.Desktop
 {
-	public CommonCutInput() : this(new CommonCutSelection())
-	{
-	}
+    public partial class CommonCutInput : Window
+    {
+        public CommonCutInput() : this(new CommonCutSelection())
+        {
+        }
 
-	internal CommonCutInput(CommonCutSelection content)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this, "commoncutinput");
-		FlowDirection = content.FlowDirection;
-		Content = content;
-		content.Finished += Close;
-	}
+        internal CommonCutInput(CommonCutSelection content)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this, "commoncutinput");
+            FlowDirection = content.FlowDirection;
+            Content = content;
+            content.Finished += Close;
+        }
+    }
 }

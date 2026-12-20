@@ -1,8 +1,12 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class SimulationSettings : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public SimulationSettings() => InitializeComponent();
+    public partial class SimulationSettings : UserControl
+    {
+        public SimulationSettings()
+        {
+            InitializeComponent();
+        }
+    }
 }

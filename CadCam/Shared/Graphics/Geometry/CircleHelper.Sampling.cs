@@ -1,30 +1,31 @@
 using System;
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.ShapeHelpers;
-
-public partial class CircleHelper
+namespace SteelsCAM.CadCam.ShapeHelpers
 {
-	internal static UnitPoint[] SampleCircle(UnitPoint center, double radius, int int_0)
-	{
-		double x = center.X;
-		double y = center.Y;
-		List<UnitPoint> list = new List<UnitPoint>();
-		if (radius == 0.0)
-		{
-			return new UnitPoint[1] { center };
-		}
-		int num = 360 / int_0;
-		for (int i = 0; i < 360; i += num)
-		{
-			double num2 = (double)i * (Math.PI / 180.0);
-			UnitPoint item = new UnitPoint
-			{
-				X = Math.Cos(num2) * radius + x,
-				Y = Math.Sin(num2) * radius + y
-			};
-			list.Add(item);
-		}
-		return list.ToArray();
-	}
+    public partial class CircleHelper
+    {
+        internal static UnitPoint[] SampleCircle(UnitPoint center, double radius, int int_0)
+        {
+            double x = center.X;
+            double y = center.Y;
+            List<UnitPoint> list = new();
+            if (radius == 0.0)
+            {
+                return new UnitPoint[1] { center };
+            }
+            int num = 360 / int_0;
+            for (int i = 0; i < 360; i += num)
+            {
+                double num2 = i * (Math.PI / 180.0);
+                UnitPoint item = new()
+                {
+                    X = Math.Cos(num2) * radius + x,
+                    Y = Math.Sin(num2) * radius + y
+                };
+                list.Add(item);
+            }
+            return list.ToArray();
+        }
+    }
 }

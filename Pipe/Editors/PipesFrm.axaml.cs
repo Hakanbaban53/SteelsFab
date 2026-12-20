@@ -1,20 +1,21 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.Pipe;
-
-internal sealed partial class PipesFrm : Window
+namespace SteelsCAM.Pipe
 {
-    public PipesFrm() : this(new PipeBranchEditor())
+    internal sealed partial class PipesFrm : Window
     {
-    }
+        public PipesFrm() : this(new PipeBranchEditor())
+        {
+        }
 
-    internal PipesFrm(PipeBranchEditor editor)
-    {
-        InitializeComponent();
-        Title = PipeEditorText.PipeText("ConnectionBranches");
-        FlowDirection = editor.FlowDirection;
-        Content = editor;
-        Opened += (_, _) => editor.FocusFirstBranch();
-        editor.Finished += Close;
+        internal PipesFrm(PipeBranchEditor editor)
+        {
+            InitializeComponent();
+            Title = PipeEditorText.PipeText("ConnectionBranches");
+            FlowDirection = editor.FlowDirection;
+            Content = editor;
+            Opened += (_, _) => editor.FocusFirstBranch();
+            editor.Finished += Close;
+        }
     }
 }

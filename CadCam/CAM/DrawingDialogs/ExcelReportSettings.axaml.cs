@@ -1,8 +1,12 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class ExcelReportSettings : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public ExcelReportSettings() => InitializeComponent();
+    public partial class ExcelReportSettings : UserControl
+    {
+        public ExcelReportSettings()
+        {
+            InitializeComponent();
+        }
+    }
 }

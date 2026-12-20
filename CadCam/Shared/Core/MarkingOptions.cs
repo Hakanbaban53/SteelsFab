@@ -1,9 +1,10 @@
-namespace SteelsCAM.CadCam;
-
-public enum MarkingOptions
+namespace SteelsCAM.CadCam
 {
-	MarkDrillingPoint,
-	PierceDrillingPoint,
-	MarkCirclePoint,
-	MarkCenterCross
+    public enum MarkingOptions
+    {
+        MarkDrillingPoint,
+        PierceDrillingPoint,
+        MarkCirclePoint,
+        MarkCenterCross
+    }
 }

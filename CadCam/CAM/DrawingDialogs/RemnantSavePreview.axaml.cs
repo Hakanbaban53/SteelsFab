@@ -13,422 +13,447 @@ using SteelsCAM.CadCam.Rendering;
 using AvMedia = Avalonia.Media;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
+using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-internal partial class RemnantSavePreview : UserControl, IDisposable
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private sealed class RemnantRegion
-	{
-		internal CAMShapeTool Shape { get; init; }
-		internal SKPath Outline { get; set; }
-		internal StockUsedSheetInfo Stock { get; init; }
-		internal List<UsedPortionTool> UsedPortions { get; } = [];
-		internal TextTool Label { get; set; }
-	}
+    internal partial class RemnantSavePreview : UserControl, IDisposable
+    {
+        private sealed class RemnantRegion
+        {
+            internal CAMShapeTool Shape { get; init; }
+            internal SKPath Outline { get; set; }
+            internal StockUsedSheetInfo Stock { get; init; }
+            internal List<UsedPortionTool> UsedPortions { get; } = [];
+            internal TextTool Label { get; set; }
+        }
 
-	private readonly StockHelper.DummyUsedSheetInfo source;
-	private Matrix previewTransform;
-	private List<RemnantRegion> regions;
-	private RemnantRegion selectedRegion;
-	private StockUsedSheetInfo draft;
-	private UcStockSheetSaveDialog editor;
-	private Configuration configuration;
-	private bool previewReady;
-	private bool saving;
+        private readonly StockHelper.DummyUsedSheetInfo source;
+        private Matrix previewTransform;
+        private List<RemnantRegion> regions;
+        private RemnantRegion selectedRegion;
+        private StockUsedSheetInfo draft;
+        private UcStockSheetSaveDialog editor;
+        private Configuration configuration;
+        private bool previewReady;
+        private bool saving;
 
-	internal Func<StockUsedSheetInfo, Task<bool>> SaveStock { get; set; }
-	internal event Action Finished;
-	internal string Title => LocalizedText.Get("Wpf.frmstocksheetsavedialognew.SaveRemnant");
+        internal Func<StockUsedSheetInfo, Task<bool>> SaveStock { get; set; }
+        internal event Action Finished;
+        internal string Title => LocalizedText.Get("Wpf.frmstocksheetsavedialognew.SaveRemnant");
 
-	internal RemnantSavePreview(StockHelper.DummyUsedSheetInfo sheets)
-	{
-		source = sheets;
-		InitializeComponent();
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? AvMedia.FlowDirection.RightToLeft : AvMedia.FlowDirection.LeftToRight;
-		DialogHelper.ApplyLocalizedResources(this, "frmstocksheetsavedialognew");
-	}
+        internal RemnantSavePreview(StockHelper.DummyUsedSheetInfo sheets)
+        {
+            source = sheets;
+            InitializeComponent();
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? AvMedia.FlowDirection.RightToLeft : AvMedia.FlowDirection.LeftToRight;
+            DialogHelper.ApplyLocalizedResources(this, "frmstocksheetsavedialognew");
+        }
 
-	private async void btnOk_Click(object sender, EventArgs e)
-	{
-		if (saving || editor == null || SaveStock == null)
-			return;
+        private async void btnOk_Click(object sender, EventArgs e)
+        {
+            if (saving || editor == null || SaveStock == null)
+            {
+                return;
+            }
 
-		saving = true;
-		var activeEditor = editor;
-		activeEditor.IsEnabled = false;
-		try
-		{
-			if (await SaveStock(draft) && editor == activeEditor)
-			{
-				selectedRegion.Shape.DrawingFillColor = AvMedia.Colors.LightYellow.ToString("X", null);
-				CloseEditor();
-				RefreshPreview();
-			}
-		}
-		finally
-		{
-			saving = false;
-			if (editor == activeEditor)
-			{
-				editor.IsEnabled = true;
-				editor.FocusSave();
-			}
-		}
-	}
+            saving = true;
+            UcStockSheetSaveDialog activeEditor = editor;
+            activeEditor.IsEnabled = false;
+            try
+            {
+                if (await SaveStock(draft) && editor == activeEditor)
+                {
+                    selectedRegion.Shape.DrawingFillColor = AvMedia.Colors.LightYellow.ToString("X", null);
+                    CloseEditor();
+                    RefreshPreview();
+                }
+            }
+            finally
+            {
+                saving = false;
+                if (editor == activeEditor)
+                {
+                    editor.IsEnabled = true;
+                    editor.FocusSave();
+                }
+            }
+        }
 
-	private void btnCancel_Click(object sender, EventArgs e) => CloseEditor();
+        private void btnCancel_Click(object sender, EventArgs e) => CloseEditor();
 
-	private void LoadPreview(object sender, RoutedEventArgs e)
-	{
-		Loaded -= LoadPreview;
-		configuration = Configuration.GetConfiguration();
-		BuildRegions(source);
-		RefreshPreview();
-		AppTheme.Changed += ThemeChanged;
-	}
+        private void LoadPreview(object sender, RoutedEventArgs e)
+        {
+            Loaded -= LoadPreview;
+            configuration = Configuration.GetConfiguration();
+            BuildRegions(source);
+            RefreshPreview();
+            AppTheme.Changed += ThemeChanged;
+        }
 
-	internal void FocusClose() => btnClose.Focus();
+        internal void FocusClose() => btnClose.Focus();
 
-	private void btnClose_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnClose_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
 
-	private void PreviewSizeChanged(object sender, SizeChangedEventArgs e) => RefreshPreview();
+        private void PreviewSizeChanged(object sender, SizeChangedEventArgs e) => RefreshPreview();
 
-	private void ThemeChanged(object sender, EventArgs e) => RefreshPreview();
+        private void ThemeChanged(object sender, EventArgs e) => RefreshPreview();
 
-	public void Dispose()
-	{
-		Finished = null;
-		AppTheme.Changed -= ThemeChanged;
-		ReleaseEditor();
-		foreach (var detail in regions ?? [])
-			detail.Outline.Dispose();
-		regions = null;
-		previewReady = false;
-		previewCamCanvas.Source = null;
-	}
+        public void Dispose()
+        {
+            Finished = null;
+            AppTheme.Changed -= ThemeChanged;
+            ReleaseEditor();
+            foreach (RemnantRegion detail in regions ?? [])
+            {
+                detail.Outline.Dispose();
+            }
 
-	internal bool TryDismiss()
-	{
-		if (saving)
-			return false;
-		if (editor == null)
-			return true;
+            regions = null;
+            previewReady = false;
+            previewCamCanvas.Source = null;
+        }
 
-		CloseEditor();
-		return false;
-	}
+        internal bool TryDismiss()
+        {
+            if (saving)
+            {
+                return false;
+            }
 
-	private void PreviewPointerPressed(object sender, PointerPressedEventArgs e)
-	{
-		if (!previewReady || (e.Pointer.Type != PointerType.Touch && !e.GetCurrentPoint(previewViewport).Properties.IsLeftButtonPressed) ||
-			!previewTransform.TryInvert(out var inverse))
-			return;
+            if (editor == null)
+            {
+                return true;
+            }
 
-		Point point = e.GetPosition(previewViewport).Transform(inverse);
-		var mousePoint = new UnitPoint(point.X, -point.Y);
-		if (FindRegion(mousePoint) is { } region)
-			OpenEditor(region);
-	}
+            CloseEditor();
+            return false;
+        }
 
-	private void BuildRegions(StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo_1)
-	{
-		if (dummyUsedSheetInfo_1.LatestStockUsedSheetInfos.IsNullOrEmpty())
-		{
-			return;
-		}
-		regions = new List<RemnantRegion>();
-		StockUsedSheetInfo oldStockUsedSheetInfo = dummyUsedSheetInfo_1.OldStockUsedSheetInfo;
-		List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo_1.LatestStockUsedSheetInfos;
-		List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo_1.ReusableCloseShapes;
-		List<UsedPortionTool> list_ = null;
-		if (oldStockUsedSheetInfo != null)
-		{
-			list_ = StockHelper.CreateUsedPortionTools(oldStockUsedSheetInfo);
-		}
-		foreach (StockUsedSheetInfo item in latestStockUsedSheetInfos)
-		{
-			List<UsedPortionTool> list2 = StockHelper.CreateUsedPortionTools(item);
-			if (list2 == null)
-			{
-				return;
-			}
-			RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
-			CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(remainingSheetBoundingBox, configuration.BackgroundColor);
-			if (cAMShapeTool == null)
-			{
-				continue;
-			}
-			var geometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
-			var region = new RemnantRegion { Shape = cAMShapeTool, Outline = geometry, Stock = item };
-			regions.Add(region);
-			CloseShapeTool closeShapeTool_0 = null;
-			int num = latestStockUsedSheetInfos.IndexOf(item);
-			if (reusableCloseShapes != null && num < reusableCloseShapes.Count)
-			{
-				closeShapeTool_0 = reusableCloseShapes[num];
-			}
-			foreach (UsedPortionTool item2 in list2)
-			{
-				region.UsedPortions.Add(item2);
-				using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item2));
-				ShapeClippingHelper.Exclude(geometry, cut);
-			}
-			if (closeShapeTool_0 != null)
-			{
-				List<CloseShapeTool> list3 = reusableCloseShapes.Where((CloseShapeTool closeShapeTool2) => closeShapeTool2 != closeShapeTool_0).ToList();
-				if (!list3.IsNullOrEmpty())
-				{
-					foreach (CloseShapeTool item3 in list3)
-					{
-						using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item3));
-						ShapeClippingHelper.Exclude(geometry, cut);
-					}
-				}
-			}
-			List<UsedPortionTool> list4 = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, list_);
-			if (!list4.IsNullOrEmpty())
-			{
-				region.UsedPortions.AddRange(list4);
-				foreach (UsedPortionTool item4 in list4)
-				{
-					using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item4));
-					ShapeClippingHelper.Exclude(geometry, cut);
-				}
-				item.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(region.UsedPortions);
-			}
-			if (geometry.IsEmpty && list2.IsNullOrEmpty() && list4.IsNullOrEmpty())
-			{
-				geometry.Dispose();
-				region.Outline = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
-			}
-		}
-		foreach (var detail in regions)
-		{
-			var contours = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(detail.Outline));
-			if (contours.Count == 0)
-			{
-				continue;
-			}
-			var stockUsedSheetInfo = detail.Stock;
-			CloseShapeTool closeShapeTool = RemnantHelper.smethod_61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
-			if (closeShapeTool == null)
-			{
-				continue;
-			}
-			CAMShapeTool cAMShapeTool2 = RemnantHelper.smethod_36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
-			if (cAMShapeTool2 == null)
-			{
-				continue;
-			}
-			using var pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
-			using var outer = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool));
-			ShapeClippingHelper.Exclude(pathGeometry, outer);
-			if (pathGeometry.IsEmpty)
-			{
-				continue;
-			}
-			List<CloseShapeTool> list5 = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
-			if (list5 == null || list5.Count == 0)
-			{
-				continue;
-			}
-			List<UsedPortionTool> list6 = StockHelper.CreateUsedPortionTools(stockUsedSheetInfo);
-			if (list6 == null)
-			{
-				continue;
-			}
-			using var geometry2 = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
-			foreach (CloseShapeTool item5 in list5)
-			{
-				UsedPortionTool usedPortionTool = new UsedPortionTool();
-				usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item5;
-				usedPortionTool.UpdateShapeLocation();
-				list6.Add(usedPortionTool);
-				using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item5));
-				ShapeClippingHelper.Exclude(geometry2, cut);
-			}
-			foreach (UsedPortionTool item6 in list6)
-			{
-				using var cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item6));
-				if (ShapeClippingHelper.IsInside(cut, geometry2))
-				{
-					ShapeClippingHelper.Exclude(geometry2, cut);
-				}
-			}
-			if (!geometry2.IsEmpty)
-			{
-				detail.Outline.Dispose();
-				detail.Outline = new SKPath(geometry2);
-			}
-			stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list6);
-		}
-		foreach (RemnantRegion stockSheetDetail in regions)
-		{
-			if (!stockSheetDetail.Outline.IsEmpty)
-			{
-				stockSheetDetail.Label = RemnantHelper.CreateStockSizeLabel(stockSheetDetail.Outline,
-					stockSheetDetail.Stock.RemainingSheetBoundingBox);
-			}
-		}
-	}
+        private void PreviewPointerPressed(object sender, PointerPressedEventArgs e)
+        {
+            if (!previewReady || (e.Pointer.Type != PointerType.Touch && !e.GetCurrentPoint(previewViewport).Properties.IsLeftButtonPressed) ||
+                !previewTransform.TryInvert(out Matrix inverse))
+            {
+                return;
+            }
 
-	private void RefreshPreview()
-	{
-		if (regions == null)
-			return;
+            Point point = e.GetPosition(previewViewport).Transform(inverse);
+            UnitPoint mousePoint = new(point.X, -point.Y);
+            if (FindRegion(mousePoint) is { } region)
+            {
+                OpenEditor(region);
+            }
+        }
 
-		var viewport = previewViewport.Bounds.Size;
-		var sheetBounds = source.SheetRectangle;
-		var sheet = new Rect(sheetBounds.Left, -sheetBounds.Bottom, sheetBounds.Width, sheetBounds.Height);
-		bool rotated = configuration.SheetPosition == CommonEnums.SheetPosition.Type2;
-		previewTransform = StockSheetPreview.CreateTransform(sheet, viewport, rotated, out var scale);
-		previewReady = double.IsFinite(scale) && scale > 0;
-		if (!previewReady)
-		{
-			previewCamCanvas.Source = null;
-			return;
-		}
+        private void BuildRegions(StockHelper.DummyUsedSheetInfo dummyUsedSheetInfo_1)
+        {
+            if (dummyUsedSheetInfo_1.LatestStockUsedSheetInfos.IsNullOrEmpty())
+            {
+                return;
+            }
+            regions = new List<RemnantRegion>();
+            StockUsedSheetInfo oldStockUsedSheetInfo = dummyUsedSheetInfo_1.OldStockUsedSheetInfo;
+            List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo_1.LatestStockUsedSheetInfos;
+            List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo_1.ReusableCloseShapes;
+            List<UsedPortionTool> list_ = null;
+            if (oldStockUsedSheetInfo != null)
+            {
+                list_ = StockHelper.CreateUsedPortionTools(oldStockUsedSheetInfo);
+            }
+            foreach (StockUsedSheetInfo item in latestStockUsedSheetInfos)
+            {
+                List<UsedPortionTool> list2 = StockHelper.CreateUsedPortionTools(item);
+                if (list2 == null)
+                {
+                    return;
+                }
+                RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
+                CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(remainingSheetBoundingBox, configuration.BackgroundColor);
+                if (cAMShapeTool == null)
+                {
+                    continue;
+                }
+                SKPath geometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
+                RemnantRegion region = new() { Shape = cAMShapeTool, Outline = geometry, Stock = item };
+                regions.Add(region);
+                CloseShapeTool closeShapeTool_0 = null;
+                int num = latestStockUsedSheetInfos.IndexOf(item);
+                if (reusableCloseShapes != null && num < reusableCloseShapes.Count)
+                {
+                    closeShapeTool_0 = reusableCloseShapes[num];
+                }
+                foreach (UsedPortionTool item2 in list2)
+                {
+                    region.UsedPortions.Add(item2);
+                    using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item2));
+                    ShapeClippingHelper.Exclude(geometry, cut);
+                }
+                if (closeShapeTool_0 != null)
+                {
+                    List<CloseShapeTool> list3 = reusableCloseShapes.Where((CloseShapeTool closeShapeTool2) => closeShapeTool2 != closeShapeTool_0).ToList();
+                    if (!list3.IsNullOrEmpty())
+                    {
+                        foreach (CloseShapeTool item3 in list3)
+                        {
+                            using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item3));
+                            ShapeClippingHelper.Exclude(geometry, cut);
+                        }
+                    }
+                }
+                List<UsedPortionTool> list4 = FindOverlappingUsedPortions(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, list_);
+                if (!list4.IsNullOrEmpty())
+                {
+                    region.UsedPortions.AddRange(list4);
+                    foreach (UsedPortionTool item4 in list4)
+                    {
+                        using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item4));
+                        ShapeClippingHelper.Exclude(geometry, cut);
+                    }
+                    item.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(region.UsedPortions);
+                }
+                if (geometry.IsEmpty && list2.IsNullOrEmpty() && list4.IsNullOrEmpty())
+                {
+                    geometry.Dispose();
+                    region.Outline = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
+                }
+            }
+            foreach (RemnantRegion detail in regions)
+            {
+                List<CloseShapeTool> contours = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(detail.Outline));
+                if (contours.Count == 0)
+                {
+                    continue;
+                }
+                StockUsedSheetInfo stockUsedSheetInfo = detail.Stock;
+                CloseShapeTool closeShapeTool = RemnantHelper.smethod_61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
+                if (closeShapeTool == null)
+                {
+                    continue;
+                }
+                CAMShapeTool cAMShapeTool2 = RemnantHelper.smethod_36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
+                if (cAMShapeTool2 == null)
+                {
+                    continue;
+                }
+                using SKPath pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
+                using SKPath outer = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(closeShapeTool));
+                ShapeClippingHelper.Exclude(pathGeometry, outer);
+                if (pathGeometry.IsEmpty)
+                {
+                    continue;
+                }
+                List<CloseShapeTool> list5 = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
+                if (list5 == null || list5.Count == 0)
+                {
+                    continue;
+                }
+                List<UsedPortionTool> list6 = StockHelper.CreateUsedPortionTools(stockUsedSheetInfo);
+                if (list6 == null)
+                {
+                    continue;
+                }
+                using SKPath geometry2 = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool2));
+                foreach (CloseShapeTool item5 in list5)
+                {
+                    UsedPortionTool usedPortionTool = new();
+                    usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item5;
+                    usedPortionTool.UpdateShapeLocation();
+                    list6.Add(usedPortionTool);
+                    using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCadContours(item5));
+                    ShapeClippingHelper.Exclude(geometry2, cut);
+                }
+                foreach (UsedPortionTool item6 in list6)
+                {
+                    using SKPath cut = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(item6));
+                    if (ShapeClippingHelper.IsInside(cut, geometry2))
+                    {
+                        ShapeClippingHelper.Exclude(geometry2, cut);
+                    }
+                }
+                if (!geometry2.IsEmpty)
+                {
+                    detail.Outline.Dispose();
+                    detail.Outline = new SKPath(geometry2);
+                }
+                stockUsedSheetInfo.UsedPortionInfo = StockHelper.CreateUsedPortionInfo(list6);
+            }
+            foreach (RemnantRegion stockSheetDetail in regions)
+            {
+                if (!stockSheetDetail.Outline.IsEmpty)
+                {
+                    stockSheetDetail.Label = RemnantHelper.CreateStockSizeLabel(stockSheetDetail.Outline,
+                        stockSheetDetail.Stock.RemainingSheetBoundingBox);
+                }
+            }
+        }
 
-		var colors = new DisplayColors(configuration, screen: true);
-		var outline = new AvMedia.Pen(colors.GetBrush(colors.DrawingColor), 1 / scale);
-		var marking = new AvMedia.Pen(colors.GetBrush(colors.MarkingColor), 1 / scale);
-		var partBrushes = new Dictionary<string, AvMedia.IBrush>();
-		var defaultFill = configuration.BackgroundColor.ToString("X", null);
-		var drawing = new AvMedia.DrawingGroup();
-		using (var context = drawing.Open())
-		{
-			var bounds = new Rect(viewport);
-			context.FillRectangle(AvMedia.Brushes.Transparent, bounds);
-			using var clip = context.PushClip(bounds);
-			using var world = context.PushTransform(previewTransform);
-			context.DrawRectangle(null, outline, sheet);
-			foreach (var stockSheetDetail in regions)
-			{
-				var fillColor = stockSheetDetail.Shape.DrawingFillColor;
-				var fill = string.Equals(fillColor, defaultFill, StringComparison.Ordinal)
-					? colors.GetBrush(colors.SheetColor)
-					: CamGeometry.PartBrush(partBrushes, fillColor);
-				if (!stockSheetDetail.Outline.IsEmpty)
-					context.DrawGeometry(fill, outline, ShapeClippingHelper.ToGeometry(stockSheetDetail.Outline));
-				if (stockSheetDetail.Label is { } label)
-				{
-					var ink = fill is AvMedia.ISolidColorBrush solid
-						? CanvasTheme.Ink(colors.DrawingColor, solid.Color)
-						: colors.DrawingColor;
-					CanvasObjectDrawing.Draw(context, label, new AvMedia.Pen(colors.GetBrush(ink), 1 / scale));
-				}
-			}
-			foreach (var text in source.RemnantMarkingTextInfos ?? [])
-			{
-				foreach (var contour in text.TextMarkToolParam.TextMarkCloseShapes)
-					CanvasObjectDrawing.Draw(context, contour, marking);
-			}
-		}
-		previewCamCanvas.Source = new AvMedia.DrawingImage { Drawing = drawing };
-	}
+        private void RefreshPreview()
+        {
+            if (regions == null)
+            {
+                return;
+            }
 
-	private StockUsedSheetInfo MoveUsedPortionsToLocalOrigin(StockUsedSheetInfo stockUsedSheetInfo_0)
-	{
-		UnitPoint unitPoint = new UnitPoint(0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Left, 0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Top);
-		for (int i = 0; i < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints.Count; i++)
-		{
-			for (int j = 0; j < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i].Count; j++)
-			{
-				stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i][j] = stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i][j] + unitPoint;
-			}
-		}
-		return stockUsedSheetInfo_0;
-	}
+            Size viewport = previewViewport.Bounds.Size;
+            RectangleF sheetBounds = source.SheetRectangle;
+            Rect sheet = new(sheetBounds.Left, -sheetBounds.Bottom, sheetBounds.Width, sheetBounds.Height);
+            bool rotated = configuration.SheetPosition == CommonEnums.SheetPosition.Type2;
+            previewTransform = StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
+            previewReady = double.IsFinite(scale) && scale > 0;
+            if (!previewReady)
+            {
+                previewCamCanvas.Source = null;
+                return;
+            }
 
-	private List<UsedPortionTool> FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
-	{
-		if (list_1.IsNullOrEmpty())
-		{
-			return null;
-		}
-		List<UsedPortionTool> list = new List<UsedPortionTool>();
-		foreach (UsedPortionTool item in list_1)
-		{
-			RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(item.BoundingBox.Left, item.BoundingBox.Top), item.BoundingBox.Width, item.BoundingBox.Height));
-			CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
-			if (closeShapeTool != null && CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShapeTool_0, null, bool_1: false, bool_2: false, bool_3: false, bool_4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
-			{
-				list.Add(item);
-			}
-		}
-		return list;
-	}
+            DisplayColors colors = new(configuration, screen: true);
+            Pen outline = new(colors.GetBrush(colors.DrawingColor), 1 / scale);
+            Pen marking = new(colors.GetBrush(colors.MarkingColor), 1 / scale);
+            Dictionary<string, IBrush> partBrushes = new();
+            string defaultFill = configuration.BackgroundColor.ToString("X", null);
+            DrawingGroup drawing = new();
+            using (DrawingContext context = drawing.Open())
+            {
+                Rect bounds = new(viewport);
+                context.FillRectangle(AvMedia.Brushes.Transparent, bounds);
+                using DrawingContext.PushedState clip = context.PushClip(bounds);
+                using DrawingContext.PushedState world = context.PushTransform(previewTransform);
+                context.DrawRectangle(null, outline, sheet);
+                foreach (RemnantRegion stockSheetDetail in regions)
+                {
+                    string fillColor = stockSheetDetail.Shape.DrawingFillColor;
+                    IBrush fill = string.Equals(fillColor, defaultFill, StringComparison.Ordinal)
+                        ? colors.GetBrush(colors.SheetColor)
+                        : CamGeometry.PartBrush(partBrushes, fillColor);
+                    if (!stockSheetDetail.Outline.IsEmpty)
+                    {
+                        context.DrawGeometry(fill, outline, ShapeClippingHelper.ToGeometry(stockSheetDetail.Outline));
+                    }
 
-	private RemnantRegion FindRegion(UnitPoint unitPoint_0)
-	{
-		foreach (RemnantRegion stockSheetDetail in regions)
-		{
-			var geometry = stockSheetDetail.Outline;
-			if (geometry.Contains((float)unitPoint_0.XWhole, (float)-unitPoint_0.YWhole))
-			{
-				return stockSheetDetail;
-			}
-		}
-		return null;
-	}
+                    if (stockSheetDetail.Label is { } label)
+                    {
+                        Color ink = fill is AvMedia.ISolidColorBrush solid
+                            ? CanvasTheme.Ink(colors.DrawingColor, solid.Color)
+                            : colors.DrawingColor;
+                        CanvasObjectDrawing.Draw(context, label, new AvMedia.Pen(colors.GetBrush(ink), 1 / scale));
+                    }
+                }
+                foreach (TextMarkTool text in source.RemnantMarkingTextInfos ?? [])
+                {
+                    foreach (CloseShapeTool contour in text.TextMarkToolParam.TextMarkCloseShapes)
+                    {
+                        CanvasObjectDrawing.Draw(context, contour, marking);
+                    }
+                }
+            }
+            previewCamCanvas.Source = new AvMedia.DrawingImage { Drawing = drawing };
+        }
 
-	private void OpenEditor(RemnantRegion region)
-	{
-		StockUsedPortionInfo stockUsedPortionInfo = null;
-		CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(region.Stock.RemainingSheetBoundingBox, AvMedia.Colors.White);
-		if (cAMShapeTool != null)
-		{
-			using var pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
-			ShapeClippingHelper.Exclude(pathGeometry, region.Outline);
-			if (!pathGeometry.IsEmpty)
-			{
-				List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
-				if (list != null && list.Count > 0)
-				{
-					List<UsedPortionTool> list2 = StockHelper.smethod_10(list, null);
-					if (list2 != null && list2.Count > 0)
-					{
-						stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
-					}
-				}
-			}
-		}
-		StockUsedSheetInfo stockUsedSheetInfo = region.Stock.Clone() as StockUsedSheetInfo;
-		if (stockUsedPortionInfo != null)
-		{
-			stockUsedSheetInfo.UsedPortionInfo = stockUsedPortionInfo;
-		}
-		selectedRegion = region;
-		draft = MoveUsedPortionsToLocalOrigin(stockUsedSheetInfo);
-		pnlPreviewCanvas.IsVisible = false;
-		pnlSaveDialog.IsVisible = true;
-		editor = new UcStockSheetSaveDialog();
-		editor.Classes.Set("touch", Classes.Contains("touch"));
-		editor.ExecuteOkMethod += btnOk_Click;
-		editor.ExecuteCancelMethod += btnCancel_Click;
-		editor.UpdateStockUsedSheetInfo(draft);
-		pnlSaveDialog.Children.Add(editor);
-	}
+        private StockUsedSheetInfo MoveUsedPortionsToLocalOrigin(StockUsedSheetInfo stockUsedSheetInfo_0)
+        {
+            UnitPoint unitPoint = new(0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Left, 0.0 - stockUsedSheetInfo_0.RemainingSheetBoundingBox.Top);
+            for (int i = 0; i < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints.Count; i++)
+            {
+                for (int j = 0; j < stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i].Count; j++)
+                {
+                    stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i][j] = stockUsedSheetInfo_0.UsedPortionInfo.UsedSheetPoints[i][j] + unitPoint;
+                }
+            }
+            return stockUsedSheetInfo_0;
+        }
 
-	private void CloseEditor()
-	{
-		ReleaseEditor();
-		pnlSaveDialog.IsVisible = false;
-		pnlPreviewCanvas.IsVisible = true;
-		FocusClose();
-	}
+        private List<UsedPortionTool> FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
+        {
+            if (list_1.IsNullOrEmpty())
+            {
+                return null;
+            }
+            List<UsedPortionTool> list = new();
+            foreach (UsedPortionTool item in list_1)
+            {
+                RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(item.BoundingBox.Left, item.BoundingBox.Top), item.BoundingBox.Width, item.BoundingBox.Height));
+                CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromDrawObject(rectangle);
+                if (closeShapeTool != null && CanvasCommandHelper.CheckIntersection(closeShapeTool, null, closeShapeTool_0, null, bool_1: false, bool_2: false, bool_3: false, bool_4: false) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                {
+                    list.Add(item);
+                }
+            }
+            return list;
+        }
 
-	private void ReleaseEditor()
-	{
-		if (editor == null)
-			return;
+        private RemnantRegion FindRegion(UnitPoint unitPoint_0)
+        {
+            foreach (RemnantRegion stockSheetDetail in regions)
+            {
+                SKPath geometry = stockSheetDetail.Outline;
+                if (geometry.Contains((float)unitPoint_0.XWhole, (float)-unitPoint_0.YWhole))
+                {
+                    return stockSheetDetail;
+                }
+            }
+            return null;
+        }
 
-		editor.ExecuteOkMethod -= btnOk_Click;
-		editor.ExecuteCancelMethod -= btnCancel_Click;
-		pnlSaveDialog.Children.Clear();
-		editor = null;
-		selectedRegion = null;
-		draft = null;
-	}
+        private void OpenEditor(RemnantRegion region)
+        {
+            StockUsedPortionInfo stockUsedPortionInfo = null;
+            CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(region.Stock.RemainingSheetBoundingBox, AvMedia.Colors.White);
+            if (cAMShapeTool != null)
+            {
+                using SKPath pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
+                ShapeClippingHelper.Exclude(pathGeometry, region.Outline);
+                if (!pathGeometry.IsEmpty)
+                {
+                    List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
+                    if (list != null && list.Count > 0)
+                    {
+                        List<UsedPortionTool> list2 = StockHelper.smethod_10(list, null);
+                        if (list2 != null && list2.Count > 0)
+                        {
+                            stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
+                        }
+                    }
+                }
+            }
+            StockUsedSheetInfo stockUsedSheetInfo = region.Stock.Clone() as StockUsedSheetInfo;
+            if (stockUsedPortionInfo != null)
+            {
+                stockUsedSheetInfo.UsedPortionInfo = stockUsedPortionInfo;
+            }
+            selectedRegion = region;
+            draft = MoveUsedPortionsToLocalOrigin(stockUsedSheetInfo);
+            pnlPreviewCanvas.IsVisible = false;
+            pnlSaveDialog.IsVisible = true;
+            editor = new UcStockSheetSaveDialog();
+            editor.Classes.Set("touch", Classes.Contains("touch"));
+            editor.ExecuteOkMethod += btnOk_Click;
+            editor.ExecuteCancelMethod += btnCancel_Click;
+            editor.UpdateStockUsedSheetInfo(draft);
+            pnlSaveDialog.Children.Add(editor);
+        }
+
+        private void CloseEditor()
+        {
+            ReleaseEditor();
+            pnlSaveDialog.IsVisible = false;
+            pnlPreviewCanvas.IsVisible = true;
+            FocusClose();
+        }
+
+        private void ReleaseEditor()
+        {
+            if (editor == null)
+            {
+                return;
+            }
+
+            editor.ExecuteOkMethod -= btnOk_Click;
+            editor.ExecuteCancelMethod -= btnCancel_Click;
+            pnlSaveDialog.Children.Clear();
+            editor = null;
+            selectedRegion = null;
+            draft = null;
+        }
+    }
 }

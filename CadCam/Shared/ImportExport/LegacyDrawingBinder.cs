@@ -4,66 +4,72 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using SteelsCAM.CadCam.UndoRedo;
 
-namespace SteelsCAM.CadCam;
-
-internal sealed class LegacyDrawingBinder : SerializationBinder
+namespace SteelsCAM.CadCam
 {
-	internal static readonly LegacyDrawingBinder Instance = new();
+    internal sealed class LegacyDrawingBinder : SerializationBinder
+    {
+        internal static readonly LegacyDrawingBinder Instance = new();
 
-	// Binary drawings contain CLR type names. Protobuf retains the original field numbers.
-	private static readonly Dictionary<string, Type> RenamedTypes = new(StringComparer.Ordinal)
-	{
-		["SteelsCAM.CadCam.DimensionToolV7"] = typeof(CompositeDimensionTool),
-		["SteelsCAM.CadCam.DimensionParameterV7"] = typeof(CompositeDimensionParameter),
-		["SteelsCAM.CadCam.ErrorToolV7"] = typeof(ContourErrorTool),
-		["SteelsCAM.CadCam.ErrorParameterV7"] = typeof(ContourErrorParameter),
-		["SteelsCAM.CadCam.UndoRedo.UndoRedoMoveDimensionV7"] = typeof(UndoRedoMoveCompositeDimension),
-		["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateDimensionV7"] = typeof(UndoRedoRotateCompositeDimension),
-		["SteelsCAM.CadCam.UndoRedo.UndoRedoPropertyEditV2"] = typeof(UndoRedoDrawingPropertyEdit)
-	};
+        // Binary drawings contain CLR type names. Protobuf retains the original field numbers.
+        private static readonly Dictionary<string, Type> RenamedTypes = new(StringComparer.Ordinal)
+        {
+            ["SteelsCAM.CadCam.DimensionToolV7"] = typeof(CompositeDimensionTool),
+            ["SteelsCAM.CadCam.DimensionParameterV7"] = typeof(CompositeDimensionParameter),
+            ["SteelsCAM.CadCam.ErrorToolV7"] = typeof(ContourErrorTool),
+            ["SteelsCAM.CadCam.ErrorParameterV7"] = typeof(ContourErrorParameter),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoMoveDimensionV7"] = typeof(UndoRedoMoveCompositeDimension),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoRotateDimensionV7"] = typeof(UndoRedoRotateCompositeDimension),
+            ["SteelsCAM.CadCam.UndoRedo.UndoRedoPropertyEditV2"] = typeof(UndoRedoDrawingPropertyEdit)
+        };
 
-	public override Type BindToType(string assemblyName, string typeName)
-	{
-		if (new AssemblyName(assemblyName).Name is "System.Drawing" or "System.Drawing.Common")
-		{
-			return typeName switch
-			{
-				"System.Drawing.Font" => typeof(LegacyDrawingFont),
-				"System.Drawing.FontStyle" => typeof(CadFontStyle),
-				"System.Drawing.GraphicsUnit" => typeof(LegacyDrawingFont.Unit),
-				_ => null
-			};
-		}
-		if (RenamedTypes.TryGetValue(typeName, out Type replacement))
-			return replacement;
+        public override Type BindToType(string assemblyName, string typeName)
+        {
+            if (new AssemblyName(assemblyName).Name is "System.Drawing" or "System.Drawing.Common")
+            {
+                return typeName switch
+                {
+                    "System.Drawing.Font" => typeof(LegacyDrawingFont),
+                    "System.Drawing.FontStyle" => typeof(CadFontStyle),
+                    "System.Drawing.GraphicsUnit" => typeof(LegacyDrawingFont.Unit),
+                    _ => null
+                };
+            }
+            if (RenamedTypes.TryGetValue(typeName, out Type replacement))
+            {
+                return replacement;
+            }
 
-		string updated = typeName;
-		foreach (var (previous, current) in RenamedTypes)
-			updated = updated.Replace(previous, current.FullName, StringComparison.Ordinal);
-		return updated == typeName ? null : Type.GetType($"{updated}, {assemblyName}", throwOnError: false);
-	}
-}
+            string updated = typeName;
+            foreach ((string previous, Type current) in RenamedTypes)
+            {
+                updated = updated.Replace(previous, current.FullName, StringComparison.Ordinal);
+            }
 
-[Serializable]
-internal sealed class LegacyDrawingFont : ISerializable
-{
-	internal enum Unit { World, Display, Pixel, Point, Inch, Document, Millimeter }
+            return updated == typeName ? null : Type.GetType($"{updated}, {assemblyName}", throwOnError: false);
+        }
+    }
 
-	internal CadFont Font { get; }
-	private readonly Unit unit;
+    [Serializable]
+    internal sealed class LegacyDrawingFont : ISerializable
+    {
+        internal enum Unit { World, Display, Pixel, Point, Inch, Document, Millimeter }
 
-	private LegacyDrawingFont(SerializationInfo info, StreamingContext context)
-	{
-		Font = new CadFont(info.GetString("Name"), info.GetSingle("Size"),
-			(CadFontStyle)info.GetValue("Style", typeof(CadFontStyle)));
-		unit = (Unit)info.GetValue("Unit", typeof(Unit));
-	}
+        internal CadFont Font { get; }
+        private readonly Unit unit;
 
-	public void GetObjectData(SerializationInfo info, StreamingContext context)
-	{
-		info.AddValue("Name", Font.FamilyName);
-		info.AddValue("Size", Font.Size);
-		info.AddValue("Style", Font.Style);
-		info.AddValue("Unit", unit);
-	}
+        private LegacyDrawingFont(SerializationInfo info, StreamingContext context)
+        {
+            Font = new CadFont(info.GetString("Name"), info.GetSingle("Size"),
+                (CadFontStyle)info.GetValue("Style", typeof(CadFontStyle)));
+            unit = (Unit)info.GetValue("Unit", typeof(Unit));
+        }
+
+        public void GetObjectData(SerializationInfo info, StreamingContext context)
+        {
+            info.AddValue("Name", Font.FamilyName);
+            info.AddValue("Size", Font.Size);
+            info.AddValue("Style", Font.Style);
+            info.AddValue("Unit", unit);
+        }
+    }
 }

@@ -2,49 +2,50 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 using Unit = SteelsCAM.CadCam.CommonEnums.eMeasurementUnit;
 
-namespace SteelsCAM.Tests;
-
-[CollectionDefinition("Drawing measurement settings", DisableParallelization = true)]
-public sealed class DrawingMeasurementSettings;
-
-[Collection("Drawing measurement settings")]
-public sealed class MeasurementUnitTests
+namespace SteelsCAM.Tests
 {
-	[Fact]
-	public void ApplyingInchSettingsTwiceOrAfterMillimetersKeepsTheSameTolerances()
-	{
-		var original = Settings();
-		try
-		{
-			CommonConstants.Update(Unit.MM);
-			Assert.Equal(0.1, CommonConstants.CamCorrectCountourTolerance);
-			CommonConstants.Update(Unit.INCH);
-			var inch = Settings();
-			Assert.Equal(0.003937, CommonConstants.CamCorrectCountourTolerance);
+    [CollectionDefinition("Drawing measurement settings", DisableParallelization = true)]
+    public sealed class DrawingMeasurementSettings;
 
-			CommonConstants.Update(Unit.INCH);
-			Assert.Equal(inch, Settings());
-			CommonConstants.Update(Unit.MM);
-			CommonConstants.Update(Unit.INCH);
-			Assert.Equal(inch, Settings());
-		}
-		finally
-		{
-			(CommonConstants.CurrentMeasurementUnit, CommonConstants.MMScan, CommonConstants.InsideTestDistance,
-				CommonConstants.InsideTestDistancePointFive, CommonConstants.MeetTolerance, CommonConstants.PointTolerance,
-				CommonConstants.ResolveTolerance, CommonConstants.ArrangeTolerance, CommonConstants.CheckCloseShapeTolerance,
-				CommonConstants.CamCorrectCountourTolerance, CommonConstants.EssiPrecision, CommonConstants.IntersectionTestTolerance,
-				CommonConstants.LineIntersectionTestTolerance, CommonConstants.LineIntersectionTolerance,
-				CommonConstants.CloseShapeLineIntersectionTestTolerance, CommonConstants.DigitOneTolerance) = original;
-		}
-	}
+    [Collection("Drawing measurement settings")]
+    public sealed class MeasurementUnitTests
+    {
+        [Fact]
+        public void ApplyingInchSettingsTwiceOrAfterMillimetersKeepsTheSameTolerances()
+        {
+            (Unit, double, double, double, double, double, double, double, double, double, double, double, float, float, float, double) original = Settings();
+            try
+            {
+                CommonConstants.Update(Unit.MM);
+                Assert.Equal(0.1, CommonConstants.CamCorrectCountourTolerance);
+                CommonConstants.Update(Unit.INCH);
+                (Unit, double, double, double, double, double, double, double, double, double, double, double, float, float, float, double) inch = Settings();
+                Assert.Equal(0.003937, CommonConstants.CamCorrectCountourTolerance);
 
-	private static (Unit, double, double, double, double, double, double, double, double, double, double, double, float, float, float, double)
-		Settings() =>
-		(CommonConstants.CurrentMeasurementUnit, CommonConstants.MMScan, CommonConstants.InsideTestDistance,
-			CommonConstants.InsideTestDistancePointFive, CommonConstants.MeetTolerance, CommonConstants.PointTolerance,
-			CommonConstants.ResolveTolerance, CommonConstants.ArrangeTolerance, CommonConstants.CheckCloseShapeTolerance,
-			CommonConstants.CamCorrectCountourTolerance, CommonConstants.EssiPrecision, CommonConstants.IntersectionTestTolerance,
-			CommonConstants.LineIntersectionTestTolerance, CommonConstants.LineIntersectionTolerance,
-			CommonConstants.CloseShapeLineIntersectionTestTolerance, CommonConstants.DigitOneTolerance);
+                CommonConstants.Update(Unit.INCH);
+                Assert.Equal(inch, Settings());
+                CommonConstants.Update(Unit.MM);
+                CommonConstants.Update(Unit.INCH);
+                Assert.Equal(inch, Settings());
+            }
+            finally
+            {
+                (CommonConstants.CurrentMeasurementUnit, CommonConstants.MMScan, CommonConstants.InsideTestDistance,
+                    CommonConstants.InsideTestDistancePointFive, CommonConstants.MeetTolerance, CommonConstants.PointTolerance,
+                    CommonConstants.ResolveTolerance, CommonConstants.ArrangeTolerance, CommonConstants.CheckCloseShapeTolerance,
+                    CommonConstants.CamCorrectCountourTolerance, CommonConstants.EssiPrecision, CommonConstants.IntersectionTestTolerance,
+                    CommonConstants.LineIntersectionTestTolerance, CommonConstants.LineIntersectionTolerance,
+                    CommonConstants.CloseShapeLineIntersectionTestTolerance, CommonConstants.DigitOneTolerance) = original;
+            }
+        }
+
+        private static (Unit, double, double, double, double, double, double, double, double, double, double, double, float, float, float, double)
+            Settings() =>
+            (CommonConstants.CurrentMeasurementUnit, CommonConstants.MMScan, CommonConstants.InsideTestDistance,
+                CommonConstants.InsideTestDistancePointFive, CommonConstants.MeetTolerance, CommonConstants.PointTolerance,
+                CommonConstants.ResolveTolerance, CommonConstants.ArrangeTolerance, CommonConstants.CheckCloseShapeTolerance,
+                CommonConstants.CamCorrectCountourTolerance, CommonConstants.EssiPrecision, CommonConstants.IntersectionTestTolerance,
+                CommonConstants.LineIntersectionTestTolerance, CommonConstants.LineIntersectionTolerance,
+                CommonConstants.CloseShapeLineIntersectionTestTolerance, CommonConstants.DigitOneTolerance);
+    }
 }

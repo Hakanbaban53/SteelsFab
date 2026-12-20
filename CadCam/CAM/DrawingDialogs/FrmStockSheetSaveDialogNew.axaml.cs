@@ -2,41 +2,47 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmStockSheetSaveDialogNew : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public Command.RemnantCommand.SaveSheetStockDelegate SaveSheetStockDelegate;
+    public partial class FrmStockSheetSaveDialogNew : Window
+    {
+        public Command.RemnantCommand.SaveSheetStockDelegate SaveSheetStockDelegate;
 
-	public FrmStockSheetSaveDialogNew() : this(new StockHelper.DummyUsedSheetInfo())
-	{
-	}
+        public FrmStockSheetSaveDialogNew() : this(new StockHelper.DummyUsedSheetInfo())
+        {
+        }
 
-	public FrmStockSheetSaveDialogNew(StockHelper.DummyUsedSheetInfo sheets) : this(new RemnantSavePreview(sheets))
-	{
-		((RemnantSavePreview)Content).SaveStock = sheet => Task.FromResult(SaveSheetStockDelegate?.Invoke(sheet, false) == true);
-	}
+        public FrmStockSheetSaveDialogNew(StockHelper.DummyUsedSheetInfo sheets) : this(new RemnantSavePreview(sheets))
+        {
+            ((RemnantSavePreview)Content).SaveStock = sheet => Task.FromResult(SaveSheetStockDelegate?.Invoke(sheet, false) == true);
+        }
 
-	internal FrmStockSheetSaveDialogNew(RemnantSavePreview preview)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		Title = preview.Title;
-		FlowDirection = preview.FlowDirection;
-		Content = preview;
-		preview.Finished += Close;
-		KeyDown += (_, e) =>
-		{
-			if (e.Key != Key.Escape)
-				return;
-			e.Handled = true;
-			if (preview.TryDismiss())
-				Close();
-		};
-		Closed += (_, _) =>
-		{
-			preview.Finished -= Close;
-			preview.Dispose();
-		};
-	}
+        internal FrmStockSheetSaveDialogNew(RemnantSavePreview preview)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            Title = preview.Title;
+            FlowDirection = preview.FlowDirection;
+            Content = preview;
+            preview.Finished += Close;
+            KeyDown += (_, e) =>
+            {
+                if (e.Key != Key.Escape)
+                {
+                    return;
+                }
+
+                e.Handled = true;
+                if (preview.TryDismiss())
+                {
+                    Close();
+                }
+            };
+            Closed += (_, _) =>
+            {
+                preview.Finished -= Close;
+                preview.Dispose();
+            };
+        }
+    }
 }

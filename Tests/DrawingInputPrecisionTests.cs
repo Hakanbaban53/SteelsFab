@@ -12,78 +12,79 @@ using SteelsCAM.CadCam.Converters;
 using SteelsCAM.CadCam.DrawingDialogs;
 using Xunit;
 
-namespace SteelsCAM.Tests;
-
-[Collection(nameof(DialogInteractionTests))]
-public sealed class DrawingInputPrecisionTests
+namespace SteelsCAM.Tests
 {
-	[Fact]
-	public void DoublePropertyKeepsModelPrecisionInsteadOfDisplayPrecision()
-	{
-		var property = new DoubleProperty(new TextBox());
-		property.SetValue(123.456789);
+    [Collection(nameof(DialogInteractionTests))]
+    public sealed class DrawingInputPrecisionTests
+    {
+        [Fact]
+        public void DoublePropertyKeepsModelPrecisionInsteadOfDisplayPrecision()
+        {
+            DoubleProperty property = new(new TextBox());
+            property.SetValue(123.456789);
 
-		Assert.Equal(123.456789, property.Value, 6);
-	}
+            Assert.Equal(123.456789, property.Value, 6);
+        }
 
-	[Fact]
-	public void DoublePropertyRejectsNonFiniteValues()
-	{
-		var property = new DoubleProperty(new TextBox());
-		property.SetValue(double.NaN);
+        [Fact]
+        public void DoublePropertyRejectsNonFiniteValues()
+        {
+            DoubleProperty property = new(new TextBox());
+            property.SetValue(double.NaN);
 
-		Assert.Equal(0, property.Value);
-	}
+            Assert.Equal(0, property.Value);
+        }
 
-	[Fact]
-	public void DrawingInputStillDisplaysThreeDecimals()
-	{
-		var converter = new DrawingInputPrecisionConverter();
+        [Fact]
+        public void DrawingInputStillDisplaysThreeDecimals()
+        {
+            DrawingInputPrecisionConverter converter = new();
 
-		Assert.Equal("123.457", converter.Convert(123.456789, typeof(string), null, CultureInfo.InvariantCulture));
-	}
+            Assert.Equal("123.457", converter.Convert(123.456789, typeof(string), null, CultureInfo.InvariantCulture));
+        }
 
-	[Fact]
-	public async Task LineInputSynchronizesUnlockedMeasurementsFromPreviewGeometry()
-	{
-		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-		await session.Dispatch(() =>
-		{
-			var input = new UcDrawLineInputControl();
-			var line = LineTool.GetLine(new LineParameter(new UnitPoint(341, 655), new UnitPoint(1416, 710)));
+        [Fact]
+        public async Task LineInputSynchronizesUnlockedMeasurementsFromPreviewGeometry()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await session.Dispatch(() =>
+            {
+                UcDrawLineInputControl input = new();
+                LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(341, 655), new UnitPoint(1416, 710)));
 
-			input.SynchronizeFromDrawingObject(line);
+                input.SynchronizeFromDrawingObject(line);
 
-			Assert.Equal(line.LineParam.Length, input.Length.Value);
-			Assert.Equal(line.LineParam.Angle, input.Angle.Value);
-			return true;
-		}, CancellationToken.None);
-	}
+                Assert.Equal(line.LineParam.Length, input.Length.Value);
+                Assert.Equal(line.LineParam.Angle, input.Angle.Value);
+                return true;
+            }, CancellationToken.None);
+        }
 
-	[Fact]
-	public async Task DrawCommandKeepsLineInputAndPreviewGeometryInSync()
-	{
-		await using var session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
-		await session.Dispatch(() =>
-		{
-			var canvas = new CadCanvas();
-			canvas.Initialize();
-			canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
-			canvas.SetDrawingShape(CommonEnums.eShape.Line);
-			var input = new UcDrawLineInputControl();
-			var command = new DrawCommand(input);
-			canvas.SetCommand(command);
-			command.Execute();
+        [Fact]
+        public async Task DrawCommandKeepsLineInputAndPreviewGeometryInSync()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            await session.Dispatch(() =>
+            {
+                CadCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CadCanvasControl { CurrentCanvas = canvas };
+                canvas.SetDrawingShape(CommonEnums.eShape.Line);
+                UcDrawLineInputControl input = new();
+                DrawCommand command = new(input);
+                canvas.SetCommand(command);
+                command.Execute();
 
-			var start = new UnitPoint(341, 655);
-			var end = new UnitPoint(1416, 710);
-			command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
-			command.Execute(end, CommandEnums.CommandSenderType.MouseMove);
+                UnitPoint start = new(341, 655);
+                UnitPoint end = new(1416, 710);
+                command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
+                command.Execute(end, CommandEnums.CommandSenderType.MouseMove);
 
-			var line = Assert.IsType<LineTool>(canvas.NewDrawingObject);
-			Assert.Equal(line.LineParam.Length, input.Length.Value);
-			Assert.Equal(line.LineParam.Angle, input.Angle.Value);
-			return true;
-		}, CancellationToken.None);
-	}
+                LineTool line = Assert.IsType<LineTool>(canvas.NewDrawingObject);
+                Assert.Equal(line.LineParam.Length, input.Length.Value);
+                Assert.Equal(line.LineParam.Angle, input.Angle.Value);
+                return true;
+            }, CancellationToken.None);
+        }
+    }
 }

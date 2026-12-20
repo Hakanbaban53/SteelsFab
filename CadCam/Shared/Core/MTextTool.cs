@@ -12,225 +12,208 @@ using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-[ProtoContract(SkipConstructor = true)]
-public class MTextTool : IDrawObject
+namespace SteelsCAM.CadCam
 {
-	public MTextParameter MTextParam => (MTextParameter)ShapeParam;
+    [Serializable]
+    [ProtoContract(SkipConstructor = true)]
+    public class MTextTool : IDrawObject
+    {
+        public MTextParameter MTextParam => (MTextParameter)ShapeParam;
 
-	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.MText;
+        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.MText;
 
-	public override int MaxDrawingPoints => 4;
+        public override int MaxDrawingPoints => 4;
 
-	public override bool IsCloseShape => true;
+        public override bool IsCloseShape => true;
 
-	private MTextTool(MTextParameter mtextParameter_0)
-	{
-		ShapeParam = new MTextParameter(mtextParameter_0);
-	}
+        private MTextTool(MTextParameter mtextParameter_0)
+        {
+            ShapeParam = new MTextParameter(mtextParameter_0);
+        }
 
-	private MTextTool(UnitPoint unitPoint_0)
-	{
-		ShapeParam = new MTextParameter(unitPoint_0);
-	}
+        private MTextTool(UnitPoint unitPoint_0)
+        {
+            ShapeParam = new MTextParameter(unitPoint_0);
+        }
 
-	public static MTextTool GetMText(MTextParameter mtextParameter_0)
-	{
-		return new MTextTool(mtextParameter_0);
-	}
+        public static MTextTool GetMText(MTextParameter mtextParameter_0)
+        {
+            return new MTextTool(mtextParameter_0);
+        }
 
-	public static MTextTool GetMText(UnitPoint unitPoint_0)
-	{
-		return new MTextTool(unitPoint_0);
-	}
+        public override string GetInfoAsString()
+        {
+            return string.Format(CustomResourceManager.GetUIMessage("TEXT") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "= {0},{1} | " + CustomResourceManager.GetUIMessage("TEXT") + "= {2}", MTextParam.FirstPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), MTextParam.SecondPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), MTextParam.Text);
+        }
 
-	public override string GetInfoAsString()
-	{
-		return string.Format(CustomResourceManager.GetUIMessage("TEXT") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "= {0},{1} | " + CustomResourceManager.GetUIMessage("TEXT") + "= {2}", MTextParam.FirstPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), MTextParam.SecondPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), MTextParam.Text);
-	}
+        protected override IDrawObject CloneMembers()
+        {
+            return GetMText(MTextParam);
+        }
 
-	protected override IDrawObject CloneMembers()
-	{
-		return GetMText(MTextParam);
-	}
+        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        {
+            return CommonEnums.eDrawObjectMouseDown.Done;
+        }
 
-	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
-	{
-		return CommonEnums.eDrawObjectMouseDown.Done;
-	}
+        public override RectangleF GetRectangle()
+        {
+            return ScreenUtils.GetRect(MTextParam.Points);
+        }
 
-	public override RectangleF GetRectangle()
-	{
-		return ScreenUtils.GetRect(MTextParam.Points);
-	}
+        public override Envelope GetEnvelope()
+        {
+            return ScreenUtils.smethod_4(MTextParam.Points);
+        }
 
-	public override Envelope GetEnvelope()
-	{
-		return ScreenUtils.smethod_4(MTextParam.Points);
-	}
+        public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
+        {
+            foreach (IDrawObject lstShapePolyLine in MTextParam.lstShapePolyLines)
+            {
+                if (lstShapePolyLine.GetPointInShape(canvas, point))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
 
-	public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
-	{
-		foreach (IDrawObject lstShapePolyLine in MTextParam.lstShapePolyLines)
-		{
-			if (lstShapePolyLine.GetPointInShape(canvas, point))
-			{
-				return true;
-			}
-		}
-		return false;
-	}
+        public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
+        {
+            PointToEdit = -1;
+            int num = 0;
+            while (true)
+            {
+                if (num < ShapeParam.Points.Length)
+                {
+                    if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), PointToCheck))
+                    {
+                        break;
+                    }
+                    num++;
+                    continue;
+                }
+                return PointToEdit;
+            }
+            PointToEdit = num;
+            return PointToEdit;
+        }
 
-	public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
-	{
-		PointToEdit = -1;
-		int num = 0;
-		while (true)
-		{
-			if (num < ShapeParam.Points.Length)
-			{
-				if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), PointToCheck))
-				{
-					break;
-				}
-				num++;
-				continue;
-			}
-			return PointToEdit;
-		}
-		PointToEdit = num;
-		return PointToEdit;
-	}
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        {
+            if (MTextParam.lstShapePolyLines.Count > 0)
+            {
+                MTextParam.lstShapePolyLines.ForEach((IDrawObject idrawObject_0) =>
+                {
+                    idrawObject_0.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
+                });
+            }
+        }
 
-	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
-	{
-		if (MTextParam.lstShapePolyLines.Count > 0)
-		{
-			MTextParam.lstShapePolyLines.ForEach((IDrawObject idrawObject_0) =>
-			{
-				idrawObject_0.DrawShapeDx(target, canvas, lineBrush, strokeStyle, strokeWidth);
-			});
-		}
-	}
+        public override void RotateShape(double degree, UnitPoint referencePoint)
+        {
+            UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
+            for (int i = 0; i < ShapeParam.Points.Length; i++)
+            {
+                ref UnitPoint reference = ref array[i];
+                reference = PointHelper.GetRotatedPoint(ShapeParam.Points[i], referencePoint, degree);
+            }
+            foreach (IDrawObject lstShapePolyLine in MTextParam.lstShapePolyLines)
+            {
+                lstShapePolyLine.RotateShape(degree, referencePoint);
+            }
+            MTextParam.Angle += degree;
+            ShapeParam.Points = array;
+        }
 
-	public override void RotateShape(double degree, UnitPoint referencePoint)
-	{
-		UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
-		for (int i = 0; i < ShapeParam.Points.Length; i++)
-		{
-			ref UnitPoint reference = ref array[i];
-			reference = PointHelper.GetRotatedPoint(ShapeParam.Points[i], referencePoint, degree);
-		}
-		foreach (IDrawObject lstShapePolyLine in MTextParam.lstShapePolyLines)
-		{
-			lstShapePolyLine.RotateShape(degree, referencePoint);
-		}
-		MTextParam.Angle += degree;
-		ShapeParam.Points = array;
-	}
+        public override UnitPoint Minimum()
+        {
+            return new UnitPoint(MTextParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), MTextParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+        }
 
-	public override UnitPoint Minimum()
-	{
-		return new UnitPoint(MTextParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.XWhole), MTextParam.Points.Min((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
-	}
+        public override UnitPoint Maximum()
+        {
+            return new UnitPoint(MTextParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), MTextParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
+        }
 
-	public override UnitPoint Maximum()
-	{
-		return new UnitPoint(MTextParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.XWhole), MTextParam.Points.Max((UnitPoint unitPoint_0) => unitPoint_0.YWhole));
-	}
+        public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)
+        {
+            UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
+            for (int i = 1; i <= ShapeParam.Points.Length; i++)
+            {
+                ref UnitPoint reference = ref array[i - 1];
+                reference = PointHelper.GetScallingOffset(ShapeParam.Points[i - 1], scaleSize, referencePoint);
+            }
+            MTextParam.ScalePoint = new PointF(scaleSize.Width, scaleSize.Height);
+            ShapeParam.Points = array;
+        }
 
-	public override void ScaleShape(SizeF scaleSize, UnitPoint referencePoint)
-	{
-		UnitPoint[] array = new UnitPoint[ShapeParam.Points.Length];
-		for (int i = 1; i <= ShapeParam.Points.Length; i++)
-		{
-			ref UnitPoint reference = ref array[i - 1];
-			reference = PointHelper.GetScallingOffset(ShapeParam.Points[i - 1], scaleSize, referencePoint);
-		}
-		MTextParam.ScalePoint = new PointF(scaleSize.Width, scaleSize.Height);
-		ShapeParam.Points = array;
-	}
+        public override UnitPoint GetCenterPoint()
+        {
+            return MTextParam.FirstPoint;
+        }
 
-	public override UnitPoint GetCenterPoint()
-	{
-		return MTextParam.FirstPoint;
-	}
+        public override Entity GetDXFEntity()
+        {
+            return new DXFLibrary.MText(DxfContent, MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole,
+                MTextParam.FontSize, 1, MTextParam.Angle, "0", OperationMode.ToColorCode());
+        }
 
-	public override Entity GetDXFEntity()
-	{
-		return new DXFLibrary.MText(DxfContent, MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole,
-			MTextParam.FontSize, 1, MTextParam.Angle, "0", OperationMode.ToColorCode());
-	}
+        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
 
-	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
-	{
-		throw new Exception("The method or operation is not implemented.");
-	}
+        public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
+        {
+            if (MTextParam.lstShapePolyLines.Count == 0)
+            {
+                CalculatePoints();
+            }
+            List<IDrawObject> lstShapePolyLines = MTextParam.lstShapePolyLines;
+            List<UnitPoint> list = new();
+            foreach (IDrawObject item in lstShapePolyLines)
+            {
+                list.AddRange(item.ShapeParam.Points);
+            }
+            return list.ToArray();
+        }
 
-	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
-	{
-		if (MTextParam.lstShapePolyLines.Count == 0)
-		{
-			CalculatePoints();
-		}
-		List<IDrawObject> lstShapePolyLines = MTextParam.lstShapePolyLines;
-		List<UnitPoint> list = new List<UnitPoint>();
-		foreach (IDrawObject item in lstShapePolyLines)
-		{
-			list.AddRange(item.ShapeParam.Points);
-		}
-		return list.ToArray();
-	}
+        public override UnitPoint[] GetPolyLinePointsForDirection()
+        {
+            return GetPolylinePoints(isAllPoints: false);
+        }
 
-	public override UnitPoint[] GetPolyLinePointsForDirection()
-	{
-		return GetPolylinePoints(isAllPoints: false);
-	}
+        public void CalculatePoints()
+        {
+            MTextParam.MidPoint12 = LineHelper.LineMidpoint(ShapeParam.Points[0], ShapeParam.Points[1]);
+            MTextParam.MidPoint23 = LineHelper.LineMidpoint(ShapeParam.Points[3], ShapeParam.Points[0]);
+            MTextParam.MidPoint34 = LineHelper.LineMidpoint(ShapeParam.Points[1], ShapeParam.Points[2]);
+            MTextParam.MidPoint41 = LineHelper.LineMidpoint(ShapeParam.Points[2], ShapeParam.Points[3]);
+            MTextParam.CalculatePoints();
+        }
 
-	public void CalculatePoints()
-	{
-		MTextParam.MidPoint12 = LineHelper.LineMidpoint(ShapeParam.Points[0], ShapeParam.Points[1]);
-		MTextParam.MidPoint23 = LineHelper.LineMidpoint(ShapeParam.Points[3], ShapeParam.Points[0]);
-		MTextParam.MidPoint34 = LineHelper.LineMidpoint(ShapeParam.Points[1], ShapeParam.Points[2]);
-		MTextParam.MidPoint41 = LineHelper.LineMidpoint(ShapeParam.Points[2], ShapeParam.Points[3]);
-		MTextParam.CalculatePoints();
-	}
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        {
+            return UnitPoint.Empty;
+        }
 
-	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
-	{
-		return UnitPoint.Empty;
-	}
+        public override List<EndPointsInfo> GetEndPointsInfo()
+        {
+            return new List<EndPointsInfo>();
+        }
 
-	public override List<EndPointsInfo> GetEndPointsInfo()
-	{
-		return new List<EndPointsInfo>();
-	}
+        private string DxfContent => MTextParam.ContainsDxfFormatting ? MTextParam.Text : DXFLibrary.MText.EncodePlainText(MTextParam.Text ?? string.Empty);
 
-	private string DxfContent => MTextParam.ContainsDxfFormatting ? MTextParam.Text : DXFLibrary.MText.EncodePlainText(MTextParam.Text ?? string.Empty);
+        public override EntityObject GetNetDXFEntity() => new netDxf.Entities.MText
+        {
+            Position = new Vector3(MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole, 0),
+            Rotation = MTextParam.Angle,
+            Height = MTextParam.FontSize,
+            Color = new AciColor(OperationMode.ToColorCode()),
+            AttachmentPoint = MTextAttachmentPoint.TopLeft,
+            Value = DxfContent
+        };
 
-	public override EntityObject GetNetDXFEntity() => new netDxf.Entities.MText
-	{
-		Position = new Vector3(MTextParam.FirstPoint.XWhole, MTextParam.FirstPoint.YWhole, 0),
-		Rotation = MTextParam.Angle,
-		Height = MTextParam.FontSize,
-		Color = new AciColor(OperationMode.ToColorCode()),
-		AttachmentPoint = MTextAttachmentPoint.TopLeft,
-		Value = DxfContent
-	};
-
-	public EntityObject GetNetDXFEntity_1()
-	{
-		netDxf.Entities.MText mText = new netDxf.Entities.MText();
-		mText.Position = new Vector3(MTextParam.FourthPoint.XWhole, MTextParam.FourthPoint.YWhole, 0.0);
-		mText.Rotation = MTextParam.Angle;
-		mText.Layer = new netDxf.Tables.Layer("0");
-		mText.Height = MTextParam.FontSize;
-		mText.Color = new AciColor(OperationMode.ToColorCode());
-		netDxf.Entities.MText mText2 = mText;
-		mText2.Write(MTextParam.Text);
-		return mText2;
-	}
-
+    }
 }

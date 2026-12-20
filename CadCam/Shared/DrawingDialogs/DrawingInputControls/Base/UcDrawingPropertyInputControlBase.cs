@@ -3,44 +3,45 @@ using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Threading;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
-
-public class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyChanged
+namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 {
-	public CommonEnums.eShape ShapeType { get; set; }
-	public dynamic InputParameter { get; }
+    public class UcDrawingPropertyInputControlBase : UserControl, INotifyPropertyChanged
+    {
+        public CommonEnums.eShape ShapeType { get; set; }
+        public dynamic InputParameter { get; }
 
-	public UcDrawingPropertyInputControlBase()
-	{
-	}
+        public UcDrawingPropertyInputControlBase()
+        {
+        }
 
-	public UcDrawingPropertyInputControlBase(object parameter)
-	{
-		InputParameter = parameter;
-	}
+        public UcDrawingPropertyInputControlBase(object parameter)
+        {
+            InputParameter = parameter;
+        }
 
-	public event PropertyChangedEventHandler PropertyChanged;
-	internal event Action<bool> CompletionRequested;
+        public event PropertyChangedEventHandler PropertyChanged;
+        internal event Action<bool> CompletionRequested;
 
-	public void SetButtonEvents(UcButtonsControl buttons)
-	{
-		buttons.OnOkButtonClcik -= Accept;
-		buttons.OnCancelButtonClcik -= Cancel;
-		buttons.OnOkButtonClcik += Accept;
-		buttons.OnCancelButtonClcik += Cancel;
-	}
+        public void SetButtonEvents(UcButtonsControl buttons)
+        {
+            buttons.OnOkButtonClcik -= Accept;
+            buttons.OnCancelButtonClcik -= Cancel;
+            buttons.OnOkButtonClcik += Accept;
+            buttons.OnCancelButtonClcik += Cancel;
+        }
 
-	public IShapeParameter GetUpdatedShapeParameter() => InputParameter?.GetUpdatedParameter();
+        public IShapeParameter GetUpdatedShapeParameter() => InputParameter?.GetUpdatedParameter();
 
-	public dynamic GetUpdatedParameters() => InputParameter;
+        public dynamic GetUpdatedParameters() => InputParameter;
 
-	protected void OnPropertyChanged(string propertyName) =>
-		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        protected void OnPropertyChanged(string propertyName) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
-	protected static void FocusControl(Control control, DispatcherPriority priority) =>
-		Dispatcher.UIThread.Post(() => control.Focus(), priority);
+        protected static void FocusControl(Control control, DispatcherPriority priority) =>
+            Dispatcher.UIThread.Post(() => control.Focus(), priority);
 
-	private void Accept() => CompletionRequested?.Invoke(true);
+        private void Accept() => CompletionRequested?.Invoke(true);
 
-	private void Cancel() => CompletionRequested?.Invoke(false);
+        private void Cancel() => CompletionRequested?.Invoke(false);
+    }
 }

@@ -1,19 +1,20 @@
 using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam;
-
-public interface ISnapPoint
+namespace SteelsCAM.CadCam
 {
-	IDrawObject Owner { get; }
+    public interface ISnapPoint
+    {
+        IDrawObject Owner { get; }
 
-	UnitPoint SnapPoint { get; }
+        UnitPoint SnapPoint { get; }
 
-	RectangleF BoundingRect { get; }
+        RectangleF BoundingRect { get; }
 
-	string Text { get; set; }
+        string Text { get; set; }
 
-	CommonEnums.SnapPointType Type { get; set; }
+        CommonEnums.SnapPointType Type { get; set; }
 
-	bool IsAcquired { get; set; }
+        bool IsAcquired { get; set; }
 
+    }
 }

@@ -14,132 +14,139 @@ using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.Simulator;
-
-public sealed partial class App : Application
+namespace SteelsCAM.Simulator
 {
-	private IClassicDesktopStyleApplicationLifetime desktop;
-	private SimulatorArguments startup;
+    public sealed partial class App : Application
+    {
+        private IClassicDesktopStyleApplicationLifetime desktop;
+        private SimulatorArguments startup;
 
-	[STAThread]
-	public static int Main(string[] args)
-	{
-		try
-		{
-			SimulatorArguments arguments = SimulatorArguments.Parse(args);
-			CultureInfo numericCulture = CultureInfo.GetCultureInfo("en-US");
-			CultureInfo interfaceCulture = CultureInfo.GetCultureInfo(arguments.InterfaceCulture);
-			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = numericCulture;
-			CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = interfaceCulture;
-			var builder = AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect();
-			if (OperatingSystem.IsMacOS() && SceneRenderingPreference.Read() != SceneRenderingMode.Cpu)
-			{
-				builder.With(new AvaloniaNativePlatformOptions
-				{
-					RenderingMode = [AvaloniaNativeRenderingMode.OpenGl, AvaloniaNativeRenderingMode.Metal, AvaloniaNativeRenderingMode.Software]
-				});
-			}
-			return builder.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
-		}
-		catch (Exception exception)
-		{
-			ExceptionHelper.LogError(exception);
-			return 1;
-		}
-	}
+        [STAThread]
+        public static int Main(string[] args)
+        {
+            try
+            {
+                SimulatorArguments arguments = SimulatorArguments.Parse(args);
+                CultureInfo numericCulture = CultureInfo.GetCultureInfo("en-US");
+                CultureInfo interfaceCulture = CultureInfo.GetCultureInfo(arguments.InterfaceCulture);
+                CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = numericCulture;
+                CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.CurrentUICulture = interfaceCulture;
+                AppBuilder builder = AppBuilder.Configure(() => new App { startup = arguments }).UsePlatformDetect();
+                if (OperatingSystem.IsMacOS() && SceneRenderingPreference.Read() != SceneRenderingMode.Cpu)
+                {
+                    builder.With(new AvaloniaNativePlatformOptions
+                    {
+                        RenderingMode = [AvaloniaNativeRenderingMode.OpenGl, AvaloniaNativeRenderingMode.Metal, AvaloniaNativeRenderingMode.Software]
+                    });
+                }
+                return builder.StartWithClassicDesktopLifetime(args, ShutdownMode.OnExplicitShutdown);
+            }
+            catch (Exception exception)
+            {
+                ExceptionHelper.LogError(exception);
+                return 1;
+            }
+        }
 
-	public override void Initialize()
-	{
-		Styles.Add(new FluentTheme());
-		Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
-		{
-			Source = new Uri("Appearance/Controls.axaml", UriKind.Relative)
-		});
-	}
+        public override void Initialize()
+        {
+            Styles.Add(new FluentTheme());
+            Styles.Add(new StyleInclude(new Uri("avares://" + typeof(App).Assembly.GetName().Name + "/"))
+            {
+                Source = new Uri("Appearance/Controls.axaml", UriKind.Relative)
+            });
+        }
 
-	public override void OnFrameworkInitializationCompleted()
-	{
-		if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime lifetime)
-		{
-			desktop = lifetime;
-			AppTheme.Initialize(this);
-			desktop.Exit += (_, _) => AppTheme.Shutdown();
-			Dispatcher.UIThread.UnhandledException += (_, e) =>
-			{
-				e.Handled = true;
-				ExceptionHelper.LogError(e.Exception);
-				Dispatcher.UIThread.Post(() => desktop.Shutdown(1));
-			};
-			Dispatcher.UIThread.Post(() => OpenJob(startup));
-		}
-		else if (ApplicationLifetime is IActivityApplicationLifetime activity)
-		{
-			CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
-			AppTheme.Initialize(this);
-			Dispatcher.UIThread.UnhandledException += (_, e) =>
-			{
-				e.Handled = true;
-				ExceptionHelper.LogError(e.Exception);
-			};
-			activity.MainViewFactory = CreateActivityView;
-		}
-		base.OnFrameworkInitializationCompleted();
-	}
+        public override void OnFrameworkInitializationCompleted()
+        {
+            if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime lifetime)
+            {
+                desktop = lifetime;
+                AppTheme.Initialize(this);
+                desktop.Exit += (_, _) => AppTheme.Shutdown();
+                Dispatcher.UIThread.UnhandledException += (_, e) =>
+                {
+                    e.Handled = true;
+                    ExceptionHelper.LogError(e.Exception);
+                    Dispatcher.UIThread.Post(() => desktop.Shutdown(1));
+                };
+                Dispatcher.UIThread.Post(() => OpenJob(startup));
+            }
+            else if (ApplicationLifetime is IActivityApplicationLifetime activity)
+            {
+                CultureInfo.DefaultThreadCurrentCulture = CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+                AppTheme.Initialize(this);
+                Dispatcher.UIThread.UnhandledException += (_, e) =>
+                {
+                    e.Handled = true;
+                    ExceptionHelper.LogError(e.Exception);
+                };
+                activity.MainViewFactory = CreateActivityView;
+            }
+            base.OnFrameworkInitializationCompleted();
+        }
 
-	private void OpenJob(SimulatorArguments arguments)
-	{
-		try
-		{
-			if (arguments.OpenFilePicker)
-			{
-				ShowFilePicker();
-				return;
-			}
-			string path = arguments.JobPath;
-			if (!File.Exists(path) || (arguments.IsTemporaryJob && !ApplicationExtensions.IsTemporarySimulationJob(path)))
-			{
-				DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.InvalidArguments"));
-				desktop.Shutdown(1);
-				return;
-			}
+        private void OpenJob(SimulatorArguments arguments)
+        {
+            try
+            {
+                if (arguments.OpenFilePicker)
+                {
+                    ShowFilePicker();
+                    return;
+                }
+                string path = arguments.JobPath;
+                if (!File.Exists(path) || (arguments.IsTemporaryJob && !ApplicationExtensions.IsTemporarySimulationJob(path)))
+                {
+                    DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.InvalidArguments"));
+                    desktop.Shutdown(1);
+                    return;
+                }
 
-			var window = new SimulationWindow(SimulationController.ReadDocument(path, File.ReadAllText(path)));
-			desktop.MainWindow = window;
-			desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
-			window.Show();
-		}
-		catch (Exception exception)
-		{
-			ExceptionHelper.LogError(exception);
-			DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message);
-			ShowFilePicker();
-		}
-		finally
-		{
-			if (arguments.IsTemporaryJob)
-				ApplicationExtensions.DeleteTemporarySimulationJob(arguments.JobPath);
-		}
-	}
+                SimulationWindow window = new(SimulationController.ReadDocument(path, File.ReadAllText(path)));
+                desktop.MainWindow = window;
+                desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
+                window.Show();
+            }
+            catch (Exception exception)
+            {
+                ExceptionHelper.LogError(exception);
+                DialogHelper.ShowMessage(null, LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message);
+                ShowFilePicker();
+            }
+            finally
+            {
+                if (arguments.IsTemporaryJob)
+                {
+                    ApplicationExtensions.DeleteTemporarySimulationJob(arguments.JobPath);
+                }
+            }
+        }
 
-	private void ShowFilePicker()
-	{
-		var picker = new OpenFileDialogWithPreview(Configuration.GetConfiguration().OpenFileDialogFolderPath,
-			allowMultiple: false, GCodeProgram.FileTypes)
-		{
-			ShowInTaskbar = true,
-			WindowStartupLocation = WindowStartupLocation.CenterScreen
-		};
-		picker.Closed += (_, _) =>
-		{
-			string path = picker.SelectedFiles.Count == 0 ? null : picker.SelectedFiles[0];
-			picker.Dispose();
-			if (path == null)
-				desktop.Shutdown();
-			else
-				OpenJob(new SimulatorArguments(path, startup.InterfaceCulture, IsTemporaryJob: false, OpenFilePicker: false));
-		};
-		desktop.MainWindow = picker;
-		DialogHelper.FitToWorkingArea(null, picker);
-		picker.Show();
-	}
+        private void ShowFilePicker()
+        {
+            OpenFileDialogWithPreview picker = new(Configuration.GetConfiguration().OpenFileDialogFolderPath,
+                allowMultiple: false, GCodeProgram.FileTypes)
+            {
+                ShowInTaskbar = true,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen
+            };
+            picker.Closed += (_, _) =>
+            {
+                string path = picker.SelectedFiles.Count == 0 ? null : picker.SelectedFiles[0];
+                picker.Dispose();
+                if (path == null)
+                {
+                    desktop.Shutdown();
+                }
+                else
+                {
+                    OpenJob(new SimulatorArguments(path, startup.InterfaceCulture, IsTemporaryJob: false, OpenFilePicker: false));
+                }
+            };
+            desktop.MainWindow = picker;
+            DialogHelper.FitToWorkingArea(null, picker);
+            picker.Show();
+        }
+    }
 }

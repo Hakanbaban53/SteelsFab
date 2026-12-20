@@ -1,6 +1,6 @@
-namespace SteelsCAM.CadCam;
-
-public interface ICanvasOwner
+namespace SteelsCAM.CadCam
 {
-	void SetPositionInfo(UnitPoint unitPoint_0);
+    public interface ICanvasOwner
+    {
+    }
 }

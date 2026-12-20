@@ -9,173 +9,175 @@ using netDxf;
 using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
+using Avalonia;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-[ProtoContract(SkipConstructor = true)]
-public class PointTool : IDrawObject
+namespace SteelsCAM.CadCam
 {
-	private double pointRadius = Configuration.GetConfiguration().PointRadius;
+    [Serializable]
+    [ProtoContract(SkipConstructor = true)]
+    public class PointTool : IDrawObject
+    {
+        private double pointRadius = Configuration.GetConfiguration().PointRadius;
 
-	private bool isPointAsLine;
+        private bool isPointAsLine;
 
-	public PointParameter PointParam => (PointParameter)ShapeParam;
+        public PointParameter PointParam => (PointParameter)ShapeParam;
 
-	public override bool IsCloseShape => true;
+        public override bool IsCloseShape => true;
 
-	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Point;
+        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Point;
 
-	public override int MaxDrawingPoints => 1;
+        public override int MaxDrawingPoints => 1;
 
-	public PointTool(PointParameter pointParameter_0)
-	{
-		isPointAsLine = pointRadius <= CommonConstants.MMScan * 0.3;
-		ShapeParam = new PointParameter(pointParameter_0);
-	}
+        public PointTool(PointParameter pointParameter_0)
+        {
+            isPointAsLine = pointRadius <= CommonConstants.MMScan * 0.3;
+            ShapeParam = new PointParameter(pointParameter_0);
+        }
 
-	public static PointTool GetPoint(PointParameter pointParameter_0)
-	{
-		return new PointTool(pointParameter_0);
-	}
+        public static PointTool GetPoint(PointParameter pointParameter_0)
+        {
+            return new PointTool(pointParameter_0);
+        }
 
-	public IDrawObject GetIDrawForCAM()
-	{
-		CommonEnums.eOperationMode mode = OperationMode.Mode;
-		IDrawObject drawObject = (!isPointAsLine) ? ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(PointParam.Point, pointRadius)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole), new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole)));
-		drawObject.ObjectTypePresentingFor = CommonEnums.eShape.Point;
-		drawObject.OperationMode.Mode = mode;
-		return drawObject;
-	}
+        public IDrawObject GetIDrawForCAM()
+        {
+            CommonEnums.eOperationMode mode = OperationMode.Mode;
+            IDrawObject drawObject = (!isPointAsLine) ? ShapeFactory.CreateShape(CommonEnums.eShape.Circle, new CircleParameter(PointParam.Point, pointRadius)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole), new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole)));
+            drawObject.ObjectTypePresentingFor = CommonEnums.eShape.Point;
+            drawObject.OperationMode.Mode = mode;
+            return drawObject;
+        }
 
-	public override List<EndPointsInfo> GetEndPointsInfo()
-	{
-		return new List<EndPointsInfo>();
-	}
+        public override List<EndPointsInfo> GetEndPointsInfo()
+        {
+            return new List<EndPointsInfo>();
+        }
 
-	protected override IDrawObject CloneMembers()
-	{
-		return new PointTool(PointParam);
-	}
+        protected override IDrawObject CloneMembers()
+        {
+            return new PointTool(PointParam);
+        }
 
-	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
-	{
-		return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
-	}
+        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        {
+            return CommonEnums.eDrawObjectMouseDown.DoneRepeatNew;
+        }
 
-	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
-	{
-		if (isPointAsLine)
-		{
-			UnitPoint unitPoint_ = new UnitPoint(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole);
-			UnitPoint unitPoint_2 = new UnitPoint(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole);
-            Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, unitPoint_, unitPoint_2);
-			return;
-		}
-		var center = CanvasContour.ToContourPoint(PointParam.Point);
-		var bounds = new Avalonia.Rect(center.X - pointRadius, center.Y - pointRadius, pointRadius * 2, pointRadius * 2);
-		target.DrawAvaloniaLayer(bounds,
-			context => context.DrawEllipse(lineBrush, null, center, pointRadius, pointRadius), Avalonia.Media.EdgeMode.Antialias);
-	}
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        {
+            if (isPointAsLine)
+            {
+                UnitPoint unitPoint_ = new(PointParam.Point.XWhole - pointRadius, PointParam.Point.YWhole);
+                UnitPoint unitPoint_2 = new(PointParam.Point.XWhole + pointRadius, PointParam.Point.YWhole);
+                Display.Instance.DrawLine(target, lineBrush, strokeStyle, strokeWidth, unitPoint_, unitPoint_2);
+                return;
+            }
+            Avalonia.Point center = CanvasContour.ToContourPoint(PointParam.Point);
+            Rect bounds = new(center.X - pointRadius, center.Y - pointRadius, pointRadius * 2, pointRadius * 2);
+            target.DrawAvaloniaLayer(bounds,
+                context => context.DrawEllipse(lineBrush, null, center, pointRadius, pointRadius), Avalonia.Media.EdgeMode.Antialias);
+        }
 
-	public override string GetInfoAsString()
-	{
-		return string.Format("{0}: X= {1} ,Y= {2}", CustomResourceManager.GetUIMessage("POINT"), PointParam.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointParam.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
-	}
+        public override string GetInfoAsString()
+        {
+            return string.Format("{0}: X= {1} ,Y= {2}", CustomResourceManager.GetUIMessage("POINT"), PointParam.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointParam.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+        }
 
-	public override SteelsCAM.DrawingGeometry.RectangleF GetRectangle()
-	{
-		return new SteelsCAM.DrawingGeometry.RectangleF(PointParam.X, PointParam.Y, 0.0, 0.0);
-	}
+        public override DrawingGeometry.RectangleF GetRectangle()
+        {
+            return new DrawingGeometry.RectangleF(PointParam.X, PointParam.Y, 0.0, 0.0);
+        }
 
-	public override Envelope GetEnvelope()
-	{
-		return ScreenUtils.smethod_1(PointParam.Point, pointRadius, pointRadius);
-	}
+        public override Envelope GetEnvelope()
+        {
+            return ScreenUtils.smethod_1(PointParam.Point, pointRadius, pointRadius);
+        }
 
-	public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
-	{
-		return CircleHelper.CircleHitPoint(PointParam.Point, pointRadius, point);
-	}
+        public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
+        {
+            return CircleHelper.CircleHitPoint(PointParam.Point, pointRadius, point);
+        }
 
-	public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
-	{
-		if (CircleHelper.CircleHitPoint(ShapeParam.Points[0], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
-		{
-			return 0;
-		}
-		return -1;
-	}
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
+        {
+            if (CircleHelper.CircleHitPoint(ShapeParam.Points[0], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
+            {
+                return 0;
+            }
+            return -1;
+        }
 
-	public override UnitPoint GetCenterPoint()
-	{
-		return PointParam.Point;
-	}
+        public override UnitPoint GetCenterPoint()
+        {
+            return PointParam.Point;
+        }
 
-	public override Entity GetDXFEntity()
-	{
-		return new DXFLibrary.Point("0", PointParam.X, PointParam.Y, PointParam.Thickness, OperationMode.ToColorCode());
-	}
+        public override Entity GetDXFEntity()
+        {
+            return new DXFLibrary.Point("0", PointParam.X, PointParam.Y, PointParam.Thickness, OperationMode.ToColorCode());
+        }
 
-	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
-	{
-		sr.Write("G01 X" + Math.Round(ShapeParam.Points[0].X, 1) + " Y" + Math.Round(ShapeParam.Points[0].Y, 1) + " \n");
-	}
+        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        {
+            sr.Write("G01 X" + Math.Round(ShapeParam.Points[0].X, 1) + " Y" + Math.Round(ShapeParam.Points[0].Y, 1) + " \n");
+        }
 
-	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
-	{
-		return PointParam.Points;
-	}
+        public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
+        {
+            return PointParam.Points;
+        }
 
-	public override UnitPoint[] GetPolyLinePointsForDirection()
-	{
-		return GetPolylinePoints(isAllPoints: false);
-	}
+        public override UnitPoint[] GetPolyLinePointsForDirection()
+        {
+            return GetPolylinePoints(isAllPoints: false);
+        }
 
-	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
-	{
-		return PointParam.Point;
-	}
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        {
+            return PointParam.Point;
+        }
 
-	public override UnitPoint Minimum()
-	{
-		return PointParam.Point;
-	}
+        public override UnitPoint Minimum()
+        {
+            return PointParam.Point;
+        }
 
-	public override UnitPoint Maximum()
-	{
-		return PointParam.Point;
-	}
+        public override UnitPoint Maximum()
+        {
+            return PointParam.Point;
+        }
 
-	public override EntityObject GetNetDXFEntity()
-	{
-		netDxf.Entities.Point point = new netDxf.Entities.Point(new netDxf.Vector2(PointParam.X, PointParam.Y));
-		point.Color = new AciColor(OperationMode.ToColorCode());
-		point.Thickness = PointParam.Thickness;
-		return point;
-	}
+        public override EntityObject GetNetDXFEntity()
+        {
+            netDxf.Entities.Point point = new(new Vector2(PointParam.X, PointParam.Y));
+            point.Color = new AciColor(OperationMode.ToColorCode());
+            point.Thickness = PointParam.Thickness;
+            return point;
+        }
 
-	protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
-	{
-		List<ISnapPoint> list = new List<ISnapPoint>();
-		if (snapPointSettings.NodeSnapPointEnable)
-		{
-			if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)
-			{
-				list.Add(new VertextSnapPoint(canvas, this, PointParam.Point));
-			}
-			else
-			{
-				list.Add(new Class1419(canvas, this, PointParam.Point));
-			}
-		}
-		return list;
-	}
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        {
+            List<ISnapPoint> list = new();
+            if (snapPointSettings.NodeSnapPointEnable)
+            {
+                if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)
+                {
+                    list.Add(new VertextSnapPoint(this, PointParam.Point));
+                }
+                else
+                {
+                    list.Add(new Class1419(this, PointParam.Point));
+                }
+            }
+            return list;
+        }
 
-	protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
-	{
-		List<ISnapPoint> list = new List<ISnapPoint>();
-		list.Add(new VertextSnapPoint(canvas, this, PointParam.Point));
-		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.NodeSnapPoint, list);
-	}
+        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        {
+            List<ISnapPoint> list = new();
+            list.Add(new VertextSnapPoint(this, PointParam.Point));
+            ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.NodeSnapPoint, list);
+        }
+    }
 }

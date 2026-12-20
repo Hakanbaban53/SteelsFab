@@ -1,8 +1,12 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.Desktop;
-
-public partial class StartupSplash : Window
+namespace SteelsCAM.Desktop
 {
-	public StartupSplash() => InitializeComponent();
+    public partial class StartupSplash : Window
+    {
+        public StartupSplash()
+        {
+            InitializeComponent();
+        }
+    }
 }

@@ -1,98 +1,99 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
-
-public class CircleInputParameter : ShapeEditInputParameters
+namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 {
-	private double _Radius;
+    public class CircleInputParameter : ShapeEditInputParameters
+    {
+        private double _Radius;
 
-	private double _Diameter;
+        private double _Diameter;
 
-	[LocalizedDisplayName("CenterPoint", "-X")]
-	[LocCategory("")]
-	public double Xs { get; set; }
+        [LocalizedDisplayName("CenterPoint", "-X")]
+        [LocCategory("")]
+        public double Xs { get; set; }
 
-	[LocalizedDisplayName("CenterPoint", "-Y")]
-	[LocCategory("")]
-	public double Ys { get; set; }
+        [LocalizedDisplayName("CenterPoint", "-Y")]
+        [LocCategory("")]
+        public double Ys { get; set; }
 
-	[LocCategory("")]
-	[IsUnsignedDouble(true)]
-	[LocalizedDisplayName("Radius")]
-	public double Radius
-	{
-		get
-		{
-			return _Radius;
-		}
-		set
-		{
-			if (!ParameterHelper.IsNegative(value))
-			{
-				_Radius = value;
-				OnChange("Diameter");
-			}
-		}
-	}
+        [LocCategory("")]
+        [IsUnsignedDouble(true)]
+        [LocalizedDisplayName("Radius")]
+        public double Radius
+        {
+            get
+            {
+                return _Radius;
+            }
+            set
+            {
+                if (!ParameterHelper.IsNegative(value))
+                {
+                    _Radius = value;
+                    OnChange("Diameter");
+                }
+            }
+        }
 
-	[LocCategory("")]
-	[IsUnsignedDouble(true)]
-	public double Diameter
-	{
-		get
-		{
-			if (ParameterHelper.IsValidValue(Radius) && !Radius.IsNull())
-			{
-				_Diameter = (Radius * 2.0).RoundToThreePrecision();
-			}
-			return _Diameter;
-		}
-		set
-		{
-			if (ParameterHelper.IsValidValue(value) && !value.Equals(0.0))
-			{
-				_Radius = (value / 2.0).RoundToThreePrecision();
-			}
-			else
-			{
-				_Diameter = value;
-			}
-			OnChange("Radius");
-		}
-	}
+        [LocCategory("")]
+        [IsUnsignedDouble(true)]
+        public double Diameter
+        {
+            get
+            {
+                if (ParameterHelper.IsValidValue(Radius) && !Radius.IsNull())
+                {
+                    _Diameter = (Radius * 2.0).RoundToThreePrecision();
+                }
+                return _Diameter;
+            }
+            set
+            {
+                if (ParameterHelper.IsValidValue(value) && !value.Equals(0.0))
+                {
+                    _Radius = (value / 2.0).RoundToThreePrecision();
+                }
+                else
+                {
+                    _Diameter = value;
+                }
+                OnChange("Radius");
+            }
+        }
 
-	public CircleInputParameter()
-	{
-	}
+        public CircleInputParameter()
+        {
+        }
 
-	public CircleInputParameter(CircleParameter circleParam)
-	{
-		Xs = circleParam.CenterPoint.XWhole;
-		Ys = circleParam.CenterPoint.YWhole;
-		Radius = circleParam.Radius;
-		if (double.IsInfinity(circleParam.Radius))
-		{
-			_Diameter = circleParam.Radius;
-		}
-	}
+        public CircleInputParameter(CircleParameter circleParam)
+        {
+            Xs = circleParam.CenterPoint.XWhole;
+            Ys = circleParam.CenterPoint.YWhole;
+            Radius = circleParam.Radius;
+            if (double.IsInfinity(circleParam.Radius))
+            {
+                _Diameter = circleParam.Radius;
+            }
+        }
 
-	public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
-	{
-		foreach (IDrawObject item in shapesToUpdate)
-		{
-			if (item.ObjectType == CommonEnums.eShape.Circle)
-			{
-				CircleParameter circleParameter = (CircleParameter)item.ShapeParam;
-				double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : circleParameter.CenterPoint.XWhole;
-				double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : circleParameter.CenterPoint.YWhole;
-				circleParameter.CenterPoint = new UnitPoint(double_, double_2);
-				if (ParameterHelper.IsValidValue(Radius))
-				{
-					circleParameter.Radius = Radius;
-				}
-				item.ShapeParam = circleParameter;
-				item.UpdateInRTree();
-			}
-		}
-	}
+        public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
+        {
+            foreach (IDrawObject item in shapesToUpdate)
+            {
+                if (item.ObjectType == CommonEnums.eShape.Circle)
+                {
+                    CircleParameter circleParameter = (CircleParameter)item.ShapeParam;
+                    double double_ = ParameterHelper.IsValidValue(Xs) ? Xs : circleParameter.CenterPoint.XWhole;
+                    double double_2 = ParameterHelper.IsValidValue(Ys) ? Ys : circleParameter.CenterPoint.YWhole;
+                    circleParameter.CenterPoint = new UnitPoint(double_, double_2);
+                    if (ParameterHelper.IsValidValue(Radius))
+                    {
+                        circleParameter.Radius = Radius;
+                    }
+                    item.ShapeParam = circleParameter;
+                    item.UpdateInRTree();
+                }
+            }
+        }
+    }
 }

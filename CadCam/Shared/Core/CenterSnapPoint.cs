@@ -1,12 +1,13 @@
-namespace SteelsCAM.CadCam;
-
-public class CenterSnapPoint : SnapPointBase
+namespace SteelsCAM.CadCam
 {
-	public CenterSnapPoint(ICanvas icanvas_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0)
-		: base(icanvas_0, idrawObject_0, unitPoint_0)
-	{
-		Type = CommonEnums.SnapPointType.CenterSnapPoint;
-		SetText("CenterSnapPoint");
-	}
+    public class CenterSnapPoint : SnapPointBase
+    {
+        public CenterSnapPoint(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+            : base(idrawObject_0, unitPoint_0)
+        {
+            Type = CommonEnums.SnapPointType.CenterSnapPoint;
+            SetText("CenterSnapPoint");
+        }
 
+    }
 }

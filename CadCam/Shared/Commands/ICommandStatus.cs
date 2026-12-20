@@ -1,8 +1,9 @@
-namespace SteelsCAM.CadCam.Command;
-
-public interface ICommandStatus
+namespace SteelsCAM.CadCam.Command
 {
-	void ShowCommandStatus();
+    public interface ICommandStatus
+    {
+        void ShowCommandStatus();
 
-	void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended_0);
+        void ShowCommandStatus(CommandEnums.CommandStatusExtended commandStatusExtended_0);
+    }
 }

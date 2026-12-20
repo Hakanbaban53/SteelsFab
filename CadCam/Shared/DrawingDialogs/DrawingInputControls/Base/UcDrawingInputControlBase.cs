@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
@@ -7,141 +8,152 @@ using Avalonia.VisualTree;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
-
-public class UcDrawingInputControlBase : UserControl, INotifyPropertyChanged
+namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 {
-	public new event PropertyChangedEventHandler PropertyChanged;
+    public class UcDrawingInputControlBase : UserControl, INotifyPropertyChanged
+    {
+        public new event PropertyChangedEventHandler PropertyChanged;
 
-	public string ResourceName { get; set; }
+        public string ResourceName { get; set; }
 
-	public UcDrawingInputControlBase()
-	{
-		IsHitTestVisible = false;
-		KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
-	}
+        public UcDrawingInputControlBase()
+        {
+            IsHitTestVisible = false;
+            KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
+        }
 
-	public void SetLanguangeDictionary()
-	{
-		foreach (var label in LocalizedText.GetSection("Wpf." + ResourceName.ToLowerInvariant(), CultureInfo.CurrentUICulture))
-			Resources[label.Key] = label.Value;
-	}
+        public void SetLanguangeDictionary()
+        {
+            foreach (KeyValuePair<string, string> label in LocalizedText.GetSection("Wpf." + ResourceName.ToLowerInvariant(), CultureInfo.CurrentUICulture))
+            {
+                Resources[label.Key] = label.Value;
+            }
+        }
 
-	internal virtual void FocusInput()
-	{
-		if (IsEffectivelyVisible && !IsKeyboardFocusWithin)
-			this.GetVisualDescendants().OfType<TextBox>()
-				.FirstOrDefault(field => field.IsEffectivelyVisible && field.IsEffectivelyEnabled)?.Focus();
-	}
+        internal virtual void FocusInput()
+        {
+            if (IsEffectivelyVisible && !IsKeyboardFocusWithin)
+            {
+                this.GetVisualDescendants().OfType<TextBox>()
+                    .FirstOrDefault(field => field.IsEffectivelyVisible && field.IsEffectivelyEnabled)?.Focus();
+            }
+        }
 
-	protected virtual void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
-	{
-	}
+        protected virtual void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
+        {
+        }
 
-	protected virtual void InitializeProperties()
-	{
-	}
+        protected virtual void InitializeProperties()
+        {
+        }
 
-	protected void SetControlsVisibility(bool visible, params Control[] controls)
-	{
-		if (visible)
-			IsVisible = true;
-		foreach (var control in controls)
-			control.IsVisible = visible;
-	}
+        protected void SetControlsVisibility(bool visible, params Control[] controls)
+        {
+            if (visible)
+            {
+                IsVisible = true;
+            }
 
-	protected void EnableDisableControls(bool enabled, params Control[] controls)
-	{
-		foreach (var control in controls)
-			control.IsEnabled = enabled;
-	}
+            foreach (Control control in controls)
+            {
+                control.IsVisible = visible;
+            }
+        }
 
-	public virtual void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Avalonia.Input.Key key)
-	{
-	}
+        protected void EnableDisableControls(bool enabled, params Control[] controls)
+        {
+            foreach (Control control in controls)
+            {
+                control.IsEnabled = enabled;
+            }
+        }
 
-	public virtual void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
-	{
-	}
+        public virtual void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Key key)
+        {
+        }
 
-	public virtual void OnComplete()
-	{
-	}
+        public virtual void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        {
+        }
 
-	public virtual void OnCompleteAndRepeate(CommandEnums.CommandStatusExtended commandStatus)
-	{
-	}
+        public virtual void OnCompleteAndRepeate(CommandEnums.CommandStatusExtended commandStatus)
+        {
+        }
 
-	public virtual void OnCompleteAndRepeateNew(CommandEnums.CommandStatusExtended commandStatus)
-	{
-	}
+        public virtual void OnCompleteAndRepeateNew(CommandEnums.CommandStatusExtended commandStatus)
+        {
+        }
 
-	public virtual void OnContinue(CommandEnums.CommandStatusExtended commandStatus)
-	{
-	}
+        public virtual void OnContinue(CommandEnums.CommandStatusExtended commandStatus)
+        {
+        }
 
-	protected void OnPropertyChanged(string propertyName) =>
-		PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+        protected void OnPropertyChanged(string propertyName) =>
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 
-	public virtual bool CanStartOnMouseLeftButtonDown()
-	{
-		return true;
-	}
+        public virtual bool CanStartOnMouseLeftButtonDown()
+        {
+            return true;
+        }
 
-	public virtual bool CanCompleteOnMouseLeftButtonDown()
-	{
-		return true;
-	}
+        public virtual bool CanStartOnKeyDown()
+        {
+            return false;
+        }
 
-	public virtual bool CanStartOnKeyDown()
-	{
-		return false;
-	}
+        public virtual bool CanContinueOnKeyDown(CommandEnums.CommandStatusExtended commandStatus)
+        {
+            return false;
+        }
 
-	public virtual bool CanContinueOnKeyDown(CommandEnums.CommandStatusExtended commandStatus)
-	{
-		return false;
-	}
+        public virtual bool CanCompleteOnKeyDown()
+        {
+            return false;
+        }
 
-	public virtual bool CanCompleteOnKeyDown()
-	{
-		return false;
-	}
+        public virtual UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        {
+            return UnitPoint.Empty;
+        }
 
-	public virtual UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
-	{
-		return UnitPoint.Empty;
-	}
+        public virtual void SynchronizeFromDrawingObject(IDrawObject drawingObject)
+        {
+        }
 
-	public virtual void SynchronizeFromDrawingObject(IDrawObject drawingObject)
-	{
-	}
+        protected Control GetFocusedElement() => TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
 
-	protected Control GetFocusedElement() => TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as Control;
+        protected void SetFocus(Control control) => control?.Focus();
 
-	protected void SetFocus(Control control) => control?.Focus();
+        protected void MoveFocus(Control current, Control next, NavigationDirection direction = NavigationDirection.Next) =>
+            MoveFocus(current, next, true, direction);
 
-	protected void MoveFocus(Control current, Control next, NavigationDirection direction = NavigationDirection.Next) =>
-		MoveFocus(current, next, true, direction);
+        protected void MoveFocus(Control current, Control next, bool showNext, NavigationDirection direction = NavigationDirection.Next)
+        {
+            if (current == null)
+            {
+                return;
+            }
 
-	protected void MoveFocus(Control current, Control next, bool showNext, NavigationDirection direction = NavigationDirection.Next)
-	{
-		if (current == null)
-			return;
-		if (showNext && next != null)
-			next.IsVisible = true;
-		TopLevel.GetTopLevel(this)?.FocusManager?.TryMoveFocus(direction, new FindNextElementOptions { FocusedElement = current });
-	}
+            if (showNext && next != null)
+            {
+                next.IsVisible = true;
+            }
 
-	protected bool IsLostFocusEligible(Control control) => control?.IsEnabled == true;
+            TopLevel.GetTopLevel(this)?.FocusManager?.TryMoveFocus(direction, new FindNextElementOptions { FocusedElement = current });
+        }
 
-	protected void SelectAllText(Control control)
-	{
-		if (control is TextBox textBox)
-			textBox.SelectAll();
-	}
+        protected bool IsLostFocusEligible(Control control) => control?.IsEnabled == true;
 
-	protected virtual void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
-	{
-	}
+        protected void SelectAllText(Control control)
+        {
+            if (control is TextBox textBox)
+            {
+                textBox.SelectAll();
+            }
+        }
+
+        protected virtual void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
+        {
+        }
+    }
 }

@@ -7,228 +7,235 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
-
-public partial class UcRotateInputControl : UcRotateInputControlBase
+namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 {
-	private Func<Task> enterAngleAsync;
+    public partial class UcRotateInputControl : UcRotateInputControlBase
+    {
+        private Func<Task> enterAngleAsync;
 
-	public UcRotateInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
-	{
-	}
+        public UcRotateInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
+        {
+        }
 
-	public UcRotateInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
-	{
-		InitializeComponent();
-		SetLanguangeDictionary();
-		InitializeDrawingInputControl(CommandEnums.CommandStatusExtended.Step1);
-	}
+        public UcRotateInputControl(CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        {
+            InitializeComponent();
+            SetLanguangeDictionary();
+            InitializeDrawingInputControl(CommandEnums.CommandStatusExtended.Step1);
+        }
 
-	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
-	{
-		DataContext = this;
-		FocusInput();
-	}
+        private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
+        {
+            DataContext = this;
+            FocusInput();
+        }
 
-	private void txtReferencePointX_LostFocus(object sender, RoutedEventArgs e)
-	{
-		OnReferencePointXLostFocus(txtReferencePointX);
-	}
+        private void txtReferencePointX_LostFocus(object sender, RoutedEventArgs e)
+        {
+            OnReferencePointXLostFocus(txtReferencePointX);
+        }
 
-	private void txtReferencePointY_LostFocus(object sender, RoutedEventArgs e)
-	{
-		OnReferencePointYLostFocus(txtReferencePointY);
-	}
+        private void txtReferencePointY_LostFocus(object sender, RoutedEventArgs e)
+        {
+            OnReferencePointYLostFocus(txtReferencePointY);
+        }
 
-	private void txtAngle_LostFocus(object sender, RoutedEventArgs e)
-	{
-		OnAngleLostFocus(txtAngle);
-	}
+        private void txtAngle_LostFocus(object sender, RoutedEventArgs e)
+        {
+            OnAngleLostFocus(txtAngle);
+        }
 
-	internal void UseTouchAngleInput(Func<Task> action)
-	{
-		enterAngleAsync = action;
-		IsHitTestVisible = true;
-		TextInputOptions.SetContentType(txtReferencePointX, TextInputContentType.Number);
-		TextInputOptions.SetContentType(txtReferencePointY, TextInputContentType.Number);
-	}
+        internal void UseTouchAngleInput(Func<Task> action)
+        {
+            enterAngleAsync = action;
+            IsHitTestVisible = true;
+            TextInputOptions.SetContentType(txtReferencePointX, TextInputContentType.Number);
+            TextInputOptions.SetContentType(txtReferencePointY, TextInputContentType.Number);
+        }
 
-	internal override void FocusInput()
-	{
-		if (enterAngleAsync == null)
-			base.FocusInput();
-	}
+        internal override void FocusInput()
+        {
+            if (enterAngleAsync == null)
+            {
+                base.FocusInput();
+            }
+        }
 
-	private async void EnterAngle_Click(object sender, RoutedEventArgs e)
-	{
-		if (enterAngleAsync is { } action)
-			await action();
-	}
+        private async void EnterAngle_Click(object sender, RoutedEventArgs e)
+        {
+            if (enterAngleAsync is { } action)
+            {
+                await action();
+            }
+        }
 
-	protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
-	{
-		InitializeProperties();
-		UpdateControl(commandStatus);
-	}
+        protected override void InitializeDrawingInputControl(CommandEnums.CommandStatusExtended commandStatus)
+        {
+            InitializeProperties();
+            UpdateControl(commandStatus);
+        }
 
-	protected override void InitializeProperties()
-	{
-		if (ReferencePoint == null)
-		{
-			ReferencePoint = new UnitPointProperty(txtReferencePointX, txtReferencePointY);
-		}
-		else
-		{
-			ReferencePoint.ResetStatus();
-		}
-		if (Angle == null)
-		{
-			Angle = new DoubleProperty(txtAngle);
-		}
-		else
-		{
-			Angle.ResetStatus();
-		}
-	}
+        protected override void InitializeProperties()
+        {
+            if (ReferencePoint == null)
+            {
+                ReferencePoint = new UnitPointProperty(txtReferencePointX, txtReferencePointY);
+            }
+            else
+            {
+                ReferencePoint.ResetStatus();
+            }
+            if (Angle == null)
+            {
+                Angle = new DoubleProperty(txtAngle);
+            }
+            else
+            {
+                Angle.ResetStatus();
+            }
+        }
 
-	public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Avalonia.Input.Key key)
-	{
-		if (key != Avalonia.Input.Key.Enter)
-		{
-			return;
-		}
-		switch (commandStatus)
-		{
-		case CommandEnums.CommandStatusExtended.Step2:
-		{
-			Control focusedElement2 = GetFocusedElement();
-			if (focusedElement2 != null && focusedElement2.Equals(txtAngle))
-			{
-				OnAngleLostFocus(txtAngle);
-			}
-			break;
-		}
-		case CommandEnums.CommandStatusExtended.None:
-		case CommandEnums.CommandStatusExtended.Step1:
-		{
-			Control focusedElement = GetFocusedElement();
-			if (focusedElement == null)
-			{
-				break;
-			}
-			if (focusedElement.Equals(txtReferencePointX))
-			{
-				MoveFocus(txtReferencePointX, txtReferencePointY, CanMoveFocusFromReferencePointX(txtReferencePointX));
-				if (ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
-				{
-					MoveFocus(txtReferencePointY, txtAngle);
-					ReferencePoint.SetPointYStatus(CommandEnums.InputPropertyStatus.Locked);
-				}
-			}
-			else if (focusedElement.Equals(txtReferencePointY))
-			{
-				MoveFocus(txtReferencePointY, txtAngle, CanMoveFocusFromReferencePointY(txtReferencePointY));
-				if (ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
-				{
-					ReferencePoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);
-				}
-			}
-			break;
-		}
-		}
-	}
+        public override void OnKeyDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject, Avalonia.Input.Key key)
+        {
+            if (key != Avalonia.Input.Key.Enter)
+            {
+                return;
+            }
+            switch (commandStatus)
+            {
+                case CommandEnums.CommandStatusExtended.Step2:
+                    {
+                        Control focusedElement2 = GetFocusedElement();
+                        if (focusedElement2 != null && focusedElement2.Equals(txtAngle))
+                        {
+                            OnAngleLostFocus(txtAngle);
+                        }
+                        break;
+                    }
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Step1:
+                    {
+                        Control focusedElement = GetFocusedElement();
+                        if (focusedElement == null)
+                        {
+                            break;
+                        }
+                        if (focusedElement.Equals(txtReferencePointX))
+                        {
+                            MoveFocus(txtReferencePointX, txtReferencePointY, CanMoveFocusFromReferencePointX(txtReferencePointX));
+                            if (ReferencePoint.Status.XStatus == CommandEnums.InputPropertyStatus.Locked)
+                            {
+                                MoveFocus(txtReferencePointY, txtAngle);
+                                ReferencePoint.SetPointYStatus(CommandEnums.InputPropertyStatus.Locked);
+                            }
+                        }
+                        else if (focusedElement.Equals(txtReferencePointY))
+                        {
+                            MoveFocus(txtReferencePointY, txtAngle, CanMoveFocusFromReferencePointY(txtReferencePointY));
+                            if (ReferencePoint.Status.YStatus == CommandEnums.InputPropertyStatus.Locked)
+                            {
+                                ReferencePoint.SetPointXStatus(CommandEnums.InputPropertyStatus.Locked);
+                            }
+                        }
+                        break;
+                    }
+            }
+        }
 
-	public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
-	{
-		ReferencePoint.SetPoint(mousePoint.X, mousePoint.Y);
-		UpdateControl(commandStatus);
-	}
+        public override void OnMouseLeftButtonDown(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        {
+            ReferencePoint.SetPoint(mousePoint.X, mousePoint.Y);
+            UpdateControl(commandStatus);
+        }
 
-	public override void OnCompleteAndRepeate(CommandEnums.CommandStatusExtended commandStatus)
-	{
-		InitializeProperties();
-		UpdateControl(commandStatus);
-	}
+        public override void OnCompleteAndRepeate(CommandEnums.CommandStatusExtended commandStatus)
+        {
+            InitializeProperties();
+            UpdateControl(commandStatus);
+        }
 
-	public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
-	{
-		switch (commandStatus)
-		{
-		case CommandEnums.CommandStatusExtended.Step2:
-			if (Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-			{
-				mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), PointHelper.Distance(ReferencePoint.Point, mousePoint), bool_0: false);
-			}
-			else
-			{
-				Angle.SetValue(LineHelper.LineAngle(ReferencePoint.Point, mousePoint).Round(0));
-			}
-			break;
-		case CommandEnums.CommandStatusExtended.None:
-		case CommandEnums.CommandStatusExtended.Step1:
-			ReferencePoint.SetPoint(mousePoint.X, mousePoint.Y);
-			mousePoint = ReferencePoint.Point;
-			break;
-		}
-		SelectAllText(GetFocusedElement());
-		return mousePoint;
-	}
+        public override UnitPoint GetMousePoint(CommandEnums.CommandStatusExtended commandStatus, UnitPoint mousePoint, IDrawObject drawingObject)
+        {
+            switch (commandStatus)
+            {
+                case CommandEnums.CommandStatusExtended.Step2:
+                    if (Angle.Status == CommandEnums.InputPropertyStatus.Locked)
+                    {
+                        mousePoint = HitUtil.LineEndpointFloating(ReferencePoint.Point, ConversionHelper.DegressToRadians(Angle.Value), PointHelper.Distance(ReferencePoint.Point, mousePoint), bool_0: false);
+                    }
+                    else
+                    {
+                        Angle.SetValue(LineHelper.LineAngle(ReferencePoint.Point, mousePoint).Round(0));
+                    }
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Step1:
+                    ReferencePoint.SetPoint(mousePoint.X, mousePoint.Y);
+                    mousePoint = ReferencePoint.Point;
+                    break;
+            }
+            SelectAllText(GetFocusedElement());
+            return mousePoint;
+        }
 
-	public override bool CanStartOnKeyDown()
-	{
-		if (ReferencePoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && ReferencePoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
-		{
-			return false;
-		}
-		return true;
-	}
+        public override bool CanStartOnKeyDown()
+        {
+            if (ReferencePoint.Status.XStatus != CommandEnums.InputPropertyStatus.Locked && ReferencePoint.Status.YStatus != CommandEnums.InputPropertyStatus.Locked)
+            {
+                return false;
+            }
+            return true;
+        }
 
-	public override bool CanCompleteOnKeyDown()
-	{
-		if (Angle.Status == CommandEnums.InputPropertyStatus.Locked)
-		{
-			return true;
-		}
-		return false;
-	}
+        public override bool CanCompleteOnKeyDown()
+        {
+            if (Angle.Status == CommandEnums.InputPropertyStatus.Locked)
+            {
+                return true;
+            }
+            return false;
+        }
 
-	protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
-	{
-		method_1(bool_1: true);
-		method_0(false);
-		switch (commandStatus)
-		{
-		case CommandEnums.CommandStatusExtended.Step1:
-			SetControlsVisibility(true, txtReferencePointX, txtReferencePointY);
-			SetFocus(txtReferencePointX);
-			break;
-		case CommandEnums.CommandStatusExtended.Step2:
-			method_0(true);
-			EnableDisableControls(false, txtReferencePointX, txtReferencePointY);
-			if (enterAngleAsync == null)
-				SetFocus(txtAngle);
-			else
-			{
-				txtAngle.IsVisible = false;
-				enterAngle.IsVisible = true;
-			}
-			break;
-		}
-	}
+        protected override void UpdateControl(CommandEnums.CommandStatusExtended commandStatus)
+        {
+            method_1(bool_1: true);
+            method_0(false);
+            switch (commandStatus)
+            {
+                case CommandEnums.CommandStatusExtended.Step1:
+                    SetControlsVisibility(true, txtReferencePointX, txtReferencePointY);
+                    SetFocus(txtReferencePointX);
+                    break;
+                case CommandEnums.CommandStatusExtended.Step2:
+                    method_0(true);
+                    EnableDisableControls(false, txtReferencePointX, txtReferencePointY);
+                    if (enterAngleAsync == null)
+                    {
+                        SetFocus(txtAngle);
+                    }
+                    else
+                    {
+                        txtAngle.IsVisible = false;
+                        enterAngle.IsVisible = true;
+                    }
+                    break;
+            }
+        }
 
-	private void method_0(bool visible)
-	{
-		txtReferencePointX.IsVisible = visible;
-		txtReferencePointY.IsVisible = visible;
-		txtAngle.IsVisible = visible;
-		enterAngle.IsVisible = false;
-		IsVisible = visible;
-	}
+        private void method_0(bool visible)
+        {
+            txtReferencePointX.IsVisible = visible;
+            txtReferencePointY.IsVisible = visible;
+            txtAngle.IsVisible = visible;
+            enterAngle.IsVisible = false;
+            IsVisible = visible;
+        }
 
-	private void method_1(bool bool_1)
-	{
-		txtReferencePointX.IsEnabled = bool_1;
-		txtReferencePointY.IsEnabled = bool_1;
-		txtAngle.IsEnabled = bool_1;
-	}
+        private void method_1(bool bool_1)
+        {
+            txtReferencePointX.IsEnabled = bool_1;
+            txtReferencePointY.IsEnabled = bool_1;
+            txtAngle.IsEnabled = bool_1;
+        }
+    }
 }

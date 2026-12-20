@@ -3,53 +3,54 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using SteelsCAM.CadCam.Command;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmCopyAsArrayDialog : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly CopyArrayInput form;
+    public partial class FrmCopyAsArrayDialog : Window
+    {
+        private readonly CopyArrayInput form;
 
-	public bool IsOkClicked => form.Accepted;
+        public bool IsOkClicked => form.Accepted;
 
-	public FrmCopyAsArrayDialog() : this(new CopyAsArrayByOptionCadInputParam())
-	{
-	}
+        public FrmCopyAsArrayDialog() : this(new CopyAsArrayByOptionCadInputParam())
+        {
+        }
 
-	public FrmCopyAsArrayDialog(CopyAsArrayByOptionCadInputParam parameters) : this(new CopyArrayInput(parameters))
-	{
-	}
+        public FrmCopyAsArrayDialog(CopyAsArrayByOptionCadInputParam parameters) : this(new CopyArrayInput(parameters))
+        {
+        }
 
-	internal FrmCopyAsArrayDialog(CopyArrayInput form)
-	{
-		InitializeComponent();
-		this.form = form;
-		Title = form.Title;
-		FlowDirection = form.FlowDirection;
-		Content = form;
-		DialogHelper.ApplyDialogResources(this);
-		form.Finished += Close;
-	}
+        internal FrmCopyAsArrayDialog(CopyArrayInput form)
+        {
+            InitializeComponent();
+            this.form = form;
+            Title = form.Title;
+            FlowDirection = form.FlowDirection;
+            Content = form;
+            DialogHelper.ApplyDialogResources(this);
+            form.Finished += Close;
+        }
 
-	protected override void OnOpened(EventArgs e)
-	{
-		base.OnOpened(e);
-		form.FocusFirstValue();
-	}
+        protected override void OnOpened(EventArgs e)
+        {
+            base.OnOpened(e);
+            form.FocusFirstValue();
+        }
 
-	protected override void OnKeyDown(KeyEventArgs e)
-	{
-		base.OnKeyDown(e);
-		if (e.Key == Key.Escape)
-		{
-			e.Handled = true;
-			Close();
-		}
-	}
+        protected override void OnKeyDown(KeyEventArgs e)
+        {
+            base.OnKeyDown(e);
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                Close();
+            }
+        }
 
-	protected override void OnClosed(EventArgs e)
-	{
-		form.Finished -= Close;
-		Content = null;
-		base.OnClosed(e);
-	}
+        protected override void OnClosed(EventArgs e)
+        {
+            form.Finished -= Close;
+            Content = null;
+            base.OnClosed(e);
+        }
+    }
 }

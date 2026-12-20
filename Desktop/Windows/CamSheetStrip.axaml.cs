@@ -1,17 +1,23 @@
 using Avalonia.Controls;
 using SteelsCAM.CadCam.DrawingDialogs;
 
-namespace SteelsCAM.Desktop;
-
-public partial class CamSheetStrip : UserControl
+namespace SteelsCAM.Desktop
 {
-	public CamSheetStrip() => InitializeComponent();
+    public partial class CamSheetStrip : UserControl
+    {
+        public CamSheetStrip()
+        {
+            InitializeComponent();
+        }
 
-	internal StackPanel SheetCards => pnlMultiSheet;
+        internal StackPanel SheetCards => pnlMultiSheet;
 
-	internal void RefreshPreviews()
-	{
-		foreach (UcSheetInfo card in pnlMultiSheet.Children)
-			card.SetStaticSheetImage();
-	}
+        internal void RefreshPreviews()
+        {
+            foreach (UcSheetInfo card in pnlMultiSheet.Children)
+            {
+                card.SetStaticSheetImage();
+            }
+        }
+    }
 }

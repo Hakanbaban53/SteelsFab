@@ -3,18 +3,19 @@ using System.Resources;
 using System.Threading;
 using SteelsCAM.CommonResources;
 
-namespace SteelsCAM.CadCam;
-
-public class LocCategoryAttribute : CategoryAttribute
+namespace SteelsCAM.CadCam
 {
-	public LocCategoryAttribute(string string_0)
-		: base(string_0)
-	{
-	}
+    public class LocCategoryAttribute : CategoryAttribute
+    {
+        public LocCategoryAttribute(string string_0)
+            : base(string_0)
+        {
+        }
 
-	protected override string GetLocalizedString(string value)
-	{
-		ResourceManager resourceManager = Property.ResourceManager;
-		return resourceManager.GetString(value, Thread.CurrentThread.CurrentUICulture);
-	}
+        protected override string GetLocalizedString(string value)
+        {
+            ResourceManager resourceManager = Property.ResourceManager;
+            return resourceManager.GetString(value, Thread.CurrentThread.CurrentUICulture);
+        }
+    }
 }

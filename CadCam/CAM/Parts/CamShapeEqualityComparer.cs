@@ -1,16 +1,17 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam;
-
-public class CamShapeEqualityComparer : IEqualityComparer<CAMShapeTool>
+namespace SteelsCAM.CadCam
 {
-	public bool Equals(CAMShapeTool x, CAMShapeTool y)
-	{
-		return ReportHelper.CompareShapesForBevel(x, y);
-	}
+    public class CamShapeEqualityComparer : IEqualityComparer<CAMShapeTool>
+    {
+        public bool Equals(CAMShapeTool x, CAMShapeTool y)
+        {
+            return ReportHelper.CompareShapesForBevel(x, y);
+        }
 
-	public int GetHashCode(CAMShapeTool obj)
-	{
-		return obj.FamilyId.GetHashCode();
-	}
+        public int GetHashCode(CAMShapeTool obj)
+        {
+            return obj.FamilyId.GetHashCode();
+        }
+    }
 }

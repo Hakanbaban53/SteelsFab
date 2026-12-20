@@ -7,179 +7,199 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.Data.Providers;
-
-public class MaterialDataProvider
+namespace SteelsCAM.Data.Providers
 {
-    private static MaterialDataSet data;
-    private static bool useInch;
-    private static readonly object catalogLock = new();
-    private static string userCatalogDirectory = ApplicationPaths.MaterialDirectory;
-    private static readonly ConditionalWeakTable<MaterialDataSet, MaterialCatalogStore> catalogOwners = new();
-
-    private static MaterialCatalogStore metric;
-    private static MaterialCatalogStore inch;
-
-    public static MaterialDataSet MaterialDataSet
+    public class MaterialDataProvider
     {
-        get
+        private static MaterialDataSet data;
+        private static bool useInch;
+        private static readonly object catalogLock = new();
+        private static string userCatalogDirectory = ApplicationPaths.MaterialDirectory;
+        private static readonly ConditionalWeakTable<MaterialDataSet, MaterialCatalogStore> catalogOwners = new();
+
+        private static MaterialCatalogStore metric;
+        private static MaterialCatalogStore inch;
+
+        public static MaterialDataSet MaterialDataSet
+        {
+            get
+            {
+                lock (catalogLock)
+                {
+                    if (data == null)
+                    {
+                        MaterialCatalogStore store = Store(useInch);
+                        MaterialDataSet catalog = store.Read();
+                        catalogOwners.Add(catalog, store);
+                        data = catalog;
+                    }
+                    return data;
+                }
+            }
+        }
+
+        private static MaterialCatalogStore Store(bool isInch) => isInch
+            ? inch ??= new MaterialCatalogStore(true, Path.Combine(userCatalogDirectory, "Inch.json"))
+            : metric ??= new MaterialCatalogStore(false, Path.Combine(userCatalogDirectory, "Metric.json"));
+
+        internal static double ReadMaterialDensity(bool isInch, int id)
+        {
+            MaterialCatalogStore catalog;
+            lock (catalogLock)
+            {
+                if (isInch == useInch)
+                {
+                    return MaterialDataSet.MaterialMaster.FindByMaterialId(id)?.Field<double?>("MaterialDensity") ?? 0;
+                }
+                catalog = Store(isInch);
+            }
+            return catalog.ReadDensity(id);
+        }
+
+        internal static int Save(DataTable table)
+        {
+            DataRow[] changed = table.Rows.Cast<DataRow>().Where(row => row.RowState != DataRowState.Unchanged).ToArray();
+            StoreFor(table.DataSet).Save(changed);
+            return changed.Length;
+        }
+
+        public static IReadOnlyDictionary<string, double> ReadPackagedLeadSettings(DataRow row, long thicknessId)
+        {
+            using MaterialDataSet catalog = StoreFor(row.Table.DataSet).ReadPackagedCatalog();
+            DataRow defaults = catalog.Tables[row.Table.TableName].Rows.Cast<DataRow>()
+                .FirstOrDefault(candidate => candidate.Field<long?>("MaterialThicknessId") == thicknessId);
+            return defaults?.Field<bool?>("IsCalculatedUsingFormulas") == true
+                ? defaults.Table.Columns.Cast<DataColumn>().Where(column => column.DataType == typeof(double))
+                    .ToDictionary(column => column.ColumnName, column => defaults.Field<double?>(column) ?? 0)
+                : null;
+        }
+
+        public static void SaveLeadSetting(DataRow row, long thicknessId, string column, double value,
+            IReadOnlyDictionary<string, double> defaults)
+        {
+            MaterialCatalogStore store = StoreFor(row.Table.DataSet);
+            using DataTable draft = CreateLeadDraft(row, thicknessId);
+            DataRow edit = draft.Rows[0];
+            if (edit.Field<bool?>("IsCalculatedUsingFormulas") != true)
+            {
+                foreach (KeyValuePair<string, double> field in defaults)
+                {
+                    edit[field.Key] = field.Value;
+                }
+            }
+            edit["IsCalculatedUsingFormulas"] = true;
+            edit[column] = value;
+            store.Save(new[] { edit });
+            PublishLeadDraft(row, edit);
+        }
+
+        public static void SaveCalculatedLeadValues(MaterialDataSet.MaterialLeadSettingsRow standard,
+            MaterialDataSet.MaterialAlternativeLeadSettingsRow alternative, long thicknessId,
+            IReadOnlyDictionary<string, double> standardValues, IReadOnlyDictionary<string, double> alternativeValues)
+        {
+            MaterialCatalogStore store = StoreFor(standard.Table.DataSet);
+            if (!ReferenceEquals(store, StoreFor(alternative.Table.DataSet)))
+            {
+                throw new InvalidOperationException("Lead settings must belong to the same material catalog.");
+            }
+            using DataTable standardDraft = CreateLeadDraft(standard, thicknessId);
+            using DataTable alternativeDraft = CreateLeadDraft(alternative, thicknessId);
+            DataRow[] edits = new[] { standardDraft.Rows[0], alternativeDraft.Rows[0] };
+            foreach (KeyValuePair<string, double> field in standardValues)
+            {
+                edits[0][field.Key] = field.Value;
+            }
+
+            foreach (KeyValuePair<string, double> field in alternativeValues)
+            {
+                edits[1][field.Key] = field.Value;
+            }
+
+            foreach (DataRow edit in edits)
+            {
+                edit["IsCalculatedUsingFormulas"] = true;
+            }
+
+            store.Save(edits);
+            PublishLeadDraft(standard, edits[0]);
+            PublishLeadDraft(alternative, edits[1]);
+        }
+
+        private static DataTable CreateLeadDraft(DataRow row, long thicknessId)
+        {
+            if (row is not MaterialDataSet.MaterialLeadSettingsRow && row is not MaterialDataSet.MaterialAlternativeLeadSettingsRow)
+            {
+                throw new ArgumentException("Expected an application lead settings row.", nameof(row));
+            }
+            DataTable draft = row.Table.Clone();
+            if (row.RowState == DataRowState.Detached)
+            {
+                draft.Rows.Add(row.ItemArray);
+            }
+            else
+            {
+                draft.ImportRow(row);
+            }
+
+            draft.Rows[0]["MaterialThicknessId"] = thicknessId;
+            return draft;
+        }
+
+        private static void PublishLeadDraft(DataRow row, DataRow edit)
+        {
+            bool isNew = row.RowState == DataRowState.Detached;
+            row.ItemArray = edit.ItemArray;
+            if (isNew)
+            {
+                row.Table.Rows.Add(row);
+            }
+            row.AcceptChanges();
+        }
+
+        public static long SaveChanges(long selectedThicknessId)
+        {
+            MaterialDataSet catalog = MaterialDataSet;
+            IReadOnlyDictionary<(string Table, long TemporaryId), long> updatedIds = StoreFor(catalog).Save(catalog.Tables.Cast<DataTable>().SelectMany(t => t.Rows.Cast<DataRow>()));
+            return updatedIds.TryGetValue(("MaterialThickness", selectedThicknessId), out long savedId)
+                ? savedId : selectedThicknessId;
+        }
+
+        private static MaterialCatalogStore StoreFor(DataSet dataSet) =>
+            dataSet is MaterialDataSet catalog && catalogOwners.TryGetValue(catalog, out MaterialCatalogStore store)
+                ? store
+                : throw new InvalidOperationException("The material rows do not belong to an application catalog.");
+
+        public static void FlushDataSet()
         {
             lock (catalogLock)
             {
-                if (data == null)
+                data = null;
+                metric = null;
+                inch = null;
+                MachineMasterDataProvider.Flush();
+                MaterialMasterDataProvider.Flush();
+                MaterialTypeDataProvider.Flush();
+                MaterialThicknessDataProvider.Flush();
+                MaterialLeadSettingsDataProvider.Flush();
+                MaterialAlternativeLeadSettingsDataProvider.Flush();
+            }
+        }
+
+        public static void ResetDataSet() => FlushDataSet();
+
+        public static void SetDbForInch() => SelectUnit(true);
+
+        public static void SetDbForMm() => SelectUnit(false);
+
+        private static void SelectUnit(bool inch)
+        {
+            lock (catalogLock)
+            {
+                if (useInch != inch)
                 {
-                    var store = Store(useInch);
-                    var catalog = store.Read();
-                    catalogOwners.Add(catalog, store);
-                    data = catalog;
+                    useInch = inch;
+                    FlushDataSet();
                 }
-                return data;
-            }
-        }
-    }
-
-    private static MaterialCatalogStore Store(bool isInch) => isInch
-        ? inch ??= new MaterialCatalogStore(true, Path.Combine(userCatalogDirectory, "Inch.json"))
-        : metric ??= new MaterialCatalogStore(false, Path.Combine(userCatalogDirectory, "Metric.json"));
-
-    internal static double ReadMaterialDensity(bool isInch, int id)
-    {
-        MaterialCatalogStore catalog;
-        lock (catalogLock)
-        {
-            if (isInch == useInch)
-            {
-                return MaterialDataSet.MaterialMaster.FindByMaterialId(id)?.Field<double?>("MaterialDensity") ?? 0;
-            }
-            catalog = Store(isInch);
-        }
-        return catalog.ReadDensity(id);
-    }
-
-    internal static int Save(DataTable table)
-    {
-        var changed = table.Rows.Cast<DataRow>().Where(row => row.RowState != DataRowState.Unchanged).ToArray();
-        StoreFor(table.DataSet).Save(changed);
-        return changed.Length;
-    }
-
-    public static IReadOnlyDictionary<string, double> ReadPackagedLeadSettings(DataRow row, long thicknessId)
-    {
-        using var catalog = StoreFor(row.Table.DataSet).ReadPackagedCatalog();
-        var defaults = catalog.Tables[row.Table.TableName].Rows.Cast<DataRow>()
-            .FirstOrDefault(candidate => candidate.Field<long?>("MaterialThicknessId") == thicknessId);
-        return defaults?.Field<bool?>("IsCalculatedUsingFormulas") == true
-            ? defaults.Table.Columns.Cast<DataColumn>().Where(column => column.DataType == typeof(double))
-                .ToDictionary(column => column.ColumnName, column => defaults.Field<double?>(column) ?? 0)
-            : null;
-    }
-
-    public static void SaveLeadSetting(DataRow row, long thicknessId, string column, double value,
-        IReadOnlyDictionary<string, double> defaults)
-    {
-        var store = StoreFor(row.Table.DataSet);
-        using var draft = CreateLeadDraft(row, thicknessId);
-        var edit = draft.Rows[0];
-        if (edit.Field<bool?>("IsCalculatedUsingFormulas") != true)
-        {
-            foreach (var field in defaults)
-            {
-                edit[field.Key] = field.Value;
-            }
-        }
-        edit["IsCalculatedUsingFormulas"] = true;
-        edit[column] = value;
-        store.Save(new[] { edit });
-        PublishLeadDraft(row, edit);
-    }
-
-    public static void SaveCalculatedLeadValues(MaterialDataSet.MaterialLeadSettingsRow standard,
-        MaterialDataSet.MaterialAlternativeLeadSettingsRow alternative, long thicknessId,
-        IReadOnlyDictionary<string, double> standardValues, IReadOnlyDictionary<string, double> alternativeValues)
-    {
-        var store = StoreFor(standard.Table.DataSet);
-        if (!ReferenceEquals(store, StoreFor(alternative.Table.DataSet)))
-        {
-            throw new InvalidOperationException("Lead settings must belong to the same material catalog.");
-        }
-        using var standardDraft = CreateLeadDraft(standard, thicknessId);
-        using var alternativeDraft = CreateLeadDraft(alternative, thicknessId);
-        var edits = new[] { standardDraft.Rows[0], alternativeDraft.Rows[0] };
-        foreach (var field in standardValues) edits[0][field.Key] = field.Value;
-        foreach (var field in alternativeValues) edits[1][field.Key] = field.Value;
-        foreach (var edit in edits) edit["IsCalculatedUsingFormulas"] = true;
-        store.Save(edits);
-        PublishLeadDraft(standard, edits[0]);
-        PublishLeadDraft(alternative, edits[1]);
-    }
-
-    private static DataTable CreateLeadDraft(DataRow row, long thicknessId)
-    {
-        if (row is not MaterialDataSet.MaterialLeadSettingsRow && row is not MaterialDataSet.MaterialAlternativeLeadSettingsRow)
-        {
-            throw new ArgumentException("Expected an application lead settings row.", nameof(row));
-        }
-        var draft = row.Table.Clone();
-        if (row.RowState == DataRowState.Detached) draft.Rows.Add(row.ItemArray);
-        else draft.ImportRow(row);
-        draft.Rows[0]["MaterialThicknessId"] = thicknessId;
-        return draft;
-    }
-
-    private static void PublishLeadDraft(DataRow row, DataRow edit)
-    {
-        bool isNew = row.RowState == DataRowState.Detached;
-        row.ItemArray = edit.ItemArray;
-        if (isNew)
-        {
-            row.Table.Rows.Add(row);
-        }
-        row.AcceptChanges();
-    }
-
-    public static long SaveChanges(long selectedThicknessId)
-    {
-        var catalog = MaterialDataSet;
-        var updatedIds = StoreFor(catalog).Save(catalog.Tables.Cast<DataTable>().SelectMany(t => t.Rows.Cast<DataRow>()));
-        return updatedIds.TryGetValue(("MaterialThickness", selectedThicknessId), out long savedId)
-            ? savedId : selectedThicknessId;
-    }
-
-    private static MaterialCatalogStore StoreFor(DataSet dataSet) =>
-        dataSet is MaterialDataSet catalog && catalogOwners.TryGetValue(catalog, out var store)
-            ? store
-            : throw new InvalidOperationException("The material rows do not belong to an application catalog.");
-
-    public static void FlushDataSet()
-    {
-        lock (catalogLock)
-        {
-            data = null;
-            metric = null;
-            inch = null;
-            MachineMasterDataProvider.Flush();
-            MaterialMasterDataProvider.Flush();
-            MaterialTypeDataProvider.Flush();
-            MaterialThicknessDataProvider.Flush();
-            MaterialLeadSettingsDataProvider.Flush();
-            MaterialAlternativeLeadSettingsDataProvider.Flush();
-        }
-    }
-
-    public static void ResetDataSet() => FlushDataSet();
-
-    public static void SetDbForInch() => SelectUnit(true);
-
-    public static void SetDbForMm() => SelectUnit(false);
-
-    private static void SelectUnit(bool inch)
-    {
-        lock (catalogLock)
-        {
-            if (useInch != inch)
-            {
-                useInch = inch;
-                FlushDataSet();
             }
         }
     }

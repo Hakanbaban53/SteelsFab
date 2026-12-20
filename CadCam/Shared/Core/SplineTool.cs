@@ -12,300 +12,319 @@ using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-[ProtoContract(SkipConstructor = true)]
-public class SplineTool : IDrawObject
+namespace SteelsCAM.CadCam
 {
-	[ProtoMember(1)]
-	private UnitPoint mLastMouseDownPoint = UnitPoint.Empty;
+    [Serializable]
+    [ProtoContract(SkipConstructor = true)]
+    public class SplineTool : IDrawObject
+    {
+        [ProtoMember(1)]
+        private UnitPoint mLastMouseDownPoint = UnitPoint.Empty;
 
-	public SplineParameter SplineParam => (SplineParameter)ShapeParam;
+        public SplineParameter SplineParam => (SplineParameter)ShapeParam;
 
-	public override bool IsCloseShape => false;
+        public override bool IsCloseShape => false;
 
-	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Spline;
+        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.Spline;
 
-	public override int MaxDrawingPoints => 100;
+        public override int MaxDrawingPoints => 100;
 
-	public SplineTool(SplineParameter splineParameter_0)
-	{
-		ShapeParam = new SplineParameter(splineParameter_0);
-	}
+        public SplineTool(SplineParameter splineParameter_0)
+        {
+            ShapeParam = new SplineParameter(splineParameter_0);
+        }
 
-	public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
-	{
-		if (key == Avalonia.Input.Key.Enter)
-		{
-			IsSelected = false;
-			if (SplineParam.Points.Length > 0 && !SplineParam.Points.Last().IsEqual(mLastMouseDownPoint))
-			{
-				List<UnitPoint> list = SplineParam.Points.ToList();
-				list.RemoveAt(list.Count - 1);
-				SplineParam.Points = list.ToArray();
-			}
-			if (SplineParam.ControlPoints.Count >= 4)
-			{
-				canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, this);
-			}
-		}
-	}
+        public override void OnKeyDown(ICanvas canvas, Avalonia.Input.Key key)
+        {
+            if (key == Avalonia.Input.Key.Enter)
+            {
+                IsSelected = false;
+                if (SplineParam.Points.Length > 0 && !SplineParam.Points.Last().IsEqual(mLastMouseDownPoint))
+                {
+                    List<UnitPoint> list = SplineParam.Points.ToList();
+                    list.RemoveAt(list.Count - 1);
+                    SplineParam.Points = list.ToArray();
+                }
+                if (SplineParam.ControlPoints.Count >= 4)
+                {
+                    canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, this);
+                }
+            }
+        }
 
-	public override List<EndPointsInfo> GetEndPointsInfo()
-	{
-		List<EndPointsInfo> list = new List<EndPointsInfo>();
-		for (int i = 0; i < SplineParam.ControlPoints.Count - 1; i++)
-		{
-			list.Add(new EndPointsInfo(SplineParam.ControlPoints[i], SplineParam.ControlPoints[i + 1], CommonEnums.eShape.Line));
-		}
-		return list;
-	}
+        public override List<EndPointsInfo> GetEndPointsInfo()
+        {
+            List<EndPointsInfo> list = new();
+            for (int i = 0; i < SplineParam.ControlPoints.Count - 1; i++)
+            {
+                list.Add(new EndPointsInfo(SplineParam.ControlPoints[i], SplineParam.ControlPoints[i + 1], CommonEnums.eShape.Line));
+            }
+            return list;
+        }
 
-	protected override IDrawObject CloneMembers()
-	{
-		return GetSpline(SplineParam);
-	}
+        protected override IDrawObject CloneMembers()
+        {
+            return GetSpline(SplineParam);
+        }
 
-	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
-	{
-		return CommonEnums.eDrawObjectMouseDown.Continue;
-	}
+        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        {
+            return CommonEnums.eDrawObjectMouseDown.Continue;
+        }
 
-	public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
-	{
-        Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, SplineParam.SplinePoints, closed: false);
-		if (IsSelected)
-		{
-            Display.Instance.DrawConnectedPoints(target, target.DisplayBrush.ErrorBrush, Avalonia.Media.DashStyle.Dash, strokeWidth, SplineParam.ControlPoints, closed: false);
-		}
-	}
+        public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, Avalonia.Media.IBrush lineBrush, Avalonia.Media.IDashStyle strokeStyle, float strokeWidth)
+        {
+            Display.Instance.DrawConnectedPoints(target, lineBrush, strokeStyle, strokeWidth, SplineParam.SplinePoints, closed: false);
+            if (IsSelected)
+            {
+                Display.Instance.DrawConnectedPoints(target, target.DisplayBrush.ErrorBrush, Avalonia.Media.DashStyle.Dash, strokeWidth, SplineParam.ControlPoints, closed: false);
+            }
+        }
 
-	public override string GetInfoAsString()
-	{
-		if (SplineParam.ControlPoints.Count == 0)
-			return CustomResourceManager.GetUIMessage("Spline");
+        public override string GetInfoAsString()
+        {
+            if (SplineParam.ControlPoints.Count == 0)
+            {
+                return CustomResourceManager.GetUIMessage("Spline");
+            }
 
-		if (SplineParam.ControlPoints.Count < 4)
-		{
-			return string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision());
-		}
-		return string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("ControlPoints") + " : " + CustomResourceManager.GetUIMessage("First") + "={2} : {3} " + CustomResourceManager.GetUIMessage("Last") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={6} : {7}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints[1].X.RoundToThreePrecision(), SplineParam.ControlPoints[1].Y.RoundToThreePrecision(), SplineParam.ControlPoints[SplineParam.ControlPoints.Count - 2].X.RoundToThreePrecision(), SplineParam.ControlPoints[SplineParam.ControlPoints.Count - 2].Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision());
-	}
+            if (SplineParam.ControlPoints.Count < 4)
+            {
+                return string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision());
+            }
+            return string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("ControlPoints") + " : " + CustomResourceManager.GetUIMessage("First") + "={2} : {3} " + CustomResourceManager.GetUIMessage("Last") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={6} : {7}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints[1].X.RoundToThreePrecision(), SplineParam.ControlPoints[1].Y.RoundToThreePrecision(), SplineParam.ControlPoints[SplineParam.ControlPoints.Count - 2].X.RoundToThreePrecision(), SplineParam.ControlPoints[SplineParam.ControlPoints.Count - 2].Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision());
+        }
 
-	public override RectangleF GetRectangle()
-	{
-		return ScreenUtils.GetRect(IsSelected ? SplineParam.ControlPoints : CurvePoints);
-	}
+        public override RectangleF GetRectangle()
+        {
+            return ScreenUtils.GetRect(IsSelected ? SplineParam.ControlPoints : CurvePoints);
+        }
 
-	public override Envelope GetEnvelope()
-	{
-		return ScreenUtils.smethod_4(IsSelected ? SplineParam.ControlPoints : CurvePoints);
-	}
+        public override Envelope GetEnvelope()
+        {
+            return ScreenUtils.smethod_4(IsSelected ? SplineParam.ControlPoints : CurvePoints);
+        }
 
-	public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
-	{
-		bool flag = false;
-		if (IsSelected)
-		{
-			for (int i = 0; i < SplineParam.Points.Length - 1; i++)
-			{
-				if (LineHelper.IsPointInLine(SplineParam.Points[i], SplineParam.Points[i + 1], point, canvas.CoOrdinateSys.GetHitWidth()))
-				{
-					flag = true;
-					break;
-				}
-			}
-		}
-		if (!flag)
-		{
-			for (int j = 0; j < SplineParam.SplinePoints.Count - 1; j++)
-			{
-				if (LineHelper.IsPointInLine(SplineParam.SplinePoints[j], SplineParam.SplinePoints[j + 1], point, canvas.CoOrdinateSys.GetHitWidth()))
-				{
-					flag = true;
-					break;
-				}
-			}
-		}
-		return flag;
-	}
+        public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
+        {
+            bool flag = false;
+            if (IsSelected)
+            {
+                for (int i = 0; i < SplineParam.Points.Length - 1; i++)
+                {
+                    if (LineHelper.IsPointInLine(SplineParam.Points[i], SplineParam.Points[i + 1], point, canvas.CoOrdinateSys.GetHitWidth()))
+                    {
+                        flag = true;
+                        break;
+                    }
+                }
+            }
+            if (!flag)
+            {
+                for (int j = 0; j < SplineParam.SplinePoints.Count - 1; j++)
+                {
+                    if (LineHelper.IsPointInLine(SplineParam.SplinePoints[j], SplineParam.SplinePoints[j + 1], point, canvas.CoOrdinateSys.GetHitWidth()))
+                    {
+                        flag = true;
+                        break;
+                    }
+                }
+            }
+            return flag;
+        }
 
-	public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
-	{
-		PointToEdit = -1;
-		int num = 0;
-		while (true)
-		{
-			if (num < SplineParam.ControlPoints.Count)
-			{
-				if (CircleHelper.CircleHitPoint(SplineParam.ControlPoints[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
-				{
-					break;
-				}
-				num++;
-				continue;
-			}
-			return PointToEdit;
-		}
-		PointToEdit = num;
-		return PointToEdit;
-	}
+        public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
+        {
+            PointToEdit = -1;
+            int num = 0;
+            while (true)
+            {
+                if (num < SplineParam.ControlPoints.Count)
+                {
+                    if (CircleHelper.CircleHitPoint(SplineParam.ControlPoints[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
+                    {
+                        break;
+                    }
+                    num++;
+                    continue;
+                }
+                return PointToEdit;
+            }
+            PointToEdit = num;
+            return PointToEdit;
+        }
 
-	public override UnitPoint GetCenterPoint()
-	{
-		double num = 0.0;
-		double num2 = 0.0;
-		UnitPoint[] points = SplineParam.Points;
-		if (points.Length == 0)
-			return UnitPoint.Empty;
+        public override UnitPoint GetCenterPoint()
+        {
+            double num = 0.0;
+            double num2 = 0.0;
+            UnitPoint[] points = SplineParam.Points;
+            if (points.Length == 0)
+            {
+                return UnitPoint.Empty;
+            }
 
-		for (int i = 0; i < points.Length; i++)
-		{
-			num += points[i].X;
-			num2 += points[i].Y;
-		}
-		return new UnitPoint(num / (double)points.Length, num2 / (double)points.Length);
-	}
+            for (int i = 0; i < points.Length; i++)
+            {
+                num += points[i].X;
+                num2 += points[i].Y;
+            }
+            return new UnitPoint(num / points.Length, num2 / points.Length);
+        }
 
-	public override Entity GetDXFEntity()
-	{
-		List<PointF> list = new List<PointF>();
-		foreach (UnitPoint controlPoint in SplineParam.ControlPoints)
-		{
-			list.Add(new PointF(controlPoint.XWhole, controlPoint.YWhole));
-		}
-		return new SpLine(SplineParam.Degree, SplineParam.KnotVector.Count, SplineParam.ControlPoints.Count, SplineParam.KnotVector, list, "0", SplineParam.Weights);
-	}
+        public override Entity GetDXFEntity()
+        {
+            List<PointF> list = new();
+            foreach (UnitPoint controlPoint in SplineParam.ControlPoints)
+            {
+                list.Add(new PointF(controlPoint.XWhole, controlPoint.YWhole));
+            }
+            return new SpLine(SplineParam.Degree, SplineParam.KnotVector, list, "0", SplineParam.Weights);
+        }
 
-	public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
-	{
-		List<UnitPoint> points = CurvePoints;
-		for (int i = 0; i < points.Count; i++)
-			sr.WriteGcodeLine($"G01 X{ExportGCodeCommand.Number(points[i].XWhole)} Y{ExportGCodeCommand.Number(points[i].YWhole)}");
-	}
+        public override void GetGCodeEntity(StreamWriter sr, bool isCircle = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        {
+            List<UnitPoint> points = CurvePoints;
+            for (int i = 0; i < points.Count; i++)
+            {
+                sr.WriteGcodeLine($"G01 X{ExportGCodeCommand.Number(points[i].XWhole)} Y{ExportGCodeCommand.Number(points[i].YWhole)}");
+            }
+        }
 
-	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
-	{
-		return CurvePoints.ToArray();
-	}
+        public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
+        {
+            return CurvePoints.ToArray();
+        }
 
-	public override UnitPoint[] GetPolyLinePointsForDirection()
-	{
-		return GetPolylinePoints(isAllPoints: false);
-	}
+        public override UnitPoint[] GetPolyLinePointsForDirection()
+        {
+            return GetPolylinePoints(isAllPoints: false);
+        }
 
-	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
-	{
-		if (CurvePoints.Count == 0)
-			return UnitPoint.Empty;
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        {
+            if (CurvePoints.Count == 0)
+            {
+                return UnitPoint.Empty;
+            }
 
-		UnitPoint nearest = CurvePoints[0];
-		double distance = PointHelper.Distance(referencePoint, nearest);
-		for (int i = 1; i < CurvePoints.Count; i++)
-		{
-			double candidateDistance = PointHelper.Distance(referencePoint, CurvePoints[i]);
-			if (candidateDistance < distance)
-			{
-				nearest = CurvePoints[i];
-				distance = candidateDistance;
-			}
-		}
-		return nearest;
-	}
+            UnitPoint nearest = CurvePoints[0];
+            double distance = PointHelper.Distance(referencePoint, nearest);
+            for (int i = 1; i < CurvePoints.Count; i++)
+            {
+                double candidateDistance = PointHelper.Distance(referencePoint, CurvePoints[i]);
+                if (candidateDistance < distance)
+                {
+                    nearest = CurvePoints[i];
+                    distance = candidateDistance;
+                }
+            }
+            return nearest;
+        }
 
-	public override UnitPoint Minimum()
-	{
-		if (CurvePoints.Count == 0)
-			return UnitPoint.Empty;
+        public override UnitPoint Minimum()
+        {
+            if (CurvePoints.Count == 0)
+            {
+                return UnitPoint.Empty;
+            }
 
-		return new UnitPoint(CurvePoints.Min(point => point.XWhole), CurvePoints.Min(point => point.YWhole));
-	}
+            return new UnitPoint(CurvePoints.Min(point => point.XWhole), CurvePoints.Min(point => point.YWhole));
+        }
 
-	public override UnitPoint Maximum()
-	{
-		if (CurvePoints.Count == 0)
-			return UnitPoint.Empty;
+        public override UnitPoint Maximum()
+        {
+            if (CurvePoints.Count == 0)
+            {
+                return UnitPoint.Empty;
+            }
 
-		return new UnitPoint(CurvePoints.Max(point => point.XWhole), CurvePoints.Max(point => point.YWhole));
-	}
+            return new UnitPoint(CurvePoints.Max(point => point.XWhole), CurvePoints.Max(point => point.YWhole));
+        }
 
-	private List<UnitPoint> CurvePoints => SplineParam.SplinePoints.Count == 0 ? SplineParam.ControlPoints : SplineParam.SplinePoints;
+        private List<UnitPoint> CurvePoints => SplineParam.SplinePoints.Count == 0 ? SplineParam.ControlPoints : SplineParam.SplinePoints;
 
-	public static SplineTool GetSpline(SplineParameter splineParameter_0)
-	{
-		return new SplineTool(splineParameter_0);
-	}
+        public static SplineTool GetSpline(SplineParameter splineParameter_0)
+        {
+            return new SplineTool(splineParameter_0);
+        }
 
-	public static List<IDrawObject> GetLines(UnitPoint[] unitPoint_0)
-	{
-		List<IDrawObject> list = new List<IDrawObject>();
-		if (unitPoint_0.Length < 2)
-		{
-			return list;
-		}
-		for (int i = 1; i < unitPoint_0.Length; i++)
-		{
-			list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint_0[i - 1], unitPoint_0[i])));
-		}
-		return list;
-	}
+        public static List<IDrawObject> GetLines(UnitPoint[] unitPoint_0)
+        {
+            List<IDrawObject> list = new();
+            if (unitPoint_0.Length < 2)
+            {
+                return list;
+            }
+            for (int i = 1; i < unitPoint_0.Length; i++)
+            {
+                list.Add(ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint_0[i - 1], unitPoint_0[i])));
+            }
+            return list;
+        }
 
-	public override EntityObject GetNetDXFEntity()
-	{
-		// netDxf writes the repeated leading controls when exporting a periodic spline.
-		int wrappedControls = SplineParam.IsPeriodic ? SplineParam.Degree : 0;
-		var controlPoints = SplineParam.ControlPoints.Skip(wrappedControls)
-			.Select(point => new Vector3(point.XWhole, point.YWhole, 0));
-		var weights = SplineParam.NurbsWeights.Skip(wrappedControls);
-		var spline = new Spline(controlPoints, weights, SplineParam.NurbsKnots, (short)SplineParam.Degree, SplineParam.IsPeriodic)
-		{
-			Color = new AciColor(OperationMode.ToColorCode())
-		};
-		if (SplineParam.KnotPointTolerance > 0 && double.IsFinite(SplineParam.KnotPointTolerance))
-			spline.KnotTolerance = SplineParam.KnotPointTolerance;
-		if (SplineParam.ControlPointTolerance > 0 && double.IsFinite(SplineParam.ControlPointTolerance))
-			spline.CtrlPointTolerance = SplineParam.ControlPointTolerance;
-		return spline;
-	}
+        public override EntityObject GetNetDXFEntity()
+        {
+            // netDxf writes the repeated leading controls when exporting a periodic spline.
+            int wrappedControls = SplineParam.IsPeriodic ? SplineParam.Degree : 0;
+            IEnumerable<Vector3> controlPoints = SplineParam.ControlPoints.Skip(wrappedControls)
+                .Select(point => new Vector3(point.XWhole, point.YWhole, 0));
+            IEnumerable<double> weights = SplineParam.NurbsWeights.Skip(wrappedControls);
+            Spline spline = new(controlPoints, weights, SplineParam.NurbsKnots, (short)SplineParam.Degree, SplineParam.IsPeriodic)
+            {
+                Color = new AciColor(OperationMode.ToColorCode())
+            };
+            if (SplineParam.KnotPointTolerance > 0 && double.IsFinite(SplineParam.KnotPointTolerance))
+            {
+                spline.KnotTolerance = SplineParam.KnotPointTolerance;
+            }
 
-	public override void OnMouseUp(ICanvas canvas, UnitPoint point)
-	{
-		base.OnMouseUp(canvas, point);
-		mLastMouseDownPoint = point;
-	}
+            if (SplineParam.ControlPointTolerance > 0 && double.IsFinite(SplineParam.ControlPointTolerance))
+            {
+                spline.CtrlPointTolerance = SplineParam.ControlPointTolerance;
+            }
 
-	protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
-	{
-		List<ISnapPoint> list = new List<ISnapPoint>();
-		if (snapPointSettings.VertexSnapPointEnable)
-		{
-			if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)
-			{
-				UnitPoint[] points = ShapeParam.Points;
-				foreach (UnitPoint unitPoint_ in points)
-				{
-					list.Add(new VertextSnapPoint(canvas, this, unitPoint_));
-				}
-			}
-			else
-			{
-				list.Add(new VertextSnapPoint(canvas, this, ShapeParam.Points.First()));
-				list.Add(new VertextSnapPoint(canvas, this, ShapeParam.Points.Last()));
-			}
-		}
-		return list;
-	}
+            return spline;
+        }
 
-	protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
-	{
-		List<ISnapPoint> list = new List<ISnapPoint>();
-		UnitPoint[] points = ShapeParam.Points;
-		foreach (UnitPoint unitPoint_ in points)
-		{
-			list.Add(new VertextSnapPoint(canvas, this, unitPoint_));
-		}
-		ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
-	}
+        public override void OnMouseUp(ICanvas canvas, UnitPoint point)
+        {
+            base.OnMouseUp(canvas, point);
+            mLastMouseDownPoint = point;
+        }
 
+        protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        {
+            List<ISnapPoint> list = new();
+            if (snapPointSettings.VertexSnapPointEnable)
+            {
+                if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)
+                {
+                    UnitPoint[] points = ShapeParam.Points;
+                    foreach (UnitPoint unitPoint_ in points)
+                    {
+                        list.Add(new VertextSnapPoint(this, unitPoint_));
+                    }
+                }
+                else
+                {
+                    list.Add(new VertextSnapPoint(this, ShapeParam.Points.First()));
+                    list.Add(new VertextSnapPoint(this, ShapeParam.Points.Last()));
+                }
+            }
+            return list;
+        }
+
+        protected override void NonCalculativeSnapPoints(ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
+        {
+            List<ISnapPoint> list = new();
+            UnitPoint[] points = ShapeParam.Points;
+            foreach (UnitPoint unitPoint_ in points)
+            {
+                list.Add(new VertextSnapPoint(this, unitPoint_));
+            }
+            ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.VertexSnapPoint, list);
+        }
+
+    }
 }

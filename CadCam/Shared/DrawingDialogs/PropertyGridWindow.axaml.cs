@@ -5,80 +5,83 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Threading;
 using SteelsCAM.CadCam.Canvases;
-using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class PropertyGridWindow : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public const string All = DrawingProperties.All;
+    public partial class PropertyGridWindow : Window
+    {
+        public const string All = DrawingProperties.All;
 
-	internal DrawingProperties Form { get; }
-	public IEnumerable<IDrawObject> SelectedIDrawObjects { get => Form.SelectedIDrawObjects; set => Form.SelectedIDrawObjects = value; }
-	public Dictionary<string, DrawingItem> SelectedDrawingItem { get => Form.SelectedDrawingItem; set => Form.SelectedDrawingItem = value; }
-	public ObservableCollection<KeyValuePair<string, DrawingItem>> UpdateDrawingItems => Form.UpdateDrawingItems;
-	public CommonCanvas CurrentCanvas { get => Form.CurrentCanvas; set => Form.CurrentCanvas = value; }
-	public UcDrawingPropertyInputControlBase CurrentControl => Form.CurrentControl;
-	public bool IsHidden { get => Form.IsHidden; set => Form.IsHidden = value; }
+        internal DrawingProperties Form { get; }
+        public IEnumerable<IDrawObject> SelectedIDrawObjects { get => Form.SelectedIDrawObjects; set => Form.SelectedIDrawObjects = value; }
+        public Dictionary<string, DrawingItem> SelectedDrawingItem { get => Form.SelectedDrawingItem; set => Form.SelectedDrawingItem = value; }
+        public ObservableCollection<KeyValuePair<string, DrawingItem>> UpdateDrawingItems => Form.UpdateDrawingItems;
+        public CommonCanvas CurrentCanvas { get => Form.CurrentCanvas; set => Form.CurrentCanvas = value; }
+        public UcDrawingPropertyInputControlBase CurrentControl => Form.CurrentControl;
+        public bool IsHidden { get => Form.IsHidden; set => Form.IsHidden = value; }
 
-	public PropertyGridWindow() : this(null, null)
-	{
-	}
+        public PropertyGridWindow() : this(null, null)
+        {
+        }
 
-	public PropertyGridWindow(CadCanvas canvas, IEnumerable<IDrawObject> selection)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this, "frmpropertydialogv2");
-		Form = new DrawingProperties(canvas, selection);
-		FlowDirection = Form.FlowDirection;
-		Content = Form;
-		KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
-		Form.ShowNative = ShowNative;
-		Form.SelectPoint = Hide;
-		Form.Finished += Close;
-		Closed += (_, _) => Form.ReleasePointSelection();
-		Activated += (_, _) => IsHidden = false;
-	}
+        public PropertyGridWindow(CadCanvas canvas, IEnumerable<IDrawObject> selection)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this, "frmpropertydialogv2");
+            Form = new DrawingProperties(canvas, selection);
+            FlowDirection = Form.FlowDirection;
+            Content = Form;
+            KeyboardNavigation.SetTabNavigation(this, KeyboardNavigationMode.Cycle);
+            Form.ShowNative = ShowNative;
+            Form.SelectPoint = Hide;
+            Form.Finished += Close;
+            Closed += (_, _) => Form.ReleasePointSelection();
+            Activated += (_, _) => IsHidden = false;
+        }
 
-	internal bool ShowModal() => Form.ShowModal();
+        internal bool ShowModal() => Form.ShowModal();
 
-	private bool ShowNative()
-	{
-		if (ApplicationExtensions.BaseOwner is not { IsVisible: true } owner)
-			return false;
+        private bool ShowNative()
+        {
+            if (ApplicationExtensions.BaseOwner is not { IsVisible: true } owner)
+            {
+                return false;
+            }
 
-		DialogHelper.ShowOwnedAvaloniaDialog(owner, this, allowHide: true);
-		return Form.Accepted;
-	}
+            DialogHelper.ShowOwnedAvaloniaDialog(owner, this, allowHide: true);
+            return Form.Accepted;
+        }
 
-	protected override void OnOpened(EventArgs e)
-	{
-		base.OnOpened(e);
-		Form.Init();
-		Control focusTarget = Form.TakePointSelectionButton();
-		Dispatcher.UIThread.Post(() =>
-		{
-			if (!IsVisible)
-				return;
+        protected override void OnOpened(EventArgs e)
+        {
+            base.OnOpened(e);
+            Form.Init();
+            Control focusTarget = Form.TakePointSelectionButton();
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (!IsVisible)
+                {
+                    return;
+                }
 
-			Activate();
-			if (focusTarget != null && GetTopLevel(focusTarget) == this)
-				focusTarget.Focus(NavigationMethod.Tab);
-		}, DispatcherPriority.Input);
-	}
+                Activate();
+                if (focusTarget != null && GetTopLevel(focusTarget) == this)
+                {
+                    focusTarget.Focus(NavigationMethod.Tab);
+                }
+            }, DispatcherPriority.Input);
+        }
 
-	private void Window_KeyDown(object sender, KeyEventArgs e)
-	{
-		if (e.Key == Key.Escape)
-		{
-			e.Handled = true;
-			Close();
-		}
-	}
-
-	public void SetButtonEvents(UcButtonsControl buttons) => Form.SetButtonEvents(buttons);
-	public bool IsValid() => Form.IsValid();
-	public void UpdateAllSelectedItems() => Form.UpdateAllSelectedItems();
-	public static string FormatTextAsPerCulture(string text, int count) => DrawingProperties.FormatTextAsPerCulture(text, count);
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                Close();
+            }
+        }
+        public bool IsValid() => Form.IsValid();
+        public void UpdateAllSelectedItems() => Form.UpdateAllSelectedItems();
+    }
 }

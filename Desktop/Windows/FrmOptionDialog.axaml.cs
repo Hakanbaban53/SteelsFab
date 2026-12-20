@@ -9,123 +9,126 @@ using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.DrawingDialogs;
 
-namespace SteelsCAM.Desktop;
-
-public partial class FrmOptionDialog : Window
+namespace SteelsCAM.Desktop
 {
-	private List<EventHandler> list_0 = new List<EventHandler>();
+    public partial class FrmOptionDialog : Window
+    {
+        private List<EventHandler> list_0 = new();
 
-	private Mode mode_0;
-	internal UcOptionDialog ucOptionDialog { get; }
+        private Mode mode_0;
+        internal UcOptionDialog ucOptionDialog { get; }
 
-	public CamCanvas CamCanvas
-	{
-		get => ucOptionDialog.CamCanvas;
-		set => ucOptionDialog.CamCanvas = value;
-	}
+        public CamCanvas CamCanvas
+        {
+            get => ucOptionDialog.CamCanvas;
+            set => ucOptionDialog.CamCanvas = value;
+        }
 
-	public Mode DialogMode
-	{
-		get => mode_0;
-		set
-		{
-			mode_0 = value;
-			if (value == Mode.OptionDialog)
-				ucOptionDialog.MakeSheetOptionsDisable();
-			if (value == Mode.NewJobDialog)
-			{
-				Title = LocalizedText.Get("Wpf.mainwindow.NewJob");
-				ucOptionDialog.IsContinuous = false;
-				ucOptionDialog.IsJobPreparation = true;
-			}
-		}
-	}
+        public Mode DialogMode
+        {
+            get => mode_0;
+            set
+            {
+                mode_0 = value;
+                if (value == Mode.OptionDialog)
+                {
+                    ucOptionDialog.MakeSheetOptionsDisable();
+                }
 
-	public event EventHandler SettingsChanged
-	{
-		add
-		{
-			list_0.Add(value);
-			ucOptionDialog.SettingsChanged += value;
-		}
-		remove
-		{
-			list_0.Remove(value);
-			ucOptionDialog.SettingsChanged -= value;
-		}
-	}
+                if (value == Mode.NewJobDialog)
+                {
+                    Title = LocalizedText.Get("Wpf.mainwindow.NewJob");
+                    ucOptionDialog.IsContinuous = false;
+                    ucOptionDialog.IsJobPreparation = true;
+                }
+            }
+        }
 
-	public event EventHandler LanguageChanged;
+        public event EventHandler SettingsChanged
+        {
+            add
+            {
+                list_0.Add(value);
+                ucOptionDialog.SettingsChanged += value;
+            }
+            remove
+            {
+                list_0.Remove(value);
+                ucOptionDialog.SettingsChanged -= value;
+            }
+        }
 
-	public FrmOptionDialog() : this(new List<CommonEnums.OptionDialogTabs> { CommonEnums.OptionDialogTabs.All })
-	{
-	}
+        public event EventHandler LanguageChanged;
 
-	public FrmOptionDialog(List<CommonEnums.OptionDialogTabs> tabs, List<IPartInfo> parts = null, bool autosave = false)
-		: this(CreateOptions(tabs, parts, autosave), autosave)
-	{
-	}
+        public FrmOptionDialog() : this(new List<CommonEnums.OptionDialogTabs> { CommonEnums.OptionDialogTabs.All })
+        {
+        }
 
-	internal FrmOptionDialog(UcOptionDialog options, bool autosave, string titleKey = "Settings")
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this, "mainwindow");
-		ucOptionDialog = options;
-		options.Margin = new Thickness(7);
-		Content = options;
-		if (titleKey != "Settings")
-			Title = LocalizedText.Get("Wpf.mainwindow." + titleKey);
-		if (autosave)
-		{
-			Width = 1120;
-			Height = 720;
-			options.WorkspaceLanguageChanged += (sender, args) =>
-			{
-				DialogHelper.ApplyLocalizedResources(this, "mainwindow");
-				LanguageChanged?.Invoke(this, args);
-			};
-		}
-		options.CloseWindowHandler += Close;
-	}
+        public FrmOptionDialog(List<CommonEnums.OptionDialogTabs> tabs, List<IPartInfo> parts = null, bool autosave = false)
+            : this(CreateOptions(tabs, parts, autosave), autosave)
+        {
+        }
 
-	internal static UcOptionDialog CreateOptions(List<CommonEnums.OptionDialogTabs> tabs,
-		List<IPartInfo> parts = null, bool autosave = false)
-	{
-		var options = new UcOptionDialog();
-		options.LoadTabs(tabs);
-		if (autosave)
-			options.EnableAutosaveWorkspace();
-		if (parts != null)
-			options.LoadPartInfo(parts);
-		return options;
-	}
+        internal FrmOptionDialog(UcOptionDialog options, bool autosave, string titleKey = "Settings")
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this, "mainwindow");
+            ucOptionDialog = options;
+            options.Margin = new Thickness(7);
+            Content = options;
+            if (titleKey != "Settings")
+            {
+                Title = LocalizedText.Get("Wpf.mainwindow." + titleKey);
+            }
 
-	private void Window_KeyDown(object sender, KeyEventArgs e)
-	{
-		if (e.Key == Key.Escape)
-		{
-			e.Handled = true;
-			Close();
-		}
-	}
+            if (autosave)
+            {
+                Width = 1120;
+                Height = 720;
+                options.WorkspaceLanguageChanged += (sender, args) =>
+                {
+                    DialogHelper.ApplyLocalizedResources(this, "mainwindow");
+                    LanguageChanged?.Invoke(this, args);
+                };
+            }
+            options.CloseWindowHandler += Close;
+        }
 
-	private void method_1(object sender, WindowClosingEventArgs e)
-	{
-		if (!ucOptionDialog.FinishAutosaveWorkspace())
-		{
-			ucOptionDialog.RevertLanguageSelection();
-		}
-	}
+        internal static UcOptionDialog CreateOptions(List<CommonEnums.OptionDialogTabs> tabs,
+            List<IPartInfo> parts = null, bool autosave = false)
+        {
+            UcOptionDialog options = new();
+            options.LoadTabs(tabs);
+            if (autosave)
+            {
+                options.EnableAutosaveWorkspace();
+            }
 
-	private void Window_Closed(object sender, EventArgs e) => ucOptionDialog.Dispose();
+            if (parts != null)
+            {
+                options.LoadPartInfo(parts);
+            }
 
-	public void RemoveEventHandlers()
-	{
-		int num = list_0.Count - 1;
-		for (int num2 = num; num2 >= 0; num2--)
-		{
-			EventHandler value = list_0[num2];
-			SettingsChanged -= value;
-		}
-	}
+            return options;
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                Close();
+            }
+        }
+
+        private void method_1(object sender, WindowClosingEventArgs e)
+        {
+            if (!ucOptionDialog.FinishAutosaveWorkspace())
+            {
+                ucOptionDialog.RevertLanguageSelection();
+            }
+        }
+
+        private void Window_Closed(object sender, EventArgs e) => ucOptionDialog.Dispose();
+    }
 }

@@ -1,18 +1,19 @@
 using Avalonia.Controls;
 using SteelsCAM.CadCam;
 
-namespace SteelsCAM.Desktop;
-
-internal partial class MaterialManagementWindow : Window
+namespace SteelsCAM.Desktop
 {
-    internal MaterialManagementWindow(MaterialManagement form)
+    internal partial class MaterialManagementWindow : Window
     {
-        InitializeComponent();
-        DialogHelper.ApplyDialogResources(this);
-        Content = form;
-        Title = form.Title;
-        FlowDirection = form.FlowDirection;
-        form.Finished += Close;
-        Closed += (_, _) => form.Finished -= Close;
+        internal MaterialManagementWindow(MaterialManagement form)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            Content = form;
+            Title = form.Title;
+            FlowDirection = form.FlowDirection;
+            form.Finished += Close;
+            Closed += (_, _) => form.Finished -= Close;
+        }
     }
 }

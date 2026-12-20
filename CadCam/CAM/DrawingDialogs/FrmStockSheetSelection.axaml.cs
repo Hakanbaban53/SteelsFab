@@ -1,41 +1,42 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmStockSheetSelection : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly StockSheetSelection selection;
+    public partial class FrmStockSheetSelection : Window
+    {
+        private readonly StockSheetSelection selection;
 
-	public StockSheetInfo SelectedStockSheetInfo => selection.SelectedStockSheetInfo;
-	public bool Accepted => selection.Accepted;
+        public StockSheetInfo SelectedStockSheetInfo => selection.SelectedStockSheetInfo;
+        public bool Accepted => selection.Accepted;
 
-	public FrmStockSheetSelection()
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this, "frmstocksheetselection");
-		selection = new StockSheetSelection();
-		Content = selection;
-		FlowDirection = selection.FlowDirection;
-		selection.Finished += Close;
-		selection.ShowMessage = (message, title, buttons, icon) =>
-			DialogHelper.ShowOwnedMessageAsync(this, message, title, buttons, icon);
-		selection.EditSheet = async (sheet, creating) =>
-		{
-			var editor = new FrmStockSheetCreateModify(sheet, creating);
-			DialogHelper.FitToWorkingArea(this, editor);
-			await editor.ShowDialog(this);
-			return editor.Accepted;
-		};
-		selection.ExportStock = async (name, save) =>
-		{
-			using var dialog = new SaveFileDialogWithPreview(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.EXCEL)
-			{
-				Title = (string)Resources["ExportExcel"],
-				FileName = name,
-				InitialDirectory = Configuration.GetConfiguration().ExportDirectoryPath.Trim(),
-				SelectPathOnly = true
-			};
-			return dialog.ShowForSave(this) ? await save(dialog.GetFilePath()) : null;
-		};
-	}
+        public FrmStockSheetSelection()
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this, "frmstocksheetselection");
+            selection = new StockSheetSelection();
+            Content = selection;
+            FlowDirection = selection.FlowDirection;
+            selection.Finished += Close;
+            selection.ShowMessage = (message, title, buttons, icon) =>
+                DialogHelper.ShowOwnedMessageAsync(this, message, title, buttons, icon);
+            selection.EditSheet = async (sheet, creating) =>
+            {
+                FrmStockSheetCreateModify editor = new(sheet, creating);
+                DialogHelper.FitToWorkingArea(this, editor);
+                await editor.ShowDialog(this);
+                return editor.Accepted;
+            };
+            selection.ExportStock = async (name, save) =>
+            {
+                using SaveFileDialogWithPreview dialog = new(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.EXCEL)
+                {
+                    Title = (string)Resources["ExportExcel"],
+                    FileName = name,
+                    InitialDirectory = Configuration.GetConfiguration().ExportDirectoryPath.Trim(),
+                    SelectPathOnly = true
+                };
+                return dialog.ShowForSave(this) ? await save(dialog.GetFilePath()) : null;
+            };
+        }
+    }
 }

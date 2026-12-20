@@ -3,71 +3,82 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class DrawingInputWindow : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly DrawingInputForm form;
+    public partial class DrawingInputWindow : Window
+    {
+        private readonly DrawingInputForm form;
 
-	public object SelectedObject => form.SelectedObject;
-	internal bool Accepted => form.Accepted;
+        public object SelectedObject => form.SelectedObject;
+        internal bool Accepted => form.Accepted;
 
-	public DrawingInputWindow() : this(null, false, false)
-	{
-	}
+        public DrawingInputWindow() : this(null, false, false)
+        {
+        }
 
-	public DrawingInputWindow(object inputParameter, bool showMouseInput, bool inlineActions)
-	{
-		InitializeComponent();
-		form = new DrawingInputForm(inputParameter, showMouseInput, inlineActions);
-		Content = form;
-		FlowDirection = form.FlowDirection;
-		form.Finished += Close;
+        public DrawingInputWindow(object inputParameter, bool showMouseInput, bool inlineActions)
+        {
+            InitializeComponent();
+            form = new DrawingInputForm(inputParameter, showMouseInput, inlineActions);
+            Content = form;
+            FlowDirection = form.FlowDirection;
+            form.Finished += Close;
 
-		if (inputParameter is NewSheetInputParam sheet)
-		{
-			form.SelectStock = async () =>
-			{
-				var dialog = new FrmStockSheetSelection();
-				DialogHelper.FitToWorkingArea(this, dialog);
-				await dialog.ShowDialog(this);
-				if (dialog.Accepted)
-				{
-					sheet.SelectStock(dialog.SelectedStockSheetInfo);
-					form.Accept();
-				}
-			};
-			form.ImportSheet = async () =>
-			{
-				using var selector = new OpenFileDialogWithPreview(CommonEnums.FileExtension.DXF);
-				DialogHelper.FitToWorkingArea(this, selector);
-				await selector.ShowDialog(this);
-				if (selector.SelectedFiles.Count == 0)
-					return;
+            if (inputParameter is NewSheetInputParam sheet)
+            {
+                form.SelectStock = async () =>
+                {
+                    FrmStockSheetSelection dialog = new();
+                    DialogHelper.FitToWorkingArea(this, dialog);
+                    await dialog.ShowDialog(this);
+                    if (dialog.Accepted)
+                    {
+                        sheet.SelectStock(dialog.SelectedStockSheetInfo);
+                        form.Accept();
+                    }
+                };
+                form.ImportSheet = async () =>
+                {
+                    using OpenFileDialogWithPreview selector = new(CommonEnums.FileExtension.DXF);
+                    DialogHelper.FitToWorkingArea(this, selector);
+                    await selector.ShowDialog(this);
+                    if (selector.SelectedFiles.Count == 0)
+                    {
+                        return;
+                    }
 
-				if (sheet.TryImportDxf(selector.SelectedFiles[0]))
-					form.Accept();
-				else
-					await ImportDxfHelper.ShowFailedToLoadDXFSheetAsync(this);
-			};
-		}
-	}
+                    if (sheet.TryImportDxf(selector.SelectedFiles[0]))
+                    {
+                        form.Accept();
+                    }
+                    else
+                    {
+                        await ImportDxfHelper.ShowFailedToLoadDXFSheetAsync(this);
+                    }
+                };
+            }
+        }
 
-	protected override void OnOpened(EventArgs e)
-	{
-		base.OnOpened(e);
-		if (SelectedObject == null)
-			Close();
-		else
-			form.FocusFirstField();
-	}
+        protected override void OnOpened(EventArgs e)
+        {
+            base.OnOpened(e);
+            if (SelectedObject == null)
+            {
+                Close();
+            }
+            else
+            {
+                form.FocusFirstField();
+            }
+        }
 
-	private void Window_KeyDown(object sender, KeyEventArgs e)
-	{
-		if (e.Key == Key.Escape)
-		{
-			e.Handled = true;
-			Close();
-		}
-	}
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                Close();
+            }
+        }
+    }
 }

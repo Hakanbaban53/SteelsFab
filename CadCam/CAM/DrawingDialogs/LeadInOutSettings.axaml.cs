@@ -1,8 +1,12 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class LeadInOutSettings : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public LeadInOutSettings() => InitializeComponent();
+    public partial class LeadInOutSettings : UserControl
+    {
+        public LeadInOutSettings()
+        {
+            InitializeComponent();
+        }
+    }
 }

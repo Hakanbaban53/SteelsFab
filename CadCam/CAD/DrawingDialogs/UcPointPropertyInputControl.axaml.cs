@@ -3,25 +3,26 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam.DrawingHelperForms;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class UcPointPropertyInputControl : UcDrawingPropertyInputControlBase
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public UcPointPropertyInputControl() : this(new PointParameter())
-	{
-	}
+    public partial class UcPointPropertyInputControl : UcDrawingPropertyInputControlBase
+    {
+        public UcPointPropertyInputControl() : this(new PointParameter())
+        {
+        }
 
-	public UcPointPropertyInputControl(IShapeParameter drawingObjectParameter)
-		: base(new PointInputParam(drawingObjectParameter.CloneParameter() as PointParameter))
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "ucpointinputcontrol");
-		SetButtonEvents(ucButtonsControl);
-	}
+        public UcPointPropertyInputControl(IShapeParameter drawingObjectParameter)
+            : base(new PointInputParam(drawingObjectParameter.CloneParameter() as PointParameter))
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "ucpointinputcontrol");
+            SetButtonEvents(ucButtonsControl);
+        }
 
-	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
-	{
-		DataContext = this;
-		FocusControl(txtCenterPointX, DispatcherPriority.Render);
-	}
+        private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
+        {
+            DataContext = this;
+            FocusControl(txtCenterPointX, DispatcherPriority.Render);
+        }
+    }
 }

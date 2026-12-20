@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam;
-
-public class LineToArcOperationData
+namespace SteelsCAM.CadCam
 {
-	public List<LineTool> Lines;
+    public class LineToArcOperationData
+    {
+        public List<LineTool> Lines;
 
-	public LineToArcOperationData()
-	{
-		Lines = new List<LineTool>();
-	}
+        public LineToArcOperationData()
+        {
+            Lines = new List<LineTool>();
+        }
+    }
 }

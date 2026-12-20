@@ -5,161 +5,185 @@ using Avalonia.Media;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam;
-
-public class CamLayerGeometry : CamLayerGeometryBase
+namespace SteelsCAM.CadCam
 {
-	private HashSet<IDrawObject> hashSet_0;
+    public class CamLayerGeometry : CamLayerGeometryBase
+    {
+        private HashSet<IDrawObject> hashSet_0;
 
-	public CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
-		: base(target, canvas, icanvasLayer_0)
-	{
-		hashSet_0 = new HashSet<IDrawObject>();
-	}
+        public CamLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer icanvasLayer_0)
+            : base(target, canvas, icanvasLayer_0)
+        {
+            hashSet_0 = new HashSet<IDrawObject>();
+        }
 
-	public override void Draw()
-	{
-		CanvasRenderTarget renderTargetD2D = renderTarget;
-		float strokeWidth = renderTarget.StrokeWidth;
-		method_4(renderTargetD2D, strokeWidth);
-	}
+        public override void Draw()
+        {
+            CanvasRenderTarget renderTargetD2D = renderTarget;
+            float strokeWidth = renderTarget.StrokeWidth;
+            method_4(renderTargetD2D, strokeWidth);
+        }
 
-	internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
-	{
-		var canvas = (CamCanvas)drawingCanvas;
-		using (context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias }))
-			DrawParts(context, GetGeometrySnapshot(), canvas.ConfigurationSettings, colors, strokeWidth);
-		var pen = new Pen(colors.GetBrush(colors.DrawingColor), strokeWidth);
-		foreach (var item in hashSet_0)
-			CanvasObjectDrawing.Draw(context, item, pen);
-		CreateToolPathDrawing(canvas, colors, strokeWidth)?.Draw(context);
-		DrawAnnotations(context, canvas, colors, strokeWidth, 1f / strokeWidth);
-	}
+        internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
+        {
+            CamCanvas canvas = (CamCanvas)drawingCanvas;
+            using (context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias }))
+            {
+                DrawParts(context, GetGeometrySnapshot(), canvas.ConfigurationSettings, colors, strokeWidth);
+            }
 
-	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
-	{
-		if (objectToDelete == null)
-		{
-			return;
-		}
-		RemoveGeometry(objectToDelete);
-		hashSet_0.Remove(objectToDelete);
-	}
+            Pen pen = new(colors.GetBrush(colors.DrawingColor), strokeWidth);
+            foreach (IDrawObject item in hashSet_0)
+            {
+                CanvasObjectDrawing.Draw(context, item, pen);
+            }
 
-	public override void Clear()
-	{
-		ClearGeometry();
-		layerToDraw.ClearSelectedObjects();
-		hashSet_0 = new HashSet<IDrawObject>();
-	}
+            CreateToolPathDrawing(canvas, colors, strokeWidth)?.Draw(context);
+            DrawAnnotations(context, canvas, colors, strokeWidth, 1f / strokeWidth);
+        }
 
-	private void method_2(ICanvasLayer icanvasLayer_0)
-	{
-		icanvasLayer_0.IsDirty = false;
-		if (!icanvasLayer_0.Objects.IsNullOrEmpty())
-		{
-			method_3(icanvasLayer_0);
-		}
-	}
+        public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true)
+        {
+            if (objectToDelete == null)
+            {
+                return;
+            }
+            RemoveGeometry(objectToDelete);
+            hashSet_0.Remove(objectToDelete);
+        }
 
-	private void method_3(ICanvasLayer icanvasLayer_0)
-	{
-		foreach (IDrawObject item in icanvasLayer_0.Objects.ToList())
-		{
-			if (item is CAMShapeTool)
-			{
-				CacheGeometry((CAMShapeTool)item);
-				item.ShapeParam.SetDirty(isDirty: false);
-			}
-			else
-			{
-				hashSet_0.Add(item);
-			}
-		}
-	}
+        public override void Clear()
+        {
+            ClearGeometry();
+            layerToDraw.ClearSelectedObjects();
+            hashSet_0 = new HashSet<IDrawObject>();
+        }
 
-	private void method_4(CanvasRenderTarget renderTargetD2D_0, float float_0)
-	{
-		if (layerToDraw.IsDirty)
-		{
-			method_2(layerToDraw);
-		}
-		method_5(renderTargetD2D_0, float_0);
-		layerToDraw.IsSelectionDirty = false;
-		DrawGuideObjects();
-	}
+        private void method_2(ICanvasLayer icanvasLayer_0)
+        {
+            icanvasLayer_0.IsDirty = false;
+            if (!icanvasLayer_0.Objects.IsNullOrEmpty())
+            {
+                method_3(icanvasLayer_0);
+            }
+        }
 
-	private void method_5(CanvasRenderTarget renderTargetD2D_0, float float_0)
-	{
-		var colors = renderTargetD2D_0.DisplayBrush.DisplayColor;
-		var canvas = (CamCanvas)drawingCanvas;
-		CamGeometry.DrawLayer(renderTargetD2D_0, GetGeometrySnapshot(), float_0,
-			(context, shapes) => DrawParts(context, shapes, canvas.ConfigurationSettings, colors, float_0));
-		if (hashSet_0.Count != 0)
-			renderTargetD2D_0.DrawAvaloniaLayer(CanvasObjectDrawing.Record(hashSet_0, colors.GetBrush(colors.DrawingColor), float_0), float_0);
+        private void method_3(ICanvasLayer icanvasLayer_0)
+        {
+            foreach (IDrawObject item in icanvasLayer_0.Objects.ToList())
+            {
+                if (item is CAMShapeTool)
+                {
+                    CacheGeometry((CAMShapeTool)item);
+                    item.ShapeParam.SetDirty(isDirty: false);
+                }
+                else
+                {
+                    hashSet_0.Add(item);
+                }
+            }
+        }
 
-		canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.DrawScreen(renderTargetD2D_0, colors, float_0,
-			Configuration.GetConfiguration().LeadInOutThickness);
+        private void method_4(CanvasRenderTarget renderTargetD2D_0, float float_0)
+        {
+            if (layerToDraw.IsDirty)
+            {
+                method_2(layerToDraw);
+            }
+            method_5(renderTargetD2D_0, float_0);
+            layerToDraw.IsSelectionDirty = false;
+            DrawGuideObjects();
+        }
 
-		var annotations = new DrawingGroup();
-		using (var context = annotations.Open())
-			DrawAnnotations(context, canvas, colors, float_0, renderTargetD2D_0.Transform.M11);
-		renderTargetD2D_0.DrawAvaloniaLayer(annotations, float_0);
-	}
+        private void method_5(CanvasRenderTarget renderTargetD2D_0, float float_0)
+        {
+            DisplayColors colors = renderTargetD2D_0.DisplayBrush.DisplayColor;
+            CamCanvas canvas = (CamCanvas)drawingCanvas;
+            CamGeometry.DrawLayer(renderTargetD2D_0, GetGeometrySnapshot(), float_0,
+                (context, shapes) => DrawParts(context, shapes, canvas.ConfigurationSettings, colors, float_0));
+            if (hashSet_0.Count != 0)
+            {
+                renderTargetD2D_0.DrawAvaloniaLayer(CanvasObjectDrawing.Record(hashSet_0, colors.GetBrush(colors.DrawingColor), float_0), float_0);
+            }
 
-	internal static void DrawParts(DrawingContext context, IReadOnlyList<CamGeometry> shapes, Configuration settings,
-		DisplayColors colors, float strokeWidth)
-	{
-		var palette = new Dictionary<string, IBrush>();
-		bool screen = colors.UsesScreenColors;
-		foreach (var shape in shapes)
-		{
-			var part = shape.CamShape;
-			var fill = part.IsShadowShape || !settings.IsFillPartsWithColor
-				? null
-				: part.IsSelected && !screen
-					? colors.GetBrush(colors.SelectedObjectColor)
-					: CamGeometry.PartBrush(palette, part.DrawingFillColor);
-			shape.DrawShape(context, settings, colors, strokeWidth, screen, fill);
-		}
-		foreach (var shape in shapes)
-			shape.DrawMicroJoints(context, colors, strokeWidth);
-	}
+            canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.DrawScreen(renderTargetD2D_0, colors, float_0,
+                Configuration.GetConfiguration().LeadInOutThickness);
 
-	private static DrawingGroup CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth) =>
-		canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth, Configuration.GetConfiguration().LeadInOutThickness);
+            DrawingGroup annotations = new();
+            using (DrawingContext context = annotations.Open())
+            {
+                DrawAnnotations(context, canvas, colors, float_0, renderTargetD2D_0.Transform.M11);
+            }
 
-	private static void DrawAnnotations(DrawingContext context, CamCanvas canvas, DisplayColors colors,
-		float strokeWidth, float scale) =>
-		DrawAnnotations(context, canvas.RemnantShapes, canvas.RemanantMarkingTexts, colors, strokeWidth, scale);
+            renderTargetD2D_0.DrawAvaloniaLayer(annotations, float_0);
+        }
 
-	internal static void DrawAnnotations(DrawingContext context, IEnumerable<RemnantTool> remnants,
-		IEnumerable<TextMarkTool> markings, DisplayColors colors, float strokeWidth, float scale)
-	{
-		if (remnants != null)
-		{
-			foreach (var remnant in remnants)
-				remnant?.DrawOverview(context, colors, strokeWidth, scale);
-		}
-		if (markings == null)
-			return;
-		try
-		{
-			var pen = new Pen(colors.GetBrush(colors.MarkingColor), strokeWidth);
-			foreach (var mark in markings)
-			{
-				if (mark == null)
-					continue;
-				foreach (var outline in mark.TextMarkToolParam.TextMarkCloseShapes)
-				{
-					if (CanvasContour.CreateGeometry(outline.CloseShapeParam.DrawingObjects) is { } geometry)
-						context.DrawGeometry(null, pen, geometry);
-				}
-			}
-		}
-		catch (Exception exception)
-		{
-			ExceptionHelper.LogError(exception);
-		}
-	}
+        internal static void DrawParts(DrawingContext context, IReadOnlyList<CamGeometry> shapes, Configuration settings,
+            DisplayColors colors, float strokeWidth)
+        {
+            Dictionary<string, IBrush> palette = new();
+            bool screen = colors.UsesScreenColors;
+            foreach (CamGeometry shape in shapes)
+            {
+                CAMShapeTool part = shape.CamShape;
+                IBrush fill = part.IsShadowShape || !settings.IsFillPartsWithColor
+                    ? null
+                    : part.IsSelected && !screen
+                        ? colors.GetBrush(colors.SelectedObjectColor)
+                        : CamGeometry.PartBrush(palette, part.DrawingFillColor);
+                shape.DrawShape(context, settings, colors, strokeWidth, screen, fill);
+            }
+            foreach (CamGeometry shape in shapes)
+            {
+                shape.DrawMicroJoints(context, colors, strokeWidth);
+            }
+        }
+
+        private static DrawingGroup CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth) =>
+            canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth, Configuration.GetConfiguration().LeadInOutThickness);
+
+        private static void DrawAnnotations(DrawingContext context, CamCanvas canvas, DisplayColors colors,
+            float strokeWidth, float scale) =>
+            DrawAnnotations(context, canvas.RemnantShapes, canvas.RemanantMarkingTexts, colors, strokeWidth, scale);
+
+        internal static void DrawAnnotations(DrawingContext context, IEnumerable<RemnantTool> remnants,
+            IEnumerable<TextMarkTool> markings, DisplayColors colors, float strokeWidth, float scale)
+        {
+            if (remnants != null)
+            {
+                foreach (RemnantTool remnant in remnants)
+                {
+                    remnant?.DrawOverview(context, colors, strokeWidth, scale);
+                }
+            }
+            if (markings == null)
+            {
+                return;
+            }
+
+            try
+            {
+                Pen pen = new(colors.GetBrush(colors.MarkingColor), strokeWidth);
+                foreach (TextMarkTool mark in markings)
+                {
+                    if (mark == null)
+                    {
+                        continue;
+                    }
+
+                    foreach (CloseShapeTool outline in mark.TextMarkToolParam.TextMarkCloseShapes)
+                    {
+                        if (CanvasContour.CreateGeometry(outline.CloseShapeParam.DrawingObjects) is { } geometry)
+                        {
+                            context.DrawGeometry(null, pen, geometry);
+                        }
+                    }
+                }
+            }
+            catch (Exception exception)
+            {
+                ExceptionHelper.LogError(exception);
+            }
+        }
+    }
 }

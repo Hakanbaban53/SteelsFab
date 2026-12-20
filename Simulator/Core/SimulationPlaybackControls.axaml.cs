@@ -1,8 +1,12 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.Simulator;
-
-public partial class SimulationPlaybackControls : UserControl
+namespace SteelsCAM.Simulator
 {
-	public SimulationPlaybackControls() => InitializeComponent();
+    public partial class SimulationPlaybackControls : UserControl
+    {
+        public SimulationPlaybackControls()
+        {
+            InitializeComponent();
+        }
+    }
 }

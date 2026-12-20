@@ -1,27 +1,28 @@
 using System.Threading;
 using SteelsCAM.DrawingGeometry;
 
-namespace SteelsCAM.CadCam;
-
-public interface ICanvas
+namespace SteelsCAM.CadCam
 {
-	CommonEnums.CanvasType Type { get; }
+    public interface ICanvas
+    {
+        CommonEnums.CanvasType Type { get; }
 
-	CommonEnums.eCommandType CommandType { get; }
+        CommonEnums.eCommandType CommandType { get; }
 
-	CoOrdinateHelper CoOrdinateSys { get; }
+        CoOrdinateHelper CoOrdinateSys { get; }
 
-	IModel DataModel { get; }
+        IModel DataModel { get; }
 
-	RectangleF CanvasRect { get; }
+        RectangleF CanvasRect { get; }
 
-	Configuration ConfigurationSettings { get; }
+        Configuration ConfigurationSettings { get; }
 
-	RectangleF ViewPort { get; set; }
+        RectangleF ViewPort { get; set; }
 
-	CancellationToken CancellationToken { get; set; }
+        CancellationToken CancellationToken { get; set; }
 
-	int CommandTypeToIgnore();
+        int CommandTypeToIgnore();
 
-	void UpdateConfiguration();
+        void UpdateConfiguration();
+    }
 }

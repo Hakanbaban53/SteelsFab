@@ -3,84 +3,80 @@ using System.Collections.Generic;
 using System.Linq;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-[ProtoContract]
-public class UsedPortionTool : CAMShapeTool, IStaticObject
+namespace SteelsCAM.CadCam
 {
-	[ProtoMember(1, AsReference = true)]
-	public List<IDrawObject> UsedIDrawObjs { get; set; }
+    [Serializable]
+    [ProtoContract]
+    public class UsedPortionTool : CAMShapeTool, IStaticObject
+    {
+        [ProtoMember(1, AsReference = true)]
+        public List<IDrawObject> UsedIDrawObjs { get; set; }
 
-	[ProtoMember(2)]
-	public new bool IsSelected { get; set; }
+        [ProtoMember(2)]
+        public new bool IsSelected { get; set; }
 
-	public UsedPortionTool()
-	{
-		DrawingFillColor = Avalonia.Media.Colors.LightGray.ToString("X", null);
-		ShapeParam = new CAMShapeParameter();
-		UniqueID = GenerateNewID("UsedPortion");
-		UsedIDrawObjs = new List<IDrawObject>();
-		IsSelected = false;
-	}
+        public UsedPortionTool()
+        {
+            DrawingFillColor = Avalonia.Media.Colors.LightGray.ToString("X", null);
+            ShapeParam = new CAMShapeParameter();
+            UniqueID = GenerateNewID("UsedPortion");
+            UsedIDrawObjs = new List<IDrawObject>();
+            IsSelected = false;
+        }
 
-	public override void Move(UnitPoint offSet)
-	{
-		UsedIDrawObjs.ForEach((IDrawObject idrawObject_0) =>
-		{
-			idrawObject_0.Move(offSet);
-		});
-		base.Move(offSet);
-	}
+        public override void Move(UnitPoint offSet)
+        {
+            UsedIDrawObjs.ForEach((IDrawObject idrawObject_0) =>
+            {
+                idrawObject_0.Move(offSet);
+            });
+            base.Move(offSet);
+        }
 
-	public override void RotateShape(double degree, UnitPoint referencePoint)
-	{
-		base.RotateShape(degree, referencePoint);
-	}
+        public override void RotateShape(double degree, UnitPoint referencePoint)
+        {
+            base.RotateShape(degree, referencePoint);
+        }
 
-	public new void UpdateShapeLocation()
-	{
-		Update();
-	}
+        public new void UpdateShapeLocation()
+        {
+            Update();
+        }
 
-	public new void UpdateMeasurements()
-	{
-		Update();
-	}
+        public new void UpdateMeasurements()
+        {
+            Update();
+        }
 
-	public new void UpdateMeasurementsAndLocation()
-	{
-		Update();
-	}
+        public new void UpdateMeasurementsAndLocation()
+        {
+            Update();
+        }
 
-	public new void UpdateLocation()
-	{
-		Update();
-	}
+        private void Update()
+        {
+            base.UpdateMeasurementsAndLocation();
+            CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
+        }
 
-	private void Update()
-	{
-		base.UpdateMeasurementsAndLocation();
-		CAMShapeParam.ClosedShapeOuterLayer.InvalidateContourRegion();
-	}
+        protected override IDrawObject CloneMembers()
+        {
+            UsedPortionTool usedPortionTool_0 = new();
+            usedPortionTool_0.UsedIDrawObjs = UsedIDrawObjs.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
+            usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = (CloseShapeTool)CAMShapeParam.ClosedShapeOuterLayer.Clone();
+            usedPortionTool_0.ShowNodePoint = ShowNodePoint;
+            usedPortionTool_0.Data = Data;
+            usedPortionTool_0.ShapeName = ShapeName;
+            usedPortionTool_0.UniqueID = GenerateNewID("UsedPortion");
+            usedPortionTool_0.OperationMode = OperationMode;
+            usedPortionTool_0.GroupId = GroupId;
+            usedPortionTool_0.Rotation = Rotation;
+            usedPortionTool_0.RotationAngle = RotationAngle;
+            usedPortionTool_0.DrawingFillColor = DrawingFillColor;
+            usedPortionTool_0.DrawingOffset = DrawingOffset;
+            usedPortionTool_0.Id = Id;
+            return usedPortionTool_0;
+        }
 
-	protected override IDrawObject CloneMembers()
-	{
-		UsedPortionTool usedPortionTool_0 = new UsedPortionTool();
-		usedPortionTool_0.UsedIDrawObjs = UsedIDrawObjs.Select((IDrawObject idrawObject_0) => idrawObject_0.Clone()).ToList();
-		usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = (CloseShapeTool)CAMShapeParam.ClosedShapeOuterLayer.Clone();
-		usedPortionTool_0.ShowNodePoint = ShowNodePoint;
-		usedPortionTool_0.Data = Data;
-		usedPortionTool_0.ShapeName = ShapeName;
-		usedPortionTool_0.UniqueID = GenerateNewID("UsedPortion");
-		usedPortionTool_0.OperationMode = OperationMode;
-		usedPortionTool_0.GroupId = GroupId;
-		usedPortionTool_0.Rotation = Rotation;
-		usedPortionTool_0.RotationAngle = RotationAngle;
-		usedPortionTool_0.DrawingFillColor = DrawingFillColor;
-		usedPortionTool_0.DrawingOffset = DrawingOffset;
-		usedPortionTool_0.Id = Id;
-		return usedPortionTool_0;
-	}
-
+    }
 }

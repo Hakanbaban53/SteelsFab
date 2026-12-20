@@ -4,28 +4,29 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-internal partial class CamShapeError : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	internal string Title => (string)Resources["Title"];
-	internal bool EditInCad { get; private set; }
-	internal event Action Finished;
+    internal partial class CamShapeError : UserControl
+    {
+        internal string Title => (string)Resources["Title"];
+        internal bool EditInCad { get; private set; }
+        internal event Action Finished;
 
-	public CamShapeError()
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "frmcamshapeerrordialog");
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-	}
+        public CamShapeError()
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "frmcamshapeerrordialog");
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        }
 
-	internal void FocusCancel() => btnNo.Focus();
+        internal void FocusCancel() => btnNo.Focus();
 
-	private void btnNo_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnNo_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
 
-	private void btnYes_Click(object sender, RoutedEventArgs e)
-	{
-		EditInCad = true;
-		Finished?.Invoke();
-	}
+        private void btnYes_Click(object sender, RoutedEventArgs e)
+        {
+            EditInCad = true;
+            Finished?.Invoke();
+        }
+    }
 }

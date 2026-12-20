@@ -7,40 +7,47 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.Canvases;
+using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam;
-
-public class OverrideCursor : IDisposable
+namespace SteelsCAM.CadCam
 {
-	private readonly List<IDisposable> cursorValues = new();
-	private Cursor cursor;
+    public class OverrideCursor : IDisposable
+    {
+        private readonly List<IDisposable> cursorValues = new();
+        private Cursor cursor;
 
-	public OverrideCursor(CommonCanvas canvas, StandardCursorType type = StandardCursorType.Wait)
-	{
-		Dispatcher.UIThread.Invoke(() =>
-		{
-			var window = canvas.GetOwnerWindow() ?? ApplicationExtensions.BaseOwner;
-			if (window == null)
-				return;
+        public OverrideCursor(CommonCanvas canvas, StandardCursorType type = StandardCursorType.Wait)
+        {
+            Dispatcher.UIThread.Invoke(() =>
+            {
+                Window window = canvas.GetOwnerWindow() ?? ApplicationExtensions.BaseOwner;
+                if (window == null)
+                {
+                    return;
+                }
 
-			cursor = new Cursor(type);
-			cursorValues.Add(window.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
-			foreach (var surface in window.GetVisualDescendants().OfType<DrawingCanvasSurface>())
-			{
-				cursorValues.Add(surface.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
-			}
-		});
-	}
+                cursor = new Cursor(type);
+                cursorValues.Add(window.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
+                foreach (DrawingCanvasSurface surface in window.GetVisualDescendants().OfType<DrawingCanvasSurface>())
+                {
+                    cursorValues.Add(surface.SetValue(InputElement.CursorProperty, cursor, BindingPriority.Animation));
+                }
+            });
+        }
 
-	public void Dispose()
-	{
-		Dispatcher.UIThread.Invoke(() =>
-		{
-			foreach (var value in cursorValues)
-				value.Dispose();
-			cursorValues.Clear();
-			cursor?.Dispose();
-			cursor = null;
-		});
-	}
+        public void Dispose()
+        {
+            Dispatcher.UIThread.Invoke(() =>
+            {
+                foreach (IDisposable value in cursorValues)
+                {
+                    value.Dispose();
+                }
+
+                cursorValues.Clear();
+                cursor?.Dispose();
+                cursor = null;
+            });
+        }
+    }
 }

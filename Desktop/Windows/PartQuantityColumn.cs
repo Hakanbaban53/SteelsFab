@@ -1,14 +1,15 @@
 using Avalonia.Controls;
 using Avalonia.Input.TextInput;
 
-namespace SteelsCAM.Desktop;
-
-internal sealed class PartQuantityColumn : DataGridTextColumn
+namespace SteelsCAM.Desktop
 {
-	protected override Control GenerateEditingElementDirect(DataGridCell cell, object dataItem)
-	{
-		var editor = base.GenerateEditingElementDirect(cell, dataItem);
-		TextInputOptions.SetContentType(editor, TextInputContentType.Number);
-		return editor;
-	}
+    internal sealed class PartQuantityColumn : DataGridTextColumn
+    {
+        protected override Control GenerateEditingElementDirect(DataGridCell cell, object dataItem)
+        {
+            Control editor = base.GenerateEditingElementDirect(cell, dataItem);
+            TextInputOptions.SetContentType(editor, TextInputContentType.Number);
+            return editor;
+        }
+    }
 }

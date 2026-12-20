@@ -23,243 +23,267 @@ using SteelsCAM.DrawingGeometry;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.Desktop;
-
-public partial class StandardPartGallery : UserControl
+namespace SteelsCAM.Desktop
 {
-	private readonly List<AddPartDataGrid> addedParts = new();
-	private readonly StandardPartWindowMode mode;
-	internal IReadOnlyList<AddPartDataGrid> AddedParts => addedParts;
+    public partial class StandardPartGallery : UserControl
+    {
+        private readonly List<AddPartDataGrid> addedParts = new();
+        private readonly StandardPartWindowMode mode;
+        internal IReadOnlyList<AddPartDataGrid> AddedParts => addedParts;
 
-	public CommonCanvas CurrentCanvas { get; set; }
-	internal string Title => (string)Resources["StandardPartsGallery"];
-	internal Func<AddStandardPart, Task> PresentEditor { get; set; }
-	internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task> PresentMessage { get; set; }
-	internal event Action Finished;
-	private bool editing;
+        public CommonCanvas CurrentCanvas { get; set; }
+        internal string Title => (string)Resources["StandardPartsGallery"];
+        internal Func<AddStandardPart, Task> PresentEditor { get; set; }
+        internal Func<string, string, MessageBoxButtons, MessageBoxIcon, Task> PresentMessage { get; set; }
+        internal event Action Finished;
+        private bool editing;
 
-	public StandardPartGallery() : this(StandardPartWindowMode.CAD)
-	{
-	}
+        public StandardPartGallery() : this(StandardPartWindowMode.CAD)
+        {
+        }
 
-	public StandardPartGallery(StandardPartWindowMode mode)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "addstandardpart");
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		this.mode = mode;
-		LoadCards();
-		PresentEditor = editor =>
-		{
-			editor.ShowMessage = (message, title, buttons, icon) => ShowPartMessage(editor, message, title, buttons, icon);
-			return ShowPartWindow((Window)TopLevel.GetTopLevel(this), editor, editor.Title,
-				new Size(808, 596), canResize: false, close => editor.Finished += close);
-		};
-		PresentMessage = (message, title, buttons, icon) => ShowPartMessage(this, message, title, buttons, icon);
-	}
+        public StandardPartGallery(StandardPartWindowMode mode)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "addstandardpart");
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            this.mode = mode;
+            LoadCards();
+            PresentEditor = editor =>
+            {
+                editor.ShowMessage = (message, title, buttons, icon) => ShowPartMessage(editor, message, title, buttons, icon);
+                return ShowPartWindow((Window)TopLevel.GetTopLevel(this), editor, editor.Title,
+                    new Size(808, 596), canResize: false, close => editor.Finished += close);
+            };
+            PresentMessage = (message, title, buttons, icon) => ShowPartMessage(this, message, title, buttons, icon);
+        }
 
-	private static async Task ShowPartMessage(Control view, string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
-	{
-		var owner = (Window)TopLevel.GetTopLevel(view);
-		var dialog = new FrmMessageBoxExtended(message, title, buttons, icon);
-		DialogHelper.FitToWorkingArea(owner, dialog);
-		await dialog.ShowDialog(owner);
-	}
+        private static async Task ShowPartMessage(Control view, string message, string title, MessageBoxButtons buttons, MessageBoxIcon icon)
+        {
+            Window owner = (Window)TopLevel.GetTopLevel(view);
+            FrmMessageBoxExtended dialog = new(message, title, buttons, icon);
+            DialogHelper.FitToWorkingArea(owner, dialog);
+            await dialog.ShowDialog(owner);
+        }
 
-	internal Task ShowInWindow(Window owner) =>
-		ShowPartWindow(owner, this, Title, new Size(840, 630), canResize: true, close => Finished += close);
+        internal Task ShowInWindow(Window owner) =>
+            ShowPartWindow(owner, this, Title, new Size(840, 630), canResize: true, close => Finished += close);
 
-	private static async Task ShowPartWindow(Window owner, Control view, string title, Size size, bool canResize,
-		Action<Action> subscribeToFinish)
-	{
-		var window = new Window
-		{
-			Title = title, Width = size.Width, Height = size.Height, MinWidth = 344, MinHeight = 280,
-			WindowStartupLocation = WindowStartupLocation.CenterOwner, ShowInTaskbar = false,
-			CanResize = canResize, CanMinimize = !canResize, FlowDirection = view.FlowDirection, Content = view,
-			[!BackgroundProperty] = new DynamicResourceExtension("ThemeWindow"),
-			[!ForegroundProperty] = new DynamicResourceExtension("ThemeText")
-		};
-		using var icon = AssetLoader.Open(new Uri("avares://SteelsCAM/Assets/app.ico"));
-		window.Icon = new WindowIcon(icon);
-		DialogHelper.ApplyDialogResources(window);
-		subscribeToFinish(window.Close);
-		DialogHelper.FitToWorkingArea(owner, window);
-		await window.ShowDialog(owner);
-	}
+        private static async Task ShowPartWindow(Window owner, Control view, string title, Size size, bool canResize,
+            Action<Action> subscribeToFinish)
+        {
+            Window window = new()
+            {
+                Title = title,
+                Width = size.Width,
+                Height = size.Height,
+                MinWidth = 344,
+                MinHeight = 280,
+                WindowStartupLocation = WindowStartupLocation.CenterOwner,
+                ShowInTaskbar = false,
+                CanResize = canResize,
+                CanMinimize = !canResize,
+                FlowDirection = view.FlowDirection,
+                Content = view,
+                [!BackgroundProperty] = new DynamicResourceExtension("ThemeWindow"),
+                [!ForegroundProperty] = new DynamicResourceExtension("ThemeText")
+            };
+            using Stream icon = AssetLoader.Open(new Uri("avares://SteelsCAM/Assets/app.ico"));
+            window.Icon = new WindowIcon(icon);
+            DialogHelper.ApplyDialogResources(window);
+            subscribeToFinish(window.Close);
+            DialogHelper.FitToWorkingArea(owner, window);
+            await window.ShowDialog(owner);
+        }
 
-	private void LoadCards()
-	{
-		if (OperatingSystem.IsAndroid())
-			InstallBundledParts();
+        private void LoadCards()
+        {
+            if (OperatingSystem.IsAndroid())
+            {
+                InstallBundledParts();
+            }
 
-		Configuration configuration = Configuration.GetConfiguration();
-		string units = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "INCH" : "MM";
-		string directory = Path.Combine(StandardPartLibHelper.Stdpartpath, units);
-		foreach (string file in StandardPartLibHelper.EnumeratePartFiles(directory).OrderBy(GetPartNumber))
-		{
-			var card = new UcStandardPartInfo(file) { Focusable = true };
-			card.Tapped += CardTapped;
-			card.KeyDown += CardKeyDown;
-			mainPanel.Children.Add(card);
-		}
-	}
+            Configuration configuration = Configuration.GetConfiguration();
+            string units = configuration.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "INCH" : "MM";
+            string directory = Path.Combine(StandardPartLibHelper.Stdpartpath, units);
+            foreach (string file in StandardPartLibHelper.EnumeratePartFiles(directory).OrderBy(GetPartNumber))
+            {
+                UcStandardPartInfo card = new(file) { Focusable = true };
+                card.Tapped += CardTapped;
+                card.KeyDown += CardKeyDown;
+                mainPanel.Children.Add(card);
+            }
+        }
 
-	private static void InstallBundledParts()
-	{
-		var root = new Uri("avares://SteelsCAM/StandardParts/");
-		foreach (var asset in AssetLoader.GetAssets(root, null))
-		{
-			string relativePath = Uri.UnescapeDataString(asset.AbsolutePath[root.AbsolutePath.Length..]);
-			string path = Path.Combine(ApplicationPaths.StandardPartsDirectory, relativePath);
-			if (File.Exists(path))
-				continue;
+        private static void InstallBundledParts()
+        {
+            Uri root = new("avares://SteelsCAM/StandardParts/");
+            foreach (Uri asset in AssetLoader.GetAssets(root, null))
+            {
+                string relativePath = Uri.UnescapeDataString(asset.AbsolutePath[root.AbsolutePath.Length..]);
+                string path = Path.Combine(ApplicationPaths.StandardPartsDirectory, relativePath);
+                if (File.Exists(path))
+                {
+                    continue;
+                }
 
-			Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-			string temporaryPath = path + ".tmp";
-			using (var source = AssetLoader.Open(asset))
-			using (var destination = File.Create(temporaryPath))
-				source.CopyTo(destination);
-			File.Move(temporaryPath, path);
-		}
-	}
+                Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+                string temporaryPath = path + ".tmp";
+                using (Stream source = AssetLoader.Open(asset))
+                using (FileStream destination = File.Create(temporaryPath))
+                {
+                    source.CopyTo(destination);
+                }
 
-	private static int GetPartNumber(string file)
-	{
-		string name = Path.GetFileNameWithoutExtension(file).ToLowerInvariant().Replace("shape", " ");
-		return int.TryParse(name.Trim(), out int result) ? result : 0;
-	}
+                File.Move(temporaryPath, path);
+            }
+        }
 
-	private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private static int GetPartNumber(string file)
+        {
+            string name = Path.GetFileNameWithoutExtension(file).ToLowerInvariant().Replace("shape", " ");
+            return int.TryParse(name.Trim(), out int result) ? result : 0;
+        }
 
-	private async void CardTapped(object sender, TappedEventArgs e)
-	{
-		var card = (UcStandardPartInfo)sender;
-		card.Focus(NavigationMethod.Pointer);
-		await EditPart(card);
-	}
+        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
 
-	private async void CardKeyDown(object sender, KeyEventArgs e)
-	{
-		if (e.Key is not (Key.Enter or Key.Space))
-			return;
+        private async void CardTapped(object sender, TappedEventArgs e)
+        {
+            UcStandardPartInfo card = (UcStandardPartInfo)sender;
+            card.Focus(NavigationMethod.Pointer);
+            await EditPart(card);
+        }
 
-		e.Handled = true;
-		await EditPart((UcStandardPartInfo)sender);
-	}
+        private async void CardKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key is not (Key.Enter or Key.Space))
+            {
+                return;
+            }
 
-	private async Task EditPart(UcStandardPartInfo card)
-	{
-		if (editing)
-			return;
+            e.Handled = true;
+            await EditPart((UcStandardPartInfo)sender);
+        }
 
-		editing = true;
-		foreach (UcStandardPartInfo child in mainPanel.Children)
-			child.Classes.Set("selected", ReferenceEquals(child, card));
+        private async Task EditPart(UcStandardPartInfo card)
+        {
+            if (editing)
+            {
+                return;
+            }
 
-		CurrentCanvas.SetStatusBarMessage(CurrentCanvas.GetStatusBarMessage("SHAPELIBRARY"), CurrentCanvas.GetStatusBarMessage("INPUT_THE_DIMENSION"));
-		AddStandardPart editor = null;
-		bool submitted = false;
-		try
-		{
-			editor = new AddStandardPart(card.FilePath) { ShowMessage = PresentMessage };
-			await PresentEditor(editor);
-			if (editor.AddedPartPath is { } path && this.IsAttachedToVisualTree())
-			{
-				await AddPart(path);
-				submitted = true;
-			}
-		}
-		catch (Exception error)
-		{
-			ExceptionHelper.LogError(error);
-		}
-		finally
-		{
-			editing = false;
-			editor?.DisposeResources();
-			CurrentCanvas?.SetStatusBarMessage(CurrentCanvas.GetStatusBarMessage("SHAPELIBRARY"), CurrentCanvas.GetStatusBarMessage("SELECT_SHAPE"));
-		}
-		if (submitted && this.IsAttachedToVisualTree())
-			Finished?.Invoke();
-	}
+            editing = true;
+            foreach (UcStandardPartInfo child in mainPanel.Children)
+            {
+                child.Classes.Set("selected", ReferenceEquals(child, card));
+            }
 
-	private async Task AddPart(string path)
-	{
-		try
-		{
-			CAMShapeTool shape = ReadPartShape(path);
-			if (shape.CAMShapeParam.ClosedShapeOuterLayer == null)
-			{
-				return;
-			}
-			CAMShapeTool offset = null;
-			if (mode == StandardPartWindowMode.CAM)
-			{
-				double double_ = Configuration.GetConfiguration().CuttingOffset / 2.0;
-				offset = (CAMShapeTool)shape.Offset(double_, bool_0: false, bool_1: true);
-				if (offset == null)
-				{
-					await PresentMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
-						CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok,
-						MessageBoxIcon.None);
-					return;
-				}
-				offset.Data = path;
-			}
-			shape.IsSelected = false;
-			SizeF size = shape.GetBoundingRectWOThreshold().Size;
-			var part = new AddPartDataGrid
-			{
-				DrawingShapes = [shape],
-				ShapeName = Path.GetFileNameWithoutExtension(path),
-				FilePath = path,
-				Quantity = 1,
-				Height = size.Height.Round(3),
-				Width = size.Width.Round(3),
-				DrawingFillColor = ShapeHelper.CreateRandomColor(),
-				Notes = new ExtraInfo()
-			};
-			shape.DrawingFillColor = part.DrawingFillColor;
-			if (offset != null)
-			{
-				offset.DrawingFillColor = shape.DrawingFillColor;
-				part.OffsetDrawingShapes.Add(offset);
-			}
-			addedParts.Add(part);
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
-	}
+            CurrentCanvas.SetStatusBarMessage(CurrentCanvas.GetStatusBarMessage("SHAPELIBRARY"), CurrentCanvas.GetStatusBarMessage("INPUT_THE_DIMENSION"));
+            AddStandardPart editor = null;
+            bool submitted = false;
+            try
+            {
+                editor = new AddStandardPart(card.FilePath) { ShowMessage = PresentMessage };
+                await PresentEditor(editor);
+                if (editor.AddedPartPath is { } path && this.IsAttachedToVisualTree())
+                {
+                    await AddPart(path);
+                    submitted = true;
+                }
+            }
+            catch (Exception error)
+            {
+                ExceptionHelper.LogError(error);
+            }
+            finally
+            {
+                editing = false;
+                editor?.DisposeResources();
+                CurrentCanvas?.SetStatusBarMessage(CurrentCanvas.GetStatusBarMessage("SHAPELIBRARY"), CurrentCanvas.GetStatusBarMessage("SELECT_SHAPE"));
+            }
+            if (submitted && this.IsAttachedToVisualTree())
+            {
+                Finished?.Invoke();
+            }
+        }
 
-	private static CAMShapeTool ReadPartShape(string path)
-	{
-		List<IDrawObject> list = StaticCanvas.OpenFile(path);
-		list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
-		for (int num = 0; num < list.Count; num++)
-		{
-			IDrawObject drawObject = list[num];
-			if (drawObject.ObjectType == CommonEnums.eShape.Rectangle)
-			{
-				list[num] = drawObject.GetPolyLine();
-			}
-		}
-		list = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list, bool_0: false);
-		return new CAMShapeTool(list);
-	}
+        private async Task AddPart(string path)
+        {
+            try
+            {
+                CAMShapeTool shape = ReadPartShape(path);
+                if (shape.CAMShapeParam.ClosedShapeOuterLayer == null)
+                {
+                    return;
+                }
+                CAMShapeTool offset = null;
+                if (mode == StandardPartWindowMode.CAM)
+                {
+                    double double_ = Configuration.GetConfiguration().CuttingOffset / 2.0;
+                    offset = shape.Offset(double_, bool_0: false, bool_1: true);
+                    if (offset == null)
+                    {
+                        await PresentMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"),
+                            CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok,
+                            MessageBoxIcon.None);
+                        return;
+                    }
+                    offset.Data = path;
+                }
+                shape.IsSelected = false;
+                SizeF size = shape.GetBoundingRectWOThreshold().Size;
+                AddPartDataGrid part = new()
+                {
+                    DrawingShapes = [shape],
+                    ShapeName = Path.GetFileNameWithoutExtension(path),
+                    FilePath = path,
+                    Quantity = 1,
+                    Height = size.Height.Round(3),
+                    Width = size.Width.Round(3),
+                    DrawingFillColor = ShapeHelper.CreateRandomColor(),
+                    Notes = new ExtraInfo()
+                };
+                shape.DrawingFillColor = part.DrawingFillColor;
+                if (offset != null)
+                {
+                    offset.DrawingFillColor = shape.DrawingFillColor;
+                    part.OffsetDrawingShapes.Add(offset);
+                }
+                addedParts.Add(part);
+            }
+            catch (Exception exception_)
+            {
+                ExceptionHelper.LogError(exception_);
+            }
+        }
 
-	public void DisposeResources()
-	{
-		foreach (UcStandardPartInfo card in mainPanel.Children)
-		{
-			card.Tapped -= CardTapped;
-			card.KeyDown -= CardKeyDown;
-			card.DisposeResources();
-		}
-		mainPanel.Children.Clear();
-		addedParts.Clear();
-		CurrentCanvas = null;
-	}
+        private static CAMShapeTool ReadPartShape(string path)
+        {
+            List<IDrawObject> list = StaticCanvas.OpenFile(path);
+            list.RemoveAll((IDrawObject idrawObject_0) => idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
+            for (int num = 0; num < list.Count; num++)
+            {
+                IDrawObject drawObject = list[num];
+                if (drawObject.ObjectType == CommonEnums.eShape.Rectangle)
+                {
+                    list[num] = drawObject.GetPolyLine();
+                }
+            }
+            list = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list, bool_0: false);
+            return new CAMShapeTool(list);
+        }
+
+        public void DisposeResources()
+        {
+            foreach (UcStandardPartInfo card in mainPanel.Children)
+            {
+                card.Tapped -= CardTapped;
+                card.KeyDown -= CardKeyDown;
+                card.DisposeResources();
+            }
+            mainPanel.Children.Clear();
+            addedParts.Clear();
+            CurrentCanvas = null;
+        }
+    }
 }

@@ -5,83 +5,84 @@ using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Rendering;
 using Xunit;
 
-namespace SteelsCAM.Tests;
-
-public sealed class AppearanceProfileTests
+namespace SteelsCAM.Tests
 {
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public void DrawingColorsRoundTripWithExistingProfileFields(bool legacy)
+    public sealed class AppearanceProfileTests
     {
-        var directory = Directory.CreateTempSubdirectory("steelscam-drawing-colors-");
-        try
+        [Theory]
+        [InlineData(true)]
+        [InlineData(false)]
+        public void DrawingColorsRoundTripWithExistingProfileFields(bool legacy)
         {
-            string path = Path.Combine(directory.FullName, "AppConfigSetting.xml");
-            var oldSettings = new LegacyDrawingColors
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-drawing-colors-");
+            try
             {
-                Background = "Snow",
-                Drawing = "#80123456"
-            };
-            if (legacy)
-            {
-                using var output = File.Create(path);
-                output.Write("PB"u8);
-                Serializer.Serialize(output, oldSettings);
+                string path = Path.Combine(directory.FullName, "AppConfigSetting.xml");
+                LegacyDrawingColors oldSettings = new()
+                {
+                    Background = "Snow",
+                    Drawing = "#80123456"
+                };
+                if (legacy)
+                {
+                    using FileStream output = File.Create(path);
+                    output.Write("PB"u8);
+                    Serializer.Serialize(output, oldSettings);
+                }
+                else
+                {
+                    ConfigurationOverrides.Save(path, oldSettings, new LegacyDrawingColors());
+                }
+
+                Configuration configuration = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
+                DisplayColors palette = new(configuration);
+                Assert.Equal(Colors.Snow, palette.BackgroundColor);
+                Assert.Equal(Color.FromArgb(128, 18, 52, 86), palette.DrawingColor);
+                Assert.Equal(Colors.Blue, palette.SnapPointColor);
+
+                configuration.DrawingColor = Color.FromArgb(0, 86, 52, 18);
+                ConfigurationOverrides.Save(path, configuration, Configuration.CreateApplicationDefaults());
+
+                Configuration reloaded = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
+                Assert.Equal(configuration.DrawingColor, reloaded.DrawingColor);
+                Assert.Equal(Colors.Snow, reloaded.BackgroundColor);
+                LegacyDrawingColors legacyView = ConfigurationOverrides.Load(path, () => new LegacyDrawingColors());
+                Assert.Equal("#00563412", legacyView.Drawing);
             }
-            else
+            finally
             {
-                ConfigurationOverrides.Save(path, oldSettings, new LegacyDrawingColors());
+                directory.Delete(recursive: true);
             }
-
-            var configuration = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
-            var palette = new DisplayColors(configuration);
-            Assert.Equal(Colors.Snow, palette.BackgroundColor);
-            Assert.Equal(Color.FromArgb(128, 18, 52, 86), palette.DrawingColor);
-            Assert.Equal(Colors.Blue, palette.SnapPointColor);
-
-            configuration.DrawingColor = Color.FromArgb(0, 86, 52, 18);
-            ConfigurationOverrides.Save(path, configuration, Configuration.CreateApplicationDefaults());
-
-            var reloaded = ConfigurationOverrides.Load(path, Configuration.CreateApplicationDefaults);
-            Assert.Equal(configuration.DrawingColor, reloaded.DrawingColor);
-            Assert.Equal(Colors.Snow, reloaded.BackgroundColor);
-            var legacyView = ConfigurationOverrides.Load(path, () => new LegacyDrawingColors());
-            Assert.Equal("#00563412", legacyView.Drawing);
         }
-        finally
+
+        [ProtoContract]
+        private sealed class LegacyDrawingColors
         {
-            directory.Delete(recursive: true);
+            [ProtoMember(7)] public string Background { get; set; }
+            [ProtoMember(8)] public string Drawing { get; set; }
         }
-    }
 
-    [ProtoContract]
-    private sealed class LegacyDrawingColors
-    {
-        [ProtoMember(7)] public string Background { get; set; }
-        [ProtoMember(8)] public string Drawing { get; set; }
-    }
-
-    [Fact]
-    public void IsolatedProfileThemeRoundTripsAndFallsBackToSystem()
-    {
-        var directory = Directory.CreateTempSubdirectory("steelscam-appearance-profile-");
-        try
+        [Fact]
+        public void IsolatedProfileThemeRoundTripsAndFallsBackToSystem()
         {
-            string path = Path.Combine(directory.FullName, "appearance.mode");
-            Assert.Equal(AppThemeMode.System, AppTheme.ReadMode(path, hasProfileOverride: true));
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-appearance-profile-");
+            try
+            {
+                string path = Path.Combine(directory.FullName, "appearance.mode");
+                Assert.Equal(AppThemeMode.System, AppTheme.ReadMode(path, hasProfileOverride: true));
 
-            AppTheme.SaveMode(path, AppThemeMode.Dark, hasProfileOverride: true);
-            Assert.Equal(AppThemeMode.Dark, AppTheme.ReadMode(path, hasProfileOverride: true));
-            AppTheme.SaveMode(path, AppThemeMode.Light, hasProfileOverride: true);
-            Assert.Equal(AppThemeMode.Light, AppTheme.ReadMode(path, hasProfileOverride: true));
+                AppTheme.SaveMode(path, AppThemeMode.Dark, hasProfileOverride: true);
+                Assert.Equal(AppThemeMode.Dark, AppTheme.ReadMode(path, hasProfileOverride: true));
+                AppTheme.SaveMode(path, AppThemeMode.Light, hasProfileOverride: true);
+                Assert.Equal(AppThemeMode.Light, AppTheme.ReadMode(path, hasProfileOverride: true));
 
-            File.WriteAllText(path, "unrecognized");
-            Assert.Equal(AppThemeMode.System, AppTheme.ReadMode(path, hasProfileOverride: true));
-        }
-        finally
-        {
-            directory.Delete(recursive: true);
+                File.WriteAllText(path, "unrecognized");
+                Assert.Equal(AppThemeMode.System, AppTheme.ReadMode(path, hasProfileOverride: true));
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
         }
     }
 }

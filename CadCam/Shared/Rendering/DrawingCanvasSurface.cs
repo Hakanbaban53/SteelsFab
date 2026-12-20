@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Numerics;
 using Avalonia;
 using Avalonia.Controls;
@@ -9,609 +10,659 @@ using Avalonia.Platform;
 using Avalonia.Threading;
 using RectangleF = System.Drawing.RectangleF;
 
-namespace SteelsCAM.CadCam.Rendering;
-
-public class DrawingCanvasSurface : Control
+namespace SteelsCAM.CadCam.Rendering
 {
-	public delegate void DelOnRender(CanvasRenderTarget renderTarget, Bitmaps bitmaps);
-	public delegate void DelegateOnRenderTargetChanged(CanvasRenderTarget renderTarget);
-	public delegate void PanCompletedEventHandler(object sender, bool viewChanged);
+    public class DrawingCanvasSurface : Control
+    {
+        public delegate void DelOnRender(CanvasRenderTarget renderTarget, Bitmaps bitmaps);
+        public delegate void DelegateOnRenderTargetChanged(CanvasRenderTarget renderTarget);
+        public delegate void PanCompletedEventHandler(object sender, bool viewChanged);
 
-	public class Bitmaps
-	{
-		public Bitmap ActiveLayerBitmap { get; set; }
-		public Bitmap TemporaryLayerBitmap { get; set; }
-		public Bitmap TemporaryLayerBitmapShadow { get; set; }
+        public class Bitmaps
+        {
+            public Bitmap ActiveLayerBitmap { get; set; }
+            public Bitmap TemporaryLayerBitmap { get; set; }
+            public Bitmap TemporaryLayerBitmapShadow { get; set; }
 
-		internal void method_0()
-		{
-			ActiveLayerBitmap?.Dispose();
-			TemporaryLayerBitmap?.Dispose();
-			TemporaryLayerBitmapShadow?.Dispose();
-			ActiveLayerBitmap = null;
-			TemporaryLayerBitmap = null;
-			TemporaryLayerBitmapShadow = null;
-		}
-	}
+            internal void method_0()
+            {
+                ActiveLayerBitmap?.Dispose();
+                TemporaryLayerBitmap?.Dispose();
+                TemporaryLayerBitmapShadow?.Dispose();
+                ActiveLayerBitmap = null;
+                TemporaryLayerBitmap = null;
+                TemporaryLayerBitmapShadow = null;
+            }
+        }
 
-	private readonly CanvasRenderTarget renderTarget = new(screen: true);
-	private Matrix3x2 viewTransform = Matrix3x2.Identity;
-	private Vector2 panTranslation;
-	private Vector2 lastPointer;
-	private bool hasPointer;
-	private bool hasInitialView;
-	private SteelsCAM.DrawingGeometry.RectangleF? pendingFit;
-	private bool isReadyForRendering;
-	private Cursor canvasCursor;
-	private CommonEnums.CursorType currentCursorType = CommonEnums.CursorType.DefaultArrow;
-	private DateTime lastRenderErrorUtc;
-	private readonly SolidColorBrush backgroundBrush = new(Colors.Transparent);
+        private readonly CanvasRenderTarget renderTarget = new(screen: true);
+        private Matrix3x2 viewTransform = Matrix3x2.Identity;
+        private Vector2 panTranslation;
+        private Vector2 lastPointer;
+        private bool hasPointer;
+        private bool hasInitialView;
+        private DrawingGeometry.RectangleF? pendingFit;
+        private bool isReadyForRendering;
+        private Cursor canvasCursor;
+        private CommonEnums.CursorType currentCursorType = CommonEnums.CursorType.DefaultArrow;
+        private DateTime lastRenderErrorUtc;
+        private readonly SolidColorBrush backgroundBrush = new(Colors.Transparent);
 
-	public System.Drawing.Size ClientSize { get; private set; }
-	public static bool IsCAMInitialized;
-	public static bool DisableResize;
-	public string AppMode;
-	public Bitmap PanImage;
-	public RectangleF PanRect;
-	public bool IsPanning;
-	public Vector2 MousePoint { get; private set; }
-	public Bitmaps bitmaps { get; } = new();
-	public RectangleF ViewPort { get; set; }
-	public CanvasRenderTarget CanvasRenderTarget => renderTarget;
-	public bool IsReverseZoom { get; set; }
-	internal Color BackgroundColor
-	{
-		get => backgroundBrush.Color;
-		set => backgroundBrush.Color = value;
-	}
-	internal bool FocusOnPointerEntry { get; set; } = true;
-	internal KeyModifiers InputModifiers { get; set; }
+        public System.Drawing.Size ClientSize { get; private set; }
+        public static bool IsCAMInitialized;
+        public static bool DisableResize;
+        public string AppMode;
+        public Bitmap PanImage;
+        public RectangleF PanRect;
+        public bool IsPanning;
+        public Vector2 MousePoint { get; private set; }
+        public Bitmaps bitmaps { get; } = new();
+        public RectangleF ViewPort { get; set; }
+        public CanvasRenderTarget CanvasRenderTarget => renderTarget;
+        public bool IsReverseZoom { get; set; }
+        internal Color BackgroundColor
+        {
+            get => backgroundBrush.Color;
+            set => backgroundBrush.Color = value;
+        }
+        internal bool FocusOnPointerEntry { get; set; } = true;
+        internal KeyModifiers InputModifiers { get; set; }
 
-	public bool IsReadyForRendering
-	{
-		get => isReadyForRendering;
-		set
-		{
-			if (isReadyForRendering == value)
-				return;
-			isReadyForRendering = value;
-			if (value)
-				DoInvalidate();
-		}
-	}
+        public bool IsReadyForRendering
+        {
+            get => isReadyForRendering;
+            set
+            {
+                if (isReadyForRendering == value)
+                {
+                    return;
+                }
 
-	internal float ViewScale => CanvasViewport.IsValidScale(viewTransform.M11) ? viewTransform.M11 : 1f;
+                isReadyForRendering = value;
+                if (value)
+                {
+                    DoInvalidate();
+                }
+            }
+        }
 
-	public event DelOnRender RenderFrame;
-	public event EventHandler OnMouseMoveHandle;
-	public event EventHandler OnMouseWheelHandle;
-	public event EventHandler OnMouseLeftDown;
+        internal float ViewScale => CanvasViewport.IsValidScale(viewTransform.M11) ? viewTransform.M11 : 1f;
 
-	internal PointerPressedEventArgs CurrentPointerPress { get; private set; }
-	private readonly TwoFingerGesture touchGesture = new();
-	private readonly DispatcherTimer touchLongPressTimer;
-	private IPointer pendingTouchPointer;
-	private Vector2 pendingTouchPosition;
-	private int pendingTouchClickCount;
-	private bool touchLongPressTriggered;
-	private Vector2 touchPressPosition;
-	private const float TouchLongPressMoveThreshold = 14f;
-	internal Func<bool> TouchContextMenuAllowed { get; set; }
-	internal Action TouchContextMenuRequested { get; set; }
-	public event EventHandler OnMouseMiddleDown;
-	public event EventHandler OnMouseRightDown;
-	public event EventHandler OnMouseLeftUp;
-	public event EventHandler OnMouseRightUp;
-	public event PanCompletedEventHandler OnMouseMiddleUp;
-	public event EventHandler OnMouseLeftDownDoubleClick;
-	public event EventHandler OnMouseMiddleDownDoubleClick;
-	public event DelegateOnRenderTargetChanged OnRenderTargetChanged;
-	public event DelegateOnRenderTargetChanged OnFrameBuffersReleased;
+        public event DelOnRender RenderFrame;
+        public event EventHandler OnMouseMoveHandle;
+        public event EventHandler OnMouseWheelHandle;
+        public event EventHandler OnMouseLeftDown;
 
-	public DrawingCanvasSurface()
-	{
-		Focusable = true;
-		ClipToBounds = true;
-		touchLongPressTimer = new DispatcherTimer
-		{
-			Interval = TimeSpan.FromMilliseconds(650)
-		};
-		touchLongPressTimer.Tick += TouchLongPressTimer_Tick;
-		SizeChanged += (_, e) => SetClientSize(e.NewSize);
-		Unloaded += (_, _) =>
-		{
-			CancelTouchLongPress();
-			touchGesture.Cancel();
-			pendingTouchPointer = null;
-			ReleaseFrameBuffers();
-		};
-	}
+        internal PointerPressedEventArgs CurrentPointerPress { get; private set; }
+        private readonly TwoFingerGesture touchGesture = new();
+        private readonly DispatcherTimer touchLongPressTimer;
+        private IPointer pendingTouchPointer;
+        private Vector2 pendingTouchPosition;
+        private int pendingTouchClickCount;
+        private bool touchLongPressTriggered;
+        private Vector2 touchPressPosition;
+        private const float TouchLongPressMoveThreshold = 14f;
+        internal Func<bool> TouchContextMenuAllowed { get; set; }
+        internal Action TouchContextMenuRequested { get; set; }
+        public event EventHandler OnMouseMiddleDown;
+        public event EventHandler OnMouseRightDown;
+        public event EventHandler OnMouseLeftUp;
+        public event EventHandler OnMouseRightUp;
+        public event PanCompletedEventHandler OnMouseMiddleUp;
+        public event EventHandler OnMouseLeftDownDoubleClick;
+        public event EventHandler OnMouseMiddleDownDoubleClick;
+        public event DelegateOnRenderTargetChanged OnRenderTargetChanged;
+        public event DelegateOnRenderTargetChanged OnFrameBuffersReleased;
 
-	private void TouchLongPressTimer_Tick(object sender, EventArgs e)
-	{
-		touchLongPressTimer.Stop();
-		if (pendingTouchPointer == null || touchGesture.IsClaimed || TouchContextMenuRequested == null || TouchContextMenuAllowed?.Invoke() != true)
-			return;
+        public DrawingCanvasSurface()
+        {
+            Focusable = true;
+            ClipToBounds = true;
+            touchLongPressTimer = new DispatcherTimer
+            {
+                Interval = TimeSpan.FromMilliseconds(650)
+            };
+            touchLongPressTimer.Tick += TouchLongPressTimer_Tick;
+            SizeChanged += (_, e) => SetClientSize(e.NewSize);
+            Unloaded += (_, _) =>
+            {
+                CancelTouchLongPress();
+                touchGesture.Cancel();
+                pendingTouchPointer = null;
+                ReleaseFrameBuffers();
+            };
+        }
 
-		touchLongPressTriggered = true;
-		MousePoint = GetCanvasPointFromScreenPoint(pendingTouchPosition);
-		TouchContextMenuRequested?.Invoke();
-	}
+        private void TouchLongPressTimer_Tick(object sender, EventArgs e)
+        {
+            touchLongPressTimer.Stop();
+            if (pendingTouchPointer == null || touchGesture.IsClaimed || TouchContextMenuRequested == null || TouchContextMenuAllowed?.Invoke() != true)
+            {
+                return;
+            }
 
-	private void CancelTouchLongPress()
-	{
-		touchLongPressTimer.Stop();
-		touchLongPressTriggered = false;
-	}
+            touchLongPressTriggered = true;
+            MousePoint = GetCanvasPointFromScreenPoint(pendingTouchPosition);
+            TouchContextMenuRequested?.Invoke();
+        }
 
-	public override void Render(DrawingContext context)
-	{
-		base.Render(context);
-		var bounds = new Rect(Bounds.Size);
-		context.FillRectangle(backgroundBrush, bounds);
-		SetClientSize(bounds.Size);
-		if (!PrepareFrame())
-			return;
+        private void CancelTouchLongPress()
+        {
+            touchLongPressTimer.Stop();
+            touchLongPressTriggered = false;
+        }
 
-		var size = renderTarget.Size;
-		using var transform = context.PushTransform(Matrix.CreateScale(bounds.Width / size.Width, bounds.Height / size.Height));
-		try
-		{
-			renderTarget.RenderFrame(context, DrawScene);
-		}
-		catch (Exception error)
-		{
-			DateTime now = DateTime.UtcNow;
-			if (now - lastRenderErrorUtc >= TimeSpan.FromSeconds(1))
-			{
-				lastRenderErrorUtc = now;
-				ExceptionHelper.LogError(error);
-			}
-		}
-	}
+        public override void Render(DrawingContext context)
+        {
+            base.Render(context);
+            Rect bounds = new(Bounds.Size);
+            context.FillRectangle(backgroundBrush, bounds);
+            SetClientSize(bounds.Size);
+            if (!PrepareFrame())
+            {
+                return;
+            }
 
-	private void SetClientSize(Size size)
-	{
-		var scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-		ClientSize = new System.Drawing.Size((int)Math.Ceiling(size.Width * scale), (int)Math.Ceiling(size.Height * scale));
-	}
+            PixelSize size = renderTarget.Size;
+            using DrawingContext.PushedState transform = context.PushTransform(Matrix.CreateScale(bounds.Width / size.Width, bounds.Height / size.Height));
+            try
+            {
+                renderTarget.RenderFrame(context, DrawScene);
+            }
+            catch (Exception error)
+            {
+                DateTime now = DateTime.UtcNow;
+                if (now - lastRenderErrorUtc >= TimeSpan.FromSeconds(1))
+                {
+                    lastRenderErrorUtc = now;
+                    ExceptionHelper.LogError(error);
+                }
+            }
+        }
 
-	private void DrawScene() => RenderFrame?.Invoke(renderTarget, bitmaps);
+        private void SetClientSize(Size size)
+        {
+            double scale = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+            ClientSize = new System.Drawing.Size((int)Math.Ceiling(size.Width * scale), (int)Math.Ceiling(size.Height * scale));
+        }
 
-	private bool PrepareFrame()
-	{
-		if (!IsReadyForRendering || Design.IsDesignMode || (AppMode == "CAM" && !IsCAMInitialized))
-			return false;
+        private void DrawScene() => RenderFrame?.Invoke(renderTarget, bitmaps);
 
-		var size = ClientSize;
-		if (size.Width <= 0 || size.Height <= 0)
-			return false;
+        private bool PrepareFrame()
+        {
+            if (!IsReadyForRendering || Design.IsDesignMode || (AppMode == "CAM" && !IsCAMInitialized))
+            {
+                return false;
+            }
 
-		if (pendingFit is { } fitBounds)
-			SetFitToWindow(fitBounds);
-		var pixelSize = new PixelSize(size.Width, size.Height);
-		if (renderTarget.Size == pixelSize || (renderTarget.IsReady && DisableResize))
-			return true;
+            System.Drawing.Size size = ClientSize;
+            if (size.Width <= 0 || size.Height <= 0)
+            {
+                return false;
+            }
 
-		ReleaseFrameBuffers();
-		renderTarget.Resize(pixelSize);
-		if (!hasInitialView)
-			SetDefaultTransform();
-		UpdateViewPort();
-		OnRenderTargetChanged?.Invoke(renderTarget);
-		return true;
-	}
+            if (pendingFit is { } fitBounds)
+            {
+                SetFitToWindow(fitBounds);
+            }
 
-	private void ReleaseFrameBuffers()
-	{
-		OnFrameBuffersReleased?.Invoke(renderTarget);
-		renderTarget.DisplayBrush?.DisplayColor.PartFillBrushes.Clear();
-		bitmaps.method_0();
-		PanImage?.Dispose();
-		PanImage = null;
-		renderTarget.Resize(default);
-	}
+            PixelSize pixelSize = new(size.Width, size.Height);
+            if (renderTarget.Size == pixelSize || (renderTarget.IsReady && DisableResize))
+            {
+                return true;
+            }
 
-	protected override void OnPointerEntered(PointerEventArgs e)
-	{
-		base.OnPointerEntered(e);
-		InputModifiers = e.KeyModifiers;
-		if (FocusOnPointerEntry && !IsFocused)
-			Focus();
-	}
+            ReleaseFrameBuffers();
+            renderTarget.Resize(pixelSize);
+            if (!hasInitialView)
+            {
+                SetDefaultTransform();
+            }
 
-	private Vector2 GetPointer(PointerEventArgs e)
-	{
-		InputModifiers = e.KeyModifiers;
-		var position = e.GetPosition(this);
-		var scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
-		return new Vector2((float)(position.X * scaling), (float)(position.Y * scaling));
-	}
+            UpdateViewPort();
+            OnRenderTargetChanged?.Invoke(renderTarget);
+            return true;
+        }
 
-	protected override void OnPointerMoved(PointerEventArgs e)
-	{
-		base.OnPointerMoved(e);
-		if (e.Pointer.Type == PointerType.Touch)
-		{
-			if (touchGesture.IsClaimed)
-			{
-				CancelTouchLongPress();
-				touchGesture.Move(this, e, TransformTouchViewport);
-			}
-			else
-			{
-				Vector2 pointer = GetPointer(e);
-				if (pendingTouchPointer == e.Pointer && Vector2.Distance(pointer, touchPressPosition) > TouchLongPressMoveThreshold)
-					CancelTouchLongPress();
-				MovePointer(pointer, false);
-			}
-			e.Handled = true;
-			return;
-		}
-		if (MovePointer(GetPointer(e), e.GetCurrentPoint(this).Properties.IsMiddleButtonPressed))
-			e.Handled = true;
-	}
+        private void ReleaseFrameBuffers()
+        {
+            OnFrameBuffersReleased?.Invoke(renderTarget);
+            renderTarget.DisplayBrush?.DisplayColor.PartFillBrushes.Clear();
+            bitmaps.method_0();
+            PanImage?.Dispose();
+            PanImage = null;
+            renderTarget.Resize(default);
+        }
 
-	protected override void OnPointerPressed(PointerPressedEventArgs e)
-	{
-		base.OnPointerPressed(e);
-		if (e.Pointer.Type == PointerType.Touch)
-		{
-			touchGesture.Press(this, e);
-			if (!touchGesture.IsClaimed)
-			{
-				// Delay the single-touch click until release. This prevents the first
-				// finger of a two-finger pan or pinch from creating a CAD point.
-				pendingTouchPointer = e.Pointer;
-				pendingTouchPosition = GetPointer(e);
-				touchPressPosition = pendingTouchPosition;
-				pendingTouchClickCount = e.ClickCount;
-				touchLongPressTriggered = false;
-				if (TouchContextMenuRequested != null && TouchContextMenuAllowed?.Invoke() == true)
-					touchLongPressTimer.Start();
-			}
-			else
-			{
-				CancelTouchLongPress();
-				pendingTouchPointer = null;
-			}
-			e.Handled = true;
-			return;
-		}
-		var button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
-		{
-			PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
-			PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
-			PointerUpdateKind.RightButtonPressed => MouseButton.Right,
-			_ => MouseButton.None,
-		};
-		var previous = CurrentPointerPress;
-		CurrentPointerPress = e;
-		try
-		{
-			if (PressPointer(GetPointer(e), button, e.ClickCount, () => e.Pointer.Capture(this)))
-				e.Handled = true;
-		}
-		finally
-		{
-			CurrentPointerPress = previous;
-		}
-	}
+        protected override void OnPointerEntered(PointerEventArgs e)
+        {
+            base.OnPointerEntered(e);
+            InputModifiers = e.KeyModifiers;
+            if (FocusOnPointerEntry && !IsFocused)
+            {
+                Focus();
+            }
+        }
 
-	protected override void OnPointerReleased(PointerReleasedEventArgs e)
-	{
-		base.OnPointerReleased(e);
-		if (e.Pointer.Type == PointerType.Touch)
-		{
-			bool claimed = touchGesture.IsClaimed;
-			bool longPressTriggered = touchLongPressTriggered;
-			CancelTouchLongPress();
-			touchGesture.Release(e.Pointer);
-			if (e.Pointer.Captured == this)
-				e.Pointer.Capture(null);
-			if (!claimed && !longPressTriggered && pendingTouchPointer == e.Pointer)
-			{
-				var previousPress = CurrentPointerPress;
-				CurrentPointerPress = null;
-				try
-				{
-					PressPointer(pendingTouchPosition, MouseButton.Left, pendingTouchClickCount, () => { });
-					ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
-				}
-				finally
-				{
-					CurrentPointerPress = previousPress;
-					pendingTouchPointer = null;
-				}
-			}
-			pendingTouchPointer = null;
-			e.Handled = true;
-			return;
-		}
-		var button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
-		{
-			PointerUpdateKind.LeftButtonReleased => MouseButton.Left,
-			PointerUpdateKind.MiddleButtonReleased => MouseButton.Middle,
-			PointerUpdateKind.RightButtonReleased => MouseButton.Right,
-			_ => MouseButton.None,
-		};
-		if (ReleasePointer(GetPointer(e), button, () =>
-		{
-			if (e.Pointer.Captured == this)
-				e.Pointer.Capture(null);
-		}))
-			e.Handled = true;
-	}
+        private Vector2 GetPointer(PointerEventArgs e)
+        {
+            InputModifiers = e.KeyModifiers;
+            Point position = e.GetPosition(this);
+            double scaling = TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
+            return new Vector2((float)(position.X * scaling), (float)(position.Y * scaling));
+        }
 
-	protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
-	{
-		base.OnPointerCaptureLost(e);
-		if (e.Pointer.Type == PointerType.Touch)
-		{
-			CancelTouchLongPress();
-			touchGesture.Cancel();
-			if (pendingTouchPointer == e.Pointer)
-				pendingTouchPointer = null;
-			return;
-		}
-		LosePointerCapture();
-	}
+        protected override void OnPointerMoved(PointerEventArgs e)
+        {
+            base.OnPointerMoved(e);
+            if (e.Pointer.Type == PointerType.Touch)
+            {
+                if (touchGesture.IsClaimed)
+                {
+                    CancelTouchLongPress();
+                    touchGesture.Move(this, e, TransformTouchViewport);
+                }
+                else
+                {
+                    Vector2 pointer = GetPointer(e);
+                    if (pendingTouchPointer == e.Pointer && Vector2.Distance(pointer, touchPressPosition) > TouchLongPressMoveThreshold)
+                    {
+                        CancelTouchLongPress();
+                    }
 
-	private void TransformTouchViewport(Point from, Point to, double factor)
-	{
-		if (!IsReadyForRendering || !renderTarget.IsReady)
-			return;
+                    MovePointer(pointer, false);
+                }
+                e.Handled = true;
+                return;
+            }
+            if (MovePointer(GetPointer(e), e.GetCurrentPoint(this).Properties.IsMiddleButtonPressed))
+            {
+                e.Handled = true;
+            }
+        }
 
-		float scale = (float)(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
-		SetViewTransform(CanvasViewport.ScaleAt(renderTarget.Transform,
-			new Vector2((float)from.X, (float)from.Y) * scale,
-			new Vector2((float)to.X, (float)to.Y) * scale, (float)factor));
-		MousePoint = GetCanvasPointFromScreenPoint(new Vector2((float)to.X, (float)to.Y) * scale);
-		OnMouseWheelHandle?.Invoke(this, EventArgs.Empty);
-		DoInvalidate();
-	}
+        protected override void OnPointerPressed(PointerPressedEventArgs e)
+        {
+            base.OnPointerPressed(e);
+            if (e.Pointer.Type == PointerType.Touch)
+            {
+                touchGesture.Press(this, e);
+                if (!touchGesture.IsClaimed)
+                {
+                    // Delay the single-touch click until release. This prevents the first
+                    // finger of a two-finger pan or pinch from creating a CAD point.
+                    pendingTouchPointer = e.Pointer;
+                    pendingTouchPosition = GetPointer(e);
+                    touchPressPosition = pendingTouchPosition;
+                    pendingTouchClickCount = e.ClickCount;
+                    touchLongPressTriggered = false;
+                    if (TouchContextMenuRequested != null && TouchContextMenuAllowed?.Invoke() == true)
+                    {
+                        touchLongPressTimer.Start();
+                    }
+                }
+                else
+                {
+                    CancelTouchLongPress();
+                    pendingTouchPointer = null;
+                }
+                e.Handled = true;
+                return;
+            }
+            MouseButton button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
+            {
+                PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
+                PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
+                PointerUpdateKind.RightButtonPressed => MouseButton.Right,
+                _ => MouseButton.None,
+            };
+            PointerPressedEventArgs previous = CurrentPointerPress;
+            CurrentPointerPress = e;
+            try
+            {
+                if (PressPointer(GetPointer(e), button, e.ClickCount, () => e.Pointer.Capture(this)))
+                {
+                    e.Handled = true;
+                }
+            }
+            finally
+            {
+                CurrentPointerPress = previous;
+            }
+        }
 
-	protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
-	{
-		base.OnPointerWheelChanged(e);
-		if (ScrollPointer(GetPointer(e), e.Delta.Y))
-			e.Handled = true;
-	}
+        protected override void OnPointerReleased(PointerReleasedEventArgs e)
+        {
+            base.OnPointerReleased(e);
+            if (e.Pointer.Type == PointerType.Touch)
+            {
+                bool claimed = touchGesture.IsClaimed;
+                bool longPressTriggered = touchLongPressTriggered;
+                CancelTouchLongPress();
+                touchGesture.Release(e.Pointer);
+                if (e.Pointer.Captured == this)
+                {
+                    e.Pointer.Capture(null);
+                }
 
-	internal bool MovePointer(Vector2 position, bool middlePressed)
-	{
-		if (!IsReadyForRendering || !renderTarget.IsReady || (hasPointer && position == lastPointer))
-			return false;
+                if (!claimed && !longPressTriggered && pendingTouchPointer == e.Pointer)
+                {
+                    PointerPressedEventArgs previousPress = CurrentPointerPress;
+                    CurrentPointerPress = null;
+                    try
+                    {
+                        PressPointer(pendingTouchPosition, MouseButton.Left, pendingTouchClickCount, () => { });
+                        ReleasePointer(GetPointer(e), MouseButton.Left, () => { });
+                    }
+                    finally
+                    {
+                        CurrentPointerPress = previousPress;
+                        pendingTouchPointer = null;
+                    }
+                }
+                pendingTouchPointer = null;
+                e.Handled = true;
+                return;
+            }
+            MouseButton button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
+            {
+                PointerUpdateKind.LeftButtonReleased => MouseButton.Left,
+                PointerUpdateKind.MiddleButtonReleased => MouseButton.Middle,
+                PointerUpdateKind.RightButtonReleased => MouseButton.Right,
+                _ => MouseButton.None,
+            };
+            if (ReleasePointer(GetPointer(e), button, () =>
+            {
+                if (e.Pointer.Captured == this)
+                {
+                    e.Pointer.Capture(null);
+                }
+            }))
+            {
+                e.Handled = true;
+            }
+        }
 
-		if (IsPanning && middlePressed)
-		{
-			var transform = renderTarget.Transform;
-			panTranslation += position - lastPointer;
-			transform.Translation = panTranslation;
-			renderTarget.Transform = transform;
-			DoInvalidate();
-		}
-		lastPointer = position;
-		hasPointer = true;
-		MousePoint = GetCanvasPointFromScreenPoint(position);
-		OnMouseMoveHandle?.Invoke(this, EventArgs.Empty);
-		return true;
-	}
+        protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+        {
+            base.OnPointerCaptureLost(e);
+            if (e.Pointer.Type == PointerType.Touch)
+            {
+                CancelTouchLongPress();
+                touchGesture.Cancel();
+                if (pendingTouchPointer == e.Pointer)
+                {
+                    pendingTouchPointer = null;
+                }
 
-	internal bool PressPointer(Vector2 position, MouseButton button, int clickCount, Action capture)
-	{
-		if (!IsReadyForRendering || !renderTarget.IsReady)
-			return false;
+                return;
+            }
+            LosePointerCapture();
+        }
 
-		MousePoint = GetCanvasPointFromScreenPoint(position);
-		switch (button)
-		{
-			case MouseButton.Middle when clickCount == 1:
-				lastPointer = position;
-				hasPointer = true;
-				IsPanning = true;
-				capture();
-				OnMouseMiddleDown?.Invoke(this, EventArgs.Empty);
-				break;
-			case MouseButton.Middle when clickCount == 2:
-				OnMouseMiddleDownDoubleClick?.Invoke(this, EventArgs.Empty);
-				break;
-			case MouseButton.Right:
-				OnMouseRightDown?.Invoke(this, EventArgs.Empty);
-				break;
-			case MouseButton.Left:
-				var onDown = clickCount > 1 ? OnMouseLeftDownDoubleClick : OnMouseLeftDown;
-				onDown?.Invoke(this, EventArgs.Empty);
-				break;
-		}
-		return true;
-	}
+        private void TransformTouchViewport(Point from, Point to, double factor)
+        {
+            if (!IsReadyForRendering || !renderTarget.IsReady)
+            {
+                return;
+            }
 
-	internal bool ReleasePointer(Vector2 position, MouseButton button, Action release)
-	{
-		if (!IsReadyForRendering)
-			return false;
+            float scale = (float)(TopLevel.GetTopLevel(this)?.RenderScaling ?? 1);
+            SetViewTransform(CanvasViewport.ScaleAt(renderTarget.Transform,
+                new Vector2((float)from.X, (float)from.Y) * scale,
+                new Vector2((float)to.X, (float)to.Y) * scale, (float)factor));
+            MousePoint = GetCanvasPointFromScreenPoint(new Vector2((float)to.X, (float)to.Y) * scale);
+            OnMouseWheelHandle?.Invoke(this, EventArgs.Empty);
+            DoInvalidate();
+        }
 
-		MousePoint = GetCanvasPointFromScreenPoint(position);
-		switch (button)
-		{
-			case MouseButton.Middle:
-				FinishPan();
-				release();
-				break;
-			case MouseButton.Right:
-				OnMouseRightUp?.Invoke(this, EventArgs.Empty);
-				break;
-			case MouseButton.Left:
-				OnMouseLeftUp?.Invoke(this, EventArgs.Empty);
-				break;
-		}
-		return true;
-	}
+        protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
+        {
+            base.OnPointerWheelChanged(e);
+            if (ScrollPointer(GetPointer(e), e.Delta.Y))
+            {
+                e.Handled = true;
+            }
+        }
 
-	internal void LosePointerCapture()
-	{
-		if (IsPanning)
-			FinishPan();
-	}
+        internal bool MovePointer(Vector2 position, bool middlePressed)
+        {
+            if (!IsReadyForRendering || !renderTarget.IsReady || (hasPointer && position == lastPointer))
+            {
+                return false;
+            }
 
-	private void FinishPan()
-	{
-		IsPanning = false;
-		viewTransform = renderTarget.Transform;
-		PanImage?.Dispose();
-		PanImage = null;
-		bool changed = UpdateViewPort();
-		OnMouseMiddleUp?.Invoke(this, changed);
-		DoInvalidate();
-	}
+            if (IsPanning && middlePressed)
+            {
+                Matrix3x2 transform = renderTarget.Transform;
+                panTranslation += position - lastPointer;
+                transform.Translation = panTranslation;
+                renderTarget.Transform = transform;
+                DoInvalidate();
+            }
+            lastPointer = position;
+            hasPointer = true;
+            MousePoint = GetCanvasPointFromScreenPoint(position);
+            OnMouseMoveHandle?.Invoke(this, EventArgs.Empty);
+            return true;
+        }
 
-	internal bool ScrollPointer(Vector2 position, double delta)
-	{
-		if (!IsReadyForRendering || IsPanning || !renderTarget.IsReady)
-			return false;
+        internal bool PressPointer(Vector2 position, MouseButton button, int clickCount, Action capture)
+        {
+            if (!IsReadyForRendering || !renderTarget.IsReady)
+            {
+                return false;
+            }
 
-		MousePoint = GetCanvasPointFromScreenPoint(position);
-		if (delta != 0)
-		{
-			Zoom(position.X, position.Y, (float)((IsReverseZoom ? 40 : -40) * delta));
-			OnMouseWheelHandle?.Invoke(this, EventArgs.Empty);
-			DoInvalidate();
-		}
-		return true;
-	}
+            MousePoint = GetCanvasPointFromScreenPoint(position);
+            switch (button)
+            {
+                case MouseButton.Middle when clickCount == 1:
+                    lastPointer = position;
+                    hasPointer = true;
+                    IsPanning = true;
+                    capture();
+                    OnMouseMiddleDown?.Invoke(this, EventArgs.Empty);
+                    break;
+                case MouseButton.Middle when clickCount == 2:
+                    OnMouseMiddleDownDoubleClick?.Invoke(this, EventArgs.Empty);
+                    break;
+                case MouseButton.Right:
+                    OnMouseRightDown?.Invoke(this, EventArgs.Empty);
+                    break;
+                case MouseButton.Left:
+                    EventHandler onDown = clickCount > 1 ? OnMouseLeftDownDoubleClick : OnMouseLeftDown;
+                    onDown?.Invoke(this, EventArgs.Empty);
+                    break;
+            }
+            return true;
+        }
 
-	public static void InitializeRendering(DrawingCanvasSurface canvas)
-	{
-		if (!IsCAMInitialized)
-		{
-			IsCAMInitialized = true;
-			canvas?.InitializeRendering();
-		}
-	}
+        internal bool ReleasePointer(Vector2 position, MouseButton button, Action release)
+        {
+            if (!IsReadyForRendering)
+            {
+                return false;
+            }
 
-	public void InitializeRendering() => DoInvalidate();
+            MousePoint = GetCanvasPointFromScreenPoint(position);
+            switch (button)
+            {
+                case MouseButton.Middle:
+                    FinishPan();
+                    release();
+                    break;
+                case MouseButton.Right:
+                    OnMouseRightUp?.Invoke(this, EventArgs.Empty);
+                    break;
+                case MouseButton.Left:
+                    OnMouseLeftUp?.Invoke(this, EventArgs.Empty);
+                    break;
+            }
+            return true;
+        }
 
-	public void DoInvalidate() => InvalidateVisual();
+        internal void LosePointerCapture()
+        {
+            if (IsPanning)
+            {
+                FinishPan();
+            }
+        }
 
-	public void ForceRenderTargetUpdate()
-	{
-		ReleaseFrameBuffers();
-		DoInvalidate();
-	}
+        private void FinishPan()
+        {
+            IsPanning = false;
+            viewTransform = renderTarget.Transform;
+            PanImage?.Dispose();
+            PanImage = null;
+            bool changed = UpdateViewPort();
+            OnMouseMiddleUp?.Invoke(this, changed);
+            DoInvalidate();
+        }
 
-	public void Zoom(float float_2, float float_3, float float_4 = 40f)
-	{
-		if (renderTarget is { IsReady: true } target)
-		{
-			SetViewTransform(CanvasViewport.Zoom(target.Transform, new Vector2(float_2, float_3), float_4));
-			UpdateViewPort();
-		}
-	}
+        internal bool ScrollPointer(Vector2 position, double delta)
+        {
+            if (!IsReadyForRendering || IsPanning || !renderTarget.IsReady)
+            {
+                return false;
+            }
 
-	public bool UpdateViewPort()
-	{
-		var bounds = renderTarget is { IsReady: true } target
-			? CanvasViewport.VisibleBounds(target.Transform, ClientSize.Width, ClientSize.Height)
-			: default;
-		bool result = ViewPort.Location.X != bounds.X || ViewPort.Location.Y != bounds.Y;
-		ViewPort = new RectangleF((float)bounds.X, (float)bounds.Y, (float)bounds.Width, (float)bounds.Height);
-		return result;
-	}
+            MousePoint = GetCanvasPointFromScreenPoint(position);
+            if (delta != 0)
+            {
+                Zoom(position.X, position.Y, (float)((IsReverseZoom ? 40 : -40) * delta));
+                OnMouseWheelHandle?.Invoke(this, EventArgs.Empty);
+                DoInvalidate();
+            }
+            return true;
+        }
 
-	public static void DisableResizing()
-	{
-		DisableResize = true;
-	}
+        public static void InitializeRendering(DrawingCanvasSurface canvas)
+        {
+            if (!IsCAMInitialized)
+            {
+                IsCAMInitialized = true;
+                canvas?.InitializeRendering();
+            }
+        }
 
-	public static void EnableResizing(DrawingCanvasSurface canvasDirect2D_0)
-	{
-		DisableResize = false;
-		canvasDirect2D_0.InitializeRendering();
-	}
+        public void InitializeRendering() => DoInvalidate();
 
-	public void SetFitToWindow(SteelsCAM.DrawingGeometry.RectangleF rectangleF_1)
-	{
-		if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
-		{
-			pendingFit = rectangleF_1;
-			return;
-		}
-		pendingFit = null;
-		if (CanvasViewport.Fit(rectangleF_1, ClientSize.Width, ClientSize.Height) is { } transform)
-		{
-			SetViewTransform(transform);
-			UpdateViewPort();
-		}
-	}
+        public void DoInvalidate() => InvalidateVisual();
 
-	public void SetDefaultTransform()
-	{
-		SetDefaultTransform(new Vector2(50f, 50f));
-	}
+        public void ForceRenderTargetUpdate()
+        {
+            ReleaseFrameBuffers();
+            DoInvalidate();
+        }
 
-	public void SetDefaultTransform(Vector2 vector2_3)
-	{
-		pendingFit = null;
-		SetViewTransform(Matrix3x2.CreateTranslation(vector2_3.X, ClientSize.Height - vector2_3.Y));
-	}
+        public void Zoom(float float_2, float float_3, float float_4 = 40f)
+        {
+            if (renderTarget is { IsReady: true } target)
+            {
+                SetViewTransform(CanvasViewport.Zoom(target.Transform, new Vector2(float_2, float_3), float_4));
+                UpdateViewPort();
+            }
+        }
 
-	private void SetViewTransform(Matrix3x2 transform)
-	{
-		viewTransform = transform;
-		hasInitialView = true;
-		panTranslation = new Vector2(transform.M31, transform.M32);
-		renderTarget.Transform = transform;
-	}
+        public bool UpdateViewPort()
+        {
+            DrawingGeometry.RectangleF bounds = renderTarget is { IsReady: true } target
+                ? CanvasViewport.VisibleBounds(target.Transform, ClientSize.Width, ClientSize.Height)
+                : default;
+            bool result = ViewPort.Location.X != bounds.X || ViewPort.Location.Y != bounds.Y;
+            ViewPort = new RectangleF((float)bounds.X, (float)bounds.Y, (float)bounds.Width, (float)bounds.Height);
+            return result;
+        }
 
-	public Vector2 GetCanvasPointFromScreenPoint(Vector2 vector2_3)
-	{
-		if (renderTarget is { IsReady: true } target)
-		{
-			var point = CanvasViewport.ToDrawingPoint(target.Transform, new Vector2(vector2_3.X, vector2_3.Y));
-			return new Vector2(point.X, point.Y);
-		}
-		return Vector2.Zero;
-	}
+        public void SetFitToWindow(DrawingGeometry.RectangleF rectangleF_1)
+        {
+            if (ClientSize.Width <= 0 || ClientSize.Height <= 0)
+            {
+                pendingFit = rectangleF_1;
+                return;
+            }
+            pendingFit = null;
+            if (CanvasViewport.Fit(rectangleF_1, ClientSize.Width, ClientSize.Height) is { } transform)
+            {
+                SetViewTransform(transform);
+                UpdateViewPort();
+            }
+        }
 
-	public Vector2 GetScreenPointFromCanvasPoint(Vector2 vector2_3)
-	{
-		if (renderTarget is { IsReady: true } target)
-		{
-			var point = CanvasViewport.ToScreenPoint(target.Transform, new Vector2(vector2_3.X, vector2_3.Y));
-			return new Vector2(point.X, point.Y);
-		}
-		return Vector2.Zero;
-	}
+        public void SetDefaultTransform()
+        {
+            SetDefaultTransform(new Vector2(50f, 50f));
+        }
 
-	public void SetCursor(CommonEnums.CursorType type)
-	{
-		if (type == CommonEnums.CursorType.HourGlass)
-			return;
+        public void SetDefaultTransform(Vector2 vector2_3)
+        {
+            pendingFit = null;
+            SetViewTransform(Matrix3x2.CreateTranslation(vector2_3.X, ClientSize.Height - vector2_3.Y));
+        }
 
-		if (type == currentCursorType)
-			return;
+        private void SetViewTransform(Matrix3x2 transform)
+        {
+            viewTransform = transform;
+            hasInitialView = true;
+            panTranslation = new Vector2(transform.M31, transform.M32);
+            renderTarget.Transform = transform;
+        }
 
-		var next = type switch
-		{
-			CommonEnums.CursorType.None or CommonEnums.CursorType.Blank => new Cursor(StandardCursorType.None),
-			CommonEnums.CursorType.Crosshair => LoadCursor("crosshair84x84.png", new PixelPoint(42, 42)),
-			CommonEnums.CursorType.ArrowWithSquare => LoadCursor("selection-arrow.png", new PixelPoint(4, 4)),
-			CommonEnums.CursorType.Move => new Cursor(StandardCursorType.SizeAll),
-			CommonEnums.CursorType.Hand => new Cursor(StandardCursorType.Hand),
-			CommonEnums.CursorType.Rotate => LoadCursor("Rotate32x32.png", new PixelPoint(16, 16)),
-			_ => new Cursor(StandardCursorType.Arrow),
-		};
-		var previous = canvasCursor;
-		Cursor = canvasCursor = next;
-		previous?.Dispose();
-		currentCursorType = type;
-	}
+        public Vector2 GetCanvasPointFromScreenPoint(Vector2 vector2_3)
+        {
+            if (renderTarget is { IsReady: true } target)
+            {
+                Vector2 point = CanvasViewport.ToDrawingPoint(target.Transform, new Vector2(vector2_3.X, vector2_3.Y));
+                return new Vector2(point.X, point.Y);
+            }
+            return Vector2.Zero;
+        }
 
-	private static Cursor LoadCursor(string name, PixelPoint hotSpot)
-	{
-		using var stream = AssetLoader.Open(new Uri("avares://SteelsCAM.CadCam/Cursors/" + name));
-		using var bitmap = new Bitmap(stream);
-		return new Cursor(bitmap, hotSpot);
-	}
+        public Vector2 GetScreenPointFromCanvasPoint(Vector2 vector2_3)
+        {
+            if (renderTarget is { IsReady: true } target)
+            {
+                Vector2 point = CanvasViewport.ToScreenPoint(target.Transform, new Vector2(vector2_3.X, vector2_3.Y));
+                return new Vector2(point.X, point.Y);
+            }
+            return Vector2.Zero;
+        }
+
+        public void SetCursor(CommonEnums.CursorType type)
+        {
+            if (type == CommonEnums.CursorType.HourGlass)
+            {
+                return;
+            }
+
+            if (type == currentCursorType)
+            {
+                return;
+            }
+
+            Cursor next = type switch
+            {
+                CommonEnums.CursorType.None or CommonEnums.CursorType.Blank => new Cursor(StandardCursorType.None),
+                CommonEnums.CursorType.Crosshair => LoadCursor("crosshair84x84.png", new PixelPoint(42, 42)),
+                CommonEnums.CursorType.ArrowWithSquare => LoadCursor("selection-arrow.png", new PixelPoint(4, 4)),
+                CommonEnums.CursorType.Move => new Cursor(StandardCursorType.SizeAll),
+                CommonEnums.CursorType.Hand => new Cursor(StandardCursorType.Hand),
+                CommonEnums.CursorType.Rotate => LoadCursor("Rotate32x32.png", new PixelPoint(16, 16)),
+                _ => new Cursor(StandardCursorType.Arrow),
+            };
+            Cursor previous = canvasCursor;
+            Cursor = canvasCursor = next;
+            previous?.Dispose();
+            currentCursorType = type;
+        }
+
+        private static Cursor LoadCursor(string name, PixelPoint hotSpot)
+        {
+            using Stream stream = AssetLoader.Open(new Uri("avares://SteelsCAM.CadCam/Cursors/" + name));
+            using Bitmap bitmap = new(stream);
+            return new Cursor(bitmap, hotSpot);
+        }
+    }
 }

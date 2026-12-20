@@ -6,256 +6,247 @@ using netDxf.Entities;
 using DXFLibrary;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-[ProtoContract]
-public class CuttingTool : IDrawObject
+namespace SteelsCAM.CadCam
 {
-	[ProtoMember(1)]
-	private bool mIsValidCuttingToolShape = true;
+    [Serializable]
+    [ProtoContract]
+    public class CuttingTool : IDrawObject
+    {
+        [ProtoMember(1)]
+        private bool mIsValidCuttingToolShape = true;
 
-	[ProtoMember(2)]
-	private Color mFillColor;
+        [ProtoMember(2)]
+        private Color mFillColor;
 
-	[ProtoMember(3)]
-	private Color mIdleColor = Color.Gray;
+        [ProtoMember(3)]
+        private Color mIdleColor = Color.Gray;
 
-	[ProtoMember(4)]
-	private Color mMovingColor = Color.Yellow;
+        [ProtoMember(4)]
+        private Color mMovingColor = Color.Yellow;
 
-	[ProtoMember(5)]
-	private Color mCuttingColor = Color.Red;
+        [ProtoMember(5)]
+        private Color mCuttingColor = Color.Red;
 
-	[ProtoMember(6)]
-	private double halfWidth;
+        [ProtoMember(6)]
+        private double halfWidth;
 
-	public CuttingToolParameter CuttingToolParam
-	{
-		get
-		{
-			if (ShapeParam == null)
-			{
-				ShapeParam = new CuttingToolParameter();
-			}
-			return (CuttingToolParameter)ShapeParam;
-		}
-	}
+        public CuttingToolParameter CuttingToolParam
+        {
+            get
+            {
+                if (ShapeParam == null)
+                {
+                    ShapeParam = new CuttingToolParameter();
+                }
+                return (CuttingToolParameter)ShapeParam;
+            }
+        }
 
-	[ProtoMember(7)]
-	public bool AlignCenter { get; set; }
+        [ProtoMember(7)]
+        public bool AlignCenter { get; set; }
 
-	public bool IsValidCuttingToolShape
-	{
-		get
-		{
-			return mIsValidCuttingToolShape;
-		}
-		set
-		{
-			mIsValidCuttingToolShape = value;
-		}
-	}
+        public bool IsValidCuttingToolShape
+        {
+            get
+            {
+                return mIsValidCuttingToolShape;
+            }
+            set
+            {
+                mIsValidCuttingToolShape = value;
+            }
+        }
 
-	public Color FillColor
-	{
-		get
-		{
-			return mFillColor;
-		}
-		set
-		{
-			mFillColor = value;
-		}
-	}
+        public Color FillColor
+        {
+            get
+            {
+                return mFillColor;
+            }
+            set
+            {
+                mFillColor = value;
+            }
+        }
 
-	public Color IdleColor
-	{
-		get
-		{
-			return mIdleColor;
-		}
-		set
-		{
-			mIdleColor = value;
-		}
-	}
+        public Color IdleColor
+        {
+            get
+            {
+                return mIdleColor;
+            }
+            set
+            {
+                mIdleColor = value;
+            }
+        }
 
-	public Color MovingColor
-	{
-		get
-		{
-			return mMovingColor;
-		}
-		set
-		{
-			mMovingColor = value;
-		}
-	}
+        public Color MovingColor
+        {
+            get
+            {
+                return mMovingColor;
+            }
+            set
+            {
+                mMovingColor = value;
+            }
+        }
 
-	public Color CuttingColor
-	{
-		get
-		{
-			return mCuttingColor;
-		}
-		set
-		{
-			mCuttingColor = value;
-		}
-	}
+        public Color CuttingColor
+        {
+            get
+            {
+                return mCuttingColor;
+            }
+            set
+            {
+                mCuttingColor = value;
+            }
+        }
 
-	public double HalfWidth
-	{
-		get
-		{
-			if (halfWidth == 0.0)
-			{
-				halfWidth = method_0();
-			}
-			return halfWidth;
-		}
-	}
+        public double HalfWidth
+        {
+            get
+            {
+                if (halfWidth == 0.0)
+                {
+                    halfWidth = method_0();
+                }
+                return halfWidth;
+            }
+        }
 
-	public override bool IsCloseShape => true;
+        public override bool IsCloseShape => true;
 
-	public override CommonEnums.eShape ObjectType => CommonEnums.eShape.CuttingTool;
+        public override CommonEnums.eShape ObjectType => CommonEnums.eShape.CuttingTool;
 
-	public override int MaxDrawingPoints => -1;
+        public override int MaxDrawingPoints => -1;
 
-	public CuttingTool()
-	{
-	}
+        public CuttingTool()
+        {
+        }
 
-	public CuttingTool(CAMShapeTool camshapeTool_0)
-	{
-		CuttingToolParam.CAMShape = camshapeTool_0;
-		FillColor = IdleColor;
-	}
+        public CuttingTool(CAMShapeTool camshapeTool_0)
+        {
+            CuttingToolParam.CAMShape = camshapeTool_0;
+            FillColor = IdleColor;
+        }
 
-	public static CuttingTool GetCuttingTool(CuttingToolParameter cuttingToolParameter_0)
-	{
-		return new CuttingTool(cuttingToolParameter_0.CAMShape);
-	}
+        public static CuttingTool GetCuttingTool(CuttingToolParameter cuttingToolParameter_0)
+        {
+            return new CuttingTool(cuttingToolParameter_0.CAMShape);
+        }
 
-	protected override IDrawObject CloneMembers()
-	{
-		CuttingTool cuttingTool = new CuttingTool();
-		cuttingTool.FillColor = IdleColor;
-		cuttingTool.CuttingToolParam.CAMShape = (CAMShapeTool)CuttingToolParam.CAMShape.Clone();
-		cuttingTool.ShowNodePoint = ShowNodePoint;
-		return cuttingTool;
-	}
+        protected override IDrawObject CloneMembers()
+        {
+            CuttingTool cuttingTool = new();
+            cuttingTool.FillColor = IdleColor;
+            cuttingTool.CuttingToolParam.CAMShape = (CAMShapeTool)CuttingToolParam.CAMShape.Clone();
+            cuttingTool.ShowNodePoint = ShowNodePoint;
+            return cuttingTool;
+        }
 
-	public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
-	{
-		return CommonEnums.eDrawObjectMouseDown.Done;
-	}
+        public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
+        {
+            return CommonEnums.eDrawObjectMouseDown.Done;
+        }
 
-	public override string GetInfoAsString()
-	{
-		return "Cutting tool shape.";
-	}
+        public override string GetInfoAsString()
+        {
+            return "Cutting tool shape.";
+        }
 
-	public override SteelsCAM.DrawingGeometry.RectangleF GetRectangle()
-	{
-		SteelsCAM.DrawingGeometry.RectangleF boundingRectWOThreshold = GetBoundingRectWOThreshold();
-		boundingRectWOThreshold.Inflate(2.0, 2.0);
-		return boundingRectWOThreshold;
-	}
+        public override DrawingGeometry.RectangleF GetRectangle()
+        {
+            DrawingGeometry.RectangleF boundingRectWOThreshold = GetBoundingRectWOThreshold();
+            boundingRectWOThreshold.Inflate(2.0, 2.0);
+            return boundingRectWOThreshold;
+        }
 
-	public override Envelope GetEnvelope()
-	{
-		return ScreenUtils.smethod_4(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
-	}
+        public override Envelope GetEnvelope()
+        {
+            return ScreenUtils.smethod_4(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
+        }
 
-	public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
-	{
-		return CuttingToolParam.CAMShape.GetPointInShape(canvas, point);
-	}
+        public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
+        {
+            return CuttingToolParam.CAMShape.GetPointInShape(canvas, point);
+        }
 
-	public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
-	{
-		return CuttingToolParam.CAMShape.IsHitPoint(canvas, PointToCheck);
-	}
+        public override int IsHitPoint(ICanvas canvas, UnitPoint PointToCheck)
+        {
+            return CuttingToolParam.CAMShape.IsHitPoint(canvas, PointToCheck);
+        }
 
-	public override UnitPoint GetCenterPoint()
-	{
-		throw new Exception("The method or operation is not implemented.");
-	}
+        public override UnitPoint GetCenterPoint()
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
 
-	public override Entity GetDXFEntity()
-	{
-		return null;
-	}
+        public override Entity GetDXFEntity()
+        {
+            return null;
+        }
 
-	public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
-	{
-		CuttingToolParam.CAMShape.GetGCodeEntity(sr);
-	}
+        public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
+        {
+            CuttingToolParam.CAMShape.GetGCodeEntity(sr);
+        }
 
-	public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
-	{
-		return CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints);
-	}
+        public override UnitPoint[] GetPolylinePoints(bool isAllPoints)
+        {
+            return CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints);
+        }
 
-	public override UnitPoint[] GetPolyLinePointsForDirection()
-	{
-		return CuttingToolParam.CAMShape.GetPolyLinePointsForDirection();
-	}
+        public override UnitPoint[] GetPolyLinePointsForDirection()
+        {
+            return CuttingToolParam.CAMShape.GetPolyLinePointsForDirection();
+        }
 
-	public bool IsIntersectWith(CuttingTool cuttingTool_0)
-	{
-		return CuttingToolParam.CAMShape.IsIntersectWith(cuttingTool_0.CuttingToolParam.CAMShape);
-	}
+        public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
+        {
+            throw new Exception("The method or operation is not implemented.");
+        }
 
-	public double GetMinimumAxisDistance()
-	{
-		return CuttingToolParam.CAMShape.GetMinimumAxisDistance();
-	}
+        public override DrawingGeometry.RectangleF GetBoundingRectWOThreshold()
+        {
+            return ScreenUtils.GetRect(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
+        }
 
-	public override UnitPoint GetNearestPointOnShape(UnitPoint referencePoint, CommonEnums.eNearestPointType type)
-	{
-		throw new Exception("The method or operation is not implemented.");
-	}
+        public override UnitPoint Minimum()
+        {
+            throw new NotImplementedException();
+        }
 
-	public override SteelsCAM.DrawingGeometry.RectangleF GetBoundingRectWOThreshold()
-	{
-		return ScreenUtils.GetRect(CuttingToolParam.CAMShape.GetPolylinePoints(isAllPoints: true));
-	}
+        public override UnitPoint Maximum()
+        {
+            throw new NotImplementedException();
+        }
 
-	public override UnitPoint Minimum()
-	{
-		throw new NotImplementedException();
-	}
+        public override List<EndPointsInfo> GetEndPointsInfo()
+        {
+            throw new NotImplementedException();
+        }
 
-	public override UnitPoint Maximum()
-	{
-		throw new NotImplementedException();
-	}
+        public override void Move(UnitPoint offSet)
+        {
+            if (AlignCenter)
+            {
+                offSet.X -= HalfWidth;
+            }
+            base.Move(offSet);
+        }
 
-	public override List<EndPointsInfo> GetEndPointsInfo()
-	{
-		throw new NotImplementedException();
-	}
+        private double method_0()
+        {
+            return GetRectangle().Width / 4.0;
+        }
 
-	public override void Move(UnitPoint offSet)
-	{
-		if (AlignCenter)
-		{
-			offSet.X -= HalfWidth;
-		}
-		base.Move(offSet);
-	}
+        public override EntityObject GetNetDXFEntity()
+        {
+            return null;
+        }
 
-	private double method_0()
-	{
-		return GetRectangle().Width / 4.0;
-	}
-
-	public override EntityObject GetNetDXFEntity()
-	{
-		return null;
-	}
-
+    }
 }

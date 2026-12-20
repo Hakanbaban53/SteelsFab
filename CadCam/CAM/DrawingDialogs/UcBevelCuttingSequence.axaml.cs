@@ -2,149 +2,171 @@ using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class UcBevelCuttingSequence : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public delegate void OnCuttingSequenceChanged(List<BevelCuttingType> list_0);
+    public partial class UcBevelCuttingSequence : UserControl
+    {
+        public delegate void OnCuttingSequenceChanged(List<BevelCuttingType> list_0);
 
-	private bool updating;
-	private BevelCuttingSequence cuttingSequence;
+        private bool updating;
+        private BevelCuttingSequence cuttingSequence;
 
-	public Configuration Configuration { get; set; }
-	public BevelCuttingSequence CuttingSequence
-	{
-		get => cuttingSequence;
-		set
-		{
-			cuttingSequence = value;
-			method_0();
-		}
-	}
-	public bool SaveCuttingSequenceOnSelectionChanged { get; set; }
+        public Configuration Configuration { get; set; }
+        public BevelCuttingSequence CuttingSequence
+        {
+            get => cuttingSequence;
+            set
+            {
+                cuttingSequence = value;
+                method_0();
+            }
+        }
+        public bool SaveCuttingSequenceOnSelectionChanged { get; set; }
 
-	public event OnCuttingSequenceChanged OnChangeCuttingSequence;
+        public event OnCuttingSequenceChanged OnChangeCuttingSequence;
 
-	public UcBevelCuttingSequence()
-	{
-		InitializeComponent();
-		UpdateControl();
-	}
+        public UcBevelCuttingSequence()
+        {
+            InitializeComponent();
+            UpdateControl();
+        }
 
-	public void UpdateControl()
-	{
-		DialogHelper.ApplyLocalizedResources(this, "ucbevelcuttingsequence");
-		method_0();
-	}
+        public void UpdateControl()
+        {
+            DialogHelper.ApplyLocalizedResources(this, "ucbevelcuttingsequence");
+            method_0();
+        }
 
-	public void SaveBevelCuttingSequesnce()
-	{
-		var sequence = GetBevelCuttingSequence();
-		if (Configuration == null || sequence == null)
-			return;
+        public void SaveBevelCuttingSequesnce()
+        {
+            List<BevelCuttingType> sequence = GetBevelCuttingSequence();
+            if (Configuration == null || sequence == null)
+            {
+                return;
+            }
 
-		Configuration.BevelSetting.BevelCuttingSequence = sequence;
-		Configuration.Save(Configuration);
-		Configuration.ReadAndUpdateLastJobConfig();
-		OnChangeCuttingSequence?.Invoke(sequence);
-	}
+            Configuration.BevelSetting.BevelCuttingSequence = sequence;
+            Configuration.Save(Configuration);
+            Configuration.ReadAndUpdateLastJobConfig();
+            OnChangeCuttingSequence?.Invoke(sequence);
+        }
 
-	public List<BevelCuttingType> GetBevelCuttingSequence() =>
-		cmbBevelSequence1.SelectedItem is KeyValuePair<BevelCuttingType, string> first &&
-		cmbBevelSequence2.SelectedItem is KeyValuePair<BevelCuttingType, string> second &&
-		cmbBevelSequence3.SelectedItem is KeyValuePair<BevelCuttingType, string> third
-			? [first.Key, second.Key, third.Key] : null;
+        public List<BevelCuttingType> GetBevelCuttingSequence() =>
+            cmbBevelSequence1.SelectedItem is KeyValuePair<BevelCuttingType, string> first &&
+            cmbBevelSequence2.SelectedItem is KeyValuePair<BevelCuttingType, string> second &&
+            cmbBevelSequence3.SelectedItem is KeyValuePair<BevelCuttingType, string> third
+                ? [first.Key, second.Key, third.Key] : null;
 
-	private void method_0()
-	{
-		if (Configuration == null)
-			return;
+        private void method_0()
+        {
+            if (Configuration == null)
+            {
+                return;
+            }
 
-		var sequence = Configuration.BevelSetting.BevelCuttingSequence ?? BevelSetting.DefaultSetting().BevelCuttingSequence;
-		updating = true;
-		try
-		{
-			cmbBevelSequence1.Items.Clear();
-			foreach (var item in sequence)
-				cmbBevelSequence1.Items.Add(new KeyValuePair<BevelCuttingType, string>(item, method_1(item.ToString())));
+            List<BevelCuttingType> sequence = Configuration.BevelSetting.BevelCuttingSequence ?? BevelSetting.DefaultSetting().BevelCuttingSequence;
+            updating = true;
+            try
+            {
+                cmbBevelSequence1.Items.Clear();
+                foreach (BevelCuttingType item in sequence)
+                {
+                    cmbBevelSequence1.Items.Add(new KeyValuePair<BevelCuttingType, string>(item, method_1(item.ToString())));
+                }
 
-			var first = CuttingSequence?.First.Key ?? sequence[0];
-			var second = CuttingSequence?.Second.Key ?? sequence[1];
-			cmbBevelSequence1.SelectedItem = new KeyValuePair<BevelCuttingType, string>(first, method_1(first.ToString()));
-			PopulateRemainingCuts(cmbBevelSequence1, cmbBevelSequence2);
-			cmbBevelSequence2.SelectedItem = new KeyValuePair<BevelCuttingType, string>(second, method_1(second.ToString()));
-			PopulateRemainingCuts(cmbBevelSequence2, cmbBevelSequence3);
-			cmbBevelSequence3.SelectedIndex = 0;
-		}
-		finally
-		{
-			updating = false;
-		}
-	}
+                BevelCuttingType first = CuttingSequence?.First.Key ?? sequence[0];
+                BevelCuttingType second = CuttingSequence?.Second.Key ?? sequence[1];
+                cmbBevelSequence1.SelectedItem = new KeyValuePair<BevelCuttingType, string>(first, method_1(first.ToString()));
+                PopulateRemainingCuts(cmbBevelSequence1, cmbBevelSequence2);
+                cmbBevelSequence2.SelectedItem = new KeyValuePair<BevelCuttingType, string>(second, method_1(second.ToString()));
+                PopulateRemainingCuts(cmbBevelSequence2, cmbBevelSequence3);
+                cmbBevelSequence3.SelectedIndex = 0;
+            }
+            finally
+            {
+                updating = false;
+            }
+        }
 
-	private string method_1(string string_0) => Resources[string_0]?.ToString() ?? string_0;
+        private string method_1(string string_0) => Resources[string_0]?.ToString() ?? string_0;
 
-	private void UserControl_Loaded(object sender, RoutedEventArgs e) => UpdateControl();
+        private void UserControl_Loaded(object sender, RoutedEventArgs e) => UpdateControl();
 
-	private static void PopulateRemainingCuts(ComboBox source, ComboBox target)
-	{
-		target.Items.Clear();
-		foreach (var item in source.Items)
-		{
-			if (!Equals(item, source.SelectedItem))
-				target.Items.Add(item);
-		}
-		target.SelectedIndex = 0;
-	}
+        private static void PopulateRemainingCuts(ComboBox source, ComboBox target)
+        {
+            target.Items.Clear();
+            foreach (object item in source.Items)
+            {
+                if (!Equals(item, source.SelectedItem))
+                {
+                    target.Items.Add(item);
+                }
+            }
+            target.SelectedIndex = 0;
+        }
 
-	private void cmbBevelSequence1_SelectionChanged(object sender, SelectionChangedEventArgs e)
-	{
-		if (updating || cmbBevelSequence1.SelectedItem == null)
-			return;
+        private void cmbBevelSequence1_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (updating || cmbBevelSequence1.SelectedItem == null)
+            {
+                return;
+            }
 
-		updating = true;
-		PopulateRemainingCuts(cmbBevelSequence1, cmbBevelSequence2);
-		PopulateRemainingCuts(cmbBevelSequence2, cmbBevelSequence3);
-		updating = false;
-		UpdateCuttingSequence();
-		e.Handled = true;
-	}
+            updating = true;
+            PopulateRemainingCuts(cmbBevelSequence1, cmbBevelSequence2);
+            PopulateRemainingCuts(cmbBevelSequence2, cmbBevelSequence3);
+            updating = false;
+            UpdateCuttingSequence();
+            e.Handled = true;
+        }
 
-	private void cmbBevelSequence2_SelectionChanged(object sender, SelectionChangedEventArgs e)
-	{
-		if (updating || cmbBevelSequence2.SelectedItem == null)
-			return;
+        private void cmbBevelSequence2_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (updating || cmbBevelSequence2.SelectedItem == null)
+            {
+                return;
+            }
 
-		updating = true;
-		PopulateRemainingCuts(cmbBevelSequence2, cmbBevelSequence3);
-		updating = false;
-		UpdateCuttingSequence();
-		e.Handled = true;
-	}
+            updating = true;
+            PopulateRemainingCuts(cmbBevelSequence2, cmbBevelSequence3);
+            updating = false;
+            UpdateCuttingSequence();
+            e.Handled = true;
+        }
 
-	private void cmbBevelSequence3_SelectionChanged(object sender, SelectionChangedEventArgs e)
-	{
-		if (!updating)
-			UpdateCuttingSequence();
-		e.Handled = true;
-	}
+        private void cmbBevelSequence3_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (!updating)
+            {
+                UpdateCuttingSequence();
+            }
 
-	private void UpdateCuttingSequence()
-	{
-		if (cmbBevelSequence1.SelectedItem is not KeyValuePair<BevelCuttingType, string> first ||
-			cmbBevelSequence2.SelectedItem is not KeyValuePair<BevelCuttingType, string> second ||
-			cmbBevelSequence3.SelectedItem is not KeyValuePair<BevelCuttingType, string> third)
-			return;
+            e.Handled = true;
+        }
 
-		if (cuttingSequence == null)
-			cuttingSequence = new BevelCuttingSequence(first, second, third);
-		else
-		{
-			cuttingSequence.First = first;
-			cuttingSequence.Second = second;
-			cuttingSequence.Third = third;
-		}
-		if (SaveCuttingSequenceOnSelectionChanged)
-			SaveBevelCuttingSequesnce();
-	}
+        private void UpdateCuttingSequence()
+        {
+            if (cmbBevelSequence1.SelectedItem is not KeyValuePair<BevelCuttingType, string> first ||
+                cmbBevelSequence2.SelectedItem is not KeyValuePair<BevelCuttingType, string> second ||
+                cmbBevelSequence3.SelectedItem is not KeyValuePair<BevelCuttingType, string> third)
+            {
+                return;
+            }
+
+            if (cuttingSequence == null)
+            {
+                cuttingSequence = new BevelCuttingSequence(first, second, third);
+            }
+            else
+            {
+                cuttingSequence.First = first;
+                cuttingSequence.Second = second;
+                cuttingSequence.Third = third;
+            }
+            if (SaveCuttingSequenceOnSelectionChanged)
+            {
+                SaveBevelCuttingSequesnce();
+            }
+        }
+    }
 }

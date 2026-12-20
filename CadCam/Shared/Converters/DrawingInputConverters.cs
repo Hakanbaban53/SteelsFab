@@ -3,22 +3,23 @@ using System.Globalization;
 using Avalonia.Data.Converters;
 using SteelsCAM.CadCam.Command;
 
-namespace SteelsCAM.CadCam.Converters;
-
-public sealed class DrawingInputLockConverter : IValueConverter
+namespace SteelsCAM.CadCam.Converters
 {
-	public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-		value is CommandEnums.InputPropertyStatus.Locked;
+    public sealed class DrawingInputLockConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+            value is CommandEnums.InputPropertyStatus.Locked;
 
-	public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
-		throw new NotSupportedException();
-}
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+            throw new NotSupportedException();
+    }
 
-public sealed class DrawingInputPrecisionConverter : IValueConverter
-{
-	public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
-		System.Convert.ToDouble(value, culture).RoundToThreePrecision().ToString(culture);
+    public sealed class DrawingInputPrecisionConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+            System.Convert.ToDouble(value, culture).RoundToThreePrecision().ToString(culture);
 
-	public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
-		throw new NotSupportedException();
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+            throw new NotSupportedException();
+    }
 }

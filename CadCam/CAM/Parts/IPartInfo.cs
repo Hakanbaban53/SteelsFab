@@ -2,37 +2,38 @@ using System;
 using System.Collections.Generic;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam.CAM.Parts;
-
-[ProtoContract(AsReferenceDefault = true)]
-public interface IPartInfo
-	: ICloneable
+namespace SteelsCAM.CadCam.CAM.Parts
 {
-	bool IsVisible { get; set; }
+    [ProtoContract(AsReferenceDefault = true)]
+    public interface IPartInfo
+        : ICloneable
+    {
+        bool IsVisible { get; set; }
 
-	string Title { get; set; }
+        string Title { get; set; }
 
-	int TotalParts { get; set; }
+        int TotalParts { get; set; }
 
-	int NestedParts { get; set; }
+        int NestedParts { get; set; }
 
-	int RemainingParts { get; }
+        int RemainingParts { get; }
 
-	IDrawObject Part { get; set; }
+        IDrawObject Part { get; set; }
 
-	string DrawingFillColor { get; set; }
+        string DrawingFillColor { get; set; }
 
-	string Data { get; set; }
+        string Data { get; set; }
 
-	Dictionary<IPartInfo, int> ParentParts { get; set; }
+        Dictionary<IPartInfo, int> ParentParts { get; set; }
 
-	HashSet<IPartInfo> DependentParts { get; set; }
+        HashSet<IPartInfo> DependentParts { get; set; }
 
-	bool Exclude { get; set; }
+        bool Exclude { get; set; }
 
-	void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount);
+        void UpdateNestedPartQuantity(int quantity, int sheetRepeatCount);
 
-	void Inflect(int inflectQuantity);
+        void Inflect(int inflectQuantity);
 
-	void UpdateTotalPartsQuantity();
+        void UpdateTotalPartsQuantity();
+    }
 }

@@ -1,14 +1,15 @@
-namespace SteelsCAM.Pipe;
-
-public class DrawingObject
+namespace SteelsCAM.Pipe
 {
-	public int shapeType;
+    public class DrawingObject
+    {
+        public int shapeType;
 
-	public int indexNo;
+        public int indexNo;
 
-	public DrawingObject(int shapeID, int ix)
-	{
-		shapeType = shapeID;
-		indexNo = ix;
-	}
+        public DrawingObject(int shapeID, int ix)
+        {
+            shapeType = shapeID;
+            indexNo = ix;
+        }
+    }
 }

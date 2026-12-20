@@ -8,365 +8,450 @@ using Avalonia.Media;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Scene3D;
 
-namespace SteelsCAM.Simulator;
-
-public partial class SimulationController
+namespace SteelsCAM.Simulator
 {
-	private readonly SimulationPlaybackClock playbackClock = new(TimeProvider.System);
+    public partial class SimulationController
+    {
+        private readonly SimulationPlaybackClock playbackClock = new(TimeProvider.System);
 
-	private static TimeSpan PlaybackTime(double seconds) =>
-		TimeSpan.FromTicks((long)Math.Round(seconds * TimeSpan.TicksPerSecond));
+        private static TimeSpan PlaybackTime(double seconds) =>
+            TimeSpan.FromTicks((long)Math.Round(seconds * TimeSpan.TicksPerSecond));
 
-	private int PlaybackLine { get; set; }
-	private PlaybackSound CurrentProcess { get; set; }
-	private UnitPoint[][][] tracePoints;
-	private StreamGeometry[][] torchPaths;
-	private ArrayBufferWriter<SceneMeshInstance> completedMeshes = new();
-	private readonly List<int> completedMeshEnds = [0];
-	private ReadOnlyMemory<SceneMeshInstance> contourMeshes;
-	private bool contourMeshesChanged;
-	private TraceMesh[][][] traceBlocks;
-	private SceneMesh[] piercings;
-	private SimulationContourMeshPrefix activeContourPrefix = new();
-	private TimelineStep contourStep;
-	private TraceMesh[] contourTail = [];
-	private readonly List<SceneMesh> activeMotionBlocks = [];
-	private int activeMotionBlockCount;
-	private readonly object activeTraceBuffer = new();
-	private const int TraceBlockSize = 32;
-	private int finishedContourCount;
+        private int PlaybackLine { get; set; }
+        private PlaybackSound CurrentProcess { get; set; }
+        private UnitPoint[][][] tracePoints;
+        private StreamGeometry[][] torchPaths;
+        private ArrayBufferWriter<SceneMeshInstance> completedMeshes = new();
+        private readonly List<int> completedMeshEnds = [0];
+        private ReadOnlyMemory<SceneMeshInstance> contourMeshes;
+        private bool contourMeshesChanged;
+        private TraceMesh[][][] traceBlocks;
+        private SceneMesh[] piercings;
+        private SimulationContourMeshPrefix activeContourPrefix = new();
+        private TimelineStep contourStep;
+        private TraceMesh[] contourTail = [];
+        private readonly List<SceneMesh> activeMotionBlocks = [];
+        private int activeMotionBlockCount;
+        private readonly object activeTraceBuffer = new();
+        private const int TraceBlockSize = 32;
+        private int finishedContourCount;
 
-	private readonly record struct TraceMesh(SceneMesh Mesh, CommonEnums.eOperationMode? Operation, bool RetainBuffer = false);
+        private readonly record struct TraceMesh(SceneMesh Mesh, CommonEnums.eOperationMode? Operation, bool RetainBuffer = false);
 
-	private void SynchronizeAudio() =>
-		audioMixer.SetPlaying(playbackState == PlaybackState.Playing && playbackControls.btnMute.IsChecked != true);
+        private void SynchronizeAudio() =>
+            audioMixer.SetPlaying(playbackState == PlaybackState.Playing && playbackControls.btnMute.IsChecked != true);
 
-	private void SetPlaybackState(PlaybackState state)
-	{
-		playbackState = state;
-		playbackControls.btnPlayPause.Classes.Set("playing", state == PlaybackState.Playing);
-		playbackControls.btnPlayPause.Content = workspace.Resources[state switch
-		{
-			PlaybackState.Playing => "Pause",
-			PlaybackState.Paused => "Resume",
-			_ => "Play"
-		}];
-		SynchronizeAudio();
-		SynchronizeProcessEffects();
-		if (state == PlaybackState.Playing)
-			sceneTimer.Start();
-		else
-			sceneTimer.Stop();
-		RequestSceneFrame();
-	}
+        private void SetPlaybackState(PlaybackState state)
+        {
+            playbackState = state;
+            playbackControls.btnPlayPause.Classes.Set("playing", state == PlaybackState.Playing);
+            playbackControls.btnPlayPause.Content = workspace.Resources[state switch
+            {
+                PlaybackState.Playing => "Pause",
+                PlaybackState.Paused => "Resume",
+                _ => "Play"
+            }];
+            SynchronizeAudio();
+            SynchronizeProcessEffects();
+            if (state == PlaybackState.Playing)
+            {
+                sceneTimer.Start();
+            }
+            else
+            {
+                sceneTimer.Stop();
+            }
 
-	private void PausePlayback()
-	{
-		playbackClock.Pause();
-		if (CurrentPlaybackTime >= jobDuration)
-		{
-			CompletePlayback();
-			return;
-		}
-		RenderPlaybackFrame(CurrentPlaybackTime);
-		SetPlaybackState(PlaybackState.Paused);
-		UpdatePlaybackPosition();
-	}
+            RequestSceneFrame();
+        }
 
-	private void ResumePlayback()
-	{
-		playbackClock.SetSpeed(PlaybackSpeed);
-		playbackClock.Resume();
-		SetPlaybackState(PlaybackState.Playing);
-		UpdatePlaybackPosition();
-	}
+        private void PausePlayback()
+        {
+            playbackClock.Pause();
+            if (CurrentPlaybackTime >= jobDuration)
+            {
+                CompletePlayback();
+                return;
+            }
+            RenderPlaybackFrame(CurrentPlaybackTime);
+            SetPlaybackState(PlaybackState.Paused);
+            UpdatePlaybackPosition();
+        }
 
-	private void SeekToTime(TimeSpan time, bool resume)
-	{
-		if (timeline.Count == 0)
-			return;
-		if (time >= jobDuration)
-		{
-			CompletePlayback();
-			return;
-		}
-		if (time <= TimeSpan.Zero && !resume)
-		{
-			ResetPlayback();
-			return;
-		}
+        private void ResumePlayback()
+        {
+            playbackClock.SetSpeed(PlaybackSpeed);
+            playbackClock.Resume();
+            SetPlaybackState(PlaybackState.Playing);
+            UpdatePlaybackPosition();
+        }
 
-		SetPlaybackState(PlaybackState.Paused);
-		workspaceCompleted = false;
-		playbackClock.Seek(time);
-		RenderPlaybackFrame(time);
-		if (resume)
-			ResumePlayback();
-		else
-			UpdatePlaybackPosition();
-	}
+        private void SeekToTime(TimeSpan time, bool resume)
+        {
+            if (timeline.Count == 0)
+            {
+                return;
+            }
 
-	private void AdvancePlayback()
-	{
-		if (playbackState != PlaybackState.Playing || changingProgressWithPointer)
-			return;
-		var time = CurrentPlaybackTime;
-		if (time >= jobDuration)
-			CompletePlayback();
-		else if (IsSceneVisible)
-			RenderPlaybackFrame(time);
-	}
+            if (time >= jobDuration)
+            {
+                CompletePlayback();
+                return;
+            }
+            if (time <= TimeSpan.Zero && !resume)
+            {
+                ResetPlayback();
+                return;
+            }
 
-	private void RemovePlaybackClock() => playbackClock.Seek(TimeSpan.Zero);
+            SetPlaybackState(PlaybackState.Paused);
+            workspaceCompleted = false;
+            playbackClock.Seek(time);
+            RenderPlaybackFrame(time);
+            if (resume)
+            {
+                ResumePlayback();
+            }
+            else
+            {
+                UpdatePlaybackPosition();
+            }
+        }
 
-	private Avalonia.Point torchPosition;
-	private double torchDepth = 3;
+        private void AdvancePlayback()
+        {
+            if (playbackState != PlaybackState.Playing || changingProgressWithPointer)
+            {
+                return;
+            }
 
-	private void SetTorchPosition(UnitPoint point)
-	{
-		var previous = torchPosition;
-		torchPosition = new Avalonia.Point(point.X, point.Y);
-		if (previous.X != torchPosition.X)
-			class59_0.SetTorchX(torchPosition.X);
-		if (previous.Y != torchPosition.Y)
-			class59_0.SetTorchY(torchPosition.Y);
-	}
+            TimeSpan time = CurrentPlaybackTime;
+            if (time >= jobDuration)
+            {
+                CompletePlayback();
+            }
+            else if (IsSceneVisible)
+            {
+                RenderPlaybackFrame(time);
+            }
+        }
 
-	private void SetTorchDepth(double depth)
-	{
-		if (torchDepth.Equals(depth))
-			return;
-		torchDepth = depth;
-		class59_0.SetTorchDepth(depth);
-	}
+        private void RemovePlaybackClock() => playbackClock.Seek(TimeSpan.Zero);
 
-	private UnitPoint HomePosition => document.Home;
+        private Point torchPosition;
+        private double torchDepth = 3;
 
-	private void CompletePlayback()
-	{
-		SetPlaybackState(PlaybackState.Ready);
-		RemovePlaybackClock();
-		workspaceCompleted = true;
-		ResetRenderedFrame(complete: true);
-		UpdatePlaybackPosition();
-	}
+        private void SetTorchPosition(UnitPoint point)
+        {
+            Point previous = torchPosition;
+            torchPosition = new Point(point.X, point.Y);
+            if (previous.X != torchPosition.X)
+            {
+                class59_0.SetTorchX(torchPosition.X);
+            }
 
-	private void BuildPlaybackGeometry()
-	{
-		double spacing = UnitScale * double_20;
-		var motions = document.Motions;
-		tracePoints = motions.Select(contour => contour.Select(motion => motion.Sample(spacing)).ToArray()).ToArray();
-		torchPaths = tracePoints.Select(contour => new StreamGeometry[contour.Length]).ToArray();
-		contourStep = null;
-		contourTail = [];
-		InvalidateTraceMaterials();
-		traceBlocks = tracePoints.Select(contour => new TraceMesh[(contour.Length + TraceBlockSize - 1) / TraceBlockSize][]).ToArray();
-		viewPort.BufferScope = traceBlocks;
-		piercings = new SceneMesh[motions.Length];
-		for (int contour = 0; contour < motions.Length; contour++)
-		{
-			if (document.Operations[contour] != CommonEnums.eOperationMode.Marking)
-				piercings[contour] = SimulationTrace.BuildPiercingMesh(document.Entry(contour), SheetOrigin,
-					TraceHeight, UnitScale, double_25, double_26);
-		}
-	}
+            if (previous.Y != torchPosition.Y)
+            {
+                class59_0.SetTorchY(torchPosition.Y);
+            }
+        }
 
-	private double TraceHeight => SheetTopZ + .1 * UnitScale;
+        private void SetTorchDepth(double depth)
+        {
+            if (torchDepth.Equals(depth))
+            {
+                return;
+            }
 
-	private SceneMesh BuildTraceMesh(IEnumerable<UnitPoint[]> paths, double fraction = 1)
-	{
-		return SimulationTrace.BuildMesh(paths, SheetOrigin, TraceHeight, double_26, fraction);
-	}
+            torchDepth = depth;
+            class59_0.SetTorchDepth(depth);
+        }
 
-	private TraceMesh[] BuildTraceRange(int contour, int start, int count, bool retainBuffer = false)
-	{
-		var group = new List<TraceMesh>();
-		var pathsByMode = Enumerable.Range(start, count)
-			.Where(segment => document.Motions[contour][segment].Operation != CommonEnums.eOperationMode.CommoncutIgnore)
-			.GroupBy(segment => document.Motions[contour][segment].Operation);
-		foreach (var paths in pathsByMode)
-		{
-			var mesh = BuildTraceMesh(paths.Select(segment => tracePoints[contour][segment]));
-			if (mesh.Vertices.Length > 0)
-				group.Add(new TraceMesh(mesh, paths.Key, retainBuffer));
-		}
-		return group.ToArray();
-	}
+        private UnitPoint HomePosition => document.Home;
 
-	private TraceMesh[] GetTraceBlock(int contour, int block)
-	{
-		int start = block * TraceBlockSize;
-		int length = Math.Min(TraceBlockSize, tracePoints[contour].Length - start);
-		return traceBlocks[contour][block] ??= BuildTraceRange(contour, start, length, retainBuffer: true);
-	}
+        private void CompletePlayback()
+        {
+            SetPlaybackState(PlaybackState.Ready);
+            RemovePlaybackClock();
+            workspaceCompleted = true;
+            ResetRenderedFrame(complete: true);
+            UpdatePlaybackPosition();
+        }
 
-	private void InvalidateTraceMaterials()
-	{
-		completedMeshes = new ArrayBufferWriter<SceneMeshInstance>();
-		completedMeshEnds.Clear();
-		completedMeshEnds.Add(0);
-		activeContourPrefix = new SimulationContourMeshPrefix();
-		contourMeshesChanged = true;
-	}
+        private void BuildPlaybackGeometry()
+        {
+            double spacing = UnitScale * double_20;
+            DrawingMotion[][] motions = document.Motions;
+            tracePoints = motions.Select(contour => contour.Select(motion => motion.Sample(spacing)).ToArray()).ToArray();
+            torchPaths = tracePoints.Select(contour => new StreamGeometry[contour.Length]).ToArray();
+            contourStep = null;
+            contourTail = [];
+            InvalidateTraceMaterials();
+            traceBlocks = tracePoints.Select(contour => new TraceMesh[(contour.Length + TraceBlockSize - 1) / TraceBlockSize][]).ToArray();
+            viewPort.BufferScope = traceBlocks;
+            piercings = new SceneMesh[motions.Length];
+            for (int contour = 0; contour < motions.Length; contour++)
+            {
+                if (document.Operations[contour] != CommonEnums.eOperationMode.Marking)
+                {
+                    piercings[contour] = SimulationTrace.BuildPiercingMesh(document.Entry(contour), SheetOrigin,
+                        TraceHeight, UnitScale, double_25, double_26);
+                }
+            }
+        }
 
-	private ReadOnlyMemory<SceneMeshInstance> CompletedMeshPrefix()
-	{
-		// Published prefixes can outlive this update. Only append after the last
-		// published element, including when playback rewinds and advances again.
-		for (int contour = completedMeshEnds.Count - 1; contour < finishedContourCount; contour++)
-		{
-			for (int block = 0; block < traceBlocks[contour].Length; block++)
-				foreach (var trace in GetTraceBlock(contour, block))
-					Append(trace);
-			if (piercings[contour] is { } piercing)
-				Append(new TraceMesh(piercing, null, RetainBuffer: true));
-			completedMeshEnds.Add(completedMeshes.WrittenCount);
-		}
-		return completedMeshes.WrittenMemory[..completedMeshEnds[finishedContourCount]];
+        private double TraceHeight => SheetTopZ + .1 * UnitScale;
 
-		void Append(TraceMesh trace)
-		{
-			completedMeshes.GetSpan(1)[0] = TraceInstance(trace);
-			completedMeshes.Advance(1);
-		}
-	}
+        private SceneMesh BuildTraceMesh(IEnumerable<UnitPoint[]> paths, double fraction = 1)
+        {
+            return SimulationTrace.BuildMesh(paths, SheetOrigin, TraceHeight, double_26, fraction);
+        }
 
-	private ReadOnlyMemory<SceneMeshInstance> ActiveContourPrefix()
-	{
-		if (contourStep == null || (contourStep.Segment < 0 && contourStep.Phase != PlaybackSound.Settling))
-			return default;
-		int contour = contourStep.Contour;
-		if (activeContourPrefix.Contour != contour)
-		{
-			SceneMeshInstance? piercing = piercings[contour] is { } mesh
-				? TraceInstance(new TraceMesh(mesh, null, RetainBuffer: true)) : null;
-			activeContourPrefix.Start(contour, piercing);
-		}
-		int blocks = Math.Max(0, contourStep.Segment) / TraceBlockSize;
-		for (int block = activeContourPrefix.BlockCount; block < blocks; block++)
-		{
-			foreach (var trace in GetTraceBlock(contour, block))
-				activeContourPrefix.Append(TraceInstance(trace));
-			activeContourPrefix.EndBlock();
-		}
-		return activeContourPrefix.Prefix(blocks);
-	}
+        private TraceMesh[] BuildTraceRange(int contour, int start, int count, bool retainBuffer = false)
+        {
+            List<TraceMesh> group = new();
+            IEnumerable<IGrouping<CommonEnums.eOperationMode, int>> pathsByMode = Enumerable.Range(start, count)
+                .Where(segment => document.Motions[contour][segment].Operation != CommonEnums.eOperationMode.CommoncutIgnore)
+                .GroupBy(segment => document.Motions[contour][segment].Operation);
+            foreach (IGrouping<CommonEnums.eOperationMode, int> paths in pathsByMode)
+            {
+                SceneMesh mesh = BuildTraceMesh(paths.Select(segment => tracePoints[contour][segment]));
+                if (mesh.Vertices.Length > 0)
+                {
+                    group.Add(new TraceMesh(mesh, paths.Key, retainBuffer));
+                }
+            }
+            return group.ToArray();
+        }
 
-	private SceneMeshInstance TraceInstance(TraceMesh trace, object dynamicBufferOwner = null)
-	{
-		var material = scenePalette.TraceFor(trace.Operation);
-		return new SceneMeshInstance(trace.Mesh, Matrix4x4.Identity, material, material, RetainBuffer: trace.RetainBuffer,
-			DynamicBufferOwner: dynamicBufferOwner);
-	}
+        private TraceMesh[] GetTraceBlock(int contour, int block)
+        {
+            int start = block * TraceBlockSize;
+            int length = Math.Min(TraceBlockSize, tracePoints[contour].Length - start);
+            return traceBlocks[contour][block] ??= BuildTraceRange(contour, start, length, retainBuffer: true);
+        }
 
-	internal static bool ShowsSheetDrawing(ViewportCamera camera, double sheetTopZ) =>
-		camera.OrthographicWidth > 0 ? camera.Look.Z < 0 : camera.Position.Z > sheetTopZ;
+        private void InvalidateTraceMaterials()
+        {
+            completedMeshes = new ArrayBufferWriter<SceneMeshInstance>();
+            completedMeshEnds.Clear();
+            completedMeshEnds.Add(0);
+            activeContourPrefix = new SimulationContourMeshPrefix();
+            contourMeshesChanged = true;
+        }
 
-	private void UpdateSceneMeshes()
-	{
-		var meshes = viewPort.Meshes;
-		var lights = viewPort.Lights;
-		var strokes = viewPort.Strokes;
-		meshes.Clear();
-		lights.Clear();
-		strokes.Clear();
-		viewPort.AmbientLight = SimulationTorch.Model.Ambient;
-		if (class59_0 != null)
-		{
-			var contact = class59_0.TorchOffset;
-			var offset = SimulationTorch.BodyOffsetAtContact(contact.Z - SheetTopZ, TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle);
-			var position = new Vector3((float)(contact.X + offset.X), (float)(contact.Y + offset.Y), (float)contact.Z);
-			SimulationTorch.Model.AddToScene(meshes, lights, position,
-				TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle, HasVisibleBeam, SheetTopZ, TorchBeamDiameter);
-		}
-		if (class59_0?.SheetMesh is { } sheet)
-			meshes.Add(new SceneMeshInstance(sheet, Matrix4x4.Identity, scenePalette.Sheet, null));
-		viewPort.StrokeInsertionIndex = meshes.Count;
-		bool showSheetDrawing = ShowsSheetDrawing(viewPort.Pose, SheetTopZ);
-		if (showSheetDrawing)
-		{
-			PlannedTravel.AddStroke(strokes);
-			PlannedTrace.AddStroke(strokes);
-			sheetOutline.AddStroke(strokes);
-		}
-		simulationViewport.PlannedTraceLegend.IsVisible = showSheetDrawing && PlannedTrace.IsVisible;
-		processSparks.AddStroke(strokes);
-		processCore.AddStroke(strokes);
-		cutExitCore.AddStroke(strokes);
-		cutExitSparks.AddStroke(strokes);
-		var completed = CompletedMeshPrefix();
-		viewPort.CompletedMeshes = showSheetDrawing ? completed : default;
-		if (contourMeshesChanged)
-		{
-			contourMeshes = ActiveContourPrefix();
-			contourMeshesChanged = false;
-		}
-		viewPort.ContourMeshes = showSheetDrawing ? contourMeshes : default;
-		if (!showSheetDrawing)
-			return;
-		foreach (var trace in contourTail)
-			meshes.Add(TraceInstance(trace));
-		for (int block = 0; block < activeMotionBlockCount; block++)
-			if (activeMotionBlocks[block].Triangles.Length != 0)
-				meshes.Add(TraceInstance(new TraceMesh(activeMotionBlocks[block], activeTraceOperation)));
-		if (activeTrace is { Vertices.Length: > 0 })
-			meshes.Add(TraceInstance(new TraceMesh(activeTrace, activeTraceOperation), activeTraceBuffer));
-	}
+        private ReadOnlyMemory<SceneMeshInstance> CompletedMeshPrefix()
+        {
+            // Published prefixes can outlive this update. Only append after the last
+            // published element, including when playback rewinds and advances again.
+            for (int contour = completedMeshEnds.Count - 1; contour < finishedContourCount; contour++)
+            {
+                for (int block = 0; block < traceBlocks[contour].Length; block++)
+                {
+                    foreach (TraceMesh trace in GetTraceBlock(contour, block))
+                    {
+                        Append(trace);
+                    }
+                }
 
-	private void UpdateTraceModels(TimelineStep step)
-	{
-		contourMeshesChanged = true;
-		contourStep = step;
-		int tail = step.Segment % TraceBlockSize;
-		contourTail = tail > 0 ? BuildTraceRange(step.Contour, step.Segment - tail, tail) : [];
+                if (piercings[contour] is { } piercing)
+                {
+                    Append(new TraceMesh(piercing, null, RetainBuffer: true));
+                }
 
-		activeMotionBlocks.Clear();
-		activeTrace = null;
-		activeTraceOperation = null;
-		activePath = null;
-		if (step.Segment < 0)
-			return;
-		var motion = document.Motions[step.Contour][step.Segment];
-		var points = tracePoints[step.Contour][step.Segment];
-		if (!motion.IsLine)
-			activePath = torchPaths[step.Contour][step.Segment] ??= CreateTorchPath(points, step.From, step.To);
-		if (motion.Operation != CommonEnums.eOperationMode.CommoncutIgnore)
-			activeTraceOperation = motion.Operation;
-	}
+                completedMeshEnds.Add(completedMeshes.WrittenCount);
+            }
+            return completedMeshes.WrittenMemory[..completedMeshEnds[finishedContourCount]];
 
-	private void UpdateActiveTrace(TimelineStep step, double fraction)
-	{
-		activeMotionBlockCount = 0;
-		activeTrace = null;
-		if (activeTraceOperation == null || fraction <= 0)
-			return;
-		var path = tracePoints[step.Contour][step.Segment];
-		if (path.Length <= TraceBlockSize + 1 || fraction >= 1)
-		{
-			activeTrace = BuildTraceMesh([path], fraction);
-			return;
-		}
-		double limit = (path.Length - 1) * fraction;
-		activeMotionBlockCount = (int)limit / TraceBlockSize;
-		for (int block = activeMotionBlocks.Count; block < activeMotionBlockCount; block++)
-			activeMotionBlocks.Add(SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, double_26,
-				block * TraceBlockSize, (block + 1) * TraceBlockSize));
-		int first = activeMotionBlockCount * TraceBlockSize;
-		if (first < limit)
-			activeTrace = SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, double_26, first, limit);
-	}
+            void Append(TraceMesh trace)
+            {
+                completedMeshes.GetSpan(1)[0] = TraceInstance(trace);
+                completedMeshes.Advance(1);
+            }
+        }
 
-	private static StreamGeometry CreateTorchPath(UnitPoint[] points, UnitPoint start, UnitPoint end)
-	{
-		var path = new StreamGeometry();
-		using var geometry = path.Open();
-		geometry.BeginFigure(new Point(start.X, start.Y), isFilled: false);
-		if (points.Length < 2)
-			geometry.LineTo(new Point(end.X, end.Y));
-		else
-			for (int index = 1; index < points.Length; index++)
-				geometry.LineTo(new Point(points[index].X, points[index].Y));
-		geometry.EndFigure(isClosed: false);
-		return path;
-	}
+        private ReadOnlyMemory<SceneMeshInstance> ActiveContourPrefix()
+        {
+            if (contourStep == null || (contourStep.Segment < 0 && contourStep.Phase != PlaybackSound.Settling))
+            {
+                return default;
+            }
+
+            int contour = contourStep.Contour;
+            if (activeContourPrefix.Contour != contour)
+            {
+                SceneMeshInstance? piercing = piercings[contour] is { } mesh
+                    ? TraceInstance(new TraceMesh(mesh, null, RetainBuffer: true)) : null;
+                activeContourPrefix.Start(contour, piercing);
+            }
+            int blocks = Math.Max(0, contourStep.Segment) / TraceBlockSize;
+            for (int block = activeContourPrefix.BlockCount; block < blocks; block++)
+            {
+                foreach (TraceMesh trace in GetTraceBlock(contour, block))
+                {
+                    activeContourPrefix.Append(TraceInstance(trace));
+                }
+
+                activeContourPrefix.EndBlock();
+            }
+            return activeContourPrefix.Prefix(blocks);
+        }
+
+        private SceneMeshInstance TraceInstance(TraceMesh trace, object dynamicBufferOwner = null)
+        {
+            SceneMaterial material = scenePalette.TraceFor(trace.Operation);
+            return new SceneMeshInstance(trace.Mesh, Matrix4x4.Identity, material, material, RetainBuffer: trace.RetainBuffer,
+                DynamicBufferOwner: dynamicBufferOwner);
+        }
+
+        internal static bool ShowsSheetDrawing(ViewportCamera camera, double sheetTopZ) =>
+            camera.OrthographicWidth > 0 ? camera.Look.Z < 0 : camera.Position.Z > sheetTopZ;
+
+        private void UpdateSceneMeshes()
+        {
+            List<SceneMeshInstance> meshes = viewPort.Meshes;
+            List<SceneLight> lights = viewPort.Lights;
+            List<SceneStroke> strokes = viewPort.Strokes;
+            meshes.Clear();
+            lights.Clear();
+            strokes.Clear();
+            viewPort.AmbientLight = SimulationTorch.Model.Ambient;
+            if (class59_0 != null)
+            {
+                (double X, double Y, double Z) contact = class59_0.TorchOffset;
+                Avalonia.Vector offset = SimulationTorch.BodyOffsetAtContact(contact.Z - SheetTopZ, TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle);
+                Vector3 position = new((float)(contact.X + offset.X), (float)(contact.Y + offset.Y), (float)contact.Z);
+                SimulationTorch.Model.AddToScene(meshes, lights, position,
+                    TorchScale, TorchZAxisRotationAngle, Torch1RotationAngle, HasVisibleBeam, SheetTopZ, TorchBeamDiameter);
+            }
+            if (class59_0?.SheetMesh is { } sheet)
+            {
+                meshes.Add(new SceneMeshInstance(sheet, Matrix4x4.Identity, scenePalette.Sheet, null));
+            }
+
+            viewPort.StrokeInsertionIndex = meshes.Count;
+            bool showSheetDrawing = ShowsSheetDrawing(viewPort.Pose, SheetTopZ);
+            if (showSheetDrawing)
+            {
+                PlannedTravel.AddStroke(strokes);
+                PlannedTrace.AddStroke(strokes);
+                sheetOutline.AddStroke(strokes);
+            }
+            simulationViewport.PlannedTraceLegend.IsVisible = showSheetDrawing && PlannedTrace.IsVisible;
+            processSparks.AddStroke(strokes);
+            processCore.AddStroke(strokes);
+            cutExitCore.AddStroke(strokes);
+            cutExitSparks.AddStroke(strokes);
+            ReadOnlyMemory<SceneMeshInstance> completed = CompletedMeshPrefix();
+            viewPort.CompletedMeshes = showSheetDrawing ? completed : default;
+            if (contourMeshesChanged)
+            {
+                contourMeshes = ActiveContourPrefix();
+                contourMeshesChanged = false;
+            }
+            viewPort.ContourMeshes = showSheetDrawing ? contourMeshes : default;
+            if (!showSheetDrawing)
+            {
+                return;
+            }
+
+            foreach (TraceMesh trace in contourTail)
+            {
+                meshes.Add(TraceInstance(trace));
+            }
+
+            for (int block = 0; block < activeMotionBlockCount; block++)
+            {
+                if (activeMotionBlocks[block].Triangles.Length != 0)
+                {
+                    meshes.Add(TraceInstance(new TraceMesh(activeMotionBlocks[block], activeTraceOperation)));
+                }
+            }
+
+            if (activeTrace is { Vertices.Length: > 0 })
+            {
+                meshes.Add(TraceInstance(new TraceMesh(activeTrace, activeTraceOperation), activeTraceBuffer));
+            }
+        }
+
+        private void UpdateTraceModels(TimelineStep step)
+        {
+            contourMeshesChanged = true;
+            contourStep = step;
+            int tail = step.Segment % TraceBlockSize;
+            contourTail = tail > 0 ? BuildTraceRange(step.Contour, step.Segment - tail, tail) : [];
+
+            activeMotionBlocks.Clear();
+            activeTrace = null;
+            activeTraceOperation = null;
+            activePath = null;
+            if (step.Segment < 0)
+            {
+                return;
+            }
+
+            DrawingMotion motion = document.Motions[step.Contour][step.Segment];
+            UnitPoint[] points = tracePoints[step.Contour][step.Segment];
+            if (!motion.IsLine)
+            {
+                activePath = torchPaths[step.Contour][step.Segment] ??= CreateTorchPath(points, step.From, step.To);
+            }
+
+            if (motion.Operation != CommonEnums.eOperationMode.CommoncutIgnore)
+            {
+                activeTraceOperation = motion.Operation;
+            }
+        }
+
+        private void UpdateActiveTrace(TimelineStep step, double fraction)
+        {
+            activeMotionBlockCount = 0;
+            activeTrace = null;
+            if (activeTraceOperation == null || fraction <= 0)
+            {
+                return;
+            }
+
+            UnitPoint[] path = tracePoints[step.Contour][step.Segment];
+            if (path.Length <= TraceBlockSize + 1 || fraction >= 1)
+            {
+                activeTrace = BuildTraceMesh([path], fraction);
+                return;
+            }
+            double limit = (path.Length - 1) * fraction;
+            activeMotionBlockCount = (int)limit / TraceBlockSize;
+            for (int block = activeMotionBlocks.Count; block < activeMotionBlockCount; block++)
+            {
+                activeMotionBlocks.Add(SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, double_26,
+                    block * TraceBlockSize, (block + 1) * TraceBlockSize));
+            }
+
+            int first = activeMotionBlockCount * TraceBlockSize;
+            if (first < limit)
+            {
+                activeTrace = SimulationTrace.BuildPathSlice(path, SheetOrigin, TraceHeight, double_26, first, limit);
+            }
+        }
+
+        private static StreamGeometry CreateTorchPath(UnitPoint[] points, UnitPoint start, UnitPoint end)
+        {
+            StreamGeometry path = new();
+            using StreamGeometryContext geometry = path.Open();
+            geometry.BeginFigure(new Point(start.X, start.Y), isFilled: false);
+            if (points.Length < 2)
+            {
+                geometry.LineTo(new Point(end.X, end.Y));
+            }
+            else
+            {
+                for (int index = 1; index < points.Length; index++)
+                {
+                    geometry.LineTo(new Point(points[index].X, points[index].Y));
+                }
+            }
+
+            geometry.EndFigure(isClosed: false);
+            return path;
+        }
+    }
 }

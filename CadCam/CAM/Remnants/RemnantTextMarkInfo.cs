@@ -1,11 +1,12 @@
 using System;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-public class RemnantTextMarkInfo
+namespace SteelsCAM.CadCam
 {
-	public RemnantTextInputParam TextInputParameter { get; set; }
+    [Serializable]
+    public class RemnantTextMarkInfo
+    {
+        public RemnantTextInputParam TextInputParameter { get; set; }
 
-	public UnitPoint Location { get; set; }
+        public UnitPoint Location { get; set; }
+    }
 }

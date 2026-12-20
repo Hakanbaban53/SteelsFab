@@ -18,334 +18,386 @@ using Buttons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using IconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using Result = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
 
-namespace SteelsCAM.Desktop;
-
-public partial class MainWorkspace
+namespace SteelsCAM.Desktop
 {
-	private Action dismissWorkspaceDialog;
+    public partial class MainWorkspace
+    {
+        private Action dismissWorkspaceDialog;
 
-	private Task ShowPrintPreview(PrintControlView preview)
-	{
-		preview.Classes.Add("touch");
-		return ShowWorkspaceDialog(preview, preview.PreviewLabel, handler => preview.Finished += handler,
-			focus: null, width: 760, canDismiss: () => preview.CanDismiss);
-	}
+        private Task ShowPrintPreview(PrintControlView preview)
+        {
+            preview.Classes.Add("touch");
+            return ShowWorkspaceDialog(preview, preview.PreviewLabel, handler => preview.Finished += handler,
+                focus: null, width: 760, canDismiss: () => preview.CanDismiss);
+        }
 
-	private Task ShowPipeBranchEditor(PipeBranchEditor editor)
-	{
-		editor.Classes.Add("touch");
-		return ShowWorkspaceDialog(editor, PipeEditorText.PipeText("ConnectionBranches"),
-			handler => editor.Finished += handler, editor.FocusFirstBranch, width: 650, compact: true);
-	}
+        private Task ShowPipeBranchEditor(PipeBranchEditor editor)
+        {
+            editor.Classes.Add("touch");
+            return ShowWorkspaceDialog(editor, PipeEditorText.PipeText("ConnectionBranches"),
+                handler => editor.Finished += handler, editor.FocusFirstBranch, width: 650, compact: true);
+        }
 
-	private async Task PresentHostedWindow(Window dialog)
-	{
-		if (dialog.Content is not Control content)
-			return;
+        private async Task PresentHostedWindow(Window dialog)
+        {
+            if (dialog.Content is not Control content)
+            {
+                return;
+            }
 
-		if (dialog is FrmPipeOptionDialog pipeOptions)
-			pipeOptions.ucPipesOptionDialog.PresentRequiredMessage = message =>
-				ShowWorkspaceMessage(message, dialog.Title, Buttons.Ok, IconKind.Error);
-		dialog.Content = null;
-		try
-		{
-			await ShowWorkspaceDialog(content, dialog.Title, handler =>
-				dialog.Closed += (_, _) => handler(), focus: null, width: 700);
-		}
-		finally
-		{
-			if (dialog is FrmPipeOptionDialog hostedPipeOptions)
-				hostedPipeOptions.ucPipesOptionDialog.PresentRequiredMessage = null;
-			if (dialog.IsVisible)
-				dialog.Close();
-		}
-	}
+            if (dialog is FrmPipeOptionDialog pipeOptions)
+            {
+                pipeOptions.ucPipesOptionDialog.PresentRequiredMessage = message =>
+                    ShowWorkspaceMessage(message, dialog.Title, Buttons.Ok, IconKind.Error);
+            }
 
-	private async Task ShowCadProperties(DrawingProperties form)
-	{
-		form.Classes.Add("touch");
-		await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frmpropertydialogv2.Properties"),
-			handler => form.Finished += handler, () =>
-			{
-				form.Init();
-				form.FocusSelection();
-			}, width: 560);
-	}
+            dialog.Content = null;
+            try
+            {
+                await ShowWorkspaceDialog(content, dialog.Title, handler =>
+                    dialog.Closed += (_, _) => handler(), focus: null, width: 700);
+            }
+            finally
+            {
+                if (dialog is FrmPipeOptionDialog hostedPipeOptions)
+                {
+                    hostedPipeOptions.ucPipesOptionDialog.PresentRequiredMessage = null;
+                }
 
-	private Task ShowRadiusSlotInput(RadiusSlotInput form)
-	{
-		form.Classes.Add("touch");
-		form.PresentWarning = (message, title) => ShowWorkspaceMessage(message, title, Buttons.Ok, IconKind.Warning);
-		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-			form.FocusCancel, width: 720);
-	}
+                if (dialog.IsVisible)
+                {
+                    dialog.Close();
+                }
+            }
+        }
 
-	private async Task ShowCopyArrayInput(CopyArrayInput form)
-	{
-		form.Classes.Add("touch");
-		Action finish = null;
-		try
-		{
-			await ShowWorkspaceDialog(form, form.Title, handler =>
-			{
-				finish = handler;
-				form.Finished += handler;
-			}, form.FocusCancel, width: 620);
-		}
-		finally
-		{
-			form.Finished -= finish;
-		}
-	}
+        private async Task ShowCadProperties(DrawingProperties form)
+        {
+            form.Classes.Add("touch");
+            await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frmpropertydialogv2.Properties"),
+                handler => form.Finished += handler, () =>
+                {
+                    form.Init();
+                    form.FocusSelection();
+                }, width: 560);
+        }
 
-	private async Task<bool> ShowScaleInput(ScaleInputParam draft)
-	{
-		var form = new DrawingInputForm(draft, showMouseInput: false, inlineActions: false);
-		DialogHelper.ApplyLocalizedResources(form, "frminputdialogv2");
-		form.UseTouchLayout();
-		await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frminputdialogv2.Title"),
-			handler => form.Finished += handler, form.FocusConfirmation, width: 460, compact: true);
-		return form.Accepted;
-	}
+        private Task ShowRadiusSlotInput(RadiusSlotInput form)
+        {
+            form.Classes.Add("touch");
+            form.PresentWarning = (message, title) => ShowWorkspaceMessage(message, title, Buttons.Ok, IconKind.Warning);
+            return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+                form.FocusCancel, width: 720);
+        }
 
-	private void PresentWorkspaceCommandMessage(string message, string title, IconKind icon) =>
-		_ = ShowWorkspaceMessage(message, title, Buttons.Ok, icon);
+        private async Task ShowCopyArrayInput(CopyArrayInput form)
+        {
+            form.Classes.Add("touch");
+            Action finish = null;
+            try
+            {
+                await ShowWorkspaceDialog(form, form.Title, handler =>
+                {
+                    finish = handler;
+                    form.Finished += handler;
+                }, form.FocusCancel, width: 620);
+            }
+            finally
+            {
+                form.Finished -= finish;
+            }
+        }
 
-	private Task ShowRemnantSavePreview(RemnantSavePreview preview)
-	{
-		preview.Classes.Add("touch");
-		return ShowWorkspaceDialog(preview, preview.Title, handler => preview.Finished += handler,
-			preview.FocusClose, width: 750, canDismiss: preview.TryDismiss);
-	}
+        private async Task<bool> ShowScaleInput(ScaleInputParam draft)
+        {
+            DrawingInputForm form = new(draft, showMouseInput: false, inlineActions: false);
+            DialogHelper.ApplyLocalizedResources(form, "frminputdialogv2");
+            form.UseTouchLayout();
+            await ShowWorkspaceDialog(form, LocalizedText.Get("Wpf.frminputdialogv2.Title"),
+                handler => form.Finished += handler, form.FocusConfirmation, width: 460, compact: true);
+            return form.Accepted;
+        }
 
-	private Task ShowPropertyGrid(PropertyGridForm form)
-	{
-		form.UseTouchLayout();
-		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-			focus: null, width: 480, compact: true);
-	}
+        private void PresentWorkspaceCommandMessage(string message, string title, IconKind icon) =>
+            _ = ShowWorkspaceMessage(message, title, Buttons.Ok, icon);
 
-	private Task ShowPartScope(PartScopeSelection form)
-	{
-		form.UseTouchLayout();
-		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-			form.FocusSelection, width: 510, compact: true);
-	}
+        private Task ShowRemnantSavePreview(RemnantSavePreview preview)
+        {
+            preview.Classes.Add("touch");
+            return ShowWorkspaceDialog(preview, preview.Title, handler => preview.Finished += handler,
+                preview.FocusClose, width: 750, canDismiss: preview.TryDismiss);
+        }
 
-	private Task ShowInvalidCAxisWarning(InvalidCAxisWarning form)
-	{
-		form.Classes.Add("touch");
-		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-			form.FocusAction, width: 480, compact: true);
-	}
+        private Task ShowPropertyGrid(PropertyGridForm form)
+        {
+            form.UseTouchLayout();
+            return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+                focus: null, width: 480, compact: true);
+        }
 
-	private Task ShowDeleteBevelInput(DeleteBevelInput form)
-	{
-		form.Classes.Add("touch");
-		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-			form.FocusType, width: 380, compact: true);
-	}
+        private Task ShowPartScope(PartScopeSelection form)
+        {
+            form.UseTouchLayout();
+            return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+                form.FocusSelection, width: 510, compact: true);
+        }
 
-	private Task ShowBevelInput(BevelInputWithPreview form)
-	{
-		form.Classes.Add("touch");
-		form.PresentMessage = ShowWorkspaceMessage;
-		return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
-			focus: null, width: 1120, canDismiss: form.TryClose);
-	}
+        private Task ShowInvalidCAxisWarning(InvalidCAxisWarning form)
+        {
+            form.Classes.Add("touch");
+            return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+                form.FocusAction, width: 480, compact: true);
+        }
 
-	private async Task ShowLoopSettings(LoopSettingForm form)
-	{
-		form.Classes.Add("touch");
-		Action finish = null;
-		try
-		{
-			await ShowWorkspaceDialog(form, form.Title, handler =>
-			{
-				finish = handler;
-				form.Finished += handler;
-			}, form.FocusCancel, width: 400, compact: true);
-		}
-		finally
-		{
-			form.Finished -= finish;
-		}
-	}
+        private Task ShowDeleteBevelInput(DeleteBevelInput form)
+        {
+            form.Classes.Add("touch");
+            return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+                form.FocusType, width: 380, compact: true);
+        }
 
-	private async Task<Result> ShowWorkspaceMessage(string text, string title, Buttons buttons, IconKind icon)
-	{
-		var message = new DialogMessage(text, buttons, icon, noIsCancel: true);
-		await ShowWorkspaceMessage(message, title ?? ProductIdentity.Name);
-		return message.Outcome == Result.None ? message.CloseResult : message.Outcome;
-	}
+        private Task ShowBevelInput(BevelInputWithPreview form)
+        {
+            form.Classes.Add("touch");
+            form.PresentMessage = ShowWorkspaceMessage;
+            return ShowWorkspaceDialog(form, form.Title, handler => form.Finished += handler,
+                focus: null, width: 1120, canDismiss: form.TryClose);
+        }
 
-	private Task ShowWorkspaceMessage(DialogMessage message, string title)
-	{
-		message.Classes.Add("touch");
-		return ShowWorkspaceDialog(message, title, handler => message.Finished += handler,
-			message.FocusPrimaryAction, width: 450, compact: true, canDismiss: () => !message.RequireChoice);
-	}
+        private async Task ShowLoopSettings(LoopSettingForm form)
+        {
+            form.Classes.Add("touch");
+            Action finish = null;
+            try
+            {
+                await ShowWorkspaceDialog(form, form.Title, handler =>
+                {
+                    finish = handler;
+                    form.Finished += handler;
+                }, form.FocusCancel, width: 400, compact: true);
+            }
+            finally
+            {
+                form.Finished -= finish;
+            }
+        }
 
-	private async Task ShowWorkspaceDialog(Control view, string title, Action<Action> subscribeToFinish,
-		Action focus, double width, bool compact = false, string titleResource = null, Func<bool> canDismiss = null)
-	{
-		if (Content is not Grid surface || TopLevel.GetTopLevel(this) is not { } topLevel)
-			return;
+        private async Task<Result> ShowWorkspaceMessage(string text, string title, Buttons buttons, IconKind icon)
+        {
+            DialogMessage message = new(text, buttons, icon, noIsCancel: true);
+            await ShowWorkspaceMessage(message, title ?? ProductIdentity.Name);
+            return message.Outcome == Result.None ? message.CloseResult : message.Outcome;
+        }
 
-		var previousFocus = topLevel.FocusManager?.GetFocusedElement();
-		var previousDismiss = dismissWorkspaceDialog;
-		var previousView = surface.Children[^1];
-		bool startsTask = previousDismiss == null;
-		var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-		void Finish() => completion.TrySetResult();
-		subscribeToFinish(Finish);
+        private Task ShowWorkspaceMessage(DialogMessage message, string title)
+        {
+            message.Classes.Add("touch");
+            return ShowWorkspaceDialog(message, title, handler => message.Finished += handler,
+                message.FocusPrimaryAction, width: 450, compact: true, canDismiss: () => !message.RequireChoice);
+        }
 
-		DockPanel panel = null;
-		Control cardContent = view;
-		if (!string.IsNullOrWhiteSpace(title) || titleResource != null)
-		{
-			var header = new TextBlock
-			{
-				Text = title, TextWrapping = TextWrapping.Wrap, FontWeight = FontWeight.SemiBold,
-				Margin = new Thickness(14, 9, 14, 6),
-				[!TextBlock.ForegroundProperty] = new DynamicResourceExtension("ThemeText")
-			};
-			if (titleResource != null)
-				header[!TextBlock.TextProperty] = new DynamicResourceExtension(titleResource);
-			header.Bind(FlowDirectionProperty, view.GetObservable(FlowDirectionProperty));
-			DockPanel.SetDock(header, Dock.Top);
-			panel = new DockPanel { Children = { header, view } };
-			cardContent = panel;
-		}
-		var card = new Border
-		{
-			Child = cardContent,
-			MaxWidth = width,
-			MaxHeight = compact ? double.PositiveInfinity : 760,
-			VerticalAlignment = compact ? VerticalAlignment.Center : VerticalAlignment.Stretch,
-			[!Border.BackgroundProperty] = new DynamicResourceExtension("ThemeWindow"),
-			[!Border.BorderBrushProperty] = new DynamicResourceExtension("ThemeBorder")
-		};
-		var layer = new Grid
-		{
-			Children = { card },
-			Background = new SolidColorBrush(Color.FromArgb(110, 0, 0, 0)),
-			Focusable = true,
-			FlowDirection = view.FlowDirection
-		};
-		if (view is DrawingProperties properties)
-		{
-			properties.SelectPoint = () =>
-			{
-				layer.IsVisible = false;
-				workspace.IsEnabled = true;
-				cadCanvas.Focus();
-			};
-			properties.ResumeEmbedded = pointButton =>
-			{
-				workspace.IsEnabled = false;
-				layer.IsVisible = true;
-				if (pointButton?.Focus(NavigationMethod.Tab) != true)
-					properties.FocusSelection();
-			};
-		}
-		KeyboardNavigation.SetTabNavigation(layer, KeyboardNavigationMode.Cycle);
-		void SetCardBounds(Size availableSize)
-		{
-			bool framed = availableSize.Width >= width + 48 && availableSize.Height >= 340;
-			card.Margin = framed ? new Thickness(24) : compact ? new Thickness(8) : default;
-			card.BorderThickness = framed || compact ? new Thickness(1) : default;
-			card.CornerRadius = framed || compact ? new CornerRadius(6) : default;
-			if (view is EditPartQuantityForm quantity)
-				quantity.SetSideActions(availableSize.Width >= 480 && availableSize.Height < 190);
-			if (view is PropertyGridForm propertiesForm)
-				propertiesForm.SetSideActions(availableSize.Width >= 480 && availableSize.Height < 210);
-			if (view is DrawingInputForm { SelectedObject: ScaleInputParam } scale)
-				scale.Classes.Set("side-actions", availableSize.Width >= 480 && availableSize.Height < 190);
-			if (view is LoopSettingForm loop)
-				loop.SetShortLayout(availableSize.Height < 350);
-		}
-		SetCardBounds(Bounds.Size);
-		layer.SizeChanged += (_, args) => SetCardBounds(args.NewSize);
-		layer.Loaded += (_, _) =>
-		{
-			layer.Focus();
-			focus?.Invoke();
-		};
-		layer.KeyDown += (_, args) =>
-		{
-			if (args.Key == Key.Escape)
-			{
-				args.Handled = true;
-				if (canDismiss?.Invoke() != false)
-					Finish();
-			}
-		};
-		void BackRequested(object sender, RoutedEventArgs args)
-		{
-			args.Handled = true;
-			foreach (var control in surface.Children[^1].GetVisualDescendants())
-			{
-				switch (control)
-				{
-					case ComboBox { IsDropDownOpen: true } comboBox:
-						comboBox.IsDropDownOpen = false;
-						return;
-					case CalendarDatePicker { IsDropDownOpen: true } calendar:
-						calendar.IsDropDownOpen = false;
-						return;
-					case Control { ContextMenu: { IsOpen: true } menu }:
-						menu.Close();
-						return;
-				}
-			}
-			dismissWorkspaceDialog?.Invoke();
-		}
-		void OnDetached(object sender, VisualTreeAttachmentEventArgs args) => dismissWorkspaceDialog?.Invoke();
-		if (startsTask)
-		{
-			topLevel.BackRequested += BackRequested;
-			DetachedFromVisualTree += OnDetached;
-		}
-		dismissWorkspaceDialog = () =>
-		{
-			if (!this.IsAttachedToVisualTree() || canDismiss?.Invoke() != false)
-				Finish();
-		};
-		if (startsTask)
-			previousView.IsEnabled = false;
-		else
-			previousView.IsVisible = false;
-		surface.Children.Add(layer);
-		try
-		{
-			await completion.Task;
-		}
-		finally
-		{
-			dismissWorkspaceDialog = previousDismiss;
-			if (startsTask)
-			{
-				topLevel.BackRequested -= BackRequested;
-				DetachedFromVisualTree -= OnDetached;
-			}
-			if (view is DrawingProperties form)
-			{
-				form.ReleasePointSelection();
-				form.SelectPoint = null;
-				form.ResumeEmbedded = null;
-			}
-			surface.Children.Remove(layer);
-			if (panel != null)
-				panel.Children.Remove(view);
-			if (startsTask)
-				previousView.IsEnabled = true;
-			else
-				previousView.IsVisible = true;
-			if (!this.IsAttachedToVisualTree())
-				previousDismiss?.Invoke();
-			else if (previousFocus?.Focus() != true)
-				previousView.Focus();
-		}
-	}
+        private async Task ShowWorkspaceDialog(Control view, string title, Action<Action> subscribeToFinish,
+            Action focus, double width, bool compact = false, string titleResource = null, Func<bool> canDismiss = null)
+        {
+            if (Content is not Grid surface || TopLevel.GetTopLevel(this) is not { } topLevel)
+            {
+                return;
+            }
+
+            IInputElement previousFocus = topLevel.FocusManager?.GetFocusedElement();
+            Action previousDismiss = dismissWorkspaceDialog;
+            Control previousView = surface.Children[^1];
+            bool startsTask = previousDismiss == null;
+            TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            void Finish() => completion.TrySetResult();
+            subscribeToFinish(Finish);
+
+            DockPanel panel = null;
+            Control cardContent = view;
+            if (!string.IsNullOrWhiteSpace(title) || titleResource != null)
+            {
+                TextBlock header = new()
+                {
+                    Text = title,
+                    TextWrapping = TextWrapping.Wrap,
+                    FontWeight = FontWeight.SemiBold,
+                    Margin = new Thickness(14, 9, 14, 6),
+                    [!TextBlock.ForegroundProperty] = new DynamicResourceExtension("ThemeText")
+                };
+                if (titleResource != null)
+                {
+                    header[!TextBlock.TextProperty] = new DynamicResourceExtension(titleResource);
+                }
+
+                header.Bind(FlowDirectionProperty, view.GetObservable(FlowDirectionProperty));
+                DockPanel.SetDock(header, Dock.Top);
+                panel = new DockPanel { Children = { header, view } };
+                cardContent = panel;
+            }
+            Border card = new()
+            {
+                Child = cardContent,
+                MaxWidth = width,
+                MaxHeight = compact ? double.PositiveInfinity : 760,
+                VerticalAlignment = compact ? VerticalAlignment.Center : VerticalAlignment.Stretch,
+                [!Border.BackgroundProperty] = new DynamicResourceExtension("ThemeWindow"),
+                [!Border.BorderBrushProperty] = new DynamicResourceExtension("ThemeBorder")
+            };
+            Grid layer = new()
+            {
+                Children = { card },
+                Background = new SolidColorBrush(Color.FromArgb(110, 0, 0, 0)),
+                Focusable = true,
+                FlowDirection = view.FlowDirection
+            };
+            if (view is DrawingProperties properties)
+            {
+                properties.SelectPoint = () =>
+                {
+                    layer.IsVisible = false;
+                    workspace.IsEnabled = true;
+                    cadCanvas.Focus();
+                };
+                properties.ResumeEmbedded = pointButton =>
+                {
+                    workspace.IsEnabled = false;
+                    layer.IsVisible = true;
+                    if (pointButton?.Focus(NavigationMethod.Tab) != true)
+                    {
+                        properties.FocusSelection();
+                    }
+                };
+            }
+            KeyboardNavigation.SetTabNavigation(layer, KeyboardNavigationMode.Cycle);
+            void SetCardBounds(Size availableSize)
+            {
+                bool framed = availableSize.Width >= width + 48 && availableSize.Height >= 340;
+                card.Margin = framed ? new Thickness(24) : compact ? new Thickness(8) : default;
+                card.BorderThickness = framed || compact ? new Thickness(1) : default;
+                card.CornerRadius = framed || compact ? new CornerRadius(6) : default;
+                if (view is EditPartQuantityForm quantity)
+                {
+                    quantity.SetSideActions(availableSize.Width >= 480 && availableSize.Height < 190);
+                }
+
+                if (view is PropertyGridForm propertiesForm)
+                {
+                    propertiesForm.SetSideActions(availableSize.Width >= 480 && availableSize.Height < 210);
+                }
+
+                if (view is DrawingInputForm { SelectedObject: ScaleInputParam } scale)
+                {
+                    scale.Classes.Set("side-actions", availableSize.Width >= 480 && availableSize.Height < 190);
+                }
+
+                if (view is LoopSettingForm loop)
+                {
+                    loop.SetShortLayout(availableSize.Height < 350);
+                }
+            }
+            SetCardBounds(Bounds.Size);
+            layer.SizeChanged += (_, args) => SetCardBounds(args.NewSize);
+            layer.Loaded += (_, _) =>
+            {
+                layer.Focus();
+                focus?.Invoke();
+            };
+            layer.KeyDown += (_, args) =>
+            {
+                if (args.Key == Key.Escape)
+                {
+                    args.Handled = true;
+                    if (canDismiss?.Invoke() != false)
+                    {
+                        Finish();
+                    }
+                }
+            };
+            void BackRequested(object sender, RoutedEventArgs args)
+            {
+                args.Handled = true;
+                foreach (Visual control in surface.Children[^1].GetVisualDescendants())
+                {
+                    switch (control)
+                    {
+                        case ComboBox { IsDropDownOpen: true } comboBox:
+                            comboBox.IsDropDownOpen = false;
+                            return;
+                        case CalendarDatePicker { IsDropDownOpen: true } calendar:
+                            calendar.IsDropDownOpen = false;
+                            return;
+                        case Control { ContextMenu: { IsOpen: true } menu }:
+                            menu.Close();
+                            return;
+                    }
+                }
+                dismissWorkspaceDialog?.Invoke();
+            }
+            void OnDetached(object sender, VisualTreeAttachmentEventArgs args) => dismissWorkspaceDialog?.Invoke();
+            if (startsTask)
+            {
+                topLevel.BackRequested += BackRequested;
+                DetachedFromVisualTree += OnDetached;
+            }
+            dismissWorkspaceDialog = () =>
+            {
+                if (!this.IsAttachedToVisualTree() || canDismiss?.Invoke() != false)
+                {
+                    Finish();
+                }
+            };
+            if (startsTask)
+            {
+                previousView.IsEnabled = false;
+            }
+            else
+            {
+                previousView.IsVisible = false;
+            }
+
+            surface.Children.Add(layer);
+            try
+            {
+                await completion.Task;
+            }
+            finally
+            {
+                dismissWorkspaceDialog = previousDismiss;
+                if (startsTask)
+                {
+                    topLevel.BackRequested -= BackRequested;
+                    DetachedFromVisualTree -= OnDetached;
+                }
+                if (view is DrawingProperties form)
+                {
+                    form.ReleasePointSelection();
+                    form.SelectPoint = null;
+                    form.ResumeEmbedded = null;
+                }
+                surface.Children.Remove(layer);
+                if (panel != null)
+                {
+                    panel.Children.Remove(view);
+                }
+
+                if (startsTask)
+                {
+                    previousView.IsEnabled = true;
+                }
+                else
+                {
+                    previousView.IsVisible = true;
+                }
+
+                if (!this.IsAttachedToVisualTree())
+                {
+                    previousDismiss?.Invoke();
+                }
+                else if (previousFocus?.Focus() != true)
+                {
+                    previousView.Focus();
+                }
+            }
+        }
+    }
 }

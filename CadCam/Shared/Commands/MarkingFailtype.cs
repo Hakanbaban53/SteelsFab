@@ -1,11 +1,12 @@
-namespace SteelsCAM.CadCam.Command;
-
-public enum MarkingFailtype
+namespace SteelsCAM.CadCam.Command
 {
-	None,
-	MarkingShapeIsBigger,
-	MarkingShapeInterSectWithHole,
-	MarkingShapeIsFullyContainsInHole,
-	MarkingShapeIsOutOfShape,
-	MarkingTextFailed
+    public enum MarkingFailtype
+    {
+        None,
+        MarkingShapeIsBigger,
+        MarkingShapeInterSectWithHole,
+        MarkingShapeIsFullyContainsInHole,
+        MarkingShapeIsOutOfShape,
+        MarkingTextFailed
+    }
 }

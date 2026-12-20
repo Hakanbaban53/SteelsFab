@@ -6,120 +6,121 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data;
 using Xunit;
 
-namespace SteelsCAM.Tests;
-
-public sealed class PlatformDirectoryTests
+namespace SteelsCAM.Tests
 {
-    [Theory]
-    [InlineData(@"C:\jobs\plate.v2.DXF", "plate.v2")]
-    [InlineData("/tmp/nesting jobs/plate.v2.DXF", "plate.v2")]
-    [InlineData("/tmp/nesting jobs/plate", "plate")]
-    [InlineData("/tmp/nesting jobs/plate.v2.GcOdE", "plate.v2")]
-    [InlineData("/tmp/nesting jobs/plate.unrecognized", "plate.unrecognized")]
-    public void ExportNameHandlesWindowsAndUnixPaths(string path, string expected)
+    public sealed class PlatformDirectoryTests
     {
-        Assert.Equal(expected, FileManager.GetFileNameWithoutExtension(path));
-    }
-
-    [Fact]
-    public void ExcelSummariesUseTheSelectedDirectory()
-    {
-        var directory = Directory.CreateTempSubdirectory("steelscam-excel-summary-");
-        try
+        [Theory]
+        [InlineData(@"C:\jobs\plate.v2.DXF", "plate.v2")]
+        [InlineData("/tmp/nesting jobs/plate.v2.DXF", "plate.v2")]
+        [InlineData("/tmp/nesting jobs/plate", "plate")]
+        [InlineData("/tmp/nesting jobs/plate.v2.GcOdE", "plate.v2")]
+        [InlineData("/tmp/nesting jobs/plate.unrecognized", "plate.unrecognized")]
+        public void ExportNameHandlesWindowsAndUnixPaths(string path, string expected)
         {
-            string logoPath = Path.Combine(directory.FullName, "logo.png");
-            File.WriteAllBytes(logoPath, Convert.FromBase64String(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aFrkAAAAASUVORK5CYII="));
-            var report = new NestingReport
-            {
-                Headers = [new NestingReportHeader { LogoPath = logoPath }],
-                Content = []
-            };
-            var settings = PdfExportSettings.GetDefaultPdfExportSettings();
-            settings.SymbolBetweenFileNameAndNumber = "-";
-            string output = Directory.CreateDirectory(Path.Combine(directory.FullName, "reports")).FullName;
-            string workbook = Path.Combine(output, "nesting.xlsx");
-            var exporter = new ExcelReportHelper();
+            Assert.Equal(expected, FileManager.GetFileNameWithoutExtension(path));
+        }
 
-            Assert.True(exporter.CreateSheetForPartSummaryOnly(workbook, report, settings, settings));
-            Assert.True(exporter.CreateSheetForBevelPartSummaryOnly(workbook, report, settings, settings));
-
-            foreach (string name in new[] { "nesting-JobSummary.xlsx", "nesting-BevelSummary.xlsx" })
+        [Fact]
+        public void ExcelSummariesUseTheSelectedDirectory()
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-excel-summary-");
+            try
             {
-                using var summary = SpreadsheetDocument.Open(Path.Combine(output, name), isEditable: false);
-                Assert.NotNull(summary.WorkbookPart);
+                string logoPath = Path.Combine(directory.FullName, "logo.png");
+                File.WriteAllBytes(logoPath, Convert.FromBase64String(
+                    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aFrkAAAAASUVORK5CYII="));
+                NestingReport report = new()
+                {
+                    Headers = [new NestingReportHeader { LogoPath = logoPath }],
+                    Content = []
+                };
+                PdfExportSettings settings = PdfExportSettings.GetDefaultPdfExportSettings();
+                settings.SymbolBetweenFileNameAndNumber = "-";
+                string output = Directory.CreateDirectory(Path.Combine(directory.FullName, "reports")).FullName;
+                string workbook = Path.Combine(output, "nesting.xlsx");
+                ExcelReportHelper exporter = new();
+
+                Assert.True(exporter.CreateSheetForPartSummaryOnly(workbook, report, settings, settings));
+                Assert.True(exporter.CreateSheetForBevelPartSummaryOnly(workbook, report, settings));
+
+                foreach (string name in new[] { "nesting-JobSummary.xlsx", "nesting-BevelSummary.xlsx" })
+                {
+                    using SpreadsheetDocument summary = SpreadsheetDocument.Open(Path.Combine(output, name), isEditable: false);
+                    Assert.NotNull(summary.WorkbookPart);
+                }
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
             }
         }
-        finally
+
+        [Theory]
+        [InlineData(false, ".PDF", "nesting-1.PDF", 2, 2)]
+        [InlineData(true, ".pdf", "nesting-1-2.pdf", 2, 2)]
+        [InlineData(true, ".xlsx", "nesting-1-2.xlsx", 2, 2)]
+        [InlineData(true, ".pdf", "nesting-1-3.pdf", 2, 1)]
+        [InlineData(true, ".xlsx", "nesting-1-1.xlsx", 1, 2)]
+        public void NumberedReportChecksOnlyNamesItWillWrite(bool separate, string extension, string existingName,
+            int reportSheetCount, int expectedNumber)
         {
-            directory.Delete(recursive: true);
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-numbered-report-");
+            try
+            {
+                PdfExportSettings settings = PdfExportSettings.GetDefaultPdfExportSettings();
+                settings.FileCounterV7 = 1;
+                settings.SymbolBetweenFileNameAndNumber = "-";
+                settings.SavePdfSeparately = separate;
+                string requestedPath = Path.Combine(directory.FullName, "nesting" + extension);
+                File.WriteAllText(requestedPath, "original report");
+                string occupiedPath = Path.Combine(directory.FullName, existingName);
+                File.WriteAllText(occupiedPath, "existing numbered report");
+
+                string nextPath = SaveCamFileCommand.FindNumberedReportPath(requestedPath, settings, settings,
+                    reportSheetCount, multipleSheets: true);
+
+                Assert.Equal(Path.Combine(directory.FullName, $"nesting-{expectedNumber}{extension}"), nextPath);
+                Assert.Equal("original report", File.ReadAllText(requestedPath));
+                Assert.Equal("existing numbered report", File.ReadAllText(occupiedPath));
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
         }
-    }
 
-    [Theory]
-    [InlineData(false, ".PDF", "nesting-1.PDF", 2, 2)]
-    [InlineData(true, ".pdf", "nesting-1-2.pdf", 2, 2)]
-    [InlineData(true, ".xlsx", "nesting-1-2.xlsx", 2, 2)]
-    [InlineData(true, ".pdf", "nesting-1-3.pdf", 2, 1)]
-    [InlineData(true, ".xlsx", "nesting-1-1.xlsx", 1, 2)]
-    public void NumberedReportChecksOnlyNamesItWillWrite(bool separate, string extension, string existingName,
-        int reportSheetCount, int expectedNumber)
-    {
-        var directory = Directory.CreateTempSubdirectory("steelscam-numbered-report-");
-        try
+        [Theory]
+        [InlineData("DXF")]
+        [InlineData("GCode")]
+        [InlineData("ESSI")]
+        public void DefaultExportDirectoryUsesTheUserProfile(string format)
         {
-            var settings = PdfExportSettings.GetDefaultPdfExportSettings();
-            settings.FileCounterV7 = 1;
-            settings.SymbolBetweenFileNameAndNumber = "-";
-            settings.SavePdfSeparately = separate;
-            string requestedPath = Path.Combine(directory.FullName, "nesting" + extension);
-            File.WriteAllText(requestedPath, "original report");
-            string occupiedPath = Path.Combine(directory.FullName, existingName);
-            File.WriteAllText(occupiedPath, "existing numbered report");
-
-            string nextPath = SaveCamFileCommand.FindNumberedReportPath(requestedPath, settings, settings,
-                reportSheetCount, multipleSheets: true);
-
-            Assert.Equal(Path.Combine(directory.FullName, $"nesting-{expectedNumber}{extension}"), nextPath);
-            Assert.Equal("original report", File.ReadAllText(requestedPath));
-            Assert.Equal("existing numbered report", File.ReadAllText(occupiedPath));
+            Assert.Equal(Path.Combine(ApplicationPaths.ProfileRoot, "Temp", format),
+                ApplicationPaths.DefaultOutputDirectory(format));
         }
-        finally
-        {
-            directory.Delete(recursive: true);
-        }
-    }
 
-    [Theory]
-    [InlineData("DXF")]
-    [InlineData("GCode")]
-    [InlineData("ESSI")]
-    public void DefaultExportDirectoryUsesTheUserProfile(string format)
-    {
-        Assert.Equal(Path.Combine(ApplicationPaths.ProfileRoot, "Temp", format),
-            ApplicationPaths.DefaultOutputDirectory(format));
-    }
-
-    [Fact]
-    public void OutputDirectoryCreatesAnExplicitPathAndFallsBackWhenItCannotUseThePath()
-    {
-        var directory = Directory.CreateTempSubdirectory("steelscam-job-folder-");
-        try
+        [Fact]
+        public void OutputDirectoryCreatesAnExplicitPathAndFallsBackWhenItCannotUseThePath()
         {
-            string output = Path.Combine(directory.FullName, "jobs");
-            Assert.Equal(output, ApplicationPaths.EnsureUserDirectory(output));
-            Assert.True(Directory.Exists(output));
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-job-folder-");
+            try
+            {
+                string output = Path.Combine(directory.FullName, "jobs");
+                Assert.Equal(output, ApplicationPaths.EnsureUserDirectory(output));
+                Assert.True(Directory.Exists(output));
 
-            string file = Path.Combine(directory.FullName, "not-a-directory");
-            File.WriteAllText(file, "fixture");
-            string fallback = ApplicationPaths.EnsureUserDirectory(file);
-            Assert.Equal(fallback, ApplicationPaths.EnsureUserDirectory(string.Empty));
-            Assert.True(Directory.Exists(fallback));
-            Assert.Equal("fixture", File.ReadAllText(file));
-        }
-        finally
-        {
-            directory.Delete(recursive: true);
+                string file = Path.Combine(directory.FullName, "not-a-directory");
+                File.WriteAllText(file, "fixture");
+                string fallback = ApplicationPaths.EnsureUserDirectory(file);
+                Assert.Equal(fallback, ApplicationPaths.EnsureUserDirectory(string.Empty));
+                Assert.True(Directory.Exists(fallback));
+                Assert.Equal("fixture", File.ReadAllText(file));
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
         }
     }
 }

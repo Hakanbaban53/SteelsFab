@@ -5,53 +5,60 @@ using Avalonia.Controls;
 using Avalonia.VisualTree;
 using SteelsCAM.CadCam;
 
-namespace SteelsCAM.Pipe;
-
-internal static class PipeDevelopmentExport
+namespace SteelsCAM.Pipe
 {
-    internal static List<IDrawObject> CopyCutGeometry(PipeDevelopment drawing, double scale)
+    internal static class PipeDevelopmentExport
     {
-        var geometry = new List<IDrawObject>();
-        foreach (var line in drawing.Lines)
+        internal static List<IDrawObject> CopyCutGeometry(PipeDevelopment drawing, double scale)
         {
-            if (!PipeCalculations.IsCutLine(line))
-                continue;
+            List<IDrawObject> geometry = new();
+            foreach (Line line in drawing.Lines)
+            {
+                if (!PipeCalculations.IsCutLine(line))
+                {
+                    continue;
+                }
 
-            var start = new UnitPoint(line.GetStartPointX * scale, line.GetStartPointY * scale);
-            var end = new UnitPoint(line.GetEndPointX * scale, line.GetEndPointY * scale);
-            geometry.Add(LineTool.GetLine(new LineParameter(start, end)));
+                UnitPoint start = new(line.GetStartPointX * scale, line.GetStartPointY * scale);
+                UnitPoint end = new(line.GetEndPointX * scale, line.GetEndPointY * scale);
+                geometry.Add(LineTool.GetLine(new LineParameter(start, end)));
+            }
+            return geometry;
         }
-        return geometry;
-    }
 
-    internal static string Save(PipeDevelopment drawing, Control owner)
-    {
-        try
+        internal static string Save(PipeDevelopment drawing, Control owner)
         {
-            string path;
-            if (owner.FindAncestorOfType<PipeWorkspace>()?.SelectDxfExportPath is { } selectPath)
+            try
             {
-                path = selectPath();
-            }
-            else
-            {
-                if (TopLevel.GetTopLevel(owner) is not Window window)
-                    return PipeEditorText.PipeText("TheDXFFileCouldNotBe");
+                string path;
+                if (owner.FindAncestorOfType<PipeWorkspace>()?.SelectDxfExportPath is { } selectPath)
+                {
+                    path = selectPath();
+                }
+                else
+                {
+                    if (TopLevel.GetTopLevel(owner) is not Window window)
+                    {
+                        return PipeEditorText.PipeText("TheDXFFileCouldNotBe");
+                    }
 
-                path = FileManager.SelectSaveFile(window, PipeEditorText.PipeText("ExportPipeDevelopment"),
-                    initialDirectory: null, fileName: string.Empty, CommonEnums.FileExtension.DXF);
-            }
+                    path = FileManager.SelectSaveFile(window, PipeEditorText.PipeText("ExportPipeDevelopment"),
+                        initialDirectory: null, fileName: string.Empty, CommonEnums.FileExtension.DXF);
+                }
 
-            if (string.IsNullOrEmpty(path))
+                if (string.IsNullOrEmpty(path))
+                {
+                    return null;
+                }
+
+                using FileStream output = File.Create(path);
+                PipeCalculations.WriteDxf(output, drawing.Lines);
                 return null;
-
-            using var output = File.Create(path);
-            PipeCalculations.WriteDxf(output, drawing.Lines);
-            return null;
-        }
-        catch (Exception error) when (error is IOException or UnauthorizedAccessException)
-        {
-            return PipeEditorText.PipeText("TheDXFFileCouldNotBe") + Environment.NewLine + error.Message;
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                return PipeEditorText.PipeText("TheDXFFileCouldNotBe") + Environment.NewLine + error.Message;
+            }
         }
     }
 }

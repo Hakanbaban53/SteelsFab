@@ -1,59 +1,60 @@
 using System.Collections.Generic;
 using SteelsCAM.CadCam.UndoRedo;
 
-namespace SteelsCAM.CadCam;
-
-public interface ICanvasLayer
+namespace SteelsCAM.CadCam
 {
-	bool IsDirty { get; set; }
+    public interface ICanvasLayer
+    {
+        bool IsDirty { get; set; }
 
-	string Id { get; }
+        string Id { get; }
 
-	string Name { get; }
+        string Name { get; }
 
-	CommonEnums.CanvasLayers Type { get; }
+        CommonEnums.CanvasLayers Type { get; }
 
-	IEnumerable<IDrawObject> Objects { get; }
+        IEnumerable<IDrawObject> Objects { get; }
 
-	bool Enabled { get; set; }
+        bool Enabled { get; set; }
 
-	bool Visible { get; }
+        bool Visible { get; }
 
-	bool IsSelectionDirty { get; set; }
+        bool IsSelectionDirty { get; set; }
 
-	LayerGeometryBase LayerGeometry { get; set; }
+        LayerGeometryBase LayerGeometry { get; set; }
 
-	List<IDrawObject> GuideObjects { get; }
+        List<IDrawObject> GuideObjects { get; }
 
-	HashSet<IDrawObject> SelectedObjects { get; }
+        HashSet<IDrawObject> SelectedObjects { get; }
 
-	RTree RTree { get; }
+        RTree RTree { get; }
 
-	void AddGuideObject(IDrawObject guideObject);
+        void AddGuideObject(IDrawObject guideObject);
 
-	void DeleteGuideObject(IDrawObject guideObject);
+        void DeleteGuideObject(IDrawObject guideObject);
 
-	void Insert(int index, IDrawObject drawObject);
+        void Insert(int index, IDrawObject drawObject);
 
-	void RemoveAt(int index);
+        void RemoveAt(int index);
 
-	void AddObject(IDrawObject drawobject);
+        void AddObject(IDrawObject drawobject);
 
-	void AddObject(List<IDrawObject> lstDrawObject);
+        void AddObject(List<IDrawObject> lstDrawObject);
 
-	void DeleteObject(IDrawObject drawobject);
+        void DeleteObject(IDrawObject drawobject);
 
-	void DeleteObjects(IEnumerable<IDrawObject> drawobjects);
+        void DeleteObjects(IEnumerable<IDrawObject> drawobjects);
 
-	void DeleteSelectedObjects(UndoRedoBuffer undoRedoBuffer);
+        void DeleteSelectedObjects(UndoRedoBuffer undoRedoBuffer);
 
-	void DeleteAll();
+        void DeleteAll();
 
-	void ClearRTree();
+        void ClearRTree();
 
-	void ClearSelectedObjects();
+        void ClearSelectedObjects();
 
-	void SuspendRTreeUpdate();
+        void SuspendRTreeUpdate();
 
-	void ResumeRTreeUpdate();
+        void ResumeRTreeUpdate();
+    }
 }

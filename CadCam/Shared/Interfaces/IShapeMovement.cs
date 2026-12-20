@@ -1,10 +1,11 @@
-namespace SteelsCAM.CadCam.Interfaces;
-
-public interface IShapeMovement
+namespace SteelsCAM.CadCam.Interfaces
 {
-	void Rotate(double degree, UnitPoint referencePoint);
+    public interface IShapeMovement
+    {
+        void Rotate(double degree, UnitPoint referencePoint);
 
-	void AddOffset(UnitPoint referencePoint);
+        void AddOffset(UnitPoint referencePoint);
 
-	void Mirror(double axisForFlip, CommonEnums.eFlipType flipType);
+        void Mirror(double axisForFlip, CommonEnums.eFlipType flipType);
+    }
 }

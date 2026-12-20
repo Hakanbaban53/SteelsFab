@@ -1,30 +1,31 @@
 using System.Data;
 using SteelsCAM.Data.Providers;
 
-namespace SteelsCAM.Data.Storage;
-
-internal static class CatalogRows
+namespace SteelsCAM.Data.Storage
 {
-    public static DataTable Table(string name) => MaterialDataProvider.MaterialDataSet.Tables[name];
-
-    public static DataSet Select(DataTable source, string filter = "", string sort = "")
+    internal static class CatalogRows
     {
-        var result = new DataSet();
-        var table = source.Clone();
-        result.EnforceConstraints = false;
-        result.Tables.Add(table);
-        string saved = source.PrimaryKey[0].ColumnName + " >= 0";
-        foreach (var row in source.Select(string.IsNullOrEmpty(filter) ? saved : saved + " AND (" + filter + ")", sort))
+        public static DataTable Table(string name) => MaterialDataProvider.MaterialDataSet.Tables[name];
+
+        public static DataSet Select(DataTable source, string filter = "", string sort = "")
         {
-            table.Rows.Add(row.ItemArray);
+            DataSet result = new();
+            DataTable table = source.Clone();
+            result.EnforceConstraints = false;
+            result.Tables.Add(table);
+            string saved = source.PrimaryKey[0].ColumnName + " >= 0";
+            foreach (DataRow row in source.Select(string.IsNullOrEmpty(filter) ? saved : saved + " AND (" + filter + ")", sort))
+            {
+                table.Rows.Add(row.ItemArray);
+            }
+            table.AcceptChanges();
+            return result;
         }
-        table.AcceptChanges();
-        return result;
-    }
 
-    public static DataRow Find(DataTable source, long id)
-    {
-        var row = source.Rows.Find(id);
-        return row?.RowState == DataRowState.Deleted ? null : row;
+        public static DataRow Find(DataTable source, long id)
+        {
+            DataRow row = source.Rows.Find(id);
+            return row?.RowState == DataRowState.Deleted ? null : row;
+        }
     }
 }

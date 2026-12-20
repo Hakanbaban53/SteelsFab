@@ -1,29 +1,33 @@
+using System.Collections.Generic;
 using System.Globalization;
 using Avalonia.Controls;
 using SteelsCAM.Data;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam;
-
-public partial class DialogHelper
+namespace SteelsCAM.CadCam
 {
-	internal static void ApplyLocalizedResources(Control control, string section)
-	{
-		foreach (var entry in LocalizedText.GetSection("Wpf." + section, CultureInfo.CurrentUICulture))
-			control.Resources[entry.Key] = entry.Value.Replace("%PRODUCT%", ProductIdentity.Name);
-	}
+    public partial class DialogHelper
+    {
+        internal static void ApplyLocalizedResources(Control control, string section)
+        {
+            foreach (KeyValuePair<string, string> entry in LocalizedText.GetSection("Wpf." + section, CultureInfo.CurrentUICulture))
+            {
+                control.Resources[entry.Key] = entry.Value.Replace("%PRODUCT%", ProductIdentity.Name);
+            }
+        }
 
-	internal static void ReportInvalidNumber(TextBox input)
-	{
-		input.Classes.Set("invalid", true);
-		ToolTip.SetTip(input, LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE"));
-		input.Focus();
-		input.SelectAll();
-	}
+        internal static void ReportInvalidNumber(TextBox input)
+        {
+            input.Classes.Set("invalid", true);
+            ToolTip.SetTip(input, LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE"));
+            input.Focus();
+            input.SelectAll();
+        }
 
-	internal static void ClearInvalidNumber(TextBox input)
-	{
-		input.Classes.Set("invalid", false);
-		ToolTip.SetTip(input, null);
-	}
+        internal static void ClearInvalidNumber(TextBox input)
+        {
+            input.Classes.Set("invalid", false);
+            ToolTip.SetTip(input, null);
+        }
+    }
 }

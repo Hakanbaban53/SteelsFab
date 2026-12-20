@@ -7,115 +7,132 @@ using SteelsCAM.CadCam.Scene3D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.Simulator;
-
-internal static class SimulationTrace
+namespace SteelsCAM.Simulator
 {
-	internal static SceneMesh BuildPiercingMesh(UnitPoint center, Vector offset, double traceHeight,
-		double unitsPerMillimeter, double kerf, double width)
-	{
-		var ring = CircleHelper.SampleCircle(center, .75 * kerf, 120);
-		Array.Resize(ref ring, ring.Length + 1);
-		ring[^1] = ring[0];
-		// The marker overlaps the entry cut. Give its triangles a separate depth.
-		return BuildMesh([ring], offset, traceHeight + .02 * unitsPerMillimeter, width);
-	}
+    internal static class SimulationTrace
+    {
+        internal static SceneMesh BuildPiercingMesh(UnitPoint center, Vector offset, double traceHeight,
+            double unitsPerMillimeter, double kerf, double width)
+        {
+            UnitPoint[] ring = CircleHelper.SampleCircle(center, .75 * kerf, 120);
+            Array.Resize(ref ring, ring.Length + 1);
+            ring[^1] = ring[0];
+            // The marker overlaps the entry cut. Give its triangles a separate depth.
+            return BuildMesh([ring], offset, traceHeight + .02 * unitsPerMillimeter, width);
+        }
 
-	internal static SceneMesh BuildMesh(IEnumerable<UnitPoint[]> paths, Vector offset, double height, double width, double fraction = 1)
-		=> ToMesh(BuildGeometry(paths, offset, width, fraction), height);
+        internal static SceneMesh BuildMesh(IEnumerable<UnitPoint[]> paths, Vector offset, double height, double width, double fraction = 1)
+            => ToMesh(BuildGeometry(paths, offset, width, fraction), height);
 
-	// Slices of one motion share the same corner as the complete motion, even
-	// when the preceding nonzero segment is outside the slice.
-	internal static SceneMesh BuildPathSlice(UnitPoint[] path, Vector offset, double height, double width,
-		int firstSegment, double limit) =>
-		ToMesh(BuildGeometry([path], offset, width, 0, firstSegment, limit), height);
+        // Slices of one motion share the same corner as the complete motion, even
+        // when the preceding nonzero segment is outside the slice.
+        internal static SceneMesh BuildPathSlice(UnitPoint[] path, Vector offset, double height, double width,
+            int firstSegment, double limit) =>
+            ToMesh(BuildGeometry([path], offset, width, 0, firstSegment, limit), height);
 
-	private static SceneMesh ToMesh((List<Point> Positions, List<int> Triangles) geometry, double height)
-	{
-		var (positions, triangles) = geometry;
-		var vertices = new Vector3[positions.Count];
-		for (int i = 0; i < vertices.Length; i++)
-			vertices[i] = new Vector3((float)positions[i].X, (float)positions[i].Y, (float)height);
-		return new SceneMesh(vertices, [], triangles.ToArray());
-	}
+        private static SceneMesh ToMesh((List<Point> Positions, List<int> Triangles) geometry, double height)
+        {
+            (List<Point> positions, List<int> triangles) = geometry;
+            Vector3[] vertices = new Vector3[positions.Count];
+            for (int i = 0; i < vertices.Length; i++)
+            {
+                vertices[i] = new Vector3((float)positions[i].X, (float)positions[i].Y, (float)height);
+            }
 
-	internal static (List<Point> Positions, List<int> Triangles) BuildGeometry(
-		IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction) =>
-		BuildGeometry(paths, offset, width, fraction, 0, null);
+            return new SceneMesh(vertices, [], triangles.ToArray());
+        }
 
-	private static (List<Point> Positions, List<int> Triangles) BuildGeometry(
-		IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction, int firstSegment, double? sliceLimit)
-	{
-		var positions = new List<Point>();
-		var triangles = new List<int>();
-		Point previousEnd = default;
-		int lastPair = -1;
-		fraction = Math.Clamp(fraction, 0, 1);
-		foreach (var path in paths)
-		{
-			if (path.Length < 2)
-				continue;
+        internal static (List<Point> Positions, List<int> Triangles) BuildGeometry(
+            IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction) =>
+            BuildGeometry(paths, offset, width, fraction, 0, null);
 
-			double limit = sliceLimit ?? (path.Length - 1) * fraction;
-			if (firstSegment > 0 && firstSegment < limit)
-			{
-				for (int index = firstSegment - 1; index >= 0; index--)
-				{
-					var end = Project(path[index + 1]);
-					Vector direction = end - Project(path[index]);
-					if (direction.SquaredLength < 1e-16)
-						continue;
-					var normal = Normal(direction);
-					lastPair = positions.Count;
-					previousEnd = end;
-					positions.Add(end + normal);
-					positions.Add(end - normal);
-					break;
-				}
-			}
-			int firstPair = positions.Count;
-			for (int segment = firstSegment; segment < limit; segment++)
-			{
-				var start = Project(path[segment]);
-				var end = Project(path[segment + 1]);
-				Vector direction = end - start;
-				if (direction.SquaredLength < 1e-16)
-					continue;
+        private static (List<Point> Positions, List<int> Triangles) BuildGeometry(
+            IEnumerable<UnitPoint[]> paths, Vector offset, double width, double fraction, int firstSegment, double? sliceLimit)
+        {
+            List<Point> positions = new();
+            List<int> triangles = new();
+            Point previousEnd = default;
+            int lastPair = -1;
+            fraction = Math.Clamp(fraction, 0, 1);
+            foreach (UnitPoint[] path in paths)
+            {
+                if (path.Length < 2)
+                {
+                    continue;
+                }
 
-				if (segment + 1 > limit)
-					end = start + direction * (limit - segment);
+                double limit = sliceLimit ?? (path.Length - 1) * fraction;
+                if (firstSegment > 0 && firstSegment < limit)
+                {
+                    for (int index = firstSegment - 1; index >= 0; index--)
+                    {
+                        Point end = Project(path[index + 1]);
+                        Vector direction = end - Project(path[index]);
+                        if (direction.SquaredLength < 1e-16)
+                        {
+                            continue;
+                        }
 
-				var normal = Normal(direction);
-				int index = positions.Count;
-				positions.Add(start + normal);
-				positions.Add(start - normal);
-				positions.Add(end + normal);
-				positions.Add(end - normal);
-				AddQuad(index, index + 1, index + 2, index + 3);
-				Vector gap = previousEnd - start;
-				if (lastPair >= 0 && gap.SquaredLength < 1e-12)
-					AddQuad(lastPair, lastPair + 1, index, index + 1);
+                        Vector normal = Normal(direction);
+                        lastPair = positions.Count;
+                        previousEnd = end;
+                        positions.Add(end + normal);
+                        positions.Add(end - normal);
+                        break;
+                    }
+                }
+                int firstPair = positions.Count;
+                for (int segment = firstSegment; segment < limit; segment++)
+                {
+                    Point start = Project(path[segment]);
+                    Point end = Project(path[segment + 1]);
+                    Vector direction = end - start;
+                    if (direction.SquaredLength < 1e-16)
+                    {
+                        continue;
+                    }
 
-				lastPair = index + 2;
-				previousEnd = end;
-			}
-			if (lastPair > firstPair + 2 && fraction == 1 && Project(path[0]) == previousEnd)
-				AddQuad(lastPair, lastPair + 1, firstPair, firstPair + 1);
-		}
-		return (positions, triangles);
+                    if (segment + 1 > limit)
+                    {
+                        end = start + direction * (limit - segment);
+                    }
 
-		Point Project(UnitPoint point) => new Point(point.X, point.Y) + offset;
+                    Vector normal = Normal(direction);
+                    int index = positions.Count;
+                    positions.Add(start + normal);
+                    positions.Add(start - normal);
+                    positions.Add(end + normal);
+                    positions.Add(end - normal);
+                    AddQuad(index, index + 1, index + 2, index + 3);
+                    Vector gap = previousEnd - start;
+                    if (lastPair >= 0 && gap.SquaredLength < 1e-12)
+                    {
+                        AddQuad(lastPair, lastPair + 1, index, index + 1);
+                    }
 
-		Vector Normal(Vector direction) => new Vector(-direction.Y, direction.X) * (width * 0.5 / direction.Length);
+                    lastPair = index + 2;
+                    previousEnd = end;
+                }
+                if (lastPair > firstPair + 2 && fraction == 1 && Project(path[0]) == previousEnd)
+                {
+                    AddQuad(lastPair, lastPair + 1, firstPair, firstPair + 1);
+                }
+            }
+            return (positions, triangles);
 
-		void AddQuad(int a, int b, int c, int d)
-		{
-			triangles.Add(a);
-			triangles.Add(b);
-			triangles.Add(c);
-			triangles.Add(b);
-			triangles.Add(d);
-			triangles.Add(c);
-		}
-	}
+            Point Project(UnitPoint point) => new Point(point.X, point.Y) + offset;
+
+            Vector Normal(Vector direction) => new Vector(-direction.Y, direction.X) * (width * 0.5 / direction.Length);
+
+            void AddQuad(int a, int b, int c, int d)
+            {
+                triangles.Add(a);
+                triangles.Add(b);
+                triangles.Add(c);
+                triangles.Add(b);
+                triangles.Add(d);
+                triangles.Add(c);
+            }
+        }
+    }
 }

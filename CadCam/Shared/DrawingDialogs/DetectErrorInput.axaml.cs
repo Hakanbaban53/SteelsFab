@@ -8,96 +8,102 @@ using Avalonia.Media;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-internal partial class DetectErrorInput : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly DetectErrorInputParam input;
-	private readonly bool usesInches;
-	internal CommandEnums.ErrorDisplayCommandType CommandType { get; private set; }
-	internal string Title => (string)Resources["DetectError"];
-	internal event Action Finished;
+    internal partial class DetectErrorInput : UserControl
+    {
+        private readonly DetectErrorInputParam input;
+        private readonly bool usesInches;
+        internal CommandEnums.ErrorDisplayCommandType CommandType { get; private set; }
+        internal string Title => (string)Resources["DetectError"];
+        internal event Action Finished;
 
-	public bool IsOkClicked { get; private set; }
+        public bool IsOkClicked { get; private set; }
 
-	public DetectErrorInput() : this(new DetectErrorInputParam())
-	{
-	}
+        public DetectErrorInput() : this(new DetectErrorInputParam())
+        {
+        }
 
-	internal DetectErrorInput(DetectErrorInputParam input)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "frmdetecterrordialog");
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		this.input = input;
-		DataContext = input;
-		usesInches = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
-		tbMeasurementUnit.Text = usesInches ? "in" : "mm";
-		txtTolerance.Text = input.Tolerance.ToString(CultureInfo.CurrentCulture);
-		txtTolerance.AddHandler(TextInputEvent, Tolerance_TextInput, RoutingStrategies.Tunnel);
-		var hint = (string)Resources["ToleranceDesc"];
-		txtToleranceHint.Text = usesInches ? hint.Replace("0.1 mm", "0.004 in").Replace("0,1 mm", "0,004 in") : hint;
-	}
+        internal DetectErrorInput(DetectErrorInputParam input)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "frmdetecterrordialog");
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            this.input = input;
+            DataContext = input;
+            usesInches = Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
+            tbMeasurementUnit.Text = usesInches ? "in" : "mm";
+            txtTolerance.Text = input.Tolerance.ToString(CultureInfo.CurrentCulture);
+            txtTolerance.AddHandler(TextInputEvent, Tolerance_TextInput, RoutingStrategies.Tunnel);
+            string hint = (string)Resources["ToleranceDesc"];
+            txtToleranceHint.Text = usesInches ? hint.Replace("0.1 mm", "0.004 in").Replace("0,1 mm", "0,004 in") : hint;
+        }
 
-	internal void UseTouchLayout()
-	{
-		Classes.Add("touch");
-		TextInputOptions.SetContentType(txtTolerance, TextInputContentType.Number);
-	}
+        internal void UseTouchLayout()
+        {
+            Classes.Add("touch");
+            TextInputOptions.SetContentType(txtTolerance, TextInputContentType.Number);
+        }
 
-	internal void FocusTolerance()
-	{
-		txtTolerance.Focus();
-		txtTolerance.SelectAll();
-	}
+        internal void FocusTolerance()
+        {
+            txtTolerance.Focus();
+            txtTolerance.SelectAll();
+        }
 
-	private void btnStartDetecting_Click(object sender, RoutedEventArgs e) => Complete(CommandEnums.ErrorDisplayCommandType.Detect);
+        private void btnStartDetecting_Click(object sender, RoutedEventArgs e) => Complete(CommandEnums.ErrorDisplayCommandType.Detect);
 
-	private void btnFixError_Click(object sender, RoutedEventArgs e) => Complete(CommandEnums.ErrorDisplayCommandType.Fix);
+        private void btnFixError_Click(object sender, RoutedEventArgs e) => Complete(CommandEnums.ErrorDisplayCommandType.Fix);
 
-	private void btnNo_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnNo_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
 
-	private void Tolerance_TextChanged(object sender, TextChangedEventArgs e)
-	{
-		DialogHelper.ClearInvalidNumber((TextBox)sender);
-		validationMessage.IsVisible = false;
-	}
+        private void Tolerance_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            DialogHelper.ClearInvalidNumber((TextBox)sender);
+            validationMessage.IsVisible = false;
+        }
 
-	private void Tolerance_LostFocus(object sender, RoutedEventArgs e)
-	{
-		if (string.IsNullOrEmpty(txtTolerance.Text))
-			txtTolerance.Text = "1";
-	}
+        private void Tolerance_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrEmpty(txtTolerance.Text))
+            {
+                txtTolerance.Text = "1";
+            }
+        }
 
-	private void Tolerance_TextInput(object sender, TextInputEventArgs e)
-	{
-		if (string.IsNullOrEmpty(e.Text))
-			return;
-		var text = txtTolerance.Text ?? string.Empty;
-		int start = Math.Min(txtTolerance.SelectionStart, txtTolerance.SelectionEnd);
-		int length = Math.Abs(txtTolerance.SelectionStart - txtTolerance.SelectionEnd);
-		var candidate = text.Remove(start, length).Insert(start, e.Text);
-		var separator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
-		e.Handled = candidate != separator && (!double.TryParse(candidate, NumberStyles.Float,
-			CultureInfo.CurrentCulture, out double value) || !double.IsFinite(value) || value < 0);
-	}
+        private void Tolerance_TextInput(object sender, TextInputEventArgs e)
+        {
+            if (string.IsNullOrEmpty(e.Text))
+            {
+                return;
+            }
 
-	private void Complete(CommandEnums.ErrorDisplayCommandType action)
-	{
-		if (!double.TryParse(txtTolerance.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double tolerance)
-			|| !double.IsFinite(tolerance) || tolerance <= 0)
-		{
-			DialogHelper.ReportInvalidNumber(txtTolerance);
-			if (Classes.Contains("touch"))
-			{
-				validationMessage.Text = LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE");
-				validationMessage.IsVisible = true;
-			}
-			return;
-		}
-		input.Tolerance = tolerance;
-		CommandType = action;
-		IsOkClicked = true;
-		Finished?.Invoke();
-	}
+            string text = txtTolerance.Text ?? string.Empty;
+            int start = Math.Min(txtTolerance.SelectionStart, txtTolerance.SelectionEnd);
+            int length = Math.Abs(txtTolerance.SelectionStart - txtTolerance.SelectionEnd);
+            string candidate = text.Remove(start, length).Insert(start, e.Text);
+            string separator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
+            e.Handled = candidate != separator && (!double.TryParse(candidate, NumberStyles.Float,
+                CultureInfo.CurrentCulture, out double value) || !double.IsFinite(value) || value < 0);
+        }
+
+        private void Complete(CommandEnums.ErrorDisplayCommandType action)
+        {
+            if (!double.TryParse(txtTolerance.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double tolerance)
+                || !double.IsFinite(tolerance) || tolerance <= 0)
+            {
+                DialogHelper.ReportInvalidNumber(txtTolerance);
+                if (Classes.Contains("touch"))
+                {
+                    validationMessage.Text = LocalizedText.Get("Messages.INVALID_PROPERTY_VALUE_MESSAGE");
+                    validationMessage.IsVisible = true;
+                }
+                return;
+            }
+            input.Tolerance = tolerance;
+            CommandType = action;
+            IsOkClicked = true;
+            Finished?.Invoke();
+        }
+    }
 }

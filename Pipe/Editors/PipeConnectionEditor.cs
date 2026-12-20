@@ -11,263 +11,317 @@ using Avalonia.Media;
 using ConnectionTemplate = SteelsCAM.Pipe.PipeConnection.Template;
 using static SteelsCAM.Pipe.PipeEditorText;
 
-namespace SteelsCAM.Pipe;
-
-internal sealed class PipeConnectionEditor : UserControl
+namespace SteelsCAM.Pipe
 {
-    private const int MeasurementTableWidth = 420;
-    private readonly ConnectionTemplate template;
-    private readonly TextBox[] inputs = new TextBox[23];
-    private readonly int[] defaults;
-    private readonly Grid measurements = new() { ColumnDefinitions = new ColumnDefinitions("101,*,*,*,*") };
-    private readonly List<TextBlock> tableHeadings = new();
-    private readonly List<MeasurementRow> measurementRows = new();
-    private readonly string[] headings = new string[5];
-    private bool compactMeasurements;
-    private readonly PipeDevelopmentPane development;
-    private readonly PipePreviewControl preview;
-    private readonly PipeModelPane modelPane;
-    private readonly TextBlock message;
-
-    internal PipeConnectionEditor(ConnectionTemplate template)
+    internal sealed class PipeConnectionEditor : UserControl
     {
-        this.template = template;
-        defaults = PipeConnection.DefaultDimensions(template);
-        bool hasSecondary = PipeConnection.HasSecondary(template);
-        int branchRow = hasSecondary ? 3 : 2;
-        var sidebar = new StackPanel { Margin = new Thickness(12) };
-        sidebar.Children.Add(PipeEditorLayout.SectionHeader(PipeText("PipeDimensions"), ShowDiagram));
+        private const int MeasurementTableWidth = 420;
+        private readonly ConnectionTemplate template;
+        private readonly TextBox[] inputs = new TextBox[23];
+        private readonly int[] defaults;
+        private readonly Grid measurements = new() { ColumnDefinitions = new ColumnDefinitions("101,*,*,*,*") };
+        private readonly List<TextBlock> tableHeadings = new();
+        private readonly List<MeasurementRow> measurementRows = new();
+        private readonly string[] headings = new string[5];
+        private bool compactMeasurements;
+        private readonly PipeDevelopmentPane development;
+        private readonly PipePreviewControl preview;
+        private readonly PipeModelPane modelPane;
+        private readonly TextBlock message;
 
-        for (int row = 0; row < branchRow + 3; row++)
-            measurements.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        AddHeading(0, PipeText("Part"));
-        AddHeading(1, template == ConnectionTemplate.Plane ? PipeText("W") : "Ø", "mm");
-        AddHeading(2, PipeText("Wall"), "mm");
-        AddHeading(3, PipeText("Length"), "mm");
-        AddHeading(4, PipeText("Angle"), "°");
-        AddRow(1, 0, 1, 2, 3, 4);
-        if (hasSecondary)
-            AddRow(2, 4, 6, 11, 16, 21);
-        AddRow(branchRow, 1, 10, 9, 8, 7);
-        AddRow(branchRow + 1, 2, 15, 14, 13, 12);
-        AddRow(branchRow + 2, 3, 20, 19, 18, 17);
-        measurements.SizeChanged += (_, e) =>
+        internal PipeConnectionEditor(ConnectionTemplate template)
         {
-            if (e.WidthChanged)
-                ArrangeMeasurements(e.NewSize.Width < MeasurementTableWidth);
-        };
-        sidebar.Children.Add(measurements);
+            this.template = template;
+            defaults = PipeConnection.DefaultDimensions(template);
+            bool hasSecondary = PipeConnection.HasSecondary(template);
+            int branchRow = hasSecondary ? 3 : 2;
+            StackPanel sidebar = new() { Margin = new Thickness(12) };
+            sidebar.Children.Add(PipeEditorLayout.SectionHeader(PipeText("PipeDimensions"), ShowDiagram));
 
-        var options = new Grid { ColumnDefinitions = new ColumnDefinitions("*,82"), Margin = new Thickness(0, 7, 0, 3) };
-        AddOption(options, 5, PipeText("K1DistanceFromAEndMm"));
-        if (hasSecondary)
-            AddOption(options, 22, PipeText("K2ABSpacingMm3"));
-        if (template == ConnectionTemplate.Radial)
-            AddOption(options, 6, PipeText("SamplesPerTurn"));
-        sidebar.Children.Add(options);
-
-        var calculate = PipeEditorLayout.Button(PipeText("Calculate"), (_, _) => Calculate(), primary: true);
-        calculate.Name = "CalculateDevelopment";
-        calculate.IsDefault = true;
-        AutomationProperties.SetAutomationId(calculate, calculate.Name);
-        sidebar.Children.Add(calculate);
-        message = PipeEditorLayout.Note(error: true);
-        sidebar.Children.Add(message);
-        preview = new PipePreviewControl();
-        modelPane = new PipeModelPane(preview);
-        development = new PipeDevelopmentPane();
-        development.SelectedPartChanged += preview.Highlight;
-        Content = new PipeEditorPanels(sidebar, modelPane, development);
-
-        Calculate();
-        foreach (var input in inputs.Where(input => input != null))
-            input.PropertyChanged += (_, args) =>
+            for (int row = 0; row < branchRow + 3; row++)
             {
-                if (args.Property != TextBox.TextProperty)
-                    return;
-                message.Text = string.Empty;
-                development.SetOutdated(true);
-            };
-    }
-
-    private void AddHeading(int column, string title, string unit = null)
-    {
-        headings[column] = unit == null ? title : $"{title} ({unit})";
-        var label = new TextBlock
-        {
-            Text = unit == null ? title : $"{title}\n{unit}", Margin = new Thickness(0, 5, 4, 4),
-            TextAlignment = column == 0 ? TextAlignment.Left : TextAlignment.Center, TextWrapping = TextWrapping.Wrap
-        };
-        AutomationProperties.SetName(label, headings[column]);
-        tableHeadings.Add(label);
-        PipeEditorLayout.Add(measurements, label, column, 0);
-    }
-
-    private void AddRow(int row, int key, params int[] fields)
-    {
-        string name = PipeConnection.PartName(template, key);
-        var marker = PipeEditorLayout.Button(name, (_, _) => ShowPart(key));
-        marker.Content = PipeEditorLayout.PartLabel(name, key);
-        marker.Padding = new Thickness(0, 2);
-        marker.Background = Brushes.Transparent;
-        marker.BorderThickness = new Thickness(0);
-        marker.HorizontalAlignment = HorizontalAlignment.Stretch;
-        marker.Name = $"DimensionsPart{key}";
-        AutomationProperties.SetName(marker, name);
-        AutomationProperties.SetAutomationId(marker, marker.Name);
-        PipeEditorLayout.Add(measurements, marker, 0, row);
-        var editors = new Control[fields.Length];
-        var labels = new TextBlock[fields.Length];
-        for (int column = 0; column < fields.Length; column++)
-        {
-            int field = fields[column];
-            string caption = template == ConnectionTemplate.Plane && column == 0
-                ? (key == 4 ? PipeText("WidthMm") : PipeText("DiameterMm"))
-                : headings[column + 1];
-            string title = $"{name} {caption}";
-            Control input;
-            if (field == 4 || (template == ConnectionTemplate.Plane && field == 11))
-            {
-                input = new TextBlock { Text = field == 4 ? "0" : "–", TextAlignment = TextAlignment.Right,
-                    VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(2, 3, 9, 3) };
-                AutomationProperties.SetName(input, title);
+                measurements.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
             }
-            else
+
+            AddHeading(0, PipeText("Part"));
+            AddHeading(1, template == ConnectionTemplate.Plane ? PipeText("W") : "Ø", "mm");
+            AddHeading(2, PipeText("Wall"), "mm");
+            AddHeading(3, PipeText("Length"), "mm");
+            AddHeading(4, PipeText("Angle"), "°");
+            AddRow(1, 0, 1, 2, 3, 4);
+            if (hasSecondary)
             {
-                var fieldInput = Input(field, title);
-                fieldInput.GotFocus += (_, _) => ShowPart(key);
-                input = fieldInput;
+                AddRow(2, 4, 6, 11, 16, 21);
             }
-            editors[column] = input;
-            var label = new TextBlock
+
+            AddRow(branchRow, 1, 10, 9, 8, 7);
+            AddRow(branchRow + 1, 2, 15, 14, 13, 12);
+            AddRow(branchRow + 2, 3, 20, 19, 18, 17);
+            measurements.SizeChanged += (_, e) =>
             {
-                Text = caption, TextWrapping = TextWrapping.Wrap, IsVisible = false,
-                Margin = new Thickness(3, 4, 4, 1)
+                if (e.WidthChanged)
+                {
+                    ArrangeMeasurements(e.NewSize.Width < MeasurementTableWidth);
+                }
             };
-            labels[column] = label;
-            measurements.Children.Add(label);
-            PipeEditorLayout.Add(measurements, input, column + 1, row);
-        }
-        measurementRows.Add(new MeasurementRow(row, marker, editors, labels));
-    }
+            sidebar.Children.Add(measurements);
 
-    private void ArrangeMeasurements(bool compact)
-    {
-        if (compactMeasurements == compact)
-            return;
-
-        compactMeasurements = compact;
-        measurements.ColumnDefinitions = new ColumnDefinitions(compact ? "*,*" : "101,*,*,*,*");
-        measurements.RowDefinitions.Clear();
-        const int rowsPerPart = 5;
-        int rowCount = compact ? measurementRows.Count * rowsPerPart : measurementRows[^1].TableRow + 1;
-        for (int row = 0; row < rowCount; row++)
-            measurements.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        foreach (var heading in tableHeadings)
-            heading.IsVisible = !compact;
-
-        for (int partIndex = 0; partIndex < measurementRows.Count; partIndex++)
-        {
-            var part = measurementRows[partIndex];
-            int partRow = compact ? partIndex * rowsPerPart : part.TableRow;
-            Grid.SetRow(part.Marker, partRow);
-            Grid.SetColumnSpan(part.Marker, compact ? 2 : 1);
-            for (int field = 0; field < part.Editors.Length; field++)
+            Grid options = new() { ColumnDefinitions = new ColumnDefinitions("*,82"), Margin = new Thickness(0, 7, 0, 3) };
+            AddOption(options, 5, PipeText("K1DistanceFromAEndMm"));
+            if (hasSecondary)
             {
-                int column = compact ? field % 2 : field + 1;
-                int editorRow = compact ? partRow + 2 + field / 2 * 2 : partRow;
-                var label = part.Labels[field];
-                label.IsVisible = compact;
-                Grid.SetColumn(label, column);
-                Grid.SetRow(label, compact ? editorRow - 1 : 0);
-                Grid.SetColumn(part.Editors[field], column);
-                Grid.SetRow(part.Editors[field], editorRow);
+                AddOption(options, 22, PipeText("K2ABSpacingMm3"));
+            }
+
+            if (template == ConnectionTemplate.Radial)
+            {
+                AddOption(options, 6, PipeText("SamplesPerTurn"));
+            }
+
+            sidebar.Children.Add(options);
+
+            Button calculate = PipeEditorLayout.Button(PipeText("Calculate"), (_, _) => Calculate(), primary: true);
+            calculate.Name = "CalculateDevelopment";
+            calculate.IsDefault = true;
+            AutomationProperties.SetAutomationId(calculate, calculate.Name);
+            sidebar.Children.Add(calculate);
+            message = PipeEditorLayout.Note(error: true);
+            sidebar.Children.Add(message);
+            preview = new PipePreviewControl();
+            modelPane = new PipeModelPane(preview);
+            development = new PipeDevelopmentPane();
+            development.SelectedPartChanged += preview.Highlight;
+            Content = new PipeEditorPanels(sidebar, modelPane, development);
+
+            Calculate();
+            foreach (TextBox input in inputs.Where(input => input != null))
+            {
+                input.PropertyChanged += (_, args) =>
+                {
+                    if (args.Property != TextBox.TextProperty)
+                    {
+                        return;
+                    }
+
+                    message.Text = string.Empty;
+                    development.SetOutdated(true);
+                };
             }
         }
-    }
 
-    private sealed record MeasurementRow(int TableRow, Button Marker, Control[] Editors, TextBlock[] Labels);
-
-    private void ShowPart(int key)
-    {
-        development.SelectPart(key, PipeConnection.PartName(template, key));
-        preview.Highlight(key);
-    }
-
-    private void AddOption(Grid options, int id, string title)
-    {
-        int row = options.RowDefinitions.Count;
-        options.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
-        var label = new TextBlock { Text = title, TextWrapping = TextWrapping.Wrap,
-            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 3, 4, 3) };
-        PipeEditorLayout.Add(options, label, 0, row);
-        PipeEditorLayout.Add(options, Input(id, title), 1, row);
-    }
-
-    private TextBox Input(int id, string title) =>
-        inputs[id] = PipeEditorLayout.Input($"textBox{id}", title, defaults[id].ToString());
-
-    private void Calculate()
-    {
-        var values = new double[inputs.Length];
-        for (int i = 1; i < inputs.Length; i++)
+        private void AddHeading(int column, string title, string unit = null)
         {
-            if (inputs[i] != null && (!TryNumber(inputs[i].Text, out values[i]) || Math.Abs(values[i]) > 1_000_000))
+            headings[column] = unit == null ? title : $"{title} ({unit})";
+            TextBlock label = new()
             {
-                ShowError(i, PipeText("EnterAValidNumber"));
+                Text = unit == null ? title : $"{title}\n{unit}",
+                Margin = new Thickness(0, 5, 4, 4),
+                TextAlignment = column == 0 ? TextAlignment.Left : TextAlignment.Center,
+                TextWrapping = TextWrapping.Wrap
+            };
+            AutomationProperties.SetName(label, headings[column]);
+            tableHeadings.Add(label);
+            PipeEditorLayout.Add(measurements, label, column, 0);
+        }
+
+        private void AddRow(int row, int key, params int[] fields)
+        {
+            string name = PipeConnection.PartName(template, key);
+            Button marker = PipeEditorLayout.Button(name, (_, _) => ShowPart(key));
+            marker.Content = PipeEditorLayout.PartLabel(name, key);
+            marker.Padding = new Thickness(0, 2);
+            marker.Background = Brushes.Transparent;
+            marker.BorderThickness = new Thickness(0);
+            marker.HorizontalAlignment = HorizontalAlignment.Stretch;
+            marker.Name = $"DimensionsPart{key}";
+            AutomationProperties.SetName(marker, name);
+            AutomationProperties.SetAutomationId(marker, marker.Name);
+            PipeEditorLayout.Add(measurements, marker, 0, row);
+            Control[] editors = new Control[fields.Length];
+            TextBlock[] labels = new TextBlock[fields.Length];
+            for (int column = 0; column < fields.Length; column++)
+            {
+                int field = fields[column];
+                string caption = template == ConnectionTemplate.Plane && column == 0
+                    ? (key == 4 ? PipeText("WidthMm") : PipeText("DiameterMm"))
+                    : headings[column + 1];
+                string title = $"{name} {caption}";
+                Control input;
+                if (field == 4 || (template == ConnectionTemplate.Plane && field == 11))
+                {
+                    input = new TextBlock
+                    {
+                        Text = field == 4 ? "0" : "–",
+                        TextAlignment = TextAlignment.Right,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        Margin = new Thickness(2, 3, 9, 3)
+                    };
+                    AutomationProperties.SetName(input, title);
+                }
+                else
+                {
+                    TextBox fieldInput = Input(field, title);
+                    fieldInput.GotFocus += (_, _) => ShowPart(key);
+                    input = fieldInput;
+                }
+                editors[column] = input;
+                TextBlock label = new()
+                {
+                    Text = caption,
+                    TextWrapping = TextWrapping.Wrap,
+                    IsVisible = false,
+                    Margin = new Thickness(3, 4, 4, 1)
+                };
+                labels[column] = label;
+                measurements.Children.Add(label);
+                PipeEditorLayout.Add(measurements, input, column + 1, row);
+            }
+            measurementRows.Add(new MeasurementRow(row, marker, editors, labels));
+        }
+
+        private void ArrangeMeasurements(bool compact)
+        {
+            if (compactMeasurements == compact)
+            {
                 return;
             }
+
+            compactMeasurements = compact;
+            measurements.ColumnDefinitions = new ColumnDefinitions(compact ? "*,*" : "101,*,*,*,*");
+            measurements.RowDefinitions.Clear();
+            const int rowsPerPart = 5;
+            int rowCount = compact ? measurementRows.Count * rowsPerPart : measurementRows[^1].TableRow + 1;
+            for (int row = 0; row < rowCount; row++)
+            {
+                measurements.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            }
+
+            foreach (TextBlock heading in tableHeadings)
+            {
+                heading.IsVisible = !compact;
+            }
+
+            for (int partIndex = 0; partIndex < measurementRows.Count; partIndex++)
+            {
+                MeasurementRow part = measurementRows[partIndex];
+                int partRow = compact ? partIndex * rowsPerPart : part.TableRow;
+                Grid.SetRow(part.Marker, partRow);
+                Grid.SetColumnSpan(part.Marker, compact ? 2 : 1);
+                for (int field = 0; field < part.Editors.Length; field++)
+                {
+                    int column = compact ? field % 2 : field + 1;
+                    int editorRow = compact ? partRow + 2 + field / 2 * 2 : partRow;
+                    TextBlock label = part.Labels[field];
+                    label.IsVisible = compact;
+                    Grid.SetColumn(label, column);
+                    Grid.SetRow(label, compact ? editorRow - 1 : 0);
+                    Grid.SetColumn(part.Editors[field], column);
+                    Grid.SetRow(part.Editors[field], editorRow);
+                }
+            }
         }
 
-        var result = PipeConnection.Calculate(template, values);
-        if (result.Error != null)
+        private sealed record MeasurementRow(int TableRow, Button Marker, Control[] Editors, TextBlock[] Labels);
+
+        private void ShowPart(int key)
         {
-            ShowError(result.ErrorField, result.Error);
-            return;
+            development.SelectPart(key, PipeConnection.PartName(template, key));
+            preview.Highlight(key);
         }
 
-        message.Text = string.Empty;
-        preview.SetModel(result.Model);
-        development.SetDrawings(result.Drawings);
-        modelPane.SetPartLegend(preview.Model.Select(part => part.MaterialIndex)
-            .OrderBy(key => key == 4 ? 1 : key == 0 ? 0 : key + 1)
-            .Select(key => (PipeConnection.PartName(template, key), key)));
-    }
+        private void AddOption(Grid options, int id, string title)
+        {
+            int row = options.RowDefinitions.Count;
+            options.RowDefinitions.Add(new RowDefinition(GridLength.Auto));
+            TextBlock label = new()
+            {
+                Text = title,
+                TextWrapping = TextWrapping.Wrap,
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 3, 4, 3)
+            };
+            PipeEditorLayout.Add(options, label, 0, row);
+            PipeEditorLayout.Add(options, Input(id, title), 1, row);
+        }
 
-    private void ShowError(int id, string error)
-    {
-        development.SetOutdated(true);
-        var field = inputs[id];
-        message.Text = field == null ? error : $"{AutomationProperties.GetName(field)} — {error}";
-        field?.Focus();
-        field?.SelectAll();
-    }
+        private TextBox Input(int id, string title) =>
+            inputs[id] = PipeEditorLayout.Input($"textBox{id}", title, defaults[id].ToString());
 
-    internal PipeDraft CreateDraft()
-    {
-        var values = new double[inputs.Length];
-        for (int i = 1; i < inputs.Length; i++)
-            if (inputs[i] != null && !TryNumber(inputs[i].Text, out values[i]))
-                throw new InvalidDataException($"Invalid pipe dimension at field {i}.");
-        return new PipeDraft { IsConnection = true, Editor = (int)template, Values = values };
-    }
+        private void Calculate()
+        {
+            double[] values = new double[inputs.Length];
+            for (int i = 1; i < inputs.Length; i++)
+            {
+                if (inputs[i] != null && (!TryNumber(inputs[i].Text, out values[i]) || Math.Abs(values[i]) > 1_000_000))
+                {
+                    ShowError(i, PipeText("EnterAValidNumber"));
+                    return;
+                }
+            }
 
-    internal bool ApplyDraft(PipeDraft draft)
-    {
-        if (draft == null || !draft.IsConnection || draft.Editor != (int)template || draft.Values.Length != inputs.Length)
-            return false;
-        for (int i = 1; i < inputs.Length; i++)
-            if (inputs[i] != null)
-                inputs[i].Text = PipeEditorText.Format(draft.Values[i]);
-        Calculate();
-        return !development.IsOutdated;
-    }
+            PipeDrawingResult result = PipeConnection.Calculate(template, values);
+            if (result.Error != null)
+            {
+                ShowError(result.ErrorField, result.Error);
+                return;
+            }
 
-    private Task ShowDiagram() => PipeEditorLayout.ShowDiagram(this, template switch
-    {
-        ConnectionTemplate.Radial => "RadialConnection",
-        ConnectionTemplate.Axial => "AxialConnection",
-        ConnectionTemplate.Plane => "PlaneConnection",
-        _ => "ExpertConnection"
-    });
+            message.Text = string.Empty;
+            preview.SetModel(result.Model);
+            development.SetDrawings(result.Drawings);
+            modelPane.SetPartLegend(preview.Model.Select(part => part.MaterialIndex)
+                .OrderBy(key => key == 4 ? 1 : key == 0 ? 0 : key + 1)
+                .Select(key => (PipeConnection.PartName(template, key), key)));
+        }
+
+        private void ShowError(int id, string error)
+        {
+            development.SetOutdated(true);
+            TextBox field = inputs[id];
+            message.Text = field == null ? error : $"{AutomationProperties.GetName(field)} — {error}";
+            field?.Focus();
+            field?.SelectAll();
+        }
+
+        internal PipeDraft CreateDraft()
+        {
+            double[] values = new double[inputs.Length];
+            for (int i = 1; i < inputs.Length; i++)
+            {
+                if (inputs[i] != null && !TryNumber(inputs[i].Text, out values[i]))
+                {
+                    throw new InvalidDataException($"Invalid pipe dimension at field {i}.");
+                }
+            }
+
+            return new PipeDraft { IsConnection = true, Editor = (int)template, Values = values };
+        }
+
+        internal bool ApplyDraft(PipeDraft draft)
+        {
+            if (draft == null || !draft.IsConnection || draft.Editor != (int)template || draft.Values.Length != inputs.Length)
+            {
+                return false;
+            }
+
+            for (int i = 1; i < inputs.Length; i++)
+            {
+                if (inputs[i] != null)
+                {
+                    inputs[i].Text = Format(draft.Values[i]);
+                }
+            }
+
+            Calculate();
+            return !development.IsOutdated;
+        }
+
+        private Task ShowDiagram() => PipeEditorLayout.ShowDiagram(this, template switch
+        {
+            ConnectionTemplate.Radial => "RadialConnection",
+            ConnectionTemplate.Axial => "AxialConnection",
+            ConnectionTemplate.Plane => "PlaneConnection",
+            _ => "ExpertConnection"
+        });
+    }
 }

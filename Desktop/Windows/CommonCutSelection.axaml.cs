@@ -5,27 +5,28 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.CadCam;
 
-namespace SteelsCAM.Desktop;
-
-internal partial class CommonCutSelection : UserControl
+namespace SteelsCAM.Desktop
 {
-	internal event Action Finished;
-	internal CommonEnums.CommonCutType SelectedCommonCutType { get; private set; } = CommonEnums.CommonCutType.None;
+    internal partial class CommonCutSelection : UserControl
+    {
+        internal event Action Finished;
+        internal CommonEnums.CommonCutType SelectedCommonCutType { get; private set; } = CommonEnums.CommonCutType.None;
 
-	public CommonCutSelection()
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "commoncutinput");
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-	}
+        public CommonCutSelection()
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "commoncutinput");
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        }
 
-	internal void FocusStrategy() => rbtnStrategy1.Focus();
+        internal void FocusStrategy() => rbtnStrategy1.Focus();
 
-	private void btnOk_Click(object sender, RoutedEventArgs e)
-	{
-		SelectedCommonCutType = rbtnStrategy1.IsChecked == true ? CommonEnums.CommonCutType.Type1 : CommonEnums.CommonCutType.Type2;
-		Finished?.Invoke();
-	}
+        private void btnOk_Click(object sender, RoutedEventArgs e)
+        {
+            SelectedCommonCutType = rbtnStrategy1.IsChecked == true ? CommonEnums.CommonCutType.Type1 : CommonEnums.CommonCutType.Type2;
+            Finished?.Invoke();
+        }
 
-	private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void btnCancel_Click(object sender, RoutedEventArgs e) => Finished?.Invoke();
+    }
 }

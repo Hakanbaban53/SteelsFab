@@ -6,180 +6,212 @@ using netDxf;
 using netDxf.Entities;
 using SteelsCAM.CadCam.ShapeHelpers;
 
-namespace SteelsCAM.CadCam;
-
-public abstract partial class IDrawObject
+namespace SteelsCAM.CadCam
 {
-	internal IEnumerable<EntityObject> GetSheetGeometry() => GetSheetGeometry(new HashSet<IDrawObject>(ReferenceEqualityComparer.Instance), new UnitPoint(0, 0), null);
+    public abstract partial class IDrawObject
+    {
+        internal IEnumerable<EntityObject> GetSheetGeometry() => GetSheetGeometry(new HashSet<IDrawObject>(ReferenceEqualityComparer.Instance), new UnitPoint(0, 0), null);
 
-	private IEnumerable<EntityObject> GetSheetGeometry(HashSet<IDrawObject> path, UnitPoint offset, short? color)
-	{
-		if (path.Count >= 128 || !path.Add(this))
-			throw new InvalidDataException("The NEST sheet contains an invalid contour hierarchy.");
-		try
-		{
-			switch (this)
-			{
-				case CAMShapeTool when mShapeParam is CAMShapeParameter part:
-					foreach (var entity in Expand(part.ClosedShapeOuterLayer == null ? [] : [part.ClosedShapeOuterLayer], offset, color)
-						.Concat(Expand(part.ClosedShapeInnerObjects, offset, color))
-						.Concat(Expand(part.MarkingShapes, offset, 100))
-						.Concat(Expand(part.OpenShapes, offset, 40))
-						.Concat(Expand(part.CommonCutObjects, offset, color)))
-						yield return entity;
-					break;
-				case CloseShapeTool contour when mShapeParam is CloseShapeParameter closed:
-					foreach (var entity in Expand(closed.DrawingObjects, offset + contour.GeometryOffset, color))
-						yield return entity;
-					break;
-				case JoinTool join when mShapeParam is JointToolParameter joined:
-					foreach (var entity in Expand(joined.DrawingObjects, offset + join.GeometryOffset, color))
-						yield return entity;
-					break;
-				default:
-					var geometry = ToDxf();
-					if (offset.XWhole != 0 || offset.YWhole != 0)
-						geometry.TransformBy(Matrix3.Identity, new Vector3(offset.XWhole, offset.YWhole, 0));
-					if (color.HasValue)
-						geometry.Color = new AciColor(color.Value);
-					yield return geometry;
-					break;
-			}
-		}
-		finally
-		{
-			path.Remove(this);
-		}
+        private IEnumerable<EntityObject> GetSheetGeometry(HashSet<IDrawObject> path, UnitPoint offset, short? color)
+        {
+            if (path.Count >= 128 || !path.Add(this))
+            {
+                throw new InvalidDataException("The NEST sheet contains an invalid contour hierarchy.");
+            }
 
-		IEnumerable<EntityObject> Expand(IEnumerable<IDrawObject> shapes, UnitPoint translation, short? operationColor) =>
-			shapes.SelectMany(shape => (shape ?? throw new InvalidDataException("The NEST sheet contains an empty contour."))
-				.GetSheetGeometry(path, translation, operationColor));
-	}
+            try
+            {
+                switch (this)
+                {
+                    case CAMShapeTool when mShapeParam is CAMShapeParameter part:
+                        foreach (EntityObject entity in Expand(part.ClosedShapeOuterLayer == null ? [] : [part.ClosedShapeOuterLayer], offset, color)
+                            .Concat(Expand(part.ClosedShapeInnerObjects, offset, color))
+                            .Concat(Expand(part.MarkingShapes, offset, 100))
+                            .Concat(Expand(part.OpenShapes, offset, 40))
+                            .Concat(Expand(part.CommonCutObjects, offset, color)))
+                        {
+                            yield return entity;
+                        }
 
-	internal EntityObject ToDxf()
-	{
-		EntityObject entity = this switch
-		{
-			LineTool when mShapeParam is LineParameter line => line.ToDxf(),
-			CircleTool when mShapeParam is CircleParameter circle => circle.ToDxf(),
-			ArcTool when mShapeParam is ArcParameter arc => arc.ToDxf(),
-			Arc3Tool when mShapeParam is Arc3Parameter arc => arc.ToDxf(),
-			RectangleTool when mShapeParam is RectangleParameter rectangle => rectangle.ToDxf(),
-			PolyLineTool when mShapeParam is PolyLineParameter polyline => polyline.ToDxf(),
-			EllipseTool when mShapeParam is EllipseParameter ellipse => ellipse.ToDxf(),
-			_ => throw new InvalidDataException("The CCA drawing contains an unsupported shape or missing parameters.")
-		};
-		entity.Color = new AciColor(mOperationMode?.ToColorCode() ?? 93);
-		entity.SetDxfComment(string.IsNullOrEmpty(markingGroupId) ? null : "MarkGroupId|" + markingGroupId);
-		return entity;
-	}
+                        break;
+                    case CloseShapeTool contour when mShapeParam is CloseShapeParameter closed:
+                        foreach (EntityObject entity in Expand(closed.DrawingObjects, offset + contour.GeometryOffset, color))
+                        {
+                            yield return entity;
+                        }
 
-	internal static IDrawObject FromDxf(EntityObject entity)
-	{
-		if (entity.Normal != Vector3.UnitZ)
-			throw new InvalidDataException("The CCA drawing supports planar geometry in the XY plane.");
-		IDrawObject shape = entity switch
-		{
-			Line line when line.StartPoint.Z == 0 && line.EndPoint.Z == 0 =>
-				LineTool.GetLine(LineParameter.FromDxf(line)),
-			Circle circle when circle.Center.Z == 0 =>
-				CircleTool.GetCircle(CircleParameter.FromDxf(circle)),
-			Arc arc when arc.Center.Z == 0 =>
-				ArcTool.GetArc(ArcParameter.FromDxf(arc)),
-			Polyline2D polyline when polyline.Elevation == 0 && polyline.Vertexes.All(vertex => vertex.Bulge == 0) =>
-				PolyLineTool.GetPolyLine(PolyLineParameter.FromDxf(polyline)),
-			Ellipse ellipse when ellipse.Center.Z == 0 =>
-				EllipseTool.GetEllipse(EllipseParameter.FromDxf(ellipse)),
-			_ => throw new InvalidDataException($"The shape {entity.Type} cannot be written to CCA.")
-		};
-		shape.mId = Guid.NewGuid().ToString("N");
-		shape.mFamilyId = Guid.NewGuid().ToString("N");
-		shape.mIsParent = true;
-		shape.mShowNodePoint = true;
-		var operation = new OperationInfo(CommonEnums.eOperationMode.Cutting);
-		operation.Mode = operation.ToOperationMode(entity.Color.Index);
-		shape.mOperationMode = operation;
-		const string markingPrefix = "MarkGroupId|";
-		var comment = DxfExportCompatibility.GetDxfComment(entity);
-		if (comment != null && comment.StartsWith(markingPrefix, StringComparison.OrdinalIgnoreCase))
-			shape.markingGroupId = comment.Substring(markingPrefix.Length);
-		return shape;
-	}
+                        break;
+                    case JoinTool join when mShapeParam is JointToolParameter joined:
+                        foreach (EntityObject entity in Expand(joined.DrawingObjects, offset + join.GeometryOffset, color))
+                        {
+                            yield return entity;
+                        }
 
-	internal static UnitPoint Point(Vector3 value) => new(value.X, value.Y);
-}
+                        break;
+                    default:
+                        EntityObject geometry = ToDxf();
+                        if (offset.XWhole != 0 || offset.YWhole != 0)
+                        {
+                            geometry.TransformBy(Matrix3.Identity, new Vector3(offset.XWhole, offset.YWhole, 0));
+                        }
 
-public partial class LineParameter
-{
-	internal Line ToDxf() => DxfGeometry.CreateLine(mStartPoint, mEndPoint);
-	internal static LineParameter FromDxf(Line line) =>
-		new(IDrawObject.Point(line.StartPoint), IDrawObject.Point(line.EndPoint));
-}
+                        if (color.HasValue)
+                        {
+                            geometry.Color = new AciColor(color.Value);
+                        }
 
-public partial class CircleParameter
-{
-	internal Circle ToDxf() => DxfGeometry.CreateCircle(mCenterPoint, mRadius);
-	internal static CircleParameter FromDxf(Circle circle) =>
-		new(IDrawObject.Point(circle.Center), circle.Radius);
-}
+                        yield return geometry;
+                        break;
+                }
+            }
+            finally
+            {
+                path.Remove(this);
+            }
 
-public partial class ArcParameter
-{
-	internal Arc ToDxf() => DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
-	internal static ArcParameter FromDxf(Arc arc) =>
-		new(IDrawObject.Point(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle);
-}
+            IEnumerable<EntityObject> Expand(IEnumerable<IDrawObject> shapes, UnitPoint translation, short? operationColor) =>
+                shapes.SelectMany(shape => (shape ?? throw new InvalidDataException("The NEST sheet contains an empty contour."))
+                    .GetSheetGeometry(path, translation, operationColor));
+        }
 
-public partial class Arc3Parameter
-{
-	internal Arc ToDxf() => m_direction == CommonEnums.eArc3PDirection.kCW
-		? DxfGeometry.CreateArc(mCenterPoint, mRadius, mEndAngle, mStartAngle)
-		: DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
-}
+        internal EntityObject ToDxf()
+        {
+            EntityObject entity = this switch
+            {
+                LineTool when mShapeParam is LineParameter line => line.ToDxf(),
+                CircleTool when mShapeParam is CircleParameter circle => circle.ToDxf(),
+                ArcTool when mShapeParam is ArcParameter arc => arc.ToDxf(),
+                Arc3Tool when mShapeParam is Arc3Parameter arc => arc.ToDxf(),
+                RectangleTool when mShapeParam is RectangleParameter rectangle => rectangle.ToDxf(),
+                PolyLineTool when mShapeParam is PolyLineParameter polyline => polyline.ToDxf(),
+                EllipseTool when mShapeParam is EllipseParameter ellipse => ellipse.ToDxf(),
+                _ => throw new InvalidDataException("The CCA drawing contains an unsupported shape or missing parameters.")
+            };
+            entity.Color = new AciColor(mOperationMode?.ToColorCode() ?? 93);
+            entity.SetDxfComment(string.IsNullOrEmpty(markingGroupId) ? null : "MarkGroupId|" + markingGroupId);
+            return entity;
+        }
 
-public partial class RectangleParameter
-{
-	internal Polyline2D ToDxf() => new(new[] { mStartPoint, mFirstPoint, mEndPoint, mSecondPoint }.Select(DxfGeometry.ToVector), true);
-}
+        internal static IDrawObject FromDxf(EntityObject entity)
+        {
+            if (entity.Normal != Vector3.UnitZ)
+            {
+                throw new InvalidDataException("The CCA drawing supports planar geometry in the XY plane.");
+            }
 
-public partial class PolyLineParameter
-{
-	internal Polyline2D ToDxf()
-	{
-		if (mlstPolyLinePoints == null || mlstPolyLinePoints.Count < 2)
-			throw new InvalidDataException("Not enough polyline points in the drawing.");
-		bool closed = mlstPolyLinePoints.Count > 2 && mlstPolyLinePoints[0].IsEqual(mlstPolyLinePoints[^1]);
-		int count = mlstPolyLinePoints.Count - (closed ? 1 : 0);
-		return new Polyline2D(mlstPolyLinePoints.Take(count).Select(DxfGeometry.ToVector), closed);
-	}
+            IDrawObject shape = entity switch
+            {
+                Line line when line.StartPoint.Z == 0 && line.EndPoint.Z == 0 =>
+                    LineTool.GetLine(LineParameter.FromDxf(line)),
+                Circle circle when circle.Center.Z == 0 =>
+                    CircleTool.GetCircle(CircleParameter.FromDxf(circle)),
+                Arc arc when arc.Center.Z == 0 =>
+                    ArcTool.GetArc(ArcParameter.FromDxf(arc)),
+                Polyline2D polyline when polyline.Elevation == 0 && polyline.Vertexes.All(vertex => vertex.Bulge == 0) =>
+                    PolyLineTool.GetPolyLine(PolyLineParameter.FromDxf(polyline)),
+                Ellipse ellipse when ellipse.Center.Z == 0 =>
+                    EllipseTool.GetEllipse(EllipseParameter.FromDxf(ellipse)),
+                _ => throw new InvalidDataException($"The shape {entity.Type} cannot be written to CCA.")
+            };
+            shape.mId = Guid.NewGuid().ToString("N");
+            shape.mFamilyId = Guid.NewGuid().ToString("N");
+            shape.mIsParent = true;
+            shape.mShowNodePoint = true;
+            OperationInfo operation = new(CommonEnums.eOperationMode.Cutting);
+            operation.Mode = operation.ToOperationMode(entity.Color.Index);
+            shape.mOperationMode = operation;
+            const string markingPrefix = "MarkGroupId|";
+            string comment = DxfExportCompatibility.GetDxfComment(entity);
+            if (comment != null && comment.StartsWith(markingPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                shape.markingGroupId = comment.Substring(markingPrefix.Length);
+            }
 
-	internal static PolyLineParameter FromDxf(Polyline2D polyline)
-	{
-		var points = polyline.Vertexes.Select(vertex => new UnitPoint(vertex.Position.X, vertex.Position.Y)).ToList();
-		if (polyline.IsClosed && points.Count > 0)
-			points.Add(points[0]);
-		return new PolyLineParameter(points);
-	}
-}
+            return shape;
+        }
 
-public partial class EllipseParameter
-{
-	internal Ellipse ToDxf()
-	{
-		bool swapped = mXRadius < mYRadius;
-		double rotation = swapped ? 90 : 0;
-		var ellipse = new Ellipse(DxfGeometry.ToVector(mCenterPoint), 2 * Math.Max(mXRadius, mYRadius),
-			2 * Math.Min(mXRadius, mYRadius)) { Rotation = mAngle + rotation };
-		if (!mStartAngleR.EqualsInPrecision4(mEndAngleR % (Math.PI * 2)))
-		{
-			ellipse.StartAngle = MathHelper.NormalizeAngle(ConversionHelper.RadiansToDegrees(mStartAngleR) - rotation);
-			ellipse.EndAngle = MathHelper.NormalizeAngle(ConversionHelper.RadiansToDegrees(mEndAngleR) - rotation);
-		}
-		return ellipse;
-	}
+        internal static UnitPoint Point(Vector3 value) => new(value.X, value.Y);
+    }
 
-	internal static EllipseParameter FromDxf(Ellipse ellipse) =>
-		new(IDrawObject.Point(ellipse.Center), ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
-			ConversionHelper.DegressToRadians(ellipse.StartAngle),
-			ellipse.IsFullEllipse ? Math.PI * 2 : ConversionHelper.DegressToRadians(ellipse.EndAngle));
+    public partial class LineParameter
+    {
+        internal Line ToDxf() => DxfGeometry.CreateLine(mStartPoint, mEndPoint);
+        internal static LineParameter FromDxf(Line line) =>
+            new(IDrawObject.Point(line.StartPoint), IDrawObject.Point(line.EndPoint));
+    }
+
+    public partial class CircleParameter
+    {
+        internal Circle ToDxf() => DxfGeometry.CreateCircle(mCenterPoint, mRadius);
+        internal static CircleParameter FromDxf(Circle circle) =>
+            new(IDrawObject.Point(circle.Center), circle.Radius);
+    }
+
+    public partial class ArcParameter
+    {
+        internal Arc ToDxf() => DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
+        internal static ArcParameter FromDxf(Arc arc) =>
+            new(IDrawObject.Point(arc.Center), arc.Radius, arc.StartAngle, arc.EndAngle);
+    }
+
+    public partial class Arc3Parameter
+    {
+        internal Arc ToDxf() => m_direction == CommonEnums.eArc3PDirection.kCW
+            ? DxfGeometry.CreateArc(mCenterPoint, mRadius, mEndAngle, mStartAngle)
+            : DxfGeometry.CreateArc(mCenterPoint, mRadius, mStartAngle, mEndAngle);
+    }
+
+    public partial class RectangleParameter
+    {
+        internal Polyline2D ToDxf() => new(new[] { mStartPoint, mFirstPoint, mEndPoint, mSecondPoint }.Select(DxfGeometry.ToVector), true);
+    }
+
+    public partial class PolyLineParameter
+    {
+        internal Polyline2D ToDxf()
+        {
+            if (mlstPolyLinePoints == null || mlstPolyLinePoints.Count < 2)
+            {
+                throw new InvalidDataException("Not enough polyline points in the drawing.");
+            }
+
+            bool closed = mlstPolyLinePoints.Count > 2 && mlstPolyLinePoints[0].IsEqual(mlstPolyLinePoints[^1]);
+            int count = mlstPolyLinePoints.Count - (closed ? 1 : 0);
+            return new Polyline2D(mlstPolyLinePoints.Take(count).Select(DxfGeometry.ToVector), closed);
+        }
+
+        internal static PolyLineParameter FromDxf(Polyline2D polyline)
+        {
+            List<UnitPoint> points = polyline.Vertexes.Select(vertex => new UnitPoint(vertex.Position.X, vertex.Position.Y)).ToList();
+            if (polyline.IsClosed && points.Count > 0)
+            {
+                points.Add(points[0]);
+            }
+
+            return new PolyLineParameter(points);
+        }
+    }
+
+    public partial class EllipseParameter
+    {
+        internal Ellipse ToDxf()
+        {
+            bool swapped = mXRadius < mYRadius;
+            double rotation = swapped ? 90 : 0;
+            Ellipse ellipse = new(DxfGeometry.ToVector(mCenterPoint), 2 * Math.Max(mXRadius, mYRadius),
+                2 * Math.Min(mXRadius, mYRadius))
+            { Rotation = mAngle + rotation };
+            if (!mStartAngleR.EqualsInPrecision4(mEndAngleR % (Math.PI * 2)))
+            {
+                ellipse.StartAngle = MathHelper.NormalizeAngle(ConversionHelper.RadiansToDegrees(mStartAngleR) - rotation);
+                ellipse.EndAngle = MathHelper.NormalizeAngle(ConversionHelper.RadiansToDegrees(mEndAngleR) - rotation);
+            }
+            return ellipse;
+        }
+
+        internal static EllipseParameter FromDxf(Ellipse ellipse) =>
+            new(IDrawObject.Point(ellipse.Center), ellipse.MajorAxis / 2, ellipse.MinorAxis / 2, ellipse.Rotation,
+                ConversionHelper.DegressToRadians(ellipse.StartAngle),
+                ellipse.IsFullEllipse ? Math.PI * 2 : ConversionHelper.DegressToRadians(ellipse.EndAngle));
+    }
 }

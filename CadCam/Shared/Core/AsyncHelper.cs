@@ -1,36 +1,42 @@
 using System;
 using Avalonia.Threading;
 
-namespace SteelsCAM.CadCam;
-
-public static class AsyncHelper
+namespace SteelsCAM.CadCam
 {
-	internal static void EnsureUIThread(this Dispatcher dispatcher, Action action,
-		DispatcherPriority? priority = null)
-	{
-		if (!dispatcher.CheckAccess())
-			dispatcher.Post(action, priority ?? DispatcherPriority.Normal);
-		else if (priority is { } requestedPriority)
-			dispatcher.Invoke(action, requestedPriority);
-		else
-			action();
-	}
+    public static class AsyncHelper
+    {
+        internal static void EnsureUIThread(this Dispatcher dispatcher, Action action,
+            DispatcherPriority? priority = null)
+        {
+            if (!dispatcher.CheckAccess())
+            {
+                dispatcher.Post(action, priority ?? DispatcherPriority.Normal);
+            }
+            else if (priority is { } requestedPriority)
+            {
+                dispatcher.Invoke(action, requestedPriority);
+            }
+            else
+            {
+                action();
+            }
+        }
 
-	internal static void EnsureUIThreadSync(this Dispatcher dispatcher, Action action)
-	{
-		EnsureUIThreadSync(dispatcher, action, DispatcherPriority.Background);
-	}
+        internal static void EnsureUIThreadSync(this Dispatcher dispatcher, Action action)
+        {
+            EnsureUIThreadSync(dispatcher, action, DispatcherPriority.Background);
+        }
 
-	internal static void EnsureUIThreadRenderSync(this Dispatcher dispatcher, Action action)
-	{
-		EnsureUIThreadSync(dispatcher, action, DispatcherPriority.Render);
-	}
-
-	private static void EnsureUIThreadSync(Dispatcher dispatcher, Action action, DispatcherPriority priority)
-	{
-		if (dispatcher.CheckAccess())
-			action();
-		else
-			dispatcher.Invoke(action, priority);
-	}
+        private static void EnsureUIThreadSync(Dispatcher dispatcher, Action action, DispatcherPriority priority)
+        {
+            if (dispatcher.CheckAccess())
+            {
+                action();
+            }
+            else
+            {
+                dispatcher.Invoke(action, priority);
+            }
+        }
+    }
 }

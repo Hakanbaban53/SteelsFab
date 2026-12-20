@@ -1,27 +1,28 @@
 using System.Drawing;
 
-namespace SteelsCAM.Pipe;
-
-public abstract class Shape
+namespace SteelsCAM.Pipe
 {
-	protected Color contourColor;
+    public abstract class Shape
+    {
+        protected Color contourColor;
 
-	protected Color fillColor;
+        protected Color fillColor;
 
-	protected int lineWidth;
+        protected int lineWidth;
 
-	public int shapeIdentifier;
+        public int shapeIdentifier;
 
-	public int rotation;
+        public int rotation;
 
-	public bool highlighted;
+        public bool highlighted;
 
-	public abstract Color AccessContourColor { get; set; }
+        public abstract Color AccessContourColor { get; set; }
 
-	public abstract Color AccessFillColor { get; set; }
+        public abstract Color AccessFillColor { get; set; }
 
-	public abstract int AccessLineWidth { get; set; }
+        public abstract int AccessLineWidth { get; set; }
 
-	public abstract int AccessRotation { get; set; }
+        public abstract int AccessRotation { get; set; }
 
+    }
 }

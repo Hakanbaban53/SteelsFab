@@ -1,9 +1,10 @@
-namespace SteelsCAM.CadCam;
-
-public enum Mode
+namespace SteelsCAM.CadCam
 {
-	None,
-	OptionDialog,
-	NewJobDialog,
-	NewPipeJobDialog
+    public enum Mode
+    {
+        None,
+        OptionDialog,
+        NewJobDialog,
+        NewPipeJobDialog
+    }
 }

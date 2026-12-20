@@ -13,359 +13,422 @@ using Avalonia;
 using SteelsCAM.Localization;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.Printing.Utils;
-
-[SupportedOSPlatform("windows")]
-internal static unsafe partial class WindowsPrinterSettings
+namespace SteelsCAM.Printing.Utils
 {
-	private const uint LocalAndConnectedPrinters = 6;
-	private const uint ReadDevMode = 2;
-	private const int JobTicketScope = 2;
-	private const int InsufficientBuffer = 122;
-	private const int NoDefaultPrinter = 2;
-	private const double DipsPerMicron = 96.0 / 25_400.0;
-	private static readonly XNamespace Framework = "http://schemas.microsoft.com/windows/2003/08/printing/printschemaframework";
-	private static readonly XNamespace Keywords = "http://schemas.microsoft.com/windows/2003/08/printing/printschemakeywords";
+    [SupportedOSPlatform("windows")]
+    internal static unsafe partial class WindowsPrinterSettings
+    {
+        private const uint LocalAndConnectedPrinters = 6;
+        private const uint ReadDevMode = 2;
+        private const int JobTicketScope = 2;
+        private const int InsufficientBuffer = 122;
+        private const int NoDefaultPrinter = 2;
+        private const double DipsPerMicron = 96.0 / 25_400.0;
+        private static readonly XNamespace Framework = "http://schemas.microsoft.com/windows/2003/08/printing/printschemaframework";
+        private static readonly XNamespace Keywords = "http://schemas.microsoft.com/windows/2003/08/printing/printschemakeywords";
 
-	internal sealed record Selection(PrintSettings Settings, byte[] Ticket, string OutputExtension);
+        internal sealed record Selection(PrintSettings Settings, byte[] Ticket, string OutputExtension);
 
-	internal static IReadOnlyList<PrintDestination> GetPrinters()
-	{
-		if (EnumPrinters(LocalAndConnectedPrinters, null, 4, null, 0, out uint required, out _))
-			return [];
+        internal static IReadOnlyList<PrintDestination> GetPrinters()
+        {
+            if (EnumPrinters(LocalAndConnectedPrinters, null, 4, null, 0, out uint required, out _))
+            {
+                return [];
+            }
 
-		CheckBufferError();
-		var buffer = new byte[required];
-		fixed (byte* data = buffer)
-		{
-			if (!EnumPrinters(LocalAndConnectedPrinters, null, 4, data, (uint)buffer.Length, out _, out uint returned))
-				throw new Win32Exception();
-			string defaultName = GetDefaultPrinterName();
-			var printers = new List<PrintDestination>((int)returned);
-			for (int index = 0; index < returned; index++)
-			{
-				string name = Marshal.PtrToStringUni(((PrinterInfo4*)data)[index].Name);
-				printers.Add(new PrintDestination(name, string.Equals(name, defaultName, StringComparison.OrdinalIgnoreCase)));
-			}
-			if (defaultName != null && !printers.Any(printer => printer.IsDefault))
-				printers.Add(new PrintDestination(defaultName, true));
-			return printers;
-		}
-	}
+            CheckBufferError();
+            byte[] buffer = new byte[required];
+            fixed (byte* data = buffer)
+            {
+                if (!EnumPrinters(LocalAndConnectedPrinters, null, 4, data, (uint)buffer.Length, out _, out uint returned))
+                {
+                    throw new Win32Exception();
+                }
 
-	internal static Selection GetSettings(PrintDestination printer, PrintPaper requestedPaper, PageOrientation? requestedOrientation, bool save)
-	{
-		string path = Path.Combine(ApplicationPaths.PrintSettingsDirectory, printer.FullName.Replace('\\', '_') + "_printTicket.xml");
-		Marshal.ThrowExceptionForHR(PTOpenProvider(printer.FullName, 1, out IntPtr provider));
-		try
-		{
-			byte[] ticket = File.Exists(path) ? File.ReadAllBytes(path) : GetDefaultTicket(printer.FullName, provider);
-			if (requestedPaper != null || requestedOrientation.HasValue)
-				ticket = MergeTicket(provider, ticket, CreateDeltaTicket(requestedPaper, requestedOrientation));
+                string defaultName = GetDefaultPrinterName();
+                List<PrintDestination> printers = new((int)returned);
+                for (int index = 0; index < returned; index++)
+                {
+                    string name = Marshal.PtrToStringUni(((PrinterInfo4*)data)[index].Name);
+                    printers.Add(new PrintDestination(name, string.Equals(name, defaultName, StringComparison.OrdinalIgnoreCase)));
+                }
+                if (defaultName != null && !printers.Any(printer => printer.IsDefault))
+                {
+                    printers.Add(new PrintDestination(defaultName, true));
+                }
 
-			using var ticketStream = new WindowsPrintStream(ticket);
-			using var capabilitiesStream = new WindowsPrintStream();
-			Marshal.ThrowExceptionForHR(PTGetPrintCapabilities(provider, ticketStream.Value, capabilitiesStream.Value, IntPtr.Zero));
+                return printers;
+            }
+        }
 
-			var selected = ParseXml(ticket);
-			var capabilities = ParseXml(capabilitiesStream.ToArray());
-			var papers = GetPaperSizes(capabilities);
-			var paper = GetSelectedPaper(selected, papers);
-			var orientation = GetOrientation(selected);
-			var printerSize = orientation == PageOrientation.Portrait ? paper.PortraitSize
-				: new Size(paper.PortraitSize.Height, paper.PortraitSize.Width);
-			var margins = GetMargins(capabilities, printerSize);
-			if (save)
-				WriteTicket(path, ticket);
-			return new Selection(new PrintSettings(papers, paper, orientation, margins), ticket, GetOutputExtension(printer.FullName));
-		}
-		finally
-		{
-			PTCloseProvider(provider);
-		}
-	}
+        internal static Selection GetSettings(PrintDestination printer, PrintPaper requestedPaper, PageOrientation? requestedOrientation, bool save)
+        {
+            string path = Path.Combine(ApplicationPaths.PrintSettingsDirectory, printer.FullName.Replace('\\', '_') + "_printTicket.xml");
+            Marshal.ThrowExceptionForHR(PTOpenProvider(printer.FullName, 1, out IntPtr provider));
+            try
+            {
+                byte[] ticket = File.Exists(path) ? File.ReadAllBytes(path) : GetDefaultTicket(printer.FullName, provider);
+                if (requestedPaper != null || requestedOrientation.HasValue)
+                {
+                    ticket = MergeTicket(provider, ticket, CreateDeltaTicket(requestedPaper, requestedOrientation));
+                }
 
-	private static byte[] MergeTicket(IntPtr provider, byte[] ticket, XElement delta)
-	{
-		using var baseTicket = new WindowsPrintStream(ticket);
-		using var deltaTicket = new WindowsPrintStream(Encoding.UTF8.GetBytes(delta.ToString(SaveOptions.DisableFormatting)));
-		using var result = new WindowsPrintStream();
-		Marshal.ThrowExceptionForHR(PTMergeAndValidatePrintTicket(provider, baseTicket.Value, deltaTicket.Value,
-			JobTicketScope, result.Value, IntPtr.Zero));
-		return result.ToArray();
-	}
+                using WindowsPrintStream ticketStream = new(ticket);
+                using WindowsPrintStream capabilitiesStream = new();
+                Marshal.ThrowExceptionForHR(PTGetPrintCapabilities(provider, ticketStream.Value, capabilitiesStream.Value, IntPtr.Zero));
 
-	private static XElement CreateDeltaTicket(PrintPaper paper, PageOrientation? orientation)
-	{
-		var delta = new XElement(Framework + "PrintTicket", new XAttribute("version", "1"),
-			new XAttribute(XNamespace.Xmlns + "psf", Framework), new XAttribute(XNamespace.Xmlns + "psk", Keywords),
-			new XAttribute(XNamespace.Xmlns + "xsi", "http://www.w3.org/2001/XMLSchema-instance"),
-			new XAttribute(XNamespace.Xmlns + "xsd", "http://www.w3.org/2001/XMLSchema"));
-		if (orientation.HasValue)
-		{
-			delta.Add(new XElement(Framework + "Feature", new XAttribute("name", "psk:PageOrientation"),
-				new XElement(Framework + "Option", new XAttribute("name", orientation == PageOrientation.Landscape
-					? "psk:Landscape" : "psk:Portrait"))));
-		}
-		if (paper != null && !string.IsNullOrEmpty(paper.Id))
-		{
-			var id = XName.Get(paper.Id);
-			string name = "psk:" + id.LocalName;
-			if (id.Namespace != Keywords)
-			{
-				delta.Add(new XAttribute(XNamespace.Xmlns + "media", id.NamespaceName));
-				name = "media:" + id.LocalName;
-			}
-			delta.Add(new XElement(Framework + "Feature", new XAttribute("name", "psk:PageMediaSize"),
-				new XElement(Framework + "Option", new XAttribute("name", name))));
-		}
-		return delta;
-	}
+                XElement selected = ParseXml(ticket);
+                XElement capabilities = ParseXml(capabilitiesStream.ToArray());
+                List<PrintPaper> papers = GetPaperSizes(capabilities);
+                PrintPaper paper = GetSelectedPaper(selected, papers);
+                PageOrientation orientation = GetOrientation(selected);
+                Size printerSize = orientation == PageOrientation.Portrait ? paper.PortraitSize
+                    : new Size(paper.PortraitSize.Height, paper.PortraitSize.Width);
+                Thickness margins = GetMargins(capabilities, printerSize);
+                if (save)
+                {
+                    WriteTicket(path, ticket);
+                }
 
-	private static List<PrintPaper> GetPaperSizes(XElement capabilities)
-	{
-		var media = FindNamed(capabilities, "Feature", "PageMediaSize");
-		var papers = new List<PrintPaper>();
-		if (media == null)
-			return papers;
+                return new Selection(new PrintSettings(papers, paper, orientation, margins), ticket, GetOutputExtension(printer.FullName));
+            }
+            finally
+            {
+                PTCloseProvider(provider);
+            }
+        }
 
-		foreach (XElement option in media.Elements(Framework + "Option"))
-		{
-			var id = ReadName(option);
-			var size = GetPaperSize(option, capabilities);
-			if (id == null || id.Namespace == XNamespace.None || size.Width <= 0 || size.Height <= 0)
-				continue;
-			string label = FindNamed(option, "Property", "DisplayName")?.Element(Framework + "Value")?.Value;
-			papers.Add(new PrintPaper(id.ToString(), string.IsNullOrWhiteSpace(label) ? id.LocalName : label, size));
-		}
-		return papers;
-	}
+        private static byte[] MergeTicket(IntPtr provider, byte[] ticket, XElement delta)
+        {
+            using WindowsPrintStream baseTicket = new(ticket);
+            using WindowsPrintStream deltaTicket = new(Encoding.UTF8.GetBytes(delta.ToString(SaveOptions.DisableFormatting)));
+            using WindowsPrintStream result = new();
+            Marshal.ThrowExceptionForHR(PTMergeAndValidatePrintTicket(provider, baseTicket.Value, deltaTicket.Value,
+                JobTicketScope, result.Value, IntPtr.Zero));
+            return result.ToArray();
+        }
 
-	private static PrintPaper GetSelectedPaper(XElement ticket, List<PrintPaper> papers)
-	{
-		var option = FindNamed(ticket, "Feature", "PageMediaSize")?.Element(Framework + "Option");
-		var id = ReadName(option);
-		var size = GetPaperSize(option, ticket);
-		var paper = papers.FirstOrDefault(candidate => candidate.Id == id?.ToString()
-			&& (size.Width <= 0 || size == candidate.PortraitSize));
-		if (paper == null && size.Width > 0 && size.Height > 0)
-		{
-			paper = new PrintPaper(string.Empty, id?.LocalName ?? LocalizedText.Get("PrintPreview.CustomPaper"), size);
-			papers.Add(paper);
-		}
-		if (paper != null)
-			return paper;
-		if (papers.Count == 0)
-			papers.Add(new PrintPaper(string.Empty, "A4", new Size(210_000 * DipsPerMicron, 297_000 * DipsPerMicron)));
-		return papers[0];
-	}
+        private static XElement CreateDeltaTicket(PrintPaper paper, PageOrientation? orientation)
+        {
+            XElement delta = new(Framework + "PrintTicket", new XAttribute("version", "1"),
+                new XAttribute(XNamespace.Xmlns + "psf", Framework), new XAttribute(XNamespace.Xmlns + "psk", Keywords),
+                new XAttribute(XNamespace.Xmlns + "xsi", "http://www.w3.org/2001/XMLSchema-instance"),
+                new XAttribute(XNamespace.Xmlns + "xsd", "http://www.w3.org/2001/XMLSchema"));
+            if (orientation.HasValue)
+            {
+                delta.Add(new XElement(Framework + "Feature", new XAttribute("name", "psk:PageOrientation"),
+                    new XElement(Framework + "Option", new XAttribute("name", orientation == PageOrientation.Landscape
+                        ? "psk:Landscape" : "psk:Portrait"))));
+            }
+            if (paper != null && !string.IsNullOrEmpty(paper.Id))
+            {
+                XName id = XName.Get(paper.Id);
+                string name = "psk:" + id.LocalName;
+                if (id.Namespace != Keywords)
+                {
+                    delta.Add(new XAttribute(XNamespace.Xmlns + "media", id.NamespaceName));
+                    name = "media:" + id.LocalName;
+                }
+                delta.Add(new XElement(Framework + "Feature", new XAttribute("name", "psk:PageMediaSize"),
+                    new XElement(Framework + "Option", new XAttribute("name", name))));
+            }
+            return delta;
+        }
 
-	private static Size GetPaperSize(XElement option, XElement root) => new(
-		ReadLength(FindNamed(option, "ScoredProperty", "MediaSizeWidth"), root),
-		ReadLength(FindNamed(option, "ScoredProperty", "MediaSizeHeight"), root));
+        private static List<PrintPaper> GetPaperSizes(XElement capabilities)
+        {
+            XElement media = FindNamed(capabilities, "Feature", "PageMediaSize");
+            List<PrintPaper> papers = new();
+            if (media == null)
+            {
+                return papers;
+            }
 
-	private static PageOrientation GetOrientation(XElement ticket)
-	{
-		var option = FindNamed(ticket, "Feature", "PageOrientation")?.Element(Framework + "Option");
-		return ReadName(option)?.LocalName is "Landscape" or "ReverseLandscape"
-			? PageOrientation.Landscape : PageOrientation.Portrait;
-	}
+            foreach (XElement option in media.Elements(Framework + "Option"))
+            {
+                XName id = ReadName(option);
+                Size size = GetPaperSize(option, capabilities);
+                if (id == null || id.Namespace == XNamespace.None || size.Width <= 0 || size.Height <= 0)
+                {
+                    continue;
+                }
 
-	private static Thickness GetMargins(XElement capabilities, Size page)
-	{
-		var imageableSize = FindNamed(capabilities, "Property", "PageImageableSize");
-		var area = FindNamed(imageableSize, "Property", "ImageableArea");
-		double width = ReadLength(FindNamed(area, "Property", "ExtentWidth"), capabilities);
-		double height = ReadLength(FindNamed(area, "Property", "ExtentHeight"), capabilities);
-		if (width <= 0 || height <= 0)
-			return default;
+                string label = FindNamed(option, "Property", "DisplayName")?.Element(Framework + "Value")?.Value;
+                papers.Add(new PrintPaper(id.ToString(), string.IsNullOrWhiteSpace(label) ? id.LocalName : label, size));
+            }
+            return papers;
+        }
 
-		double left = Math.Max(0, ReadLength(FindNamed(area, "Property", "OriginWidth"), capabilities));
-		double top = Math.Max(0, ReadLength(FindNamed(area, "Property", "OriginHeight"), capabilities));
-		double right = Math.Max(0, page.Width - left - width);
-		double bottom = Math.Max(0, page.Height - top - height);
-		return left + right < page.Width && top + bottom < page.Height
-			? new Thickness(left, top, right, bottom) : default;
-	}
+        private static PrintPaper GetSelectedPaper(XElement ticket, List<PrintPaper> papers)
+        {
+            XElement option = FindNamed(ticket, "Feature", "PageMediaSize")?.Element(Framework + "Option");
+            XName id = ReadName(option);
+            Size size = GetPaperSize(option, ticket);
+            PrintPaper paper = papers.FirstOrDefault(candidate => candidate.Id == id?.ToString()
+                && (size.Width <= 0 || size == candidate.PortraitSize));
+            if (paper == null && size.Width > 0 && size.Height > 0)
+            {
+                paper = new PrintPaper(string.Empty, id?.LocalName ?? LocalizedText.Get("PrintPreview.CustomPaper"), size);
+                papers.Add(paper);
+            }
+            if (paper != null)
+            {
+                return paper;
+            }
 
-	private static double ReadLength(XElement element, XElement root)
-	{
-		string value = element?.Element(Framework + "Value")?.Value;
-		var parameter = ReadName(element?.Element(Framework + "ParameterRef"));
-		if (parameter != null)
-			value = root.Elements(Framework + "ParameterInit").FirstOrDefault(item => ReadName(item) == parameter)
-				?.Element(Framework + "Value")?.Value;
-		return int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int microns)
-			? microns * DipsPerMicron : 0;
-	}
+            if (papers.Count == 0)
+            {
+                papers.Add(new PrintPaper(string.Empty, "A4", new Size(210_000 * DipsPerMicron, 297_000 * DipsPerMicron)));
+            }
 
-	private static XElement FindNamed(XElement parent, string kind, string name) =>
-		parent?.Elements(Framework + kind).FirstOrDefault(item => ReadName(item)?.LocalName == name);
+            return papers[0];
+        }
 
-	private static XName ReadName(XElement element)
-	{
-		string value = (string)element?.Attribute("name");
-		if (string.IsNullOrWhiteSpace(value))
-			return null;
-		int separator = value.IndexOf(':');
-		return separator < 0 ? XName.Get(value) : XName.Get(value[(separator + 1)..],
-			element.GetNamespaceOfPrefix(value[..separator])?.NamespaceName ?? string.Empty);
-	}
+        private static Size GetPaperSize(XElement option, XElement root) => new(
+            ReadLength(FindNamed(option, "ScoredProperty", "MediaSizeWidth"), root),
+            ReadLength(FindNamed(option, "ScoredProperty", "MediaSizeHeight"), root));
 
-	private static XElement ParseXml(byte[] payload)
-	{
-		using var stream = new MemoryStream(payload, writable: false);
-		return XElement.Load(stream);
-	}
+        private static PageOrientation GetOrientation(XElement ticket)
+        {
+            XElement option = FindNamed(ticket, "Feature", "PageOrientation")?.Element(Framework + "Option");
+            return ReadName(option)?.LocalName is "Landscape" or "ReverseLandscape"
+                ? PageOrientation.Landscape : PageOrientation.Portrait;
+        }
 
-	private static void WriteTicket(string path, byte[] ticket)
-	{
-		string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
-		try
-		{
-			File.WriteAllBytes(temporary, ticket);
-			File.Move(temporary, path, overwrite: true);
-		}
-		finally
-		{
-			File.Delete(temporary);
-		}
-	}
+        private static Thickness GetMargins(XElement capabilities, Size page)
+        {
+            XElement imageableSize = FindNamed(capabilities, "Property", "PageImageableSize");
+            XElement area = FindNamed(imageableSize, "Property", "ImageableArea");
+            double width = ReadLength(FindNamed(area, "Property", "ExtentWidth"), capabilities);
+            double height = ReadLength(FindNamed(area, "Property", "ExtentHeight"), capabilities);
+            if (width <= 0 || height <= 0)
+            {
+                return default;
+            }
 
-	private static byte[] GetDefaultTicket(string name, IntPtr provider)
-	{
-		if (!OpenPrinter(name, out IntPtr printer, IntPtr.Zero))
-			throw new Win32Exception();
-		try
-		{
-			int devModeSize = DocumentProperties(IntPtr.Zero, printer, name, null, IntPtr.Zero, 0);
-			if (devModeSize <= 0)
-				throw new Win32Exception();
-			var devMode = new byte[devModeSize];
-			fixed (byte* data = devMode)
-			{
-				if (DocumentProperties(IntPtr.Zero, printer, name, data, IntPtr.Zero, ReadDevMode) != 1)
-					throw new Win32Exception();
+            double left = Math.Max(0, ReadLength(FindNamed(area, "Property", "OriginWidth"), capabilities));
+            double top = Math.Max(0, ReadLength(FindNamed(area, "Property", "OriginHeight"), capabilities));
+            double right = Math.Max(0, page.Width - left - width);
+            double bottom = Math.Max(0, page.Height - top - height);
+            return left + right < page.Width && top + bottom < page.Height
+                ? new Thickness(left, top, right, bottom) : default;
+        }
 
-				using var stream = new WindowsPrintStream();
-				Marshal.ThrowExceptionForHR(PTConvertDevModeToPrintTicket(provider, (uint)devModeSize, data, JobTicketScope, stream.Value));
-				return stream.ToArray();
-			}
-		}
-		finally
-		{
-			ClosePrinter(printer);
-		}
-	}
+        private static double ReadLength(XElement element, XElement root)
+        {
+            string value = element?.Element(Framework + "Value")?.Value;
+            XName parameter = ReadName(element?.Element(Framework + "ParameterRef"));
+            if (parameter != null)
+            {
+                value = root.Elements(Framework + "ParameterInit").FirstOrDefault(item => ReadName(item) == parameter)
+                    ?.Element(Framework + "Value")?.Value;
+            }
 
-	private static string GetOutputExtension(string name)
-	{
-		if (!OpenPrinter(name, out IntPtr printer, IntPtr.Zero))
-			throw new Win32Exception();
-		try
-		{
-			if (!GetPrinter(printer, 2, null, 0, out uint required))
-				CheckBufferError();
-			var buffer = new byte[required];
-			fixed (byte* data = buffer)
-			{
-				if (!GetPrinter(printer, 2, data, required, out _))
-					throw new Win32Exception();
-				var info = *(PrinterInfo2*)data;
-				string port = Marshal.PtrToStringUni(info.Port);
-				if (port is not ("FILE:" or "PORTPROMPT:"))
-					return null;
-				string driver = Marshal.PtrToStringUni(info.Driver);
-				return string.Equals(driver, "Microsoft Print To PDF", StringComparison.OrdinalIgnoreCase) ? "pdf"
-					: driver?.Contains("XPS", StringComparison.OrdinalIgnoreCase) == true ? "xps" : "prn";
-			}
-		}
-		finally
-		{
-			ClosePrinter(printer);
-		}
-	}
+            return int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int microns)
+                ? microns * DipsPerMicron : 0;
+        }
 
-	private static string GetDefaultPrinterName()
-	{
-		uint required = 0;
-		if (!GetDefaultPrinter(null, ref required))
-		{
-			int error = Marshal.GetLastPInvokeError();
-			if (error == NoDefaultPrinter)
-				return null;
-			if (error != InsufficientBuffer)
-				throw new Win32Exception(error);
-		}
-		var name = new char[required];
-		fixed (char* text = name)
-		{
-			if (!GetDefaultPrinter(text, ref required))
-				throw new Win32Exception();
-			return new string(text);
-		}
-	}
+        private static XElement FindNamed(XElement parent, string kind, string name) =>
+            parent?.Elements(Framework + kind).FirstOrDefault(item => ReadName(item)?.LocalName == name);
 
-	private static void CheckBufferError()
-	{
-		int error = Marshal.GetLastPInvokeError();
-		if (error != InsufficientBuffer)
-			throw new Win32Exception(error);
-	}
+        private static XName ReadName(XElement element)
+        {
+            string value = (string)element?.Attribute("name");
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                return null;
+            }
 
-	[StructLayout(LayoutKind.Sequential)]
-	private struct PrinterInfo4
-	{
-		public IntPtr Name;
-		public IntPtr Server;
-		public uint Attributes;
-	}
+            int separator = value.IndexOf(':');
+            return separator < 0 ? XName.Get(value) : XName.Get(value[(separator + 1)..],
+                element.GetNamespaceOfPrefix(value[..separator])?.NamespaceName ?? string.Empty);
+        }
 
-	[StructLayout(LayoutKind.Sequential)]
-	private struct PrinterInfo2
-	{
-		public IntPtr Server;
-		public IntPtr Name;
-		public IntPtr Share;
-		public IntPtr Port;
-		public IntPtr Driver;
-	}
+        private static XElement ParseXml(byte[] payload)
+        {
+            using MemoryStream stream = new(payload, writable: false);
+            return XElement.Load(stream);
+        }
 
-	[LibraryImport("winspool.drv", EntryPoint = "EnumPrintersW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	private static partial bool EnumPrinters(uint flags, string name, uint level, byte* buffer, uint size, out uint required, out uint returned);
+        private static void WriteTicket(string path, byte[] ticket)
+        {
+            string temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
+            try
+            {
+                File.WriteAllBytes(temporary, ticket);
+                File.Move(temporary, path, overwrite: true);
+            }
+            finally
+            {
+                File.Delete(temporary);
+            }
+        }
 
-	[LibraryImport("winspool.drv", EntryPoint = "GetDefaultPrinterW", SetLastError = true)]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	private static partial bool GetDefaultPrinter(char* name, ref uint length);
+        private static byte[] GetDefaultTicket(string name, IntPtr provider)
+        {
+            if (!OpenPrinter(name, out IntPtr printer, IntPtr.Zero))
+            {
+                throw new Win32Exception();
+            }
 
-	[LibraryImport("winspool.drv", EntryPoint = "OpenPrinterW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	private static partial bool OpenPrinter(string name, out IntPtr printer, IntPtr defaults);
+            try
+            {
+                int devModeSize = DocumentProperties(IntPtr.Zero, printer, name, null, IntPtr.Zero, 0);
+                if (devModeSize <= 0)
+                {
+                    throw new Win32Exception();
+                }
 
-	[LibraryImport("winspool.drv", SetLastError = true)]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	private static partial bool ClosePrinter(IntPtr printer);
+                byte[] devMode = new byte[devModeSize];
+                fixed (byte* data = devMode)
+                {
+                    if (DocumentProperties(IntPtr.Zero, printer, name, data, IntPtr.Zero, ReadDevMode) != 1)
+                    {
+                        throw new Win32Exception();
+                    }
 
-	[LibraryImport("winspool.drv", EntryPoint = "GetPrinterW", SetLastError = true)]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	private static partial bool GetPrinter(IntPtr printer, uint level, byte* buffer, uint size, out uint required);
+                    using WindowsPrintStream stream = new();
+                    Marshal.ThrowExceptionForHR(PTConvertDevModeToPrintTicket(provider, (uint)devModeSize, data, JobTicketScope, stream.Value));
+                    return stream.ToArray();
+                }
+            }
+            finally
+            {
+                ClosePrinter(printer);
+            }
+        }
 
-	[LibraryImport("winspool.drv", EntryPoint = "DocumentPropertiesW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
-	private static partial int DocumentProperties(IntPtr window, IntPtr printer, string name, byte* output, IntPtr input, uint mode);
+        private static string GetOutputExtension(string name)
+        {
+            if (!OpenPrinter(name, out IntPtr printer, IntPtr.Zero))
+            {
+                throw new Win32Exception();
+            }
 
-	[LibraryImport("prntvpt.dll", StringMarshalling = StringMarshalling.Utf16)]
-	private static partial int PTOpenProvider(string name, uint version, out IntPtr provider);
+            try
+            {
+                if (!GetPrinter(printer, 2, null, 0, out uint required))
+                {
+                    CheckBufferError();
+                }
 
-	[LibraryImport("prntvpt.dll")]
-	private static partial int PTCloseProvider(IntPtr provider);
+                byte[] buffer = new byte[required];
+                fixed (byte* data = buffer)
+                {
+                    if (!GetPrinter(printer, 2, data, required, out _))
+                    {
+                        throw new Win32Exception();
+                    }
 
-	[DllImport("prntvpt.dll", ExactSpelling = true)]
-	private static extern int PTConvertDevModeToPrintTicket(IntPtr provider, uint size, byte* devMode, int scope, IStream ticket);
+                    PrinterInfo2 info = *(PrinterInfo2*)data;
+                    string port = Marshal.PtrToStringUni(info.Port);
+                    if (port is not ("FILE:" or "PORTPROMPT:"))
+                    {
+                        return null;
+                    }
 
-	[DllImport("prntvpt.dll", ExactSpelling = true)]
-	private static extern int PTGetPrintCapabilities(IntPtr provider, IStream ticket, IStream capabilities, IntPtr error);
+                    string driver = Marshal.PtrToStringUni(info.Driver);
+                    return string.Equals(driver, "Microsoft Print To PDF", StringComparison.OrdinalIgnoreCase) ? "pdf"
+                        : driver?.Contains("XPS", StringComparison.OrdinalIgnoreCase) == true ? "xps" : "prn";
+                }
+            }
+            finally
+            {
+                ClosePrinter(printer);
+            }
+        }
 
-	[DllImport("prntvpt.dll", ExactSpelling = true)]
-	private static extern int PTMergeAndValidatePrintTicket(IntPtr provider, IStream ticket, IStream delta, int scope, IStream result, IntPtr error);
+        private static string GetDefaultPrinterName()
+        {
+            uint required = 0;
+            if (!GetDefaultPrinter(null, ref required))
+            {
+                int error = Marshal.GetLastPInvokeError();
+                if (error == NoDefaultPrinter)
+                {
+                    return null;
+                }
+
+                if (error != InsufficientBuffer)
+                {
+                    throw new Win32Exception(error);
+                }
+            }
+            char[] name = new char[required];
+            fixed (char* text = name)
+            {
+                if (!GetDefaultPrinter(text, ref required))
+                {
+                    throw new Win32Exception();
+                }
+
+                return new string(text);
+            }
+        }
+
+        private static void CheckBufferError()
+        {
+            int error = Marshal.GetLastPInvokeError();
+            if (error != InsufficientBuffer)
+            {
+                throw new Win32Exception(error);
+            }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct PrinterInfo4
+        {
+            public IntPtr Name;
+            public IntPtr Server;
+            public uint Attributes;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct PrinterInfo2
+        {
+            public IntPtr Server;
+            public IntPtr Name;
+            public IntPtr Share;
+            public IntPtr Port;
+            public IntPtr Driver;
+        }
+
+        [LibraryImport("winspool.drv", EntryPoint = "EnumPrintersW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool EnumPrinters(uint flags, string name, uint level, byte* buffer, uint size, out uint required, out uint returned);
+
+        [LibraryImport("winspool.drv", EntryPoint = "GetDefaultPrinterW", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool GetDefaultPrinter(char* name, ref uint length);
+
+        [LibraryImport("winspool.drv", EntryPoint = "OpenPrinterW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool OpenPrinter(string name, out IntPtr printer, IntPtr defaults);
+
+        [LibraryImport("winspool.drv", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool ClosePrinter(IntPtr printer);
+
+        [LibraryImport("winspool.drv", EntryPoint = "GetPrinterW", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static partial bool GetPrinter(IntPtr printer, uint level, byte* buffer, uint size, out uint required);
+
+        [LibraryImport("winspool.drv", EntryPoint = "DocumentPropertiesW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
+        private static partial int DocumentProperties(IntPtr window, IntPtr printer, string name, byte* output, IntPtr input, uint mode);
+
+        [LibraryImport("prntvpt.dll", StringMarshalling = StringMarshalling.Utf16)]
+        private static partial int PTOpenProvider(string name, uint version, out IntPtr provider);
+
+        [LibraryImport("prntvpt.dll")]
+        private static partial int PTCloseProvider(IntPtr provider);
+
+        [DllImport("prntvpt.dll", ExactSpelling = true)]
+        private static extern int PTConvertDevModeToPrintTicket(IntPtr provider, uint size, byte* devMode, int scope, IStream ticket);
+
+        [DllImport("prntvpt.dll", ExactSpelling = true)]
+        private static extern int PTGetPrintCapabilities(IntPtr provider, IStream ticket, IStream capabilities, IntPtr error);
+
+        [DllImport("prntvpt.dll", ExactSpelling = true)]
+        private static extern int PTMergeAndValidatePrintTicket(IntPtr provider, IStream ticket, IStream delta, int scope, IStream result, IntPtr error);
+    }
 }

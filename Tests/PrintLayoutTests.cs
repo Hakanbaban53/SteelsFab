@@ -13,86 +13,93 @@ using SteelsCAM.Printing.Paginators;
 using SteelsCAM.Printing.Utils;
 using Xunit;
 
-namespace SteelsCAM.Tests;
-
-public sealed class PrintLayoutTests
+namespace SteelsCAM.Tests
 {
-    [Fact]
-    public async Task VectorPrintFilesPreservePaperSizeAndVectorContent()
+    public sealed class PrintLayoutTests
     {
-        SkiaPlatform.Initialize();
-        var drawing = new GeometryDrawing
+        [Fact]
+        public async Task VectorPrintFilesPreservePaperSizeAndVectorContent()
         {
-            Brush = Brushes.Blue,
-            Geometry = new RectangleGeometry(new Rect(20, 30, 40, 60))
-        };
-        var layout = new VisualPaginator(new Rect(0, 0, 100, 100), 1,
-            new Size(400, 600), new Thickness(10), false);
+            SkiaPlatform.Initialize();
+            GeometryDrawing drawing = new()
+            {
+                Brush = Brushes.Blue,
+                Geometry = new RectangleGeometry(new Rect(20, 30, 40, 60))
+            };
+            VisualPaginator layout = new(new Rect(0, 0, 100, 100), 1,
+                new Size(400, 600), new Thickness(10), false);
 
-        using var pdf = new MemoryStream();
-        using (var document = SKDocument.CreatePdf(pdf))
-            await VectorPrintDocument.WriteAsync(document, layout, drawing);
+            using MemoryStream pdf = new();
+            using (SKDocument document = SKDocument.CreatePdf(pdf))
+            {
+                await VectorPrintDocument.WriteAsync(document, layout, drawing);
+            }
 
-        string pdfContents = Encoding.Latin1.GetString(pdf.ToArray());
-        Assert.Contains("/MediaBox [0 0 300 450]", pdfContents);
-        Assert.DoesNotContain("/Subtype /Image", pdfContents);
+            string pdfContents = Encoding.Latin1.GetString(pdf.ToArray());
+            Assert.Contains("/MediaBox [0 0 300 450]", pdfContents);
+            Assert.DoesNotContain("/Subtype /Image", pdfContents);
 
-        if (!OperatingSystem.IsWindows())
-            return;
+            if (!OperatingSystem.IsWindows())
+            {
+                return;
+            }
 
-        using var xps = new MemoryStream();
-        using (var document = SKDocument.CreateXps(xps, 300))
-            await VectorPrintDocument.WriteAsync(document, layout, drawing);
+            using MemoryStream xps = new();
+            using (SKDocument document = SKDocument.CreateXps(xps, 300))
+            {
+                await VectorPrintDocument.WriteAsync(document, layout, drawing);
+            }
 
-        xps.Position = 0;
-        using var archive = new ZipArchive(xps);
-        var pageEntry = Assert.Single(archive.Entries, entry => entry.Name.EndsWith(".fpage", StringComparison.Ordinal));
-        using var pageStream = pageEntry.Open();
-        XElement page = XDocument.Load(pageStream).Root;
-        XNamespace ns = page.Name.Namespace;
-        Assert.Equal("400", (string)page.Attribute("Width"));
-        Assert.Equal("600", (string)page.Attribute("Height"));
-        Assert.Equal("#0000ff", (string)Assert.Single(page.Descendants(ns + "Path")).Attribute("Fill"));
-    }
+            xps.Position = 0;
+            using ZipArchive archive = new(xps);
+            ZipArchiveEntry pageEntry = Assert.Single(archive.Entries, entry => entry.Name.EndsWith(".fpage", StringComparison.Ordinal));
+            using Stream pageStream = pageEntry.Open();
+            XElement page = XDocument.Load(pageStream).Root;
+            XNamespace ns = page.Name.Namespace;
+            Assert.Equal("400", (string)page.Attribute("Width"));
+            Assert.Equal("600", (string)page.Attribute("Height"));
+            Assert.Equal("#0000ff", (string)Assert.Single(page.Descendants(ns + "Path")).Attribute("Fill"));
+        }
 
-    [Fact]
-    public void PrintPagesKeepTheSameScaleAndClipWhenTheDrawingStartsOutsideTheOrigin()
-    {
-        var drawing = new Rect(-30, -20, 200, 70);
-        var layout = new VisualPaginator(drawing, 2, new Size(180, 100), new Thickness(10, 15, 10, 5), true);
+        [Fact]
+        public void PrintPagesKeepTheSameScaleAndClipWhenTheDrawingStartsOutsideTheOrigin()
+        {
+            Rect drawing = new(-30, -20, 200, 70);
+            VisualPaginator layout = new(drawing, 2, new Size(180, 100), new Thickness(10, 15, 10, 5), true);
 
-        Assert.Equal(3, layout.HorizontalPageCount);
-        Assert.Equal(9, layout.PageCount);
-        Assert.Equal(new Rect(10, 15, 160, 56), layout.ContentFrame);
-        Assert.Equal(new Point(10, 15), layout.GetSourceTransform(0).Transform(drawing.Position));
-        Assert.Equal(new Point(-150, -41), layout.GetSourceTransform(4).Transform(drawing.Position));
-        Assert.Equal(new Point(150, 75), layout.GetPageNumberOrigin(new Size(20, 16)));
-    }
+            Assert.Equal(3, layout.HorizontalPageCount);
+            Assert.Equal(9, layout.PageCount);
+            Assert.Equal(new Rect(10, 15, 160, 56), layout.ContentFrame);
+            Assert.Equal(new Point(10, 15), layout.GetSourceTransform(0).Transform(drawing.Position));
+            Assert.Equal(new Point(-150, -41), layout.GetSourceTransform(4).Transform(drawing.Position));
+            Assert.Equal(new Point(150, 75), layout.GetPageNumberOrigin(new Size(20, 16)));
+        }
 
-    [Theory]
-    [InlineData(false, 1)]
-    [InlineData(true, 2)]
-    public void PrintingAtPageSizeReservesSpaceForPageNumbersWithoutAnExtraHorizontalTile(bool showPageNumbers, int pageCount)
-    {
-        var drawing = new Rect(0, 0, 160.0001, 80);
-        var layout = new VisualPaginator(drawing, 1, new Size(180, 100), new Thickness(10), showPageNumbers);
+        [Theory]
+        [InlineData(false, 1)]
+        [InlineData(true, 2)]
+        public void PrintingAtPageSizeReservesSpaceForPageNumbersWithoutAnExtraHorizontalTile(bool showPageNumbers, int pageCount)
+        {
+            Rect drawing = new(0, 0, 160.0001, 80);
+            VisualPaginator layout = new(drawing, 1, new Size(180, 100), new Thickness(10), showPageNumbers);
 
-        Assert.Equal(1, layout.HorizontalPageCount);
-        Assert.Equal(pageCount, layout.PageCount);
-    }
+            Assert.Equal(1, layout.HorizontalPageCount);
+            Assert.Equal(pageCount, layout.PageCount);
+        }
 
-    [Fact]
-    public void PrintGeometryRetainsArcsAndTheClosedContour()
-    {
-        var contour = new CanvasContour(new Point(0, 0),
-            [new(new Point(10, 0)), new(new Point(0, 0), 5, Clockwise: true)], isClosed: true);
+        [Fact]
+        public void PrintGeometryRetainsArcsAndTheClosedContour()
+        {
+            CanvasContour contour = new(new Point(0, 0),
+                [new(new Point(10, 0)), new(new Point(0, 0), 5, Clockwise: true)], isClosed: true);
 
-        var path = Assert.IsType<PathGeometry>(contour.CreateGeometry(retainFigures: true));
-        var figure = Assert.Single(path.Figures);
-        Assert.True(figure.IsClosed);
-        Assert.Equal(new Point(10, 0), Assert.IsType<LineSegment>(figure.Segments[0]).Point);
-        var arc = Assert.IsType<ArcSegment>(figure.Segments[1]);
-        Assert.Equal(new Size(5, 5), arc.Size);
-        Assert.Equal(SweepDirection.Clockwise, arc.SweepDirection);
+            PathGeometry path = Assert.IsType<PathGeometry>(contour.CreateGeometry(retainFigures: true));
+            PathFigure figure = Assert.Single(path.Figures);
+            Assert.True(figure.IsClosed);
+            Assert.Equal(new Point(10, 0), Assert.IsType<LineSegment>(figure.Segments[0]).Point);
+            ArcSegment arc = Assert.IsType<ArcSegment>(figure.Segments[1]);
+            Assert.Equal(new Size(5, 5), arc.Size);
+            Assert.Equal(SweepDirection.Clockwise, arc.SweepDirection);
+        }
     }
 }

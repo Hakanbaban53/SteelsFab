@@ -1,109 +1,117 @@
 using System;
 using System.Collections.Generic;
+using Avalonia;
 using Avalonia.Media;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Scene3D;
 
-namespace SteelsCAM.Simulator;
-
-public partial class SimulationController
+namespace SteelsCAM.Simulator
 {
-	private readonly List<TimelineStep> timeline = new();
-	private TimeSpan[] contourEntryTimes;
-	private TimelineStep[][] motionSteps;
-	private TimeSpan jobDuration;
-	private TimelineStep renderedStep;
-	private SceneMesh activeTrace;
-	private CommonEnums.eOperationMode? activeTraceOperation;
-	private StreamGeometry activePath;
+    public partial class SimulationController
+    {
+        private readonly List<TimelineStep> timeline = new();
+        private TimeSpan[] contourEntryTimes;
+        private TimelineStep[][] motionSteps;
+        private TimeSpan jobDuration;
+        private TimelineStep renderedStep;
+        private SceneMesh activeTrace;
+        private CommonEnums.eOperationMode? activeTraceOperation;
+        private StreamGeometry activePath;
 
-	private TimeSpan CurrentPlaybackTime => workspaceCompleted ? jobDuration : playbackClock.Position;
+        private TimeSpan CurrentPlaybackTime => workspaceCompleted ? jobDuration : playbackClock.Position;
 
-	private void BuildTimeline()
-	{
-		var parameters = new PlaybackParameters(double_16, double_18, double_19, configuration_0.IsLaserMachine,
-			double_17, class59_0.Double_1, class59_0.Double_2, class59_0.Duration_0, class59_0.Duration_1);
-		var schedule = document.BuildTimeline(parameters);
-		timeline.Clear();
-		timeline.AddRange(schedule.Steps);
-		contourEntryTimes = schedule.ContourEntryTimes;
-		motionSteps = schedule.MotionSteps;
-		jobDuration = schedule.Duration;
-		playbackClock.Duration = jobDuration;
-		audioMixer.SetTimeline(schedule.Steps);
-	}
+        private void BuildTimeline()
+        {
+            PlaybackParameters parameters = new(double_16, double_18, double_19, configuration_0.IsLaserMachine,
+                double_17, class59_0.Double_1, class59_0.Double_2, class59_0.Duration_0, class59_0.Duration_1);
+            SimulationTimeline schedule = document.BuildTimeline(parameters);
+            timeline.Clear();
+            timeline.AddRange(schedule.Steps);
+            contourEntryTimes = schedule.ContourEntryTimes;
+            motionSteps = schedule.MotionSteps;
+            jobDuration = schedule.Duration;
+            playbackClock.Duration = jobDuration;
+            audioMixer.SetTimeline(schedule.Steps);
+        }
 
-	private TimelineStep StepAt(TimeSpan time) =>
-		renderedStep != null && time >= renderedStep.Start && time < renderedStep.End
-			? renderedStep : SimulationTimeline.StepAt(timeline, time);
+        private TimelineStep StepAt(TimeSpan time) =>
+            renderedStep != null && time >= renderedStep.Start && time < renderedStep.End
+                ? renderedStep : SimulationTimeline.StepAt(timeline, time);
 
-	private void RenderPlaybackFrame(TimeSpan time)
-	{
-		if (timeline.Count == 0)
-			return;
-		var step = StepAt(time);
-		double fraction = step.ProgressAt(time);
-		var previous = renderedStep;
-		if (step != previous)
-		{
-			renderedStep = step;
-			PlaybackLine = step.Line;
-			finishedContourCount = step.Contour + (step.Phase == PlaybackSound.Postflow ? 1 : 0);
-			UpdateTraceModels(step);
-			if (CurrentProcess != step.Phase)
-			{
-				CurrentProcess = step.Phase;
-				SynchronizeProcessEffects();
-			}
-		}
+        private void RenderPlaybackFrame(TimeSpan time)
+        {
+            if (timeline.Count == 0)
+            {
+                return;
+            }
 
-		UnitPoint point = step.From + (step.To - step.From) * fraction;
-		if (activePath != null && activePath.TryGetPointAtDistance(activePath.ContourLength * fraction, out var sampled))
-			point = new UnitPoint(sampled.X, sampled.Y);
-		var cutPoint = point;
-		double azimuth = step.AzimuthFrom + (step.AzimuthTo - step.AzimuthFrom) * fraction;
-		double tilt = step.TiltFrom + (step.TiltTo - step.TiltFrom) * fraction;
-		double height = step.FromDepth + (step.ToDepth - step.FromDepth) * fraction;
-		Torch1RotationAngle = tilt;
-		TorchZAxisRotationAngle = azimuth;
-		SetTorchPosition(point);
-		SetTorchDepth(height);
-		DrawProcessEffects(cutPoint, time);
-		UpdateActiveTrace(step, fraction);
-		RequestSceneFrame();
-	}
+            TimelineStep step = StepAt(time);
+            double fraction = step.ProgressAt(time);
+            TimelineStep previous = renderedStep;
+            if (step != previous)
+            {
+                renderedStep = step;
+                PlaybackLine = step.Line;
+                finishedContourCount = step.Contour + (step.Phase == PlaybackSound.Postflow ? 1 : 0);
+                UpdateTraceModels(step);
+                if (CurrentProcess != step.Phase)
+                {
+                    CurrentProcess = step.Phase;
+                    SynchronizeProcessEffects();
+                }
+            }
 
-	private void RenderScrubPreview(TimeSpan time)
-	{
-		if (time <= TimeSpan.Zero || time >= jobDuration)
-		{
-			ResetRenderedFrame(time >= jobDuration);
-			UpdatePlaybackInspector(time <= TimeSpan.Zero ? 0 : workspaceCommands.Count);
-			return;
-		}
-		RenderPlaybackFrame(time);
-		UpdatePlaybackInspector(PlaybackLine);
-	}
+            UnitPoint point = step.From + (step.To - step.From) * fraction;
+            if (activePath != null && activePath.TryGetPointAtDistance(activePath.ContourLength * fraction, out Point sampled))
+            {
+                point = new UnitPoint(sampled.X, sampled.Y);
+            }
 
-	private void ResetRenderedFrame(bool complete)
-	{
-		renderedStep = null;
-		activeTrace = null;
-		activeMotionBlocks.Clear();
-		activeMotionBlockCount = 0;
-		activeTraceOperation = null;
-		activePath = null;
-		contourStep = null;
-		contourTail = [];
-		contourMeshesChanged = true;
-		finishedContourCount = complete ? document.Motions.Length : 0;
-		PlaybackLine = complete ? workspaceCommands.Count : 0;
-		CurrentProcess = PlaybackSound.Silent;
-		SynchronizeProcessEffects();
-		Torch1RotationAngle = 0;
-		TorchZAxisRotationAngle = 0;
-		SetTorchPosition(HomePosition);
-		SetTorchDepth(class59_0.Double_1);
-		RequestSceneFrame();
-	}
+            UnitPoint cutPoint = point;
+            double azimuth = step.AzimuthFrom + (step.AzimuthTo - step.AzimuthFrom) * fraction;
+            double tilt = step.TiltFrom + (step.TiltTo - step.TiltFrom) * fraction;
+            double height = step.FromDepth + (step.ToDepth - step.FromDepth) * fraction;
+            Torch1RotationAngle = tilt;
+            TorchZAxisRotationAngle = azimuth;
+            SetTorchPosition(point);
+            SetTorchDepth(height);
+            DrawProcessEffects(cutPoint, time);
+            UpdateActiveTrace(step, fraction);
+            RequestSceneFrame();
+        }
+
+        private void RenderScrubPreview(TimeSpan time)
+        {
+            if (time <= TimeSpan.Zero || time >= jobDuration)
+            {
+                ResetRenderedFrame(time >= jobDuration);
+                UpdatePlaybackInspector(time <= TimeSpan.Zero ? 0 : workspaceCommands.Count);
+                return;
+            }
+            RenderPlaybackFrame(time);
+            UpdatePlaybackInspector(PlaybackLine);
+        }
+
+        private void ResetRenderedFrame(bool complete)
+        {
+            renderedStep = null;
+            activeTrace = null;
+            activeMotionBlocks.Clear();
+            activeMotionBlockCount = 0;
+            activeTraceOperation = null;
+            activePath = null;
+            contourStep = null;
+            contourTail = [];
+            contourMeshesChanged = true;
+            finishedContourCount = complete ? document.Motions.Length : 0;
+            PlaybackLine = complete ? workspaceCommands.Count : 0;
+            CurrentProcess = PlaybackSound.Silent;
+            SynchronizeProcessEffects();
+            Torch1RotationAngle = 0;
+            TorchZAxisRotationAngle = 0;
+            SetTorchPosition(HomePosition);
+            SetTorchDepth(class59_0.Double_1);
+            RequestSceneFrame();
+        }
+    }
 }

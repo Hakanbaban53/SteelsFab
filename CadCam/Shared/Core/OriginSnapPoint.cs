@@ -1,13 +1,14 @@
-namespace SteelsCAM.CadCam;
-
-public class OriginSnapPoint : SnapPointBase
+namespace SteelsCAM.CadCam
 {
-	public OriginSnapPoint(ICanvas icanvas_0, UnitPoint unitPoint_0)
-		: base(icanvas_0, null, unitPoint_0)
-	{
-		Type = CommonEnums.SnapPointType.OriginSnapPoint;
-		SetText("OriginSnapPoint");
-	}
+    public class OriginSnapPoint : SnapPointBase
+    {
+        public OriginSnapPoint(UnitPoint unitPoint_0)
+            : base(null, unitPoint_0)
+        {
+            Type = CommonEnums.SnapPointType.OriginSnapPoint;
+            SetText("OriginSnapPoint");
+        }
 
 
+    }
 }

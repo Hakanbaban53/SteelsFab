@@ -1,7 +1,8 @@
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public enum OperationType
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	Apply,
-	Revert
+    public enum OperationType
+    {
+        Apply,
+        Revert
+    }
 }

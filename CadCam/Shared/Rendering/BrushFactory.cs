@@ -1,5 +1,6 @@
-namespace SteelsCAM.CadCam.Rendering;
-
-public class BrushFactory
+namespace SteelsCAM.CadCam.Rendering
 {
+    public class BrushFactory
+    {
+    }
 }

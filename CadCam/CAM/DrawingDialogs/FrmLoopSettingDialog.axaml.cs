@@ -1,31 +1,32 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmLoopSettingDialog : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly LoopSettingForm form;
+    public partial class FrmLoopSettingDialog : Window
+    {
+        private readonly LoopSettingForm form;
 
-	public bool IsOkClicked => form.Accepted;
+        public bool IsOkClicked => form.Accepted;
 
-	public FrmLoopSettingDialog() : this(new LoopSetting())
-	{
-	}
+        public FrmLoopSettingDialog() : this(new LoopSetting())
+        {
+        }
 
-	public FrmLoopSettingDialog(LoopSetting loopSetting) : this(new LoopSettingForm(loopSetting))
-	{
-	}
+        public FrmLoopSettingDialog(LoopSetting loopSetting) : this(new LoopSettingForm(loopSetting))
+        {
+        }
 
-	internal FrmLoopSettingDialog(LoopSettingForm form)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		this.form = form;
-		Title = form.Title;
-		Content = form;
-		FlowDirection = form.FlowDirection;
-		Opened += (_, _) => form.FocusRadius();
-		form.Finished += Close;
-		Closed += (_, _) => form.Finished -= Close;
-	}
+        internal FrmLoopSettingDialog(LoopSettingForm form)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            this.form = form;
+            Title = form.Title;
+            Content = form;
+            FlowDirection = form.FlowDirection;
+            Opened += (_, _) => form.FocusRadius();
+            form.Finished += Close;
+            Closed += (_, _) => form.Finished -= Close;
+        }
+    }
 }

@@ -4,140 +4,167 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command;
-
-public class DetectErrorCommand : ErrorBaseCommand
+namespace SteelsCAM.CadCam.Command
 {
-	public DetectErrorCommand(double tolerance, IBusyIndicator busyIndicator)
-	{
-		_Tolerance = tolerance;
-		_BusyIndicator = busyIndicator;
-	}
+    public class DetectErrorCommand : ErrorBaseCommand
+    {
+        public DetectErrorCommand(double tolerance, IBusyIndicator busyIndicator)
+        {
+            _Tolerance = tolerance;
+            _BusyIndicator = busyIndicator;
+        }
 
-	public override void Execute()
-	{
-		if (!CanExecute())
-			return;
+        public override void Execute()
+        {
+            if (!CanExecute())
+            {
+                return;
+            }
 
-		var model = CurrentCanvas.DataModel;
-		bool selectedOnly = model.SelectedCount > 0;
-		var source = selectedOnly ? model.SelectedObjects.ToList() : model.ActiveDrawingObjects;
-		_BusyIndicator.IsBusy = true;
-		ErrorDisplayTaskContext.ReportProgress(0, null, null);
-		ErrorDisplayTaskContext.StartNestingTask(() =>
-		{
-			try
-			{
-				CheckContours(source, selectedOnly);
-			}
-			finally
-			{
-				CurrentCanvas.Dispatcher.EnsureUIThread(() =>
-				{
-					_BusyIndicator.IsBusy = false;
-					CurrentCanvas.DoInvalidate();
-					if (CurrentCanvas.CurrentCommand == this)
-						CurrentCanvas.SetCommand(new SelectCommand());
-				});
-			}
-		});
-	}
+            IModel model = CurrentCanvas.DataModel;
+            bool selectedOnly = model.SelectedCount > 0;
+            List<IDrawObject> source = selectedOnly ? model.SelectedObjects.ToList() : model.ActiveDrawingObjects;
+            _BusyIndicator.IsBusy = true;
+            ErrorDisplayTaskContext.ReportProgress(0, null, null);
+            ErrorDisplayTaskContext.StartNestingTask(() =>
+            {
+                try
+                {
+                    CheckContours(source, selectedOnly);
+                }
+                finally
+                {
+                    CurrentCanvas.Dispatcher.EnsureUIThread(() =>
+                    {
+                        _BusyIndicator.IsBusy = false;
+                        CurrentCanvas.DoInvalidate();
+                        if (CurrentCanvas.CurrentCommand == this)
+                        {
+                            CurrentCanvas.SetCommand(new SelectCommand());
+                        }
+                    });
+                }
+            });
+        }
 
-	private void CheckContours(List<IDrawObject> source, bool selectedOnly)
-	{
-		var origins = new Dictionary<IDrawObject, IDrawObject>();
-		var analysis = new List<IDrawObject>();
-		foreach (var shape in source)
-		{
-			ErrorDisplayTaskContext.CancellationToken.ThrowIfCancellationRequested();
-			var eligible = GetValidDrawingObjectsToErrorCheck(ContourMembers(shape)).Where(member => member is not GuideTool);
-			foreach (var member in eligible)
-			{
-				var copy = member.Clone();
-				var curves = ConvertArcsToCurves(ExplodeDrawingObjects([copy]));
-				foreach (var curve in curves)
-					origins.Add(curve, shape);
-				analysis.AddRange(curves);
-			}
-		}
-		// Use the same closure precision as CAM. The entered tolerance defines which open endpoints are paired.
-		double precision = CommonConstants.ConnectionTolerance * CommonConstants.MMScan;
-		var result = GetErrorTools(_OverlappingTolerance, analysis, precision);
-		var contourResult = result;
-		if (result.ErrorTools.OverlapErrorTools.Count > 0)
-		{
-			var retained = RetainDistinctEdges(analysis, result.ErrorTools.OverlapErrorTools, precision);
-			if (retained.Count != analysis.Count)
-				contourResult = GetErrorTools(_OverlappingTolerance, analysis.Where(retained.Contains).ToList(), precision);
-		}
-		foreach (var (first, second) in PairOpenEndpoints(contourResult.ErrorTools.ConnectionErrorTools))
-		{
-			var firstEndpoint = first.ConnectionErrorParameter;
-			var secondEndpoint = second.ConnectionErrorParameter;
-			double gap = PointHelper.Distance(firstEndpoint.TargetPoint, secondEndpoint.TargetPoint);
-			firstEndpoint.GapDistance = secondEndpoint.GapDistance = gap;
-		}
-		var markers = contourResult.ErrorTools.IntersectionErrorTools.Cast<ContourErrorTool>()
-			.Concat(result.ErrorTools.OverlapErrorTools).Concat(contourResult.ErrorTools.ConnectionErrorTools)
-			.Concat(contourResult.ErrorTools.MultipleParentErrorTools).ToList();
+        private void CheckContours(List<IDrawObject> source, bool selectedOnly)
+        {
+            Dictionary<IDrawObject, IDrawObject> origins = new();
+            List<IDrawObject> analysis = new();
+            foreach (IDrawObject shape in source)
+            {
+                ErrorDisplayTaskContext.CancellationToken.ThrowIfCancellationRequested();
+                IEnumerable<IDrawObject> eligible = GetValidDrawingObjectsToErrorCheck(ContourMembers(shape)).Where(member => member is not GuideTool);
+                foreach (IDrawObject member in eligible)
+                {
+                    IDrawObject copy = member.Clone();
+                    List<IDrawObject> curves = ConvertArcsToCurves(ExplodeDrawingObjects([copy]));
+                    foreach (IDrawObject curve in curves)
+                    {
+                        origins.Add(curve, shape);
+                    }
 
-		foreach (var marker in markers)
-			marker.InspectedSources = marker.ErrorParameter.ErrorDrawingObjects.Where(origins.ContainsKey)
-				.Select(shape => origins[shape]).Distinct().ToArray();
+                    analysis.AddRange(curves);
+                }
+            }
+            // Use the same closure precision as CAM. The entered tolerance defines which open endpoints are paired.
+            double precision = CommonConstants.ConnectionTolerance * CommonConstants.MMScan;
+            DetectErrorResult result = GetErrorTools(_OverlappingTolerance, analysis, precision);
+            DetectErrorResult contourResult = result;
+            if (result.ErrorTools.OverlapErrorTools.Count > 0)
+            {
+                HashSet<IDrawObject> retained = RetainDistinctEdges(analysis, result.ErrorTools.OverlapErrorTools, precision);
+                if (retained.Count != analysis.Count)
+                {
+                    contourResult = GetErrorTools(_OverlappingTolerance, analysis.Where(retained.Contains).ToList(), precision);
+                }
+            }
+            foreach ((ConnectionErrorTool first, ConnectionErrorTool second) in PairOpenEndpoints(contourResult.ErrorTools.ConnectionErrorTools))
+            {
+                ConnectionErrorParameter firstEndpoint = first.ConnectionErrorParameter;
+                ConnectionErrorParameter secondEndpoint = second.ConnectionErrorParameter;
+                double gap = PointHelper.Distance(firstEndpoint.TargetPoint, secondEndpoint.TargetPoint);
+                firstEndpoint.GapDistance = secondEndpoint.GapDistance = gap;
+            }
+            List<ContourErrorTool> markers = contourResult.ErrorTools.IntersectionErrorTools.Cast<ContourErrorTool>()
+                .Concat(result.ErrorTools.OverlapErrorTools).Concat(contourResult.ErrorTools.ConnectionErrorTools)
+                .Concat(contourResult.ErrorTools.MultipleParentErrorTools).ToList();
 
-		CurrentCanvas.Dispatcher.EnsureUIThreadSync(() =>
-		{
-			ErrorDisplayTaskContext.CancellationToken.ThrowIfCancellationRequested();
-			if (CurrentCanvas.CurrentCommand != this)
-				return;
-			ReplaceMarkers(source, selectedOnly, markers);
-			_BusyIndicator.IsBusy = false;
-			CurrentCanvas.DoInvalidate();
-			if (result.IsPassed)
-				ShowResult(CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Information);
-			else if (markers.Count > 0)
-				ShowResult(CommonFunction.GetUIMessage("ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS"), CommonFunction.GetUIMessage("DETECT_ERROR"), MessageBoxIcon.Information);
-			else
-				ShowResult(CommonFunction.GetUIMessage(result.IsCloseShapeTestPassed ? "CAM_SHAPE_CHECK_EEROR" : "CLOSE_SHAPE_CHECK_EEROR"),
-					CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error);
-		});
-	}
+            foreach (ContourErrorTool marker in markers)
+            {
+                marker.InspectedSources = marker.ErrorParameter.ErrorDrawingObjects.Where(origins.ContainsKey)
+                    .Select(shape => origins[shape]).Distinct().ToArray();
+            }
 
-	private static IEnumerable<IDrawObject> ContourMembers(IDrawObject shape)
-	{
-		if (!shape.IsProductionGeometry || shape.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
-			return [];
-		return shape switch
-		{
-			JoinTool join => join.JointToolParameter.DrawingObjects.SelectMany(ContourMembers),
-			InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(ContourMembers),
-			_ => [shape]
-		};
-	}
+            CurrentCanvas.Dispatcher.EnsureUIThreadSync(() =>
+            {
+                ErrorDisplayTaskContext.CancellationToken.ThrowIfCancellationRequested();
+                if (CurrentCanvas.CurrentCommand != this)
+                {
+                    return;
+                }
 
-	private void ReplaceMarkers(List<IDrawObject> source, bool selectedOnly, List<ContourErrorTool> markers)
-	{
-		var model = CurrentCanvas.DataModel;
-		var checkedShapes = source.ToHashSet();
-		var currentShapes = model.ActiveDrawingObjects.ToHashSet();
-		var obsolete = model.BackgroundLayer.Objects.OfType<ContourErrorTool>().Where(marker =>
-		{
-			if (!selectedOnly)
-				return true;
-			var related = marker.InspectedSources ?? marker.ErrorParameter.ErrorDrawingObjects;
-			return related.Any(checkedShapes.Contains) || !related.Any(currentShapes.Contains);
-		}).ToList();
+                ReplaceMarkers(source, selectedOnly, markers);
+                _BusyIndicator.IsBusy = false;
+                CurrentCanvas.DoInvalidate();
+                if (result.IsPassed)
+                {
+                    ShowResult(CommonFunction.GetUIMessage("SHAPE_IS_CLOSED"), CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Information);
+                }
+                else if (markers.Count > 0)
+                {
+                    ShowResult(CommonFunction.GetUIMessage("ERRORS_ARE_HILIGHTED_PLEASE_CORRECT_ERRORS"), CommonFunction.GetUIMessage("DETECT_ERROR"), MessageBoxIcon.Information);
+                }
+                else
+                {
+                    ShowResult(CommonFunction.GetUIMessage(result.IsCloseShapeTestPassed ? "CAM_SHAPE_CHECK_EEROR" : "CLOSE_SHAPE_CHECK_EEROR"),
+                        CommonFunction.GetUIMessage("CHECK_CLOSED_SHAPE"), MessageBoxIcon.Error);
+                }
+            });
+        }
 
-		bool capture = model.UndoRedoBuffer.CanCapture;
-		model.UndoRedoBuffer.CanCapture = false;
-		try
-		{
-			DeleteErrorToolsFromCanvas(obsolete);
-			AddErrorToolsToCanvas(markers.Cast<IDrawObject>().ToList());
-		}
-		finally
-		{
-			model.UndoRedoBuffer.CanCapture = capture;
-		}
-	}
+        private static IEnumerable<IDrawObject> ContourMembers(IDrawObject shape)
+        {
+            if (!shape.IsProductionGeometry || shape.OperationMode.Mode != CommonEnums.eOperationMode.Cutting)
+            {
+                return [];
+            }
+
+            return shape switch
+            {
+                JoinTool join => join.JointToolParameter.DrawingObjects.SelectMany(ContourMembers),
+                InsertTool insert => insert.InsertParam.InsertObjects.SelectMany(ContourMembers),
+                _ => [shape]
+            };
+        }
+
+        private void ReplaceMarkers(List<IDrawObject> source, bool selectedOnly, List<ContourErrorTool> markers)
+        {
+            IModel model = CurrentCanvas.DataModel;
+            HashSet<IDrawObject> checkedShapes = source.ToHashSet();
+            HashSet<IDrawObject> currentShapes = model.ActiveDrawingObjects.ToHashSet();
+            List<ContourErrorTool> obsolete = model.BackgroundLayer.Objects.OfType<ContourErrorTool>().Where(marker =>
+            {
+                if (!selectedOnly)
+                {
+                    return true;
+                }
+
+                IReadOnlyList<IDrawObject> related = marker.InspectedSources ?? marker.ErrorParameter.ErrorDrawingObjects;
+                return related.Any(checkedShapes.Contains) || !related.Any(currentShapes.Contains);
+            }).ToList();
+
+            bool capture = model.UndoRedoBuffer.CanCapture;
+            model.UndoRedoBuffer.CanCapture = false;
+            try
+            {
+                DeleteErrorToolsFromCanvas(obsolete);
+                AddErrorToolsToCanvas(markers.Cast<IDrawObject>().ToList());
+            }
+            finally
+            {
+                model.UndoRedoBuffer.CanCapture = capture;
+            }
+        }
+    }
 }

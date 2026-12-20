@@ -1,10 +1,11 @@
-namespace SteelsCAM.CadCam.Controls.RulerControl;
-
-public enum enumScaleMode
+namespace SteelsCAM.CadCam.Controls.RulerControl
 {
-	smPoints,
-	smPixels,
-	smCentimetres,
-	smInches,
-	smMillimetres
+    public enum enumScaleMode
+    {
+        smPoints,
+        smPixels,
+        smCentimetres,
+        smInches,
+        smMillimetres
+    }
 }

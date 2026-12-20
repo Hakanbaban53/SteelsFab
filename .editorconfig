@@ -3,21 +3,53 @@ root = true
 [*.cs]
 charset = utf-8
 insert_final_newline = true
+trim_trailing_whitespace = true
 
-# Correctness and reliability checks shared by the WPF and portable projects.
-dotnet_diagnostic.CA2012.severity = warning
-dotnet_diagnostic.CA2016.severity = warning
-dotnet_diagnostic.CA2022.severity = warning
-dotnet_diagnostic.CA2200.severity = warning
-dotnet_diagnostic.CA2241.severity = warning
-dotnet_diagnostic.CA2254.severity = warning
-dotnet_diagnostic.IDE0044.severity = suggestion
-dotnet_diagnostic.IDE0059.severity = suggestion
-csharp_style_prefer_pattern_matching = true:suggestion
+# STRICT / PEDANTIC MODE
+dotnet_analyzer_diagnostic.severity = error
 
-[{CC002.CADUILib,CC002.Data}/Storage/**.cs]
-indent_style = space
-indent_size = 4
-dotnet_diagnostic.CA2000.severity = warning
-dotnet_diagnostic.CA1031.severity = warning
-dotnet_diagnostic.CA1508.severity = warning
+# All analyzer categories
+dotnet_analyzer_diagnostic.category-Style.severity = error
+dotnet_analyzer_diagnostic.category-Design.severity = error
+dotnet_analyzer_diagnostic.category-Documentation.severity = error
+dotnet_analyzer_diagnostic.category-Globalization.severity = error
+dotnet_analyzer_diagnostic.category-Interoperability.severity = error
+dotnet_analyzer_diagnostic.category-Maintainability.severity = error
+dotnet_analyzer_diagnostic.category-Naming.severity = error
+dotnet_analyzer_diagnostic.category-Performance.severity = error
+dotnet_analyzer_diagnostic.category-Reliability.severity = error
+dotnet_analyzer_diagnostic.category-Security.severity = error
+dotnet_analyzer_diagnostic.category-Usage.severity = error
+
+# Correctness and reliability
+dotnet_diagnostic.CA2012.severity = error
+dotnet_diagnostic.CA2016.severity = error
+dotnet_diagnostic.CA2022.severity = error
+dotnet_diagnostic.CA2200.severity = error
+dotnet_diagnostic.CA2241.severity = error
+dotnet_diagnostic.CA2254.severity = error
+dotnet_diagnostic.CA2000.severity = error
+dotnet_diagnostic.CA1031.severity = error
+dotnet_diagnostic.CA1508.severity = error
+
+# Unused and unnecessary code
+dotnet_diagnostic.IDE0005.severity = error
+dotnet_diagnostic.IDE0051.severity = error
+dotnet_diagnostic.IDE0052.severity = error
+dotnet_diagnostic.IDE0059.severity = error
+dotnet_diagnostic.IDE0060.severity = error
+
+# Code style
+dotnet_diagnostic.IDE0044.severity = error
+dotnet_diagnostic.IDE0047.severity = error
+dotnet_diagnostic.IDE0048.severity = error
+dotnet_diagnostic.IDE0055.severity = error
+
+# Pattern matching
+csharp_style_prefer_pattern_matching = true:error
+
+# Parentheses
+dotnet_style_parentheses_in_arithmetic_binary_operators = always_for_clarity:error
+dotnet_style_parentheses_in_relational_binary_operators = always_for_clarity:error
+dotnet_style_parentheses_in_other_binary_operators = always_for_clarity:error
+dotnet_style_parentheses_in_other_operators = never_if_unnecessary:error

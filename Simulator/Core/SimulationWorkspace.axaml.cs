@@ -7,118 +7,126 @@ using Avalonia.Media;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Scene3D;
 
-namespace SteelsCAM.Simulator;
-
-public partial class SimulationWorkspace : UserControl
+namespace SteelsCAM.Simulator
 {
-	private bool compactWorkspace;
-	private bool? inspectorOpen;
+    public partial class SimulationWorkspace : UserControl
+    {
+        private bool compactWorkspace;
+        private bool? inspectorOpen;
 
-	public SimulationWorkspace()
-	{
-		InitializeComponent();
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		DialogHelper.ApplyLocalizedResources(this, "standalonesimulation");
-		Header.ShareJob.Click += async (_, _) => await ShareCurrentDocument();
-		SizeChanged += (_, _) => UpdateLayoutForSize();
-		PlaybackControls.PanelToggle.Click += (_, _) => ToggleInspector();
-	}
+        public SimulationWorkspace()
+        {
+            InitializeComponent();
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            DialogHelper.ApplyLocalizedResources(this, "standalonesimulation");
+            Header.ShareJob.Click += async (_, _) => await ShareCurrentDocument();
+            SizeChanged += (_, _) => UpdateLayoutForSize();
+            PlaybackControls.PanelToggle.Click += (_, _) => ToggleInspector();
+        }
 
-	internal bool IsCompact => compactWorkspace;
-	internal SimulationController Controller { get; private set; }
-	internal SimulationDocument Document { get; private set; }
-	internal event Action<bool> LayoutModeChanged;
-	private Func<string, string, Task> shareDocument;
+        internal bool IsCompact => compactWorkspace;
+        internal SimulationController Controller { get; private set; }
+        internal SimulationDocument Document { get; private set; }
+        internal event Action<bool> LayoutModeChanged;
+        private Func<string, string, Task> shareDocument;
 
-	internal void SetShareHandler(Func<string, string, Task> handler)
-	{
-		shareDocument = handler;
-		Header.ShareJob.IsVisible = handler != null && Document != null;
-	}
+        internal void SetShareHandler(Func<string, string, Task> handler)
+        {
+            shareDocument = handler;
+            Header.ShareJob.IsVisible = handler != null && Document != null;
+        }
 
-	public void LoadActivityDocument(string name, string contents)
-	{
-		LoadActivityDocument(SimulationController.ReadDocument(name, contents));
-	}
+        public void LoadActivityDocument(string name, string contents)
+        {
+            LoadActivityDocument(SimulationController.ReadDocument(name, contents));
+        }
 
-	internal void LoadActivityDocument(SimulationDocument document)
-	{
-		Document = document;
-		Header.ShareJob.IsVisible = shareDocument != null;
-		Viewport.Opacity = 0;
-		var simulation = new SimulationController(this, document);
-		Controller = simulation;
-		Loaded += StartSimulation;
-		Unloaded += (_, _) => simulation.Stop();
-		KeyDown += simulation.HandleKeyDown;
+        internal void LoadActivityDocument(SimulationDocument document)
+        {
+            Document = document;
+            Header.ShareJob.IsVisible = shareDocument != null;
+            Viewport.Opacity = 0;
+            SimulationController simulation = new(this, document);
+            Controller = simulation;
+            Loaded += StartSimulation;
+            Unloaded += (_, _) => simulation.Stop();
+            KeyDown += simulation.HandleKeyDown;
 
-		void StartSimulation(object sender, Avalonia.Interactivity.RoutedEventArgs e)
-		{
-			Loaded -= StartSimulation;
-			simulation.Start();
-			Viewport.Opacity = 1;
-		}
-	}
+            void StartSimulation(object sender, Avalonia.Interactivity.RoutedEventArgs e)
+            {
+                Loaded -= StartSimulation;
+                simulation.Start();
+                Viewport.Opacity = 1;
+            }
+        }
 
-	private async Task ShareCurrentDocument()
-	{
-		if (shareDocument == null || Document == null)
-			return;
-		Header.ShareJob.IsEnabled = false;
-		try
-		{
-			await shareDocument(Document.Name, Document.Contents);
-		}
-		catch (Exception error)
-		{
-			Header.JobError.Text = error.Message;
-			Header.JobError.IsVisible = true;
-		}
-		finally
-		{
-			Header.ShareJob.IsEnabled = true;
-		}
-	}
+        private async Task ShareCurrentDocument()
+        {
+            if (shareDocument == null || Document == null)
+            {
+                return;
+            }
 
-	internal bool TryCloseInspector()
-	{
-		if (!Inspector.IsVisible)
-			return false;
+            Header.ShareJob.IsEnabled = false;
+            try
+            {
+                await shareDocument(Document.Name, Document.Contents);
+            }
+            catch (Exception error)
+            {
+                Header.JobError.Text = error.Message;
+                Header.JobError.IsVisible = true;
+            }
+            finally
+            {
+                Header.ShareJob.IsEnabled = true;
+            }
+        }
 
-		ToggleInspector();
-		PlaybackControls.PanelToggle.Focus();
-		return true;
-	}
+        internal bool TryCloseInspector()
+        {
+            if (!Inspector.IsVisible)
+            {
+                return false;
+            }
 
-	private void UpdateLayoutForSize()
-	{
-		double width = Bounds.Width;
-		double height = Bounds.Height;
-		bool wasCompact = compactWorkspace;
-		compactWorkspace = width < 660;
-		bool isOpen = PlaybackControls.IsVisible && (inspectorOpen ?? !compactWorkspace);
-		bool belowViewport = compactWorkspace && !(height < 480 && width >= 600);
-		bool shortWorkspace = height < 420;
-		Inspector.IsVisible = isOpen;
-		mainGrid.ColumnDefinitions[1].Width = new GridLength(!belowViewport && isOpen ? (compactWorkspace ? 236 : width < 920 ? 260 : 310) : 0);
-		mainGrid.RowDefinitions[3].Height = new GridLength(belowViewport && isOpen ? Math.Min(235, Math.Max(128, height * 0.34)) : 0);
-		Grid.SetRow(Inspector, belowViewport ? 3 : 1);
-		Grid.SetColumn(Inspector, belowViewport ? 0 : 1);
-		Grid.SetColumnSpan(Inspector, belowViewport ? 2 : 1);
-		Inspector.InspectorFrame.BorderThickness = belowViewport ? new Thickness(0, 1, 0, 0) : new Thickness(1, 0, 0, 0);
-		PlaybackControls.Classes.Set("compact", compactWorkspace);
-		PlaybackControls.Classes.Set("short", shortWorkspace);
-		PlaybackControls.PlaybackStatus.IsVisible = !compactWorkspace;
-		Viewport.PlannedTraceLegend.Margin = new Thickness(0, 0, compactWorkspace ? 12 : ViewportGizmos.CubeSize, 13);
-		Header.SetLayout(width < 700, shortWorkspace);
-		PlaybackControls.PanelToggle.Content = this.FindResource(isOpen ? "SimHideInspector" : "SimInspector");
-		if (wasCompact != compactWorkspace)
-			LayoutModeChanged?.Invoke(compactWorkspace);
-	}
+            ToggleInspector();
+            PlaybackControls.PanelToggle.Focus();
+            return true;
+        }
 
-	private void ToggleInspector()
-	{
-		inspectorOpen = !Inspector.IsVisible;
-		UpdateLayoutForSize();
-	}
+        private void UpdateLayoutForSize()
+        {
+            double width = Bounds.Width;
+            double height = Bounds.Height;
+            bool wasCompact = compactWorkspace;
+            compactWorkspace = width < 660;
+            bool isOpen = PlaybackControls.IsVisible && (inspectorOpen ?? !compactWorkspace);
+            bool belowViewport = compactWorkspace && !(height < 480 && width >= 600);
+            bool shortWorkspace = height < 420;
+            Inspector.IsVisible = isOpen;
+            mainGrid.ColumnDefinitions[1].Width = new GridLength(!belowViewport && isOpen ? (compactWorkspace ? 236 : width < 920 ? 260 : 310) : 0);
+            mainGrid.RowDefinitions[3].Height = new GridLength(belowViewport && isOpen ? Math.Min(235, Math.Max(128, height * 0.34)) : 0);
+            Grid.SetRow(Inspector, belowViewport ? 3 : 1);
+            Grid.SetColumn(Inspector, belowViewport ? 0 : 1);
+            Grid.SetColumnSpan(Inspector, belowViewport ? 2 : 1);
+            Inspector.InspectorFrame.BorderThickness = belowViewport ? new Thickness(0, 1, 0, 0) : new Thickness(1, 0, 0, 0);
+            PlaybackControls.Classes.Set("compact", compactWorkspace);
+            PlaybackControls.Classes.Set("short", shortWorkspace);
+            PlaybackControls.PlaybackStatus.IsVisible = !compactWorkspace;
+            Viewport.PlannedTraceLegend.Margin = new Thickness(0, 0, compactWorkspace ? 12 : ViewportGizmos.CubeSize, 13);
+            Header.SetLayout(width < 700, shortWorkspace);
+            PlaybackControls.PanelToggle.Content = this.FindResource(isOpen ? "SimHideInspector" : "SimInspector");
+            if (wasCompact != compactWorkspace)
+            {
+                LayoutModeChanged?.Invoke(compactWorkspace);
+            }
+        }
+
+        private void ToggleInspector()
+        {
+            inspectorOpen = !Inspector.IsVisible;
+            UpdateLayoutForSize();
+        }
+    }
 }

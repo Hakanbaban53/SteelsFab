@@ -1,23 +1,24 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmInvalidCAxisMessageBox : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public FrmInvalidCAxisMessageBox() : this(false, null)
-	{
-	}
+    public partial class FrmInvalidCAxisMessageBox : Window
+    {
+        public FrmInvalidCAxisMessageBox() : this(false, null)
+        {
+        }
 
-	public FrmInvalidCAxisMessageBox(bool fillShape, CAMShapeTool shape)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		var content = new InvalidCAxisWarning(fillShape, shape);
-		Content = content;
-		Title = content.Title;
-		FlowDirection = content.FlowDirection;
-		Opened += (_, _) => content.FocusAction();
-		content.Finished += Close;
-		Closed += (_, _) => content.Finished -= Close;
-	}
+        public FrmInvalidCAxisMessageBox(bool fillShape, CAMShapeTool shape)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            InvalidCAxisWarning content = new(fillShape, shape);
+            Content = content;
+            Title = content.Title;
+            FlowDirection = content.FlowDirection;
+            Opened += (_, _) => content.FocusAction();
+            content.Finished += Close;
+            Closed += (_, _) => content.Finished -= Close;
+        }
+    }
 }

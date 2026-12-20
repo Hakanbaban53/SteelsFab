@@ -1,11 +1,12 @@
 using System;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-public enum BevelCuttingType
+namespace SteelsCAM.CadCam
 {
-	Side,
-	Top,
-	Bottom
+    [Serializable]
+    public enum BevelCuttingType
+    {
+        Side,
+        Top,
+        Bottom
+    }
 }

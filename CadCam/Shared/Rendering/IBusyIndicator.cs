@@ -1,22 +1,23 @@
 using System;
 
-namespace SteelsCAM.CadCam.Rendering;
-
-public interface IBusyIndicator
+namespace SteelsCAM.CadCam.Rendering
 {
-	bool IsBusy { get; set; }
+    public interface IBusyIndicator
+    {
+        bool IsBusy { get; set; }
 
-	bool ShowElapsedTime { get; set; }
+        bool ShowElapsedTime { get; set; }
 
-	event EventHandler OnCancel;
+        event EventHandler OnCancel;
 
-	void SetTitle(string text);
+        void SetTitle(string text);
 
-	void SetMessage(string text);
+        void SetMessage(string text);
 
-	void SetProgress(int percentCompleted);
+        void SetProgress(int percentCompleted);
 
-	void Reset();
+        void Reset();
 
-	void Cancel();
+        void Cancel();
+    }
 }

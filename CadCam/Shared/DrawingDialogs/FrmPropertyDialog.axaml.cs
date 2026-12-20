@@ -4,52 +4,58 @@ using Avalonia.Input;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmPropertyDialog : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly UcDrawingPropertyInputControlBase input;
+    public partial class FrmPropertyDialog : Window
+    {
+        private readonly UcDrawingPropertyInputControlBase input;
 
-	public FrmPropertyDialog()
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		Title = LocalizedText.Get("Common.Properties");
-	}
+        public FrmPropertyDialog()
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            Title = LocalizedText.Get("Common.Properties");
+        }
 
-	public FrmPropertyDialog(UcDrawingPropertyInputControlBase input) : this()
-	{
-		this.input = input;
-		if (input != null)
-			input.CompletionRequested += Complete;
-	}
+        public FrmPropertyDialog(UcDrawingPropertyInputControlBase input) : this()
+        {
+            this.input = input;
+            if (input != null)
+            {
+                input.CompletionRequested += Complete;
+            }
+        }
 
-	internal bool Accepted { get; private set; }
+        internal bool Accepted { get; private set; }
 
-	private void Complete(bool accepted)
-	{
-		Accepted = accepted;
-		Close();
-	}
+        private void Complete(bool accepted)
+        {
+            Accepted = accepted;
+            Close();
+        }
 
-	protected override void OnClosed(EventArgs e)
-	{
-		if (input != null)
-			input.CompletionRequested -= Complete;
-		base.OnClosed(e);
-	}
+        protected override void OnClosed(EventArgs e)
+        {
+            if (input != null)
+            {
+                input.CompletionRequested -= Complete;
+            }
 
-	private void Window_Loaded(object sender, EventArgs e)
-	{
-		inputHost.Content = input;
-	}
+            base.OnClosed(e);
+        }
 
-	private void Window_KeyDown(object sender, KeyEventArgs e)
-	{
-		if (e.Key == Key.Escape)
-		{
-			e.Handled = true;
-			Close();
-		}
-	}
+        private void Window_Loaded(object sender, EventArgs e)
+        {
+            inputHost.Content = input;
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                Close();
+            }
+        }
+    }
 }

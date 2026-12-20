@@ -1,7 +1,8 @@
-namespace SteelsCAM.CadCam.Command;
-
-public enum TextMarkType
+namespace SteelsCAM.CadCam.Command
 {
-	OnPart,
-	OnRemnantArea
+    public enum TextMarkType
+    {
+        OnPart,
+        OnRemnantArea
+    }
 }

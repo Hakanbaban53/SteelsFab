@@ -1,12 +1,13 @@
-namespace SteelsCAM.CadCam;
-
-public class NearestSnapPoint : SnapPointBase
+namespace SteelsCAM.CadCam
 {
-	public NearestSnapPoint(ICanvas icanvas_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0)
-		: base(icanvas_0, idrawObject_0, unitPoint_0)
-	{
-		Type = CommonEnums.SnapPointType.NearestSnapPoint;
-		SetText("NearestSnapPoint");
-	}
+    public class NearestSnapPoint : SnapPointBase
+    {
+        public NearestSnapPoint(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+            : base(idrawObject_0, unitPoint_0)
+        {
+            Type = CommonEnums.SnapPointType.NearestSnapPoint;
+            SetText("NearestSnapPoint");
+        }
 
+    }
 }

@@ -1,5 +1,6 @@
-namespace SteelsCAM.CadCam;
-
-public interface IStaticObject
+namespace SteelsCAM.CadCam
 {
+    public interface IStaticObject
+    {
+    }
 }

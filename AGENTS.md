@@ -19,6 +19,33 @@ Steel's CAM is a desktop application for CAD drawing, CAM nesting and toolpaths,
 - In changed C# files, remove unused `using` directives (`IDE0005`) and simplify qualified names (`IDE0002`) when they still resolve to the same symbols. Keep imports used by any supported target framework or conditional compilation branch. To apply these fixes in bulk, use `dotnet format style SteelsCAM.sln --diagnostics IDE0002 IDE0005 --severity hidden --include <changed-files>` and inspect the diff.
 - Inspect the diff before handing off. Keep unrelated refactors, formatting changes, generated files, and binaries out of the change.
 
+## Removing code
+
+Code with no caller is dead code, and dead code is removed rather than kept. Unused code is a maintenance cost and can hide real callers, so do not leave it in place "just in case".
+
+A zero reference count in the IDE or analyzer is the starting point, not proof. The analyzer cannot see some callers, so before deleting a member, confirm that nothing runs it, directly or indirectly. Code that runs by itself counts as a caller, for example:
+
+- Constructors, static constructors, field initializers, and module initializers that call the member or set up state it uses.
+- Event subscriptions and dependency-injection or service registrations that invoke it.
+
+- XAML: event handlers (`Click=`, `Tapped=`, `Loaded=`, and others), bindings, `x:Class`, named elements, and resource keys. Search every `.axaml` file.
+- C# callers outside the analyzer's view: reflection, attributes, serialization, and interface implementations. Also check `override` and `virtual` members, which the base class or framework may call.
+- Framework hooks on controls, such as `Render`, `OnPropertyChanged`, `StyleKeyOverride`, and `OnApplyTemplate`. They are called by the framework, not by C# code.
+- Public parameterless constructors on Avalonia windows and controls. The XAML loader and previewer call them, and removing one breaks `-warnaserror` (AVLN3001).
+- Protobuf members and callbacks: `[ProtoMember]`, `[ProtoContract]`, `[ProtoBeforeSerialization]`, `[ProtoAfterDeserialization]`, `[ProtoBeforeDeserialization]`, and the fields they read. Removing them changes the file format, so they are removed only as part of a documented format change.
+
+If one of these callers exists, the member is in use. Keep it and record the caller in the hand-off.
+
+Procedure:
+
+- Search the whole repository, including `Tests/`, for the member's name in C# and in every `.axaml` file before deleting it.
+- Delete in batches. After each batch, build the solution and the test project with `-warnaserror`, run the tests, and rerun `dotnet format style SteelsCAM.sln --diagnostics IDE0051 IDE0052 IDE0059 --severity hidden --verify-no-changes`. Removing a member can leave others unused, so repeat until no new finding is left that you have not reviewed. Review each new finding against the rules above.
+- Remove a field together with every assignment to it. Keep an assignment whose right side has side effects, such as a method call, a singleton lookup, or I/O, by turning it into a statement.
+- Before removing public or internal API, search the whole repository. Do not remove a field whose name is reused by a nested class without checking which declaration is flagged.
+- Removing unused code must not change behavior. If the removed code is in a window or control, run it before and after in light and dark themes and confirm it looks and works the same.
+- Dead code found in files a change already touches is removed in that change. Dead code elsewhere is removed in a separate cleanup change, so feature, bug-fix, and migration diffs stay reviewable. Do not leave it for later.
+- In the hand-off, list every removed member with the search that showed it had no caller, and list every finding you kept with the caller that keeps it.
+
 ## Localization
 
 - When adding, changing, renaming, or removing user-visible text, update `Localization/Strings.resx` and every supported `Localization/Strings.<culture>.resx` together. Apply this to labels, tooltips, shortcuts, status messages, errors, and accessibility text.
@@ -45,6 +72,8 @@ dotnet build Tests/SteelsCAM.Tests.csproj -c Release -warnaserror
 dotnet test --project Tests/SteelsCAM.Tests.csproj -c Release
 git diff --check
 ```
+
+After any deletion, also run the unused-member check from "Removing code" and report every finding you kept, with the caller that keeps it.
 
 ## Cross-platform CI
 

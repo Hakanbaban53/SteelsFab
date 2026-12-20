@@ -4,574 +4,575 @@ using SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
 
-namespace SteelsCAM.CadCam.Command;
-
-public class SmartDimensionCommand : DimensionBaseCommand
+namespace SteelsCAM.CadCam.Command
 {
-	private IDrawObject idrawObject_0;
+    public class SmartDimensionCommand : DimensionBaseCommand
+    {
+        private IDrawObject idrawObject_0;
 
-	private IDrawObject idrawObject_1;
+        private IDrawObject idrawObject_1;
 
-	private UnitPoint unitPoint_1;
+        private UnitPoint unitPoint_1;
 
-	private UnitPoint unitPoint_2;
+        private UnitPoint unitPoint_2;
 
-	private UnitPoint unitPoint_3;
+        private UnitPoint unitPoint_3;
 
-	private bool bool_4;
+        private bool bool_4;
 
-	public SmartDimensionCommand()
-	{
-		bool_4 = true;
-		CaptureSnapPoint = true;
-		CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-	}
+        public SmartDimensionCommand()
+        {
+            bool_4 = true;
+            CaptureSnapPoint = true;
+            CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+        }
 
-	internal SmartDimensionCommand(bool bool_5, CompositeDimensionTool dimensionToolV7_1, DrawingProperties form)
-	{
-		IsEditMode = bool_5;
-		ExistingObject = dimensionToolV7_1;
-		propertyDialog = form;
-		CaptureSnapPoint = true;
-		bool_4 = false;
-	}
+        internal SmartDimensionCommand(bool bool_5, CompositeDimensionTool dimensionToolV7_1, DrawingProperties form)
+        {
+            IsEditMode = bool_5;
+            ExistingObject = dimensionToolV7_1;
+            propertyDialog = form;
+            CaptureSnapPoint = true;
+            bool_4 = false;
+        }
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
-	{
-		method_3(mousePoint, commandSenderType);
-	}
+        public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+        {
+            method_3(mousePoint, commandSenderType);
+        }
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
-	{
-		method_3(mousePoint, commandSenderType);
-	}
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+        {
+            method_3(mousePoint, commandSenderType);
+        }
 
-	public override void Execute()
-	{
-		if (IsEditMode)
-		{
-			CurrentCanvas.NewDrawingObject = ExistingObject.Clone();
-			method_18();
-		}
-	}
+        public override void Execute()
+        {
+            if (IsEditMode)
+            {
+                CurrentCanvas.NewDrawingObject = ExistingObject.Clone();
+                method_18();
+            }
+        }
 
-	public override void Cancel() => CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step2);
+        public override void Cancel() => CancelDimensionCommand(CommandEnums.CommandStatusExtended.Step2);
 
-	public override void ShowCommandStatus()
-	{
-		string string_ = string.Empty;
-		string empty = string.Empty;
-		switch (CurrentCommandStatusExtended)
-		{
-		case CommandEnums.CommandStatusExtended.OperationFailed:
-			string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
-			break;
-		case CommandEnums.CommandStatusExtended.Step1:
-			string_ = CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT");
-			break;
-		case CommandEnums.CommandStatusExtended.Step3:
-			string_ = string.Empty;
-			empty = string.Empty;
-			break;
-		}
-		CurrentCanvas.SetStatusBarMessage(empty, string_);
-	}
+        public override void ShowCommandStatus()
+        {
+            string string_ = string.Empty;
+            string empty = string.Empty;
+            switch (CurrentCommandStatusExtended)
+            {
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                    string_ = CurrentCanvas.GetStatusBarMessage("OPERATION_FAILED");
+                    break;
+                case CommandEnums.CommandStatusExtended.Step1:
+                    string_ = CurrentCanvas.GetStatusBarMessage("SELECT_OBJECT");
+                    break;
+                case CommandEnums.CommandStatusExtended.Step3:
+                    string_ = string.Empty;
+                    empty = string.Empty;
+                    break;
+            }
+            CurrentCanvas.SetStatusBarMessage(empty, string_);
+        }
 
-	private void method_3(UnitPoint unitPoint_4, CommandEnums.CommandSenderType commandSenderType_0)
-	{
-		if (CanExecute())
-		{
-			switch (commandSenderType_0)
-			{
-			case CommandEnums.CommandSenderType.MouseMove:
-				method_5(unitPoint_4);
-				break;
-			case CommandEnums.CommandSenderType.MouseUp:
-				method_4(unitPoint_4);
-				break;
-			}
-			ShowCommandStatus();
-			CurrentCanvas.DoInvalidate();
-		}
-	}
+        private void method_3(UnitPoint unitPoint_4, CommandEnums.CommandSenderType commandSenderType_0)
+        {
+            if (CanExecute())
+            {
+                switch (commandSenderType_0)
+                {
+                    case CommandEnums.CommandSenderType.MouseMove:
+                        method_5(unitPoint_4);
+                        break;
+                    case CommandEnums.CommandSenderType.MouseUp:
+                        method_4(unitPoint_4);
+                        break;
+                }
+                ShowCommandStatus();
+                CurrentCanvas.DoInvalidate();
+            }
+        }
 
-	private void method_4(UnitPoint unitPoint_4)
-	{
-		if (!IsEditMode)
-		{
-			switch (CurrentCommandStatusExtended)
-			{
-			case CommandEnums.CommandStatusExtended.Step1:
-				method_6(unitPoint_4);
-				break;
-			case CommandEnums.CommandStatusExtended.Step2:
-				CompleteDimensionTool(CurrentCanvas);
-				method_17();
-				CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-				break;
-			}
-		}
-		else
-		{
-			CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
-			if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
-			{
-				method_19(unitPoint_4);
-			}
-		}
-	}
+        private void method_4(UnitPoint unitPoint_4)
+        {
+            if (!IsEditMode)
+            {
+                switch (CurrentCommandStatusExtended)
+                {
+                    case CommandEnums.CommandStatusExtended.Step1:
+                        method_6(unitPoint_4);
+                        break;
+                    case CommandEnums.CommandStatusExtended.Step2:
+                        CompleteDimensionTool(CurrentCanvas);
+                        method_17();
+                        CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+                        break;
+                }
+            }
+            else
+            {
+                CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
+                if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
+                {
+                    method_19(unitPoint_4);
+                }
+            }
+        }
 
-	private void method_5(UnitPoint unitPoint_4)
-	{
-		if (!IsEditMode)
-		{
-			if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
-			{
-				method_12(unitPoint_4);
-			}
-		}
-		else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
-		{
-			(CurrentCanvas.NewDrawingObject as CompositeDimensionTool).UpdateDimensionTool(unitPoint_4);
-			unitPoint_3 = unitPoint_4;
-		}
-	}
+        private void method_5(UnitPoint unitPoint_4)
+        {
+            if (!IsEditMode)
+            {
+                if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
+                {
+                    method_12(unitPoint_4);
+                }
+            }
+            else if (CurrentCanvas.NewDrawingObject != null && CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
+            {
+                (CurrentCanvas.NewDrawingObject as CompositeDimensionTool).UpdateDimensionTool(unitPoint_4);
+                unitPoint_3 = unitPoint_4;
+            }
+        }
 
-	private void method_6(UnitPoint unitPoint_4)
-	{
-		IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
-		if (method_15(drawingObjectToMeasure))
-		{
-			IDrawObject childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
-			if (drawingObjectToMeasure.ObjectType == CommonEnums.eShape.CAMShape)
-			{
-				method_7(unitPoint_4, drawingObjectToMeasure, childDrawingObject);
-			}
-			else
-			{
-				method_8(unitPoint_4, drawingObjectToMeasure, childDrawingObject);
-			}
-		}
-	}
+        private void method_6(UnitPoint unitPoint_4)
+        {
+            IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
+            if (method_15(drawingObjectToMeasure))
+            {
+                IDrawObject childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
+                if (drawingObjectToMeasure.ObjectType == CommonEnums.eShape.CAMShape)
+                {
+                    method_7(unitPoint_4, drawingObjectToMeasure, childDrawingObject);
+                }
+                else
+                {
+                    method_8(unitPoint_4, drawingObjectToMeasure, childDrawingObject);
+                }
+            }
+        }
 
-	private void method_7(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
-	{
-		if (idrawObject_3 == null)
-		{
-			return;
-		}
-		switch (idrawObject_3.ObjectType)
-		{
-		case CommonEnums.eShape.Circle:
-			method_11(unitPoint_4, idrawObject_2, idrawObject_3);
-			break;
-		case CommonEnums.eShape.Line:
-		case CommonEnums.eShape.Rectangle:
-		case CommonEnums.eShape.PolyLine:
-		case CommonEnums.eShape.Polygon:
-		{
-			idrawObject_0 = idrawObject_2;
-			idrawObject_1 = idrawObject_3;
-			unitPoint_1 = ShapeHelper.GetStartPoint(idrawObject_1);
-			unitPoint_2 = ShapeHelper.GetEndPoint(idrawObject_1);
-			method_16(ref unitPoint_1, ref unitPoint_2);
-			CommonEnums.DimensionType dimensionType_ = CommonEnums.DimensionType.Horizontal;
-			if (unitPoint_1.X.EqualsInPrecision4(unitPoint_2.X))
-			{
-				bool_4 = false;
-				dimensionType_ = CommonEnums.DimensionType.Vertical;
-			}
-			else if (unitPoint_1.Y.EqualsInPrecision4(unitPoint_2.Y))
-			{
-				bool_4 = false;
-				dimensionType_ = CommonEnums.DimensionType.Horizontal;
-			}
-			method_9(dimensionType_, unitPoint_4, idrawObject_2, idrawObject_3);
-			break;
-		}
-		case CommonEnums.eShape.Arc:
-		case CommonEnums.eShape.Arc2:
-		case CommonEnums.eShape.Arc3:
-		case CommonEnums.eShape.Curve:
-			method_10(unitPoint_4, idrawObject_2, idrawObject_3);
-			break;
-		}
-	}
+        private void method_7(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
+        {
+            if (idrawObject_3 == null)
+            {
+                return;
+            }
+            switch (idrawObject_3.ObjectType)
+            {
+                case CommonEnums.eShape.Circle:
+                    method_11(unitPoint_4, idrawObject_2, idrawObject_3);
+                    break;
+                case CommonEnums.eShape.Line:
+                case CommonEnums.eShape.Rectangle:
+                case CommonEnums.eShape.PolyLine:
+                case CommonEnums.eShape.Polygon:
+                    {
+                        idrawObject_0 = idrawObject_2;
+                        idrawObject_1 = idrawObject_3;
+                        unitPoint_1 = ShapeHelper.GetStartPoint(idrawObject_1);
+                        unitPoint_2 = ShapeHelper.GetEndPoint(idrawObject_1);
+                        method_16(ref unitPoint_1, ref unitPoint_2);
+                        CommonEnums.DimensionType dimensionType_ = CommonEnums.DimensionType.Horizontal;
+                        if (unitPoint_1.X.EqualsInPrecision4(unitPoint_2.X))
+                        {
+                            bool_4 = false;
+                            dimensionType_ = CommonEnums.DimensionType.Vertical;
+                        }
+                        else if (unitPoint_1.Y.EqualsInPrecision4(unitPoint_2.Y))
+                        {
+                            bool_4 = false;
+                            dimensionType_ = CommonEnums.DimensionType.Horizontal;
+                        }
+                        method_9(dimensionType_, unitPoint_4, idrawObject_2, idrawObject_3);
+                        break;
+                    }
+                case CommonEnums.eShape.Arc:
+                case CommonEnums.eShape.Arc2:
+                case CommonEnums.eShape.Arc3:
+                case CommonEnums.eShape.Curve:
+                    method_10(unitPoint_4, idrawObject_2, idrawObject_3);
+                    break;
+            }
+        }
 
-	private void method_8(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
-	{
-		IDrawObject drawObject = (idrawObject_3 == null) ? idrawObject_2 : idrawObject_3;
-		idrawObject_0 = idrawObject_2;
-		idrawObject_1 = idrawObject_3;
-		switch (drawObject.ObjectType)
-		{
-		case CommonEnums.eShape.Circle:
-			method_11(unitPoint_4, idrawObject_2, idrawObject_3);
-			break;
-		case CommonEnums.eShape.Line:
-		case CommonEnums.eShape.Rectangle:
-		case CommonEnums.eShape.PolyLine:
-		case CommonEnums.eShape.Polygon:
-		{
-			unitPoint_1 = ShapeHelper.GetStartPoint(drawObject);
-			unitPoint_2 = ShapeHelper.GetEndPoint(drawObject);
-			method_16(ref unitPoint_1, ref unitPoint_2);
-			CommonEnums.DimensionType dimensionType_ = CommonEnums.DimensionType.Horizontal;
-			if (unitPoint_1.X.EqualsInPrecision4(unitPoint_2.X))
-			{
-				bool_4 = false;
-				dimensionType_ = CommonEnums.DimensionType.Vertical;
-			}
-			else if (unitPoint_1.Y.EqualsInPrecision4(unitPoint_2.Y))
-			{
-				bool_4 = false;
-				dimensionType_ = CommonEnums.DimensionType.Horizontal;
-			}
-			method_9(dimensionType_, unitPoint_4, idrawObject_2, idrawObject_3);
-			break;
-		}
-		case CommonEnums.eShape.Arc:
-		case CommonEnums.eShape.Arc2:
-		case CommonEnums.eShape.Arc3:
-		case CommonEnums.eShape.Curve:
-			method_10(unitPoint_4, idrawObject_2, idrawObject_3);
-			break;
-		}
-	}
+        private void method_8(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
+        {
+            IDrawObject drawObject = (idrawObject_3 == null) ? idrawObject_2 : idrawObject_3;
+            idrawObject_0 = idrawObject_2;
+            idrawObject_1 = idrawObject_3;
+            switch (drawObject.ObjectType)
+            {
+                case CommonEnums.eShape.Circle:
+                    method_11(unitPoint_4, idrawObject_2, idrawObject_3);
+                    break;
+                case CommonEnums.eShape.Line:
+                case CommonEnums.eShape.Rectangle:
+                case CommonEnums.eShape.PolyLine:
+                case CommonEnums.eShape.Polygon:
+                    {
+                        unitPoint_1 = ShapeHelper.GetStartPoint(drawObject);
+                        unitPoint_2 = ShapeHelper.GetEndPoint(drawObject);
+                        method_16(ref unitPoint_1, ref unitPoint_2);
+                        CommonEnums.DimensionType dimensionType_ = CommonEnums.DimensionType.Horizontal;
+                        if (unitPoint_1.X.EqualsInPrecision4(unitPoint_2.X))
+                        {
+                            bool_4 = false;
+                            dimensionType_ = CommonEnums.DimensionType.Vertical;
+                        }
+                        else if (unitPoint_1.Y.EqualsInPrecision4(unitPoint_2.Y))
+                        {
+                            bool_4 = false;
+                            dimensionType_ = CommonEnums.DimensionType.Horizontal;
+                        }
+                        method_9(dimensionType_, unitPoint_4, idrawObject_2, idrawObject_3);
+                        break;
+                    }
+                case CommonEnums.eShape.Arc:
+                case CommonEnums.eShape.Arc2:
+                case CommonEnums.eShape.Arc3:
+                case CommonEnums.eShape.Curve:
+                    method_10(unitPoint_4, idrawObject_2, idrawObject_3);
+                    break;
+            }
+        }
 
-	private void method_9(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
-	{
-		CompositeDimensionTool dimensionToolV = null;
-		switch (dimensionType_0)
-		{
-		case CommonEnums.DimensionType.Horizontal:
-		{
-			HorizontalDimensionParameter horizontalDimensionParameter = new HorizontalDimensionParameter(unitPoint_4, idrawObject_2, idrawObject_3);
-			horizontalDimensionParameter.Step1point = unitPoint_1;
-			horizontalDimensionParameter.Step2point = unitPoint_2;
-			dimensionToolV = HorizontalDimensionTool.GetDimesion(horizontalDimensionParameter);
-			break;
-		}
-		case CommonEnums.DimensionType.Vertical:
-		{
-			VerticalDimensionParameter verticalDimensionParameter = new VerticalDimensionParameter(unitPoint_4, idrawObject_2, idrawObject_3);
-			verticalDimensionParameter.Step1point = unitPoint_1;
-			verticalDimensionParameter.Step2point = unitPoint_2;
-			verticalDimensionParameter.Step3point = unitPoint_4;
-			dimensionToolV = VerticalDimensionTool.GetDimesion(verticalDimensionParameter);
-			break;
-		}
-		case CommonEnums.DimensionType.Align:
-		{
-			AlignDimensionParameter alignDimensionParameter = new AlignDimensionParameter(unitPoint_4, idrawObject_2, idrawObject_3);
-			alignDimensionParameter.Step1point = unitPoint_1;
-			alignDimensionParameter.Step2point = unitPoint_2;
-			alignDimensionParameter.Step3point = unitPoint_4;
-			dimensionToolV = AlignDimensionTool.GetDimesion(alignDimensionParameter);
-			break;
-		}
-		}
-		if (dimensionToolV != null)
-		{
-			CurrentCanvas.NewDrawingObject = dimensionToolV;
-			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-		}
-	}
+        private void method_9(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
+        {
+            CompositeDimensionTool dimensionToolV = null;
+            switch (dimensionType_0)
+            {
+                case CommonEnums.DimensionType.Horizontal:
+                    {
+                        HorizontalDimensionParameter horizontalDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
+                        horizontalDimensionParameter.Step1point = unitPoint_1;
+                        horizontalDimensionParameter.Step2point = unitPoint_2;
+                        dimensionToolV = HorizontalDimensionTool.GetDimesion(horizontalDimensionParameter);
+                        break;
+                    }
+                case CommonEnums.DimensionType.Vertical:
+                    {
+                        VerticalDimensionParameter verticalDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
+                        verticalDimensionParameter.Step1point = unitPoint_1;
+                        verticalDimensionParameter.Step2point = unitPoint_2;
+                        verticalDimensionParameter.Step3point = unitPoint_4;
+                        dimensionToolV = VerticalDimensionTool.GetDimesion(verticalDimensionParameter);
+                        break;
+                    }
+                case CommonEnums.DimensionType.Align:
+                    {
+                        AlignDimensionParameter alignDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
+                        alignDimensionParameter.Step1point = unitPoint_1;
+                        alignDimensionParameter.Step2point = unitPoint_2;
+                        alignDimensionParameter.Step3point = unitPoint_4;
+                        dimensionToolV = AlignDimensionTool.GetDimesion(alignDimensionParameter);
+                        break;
+                    }
+            }
+            if (dimensionToolV != null)
+            {
+                CurrentCanvas.NewDrawingObject = dimensionToolV;
+                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+            }
+        }
 
-	private void method_10(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3 = null)
-	{
-		RadiusDimensionParameter radiusDimensionParameter = new RadiusDimensionParameter(unitPoint_4, idrawObject_2, idrawObject_3);
-		radiusDimensionParameter.Step1point = unitPoint_4;
-		radiusDimensionParameter.Step3point = unitPoint_4;
-		CompositeDimensionTool dimesion = RadiusDimensionTool.GetDimesion(radiusDimensionParameter);
-		if (dimesion != null)
-		{
-			CurrentCanvas.NewDrawingObject = dimesion;
-			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-		}
-	}
+        private void method_10(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3 = null)
+        {
+            RadiusDimensionParameter radiusDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
+            radiusDimensionParameter.Step1point = unitPoint_4;
+            radiusDimensionParameter.Step3point = unitPoint_4;
+            CompositeDimensionTool dimesion = RadiusDimensionTool.GetDimesion(radiusDimensionParameter);
+            if (dimesion != null)
+            {
+                CurrentCanvas.NewDrawingObject = dimesion;
+                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+            }
+        }
 
-	private void method_11(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3 = null)
-	{
-		DiameterDimensionParameter diameterDimensionParameter = new DiameterDimensionParameter(unitPoint_4, idrawObject_2, idrawObject_3);
-		CompositeDimensionTool dimesion = DiameterDimensionTool.GetDimesion(diameterDimensionParameter);
-		diameterDimensionParameter.Step3point = unitPoint_4;
-		if (dimesion != null)
-		{
-			CurrentCanvas.NewDrawingObject = dimesion;
-			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
-		}
-	}
+        private void method_11(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3 = null)
+        {
+            DiameterDimensionParameter diameterDimensionParameter = new(unitPoint_4, idrawObject_2, idrawObject_3);
+            CompositeDimensionTool dimesion = DiameterDimensionTool.GetDimesion(diameterDimensionParameter);
+            diameterDimensionParameter.Step3point = unitPoint_4;
+            if (dimesion != null)
+            {
+                CurrentCanvas.NewDrawingObject = dimesion;
+                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
+            }
+        }
 
-	private void method_12(UnitPoint unitPoint_4)
-	{
-		if (CurrentCanvas.NewDrawingObject == null)
-		{
-			method_17();
-			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-			return;
-		}
-		if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV))
-		{
-			method_17();
-			CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
-			return;
-		}
-		CommonEnums.DimensionType dimensionType2 = method_13(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
-		if (dimensionType == dimensionType2)
-		{
-			dimensionToolV.UpdateDimensionTool(unitPoint_4);
-		}
-		else
-		{
-			method_9(dimensionType2, unitPoint_4, idrawObject_0, idrawObject_1);
-		}
-	}
+        private void method_12(UnitPoint unitPoint_4)
+        {
+            if (CurrentCanvas.NewDrawingObject == null)
+            {
+                method_17();
+                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+                return;
+            }
+            if (!(CurrentCanvas.NewDrawingObject is CompositeDimensionTool { DimensionType: var dimensionType } dimensionToolV))
+            {
+                method_17();
+                CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
+                return;
+            }
+            CommonEnums.DimensionType dimensionType2 = method_13(dimensionType, unitPoint_4, unitPoint_1, unitPoint_2);
+            if (dimensionType == dimensionType2)
+            {
+                dimensionToolV.UpdateDimensionTool(unitPoint_4);
+            }
+            else
+            {
+                method_9(dimensionType2, unitPoint_4, idrawObject_0, idrawObject_1);
+            }
+        }
 
-	private CommonEnums.DimensionType method_13(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
-	{
-		if (!bool_4)
-		{
-			return dimensionType_0;
-		}
-		if (dimensionType_0 != CommonEnums.DimensionType.Radius && dimensionType_0 != CommonEnums.DimensionType.Diameter)
-		{
-			bool flag;
-			if (!(flag = unitPoint_4.X.GreaterThanInP4(unitPoint_5.X) && unitPoint_4.X.LessThanInP4(unitPoint_6.X)))
-			{
-				flag = unitPoint_4.X.GreaterThanInP4(unitPoint_6.X) && unitPoint_4.X.LessThanInP4(unitPoint_5.X);
-			}
-			bool flag2;
-			if (!(flag2 = unitPoint_4.Y.GreaterThanInP4(unitPoint_5.Y) && unitPoint_4.Y.LessThanInP4(unitPoint_6.Y)))
-			{
-				flag2 = unitPoint_4.Y.GreaterThanInP4(unitPoint_6.Y) && unitPoint_4.Y.LessThanInP4(unitPoint_5.Y);
-			}
-			if (dimensionType_0 == CommonEnums.DimensionType.Horizontal && flag)
-			{
-				return CommonEnums.DimensionType.Horizontal;
-			}
-			if (dimensionType_0 == CommonEnums.DimensionType.Vertical && flag2)
-			{
-				return CommonEnums.DimensionType.Vertical;
-			}
-			if (dimensionType_0 == CommonEnums.DimensionType.Align && method_14(unitPoint_4, unitPoint_5, unitPoint_6))
-			{
-				return CommonEnums.DimensionType.Align;
-			}
-			if (flag)
-			{
-				return CommonEnums.DimensionType.Horizontal;
-			}
-			if (flag2)
-			{
-				return CommonEnums.DimensionType.Vertical;
-			}
-			return CommonEnums.DimensionType.Align;
-		}
-		return dimensionType_0;
-	}
+        private CommonEnums.DimensionType method_13(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        {
+            if (!bool_4)
+            {
+                return dimensionType_0;
+            }
+            if (dimensionType_0 != CommonEnums.DimensionType.Radius && dimensionType_0 != CommonEnums.DimensionType.Diameter)
+            {
+                bool flag;
+                if (!(flag = unitPoint_4.X.GreaterThanInP4(unitPoint_5.X) && unitPoint_4.X.LessThanInP4(unitPoint_6.X)))
+                {
+                    flag = unitPoint_4.X.GreaterThanInP4(unitPoint_6.X) && unitPoint_4.X.LessThanInP4(unitPoint_5.X);
+                }
+                bool flag2;
+                if (!(flag2 = unitPoint_4.Y.GreaterThanInP4(unitPoint_5.Y) && unitPoint_4.Y.LessThanInP4(unitPoint_6.Y)))
+                {
+                    flag2 = unitPoint_4.Y.GreaterThanInP4(unitPoint_6.Y) && unitPoint_4.Y.LessThanInP4(unitPoint_5.Y);
+                }
+                if (dimensionType_0 == CommonEnums.DimensionType.Horizontal && flag)
+                {
+                    return CommonEnums.DimensionType.Horizontal;
+                }
+                if (dimensionType_0 == CommonEnums.DimensionType.Vertical && flag2)
+                {
+                    return CommonEnums.DimensionType.Vertical;
+                }
+                if (dimensionType_0 == CommonEnums.DimensionType.Align && method_14(unitPoint_4, unitPoint_5, unitPoint_6))
+                {
+                    return CommonEnums.DimensionType.Align;
+                }
+                if (flag)
+                {
+                    return CommonEnums.DimensionType.Horizontal;
+                }
+                if (flag2)
+                {
+                    return CommonEnums.DimensionType.Vertical;
+                }
+                return CommonEnums.DimensionType.Align;
+            }
+            return dimensionType_0;
+        }
 
-	private bool method_14(UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
-	{
-		double num = LineHelper.LineAngle(unitPoint_5, unitPoint_6);
-		double double_ = (num + 90.0 + 360.0) % 360.0;
-		double double_2 = (num - 90.0 + 360.0) % 360.0;
-		double double_3 = LineHelper.LineAngle(unitPoint_5, unitPoint_4);
-		bool flag;
-		if (!(flag = LineHelper.IsAngleInBetween(double_3, double_2, num)))
-		{
-			flag = LineHelper.IsAngleInBetween(double_3, num, double_);
-		}
-		double num2 = LineHelper.LineAngle(unitPoint_6, unitPoint_5) % 360.0;
-		double double_4 = (num2 + 90.0 + 360.0) % 360.0;
-		double double_5 = (num2 - 90.0 + 360.0) % 360.0;
-		double double_6 = LineHelper.LineAngle(unitPoint_6, unitPoint_4) % 360.0;
-		bool flag2;
-		if (!(flag2 = LineHelper.IsAngleInBetween(double_6, double_5, num2)))
-		{
-			flag2 = LineHelper.IsAngleInBetween(double_6, num2, double_4);
-		}
-		if (flag && flag2)
-		{
-			return true;
-		}
-		return false;
-	}
+        private bool method_14(UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
+        {
+            double num = LineHelper.LineAngle(unitPoint_5, unitPoint_6);
+            double double_ = (num + 90.0 + 360.0) % 360.0;
+            double double_2 = (num - 90.0 + 360.0) % 360.0;
+            double double_3 = LineHelper.LineAngle(unitPoint_5, unitPoint_4);
+            bool flag;
+            if (!(flag = LineHelper.IsAngleInBetween(double_3, double_2, num)))
+            {
+                flag = LineHelper.IsAngleInBetween(double_3, num, double_);
+            }
+            double num2 = LineHelper.LineAngle(unitPoint_6, unitPoint_5) % 360.0;
+            double double_4 = (num2 + 90.0 + 360.0) % 360.0;
+            double double_5 = (num2 - 90.0 + 360.0) % 360.0;
+            double double_6 = LineHelper.LineAngle(unitPoint_6, unitPoint_4) % 360.0;
+            bool flag2;
+            if (!(flag2 = LineHelper.IsAngleInBetween(double_6, double_5, num2)))
+            {
+                flag2 = LineHelper.IsAngleInBetween(double_6, num2, double_4);
+            }
+            if (flag && flag2)
+            {
+                return true;
+            }
+            return false;
+        }
 
-	private bool method_15(IDrawObject idrawObject_2)
-	{
-		if (idrawObject_2 == null)
-		{
-			return false;
-		}
-		switch (idrawObject_2.ObjectType)
-		{
-		default:
-			return false;
-		case CommonEnums.eShape.Line:
-		case CommonEnums.eShape.Circle:
-		case CommonEnums.eShape.Arc:
-		case CommonEnums.eShape.Rectangle:
-		case CommonEnums.eShape.PolyLine:
-		case CommonEnums.eShape.Polygon:
-		case CommonEnums.eShape.CAMShape:
-		case CommonEnums.eShape.Arc2:
-		case CommonEnums.eShape.Arc3:
-		case CommonEnums.eShape.Curve:
-		case CommonEnums.eShape.JoinTool:
-			return true;
-		}
-	}
+        private bool method_15(IDrawObject idrawObject_2)
+        {
+            if (idrawObject_2 == null)
+            {
+                return false;
+            }
+            switch (idrawObject_2.ObjectType)
+            {
+                default:
+                    return false;
+                case CommonEnums.eShape.Line:
+                case CommonEnums.eShape.Circle:
+                case CommonEnums.eShape.Arc:
+                case CommonEnums.eShape.Rectangle:
+                case CommonEnums.eShape.PolyLine:
+                case CommonEnums.eShape.Polygon:
+                case CommonEnums.eShape.CAMShape:
+                case CommonEnums.eShape.Arc2:
+                case CommonEnums.eShape.Arc3:
+                case CommonEnums.eShape.Curve:
+                case CommonEnums.eShape.JoinTool:
+                    return true;
+            }
+        }
 
-	private void method_16(ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5)
-	{
-		if (unitPoint_4.YWhole > unitPoint_5.YWhole)
-		{
-			UnitPoint unitPoint = unitPoint_4;
-			unitPoint_4 = unitPoint_5;
-			unitPoint_5 = unitPoint;
-		}
-	}
+        private void method_16(ref UnitPoint unitPoint_4, ref UnitPoint unitPoint_5)
+        {
+            if (unitPoint_4.YWhole > unitPoint_5.YWhole)
+            {
+                UnitPoint unitPoint = unitPoint_4;
+                unitPoint_4 = unitPoint_5;
+                unitPoint_5 = unitPoint;
+            }
+        }
 
-	private void method_17()
-	{
-		idrawObject_1 = null;
-		idrawObject_0 = null;
-		unitPoint_1 = UnitPoint.Empty;
-		unitPoint_2 = UnitPoint.Empty;
-		bool_4 = true;
-		unitPoint_3 = UnitPoint.Empty;
-	}
+        private void method_17()
+        {
+            idrawObject_1 = null;
+            idrawObject_0 = null;
+            unitPoint_1 = UnitPoint.Empty;
+            unitPoint_2 = UnitPoint.Empty;
+            bool_4 = true;
+            unitPoint_3 = UnitPoint.Empty;
+        }
 
-	private void method_18()
-	{
-		try
-		{
-			if (ExistingObject.ShapeParam is DiameterDimensionParameter)
-			{
-				LocalDimensionInputParameter = new DimensionInputParameter(ExistingObject.ShapeParam as DiameterDimensionParameter);
-			}
-			else
-			{
-				LocalDimensionInputParameter = new DimensionInputParameter(ExistingObject.ShapeParam as RadiusDimensionParameter);
-			}
-			SetLocalMembers(LocalDimensionInputParameter);
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-		}
-	}
+        private void method_18()
+        {
+            try
+            {
+                if (ExistingObject.ShapeParam is DiameterDimensionParameter)
+                {
+                    LocalDimensionInputParameter = new DimensionInputParameter(ExistingObject.ShapeParam as DiameterDimensionParameter);
+                }
+                else
+                {
+                    LocalDimensionInputParameter = new DimensionInputParameter(ExistingObject.ShapeParam as RadiusDimensionParameter);
+                }
+                SetLocalMembers(LocalDimensionInputParameter);
+            }
+            catch (Exception exception_)
+            {
+                ExceptionHelper.LogError(exception_);
+            }
+        }
 
-	private void SetLocalMembers(DimensionInputParameter dimensionInputParam)
-	{
-		UnitPoint unitPoint = new UnitPoint(dimensionInputParam.Xs, dimensionInputParam.Ys);
-		UnitPoint unitPoint2 = new UnitPoint(dimensionInputParam.Xe, dimensionInputParam.Ye);
-		UnitPoint unitPoint3 = new UnitPoint(dimensionInputParam.XLocationPoint, dimensionInputParam.YLocationPoint);
-		unitPoint_1 = unitPoint;
-		unitPoint_2 = unitPoint2;
-		unitPoint_3 = unitPoint3;
-		IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_1, CurrentCanvas);
-		method_15(drawingObjectToMeasure);
-	}
+        private void SetLocalMembers(DimensionInputParameter dimensionInputParam)
+        {
+            UnitPoint unitPoint = new(dimensionInputParam.Xs, dimensionInputParam.Ys);
+            UnitPoint unitPoint2 = new(dimensionInputParam.Xe, dimensionInputParam.Ye);
+            UnitPoint unitPoint3 = new(dimensionInputParam.XLocationPoint, dimensionInputParam.YLocationPoint);
+            unitPoint_1 = unitPoint;
+            unitPoint_2 = unitPoint2;
+            unitPoint_3 = unitPoint3;
+            IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_1, CurrentCanvas);
+            method_15(drawingObjectToMeasure);
+        }
 
-	private void method_19(UnitPoint unitPoint_4)
-	{
-		try
-		{
-			LocalDimensionInputParameter = GetDataFromPropertyDialog();
-			LocalDimensionInputParameter.XLocationPoint = unitPoint_4.XWhole;
-			LocalDimensionInputParameter.YLocationPoint = unitPoint_4.YWhole;
-			unitPoint_3 = unitPoint_4;
-			unitPoint_1 = new UnitPoint(LocalDimensionInputParameter.Xs, LocalDimensionInputParameter.Ys);
-			unitPoint_2 = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
-			if (ShowPropertyDialog())
-			{
-				propertyDialog.UpdateAllSelectedItems();
-				ResetCommandAndData();
-			}
-		}
-		catch (Exception exception_)
-		{
-			ExceptionHelper.LogError(exception_);
-			ResetCommandAndData();
-		}
-	}
+        private void method_19(UnitPoint unitPoint_4)
+        {
+            try
+            {
+                LocalDimensionInputParameter = GetDataFromPropertyDialog();
+                LocalDimensionInputParameter.XLocationPoint = unitPoint_4.XWhole;
+                LocalDimensionInputParameter.YLocationPoint = unitPoint_4.YWhole;
+                unitPoint_3 = unitPoint_4;
+                unitPoint_1 = new UnitPoint(LocalDimensionInputParameter.Xs, LocalDimensionInputParameter.Ys);
+                unitPoint_2 = new UnitPoint(LocalDimensionInputParameter.Xe, LocalDimensionInputParameter.Ye);
+                if (ShowPropertyDialog())
+                {
+                    propertyDialog.UpdateAllSelectedItems();
+                    ResetCommandAndData();
+                }
+            }
+            catch (Exception exception_)
+            {
+                ExceptionHelper.LogError(exception_);
+                ResetCommandAndData();
+            }
+        }
 
-	public override bool ShowPropertyDialog()
-	{
-		if (propertyDialog == null)
-		{
-			return false;
-		}
-		bool value;
-		if (!(value = propertyDialog.ShowModal()))
-		{
-			if (!propertyDialog.IsHidden && propertyDialog.ResumeEmbedded == null)
-			{
-				ResetCommandAndData();
-			}
-			return value;
-		}
-		return value;
-	}
+        public override bool ShowPropertyDialog()
+        {
+            if (propertyDialog == null)
+            {
+                return false;
+            }
+            bool value;
+            if (!(value = propertyDialog.ShowModal()))
+            {
+                if (!propertyDialog.IsHidden && propertyDialog.ResumeEmbedded == null)
+                {
+                    ResetCommandAndData();
+                }
+                return value;
+            }
+            return value;
+        }
 
-	public void ResetCommandAndData()
-	{
-		method_17();
-		ResetData();
-	}
+        public void ResetCommandAndData()
+        {
+            method_17();
+            ResetData();
+        }
 
-	public void UpdateDimensionToolAndParameter()
-	{
-		LocalDimensionInputParameter = GetDataFromPropertyDialog();
-		bool flag = UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter);
-		if (CurrentCanvas.NewDrawingObject != null && flag)
-		{
-			newDimensionTool = CurrentCanvas.NewDrawingObject as CompositeDimensionTool;
-			newDimensionTool.UpdateDimensionTool(unitPoint_3);
-			method_20(newDimensionTool, unitPoint_1, unitPoint_2, unitPoint_3);
-			SetUpdatedParameter(newDimensionTool);
-		}
-		else if (CurrentCanvas.NewDrawingObject != null)
-		{
-			SetUpdatedParameter(CurrentCanvas.NewDrawingObject as CompositeDimensionTool);
-		}
-	}
+        public void UpdateDimensionToolAndParameter()
+        {
+            LocalDimensionInputParameter = GetDataFromPropertyDialog();
+            bool flag = UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter);
+            if (CurrentCanvas.NewDrawingObject != null && flag)
+            {
+                newDimensionTool = CurrentCanvas.NewDrawingObject as CompositeDimensionTool;
+                newDimensionTool.UpdateDimensionTool(unitPoint_3);
+                method_20(newDimensionTool, unitPoint_3);
+                SetUpdatedParameter(newDimensionTool);
+            }
+            else if (CurrentCanvas.NewDrawingObject != null)
+            {
+                SetUpdatedParameter(CurrentCanvas.NewDrawingObject as CompositeDimensionTool);
+            }
+        }
 
-	public override void UpdateRuntimeDimensionTool()
-	{
-		LocalDimensionInputParameter = GetDataFromPropertyDialog();
-		if (UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter) && newDimensionTool != null)
-		{
-			newDimensionTool.UpdateDimensionTool(unitPoint_3);
-			CurrentCanvas.NewDrawingObject = newDimensionTool;
-		}
-	}
+        public override void UpdateRuntimeDimensionTool()
+        {
+            LocalDimensionInputParameter = GetDataFromPropertyDialog();
+            if (UpdateLocalMemberIfParameterChanged(unitPoint_3, LocalDimensionInputParameter) && newDimensionTool != null)
+            {
+                newDimensionTool.UpdateDimensionTool(unitPoint_3);
+                CurrentCanvas.NewDrawingObject = newDimensionTool;
+            }
+        }
 
-	private bool UpdateLocalMemberIfParameterChanged(UnitPoint step3Point, DimensionInputParameter newParam)
-	{
-		UnitPoint unitPoint = new UnitPoint(newParam.XLocationPoint, newParam.YLocationPoint);
-		bool result = false;
-		if (IsPointChanged(step3Point, unitPoint))
-		{
-			unitPoint_3 = unitPoint;
-			result = true;
-		}
-		return result;
-	}
+        private bool UpdateLocalMemberIfParameterChanged(UnitPoint step3Point, DimensionInputParameter newParam)
+        {
+            UnitPoint unitPoint = new(newParam.XLocationPoint, newParam.YLocationPoint);
+            bool result = false;
+            if (IsPointChanged(step3Point, unitPoint))
+            {
+                unitPoint_3 = unitPoint;
+                result = true;
+            }
+            return result;
+        }
 
-	private void method_20(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
-	{
-		if (dimensionToolV7_1.ShapeParam is RadiusDimensionParameter)
-		{
-			RadiusDimensionParameter radiusDimensionParameter = dimensionToolV7_1.ShapeParam as RadiusDimensionParameter;
-			radiusDimensionParameter.Step3point = unitPoint_6;
-		}
-		if (dimensionToolV7_1.ShapeParam is DiameterDimensionParameter)
-		{
-			DiameterDimensionParameter diameterDimensionParameter = dimensionToolV7_1.ShapeParam as DiameterDimensionParameter;
-			diameterDimensionParameter.Step3point = unitPoint_6;
-		}
-	}
+        private void method_20(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_6)
+        {
+            if (dimensionToolV7_1.ShapeParam is RadiusDimensionParameter)
+            {
+                RadiusDimensionParameter radiusDimensionParameter = dimensionToolV7_1.ShapeParam as RadiusDimensionParameter;
+                radiusDimensionParameter.Step3point = unitPoint_6;
+            }
+            if (dimensionToolV7_1.ShapeParam is DiameterDimensionParameter)
+            {
+                DiameterDimensionParameter diameterDimensionParameter = dimensionToolV7_1.ShapeParam as DiameterDimensionParameter;
+                diameterDimensionParameter.Step3point = unitPoint_6;
+            }
+        }
+    }
 }

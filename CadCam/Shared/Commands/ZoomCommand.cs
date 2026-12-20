@@ -1,25 +1,29 @@
-namespace SteelsCAM.CadCam.Command;
-
-public class ZoomCommand : BaseCommand
+namespace SteelsCAM.CadCam.Command
 {
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
-	{
-		if (!CanExecute() || CurrentCanvas.DirectXCanvas is not { } canvas)
-			return;
-		switch (commandSenderType)
-		{
-		case CommandEnums.CommandSenderType.MouseDown:
-			canvas.ZoomAt(mousePoint, zoomIn: true);
-			break;
-		case CommandEnums.CommandSenderType.MouseDownRight:
-			canvas.ZoomAt(mousePoint, zoomIn: false);
-			break;
-		}
-	}
+    public class ZoomCommand : BaseCommand
+    {
+        public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+        {
+            if (!CanExecute() || CurrentCanvas.DirectXCanvas is not { } canvas)
+            {
+                return;
+            }
 
-	public override void Cancel()
-	{
-		CurrentCanvas.SelectionRectangle = null;
-		CurrentCanvas.SetCommand(new SelectCommand());
-	}
+            switch (commandSenderType)
+            {
+                case CommandEnums.CommandSenderType.MouseDown:
+                    canvas.ZoomAt(mousePoint, zoomIn: true);
+                    break;
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                    canvas.ZoomAt(mousePoint, zoomIn: false);
+                    break;
+            }
+        }
+
+        public override void Cancel()
+        {
+            CurrentCanvas.SelectionRectangle = null;
+            CurrentCanvas.SetCommand(new SelectCommand());
+        }
+    }
 }

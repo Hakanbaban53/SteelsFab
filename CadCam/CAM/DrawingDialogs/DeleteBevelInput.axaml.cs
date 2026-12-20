@@ -7,50 +7,55 @@ using Avalonia.Media;
 using ApplyMode = SteelsCAM.CadCam.CommonEnums.ApplyOperationMode;
 using Preview = SteelsCAM.CadCam.DrawingDialogs.BevelScopePreview.Operation;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-internal partial class DeleteBevelInput : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private bool selectingScope;
+    internal partial class DeleteBevelInput : UserControl
+    {
+        private bool selectingScope;
 
-	internal Func<Preview, Task<ApplyMode>> SelectScope { get; set; }
-	internal string Title => (string)Resources["Title"];
-	internal ApplyMode Result { get; private set; } = ApplyMode.Cancel;
-	internal int RemovalType => bevelType.SelectedIndex switch { 1 => 2, 2 => 3, _ => 0 };
-	internal event Action Finished;
+        internal Func<Preview, Task<ApplyMode>> SelectScope { get; set; }
+        internal string Title => (string)Resources["Title"];
+        internal ApplyMode Result { get; private set; } = ApplyMode.Cancel;
+        internal int RemovalType => bevelType.SelectedIndex switch { 1 => 2, 2 => 3, _ => 0 };
+        internal event Action Finished;
 
-	internal DeleteBevelInput(int removalType)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "frmdeletebevelinputdialog");
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		bevelType.SelectedIndex = removalType switch { 2 => 1, 3 => 2, _ => 0 };
-	}
+        internal DeleteBevelInput(int removalType)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "frmdeletebevelinputdialog");
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            bevelType.SelectedIndex = removalType switch { 2 => 1, 3 => 2, _ => 0 };
+        }
 
-	internal void FocusType() => bevelType.Focus();
+        internal void FocusType() => bevelType.Focus();
 
-	private async void Apply(object sender, RoutedEventArgs e) => await Confirm();
+        private async void Apply(object sender, RoutedEventArgs e) => await Confirm();
 
-	internal async Task Confirm()
-	{
-		if (selectingScope || Result != ApplyMode.Cancel)
-			return;
+        internal async Task Confirm()
+        {
+            if (selectingScope || Result != ApplyMode.Cancel)
+            {
+                return;
+            }
 
-		var operation = RemovalType switch { 2 => Preview.RemoveBottom, 3 => Preview.RemoveAll, _ => Preview.RemoveTop };
-		selectingScope = true;
-		btnApply.IsEnabled = false;
-		try
-		{
-			Result = await SelectScope(operation);
-			if (Result != ApplyMode.Cancel)
-				Finished?.Invoke();
-		}
-		finally
-		{
-			selectingScope = false;
-			btnApply.IsEnabled = true;
-		}
-	}
+            Preview operation = RemovalType switch { 2 => Preview.RemoveBottom, 3 => Preview.RemoveAll, _ => Preview.RemoveTop };
+            selectingScope = true;
+            btnApply.IsEnabled = false;
+            try
+            {
+                Result = await SelectScope(operation);
+                if (Result != ApplyMode.Cancel)
+                {
+                    Finished?.Invoke();
+                }
+            }
+            finally
+            {
+                selectingScope = false;
+                btnApply.IsEnabled = true;
+            }
+        }
 
-	private void Cancel(object sender, RoutedEventArgs e) => Finished?.Invoke();
+        private void Cancel(object sender, RoutedEventArgs e) => Finished?.Invoke();
+    }
 }

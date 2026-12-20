@@ -1,14 +1,18 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.Desktop;
-
-public sealed partial class MainWindowLayout : UserControl
+namespace SteelsCAM.Desktop
 {
-	public MainWindowLayout() => InitializeComponent();
+    public sealed partial class MainWindowLayout : UserControl
+    {
+        public MainWindowLayout()
+        {
+            InitializeComponent();
+        }
 
-	internal void PlaceSideTools(bool phone)
-	{
-		Grid.SetRow(SideToolsHost, phone ? 1 : 0);
-		Grid.SetColumnSpan(SideToolsHost, phone ? 2 : 1);
-	}
+        internal void PlaceSideTools(bool phone)
+        {
+            Grid.SetRow(SideToolsHost, phone ? 1 : 0);
+            Grid.SetColumnSpan(SideToolsHost, phone ? 2 : 1);
+        }
+    }
 }

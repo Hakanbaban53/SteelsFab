@@ -2,21 +2,22 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace SteelsCAM.CadCam;
-
-public partial class MostRecentlyUsedList
+namespace SteelsCAM.CadCam
 {
-	private const uint SHARD_PATHW = 3;
+    public partial class MostRecentlyUsedList
+    {
+        private const uint SHARD_PATHW = 3;
 
-	public static void AddToRecentCategory(string path)
-	{
-		if (OperatingSystem.IsWindows() && File.Exists(path)
-			&& !string.Equals(Path.GetExtension(path), ".nest", StringComparison.OrdinalIgnoreCase))
-		{
-			SHAddToRecentDocs(SHARD_PATHW, Path.GetFullPath(path));
-		}
-	}
+        public static void AddToRecentCategory(string path)
+        {
+            if (OperatingSystem.IsWindows() && File.Exists(path)
+                && !string.Equals(Path.GetExtension(path), ".nest", StringComparison.OrdinalIgnoreCase))
+            {
+                SHAddToRecentDocs(SHARD_PATHW, Path.GetFullPath(path));
+            }
+        }
 
-	[LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
-	private static partial void SHAddToRecentDocs(uint flags, string path);
+        [LibraryImport("shell32.dll", StringMarshalling = StringMarshalling.Utf16)]
+        private static partial void SHAddToRecentDocs(uint flags, string path);
+    }
 }

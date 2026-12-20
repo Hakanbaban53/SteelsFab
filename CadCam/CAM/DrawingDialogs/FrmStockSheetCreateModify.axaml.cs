@@ -1,27 +1,28 @@
 using Avalonia.Controls;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmStockSheetCreateModify : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly StockSheetEditor editor;
+    public partial class FrmStockSheetCreateModify : Window
+    {
+        private readonly StockSheetEditor editor;
 
-	public StockSheetInfo StockSheetInfo => editor.StockSheetInfo;
-	public bool CanEditSheetProperties => editor.CanEditSheetProperties;
-	public bool Accepted => editor.Accepted;
+        public StockSheetInfo StockSheetInfo => editor.StockSheetInfo;
+        public bool CanEditSheetProperties => editor.CanEditSheetProperties;
+        public bool Accepted => editor.Accepted;
 
-	public FrmStockSheetCreateModify() : this(new StockSheetInfo(), true)
-	{
-	}
+        public FrmStockSheetCreateModify() : this(new StockSheetInfo(), true)
+        {
+        }
 
-	public FrmStockSheetCreateModify(StockSheetInfo sheet, bool creating)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		editor = new StockSheetEditor(sheet, creating);
-		Title = editor.Title;
-		FlowDirection = editor.FlowDirection;
-		Content = editor;
-		editor.Finished += Close;
-	}
+        public FrmStockSheetCreateModify(StockSheetInfo sheet, bool creating)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            editor = new StockSheetEditor(sheet, creating);
+            Title = editor.Title;
+            FlowDirection = editor.FlowDirection;
+            Content = editor;
+            editor.Finished += Close;
+        }
+    }
 }

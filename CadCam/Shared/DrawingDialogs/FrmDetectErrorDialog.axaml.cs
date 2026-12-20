@@ -1,42 +1,39 @@
 using System;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.Command;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmDetectErrorDialog : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly DetectErrorInput content;
-	private readonly DetectErrorInputParam input;
+    public partial class FrmDetectErrorDialog : Window
+    {
+        private readonly DetectErrorInput content;
+        private readonly DetectErrorInputParam input;
 
-	public bool IsOkClicked => content.IsOkClicked;
+        public bool IsOkClicked => content.IsOkClicked;
 
-	public FrmDetectErrorDialog() : this(new DetectErrorInputParam())
-	{
-	}
+        public FrmDetectErrorDialog() : this(new DetectErrorInputParam())
+        {
+        }
 
-	public FrmDetectErrorDialog(DetectErrorInputParam input) : this(new DetectErrorInput(input), input)
-	{
-	}
+        public FrmDetectErrorDialog(DetectErrorInputParam input) : this(new DetectErrorInput(input), input)
+        {
+        }
 
-	internal FrmDetectErrorDialog(DetectErrorInput content, DetectErrorInputParam input)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		this.content = content;
-		this.input = input;
-		Title = content.Title;
-		FlowDirection = content.FlowDirection;
-		Content = content;
-		content.Finished += Close;
-	}
+        internal FrmDetectErrorDialog(DetectErrorInput content, DetectErrorInputParam input)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            this.content = content;
+            this.input = input;
+            Title = content.Title;
+            FlowDirection = content.FlowDirection;
+            Content = content;
+            content.Finished += Close;
+        }
 
-	public DetectErrorInputParam GetModifiedData() => input;
-	public CommandEnums.ErrorDisplayCommandType GetCommandType() => content.CommandType;
-
-	protected override void OnOpened(EventArgs e)
-	{
-		base.OnOpened(e);
-		content.FocusTolerance();
-	}
+        protected override void OnOpened(EventArgs e)
+        {
+            base.OnOpened(e);
+            content.FocusTolerance();
+        }
+    }
 }

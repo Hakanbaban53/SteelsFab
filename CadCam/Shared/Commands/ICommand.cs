@@ -2,35 +2,36 @@ using System.Collections.Generic;
 using Avalonia.Input;
 using SteelsCAM.CadCam.Canvases;
 
-namespace SteelsCAM.CadCam.Command;
-
-public interface ICommand
+namespace SteelsCAM.CadCam.Command
 {
-	bool CanCompleteExecution { get; set; }
+    public interface ICommand
+    {
+        bool CanCompleteExecution { get; set; }
 
-	bool CanCancelExecution { get; set; }
+        bool CanCancelExecution { get; set; }
 
-	bool CaptureSnapPoint { get; set; }
+        bool CaptureSnapPoint { get; set; }
 
-	CommonCanvas CurrentCanvas { get; set; }
+        CommonCanvas CurrentCanvas { get; set; }
 
-	CommandEnums.CommandStatus CurrentOperationStatus { get; set; }
+        CommandEnums.CommandStatus CurrentOperationStatus { get; set; }
 
-	CommandEnums.CommandStatusExtended CurrentCommandStatusExtended { get; set; }
+        CommandEnums.CommandStatusExtended CurrentCommandStatusExtended { get; set; }
 
-	void Execute();
+        void Execute();
 
-	void Execute(UnitPoint mousePoint);
+        void Execute(UnitPoint mousePoint);
 
-	void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType);
+        void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType);
 
-	void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType);
+        void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType);
 
-	void Execute(UnitPoint mousePoint, CommandEnums.KeySenderType keySenderType, Key key);
+        void Execute(UnitPoint mousePoint, CommandEnums.KeySenderType keySenderType, Key key);
 
-	bool CanExecute();
+        bool CanExecute();
 
-	void Complete();
+        void Complete();
 
-	void Cancel();
+        void Cancel();
+    }
 }

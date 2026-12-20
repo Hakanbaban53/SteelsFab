@@ -1,17 +1,18 @@
-namespace SteelsCAM.CadCam;
-
-public class TemporaryTrackingSnapPoint : SnapPointBase
+namespace SteelsCAM.CadCam
 {
-	public TemporaryTrackingSnapPoint(ICanvas icanvas_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0)
-		: base(icanvas_0, idrawObject_0, unitPoint_0)
-	{
-		Type = CommonEnums.SnapPointType.TemporaryTrackSnapPoint;
-	}
+    public class TemporaryTrackingSnapPoint : SnapPointBase
+    {
+        public TemporaryTrackingSnapPoint(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+            : base(idrawObject_0, unitPoint_0)
+        {
+            Type = CommonEnums.SnapPointType.TemporaryTrackSnapPoint;
+        }
 
-	public TemporaryTrackingSnapPoint(ICanvas icanvas_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, CommonEnums.SnapPointType snapPointType_1)
-		: base(icanvas_0, idrawObject_0, unitPoint_0)
-	{
-		Type = snapPointType_1;
-	}
+        public TemporaryTrackingSnapPoint(IDrawObject idrawObject_0, UnitPoint unitPoint_0, CommonEnums.SnapPointType snapPointType_1)
+            : base(idrawObject_0, unitPoint_0)
+        {
+            Type = snapPointType_1;
+        }
 
+    }
 }

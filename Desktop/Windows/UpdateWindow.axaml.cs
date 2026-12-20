@@ -2,30 +2,33 @@ using Avalonia.Controls;
 using SteelsCAM.CadCam;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.Desktop;
-
-internal partial class UpdateWindow : Window
+namespace SteelsCAM.Desktop
 {
-	internal UpdateWindow(UpdateClient client, string target, UpdateClient.AvailableUpdate availableUpdate = null)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this);
-		var content = new UpdateContent(client, target, availableUpdate);
-		Content = content;
-		Title = content.Title;
-		FlowDirection = content.FlowDirection;
-		content.Finished += Close;
-		content.InstallRequested += UpdateInstalled;
-		Closed += (_, _) =>
-		{
-			content.Finished -= Close;
-			content.InstallRequested -= UpdateInstalled;
-		};
-	}
+    internal partial class UpdateWindow : Window
+    {
+        internal UpdateWindow(UpdateClient client, string target, UpdateClient.AvailableUpdate availableUpdate = null)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this);
+            UpdateContent content = new(client, target, availableUpdate);
+            Content = content;
+            Title = content.Title;
+            FlowDirection = content.FlowDirection;
+            content.Finished += Close;
+            content.InstallRequested += UpdateInstalled;
+            Closed += (_, _) =>
+            {
+                content.Finished -= Close;
+                content.InstallRequested -= UpdateInstalled;
+            };
+        }
 
-	private static void UpdateInstalled()
-	{
-		if (Avalonia.Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop)
-			desktop.Shutdown(0);
-	}
+        private static void UpdateInstalled()
+        {
+            if (Avalonia.Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop)
+            {
+                desktop.Shutdown(0);
+            }
+        }
+    }
 }

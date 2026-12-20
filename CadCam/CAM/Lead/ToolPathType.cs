@@ -1,8 +1,9 @@
-namespace SteelsCAM.CadCam.CAM.Lead;
-
-public enum ToolPathType
+namespace SteelsCAM.CadCam.CAM.Lead
 {
-	Top,
-	Side,
-	Bottom
+    public enum ToolPathType
+    {
+        Top,
+        Side,
+        Bottom
+    }
 }

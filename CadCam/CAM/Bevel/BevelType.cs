@@ -1,13 +1,14 @@
 using System;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-public enum BevelType
+namespace SteelsCAM.CadCam
 {
-	VGroove,
-	YGroove,
-	BevelSquareBevel,
-	XGroove,
-	DifferentThickness
+    [Serializable]
+    public enum BevelType
+    {
+        VGroove,
+        YGroove,
+        BevelSquareBevel,
+        XGroove,
+        DifferentThickness
+    }
 }

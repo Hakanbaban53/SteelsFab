@@ -6,93 +6,101 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using ApplyMode = SteelsCAM.CadCam.CommonEnums.ApplyOperationMode;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-internal partial class PartScopeSelection : UserControl
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private bool finished;
+    internal partial class PartScopeSelection : UserControl
+    {
+        private bool finished;
 
-	internal string Title => Resources["Title"] as string;
-	internal bool Applied { get; private set; }
-	internal ApplyMode Result => Applied ? Selection : ApplyMode.Cancel;
-	internal event Action Finished;
+        internal string Title => Resources["Title"] as string;
+        internal bool Applied { get; private set; }
+        internal ApplyMode Result => Applied ? Selection : ApplyMode.Cancel;
+        internal event Action Finished;
 
-	internal ApplyMode Selection
-	{
-		get => rbtnApplyForSamePositionParts.IsChecked == true ? ApplyMode.SamePositionParts
-			: rbtnApplyForAllIdenticalParts.IsChecked == true ? ApplyMode.AllIdenticalParts : ApplyMode.OnlyCurrentPart;
-		set => GetOption(value).IsChecked = true;
-	}
+        internal ApplyMode Selection
+        {
+            get => rbtnApplyForSamePositionParts.IsChecked == true ? ApplyMode.SamePositionParts
+                : rbtnApplyForAllIdenticalParts.IsChecked == true ? ApplyMode.AllIdenticalParts : ApplyMode.OnlyCurrentPart;
+            set => GetOption(value).IsChecked = true;
+        }
 
-	internal PartScopeSelection(ApplyMode mode, bool showLeadPreviews = true)
-	{
-		InitializeComponent();
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		DialogHelper.ApplyLocalizedResources(this, "frmpartsselectiondialog");
-		AddHandler(KeyDownEvent, ScopeKeyDown, RoutingStrategies.Tunnel);
-		Selection = mode;
-		if (showLeadPreviews)
-		{
-			option1.Child = new PartScopePreview(ApplyMode.OnlyCurrentPart);
-			option2.Child = new PartScopePreview(ApplyMode.SamePositionParts);
-			option3.Child = new PartScopePreview(ApplyMode.AllIdenticalParts);
-		}
-	}
+        internal PartScopeSelection(ApplyMode mode, bool showLeadPreviews = true)
+        {
+            InitializeComponent();
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            DialogHelper.ApplyLocalizedResources(this, "frmpartsselectiondialog");
+            AddHandler(KeyDownEvent, ScopeKeyDown, RoutingStrategies.Tunnel);
+            Selection = mode;
+            if (showLeadPreviews)
+            {
+                option1.Child = new PartScopePreview(ApplyMode.OnlyCurrentPart);
+                option2.Child = new PartScopePreview(ApplyMode.SamePositionParts);
+                option3.Child = new PartScopePreview(ApplyMode.AllIdenticalParts);
+            }
+        }
 
-	internal void UseTouchLayout()
-	{
-		Classes.Add("touch");
-		foreach (var option in new[] { rbtnApplyForThisPartOnly, rbtnApplyForSamePositionParts, rbtnApplyForAllIdenticalParts })
-		{
-			option.Classes.Add("radio-card");
-			var row = (Grid)option.Parent;
-			var label = (Control)option.Content;
-			var preview = row.Children[1];
-			option.Content = null;
-			row.Children.Remove(preview);
-			row.ColumnDefinitions.Clear();
-			option.Content = new Grid
-			{
-				ColumnDefinitions = new ColumnDefinitions("*,1.35*"), ColumnSpacing = 6,
-				Children = { label, preview }
-			};
-		}
-	}
+        internal void UseTouchLayout()
+        {
+            Classes.Add("touch");
+            foreach (RadioButton option in new[] { rbtnApplyForThisPartOnly, rbtnApplyForSamePositionParts, rbtnApplyForAllIdenticalParts })
+            {
+                option.Classes.Add("radio-card");
+                Grid row = (Grid)option.Parent;
+                Control label = (Control)option.Content;
+                Control preview = row.Children[1];
+                option.Content = null;
+                row.Children.Remove(preview);
+                row.ColumnDefinitions.Clear();
+                option.Content = new Grid
+                {
+                    ColumnDefinitions = new ColumnDefinitions("*,1.35*"),
+                    ColumnSpacing = 6,
+                    Children = { label, preview }
+                };
+            }
+        }
 
-	internal void SetBevelPreviews(BevelScopePreview.Operation operation)
-	{
-		option1.Child = new BevelScopePreview(operation, ApplyMode.OnlyCurrentPart);
-		option2.Child = new BevelScopePreview(operation, ApplyMode.SamePositionParts);
-		option3.Child = new BevelScopePreview(operation, ApplyMode.AllIdenticalParts);
-	}
+        internal void SetBevelPreviews(BevelScopePreview.Operation operation)
+        {
+            option1.Child = new BevelScopePreview(operation, ApplyMode.OnlyCurrentPart);
+            option2.Child = new BevelScopePreview(operation, ApplyMode.SamePositionParts);
+            option3.Child = new BevelScopePreview(operation, ApplyMode.AllIdenticalParts);
+        }
 
-	internal void FocusSelection() => GetOption(Selection).Focus();
+        internal void FocusSelection() => GetOption(Selection).Focus();
 
-	private RadioButton GetOption(ApplyMode mode) => mode switch
-	{
-		ApplyMode.SamePositionParts => rbtnApplyForSamePositionParts,
-		ApplyMode.AllIdenticalParts => rbtnApplyForAllIdenticalParts,
-		_ => rbtnApplyForThisPartOnly
-	};
+        private RadioButton GetOption(ApplyMode mode) => mode switch
+        {
+            ApplyMode.SamePositionParts => rbtnApplyForSamePositionParts,
+            ApplyMode.AllIdenticalParts => rbtnApplyForAllIdenticalParts,
+            _ => rbtnApplyForThisPartOnly
+        };
 
-	private void Apply(object sender, RoutedEventArgs e) => Finish(apply: true);
+        private void Apply(object sender, RoutedEventArgs e) => Finish(apply: true);
 
-	private void Cancel(object sender, RoutedEventArgs e) => Finish(apply: false);
+        private void Cancel(object sender, RoutedEventArgs e) => Finish(apply: false);
 
-	private void Finish(bool apply)
-	{
-		if (finished)
-			return;
-		finished = true;
-		Applied = apply;
-		Finished?.Invoke();
-	}
+        private void Finish(bool apply)
+        {
+            if (finished)
+            {
+                return;
+            }
 
-	private void ScopeKeyDown(object sender, KeyEventArgs e)
-	{
-		if (e.Key is not (Key.Enter or Key.Escape))
-			return;
-		e.Handled = true;
-		Finish(e.Key == Key.Enter && !btnCancel.IsKeyboardFocusWithin);
-	}
+            finished = true;
+            Applied = apply;
+            Finished?.Invoke();
+        }
+
+        private void ScopeKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key is not (Key.Enter or Key.Escape))
+            {
+                return;
+            }
+
+            e.Handled = true;
+            Finish(e.Key == Key.Enter && !btnCancel.IsKeyboardFocusWithin);
+        }
+    }
 }

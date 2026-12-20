@@ -14,574 +14,706 @@ using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
 using MessageBoxIconKind = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
+using Avalonia.Input;
 
-namespace SteelsCAM.Desktop;
-
-public partial class MainWorkspace
+namespace SteelsCAM.Desktop
 {
-	private IReadOnlyList<string> lastGCodeOutputs = Array.Empty<string>();
-	private (IStorageFile File, string Name) cadSaveDestination;
+    public partial class MainWorkspace
+    {
+        private IReadOnlyList<string> lastGCodeOutputs = Array.Empty<string>();
+        private (IStorageFile File, string Name) cadSaveDestination;
 
-	private async void ExportGCode_Click(object sender, RoutedEventArgs e)
-	{
-		if (IsPipeWorkspaceSelected || CurrentAppMode == CommonEnums.eApplicationMode.CAD || IsCamBusy)
-			return;
-		var scope = CamSheetsCount > 1
-			? await SelectToolPathScope() : CommonEnums.SheetOperationMode.Selected;
-		if (scope == CommonEnums.SheetOperationMode.Cancel)
-			return;
-		var command = new SaveCamFileCommand(CurrentAppMode)
-		{
-			GCodeOnly = true,
-			GCodeWritten = GCodeExportCompleted,
-			ExportCurrentSheetOnly = scope == CommonEnums.SheetOperationMode.Selected
-		};
-		camCanvas.SetCommand(command);
-		command.Execute();
-		UpdateDocumentTitle();
-	}
+        private async void ExportGCode_Click(object sender, RoutedEventArgs e)
+        {
+            if (IsPipeWorkspaceSelected || CurrentAppMode == CommonEnums.eApplicationMode.CAD || IsCamBusy)
+            {
+                return;
+            }
 
-	private void GCodeExportCompleted(IReadOnlyList<string> paths, int skipped)
-	{
-		lastGCodeOutputs = paths;
-		string message = string.Format(LocalizedText.Get("Program.ExportResult"), paths.Count, skipped) +
-			Environment.NewLine + string.Join(Environment.NewLine, paths.Select(Path.GetFileName));
-		if (paths.Count == 1)
-		{
-			if (DialogHelper.ShowMessage(OwnerWindow, message + Environment.NewLine + LocalizedText.Get("Program.SimulateOutput"),
-				FindText("LPB_Save"), CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) == CommonEnums.MessageBoxResult.Yes)
-				LaunchSimulator(paths[0]);
-		}
-		else
-			DialogHelper.ShowMessage(OwnerWindow, message, CommonFunction.GetUIMessage("FILES_SAVED"));
-	}
+            CommonEnums.SheetOperationMode scope = CamSheetsCount > 1
+                ? await SelectToolPathScope() : CommonEnums.SheetOperationMode.Selected;
+            if (scope == CommonEnums.SheetOperationMode.Cancel)
+            {
+                return;
+            }
 
-	private async Task ReadCadProgram(string path)
-	{
-		try
-		{
-			List<IDrawObject> geometry = new GCodeImport().Open(path);
-			if (geometry.Count == 0)
-				throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat"));
-			if (!await ConfirmCadReplacement())
-				return;
-			method_316(CommonEnums.eApplicationMode.CAD);
-			method_161();
-			cadCanvas.DataModel.DeleteAllObject();
-			cadCanvas.DataModel.UndoRedoBuffer.Clear();
-			cadCanvas.SetShapes(geometry, bool_6: false);
-			cadCanvas.FileName = path;
-			cadCanvas.IsDirty = false;
-			cadCanvas.DataModel.UndoRedoBuffer.Dirty = false;
-			cadCanvasDx.FitToWindow(geometry);
-			UpdateDocumentTitle();
-			method_17();
-		}
-		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
-		{
-			await ShowCamJobMessage(error.Message, LocalizedText.Get("Simulation.CannotOpenJob"), MessageBoxIconKind.Error);
-		}
-	}
+            SaveCamFileCommand command = new(CurrentAppMode)
+            {
+                GCodeOnly = true,
+                GCodeWritten = GCodeExportCompleted,
+                ExportCurrentSheetOnly = scope == CommonEnums.SheetOperationMode.Selected
+            };
+            camCanvas.SetCommand(command);
+            command.Execute();
+            UpdateDocumentTitle();
+        }
 
-	private DataModel cadBeforeCorrection;
-	private string cadFileBeforeCorrection;
-	private bool cadDirtyBeforeCorrection;
-	private bool applyingCorrection;
+        private void GCodeExportCompleted(IReadOnlyList<string> paths, int skipped)
+        {
+            lastGCodeOutputs = paths;
+            string message = string.Format(LocalizedText.Get("Program.ExportResult"), paths.Count, skipped) +
+                Environment.NewLine + string.Join(Environment.NewLine, paths.Select(Path.GetFileName));
+            if (paths.Count == 1)
+            {
+                if (DialogHelper.ShowMessage(OwnerWindow, message + Environment.NewLine + LocalizedText.Get("Program.SimulateOutput"),
+                    FindText("LPB_Save"), CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) == CommonEnums.MessageBoxResult.Yes)
+                {
+                    LaunchSimulator(paths[0]);
+                }
+            }
+            else
+            {
+                DialogHelper.ShowMessage(OwnerWindow, message, CommonFunction.GetUIMessage("FILES_SAVED"));
+            }
+        }
 
-	private async void method_115(AddPart parts)
-	{
-		if (cadBeforeCorrection != null)
-			return;
+        private async Task ReadCadProgram(string path)
+        {
+            try
+            {
+                List<IDrawObject> geometry = new GCodeImport().Open(path);
+                if (geometry.Count == 0)
+                {
+                    throw new InvalidDataException(LocalizedText.Get("Program.UnknownFormat"));
+                }
 
-		try
-		{
-			var geometry = parts.CorrectionGeometry ?? StaticCanvas.OpenFile(parts.PathOfFileToEdit);
-			if (geometry is not { Count: > 0 })
-				throw new InvalidDataException(LocalizedText.Get("Workspace.InvalidTransfer"));
+                if (!await ConfirmCadReplacement())
+                {
+                    return;
+                }
 
-			method_316(CommonEnums.eApplicationMode.CAD);
-			method_161();
-			cadFileBeforeCorrection = cadCanvas.FileName;
-			cadDirtyBeforeCorrection = cadCanvas.IsDirty;
-			cadBeforeCorrection = cadCanvas.ExchangeDrawingModel(new DataModel());
-			addPart_0 = parts;
-			cadCanvas.FileName = parts.DxfToEditInCad;
-			cadCanvas.IsDirty = false;
-			cadCanvas.SetShapes(geometry, bool_6: false);
-			cadCanvasDx.FitToWindow(geometry);
-			SetCorrectionActions(true);
-			method_17();
-			UpdateDocumentTitle();
-			cadCanvas.DoInvalidate();
-			FocusDrawingInput();
-		}
-		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
-		{
-			await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error);
-		}
-	}
+                method_316(CommonEnums.eApplicationMode.CAD);
+                method_161();
+                cadCanvas.DataModel.DeleteAllObject();
+                cadCanvas.DataModel.UndoRedoBuffer.Clear();
+                cadCanvas.SetShapes(geometry, bool_6: false);
+                cadCanvas.FileName = path;
+                cadCanvas.IsDirty = false;
+                cadCanvas.DataModel.UndoRedoBuffer.Dirty = false;
+                cadCanvasDx.FitToWindow(geometry);
+                UpdateDocumentTitle();
+                method_17();
+            }
+            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                await ShowCamJobMessage(error.Message, LocalizedText.Get("Simulation.CannotOpenJob"), MessageBoxIconKind.Error);
+            }
+        }
 
-	private async Task FinishCadCorrection(bool apply)
-	{
-		if (applyingCorrection || cadBeforeCorrection == null || addPart_0 is not { } parts)
-			return;
-		applyingCorrection = true;
-		try
-		{
-			if (apply && !parts.PrepareCorrection(Path.GetFileNameWithoutExtension(cadCanvas.FileName),
-				CopyGeometry(cadCanvas.DataModel.ActiveDrawingObjects)))
-			{
-				await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Warning);
-				return;
-			}
+        private DataModel cadBeforeCorrection;
+        private string cadFileBeforeCorrection;
+        private bool cadDirtyBeforeCorrection;
+        private bool applyingCorrection;
 
-			method_161();
-			cadCanvas.ExchangeDrawingModel(cadBeforeCorrection);
-			cadBeforeCorrection = null;
-			cadCanvas.FileName = cadFileBeforeCorrection;
-			cadCanvas.IsDirty = cadDirtyBeforeCorrection;
-			SetCorrectionActions(false);
-			addPart_0 = null;
-			parts.ContinueAfterCorrection();
-			method_316(CommonEnums.eApplicationMode.CAM);
-			if (parts.JobSettings != null)
-			{
-				await ShowAddPart(parts);
-				await CompleteNewCamJob(parts);
-			}
-			else
-				await PresentExistingCamParts(parts);
-		}
-		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
-		{
-			await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error);
-		}
-		finally
-		{
-			applyingCorrection = false;
-			FocusDrawingInput();
-		}
-	}
+        private async void method_115(AddPart parts)
+        {
+            if (cadBeforeCorrection != null)
+            {
+                return;
+            }
 
-	private void SetCorrectionActions(bool active)
-	{
-		sideTools.ApplyCadCorrection.IsVisible = sideTools.CancelCadCorrection.IsVisible = active;
-		sideTools.SendDrawingToCam.IsVisible = !active;
-	}
+            try
+            {
+                List<IDrawObject> geometry = parts.CorrectionGeometry ?? StaticCanvas.OpenFile(parts.PathOfFileToEdit);
+                if (geometry is not { Count: > 0 })
+                {
+                    throw new InvalidDataException(LocalizedText.Get("Workspace.InvalidTransfer"));
+                }
 
-	private bool transferringParts;
+                method_316(CommonEnums.eApplicationMode.CAD);
+                method_161();
+                cadFileBeforeCorrection = cadCanvas.FileName;
+                cadDirtyBeforeCorrection = cadCanvas.IsDirty;
+                cadBeforeCorrection = cadCanvas.ExchangeDrawingModel(new DataModel());
+                addPart_0 = parts;
+                cadCanvas.FileName = parts.DxfToEditInCad;
+                cadCanvas.IsDirty = false;
+                cadCanvas.SetShapes(geometry, bool_6: false);
+                cadCanvasDx.FitToWindow(geometry);
+                SetCorrectionActions(true);
+                method_17();
+                UpdateDocumentTitle();
+                cadCanvas.DoInvalidate();
+                FocusDrawingInput();
+            }
+            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error);
+            }
+        }
 
-	private MenuItem CreateProductionRoleMenu()
-	{
-		var selected = cadCanvas.DataModel.SelectedObjects.ToList();
-		var menu = new MenuItem { Header = LocalizedText.Get("Workspace.ProductionRole") };
-		menu.Items.Add(CreateScope("Workspace.ProductionRoleSelection", byLayer: false));
-		if (selected.Any(shape => !string.IsNullOrEmpty(shape.DxfLayerName)))
-			menu.Items.Add(CreateScope("Workspace.ProductionRoleLayers", byLayer: true));
-		return menu;
+        private async Task FinishCadCorrection(bool apply)
+        {
+            if (applyingCorrection || cadBeforeCorrection == null || addPart_0 is not { } parts)
+            {
+                return;
+            }
 
-		MenuItem CreateScope(string title, bool byLayer)
-		{
-			var scope = new MenuItem { Header = LocalizedText.Get(title) };
-			foreach (var (role, key) in new[]
-			{
-				(ProductionRole.Cut, "Workspace.ProductionRoleCut"),
-				(ProductionRole.Marking, "Workspace.ProductionRoleMark"),
-				(ProductionRole.Auxiliary, "Workspace.ProductionRoleAuxiliary"),
-				(ProductionRole.Excluded, "Workspace.ProductionRoleExclude")
-			})
-			{
-				var targets = CadProductionRoles.Targets(cadCanvas.DataModel, selected, role, byLayer);
-				var choice = new MenuItem
-				{
-					Header = LocalizedText.Get(key),
-					IsEnabled = targets.Count > 0,
-					ToggleType = MenuItemToggleType.Radio,
-					GroupName = title,
-					IsChecked = targets.Count > 0 && targets.All(shape => shape.EffectiveProductionRole == role)
-				};
-				choice.Click += (_, _) => Dispatcher.UIThread.Post(() =>
-				{
-					if (CadProductionRoles.Assign(cadCanvas.DataModel, selected, role, byLayer))
-						cadCanvas.DoInvalidate();
-				});
-				scope.Items.Add(choice);
-			}
-			return scope;
-		}
-	}
+            applyingCorrection = true;
+            try
+            {
+                if (apply && !parts.PrepareCorrection(Path.GetFileNameWithoutExtension(cadCanvas.FileName),
+                    CopyGeometry(cadCanvas.DataModel.ActiveDrawingObjects)))
+                {
+                    await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Warning);
+                    return;
+                }
 
-	private async void SendDrawingToCam_Click(object sender, RoutedEventArgs e)
-	{
-		if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD || transferringParts ||
-			cadBeforeCorrection != null || cadCanvas.CurrentCommand is not (null or NoneCommand or SelectCommand))
-			return;
+                method_161();
+                cadCanvas.ExchangeDrawingModel(cadBeforeCorrection);
+                cadBeforeCorrection = null;
+                cadCanvas.FileName = cadFileBeforeCorrection;
+                cadCanvas.IsDirty = cadDirtyBeforeCorrection;
+                SetCorrectionActions(false);
+                addPart_0 = null;
+                parts.ContinueAfterCorrection();
+                method_316(CommonEnums.eApplicationMode.CAM);
+                if (parts.JobSettings != null)
+                {
+                    await ShowAddPart(parts);
+                    await CompleteNewCamJob(parts);
+                }
+                else
+                {
+                    await PresentExistingCamParts(parts);
+                }
+            }
+            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                await ShowCamJobMessage(error.Message, FindText("AddPart"), MessageBoxIconKind.Error);
+            }
+            finally
+            {
+                applyingCorrection = false;
+                FocusDrawingInput();
+            }
+        }
 
-		var source = (cadCanvas.DataModel.SelectedCount > 0
-			? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects).ToList();
-		var geometry = source.Where(shape => shape is not GuideTool && shape.ObjectType is not
-			(CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool)).ToList();
-		if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message &&
-			DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
-				CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) != CommonEnums.MessageBoxResult.Yes)
-			return;
-		string name = Path.GetFileNameWithoutExtension(cadCanvas.FileName);
-		if (string.IsNullOrWhiteSpace(name))
-			name = FindText("Part");
+        private void SetCorrectionActions(bool active)
+        {
+            sideTools.ApplyCadCorrection.IsVisible = sideTools.CancelCadCorrection.IsVisible = active;
+            sideTools.SendDrawingToCam.IsVisible = !active;
+        }
 
-		await PrepareWorkspaceParts(parts => parts.PrepareTransferredGeometry(name,
-			CopyGeometry(geometry), source.Count - geometry.Count));
-	}
+        private bool transferringParts;
 
-	private Task TransferPipeDevelopment(string name, List<IDrawObject> geometry, bool toCam)
-	{
-		if (!IsPipeWorkspaceSelected || transferringParts)
-			return Task.CompletedTask;
-		if (toCam)
-			return PrepareWorkspaceParts(parts => parts.PrepareTransferredGeometry(name, geometry));
-		InsertCadGeometry(geometry);
-		return Task.CompletedTask;
-	}
+        private MenuItem CreateProductionRoleMenu()
+        {
+            List<IDrawObject> selected = cadCanvas.DataModel.SelectedObjects.ToList();
+            MenuItem menu = new() { Header = LocalizedText.Get("Workspace.ProductionRole") };
+            menu.Items.Add(CreateScope("Workspace.ProductionRoleSelection", byLayer: false));
+            if (selected.Any(shape => !string.IsNullOrEmpty(shape.DxfLayerName)))
+            {
+                menu.Items.Add(CreateScope("Workspace.ProductionRoleLayers", byLayer: true));
+            }
 
-	private async Task PrepareWorkspaceParts(Func<AddPart, bool> prepare)
-	{
-		await AddWorkspaceParts(async parts =>
-		{
-			string message;
-			try
-			{
-				if (prepare(parts))
-					return true;
-				message = LocalizedText.Get("Workspace.InvalidTransfer");
-			}
-			catch (InvalidDataException error)
-			{
-				message = error.Message;
-			}
-			await ShowCamJobMessage(message, FindText("AddPart"), MessageBoxIconKind.Warning);
-			return false;
-		});
-	}
+            return menu;
 
-	private async Task AddWorkspaceParts(Func<AddPart, Task<bool>> prepare)
-	{
-		if (transferringParts || IsCamBusy || addPart_0 != null)
-			return;
-		int sourceTab = ribbonMain1.SelectedTabIndex;
-		bool accepted = false;
-		transferringParts = true;
-		try
-		{
-			if (SelectedPanel == null || pnlMultiSheet.Children.Count == 0)
-			{
-				accepted = await StartNewCamJob(prepare);
-				return;
-			}
+            MenuItem CreateScope(string title, bool byLayer)
+            {
+                MenuItem scope = new() { Header = LocalizedText.Get(title) };
+                foreach ((ProductionRole role, string key) in new[]
+                {
+                    (ProductionRole.Cut, "Workspace.ProductionRoleCut"),
+                    (ProductionRole.Marking, "Workspace.ProductionRoleMark"),
+                    (ProductionRole.Auxiliary, "Workspace.ProductionRoleAuxiliary"),
+                    (ProductionRole.Excluded, "Workspace.ProductionRoleExclude")
+                })
+                {
+                    List<IDrawObject> targets = CadProductionRoles.Targets(cadCanvas.DataModel, selected, role, byLayer);
+                    MenuItem choice = new()
+                    {
+                        Header = LocalizedText.Get(key),
+                        IsEnabled = targets.Count > 0,
+                        ToggleType = MenuItemToggleType.Radio,
+                        GroupName = title,
+                        IsChecked = targets.Count > 0 && targets.All(shape => shape.EffectiveProductionRole == role)
+                    };
+                    choice.Click += (_, _) => Dispatcher.UIThread.Post(() =>
+                    {
+                        if (CadProductionRoles.Assign(cadCanvas.DataModel, selected, role, byLayer))
+                        {
+                            cadCanvas.DoInvalidate();
+                        }
+                    });
+                    scope.Items.Add(choice);
+                }
+                return scope;
+            }
+        }
 
-			var parts = new AddPart(camCanvas, camCanvas.PartsCollection.ToList()) { IsAddPart = true };
-			if (!await prepare(parts))
-			{
-				parts.Dispose();
-				return;
-			}
-			method_316(CommonEnums.eApplicationMode.CAM);
-			camWorkspacePanel.ShowParts();
-			accepted = await PresentExistingCamParts(parts);
-		}
-		catch (Exception error)
-		{
-			ExceptionHelper.LogError(error);
-			await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Error);
-		}
-		finally
-		{
-			transferringParts = false;
-			if (!accepted && cadBeforeCorrection == null)
-				ribbonMain1.SelectedTabIndex = sourceTab;
-			if (!IsPipeWorkspaceSelected)
-				FocusDrawingInput();
-		}
-	}
+        private async void SendDrawingToCam_Click(object sender, RoutedEventArgs e)
+        {
+            if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD || transferringParts ||
+                cadBeforeCorrection != null || cadCanvas.CurrentCommand is not (null or NoneCommand or SelectCommand))
+            {
+                return;
+            }
 
-	private SinglePartInfo SelectedCamPart()
-	{
-		var placed = camCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().Take(2).ToArray();
-		if (placed.Length == 1 && placed[0].Data is string source)
-			return PartPanelHelper.GetPartInfoFromData(source, camCanvas) as SinglePartInfo;
-		return placed.Length == 0 ? camPartStrip.SelectedPart as SinglePartInfo : null;
-	}
+            List<IDrawObject> source = (cadCanvas.DataModel.SelectedCount > 0
+                ? cadCanvas.DataModel.SelectedObjects : cadCanvas.DataModel.ActiveDrawingObjects).ToList();
+            List<IDrawObject> geometry = source.Where(shape => shape is not GuideTool && shape.ObjectType is not
+                (CommonEnums.eShape.Dimension or CommonEnums.eShape.Image or CommonEnums.eShape.ErrorTool)).ToList();
+            if (AddPart.DescribeSuggestedProductionRoles(geometry) is { } message &&
+                DialogHelper.ShowMessage(OwnerWindow, message, LocalizedText.Get("Workspace.ProductionRole"),
+                    CommonEnums.MessageBoxButtons.YesNo, MessageBoxIconKind.Question) != CommonEnums.MessageBoxResult.Yes)
+            {
+                return;
+            }
 
-	private void CopyCamPartToCad(SinglePartInfo part)
-	{
-		if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAM ||
-			IsCamBusy || part.RealPart is not CAMShapeTool original)
-			return;
-		InsertCadGeometry(CopyGeometry(((CAMShapeTool)original.Clone()).GetDrawingObjects()));
-	}
+            string name = Path.GetFileNameWithoutExtension(cadCanvas.FileName);
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                name = FindText("Part");
+            }
 
-	private void InsertCadGeometry(List<IDrawObject> geometry)
-	{
-		if (geometry.Count == 0)
-			return;
-		method_316(CommonEnums.eApplicationMode.CAD);
-		method_161();
-		cadCanvas.DataModel.DeselectedAllShapes();
-		cadCanvas.DataModel.AddObjects(cadCanvas.DataModel.ActiveLayer, geometry);
-		geometry.ForEach(cadCanvas.DataModel.AddObjectToSelectedList);
-		cadCanvas.IsDirty = true;
-		method_17();
-		cadCanvas.DoInvalidate();
-		UpdateDocumentTitle();
-		FocusDrawingInput();
-	}
+            await PrepareWorkspaceParts(parts => parts.PrepareTransferredGeometry(name,
+                CopyGeometry(geometry), source.Count - geometry.Count));
+        }
 
-	private async Task<bool> ConfirmCadReplacement(bool saveCurrentDxf = false)
-	{
-		if (!cadCanvas.IsDirty && !cadCanvas.DataModel.UndoRedoBuffer.Dirty)
-			return true;
-		string message = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE");
-		string title = CommonFunction.GetUIMessage("SAVE_FILE");
-		var answer = OwnerWindow is { } owner
-			? await DialogHelper.ShowOwnedMessageAsync(owner, message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question)
-			: await ShowWorkspaceMessage(message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question);
-		if (answer != CommonEnums.MessageBoxResult.Yes)
-			return answer == CommonEnums.MessageBoxResult.No;
-		return OwnerWindow != null ? SaveCadOnClose(saveCurrentDxf) : await SaveCadWithStorage(title) != null;
-	}
+        private Task TransferPipeDevelopment(string name, List<IDrawObject> geometry, bool toCam)
+        {
+            if (!IsPipeWorkspaceSelected || transferringParts)
+            {
+                return Task.CompletedTask;
+            }
 
-	private async Task PickCadDrawing()
-	{
-		var topLevel = TopLevel.GetTopLevel(this);
-		if (topLevel?.StorageProvider is not { CanOpen: true } storage || !workspace.IsEnabled)
-			return;
+            if (toCam)
+            {
+                return PrepareWorkspaceParts(parts => parts.PrepareTransferredGeometry(name, geometry));
+            }
 
-		string title = FindText("LPB_Open");
-		CommonEnums.FileExtension[] extensions = [.. OpenFileCommand.CadFileTypes(), CommonEnums.FileExtension.LegacyCca];
-		var previousFocus = topLevel.FocusManager?.GetFocusedElement();
-		OpenFileCommand command = null;
-		try
-		{
-			IReadOnlyList<IStorageFile> documents;
-			workspace.IsEnabled = false;
-			try
-			{
-				documents = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
-				{
-					Title = title,
-					FileTypeFilter = [FilePickerFileTypes.All]
-				});
-			}
-			finally
-			{
-				workspace.IsEnabled = true;
-				previousFocus?.Focus();
-			}
+            InsertCadGeometry(geometry);
+            return Task.CompletedTask;
+        }
 
-			if (documents.Count == 0)
-				return;
-			using var file = documents[0];
-			if (!this.IsAttachedToVisualTree())
-				return;
-			string name = Path.GetFileName(file.Name);
-			if (!FileManager.HasSupportedExtension(name, extensions))
-				throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
-			string path = await PreviewImportedFile(this, file, name, extensions, "ImportedDrawings");
-			if (path == null || IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD)
-				return;
-			if (Path.GetExtension(path).Equals(".cca", StringComparison.OrdinalIgnoreCase))
-			{
-				if (await cadCanvas.ReadCcaAsync(path, async () => await ConfirmCadReplacement() &&
-					this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.eApplicationMode.CAD))
-				{
-					cadCanvasDx.FitToWindow(cadCanvas.DataModel.ActiveDrawingObjects);
-					method_17();
-					UpdateDocumentTitle();
-					FocusDrawingInput();
-				}
-				return;
-			}
+        private async Task PrepareWorkspaceParts(Func<AddPart, bool> prepare)
+        {
+            await AddWorkspaceParts(async parts =>
+            {
+                string message;
+                try
+                {
+                    if (prepare(parts))
+                    {
+                        return true;
+                    }
 
-			command = new OpenFileCommand();
-			method_1(command);
-			cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
-			if (!await command.PrepareCadImportAsync(path))
-			{
-				if (cadCanvas.CurrentCommand == command)
-					cadCanvas.SetCommand(new NoneCommand());
-				return;
-			}
-			UpdateDocumentTitle();
-			FocusDrawingInput();
-		}
-		catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
-		{
-			if (command != null && cadCanvas.CurrentCommand == command)
-				cadCanvas.SetCommand(new NoneCommand());
-			if (this.IsAttachedToVisualTree())
-				await ShowWorkspaceMessage(error.Message, title, CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Warning);
-		}
-	}
+                    message = LocalizedText.Get("Workspace.InvalidTransfer");
+                }
+                catch (InvalidDataException error)
+                {
+                    message = error.Message;
+                }
+                await ShowCamJobMessage(message, FindText("AddPart"), MessageBoxIconKind.Warning);
+                return false;
+            });
+        }
 
-	private async Task SaveCadFromToolbar(bool saveAs)
-	{
-		if (!workspace.IsEnabled || saveAs && cadCanvas.DataModel.DrawingObjects.Count == 0)
-			return;
+        private async Task AddWorkspaceParts(Func<AddPart, Task<bool>> prepare)
+        {
+            if (transferringParts || IsCamBusy || addPart_0 != null)
+            {
+                return;
+            }
 
-		List<IDrawObject> selection = null;
-		if (saveAs && cadCanvas.DataModel.SelectedCount > 0)
-		{
-			selection = cadCanvas.DataModel.SelectedObjects.Where(shape => shape.ObjectType != CommonEnums.eShape.Image).ToList();
-			if (selection.Count == 0)
-				return;
-			cadCanvas.AddAssociatedDrawingDimensions(selection);
-		}
+            int sourceTab = ribbonMain1.SelectedTabIndex;
+            bool accepted = false;
+            transferringParts = true;
+            try
+            {
+                if (SelectedPanel == null || pnlMultiSheet.Children.Count == 0)
+                {
+                    accepted = await StartNewCamJob(prepare);
+                    return;
+                }
 
-		string title = FindText(saveAs ? "LPB_SaveAs" : "LPB_Save");
-		if (await SaveCadWithStorage(title, saveAs, selection) is { } savedName)
-			await ShowWorkspaceMessage(string.Format(LocalizedText.Get("Diagnostics.SavedFile"), savedName), title,
-				CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Information);
-	}
+                AddPart parts = new(camCanvas, camCanvas.PartsCollection.ToList()) { IsAddPart = true };
+                if (!await prepare(parts))
+                {
+                    parts.Dispose();
+                    return;
+                }
+                method_316(CommonEnums.eApplicationMode.CAM);
+                camWorkspacePanel.ShowParts();
+                accepted = await PresentExistingCamParts(parts);
+            }
+            catch (Exception error)
+            {
+                ExceptionHelper.LogError(error);
+                await ShowCamJobMessage(LocalizedText.Get("Workspace.InvalidTransfer"), FindText("AddPart"), MessageBoxIconKind.Error);
+            }
+            finally
+            {
+                transferringParts = false;
+                if (!accepted && cadBeforeCorrection == null)
+                {
+                    ribbonMain1.SelectedTabIndex = sourceTab;
+                }
 
-	private async Task<string> SaveCadWithStorage(string title, bool saveAs = false, List<IDrawObject> selection = null)
-	{
-		var topLevel = TopLevel.GetTopLevel(this);
-		if (topLevel == null || cadCanvas.DataModel is not DataModel drawing || !workspace.IsEnabled)
-			return null;
+                if (!IsPipeWorkspaceSelected)
+                {
+                    FocusDrawingInput();
+                }
+            }
+        }
 
-		string currentPath = cadCanvas.FileName;
-		string extension = Path.GetExtension(currentPath)?.ToLowerInvariant();
-		var currentDocument = cadSaveDestination.Name == currentPath ? cadSaveDestination.File : null;
-		IStorageFile document = saveAs ? null : currentDocument;
-		string localPath = !saveAs && document == null && (extension is ".dxf" or ".cca") && Path.IsPathFullyQualified(currentPath)
-			? currentPath : null;
-		var storage = topLevel.StorageProvider;
-		bool needsPicker = document == null && localPath == null;
-		if (needsPicker && storage?.CanSave != true)
-			return null;
+        private SinglePartInfo SelectedCamPart()
+        {
+            CAMShapeTool[] placed = camCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>().Take(2).ToArray();
+            if (placed.Length == 1 && placed[0].Data is string source)
+            {
+                return PartPanelHelper.GetPartInfoFromData(source, camCanvas) as SinglePartInfo;
+            }
 
-		var previousFocus = topLevel.FocusManager?.GetFocusedElement();
-		IStorageFile pickedDocument = null;
-		string pickedName = null;
-		bool writesCurrentDocument = false;
-		workspace.IsEnabled = false;
-		try
-		{
-			if (needsPicker)
-			{
-				bool allowPipe = extension == ".pipe";
-				var dxf = new FilePickerFileType("DXF") { Patterns = ["*.dxf"] };
-				pickedDocument = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
-				{
-					Title = title,
-					SuggestedFileName = Path.GetFileNameWithoutExtension(currentPath),
-					DefaultExtension = "dxf",
-					FileTypeChoices = allowPipe ? [dxf, new FilePickerFileType("PIPE") { Patterns = ["*.pipe"] }] : [dxf]
-				});
-				if (pickedDocument == null || !this.IsAttachedToVisualTree())
-					return null;
+            return placed.Length == 0 ? camPartStrip.SelectedPart as SinglePartInfo : null;
+        }
 
-				pickedName = pickedDocument.Name;
-				extension = Path.GetExtension(pickedName)?.ToLowerInvariant();
-				if (extension != ".dxf" && !(allowPipe && extension == ".pipe"))
-					throw new IOException(CommonFunction.GetUIMessage("FILE_FORMAT"));
-				document = pickedDocument;
-			}
-			writesCurrentDocument = currentDocument != null && currentDocument.Path == document?.Path;
-			await WriteCadDrawing(drawing, selection, document, localPath, extension);
-			if (!this.IsAttachedToVisualTree() || cadCanvas.DataModel != drawing)
-				return null;
+        private void CopyCamPartToCad(SinglePartInfo part)
+        {
+            if (IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAM ||
+                IsCamBusy || part.RealPart is not CAMShapeTool original)
+            {
+                return;
+            }
 
-			if (selection == null)
-			{
-				if (pickedDocument != null)
-				{
-					ReleaseCadSaveDestination();
-					cadSaveDestination = (pickedDocument, pickedName);
-					pickedDocument = null;
-					cadCanvas.FileName = pickedName;
-				}
-				cadCanvas.IsDirty = false;
-				drawing.UndoRedoBuffer.Dirty = false;
-				UpdateDocumentTitle();
-			}
-			else if (writesCurrentDocument)
-				drawing.UndoRedoBuffer.Dirty = true;
-			return pickedName ?? Path.GetFileName(currentPath);
-		}
-		catch (Exception error) when (error is IOException or UnauthorizedAccessException)
-		{
-			if (writesCurrentDocument)
-				drawing.UndoRedoBuffer.Dirty = true;
-			ExceptionHelper.LogError(error);
-		}
-		finally
-		{
-			pickedDocument?.Dispose();
-			workspace.IsEnabled = true;
-			previousFocus?.Focus();
-		}
-		if (this.IsAttachedToVisualTree())
-			await ShowWorkspaceMessage(LocalizedText.Get("Workspace.DrawingSaveFailed"), title,
-				CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Error);
-		return null;
-	}
+            InsertCadGeometry(CopyGeometry(((CAMShapeTool)original.Clone()).GetDrawingObjects()));
+        }
 
-	private static async Task WriteCadDrawing(DataModel drawing, List<IDrawObject> selection, IStorageFile document,
-		string localPath, string extension)
-	{
-		var folder = localPath == null ? Directory.CreateTempSubdirectory("steelscam-cad-")
-			: Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(localPath), Path.GetRandomFileName()));
-		try
-		{
-			string stagedPath = Path.Combine(folder.FullName, "drawing" + extension.ToUpperInvariant());
-			drawing.SaveCopy(stagedPath, selection);
-			if (localPath != null)
-			{
-				File.Move(stagedPath, localPath, overwrite: true);
-				return;
-			}
-			await using var input = File.OpenRead(stagedPath);
-			await using var output = await document.OpenWriteAsync();
-			if (output.CanSeek)
-				output.SetLength(0);
-			await input.CopyToAsync(output);
-		}
-		finally
-		{
-			folder.Delete(recursive: true);
-		}
-	}
+        private void InsertCadGeometry(List<IDrawObject> geometry)
+        {
+            if (geometry.Count == 0)
+            {
+                return;
+            }
 
-	private void ReleaseCadSaveDestination()
-	{
-		cadSaveDestination.File?.Dispose();
-		cadSaveDestination = default;
-	}
+            method_316(CommonEnums.eApplicationMode.CAD);
+            method_161();
+            cadCanvas.DataModel.DeselectedAllShapes();
+            cadCanvas.DataModel.AddObjects(cadCanvas.DataModel.ActiveLayer, geometry);
+            geometry.ForEach(cadCanvas.DataModel.AddObjectToSelectedList);
+            cadCanvas.IsDirty = true;
+            method_17();
+            cadCanvas.DoInvalidate();
+            UpdateDocumentTitle();
+            FocusDrawingInput();
+        }
 
-	private static List<IDrawObject> CopyGeometry(IEnumerable<IDrawObject> source)
-	{
-		Dictionary<string, string> families = [];
-		Dictionary<string, string> markingGroups = [];
-		var copies = new List<IDrawObject>();
-		foreach (var original in source)
-		{
-			var copy = original.Clone();
-			if (copy.Id == original.Id)
-				copy.Id = IDrawObject.GenerateNewID(copy.ObjectType.ToString());
-			copy.FamilyId = Remap(families, original.FamilyId, "Family");
-			copy.MarkingGroupId = Remap(markingGroups, original.MarkingGroupId, "Mark");
-			copy.IsSelected = false;
-			copies.Add(copy);
-		}
-		return copies;
+        private async Task<bool> ConfirmCadReplacement(bool saveCurrentDxf = false)
+        {
+            if (!cadCanvas.IsDirty && !cadCanvas.DataModel.UndoRedoBuffer.Dirty)
+            {
+                return true;
+            }
 
-		static string Remap(Dictionary<string, string> ids, string id, string prefix)
-		{
-			if (string.IsNullOrEmpty(id))
-				return id;
-			if (!ids.TryGetValue(id, out string replacement))
-				ids.Add(id, replacement = IDrawObject.GenerateNewID(prefix));
-			return replacement;
-		}
-	}
+            string message = CommonFunction.GetUIMessage("DO_YOU_WANT_TO_SAVE_FILE");
+            string title = CommonFunction.GetUIMessage("SAVE_FILE");
+            CommonEnums.MessageBoxResult answer = OwnerWindow is { } owner
+                ? await DialogHelper.ShowOwnedMessageAsync(owner, message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question)
+                : await ShowWorkspaceMessage(message, title, CommonEnums.MessageBoxButtons.YesNoCancel, MessageBoxIconKind.Question);
+            if (answer != CommonEnums.MessageBoxResult.Yes)
+            {
+                return answer == CommonEnums.MessageBoxResult.No;
+            }
+
+            return OwnerWindow != null ? SaveCadOnClose(saveCurrentDxf) : await SaveCadWithStorage(title) != null;
+        }
+
+        private async Task PickCadDrawing()
+        {
+            TopLevel topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel?.StorageProvider is not { CanOpen: true } storage || !workspace.IsEnabled)
+            {
+                return;
+            }
+
+            string title = FindText("LPB_Open");
+            CommonEnums.FileExtension[] extensions = [.. OpenFileCommand.CadFileTypes(), CommonEnums.FileExtension.LegacyCca];
+            IInputElement previousFocus = topLevel.FocusManager?.GetFocusedElement();
+            OpenFileCommand command = null;
+            try
+            {
+                IReadOnlyList<IStorageFile> documents;
+                workspace.IsEnabled = false;
+                try
+                {
+                    documents = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+                    {
+                        Title = title,
+                        FileTypeFilter = [FilePickerFileTypes.All]
+                    });
+                }
+                finally
+                {
+                    workspace.IsEnabled = true;
+                    previousFocus?.Focus();
+                }
+
+                if (documents.Count == 0)
+                {
+                    return;
+                }
+
+                using IStorageFile file = documents[0];
+                if (!this.IsAttachedToVisualTree())
+                {
+                    return;
+                }
+
+                string name = Path.GetFileName(file.Name);
+                if (!FileManager.HasSupportedExtension(name, extensions))
+                {
+                    throw new InvalidDataException(CommonFunction.GetUIMessage("INVALID_OPERATION"));
+                }
+
+                string path = await PreviewImportedFile(this, file, name, extensions, "ImportedDrawings");
+                if (path == null || IsPipeWorkspaceSelected || CurrentAppMode != CommonEnums.eApplicationMode.CAD)
+                {
+                    return;
+                }
+
+                if (Path.GetExtension(path).Equals(".cca", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (await cadCanvas.ReadCcaAsync(path, async () => await ConfirmCadReplacement() &&
+                        this.IsAttachedToVisualTree() && !IsPipeWorkspaceSelected && CurrentAppMode == CommonEnums.eApplicationMode.CAD))
+                    {
+                        cadCanvasDx.FitToWindow(cadCanvas.DataModel.ActiveDrawingObjects);
+                        method_17();
+                        UpdateDocumentTitle();
+                        FocusDrawingInput();
+                    }
+                    return;
+                }
+
+                command = new OpenFileCommand();
+                method_1(command);
+                cadCanvas.SetCurrentCommandPostfixResourceKey(sideTools.qabtnOpen.HeaderResourceKey);
+                if (!await command.PrepareCadImportAsync(path))
+                {
+                    if (cadCanvas.CurrentCommand == command)
+                    {
+                        cadCanvas.SetCommand(new NoneCommand());
+                    }
+
+                    return;
+                }
+                UpdateDocumentTitle();
+                FocusDrawingInput();
+            }
+            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                if (command != null && cadCanvas.CurrentCommand == command)
+                {
+                    cadCanvas.SetCommand(new NoneCommand());
+                }
+
+                if (this.IsAttachedToVisualTree())
+                {
+                    await ShowWorkspaceMessage(error.Message, title, CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Warning);
+                }
+            }
+        }
+
+        private async Task SaveCadFromToolbar(bool saveAs)
+        {
+            if (!workspace.IsEnabled || saveAs && cadCanvas.DataModel.DrawingObjects.Count == 0)
+            {
+                return;
+            }
+
+            List<IDrawObject> selection = null;
+            if (saveAs && cadCanvas.DataModel.SelectedCount > 0)
+            {
+                selection = cadCanvas.DataModel.SelectedObjects.Where(shape => shape.ObjectType != CommonEnums.eShape.Image).ToList();
+                if (selection.Count == 0)
+                {
+                    return;
+                }
+
+                cadCanvas.AddAssociatedDrawingDimensions(selection);
+            }
+
+            string title = FindText(saveAs ? "LPB_SaveAs" : "LPB_Save");
+            if (await SaveCadWithStorage(title, saveAs, selection) is { } savedName)
+            {
+                await ShowWorkspaceMessage(string.Format(LocalizedText.Get("Diagnostics.SavedFile"), savedName), title,
+                    CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Information);
+            }
+        }
+
+        private async Task<string> SaveCadWithStorage(string title, bool saveAs = false, List<IDrawObject> selection = null)
+        {
+            TopLevel topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel == null || cadCanvas.DataModel is not DataModel drawing || !workspace.IsEnabled)
+            {
+                return null;
+            }
+
+            string currentPath = cadCanvas.FileName;
+            string extension = Path.GetExtension(currentPath)?.ToLowerInvariant();
+            IStorageFile currentDocument = cadSaveDestination.Name == currentPath ? cadSaveDestination.File : null;
+            IStorageFile document = saveAs ? null : currentDocument;
+            string localPath = !saveAs && document == null && (extension is ".dxf" or ".cca") && Path.IsPathFullyQualified(currentPath)
+                ? currentPath : null;
+            IStorageProvider storage = topLevel.StorageProvider;
+            bool needsPicker = document == null && localPath == null;
+            if (needsPicker && storage?.CanSave != true)
+            {
+                return null;
+            }
+
+            IInputElement previousFocus = topLevel.FocusManager?.GetFocusedElement();
+            IStorageFile pickedDocument = null;
+            string pickedName = null;
+            bool writesCurrentDocument = false;
+            workspace.IsEnabled = false;
+            try
+            {
+                if (needsPicker)
+                {
+                    bool allowPipe = extension == ".pipe";
+                    FilePickerFileType dxf = new("DXF") { Patterns = ["*.dxf"] };
+                    pickedDocument = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
+                    {
+                        Title = title,
+                        SuggestedFileName = Path.GetFileNameWithoutExtension(currentPath),
+                        DefaultExtension = "dxf",
+                        FileTypeChoices = allowPipe ? [dxf, new FilePickerFileType("PIPE") { Patterns = ["*.pipe"] }] : [dxf]
+                    });
+                    if (pickedDocument == null || !this.IsAttachedToVisualTree())
+                    {
+                        return null;
+                    }
+
+                    pickedName = pickedDocument.Name;
+                    extension = Path.GetExtension(pickedName)?.ToLowerInvariant();
+                    if (extension != ".dxf" && !(allowPipe && extension == ".pipe"))
+                    {
+                        throw new IOException(CommonFunction.GetUIMessage("FILE_FORMAT"));
+                    }
+
+                    document = pickedDocument;
+                }
+                writesCurrentDocument = currentDocument != null && currentDocument.Path == document?.Path;
+                await WriteCadDrawing(drawing, selection, document, localPath, extension);
+                if (!this.IsAttachedToVisualTree() || cadCanvas.DataModel != drawing)
+                {
+                    return null;
+                }
+
+                if (selection == null)
+                {
+                    if (pickedDocument != null)
+                    {
+                        ReleaseCadSaveDestination();
+                        cadSaveDestination = (pickedDocument, pickedName);
+                        pickedDocument = null;
+                        cadCanvas.FileName = pickedName;
+                    }
+                    cadCanvas.IsDirty = false;
+                    drawing.UndoRedoBuffer.Dirty = false;
+                    UpdateDocumentTitle();
+                }
+                else if (writesCurrentDocument)
+                {
+                    drawing.UndoRedoBuffer.Dirty = true;
+                }
+
+                return pickedName ?? Path.GetFileName(currentPath);
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+            {
+                if (writesCurrentDocument)
+                {
+                    drawing.UndoRedoBuffer.Dirty = true;
+                }
+
+                ExceptionHelper.LogError(error);
+            }
+            finally
+            {
+                pickedDocument?.Dispose();
+                workspace.IsEnabled = true;
+                previousFocus?.Focus();
+            }
+            if (this.IsAttachedToVisualTree())
+            {
+                await ShowWorkspaceMessage(LocalizedText.Get("Workspace.DrawingSaveFailed"), title,
+                    CommonEnums.MessageBoxButtons.Ok, MessageBoxIconKind.Error);
+            }
+
+            return null;
+        }
+
+        private static async Task WriteCadDrawing(DataModel drawing, List<IDrawObject> selection, IStorageFile document,
+            string localPath, string extension)
+        {
+            DirectoryInfo folder = localPath == null ? Directory.CreateTempSubdirectory("steelscam-cad-")
+                : Directory.CreateDirectory(Path.Combine(Path.GetDirectoryName(localPath), Path.GetRandomFileName()));
+            try
+            {
+                string stagedPath = Path.Combine(folder.FullName, "drawing" + extension.ToUpperInvariant());
+                drawing.SaveCopy(stagedPath, selection);
+                if (localPath != null)
+                {
+                    File.Move(stagedPath, localPath, overwrite: true);
+                    return;
+                }
+                await using FileStream input = File.OpenRead(stagedPath);
+                await using Stream output = await document.OpenWriteAsync();
+                if (output.CanSeek)
+                {
+                    output.SetLength(0);
+                }
+
+                await input.CopyToAsync(output);
+            }
+            finally
+            {
+                folder.Delete(recursive: true);
+            }
+        }
+
+        private void ReleaseCadSaveDestination()
+        {
+            cadSaveDestination.File?.Dispose();
+            cadSaveDestination = default;
+        }
+
+        private static List<IDrawObject> CopyGeometry(IEnumerable<IDrawObject> source)
+        {
+            Dictionary<string, string> families = [];
+            Dictionary<string, string> markingGroups = [];
+            List<IDrawObject> copies = new();
+            foreach (IDrawObject original in source)
+            {
+                IDrawObject copy = original.Clone();
+                if (copy.Id == original.Id)
+                {
+                    copy.Id = IDrawObject.GenerateNewID(copy.ObjectType.ToString());
+                }
+
+                copy.FamilyId = Remap(families, original.FamilyId, "Family");
+                copy.MarkingGroupId = Remap(markingGroups, original.MarkingGroupId, "Mark");
+                copy.IsSelected = false;
+                copies.Add(copy);
+            }
+            return copies;
+
+            static string Remap(Dictionary<string, string> ids, string id, string prefix)
+            {
+                if (string.IsNullOrEmpty(id))
+                {
+                    return id;
+                }
+
+                if (!ids.TryGetValue(id, out string replacement))
+                {
+                    ids.Add(id, replacement = IDrawObject.GenerateNewID(prefix));
+                }
+
+                return replacement;
+            }
+        }
+    }
 }

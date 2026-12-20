@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 
-namespace SteelsCAM.CadCam;
-
-public class MultipleParentErrorToolData : ErrorToolData
+namespace SteelsCAM.CadCam
 {
-	public MultipleParentErrorToolData(List<IDrawObject> list_1)
-		: base(ErrorToolType.MultipleParent)
-	{
-		ShapesToCheck.AddRange(list_1);
-	}
+    public class MultipleParentErrorToolData : ErrorToolData
+    {
+        public MultipleParentErrorToolData(List<IDrawObject> list_1)
+            : base(ErrorToolType.MultipleParent)
+        {
+            ShapesToCheck.AddRange(list_1);
+        }
+    }
 }

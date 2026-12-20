@@ -2,106 +2,107 @@ using System.Collections.Generic;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 
-namespace SteelsCAM.CadCam.Command;
-
-public class CopyCommand : BaseCommand
+namespace SteelsCAM.CadCam.Command
 {
-	public CopyParameter CommandParam { get; set; }
+    public class CopyCommand : BaseCommand
+    {
+        public CopyParameter CommandParam { get; set; }
 
-	public override void Execute()
-	{
-		if (CanExecute())
-		{
-			CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
-			CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
-			CurrentCanvas.DoInvalidate();
-			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
-		}
-	}
+        public override void Execute()
+        {
+            if (CanExecute())
+            {
+                CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
+                CurrentCanvas.DoInvalidate();
+                CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+            }
+        }
 
-	public override void Execute(UnitPoint mousePoint)
-	{
-		if (CanExecute() && CurrentOperationStatus != CommandEnums.CommandStatus.CopyStart)
-		{
-			CommandParam.MousePoint = mousePoint;
-			switch (CurrentOperationStatus)
-			{
-			case CommandEnums.CommandStatus.CopyMove:
-				CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
-				break;
-			case CommandEnums.CommandStatus.CopyEnd:
-				CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
-				CurrentCanvas.CurrentCommand = new NoneCommand();
-				break;
-			}
-			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
-		}
-	}
+        public override void Execute(UnitPoint mousePoint)
+        {
+            if (CanExecute() && CurrentOperationStatus != CommandEnums.CommandStatus.CopyStart)
+            {
+                CommandParam.MousePoint = mousePoint;
+                switch (CurrentOperationStatus)
+                {
+                    case CommandEnums.CommandStatus.CopyMove:
+                        CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
+                        break;
+                    case CommandEnums.CommandStatus.CopyEnd:
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentCanvas.CurrentCommand = new NoneCommand();
+                        break;
+                }
+                CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+            }
+        }
 
-	public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
-	{
-		if (CanExecute())
-		{
-			CommandParam.MousePoint = mousePoint;
-			switch (commandSenderType)
-			{
-			case CommandEnums.CommandSenderType.MouseDown:
-				CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
-				CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
-				break;
-			case CommandEnums.CommandSenderType.MouseMove:
-				CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
-				break;
-			case CommandEnums.CommandSenderType.MouseUp:
-				CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
-				CurrentCanvas.CurrentCommand = new NoneCommand();
-				break;
-			}
-			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
-		}
-	}
+        public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+        {
+            if (CanExecute())
+            {
+                CommandParam.MousePoint = mousePoint;
+                switch (commandSenderType)
+                {
+                    case CommandEnums.CommandSenderType.MouseDown:
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
+                        break;
+                    case CommandEnums.CommandSenderType.MouseMove:
+                        CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
+                        break;
+                    case CommandEnums.CommandSenderType.MouseUp:
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentCanvas.CurrentCommand = new NoneCommand();
+                        break;
+                }
+                CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+            }
+        }
 
-	public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
-	{
-		if (CanExecute())
-		{
-			CommandParam.MousePoint = mousePoint;
-			switch (commandSenderType)
-			{
-			case CommandEnums.CommandSenderType.MouseDown:
-				CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
-				CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
-				break;
-			case CommandEnums.CommandSenderType.MouseMove:
-				CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
-				break;
-			case CommandEnums.CommandSenderType.MouseUp:
-				CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
-				CurrentCanvas.CurrentCommand = new NoneCommand();
-				break;
-			}
-			CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
-		}
-	}
+        public override void Execute(UnitPoint mousePoint, List<IDrawObject> hitList, CommandEnums.CommandSenderType commandSenderType)
+        {
+            if (CanExecute())
+            {
+                CommandParam.MousePoint = mousePoint;
+                switch (commandSenderType)
+                {
+                    case CommandEnums.CommandSenderType.MouseDown:
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentOperationStatus = CommandEnums.CommandStatus.CopyMove;
+                        break;
+                    case CommandEnums.CommandSenderType.MouseMove:
+                        CurrentCanvas.MCommandHelper.HandleMouseMoveForMove(CommandParam.MousePoint);
+                        break;
+                    case CommandEnums.CommandSenderType.MouseUp:
+                        CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
+                        CurrentCanvas.CurrentCommand = new NoneCommand();
+                        break;
+                }
+                CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
+            }
+        }
 
-	public override bool CanExecute()
-	{
-		if (CurrentCanvas == null)
-		{
-			return false;
-		}
-		if (CurrentCanvas.DataModel.SelectedCount == 0)
-		{
-			Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
-			CurrentCanvas.SetCommand(new NoneCommand());
-			return false;
-		}
-		return true;
-	}
+        public override bool CanExecute()
+        {
+            if (CurrentCanvas == null)
+            {
+                return false;
+            }
+            if (CurrentCanvas.DataModel.SelectedCount == 0)
+            {
+                Common.ShowMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
+                CurrentCanvas.SetCommand(new NoneCommand());
+                return false;
+            }
+            return true;
+        }
 
-	public CopyCommand()
-	{
-		CommandParam = new CopyParameter();
-		CurrentOperationStatus = CommandEnums.CommandStatus.CopyStart;
-	}
-		}
+        public CopyCommand()
+        {
+            CommandParam = new CopyParameter();
+            CurrentOperationStatus = CommandEnums.CommandStatus.CopyStart;
+        }
+    }
+}

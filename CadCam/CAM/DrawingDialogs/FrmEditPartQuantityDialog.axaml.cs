@@ -1,30 +1,31 @@
 using Avalonia.Controls;
 using SteelsCAM.CadCam.CAM.Parts;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class FrmEditPartQuantityDialog : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	private readonly EditPartQuantityForm form;
+    public partial class FrmEditPartQuantityDialog : Window
+    {
+        private readonly EditPartQuantityForm form;
 
-	public bool IsCancel => form.IsCancel;
-	public IPartInfo PartInfo => form.PartInfo;
+        public bool IsCancel => form.IsCancel;
+        public IPartInfo PartInfo => form.PartInfo;
 
-	public FrmEditPartQuantityDialog() : this(new EditPartQuantityForm())
-	{
-	}
+        public FrmEditPartQuantityDialog() : this(new EditPartQuantityForm())
+        {
+        }
 
-	public FrmEditPartQuantityDialog(IPartInfo partInfo) : this(new EditPartQuantityForm(partInfo))
-	{
-	}
+        public FrmEditPartQuantityDialog(IPartInfo partInfo) : this(new EditPartQuantityForm(partInfo))
+        {
+        }
 
-	internal FrmEditPartQuantityDialog(EditPartQuantityForm form)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this, "frmeditpartquantitydialog");
-		this.form = form;
-		Content = form;
-		FlowDirection = form.FlowDirection;
-		form.Finished += Close;
-	}
+        internal FrmEditPartQuantityDialog(EditPartQuantityForm form)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this, "frmeditpartquantitydialog");
+            this.form = form;
+            Content = form;
+            FlowDirection = form.FlowDirection;
+            form.Finished += Close;
+        }
+    }
 }

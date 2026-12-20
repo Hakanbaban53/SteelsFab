@@ -1,14 +1,15 @@
-namespace SteelsCAM.CadCam.Command;
-
-public class PossibleConnectionObject
+namespace SteelsCAM.CadCam.Command
 {
-	public IDrawObject DrawObject;
+    public class PossibleConnectionObject
+    {
+        public IDrawObject DrawObject;
 
-	public UnitPoint IntersectingPoint;
+        public UnitPoint IntersectingPoint;
 
-	public PossibleConnectionObject(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
-	{
-		DrawObject = idrawObject_0;
-		IntersectingPoint = unitPoint_0;
-	}
+        public PossibleConnectionObject(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+        {
+            DrawObject = idrawObject_0;
+            IntersectingPoint = unitPoint_0;
+        }
+    }
 }

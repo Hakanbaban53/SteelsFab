@@ -5,69 +5,73 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 
-namespace SteelsCAM.CadCam.Controls.NumericTextBox;
-
-public sealed class MarkingCustomTextBox : TextBox
+namespace SteelsCAM.CadCam.Controls.NumericTextBox
 {
-	private static readonly Regex NumberPattern = new(@"^[0-9]*(\.[0-9]{0,4})?$", RegexOptions.CultureInvariant);
+    public sealed class MarkingCustomTextBox : TextBox
+    {
+        private static readonly Regex NumberPattern = new(@"^[0-9]*(\.[0-9]{0,4})?$", RegexOptions.CultureInvariant);
 
-	public static readonly StyledProperty<string> UnitTypeProperty =
-		AvaloniaProperty.Register<MarkingCustomTextBox, string>(nameof(UnitType), "MM");
+        public static readonly StyledProperty<string> UnitTypeProperty =
+            AvaloniaProperty.Register<MarkingCustomTextBox, string>(nameof(UnitType), "MM");
 
-	protected override Type StyleKeyOverride => typeof(TextBox);
+        protected override Type StyleKeyOverride => typeof(TextBox);
 
-	public string UnitType
-	{
-		get => GetValue(UnitTypeProperty);
-		set => SetValue(UnitTypeProperty, value);
-	}
+        public string UnitType
+        {
+            get => GetValue(UnitTypeProperty);
+            set => SetValue(UnitTypeProperty, value);
+        }
 
-	public MarkingCustomTextBox()
-	{
-		TextChanged += (_, _) => DialogHelper.ClearInvalidNumber(this);
-	}
+        public MarkingCustomTextBox()
+        {
+            TextChanged += (_, _) => DialogHelper.ClearInvalidNumber(this);
+        }
 
-	protected override void OnTextInput(TextInputEventArgs e)
-	{
-		string text = Text ?? string.Empty;
-		int start = Math.Min(SelectionStart, SelectionEnd);
-		int length = Math.Abs(SelectionEnd - SelectionStart);
-		int insertAt = length == 0 ? CaretIndex : start;
-		string proposed = text.Remove(start, length).Insert(insertAt, e.Text ?? string.Empty);
-		if (!IsValidTyping(proposed, UnitType))
-		{
-			e.Handled = true;
-			return;
-		}
-		base.OnTextInput(e);
-	}
+        protected override void OnTextInput(TextInputEventArgs e)
+        {
+            string text = Text ?? string.Empty;
+            int start = Math.Min(SelectionStart, SelectionEnd);
+            int length = Math.Abs(SelectionEnd - SelectionStart);
+            int insertAt = length == 0 ? CaretIndex : start;
+            string proposed = text.Remove(start, length).Insert(insertAt, e.Text ?? string.Empty);
+            if (!IsValidTyping(proposed, UnitType))
+            {
+                e.Handled = true;
+                return;
+            }
+            base.OnTextInput(e);
+        }
 
-	protected override void OnGotFocus(FocusChangedEventArgs e)
-	{
-		base.OnGotFocus(e);
-		SelectAll();
-	}
+        protected override void OnGotFocus(FocusChangedEventArgs e)
+        {
+            base.OnGotFocus(e);
+            SelectAll();
+        }
 
-	protected override void OnLostFocus(FocusChangedEventArgs e)
-	{
-		if (IsValidValue(Text, UnitType))
-			SetCurrentValue(TextProperty, $"{StripUnit(Text, UnitType)} {UnitType}");
-		base.OnLostFocus(e);
-	}
+        protected override void OnLostFocus(FocusChangedEventArgs e)
+        {
+            if (IsValidValue(Text, UnitType))
+            {
+                SetCurrentValue(TextProperty, $"{StripUnit(Text, UnitType)} {UnitType}");
+            }
 
-	internal static bool IsValidTyping(string text, string unitType) => NumberPattern.IsMatch(StripUnit(text, unitType));
+            base.OnLostFocus(e);
+        }
 
-	internal static bool IsValidValue(string text, string unitType)
-	{
-		string number = StripUnit(text, unitType);
-		return number == "." ||
-			double.TryParse(number, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value);
-	}
+        internal static bool IsValidTyping(string text, string unitType) => NumberPattern.IsMatch(StripUnit(text, unitType));
 
-	private static string StripUnit(string text, string unitType)
-	{
-		text = text?.Trim() ?? string.Empty;
-		string suffix = " " + unitType;
-		return text.EndsWith(suffix, StringComparison.OrdinalIgnoreCase) ? text[..^suffix.Length].TrimEnd() : text;
-	}
+        internal static bool IsValidValue(string text, string unitType)
+        {
+            string number = StripUnit(text, unitType);
+            return number == "." ||
+                double.TryParse(number, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out double value) && double.IsFinite(value);
+        }
+
+        private static string StripUnit(string text, string unitType)
+        {
+            text = text?.Trim() ?? string.Empty;
+            string suffix = " " + unitType;
+            return text.EndsWith(suffix, StringComparison.OrdinalIgnoreCase) ? text[..^suffix.Length].TrimEnd() : text;
+        }
+    }
 }

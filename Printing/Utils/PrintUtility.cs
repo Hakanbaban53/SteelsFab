@@ -8,75 +8,84 @@ using Avalonia.Media;
 using SkiaSharp;
 using SteelsCAM.Printing.Paginators;
 
-namespace SteelsCAM.Printing.Utils;
-
-public sealed record PrintDestination(string FullName, bool IsDefault);
-
-public sealed record PrintPaper(string Id, string PaperName, Size PortraitSize);
-
-public enum PageOrientation
+namespace SteelsCAM.Printing.Utils
 {
-	Portrait,
-	Landscape
-}
+    public sealed record PrintDestination(string FullName, bool IsDefault);
 
-internal sealed record PrintSettings(IReadOnlyList<PrintPaper> Papers, PrintPaper Paper,
-	PageOrientation Orientation, Thickness Margins);
+    public sealed record PrintPaper(string Id, string PaperName, Size PortraitSize);
 
-internal sealed partial class PrintUtility
-{
-	private WindowsPrinterSettings.Selection windowsSelection;
-	internal string OutputExtension => OperatingSystem.IsWindows() ? windowsSelection?.OutputExtension : null;
+    public enum PageOrientation
+    {
+        Portrait,
+        Landscape
+    }
 
-	internal Task<IReadOnlyList<PrintDestination>> GetPrintersAsync()
-	{
-		if (OperatingSystem.IsAndroid())
-			return Task.FromResult<IReadOnlyList<PrintDestination>>(Array.Empty<PrintDestination>());
-		return Task.Run(() => OperatingSystem.IsWindows() ? WindowsPrinterSettings.GetPrinters() : GetCupsPrinters());
-	}
+    internal sealed record PrintSettings(IReadOnlyList<PrintPaper> Papers, PrintPaper Paper,
+        PageOrientation Orientation, Thickness Margins);
 
-	internal Task<PrintSettings> GetSettingsAsync(PrintDestination printer, PrintPaper paper = null,
-		PageOrientation? orientation = null, bool save = false) => Task.Run(() =>
-	{
-		if (!OperatingSystem.IsWindows())
-			return GetCupsSettings(printer, paper, orientation, save);
+    internal sealed partial class PrintUtility
+    {
+        private WindowsPrinterSettings.Selection windowsSelection;
+        internal string OutputExtension => OperatingSystem.IsWindows() ? windowsSelection?.OutputExtension : null;
 
-		windowsSelection = WindowsPrinterSettings.GetSettings(printer, paper, orientation, save);
-		return windowsSelection.Settings;
-	});
+        internal Task<IReadOnlyList<PrintDestination>> GetPrintersAsync()
+        {
+            if (OperatingSystem.IsAndroid())
+            {
+                return Task.FromResult<IReadOnlyList<PrintDestination>>(Array.Empty<PrintDestination>());
+            }
 
-	internal Task SubmitDocumentAsync(PrintDestination printer, PrintPaper paper, PageOrientation orientation,
-		VisualPaginator layout, Drawing drawing, string title, string outputPath)
-	{
-		return OperatingSystem.IsWindows()
-			? SubmitWindowsDocumentAsync(printer, layout, drawing, title, outputPath)
-			: SubmitCupsDocumentAsync(printer, paper, orientation, layout, drawing, title);
-	}
+            return Task.Run(() => OperatingSystem.IsWindows() ? WindowsPrinterSettings.GetPrinters() : GetCupsPrinters());
+        }
 
-	[SupportedOSPlatform("windows")]
-	private Task SubmitWindowsDocumentAsync(PrintDestination printer, VisualPaginator layout, Drawing drawing,
-		string title, string outputPath)
-	{
-		byte[] ticket = windowsSelection.Ticket;
-		return WriteAndSubmitAsync(layout, drawing, "xps", path => SKDocument.CreateXps(path, 300),
-			path => Task.Run(() => WindowsXpsPrintJob.Submit(printer.FullName, title, ticket, path, outputPath)));
-	}
+        internal Task<PrintSettings> GetSettingsAsync(PrintDestination printer, PrintPaper paper = null,
+            PageOrientation? orientation = null, bool save = false) => Task.Run(() =>
+        {
+            if (!OperatingSystem.IsWindows())
+            {
+                return GetCupsSettings(printer, paper, orientation, save);
+            }
 
-	private static async Task WriteAndSubmitAsync(VisualPaginator layout, Drawing drawing,
-		string extension, Func<string, SKDocument> createDocument, Func<string, Task> submit)
-	{
-		var directory = Directory.CreateTempSubdirectory("steelscam-print-");
-		string path = Path.Combine(directory.FullName, "drawing." + extension);
-		try
-		{
-			using (var document = createDocument(path))
-				await VectorPrintDocument.WriteAsync(document, layout, drawing);
-			await submit(path);
-		}
-		finally
-		{
-			File.Delete(path);
-			directory.Delete();
-		}
-	}
+            windowsSelection = WindowsPrinterSettings.GetSettings(printer, paper, orientation, save);
+            return windowsSelection.Settings;
+        });
+
+        internal Task SubmitDocumentAsync(PrintDestination printer, PrintPaper paper, PageOrientation orientation,
+            VisualPaginator layout, Drawing drawing, string title, string outputPath)
+        {
+            return OperatingSystem.IsWindows()
+                ? SubmitWindowsDocumentAsync(printer, layout, drawing, title, outputPath)
+                : SubmitCupsDocumentAsync(printer, paper, orientation, layout, drawing, title);
+        }
+
+        [SupportedOSPlatform("windows")]
+        private Task SubmitWindowsDocumentAsync(PrintDestination printer, VisualPaginator layout, Drawing drawing,
+            string title, string outputPath)
+        {
+            byte[] ticket = windowsSelection.Ticket;
+            return WriteAndSubmitAsync(layout, drawing, "xps", path => SKDocument.CreateXps(path, 300),
+                path => Task.Run(() => WindowsXpsPrintJob.Submit(printer.FullName, title, ticket, path, outputPath)));
+        }
+
+        private static async Task WriteAndSubmitAsync(VisualPaginator layout, Drawing drawing,
+            string extension, Func<string, SKDocument> createDocument, Func<string, Task> submit)
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-print-");
+            string path = Path.Combine(directory.FullName, "drawing." + extension);
+            try
+            {
+                using (SKDocument document = createDocument(path))
+                {
+                    await VectorPrintDocument.WriteAsync(document, layout, drawing);
+                }
+
+                await submit(path);
+            }
+            finally
+            {
+                File.Delete(path);
+                directory.Delete();
+            }
+        }
+    }
 }

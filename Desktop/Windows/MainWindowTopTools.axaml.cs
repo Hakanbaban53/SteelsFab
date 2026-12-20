@@ -7,233 +7,263 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.LogicalTree;
 
-namespace SteelsCAM.Desktop;
-
-public sealed partial class MainWindowTopTools : UserControl
+namespace SteelsCAM.Desktop
 {
-    private readonly CommandToolButton[] menus;
-    private readonly List<CommandToolButton> commands = new();
-    private readonly Dictionary<string, CommandToolButton> selectedCommands = new(StringComparer.Ordinal);
-    private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = new();
-    private bool desktop = true;
-    private bool phone;
-    private bool isCam;
-
-    internal Func<CommandToolButton, bool> RepeatedCommandHandler { get; set; }
-
-    public MainWindowTopTools()
+    public sealed partial class MainWindowTopTools : UserControl
     {
-        InitializeComponent();
-        menus =
-        [
-            TopArc, TopShapes, TopEdit, TopText,
-            TopCheck, btnToolPath, TopLeadMenu, btnConnectPart,
-            btnCommonCuts, btnRemnantTools, btnMicroJoints, TopCutOptions,
-            btnLoops, btnBevelOperations, TopCamManagement,
-        ];
-        foreach (var menu in menus)
+        private readonly CommandToolButton[] menus;
+        private readonly List<CommandToolButton> commands = new();
+        private readonly Dictionary<string, CommandToolButton> selectedCommands = new(StringComparer.Ordinal);
+        private readonly Dictionary<CommandToolButton, CommandToolButton> commandMenus = new();
+        private bool desktop = true;
+        private bool phone;
+        private bool isCam;
+
+        internal Func<CommandToolButton, bool> RepeatedCommandHandler { get; set; }
+
+        public MainWindowTopTools()
         {
-            var flyout = (Flyout)menu.Flyout;
-            flyout.Content = new ScrollViewer
+            InitializeComponent();
+            menus =
+            [
+                TopArc, TopShapes, TopEdit, TopText,
+                TopCheck, btnToolPath, TopLeadMenu, btnConnectPart,
+                btnCommonCuts, btnRemnantTools, btnMicroJoints, TopCutOptions,
+                btnLoops, btnBevelOperations, TopCamManagement,
+            ];
+            foreach (CommandToolButton menu in menus)
             {
-                Content = flyout.Content,
-                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                VerticalScrollBarVisibility = ScrollBarVisibility.Auto
-            };
-            if (flyout.Content is Control content)
-            {
-                foreach (var command in content.GetLogicalDescendants().OfType<CommandToolButton>())
-                    commandMenus[command] = menu;
+                Flyout flyout = (Flyout)menu.Flyout;
+                flyout.Content = new ScrollViewer
+                {
+                    Content = flyout.Content,
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto
+                };
+                if (flyout.Content is Control content)
+                {
+                    foreach (CommandToolButton command in content.GetLogicalDescendants().OfType<CommandToolButton>())
+                    {
+                        commandMenus[command] = menu;
+                    }
+                }
+                menu.Flyout.PropertyChanged += (_, args) =>
+                {
+                    if (args.Property == FlyoutBase.IsOpenProperty && menu.Flyout.IsOpen)
+                    {
+                        MenuOpened?.Invoke(menu, EventArgs.Empty);
+                    }
+                };
             }
-            menu.Flyout.PropertyChanged += (_, args) =>
-            {
-                if (args.Property == FlyoutBase.IsOpenProperty && menu.Flyout.IsOpen)
-                    MenuOpened?.Invoke(menu, EventArgs.Empty);
-            };
+            TopToolsPopup.Opened += (_, _) => MenuOpened?.Invoke(TopToolsPopup, EventArgs.Empty);
         }
-        TopToolsPopup.Opened += (_, _) => MenuOpened?.Invoke(TopToolsPopup, EventArgs.Empty);
-    }
 
-    internal event EventHandler MenuOpened;
+        internal event EventHandler MenuOpened;
 
-    internal void BindCommand(CommandToolButton button, Action<object> action)
-    {
-        commands.Add(button);
-        button.Click += (sender, _) =>
+        internal void BindCommand(CommandToolButton button, Action<object> action)
         {
-            if (RepeatedCommandHandler?.Invoke(button) == true)
+            commands.Add(button);
+            button.Click += (sender, _) =>
             {
-                button.SkipCheckAfterClick = true;
+                if (RepeatedCommandHandler?.Invoke(button) == true)
+                {
+                    button.SkipCheckAfterClick = true;
+                    return;
+                }
+                CloseMenus();
+                action(sender);
+            };
+            if (string.IsNullOrEmpty(button.GroupName))
+            {
                 return;
             }
-            CloseMenus();
-            action(sender);
-        };
-        if (string.IsNullOrEmpty(button.GroupName))
-            return;
-        button.IsCheckedChanged += (_, _) =>
+
+            button.IsCheckedChanged += (_, _) =>
+            {
+                if (button.IsChecked != true)
+                {
+                    return;
+                }
+
+                if (selectedCommands.TryGetValue(button.GroupName, out CommandToolButton previous) && previous != button)
+                {
+                    previous.IsChecked = false;
+                    SetMenuActive(previous, false);
+                }
+                selectedCommands[button.GroupName] = button;
+                SetMenuActive(button, true);
+            };
+        }
+
+        internal void ClearSelection(bool cad)
         {
-            if (button.IsChecked != true)
+            if (selectedCommands.Remove(cad ? "CAD" : "CAM", out CommandToolButton selected))
+            {
+                selected.IsChecked = false;
+                SetMenuActive(selected, false);
+            }
+        }
+
+        internal void SetMode(bool cam)
+        {
+            CloseMenus();
+            isCam = cam;
+            TopCadTools.IsVisible = !cam;
+            grpCamTools.IsVisible = cam;
+            RefreshTouchLabels();
+        }
+
+        internal void ApplyLayout(bool isDesktop, bool isPhone, double width, double height)
+        {
+            TopToolsSurface.Width = Math.Min(760, Math.Max(1, width - 12));
+            TopToolsScroll.MaxHeight = Math.Max(80, Math.Min(310, height - 120));
+            double menuWidth = Math.Max(1, width - 20);
+            const double cutDetailsMenuWidth = 320;
+            BevelCommands.MaxWidth = Math.Max(1, Math.Min(menuWidth, cutDetailsMenuWidth) - 16);
+            foreach (CommandToolButton menu in menus)
+            {
+                Flyout flyout = (Flyout)menu.Flyout;
+                ScrollViewer scroll = (ScrollViewer)flyout.Content;
+                scroll.MaxHeight = isDesktop ? double.PositiveInfinity : TopToolsScroll.MaxHeight;
+                scroll.MaxWidth = isDesktop ? double.PositiveInfinity
+                    : menu == btnLoops || menu == btnBevelOperations ? Math.Min(menuWidth, cutDetailsMenuWidth) : menuWidth;
+                flyout.OverlayDismissEventPassThrough = isDesktop;
+            }
+            if (desktop == isDesktop && phone == isPhone)
+            {
                 return;
-            if (selectedCommands.TryGetValue(button.GroupName, out var previous) && previous != button)
-            {
-                previous.IsChecked = false;
-                SetMenuActive(previous, false);
             }
-            selectedCommands[button.GroupName] = button;
-            SetMenuActive(button, true);
-        };
-    }
 
-    internal void ClearSelection(bool cad)
-    {
-        if (selectedCommands.Remove(cad ? "CAD" : "CAM", out var selected))
-        {
-            selected.IsChecked = false;
-            SetMenuActive(selected, false);
-        }
-    }
-
-    internal void SetMode(bool cam)
-    {
-        CloseMenus();
-        isCam = cam;
-        TopCadTools.IsVisible = !cam;
-        grpCamTools.IsVisible = cam;
-        RefreshTouchLabels();
-    }
-
-    internal void ApplyLayout(bool isDesktop, bool isPhone, double width, double height)
-    {
-        TopToolsSurface.Width = Math.Min(760, Math.Max(1, width - 12));
-        TopToolsScroll.MaxHeight = Math.Max(80, Math.Min(310, height - 120));
-        double menuWidth = Math.Max(1, width - 20);
-        const double cutDetailsMenuWidth = 320;
-        BevelCommands.MaxWidth = Math.Max(1, Math.Min(menuWidth, cutDetailsMenuWidth) - 16);
-        foreach (var menu in menus)
-        {
-            var flyout = (Flyout)menu.Flyout;
-            var scroll = (ScrollViewer)flyout.Content;
-            scroll.MaxHeight = isDesktop ? double.PositiveInfinity : TopToolsScroll.MaxHeight;
-            scroll.MaxWidth = isDesktop ? double.PositiveInfinity
-                : menu == btnLoops || menu == btnBevelOperations ? Math.Min(menuWidth, cutDetailsMenuWidth) : menuWidth;
-            flyout.OverlayDismissEventPassThrough = isDesktop;
-        }
-        if (desktop == isDesktop && phone == isPhone)
-            return;
-        CloseMenus();
-        if (desktop != isDesktop)
-        {
-            (desktop ? TopFullHost : TopPopupHost).Content = null;
-            (isDesktop ? TopFullHost : TopPopupHost).Content = TopFullTools;
-        }
-        desktop = isDesktop;
-        phone = isPhone;
-        TopTouchStrip.IsVisible = !desktop;
-        TopFullTools.Classes.Set("touch-tools", !desktop);
-        foreach (var button in commands)
-            button.Classes.Set("tall", !desktop);
-        foreach (var menu in menus)
-            menu.Classes.Set("tall", !desktop);
-        RefreshTouchLabels();
-    }
-
-    internal void CloseMenus()
-    {
-        for (int i = menus.Length - 1; i >= 0; i--)
-            menus[i].Flyout.Hide();
-        TopToolsPopup.IsOpen = false;
-    }
-
-    private void SetMenuActive(CommandToolButton command, bool active)
-    {
-        if (commandMenus.TryGetValue(command, out var menu))
-            menu.SetActive(active);
-    }
-
-    internal void RefreshTouchLabels()
-    {
-        if (desktop)
-            return;
-        TopTouchStrip.Children.Clear();
-        if (isCam)
-        {
-            AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath").Classes.Add("primary");
-            AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");
-            if (!phone)
-            {
-                AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
-                AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
-            }
-            AddTouchCommand(btnSimulation, "Simulation", "simulation");
-        }
-        else
-        {
-            AddTouchCommand(btnLine, "Line", "line");
-            AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
-            AddTouchCommand(btnCircle, "Circle", "circle");
-            if (!phone)
-            {
-                AddTouchMenu(TopArc, "Arc", "arc");
-                AddTouchCommand(btnTrim, "Trim", "trim");
-            }
-        }
-        var allTools = AddTouchButton("TopAllTools", "setting");
-        allTools.Click += (_, _) =>
-        {
-            bool open = !TopToolsPopup.IsOpen;
             CloseMenus();
-            TopToolsPopup.IsOpen = open;
-        };
-    }
+            if (desktop != isDesktop)
+            {
+                (desktop ? TopFullHost : TopPopupHost).Content = null;
+                (isDesktop ? TopFullHost : TopPopupHost).Content = TopFullTools;
+            }
+            desktop = isDesktop;
+            phone = isPhone;
+            TopTouchStrip.IsVisible = !desktop;
+            TopFullTools.Classes.Set("touch-tools", !desktop);
+            foreach (CommandToolButton button in commands)
+            {
+                button.Classes.Set("tall", !desktop);
+            }
 
-    private CommandToolButton AddTouchCommand(CommandToolButton command, string label, string icon)
-    {
-        var shortcut = AddTouchButton(label, icon);
-        shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = command });
-        shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(ToggleButton.IsChecked))
-        {
-            Source = command,
-            Mode = BindingMode.OneWay
-        });
-        shortcut.Click += (_, _) => command.InvokeClick();
-        return shortcut;
-    }
+            foreach (CommandToolButton menu in menus)
+            {
+                menu.Classes.Set("tall", !desktop);
+            }
 
-    private void AddTouchMenu(CommandToolButton menu, string label, string icon)
-    {
-        var shortcut = AddTouchButton(label, icon);
-        shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = menu });
-        shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(CommandToolButton.IsActive))
-        {
-            Source = menu,
-            Mode = BindingMode.OneWay
-        });
-        shortcut.Click += (_, _) =>
-        {
-            bool open = !menu.Flyout.IsOpen;
-            CloseMenus();
-            if (open)
-                menu.Flyout.ShowAt(shortcut);
-        };
-    }
+            RefreshTouchLabels();
+        }
 
-    private CommandToolButton AddTouchButton(string label, string icon)
-    {
-        string header = Resources.TryGetResource(label, ActualThemeVariant, out var resource)
-            ? resource as string ?? label
-            : label;
-        var button = new CommandToolButton
+        internal void CloseMenus()
         {
-            Header = header,
-            IconName = icon,
-            Classes = { "bottom-command" },
-            IsMomentary = true
-        };
-        AutomationProperties.SetName(button, header);
-        AutomationProperties.SetAutomationId(button, label + "Shortcut");
-        ToolTip.SetTip(button, header);
-        TopTouchStrip.Children.Add(button);
-        return button;
+            for (int i = menus.Length - 1; i >= 0; i--)
+            {
+                menus[i].Flyout.Hide();
+            }
+
+            TopToolsPopup.IsOpen = false;
+        }
+
+        private void SetMenuActive(CommandToolButton command, bool active)
+        {
+            if (commandMenus.TryGetValue(command, out CommandToolButton menu))
+            {
+                menu.SetActive(active);
+            }
+        }
+
+        internal void RefreshTouchLabels()
+        {
+            if (desktop)
+            {
+                return;
+            }
+
+            TopTouchStrip.Children.Clear();
+            if (isCam)
+            {
+                AddTouchCommand(btnAutoToolPah, "TopCutPathGroup", "auto-toolpath").Classes.Add("primary");
+                AddTouchMenu(btnCommonCuts, "TopCommon", "commoncutbyselection");
+                if (!phone)
+                {
+                    AddTouchMenu(btnConnectPart, "TopConnect", "connect-parts-automatically");
+                    AddTouchMenu(btnMicroJoints, "TopMicro", "micro-joint");
+                }
+                AddTouchCommand(btnSimulation, "Simulation", "simulation");
+            }
+            else
+            {
+                AddTouchCommand(btnLine, "Line", "line");
+                AddTouchCommand(btnRectangle, "Rectangle", "rectangle");
+                AddTouchCommand(btnCircle, "Circle", "circle");
+                if (!phone)
+                {
+                    AddTouchMenu(TopArc, "Arc", "arc");
+                    AddTouchCommand(btnTrim, "Trim", "trim");
+                }
+            }
+            CommandToolButton allTools = AddTouchButton("TopAllTools", "setting");
+            allTools.Click += (_, _) =>
+            {
+                bool open = !TopToolsPopup.IsOpen;
+                CloseMenus();
+                TopToolsPopup.IsOpen = open;
+            };
+        }
+
+        private CommandToolButton AddTouchCommand(CommandToolButton command, string label, string icon)
+        {
+            CommandToolButton shortcut = AddTouchButton(label, icon);
+            shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = command });
+            shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(ToggleButton.IsChecked))
+            {
+                Source = command,
+                Mode = BindingMode.OneWay
+            });
+            shortcut.Click += (_, _) => command.InvokeClick();
+            return shortcut;
+        }
+
+        private void AddTouchMenu(CommandToolButton menu, string label, string icon)
+        {
+            CommandToolButton shortcut = AddTouchButton(label, icon);
+            shortcut.Bind(IsEnabledProperty, new Binding(nameof(IsEnabled)) { Source = menu });
+            shortcut.Bind(ToggleButton.IsCheckedProperty, new Binding(nameof(CommandToolButton.IsActive))
+            {
+                Source = menu,
+                Mode = BindingMode.OneWay
+            });
+            shortcut.Click += (_, _) =>
+            {
+                bool open = !menu.Flyout.IsOpen;
+                CloseMenus();
+                if (open)
+                {
+                    menu.Flyout.ShowAt(shortcut);
+                }
+            };
+        }
+
+        private CommandToolButton AddTouchButton(string label, string icon)
+        {
+            string header = Resources.TryGetResource(label, ActualThemeVariant, out object resource)
+                ? resource as string ?? label
+                : label;
+            CommandToolButton button = new()
+            {
+                Header = header,
+                IconName = icon,
+                Classes = { "bottom-command" },
+                IsMomentary = true
+            };
+            AutomationProperties.SetName(button, header);
+            AutomationProperties.SetAutomationId(button, label + "Shortcut");
+            ToolTip.SetTip(button, header);
+            TopTouchStrip.Children.Add(button);
+            return button;
+        }
     }
 }

@@ -5,90 +5,95 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Controls.NumericTextBox;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class UcMarkingOptionWindow : Window
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public bool Accepted { get; private set; }
-	public MarkingOptions SelectedMarkingOption { get; private set; }
-	public MarkingOptionValueModel MarkingOptionsValue { get; }
-	public double SelectedMarkingValue { get; private set; }
-	public bool IsOverWrite { get; set; }
-	public string CurrentUnitType { get; }
-	public OperationType CurrentOperationType { get; private set; }
-	public bool IsTurkishLayout { get; }
+    public partial class UcMarkingOptionWindow : Window
+    {
+        public bool Accepted { get; private set; }
+        public MarkingOptions SelectedMarkingOption { get; private set; }
+        public MarkingOptionValueModel MarkingOptionsValue { get; }
+        public double SelectedMarkingValue { get; private set; }
+        public bool IsOverWrite { get; set; }
+        public string CurrentUnitType { get; }
+        public OperationType CurrentOperationType { get; private set; }
+        public bool IsTurkishLayout { get; }
 
-	public UcMarkingOptionWindow()
-	{
-		var configuration = Configuration.GetConfiguration();
-		IsTurkishLayout = configuration.CurrentLanguage == CommonEnums.eLanguare.Turkey;
-		CurrentUnitType = configuration.MeasurementUnit.ToString();
-		MarkingOptionsValue = new MarkingOptionValueModel(configuration.MarkigOptionValueSetting);
-		InitializeComponent();
-		FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-		DataContext = this;
-		DialogHelper.ApplyDialogResources(this, "ucmarkingoptionwindow");
-	}
+        public UcMarkingOptionWindow()
+        {
+            Configuration configuration = Configuration.GetConfiguration();
+            IsTurkishLayout = configuration.CurrentLanguage == CommonEnums.eLanguare.Turkey;
+            CurrentUnitType = configuration.MeasurementUnit.ToString();
+            MarkingOptionsValue = new MarkingOptionValueModel(configuration.MarkigOptionValueSetting);
+            InitializeComponent();
+            FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+            DataContext = this;
+            DialogHelper.ApplyDialogResources(this, "ucmarkingoptionwindow");
+        }
 
-	private void UcMarkingOptionWindow_OnLoaded(object sender, RoutedEventArgs e) => RbtMarkDrilling.IsChecked = true;
+        private void UcMarkingOptionWindow_OnLoaded(object sender, RoutedEventArgs e) => RbtMarkDrilling.IsChecked = true;
 
-	private void MarkingOption_Checked(object sender, RoutedEventArgs e)
-	{
-		if (sender is RadioButton { IsChecked: true, Tag: MarkingOptions option })
-			SelectedMarkingOption = option;
-	}
+        private void MarkingOption_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is RadioButton { IsChecked: true, Tag: MarkingOptions option })
+            {
+                SelectedMarkingOption = option;
+            }
+        }
 
-	private void Apply_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Apply);
+        private void Apply_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Apply);
 
-	private void Revert_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Revert);
+        private void Revert_Click(object sender, RoutedEventArgs e) => Complete(OperationType.Revert);
 
-	private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
+        private void btnCancel_Click(object sender, RoutedEventArgs e) => Close();
 
-	private void Complete(OperationType operation)
-	{
-		if (!TryReadValues())
-			return;
+        private void Complete(OperationType operation)
+        {
+            if (!TryReadValues())
+            {
+                return;
+            }
 
-		try
-		{
-			var settings = MarkingOptionsValue.GetConfigurableValue();
-			SelectedMarkingValue = SelectedMarkingOption switch
-			{
-				MarkingOptions.MarkDrillingPoint => settings.MarkDrillingPoint,
-				MarkingOptions.PierceDrillingPoint => settings.PierceDrillingPoint,
-				MarkingOptions.MarkCirclePoint => settings.MarkCirclePoint,
-				MarkingOptions.MarkCenterCross => settings.MarkCenterCross,
-				_ => throw new ArgumentOutOfRangeException(nameof(SelectedMarkingOption))
-			};
-			var configuration = Configuration.GetConfiguration();
-			configuration.MarkigOptionValueSetting = settings;
-			Configuration.Save(configuration);
-			Configuration.ReadAndUpdateLastJobConfig();
-			CurrentOperationType = operation;
-			Accepted = true;
-		}
-		catch (Exception exception)
-		{
-			ExceptionHelper.LogError(exception);
-		}
-		Close();
-	}
+            try
+            {
+                MarkigOptionSettingValue settings = MarkingOptionsValue.GetConfigurableValue();
+                SelectedMarkingValue = SelectedMarkingOption switch
+                {
+                    MarkingOptions.MarkDrillingPoint => settings.MarkDrillingPoint,
+                    MarkingOptions.PierceDrillingPoint => settings.PierceDrillingPoint,
+                    MarkingOptions.MarkCirclePoint => settings.MarkCirclePoint,
+                    MarkingOptions.MarkCenterCross => settings.MarkCenterCross,
+                    _ => throw new ArgumentOutOfRangeException(nameof(SelectedMarkingOption))
+                };
+                Configuration configuration = Configuration.GetConfiguration();
+                configuration.MarkigOptionValueSetting = settings;
+                Configuration.Save(configuration);
+                Configuration.ReadAndUpdateLastJobConfig();
+                CurrentOperationType = operation;
+                Accepted = true;
+            }
+            catch (Exception exception)
+            {
+                ExceptionHelper.LogError(exception);
+            }
+            Close();
+        }
 
-	private bool TryReadValues()
-	{
-		foreach (var input in new[] { TbMarkDrilling, TbPierceDrilling, TbMarkCircle, TbMarkCenterCross })
-		{
-			if (!MarkingCustomTextBox.IsValidValue(input.Text, input.UnitType))
-			{
-				DialogHelper.ReportInvalidNumber(input);
-				return false;
-			}
-		}
+        private bool TryReadValues()
+        {
+            foreach (MarkingCustomTextBox input in new[] { TbMarkDrilling, TbPierceDrilling, TbMarkCircle, TbMarkCenterCross })
+            {
+                if (!MarkingCustomTextBox.IsValidValue(input.Text, input.UnitType))
+                {
+                    DialogHelper.ReportInvalidNumber(input);
+                    return false;
+                }
+            }
 
-		MarkingOptionsValue.MarkDrillingPoint = TbMarkDrilling.Text;
-		MarkingOptionsValue.PierceDrillingPoint = TbPierceDrilling.Text;
-		MarkingOptionsValue.MarkCirclePoint = TbMarkCircle.Text;
-		MarkingOptionsValue.MarkCenterCross = TbMarkCenterCross.Text;
-		return true;
-	}
+            MarkingOptionsValue.MarkDrillingPoint = TbMarkDrilling.Text;
+            MarkingOptionsValue.PierceDrillingPoint = TbPierceDrilling.Text;
+            MarkingOptionsValue.MarkCirclePoint = TbMarkCircle.Text;
+            MarkingOptionsValue.MarkCenterCross = TbMarkCenterCross.Text;
+            return true;
+        }
+    }
 }

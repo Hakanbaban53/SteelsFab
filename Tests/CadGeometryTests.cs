@@ -15,636 +15,654 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using SplineEntity = netDxf.Entities.Spline;
 using Xunit;
+using System.Runtime.Serialization.Formatters.Binary;
+using NetTopologySuite.Geometries.Prepared;
 
-namespace SteelsCAM.Tests;
-
-public sealed class CadGeometryTests
+namespace SteelsCAM.Tests
 {
-    [Fact]
-    public void LineMeasurementsUseTheSameLengthAndAngleSource()
+    public sealed class CadGeometryTests
     {
-        var line = LineTool.GetLine(new LineParameter(new UnitPoint(341, 655), new UnitPoint(1416, 710)));
-
-        Assert.Equal(1076.406, line.LineParam.Length, 3);
-        Assert.Equal(2.929, line.LineParam.Angle, 3);
-        var info = line.GetInfoAsString();
-        Assert.Contains(line.LineParam.Length.ToString("0.000", Thread.CurrentThread.CurrentUICulture), info);
-        Assert.Contains(line.LineParam.Angle.ToString("0.000", Thread.CurrentThread.CurrentUICulture), info);
-    }
-
-    [Fact]
-    public void BezierEnvelopeFallsBackToItsBoundingRectangle()
-    {
-        var curve = BezierCurve.GetBezierCurve(new BezierCurveParameter(
-            new UnitPoint(10, 20),
-            new UnitPoint(40, 5),
-            new UnitPoint(70, 60),
-            new UnitPoint(100, 30)));
-
-        var envelope = curve.GetEnvelope();
-
-        Assert.Equal(10, envelope.X1);
-        Assert.Equal(5, envelope.Y1);
-        Assert.Equal(100, envelope.X2);
-        Assert.Equal(60, envelope.Y2);
-    }
-
-	[Fact]
-	public void OpenOrDegeneratePolylineHasAFiniteCenterOfGravity()
-	{
-		var polyline = PolyLineTool.GetPolyLine(new[]
-		{
-			new UnitPoint(10, 20),
-			new UnitPoint(40, 20)
-		});
-
-		var center = polyline.CenterOfGravity();
-
-		Assert.Equal(new UnitPoint(25, 20), center);
-		Assert.True(double.IsFinite(center.XWhole));
-		Assert.True(double.IsFinite(center.YWhole));
-	}
-
-	[Fact]
-	public void EmptyPolylineAndSplineReturnSafeBounds()
-	{
-		var polyline = PolyLineTool.GetPolyLine(Array.Empty<UnitPoint>());
-		var splineParameter = new SplineParameter([], [], 3, 1e-10, 1e-10, []);
-		var spline = SplineTool.GetSpline(splineParameter);
-
-		Assert.Equal(UnitPoint.Empty, polyline.GetCenterPoint());
-		Assert.Equal(UnitPoint.Empty, polyline.Minimum());
-		Assert.Equal(UnitPoint.Empty, polyline.Maximum());
-		Assert.Equal(UnitPoint.Empty, spline.GetCenterPoint());
-		Assert.Equal(UnitPoint.Empty, spline.Minimum());
-		Assert.Equal(UnitPoint.Empty, spline.Maximum());
-		Assert.False(string.IsNullOrWhiteSpace(spline.GetInfoAsString()));
-	}
-
-	[Fact]
-	public void SplineAndExtendedLineExposeSafeInteractionGeometry()
-	{
-		var spline = SplineTool.GetSpline(new SplineParameter([],
-			[], 3, 1e-10, 1e-10, []));
-		Assert.Equal(UnitPoint.Empty, spline.GetNearestPointOnShape(new UnitPoint(10, 10), CommonEnums.eNearestPointType.NearestMidPoint));
-
-		var line = LineToolExtended.GetLine(new LineExtendedParameter(new UnitPoint(4, 9), new UnitPoint(-2, 3)));
-		Assert.Equal(new UnitPoint(-2, 3), line.Minimum());
-		Assert.Equal(new UnitPoint(4, 9), line.Maximum());
-		Assert.Single(line.GetEndPointsInfo());
-	}
-
-	[Fact]
-	public void ZeroSweepArcsProduceFinitePreviewPoints()
-	{
-		var arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 10, 0, 0));
-		var points = arc.GetPolylinePoints(isAllPoints: true);
-
-		Assert.NotEmpty(points);
-		Assert.All(points, point =>
-		{
-			Assert.True(double.IsFinite(point.XWhole));
-			Assert.True(double.IsFinite(point.YWhole));
-		});
-	}
-
-	[Fact]
-	public void BezierCurvesExposeSafeSampledGeometryForSelectionAndExport()
-	{
-		var curve = BezierCurve.GetBezierCurve(new BezierCurveParameter(
-			new UnitPoint(0, 0), new UnitPoint(0, 10), new UnitPoint(10, 10), new UnitPoint(10, 0)));
-
-		UnitPoint[] sampled = curve.GetPolylinePoints(isAllPoints: false);
-		Assert.Equal(65, sampled.Length);
-		Assert.Equal(new UnitPoint(0, 0), sampled[0]);
-		Assert.Equal(new UnitPoint(10, 0), sampled[^1]);
-		Assert.Equal(new UnitPoint(5, 7.5), curve.GetCenterPoint());
-		Assert.Equal(new UnitPoint(0, 0), curve.Minimum());
-		Assert.Equal(new UnitPoint(10, 7.5), curve.Maximum());
-		Assert.IsType<SplineEntity>(curve.GetNetDXFEntity());
-		var legacy = Assert.IsType<DXFLibrary.SpLine>(curve.GetDXFEntity());
-		Assert.Equal(4, legacy.ControlPoints.Count);
-		var reopened = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(legacy));
-		Assert.Equal(curve.BezierCurveParam.Points, reopened.SplineParam.ControlPoints.ToArray());
-		Assert.Equal(curve.GetInfoAsString(), curve.Clone().GetInfoAsString());
-	}
-
-	[Fact]
-	public void EmptyPolyBezierHasSafeBoundsAndEndpoints()
-	{
-		var curve = PolyBezierCurve.GetPolyBezierCurve(Array.Empty<UnitPoint>());
-
-		Assert.Empty(curve.GetEndPointsInfo());
-		Assert.Empty(curve.GetPolylinePoints(isAllPoints: false));
-		Assert.Equal(UnitPoint.Empty, curve.GetCenterPoint());
-		Assert.Equal(UnitPoint.Empty, curve.Minimum());
-		Assert.Equal(UnitPoint.Empty, curve.Maximum());
-	}
-
-	[Fact]
-	public void HighDegreePolyBezierFallsBackToAValidPolylineExport()
-	{
-		var controls = Enumerable.Range(0, 12).Select(index => new UnitPoint(index, index % 3)).ToArray();
-		var curve = PolyBezierCurve.GetPolyBezierCurve(controls);
-
-		Assert.IsType<DXFLibrary.PolyLine>(curve.GetDXFEntity());
-		Assert.IsType<netDxf.Entities.Polyline3D>(curve.GetNetDXFEntity());
-	}
-
-	[Fact]
-	public void DimensionToolsHaveSafeCompletionAndCloneBehavior()
-	{
-		var dimension = new DimensionTool();
-		Assert.Equal(3, dimension.MaxDrawingPoints);
-		Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, dimension.GetMouseDownDrawingStatus());
-
-		var composite = new CompositeDimensionTool();
-		Assert.Equal(1, composite.MaxDrawingPoints);
-		Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, composite.GetMouseDownDrawingStatus());
-	}
-
-	[Fact]
-	public void CompositeShapeParametersCloneTheirChildrenWithoutSharingState()
-	{
-		var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
-		var joined = new JointToolParameter { DrawingObjects = [line] };
-		var joinedClone = Assert.IsType<JointToolParameter>(joined.CloneParameter());
-		Assert.Single(joinedClone.DrawingObjects);
-		Assert.NotSame(line, joinedClone.DrawingObjects[0]);
-
-		var closed = new CloseShapeParameter(line);
-		var closedClone = Assert.IsType<CloseShapeParameter>(closed.CloneParameter());
-		Assert.Single(closedClone.DrawingObjects);
-		Assert.NotSame(line, closedClone.DrawingObjects[0]);
-	}
-
-	[Fact]
-	public void CompositeShapesExposeChildEndpointsAndNearestPoint()
-	{
-		var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
-		var joined = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = [line] });
-		Assert.Single(joined.GetEndPointsInfo());
-		Assert.Equal(new UnitPoint(5, 0), joined.GetNearestPointOnShape(new UnitPoint(5, 4), CommonEnums.eNearestPointType.NearestMidPoint));
-
-		var closed = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
-		Assert.Single(closed.GetEndPointsInfo());
-	}
-
-	[Fact]
-	public void GuideShapesExposeGeneratedGeometrySafely()
-	{
-		var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(100, 0)));
-		var guide = GuideTool.GetGuide(new GuideParameter(
-			line,
-			CommonEnums.GuideType.CommonCutLeadGuide,
-			CommonCutLeadGuideArrowDirections.MidPointToEndPoint));
-
-		Assert.Equal(-1, guide.MaxDrawingPoints);
-		Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, guide.GetMouseDownDrawingStatus());
-		Assert.NotEmpty(guide.GetPolylinePoints(isAllPoints: false));
-		Assert.NotEmpty(guide.GetEndPointsInfo());
-		Assert.Equal(guide.GetInfoAsString(), guide.Clone().GetInfoAsString());
-		Assert.False(guide.GetNearestPointOnShape(new UnitPoint(50, 5), CommonEnums.eNearestPointType.NearestMidPoint).IsEmpty);
-		Assert.NotNull(guide.GetEnvelope());
-	}
-
-	[Fact]
-	public void CompositeParametersCanReverseTheirGeometryOrder()
-	{
-		var first = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
-		var second = LineTool.GetLine(new LineParameter(new UnitPoint(10, 0), new UnitPoint(20, 0)));
-		var insert = new InsertParameter(0, 0, [first, second], moveObjects: false);
-		insert.ChangeParameterOrder();
-		Assert.Equal(new UnitPoint(20, 0), insert.InsertObjects[0].ShapeParam.Points[0]);
-
-		var dimension = new DimensionParameter
-		{
-			DimensionReferencePoint1 = new UnitPoint(0, 0),
-			DimensionReferencePoint2 = new UnitPoint(10, 0),
-			DimensionObjects = [first]
-		};
-		dimension.ChangeParameterOrder();
-		Assert.Equal(new UnitPoint(10, 0), dimension.DimensionReferencePoint1);
-		Assert.Equal(new UnitPoint(0, 0), dimension.DimensionReferencePoint2);
-	}
-
-	[Fact]
-	public void TextMarksExposeSafeSelectionGeometryAndCloneInput()
-	{
-		var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
-		var closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
-		var input = new RemnantTextInputParam { Text = "MARK", TextWidth = 12.5 };
-		var mark = TextMarkTool.GetTextmarkShape(new TextMarkParameters([closeShape], input, new UnitPoint(0, 0)));
-
-		Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, mark.GetMouseDownDrawingStatus());
-		Assert.Single(mark.GetEndPointsInfo());
-		Assert.NotEmpty(mark.GetPolylinePoints(isAllPoints: false));
-		Assert.Equal("MARK", mark.GetInfoAsString());
-		Assert.False(mark.GetNearestPointOnShape(new UnitPoint(5, 2), CommonEnums.eNearestPointType.NearestMidPoint).IsEmpty);
-		Assert.NotNull(mark.GetEnvelope());
-
-		var clone = Assert.IsType<TextMarkTool>(mark.Clone());
-		Assert.NotSame(mark.TextMarkToolParam.TextInputParameter, clone.TextMarkToolParam.TextInputParameter);
-		Assert.Equal(12.5, clone.TextMarkToolParam.TextInputParameter.TextWidth);
-	}
-
-	[Fact]
-	public void CamShapeCenterAndImageInteractionContractsAreSafe()
-	{
-		var line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
-		var closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
-		var camShape = CAMShapeTool.CreateDirectCAMShape(closeShape);
-		Assert.False(camShape.GetCenterPoint().IsEmpty);
-		Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, camShape.GetMouseDownDrawingStatus());
-	}
-
-	[Fact]
-	public void NestingKeepsDegenerateCamShapeWhenOrientedBoundsAreUnavailable()
-	{
-		var point = PointTool.GetPoint(new PointParameter(new UnitPoint(0, 0)));
-		var closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(point));
-		var camShape = CAMShapeTool.CreateDirectCAMShape(closeShape);
-
-		var result = NestingHelper.GetBestRotation(camShape, 1, 1);
-
-		Assert.NotNull(result);
-		Assert.Equal(camShape.BoundingBox, result.BoundingBox);
-	}
-
-	[Fact]
-	public void ClosedShapesExportAsClosedPolylines()
-	{
-		var rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), 40, 20));
-		var closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(rectangle));
-
-		Assert.IsType<DXFLibrary.PolyLine>(closeShape.GetDXFEntity());
-		Assert.IsType<netDxf.Entities.Polyline2D>(closeShape.GetNetDXFEntity());
-	}
-
-	[Fact]
-	public void ClosedShapesExposeSafeEndpointSegments()
-	{
-		var rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), 40, 20));
-		var polygonPoints = new[]
-		{
-			new UnitPoint(10, 0),
-			new UnitPoint(0, 10),
-			new UnitPoint(-10, 0),
-			new UnitPoint(0, -10),
-			new UnitPoint(0, 0)
-		};
-		var polygon = PolygonTool.GetPolygon(new PolygonParameter(polygonPoints, new UnitPoint(0, 0), 10, 4, 0));
-
-		Assert.Equal(4, rectangle.GetEndPointsInfo().Count);
-		Assert.Equal(4, polygon.GetEndPointsInfo().Count);
-		Assert.Empty(CircleTool.GetCircle(new CircleParameter(new UnitPoint(0, 0), 10)).GetEndPointsInfo());
-		Assert.Empty(PointTool.GetPoint(new PointParameter(new UnitPoint(0, 0))).GetEndPointsInfo());
-	}
-
-	[Fact]
-	public void OpenEllipseAndCompositeSlotsExposeTheirEndpoints()
-	{
-		var ellipse = EllipseTool.GetEllipse(new EllipseParameter(new UnitPoint(0, 0), 20, 10, 0, 0, Math.PI / 2));
-		var radiusSlot = RadiusSlotTool.GetRadiusSlot(new RadiusSlotParameter(new UnitPoint(0, 0), 20, 10, 0, 90));
-		var oval = OvalTool.GetOval(new OvalParameter(new UnitPoint(0, 0), 40, 10, 0));
-
-		Assert.Single(ellipse.GetEndPointsInfo());
-		Assert.Equal(4, radiusSlot.GetEndPointsInfo().Count);
-		Assert.Equal(4, oval.GetEndPointsInfo().Count);
-		Assert.NotNull(oval.GetNetDXFEntity());
-		Assert.NotNull(radiusSlot.GetNetDXFEntity());
-	}
-
-	[Fact]
-	public void InsertBoundsUseMaximumCoordinatesAndBoundingCenter()
-	{
-		var objects = new List<IDrawObject>
-		{
-			LineTool.GetLine(new LineParameter(new UnitPoint(10, 20), new UnitPoint(30, 40))),
-			LineTool.GetLine(new LineParameter(new UnitPoint(-5, 15), new UnitPoint(5, 25)))
-		};
-		var insert = InsertTool.GetInsert(new InsertParameter(0, 0, objects, moveObjects: false));
-
-		Assert.Equal(new UnitPoint(-5, 15), insert.Minimum());
-		Assert.Equal(new UnitPoint(30, 40), insert.Maximum());
-		Assert.Equal(new UnitPoint(12.5, 27.5), insert.GetCenterPoint());
-		Assert.Equal(2, insert.GetEndPointsInfo().Count);
-		Assert.Equal(new UnitPoint(20, 30), insert.GetNearestPointOnShape(new UnitPoint(29, 41), CommonEnums.eNearestPointType.NearestMidPoint));
-		Assert.NotEmpty(insert.GetPolylinePoints(isAllPoints: true));
-	}
-
-    [Fact]
-    public void CamReportLabelChecksThePartAndItsHolesWithoutACanvas()
-    {
-        var center = new UnitPoint(0, 0);
-        var part = new CAMShapeTool
+        [Fact]
+        public void LineMeasurementsUseTheSameLengthAndAngleSource()
         {
-            ShapeParam = new CAMShapeParameter
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(341, 655), new UnitPoint(1416, 710)));
+
+            Assert.Equal(1076.406, line.LineParam.Length, 3);
+            Assert.Equal(2.929, line.LineParam.Angle, 3);
+            string info = line.GetInfoAsString();
+            Assert.Contains(line.LineParam.Length.ToString("0.000", Thread.CurrentThread.CurrentUICulture), info);
+            Assert.Contains(line.LineParam.Angle.ToString("0.000", Thread.CurrentThread.CurrentUICulture), info);
+        }
+
+        [Fact]
+        public void ErrorToolGeometryQueriesReturnSafeValues()
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(20, 10)));
+            ErrorTool error = new(new ErrorParameter([line], [line]), ErrorToolType.Intersection);
+
+            Assert.Equal(0, error.MaxDrawingPoints);
+            Assert.Empty(error.GetEndPointsInfo());
+            Assert.Equal(new UnitPoint(0, 0), error.Minimum());
+            Assert.Equal(new UnitPoint(20, 10), error.Maximum());
+            Assert.Equal(new UnitPoint(10, 5), error.GetCenterPoint());
+            Assert.Equal(new UnitPoint(0, 0), error.GetNearestPointOnShape(new UnitPoint(-1, -1), CommonEnums.eNearestPointType.NearestMidPoint));
+            Assert.Equal(string.Empty, error.GetInfoAsString());
+        }
+
+        [Fact]
+        public void BezierEnvelopeFallsBackToItsBoundingRectangle()
+        {
+            BezierCurve curve = BezierCurve.GetBezierCurve(new BezierCurveParameter(
+                new UnitPoint(10, 20),
+                new UnitPoint(40, 5),
+                new UnitPoint(70, 60),
+                new UnitPoint(100, 30)));
+
+            Envelope envelope = curve.GetEnvelope();
+
+            Assert.Equal(10, envelope.X1);
+            Assert.Equal(5, envelope.Y1);
+            Assert.Equal(100, envelope.X2);
+            Assert.Equal(60, envelope.Y2);
+        }
+
+        [Fact]
+        public void OpenOrDegeneratePolylineHasAFiniteCenterOfGravity()
+        {
+            PolyLineTool polyline = PolyLineTool.GetPolyLine(new[]
             {
-                ClosedShapeOuterLayer = CloseShapeTool.CreateCloseShapeFromDrawObject(CircleTool.GetCircle(new CircleParameter(center, 20))),
-                ClosedShapeInnerObjects = [CloseShapeTool.CreateCloseShapeFromDrawObject(CircleTool.GetCircle(new CircleParameter(center, 5)))]
-            }
-        };
+                new UnitPoint(10, 20),
+                new UnitPoint(40, 20)
+            });
 
-        Assert.True(part.ContainsMaterialPoint(new UnitPoint(10, 0)));
-        Assert.False(part.ContainsMaterialPoint(center));
-        Assert.False(part.ContainsMaterialPoint(new UnitPoint(25, 0)));
-    }
+            UnitPoint center = polyline.CenterOfGravity();
 
-    [Fact]
-    public void CamTransferChecksClosurePositionAndOperationRoles()
-    {
-        static LineTool Line(double x1, double y1, double x2, double y2) =>
-            LineTool.GetLine(new LineParameter(new UnitPoint(x1, y1), new UnitPoint(x2, y2)));
+            Assert.Equal(new UnitPoint(25, 20), center);
+            Assert.True(double.IsFinite(center.XWhole));
+            Assert.True(double.IsFinite(center.YWhole));
+        }
 
-        var mark = Line(31, 31, 52, 31);
-        mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-        var hole = CircleTool.GetCircle(new CircleParameter(new UnitPoint(15, 15), 5));
-        List<IDrawObject> source =
-        [
-            Line(0, 0, 200, 0), Line(200, 0, 200, 100), Line(200, 100, 0, 100), Line(0, 100, 0, 0),
-            hole, mark
-        ];
-        var validated = PartTransferGeometry.Check(source);
-        Assert.NotNull(validated);
+        [Fact]
+        public void EmptyPolylineAndSplineReturnSafeBounds()
+        {
+            PolyLineTool polyline = PolyLineTool.GetPolyLine(Array.Empty<UnitPoint>());
+            SplineParameter splineParameter = new([], [], 3, 1e-10, 1e-10, []);
+            SplineTool spline = SplineTool.GetSpline(splineParameter);
 
-        var part = new CAMShapeTool(source.CloneWithSameId());
-        Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
-        Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
-        Assert.Single(part.CAMShapeParam.MarkingShapes);
-        Assert.True(validated.Matches([part], 0.1));
+            Assert.Equal(UnitPoint.Empty, polyline.GetCenterPoint());
+            Assert.Equal(UnitPoint.Empty, polyline.Minimum());
+            Assert.Equal(UnitPoint.Empty, polyline.Maximum());
+            Assert.Equal(UnitPoint.Empty, spline.GetCenterPoint());
+            Assert.Equal(UnitPoint.Empty, spline.Minimum());
+            Assert.Equal(UnitPoint.Empty, spline.Maximum());
+            Assert.False(string.IsNullOrWhiteSpace(spline.GetInfoAsString()));
+        }
 
-        var markInPart = Assert.Single(Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects);
-        part.CAMShapeParam.OpenShapes.Add(Assert.Single(part.CAMShapeParam.MarkingShapes));
-        part.CAMShapeParam.MarkingShapes.Clear();
-        Assert.False(validated.Matches([part], 0.1));
-        part.CAMShapeParam.MarkingShapes.Add(Assert.Single(part.CAMShapeParam.OpenShapes));
-        part.CAMShapeParam.OpenShapes.Clear();
-        Assert.Same(markInPart, Assert.Single(Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects));
-        Assert.True(validated.Matches([part], 0.1));
+        [Fact]
+        public void SplineAndExtendedLineExposeSafeInteractionGeometry()
+        {
+            SplineTool spline = SplineTool.GetSpline(new SplineParameter([],
+                [], 3, 1e-10, 1e-10, []));
+            Assert.Equal(UnitPoint.Empty, spline.GetNearestPointOnShape(new UnitPoint(10, 10), CommonEnums.eNearestPointType.NearestMidPoint));
 
-        var holeInPart = Assert.Single(Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects).CloseShapeParam.DrawingObjects);
-        holeInPart.Move(new UnitPoint(3, 0));
-        Assert.False(validated.Matches([part], 0.1));
-        Assert.Null(PartTransferGeometry.Check([Line(0.09, 0, 200, 0), .. source.Skip(1)]));
-    }
+            LineToolExtended line = LineToolExtended.GetLine(new LineExtendedParameter(new UnitPoint(4, 9), new UnitPoint(-2, 3)));
+            Assert.Equal(new UnitPoint(-2, 3), line.Minimum());
+            Assert.Equal(new UnitPoint(4, 9), line.Maximum());
+            Assert.Single(line.GetEndPointsInfo());
+        }
 
-    [Fact]
-    public void CamTransferRetainsMarkingInsideNestedInserts()
-    {
-        var mark = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(20, 10)));
-        mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
-        var inner = InsertTool.GetInsert(new InsertParameter(0, 0, [mark], moveObjects: false));
-        var outer = InsertTool.GetInsert(new InsertParameter(0, 0, [inner], moveObjects: false));
-        List<IDrawObject> shapes = [outer];
+        [Fact]
+        public void ZeroSweepArcsProduceFinitePreviewPoints()
+        {
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 10, 0, 0));
+            UnitPoint[] points = arc.GetPolylinePoints(isAllPoints: true);
 
-        var expanded = Assert.IsType<LineTool>(Assert.Single(shapes.ExpandInsertsForTransfer()));
-        Assert.Equal(CommonEnums.eOperationMode.Marking, expanded.OperationMode.Mode);
-        Assert.Equal(mark.LineParam.StartPoint, expanded.LineParam.StartPoint);
-        Assert.Equal(mark.LineParam.EndPoint, expanded.LineParam.EndPoint);
-    }
+            Assert.NotEmpty(points);
+            Assert.All(points, point =>
+            {
+                Assert.True(double.IsFinite(point.XWhole));
+                Assert.True(double.IsFinite(point.YWhole));
+            });
+        }
 
-    [Theory]
-    [InlineData(15, true)]
-    [InlineData(5, false)]
-    [InlineData(3, false)]
-    public void CamTransferRejectsCutContoursThatTouchOrCross(double distanceFromEdge, bool expected)
-    {
-        var outer = CircleTool.GetCircle(new CircleParameter(new UnitPoint(50, 50), 50));
-        var inner = CircleTool.GetCircle(new CircleParameter(new UnitPoint(distanceFromEdge, 50), 5));
-        List<IDrawObject> source = [outer, inner];
-        var validated = PartTransferGeometry.Check(source);
-        Assert.NotNull(validated);
+        [Fact]
+        public void BezierCurvesExposeSafeSampledGeometryForSelectionAndExport()
+        {
+            BezierCurve curve = BezierCurve.GetBezierCurve(new BezierCurveParameter(
+                new UnitPoint(0, 0), new UnitPoint(0, 10), new UnitPoint(10, 10), new UnitPoint(10, 0)));
 
-        var part = new CAMShapeTool([outer.Clone()]);
-        part.CAMShapeParam.ClosedShapeInnerObjects.Add(new CAMShapeTool([inner.Clone()]).CAMShapeParam.ClosedShapeOuterLayer);
-        Assert.Equal(expected, validated.Matches([part], 0.1));
-    }
+            UnitPoint[] sampled = curve.GetPolylinePoints(isAllPoints: false);
+            Assert.Equal(65, sampled.Length);
+            Assert.Equal(new UnitPoint(0, 0), sampled[0]);
+            Assert.Equal(new UnitPoint(10, 0), sampled[^1]);
+            Assert.Equal(new UnitPoint(5, 7.5), curve.GetCenterPoint());
+            Assert.Equal(new UnitPoint(0, 0), curve.Minimum());
+            Assert.Equal(new UnitPoint(10, 7.5), curve.Maximum());
+            Assert.IsType<SplineEntity>(curve.GetNetDXFEntity());
+            DXFLibrary.SpLine legacy = Assert.IsType<DXFLibrary.SpLine>(curve.GetDXFEntity());
+            Assert.Equal(4, legacy.ControlPoints.Count);
+            SplineTool reopened = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(legacy));
+            Assert.Equal(curve.BezierCurveParam.Points, reopened.SplineParam.ControlPoints.ToArray());
+            Assert.Equal(curve.GetInfoAsString(), curve.Clone().GetInfoAsString());
+        }
 
-    [Fact]
-    public void PreRenameBinaryDrawingKeepsItsDimensionGeometry()
-    {
-        string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-dimension.bin");
-        var dimension = SerializationHelper.ProtoDeserialize<CompositeDimensionParameter>(path);
+        [Fact]
+        public void EmptyPolyBezierHasSafeBoundsAndEndpoints()
+        {
+            PolyBezierCurve curve = PolyBezierCurve.GetPolyBezierCurve(Array.Empty<UnitPoint>());
 
-        Assert.NotNull(dimension);
-        Assert.Equal("Old drawing measurement", dimension.DimensionText);
-        Assert.Equal(23.75, dimension.MousePoint.XWhole);
-        Assert.Equal(-2.5, dimension.MousePoint.YWhole);
-    }
+            Assert.Empty(curve.GetEndPointsInfo());
+            Assert.Empty(curve.GetPolylinePoints(isAllPoints: false));
+            Assert.Equal(UnitPoint.Empty, curve.GetCenterPoint());
+            Assert.Equal(UnitPoint.Empty, curve.Minimum());
+            Assert.Equal(UnitPoint.Empty, curve.Maximum());
+        }
 
-    [Fact]
-    public void LegacyDrawingFontKeepsItsNameSizeAndStyleWithoutGdi()
-    {
-        // A .NET Framework System.Drawing.Font serialized by the former drawing format.
-        byte[] legacy = Convert.FromBase64String(
-            "AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABNTeXN0ZW0uRHJhd2luZy5Gb250BAAAAAROYW1lBFNpemUFU3R5bGUEVW5pdAEABAQLGFN5c3RlbS5EcmF3aW5nLkZvbnRTdHlsZQIAAAAbU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0AgAAAAIAAAAGAwAAAAVBcmlhbAAASEEF/P///xhTeXN0ZW0uRHJhd2luZy5Gb250U3R5bGUBAAAAB3ZhbHVlX18ACAIAAAADAAAABfv///8bU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0AQAAAAd2YWx1ZV9fAAgCAAAAAwAAAAs=");
+        [Fact]
+        public void HighDegreePolyBezierFallsBackToAValidPolylineExport()
+        {
+            UnitPoint[] controls = Enumerable.Range(0, 12).Select(index => new UnitPoint(index, index % 3)).ToArray();
+            PolyBezierCurve curve = PolyBezierCurve.GetPolyBezierCurve(controls);
 
-        using var stream = new MemoryStream(legacy);
+            Assert.IsType<DXFLibrary.PolyLine>(curve.GetDXFEntity());
+            Assert.IsType<netDxf.Entities.Polyline3D>(curve.GetNetDXFEntity());
+        }
+
+        [Fact]
+        public void DimensionToolsHaveSafeCompletionAndCloneBehavior()
+        {
+            DimensionTool dimension = new();
+            Assert.Equal(3, dimension.MaxDrawingPoints);
+            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, dimension.GetMouseDownDrawingStatus());
+
+            CompositeDimensionTool composite = new();
+            Assert.Equal(1, composite.MaxDrawingPoints);
+            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, composite.GetMouseDownDrawingStatus());
+        }
+
+        [Fact]
+        public void CompositeShapeParametersCloneTheirChildrenWithoutSharingState()
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            JointToolParameter joined = new() { DrawingObjects = [line] };
+            JointToolParameter joinedClone = Assert.IsType<JointToolParameter>(joined.CloneParameter());
+            Assert.Single(joinedClone.DrawingObjects);
+            Assert.NotSame(line, joinedClone.DrawingObjects[0]);
+
+            CloseShapeParameter closed = new(line);
+            CloseShapeParameter closedClone = Assert.IsType<CloseShapeParameter>(closed.CloneParameter());
+            Assert.Single(closedClone.DrawingObjects);
+            Assert.NotSame(line, closedClone.DrawingObjects[0]);
+        }
+
+        [Fact]
+        public void CompositeShapesExposeChildEndpointsAndNearestPoint()
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            JoinTool joined = JoinTool.GetJoinTool(new JointToolParameter { DrawingObjects = [line] });
+            Assert.Single(joined.GetEndPointsInfo());
+            Assert.Equal(new UnitPoint(5, 0), joined.GetNearestPointOnShape(new UnitPoint(5, 4), CommonEnums.eNearestPointType.NearestMidPoint));
+
+            CloseShapeTool closed = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
+            Assert.Single(closed.GetEndPointsInfo());
+        }
+
+        [Fact]
+        public void GuideShapesExposeGeneratedGeometrySafely()
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(100, 0)));
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter(
+                line,
+                CommonEnums.GuideType.CommonCutLeadGuide,
+                CommonCutLeadGuideArrowDirections.MidPointToEndPoint));
+
+            Assert.Equal(-1, guide.MaxDrawingPoints);
+            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, guide.GetMouseDownDrawingStatus());
+            Assert.NotEmpty(guide.GetPolylinePoints(isAllPoints: false));
+            Assert.NotEmpty(guide.GetEndPointsInfo());
+            Assert.Equal(guide.GetInfoAsString(), guide.Clone().GetInfoAsString());
+            Assert.False(guide.GetNearestPointOnShape(new UnitPoint(50, 5), CommonEnums.eNearestPointType.NearestMidPoint).IsEmpty);
+            Assert.NotNull(guide.GetEnvelope());
+        }
+
+        [Fact]
+        public void CompositeParametersCanReverseTheirGeometryOrder()
+        {
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(10, 0), new UnitPoint(20, 0)));
+            InsertParameter insert = new(0, 0, [first, second], moveObjects: false);
+            insert.ChangeParameterOrder();
+            Assert.Equal(new UnitPoint(20, 0), insert.InsertObjects[0].ShapeParam.Points[0]);
+
+            DimensionParameter dimension = new()
+            {
+                DimensionReferencePoint1 = new UnitPoint(0, 0),
+                DimensionReferencePoint2 = new UnitPoint(10, 0),
+                DimensionObjects = [first]
+            };
+            dimension.ChangeParameterOrder();
+            Assert.Equal(new UnitPoint(10, 0), dimension.DimensionReferencePoint1);
+            Assert.Equal(new UnitPoint(0, 0), dimension.DimensionReferencePoint2);
+        }
+
+        [Fact]
+        public void TextMarksExposeSafeSelectionGeometryAndCloneInput()
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            CloseShapeTool closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
+            RemnantTextInputParam input = new() { Text = "MARK", TextWidth = 12.5 };
+            TextMarkTool mark = TextMarkTool.GetTextmarkShape(new TextMarkParameters([closeShape], input, new UnitPoint(0, 0)));
+
+            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, mark.GetMouseDownDrawingStatus());
+            Assert.Single(mark.GetEndPointsInfo());
+            Assert.NotEmpty(mark.GetPolylinePoints(isAllPoints: false));
+            Assert.Equal("MARK", mark.GetInfoAsString());
+            Assert.False(mark.GetNearestPointOnShape(new UnitPoint(5, 2), CommonEnums.eNearestPointType.NearestMidPoint).IsEmpty);
+            Assert.NotNull(mark.GetEnvelope());
+
+            TextMarkTool clone = Assert.IsType<TextMarkTool>(mark.Clone());
+            Assert.NotSame(mark.TextMarkToolParam.TextInputParameter, clone.TextMarkToolParam.TextInputParameter);
+            Assert.Equal(12.5, clone.TextMarkToolParam.TextInputParameter.TextWidth);
+        }
+
+        [Fact]
+        public void CamShapeCenterAndImageInteractionContractsAreSafe()
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            CloseShapeTool closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(line));
+            CAMShapeTool camShape = CAMShapeTool.CreateDirectCAMShape(closeShape);
+            Assert.False(camShape.GetCenterPoint().IsEmpty);
+            Assert.Equal(CommonEnums.eDrawObjectMouseDown.Done, camShape.GetMouseDownDrawingStatus());
+        }
+
+        [Fact]
+        public void NestingKeepsDegenerateCamShapeWhenOrientedBoundsAreUnavailable()
+        {
+            PointTool point = PointTool.GetPoint(new PointParameter(new UnitPoint(0, 0)));
+            CloseShapeTool closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(point));
+            CAMShapeTool camShape = CAMShapeTool.CreateDirectCAMShape(closeShape);
+
+            CAMShapeTool result = NestingHelper.GetBestRotation(camShape);
+
+            Assert.NotNull(result);
+            Assert.Equal(camShape.BoundingBox, result.BoundingBox);
+        }
+
+        [Fact]
+        public void ClosedShapesExportAsClosedPolylines()
+        {
+            RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), 40, 20));
+            CloseShapeTool closeShape = CloseShapeTool.GetClosedShape(new CloseShapeParameter(rectangle));
+
+            Assert.IsType<DXFLibrary.PolyLine>(closeShape.GetDXFEntity());
+            Assert.IsType<netDxf.Entities.Polyline2D>(closeShape.GetNetDXFEntity());
+        }
+
+        [Fact]
+        public void ClosedShapesExposeSafeEndpointSegments()
+        {
+            RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), 40, 20));
+            UnitPoint[] polygonPoints = new[]
+            {
+                new UnitPoint(10, 0),
+                new UnitPoint(0, 10),
+                new UnitPoint(-10, 0),
+                new UnitPoint(0, -10),
+                new UnitPoint(0, 0)
+            };
+            PolygonTool polygon = PolygonTool.GetPolygon(new PolygonParameter(polygonPoints, new UnitPoint(0, 0), 10, 4, 0));
+
+            Assert.Equal(4, rectangle.GetEndPointsInfo().Count);
+            Assert.Equal(4, polygon.GetEndPointsInfo().Count);
+            Assert.Empty(CircleTool.GetCircle(new CircleParameter(new UnitPoint(0, 0), 10)).GetEndPointsInfo());
+            Assert.Empty(PointTool.GetPoint(new PointParameter(new UnitPoint(0, 0))).GetEndPointsInfo());
+        }
+
+        [Fact]
+        public void OpenEllipseAndCompositeSlotsExposeTheirEndpoints()
+        {
+            EllipseTool ellipse = EllipseTool.GetEllipse(new EllipseParameter(new UnitPoint(0, 0), 20, 10, 0, 0, Math.PI / 2));
+            RadiusSlotTool radiusSlot = RadiusSlotTool.GetRadiusSlot(new RadiusSlotParameter(new UnitPoint(0, 0), 20, 10, 0, 90));
+            OvalTool oval = OvalTool.GetOval(new OvalParameter(new UnitPoint(0, 0), 40, 10, 0));
+
+            Assert.Single(ellipse.GetEndPointsInfo());
+            Assert.Equal(4, radiusSlot.GetEndPointsInfo().Count);
+            Assert.Equal(4, oval.GetEndPointsInfo().Count);
+            Assert.NotNull(oval.GetNetDXFEntity());
+            Assert.NotNull(radiusSlot.GetNetDXFEntity());
+        }
+
+        [Fact]
+        public void InsertBoundsUseMaximumCoordinatesAndBoundingCenter()
+        {
+            List<IDrawObject> objects = new()
+            {
+                LineTool.GetLine(new LineParameter(new UnitPoint(10, 20), new UnitPoint(30, 40))),
+                LineTool.GetLine(new LineParameter(new UnitPoint(-5, 15), new UnitPoint(5, 25)))
+            };
+            InsertTool insert = InsertTool.GetInsert(new InsertParameter(0, 0, objects, moveObjects: false));
+
+            Assert.Equal(new UnitPoint(-5, 15), insert.Minimum());
+            Assert.Equal(new UnitPoint(30, 40), insert.Maximum());
+            Assert.Equal(new UnitPoint(12.5, 27.5), insert.GetCenterPoint());
+            Assert.Equal(2, insert.GetEndPointsInfo().Count);
+            Assert.Equal(new UnitPoint(20, 30), insert.GetNearestPointOnShape(new UnitPoint(29, 41), CommonEnums.eNearestPointType.NearestMidPoint));
+            Assert.NotEmpty(insert.GetPolylinePoints(isAllPoints: true));
+        }
+
+        [Fact]
+        public void CamReportLabelChecksThePartAndItsHolesWithoutACanvas()
+        {
+            UnitPoint center = new(0, 0);
+            CAMShapeTool part = new()
+            {
+                ShapeParam = new CAMShapeParameter
+                {
+                    ClosedShapeOuterLayer = CloseShapeTool.CreateCloseShapeFromDrawObject(CircleTool.GetCircle(new CircleParameter(center, 20))),
+                    ClosedShapeInnerObjects = [CloseShapeTool.CreateCloseShapeFromDrawObject(CircleTool.GetCircle(new CircleParameter(center, 5)))]
+                }
+            };
+
+            Assert.True(part.ContainsMaterialPoint(new UnitPoint(10, 0)));
+            Assert.False(part.ContainsMaterialPoint(center));
+            Assert.False(part.ContainsMaterialPoint(new UnitPoint(25, 0)));
+        }
+
+        [Fact]
+        public void CamTransferChecksClosurePositionAndOperationRoles()
+        {
+            static LineTool Line(double x1, double y1, double x2, double y2) =>
+                LineTool.GetLine(new LineParameter(new UnitPoint(x1, y1), new UnitPoint(x2, y2)));
+
+            LineTool mark = Line(31, 31, 52, 31);
+            mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+            CircleTool hole = CircleTool.GetCircle(new CircleParameter(new UnitPoint(15, 15), 5));
+            List<IDrawObject> source =
+            [
+                Line(0, 0, 200, 0), Line(200, 0, 200, 100), Line(200, 100, 0, 100), Line(0, 100, 0, 0),
+                hole, mark
+            ];
+            PartTransferGeometry validated = PartTransferGeometry.Check(source);
+            Assert.NotNull(validated);
+
+            CAMShapeTool part = new(source.CloneWithSameId());
+            Assert.NotNull(part.CAMShapeParam.ClosedShapeOuterLayer);
+            Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
+            Assert.Single(part.CAMShapeParam.MarkingShapes);
+            Assert.True(validated.Matches([part], 0.1));
+
+            IDrawObject markInPart = Assert.Single(Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects);
+            part.CAMShapeParam.OpenShapes.Add(Assert.Single(part.CAMShapeParam.MarkingShapes));
+            part.CAMShapeParam.MarkingShapes.Clear();
+            Assert.False(validated.Matches([part], 0.1));
+            part.CAMShapeParam.MarkingShapes.Add(Assert.Single(part.CAMShapeParam.OpenShapes));
+            part.CAMShapeParam.OpenShapes.Clear();
+            Assert.Same(markInPart, Assert.Single(Assert.Single(part.CAMShapeParam.MarkingShapes).CloseShapeParam.DrawingObjects));
+            Assert.True(validated.Matches([part], 0.1));
+
+            IDrawObject holeInPart = Assert.Single(Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects).CloseShapeParam.DrawingObjects);
+            holeInPart.Move(new UnitPoint(3, 0));
+            Assert.False(validated.Matches([part], 0.1));
+            Assert.Null(PartTransferGeometry.Check([Line(0.09, 0, 200, 0), .. source.Skip(1)]));
+        }
+
+        [Fact]
+        public void CamTransferRetainsMarkingInsideNestedInserts()
+        {
+            LineTool mark = LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(20, 10)));
+            mark.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
+            InsertTool inner = InsertTool.GetInsert(new InsertParameter(0, 0, [mark], moveObjects: false));
+            InsertTool outer = InsertTool.GetInsert(new InsertParameter(0, 0, [inner], moveObjects: false));
+            List<IDrawObject> shapes = [outer];
+
+            LineTool expanded = Assert.IsType<LineTool>(Assert.Single(shapes.ExpandInsertsForTransfer()));
+            Assert.Equal(CommonEnums.eOperationMode.Marking, expanded.OperationMode.Mode);
+            Assert.Equal(mark.LineParam.StartPoint, expanded.LineParam.StartPoint);
+            Assert.Equal(mark.LineParam.EndPoint, expanded.LineParam.EndPoint);
+        }
+
+        [Theory]
+        [InlineData(15, true)]
+        [InlineData(5, false)]
+        [InlineData(3, false)]
+        public void CamTransferRejectsCutContoursThatTouchOrCross(double distanceFromEdge, bool expected)
+        {
+            CircleTool outer = CircleTool.GetCircle(new CircleParameter(new UnitPoint(50, 50), 50));
+            CircleTool inner = CircleTool.GetCircle(new CircleParameter(new UnitPoint(distanceFromEdge, 50), 5));
+            List<IDrawObject> source = [outer, inner];
+            PartTransferGeometry validated = PartTransferGeometry.Check(source);
+            Assert.NotNull(validated);
+
+            CAMShapeTool part = new([outer.Clone()]);
+            part.CAMShapeParam.ClosedShapeInnerObjects.Add(new CAMShapeTool([inner.Clone()]).CAMShapeParam.ClosedShapeOuterLayer);
+            Assert.Equal(expected, validated.Matches([part], 0.1));
+        }
+
+        [Fact]
+        public void PreRenameBinaryDrawingKeepsItsDimensionGeometry()
+        {
+            string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-dimension.bin");
+            CompositeDimensionParameter dimension = SerializationHelper.ProtoDeserialize<CompositeDimensionParameter>(path);
+
+            Assert.NotNull(dimension);
+            Assert.Equal("Old drawing measurement", dimension.DimensionText);
+            Assert.Equal(23.75, dimension.MousePoint.XWhole);
+            Assert.Equal(-2.5, dimension.MousePoint.YWhole);
+        }
+
+        [Fact]
+        public void LegacyDrawingFontKeepsItsNameSizeAndStyleWithoutGdi()
+        {
+            // A .NET Framework System.Drawing.Font serialized by the former drawing format.
+            byte[] legacy = Convert.FromBase64String(
+                "AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABNTeXN0ZW0uRHJhd2luZy5Gb250BAAAAAROYW1lBFNpemUFU3R5bGUEVW5pdAEABAQLGFN5c3RlbS5EcmF3aW5nLkZvbnRTdHlsZQIAAAAbU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0AgAAAAIAAAAGAwAAAAVBcmlhbAAASEEF/P///xhTeXN0ZW0uRHJhd2luZy5Gb250U3R5bGUBAAAAB3ZhbHVlX18ACAIAAAADAAAABfv///8bU3lzdGVtLkRyYXdpbmcuR3JhcGhpY3NVbml0AQAAAAd2YWx1ZV9fAAgCAAAAAwAAAAs=");
+
+            using MemoryStream stream = new(legacy);
 #pragma warning disable SYSLIB0011
-        var formatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter { Binder = LegacyDrawingBinder.Instance };
-        var imported = Assert.IsType<LegacyDrawingFont>(formatter.Deserialize(stream));
+            BinaryFormatter formatter = new() { Binder = LegacyDrawingBinder.Instance };
+            LegacyDrawingFont imported = Assert.IsType<LegacyDrawingFont>(formatter.Deserialize(stream));
 #pragma warning restore SYSLIB0011
-        Assert.Equal("Arial", imported.Font.FamilyName);
-        Assert.Equal(12.5f, imported.Font.Size);
-        Assert.Equal(CadFontStyle.Bold | CadFontStyle.Italic, imported.Font.Style);
-    }
+            Assert.Equal("Arial", imported.Font.FamilyName);
+            Assert.Equal(12.5f, imported.Font.Size);
+            Assert.Equal(CadFontStyle.Bold | CadFontStyle.Italic, imported.Font.Style);
+        }
 
-    [Theory]
-    [InlineData(4, 3, -3, 4)]
-    [InlineData(0, 0, 0, 0)]
-    public void LxdCoordinateRotationPreservesTheArcBulge(double x, double y, double expectedX, double expectedY)
-    {
-        var coordinate = new LXDCordinates(new UnitPoint(x, y), -0.5);
-        coordinate.Rotate(Matrix.CreateRotation(Math.PI / 2));
-
-        Assert.Equal(expectedX, coordinate.X, 10);
-        Assert.Equal(expectedY, coordinate.Y, 10);
-        Assert.Equal(-0.5, coordinate.Bulge);
-    }
-
-    [Fact]
-    public void BevelSurfaceHolePointLiesInsideAConcaveContourInEitherWinding()
-    {
-        var contour = new[] { new Point(0, 0), new Point(5, 0), new Point(5, 1),
-            new Point(1, 1), new Point(1, 5), new Point(0, 5) }.ToList();
-
-        Assert.Equal(new Point(2.5, 0.004), GeometryHelper.GetAnyPointInside(contour));
-
-        contour.Reverse();
-        Assert.Equal(new Point(0.5, 4.996), GeometryHelper.GetAnyPointInside(contour));
-    }
-
-    [Fact]
-    public void UnitPointRetainsFullPrecisionAndProtobufFieldNumbers()
-    {
-        byte[] legacyPoint = [0x09, 0, 0, 0, 0, 0, 0, 0xF4, 0x3F, 0x11, 0, 0, 0, 0, 0, 0, 0x04, 0xC0];
-        using var fixture = new MemoryStream(legacyPoint);
-        var origin = Serializer.Deserialize<UnitPoint>(fixture);
-        Assert.Equal(1.25, origin.XWhole);
-        Assert.Equal(-2.5, origin.YWhole);
-        Assert.True(origin.IsConnected(new UnitPoint(1.2500005, -2.5), .000001));
-        Assert.False(origin.IsConnected(new UnitPoint(1.25001, -2.5), .000001));
-
-        using var saved = new MemoryStream();
-        Serializer.Serialize(saved, origin);
-        Assert.Equal(legacyPoint, saved.ToArray());
-    }
-
-	[Fact]
-	public void TangentPointRejectsImpossibleCircleGeometry()
-	{
-		var point = HitUtil.TangentPointOnCircle(new UnitPoint(0, 0), 11, new UnitPoint(10, 0), false);
-
-		Assert.True(point.IsEmpty);
-	}
-
-	[Fact]
-	public void DegenerateUnitPointCalculationsRemainFinite()
-	{
-		var zero = new UnitPoint(0, 0).normalize();
-		Assert.Equal(0, zero.XWhole);
-		Assert.Equal(0, zero.YWhole);
-		Assert.Equal(Math.Sqrt(65), new UnitPoint(3, 4).distanceToLine(new UnitPoint(10, 0), new UnitPoint(10, 0)));
-
-		var nonFinite = new UnitPoint(double.NaN, double.PositiveInfinity).normalize();
-		Assert.Equal(0, nonFinite.XWhole);
-		Assert.Equal(0, nonFinite.YWhole);
-	}
-
-    [Fact]
-    public void OrientedBoundsPreserveTheAreaOfARotatedRectangle()
-    {
-        var points = new[] { (0, 0), (8, 0), (8, 3), (0, 3), (4, 1) }.Select(point =>
+        [Theory]
+        [InlineData(4, 3, -3, 4)]
+        [InlineData(0, 0, 0, 0)]
+        public void LxdCoordinateRotationPreservesTheArcBulge(double x, double y, double expectedX, double expectedY)
         {
-            var (x, y) = point;
-            return new UnitPoint((x - y) / Math.Sqrt(2), (x + y) / Math.Sqrt(2));
-        }).ToList();
-        var result = CCOMBBGenerator.CreateOrientedBoundingBox(points);
-        Assert.NotNull(result);
-        Assert.Equal(4, result.OBB.Count);
-        double twiceArea = result.OBB.Select((p, i) =>
+            LXDCordinates coordinate = new(new UnitPoint(x, y), -0.5);
+            coordinate.Rotate(Matrix.CreateRotation(Math.PI / 2));
+
+            Assert.Equal(expectedX, coordinate.X, 10);
+            Assert.Equal(expectedY, coordinate.Y, 10);
+            Assert.Equal(-0.5, coordinate.Bulge);
+        }
+
+        [Fact]
+        public void BevelSurfaceHolePointLiesInsideAConcaveContourInEitherWinding()
         {
-            var next = result.OBB[(i + 1) % result.OBB.Count];
-            return p.XWhole * next.YWhole - p.YWhole * next.XWhole;
-        }).Sum();
-        Assert.Equal(24, Math.Abs(twiceArea) / 2, 7);
-    }
+            List<Point> contour = new[] { new Point(0, 0), new Point(5, 0), new Point(5, 1),
+                new Point(1, 1), new Point(1, 5), new Point(0, 5) }.ToList();
 
-    [Fact]
-    public void IntersectionIncludesTouchingEdgesAtLegacyPrecision()
-    {
-        var origin = new RectangleF(0, 0, 10, 10);
-        Assert.True(origin.IntersectsWith(new RectangleF(10, 2, 5, 1)));
-        Assert.False(origin.IntersectsWith(new RectangleF(10.001, 2, 5, 1)));
-    }
+            Assert.Equal(new Point(2.5, 0.004), GeometryHelper.GetAnyPointInside(contour));
 
-    [Theory]
-    [InlineData(0, 5, 1, 150)]
-    [InlineData(0, 15, 2, 200)]
-    [InlineData(100_000_000, 5, 1, 150)]
-    public void StockContourUnionKeepsEachClosedRegion(int originX, int secondX, int regionCount, double expectedArea)
-    {
-        var contours = ShapeClippingHelper.Union(Rectangle(originX), Rectangle(originX + secondX));
+            contour.Reverse();
+            Assert.Equal(new Point(0.5, 4.996), GeometryHelper.GetAnyPointInside(contour));
+        }
 
-        Assert.Equal(regionCount, contours.Count);
-        Assert.All(contours, contour => Assert.Equal(contour[0], contour[^1]));
-        Assert.Equal(expectedArea, contours.Sum(contour => Math.Abs(contour.Zip(contour.Skip(1),
-            (start, end) => (start.XWhole - originX) * end.YWhole - (end.XWhole - originX) * start.YWhole).Sum()) / 2));
-        Assert.All(contours.SelectMany(contour => contour), point => Assert.InRange(point.YWhole, -20, -10));
+        [Fact]
+        public void UnitPointRetainsFullPrecisionAndProtobufFieldNumbers()
+        {
+            byte[] legacyPoint = [0x09, 0, 0, 0, 0, 0, 0, 0xF4, 0x3F, 0x11, 0, 0, 0, 0, 0, 0, 0x04, 0xC0];
+            using MemoryStream fixture = new(legacyPoint);
+            UnitPoint origin = Serializer.Deserialize<UnitPoint>(fixture);
+            Assert.Equal(1.25, origin.XWhole);
+            Assert.Equal(-2.5, origin.YWhole);
+            Assert.True(origin.IsConnected(new UnitPoint(1.2500005, -2.5), .000001));
+            Assert.False(origin.IsConnected(new UnitPoint(1.25001, -2.5), .000001));
 
-        static UnitPoint[] Rectangle(double x) =>
-            [new(x, -20), new(x + 10, -20), new(x + 10, -10), new(x, -10), new(x, -20)];
-    }
+            using MemoryStream saved = new();
+            Serializer.Serialize(saved, origin);
+            Assert.Equal(legacyPoint, saved.ToArray());
+        }
 
-    [Fact]
-    public void StockSheetClippingKeepsACircularOpeningAndUsesCadCoordinatesForLabels()
-    {
-        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, -50, 100, 50));
-        var opening = new CanvasContour(new Point(50, -25), [], new Size(10, 8));
-        using var cut = ShapeClippingHelper.CreatePath([opening]);
-        Assert.True(ShapeClippingHelper.IsInside(cut, sheet));
-        Assert.False(ShapeClippingHelper.IsInside(sheet, sheet));
-        ShapeClippingHelper.Exclude(sheet, cut);
+        [Fact]
+        public void TangentPointRejectsImpossibleCircleGeometry()
+        {
+            UnitPoint point = HitUtil.TangentPointOnCircle(new UnitPoint(0, 0), 11, new UnitPoint(10, 0), false);
 
-        Assert.True(sheet.Contains(2, -2));
-        Assert.False(sheet.Contains(50, -25));
-        Assert.False(ShapeClippingHelper.IsInside(cut, sheet));
-        var contours = ShapeClippingHelper.GetStockContours(sheet, scale: 2);
-        Assert.Equal(2, contours.Count);
-        Assert.All(contours, contour => Assert.Equal(contour[0], contour[^1]));
-        Assert.Equal(100, contours.SelectMany(contour => contour).Max(point => point.YWhole));
-    }
+            Assert.True(point.IsEmpty);
+        }
 
-    [Fact]
-    public void StockSheetClippingCanRemoveTheEntireSheet()
-    {
-        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, -30, 90, 30));
-        using var cut = ShapeClippingHelper.Rectangle(new Rect(-10, -40, 110, 50));
-        ShapeClippingHelper.Exclude(sheet, cut);
+        [Fact]
+        public void DegenerateUnitPointCalculationsRemainFinite()
+        {
+            UnitPoint zero = new UnitPoint(0, 0).normalize();
+            Assert.Equal(0, zero.XWhole);
+            Assert.Equal(0, zero.YWhole);
+            Assert.Equal(Math.Sqrt(65), new UnitPoint(3, 4).distanceToLine(new UnitPoint(10, 0), new UnitPoint(10, 0)));
 
-        Assert.True(sheet.IsEmpty);
-        Assert.Empty(ShapeClippingHelper.GetStockContours(sheet));
-    }
+            UnitPoint nonFinite = new UnitPoint(double.NaN, double.PositiveInfinity).normalize();
+            Assert.Equal(0, nonFinite.XWhole);
+            Assert.Equal(0, nonFinite.YWhole);
+        }
 
-    [Fact]
-    public void WidenedRemnantCutSplitsTheSheetAtTheSpecifiedWidth()
-    {
-        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, -10, 10, 10));
-        using var centerLine = new SKPath();
-        centerLine.MoveTo(4, -11);
-        centerLine.LineTo(4, 1);
+        [Fact]
+        public void OrientedBoundsPreserveTheAreaOfARotatedRectangle()
+        {
+            List<UnitPoint> points = new[] { (0, 0), (8, 0), (8, 3), (0, 3), (4, 1) }.Select(point =>
+            {
+                (int x, int y) = point;
+                return new UnitPoint((x - y) / Math.Sqrt(2), (x + y) / Math.Sqrt(2));
+            }).ToList();
+            OBBData result = CCOMBBGenerator.CreateOrientedBoundingBox(points);
+            Assert.NotNull(result);
+            Assert.Equal(4, result.OBB.Count);
+            double twiceArea = result.OBB.Select((p, i) =>
+            {
+                UnitPoint next = result.OBB[(i + 1) % result.OBB.Count];
+                return p.XWhole * next.YWhole - p.YWhole * next.XWhole;
+            }).Sum();
+            Assert.Equal(24, Math.Abs(twiceArea) / 2, 7);
+        }
 
-        using var kerf = ShapeClippingHelper.Widen(centerLine, width: 0.5);
-        Assert.Equal(new SKRect(3.75f, -11, 4.25f, 1), kerf.TightBounds);
-        ShapeClippingHelper.Exclude(sheet, kerf);
+        [Fact]
+        public void IntersectionIncludesTouchingEdgesAtLegacyPrecision()
+        {
+            RectangleF origin = new(0, 0, 10, 10);
+            Assert.True(origin.IntersectsWith(new RectangleF(10, 2, 5, 1)));
+            Assert.False(origin.IntersectsWith(new RectangleF(10.001, 2, 5, 1)));
+        }
 
-        var pieces = ShapeClippingHelper.GetStockContours(sheet)
-            .OrderBy(contour => contour.Min(point => point.XWhole)).ToArray();
-        Assert.Equal(2, pieces.Length);
-        Assert.Equal(3.75, pieces[0].Max(point => point.XWhole));
-        Assert.Equal(4.25, pieces[1].Min(point => point.XWhole));
-        Assert.Equal(95, ShapeClippingHelper.GetArea(sheet));
-    }
+        [Theory]
+        [InlineData(0, 5, 1, 150)]
+        [InlineData(0, 15, 2, 200)]
+        [InlineData(100_000_000, 5, 1, 150)]
+        public void StockContourUnionKeepsEachClosedRegion(int originX, int secondX, int regionCount, double expectedArea)
+        {
+            List<List<UnitPoint>> contours = ShapeClippingHelper.Union(Rectangle(originX), Rectangle(originX + secondX));
 
-    [Fact]
-    public void LeadValidationRejectsTheSheetEdgeAndPreviouslyCutMaterial()
-    {
-        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, 0, 100, 100));
-        using var hole = ShapeClippingHelper.Rectangle(new Rect(40, 40, 20, 20));
-        ShapeClippingHelper.Exclude(sheet, hole);
-        var stock = ShapeClippingHelper.PrepareRegion(sheet);
+            Assert.Equal(regionCount, contours.Count);
+            Assert.All(contours, contour => Assert.Equal(contour[0], contour[^1]));
+            Assert.Equal(expectedArea, contours.Sum(contour => Math.Abs(contour.Zip(contour.Skip(1),
+                (start, end) => (start.XWhole - originX) * end.YWhole - (end.XWhole - originX) * start.YWhole).Sum()) / 2));
+            Assert.All(contours.SelectMany(contour => contour), point => Assert.InRange(point.YWhole, -20, -10));
 
-        Assert.True(ShapeClippingHelper.ContainsLead(stock, Line(0, 20, 100, 20)));
-        Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(0, 0, 100, 0)));
-        Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(-5, 20, 20, 20)));
-        Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(30, 50, 70, 50)));
-        Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(42, 50, 58, 50)));
+            static UnitPoint[] Rectangle(double x) =>
+                [new(x, -20), new(x + 10, -20), new(x + 10, -10), new(x, -10), new(x, -20)];
+        }
 
-        static CanvasContour Line(double x1, double y1, double x2, double y2) =>
-            new(new Point(x1, y1), [new(new Point(x2, y2))]);
-    }
+        [Fact]
+        public void StockSheetClippingKeepsACircularOpeningAndUsesCadCoordinatesForLabels()
+        {
+            using SKPath sheet = ShapeClippingHelper.Rectangle(new Rect(0, -50, 100, 50));
+            CanvasContour opening = new(new Point(50, -25), [], new Size(10, 8));
+            using SKPath cut = ShapeClippingHelper.CreatePath([opening]);
+            Assert.True(ShapeClippingHelper.IsInside(cut, sheet));
+            Assert.False(ShapeClippingHelper.IsInside(sheet, sheet));
+            ShapeClippingHelper.Exclude(sheet, cut);
 
-    [Fact]
-    public void ArcLeadValidationUsesTheWholeArc()
-    {
-        using var sheet = ShapeClippingHelper.Rectangle(new Rect(0, 0, 100, 100));
-        var stock = ShapeClippingHelper.PrepareRegion(sheet);
+            Assert.True(sheet.Contains(2, -2));
+            Assert.False(sheet.Contains(50, -25));
+            Assert.False(ShapeClippingHelper.IsInside(cut, sheet));
+            List<List<UnitPoint>> contours = ShapeClippingHelper.GetStockContours(sheet, scale: 2);
+            Assert.Equal(2, contours.Count);
+            Assert.All(contours, contour => Assert.Equal(contour[0], contour[^1]));
+            Assert.Equal(100, contours.SelectMany(contour => contour).Max(point => point.YWhole));
+        }
 
-        var inside = new CanvasContour(new Point(20, 30), [new(new Point(60, 30), 20, Clockwise: true)]);
-        var crossing = new CanvasContour(new Point(20, 5), [new(new Point(60, 5), 20, Clockwise: true)]);
+        [Fact]
+        public void StockSheetClippingCanRemoveTheEntireSheet()
+        {
+            using SKPath sheet = ShapeClippingHelper.Rectangle(new Rect(0, -30, 90, 30));
+            using SKPath cut = ShapeClippingHelper.Rectangle(new Rect(-10, -40, 110, 50));
+            ShapeClippingHelper.Exclude(sheet, cut);
 
-        Assert.True(ShapeClippingHelper.ContainsLead(stock, inside));
-        Assert.False(ShapeClippingHelper.ContainsLead(stock, crossing));
-    }
+            Assert.True(sheet.IsEmpty);
+            Assert.Empty(ShapeClippingHelper.GetStockContours(sheet));
+        }
 
-    [Fact]
-    public void StockAreaSubtractsAHoleWithTheSameDirectionAsTheOuterContour()
-    {
-        using var sheet = new SKPath { FillType = SKPathFillType.EvenOdd };
-        sheet.AddRect(new SKRect(0, 0, 100, 50));
-        sheet.AddRect(new SKRect(30, 10, 40, 20));
+        [Fact]
+        public void WidenedRemnantCutSplitsTheSheetAtTheSpecifiedWidth()
+        {
+            using SKPath sheet = ShapeClippingHelper.Rectangle(new Rect(0, -10, 10, 10));
+            using SKPath centerLine = new();
+            centerLine.MoveTo(4, -11);
+            centerLine.LineTo(4, 1);
 
-        Assert.Equal(4900, ShapeClippingHelper.GetArea(sheet));
+            using SKPath kerf = ShapeClippingHelper.Widen(centerLine, width: 0.5);
+            Assert.Equal(new SKRect(3.75f, -11, 4.25f, 1), kerf.TightBounds);
+            ShapeClippingHelper.Exclude(sheet, kerf);
+
+            List<UnitPoint>[] pieces = ShapeClippingHelper.GetStockContours(sheet)
+                .OrderBy(contour => contour.Min(point => point.XWhole)).ToArray();
+            Assert.Equal(2, pieces.Length);
+            Assert.Equal(3.75, pieces[0].Max(point => point.XWhole));
+            Assert.Equal(4.25, pieces[1].Min(point => point.XWhole));
+            Assert.Equal(95, ShapeClippingHelper.GetArea(sheet));
+        }
+
+        [Fact]
+        public void LeadValidationRejectsTheSheetEdgeAndPreviouslyCutMaterial()
+        {
+            using SKPath sheet = ShapeClippingHelper.Rectangle(new Rect(0, 0, 100, 100));
+            using SKPath hole = ShapeClippingHelper.Rectangle(new Rect(40, 40, 20, 20));
+            ShapeClippingHelper.Exclude(sheet, hole);
+            IPreparedGeometry stock = ShapeClippingHelper.PrepareRegion(sheet);
+
+            Assert.True(ShapeClippingHelper.ContainsLead(stock, Line(0, 20, 100, 20)));
+            Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(0, 0, 100, 0)));
+            Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(-5, 20, 20, 20)));
+            Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(30, 50, 70, 50)));
+            Assert.False(ShapeClippingHelper.ContainsLead(stock, Line(42, 50, 58, 50)));
+
+            static CanvasContour Line(double x1, double y1, double x2, double y2) =>
+                new(new Point(x1, y1), [new(new Point(x2, y2))]);
+        }
+
+        [Fact]
+        public void ArcLeadValidationUsesTheWholeArc()
+        {
+            using SKPath sheet = ShapeClippingHelper.Rectangle(new Rect(0, 0, 100, 100));
+            IPreparedGeometry stock = ShapeClippingHelper.PrepareRegion(sheet);
+
+            CanvasContour inside = new(new Point(20, 30), [new(new Point(60, 30), 20, Clockwise: true)]);
+            CanvasContour crossing = new(new Point(20, 5), [new(new Point(60, 5), 20, Clockwise: true)]);
+
+            Assert.True(ShapeClippingHelper.ContainsLead(stock, inside));
+            Assert.False(ShapeClippingHelper.ContainsLead(stock, crossing));
+        }
+
+        [Fact]
+        public void StockAreaSubtractsAHoleWithTheSameDirectionAsTheOuterContour()
+        {
+            using SKPath sheet = new() { FillType = SKPathFillType.EvenOdd };
+            sheet.AddRect(new SKRect(0, 0, 100, 50));
+            sheet.AddRect(new SKRect(30, 10, 40, 20));
+
+            Assert.Equal(4900, ShapeClippingHelper.GetArea(sheet));
+        }
     }
 }

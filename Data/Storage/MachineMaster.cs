@@ -1,18 +1,17 @@
 using System.Data;
 using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.Data;
-
-public class MachineMaster
+namespace SteelsCAM.Data
 {
-    public string TableName => "MachineMaster";
-    public string MachineIdCol => "MachineId";
-    public string MachineTypeCol => "MachineType";
-    public string SortBy { get; set; } = "MachineType";
-    public int MachineId { get; set; }
-    public string MachineType { get; set; }
-    public bool IsEnable { get; set; }
+    public class MachineMaster
+    {
+        public string TableName => "MachineMaster";
+        public string SortBy { get; set; } = "MachineType";
+        public int MachineId { get; set; }
+        public string MachineType { get; set; }
+        public bool IsEnable { get; set; }
 
-    public DataSet FetchByMachineID(int id) => CatalogRows.Select(Table, $"MachineId = {id}");
-    private DataTable Table => CatalogRows.Table(TableName);
+        public DataSet FetchByMachineID(int id) => CatalogRows.Select(Table, $"MachineId = {id}");
+        private DataTable Table => CatalogRows.Table(TableName);
+    }
 }

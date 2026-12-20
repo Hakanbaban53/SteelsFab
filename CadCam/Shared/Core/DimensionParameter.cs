@@ -3,282 +3,291 @@ using System.Collections.Generic;
 using SteelsCAM.CadCam.ShapeHelpers;
 using ProtoBuf;
 
-namespace SteelsCAM.CadCam;
-
-[Serializable]
-[ProtoContract]
-// This parameter is part of the original CCA dimension contract.
-public class DimensionParameter : IShapeParameter
+namespace SteelsCAM.CadCam
 {
-	[ProtoMember(1)]
-	private double ArrowLength;
+    [Serializable]
+    [ProtoContract]
+    // This parameter is part of the original CCA dimension contract.
+    public class DimensionParameter : IShapeParameter
+    {
+        [ProtoMember(1)]
+        private double ArrowLength;
 
-	[ProtoMember(2)]
-	private double HalfArrowLength;
+        [ProtoMember(2)]
+        private double HalfArrowLength;
 
-	[ProtoMember(3)]
-	private double TextFontSize;
+        [ProtoMember(3)]
+        private double TextFontSize;
 
-	[ProtoMember(4)]
-	private double ArrowAngle;
+#pragma warning disable CS0414 // Written to and read back by protobuf-net only.
+        [ProtoMember(4)]
+        private double ArrowAngle;
 
-	[ProtoMember(5)]
-	private double ConnectingLineMinLength;
+        [ProtoMember(5)]
+        private double ConnectingLineMinLength;
+#pragma warning restore CS0414
 
-	[ProtoMember(17, AsReference = true)]
-	public List<string> AssociatedIDrawObjects;
+        [ProtoMember(17, AsReference = true)]
+        public List<string> AssociatedIDrawObjects;
 
-	[ProtoMember(6)]
-	public UnitPoint DimensionReferencePoint1 { get; set; }
+        [ProtoMember(6)]
+        public UnitPoint DimensionReferencePoint1 { get; set; }
 
-	[ProtoMember(7)]
-	public UnitPoint DimensionReferencePoint2 { get; set; }
+        [ProtoMember(7)]
+        public UnitPoint DimensionReferencePoint2 { get; set; }
 
-	[ProtoMember(8, AsReference = true)]
-	public List<IDrawObject> DimensionObjects { get; set; }
+        [ProtoMember(8, AsReference = true)]
+        public List<IDrawObject> DimensionObjects { get; set; }
 
-	[ProtoMember(9)]
-	public CommonEnums.DimensionType DimensionType { get; set; }
+        [ProtoMember(9)]
+        public CommonEnums.DimensionType DimensionType { get; set; }
 
-	[ProtoMember(10)]
-	public UnitPoint DimensionLocationPoint { get; set; }
+        [ProtoMember(10)]
+        public UnitPoint DimensionLocationPoint { get; set; }
 
-	[ProtoMember(11)]
-	public string DimensionText { get; set; }
+        [ProtoMember(11)]
+        public string DimensionText { get; set; }
 
-	[ProtoMember(12, AsReference = true)]
-	public IDrawObject Object1 { get; set; }
+        [ProtoMember(12, AsReference = true)]
+        public IDrawObject Object1 { get; set; }
 
-	[ProtoMember(13, AsReference = true)]
-	public IDrawObject Object2 { get; set; }
+        [ProtoMember(13, AsReference = true)]
+        public IDrawObject Object2 { get; set; }
 
-	[ProtoMember(14, AsReference = true)]
-	public LineTool ReferencedLine1 { get; set; }
+        [ProtoMember(14, AsReference = true)]
+        public LineTool ReferencedLine1 { get; set; }
 
-	[ProtoMember(15, AsReference = true)]
-	public LineTool ReferencedLine2 { get; set; }
+        [ProtoMember(15, AsReference = true)]
+        public LineTool ReferencedLine2 { get; set; }
 
-	[ProtoMember(16)]
-	public UnitPoint ArcCenterPoint { get; set; }
+        [ProtoMember(16)]
+        public UnitPoint ArcCenterPoint { get; set; }
 
-	public override UnitPoint[] Points
-	{
-		get
-		{
-			return new UnitPoint[3] { DimensionReferencePoint1, DimensionLocationPoint, DimensionReferencePoint2 };
-		}
-		set
-		{
-		}
-	}
+        public override UnitPoint[] Points
+        {
+            get
+            {
+                return new UnitPoint[3] { DimensionReferencePoint1, DimensionLocationPoint, DimensionReferencePoint2 };
+            }
+            set
+            {
+            }
+        }
 
-	public override bool HasEmptyPoint => false;
+        public override bool HasEmptyPoint => false;
 
-	public DimensionParameter()
-	{
-		ArrowLength = 2.5;
-		HalfArrowLength = 2.5;
-		TextFontSize = 10.0;
-		ArrowAngle = 30.0;
-		ConnectingLineMinLength = 10.0;
-		AssociatedIDrawObjects = new List<string>();
-		ArrowLength = 2.5 * CommonConstants.MMScan;
-		HalfArrowLength = ArrowLength / 2.0;
-		TextFontSize = 10.0 * CommonConstants.MMScan;
-	}
+        public DimensionParameter()
+        {
+            ArrowLength = 2.5;
+            HalfArrowLength = 2.5;
+            TextFontSize = 10.0;
+            ArrowAngle = 30.0;
+            ConnectingLineMinLength = 10.0;
+            AssociatedIDrawObjects = new List<string>();
+            ArrowLength = 2.5 * CommonConstants.MMScan;
+            HalfArrowLength = ArrowLength / 2.0;
+            TextFontSize = 10.0 * CommonConstants.MMScan;
+        }
 
-	public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
-		: this()
-	{
-		Action<IDrawObject> action = null;
-		DimensionReferencePoint1 = dimensionReferencePoint1;
-		DimensionReferencePoint2 = dimensionReferencePoint2;
-		DimensionLocationPoint = dimensionLocationPoint;
-		DimensionObjects = new List<IDrawObject>();
-		action = (IDrawObject s) =>
-		{
-			DimensionObjects.Add(s.Clone());
-		};
-		dimensionObjects.ForEach(action);
-		DimensionType = dimensionType;
-		DimensionText = dimensionText;
-		if (DimensionObjects.Count == 0)
-		{
-			DimensionObjects = GetDimensionObjects();
-		}
-	}
+        public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
+            : this()
+        {
+            Action<IDrawObject> action = null;
+            DimensionReferencePoint1 = dimensionReferencePoint1;
+            DimensionReferencePoint2 = dimensionReferencePoint2;
+            DimensionLocationPoint = dimensionLocationPoint;
+            DimensionObjects = new List<IDrawObject>();
+            action = (IDrawObject s) =>
+            {
+                DimensionObjects.Add(s.Clone());
+            };
+            dimensionObjects.ForEach(action);
+            DimensionType = dimensionType;
+            DimensionText = dimensionText;
+            if (DimensionObjects.Count == 0)
+            {
+                DimensionObjects = GetDimensionObjects();
+            }
+        }
 
-	public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
-		: this()
-	{
-		DimensionReferencePoint1 = dimensionReferencePoint1;
-		DimensionReferencePoint2 = dimensionReferencePoint2;
-		DimensionLocationPoint = dimensionLocationPoint;
-		DimensionType = dimensionType;
-		DimensionObjects = GetDimensionObjects();
-		DimensionText = GetDimensionValue(dimensionReferencePoint1, dimensionReferencePoint2, dimensionType);
-	}
+        public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
+            : this()
+        {
+            DimensionReferencePoint1 = dimensionReferencePoint1;
+            DimensionReferencePoint2 = dimensionReferencePoint2;
+            DimensionLocationPoint = dimensionLocationPoint;
+            DimensionType = dimensionType;
+            DimensionObjects = GetDimensionObjects();
+            DimensionText = GetDimensionValue(dimensionReferencePoint1, dimensionReferencePoint2, dimensionType);
+        }
 
-	[Obsolete("Not in use now", true)]
-	public DimensionParameter(DimensionParameter dimensionParameter, bool AngularDimension = true)
-		: this(dimensionParameter.Object1, dimensionParameter.Object2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
-	{
-	}
+        [Obsolete("Not in use now", true)]
+        public DimensionParameter(DimensionParameter dimensionParameter, bool AngularDimension = true)
+            : this(dimensionParameter.Object1, dimensionParameter.Object2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
+        {
+        }
 
-	public DimensionParameter(IDrawObject object1, IDrawObject object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
-		: this()
-	{
-		Object1 = object1;
-		Object2 = object2;
-		DimensionLocationPoint = dimensionLocationPoint;
-		DimensionType = dimensionType;
-		DimensionObjects = GetDimensionObjects();
-		DimensionText = string.Empty;
-	}
+        public DimensionParameter(IDrawObject object1, IDrawObject object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
+            : this()
+        {
+            Object1 = object1;
+            Object2 = object2;
+            DimensionLocationPoint = dimensionLocationPoint;
+            DimensionType = dimensionType;
+            DimensionObjects = GetDimensionObjects();
+            DimensionText = string.Empty;
+        }
 
-	public DimensionParameter(IDrawObject object1, IDrawObject object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
-		: this()
-	{
-		Action<IDrawObject> action = null;
-		Object1 = object1;
-		Object2 = object2;
-		DimensionLocationPoint = dimensionLocationPoint;
-		DimensionObjects = new List<IDrawObject>();
-		action = (IDrawObject s) =>
-		{
-			DimensionObjects.Add(s.Clone());
-		};
-		dimensionObjects.ForEach(action);
-		DimensionType = dimensionType;
-		DimensionText = dimensionText;
-		if (DimensionObjects.Count == 0)
-		{
-			DimensionObjects = GetDimensionObjects();
-		}
-	}
+        public DimensionParameter(IDrawObject object1, IDrawObject object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
+            : this()
+        {
+            Action<IDrawObject> action = null;
+            Object1 = object1;
+            Object2 = object2;
+            DimensionLocationPoint = dimensionLocationPoint;
+            DimensionObjects = new List<IDrawObject>();
+            action = (IDrawObject s) =>
+            {
+                DimensionObjects.Add(s.Clone());
+            };
+            dimensionObjects.ForEach(action);
+            DimensionType = dimensionType;
+            DimensionText = dimensionText;
+            if (DimensionObjects.Count == 0)
+            {
+                DimensionObjects = GetDimensionObjects();
+            }
+        }
 
-	public DimensionParameter(IDrawObject object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
-		: this()
-	{
-		Object1 = object1;
-		DimensionLocationPoint = dimensionLocationPoint;
-		DimensionType = dimensionType;
-		DimensionObjects = GetDimensionObjects();
-		DimensionText = string.Empty;
-	}
+        public DimensionParameter(IDrawObject object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType)
+            : this()
+        {
+            Object1 = object1;
+            DimensionLocationPoint = dimensionLocationPoint;
+            DimensionType = dimensionType;
+            DimensionObjects = GetDimensionObjects();
+            DimensionText = string.Empty;
+        }
 
-	public DimensionParameter(IDrawObject object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
-		: this()
-	{
-		Object1 = object1;
-		DimensionLocationPoint = dimensionLocationPoint;
-		DimensionObjects = new List<IDrawObject>();
-		if (dimensionObjects.Count > 0 && dimensionObjects[0] == null)
-		{
-			dimensionObjects.Clear();
-		}
-		dimensionObjects.ForEach((IDrawObject s) =>
-		{
-			DimensionObjects.Add(s.Clone());
-		});
-		DimensionType = dimensionType;
-		DimensionText = dimensionText;
-		if (DimensionObjects.Count == 0)
-		{
-			DimensionObjects = GetDimensionObjects();
-		}
-		if (DimensionObjects.Count > 0 && DimensionObjects[0] == null)
-		{
-			DimensionObjects.Clear();
-		}
-	}
+        public DimensionParameter(IDrawObject object1, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
+            : this()
+        {
+            Object1 = object1;
+            DimensionLocationPoint = dimensionLocationPoint;
+            DimensionObjects = new List<IDrawObject>();
+            if (dimensionObjects.Count > 0 && dimensionObjects[0] == null)
+            {
+                dimensionObjects.Clear();
+            }
+            dimensionObjects.ForEach((IDrawObject s) =>
+            {
+                DimensionObjects.Add(s.Clone());
+            });
+            DimensionType = dimensionType;
+            DimensionText = dimensionText;
+            if (DimensionObjects.Count == 0)
+            {
+                DimensionObjects = GetDimensionObjects();
+            }
+            if (DimensionObjects.Count > 0 && DimensionObjects[0] == null)
+            {
+                DimensionObjects.Clear();
+            }
+        }
 
-	public DimensionParameter(DimensionParameter dimensionParameter)
-		: this(dimensionParameter.DimensionReferencePoint1, dimensionParameter.DimensionReferencePoint2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
-	{
-	}
+        public DimensionParameter(DimensionParameter dimensionParameter)
+            : this(dimensionParameter.DimensionReferencePoint1, dimensionParameter.DimensionReferencePoint2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
+        {
+        }
 
-	public override void ChangeParameterOrder()
-	{
-		(DimensionReferencePoint1, DimensionReferencePoint2) =
-			(DimensionReferencePoint2, DimensionReferencePoint1);
-		if (DimensionObjects.IsNullOrEmpty())
-			return;
-		DimensionObjects.Reverse();
-		foreach (IDrawObject dimensionObject in DimensionObjects)
-			dimensionObject?.ShapeParam?.ChangeParameterOrder();
-		SetDirty(isDirty: true);
-	}
+        public override void ChangeParameterOrder()
+        {
+            (DimensionReferencePoint1, DimensionReferencePoint2) =
+                (DimensionReferencePoint2, DimensionReferencePoint1);
+            if (DimensionObjects.IsNullOrEmpty())
+            {
+                return;
+            }
 
-	public override void SetPoint(int pointToChange, UnitPoint point)
-	{
-	}
+            DimensionObjects.Reverse();
+            foreach (IDrawObject dimensionObject in DimensionObjects)
+            {
+                dimensionObject?.ShapeParam?.ChangeParameterOrder();
+            }
 
-	public override void AddOffset(UnitPoint offset)
-	{
-		DimensionReferencePoint1 += offset;
-		DimensionReferencePoint2 += offset;
-		DimensionLocationPoint += offset;
-		DimensionObjects.ForEach((IDrawObject drawing) =>
-		{
-			drawing.ShapeParam.AddOffset(offset);
-		});
-	}
+            SetDirty(isDirty: true);
+        }
 
-	public override IShapeParameter CloneParameter()
-	{
-		DimensionParameter dimensionParameter = new DimensionParameter(DimensionReferencePoint1, DimensionReferencePoint2, DimensionLocationPoint, DimensionType, DimensionObjects, DimensionText);
-		CloneExtraPropertiesTo(dimensionParameter);
-		return dimensionParameter;
-	}
+        public override void SetPoint(int pointToChange, UnitPoint point)
+        {
+        }
 
-	private static string GetDimensionValue(UnitPoint p1, UnitPoint p2, CommonEnums.DimensionType dimensionType)
-	{
-		double num = 0.0;
-		switch (dimensionType)
-		{
-		case CommonEnums.DimensionType.Horizontal:
-			num = Math.Round(Math.Abs(p1.XWhole - p2.XWhole), 4);
-			break;
-		case CommonEnums.DimensionType.Vertical:
-			num = Math.Round(Math.Abs(p1.YWhole - p2.YWhole), 4);
-			break;
-		case CommonEnums.DimensionType.Align:
-			num = Math.Round(Math.Abs(PointHelper.Distance(p1, p2)), 4);
-			break;
-		}
-		return num.ToString();
-	}
+        public override void AddOffset(UnitPoint offset)
+        {
+            DimensionReferencePoint1 += offset;
+            DimensionReferencePoint2 += offset;
+            DimensionLocationPoint += offset;
+            DimensionObjects.ForEach((IDrawObject drawing) =>
+            {
+                drawing.ShapeParam.AddOffset(offset);
+            });
+        }
 
-	private List<IDrawObject> GetDimensionObjects()
-	{
-		List<IDrawObject> result = new List<IDrawObject>();
-		UnitPoint dimensionReferencePoint = DimensionReferencePoint1;
-		UnitPoint dimensionReferencePoint2 = DimensionReferencePoint2;
-		IDrawObject @object = Object1;
-		IDrawObject object2 = Object2;
-		UnitPoint dimensionLocationPoint = DimensionLocationPoint;
-		switch (DimensionType)
-		{
-		case CommonEnums.DimensionType.Horizontal:
-			result = HorizontalDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
-			break;
-		case CommonEnums.DimensionType.Vertical:
-			result = VerticalDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
-			break;
-		case CommonEnums.DimensionType.Align:
-			result = PolarDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
-			break;
-		case CommonEnums.DimensionType.Angular:
-			result = AngularDimensionHelper.GetDimensionObjects(@object, object2, dimensionLocationPoint, DimensionType, this);
-			break;
-		case CommonEnums.DimensionType.Diameter:
-			result = DiameterDimensionHelper.GetDimensionObjects(@object, dimensionLocationPoint, DimensionType);
-			break;
-		}
-		return result;
-	}
+        public override IShapeParameter CloneParameter()
+        {
+            DimensionParameter dimensionParameter = new(DimensionReferencePoint1, DimensionReferencePoint2, DimensionLocationPoint, DimensionType, DimensionObjects, DimensionText);
+            CloneExtraPropertiesTo(dimensionParameter);
+            return dimensionParameter;
+        }
 
-	internal Avalonia.Size GetTextSize(string text, double fontSize) =>
-		CommonDimensionHelper.GetTextSize(text, fontSize);
+        private static string GetDimensionValue(UnitPoint p1, UnitPoint p2, CommonEnums.DimensionType dimensionType)
+        {
+            double num = 0.0;
+            switch (dimensionType)
+            {
+                case CommonEnums.DimensionType.Horizontal:
+                    num = Math.Round(Math.Abs(p1.XWhole - p2.XWhole), 4);
+                    break;
+                case CommonEnums.DimensionType.Vertical:
+                    num = Math.Round(Math.Abs(p1.YWhole - p2.YWhole), 4);
+                    break;
+                case CommonEnums.DimensionType.Align:
+                    num = Math.Round(Math.Abs(PointHelper.Distance(p1, p2)), 4);
+                    break;
+            }
+            return num.ToString();
+        }
+
+        private List<IDrawObject> GetDimensionObjects()
+        {
+            List<IDrawObject> result = new();
+            UnitPoint dimensionReferencePoint = DimensionReferencePoint1;
+            UnitPoint dimensionReferencePoint2 = DimensionReferencePoint2;
+            IDrawObject @object = Object1;
+            IDrawObject object2 = Object2;
+            UnitPoint dimensionLocationPoint = DimensionLocationPoint;
+            switch (DimensionType)
+            {
+                case CommonEnums.DimensionType.Horizontal:
+                    result = HorizontalDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
+                    break;
+                case CommonEnums.DimensionType.Vertical:
+                    result = VerticalDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
+                    break;
+                case CommonEnums.DimensionType.Align:
+                    result = PolarDimensionHelper.GetDimensionObjects(dimensionReferencePoint, dimensionReferencePoint2, dimensionLocationPoint, DimensionType);
+                    break;
+                case CommonEnums.DimensionType.Angular:
+                    result = AngularDimensionHelper.GetDimensionObjects(@object, object2, dimensionLocationPoint, this);
+                    break;
+                case CommonEnums.DimensionType.Diameter:
+                    result = DiameterDimensionHelper.GetDimensionObjects(@object, dimensionLocationPoint, DimensionType);
+                    break;
+            }
+            return result;
+        }
+
+        internal Avalonia.Size GetTextSize(string text, double fontSize) =>
+            CommonDimensionHelper.GetTextSize(text, fontSize);
+    }
 }

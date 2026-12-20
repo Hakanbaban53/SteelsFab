@@ -1,47 +1,49 @@
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using SteelsCAM.Data;
 using Xunit;
 
-namespace SteelsCAM.Tests;
-
-public sealed class ApplicationArgumentsTests
+namespace SteelsCAM.Tests
 {
-    [Fact]
-    public void DesktopRecognizesDrawingVerificationAndLegacyUninstall()
+    public sealed class ApplicationArgumentsTests
     {
-        const string drawing = "Drawing With Spaces.dxf";
-        const string activation = "file:///activated.dxf";
-        var verification = DesktopArguments.Parse(["--verify-startup", drawing], activation);
-        Assert.True(verification.VerifyStartup);
-        Assert.Equal(drawing, verification.DrawingPath);
-        Assert.Equal(drawing, DesktopArguments.Parse([drawing], null).DrawingPath);
-        Assert.EndsWith("activated.dxf", DesktopArguments.Parse([drawing], activation).DrawingPath);
+        [Fact]
+        public void DesktopRecognizesDrawingVerificationAndLegacyUninstall()
+        {
+            const string drawing = "Drawing With Spaces.dxf";
+            const string activation = "file:///activated.dxf";
+            DesktopArguments verification = DesktopArguments.Parse(["--verify-startup", drawing], activation);
+            Assert.True(verification.VerifyStartup);
+            Assert.Equal(drawing, verification.DrawingPath);
+            Assert.Equal(drawing, DesktopArguments.Parse([drawing], null).DrawingPath);
+            Assert.EndsWith("activated.dxf", DesktopArguments.Parse([drawing], activation).DrawingPath);
 
-        var uninstall = DesktopArguments.Parse(["/U={01234567-89AB-CDEF-0123-456789ABCDEF}"], null);
-        Assert.Equal(new[] { "/x", "{01234567-89AB-CDEF-0123-456789ABCDEF}" }, uninstall.CreateUninstallStartInfo().ArgumentList);
-        Assert.Null(DesktopArguments.Parse(["/u="], null).UninstallProduct);
-    }
+            DesktopArguments uninstall = DesktopArguments.Parse(["/U={01234567-89AB-CDEF-0123-456789ABCDEF}"], null);
+            Assert.Equal(new[] { "/x", "{01234567-89AB-CDEF-0123-456789ABCDEF}" }, uninstall.CreateUninstallStartInfo().ArgumentList);
+            Assert.Null(DesktopArguments.Parse(["/u="], null).UninstallProduct);
+        }
 
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public void SimulatorLaunchArgumentsRoundTrip(bool temporary)
-    {
-        string path = Path.Combine("Folder With Spaces", temporary ? "temporary job.cca" : "example job.mpg");
-        var requested = new SimulatorArguments(path, "tr-TR", temporary, OpenFilePicker: false);
-        var start = requested.CreateStartInfo();
-        Assert.Equal(ApplicationPaths.SimulatorExecutable, start.FileName);
-        Assert.Equal(requested, SimulatorArguments.Parse(start.ArgumentList.ToArray()));
-    }
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void SimulatorLaunchArgumentsRoundTrip(bool temporary)
+        {
+            string path = Path.Combine("Folder With Spaces", temporary ? "temporary job.cca" : "example job.mpg");
+            SimulatorArguments requested = new(path, "tr-TR", temporary, OpenFilePicker: false);
+            ProcessStartInfo start = requested.CreateStartInfo();
+            Assert.Equal(ApplicationPaths.SimulatorExecutable, start.FileName);
+            Assert.Equal(requested, SimulatorArguments.Parse(start.ArgumentList.ToArray()));
+        }
 
-    [Fact]
-    public void SimulatorSupportsStandaloneAndLegacyInvocations()
-    {
-        Assert.True(SimulatorArguments.Parse([]).OpenFilePicker);
-        Assert.Equal("job.mpg", SimulatorArguments.Parse(["job.mpg"]).JobPath);
-        var legacy = SimulatorArguments.Parse(["filepath", "job.mpg", "ownerpid", "123", "ownerstart", "456"]);
-        Assert.Equal(new SimulatorArguments("job.mpg", "en-US", IsTemporaryJob: false, OpenFilePicker: false), legacy);
-        Assert.Null(SimulatorArguments.Parse(["currentculture", "tr-TR", "filepath"]).JobPath);
+        [Fact]
+        public void SimulatorSupportsStandaloneAndLegacyInvocations()
+        {
+            Assert.True(SimulatorArguments.Parse([]).OpenFilePicker);
+            Assert.Equal("job.mpg", SimulatorArguments.Parse(["job.mpg"]).JobPath);
+            SimulatorArguments legacy = SimulatorArguments.Parse(["filepath", "job.mpg", "ownerpid", "123", "ownerstart", "456"]);
+            Assert.Equal(new SimulatorArguments("job.mpg", "en-US", IsTemporaryJob: false, OpenFilePicker: false), legacy);
+            Assert.Null(SimulatorArguments.Parse(["currentculture", "tr-TR", "filepath"]).JobPath);
+        }
     }
 }

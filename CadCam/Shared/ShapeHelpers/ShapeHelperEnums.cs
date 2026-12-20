@@ -1,22 +1,23 @@
-namespace SteelsCAM.CadCam.ShapeHelpers;
-
-public class ShapeHelperEnums
+namespace SteelsCAM.CadCam.ShapeHelpers
 {
-	public enum IntersectionStatus
-	{
-		NonIntersecting,
-		IsIntersecting,
-		ShapeClosed
-	}
+    public class ShapeHelperEnums
+    {
+        public enum IntersectionStatus
+        {
+            NonIntersecting,
+            IsIntersecting,
+            ShapeClosed
+        }
 
-	public enum ResolveIntersectionStatus
-	{
-		NonIntersecting,
-		IsIntersecting,
-		Parallel,
-		Shape1InsideShape2,
-		Shape2InsideShape1,
-		ShapeClosed,
-		Overlaps
-	}
+        public enum ResolveIntersectionStatus
+        {
+            NonIntersecting,
+            IsIntersecting,
+            Parallel,
+            Shape1InsideShape2,
+            Shape2InsideShape1,
+            ShapeClosed,
+            Overlaps
+        }
+    }
 }

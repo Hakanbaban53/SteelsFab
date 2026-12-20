@@ -1,11 +1,12 @@
-namespace SteelsCAM.CadCam.Command;
-
-public enum BevelMode
+namespace SteelsCAM.CadCam.Command
 {
-	[LocalizedDescription("Selected_IdrawObject")]
-	SelectIDrawObject,
-	[LocalizedDescription("Selected_CloseShape")]
-	SelectedCloseShape,
-	[LocalizedDescription("Selected_CamShape")]
-	SelectedCamShape
+    public enum BevelMode
+    {
+        [LocalizedDescription("Selected_IdrawObject")]
+        SelectIDrawObject,
+        [LocalizedDescription("Selected_CloseShape")]
+        SelectedCloseShape,
+        [LocalizedDescription("Selected_CamShape")]
+        SelectedCamShape
+    }
 }

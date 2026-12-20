@@ -3,116 +3,104 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 
-namespace SteelsCAM.CadCam.Compat;
-
-// DotNetZip (Ionic.Zip) yerine System.IO.Compression üzerinde ince bir katman. DotNetZip terk edildi ve 1.16.0'da bile
-// bilinen yüksek şiddetli açık (zip-slip, GHSA-xhg6-9j5j-w4vf) var; Linux'ta da çalışır.
-// Yalnızca kod ağacında kullanılan yüzey: ZipFile(), ZipFile(yol), AddFile, AddFiles, Save, ExtractAll(OverwriteSilently), Dispose.
-public enum ExtractExistingFileAction
+namespace SteelsCAM.CadCam.Compat
 {
-	OverwriteSilently,
-	DoNotOverwrite,
-	Throw
-}
+    // DotNetZip (Ionic.Zip) yerine System.IO.Compression üzerinde ince bir katman. DotNetZip terk edildi ve 1.16.0'da bile
+    // bilinen yüksek şiddetli açık (zip-slip, GHSA-xhg6-9j5j-w4vf) var; Linux'ta da çalışır.
+    // Yalnızca kod ağacında kullanılan yüzey: ZipFile(), ZipFile(yol), AddFile, AddFiles, Save, ExtractAll(OverwriteSilently), Dispose.
+    public enum ExtractExistingFileAction
+    {
+        OverwriteSilently,
+        DoNotOverwrite,
+        Throw
+    }
 
-public sealed class ZipFile : IDisposable
-{
-	private readonly string _existingPath;
+    public sealed class ZipFile : IDisposable
+    {
+        private readonly string _existingPath;
 
-	private readonly List<KeyValuePair<string, string>> _toAdd = new List<KeyValuePair<string, string>>();
+        private readonly List<KeyValuePair<string, string>> _toAdd = new();
 
-	private readonly List<KeyValuePair<string, byte[]>> _inMemory = new List<KeyValuePair<string, byte[]>>();
+        private readonly List<KeyValuePair<string, byte[]>> _inMemory = new();
 
-	public ZipFile()
-	{
-	}
+        public ZipFile()
+        {
+        }
 
-	public ZipFile(string fileName)
-	{
-		_existingPath = fileName;
-	}
+        public ZipFile(string fileName)
+        {
+            _existingPath = fileName;
+        }
 
-	public void AddFile(string fileName, string directoryPathInArchive)
-	{
-		string name = Path.GetFileName(fileName);
-		string dir = (directoryPathInArchive ?? string.Empty).Replace('\\', '/').Trim('/');
-		_toAdd.Add(new KeyValuePair<string, string>(fileName, dir.Length == 0 ? name : dir + "/" + name));
-	}
+        public void AddFile(string fileName, string directoryPathInArchive)
+        {
+            string name = Path.GetFileName(fileName);
+            string dir = (directoryPathInArchive ?? string.Empty).Replace('\\', '/').Trim('/');
+            _toAdd.Add(new KeyValuePair<string, string>(fileName, dir.Length == 0 ? name : dir + "/" + name));
+        }
 
-	public void AddEntry(string entryName, string content)
-	{
-		_inMemory.Add(new KeyValuePair<string, byte[]>(entryName.Replace((char)92, '/'), new System.Text.UTF8Encoding(false).GetBytes(content ?? string.Empty)));
-	}
+        public void Save(string fileName)
+        {
+            if (File.Exists(fileName))
+            {
+                File.Delete(fileName);
+            }
+            using FileStream stream = new(fileName, FileMode.Create, FileAccess.ReadWrite);
+            using ZipArchive archive = new(stream, ZipArchiveMode.Create);
+            foreach (KeyValuePair<string, string> item in _toAdd)
+            {
+                archive.CreateEntryFromFile(item.Key, item.Value, CompressionLevel.Optimal);
+            }
+            foreach (KeyValuePair<string, byte[]> item in _inMemory)
+            {
+                ZipArchiveEntry entry = archive.CreateEntry(item.Key, CompressionLevel.Optimal);
+                using Stream s = entry.Open();
+                s.Write(item.Value, 0, item.Value.Length);
+            }
+        }
 
-	public void AddFiles(IEnumerable<string> fileNames, string directoryPathInArchive)
-	{
-		foreach (string fileName in fileNames)
-		{
-			AddFile(fileName, directoryPathInArchive);
-		}
-	}
+        public void ExtractAll(string directory, ExtractExistingFileAction extractExistingFile)
+        {
+            string root = Path.GetFullPath(directory).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+            Directory.CreateDirectory(root);
+            using ZipArchive archive = ZipFile_Open(_existingPath);
+            foreach (ZipArchiveEntry entry in archive.Entries)
+            {
+                string target = Path.GetFullPath(Path.Combine(root, entry.FullName));
+                if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new IOException("Geçersiz zip girdisi (dizin dışına çıkıyor): " + entry.FullName);
+                }
+                if (entry.FullName.EndsWith("/", StringComparison.Ordinal) || entry.FullName.EndsWith("\\", StringComparison.Ordinal))
+                {
+                    Directory.CreateDirectory(target);
+                    continue;
+                }
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                if (File.Exists(target))
+                {
+                    if (extractExistingFile == ExtractExistingFileAction.DoNotOverwrite)
+                    {
+                        continue;
+                    }
+                    if (extractExistingFile == ExtractExistingFileAction.Throw)
+                    {
+                        throw new IOException("Dosya zaten var: " + target);
+                    }
+                }
+                using Stream source = entry.Open();
+                using FileStream dest = new(target, FileMode.Create, FileAccess.Write);
+                source.CopyTo(dest);
+            }
+        }
 
-	public void Save(string fileName)
-	{
-		if (File.Exists(fileName))
-		{
-			File.Delete(fileName);
-		}
-		using FileStream stream = new FileStream(fileName, FileMode.Create, FileAccess.ReadWrite);
-		using ZipArchive archive = new ZipArchive(stream, ZipArchiveMode.Create);
-		foreach (KeyValuePair<string, string> item in _toAdd)
-		{
-			archive.CreateEntryFromFile(item.Key, item.Value, CompressionLevel.Optimal);
-		}
-		foreach (KeyValuePair<string, byte[]> item in _inMemory)
-		{
-			ZipArchiveEntry entry = archive.CreateEntry(item.Key, CompressionLevel.Optimal);
-			using Stream s = entry.Open();
-			s.Write(item.Value, 0, item.Value.Length);
-		}
-	}
+        private static ZipArchive ZipFile_Open(string path)
+        {
+            return System.IO.Compression.ZipFile.OpenRead(path);
+        }
 
-	public void ExtractAll(string directory, ExtractExistingFileAction extractExistingFile)
-	{
-		string root = Path.GetFullPath(directory).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
-		Directory.CreateDirectory(root);
-		using ZipArchive archive = ZipFile_Open(_existingPath);
-		foreach (ZipArchiveEntry entry in archive.Entries)
-		{
-			string target = Path.GetFullPath(Path.Combine(root, entry.FullName));
-			if (!target.StartsWith(root, StringComparison.OrdinalIgnoreCase))
-			{
-				throw new IOException("Geçersiz zip girdisi (dizin dışına çıkıyor): " + entry.FullName);
-			}
-			if (entry.FullName.EndsWith("/", StringComparison.Ordinal) || entry.FullName.EndsWith("\\", StringComparison.Ordinal))
-			{
-				Directory.CreateDirectory(target);
-				continue;
-			}
-			Directory.CreateDirectory(Path.GetDirectoryName(target));
-			if (File.Exists(target))
-			{
-				if (extractExistingFile == ExtractExistingFileAction.DoNotOverwrite)
-				{
-					continue;
-				}
-				if (extractExistingFile == ExtractExistingFileAction.Throw)
-				{
-					throw new IOException("Dosya zaten var: " + target);
-				}
-			}
-			using Stream source = entry.Open();
-			using FileStream dest = new FileStream(target, FileMode.Create, FileAccess.Write);
-			source.CopyTo(dest);
-		}
-	}
-
-	private static ZipArchive ZipFile_Open(string path)
-	{
-		return System.IO.Compression.ZipFile.OpenRead(path);
-	}
-
-	public void Dispose()
-	{
-	}
+        public void Dispose()
+        {
+        }
+    }
 }

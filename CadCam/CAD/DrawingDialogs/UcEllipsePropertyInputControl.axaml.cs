@@ -3,25 +3,26 @@ using Avalonia.Threading;
 using SteelsCAM.CadCam.DrawingHelperForms;
 using SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base;
 
-namespace SteelsCAM.CadCam.DrawingDialogs;
-
-public partial class UcEllipsePropertyInputControl : UcDrawingPropertyInputControlBase
+namespace SteelsCAM.CadCam.DrawingDialogs
 {
-	public UcEllipsePropertyInputControl() : this(new EllipseParameter(new UnitPoint(0, 0), 2, 1, 0))
-	{
-	}
+    public partial class UcEllipsePropertyInputControl : UcDrawingPropertyInputControlBase
+    {
+        public UcEllipsePropertyInputControl() : this(new EllipseParameter(new UnitPoint(0, 0), 2, 1, 0))
+        {
+        }
 
-	public UcEllipsePropertyInputControl(IShapeParameter drawingObjectParameter)
-		: base(new EllipseInputParam(drawingObjectParameter.CloneParameter() as EllipseParameter))
-	{
-		InitializeComponent();
-		DialogHelper.ApplyLocalizedResources(this, "ucellipseinputcontrol");
-		SetButtonEvents(ucButtonsControl);
-	}
+        public UcEllipsePropertyInputControl(IShapeParameter drawingObjectParameter)
+            : base(new EllipseInputParam(drawingObjectParameter.CloneParameter() as EllipseParameter))
+        {
+            InitializeComponent();
+            DialogHelper.ApplyLocalizedResources(this, "ucellipseinputcontrol");
+            SetButtonEvents(ucButtonsControl);
+        }
 
-	private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
-	{
-		DataContext = this;
-		FocusControl(txtCenterPointX, DispatcherPriority.Render);
-	}
+        private void UcDrawingInputControlBase_Loaded(object sender, RoutedEventArgs e)
+        {
+            DataContext = this;
+            FocusControl(txtCenterPointX, DispatcherPriority.Render);
+        }
+    }
 }

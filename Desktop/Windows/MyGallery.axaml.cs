@@ -10,159 +10,178 @@ using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Localization;
 using SteelsCAM.Data;
 
-namespace SteelsCAM.Desktop;
-
-public partial class MyGallery : Window
+namespace SteelsCAM.Desktop
 {
-	private readonly string galleryPath;
-	private UcGalleryPart selectedPanel;
+    public partial class MyGallery : Window
+    {
+        private readonly string galleryPath;
+        private UcGalleryPart selectedPanel;
 
-	public bool IsPerformOperation { get; private set; }
-	public CommonEnums.eMyGalleryMode MyGalleryMode { get; }
-	public string MyGalleryFileName { get; private set; }
-	public List<string> SelectedShapesFileNames { get; } = new();
+        public bool IsPerformOperation { get; private set; }
+        public CommonEnums.eMyGalleryMode MyGalleryMode { get; }
+        public string MyGalleryFileName { get; private set; }
+        public List<string> SelectedShapesFileNames { get; } = new();
 
-	public MyGallery() : this(CommonEnums.eMyGalleryMode.OPEN)
-	{
-	}
+        public MyGallery() : this(CommonEnums.eMyGalleryMode.OPEN)
+        {
+        }
 
-	public MyGallery(CommonEnums.eMyGalleryMode mode)
-	{
-		InitializeComponent();
-		DialogHelper.ApplyDialogResources(this, "mygallery");
-		lblFileName.Content = LocalizedText.Get("Wpf.sheetstockholding.Name");
-		MyGalleryMode = mode;
-		galleryPath = ApplicationPaths.MyGalleryDirectory;
-		method_1();
-		method_2();
-	}
+        public MyGallery(CommonEnums.eMyGalleryMode mode)
+        {
+            InitializeComponent();
+            DialogHelper.ApplyDialogResources(this, "mygallery");
+            lblFileName.Content = LocalizedText.Get("Wpf.sheetstockholding.Name");
+            MyGalleryMode = mode;
+            galleryPath = ApplicationPaths.MyGalleryDirectory;
+            method_1();
+            method_2();
+        }
 
-	private void method_1()
-	{
-		pnlEdit.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.OPEN;
-		pnlSave.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.SAVE;
-		pnlSelect.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM;
-	}
+        private void method_1()
+        {
+            pnlEdit.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.OPEN;
+            pnlSave.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.SAVE;
+            pnlSelect.IsVisible = MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM;
+        }
 
-	private void Window_Opened(object sender, EventArgs e)
-	{
-		if (pnlSave.IsVisible)
-			txtFileName.Focus();
-		else if (pnlEdit.IsVisible)
-			btnEdit.Focus();
-	}
+        private void Window_Opened(object sender, EventArgs e)
+        {
+            if (pnlSave.IsVisible)
+            {
+                txtFileName.Focus();
+            }
+            else if (pnlEdit.IsVisible)
+            {
+                btnEdit.Focus();
+            }
+        }
 
-	private void method_2()
-	{
-		if (!Directory.Exists(galleryPath))
-			return;
+        private void method_2()
+        {
+            if (!Directory.Exists(galleryPath))
+            {
+                return;
+            }
 
-		string extension = CommonFunction.GetUIMessage("CCA_FILE_EXT");
-		foreach (var file in FileManager.GetFiles(galleryPath, "*"))
-		{
-			if (!string.Equals(file.Extension, extension, StringComparison.OrdinalIgnoreCase))
-				continue;
+            string extension = CommonFunction.GetUIMessage("CCA_FILE_EXT");
+            foreach (FileInfo file in FileManager.GetFiles(galleryPath, "*"))
+            {
+                if (!string.Equals(file.Extension, extension, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
 
-			var part = new UcGalleryPart(file.FullName);
-			part.PointerPressed += method_3;
-			mainPanel.Children.Add(part);
-		}
-	}
+                UcGalleryPart part = new(file.FullName);
+                part.PointerPressed += method_3;
+                mainPanel.Children.Add(part);
+            }
+        }
 
-	private void method_3(object sender, PointerPressedEventArgs e)
-	{
-		var panel = (UcGalleryPart)sender;
-		if (!e.GetCurrentPoint(panel).Properties.IsLeftButtonPressed)
-			return;
+        private void method_3(object sender, PointerPressedEventArgs e)
+        {
+            UcGalleryPart panel = (UcGalleryPart)sender;
+            if (!e.GetCurrentPoint(panel).Properties.IsLeftButtonPressed)
+            {
+                return;
+            }
 
-		if (e.ClickCount == 2 && MyGalleryMode != CommonEnums.eMyGalleryMode.SAVE)
-		{
-			method_4(panel);
-			return;
-		}
+            if (e.ClickCount == 2 && MyGalleryMode != CommonEnums.eMyGalleryMode.SAVE)
+            {
+                method_4(panel);
+                return;
+            }
 
-		if (MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM)
-		{
-			bool selected = !SelectedShapesFileNames.Remove(panel.FilePath);
-			if (selected)
-				SelectedShapesFileNames.Add(panel.FilePath);
-			panel.SetSelected(selected);
-			return;
-		}
+            if (MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM)
+            {
+                bool selected = !SelectedShapesFileNames.Remove(panel.FilePath);
+                if (selected)
+                {
+                    SelectedShapesFileNames.Add(panel.FilePath);
+                }
 
-		selectedPanel?.SetSelected(false);
-		selectedPanel = panel;
-		panel.SetSelected(true);
-		MyGalleryFileName = panel.FilePath;
-		if (MyGalleryMode == CommonEnums.eMyGalleryMode.SAVE)
-			txtFileName.Text = Path.GetFileNameWithoutExtension(panel.FileName);
-	}
+                panel.SetSelected(selected);
+                return;
+            }
 
-	private void method_4(UcGalleryPart panel)
-	{
-		MyGalleryFileName = panel.FilePath;
-		if (MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM && !SelectedShapesFileNames.Contains(panel.FilePath))
-			SelectedShapesFileNames.Add(panel.FilePath);
-		IsPerformOperation = true;
-		Close();
-	}
+            selectedPanel?.SetSelected(false);
+            selectedPanel = panel;
+            panel.SetSelected(true);
+            MyGalleryFileName = panel.FilePath;
+            if (MyGalleryMode == CommonEnums.eMyGalleryMode.SAVE)
+            {
+                txtFileName.Text = Path.GetFileNameWithoutExtension(panel.FileName);
+            }
+        }
 
-	private void btnSelect_Click(object sender, RoutedEventArgs e)
-	{
-		bool hasSelection = MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM
-			? SelectedShapesFileNames.Count > 0
-			: selectedPanel != null;
-		if (hasSelection)
-		{
-			IsPerformOperation = true;
-			Close();
-		}
-		else
-		{
-			ShowValidation("SELECT_FILE");
-		}
-	}
+        private void method_4(UcGalleryPart panel)
+        {
+            MyGalleryFileName = panel.FilePath;
+            if (MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM && !SelectedShapesFileNames.Contains(panel.FilePath))
+            {
+                SelectedShapesFileNames.Add(panel.FilePath);
+            }
 
-	private void btnSelectCancel_Click(object sender, RoutedEventArgs e) => Close();
+            IsPerformOperation = true;
+            Close();
+        }
 
-	private void btnSave_Click(object sender, RoutedEventArgs e) => method_5();
+        private void btnSelect_Click(object sender, RoutedEventArgs e)
+        {
+            bool hasSelection = MyGalleryMode == CommonEnums.eMyGalleryMode.OpenFromCAM
+                ? SelectedShapesFileNames.Count > 0
+                : selectedPanel != null;
+            if (hasSelection)
+            {
+                IsPerformOperation = true;
+                Close();
+            }
+            else
+            {
+                ShowValidation("SELECT_FILE");
+            }
+        }
 
-	private void method_5()
-	{
-		string fileName = txtFileName.Text;
-		if (string.IsNullOrWhiteSpace(fileName))
-		{
-			ShowValidation("ENTER_FILE_NAME");
-			return;
-		}
+        private void btnSelectCancel_Click(object sender, RoutedEventArgs e) => Close();
 
-		string extension = Path.GetExtension(fileName);
-		string galleryExtension = CommonFunction.GetUIMessage("CCA_FILE_EXT");
-		if (fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || fileName.Contains('/') || fileName.Contains('\\')
-			|| (extension.Length > 0 && !string.Equals(extension, galleryExtension, StringComparison.OrdinalIgnoreCase)))
-		{
-			ShowValidation("FILE_FORMAT");
-			return;
-		}
+        private void btnSave_Click(object sender, RoutedEventArgs e) => method_5();
 
-		Directory.CreateDirectory(galleryPath);
-		MyGalleryFileName = Path.Combine(galleryPath, extension.Length == 0 ? fileName + galleryExtension : fileName);
-		IsPerformOperation = true;
-		Close();
-	}
+        private void method_5()
+        {
+            string fileName = txtFileName.Text;
+            if (string.IsNullOrWhiteSpace(fileName))
+            {
+                ShowValidation("ENTER_FILE_NAME");
+                return;
+            }
 
-	private void ShowValidation(string key)
-	{
-		string message = CommonFunction.GetUIMessage(key);
-		DialogHelper.ShowMessage(this, message, message, icon: CommonEnums.MessageBoxIcon.Information);
-	}
+            string extension = Path.GetExtension(fileName);
+            string galleryExtension = CommonFunction.GetUIMessage("CCA_FILE_EXT");
+            if (fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || fileName.Contains('/') || fileName.Contains('\\')
+                || (extension.Length > 0 && !string.Equals(extension, galleryExtension, StringComparison.OrdinalIgnoreCase)))
+            {
+                ShowValidation("FILE_FORMAT");
+                return;
+            }
 
-	private void Window_KeyDown(object sender, KeyEventArgs e)
-	{
-		if (e.Key == Key.Escape)
-		{
-			e.Handled = true;
-			Close();
-		}
-	}
+            Directory.CreateDirectory(galleryPath);
+            MyGalleryFileName = Path.Combine(galleryPath, extension.Length == 0 ? fileName + galleryExtension : fileName);
+            IsPerformOperation = true;
+            Close();
+        }
+
+        private void ShowValidation(string key)
+        {
+            string message = CommonFunction.GetUIMessage(key);
+            DialogHelper.ShowMessage(this, message, message, icon: CommonEnums.MessageBoxIcon.Information);
+        }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                Close();
+            }
+        }
+    }
 }

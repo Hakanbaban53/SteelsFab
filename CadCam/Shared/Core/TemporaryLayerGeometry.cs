@@ -5,92 +5,109 @@ using Avalonia;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Rendering;
 
-namespace SteelsCAM.CadCam;
-
-public class TemporaryLayerGeometry : LayerGeometryBase
+namespace SteelsCAM.CadCam
 {
-	private readonly CanvasOperationPaths paths = new();
-	private IReadOnlyList<IDrawObject> importedObjects = [];
+    public class TemporaryLayerGeometry : LayerGeometryBase
+    {
+        private readonly CanvasOperationPaths paths = new();
+        private IReadOnlyList<IDrawObject> importedObjects = [];
 
-	public TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
-		: base(target, canvas, layer)
-	{
-	}
+        public TemporaryLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
+            : base(target, canvas, layer)
+        {
+        }
 
-	public override void Draw()
-	{
-		var target = renderTarget;
-		DrawPreview(target, target.ViewTransform, 1f);
-	}
+        public override void Draw()
+        {
+            CanvasRenderTarget target = renderTarget;
+            DrawPreview(target, target.ViewTransform, 1f);
+        }
 
-	internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
-	{
-		if (layerToDraw.IsDirty)
-			UpdatePaths();
-		using var options = context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias });
-		DrawPaths(context, colors, strokeWidth);
-		layerToDraw.IsSelectionDirty = false;
-	}
+        internal override void DrawOnBitmap(DrawingContext context, DisplayColors colors, float strokeWidth)
+        {
+            if (layerToDraw.IsDirty)
+            {
+                UpdatePaths();
+            }
 
-	public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true) =>
-		layerToDraw.IsDirty = true;
+            using DrawingContext.PushedState options = context.PushRenderOptions(new RenderOptions { EdgeMode = EdgeMode.Antialias });
+            DrawPaths(context, colors, strokeWidth);
+            layerToDraw.IsSelectionDirty = false;
+        }
 
-	public override void Clear()
-	{
-		paths.Clear();
-		layerToDraw.ClearSelectedObjects();
-		importedObjects = [];
-	}
+        public override void DeleteDrawObject(IDrawObject objectToDelete, bool createOrUpdateGeometry = true) =>
+            layerToDraw.IsDirty = true;
 
-	public override bool CanDraw() => layerToDraw.Objects.Any() || importedObjects.Count > 0;
+        public override void Clear()
+        {
+            paths.Clear();
+            layerToDraw.ClearSelectedObjects();
+            importedObjects = [];
+        }
 
-	public void ImportObjects(List<IDrawObject> objects)
-	{
-		if (objects is not { Count: > 0 })
-			return;
+        public override bool CanDraw() => layerToDraw.Objects.Any() || importedObjects.Count > 0;
 
-		importedObjects = objects;
-		layerToDraw.IsDirty = true;
-	}
+        public void ImportObjects(List<IDrawObject> objects)
+        {
+            if (objects is not { Count: > 0 })
+            {
+                return;
+            }
 
-	internal void DrawPreview(CanvasRenderTarget target, Matrix viewTransform, float opacity)
-	{
-		if (layerToDraw.IsDirty)
-			UpdatePaths();
-		float strokeWidth = target.StrokeWidth;
-		if (paths.GetBounds(strokeWidth) is not Rect bounds)
-			return;
-		var colors = target.DisplayBrush.DisplayColor;
-		target.DrawAvaloniaLayer(bounds, context => DrawPaths(context, colors, strokeWidth),
-			EdgeMode.Antialias, viewTransform, opacity);
-		layerToDraw.IsSelectionDirty = false;
-	}
+            importedObjects = objects;
+            layerToDraw.IsDirty = true;
+        }
 
-	private void DrawPaths(DrawingContext context, DisplayColors colors, double strokeWidth) =>
-		paths.Draw(context, strokeWidth, colors.GetBrush(colors.SelectedObjectColor),
-			colors.GetBrush(colors.MarkingColor), colors.GetBrush(colors.OpenShapeColor));
+        internal void DrawPreview(CanvasRenderTarget target, Matrix viewTransform, float opacity)
+        {
+            if (layerToDraw.IsDirty)
+            {
+                UpdatePaths();
+            }
 
-	private void UpdatePaths()
-	{
-		paths.Clear();
-		foreach (var item in layerToDraw.Objects.Concat(importedObjects))
-		{
-			var group = paths.GetGroup(item.OperationMode.Mode);
-			if (group == null)
-				continue;
+            float strokeWidth = target.StrokeWidth;
+            if (paths.GetBounds(strokeWidth) is not Rect bounds)
+            {
+                return;
+            }
 
-			try
-			{
-				var geometry = CanvasContour.CreateGeometry(item);
-				if (geometry != null)
-					group.Children.Add(geometry);
-				item.ShapeParam.SetDirty(isDirty: false);
-			}
-			catch (Exception exception)
-			{
-				ExceptionHelper.LogError(exception);
-			}
-		}
-		layerToDraw.IsDirty = false;
-	}
+            DisplayColors colors = target.DisplayBrush.DisplayColor;
+            target.DrawAvaloniaLayer(bounds, context => DrawPaths(context, colors, strokeWidth),
+                EdgeMode.Antialias, viewTransform, opacity);
+            layerToDraw.IsSelectionDirty = false;
+        }
+
+        private void DrawPaths(DrawingContext context, DisplayColors colors, double strokeWidth) =>
+            paths.Draw(context, strokeWidth, colors.GetBrush(colors.SelectedObjectColor),
+                colors.GetBrush(colors.MarkingColor), colors.GetBrush(colors.OpenShapeColor));
+
+        private void UpdatePaths()
+        {
+            paths.Clear();
+            foreach (IDrawObject item in layerToDraw.Objects.Concat(importedObjects))
+            {
+                GeometryGroup group = paths.GetGroup(item.OperationMode.Mode);
+                if (group == null)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    Geometry geometry = CanvasContour.CreateGeometry(item);
+                    if (geometry != null)
+                    {
+                        group.Children.Add(geometry);
+                    }
+
+                    item.ShapeParam.SetDirty(isDirty: false);
+                }
+                catch (Exception exception)
+                {
+                    ExceptionHelper.LogError(exception);
+                }
+            }
+            layerToDraw.IsDirty = false;
+        }
+    }
 }
