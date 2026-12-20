@@ -13,8 +13,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         private readonly double double_3;
 
-        private readonly List<List<CAMShapeTool>> list_0 = [];
-
         public PreNestingHelper()
         {
             configuration_0 = Configuration.GetConfiguration();

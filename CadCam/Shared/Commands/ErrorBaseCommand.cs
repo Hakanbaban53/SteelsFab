@@ -1176,7 +1176,7 @@ namespace SteelsCAM.CadCam.Command
             dictionary_2 = null;
         }
 
-        private IntersectionResultData method_29(double double_2, double double_3, double double_4, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static IntersectionResultData method_29(double double_2, double double_3, double double_4, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             if (idrawObject_0 is LineTool)
             {

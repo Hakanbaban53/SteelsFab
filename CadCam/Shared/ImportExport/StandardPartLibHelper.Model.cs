@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam
 
             public PartLibParameter GetParamByName(string name)
             {
-                return Parameters.First(p => p.Name.Equals(name, StringComparison.InvariantCultureIgnoreCase));
+                return Parameters.First(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
             }
         }
 

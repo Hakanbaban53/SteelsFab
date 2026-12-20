@@ -659,7 +659,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_20(List<Class997> list_0)
+        private static void method_20(List<Class997> list_0)
         {
             if (!list_0.IsNullOrEmpty())
             {

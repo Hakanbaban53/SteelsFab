@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+        private static void method_1(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
         {
             CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
             bool flag = LoopHelper.CanDeleteLoopsFromCloseShape(closedShapeOuterLayer);

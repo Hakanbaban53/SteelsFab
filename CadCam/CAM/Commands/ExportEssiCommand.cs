@@ -2575,7 +2575,7 @@ namespace SteelsCAM.CadCam.Command
             method_26(string_4, stringBuilder_3);
         }
 
-        public void TestsimulationFile(string string4)
+        public static void TestsimulationFile(string string4)
         {
             try
             {

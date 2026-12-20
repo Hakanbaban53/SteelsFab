@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private LeadPoint method_3(CamCanvas wpfcamCanvas_0, int int_0, LeadPoint leadPoint_0, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3, double double_0 = 3.0)
+        private static LeadPoint method_3(CamCanvas wpfcamCanvas_0, int int_0, LeadPoint leadPoint_0, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3, double double_0 = 3.0)
         {
             LeadPoint result = null;
             SelectedLeadPoint selectedLeadPoint = new()

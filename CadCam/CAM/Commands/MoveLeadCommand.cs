@@ -463,7 +463,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_6(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6, double double_0, LeadPointValidityInput leadPointValidityInput_0, bool bool_3)
+        private static void method_6(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6, double double_0, LeadPointValidityInput leadPointValidityInput_0, bool bool_3)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             List<CloseShapeTool> list = null;

@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract]
-    public struct Location(double double0, double double1)
+    public struct Location(double double0, double double1) : IEquatable<Location>
     {
         [ProtoMember(1)]
         private double dblX = double0;
@@ -45,6 +45,11 @@ namespace SteelsCAM.CadCam
         public static bool operator !=(Location left, Location right)
         {
             return !(left == right);
+        }
+
+        public bool Equals(Location other)
+        {
+            throw new NotImplementedException();
         }
     }
 }

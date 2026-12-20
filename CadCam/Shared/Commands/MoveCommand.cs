@@ -95,8 +95,6 @@ namespace SteelsCAM.CadCam.Command
 
         private EventHandler eventHandler_3;
         private UnitPoint unitPoint_3 = new(0.0, 0.0);
-
-        private UnitPoint unitPoint_4 = new(0.0, 0.0);
         [CompilerGenerated]
         private UnitPoint unitPoint_5;
 

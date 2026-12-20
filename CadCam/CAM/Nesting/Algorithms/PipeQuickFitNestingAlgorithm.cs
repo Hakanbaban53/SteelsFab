@@ -1265,9 +1265,9 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     Func<CAMShapeTool, bool> func2 = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     List<CAMShapeTool> shapes = nestingShapeGroup_0.Shapes;
-                    func = cAMShapeTool => cAMShapeTool.Data.ToString().Equals(camshapeTool_0.Data.ToString(), StringComparison.InvariantCultureIgnoreCase);
+                    func = cAMShapeTool => cAMShapeTool.Data.ToString().Equals(camshapeTool_0.Data.ToString(), StringComparison.OrdinalIgnoreCase);
                     int num2 = Enumerable.Count(shapes, func);
-                    func2 = cAMShapeTool => cAMShapeTool.Data.ToString().Equals(camshapeTool_0.Data.ToString(), StringComparison.InvariantCultureIgnoreCase);
+                    func2 = cAMShapeTool => cAMShapeTool.Data.ToString().Equals(camshapeTool_0.Data.ToString(), StringComparison.OrdinalIgnoreCase);
                     int num3 = ienumerable_0.Count(func2);
                     int num4 = num3 / num2;
                     if (num == -1 || num > num4)

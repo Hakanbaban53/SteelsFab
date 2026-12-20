@@ -1595,12 +1595,12 @@ namespace SteelsCAM.CadCam
                 : cuttingOffset;
         }
 
-        private double GetValidHeight(double height)
+        private static double GetValidHeight(double height)
         {
             return GetValidValue(height, 1500.0);
         }
 
-        private double GetValidWidth(double width)
+        private static double GetValidWidth(double width)
         {
             return GetValidValue(width, 3000.0);
         }

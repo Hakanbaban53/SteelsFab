@@ -11,9 +11,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
     [ProtoContract]
     public class BevelCloseShapeLeadPoint : LeadPoint
     {
-        [ProtoMember(3, AsReference = true)]
-        private List<NestedList<IDrawObject>> Proto_LeadPointsObjectsCollection;
-
         [ProtoMember(1, AsReference = true)]
         public CloseShapeTool OriginalSideCloseShape { get; set; }
 

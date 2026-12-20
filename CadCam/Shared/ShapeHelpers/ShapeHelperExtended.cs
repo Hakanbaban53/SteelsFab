@@ -5,7 +5,7 @@ using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class ShapeHelperExtended
+    public static class ShapeHelperExtended
     {
         public class VertexConnection
         {

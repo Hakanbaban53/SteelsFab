@@ -1078,7 +1078,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (!configuration.DoNotUseMicroJointThicknessFromDatabase)
             {
                 MaterialThickness materialThickness2 = new();
-                float microJointThicknessValueByThicknessIdAndTypeId = materialThickness2.GetMicroJointThicknessValueByThicknessIdAndTypeId(configuration.MaterialTypeId, configuration.MaterialThicknessId);
+                float microJointThicknessValueByThicknessIdAndTypeId = MaterialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(configuration.MaterialTypeId, configuration.MaterialThicknessId);
                 configuration.MicroJointLength = microJointThicknessValueByThicknessIdAndTypeId;
             }
             method_39();
@@ -1823,7 +1823,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             else
             {
                 MaterialThickness materialThickness = new();
-                txtCuttingOffset.Text = materialThickness.GetOffSetValueByThicknessIdAndTypeId(Convert.ToInt32(cmbMaterilType.SelectedValue), Convert.ToInt32(cmbThickness.SelectedValue)).ToString();
+                txtCuttingOffset.Text = MaterialThickness.GetOffSetValueByThicknessIdAndTypeId(Convert.ToInt32(cmbMaterilType.SelectedValue), Convert.ToInt32(cmbThickness.SelectedValue)).ToString();
                 txtCuttingOffset.IsEnabled = false;
                 txtCuttingOffset.Classes.Set("manual-kerf", false);
             }
@@ -2106,7 +2106,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
 
                     using IStorageFile item = files[0];
-                    await using Stream stream = (await item.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false);
+                    await using Stream stream = (await item.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
                     image = ReadPdfLogo(stream);
                 }
                 if (autosaveWorkspace)

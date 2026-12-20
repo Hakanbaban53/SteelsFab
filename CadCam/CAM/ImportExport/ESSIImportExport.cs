@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam
             return list_2;
         }
 
-        public bool Open(string string3, ref CamCanvas wpfcamCanvas0, ref bool bool0)
+        public static bool Open(string string3, ref CamCanvas wpfcamCanvas0, ref bool bool0)
         {
             try
             {
@@ -291,7 +291,7 @@ namespace SteelsCAM.CadCam
             throw new NotImplementedException();
         }
 
-        public List<EssiCloseShape> OpenAllEssiShapes(string string3)
+        public static List<EssiCloseShape> OpenAllEssiShapes(string string3)
         {
             List<LeadPoint> list_ = [];
             return method_3(string3, ref list_, out _);

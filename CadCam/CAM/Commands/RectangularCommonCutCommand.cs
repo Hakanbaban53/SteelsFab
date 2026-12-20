@@ -742,7 +742,7 @@ namespace SteelsCAM.CadCam.Command
                                 GeneratedCurveAddRemoveHelper.RemoveGeneratedCurves(item2);
                                 CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item2.UniqueID, item2.CAMShapeParam.ClosedShapeOuterLayer.Id, list2));
                             }
-                            commonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
+                            CommonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
                             int int_0 = ApplicationExtensions.GetNextBaseIndex();
                             shapesInCuttingOrder.ForEach(camshapeTool_0 =>
                             {
@@ -767,7 +767,7 @@ namespace SteelsCAM.CadCam.Command
                         GeneratedCurveAddRemoveHelper.RemoveGeneratedCurves(item3);
                         CurrentCanvas.DataModel.UndoRedoBuffer.AddCommand(new UndoRedoShapeModify(item3.UniqueID, item3.CAMShapeParam.ClosedShapeOuterLayer.Id, list3));
                     }
-                    commonCutBySelectionCommand2.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder2);
+                    CommonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder2);
                     int int_1 = ApplicationExtensions.GetNextBaseIndex();
                     shapesInCuttingOrder2.ForEach(camshapeTool_0 =>
                     {

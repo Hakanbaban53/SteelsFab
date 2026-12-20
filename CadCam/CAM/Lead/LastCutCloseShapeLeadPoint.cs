@@ -12,15 +12,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
     [ProtoContract]
     public class LastCutCloseShapeLeadPoint : LeadPoint
     {
-        [ProtoMember(5, AsReference = true)]
-        private List<NestedList<IDrawObject>> Proto_TopLeadPointsObjectsCollection;
-
-        [ProtoMember(6, AsReference = true)]
-        private List<NestedList<IDrawObject>> Proto_SideLeadPointsObjectsCollection;
-
-        [ProtoMember(7, AsReference = true)]
-        private List<NestedList<IDrawObject>> Proto_BottomLeadPointsObjectsCollection;
-
         private static LastCutCloseShapeLeadPoint mOldLeadPoint { get; set; }
 
         private static bool mIsSideCloseShapeEligible { get; set; }

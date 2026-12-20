@@ -929,7 +929,7 @@ namespace SteelsCAM.CadCam.Command
             return PointHelper.Distance(unitPoint, unitPoint_1).LessThanInPrecision(PointHelper.Distance(unitPoint2, unitPoint_1), 2);
         }
 
-        private bool method_16(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4, ref UnitPoint unitPoint_1)
+        private static bool method_16(List<CAMShapeTool> list_2, LineTool lineTool_3, List<CAMShapeTool> list_3, LineTool lineTool_4, ref UnitPoint unitPoint_1)
         {
             List<IDrawObject> list_4 = [];
             List<IDrawObject> list_5 = [];
@@ -1238,7 +1238,7 @@ namespace SteelsCAM.CadCam.Command
             method_21(list.Count.ToString());
         }
 
-        public void ProcessCommoncutLinesByLengthForMoveLead(List<CAMShapeTool> list2)
+        public static void ProcessCommoncutLinesByLengthForMoveLead(List<CAMShapeTool> list2)
         {
             method_19(list2);
         }
@@ -1262,7 +1262,7 @@ namespace SteelsCAM.CadCam.Command
         {
         }
 
-        public void PrepeareShapeForToolPathGeneration(List<CAMShapeTool> list2)
+        public static void PrepeareShapeForToolPathGeneration(List<CAMShapeTool> list2)
         {
             List<CAMShapeTool> list = [.. list2];
             for (int i = 0; i < list.Count; i++)

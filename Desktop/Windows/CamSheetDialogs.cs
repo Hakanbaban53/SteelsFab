@@ -111,8 +111,8 @@ namespace SteelsCAM.Desktop
                     return false;
                 }
 
-                await using FileStream input = File.OpenRead(path).ConfigureAwait(false);
-                await using Stream output = (await document.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false);
+                await using FileStream input = File.OpenRead(path).ConfigureAwait(false).ConfigureAwait(false);
+                await using Stream output = (await document.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);
@@ -163,8 +163,8 @@ namespace SteelsCAM.Desktop
                     try
                     {
                         string path = Path.Combine(folder.FullName, "drawing.dxf");
-                        await using (Stream input = (await document.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false))
-                        await using (FileStream output = File.Create(path).ConfigureAwait(false))
+                        await using (Stream input = (await document.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false))
+                        await using (FileStream output = File.Create(path).ConfigureAwait(false).ConfigureAwait(false))
                         {
                             await input.CopyToAsync(output).ConfigureAwait(false);
                         }

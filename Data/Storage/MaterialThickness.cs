@@ -36,12 +36,12 @@ namespace SteelsCAM.Data
             return (float)(CatalogRows.Find(Table, id)?.Field<double?>("Offset") ?? 0);
         }
 
-        public float GetOffSetValueByThicknessIdAndTypeId(int typeId, int id)
+        public static float GetOffSetValueByThicknessIdAndTypeId(int typeId, int id)
         {
             return RelatedValue(typeId, id, "Offset");
         }
 
-        public float GetMicroJointThicknessValueByThicknessIdAndTypeId(int typeId, int id)
+        public static float GetMicroJointThicknessValueByThicknessIdAndTypeId(int typeId, int id)
         {
             return RelatedValue(typeId, id, "MicrojointThickness");
         }

@@ -397,8 +397,8 @@ namespace SteelsCAM.Desktop
             try
             {
                 string preview = Path.Combine(folder.FullName, name);
-                await using (Stream input = (await file.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false))
-                await using (FileStream output = File.Create(preview).ConfigureAwait(false))
+                await using (Stream input = (await file.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false))
+                await using (FileStream output = File.Create(preview).ConfigureAwait(false).ConfigureAwait(false))
                 {
                     await input.CopyToAsync(output).ConfigureAwait(false);
                 }
@@ -417,7 +417,7 @@ namespace SteelsCAM.Desktop
                 }
 
                 byte[] hash;
-                await using (FileStream input = File.OpenRead(preview).ConfigureAwait(false))
+                await using (FileStream input = File.OpenRead(preview).ConfigureAwait(false).ConfigureAwait(false))
                 {
                     hash = await SHA256.HashDataAsync(input).ConfigureAwait(false);
                 }

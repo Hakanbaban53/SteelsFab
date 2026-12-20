@@ -431,7 +431,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private Class1240 method_6(double double_1, List<QuadrantDrawingObject> list_1, List<List<QuadrantDrawingObject>> list_2)
+        private static Class1240 method_6(double double_1, List<QuadrantDrawingObject> list_1, List<List<QuadrantDrawingObject>> list_2)
         {
             Class1240 class1240_0 = new();
             QuadrantDrawingObject quadrantDrawingObject_0 = list_1.First();
@@ -464,7 +464,7 @@ namespace SteelsCAM.CadCam
             return class1240_0;
         }
 
-        private Class1239 method_7(double double_1, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1, List<QuadrantDrawingObject> list_2)
+        private static Class1239 method_7(double double_1, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1, List<QuadrantDrawingObject> list_2)
         {
             Class1239 result = new();
             if (list_1.IsNullOrEmpty() && list_2.IsNullOrEmpty())
@@ -896,7 +896,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private List<List<IShapeParameter>> method_25(double double_1, List<List<QuadrantDrawingObject>> list_1)
+        private static List<List<IShapeParameter>> method_25(double double_1, List<List<QuadrantDrawingObject>> list_1)
         {
             List<List<IShapeParameter>> list = [];
             foreach (List<QuadrantDrawingObject> item in list_1)

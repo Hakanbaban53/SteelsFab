@@ -653,8 +653,8 @@ namespace SteelsCAM.Desktop
                     File.Move(stagedPath, localPath, overwrite: true);
                     return;
                 }
-                await using FileStream input = File.OpenRead(stagedPath).ConfigureAwait(false);
-                await using Stream output = (await document.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false);
+                await using FileStream input = File.OpenRead(stagedPath).ConfigureAwait(false).ConfigureAwait(false);
+                await using Stream output = (await document.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);

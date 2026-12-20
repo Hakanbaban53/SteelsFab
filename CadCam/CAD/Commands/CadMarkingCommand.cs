@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        protected List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool0, List<LineTool> list0)
+        protected static List<LineTool> GetCrossLinesOnCircle(CircleTool circleTool0, List<LineTool> list0)
         {
             return list0.IsNullOrEmpty() ? null : [.. list0.Where((LineTool lineTool_0) => global::SteelsCAM.CadCam.Command.CadMarkingCommand.IsLineBelongToCircle(lineTool_0, circleTool0))];
         }

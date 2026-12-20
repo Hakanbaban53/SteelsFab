@@ -367,7 +367,7 @@ namespace DXFLibrary
                 bool_ = true;
             }
             string_6 = string_6.Trim();
-            if (string_6.Equals("null", StringComparison.InvariantCultureIgnoreCase) || string_6 == "<>")
+            if (string_6.Equals("null", StringComparison.OrdinalIgnoreCase) || string_6 == "<>")
             {
                 string_6 = smethod_2(pointF_10, pointF_11, dimensionType_1);
             }

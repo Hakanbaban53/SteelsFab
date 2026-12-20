@@ -15,7 +15,7 @@ namespace SteelsCAM.Tests
         {
             string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Simulation", "standard-reference.mpg");
             ESSIImportExport importer = new();
-            IGrouping<string, EssiCloseShape>[] groups = [.. importer.OpenAllEssiShapes(path).GroupBy(shape => shape.CamShapeId)];
+            IGrouping<string, EssiCloseShape>[] groups = [.. ESSIImportExport.OpenAllEssiShapes(path).GroupBy(shape => shape.CamShapeId)];
             Assert.Contains(groups, group => string.IsNullOrEmpty(group.Key));
             Assert.Contains(groups, group => group.Key?.Contains('|') == true);
 

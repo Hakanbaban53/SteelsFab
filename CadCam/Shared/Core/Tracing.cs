@@ -8,9 +8,6 @@ namespace SteelsCAM.CadCam
     public class Tracing : IDisposable
     {
         private static readonly Tracing tracing_0 = new();
-
-        private readonly Stack<int> stack_0 = new();
-
         private readonly Queue<StringBuilder> queue_0 = new();
 
         private readonly Dictionary<int, bool> dictionary_0 = [];

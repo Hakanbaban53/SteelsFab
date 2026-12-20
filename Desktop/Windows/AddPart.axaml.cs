@@ -1597,7 +1597,7 @@ namespace SteelsCAM.Desktop
                 string text = camshapeTool_0.Data.ToString();
                 SizeF size = camshapeTool_0.GetBoundingRectWOThreshold().Size;
                 string empty = ApplicationInfo.IsPipeCAM()
-                    ? (!Path.GetExtension(text).Equals(".pipe", StringComparison.InvariantCultureIgnoreCase)) ? "#000000" : camshapeTool_0.DrawingFillColor
+                    ? (!Path.GetExtension(text).Equals(".pipe", StringComparison.OrdinalIgnoreCase)) ? "#000000" : camshapeTool_0.DrawingFillColor
                     : method_40(text);
                 AddPartDataGrid addPartDataGrid_0 = new()
                 {
@@ -1695,7 +1695,7 @@ namespace SteelsCAM.Desktop
             return bool_0;
         }
 
-        private bool method_46(IDrawObject idrawObject_0)
+        private static bool method_46(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine
                 ? method_47(idrawObject_0 as PolyLineTool)

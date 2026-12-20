@@ -1,6 +1,6 @@
 namespace DXFLibrary
 {
-    public struct Data(int int0, object object0)
+    public struct Data(int int0, object object0) : System.IEquatable<Data>
     {
         public int code = int0;
 
@@ -24,6 +24,11 @@ namespace DXFLibrary
         public static bool operator !=(Data left, Data right)
         {
             return !(left == right);
+        }
+
+        public bool Equals(Data other)
+        {
+            throw new System.NotImplementedException();
         }
     }
 }

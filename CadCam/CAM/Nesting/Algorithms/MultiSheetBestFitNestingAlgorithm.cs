@@ -1494,7 +1494,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     for (int i = 0; i < list_0.Count; i++)
                     {
                         CAMShapeTool cAMShapeTool = list_0[i];
-                        if (cAMShapeTool.UniqueID.Equals(string_0, StringComparison.InvariantCultureIgnoreCase) || !cAMShapeTool.CurrentLocation.IntersectsWith(camshapeTool_0.CurrentLocation))
+                        if (cAMShapeTool.UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase) || !cAMShapeTool.CurrentLocation.IntersectsWith(camshapeTool_0.CurrentLocation))
                         {
                             continue;
                         }

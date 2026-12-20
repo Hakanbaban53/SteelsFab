@@ -11,7 +11,7 @@ using NetTopologySuite.Triangulate.Polygon;
 
 namespace SteelsCAM.CadCam.ShapeHelpers
 {
-    public class Surface3DHelper
+    public static class Surface3DHelper
     {
         public class Surface3DHelperData
         {

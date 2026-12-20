@@ -499,7 +499,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
-                commonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
+                CommonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
                 _ = LeadPointValidityInput.EnableValidationConditions();
                 NewLeadPointInput newLeadPointInput = new(null, shapesInCuttingOrder.First(), null, leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configuration);
                 List<List<LeadPoint>> list = [];
@@ -623,7 +623,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
-                commonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
+                CommonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
                 _ = LeadPointValidityInput.EnableValidationConditions();
                 NewLeadPointInput newLeadPointInput = new(null, shapesInCuttingOrder.First(), null, leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configuration);
                 List<List<LeadPoint>> list = [];
@@ -2218,7 +2218,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 List<CAMShapeTool> shapesInCuttingOrder = CuttingOrderHelper.GetShapesInCuttingOrder(ienumerable_);
                 CommonCutBySelectionCommand commonCutBySelectionCommand = new();
                 shapesInCuttingOrder.Insert(0, camshapeTool_0);
-                commonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
+                CommonCutBySelectionCommand.ProcessCommoncutLinesByLengthForMoveLead(shapesInCuttingOrder);
                 _ = LeadPointValidityInput.EnableValidationConditions();
                 NewLeadPointInput newLeadPointInput_ = new(null, shapesInCuttingOrder.First(), list_0, leadPointValidityInput_0, WarnLeadIntersectsWithNestedShapes, configuration);
                 LeadPoint leadPoint = LeadPointFactory.smethod_27(newLeadPointInput_, unitPoint_0);

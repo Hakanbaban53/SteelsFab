@@ -214,7 +214,7 @@ namespace SteelsCAM.CadCam
         }
     }
 
-    public readonly struct EssiSimulationMove
+    public readonly struct EssiSimulationMove : IEquatable<EssiSimulationMove>
     {
         internal EssiSimulationMove(UnitPoint start, UnitPoint end, UnitPoint? center, bool counterClockwise,
             UnitPoint bevel, int line, int? feedOverride = null)
@@ -312,6 +312,11 @@ namespace SteelsCAM.CadCam
         public static bool operator !=(EssiSimulationMove left, EssiSimulationMove right)
         {
             return !(left == right);
+        }
+
+        public bool Equals(EssiSimulationMove other)
+        {
+            throw new NotImplementedException();
         }
     }
 }

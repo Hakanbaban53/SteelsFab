@@ -11,6 +11,6 @@ namespace SteelsCAM.CadCam.UndoRedo
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        } = false;
+        }
     }
 }

@@ -6657,7 +6657,7 @@ namespace SteelsCAM.Desktop
             if (topTools.chkUseMicroJointThicknessFromDatabase.IsChecked == true)
             {
                 MaterialThickness materialThickness = new();
-                float microJointThicknessValueByThicknessIdAndTypeId = materialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(camCanvas.ConfigurationSettings.MaterialTypeId, camCanvas.ConfigurationSettings.MaterialThicknessId);
+                float microJointThicknessValueByThicknessIdAndTypeId = MaterialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(camCanvas.ConfigurationSettings.MaterialTypeId, camCanvas.ConfigurationSettings.MaterialThicknessId);
                 topTools.txtMicroJointLenght.Text = microJointThicknessValueByThicknessIdAndTypeId.ToString();
                 topTools.txtMicroJointLenght.IsEnabled = false;
                 camCanvas.ConfigurationSettings.MicroJointLength = microJointThicknessValueByThicknessIdAndTypeId;

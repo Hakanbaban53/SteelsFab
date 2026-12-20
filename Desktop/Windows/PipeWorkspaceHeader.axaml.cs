@@ -91,11 +91,11 @@ namespace SteelsCAM.Desktop
 
             try
             {
-                await using Stream stream = (await files[0].OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false);
+                await using Stream stream = (await files[0].OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
                 string temporary = Path.Combine(Path.GetTempPath(), "steelscam-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
                 try
                 {
-                    await using (FileStream output = File.Create(temporary).ConfigureAwait(false))
+                    await using (FileStream output = File.Create(temporary).ConfigureAwait(false).ConfigureAwait(false))
                     {
                         await stream.CopyToAsync(output).ConfigureAwait(false);
                     }
@@ -136,8 +136,8 @@ namespace SteelsCAM.Desktop
             try
             {
                 _ = ((PipeWorkspace)DataContext).SaveSelectedDraft(temporary);
-                await using FileStream input = File.OpenRead(temporary).ConfigureAwait(false);
-                await using Stream output = (await file.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false);
+                await using FileStream input = File.OpenRead(temporary).ConfigureAwait(false).ConfigureAwait(false);
+                await using Stream output = (await file.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);

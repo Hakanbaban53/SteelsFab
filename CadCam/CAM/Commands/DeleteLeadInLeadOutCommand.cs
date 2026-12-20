@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void method_1(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
+        private static void method_1(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
         {
             method_7(wpfcamCanvas_0, selectedLeadPoint_0);
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
@@ -152,7 +152,7 @@ namespace SteelsCAM.CadCam.Command
             ShapeHelper.smethod_79(list_);
         }
 
-        private void method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
+        private static void method_3(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, bool bool_3)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;

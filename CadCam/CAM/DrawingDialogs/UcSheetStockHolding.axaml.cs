@@ -266,8 +266,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
 
                 temporaryArchive = Path.Combine(Path.GetTempPath(), $"steelscam-sheet-stock-{Guid.NewGuid():N}.zip");
-                await using (Stream input = (await file.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false))
-                await using (FileStream output = File.Create(temporaryArchive).ConfigureAwait(false))
+                await using (Stream input = (await file.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false))
+                await using (FileStream output = File.Create(temporaryArchive).ConfigureAwait(false).ConfigureAwait(false))
                 {
                     await input.CopyToAsync(output).ConfigureAwait(false);
                 }
@@ -375,8 +375,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 zip.Save(archive);
             }, refresh: false, afterOperation: target == null ? null : async () =>
             {
-                await using FileStream input = File.OpenRead(archive).ConfigureAwait(false);
-                await using Stream output = (await target.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false);
+                await using FileStream input = File.OpenRead(archive).ConfigureAwait(false).ConfigureAwait(false);
+                await using Stream output = (await target.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
                 if (output.CanSeek)
                 {
                     output.SetLength(0);

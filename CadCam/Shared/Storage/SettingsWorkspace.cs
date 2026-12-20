@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             });
         }
 
-        private Action<bool> AddResetMenu(Av.Control editor, Action onReset)
+        private static Action<bool> AddResetMenu(Av.Control editor, Action onReset)
         {
             Av.MenuItem reset = new() { Header = SettingsText("Settings.ResetToDefault") };
             Avalonia.Automation.AutomationProperties.SetAutomationId(reset, editor.Name + "Reset");

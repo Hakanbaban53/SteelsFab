@@ -10,7 +10,7 @@ using System.Numerics;
 
 namespace SteelsCAM.CadCam.Rendering
 {
-    public class Display
+    public static class Display
     {
         private static volatile Display display_0;
 
@@ -30,10 +30,6 @@ namespace SteelsCAM.CadCam.Rendering
                 }
                 return display_0;
             }
-        }
-
-        private Display()
-        {
         }
 
         public static void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end)

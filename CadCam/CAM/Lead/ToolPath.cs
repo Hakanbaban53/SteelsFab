@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private Dictionary<string, LeadPoint> _originalDrawingObjects;
 
         private Dictionary<string, List<LeadPoint>> _originalDrawingObjectsEx;
-
+        [NonSerialized]
         private ToolPathGeometryDrawingObjects _toolPathGeometryDrawingObjects;
 
         public CamCanvas ParentCamCanvas

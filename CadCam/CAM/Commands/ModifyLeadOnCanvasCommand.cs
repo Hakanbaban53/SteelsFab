@@ -1206,7 +1206,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_20(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1)
+        private static bool method_20(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_1)
         {
             CommonEnums.CheckLeadPointValidation checkLeadPointValidation_ = (!selectedLeadPoint_1.IsLeadOutSelected) ? CommonEnums.CheckLeadPointValidation.LeadInOnly : CommonEnums.CheckLeadPointValidation.LeadOutOnly;
             if (selectedLeadPoint_1.OriginalLeadPoint is BevelCloseShapeLeadPoint)

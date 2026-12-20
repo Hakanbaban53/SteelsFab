@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            List<TextMarkTool> list = imgPrev.RemnantTextTools ?? imgPrev.GetRemnantTextTools(list_0);
+            List<TextMarkTool> list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;
@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
             double axisForFlip = MirrorHelper.GetAxisForFlip(eFlipType_0, rectangleF_0);
-            List<TextMarkTool> list = imgPrev.RemnantTextTools ?? imgPrev.GetRemnantTextTools(list_0);
+            List<TextMarkTool> list = imgPrev.RemnantTextTools ?? UcStockSheetImage.GetRemnantTextTools(list_0);
             if (list.IsNullOrEmpty())
             {
                 return;

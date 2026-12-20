@@ -2427,7 +2427,7 @@ namespace SteelsCAM.CadCam.Canvases
         internal void OnMouseLeftButtonUp(PointF position)
         {
             Focus();
-            if (GetType().Name.Equals("SIMULATORCANVAS", StringComparison.CurrentCultureIgnoreCase))
+            if (GetType().Name.Equals("SIMULATORCANVAS", StringComparison.OrdinalIgnoreCase))
             {
                 return;
             }

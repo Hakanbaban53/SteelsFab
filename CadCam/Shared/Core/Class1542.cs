@@ -41,7 +41,7 @@ internal class Class1542
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            } = false;
+            }
         }
 
         [CompilerGenerated]
