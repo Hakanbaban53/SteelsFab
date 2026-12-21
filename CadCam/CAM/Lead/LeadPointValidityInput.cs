@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public bool? IsValid;
 
-        public bool IsAllowedToContinue = true;
+        public bool IsAllowedToContinue { get; set; } = true;
 
         public static LeadPointValidityInput DisableValidationConditions()
         {

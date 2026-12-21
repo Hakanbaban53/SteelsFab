@@ -51,6 +51,7 @@ namespace SteelsCAM.CadCam
                 _ = geometries.Remove(objectToDelete);
                 if (drawingCanvas is CadCanvas && objectToDelete is InsertTool or JoinTool)
                 {
+                    ArgumentNullException.ThrowIfNull(objectToDelete);
                     foreach (IDrawObject child in objectToDelete.VisibleDxfObjects())
                     {
                         _ = geometries.Remove(child);
@@ -122,7 +123,7 @@ namespace SteelsCAM.CadCam
                     return;
                 }
 
-                if (!geometries.TryGetValue(item, out Geometry geometry) || item.ShapeParam.IsDirty)
+                if (!geometries.TryGetValue(item, out Geometry? geometry) || item.ShapeParam.IsDirty)
                 {
                     geometry = CanvasContour.CreateGeometry(item);
                     lock (insertRemoveLock)
@@ -143,12 +144,12 @@ namespace SteelsCAM.CadCam
                     imported = null;
                 }
 
-                DxfLinePattern pattern = item.DxfDisplayPattern is { Segments.Length: > 0 } patterned ? patterned : null;
+                DxfLinePattern? pattern = item.DxfDisplayPattern is { Segments.Length: > 0 } patterned ? patterned : null;
                 if (cad && (imported.HasValue || pattern != null || item.IsDxfHatch))
                 {
                     DxfStroke key = new(imported, mode, point || item.IsDxfHatch, pattern, item.DxfLinetypeScale ?? 1,
                         item.IsDxfHatch ? item : null);
-                    if (!dxfPaths.TryGetValue(key, out GeometryGroup path))
+                    if (!dxfPaths.TryGetValue(key, out GeometryGroup? path))
                     {
                         dxfPaths.Add(key, path = new GeometryGroup());
                     }
@@ -234,7 +235,7 @@ namespace SteelsCAM.CadCam
                 return;
             }
             IBrush brush = colors.GetBrush(color);
-            DashStyle dash = style.Pattern == null || style.Filled ? null : CreateDashStyle(style.Pattern, style.Scale, strokeWidth);
+            DashStyle? dash = style.Pattern == null || style.Filled ? null : CreateDashStyle(style.Pattern, style.Scale, strokeWidth);
             PenLineCap cap = dash != null && style.Pattern.Segments.Contains(0) ? PenLineCap.Round : PenLineCap.Flat;
             context.DrawGeometry(style.Filled ? brush : null, new Pen(brush, strokeWidth, dash, cap), geometry);
 
@@ -245,7 +246,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static DashStyle CreateDashStyle(DxfLinePattern pattern, double scale, double strokeWidth)
+        private static DashStyle? CreateDashStyle(DxfLinePattern pattern, double scale, double strokeWidth)
         {
             double[] segments = pattern.Segments;
             double factor = scale / strokeWidth;
@@ -294,11 +295,11 @@ namespace SteelsCAM.CadCam
         private void DrawSelection(CanvasRenderTarget target, float strokeWidth)
         {
             bool simplifySplines = layerToDraw.SelectedObjects.Count >= 100;
-            GeometryGroup splines = null;
+            GeometryGroup? splines = null;
             foreach (IDrawObject item in layerToDraw.SelectedObjects)
             {
                 if (simplifySplines && item.ObjectType == CommonEnums.eShape.Spline
-                    && geometries.TryGetValue(item, out Geometry geometry) && geometry != null)
+                    && geometries.TryGetValue(item, out Geometry? geometry) && geometry != null)
                 {
                     splines ??= new GeometryGroup();
                     splines.Children.Add(geometry);

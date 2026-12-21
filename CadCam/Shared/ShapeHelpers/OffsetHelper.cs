@@ -15,6 +15,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static LineParameter OffsetLine(LineParameter lineParameter0, double double0, bool bool0, CloseShapeTool closeShapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(lineParameter0);
             return OffsetLine(lineParameter0.StartPoint, lineParameter0.EndPoint, double0, bool0, closeShapeTool0);
         }
 
@@ -31,6 +32,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             UnitPoint p2;
             if (bool0)
             {
+                ArgumentNullException.ThrowIfNull(closeShapeTool0);
                 if (closeShapeTool0.IsPointInside(unitPoint_3))
                 {
                     p = HitUtil.LineEndpoint(unitPoint0, double_1, double0, bool0: false);
@@ -67,6 +69,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static ArcParameter OffsetArc(ArcParameter arcParameter0, double double0, bool bool0, CloseShapeTool closeShapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(arcParameter0);
             ArcParameter arcParameter = new(arcParameter0.CenterPoint, arcParameter0.Radius, arcParameter0.StartAngle, arcParameter0.EndAngle);
             ArcParameter arcParameter2 = new(arcParameter0.CenterPoint, arcParameter0.Radius, arcParameter0.StartAngle, arcParameter0.EndAngle);
             arcParameter.Radius += double0;
@@ -78,6 +81,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CommonEnums.eArc3PDirection eArc3PDirection0)
         {
+            ArgumentNullException.ThrowIfNull(curveParameter0);
             CurveParameter curveParameter = new(curveParameter0.CenterPoint, curveParameter0.Radius, curveParameter0.StartAngle, curveParameter0.EndAngle)
             {
                 Direction = curveParameter0.Direction
@@ -98,6 +102,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static CurveParameter OffsetCurve(CurveParameter curveParameter0, double double0, bool bool0, CloseShapeTool closeShapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(curveParameter0);
             CurveParameter curveParameter = new(curveParameter0.CenterPoint, curveParameter0.Radius, curveParameter0.StartAngle, curveParameter0.EndAngle)
             {
                 Direction = curveParameter0.Direction
@@ -119,6 +124,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static CircleParameter OffsetCircle(CircleParameter circleParam, double offsetBy, bool isInsideOffset)
         {
+            ArgumentNullException.ThrowIfNull(circleParam);
             CircleParameter circleParameter = new(circleParam.CenterPoint, circleParam.Radius);
             circleParameter.Radius += isInsideOffset ? (0.0 - offsetBy) : offsetBy;
             return circleParameter;
@@ -126,6 +132,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static PolygonParameter OffsetPolygon(PolygonParameter polygonParam, double offsetBy, bool isInsideOffset)
         {
+            ArgumentNullException.ThrowIfNull(polygonParam);
             UnitPoint unitPoint = polygonParam.Points[0];
             UnitPoint unitPoint_ = polygonParam.Points[1];
             double num = LineHelper.LineAngleR(unitPoint, unitPoint_, 0.0);
@@ -153,6 +160,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static EllipseParameter OffsetEllipse(EllipseParameter ellipseParam, double offsetBy, bool isInsideOffset)
         {
+            ArgumentNullException.ThrowIfNull(ellipseParam);
             EllipseParameter ellipseParameter = new(ellipseParam.CenterPoint, ellipseParam.XRadius, ellipseParam.YRadius, ellipseParam.Angle);
             ellipseParameter.XRadius += isInsideOffset ? (0.0 - offsetBy) : offsetBy;
             ellipseParameter.YRadius += isInsideOffset ? (0.0 - offsetBy) : offsetBy;
@@ -161,6 +169,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static RectangleParameter OffsetRectangle(RectangleParameter rectParam, double offsetBy, bool isInsideOffset)
         {
+            ArgumentNullException.ThrowIfNull(rectParam);
             double minX = Utils.GetMinX(rectParam.Points);
             double minY = Utils.GetMinY(rectParam.Points);
             double maxX = Utils.GetMaxX(rectParam.Points);
@@ -182,6 +191,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static OvalParameter OffsetOval(OvalParameter ovalParam, double offsetBy, bool isInsideOffset)
         {
+            ArgumentNullException.ThrowIfNull(ovalParam);
             double angle = ovalParam.Angle;
             if (isInsideOffset)
             {

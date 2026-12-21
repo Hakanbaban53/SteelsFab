@@ -27,8 +27,13 @@ namespace SteelsCAM.CadCam
 
         public static Location Empty => new(double.MinValue, double.MinValue);
 
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
+            if (obj is null)
+            {
+                return false;
+            }
+
             throw new NotImplementedException();
         }
 

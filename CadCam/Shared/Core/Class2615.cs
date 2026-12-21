@@ -26,7 +26,7 @@ internal sealed class Class2615<_003CoffsetLine_003Ej__TPar, _003CdrawObj_003Ej_
     }
 
     [DebuggerHidden]
-    public override bool Equals(object value)
+    public override bool Equals(object? value)
     {
         return value is Class2615<_003CoffsetLine_003Ej__TPar, _003CdrawObj_003Ej__TPar> @class && EqualityComparer<_003CoffsetLine_003Ej__TPar>.Default.Equals(offsetLine, @class.offsetLine) && EqualityComparer<_003CdrawObj_003Ej__TPar>.Default.Equals(drawObj, @class.drawObj);
     }

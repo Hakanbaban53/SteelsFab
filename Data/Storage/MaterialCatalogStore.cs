@@ -4,6 +4,7 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using SteelsCAM.Data.Catalog;
 using SteelsCAM.Data.Model;
 
 namespace SteelsCAM.Data.Storage
@@ -16,22 +17,36 @@ namespace SteelsCAM.Data.Storage
         private readonly MaterialDataSet defaults;
         private readonly string userPath;
 
+        /// <summary>Opens a store using the packaged catalog for the specified measurement unit.</summary>
         public MaterialCatalogStore(bool inch, string userPath)
         {
             defaults = CatalogDefaults.ForUnits(inch);
             this.userPath = userPath;
         }
 
+        /// <summary>Opens a store using a snapshot of the supplied catalog.</summary>
         public MaterialCatalogStore(MaterialDataSet defaults, string userPath)
         {
+            ArgumentNullException.ThrowIfNull(defaults);
             this.defaults = (MaterialDataSet)defaults.Copy();
             this.defaults.AcceptChanges();
             this.userPath = userPath;
         }
 
+        /// <summary>Reads an editable catalog containing the packaged rows and the saved changes.</summary>
         public MaterialDataSet Read()
         {
-            return Apply(ReadPackagedCatalog(), ReadChanges());
+            ChangeDocument changes = ReadChanges();
+            MaterialDataSet catalog = ReadPackagedCatalog();
+            try
+            {
+                return Apply(catalog, changes);
+            }
+            catch
+            {
+                catalog.Dispose();
+                throw;
+            }
         }
 
         internal MaterialDataSet ReadPackagedCatalog()
@@ -42,8 +57,8 @@ namespace SteelsCAM.Data.Storage
         internal double ReadDensity(long id)
         {
             ChangeDocument changes = ReadChanges();
-            if (changes.Tables.TryGetValue("MaterialMaster", out Dictionary<long, RowChange> materials) &&
-                materials.TryGetValue(id, out RowChange material))
+            if (changes.Tables.TryGetValue("MaterialMaster", out Dictionary<long, RowChange>? materials) &&
+                materials.TryGetValue(id, out RowChange? material))
             {
                 if (material.Deleted)
                 {
@@ -56,12 +71,15 @@ namespace SteelsCAM.Data.Storage
                 }
             }
 
-            MaterialDataSet.MaterialMasterRow row = defaults.MaterialMaster.FindByMaterialId(id);
+            MaterialDataSet.MaterialMasterRow? row = defaults.MaterialMaster.FindByMaterialId(id);
             return row?.Field<double?>(defaults.MaterialMaster.MaterialDensityColumn) ?? 0;
         }
 
+        /// <summary>Saves changed rows and returns the permanent identifiers assigned to new rows.</summary>
         public IReadOnlyDictionary<(string Table, long TemporaryId), long> Save(IEnumerable<DataRow> rows)
         {
+            ArgumentNullException.ThrowIfNull(rows);
+
             DataRow[] changed = [.. rows.Where(row => row.RowState == DataRowState.Added ||
                 row.RowState == DataRowState.Deleted ||
                 (row.RowState == DataRowState.Modified && row.Table.Columns.Cast<DataColumn>()
@@ -79,7 +97,7 @@ namespace SteelsCAM.Data.Storage
                 {
                     string table = source.Table.TableName;
                     long temporaryId = (long)source[source.Table.PrimaryKey[0]];
-                    long lastDefault = LastId(defaults.Tables[table]);
+                    long lastDefault = LastId(PackagedTable(table));
                     long last = document.LastIds.TryGetValue(table, out long reserved)
                         ? Math.Max(lastDefault, reserved) : lastDefault;
                     long id = checked(Math.Max(FirstUserId, last + 1));
@@ -87,20 +105,20 @@ namespace SteelsCAM.Data.Storage
                     assigned.Add((table, temporaryId), id);
                 }
 
-                List<(DataRow Row, object[] Values)> saved = [];
+                List<(DataRow Row, object[]? Values)> saved = [];
                 foreach (DataRow source in changed)
                 {
                     string name = source.Table.TableName;
                     DataColumn key = source.Table.PrimaryKey[0];
                     bool inserted = source.RowState == DataRowState.Added;
                     long id = inserted ? assigned[(name, (long)source[key])] : (long)source[key, DataRowVersion.Original];
-                    DataRow original = defaults.Tables[name].Rows.Find(id);
-                    if (!document.Tables.TryGetValue(name, out Dictionary<long, RowChange> records))
+                    DataRow? original = PackagedTable(name).Rows.Find(id);
+                    if (!document.Tables.TryGetValue(name, out Dictionary<long, RowChange>? records))
                     {
                         records = [];
                         document.Tables[name] = records;
                     }
-                    _ = records.TryGetValue(id, out RowChange old);
+                    _ = records.TryGetValue(id, out RowChange? old);
                     if (!inserted && (old?.Deleted == true || (old?.New != true && original == null)))
                     {
                         throw new DBConcurrencyException($"Material catalog record {name}, {id} no longer exists.");
@@ -111,7 +129,8 @@ namespace SteelsCAM.Data.Storage
                     {
                         foreach (KeyValuePair<string, JsonElement> item in old.Fields)
                         {
-                            DataColumn column = source.Table.Columns[item.Key];
+                            DataColumn column = source.Table.Columns[item.Key]
+                                ?? throw new InvalidDataException($"Unknown material column '{item.Key}'.");
                             values[column.Ordinal] = ReadCell(item.Value, column.DataType);
                         }
                     }
@@ -175,23 +194,31 @@ namespace SteelsCAM.Data.Storage
                 }
 
                 AtomicUserFile.Replace(userPath, output => JsonSerializer.Serialize(output, document));
-                foreach ((DataRow Row, object[] Values) in saved)
+                foreach ((DataRow row, object[]? values) in saved)
                 {
-                    if (Values != null)
+                    if (values != null)
                     {
-                        Row.ItemArray = Values;
+                        row.ItemArray = values;
                     }
-                    Row.AcceptChanges();
+                    row.AcceptChanges();
                 }
             });
 
             return assigned;
         }
 
+        /// <summary>Gets the highest identifier among the rows that have not been deleted.</summary>
         public static long LastId(DataTable table)
         {
+            ArgumentNullException.ThrowIfNull(table);
+
             return table.Rows.Cast<DataRow>().Where(r => r.RowState != DataRowState.Deleted)
                 .Select(r => r.Field<long>(table.PrimaryKey[0])).DefaultIfEmpty().Max();
+        }
+
+        private DataTable PackagedTable(string name)
+        {
+            return defaults.Tables[name] ?? throw new InvalidDataException($"Unknown material table '{name}'.");
         }
 
         private static void CheckVersion(DataRow source, DataColumn column, object saved, long id, object value, bool deleting)
@@ -210,7 +237,7 @@ namespace SteelsCAM.Data.Storage
                 return value;
             }
 
-            string parent = (table, column) switch
+            string? parent = (table, column) switch
             {
                 ("MaterialMaster", "MachineId") => "MachineMaster",
                 ("MaterialType", "MaterialId") or ("MaterialThickness", "MaterialId") => "MaterialMaster",
@@ -234,7 +261,7 @@ namespace SteelsCAM.Data.Storage
                     ?? throw new InvalidDataException($"Unknown material table '{table.Key}'.");
                 foreach (KeyValuePair<long, RowChange> change in table.Value)
                 {
-                    DataRow row = destination.Rows.Find(change.Key);
+                    DataRow? row = destination.Rows.Find(change.Key);
                     if (change.Value.Deleted)
                     {
                         row?.Delete();
@@ -274,7 +301,8 @@ namespace SteelsCAM.Data.Storage
             JsonElement document = UserSettingsSchema.ReadCurrentDocument(input, DocumentVersion);
             UserSettingsSchema.RequireObject(document, nameof(ChangeDocument.Tables));
             UserSettingsSchema.RequireObject(document, nameof(ChangeDocument.LastIds));
-            ChangeDocument changes = document.Deserialize<ChangeDocument>();
+            ChangeDocument changes = document.Deserialize<ChangeDocument>()
+                ?? throw new InvalidDataException("The material changes file must contain an object.");
             return changes.Tables.Values.Any(table => table == null || table.Values.Any(row => row?.Fields == null))
                 ? throw new InvalidDataException("The material changes file contains an invalid table or record.")
                 : changes;
@@ -282,16 +310,15 @@ namespace SteelsCAM.Data.Storage
 
         private static object ReadCell(JsonElement cell, Type type)
         {
-            if (cell.ValueKind == JsonValueKind.Null)
-            {
-                return DBNull.Value;
-            }
-
-            return type == typeof(long)
+            return cell.ValueKind == JsonValueKind.Null
+                ? DBNull.Value
+                : type == typeof(long)
                 ? cell.GetInt64()
                 : type == typeof(double)
                 ? cell.GetDouble()
-                : type == typeof(bool) ? cell.GetBoolean() : type == typeof(string) ? cell.GetString() : cell.Deserialize(type);
+                : type == typeof(bool)
+                ? cell.GetBoolean()
+                : cell.Deserialize(type) ?? DBNull.Value;
         }
 
         private sealed class ChangeDocument

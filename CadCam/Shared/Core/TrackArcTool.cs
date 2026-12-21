@@ -43,13 +43,14 @@ namespace SteelsCAM.CadCam
                 {
                     return null;
                 }
+                ArgumentNullException.ThrowIfNull(snapPointSettings);
                 if (!snapPointSettings.IntersectSnapPointEnable)
                 {
                     return null;
                 }
                 List<IDrawObject> list = [];
                 IEnumerable<IDrawObject> neighbourDrawingObjects = GetNeighbourDrawingObjects(excludeTargetDrawingObject: true);
-                neighbourDrawingObjects = ShapeFinder.smethod_20(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
+                neighbourDrawingObjects = ShapeFinder.Smethod20(wPFCadCanvas, neighbourDrawingObjects, mousePoint);
                 if (!neighbourDrawingObjects.IsNullOrEmpty())
                 {
                     list.AddRange(neighbourDrawingObjects);
@@ -63,7 +64,7 @@ namespace SteelsCAM.CadCam
                     }
                 }
                 List<ISnapPoint> list2 = [];
-                UnitPoint unitPoint = SnapPointHelper.smethod_5(canvas, this, list, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
+                UnitPoint unitPoint = SnapPointHelper.Smethod5(canvas, this, list, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
                 if (unitPoint != UnitPoint.Empty)
                 {
                     list2.Add(new IntersectSnapPoint(null, unitPoint));
@@ -73,14 +74,14 @@ namespace SteelsCAM.CadCam
                     for (int i = 0; i < list2.Count; i++)
                     {
                         ISnapPoint snapPoint = list2[i];
-                        if (snapPoint != null && TemporaryTrackSnapPointHelper.smethod_5(wPFCadCanvas, snapPoint.SnapPoint, this))
+                        if (snapPoint != null && TemporaryTrackSnapPointHelper.Smethod5(wPFCadCanvas, snapPoint.SnapPoint, this))
                         {
                             list2.RemoveAt(i);
                             i--;
                         }
                     }
                 }
-                TemporaryTrackPointData temporaryTrackPointData = TemporaryTrackSnapPointHelper.smethod_3(wPFCadCanvas, this);
+                TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.smethod_3(wPFCadCanvas, this);
                 if (temporaryTrackPointData != null && temporaryTrackPointData.TemporaryTrackPoints != null)
                 {
                     list2.InsertRange(0, temporaryTrackPointData.TemporaryTrackPoints);
@@ -115,7 +116,7 @@ namespace SteelsCAM.CadCam
 
             IsVisibleOnCanvas = false;
             SetMouseHover(isTrue: false);
-            CadCanvas wPFCadCanvas = canvas as CadCanvas;
+            CadCanvas? wPFCadCanvas = canvas as CadCanvas;
             if (!method_2(wPFCadCanvas))
             {
                 return;
@@ -187,7 +188,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
-            TemporaryTrackPointData temporaryTrackPointData = TemporaryTrackSnapPointHelper.smethod_3(wpfcadCanvas_0, this);
+            TemporaryTrackPointData? temporaryTrackPointData = TemporaryTrackSnapPointHelper.smethod_3(wpfcadCanvas_0, this);
             if (temporaryTrackPointData != null && temporaryTrackPointData.TemporaryTrackPoints != null)
             {
                 temporaryTrackPointData.PointOnTrackObject = UnitPoint.Empty;

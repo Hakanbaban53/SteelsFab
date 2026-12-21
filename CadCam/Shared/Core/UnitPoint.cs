@@ -293,8 +293,13 @@ namespace SteelsCAM.CadCam
             return $"{{X={XmlConvert.ToString(Math.Round(X, 6))}, Y={XmlConvert.ToString(Math.Round(Y, 6))}}}";
         }
 
-        public override readonly bool Equals(object obj)
+        public override readonly bool Equals(object? obj)
         {
+            if (obj is null)
+            {
+                return false;
+            }
+
             return obj is UnitPoint && this == (UnitPoint)obj;
         }
 
@@ -305,7 +310,7 @@ namespace SteelsCAM.CadCam
 
         public override readonly int GetHashCode()
         {
-            return base.GetHashCode();
+            return HashCode.Combine(X, Y);
         }
 
         public readonly string PosAsString()
@@ -438,24 +443,9 @@ namespace SteelsCAM.CadCam
             return distance(unitPoint_3);
         }
 
-        public bool Equals(UnitPoint other)
+        public readonly bool Equals(UnitPoint other)
         {
-            throw new NotImplementedException();
-        }
-
-        public static UnitPoint Multiply(UnitPoint left, UnitPoint right)
-        {
-            throw new NotImplementedException();
-        }
-
-        public static UnitPoint Multiply(UnitPoint left, UnitPoint right)
-        {
-            throw new NotImplementedException();
-        }
-
-        public static UnitPoint Divide(UnitPoint left, UnitPoint right)
-        {
-            throw new NotImplementedException();
+            return this == other;
         }
     }
 }

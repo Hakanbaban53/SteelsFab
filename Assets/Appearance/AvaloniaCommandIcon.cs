@@ -53,15 +53,16 @@ namespace SteelsCAM.Appearance
             Matrix transform = new(scale, 0, 0, scale,
                 ((Bounds.Width - (box[2] * scale)) / 2) - (box[0] * scale),
                 ((Bounds.Height - (box[3] * scale)) / 2) - (box[1] * scale));
+            ArgumentNullException.ThrowIfNull(context);
             using DrawingContext.PushedState viewport = context.PushTransform(transform);
             using DrawingContext.PushedState clip = context.PushClip(new Rect(box[0], box[1], box[2], box[3]));
             foreach (CommandIconSvg.Layer layer in design.Layers)
             {
-                Pen pen = layer.Width <= 0 ? null : new Pen(Paint(layer.StrokeColor), layer.Width,
+                Pen? pen = layer.Width <= 0 ? null : new Pen(Paint(layer.StrokeColor), layer.Width,
                     layer.Dashes.Length == 0 ? null : new DashStyle(layer.Dashes, layer.DashOffset),
                     layer.LineCap == "round" ? PenLineCap.Round : layer.LineCap == "square" ? PenLineCap.Square : PenLineCap.Flat,
                     layer.LineJoin == "round" ? PenLineJoin.Round : layer.LineJoin == "bevel" ? PenLineJoin.Bevel : PenLineJoin.Miter);
-                double[] matrix = layer.Transform;
+                double[]? matrix = layer.Transform;
                 using DrawingContext.PushedState layerTransform = context.PushTransform(matrix == null ? Matrix.Identity
                     : new Matrix(matrix[0], matrix[1], matrix[2], matrix[3], matrix[4], matrix[5]));
                 using DrawingContext.PushedState opacity = context.PushOpacity(layer.Opacity);

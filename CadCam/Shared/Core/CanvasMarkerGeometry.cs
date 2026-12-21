@@ -3,7 +3,7 @@ using Avalonia;
 using Avalonia.Media;
 using SnapPointType = SteelsCAM.CadCam.CommonEnums.SnapPointType;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     internal static class CanvasMarkerGeometry
     {

@@ -11,9 +11,10 @@ using SteelsCAM.Printing.Utils;
 
 namespace SteelsCAM.Printing.Views
 {
+    /// <summary>Hosts the print preview, printer settings, and print actions.</summary>
     public partial class PrintControlView : UserControl
     {
-        private APrintControlViewModel _viewModel;
+        private APrintControlViewModel? _viewModel;
         private bool _fitPreview = true;
         private bool _changingSelection;
         private bool _settingsBelowPreview;
@@ -23,47 +24,69 @@ namespace SteelsCAM.Printing.Views
             set => DataContext = _viewModel = value;
         }
 
-        public event Action Finished;
+        /// <summary>Occurs when the user requests to close the preview while it is idle.</summary>
+        public event EventHandler? Finished;
+        /// <summary>Indicates whether the preview can close immediately.</summary>
         public bool CanDismiss => _viewModel?.IsBusy != true;
 
-        public static string PreviewLabel => LocalizedText.Get("PrintPreview.WindowTitle");
-        public static string FitPreviewLabel => LocalizedText.Get("PrintPreview.FitPreview");
-        public static string PrinterLabel => LocalizedText.Get("PrintPreview.PrinterAndPaper");
-        public static string PrinterChoiceLabel => LocalizedText.Get("PrintPreview.Printer");
-        public static string PaperChoiceLabel => LocalizedText.Get("PrintPreview.PaperSize");
-        public static string OrientationChoiceLabel => LocalizedText.Get("PrintPreview.Orientation");
-        public static string PrinterErrorLabel => LocalizedText.Get("PrintPreview.PrinterSettingsError");
-        public static string ScaleLabel => LocalizedText.Get("PrintPreview.PrintScale");
-        public static string ActualSizeLabel => LocalizedText.Get("PrintPreview.PrintAtActualSize");
-        public static string FitPaperLabel => LocalizedText.Get("PrintPreview.FitToPaper");
-        public static string ApplyLabel => LocalizedText.Get("Common.Apply");
-        public static string PageNumbersLabel => LocalizedText.Get("PrintPreview.PrintPageNumbers");
-        public static string LoadingLabel => LocalizedText.Get("PrintPreview.Loading");
-        public static string CloseLabel => LocalizedText.Get("PrintPreview.Close");
-        public static string SendingToPrinterLabel => LocalizedText.Get("PrintPreview.SendingToPrinter");
-        public static string PrintLabel => LocalizedText.Get("PrintPreview.Print");
+        /// <summary>Gets the localized preview title used by the window and the print job.</summary>
+        public static string PreviewLabel => LocalizedText.GetRequired("PrintPreview.WindowTitle");
+        /// <summary>Gets the localized caption for fitting the preview to the viewport.</summary>
+        public static string FitPreviewLabel => LocalizedText.GetRequired("PrintPreview.FitPreview");
+        /// <summary>Gets the localized printer settings heading.</summary>
+        public static string PrinterLabel => LocalizedText.GetRequired("PrintPreview.PrinterAndPaper");
+        /// <summary>Gets the localized caption for the printer selector.</summary>
+        public static string PrinterChoiceLabel => LocalizedText.GetRequired("PrintPreview.Printer");
+        /// <summary>Gets the localized caption for the paper selector.</summary>
+        public static string PaperChoiceLabel => LocalizedText.GetRequired("PrintPreview.PaperSize");
+        /// <summary>Gets the localized caption for the orientation selector.</summary>
+        public static string OrientationChoiceLabel => LocalizedText.GetRequired("PrintPreview.Orientation");
+        /// <summary>Gets the localized printer error message.</summary>
+        public static string PrinterErrorLabel => LocalizedText.GetRequired("PrintPreview.PrinterSettingsError");
+        /// <summary>Gets the localized caption for the print scale field.</summary>
+        public static string ScaleLabel => LocalizedText.GetRequired("PrintPreview.PrintScale");
+        /// <summary>Gets the localized caption for restoring the original scale.</summary>
+        public static string ActualSizeLabel => LocalizedText.GetRequired("PrintPreview.PrintAtActualSize");
+        /// <summary>Gets the localized caption for fitting the drawing to the paper.</summary>
+        public static string FitPaperLabel => LocalizedText.GetRequired("PrintPreview.FitToPaper");
+        /// <summary>Gets the localized caption for applying the entered scale.</summary>
+        public static string ApplyLabel => LocalizedText.GetRequired("Common.Apply");
+        /// <summary>Gets the localized caption for the page-number option.</summary>
+        public static string PageNumbersLabel => LocalizedText.GetRequired("PrintPreview.PrintPageNumbers");
+        /// <summary>Gets the localized message shown while the preview loads.</summary>
+        public static string LoadingLabel => LocalizedText.GetRequired("PrintPreview.Loading");
+        /// <summary>Gets the localized caption for dismissing the preview.</summary>
+        public static string CloseLabel => LocalizedText.GetRequired("PrintPreview.Close");
+        /// <summary>Gets the localized message shown while a job is being submitted.</summary>
+        public static string SendingToPrinterLabel => LocalizedText.GetRequired("PrintPreview.SendingToPrinter");
+        /// <summary>Gets the localized caption for submitting a print job.</summary>
+        public static string PrintLabel => LocalizedText.GetRequired("PrintPreview.Print");
 
+        /// <summary>Gets the localized page orientation choices.</summary>
         public IReadOnlyList<KeyValuePair<PageOrientation, string>> Orientations { get; } =
         [
-            new(PageOrientation.Portrait, LocalizedText.Get("PrintPreview.Portrait")),
-            new(PageOrientation.Landscape, LocalizedText.Get("PrintPreview.Landscape"))
+            new(PageOrientation.Portrait, LocalizedText.GetRequired("PrintPreview.Portrait")),
+            new(PageOrientation.Landscape, LocalizedText.GetRequired("PrintPreview.Landscape"))
         ];
 
+        /// <summary>Initializes the print preview controls.</summary>
         public PrintControlView()
         {
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         }
 
+        /// <inheritdoc/>
         protected override async void OnLoaded(RoutedEventArgs e)
         {
             base.OnLoaded(e);
             if (_viewModel != null)
             {
-                await _viewModel.InitializePreviewAsync().ConfigureAwait(false);
+                await _viewModel.InitializePreviewAsync().ConfigureAwait(true);
             }
         }
 
+        /// <inheritdoc/>
         protected override void OnUnloaded(RoutedEventArgs e)
         {
             _viewModel?.ClearPagePreviews();
@@ -74,7 +97,7 @@ namespace SteelsCAM.Printing.Views
         {
             if (CanDismiss)
             {
-                Finished?.Invoke();
+                Finished?.Invoke(this, EventArgs.Empty);
             }
         }
 
@@ -101,7 +124,7 @@ namespace SteelsCAM.Printing.Views
             if (!_changingSelection && _viewModel is { IsBusy: false }
                 && PrinterChoice.SelectedItem is PrintDestination printer && printer.FullName != _viewModel.CurrentPrinter?.FullName)
             {
-                await _viewModel.ApplyPrinterOptions(printer).ConfigureAwait(false);
+                await _viewModel.ApplyPrinterOptions(printer).ConfigureAwait(true);
                 RestorePrinterSelection();
             }
         }
@@ -111,7 +134,7 @@ namespace SteelsCAM.Printing.Views
             if (!_changingSelection && _viewModel is { IsBusy: false }
                 && PaperChoice.SelectedItem is PrintPaper paper && paper != _viewModel.CurrentPaper)
             {
-                await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, paper: paper).ConfigureAwait(false);
+                await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, paper: paper).ConfigureAwait(true);
                 RestorePrinterSelection();
             }
         }
@@ -122,17 +145,22 @@ namespace SteelsCAM.Printing.Views
                 && OrientationChoice.SelectedItem is KeyValuePair<PageOrientation, string> choice
                 && choice.Key != _viewModel.PageOrientation)
             {
-                await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, orientation: choice.Key).ConfigureAwait(false);
+                await _viewModel.ApplyPrinterOptions(_viewModel.CurrentPrinter, orientation: choice.Key).ConfigureAwait(true);
                 RestorePrinterSelection();
             }
         }
 
         private void RestorePrinterSelection()
         {
+            if (_viewModel is not { } viewModel)
+            {
+                return;
+            }
+
             _changingSelection = true;
-            PrinterChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedItemProperty, _viewModel.CurrentPrinter);
-            PaperChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedItemProperty, _viewModel.CurrentPaper);
-            OrientationChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedValueProperty, _viewModel.PageOrientation);
+            PrinterChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedItemProperty, viewModel.CurrentPrinter);
+            PaperChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedItemProperty, viewModel.CurrentPaper);
+            OrientationChoice.SetCurrentValue(Avalonia.Controls.Primitives.SelectingItemsControl.SelectedValueProperty, viewModel.PageOrientation);
             _changingSelection = false;
         }
 

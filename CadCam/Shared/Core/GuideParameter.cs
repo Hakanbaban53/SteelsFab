@@ -77,6 +77,7 @@ namespace SteelsCAM.CadCam
 
         public GuideParameter(GuideParameter guideParameter)
         {
+            ArgumentNullException.ThrowIfNull(guideParameter);
             GuideType = guideParameter.GuideType;
             SelectedLine = guideParameter.SelectedLine;
             SelectedObject = guideParameter.SelectedObject;
@@ -93,6 +94,8 @@ namespace SteelsCAM.CadCam
                     break;
                 case CommonEnums.GuideType.CommonCutLeadDirectionGuide:
                     GuideObjects = GetCommonCutLeadDirectionGuide(guideParameter.SelectedObject);
+                    break;
+                default:
                     break;
             }
         }
@@ -212,7 +215,7 @@ namespace SteelsCAM.CadCam
 
         private List<IDrawObject> GetCommonCutLeadGuide(IDrawObject selectedObject)
         {
-            List<IDrawObject> result = null;
+            List<IDrawObject>? result = null;
             switch (selectedObject.ObjectType)
             {
                 case CommonEnums.eShape.Curve:
@@ -233,7 +236,7 @@ namespace SteelsCAM.CadCam
 
         private List<IDrawObject> method_1(LineTool lineTool_0)
         {
-            List<IDrawObject> list = [];
+            List<IDrawObject>? list = [];
             int num = 1;
             int num2 = 80;
             int num3 = 20;
@@ -267,6 +270,8 @@ namespace SteelsCAM.CadCam
                     unitPoint_ = lineTool_0.LineParam.EndPoint;
                     unitPoint_2 = midPoint;
                     break;
+                default:
+                    break;
             }
             CAMShapeTool cAMShapeTool = method_5(num8, num9, unitPoint_, unitPoint_2, double_);
             if (cAMShapeTool != null)
@@ -282,7 +287,7 @@ namespace SteelsCAM.CadCam
 
         private List<IDrawObject> method_2(ArcTool arcTool_0)
         {
-            List<IDrawObject> list = [];
+            List<IDrawObject>? list = [];
             int num = 1;
             int num2 = 80;
             int num3 = 5;
@@ -296,7 +301,7 @@ namespace SteelsCAM.CadCam
             double double_3 = num5;
             UnitPoint unitPoint_2 = UnitPoint.Empty;
             UnitPoint midPoint = GetMidPoint(arcTool_0);
-            CurveTool curveTool_ = null;
+            CurveTool? curveTool_ = null;
             switch (ArrowDirection)
             {
                 case CommonCutLeadGuideArrowDirections.MidPointToStartPoint:
@@ -317,6 +322,8 @@ namespace SteelsCAM.CadCam
                     unitPoint_2 = midPoint;
                     curveTool_ = CurveTool.GetCurve(new CurveParameter(arcTool_0.ArcParam.CenterPoint, arcTool_0.ArcParam.Radius, arcTool_0.ArcParam.EndPoint, midPoint, CommonEnums.eArc3PDirection.kCW));
                     break;
+                default:
+                    break;
             }
             CAMShapeTool cAMShapeTool = method_6(curveTool_, double_, double_2, unitPoint_2, double_3);
             if (cAMShapeTool != null)
@@ -332,7 +339,7 @@ namespace SteelsCAM.CadCam
 
         private List<IDrawObject> GetCommonCutLeadDirectionGuide(IDrawObject selectedObject)
         {
-            List<IDrawObject> result = null;
+            List<IDrawObject>? result = null;
             switch (selectedObject.ObjectType)
             {
                 case CommonEnums.eShape.Curve:
@@ -353,7 +360,7 @@ namespace SteelsCAM.CadCam
 
         private List<IDrawObject> method_3(LineTool lineTool_0)
         {
-            List<IDrawObject> list = [];
+            List<IDrawObject>? list = [];
             double num = 10.0 * CommonConstants.MMScan;
             double num2 = 10.0 * CommonConstants.MMScan;
             int num3 = 5;
@@ -375,6 +382,8 @@ namespace SteelsCAM.CadCam
                 case CommonCutLeadGuideArrowDirections.EndPointToMidPoint:
                     unitPoint_2 = lineTool_0.LineParam.StartPoint;
                     break;
+                default:
+                    break;
             }
             CAMShapeTool cAMShapeTool = method_7(num5, num6, unitPoint_, unitPoint_2);
             if (cAMShapeTool != null)
@@ -388,9 +397,9 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private List<IDrawObject> method_4(ArcTool arcTool_0)
+        private List<IDrawObject>? method_4(ArcTool arcTool_0)
         {
-            List<IDrawObject> list = [];
+            List<IDrawObject>? list = [];
             double num = 10.0 * CommonConstants.MMScan;
             double num2 = 10.0 * CommonConstants.MMScan;
             int num3 = 5;
@@ -402,7 +411,7 @@ namespace SteelsCAM.CadCam
             num6 = (num6 > num) ? num : num6;
             _ = GetMidPoint(arcTool_0);
             UnitPoint midPoint2 = GetMidPoint(arcTool_0);
-            CurveTool curveTool = null;
+            CurveTool? curveTool = null;
             double num7 = 0.0;
             double num8 = 0.0;
             double num9;
@@ -480,6 +489,8 @@ namespace SteelsCAM.CadCam
                         }
                         break;
                     }
+                default:
+                    break;
             }
             UnitPoint unitPoint = CircleHelper.PointOnCircleAtAngle(curveTool.CurveParam.CenterPoint, curveTool.CurveParam.Radius, num7);
             if (unitPoint == UnitPoint.Empty)
@@ -514,7 +525,7 @@ namespace SteelsCAM.CadCam
                     break;
                 case CommonEnums.eShape.Line:
                     {
-                        LineTool lineTool = selectedObject as LineTool;
+                        LineTool? lineTool = selectedObject as LineTool;
                         result = LineHelper.LineMidpoint(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
                         break;
                     }
@@ -559,7 +570,7 @@ namespace SteelsCAM.CadCam
             return cAMShapeTool;
         }
 
-        private CAMShapeTool method_6(CurveTool curveTool_0, double double_0, double double_1, UnitPoint unitPoint_1, double double_2, string string_0 = "")
+        private CAMShapeTool? method_6(CurveTool curveTool_0, double double_0, double double_1, UnitPoint unitPoint_1, double double_2, string string_0 = "")
         {
             List<IDrawObject> list = [];
             double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveTool_0.CurveParam.Radius, double_2);

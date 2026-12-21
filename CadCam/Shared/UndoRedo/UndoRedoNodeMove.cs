@@ -21,11 +21,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_0(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_1(canvas.DataModel);
         }
 
@@ -33,12 +35,11 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (_pointToEdit >= 0)
             {
-                IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
+                IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
                 if (drawObject != null)
                 {
-                    if (drawObject is PolygonTool)
+                    if (drawObject is PolygonTool polygonTool)
                     {
-                        PolygonTool polygonTool = drawObject as PolygonTool;
                         polygonTool.OnMouseMove(null, _originalPoint);
                     }
                     drawObject.ShapeParam.SetPoint(_pointToEdit, _originalPoint);
@@ -53,12 +54,11 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (_pointToEdit >= 0)
             {
-                IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
+                IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0.Id.Equals(_shapeId, StringComparison.Ordinal));
                 if (drawObject != null)
                 {
-                    if (drawObject is PolygonTool)
+                    if (drawObject is PolygonTool polygonTool)
                     {
-                        PolygonTool polygonTool = drawObject as PolygonTool;
                         polygonTool.OnMouseMove(null, _movedPoint);
                     }
                     drawObject.ShapeParam.SetPoint(_pointToEdit, _movedPoint);

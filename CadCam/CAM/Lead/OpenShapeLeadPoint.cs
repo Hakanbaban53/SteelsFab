@@ -22,6 +22,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
+            ArgumentNullException.ThrowIfNull(newLeadPointInput0);
             method_13(newLeadPointInput0.Configuration);
         }
 
@@ -30,6 +31,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
+            ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             method_13(updateLeadPointInput0.Configuration);
         }
 
@@ -38,14 +40,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             IsOuterLead = true;
             OperationMode = CommonEnums.eOperationMode.OpenShape;
+            ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             method_13(updateLeadPointInput0.Configuration);
         }
 
         private void method_13(Configuration configuration_0)
         {
-            if (LeadHelper.smethod_108(this))
+            if (LeadHelper.Smethod108(this))
             {
-                LeadHelper.smethod_110(this, Class208.smethod_1(configuration_0, IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(this, Class208.smethod_1(configuration_0, IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
 
@@ -56,6 +59,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public override void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
         {
+            ArgumentNullException.ThrowIfNull(camCanvas);
             _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(camCanvas.ToolPath, this);
         }
     }

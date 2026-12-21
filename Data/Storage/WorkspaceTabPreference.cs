@@ -5,11 +5,13 @@ using System.Security;
 
 namespace SteelsCAM.Data.Storage
 {
+    /// <summary>Persists the workspace tab selected on application exit.</summary>
     public static class WorkspaceTabPreference
     {
         private const int FirstTab = 0;
         private const int LastTab = 2;
 
+        /// <summary>Reads the saved workspace tab index, if a preference exists.</summary>
         public static int Read()
         {
             return Read(UserSettingsPaths.WorkspaceTabPreference);
@@ -33,6 +35,7 @@ namespace SteelsCAM.Data.Storage
             }
         }
 
+        /// <summary>Saves the selected workspace tab index.</summary>
         public static void Save(int selectedTab)
         {
             Save(UserSettingsPaths.WorkspaceTabPreference, selectedTab);

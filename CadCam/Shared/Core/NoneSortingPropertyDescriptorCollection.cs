@@ -10,17 +10,17 @@ namespace SteelsCAM.CadCam
             return this;
         }
 
-        public override PropertyDescriptorCollection Sort(string[] names)
+        public override PropertyDescriptorCollection Sort(string[]? names)
         {
             return this;
         }
 
-        public override PropertyDescriptorCollection Sort(string[] names, IComparer comparer)
+        public override PropertyDescriptorCollection Sort(string[]? names, IComparer? comparer)
         {
             return this;
         }
 
-        public override PropertyDescriptorCollection Sort(IComparer comparer)
+        public override PropertyDescriptorCollection Sort(IComparer? comparer)
         {
             return this;
         }

@@ -32,19 +32,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public delegate void DelegateOnFileExplorerSelectionChanged();
 
         private TreeViewItem drives;
-        private CancellationTokenSource previewCancellation;
-        private List<IDrawObject> drawingObjects;
-        private List<IDrawObject> previewShapes;
-        private SheetInfo previewSheet;
-        private string previewFile;
+        private CancellationTokenSource? previewCancellation;
+        private List<IDrawObject>? drawingObjects;
+        private List<IDrawObject>? previewShapes;
+        private SheetInfo? previewSheet;
+        private string? previewFile;
         private string selectedDocument;
         private bool mIsZoomIn;
         private bool selectingFolder;
 
-        public delSelectedItemChanged SelectedItemChanged;
-        public event DelegateOnFileExplorerSelectionChanged OnFileExplorerSelectionChanged;
-        internal event Action CancelRequested;
-        internal Func<string, bool> OpenPath { get; set; }
+        public delSelectedItemChanged? SelectedItemChanged;
+        public event DelegateOnFileExplorerSelectionChanged? OnFileExplorerSelectionChanged;
+        internal event Action? CancelRequested;
+        internal Func<string, bool>? OpenPath { get; set; }
 
         public string SelectedImagePath { get; private set; }
         public UcFileExplorer FileExplorer => wpfFileExplorer;
@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             gridSplitter.IsVisible = ShowFileExplorer || (ShowPreview && !stackPreview);
         }
 
-        private void RefreshTheme(object sender, EventArgs args)
+        private void RefreshTheme(object? sender, EventArgs args)
         {
             themeScope.RequestedThemeVariant = AppTheme.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
             DialogHelper.ApplyThemeResources(this);
@@ -185,13 +185,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (!string.IsNullOrEmpty(path))
             {
                 _ = node.Items.Add(new TreeViewItem { Tag = FolderPlaceholderTag, IsEnabled = false });
-                node.Expanded += folder_Expanded;
+                node.Expanded += FolderExpanded;
                 node.ContextRequested += Folder_ContextRequested;
             }
             return node;
         }
 
-        private void folder_Expanded(object sender, RoutedEventArgs e)
+        private void FolderExpanded(object? sender, RoutedEventArgs e)
         {
             if (ReferenceEquals(e.Source, sender))
             {
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void ExpandFolderOnTextChanged(string path)
         {
-            string root = Path.GetPathRoot(path);
+            string? root = Path.GetPathRoot(path);
             TreeViewItem node = FindChildByPath(drives, root);
             if (node == null)
             {
@@ -285,7 +285,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private static TreeViewItem FindChildByPath(TreeViewItem parent, string path)
+        private static TreeViewItem? FindChildByPath(TreeViewItem parent, string path)
         {
             return parent.Items.OfType<TreeViewItem>().FirstOrDefault(item => item.Tag is string candidate &&
                 string.Equals(Path.TrimEndingDirectorySeparator(candidate), Path.TrimEndingDirectorySeparator(path), PathComparison));
@@ -300,7 +300,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             List<TreeViewItem> visibleNodes = [.. GetExpandedNodes(MainTreeView.Items.OfType<TreeViewItem>())];
             int start = visibleNodes.IndexOf(MainTreeView.SelectedItem as TreeViewItem) + 1;
-            TreeViewItem match = visibleNodes.Skip(start).Concat(visibleNodes.Take(start)).FirstOrDefault(node =>
+            TreeViewItem? match = visibleNodes.Skip(start).Concat(visibleNodes.Take(start)).FirstOrDefault(node =>
                 Avalonia.Automation.AutomationProperties.GetName(node)?.StartsWith(e.Text, StringComparison.CurrentCultureIgnoreCase) == true);
             if (match != null)
             {
@@ -325,7 +325,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void HandleDialogKeys(object sender, KeyEventArgs e)
+        private void HandleDialogKeys(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape && !txtPathInfo.IsDropDownOpen && CancelRequested != null)
             {
@@ -334,7 +334,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void txtPathInfoKeyUp(object sender, KeyEventArgs e)
+        public void txtPathInfo_KeyUp(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Enter || !txtPathInfo.IsKeyboardFocusWithin)
             {
@@ -362,7 +362,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void SetFilePath()
         {
-            string path = txtPathInfo.Text?.Trim();
+            string? path = txtPathInfo.Text?.Trim();
             if (Directory.Exists(path))
             {
                 path = Path.GetFullPath(path);
@@ -401,7 +401,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return false;
         }
 
-        private void btnNewFolder_Click(object sender, RoutedEventArgs e)
+        private void btnNewFolder_Click(object? sender, RoutedEventArgs e)
         {
             if (!TryGetCurrentDirectory(out string directory))
             {
@@ -409,7 +409,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             GetFolderName folderName = new();
-            Window owner = TopLevel.GetTopLevel(this) as Window;
+            Window? owner = TopLevel.GetTopLevel(this) as Window;
             while ((folderName = DialogHelper.GetDialogInputV2(folderName, bool0: false, CommonFunction.GetUIMessage("FOLDER_NAME"), owner)) != null)
             {
                 string name = folderName.FolderName;
@@ -429,7 +429,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnDeleteFolder_Click(object sender, RoutedEventArgs e)
+        private void btnDeleteFolder_Click(object? sender, RoutedEventArgs e)
         {
             if (!AllowFolderDeletion || !TryGetCurrentDirectory(out string directory) || Directory.GetParent(directory) is not { } parent)
             {
@@ -473,7 +473,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DialogHelper.ShowMessage(TopLevel.GetTopLevel(this) as Window, text, title, buttons, icon);
         }
 
-        private void Folder_ContextRequested(object sender, ContextRequestedEventArgs e)
+        private void Folder_ContextRequested(object? sender, ContextRequestedEventArgs e)
         {
             if (!AllowFolderOperations || sender is not TreeViewItem { Tag: string path } node || !Directory.Exists(path))
             {
@@ -524,7 +524,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 (ShowLegacySheetPreview && extension.Equals(".cca", StringComparison.OrdinalIgnoreCase));
             btnEnlarge.IsVisible = !isNesting;
             if (!isImage && !isNesting && extension.ToLowerInvariant() is not (".dxf" or ".mpg" or ".nc" or ".cca")
-                && !string.Equals(extension, CommonResources.Properties.Resources.PIPE_FILE_EXT, StringComparison.OrdinalIgnoreCase))
+                && !string.Equals(extension, CommonResources.Properties.LegacyDrawingText.PipeFileExtension, StringComparison.OrdinalIgnoreCase))
             {
                 return;
             }
@@ -560,7 +560,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         culture.SetCultureToEnUS();
                         try
                         {
-                            Interface0 reader = Class2453.smethod_1(filePath, token);
+                            Interface0 reader = Class2453.Smethod1(filePath, token);
                             return reader switch
                             {
                                 DXFImportExportExtended dxf when previewingDocument => dxf.Open(filePath, reportInvalidFormat: false),
@@ -628,7 +628,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void UpdateBitmap(Bitmap bitmap)
         {
-            Bitmap previous = imgPreview.Source as Bitmap;
+            Bitmap? previous = imgPreview.Source as Bitmap;
             imgPreview.Source = bitmap;
             tbNoDataMessage.IsVisible = bitmap == null;
             previous?.Dispose();

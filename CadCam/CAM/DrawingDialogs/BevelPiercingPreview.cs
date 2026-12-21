@@ -39,6 +39,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Pen travel = new(Brush(dark ? 0xFFFFD195 : 0xFF94621D), 1.15, DashStyle.Dash);
             SolidColorBrush pierce = Brush(dark ? 0xFFFFA79C : 0xFFAD3029);
 
+            ArgumentNullException.ThrowIfNull(context);
             context.DrawRectangle(surface, outline, new Rect(0.5, 0.5, Bounds.Width - 1, Bounds.Height - 1), 5, 5);
             double height = Multiple ? 148 : 97;
             double scale = Math.Min((Bounds.Width - 12) / 272, (Bounds.Height - 12) / height);

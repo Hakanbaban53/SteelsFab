@@ -7,7 +7,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
-using ExceptionHelper = CommonHelpers.ExceptionHelper;
+using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;

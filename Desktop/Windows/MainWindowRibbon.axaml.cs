@@ -81,7 +81,7 @@ namespace SteelsCAM.Desktop
             }
             catch (Exception exception)
             {
-                CommonHelpers.ExceptionHelper.LogError(exception);
+                Data.CommonHelpers.ExceptionHelper.LogError(exception);
             }
         }
 

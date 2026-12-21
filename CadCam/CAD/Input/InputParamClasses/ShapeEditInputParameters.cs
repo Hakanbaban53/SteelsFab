@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 {
     public abstract class ShapeEditInputParameters : INotifyPropertyChanged
     {
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public abstract void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate);
 

@@ -13,8 +13,8 @@ namespace SteelsCAM.CadCam
         {
             view[!TemplatedControl.BackgroundProperty] = new DynamicResourceExtension("ThemeWindow");
             Thickness margin = view.Margin;
-            TopLevel host = null;
-            IInputPane inputPane = null;
+            TopLevel? host = null;
+            IInputPane? inputPane = null;
             view.Loaded += (_, _) =>
             {
                 if (TopLevel.GetTopLevel(view) is not { InsetsManager: { } insets } topLevel)
@@ -50,17 +50,17 @@ namespace SteelsCAM.CadCam
                 view.Margin = margin;
             };
 
-            void InputPaneStateChanged(object sender, InputPaneStateEventArgs e)
+            void InputPaneStateChanged(object? sender, InputPaneStateEventArgs e)
             {
                 SetKeyboardMargin(e.NewState == InputPaneState.Open ? e.EndRect.Height : 0);
             }
 
-            void SafeAreaChanged(object sender, SafeAreaChangedArgs e)
+            void SafeAreaChanged(object? sender, SafeAreaChangedArgs e)
             {
                 ScheduleKeyboardRefresh();
             }
 
-            void HostSizeChanged(object sender, SizeChangedEventArgs e)
+            void HostSizeChanged(object? sender, SizeChangedEventArgs e)
             {
                 ScheduleKeyboardRefresh();
             }

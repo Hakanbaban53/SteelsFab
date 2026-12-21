@@ -6,7 +6,7 @@ namespace SteelsCAM.Desktop
 {
     internal partial class UpdateWindow : Window
     {
-        internal UpdateWindow(UpdateClient client, string target, UpdateClient.AvailableUpdate availableUpdate = null)
+        internal UpdateWindow(UpdateClient client, string target, AvailableUpdate? availableUpdate = null)
         {
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this);

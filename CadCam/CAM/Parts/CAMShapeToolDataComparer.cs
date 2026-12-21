@@ -4,7 +4,7 @@ namespace SteelsCAM.CadCam
 {
     public class CAMShapeToolDataComparer : IEqualityComparer<CAMShapeTool>
     {
-        public bool Equals(CAMShapeTool x, CAMShapeTool y)
+        public bool Equals(CAMShapeTool? x, CAMShapeTool? y)
         {
             return ReferenceEquals(x, y) || (x is not null && y is not null && x.Data.ToString() == y.Data.ToString());
         }

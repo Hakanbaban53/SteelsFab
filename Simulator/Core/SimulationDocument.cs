@@ -67,8 +67,6 @@ namespace SteelsCAM.Simulator
                     ProgramMotionKind.Rapid => CommonEnums.eOperationMode.CommoncutIgnore,
                     ProgramMotionKind.Feed => CommonEnums.eOperationMode.Loop,
                     ProgramMotionKind.Cut => CommonEnums.eOperationMode.Cutting,
-                    ProgramMotionKind.Mark => throw new NotImplementedException(),
-                    null => throw new NotImplementedException(),
                     _ => operation
                 };
                 Operations[i] = operation;
@@ -104,9 +102,6 @@ namespace SteelsCAM.Simulator
             {
                 ProgramMotionKind.Rapid => LocalizedText.Get("Program.Rapid"),
                 ProgramMotionKind.Feed => LocalizedText.Get("Program.Feed"),
-                ProgramMotionKind.Cut => throw new NotImplementedException(),
-                ProgramMotionKind.Mark => throw new NotImplementedException(),
-                null => throw new NotImplementedException(),
                 _ => null
             };
         }

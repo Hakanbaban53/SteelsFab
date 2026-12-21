@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             int length = Math.Abs(SelectionEnd - SelectionStart);
             int insertAt = length == 0 ? CaretIndex : start;
             string proposed = text.Remove(start, length).Insert(insertAt, e.Text ?? string.Empty);
-            if (!NumericTextValidation.IsValid(proposed, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
+            if (!global::SteelsCAM.CadCam.Shared.Controls.NumericTextBox.NumericTextValidation.IsValid(proposed, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
                 || !IsWithinRange(proposed))
             {
                 e.Handled = true;
@@ -56,6 +56,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         protected override void OnKeyDown(KeyEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             if (e.Key == Key.Space)
             {
                 e.Handled = true;
@@ -71,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             if (RestoreInvalidOnBlur)
             {
                 if (!double.TryParse(Text, out double number) || !double.IsFinite(number)
-                    || !NumericTextValidation.IsValid(Text, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
+                    || !global::SteelsCAM.CadCam.Shared.Controls.NumericTextBox.NumericTextValidation.IsValid(Text, TextBoxType, IsInputPositiveOnly, IsInputNonZeroPositiveOnly)
                     || !IsWithinRange(Text))
                 {
                     SetCurrentValue(TextProperty, previousText);

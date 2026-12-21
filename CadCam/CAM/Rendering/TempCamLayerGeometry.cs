@@ -161,16 +161,16 @@ namespace SteelsCAM.CadCam
             foreach (CamGeometry shape in shapes)
             {
                 CAMShapeTool part = shape.CamShape;
-                IBrush fill = part.IsShadowShape || !settings.IsFillPartsWithColor ? null : CamGeometry.PartBrush(palette,
+                IBrush? fill = part.IsShadowShape || !settings.IsFillPartsWithColor ? null : CamGeometry.PartBrush(palette,
                     part.IsSelected && !screen ? settings.SelectedObjectColor.ToString() : part.DrawingFillColor);
                 shape.DrawShape(context, settings, colors, strokeWidth, screen, fill);
             }
         }
 
-        internal RenderTargetBitmap CreatePreviewBitmap(CanvasRenderTarget target,
+        internal RenderTargetBitmap? CreatePreviewBitmap(CanvasRenderTarget target,
             DrawingGeometry.RectangleF drawingBounds, out RectangleF previewBounds, bool shadow = false)
         {
-            RenderTargetBitmap bitmap = null;
+            RenderTargetBitmap? bitmap = null;
             try
             {
                 if (layerToDraw.IsDirty && !StopGeometryEditing)

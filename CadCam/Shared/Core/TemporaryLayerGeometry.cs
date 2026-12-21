@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam
             paths.Clear();
             foreach (IDrawObject item in layerToDraw.Objects.Concat(importedObjects))
             {
-                GeometryGroup group = paths.GetGroup(item.OperationMode.Mode);
+                GeometryGroup? group = paths.GetGroup(item.OperationMode.Mode);
                 if (group == null)
                 {
                     continue;

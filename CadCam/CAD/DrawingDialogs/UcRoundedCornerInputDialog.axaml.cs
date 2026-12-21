@@ -33,8 +33,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void SetPropertyNameAndDescription(string controlName)
         {
-            string text = tbRadius.Text;
-            string propertyDescription = Resources["RadiusDesc"].ToString();
+            string? text = tbRadius.Text;
+            string? propertyDescription = Resources["RadiusDesc"].ToString();
             SetDescription(text, propertyDescription);
         }
     }

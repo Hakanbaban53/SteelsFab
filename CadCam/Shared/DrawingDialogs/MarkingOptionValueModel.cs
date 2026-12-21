@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private string string_4;
 
-        private PropertyChangedEventHandler propertyChangedEventHandler_0;
+        private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
         public string MarkDrillingPoint
         {
@@ -63,46 +63,47 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             add
             {
-                PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler propertyChangedEventHandler2;
+                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
+                PropertyChangedEventHandler? propertyChangedEventHandler2;
                 do
                 {
                     propertyChangedEventHandler2 = propertyChangedEventHandler;
                     PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Combine(propertyChangedEventHandler2, value);
                     propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
                 }
-                while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
+                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
             }
             remove
             {
-                PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler propertyChangedEventHandler2;
+                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
+                PropertyChangedEventHandler? propertyChangedEventHandler2;
                 do
                 {
                     propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Remove(propertyChangedEventHandler2, value);
+                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Remove(propertyChangedEventHandler2, value);
                     propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
                 }
-                while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
+                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
             }
         }
 
         public MarkingOptionValueModel(MarkigOptionSettingValue markigOptionSettingValue0)
         {
-            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.MarkDrillingPoint.ToString())} {configuration_0.MeasurementUnit}";
-            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.PierceDrillingPoint.ToString())} {configuration_0.MeasurementUnit}";
-            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue0.MarkCirclePoint.ToString())} {configuration_0.MeasurementUnit}";
-            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue0.MarkCenterCross.ToString())} {configuration_0.MeasurementUnit}";
+            ArgumentNullException.ThrowIfNull(markigOptionSettingValue0);
+            MarkDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.MarkDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
+            PierceDrillingPoint = $"{GetValidValue(markigOptionSettingValue0.PierceDrillingPoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
+            MarkCirclePoint = $"{GetValidValue(markigOptionSettingValue0.MarkCirclePoint.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
+            MarkCenterCross = $"{GetValidValue(markigOptionSettingValue0.MarkCenterCross.ToString(System.Globalization.CultureInfo.CurrentCulture))} {configuration_0.MeasurementUnit}";
         }
 
         public MarkigOptionSettingValue GetConfigurableValue()
         {
             MarkigOptionSettingValue markigOptionSettingValue = new()
             {
-                MarkDrillingPoint = Convert.ToDouble(Regex.Replace(MarkDrillingPoint, "[^0-9.]", string.Empty)),
-                PierceDrillingPoint = Convert.ToDouble(Regex.Replace(PierceDrillingPoint, "[^0-9.]", string.Empty)),
-                MarkCirclePoint = Convert.ToDouble(Regex.Replace(MarkCirclePoint, "[^0-9.]", string.Empty)),
-                MarkCenterCross = Convert.ToDouble(Regex.Replace(MarkCenterCross, "[^0-9.]", string.Empty))
+                MarkDrillingPoint = Convert.ToDouble(Regex.Replace(MarkDrillingPoint, "[^0-9.]", string.Empty), System.Globalization.CultureInfo.CurrentCulture),
+                PierceDrillingPoint = Convert.ToDouble(Regex.Replace(PierceDrillingPoint, "[^0-9.]", string.Empty), System.Globalization.CultureInfo.CurrentCulture),
+                MarkCirclePoint = Convert.ToDouble(Regex.Replace(MarkCirclePoint, "[^0-9.]", string.Empty), System.Globalization.CultureInfo.CurrentCulture),
+                MarkCenterCross = Convert.ToDouble(Regex.Replace(MarkCenterCross, "[^0-9.]", string.Empty), System.Globalization.CultureInfo.CurrentCulture)
             };
             return markigOptionSettingValue;
         }

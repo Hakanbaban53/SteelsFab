@@ -167,6 +167,7 @@ namespace SteelsCAM.CadCam
 
         public ArcParameter(ArcParameter ACP)
         {
+            ArgumentNullException.ThrowIfNull(ACP);
             mCenterPoint = ACP.CenterPoint;
             mRadius = ACP.Radius;
             mStartPoint = ACP.StartPoint;

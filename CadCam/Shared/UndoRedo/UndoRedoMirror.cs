@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam.UndoRedo
@@ -9,83 +8,6 @@ namespace SteelsCAM.CadCam.UndoRedo
     [ProtoContract(SkipConstructor = true)]
     public class UndoRedoMirror(IEnumerable<string> ienumerable0, CommonEnums.eFlipType eFlipType0) : IUndoRedoBase
     {
-        [CompilerGenerated]
-        private sealed class Class2211
-        {
-            public IModel imodel_0;
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2212
-        {
-            private sealed class Class2213
-            {
-                public Class2212 class2212_0;
-
-                public Class2211 class2211_0;
-
-                public string string_0;
-
-                public bool method_0(IDrawObject idrawObject_0)
-                {
-                    return idrawObject_0 is not CAMShapeTool ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase)
-                        : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase);
-                }
-            }
-
-            public Class2211 class2211_0;
-
-            public List<IDrawObject> list_0;
-
-            public void method_0(string string_0)
-            {
-                Class2211 class2211_0 = this.class2211_0;
-                IDrawObject drawObject = this.class2211_0.imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
-                if (drawObject != null)
-                {
-                    list_0.Add(drawObject);
-                }
-            }
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2214
-        {
-            public IModel imodel_0;
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2215
-        {
-            private sealed class Class2216
-            {
-                public Class2215 class2215_0;
-
-                public Class2214 class2214_0;
-
-                public string string_0;
-
-                public bool method_0(IDrawObject idrawObject_0)
-                {
-                    return idrawObject_0 is not CAMShapeTool ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase)
-                        : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase);
-                }
-            }
-
-            public Class2214 class2214_0;
-
-            public List<IDrawObject> list_0;
-
-            public void method_0(string string_0)
-            {
-                Class2214 class2214_0 = this.class2214_0;
-                IDrawObject drawObject = this.class2214_0.imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
-                if (drawObject != null)
-                {
-                    list_0.Add(drawObject);
-                }
-            }
-        }
 
         [ProtoMember(1, AsReference = true)]
         private readonly List<string> _drawObjectsIds = [.. ienumerable0];
@@ -95,11 +17,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_0(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_1(canvas.DataModel);
         }
 
@@ -110,7 +34,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 List<IDrawObject> list_0 = [];
                 _drawObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         list_0.Add(drawObject);
@@ -144,7 +68,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 List<IDrawObject> list_0 = [];
                 _drawObjectsIds.ForEach(string_0 =>
                 {
-                    IDrawObject drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
+                    IDrawObject? drawObject = imodel_0.DrawingObjects.Find(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? idrawObject_0.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase) : (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase));
                     if (drawObject != null)
                     {
                         list_0.Add(drawObject);

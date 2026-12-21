@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Sheets
             return DimensionLayer != null ? [.. DimensionLayer.Objects.OfType<CompositeDimensionTool>()] : null;
         }
 
-        public void AddRemnants(List<RemnantTool> list0)
+        public void AddRemnants(IReadOnlyList<RemnantTool> list0)
         {
             if (list0 != null)
             {

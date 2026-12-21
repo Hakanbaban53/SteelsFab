@@ -11,8 +11,8 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
             NormalCommonCut normalCommonCut = new()
             {
-                ModifiedShape = ModifiedShape.Clone() as CAMShapeTool,
-                OriginalShape = OriginalShape.Clone() as CAMShapeTool
+                ModifiedShape = (CAMShapeTool)ModifiedShape.Clone(),
+                OriginalShape = (CAMShapeTool)OriginalShape.Clone()
             };
             return normalCommonCut;
         }

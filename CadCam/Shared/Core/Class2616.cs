@@ -26,7 +26,7 @@ internal sealed class Class2616<_003Clayer_003Ej__TPar, _003Cdrawobject_003Ej__T
     }
 
     [DebuggerHidden]
-    public override bool Equals(object value)
+    public override bool Equals(object? value)
     {
         return value is Class2616<_003Clayer_003Ej__TPar, _003Cdrawobject_003Ej__TPar> @class && EqualityComparer<_003Clayer_003Ej__TPar>.Default.Equals(layer, @class.layer) && EqualityComparer<_003Cdrawobject_003Ej__TPar>.Default.Equals(drawobject, @class.drawobject);
     }

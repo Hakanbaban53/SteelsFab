@@ -64,6 +64,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public CircleInputParameter(CircleParameter circleParam)
         {
+            System.ArgumentNullException.ThrowIfNull(circleParam);
             Xs = circleParam.CenterPoint.XWhole;
             Ys = circleParam.CenterPoint.YWhole;
             Radius = circleParam.Radius;

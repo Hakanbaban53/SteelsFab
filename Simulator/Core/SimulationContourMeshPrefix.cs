@@ -1,7 +1,7 @@
 using System;
 using System.Buffers;
 using System.Collections.Generic;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
 namespace SteelsCAM.Simulator
 {

@@ -8,6 +8,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static List<LineTool> DividePolyLineToLines(PolyLineTool polyLineTool0)
         {
             List<LineTool> list = [];
+            System.ArgumentNullException.ThrowIfNull(polyLineTool0);
             UnitPoint[] points = polyLineTool0.PolyLineParam.Points;
             for (int i = 1; i < points.Length; i++)
             {

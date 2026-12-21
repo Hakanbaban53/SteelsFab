@@ -101,6 +101,7 @@ namespace DXFLibrary
         public static LWPolyLine DxfLWPolyLineRead(Reader reader)
         {
             const string entity = "LWPOLYLINE";
+            System.ArgumentNullException.ThrowIfNull(reader);
             int line = reader.FileLineNumber;
             LWPolyLine polyline = new(0) { ExtrusionZ = 1, Vertices = [] };
             int? declaredCount = null;

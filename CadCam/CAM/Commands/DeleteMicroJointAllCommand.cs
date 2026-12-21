@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0()
         {
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             List<IDrawObject> list = [.. wPFCamCanvas.DataModel.SelectedObjects.Where(idrawObject_0 => idrawObject_0.ObjectType != CommonEnums.eShape.Dimension)];
             foreach (CAMShapeTool item in list.Cast<CAMShapeTool>())

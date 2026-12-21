@@ -21,6 +21,7 @@ namespace SteelsCAM.CadCam
         {
             do
             {
+                ArgumentNullException.ThrowIfNull(list0);
                 if (list0.Count != 0)
                 {
                     IDrawObject drawObject = bool0 ? list0.First() : list0.Last();
@@ -28,7 +29,7 @@ namespace SteelsCAM.CadCam
                     {
                         case CommonEnums.eShape.Curve:
                             {
-                                CurveTool curveTool = drawObject as CurveTool;
+                                CurveTool curveTool = (CurveTool)drawObject;
                                 double num3 = Math.Abs(Utils.CalculatePerimeter(curveTool));
                                 double num4 = num3 - double0;
                                 if (num4 < 0.0)
@@ -64,7 +65,7 @@ namespace SteelsCAM.CadCam
                             }
                         case CommonEnums.eShape.Line:
                             {
-                                LineTool lineTool = drawObject as LineTool;
+                                LineTool? lineTool = drawObject as LineTool;
                                 double num = Utils.CalculatePerimeter(lineTool);
                                 double num2 = num - double0;
                                 if (num2 < 0.0)

@@ -118,6 +118,8 @@ namespace SteelsCAM.CadCam
                         cuttingSpeed = BevelOffset.GetBevelCuttingSpeed(BottomAngle, num5, config);
                         break;
                     }
+                default:
+                    break;
             }
             return result;
         }

@@ -27,7 +27,8 @@ namespace SteelsCAM.CadCam.CAM.Parts
                 }
                 _ = item.Key.DependentParts.Add(this);
             }
-            string data = camshapeTool0.Data as string;
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
+            string? data = camshapeTool0.Data as string;
             base.Title = camshapeTool0.ShapeName;
             base.Data = data;
             base.Part = camshapeTool0;
@@ -70,7 +71,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public override object Clone()
         {
-            CommonCutPartInfo commonCutPartInfo = base.Clone() as CommonCutPartInfo;
+            CommonCutPartInfo? commonCutPartInfo = base.Clone() as CommonCutPartInfo;
             commonCutPartInfo.CommonCutTypes = [.. CommonCutTypes.Select(commonCutType_0 => commonCutType_0.Clone() as CommonCutType)];
             return commonCutPartInfo;
         }

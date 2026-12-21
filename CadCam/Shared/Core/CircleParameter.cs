@@ -100,6 +100,7 @@ namespace SteelsCAM.CadCam
 
         public static CircleParameter NewCircle(CircleParameter circleParameter)
         {
+            ArgumentNullException.ThrowIfNull(circleParameter);
             CircleParameter circleParameter2 = new(new UnitPoint(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole), circleParameter.Radius);
             circleParameter.CloneExtraPropertiesTo(circleParameter2);
             return circleParameter2;

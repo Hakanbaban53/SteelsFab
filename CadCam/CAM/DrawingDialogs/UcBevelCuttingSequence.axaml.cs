@@ -23,7 +23,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
         public bool SaveCuttingSequenceOnSelectionChanged { get; set; }
 
-        public event OnCuttingSequenceChanged OnChangeCuttingSequence;
+        public event OnCuttingSequenceChanged? OnChangeCuttingSequence;
 
         public UcBevelCuttingSequence()
         {

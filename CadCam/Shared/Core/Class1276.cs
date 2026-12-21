@@ -17,7 +17,7 @@ internal class Class1276
         };
     }
 
-    public static bool smethod_1(string string_0)
+    public static bool Smethod1(string string_0)
     {
         return !string.IsNullOrEmpty(string_0.Trim()) && Path.GetExtension(string_0).ToLowerInvariant() switch
         {

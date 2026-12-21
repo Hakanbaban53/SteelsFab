@@ -26,7 +26,7 @@ internal sealed class Class2617<_003CBottomAngle_003Ej__TPar, _003CBottomHeight_
     }
 
     [DebuggerHidden]
-    public override bool Equals(object value)
+    public override bool Equals(object? value)
     {
         return value is Class2617<_003CBottomAngle_003Ej__TPar, _003CBottomHeight_003Ej__TPar> @class && EqualityComparer<_003CBottomAngle_003Ej__TPar>.Default.Equals(BottomAngle, @class.BottomAngle) && EqualityComparer<_003CBottomHeight_003Ej__TPar>.Default.Equals(BottomHeight, @class.BottomHeight);
     }

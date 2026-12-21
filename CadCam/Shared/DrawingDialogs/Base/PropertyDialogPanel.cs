@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             DialogHelper.ApplyLocalizedResources(this, GetType().Name.ToLowerInvariant());
         }
 
-        public void FrameworkElementMouseDown(object sender, PointerPressedEventArgs e)
+        public void FrameworkElement_MouseDown(object sender, PointerPressedEventArgs e)
         {
             if (sender is Control { Tag: string fieldName } && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             {
@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             }
         }
 
-        public void FrameworkElementGotFocus(object sender, RoutedEventArgs e)
+        public void FrameworkElement_GotFocus(object sender, RoutedEventArgs e)
         {
             if (sender is Control field && FindLabel(field) is { } label)
             {
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             }
         }
 
-        public void FrameworkElementLostFocus(object sender, RoutedEventArgs e)
+        public void FrameworkElement_LostFocus(object sender, RoutedEventArgs e)
         {
             if (sender is Control field)
             {
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             }, DispatcherPriority.Input);
         }
 
-        private TextBlock FindLabel(Control field)
+        private TextBlock? FindLabel(Control field)
         {
             return this.GetVisualDescendants().OfType<TextBlock>()
             .FirstOrDefault(label => label.Tag is string target && target == field.Name);
@@ -120,8 +120,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
                 {
                     PropertyInputRule.NonZero => value != 0,
                     PropertyInputRule.Positive => value > 0,
-                    PropertyInputRule.Number => throw new NotImplementedException(),
-                    PropertyInputRule.RequiredText => throw new NotImplementedException(),
                     _ => true
                 };
         }
@@ -129,6 +127,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
         protected override void OnGotFocus(FocusChangedEventArgs e)
         {
             base.OnGotFocus(e);
+            ArgumentNullException.ThrowIfNull(e);
             if (e.NavigationMethod != NavigationMethod.Pointer)
             {
                 SelectAll();
@@ -149,7 +148,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.Base
             base.OnLostFocus(e);
         }
 
-        private void FilterTextInput(object sender, TextInputEventArgs e)
+        private void FilterTextInput(object? sender, TextInputEventArgs e)
         {
             if (Rule == PropertyInputRule.RequiredText || string.IsNullOrEmpty(e.Text))
             {

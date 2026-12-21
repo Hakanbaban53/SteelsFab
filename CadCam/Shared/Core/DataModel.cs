@@ -32,6 +32,7 @@ namespace SteelsCAM.CadCam
 
         public override void AddToMouseHoverList(IDrawObject drawobject)
         {
+            ArgumentNullException.ThrowIfNull(drawobject);
             drawobject.SetMouseHover(isTrue: true);
             list_2.Add(drawobject);
         }
@@ -105,6 +106,7 @@ namespace SteelsCAM.CadCam
         {
             lock (this)
             {
+                ArgumentNullException.ThrowIfNull(layer);
                 if (layer.Objects.Count() <= index)
                 {
                     return;
@@ -183,6 +185,12 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.CanvasLayers.TemporaryLayer:
                         TemporaryLayer.AddObject(drawobject);
                         return;
+                    case CommonEnums.CanvasLayers.ActiveLayer:
+                    case CommonEnums.CanvasLayers.InformerLayer:
+                    case CommonEnums.CanvasLayers.InActiveLayer:
+                    case CommonEnums.CanvasLayers.SnapPointLayer:
+                    default:
+                        break;
                 }
                 if (!method_8(layer))
                 {
@@ -230,6 +238,10 @@ namespace SteelsCAM.CadCam
                             }
                         }
                         break;
+                    case CommonEnums.CanvasLayers.ActiveLayer:
+                    case CommonEnums.CanvasLayers.InformerLayer:
+                    case CommonEnums.CanvasLayers.InActiveLayer:
+                    case CommonEnums.CanvasLayers.SnapPointLayer:
                     default:
                         if (!method_8(layer))
                         {
@@ -280,6 +292,7 @@ namespace SteelsCAM.CadCam
 
         public override void AddObject(IDrawObject drawObject, UnitPoint offset)
         {
+            ArgumentNullException.ThrowIfNull(drawObject);
             drawObject.Move(offset);
             AddObject(drawObject);
         }
@@ -318,6 +331,13 @@ namespace SteelsCAM.CadCam
                         case CommonEnums.CanvasLayers.DimensionLayer:
                             _undoBuffer.AddCommand(new UndoRedoRemove(layer, objShape));
                             break;
+                        case CommonEnums.CanvasLayers.BackgroundLayer:
+                        case CommonEnums.CanvasLayers.InformerLayer:
+                        case CommonEnums.CanvasLayers.SnapPointLayer:
+                        case CommonEnums.CanvasLayers.CrossHairLinesLayer:
+                        case CommonEnums.CanvasLayers.TemporaryLayer:
+                        default:
+                            break;
                     }
                 }
             }
@@ -331,6 +351,7 @@ namespace SteelsCAM.CadCam
                 {
                     return;
                 }
+                ArgumentNullException.ThrowIfNull(layer);
                 layer.DeleteObject(drawobject);
                 if (!_undoBuffer.CanCapture)
                 {
@@ -357,6 +378,9 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.CanvasLayers.InformerLayer:
                     case CommonEnums.CanvasLayers.SnapPointLayer:
                     case CommonEnums.CanvasLayers.CrossHairLinesLayer:
+                        break;
+                    case CommonEnums.CanvasLayers.TemporaryLayer:
+                    default:
                         break;
                 }
             }
@@ -396,6 +420,9 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.CanvasLayers.InformerLayer:
                     case CommonEnums.CanvasLayers.SnapPointLayer:
                     case CommonEnums.CanvasLayers.CrossHairLinesLayer:
+                        break;
+                    case CommonEnums.CanvasLayers.TemporaryLayer:
+                    default:
                         break;
                 }
             }
@@ -452,6 +479,8 @@ namespace SteelsCAM.CadCam
                             case CommonEnums.CanvasLayers.TemporaryLayer:
                                 list9.Add(lstObjShape);
                                 break;
+                            default:
+                                break;
                         }
                     }
                 }
@@ -490,9 +519,9 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static ICanvasLayer method_0(List<IDrawObject> list_3)
+        private static ICanvasLayer? method_0(List<IDrawObject> list_3)
         {
-            IDrawObject drawObject = list_3.FirstOrDefault();
+            IDrawObject? drawObject = list_3.FirstOrDefault();
             if (drawObject != null)
             {
                 ICanvasLayer layer = drawObject.ShapeParam.Layer;
@@ -601,6 +630,7 @@ namespace SteelsCAM.CadCam
         {
             lock (this)
             {
+                ArgumentNullException.ThrowIfNull(drawobject);
                 drawobject.IsSelected = false;
                 drawobject.OnDeSelect();
                 _ = dictionary_0.Remove(drawobject);
@@ -691,7 +721,7 @@ namespace SteelsCAM.CadCam
                 {
                     AddObjectToSelectedList(@object);
                 }
-                IDrawObject drawObject = BackgroundLayer.Objects.FirstOrDefault();
+                IDrawObject? drawObject = BackgroundLayer.Objects.FirstOrDefault();
                 if (drawObject is not null and CAMShapeTool)
                 {
                     BackgroundLayer.DeleteAll();
@@ -870,6 +900,7 @@ namespace SteelsCAM.CadCam
         public override List<IDrawObject> GetHitObjects(ICanvas canvas, ICanvasLayer canvasLayer, UnitPoint point)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(canvasLayer);
             if (!canvasLayer.Visible)
             {
                 return list;
@@ -924,7 +955,7 @@ namespace SteelsCAM.CadCam
             {
                 while (enumerator.MoveNext())
                 {
-                    Func<CommonEnums.eShape, bool> func = null;
+                    Func<CommonEnums.eShape, bool>? func = null;
                     IDrawObject idrawObject_0 = enumerator.Current;
                     func = eShape_0 => eShape_0 == idrawObject_0.ObjectType;
                     if (objectTypesToExclude.Any(func))
@@ -950,12 +981,12 @@ namespace SteelsCAM.CadCam
             {
                 return currentObject;
             }
-            CamCanvas wPFCamCanvas = canvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = canvas as CamCanvas;
             if (!wPFCamCanvas.IsBevelEdgeSelectionModeOn)
             {
                 return currentObject;
             }
-            CAMShapeTool cAMShapeTool = currentObject as CAMShapeTool;
+            CAMShapeTool? cAMShapeTool = currentObject as CAMShapeTool;
             if (!string.IsNullOrEmpty(wPFCamCanvas.CurrentBevelCamShapeId) && cAMShapeTool.UniqueID != wPFCamCanvas.CurrentBevelCamShapeId)
             {
                 return null;
@@ -1027,6 +1058,7 @@ namespace SteelsCAM.CadCam
 
         public override List<IDrawObject> GetHitObjectsWithOverlap(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             if (canvas.Type == CommonEnums.CanvasType.CAD)
             {
                 return [.. from icanvasLayer_9 in canvas.DataModel.CanvasLayers.Take(1)
@@ -1055,7 +1087,7 @@ namespace SteelsCAM.CadCam
                         {
                             continue;
                         }
-                        CAMShapeTool cAMShapeTool = @object as CAMShapeTool;
+                        CAMShapeTool? cAMShapeTool = @object as CAMShapeTool;
                         if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape != null && cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape.PointInObject(canvas, point))
                         {
                             list.Add(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.TopBevelCloseShape);
@@ -1090,7 +1122,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal void SaveCopy(string filePath, List<IDrawObject> shapes = null)
+        internal void SaveCopy(string filePath, List<IDrawObject>? shapes = null)
         {
             lock (this)
             {

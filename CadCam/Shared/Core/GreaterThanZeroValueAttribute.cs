@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam
     [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false, Inherited = true)]
     public sealed class GreaterThanZeroValueAttribute : ValidationAttribute
     {
-        public override bool IsValid(object value)
+        public override bool IsValid(object? value)
         {
             if (value != null && double.TryParse(value.ToString(), out _))
             {

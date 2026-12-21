@@ -39,6 +39,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             if (method_1(canvas.DataModel))
             {
                 if (canvas is CamCanvas wPFCamCanvas)
@@ -63,6 +64,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             if (method_2(canvas.DataModel))
             {
                 if (canvas is CamCanvas camCanvas)

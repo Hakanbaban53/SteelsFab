@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 Configuration.GetConfiguration().SelectedEssiFileMethodType = EssiGenerationType.GetEssiGenerationType();
             }
-            PleaseWaitDialog waitDialog = new();
+            global::SteelsCAM.CadCam.Shared.Core.PleaseWaitDialog waitDialog = new();
             if (GetParentWindow() is { IsVisible: true } owner)
             {
                 waitDialog.Show(owner);

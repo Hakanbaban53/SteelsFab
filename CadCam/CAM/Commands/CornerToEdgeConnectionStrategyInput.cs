@@ -20,6 +20,7 @@ namespace SteelsCAM.CadCam.Command
 
         public CornerToEdgeConnectionStrategyInput(ConnectionStrategyInput connectionStrategyInput0)
         {
+            System.ArgumentNullException.ThrowIfNull(connectionStrategyInput0);
             CamShape1 = connectionStrategyInput0.CamShape1;
             CamShape2 = connectionStrategyInput0.CamShape2;
             Point1 = connectionStrategyInput0.Point1;

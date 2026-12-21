@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             if (wPFCamCanvas.DataModel.SelectedCount == 0)
             {
                 _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);

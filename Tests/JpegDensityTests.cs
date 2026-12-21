@@ -35,6 +35,7 @@ namespace SteelsCAM.Tests
         [Theory]
         [InlineData("FFD8FFE000104A46494600010100000100010000")]
         [InlineData("FFD8FFE10048457869660000")]
+        [InlineData("FFFF")]
         public void LeavesDensityUnsetWhenItIsUnspecifiedOrTruncated(string header)
         {
             using MemoryStream stream = new(Convert.FromHexString(header));

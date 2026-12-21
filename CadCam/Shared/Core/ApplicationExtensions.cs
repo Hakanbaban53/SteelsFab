@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam
 
             string name = Path.GetFileNameWithoutExtension(path);
             return name.StartsWith("Simulation-", StringComparison.Ordinal)
-                && Guid.TryParseExact(name[(name.LastIndexOf('-') + 1)..], "N", out _)
+                && Guid.TryParseExact(name[(name.LastIndexOf('-', StringComparison.Ordinal) + 1)..], "N", out _)
                 && Path.GetExtension(path).Equals(".CCA", StringComparison.OrdinalIgnoreCase) && string.Equals(Path.GetDirectoryName(Path.GetFullPath(path)), ApplicationPaths.SimulationDirectory,
                 OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal);
         }
@@ -97,6 +97,7 @@ namespace SteelsCAM.CadCam
 
         public static void AddToDictionaryToIncrease<T>(this Dictionary<T, int> dictionary0, T gparam0, int int1)
         {
+            ArgumentNullException.ThrowIfNull(dictionary0);
             if (!dictionary0.TryAdd(gparam0, int1))
             {
                 dictionary0[gparam0] += int1;
@@ -113,7 +114,7 @@ namespace SteelsCAM.CadCam
                 {
                     foreach (NestingShape shape in shapes)
                     {
-                        string instance = ApplicationPaths.InstanceNameForTemporaryFile(shape.ShapeFilePath);
+                        string? instance = ApplicationPaths.InstanceNameForTemporaryFile(shape.ShapeFilePath);
                         if (instance != null)
                         {
                             _ = retained.Add(instance);
@@ -130,6 +131,7 @@ namespace SteelsCAM.CadCam
 
         public static List<string> ToList(this StringBuilder stringBuilder0)
         {
+            ArgumentNullException.ThrowIfNull(stringBuilder0);
             return [.. stringBuilder0.ToString().Split([Environment.NewLine], StringSplitOptions.RemoveEmptyEntries)];
         }
     }

@@ -40,11 +40,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsPointInLine(LineParameter line, UnitPoint testPoint, double halfLineWidth)
         {
+            ArgumentNullException.ThrowIfNull(line);
             return IsPointInLine(line.StartPoint, line.EndPoint, testPoint, halfLineWidth);
         }
 
         public static bool IsFloatingPointInLine(LineParameter line, UnitPoint testPoint, double halfLineWidth)
         {
+            ArgumentNullException.ThrowIfNull(line);
             return IsFloatingPointInLine(line.StartPoint, line.EndPoint, testPoint, halfLineWidth);
         }
 
@@ -268,7 +270,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool LinesIntersectPoint(ref double double0, ref double double1, ref double double2, ref double double3, ref double double4, ref double double5, ref double double6, ref double double7, ref double double8, ref double double9)
         {
-            return smethod_1(ref double0, ref double1, ref double2, ref double3, ref double4, ref double5, ref double6, ref double7, ref double8, ref double9, bool_0: true, bool_1: false, bool_2: false);
+            return Smethod1(ref double0, ref double1, ref double2, ref double3, ref double4, ref double5, ref double6, ref double7, ref double8, ref double9, bool_0: true, bool_1: false, bool_2: false);
         }
 
         public static UnitPoint LineMidpointWhole(UnitPoint unitPoint0, UnitPoint unitPoint1)
@@ -325,7 +327,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return flag;
         }
 
-        private static bool smethod_1(ref double double_0, ref double double_1, ref double double_2, ref double double_3, ref double double_4, ref double double_5, ref double double_6, ref double double_7, ref double double_8, ref double double_9, bool bool_0, bool bool_1, bool bool_2)
+        private static bool Smethod1(ref double double_0, ref double double_1, ref double double_2, ref double double_3, ref double double_4, ref double double_5, ref double double_6, ref double double_7, ref double double_8, ref double double_9, bool bool_0, bool bool_1, bool bool_2)
         {
             double num = ((double_7 - double_5) * (double_2 - double_0)) - ((double_6 - double_4) * (double_3 - double_1));
             if (num == 0.0)
@@ -513,7 +515,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     ? new UnitPoint(Math.Min(xWhole, xWhole2), yWhole)
                     : new UnitPoint(xWhole3, yWhole);
             }
-            UnitPoint unitPoint = smethod_5(xWhole, yWhole, xWhole2, yWhole2, xWhole3, yWhole3, 0.0);
+            UnitPoint unitPoint = Smethod5(xWhole, yWhole, xWhole2, yWhole2, xWhole3, yWhole3, 0.0);
             if (!IsFloatingPointInLineWithoutCastingToFloat(unitPoint0, unitPoint1, unitPoint, CommonConstants.PointTolerance))
             {
                 double num = PointHelper.Distance(unitPoint, unitPoint0);
@@ -523,7 +525,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return unitPoint;
         }
 
-        private static UnitPoint smethod_5(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
+        private static UnitPoint Smethod5(double double_0, double double_1, double double_2, double double_3, double double_4, double double_5, double double_6)
         {
             double num = double_0;
             double num2 = double_1;
@@ -634,6 +636,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static UnitPoint FindApparentIntersectPoint(LineTool lineTool0, LineTool lineTool1, bool bool0, bool bool1)
         {
+            ArgumentNullException.ThrowIfNull(lineTool0);
+            ArgumentNullException.ThrowIfNull(lineTool1);
             return FindApparentIntersectPoint(lineTool0.LineParam.StartPoint, lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint, lineTool1.LineParam.EndPoint, bool0, bool1);
         }
 
@@ -699,19 +703,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return CommonEnums.LineOverLapType.NoOverlap;
             }
             double num = 0.001;
+            ArgumentNullException.ThrowIfNull(line1);
             UnitPoint startPoint = line1.StartPoint;
             UnitPoint endPoint = line1.EndPoint;
+            ArgumentNullException.ThrowIfNull(line2);
             UnitPoint startPoint2 = line2.StartPoint;
             UnitPoint endPoint2 = line2.EndPoint;
             bool flag = IsFloatingPointInLine(line1, startPoint2, num);
             bool flag2 = IsFloatingPointInLine(line1, endPoint2, num);
             bool flag3 = IsFloatingPointInLine(line2, startPoint, num);
             bool flag4 = IsFloatingPointInLine(line2, endPoint, num);
-            if (flag && flag2 && flag3 && flag4)
-            {
-                return CommonEnums.LineOverLapType.FullOverlap;
-            }
-            return flag && flag2 && (!flag3 || !flag4)
+            return flag && flag2 && flag3 && flag4
+                ? CommonEnums.LineOverLapType.FullOverlap
+                : flag && flag2 && (!flag3 || !flag4)
                 ? CommonEnums.LineOverLapType.Line2FullyInsideLine1
                 : (!flag || !flag2) && flag3 && flag4
                 ? CommonEnums.LineOverLapType.Line1FullyInsideLine2
@@ -725,6 +729,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static UnitPoint[] GetPolylinePoints(LineTool lineTool0, int int0)
         {
             List<UnitPoint> list = [];
+            ArgumentNullException.ThrowIfNull(lineTool0);
             if (lineTool0.LineParam.Length == 0.0)
             {
                 return
@@ -773,13 +778,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (!unitPoint0.IsEmpty && lineTool0 != null && lineTool1 != null)
             {
-                LineTool lineTool = lineTool0.Clone() as LineTool;
-                LineTool lineTool2 = lineTool1.Clone() as LineTool;
-                if (smethod_8(unitPoint0, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint))
+                LineTool lineTool = (LineTool)lineTool0.Clone();
+                LineTool lineTool2 = (LineTool)lineTool1.Clone();
+                if (Smethod8(unitPoint0, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint))
                 {
                     lineTool.RotateShape(180.0, lineTool.GetCenterPoint());
                 }
-                if (smethod_8(unitPoint0, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint))
+                if (Smethod8(unitPoint0, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint))
                 {
                     lineTool2.RotateShape(180.0, lineTool2.GetCenterPoint());
                 }
@@ -798,13 +803,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (!unitPoint0.IsEmpty && lineTool0 != null && lineTool1 != null)
             {
-                LineTool lineTool = lineTool0.Clone() as LineTool;
-                LineTool lineTool2 = lineTool1.Clone() as LineTool;
-                if (smethod_8(unitPoint0, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint))
+                LineTool lineTool = (LineTool)lineTool0.Clone();
+                LineTool lineTool2 = (LineTool)lineTool1.Clone();
+                if (Smethod8(unitPoint0, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint))
                 {
                     lineTool.RotateShape(180.0, lineTool.GetCenterPoint());
                 }
-                if (smethod_8(unitPoint0, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint))
+                if (Smethod8(unitPoint0, lineTool2.LineParam.StartPoint, lineTool2.LineParam.EndPoint))
                 {
                     lineTool2.RotateShape(180.0, lineTool2.GetCenterPoint());
                 }
@@ -839,7 +844,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 : UnitPoint.Empty;
         }
 
-        private static bool smethod_8(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static bool Smethod8(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
         {
             double num = PointHelper.Distance(unitPoint_0, unitPoint_1);
             double num2 = PointHelper.Distance(unitPoint_0, unitPoint_2);

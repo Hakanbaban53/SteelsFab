@@ -22,16 +22,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private bool workspaceUnitChanged;
         private Configuration.PreferenceSession preferenceSession;
         private Configuration.PreferenceSession cuttingPreferenceSession;
-        private Action finishTextEdit;
-        private Action saveAngleList;
-        private Action saveExportDirectory;
-        private Action saveNestDirectory;
+        private Action? finishTextEdit;
+        private Action? saveAngleList;
+        private Action? saveExportDirectory;
+        private Action? saveNestDirectory;
         private readonly Dictionary<Av.Control, Action> refreshSettings = [];
         private readonly List<Action> refreshLeadEditors = [];
-        public event EventHandler WorkspaceLanguageChanged;
+        public event EventHandler? WorkspaceLanguageChanged;
 
         private static bool SettingsInTurkish => Configuration.GetConfiguration().CurrentLanguage == CommonEnums.eLanguare.Turkey;
-        private static string SettingsText(string key)
+        private static string? SettingsText(string key)
         {
             return Localization.LocalizedText.Get(key,
             SettingsInTurkish ? CultureInfo.GetCultureInfo("tr-TR") : null);
@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             btnUpdate.IsDefault = false;
             settingsActions.IsVisible = true;
             pdfReportSettings.pdfOptionsHeading.IsVisible = false;
-            pdfReportSettings.pdfNotesSection.IsVisible = mPartInfosList is { Count: > 0 };
+            pdfReportSettings.pdfNotesSection.IsVisible = MPartInfosList is { Count: > 0 };
             tabControl.Classes.Add("settings-workspace");
             objectSnapSettings.snapSettingsLayout.MaxWidth = double.PositiveInfinity;
             objectSnapSettings.snapSettingsLayout.Margin = default;
@@ -144,7 +144,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Resources["CloseSettings"] = SettingsText("Settings.Close");
         }
 
-        private void PartNotesEdited(object sender, Av.DataGridCellEditEndedEventArgs e)
+        private void PartNotesEdited(object? sender, Av.DataGridCellEditEndedEventArgs e)
         {
             if (e.EditAction == Av.DataGridEditAction.Commit)
             {
@@ -180,8 +180,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         private void Connect<T>(Av.Control editor, Func<T> readEditor, Action<T> writeEditor, Action<Action> onEdited,
-            Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
-            Configuration.PreferenceSession scope = null, Action onCommitted = null)
+            Func<Configuration, T> read, Action<Configuration, T> write, Func<T>? defaultValue = null, Func<T, bool>? commit = null,
+            Configuration.PreferenceSession? scope = null, Action? onCommitted = null)
         {
             ConnectValidated(editor, () => (true, readEditor()), writeEditor, onEdited, read, write,
                 defaultValue, commit, scope, onCommitted);
@@ -189,8 +189,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void ConnectValidated<T>(Av.Control editor, Func<(bool Valid, T Value)> readEditor,
             Action<T> writeEditor, Action<Action> onEdited,
-            Func<Configuration, T> read, Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
-            Configuration.PreferenceSession scope = null, Action onCommitted = null)
+            Func<Configuration, T> read, Action<Configuration, T> write, Func<T>? defaultValue = null, Func<T, bool>? commit = null,
+            Configuration.PreferenceSession? scope = null, Action? onCommitted = null)
         {
             scope ??= preferenceSession;
             defaultValue ??= () => scope.Default(read);
@@ -198,7 +198,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             commit ??= scope.Edit(read, write);
             T saved = read(Configuration.GetConfiguration());
             EqualityComparer<T> comparer = EqualityComparer<T>.Default;
-            Action<bool> setResetEnabled = null;
+            Action<bool>? setResetEnabled = null;
 
             void Save(Func<(bool Valid, T Value)> readValue, bool resetting = false)
             {
@@ -288,14 +288,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         private void Check(Av.CheckBox editor, Func<Configuration, bool> read, Action<Configuration, bool> write,
-            Configuration.PreferenceSession scope = null, Action onCommitted = null)
+            Configuration.PreferenceSession? scope = null, Action? onCommitted = null)
         {
             Connect(editor, () => editor.IsChecked == true, value => editor.IsChecked = value,
                 save => editor.IsCheckedChanged += (_, _) => save(), read, write, scope: scope, onCommitted: onCommitted);
         }
 
         private void Text<T>(Av.TextBox editor, Func<string, (bool Valid, T Value)> parse, Func<Configuration, T> read,
-            Action<Configuration, T> write, Configuration.PreferenceSession scope = null, Func<T> defaultValue = null, Action onCommitted = null, Action<Action> onExternalEdit = null)
+            Action<Configuration, T> write, Configuration.PreferenceSession? scope = null, Func<T>? defaultValue = null, Action? onCommitted = null, Action<Action>? onExternalEdit = null)
         {
             ConnectValidated(editor, () => parse(editor.Text ?? string.Empty), value => editor.Text = Convert.ToString(value, CultureInfo.CurrentCulture), save =>
             {
@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         private void Number(Av.TextBox editor, Func<Configuration, double> read, Action<Configuration, double> write,
-            double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession scope = null)
+            double minimum = 0, double maximum = double.MaxValue, Configuration.PreferenceSession? scope = null)
         {
             if (Classes.Contains("touch"))
             {
@@ -342,8 +342,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         private void Choice<T>(Av.ComboBox editor, Func<T> readEditor, Action<T> writeEditor, Func<Configuration, T> read,
-            Action<Configuration, T> write, Func<T> defaultValue = null, Func<T, bool> commit = null,
-            Configuration.PreferenceSession scope = null, Action onCommitted = null)
+            Action<Configuration, T> write, Func<T>? defaultValue = null, Func<T, bool>? commit = null,
+            Configuration.PreferenceSession? scope = null, Action? onCommitted = null)
         {
             Connect(editor, readEditor, writeEditor, save => editor.SelectionChanged += (sender, args) =>
             {
@@ -361,7 +361,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             try
             {
                 ApplyOptionLanguage(currentLanguage);
-                method_26();
+                Method26();
                 cmbLanguage.SelectedValue = currentLanguage;
             }
             finally { synchronizingSettings = false; }
@@ -397,7 +397,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Choice(cmbRulerStyle, () => cmbRulerStyle.SelectedIndex == 0 ? CommonEnums.RulerStyle.Thin : CommonEnums.RulerStyle.Thick,
                 value => cmbRulerStyle.SelectedIndex = value == CommonEnums.RulerStyle.Thin ? 0 : 1,
                 s => s.RulerStyle, (s, v) => s.RulerStyle = v);
-            Choice(cmbLanguage, () => (CommonEnums.eLanguare)Enum.Parse(typeof(CommonEnums.eLanguare), (string)cmbLanguage.SelectedValue),
+            Choice(cmbLanguage, () => (CommonEnums.eLanguare)Enum.Parse(typeof(CommonEnums.eLanguare), (string?)cmbLanguage.SelectedValue),
                 value => cmbLanguage.SelectedValue = value.ToString(), s => s.CurrentLanguage, (s, v) => s.CurrentLanguage = v,
                 onCommitted: ApplyWorkspaceLanguage);
             Choice(cmbMeasurementUnit, () => (CommonEnums.eMeasurementUnit)cmbMeasurementUnit.SelectedIndex,
@@ -453,8 +453,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             setLogoResetEnabled(!string.IsNullOrEmpty(Configuration.GetConfiguration().PdfExportSettings.GetCustomerLogoLocalValue()));
         }
 
-        private Action<bool> setLogoResetEnabled;
-        private Func<string, bool> commitLogo;
+        private Action<bool>? setLogoResetEnabled;
+        private Func<string, bool>? commitLogo;
 
         private void SaveWorkspaceLogo(AvImaging.Bitmap image)
         {
@@ -564,7 +564,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }, cuttingPreferenceSession, () => refreshSettings[txtCuttingOffset]());
             Text(txtCuttingOffset, value => ReadNumber(value), s => s.CuttingOffset, (s, v) => s.CuttingOffset = v,
                 scope: cuttingPreferenceSession, defaultValue: () => CatalogKerf(Configuration.GetConfiguration()));
-            Connect(cmbSimulationKurf, () => double.TryParse(((Av.ComboBoxItem)cmbSimulationKurf.SelectedItem).Content.ToString(), out double value) ? value : -1,
+            Connect(cmbSimulationKurf, () => double.TryParse(((Av.ComboBoxItem?)cmbSimulationKurf.SelectedItem).Content.ToString(), out double value) ? value : -1,
                 SetSimulationKerfInEditor, save => cmbSimulationKurf.SelectionChanged += (_, _) =>
                 {
                     if (cmbSimulationKurf.SelectedIndex >= 0)
@@ -580,7 +580,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static double CatalogKerf(Configuration settings)
         {
-            return new MaterialThickness().GetOffSetValueforSelectedThicknessId(settings.MaterialThicknessId);
+            return MaterialThickness.GetOffSetValueforSelectedThicknessId(settings.MaterialThicknessId);
         }
 
         private void ConnectLeadSettings(bool alternative)
@@ -598,7 +598,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Av.TextBox box = field.Value;
                 double defaultValue = defaults[field.Key];
                 double saved = TryReadNumber(box.Text, out double initial) ? initial : defaultValue;
-                Action<bool> setResetEnabled = null;
+                Action<bool>? setResetEnabled = null;
                 bool saving = false;
 
                 async void Save(bool restoreDefault)

@@ -52,6 +52,12 @@ namespace SteelsCAM.Desktop
             PartSelected?.Invoke(part);
         }
 
+        private void CardPartDeleted(IPartInfo part) => PartDeleted?.Invoke(part);
+
+        private void CardPartEditRequested(FrmEditPartQuantityDialog dialog) => EditPartRequested?.Invoke(dialog);
+
+        private void CardEmbeddedPartEditRequested(EditPartQuantityForm form) => EmbeddedEditPartRequested?.Invoke(form);
+
         private void pnlParts_ContextRequested(object sender, ContextRequestedEventArgs e)
         {
             if ((e.Source as Control)?.DataContext is not SinglePartInfo { RealPart: CAMShapeTool } part)

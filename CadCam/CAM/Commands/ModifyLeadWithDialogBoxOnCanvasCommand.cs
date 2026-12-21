@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else if (bool_3)
             {
-                ArcTool arcTool = SelectedLead as ArcTool;
+                ArcTool? arcTool = SelectedLead as ArcTool;
                 Class2035 class3 = new()
                 {
                     Boolean_0 = !bool_3,
@@ -316,7 +316,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                ArcTool arcTool2 = SelectedLead as ArcTool;
+                ArcTool? arcTool2 = SelectedLead as ArcTool;
                 Class2035 class4 = new()
                 {
                     Boolean_0 = !bool_3,

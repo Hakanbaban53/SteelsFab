@@ -357,6 +357,7 @@ namespace SteelsCAM.CadCam
 
         public TextParameter(TextParameter P)
         {
+            ArgumentNullException.ThrowIfNull(P);
             FillText = P.FillText;
             mFirstPoint = P.FirstPoint;
             mText = P.Text;
@@ -376,10 +377,10 @@ namespace SteelsCAM.CadCam
 
         // These fields are read only by the old binary drawing importer.
         [OptionalField]
-        private LegacyDrawingFont mFont;
+        private LegacyDrawingFont? mFont;
 
         [OptionalField]
-        private readonly CadFontStyle mFontStyle;
+        private readonly CadFontStyle mFontStyle = CadFontStyle.Regular;
 
         [ProtoAfterDeserialization]
         [OnDeserialized]

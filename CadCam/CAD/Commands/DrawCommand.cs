@@ -11,14 +11,14 @@ namespace SteelsCAM.CadCam.Command
 {
     public class DrawCommand : BaseCommand
     {
-        private UcDrawingInputControlBase ucDrawingInputControlBase_0;
+        private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
 
         private bool bool_3 = true;
 
         private bool bool_4;
         private bool radiusSlotInputOpen;
 
-        private TextTool textTool_0;
+        private TextTool? textTool_0;
 
         public override bool CanCompleteExecution
         {
@@ -117,6 +117,14 @@ namespace SteelsCAM.CadCam.Command
                         case CommandEnums.CommandStatusExtended.Step1:
                             text = CurrentCanvas.GetStatusBarMessage("SELECT_CENTER_POINT");
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step2:
+                        case CommandEnums.CommandStatusExtended.Step3:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.eShape.Oval:
@@ -134,6 +142,12 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH");
+                            break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
                             break;
                     }
                     break;
@@ -160,6 +174,13 @@ namespace SteelsCAM.CadCam.Command
                         case CommandEnums.CommandStatusExtended.Step2:
                             text = CurrentCanvas.GetStatusBarMessage("SELECT_NEXT_POINT") + " (" + CurrentCanvas.GetStatusBarMessage("PRESS_ENTER_TO_END") + ")";
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step3:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.eShape.Line:
@@ -178,6 +199,12 @@ namespace SteelsCAM.CadCam.Command
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_AND_ANGLE");
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.eShape.Circle:
@@ -195,6 +222,12 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
+                            break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
                             break;
                     }
                     break;
@@ -217,6 +250,11 @@ namespace SteelsCAM.CadCam.Command
                         case CommandEnums.CommandStatusExtended.Step4:
                             text = CurrentCanvas.GetStatusBarMessage("ENTER_THE_END_ANGLE_OR_SELECT_WITH_MOUSE");
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.eShape.Rectangle:
@@ -234,6 +272,12 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("INPUT_LENGTH_WIDTH_AND_ANGLE");
+                            break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
                             break;
                     }
                     break;
@@ -253,6 +297,12 @@ namespace SteelsCAM.CadCam.Command
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("ENTER_THE_MAJOR_RADIUS");
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.eShape.Polygon:
@@ -270,6 +320,12 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("ENTER_THE_RADIUS_VALUE");
+                            break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
                             break;
                     }
                     break;
@@ -289,6 +345,12 @@ namespace SteelsCAM.CadCam.Command
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("ENTER_THE_RADIUS_VALUE");
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.eShape.Arc3:
@@ -307,17 +369,23 @@ namespace SteelsCAM.CadCam.Command
                         case CommandEnums.CommandStatusExtended.Step3:
                             text = CurrentCanvas.GetStatusBarMessage("SELECT_THE_END_POINT");
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
             }
             if (CurrentCanvas.ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable)
             {
-                text = string.Format("{0} | {1} {2}", text, CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_STATUS"), CurrentCanvas.GetStatusBarMessage("ON"));
-                text = string.Format("{0} | {1} {2} ({3})", text, CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_ACQUISITION_METHOD_STATUS"), CurrentCanvas.ConfigurationSettings.SnapPointSettings.IsAcquisitionModeAutomatic ? CurrentCanvas.GetStatusBarMessage("AUTOMATIC_ACQUISITION") : CurrentCanvas.GetStatusBarMessage("SHIFT_TO_ACQUIRE"), CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_ACQUISITION_METHOD_SHORT_CUT"));
+                text = string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} | {1} {2}", text, CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_STATUS"), CurrentCanvas.GetStatusBarMessage("ON"));
+                text = string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} | {1} {2} ({3})", text, CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_ACQUISITION_METHOD_STATUS"), CurrentCanvas.ConfigurationSettings.SnapPointSettings.IsAcquisitionModeAutomatic ? CurrentCanvas.GetStatusBarMessage("AUTOMATIC_ACQUISITION") : CurrentCanvas.GetStatusBarMessage("SHIFT_TO_ACQUIRE"), CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_ACQUISITION_METHOD_SHORT_CUT"));
             }
             else
             {
-                string text2 = string.Format("{0} {1}", CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_STATUS"), CurrentCanvas.GetStatusBarMessage("OFF"));
+                string text2 = string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CurrentCanvas.GetStatusBarMessage("TEMPORARY_TRACKING_STATUS"), CurrentCanvas.GetStatusBarMessage("OFF"));
                 text = string.IsNullOrEmpty(text) ? text2 : $"{text} | {text2}";
             }
             CurrentCanvas.SetStatusBarMessage(string_, text);
@@ -331,9 +399,8 @@ namespace SteelsCAM.CadCam.Command
             }
             if (NewAddedObjects.Count < 50)
             {
-                if (idrawObject_0 is OvalTool)
+                if (idrawObject_0 is OvalTool ovalTool)
                 {
-                    OvalTool ovalTool = idrawObject_0 as OvalTool;
                     ovalTool.OvalParam.DrawingObjects[0].ShapeParam.Layer.IsDirty = false;
                     NewAddedObjects.AddRange(ovalTool.OvalParam.DrawingObjects);
                 }
@@ -393,7 +460,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 case CommonEnums.eShape.Arc2:
                     {
-                        Arc3Parameter arc3Parameter2 = CurrentCanvas.NewDrawingObject.ShapeParam as Arc3Parameter;
+                        Arc3Parameter? arc3Parameter2 = CurrentCanvas.NewDrawingObject.ShapeParam as Arc3Parameter;
                         if (!arc3Parameter2.CenterPoint.IsNaN && !arc3Parameter2.P2.IsNaN)
                         {
                             unitPoint_ = arc3Parameter2.CenterPoint;
@@ -407,7 +474,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Arc3:
                     {
-                        Arc3Parameter arc3Parameter = CurrentCanvas.NewDrawingObject.ShapeParam as Arc3Parameter;
+                        Arc3Parameter? arc3Parameter = CurrentCanvas.NewDrawingObject.ShapeParam as Arc3Parameter;
                         if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
                         {
                             unitPoint_2 = MousePoint;
@@ -469,10 +536,10 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_4()
         {
-            List<UnitPoint> list = TemporaryTrackSnapPointHelper.smethod_6(CurrentCanvas, bool_0: true);
+            List<UnitPoint>? list = TemporaryTrackSnapPointHelper.smethod_6(CurrentCanvas, bool_0: true);
             if (list != null && list.Count != 0)
             {
-                UnitPoint unitPoint = SnapPointHelper.smethod_8(list, MousePoint);
+                UnitPoint unitPoint = SnapPointHelper.Smethod8(list, MousePoint);
                 if (!(unitPoint == UnitPoint.Empty) && !(unitPoint == UnitPoint.Null))
                 {
                     MousePoint = unitPoint;
@@ -493,6 +560,10 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
                     method_8();
+                    break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
                     break;
             }
         }
@@ -669,7 +740,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     goto IL_04e6;
                 case CommonEnums.eShape.RectangleUsingHeightWidth:
-                    method_15();
+                    Method15();
                     CurrentOperationStatus = CommandEnums.CommandStatus.DrawWithInputDialog;
                     CurrentCanvas.SetCommand(new DrawCommand());
                     break;
@@ -983,7 +1054,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 case CommonEnums.eDrawObjectMouseDown.Done:
                     CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-                    method_21();
+                    Method21();
                     CurrentCanvas.SetCommand(new NoneCommand());
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.None);
                     break;
@@ -1038,7 +1109,7 @@ namespace SteelsCAM.CadCam.Command
                         case CommonEnums.eShape.Arc:
                             {
                                 ucDrawingInputControlBase_0?.OnMouseLeftButtonDown(CurrentCommandStatusExtended, MousePoint, CurrentCanvas.NewDrawingObject);
-                                ArcTool arcTool = CurrentCanvas.NewDrawingObject as ArcTool;
+                                ArcTool? arcTool = CurrentCanvas.NewDrawingObject as ArcTool;
                                 switch (arcTool.PointToDraw)
                                 {
                                     case 2:
@@ -1061,7 +1132,7 @@ namespace SteelsCAM.CadCam.Command
                 case CommonEnums.eDrawObjectMouseDown.DoneRepeatNew:
                     if (CurrentCanvas.NewDrawingObject is OvalTool)
                     {
-                        OvalTool ovalTool = CurrentCanvas.NewDrawingObject as OvalTool;
+                        OvalTool? ovalTool = CurrentCanvas.NewDrawingObject as OvalTool;
                         ovalTool.OvalParam.DrawingObjects.ForEach(idrawObject_0 =>
                         {
                             idrawObject_0.IsSelected = false;
@@ -1072,10 +1143,12 @@ namespace SteelsCAM.CadCam.Command
                     {
                         CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
                     }
-                    method_21();
+                    Method21();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     ucDrawingInputControlBase_0?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
                     bool_4 = true;
+                    break;
+                default:
                     break;
             }
         }
@@ -1097,7 +1170,7 @@ namespace SteelsCAM.CadCam.Command
                     else if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown() && CurrentCanvas.NewDrawingObject is SplineTool splineTool)
                     {
                         splineTool.OnKeyDown(CurrentCanvas, Key.Enter);
-                        method_21();
+                        Method21();
                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                         ucDrawingInputControlBase_0?.OnCompleteAndRepeateNew(CurrentCommandStatusExtended);
                     }
@@ -1143,7 +1216,7 @@ namespace SteelsCAM.CadCam.Command
                             method_6();
                             break;
                         }
-                        method_21();
+                        Method21();
                         ucDrawingInputControlBase_0 = null;
                         CurrentCanvas.SetCommand(new SelectCommand());
                     }
@@ -1189,11 +1262,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new LineParameter(dialogInput.StartPoint, HitUtil.LineEndpoint(dialogInput.StartPoint, ConversionHelper.DegressToRadians(dialogInput.Angle), dialogInput.Length)));
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-                method_21();
+                Method21();
             }
         }
 
-        private void method_15()
+        private void Method15()
         {
             RectangleWithWidthHeight dialogInput = DialogHelper.GetDialogInput(new RectangleWithWidthHeight(MousePoint));
             if (dialogInput != null)
@@ -1204,7 +1277,7 @@ namespace SteelsCAM.CadCam.Command
                 };
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, rectangleParameter);
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-                method_21();
+                Method21();
             }
         }
 
@@ -1228,7 +1301,7 @@ namespace SteelsCAM.CadCam.Command
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, dialogInput);
                 (CurrentCanvas.NewDrawingObject as PolygonTool).PolygonParam.InclinedAngle = dialogInput.InclinedAngle;
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-                method_21();
+                Method21();
             }
         }
 
@@ -1239,7 +1312,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, new EllipseParameter(dialogInput.StartPoint, dialogInput.Width / 2.0, dialogInput.Height / 2.0, 0.0));
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-                method_21();
+                Method21();
             }
         }
 
@@ -1250,7 +1323,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 CurrentCanvas.NewDrawingObject = ShapeFactory.CreateShape(CurrentCanvas.CurrentShape, dialogInput);
                 CurrentCanvas.DataModel.AddObject(CurrentCanvas.DataModel.ActiveLayer, CurrentCanvas.NewDrawingObject);
-                method_21();
+                Method21();
             }
         }
 
@@ -1264,7 +1337,7 @@ namespace SteelsCAM.CadCam.Command
             CadCanvas canvas = (CadCanvas)CurrentCanvas;
             RadiusSlotParameter parameter = new(MousePoint);
             RadiusSlotInput form = new(parameter);
-            Func<RadiusSlotInput, Task> present = canvas.PresentRadiusSlotInput;
+            Func<RadiusSlotInput, Task>? present = canvas.PresentRadiusSlotInput;
             if (present == null)
             {
                 DialogHelper.ShowAvaloniaDialog(canvas.GetOwnerWindow(), new FrmRadiusSlotInputDialog(form));
@@ -1297,14 +1370,14 @@ namespace SteelsCAM.CadCam.Command
                 canvas.DataModel.AddObjects(canvas.DataModel.ActiveLayer, shapes);
                 canvas.DoInvalidate();
             }
-            method_20();
+            Method20();
             if (present != null)
             {
                 bool_4 = false;
             }
         }
 
-        private void method_20()
+        private void Method20()
         {
             CurrentCanvas.NewDrawingObject = null;
             CurrentCanvas.ClearSnapPoint();
@@ -1313,7 +1386,7 @@ namespace SteelsCAM.CadCam.Command
             bool_4 = true;
         }
 
-        private void method_21()
+        private void Method21()
         {
             CurrentCanvas.NewDrawingObject.CompleteDrawingOperation();
             method_0(CurrentCanvas.NewDrawingObject);

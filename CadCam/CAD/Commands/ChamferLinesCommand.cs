@@ -14,8 +14,6 @@ namespace SteelsCAM.CadCam.Command
     {
         private ChamferInputValues chamferInputValues_0;
 
-        private readonly int int_0;
-
         private List<IDrawObject> list_0 = [];
 
         private List<IDrawObject> list_1 = [];
@@ -80,6 +78,12 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     string_ = CurrentCanvas.GetStatusBarMessage("INPUT_THE_DIMENSION");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
@@ -170,8 +174,8 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task<bool> method_3()
         {
-            LineParameter lineParameter = CommandLinesParam.FirstLine.ShapeParam as LineParameter;
-            LineParameter lineParameter2 = CommandLinesParam.SecondLine.ShapeParam as LineParameter;
+            LineParameter? lineParameter = CommandLinesParam.FirstLine.ShapeParam as LineParameter;
+            LineParameter? lineParameter2 = CommandLinesParam.SecondLine.ShapeParam as LineParameter;
             double num = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint).RoundToThreePrecision();
             double num2 = PointHelper.Distance(lineParameter2.StartPoint, lineParameter2.EndPoint).RoundToThreePrecision();
             double double_ = LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint);
@@ -217,7 +221,7 @@ namespace SteelsCAM.CadCam.Command
             }
             double num3 = num - chamferInputValues_0.XDim;
             double num4 = num2 - chamferInputValues_0.YDim;
-            if (!(num3 < int_0) && num4 >= int_0)
+            if (!(num3 < 0.0) && num4 >= 0.0)
             {
                 if (!flag)
                 {
@@ -235,7 +239,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     lineParameter2.EndPoint = HitUtil.LineEndpointFloating(lineParameter2.StartPoint, ConversionHelper.DegressToRadians(double_4), num4, bool0: false);
                 }
-                CommandLinesParam.NewLine = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, (!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint)) as LineTool;
+                CommandLinesParam.NewLine = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, (!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint));
                 return true;
             }
             await CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("DISTANCE_IS_TOO_LARGE_FOR_SELECTED_SHAPES"), CommonFunction.GetUIMessage("OPERATION_FAILED"), MessageBoxIcon.Error).ConfigureAwait(false);

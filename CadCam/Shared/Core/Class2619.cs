@@ -26,7 +26,7 @@ internal sealed class Class2619<_003CTopAngle_003Ej__TPar, _003CTopHeight_003Ej_
     }
 
     [DebuggerHidden]
-    public override bool Equals(object value)
+    public override bool Equals(object? value)
     {
         return value is Class2619<_003CTopAngle_003Ej__TPar, _003CTopHeight_003Ej__TPar> @class && EqualityComparer<_003CTopAngle_003Ej__TPar>.Default.Equals(TopAngle, @class.TopAngle) && EqualityComparer<_003CTopHeight_003Ej__TPar>.Default.Equals(TopHeight, @class.TopHeight);
     }

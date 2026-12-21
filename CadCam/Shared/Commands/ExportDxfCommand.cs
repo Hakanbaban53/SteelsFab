@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
                 string string_3 = GenerateFileNameToSave(wpfcamCanvas_0, string_1, int_0, bool_5, "dxf", sheetInfo_0);
                 method_3(wpfcamCanvas_0, string_3);
             }, bool0: true);
-            Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+            Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
@@ -77,9 +77,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 List<IDrawObject> list_0 = [.. wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Where(idrawObject_0 => idrawObject_0 is CAMShapeTool).SelectMany(idrawObject_0 =>
                 {
-                    CAMShapeTool cAMShapeTool = idrawObject_0 as CAMShapeTool;
+                    CAMShapeTool? cAMShapeTool = idrawObject_0 as CAMShapeTool;
                     List<IDrawObject> drawingObjects = cAMShapeTool.GetDrawingObjects();
-                    drawingObjects.AddRange(BevelShapeHelper.smethod_15(cAMShapeTool));
+                    drawingObjects.AddRange(BevelShapeHelper.Smethod15(cAMShapeTool));
                     return drawingObjects;
                 })];
                 if (!wpfcamCanvas_0.DataModel.DimensionLayer.Objects.IsNullOrEmpty())

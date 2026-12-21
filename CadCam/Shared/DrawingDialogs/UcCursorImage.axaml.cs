@@ -54,6 +54,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 case CommonEnums.CursorType.Crosshair:
                     SetImage(Crosshair.Value, 84, new Point(42, 42), new Thickness(-34, 0, 0, 8));
                     break;
+                case CommonEnums.CursorType.None:
+                case CommonEnums.CursorType.Move:
+                case CommonEnums.CursorType.Rotate:
+                case CommonEnums.CursorType.HourGlass:
+                case CommonEnums.CursorType.Blank:
+                case CommonEnums.CursorType.Hand:
+                default:
+                    break;
             }
         }
 

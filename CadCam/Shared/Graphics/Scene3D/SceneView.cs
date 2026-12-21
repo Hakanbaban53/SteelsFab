@@ -11,23 +11,25 @@ using Avalonia.Threading;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam.Scene3D
+namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
 {
-    public abstract class SceneView : Control, IDisposable
+    /// <summary>Hosts a 3D view with a hardware renderer and a CPU fallback.</summary>
+    internal abstract class SceneView : Control, IDisposable
     {
         private readonly Overlay overlay;
-        private GlSceneControl gpu;
-        private TopLevel topLevel;
+        private GlSceneControl? gpu;
+        private TopLevel? topLevel;
         private SceneRenderingMode mode;
-        private string fallbackReason;
+        private string? fallbackReason;
         private bool viewportVisible;
         private bool showDrawCounter;
-        private DispatcherTimer drawCounterTimer;
+        private DispatcherTimer? drawCounterTimer;
         private long drawSampleStart;
         private int gpuDraws;
         private int cpuDraws;
-        private string drawCounterText;
+        private string? drawCounterText;
 
+        /// <summary>Initializes the scene overlay and listens for changes to the visible viewport.</summary>
         protected SceneView()
         {
             overlay = new Overlay(this) { IsHitTestVisible = false };
@@ -47,23 +49,29 @@ namespace SteelsCAM.CadCam.Scene3D
 
         internal bool CanSubmitGpuFrame => gpu != null;
         internal bool IsGpuActive { get; private set; }
+        protected bool IsSceneDisposed { get; private set; }
 
         internal void SubmitGpuFrame(SceneFrame frame)
         {
             gpu?.Submit(frame);
         }
 
+        /// <summary>Schedules a redraw of the overlay.</summary>
         protected void InvalidateSceneOverlay()
         {
             overlay.InvalidateVisual();
         }
 
+        /// <summary>Draws scene decorations over the 3D image.</summary>
         protected abstract void RenderSceneOverlay(DrawingContext context);
 
+        /// <summary>Updates the scene after a change in rendering mode, scaling, or visibility.</summary>
         protected abstract void OnRenderingChanged();
 
+        /// <inheritdoc/>
         protected override void OnKeyDown(KeyEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             base.OnKeyDown(e);
             if (e.Key == Key.F12 && e.KeyModifiers == KeyModifiers.None)
             {
@@ -71,8 +79,10 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
+        /// <inheritdoc/>
         protected override void OnKeyUp(KeyEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             base.OnKeyUp(e);
             if (e.Handled || e.Key != Key.F12 || e.KeyModifiers != KeyModifiers.None)
             {
@@ -84,6 +94,7 @@ namespace SteelsCAM.CadCam.Scene3D
             e.Handled = true;
         }
 
+        /// <summary>Records a completed CPU draw while the draw counter is enabled.</summary>
         protected void RecordCpuDraw()
         {
             if (drawCounterTimer?.IsEnabled == true)
@@ -99,7 +110,7 @@ namespace SteelsCAM.CadCam.Scene3D
 
         private void UpdateDrawCounterTimer()
         {
-            bool run = showDrawCounter && viewportVisible && topLevel != null &&
+            bool run = !IsSceneDisposed && showDrawCounter && viewportVisible && topLevel != null &&
                 topLevel is not Window { WindowState: WindowState.Minimized };
             if (run == (drawCounterTimer?.IsEnabled == true))
             {
@@ -122,7 +133,7 @@ namespace SteelsCAM.CadCam.Scene3D
             }
             else
             {
-                drawCounterTimer.Stop();
+                drawCounterTimer?.Stop();
                 if (gpu != null)
                 {
                     gpu.FrameDrawn -= RecordGpuDraw;
@@ -133,7 +144,7 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
-        private void SampleDrawCounter(object sender, EventArgs e)
+        private void SampleDrawCounter(object? sender, EventArgs e)
         {
             long now = Stopwatch.GetTimestamp();
             double seconds = Stopwatch.GetElapsedTime(drawSampleStart, now).TotalSeconds;
@@ -146,9 +157,14 @@ namespace SteelsCAM.CadCam.Scene3D
 
         private void SetDrawCounterText(double rate)
         {
+            if (topLevel is not { } owner)
+            {
+                return;
+            }
+
             CultureInfo culture = CultureInfo.CurrentUICulture;
-            PixelSize size = GlSceneControl.FramebufferSize(Bounds.Size, topLevel.RenderScaling);
-            string backend = LocalizedText.Get(IsGpuActive ? "Rendering3D.Gpu" : "Rendering3D.Cpu", culture);
+            PixelSize size = GlSceneControl.FramebufferSize(Bounds.Size, owner.RenderScaling);
+            string backend = LocalizedText.GetRequired(IsGpuActive ? "Rendering3D.Gpu" : "Rendering3D.Cpu", culture);
             string text = $"{backend} · {size.Width} × {size.Height}";
             if (IsGpuActive && gpu != null)
             {
@@ -162,7 +178,7 @@ namespace SteelsCAM.CadCam.Scene3D
                     text += $"\n{gpu.RendererName}";
                 }
             }
-            text += "\n" + string.Format(culture, LocalizedText.Get("Rendering3D.DrawRate", culture), rate);
+            text += "\n" + string.Format(culture, LocalizedText.GetRequired("Rendering3D.DrawRate", culture), rate);
             if (drawCounterText == text)
             {
                 return;
@@ -172,6 +188,7 @@ namespace SteelsCAM.CadCam.Scene3D
             overlay.InvalidateVisual();
         }
 
+        /// <inheritdoc/>
         protected override Size MeasureOverride(Size availableSize)
         {
             gpu?.Measure(availableSize);
@@ -179,6 +196,7 @@ namespace SteelsCAM.CadCam.Scene3D
             return base.MeasureOverride(availableSize);
         }
 
+        /// <inheritdoc/>
         protected override Size ArrangeOverride(Size finalSize)
         {
             Rect bounds = new(finalSize);
@@ -187,10 +205,16 @@ namespace SteelsCAM.CadCam.Scene3D
             return finalSize;
         }
 
+        /// <inheritdoc/>
         protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnAttachedToVisualTree(e);
-            string shortcut = LocalizedText.Get("Rendering3D.DrawCounterShortcut");
+            if (IsSceneDisposed)
+            {
+                return;
+            }
+
+            string shortcut = LocalizedText.GetRequired("Rendering3D.DrawCounterShortcut");
             ToolTip.SetTip(this, shortcut);
             AutomationProperties.SetHelpText(this, shortcut);
             topLevel = TopLevel.GetTopLevel(this);
@@ -222,6 +246,7 @@ namespace SteelsCAM.CadCam.Scene3D
             InvalidateMeasure();
         }
 
+        /// <inheritdoc/>
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
             if (topLevel != null)
@@ -241,26 +266,28 @@ namespace SteelsCAM.CadCam.Scene3D
             base.OnDetachedFromVisualTree(e);
         }
 
+        /// <summary>Detaches the hardware surface so Avalonia can release its context.</summary>
         protected void ReleaseGpu()
         {
-            if (gpu == null)
+            if (gpu is null)
             {
                 return;
             }
 
+            IsGpuActive = false;
             gpu.FrameDrawn -= RecordGpuDraw;
             gpu.RenderingChanged -= RenderingChanged;
             _ = VisualChildren.Remove(gpu);
+            gpu.Dispose();
             gpu = null;
-            IsGpuActive = false;
         }
 
-        private void OnScalingChanged(object sender, EventArgs e)
+        private void OnScalingChanged(object? sender, EventArgs e)
         {
             OnRenderingChanged();
         }
 
-        private void OnWindowStateChanged(object sender, AvaloniaPropertyChangedEventArgs e)
+        private void OnWindowStateChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
         {
             if (e.Property != Window.WindowStateProperty)
             {
@@ -276,7 +303,7 @@ namespace SteelsCAM.CadCam.Scene3D
 
         private void RefreshAfterVisibilityChange()
         {
-            if (topLevel == null || !IsEffectivelyVisible)
+            if (IsSceneDisposed || topLevel == null || !IsEffectivelyVisible)
             {
                 return;
             }
@@ -285,10 +312,15 @@ namespace SteelsCAM.CadCam.Scene3D
             gpu?.Refresh();
         }
 
-        private void RenderingChanged(bool active, string reason)
+        private void RenderingChanged(bool active, string? reason)
         {
+            if (gpu is not { } surface)
+            {
+                return;
+            }
+
             IsGpuActive = active;
-            gpu.Opacity = active ? 1 : 0;
+            surface.Opacity = active ? 1 : 0;
             if (reason != null)
             {
                 ReleaseGpu();
@@ -322,8 +354,8 @@ namespace SteelsCAM.CadCam.Scene3D
 
             private void DrawLabel(DrawingContext context, string label, bool right)
             {
-                _ = owner.TryFindResource("ThemeText", out object foreground);
-                _ = owner.TryFindResource("ThemeSurface", out object background);
+                _ = owner.TryFindResource("ThemeText", out object? foreground);
+                _ = owner.TryFindResource("ThemeSurface", out object? background);
                 CultureInfo culture = CultureInfo.CurrentUICulture;
                 FormattedText text = new(label, culture,
                     culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
@@ -337,9 +369,22 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
+        /// <summary>Releases the scene’s owned rendering resources.</summary>
         public void Dispose()
         {
-            throw new NotImplementedException();
+            Dispose(true);
+            GC.SuppressFinalize(this);
+        }
+
+        /// <summary>Releases managed resources after rendering has stopped.</summary>
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing && !IsSceneDisposed)
+            {
+                IsSceneDisposed = true;
+                drawCounterTimer?.Stop();
+                ReleaseGpu();
+            }
         }
     }
 }

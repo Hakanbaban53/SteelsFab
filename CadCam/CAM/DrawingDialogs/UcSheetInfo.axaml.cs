@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private SizeF sizeF_0;
         private readonly CamCanvas wpfcamCanvas_0;
         private int lastRepeatCount;
-        private StockSheetInfo stockSheetInfo_0;
+        private StockSheetInfo? stockSheetInfo_0;
 
         public new string Name { get; set; }
 
@@ -26,15 +26,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             set => cardFrame.Classes.Set("selected", value);
         }
 
-        public event Action<UcSheetInfo, KeyModifiers> SheetSelected;
-        public event Action<UcSheetInfo> SheetRepeatCountChanged;
-        public event Action<UcSheetInfo> SheetDragEnter;
-        public event Action<UcSheetInfo> SheetDragDrop;
+        public event Action<UcSheetInfo, KeyModifiers>? SheetSelected;
+        public event Action<UcSheetInfo>? SheetRepeatCountChanged;
+        public event Action<UcSheetInfo>? SheetDragEnter;
+        public event Action<UcSheetInfo>? SheetDragDrop;
 
         public int SheetRepeatCount
         {
             get => lastRepeatCount;
-            set => txtRepeatCount.Text = value.ToString();
+            set => txtRepeatCount.Text = value.ToString(System.Globalization.CultureInfo.CurrentCulture);
         }
 
         public SizeF SheetSize
@@ -43,8 +43,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             set
             {
                 sizeF_0 = new SizeF(value.Width.Round(2), value.Height.Round(2));
-                txtSheetWidth.Text = sizeF_0.Width.ToString();
-                txtSheetHeight.Text = sizeF_0.Height.ToString();
+                txtSheetWidth.Text = sizeF_0.Width.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtSheetHeight.Text = sizeF_0.Height.ToString(System.Globalization.CultureInfo.CurrentCulture);
             }
         }
 
@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     SheetInfo sheet = SheetHelper.GetSheetForPreview(wpfcamCanvas_0, SheetSize);
                     Configuration settings = wpfcamCanvas_0.ConfigurationSettings;
-                    ShowSheetPreview(sheet, settings, Configuration.SheetPosition == CommonEnums.SheetPosition.Type2);
+                    ShowSheetPreview(sheet, settings, settings.SheetPosition == CommonEnums.SheetPosition.Type2);
                 }
                 else if (!string.IsNullOrEmpty(Name) && SheetHelper.LoadSheet(Name, out SheetInfo sheet))
                 {
@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SetPreviewBitmap(Bitmap bitmap)
         {
-            Bitmap previous = imgPreviewCanvas.Source as Bitmap;
+            Bitmap? previous = imgPreviewCanvas.Source as Bitmap;
             imgPreviewCanvas.Source = bitmap;
             previous?.Dispose();
             tbNoDataMessage.IsVisible = bitmap == null;
@@ -181,12 +181,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 proposed += "0";
             }
 
-            e.Handled = proposed.StartsWith('-') || !double.TryParse(proposed, out _);
+            e.Handled = proposed.StartsWith('-', StringComparison.Ordinal) || !double.TryParse(proposed, out _);
         }
 
         private void txtRepeatCount_TextChanged(object sender, TextChangingEventArgs e)
         {
-            string proposed = txtRepeatCount.Text;
+            string? proposed = txtRepeatCount.Text;
             bool valid = int.TryParse(proposed, out int repeatCount) && repeatCount >= 0;
             bool exceedsStock = valid && stockSheetInfo_0 != null && repeatCount - lastRepeatCount > stockSheetInfo_0.Quantity;
             if (!valid || exceedsStock)
@@ -199,10 +199,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         return;
                     }
 
-                    txtRepeatCount.Text = lastRepeatCount.ToString();
+                    txtRepeatCount.Text = lastRepeatCount.ToString(System.Globalization.CultureInfo.CurrentCulture);
                     if (exceedsStock)
                     {
-                        _ = Common.ShowMessage(string.Format(Localization.LocalizedText.Get("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
+                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.Get("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
                     }
                 });
                 return;
@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 System.Drawing.SizeF sheetSize = sheetInfo_.SheetSize;
                 int replicationCount = sheetInfo_.ReplicationCount;
                 SheetSize = new SizeF(sheetSize.Width, sheetSize.Height);
-                txtRepeatCount.Text = replicationCount.ToString();
+                txtRepeatCount.Text = replicationCount.ToString(System.Globalization.CultureInfo.CurrentCulture);
                 stockSheetInfo_0 = StockHelper.FindStockSheetInfo(sheetInfo_.StockSheetId);
                 if (stockSheetInfo_0 is StockUsedSheetInfo)
                 {
@@ -299,8 +299,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             sizeF_0 = new SizeF(double0.Round(2), double1.Round(2));
             if (bool1)
             {
-                txtSheetWidth.Text = sizeF_0.Width.ToString();
-                txtSheetHeight.Text = sizeF_0.Height.ToString();
+                txtSheetWidth.Text = sizeF_0.Width.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtSheetHeight.Text = sizeF_0.Height.ToString(System.Globalization.CultureInfo.CurrentCulture);
             }
         }
 

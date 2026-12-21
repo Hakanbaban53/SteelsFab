@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0()
         {
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
             List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
             IEnumerable<CAMShapeTool> camShapes = wPFCamCanvas.GetCamShapes();
@@ -76,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 while (enumerator.MoveNext())
                 {
-                    Func<CAMShapeTool, bool> func = null;
+                    Func<CAMShapeTool, bool>? func = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     func = cAMShapeTool => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
                     List<CAMShapeTool> list_ = [.. camShapes.Where(func)];
@@ -94,8 +94,8 @@ namespace SteelsCAM.CadCam.Command
             bool flag3 = false;
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-            CloseShapeTool topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
-            CloseShapeTool bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
+            CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
+            CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
             bool flag4 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Top);
             bool flag5 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom);
             List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_2()
         {
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             LoopSetting loopSetting = Configuration.GetConfiguration().LoopSetting;
             List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
             IEnumerable<CAMShapeTool> camShapes = wPFCamCanvas.GetCamShapes();
@@ -162,7 +162,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 while (enumerator.MoveNext())
                 {
-                    Func<CAMShapeTool, bool> func = null;
+                    Func<CAMShapeTool, bool>? func = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     func = cAMShapeTool => cAMShapeTool.UniqueID != camshapeTool_0.UniqueID;
                     List<CAMShapeTool> list_ = [.. camShapes.Where(func)];
@@ -184,102 +184,98 @@ namespace SteelsCAM.CadCam.Command
             {
                 return method_1(wpfcamCanvas_0, camshapeTool_0, list_0, closeShapeTool_0, loopSetting_0);
             }
-            LeadPoint leadPoint4 = LeadHelper.smethod_94(leadPoint);
-            LeadPoint leadPoint5 = LeadHelper.smethod_94(leadPoint2);
-            LeadPoint leadPoint6 = LeadHelper.smethod_94(leadPoint3);
+            LeadPoint? leadPoint4 = LeadHelper.Smethod94(leadPoint);
+            LeadPoint? leadPoint5 = LeadHelper.Smethod94(leadPoint2);
+            LeadPoint? leadPoint6 = LeadHelper.Smethod94(leadPoint3);
             bool flag = false;
             bool flag2 = false;
             bool flag3 = false;
             bool flag4 = false;
-            if (leadPoint4 is LastCutCloseShapeLeadPoint)
+            if (leadPoint4 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint)
             {
-                LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = leadPoint4 as LastCutCloseShapeLeadPoint;
                 foreach (LastCutEdgeLeadPoint lastCutEdgeLeadPoint in lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints)
                 {
                     if (!lastCutEdgeLeadPoint.HasLastCut)
                     {
-                        CloseShapeTool closeShapeTool_1 = null;
+                        CloseShapeTool? closeShapeTool_1 = null;
                         if (method_4(lastCutEdgeLeadPoint, ref closeShapeTool_1, loopSetting_0, list_0, bool_4: true))
                         {
                             flag2 = true;
-                            LoopHelper.smethod_39(lastCutEdgeLeadPoint, closeShapeTool_1, lastCutEdgeLeadPoint.Type, bool_0: false);
+                            LoopHelper.Smethod39(lastCutEdgeLeadPoint, closeShapeTool_1, lastCutEdgeLeadPoint.Type, bool_0: false);
                         }
                     }
                 }
             }
-            else if (leadPoint4 is MicroJointCloseShapeLeadPoint)
+            else if (leadPoint4 is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
             {
-                MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = leadPoint4 as MicroJointCloseShapeLeadPoint;
                 foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                 {
-                    CloseShapeTool closeShapeTool_2 = null;
+                    CloseShapeTool? closeShapeTool_2 = null;
                     if (method_4(microJointLeadPoint, ref closeShapeTool_2, loopSetting_0, list_0, bool_4: true))
                     {
                         flag2 = true;
-                        LoopHelper.smethod_39(microJointLeadPoint, closeShapeTool_2, microJointLeadPoint.Type);
+                        LoopHelper.Smethod39(microJointLeadPoint, closeShapeTool_2, microJointLeadPoint.Type);
                     }
                 }
-                LoopHelper.smethod_43(microJointCloseShapeLeadPoint);
+                LoopHelper.Smethod43(microJointCloseShapeLeadPoint);
             }
-            else if (leadPoint4 is CutEdgeNotCutEdgeCloseShapeLeadPoint)
+            else if (leadPoint4 is CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint)
             {
-                CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = leadPoint4 as CutEdgeNotCutEdgeCloseShapeLeadPoint;
                 foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints)
                 {
-                    CloseShapeTool closeShapeTool_3 = null;
+                    CloseShapeTool? closeShapeTool_3 = null;
                     if (method_4(cutEdgeNotCutEdgeLeadPoint, ref closeShapeTool_3, loopSetting_0, list_0, bool_4: true))
                     {
                         flag2 = true;
-                        LoopHelper.smethod_39(cutEdgeNotCutEdgeLeadPoint, closeShapeTool_3, cutEdgeNotCutEdgeLeadPoint.Type);
+                        LoopHelper.Smethod39(cutEdgeNotCutEdgeLeadPoint, closeShapeTool_3, cutEdgeNotCutEdgeLeadPoint.Type);
                     }
                 }
-                LoopHelper.smethod_43(cutEdgeNotCutEdgeCloseShapeLeadPoint);
+                LoopHelper.Smethod43(cutEdgeNotCutEdgeCloseShapeLeadPoint);
             }
-            else if (leadPoint4 is AutoOrderedCommonCutCloseShapeLeadPoint)
+            else if (leadPoint4 is AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
             {
-                AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = leadPoint4 as AutoOrderedCommonCutCloseShapeLeadPoint;
                 foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints)
                 {
-                    CloseShapeTool closeShapeTool_4 = null;
+                    CloseShapeTool? closeShapeTool_4 = null;
                     if (method_4(autoOrderedCommonCutLeadPoint, ref closeShapeTool_4, loopSetting_0, list_0, bool_4: true))
                     {
                         flag2 = true;
-                        LoopHelper.smethod_39(autoOrderedCommonCutLeadPoint, closeShapeTool_4, autoOrderedCommonCutLeadPoint.Type);
+                        LoopHelper.Smethod39(autoOrderedCommonCutLeadPoint, closeShapeTool_4, autoOrderedCommonCutLeadPoint.Type);
                     }
                 }
             }
             else
             {
-                CloseShapeTool closeShapeTool_5 = null;
+                CloseShapeTool? closeShapeTool_5 = null;
                 if (method_4(leadPoint4, ref closeShapeTool_5, loopSetting_0, list_0, bool_4: false))
                 {
                     flag2 = true;
-                    LoopHelper.smethod_39(leadPoint4, closeShapeTool_5, leadPoint4.Type);
+                    LoopHelper.Smethod39(leadPoint4, closeShapeTool_5, leadPoint4.Type);
                 }
             }
             if (leadPoint5 != null && !flag)
             {
-                BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint5 as BevelCloseShapeLeadPoint;
+                BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = leadPoint5 as BevelCloseShapeLeadPoint;
                 foreach (BevelLeadPoint bevelLeadPoint in bevelCloseShapeLeadPoint.BevelLeadPoints)
                 {
-                    CloseShapeTool closeShapeTool_6 = null;
+                    CloseShapeTool? closeShapeTool_6 = null;
                     if (method_4(bevelLeadPoint, ref closeShapeTool_6, loopSetting_0, list_0, bool_4: false))
                     {
                         flag3 = true;
-                        LoopHelper.smethod_39(bevelLeadPoint, closeShapeTool_6, bevelLeadPoint.Type);
+                        LoopHelper.Smethod39(bevelLeadPoint, closeShapeTool_6, bevelLeadPoint.Type);
                     }
                 }
             }
             if (leadPoint6 != null && !flag)
             {
-                BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint2 = leadPoint6 as BevelCloseShapeLeadPoint;
+                BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint2 = leadPoint6 as BevelCloseShapeLeadPoint;
                 foreach (BevelLeadPoint bevelLeadPoint2 in bevelCloseShapeLeadPoint2.BevelLeadPoints)
                 {
-                    CloseShapeTool closeShapeTool_7 = null;
+                    CloseShapeTool? closeShapeTool_7 = null;
                     if (method_4(bevelLeadPoint2, ref closeShapeTool_7, loopSetting_0, list_0, bool_4: false))
                     {
                         flag4 = true;
-                        LoopHelper.smethod_39(bevelLeadPoint2, closeShapeTool_7, bevelLeadPoint2.Type);
+                        LoopHelper.Smethod39(bevelLeadPoint2, closeShapeTool_7, bevelLeadPoint2.Type);
                     }
                 }
             }
@@ -297,25 +293,25 @@ namespace SteelsCAM.CadCam.Command
             if (flag2 && leadPoint != null)
             {
                 int int_ = toolPath.IndexOf(leadPoint);
-                LeadHelper.smethod_91(wpfcamCanvas_0, toolPath, leadPoint, leadPoint4, int_);
+                LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint, leadPoint4, int_);
             }
             if (flag3 && leadPoint2 != null)
             {
                 int int_2 = toolPath.IndexOf(leadPoint2);
-                LeadHelper.smethod_91(wpfcamCanvas_0, toolPath, leadPoint2, leadPoint5, int_2);
+                LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint2, leadPoint5, int_2);
             }
             if (flag4 && leadPoint3 != null)
             {
                 int int_3 = toolPath.IndexOf(leadPoint3);
-                LeadHelper.smethod_91(wpfcamCanvas_0, toolPath, leadPoint3, leadPoint6, int_3);
+                LeadHelper.Smethod91(wpfcamCanvas_0, toolPath, leadPoint3, leadPoint6, int_3);
             }
 
             bool flag6 = false;
             bool flag7 = false;
             CloseShapeTool closeShapeTool = ShapeHelper.CloneCloseShapeWithSameId(closeShapeTool_0, bool0: true);
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
-            CloseShapeTool topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
-            CloseShapeTool bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
+            CloseShapeTool? topBevelCloseShape = closeShapeTool.TopBevelCloseShape;
+            CloseShapeTool? bottomBevelCloseShape = closeShapeTool.BottomBevelCloseShape;
             bool flag8 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Top);
             bool flag9 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom);
             List<IDrawObject> collection = ShapeHelper.ArrangeShapesInContinuousOrder(closeShapeTool_0.CloseShapeParam.DrawingObjects, CommonEnums.eArc3PDirection.kCW, bool0: true);
@@ -402,7 +398,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 foreach (LoopDetails item in loopDetails)
                 {
-                    if (!LoopHelper.smethod_42(item, leadPoint_0))
+                    if (!LoopHelper.Smethod42(item, leadPoint_0))
                     {
                         _ = LoopHelper.DeleteLoopsManually(leadPoint_0.Type, closeShapeTool_0, item.Loop);
                     }

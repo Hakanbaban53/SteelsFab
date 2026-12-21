@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
             return dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty()
                 ? dimensionOwnerDetail.OwnerObject.ObjectType is not CommonEnums.eShape.CAMShape and not CommonEnums.eShape.JoinTool
                     ? GetDiameterDimensionObjects(dimensionOwnerDetail.Points.First(), dimensionOwnerDetail.OwnerObject)
@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail == null || dimensionOwnerDetail.Points.IsNullOrEmpty())
             {
                 return;
@@ -135,8 +135,8 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
-            DimensionOwnerDetail dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail2))
             {
                 return;
@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail == null || dimensionOwnerDetail.Points.IsNullOrEmpty())
             {
                 return;
@@ -196,8 +196,8 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
-            DimensionOwnerDetail dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail2))
             {
                 return;
@@ -223,13 +223,13 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private List<IDrawObject> GetDiameterDimensionObjects(UnitPoint centerPoint, IDrawObject targetObject)
+        private List<IDrawObject>? GetDiameterDimensionObjects(UnitPoint centerPoint, IDrawObject targetObject)
         {
             if (targetObject == null)
             {
                 return null;
             }
-            double num = ShapeHelper.smethod_87(targetObject);
+            double num = ShapeHelper.Smethod87(targetObject);
             List<IDrawObject> list = [];
             UnitPoint unitPoint = CircleHelper.PointOnCircle(centerPoint, num, ConversionHelper.DegressToRadians(LineHelper.LineAngle(centerPoint, MousePoint)));
             double num2 = LineHelper.LineAngle(MousePoint, unitPoint);
@@ -266,7 +266,7 @@ namespace SteelsCAM.CadCam
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter curveParameter = targetObject.ShapeParam as CurveParameter;
+                            CurveParameter? curveParameter = targetObject.ShapeParam as CurveParameter;
                             num4 = curveParameter.StartAngle;
                             num5 = curveParameter.EndAngle;
                             eArc3PDirection = curveParameter.Direction;
@@ -285,7 +285,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Arc:
                     case CommonEnums.eShape.Arc2:
                         {
-                            ArcParameter arcParameter = targetObject.ShapeParam as ArcParameter;
+                            ArcParameter? arcParameter = targetObject.ShapeParam as ArcParameter;
                             num4 = arcParameter.StartAngle;
                             num5 = arcParameter.EndAngle;
                             eArc3PDirection = arcParameter.Direction;

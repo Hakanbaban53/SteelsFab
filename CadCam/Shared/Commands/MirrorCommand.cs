@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class MirrorCommand(CommonEnums.eFlipType eFlipType1) : BaseCommand
     {
-        private EventHandler eventHandler_0;
+        private EventHandler? eventHandler_0;
 
         private readonly CommonEnums.eFlipType eFlipType_0 = eFlipType1;
 
@@ -20,27 +20,27 @@ namespace SteelsCAM.CadCam.Command
         {
             add
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
+                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
             if (CurrentCanvas is CamCanvas)
             {
-                LeadHelper.smethod_5();
+                LeadHelper.Smethod5();
             }
         }
 
@@ -177,12 +177,12 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_6(CommonEnums.eFlipType eFlipType_1)
         {
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             method_7(list, eFlipType_1);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             List<int> list_0 = [];
-            LeadHelper.smethod_112(bool_2: false);
+
             LeadHelper.smethod_4(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(camCanvas);
             list.ForEach(camshapeTool_0 =>

@@ -7,7 +7,7 @@ internal class Class822
 {
     internal static List<JoinTool> Join(List<IDrawObject> list_0)
     {
-        return smethod_6(smethod_2(list_0));
+        return smethod_6(Smethod2(list_0));
     }
 
     internal static List<IDrawObject> smethod_0(List<IDrawObject> list_0)
@@ -20,7 +20,7 @@ internal class Class822
         for (int i = 0; i < list_0.Count; i++)
         {
             IDrawObject drawObject = list_0[i];
-            if (smethod_1(drawObject))
+            if (Smethod1(drawObject))
             {
                 list.Add(drawObject);
             }
@@ -28,7 +28,7 @@ internal class Class822
         return list;
     }
 
-    private static bool smethod_1(IDrawObject idrawObject_0)
+    private static bool Smethod1(IDrawObject idrawObject_0)
     {
         return idrawObject_0 != null && !idrawObject_0.IsDxfHatch && idrawObject_0.ObjectType switch
         {
@@ -71,13 +71,13 @@ internal class Class822
         };
     }
 
-    private static List<List<IDrawObject>> smethod_2(List<IDrawObject> list_0)
+    private static List<List<IDrawObject>>? Smethod2(List<IDrawObject> list_0)
     {
         if (list_0.IsNullOrEmpty())
         {
             return null;
         }
-        list_0 = smethod_5(list_0);
+        list_0 = Smethod5(list_0);
         double num = 0.1;
         List<List<IDrawObject>> list = smethod_3(num, list_0);
         if (list.IsNullOrEmpty())
@@ -159,8 +159,8 @@ internal class Class822
             {
                 List<IDrawObject> list = list_0[i];
                 List<IDrawObject> list2 = list_0[nextIndex];
-                IDrawObject idrawObject_ = list.LastOrDefault();
-                IDrawObject idrawObject_2 = list2.FirstOrDefault();
+                IDrawObject? idrawObject_ = list.LastOrDefault();
+                IDrawObject? idrawObject_2 = list2.FirstOrDefault();
                 if (!(flag = ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, double_0)))
                 {
                     idrawObject_ = list.LastOrDefault();
@@ -225,7 +225,7 @@ internal class Class822
         return list_0;
     }
 
-    private static List<IDrawObject> smethod_5(List<IDrawObject> list_0)
+    private static List<IDrawObject> Smethod5(List<IDrawObject> list_0)
     {
         if (list_0.IsNullOrEmpty())
         {
@@ -239,7 +239,7 @@ internal class Class822
             {
                 if (drawObject is JoinTool)
                 {
-                    JointToolParameter jointToolParameter = drawObject.ShapeParam as JointToolParameter;
+                    JointToolParameter? jointToolParameter = drawObject.ShapeParam as JointToolParameter;
                     list.AddRange(jointToolParameter.DrawingObjects);
                 }
                 else
@@ -251,7 +251,7 @@ internal class Class822
         return list;
     }
 
-    private static List<JoinTool> smethod_6(List<List<IDrawObject>> list_0)
+    private static List<JoinTool>? smethod_6(List<List<IDrawObject>> list_0)
     {
         if (list_0.IsNullOrEmpty())
         {

@@ -96,6 +96,7 @@ namespace DXFLibrary
         public static Ellipse DxfEllipseRead(Reader reader)
         {
             const string entity = "ELLIPSE";
+            ArgumentNullException.ThrowIfNull(reader);
             int line = reader.FileLineNumber;
             Ellipse ellipse = new(0, 0, 0, 0, 0, 0, Math.Tau, 0);
             while (!reader.IsStartElement())

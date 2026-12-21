@@ -12,11 +12,13 @@ using Avalonia.Media.Imaging;
 using Avalonia.Platform;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.CadCam.Scene3D
+namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
 {
-    public sealed class SceneSurface : SceneView, IDisposable
+    /// <summary>Displays a 3D scene and handles camera navigation.</summary>
+    internal sealed class SceneSurface : SceneView
     {
-        public static readonly StyledProperty<IBrush> BackgroundProperty =
+        /// <summary>Defines the background brush for the scene.</summary>
+        public static readonly StyledProperty<IBrush?> BackgroundProperty =
             Panel.BackgroundProperty.AddOwner<SceneSurface>();
 
         private readonly SceneRasterizer rasterizer = new();
@@ -32,12 +34,11 @@ namespace SteelsCAM.CadCam.Scene3D
         private ReadOnlyMemory<SceneMeshInstance> lastContourMeshes;
         private bool backendChanged;
         private double lastScale;
-        private bool disposed;
         private ViewportProjection cpuStrokeProjection;
         private float cpuStrokeScale;
         private readonly List<(SceneStroke Stroke, SceneMeshInstance? Mesh)> cpuStrokeCache = [];
         private readonly List<SceneMeshInstance> cpuMeshes = [];
-        private object lastBufferScope;
+        private object? lastBufferScope;
         private ViewportProjection lastProjection;
         private Vector3 lastAmbient;
         private ViewportCamera pose = new(new(0, 0, 10), new(0, 0, -10), new(0, 1, 1));
@@ -55,6 +56,7 @@ namespace SteelsCAM.CadCam.Scene3D
             AffectsRender<SceneSurface>(BackgroundProperty);
         }
 
+        /// <summary>Initializes the scene and its camera controls.</summary>
         public SceneSurface()
         {
             Focusable = true;
@@ -65,7 +67,8 @@ namespace SteelsCAM.CadCam.Scene3D
         }
 
         internal Size ViewSize => Bounds.Size;
-        public IBrush Background
+        /// <summary>Gets or sets the brush behind the scene.</summary>
+        public IBrush? Background
         {
             get => GetValue(BackgroundProperty);
             set => SetValue(BackgroundProperty, value);
@@ -77,13 +80,13 @@ namespace SteelsCAM.CadCam.Scene3D
         internal int StrokeInsertionIndex { get; set; }
         internal ReadOnlyMemory<SceneMeshInstance> CompletedMeshes { get; set; }
         internal ReadOnlyMemory<SceneMeshInstance> ContourMeshes { get; set; }
-        internal object BufferScope { get; set; }
+        internal object? BufferScope { get; set; }
         internal Vector3 AmbientLight { get; set; }
         internal Color CoordinateSystemLabelForeground { get; set; } = Colors.Black;
         internal bool ShowCoordinateSystem { get; set; } = true;
         internal bool ShowCameraTarget { get; set; }
         internal (string Text, Vector3 Position)[] SceneLabels { get; set; } = [];
-        internal event EventHandler CameraChanged;
+        internal event EventHandler? CameraChanged;
 
         internal void AddDefaultLights()
         {
@@ -180,15 +183,19 @@ namespace SteelsCAM.CadCam.Scene3D
             interaction.RememberInitialPose();
         }
 
+        /// <inheritdoc/>
         protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             base.OnPointerWheelChanged(e);
             interaction.ZoomAt(e.GetPosition(this), -e.Delta.Y * .12);
             e.Handled = true;
         }
 
+        /// <inheritdoc/>
         protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             base.OnPointerPressed(e);
             _ = Focus(NavigationMethod.Pointer);
             MouseButton? button = e.GetCurrentPoint(this).Properties.PointerUpdateKind switch
@@ -196,14 +203,10 @@ namespace SteelsCAM.CadCam.Scene3D
                 PointerUpdateKind.LeftButtonPressed => MouseButton.Left,
                 PointerUpdateKind.MiddleButtonPressed => MouseButton.Middle,
                 PointerUpdateKind.RightButtonPressed => MouseButton.Right,
-                PointerUpdateKind.XButton1Pressed => throw new NotImplementedException(),
-                PointerUpdateKind.XButton2Pressed => throw new NotImplementedException(),
-                PointerUpdateKind.LeftButtonReleased => throw new NotImplementedException(),
-                PointerUpdateKind.MiddleButtonReleased => throw new NotImplementedException(),
-                PointerUpdateKind.RightButtonReleased => throw new NotImplementedException(),
-                PointerUpdateKind.XButton1Released => throw new NotImplementedException(),
-                PointerUpdateKind.XButton2Released => throw new NotImplementedException(),
-                PointerUpdateKind.Other => throw new NotImplementedException(),
+                PointerUpdateKind.XButton1Pressed or PointerUpdateKind.XButton2Pressed or
+                    PointerUpdateKind.LeftButtonReleased or PointerUpdateKind.MiddleButtonReleased or
+                    PointerUpdateKind.RightButtonReleased or PointerUpdateKind.XButton1Released or
+                    PointerUpdateKind.XButton2Released or PointerUpdateKind.Other => null,
                 _ => null
             };
             if (button == null || !interaction.Press(e.GetPosition(this), button.Value, e.KeyModifiers, e.ClickCount))
@@ -219,8 +222,10 @@ namespace SteelsCAM.CadCam.Scene3D
             e.Handled = true;
         }
 
+        /// <inheritdoc/>
         protected override void OnPointerMoved(PointerEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             base.OnPointerMoved(e);
             if (interaction.Move(e.GetPosition(this)))
             {
@@ -228,8 +233,10 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
+        /// <inheritdoc/>
         protected override void OnPointerReleased(PointerReleasedEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             base.OnPointerReleased(e);
             if (e.InitialPressMouseButton is not (MouseButton.Middle or MouseButton.Right) || !interaction.Release(e.GetPosition(this)))
             {
@@ -240,14 +247,17 @@ namespace SteelsCAM.CadCam.Scene3D
             e.Handled = true;
         }
 
+        /// <inheritdoc/>
         protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
         {
             base.OnPointerCaptureLost(e);
             interaction.CancelDrag();
         }
 
+        /// <inheritdoc/>
         protected override void OnKeyDown(KeyEventArgs e)
         {
+            ArgumentNullException.ThrowIfNull(e);
             base.OnKeyDown(e);
             if (!e.Handled && interaction.HandleKey(e.Key, e.KeyModifiers))
             {
@@ -255,6 +265,7 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
+        /// <inheritdoc/>
         protected override AutomationPeer OnCreateAutomationPeer()
         {
             return new SceneSurfaceAutomationPeer(this);
@@ -268,11 +279,11 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
-        internal WriteableBitmap Frame { get; private set; }
+        internal WriteableBitmap? Frame { get; private set; }
 
         internal void UpdateFrame()
         {
-            if (disposed || !IsEffectivelyVisible || ViewSize.Width <= 0 || ViewSize.Height <= 0)
+            if (IsSceneDisposed || !IsEffectivelyVisible || ViewSize.Width <= 0 || ViewSize.Height <= 0)
             {
                 return;
             }
@@ -429,12 +440,14 @@ namespace SteelsCAM.CadCam.Scene3D
                 Matrix4x4.Identity, material, material, IncludeInFit: false);
         }
 
+        /// <inheritdoc/>
         protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnAttachedToVisualTree(e);
             OnRenderingChanged();
         }
 
+        /// <inheritdoc/>
         protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
         {
             base.OnDetachedFromVisualTree(e);
@@ -444,6 +457,7 @@ namespace SteelsCAM.CadCam.Scene3D
             gpuStrokes = [];
         }
 
+        /// <inheritdoc/>
         protected override void OnRenderingChanged()
         {
             if (IsGpuActive)
@@ -497,8 +511,10 @@ namespace SteelsCAM.CadCam.Scene3D
             InvalidateSceneOverlay();
         }
 
+        /// <inheritdoc/>
         public override void Render(DrawingContext context)
         {
+            ArgumentNullException.ThrowIfNull(context);
             base.Render(context);
             Rect bounds = new(Bounds.Size);
             context.FillRectangle(Background ?? Brushes.Transparent, bounds);
@@ -508,6 +524,7 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
+        /// <inheritdoc/>
         protected override void RenderSceneOverlay(DrawingContext context)
         {
             Rect bounds = new(Bounds.Size);
@@ -554,11 +571,15 @@ namespace SteelsCAM.CadCam.Scene3D
             cpuMeshes.Clear();
         }
 
-        public void Dispose()
+        /// <inheritdoc/>
+        protected override void Dispose(bool disposing)
         {
-            disposed = true;
-            ReleaseGpu();
-            ReleaseBitmap();
+            if (disposing && !IsSceneDisposed)
+            {
+                ReleaseBitmap();
+            }
+
+            base.Dispose(disposing);
         }
     }
 }

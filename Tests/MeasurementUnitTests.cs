@@ -5,7 +5,7 @@ using Unit = SteelsCAM.CadCam.CommonEnums.eMeasurementUnit;
 namespace SteelsCAM.Tests
 {
     [CollectionDefinition("Drawing measurement settings", DisableParallelization = true)]
-    internal sealed class DrawingMeasurementSettings;
+    public sealed class DrawingMeasurementSettings;
 
     [Collection("Drawing measurement settings")]
     public sealed class MeasurementUnitTests

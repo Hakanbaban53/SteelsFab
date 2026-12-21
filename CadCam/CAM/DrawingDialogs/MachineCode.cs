@@ -9,11 +9,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public bool Equals(MachineCode other)
         {
+            ArgumentNullException.ThrowIfNull(other);
             return LineNumber.Equals(other.LineNumber);
         }
 
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
+            if (obj is null)
+            {
+                return false;
+            }
+
             return Equals(obj as MachineCode);
         }
     }

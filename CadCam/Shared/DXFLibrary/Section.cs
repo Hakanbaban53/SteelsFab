@@ -26,6 +26,7 @@ namespace DXFLibrary
 
         public static Element ReadSection(Reader reader0)
         {
+            System.ArgumentNullException.ThrowIfNull(reader0);
             if (reader0.IsElementNumberOnCurrentLine(CommonEnums.eDXFSections.SECTION))
             {
                 if (reader0.IsSectionByNextLine(CommonEnums.eDXFSections.HEADER))

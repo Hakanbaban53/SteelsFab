@@ -31,9 +31,9 @@ namespace DXFLibrary
 
         private int int_1;
 
-        private Stream stream_0;
+        private Stream? stream_0;
 
-        private TextReader streamReader_0;
+        private TextReader? streamReader_0;
         private bool leaveOpen;
         private CancellationToken readCancellation;
 
@@ -141,7 +141,7 @@ namespace DXFLibrary
             while (list_0.Count < int_0)
             {
                 readCancellation.ThrowIfCancellationRequested();
-                string code = streamReader_0.ReadLine();
+                string? code = streamReader_0.ReadLine();
                 if (code == null)
                 {
                     break;
@@ -153,7 +153,7 @@ namespace DXFLibrary
                 }
 
                 readCancellation.ThrowIfCancellationRequested();
-                string value = streamReader_0.ReadLine();
+                string? value = streamReader_0.ReadLine();
                 if (value == null)
                 {
                     break;
@@ -275,20 +275,20 @@ namespace DXFLibrary
             }
 
             readCancellation.ThrowIfCancellationRequested();
-            bool binary = bytes.AsSpan(0, length).StartsWith(BinaryDxfReader.Signature);
+            bool binary = bytes.AsSpan(0, length).StartsWith(global::SteelsCAM.CadCam.Shared.DXFLibrary.BinaryDxfReader.Signature);
             using TextReader probe = binary
-                ? new BinaryDxfReader(new MemoryStream(bytes, 0, length), Encoding.Latin1, leaveOpen: false)
+                ? new global::SteelsCAM.CadCam.Shared.DXFLibrary.BinaryDxfReader(new MemoryStream(bytes, 0, length), Encoding.Latin1, leaveOpen: false)
                 : new StringReader(Encoding.Latin1.GetString(bytes, 0, length));
             Encoding encoding = ReadDrawingEncoding(probe);
-            return binary ? new BinaryDxfReader(stream, encoding, leaveOpen)
+            return binary ? new global::SteelsCAM.CadCam.Shared.DXFLibrary.BinaryDxfReader(stream, encoding, leaveOpen)
                 : new StreamReader(stream, encoding, true, 1024, leaveOpen);
         }
 
         private static Encoding ReadDrawingEncoding(TextReader probe)
         {
             // Group codes and the two header declarations use ASCII even when drawing text uses a different code page.
-            string variable = null;
-            Encoding declared = null;
+            string? variable = null;
+            Encoding? declared = null;
             bool legacySteelCam = false;
             while (probe.ReadLine() is string code)
             {
@@ -297,7 +297,7 @@ namespace DXFLibrary
                     continue;
                 }
 
-                string value = probe.ReadLine()?.Trim();
+                string? value = probe.ReadLine()?.Trim();
                 code = code.Trim();
                 if (code == "0")
                 {
@@ -334,7 +334,7 @@ namespace DXFLibrary
             return declared ?? (legacySteelCam ? Encoding.UTF8 : LegacyEncoding);
         }
 
-        private static Encoding ReadCodePage(string value)
+        private static Encoding? ReadCodePage(string value)
         {
             if (value == null)
             {
@@ -494,12 +494,12 @@ namespace DXFLibrary
         {
             string currentLineString = CurrentLineString;
             int num = (int)eDXFSections0;
-            return currentLineString == num.ToString();
+            return currentLineString == num.ToString(CultureInfo.InvariantCulture);
         }
 
         public bool IsStartElement()
         {
-            return CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.STARTELEMENT0));
+            return CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.STARTELEMENT0, CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
         }
 
         public void ThrowExceptionIfEOFBeforeExpected()
@@ -593,7 +593,7 @@ namespace DXFLibrary
             }
         }
 
-        private static string[] method_2(string string_1, char[] char_0)
+        private static string[]? method_2(string string_1, char[] char_0)
         {
             return !string.IsNullOrEmpty(string_1) ? string_1.Split(char_0, StringSplitOptions.RemoveEmptyEntries) : null;
         }

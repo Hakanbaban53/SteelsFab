@@ -30,21 +30,21 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new AngularDimensionTool(AngularDimensionParameter.CloneParameter() as AngularDimensionParameter);
+            return new AngularDimensionTool((AngularDimensionParameter)AngularDimensionParameter.CloneParameter());
         }
 
         public override string GetInfoAsString()
         {
             StringBuilder stringBuilder = new();
-            _ = stringBuilder.Append($"{DimensionType}: ");
+            _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $"{DimensionType}: ");
             if (!AngularDimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 UnitPoint roundToThreePrecisionUnitPoint = PointHelper.GetRoundToThreePrecisionUnitPoint(AngularDimensionParameter.Step1point);
                 UnitPoint roundToThreePrecisionUnitPoint2 = PointHelper.GetRoundToThreePrecisionUnitPoint(AngularDimensionParameter.Step2point);
-                _ = stringBuilder.Append($" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
-                _ = stringBuilder.Append($" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
+                _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
+                _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
             }
-            _ = stringBuilder.Append($" Dimension Value= {AngularDimensionParameter.DimensionText}");
+            _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Dimension Value= {AngularDimensionParameter.DimensionText}");
             return stringBuilder.ToString();
         }
 
@@ -91,10 +91,10 @@ namespace SteelsCAM.CadCam
 
             _ = AngularDimensionParameter.GetArcCenterPoint();
             _ = AngularDimensionParameter.GetIntersectionPoint();
-            AngularDimensionParameter angularDimensionParameter = DimensionParameter as AngularDimensionParameter;
+            AngularDimensionParameter? angularDimensionParameter = DimensionParameter as AngularDimensionParameter;
             if (DimensionParameter.DimensionOwnerType == CommonEnums.DimensionOwnerType.NoOwner)
             {
-                DimensionOwnerDetail dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+                DimensionOwnerDetail? dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
                 if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
                     UnitPoint arcCenterPoint = dimensionOwnerDetail.Points.First();
@@ -114,10 +114,10 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            DimensionOwnerDetail dimensionOwnerDetail2 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail2 != null && !dimensionOwnerDetail2.Points.IsNullOrEmpty())
             {
-                DimensionOwnerDetail dimensionOwnerDetail3 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
+                DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
                 if (dimensionOwnerDetail3 != null && !dimensionOwnerDetail3.Points.IsNullOrEmpty())
                 {
                     UnitPoint unitPoint = dimensionOwnerDetail2.Points.First();
@@ -141,8 +141,8 @@ namespace SteelsCAM.CadCam
         {
             try
             {
-                IDrawObject targetChildObject = null;
-                IDrawObject targetChildObject2 = null;
+                IDrawObject? targetChildObject = null;
+                IDrawObject? targetChildObject2 = null;
                 IDrawObject drawingObjectToMeasure = ShapeHelper.GetDrawingObjectToMeasure(AngularDimensionParameter.Step1point, objectList);
                 if (drawingObjectToMeasure != null && drawingObjectToMeasure.ObjectType != CommonEnums.eShape.Line)
                 {

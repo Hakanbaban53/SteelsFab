@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private void method_5(LeadPointInput leadPointInput_0)
         {
-            CloseShapeTool closeShapeTool = leadPointInput_0.TargetShape as CloseShapeTool;
+            CloseShapeTool? closeShapeTool = leadPointInput_0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = leadPointInput_0.TargetCamShape;
             CuttingDirection = CommonEnums.eRotationDirection.CW;
             LeadCuttingDirection.SetDirection(CuttingDirection);
@@ -55,20 +55,18 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = closeShapeTool;
             UnitPoint unitPoint_ = UnitPoint.Empty;
-            Configuration configuration_ = null;
+            Configuration? configuration_ = null;
             if (leadPointInput_0 is NewLeadPointInput)
             {
                 configuration_ = (leadPointInput_0 as NewLeadPointInput).Configuration;
             }
-            else if (leadPointInput_0 is NewLeadPointManuallyInput)
+            else if (leadPointInput_0 is NewLeadPointManuallyInput newLeadPointManuallyInput)
             {
-                NewLeadPointManuallyInput newLeadPointManuallyInput = leadPointInput_0 as NewLeadPointManuallyInput;
                 configuration_ = newLeadPointManuallyInput.Configuration;
                 unitPoint_ = newLeadPointManuallyInput.MousePoint;
             }
-            else if (leadPointInput_0 is UpdateLeadPointInput)
+            else if (leadPointInput_0 is UpdateLeadPointInput updateLeadPointInput)
             {
-                UpdateLeadPointInput updateLeadPointInput = leadPointInput_0 as UpdateLeadPointInput;
                 configuration_ = updateLeadPointInput.Configuration;
                 unitPoint_ = updateLeadPointInput.MousePoint;
             }
@@ -80,7 +78,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private void method_6(UpdateLeadPointInput updateLeadPointInput_0)
         {
-            CloseShapeTool originalDrawObject = updateLeadPointInput_0.TargetShape as CloseShapeTool;
+            CloseShapeTool? originalDrawObject = updateLeadPointInput_0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = updateLeadPointInput_0.TargetCamShape;
             CuttingDirection = CommonEnums.eRotationDirection.CW;
             OperationMode = CommonEnums.eOperationMode.Marking;
@@ -89,7 +87,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CamShape = targetCamShape;
             OriginalDrawObject = originalDrawObject;
             UnitPoint unitPoint_ = UnitPoint.Empty;
-            Configuration configuration_ = null;
+            Configuration? configuration_ = null;
             if (updateLeadPointInput_0 != null)
             {
                 configuration_ = updateLeadPointInput_0.Configuration;
@@ -286,7 +284,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static void method_10(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
-            CurveTool curveTool = idrawObject_0 as CurveTool;
+            CurveTool? curveTool = idrawObject_0 as CurveTool;
             _ = leadPoint_0.LeadInLength;
             _ = leadPoint_0.LeadInRadius;
             double num = Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead);
@@ -354,7 +352,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static void method_11(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
-            CircleTool circleTool = idrawObject_0 as CircleTool;
+            CircleTool? circleTool = idrawObject_0 as CircleTool;
             double num;
             double num2;
             int num3 = 0;
@@ -423,7 +421,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static void method_12(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
-            EllipseTool ellipseTool = idrawObject_0 as EllipseTool;
+            EllipseTool? ellipseTool = idrawObject_0 as EllipseTool;
             double leadInRadius = 0.0;
             double num;
             leadPoint_0.LeadInRadius = leadInRadius;
@@ -433,7 +431,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.IsLeadInAsArcSelected = true;
             leadInRadius = 3.0 * num3;
             num = leadInRadius * 2.0 * 3.14 / 5.0;
-            _ = [];
             List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
             list = ShapeHelper.ArrangeShapesInContinuousOrder(list, CommonEnums.eArc3PDirection.kCW);
             double num4 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
@@ -484,9 +481,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 leadPoint_0.DrawObjects.Clear();
                 leadPoint_0.DrawObjects.AddRange(list2);
-                if (LeadHelper.smethod_108(leadPoint_0))
+                if (LeadHelper.Smethod108(leadPoint_0))
                 {
-                    LeadHelper.smethod_110(leadPoint_0, num3, configuration_0.IsLaserMachine);
+                    LeadHelper.Smethod110(leadPoint_0, num3, configuration_0.IsLaserMachine);
                 }
             }
         }
@@ -515,6 +512,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public override void DeleteLead(CamCanvas camCanvas, bool deleteLeadIn, int childLeadPointIndex)
         {
+            ArgumentNullException.ThrowIfNull(camCanvas);
             _ = DeleteLeadInLeadOutHelper.DeleteLeadIn(camCanvas.ToolPath, this);
         }
 

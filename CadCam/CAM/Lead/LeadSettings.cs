@@ -161,7 +161,7 @@ namespace SteelsCAM.CadCam
         {
             if (!bool0)
             {
-                MaterialLeadSettingsDataProvider materialLeadSettingsDataProvider = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
+                MaterialLeadSettingsDataProvider materialLeadSettingsDataProvider = MaterialLeadSettingsDataProvider.Instance;
                 MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingRow = materialLeadSettingsDataProvider.GetMaterialLeadSettingRow(int0);
                 if (materialLeadSettingRow != null)
                 {
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam
                 }
                 return;
             }
-            MaterialAlternativeLeadSettingsDataProvider materialAlternativeLeadSettingsDataProvider = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
+            MaterialAlternativeLeadSettingsDataProvider materialAlternativeLeadSettingsDataProvider = MaterialAlternativeLeadSettingsDataProvider.Instance;
             MaterialDataSet.MaterialAlternativeLeadSettingsRow materialLeadSettingRow2 = materialAlternativeLeadSettingsDataProvider.GetMaterialLeadSettingRow(int0);
             if (materialLeadSettingRow2 != null)
             {

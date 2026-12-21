@@ -8,10 +8,12 @@ namespace SteelsCAM.CadCam
     {
         public static Arc3Tool LineToArc(LineParameter lineParameter0, LineParameter lineParameter1)
         {
-            Arc3Tool result = null;
+            Arc3Tool? result = null;
             UnitPoint unitPoint_;
             UnitPoint unitPoint_2;
             UnitPoint unitPoint_3;
+            ArgumentNullException.ThrowIfNull(lineParameter0);
+            ArgumentNullException.ThrowIfNull(lineParameter1);
             if (lineParameter0.StartPoint == lineParameter1.StartPoint)
             {
                 unitPoint_ = lineParameter0.EndPoint;
@@ -60,7 +62,7 @@ namespace SteelsCAM.CadCam
                 {
                     num2--;
                 }
-                smethod_1(list0, num, num2, double0, ref list_1);
+                Smethod1(list0, num, num2, double0, ref list_1);
                 List<PointF> list = [];
                 list_1.Sort();
                 {
@@ -74,7 +76,7 @@ namespace SteelsCAM.CadCam
             return list0;
         }
 
-        private static void smethod_1(List<PointF> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
+        private static void Smethod1(List<PointF> list_0, int int_0, int int_1, double double_0, ref List<int> list_1)
         {
             double num = 0.0;
             int num2 = 0;
@@ -90,8 +92,8 @@ namespace SteelsCAM.CadCam
             if (num > double_0 && num2 != 0)
             {
                 list_1.Add(num2);
-                smethod_1(list_0, int_0, num2, double_0, ref list_1);
-                smethod_1(list_0, num2, int_1, double_0, ref list_1);
+                Smethod1(list_0, int_0, num2, double_0, ref list_1);
+                Smethod1(list_0, num2, int_1, double_0, ref list_1);
             }
         }
 

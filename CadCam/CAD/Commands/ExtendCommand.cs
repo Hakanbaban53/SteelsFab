@@ -9,9 +9,9 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ExtendCommand : BaseCommand
     {
-        private IDrawObject idrawObject_0;
+        private IDrawObject? idrawObject_0;
 
-        private IDrawObject idrawObject_1;
+        private IDrawObject? idrawObject_1;
 
         [field: CompilerGenerated]
         public IDrawObject SelectedObjectToTrim
@@ -67,6 +67,13 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                     string_ = CurrentCanvas.GetStatusBarMessage("CLICK_ON_THE_OBJECT_TO_EXTEND");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
@@ -179,7 +186,7 @@ namespace SteelsCAM.CadCam.Command
                         continue;
                     case CommonEnums.eShape.Arc3:
                         {
-                            CurveTool curve = CurveTool.GetCurve((drawObject as Arc3Tool).Arc3Param.GetCurveParameter());
+                            CurveTool curve = CurveTool.GetCurve(((Arc3Tool)drawObject).Arc3Param.GetCurveParameter());
                             list_0.Add(curve);
                             continue;
                         }
@@ -194,7 +201,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     case CommonEnums.eShape.Arc:
                         {
-                            CurveTool item = ArcHelper.ConvertArcToCurve(drawObject as ArcTool);
+                            CurveTool item = ArcHelper.ConvertArcToCurve((ArcTool)drawObject);
                             list_0.Add(item);
                             continue;
                         }
@@ -262,32 +269,32 @@ namespace SteelsCAM.CadCam.Command
                 {
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter line = cuttingObject.ShapeParam as LineParameter;
+                            LineParameter? line = cuttingObject.ShapeParam as LineParameter;
                             num = WillLineLineIntersect(line, lineParam, ref iP, ref iP2);
                             if (num > 0)
                             {
-                                LineTool key = cuttingObject as LineTool;
+                                LineTool? key = cuttingObject as LineTool;
                                 _ = dictionary.TryAdd(key, iP);
                             }
                             break;
                         }
                     case CommonEnums.eShape.Circle:
                         {
-                            CircleParameter circle = cuttingObject.ShapeParam as CircleParameter;
+                            CircleParameter? circle = cuttingObject.ShapeParam as CircleParameter;
                             num = WillCircleLineIntersect(circle, lineParam, ref iP, ref iP2);
                             break;
                         }
                     case CommonEnums.eShape.Arc:
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter arc = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
+                            CurveParameter? arc = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
                             num = WillCurveLineIntersect(arc, lineParam, double_0, ref iP, ref iP2, isLineToExtend: true);
                             break;
                         }
                     case CommonEnums.eShape.Ellipse:
                         {
                             List<UnitPoint> list_ = [];
-                            num = method_11(cuttingObject as EllipseTool, lineTool_1, ref list_);
+                            num = method_11((EllipseTool)cuttingObject, lineTool_1, ref list_);
                             if (num > 0)
                             {
                                 list.AddRange(list_);
@@ -345,7 +352,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_5(Arc3Tool arc3Tool_0)
         {
-            CurveTool curveTool = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arc3Tool_0.Arc3Param.GetCurveParameter()) as CurveTool;
+            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arc3Tool_0.Arc3Param.GetCurveParameter());
             if (method_7(curveTool))
             {
                 if (curveTool.CurveParam.Direction == arc3Tool_0.Arc3Param.Direction)
@@ -365,7 +372,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_6(ArcTool arcTool_0)
         {
-            CurveTool curveTool = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arcTool_0.ArcParam.GetCurveParameter()) as CurveTool;
+            CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, arcTool_0.ArcParam.GetCurveParameter());
             if (method_7(curveTool))
             {
                 if (curveTool.CurveParam.Direction == arcTool_0.ArcParam.Direction)
@@ -397,27 +404,27 @@ namespace SteelsCAM.CadCam.Command
                 {
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter line = cuttingObject.ShapeParam as LineParameter;
+                            LineParameter? line = cuttingObject.ShapeParam as LineParameter;
                             num = WillCurveLineIntersect(curveTool_0.CurveParam, line, double_0, ref iP, ref iP2, isLineToExtend: false);
                             break;
                         }
                     case CommonEnums.eShape.Circle:
                         {
-                            CircleParameter circle = cuttingObject.ShapeParam as CircleParameter;
+                            CircleParameter? circle = cuttingObject.ShapeParam as CircleParameter;
                             num = WillCircleCurveIntersect(circle, curveTool_0.CurveParam, ref iP, ref iP2);
                             break;
                         }
                     case CommonEnums.eShape.Arc:
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter curve = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
+                            CurveParameter? curve = (cuttingObject.ObjectType != CommonEnums.eShape.Arc) ? (cuttingObject.ShapeParam as CurveParameter) : (cuttingObject.ShapeParam as ArcParameter).GetCurveParameter();
                             num = WillCurveCurveIntersect(curve, curveTool_0.CurveParam, ref iP, ref iP2);
                             break;
                         }
                     case CommonEnums.eShape.Ellipse:
                         {
                             List<UnitPoint> list_ = [];
-                            num = method_11(cuttingObject as EllipseTool, curveTool_0, ref list_);
+                            num = method_11((EllipseTool)cuttingObject, curveTool_0, ref list_);
                             if (num > 0)
                             {
                                 list.AddRange(list_);
@@ -484,12 +491,12 @@ namespace SteelsCAM.CadCam.Command
             }
             if (Math.Abs(num5 - num3) < Math.Abs(num5 - num4))
             {
-                CurveTool curveTool = curveTool_0.Clone() as CurveTool;
+                CurveTool curveTool = (CurveTool)curveTool_0.Clone();
                 curveTool.CurveParam.StartAngle = list2[0];
                 for (int num6 = 1; num6 < list2.Count; num6++)
                 {
                     double startAngle = list2[num6];
-                    CurveTool curveTool2 = curveTool.Clone() as CurveTool;
+                    CurveTool curveTool2 = (CurveTool)curveTool.Clone();
                     curveTool2.CurveParam.StartAngle = startAngle;
                     if (ArcHelper.GetCurveLenght(curveTool.CurveParam) > ArcHelper.GetCurveLenght(curveTool2.CurveParam))
                     {
@@ -501,12 +508,12 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                CurveTool curveTool3 = curveTool_0.Clone() as CurveTool;
+                CurveTool curveTool3 = (CurveTool)curveTool_0.Clone();
                 curveTool3.CurveParam.EndAngle = list2[0];
                 for (int num7 = 1; num7 < list2.Count; num7++)
                 {
                     double endAngle = list2[num7];
-                    CurveTool curveTool4 = curveTool3.Clone() as CurveTool;
+                    CurveTool curveTool4 = (CurveTool)curveTool3.Clone();
                     curveTool4.CurveParam.EndAngle = endAngle;
                     if (ArcHelper.GetCurveLenght(curveTool3.CurveParam) > ArcHelper.GetCurveLenght(curveTool4.CurveParam))
                     {
@@ -523,7 +530,7 @@ namespace SteelsCAM.CadCam.Command
         {
             List<IDrawObject> list = [polyLineTool_0];
             List<IDrawObject> objectInLineCurveForm = TrimCommand.GetObjectInLineCurveForm(list);
-            LineTool lineTool = objectInLineCurveForm[0] as LineTool;
+            LineTool? lineTool = objectInLineCurveForm[0] as LineTool;
             if (method_4(lineTool))
             {
                 UnitPoint unitPoint = polyLineTool_0.PolyLineParam.Points[0];
@@ -556,7 +563,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_9(EllipseTool ellipseTool_0)
         {
-            EllipseTool ellipseTool = ellipseTool_0.Clone() as EllipseTool;
+            EllipseTool ellipseTool = (EllipseTool)ellipseTool_0.Clone();
             ellipseTool.EllipseParam.StartAngleR = 0.0;
             ellipseTool.EllipseParam.EndAngleR = Math.PI * 2.0;
             List<UnitPoint> list = [];

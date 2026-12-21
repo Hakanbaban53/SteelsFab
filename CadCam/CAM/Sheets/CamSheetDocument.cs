@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam
             return new(NativeDrawingFile.ReadSheet(stream, cancellationToken));
         }
 
-        public static CamSheetDocument Create(string name, double width, double height, CamSheetDocument template = null)
+        public static CamSheetDocument Create(string name, double width, double height, CamSheetDocument? template = null)
         {
             return !TrySize(width, height, out SizeF size)
                 ? throw new ArgumentOutOfRangeException(nameof(width), "Sheet dimensions must be finite and positive.")
@@ -178,6 +178,7 @@ namespace SteelsCAM.CadCam
             }
 
             SheetMargins previous = GetMargins();
+            ArgumentNullException.ThrowIfNull(margins);
             if ((previous.Left, previous.Top, previous.Right, previous.Bottom) == (margins.Left, margins.Top, margins.Right, margins.Bottom))
             {
                 return true;

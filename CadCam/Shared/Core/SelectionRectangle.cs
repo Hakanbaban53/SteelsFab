@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
 
         internal void Draw(DrawingContext context, IBrush brush, float strokeWidth)
         {
-            IDashStyle dash = Type == CommonEnums.SelectionRectangleType.RightToLeft ? DashStyle.Dash : null;
+            IDashStyle? dash = Type == CommonEnums.SelectionRectangleType.RightToLeft ? DashStyle.Dash : null;
             context.DrawGeometry(null, new Pen(brush, strokeWidth, dash),
                 new RectangleGeometry(DrawingBounds));
         }

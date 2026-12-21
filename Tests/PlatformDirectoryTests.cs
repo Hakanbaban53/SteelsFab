@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using DocumentFormat.OpenXml.Packaging;
+using ProtoBuf;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Data;
@@ -19,6 +20,22 @@ namespace SteelsCAM.Tests
         public void ExportNameHandlesWindowsAndUnixPaths(string path, string expected)
         {
             Assert.Equal(expected, FileManager.GetFileNameWithoutExtension(path));
+        }
+
+        /// <summary>Verifies that report export prefixes survive a settings round trip.</summary>
+        [Theory]
+        [InlineData("")]
+        [InlineData("Nesting-")]
+        public void PdfExportSettingsPreserveTheFileNamePrefix(string prefix)
+        {
+            PdfExportSettings settings = PdfExportSettings.GetDefaultPdfExportSettings();
+            settings.FileNamePrefix = prefix;
+
+            Assert.Equal(prefix, settings.FileNamePrefix);
+            using MemoryStream stream = new();
+            Serializer.Serialize(stream, settings);
+            stream.Position = 0;
+            Assert.Equal(prefix, Serializer.Deserialize<PdfExportSettings>(stream).FileNamePrefix);
         }
 
         [Fact]

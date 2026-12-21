@@ -85,6 +85,7 @@ namespace SteelsCAM.CadCam
 
         public static LightCurveParameter NewCurve(CurveParameter curve)
         {
+            ArgumentNullException.ThrowIfNull(curve);
             return new LightCurveParameter(curve.CenterPoint, curve.Radius, curve.StartPoint, curve.EndPoint, curve.StartAngle, curve.EndAngle, curve.Direction);
         }
 

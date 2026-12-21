@@ -29,16 +29,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private readonly StockHelper.DummyUsedSheetInfo source;
         private Matrix previewTransform;
-        private List<RemnantRegion> regions;
-        private RemnantRegion selectedRegion;
-        private StockUsedSheetInfo draft;
-        private UcStockSheetSaveDialog editor;
+        private List<RemnantRegion>? regions;
+        private RemnantRegion? selectedRegion;
+        private StockUsedSheetInfo? draft;
+        private UcStockSheetSaveDialog? editor;
         private Configuration configuration;
         private bool previewReady;
         private bool saving;
 
-        internal Func<StockUsedSheetInfo, Task<bool>> SaveStock { get; set; }
-        internal event Action Finished;
+        internal Func<StockUsedSheetInfo, Task<bool>>? SaveStock { get; set; }
+        internal event Action? Finished;
         internal static string Title => LocalizedText.Get("Wpf.frmstocksheetsavedialognew.SaveRemnant");
 
         internal RemnantSavePreview(StockHelper.DummyUsedSheetInfo sheets)
@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "frmstocksheetsavedialognew");
         }
 
-        private async void btnOk_Click(object sender, EventArgs e)
+        private async void btnOk_Click(object? sender, EventArgs e)
         {
             if (saving || editor == null || SaveStock == null)
             {
@@ -79,12 +79,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnCancel_Click(object sender, EventArgs e)
+        private void btnCancel_Click(object? sender, EventArgs e)
         {
             CloseEditor();
         }
 
-        private void LoadPreview(object sender, RoutedEventArgs e)
+        private void LoadPreview(object? sender, RoutedEventArgs e)
         {
             Loaded -= LoadPreview;
             configuration = Configuration.GetConfiguration();
@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RefreshPreview();
         }
 
-        private void ThemeChanged(object sender, EventArgs e)
+        private void ThemeChanged(object? sender, EventArgs e)
         {
             RefreshPreview();
         }
@@ -170,7 +170,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             StockUsedSheetInfo oldStockUsedSheetInfo = dummyUsedSheetInfo_1.OldStockUsedSheetInfo;
             List<StockUsedSheetInfo> latestStockUsedSheetInfos = dummyUsedSheetInfo_1.LatestStockUsedSheetInfos;
             List<CloseShapeTool> reusableCloseShapes = dummyUsedSheetInfo_1.ReusableCloseShapes;
-            List<UsedPortionTool> list_ = null;
+            List<UsedPortionTool>? list_ = null;
             if (oldStockUsedSheetInfo != null)
             {
                 list_ = StockHelper.CreateUsedPortionTools(oldStockUsedSheetInfo);
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
                 RectangleF remainingSheetBoundingBox = item.RemainingSheetBoundingBox;
-                CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(remainingSheetBoundingBox, configuration.BackgroundColor);
+                CAMShapeTool cAMShapeTool = RemnantHelper.Smethod36(remainingSheetBoundingBox, configuration.BackgroundColor);
                 if (cAMShapeTool == null)
                 {
                     continue;
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 SKPath geometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
                 RemnantRegion region = new() { Shape = cAMShapeTool, Outline = geometry, Stock = item };
                 regions.Add(region);
-                CloseShapeTool closeShapeTool_0 = null;
+                CloseShapeTool? closeShapeTool_0 = null;
                 int num = latestStockUsedSheetInfos.IndexOf(item);
                 if (reusableCloseShapes != null && num < reusableCloseShapes.Count)
                 {
@@ -240,12 +240,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     continue;
                 }
                 StockUsedSheetInfo stockUsedSheetInfo = detail.Stock;
-                CloseShapeTool closeShapeTool = RemnantHelper.smethod_61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
+                CloseShapeTool closeShapeTool = RemnantHelper.Smethod61(stockUsedSheetInfo.RemainingSheetBoundingBox, contours);
                 if (closeShapeTool == null)
                 {
                     continue;
                 }
-                CAMShapeTool cAMShapeTool2 = RemnantHelper.smethod_36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
+                CAMShapeTool cAMShapeTool2 = RemnantHelper.Smethod36(stockUsedSheetInfo.RemainingSheetBoundingBox, configuration.BackgroundColor);
                 if (cAMShapeTool2 == null)
                 {
                     continue;
@@ -312,8 +312,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Size viewport = previewViewport.Bounds.Size;
             RectangleF sheetBounds = source.SheetRectangle;
             Rect sheet = new(sheetBounds.Left, -sheetBounds.Bottom, sheetBounds.Width, sheetBounds.Height);
-            bool rotated = Configuration.SheetPosition == CommonEnums.SheetPosition.Type2;
-            previewTransform = StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
+            bool rotated = configuration.SheetPosition == CommonEnums.SheetPosition.Type2;
+            previewTransform = global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview.CreateTransform(sheet, viewport, rotated, out double scale);
             previewReady = double.IsFinite(scale) && scale > 0;
             if (!previewReady)
             {
@@ -377,7 +377,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return stockUsedSheetInfo_0;
         }
 
-        private static List<UsedPortionTool> FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
+        private static List<UsedPortionTool>? FindOverlappingUsedPortions(CloseShapeTool closeShapeTool_0, List<UsedPortionTool> list_1)
         {
             if (list_1.IsNullOrEmpty())
             {
@@ -396,7 +396,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return list;
         }
 
-        private RemnantRegion FindRegion(UnitPoint unitPoint_0)
+        private RemnantRegion? FindRegion(UnitPoint unitPoint_0)
         {
             foreach (RemnantRegion stockSheetDetail in regions)
             {
@@ -411,8 +411,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OpenEditor(RemnantRegion region)
         {
-            StockUsedPortionInfo stockUsedPortionInfo = null;
-            CAMShapeTool cAMShapeTool = RemnantHelper.smethod_36(region.Stock.RemainingSheetBoundingBox, Colors.White);
+            StockUsedPortionInfo? stockUsedPortionInfo = null;
+            CAMShapeTool cAMShapeTool = RemnantHelper.Smethod36(region.Stock.RemainingSheetBoundingBox, Colors.White);
             if (cAMShapeTool != null)
             {
                 using SKPath pathGeometry = ShapeClippingHelper.CreatePath(CanvasContour.DescribeCamContours(cAMShapeTool));
@@ -422,7 +422,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     List<CloseShapeTool> list = CloseShapeTool.CreateCloseShapesFromContours(ShapeClippingHelper.GetStockContours(pathGeometry));
                     if (list != null && list.Count > 0)
                     {
-                        List<UsedPortionTool> list2 = StockHelper.smethod_10(list, null);
+                        List<UsedPortionTool> list2 = StockHelper.Smethod10(list, null);
                         if (list2 != null && list2.Count > 0)
                         {
                             stockUsedPortionInfo = StockHelper.CreateUsedPortionInfo(list2);
@@ -430,7 +430,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 }
             }
-            StockUsedSheetInfo stockUsedSheetInfo = region.Stock.Clone() as StockUsedSheetInfo;
+            StockUsedSheetInfo? stockUsedSheetInfo = region.Stock.Clone() as StockUsedSheetInfo;
             if (stockUsedPortionInfo != null)
             {
                 stockUsedSheetInfo.UsedPortionInfo = stockUsedPortionInfo;

@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using netDxf;
 using netDxf.Entities;
+using DXFLibrary;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     internal sealed class SolidHatch(List<List<HatchBoundaryPath.Edge>> paths, double normalZ, int edgeCount) : Entity
     {

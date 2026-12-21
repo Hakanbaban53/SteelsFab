@@ -7,8 +7,8 @@ namespace SteelsCAM.CadCam
     {
         protected object insertRemoveLock = new();
 
-        protected readonly CanvasRenderTarget renderTarget = target;
-        protected readonly ICanvas drawingCanvas = canvas;
+        protected CanvasRenderTarget renderTarget { get; } = target;
+        protected ICanvas drawingCanvas { get; } = canvas;
 
         protected ICanvasLayer layerToDraw = layer;
 

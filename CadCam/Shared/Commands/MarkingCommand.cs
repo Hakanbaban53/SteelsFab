@@ -6,7 +6,8 @@ namespace SteelsCAM.CadCam.Command
 
         public static MarkingCommand CreateInstance(MarkingOptions markingOptions0, MarkingCommandArgs markingCommandArgs0)
         {
-            MarkingCommand result = null;
+            MarkingCommand? result = null;
+            System.ArgumentNullException.ThrowIfNull(markingCommandArgs0);
             if (markingCommandArgs0.IsCAD)
             {
                 switch (markingOptions0)
@@ -22,6 +23,8 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case MarkingOptions.MarkCenterCross:
                         result = new CadMarkCenterCrossPointCommand(markingCommandArgs0);
+                        break;
+                    default:
                         break;
                 }
             }
@@ -40,6 +43,8 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case MarkingOptions.MarkCenterCross:
                         result = new MarkCenterCrossPointCommand(markingCommandArgs0);
+                        break;
+                    default:
                         break;
                 }
             }

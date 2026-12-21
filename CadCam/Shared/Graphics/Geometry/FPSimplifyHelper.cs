@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam.CAMHelper
 {
     public static class FPSimplifyHelper
     {
-        public static List<PolyLineTool> Simplify(List<PolyLineTool> list0, float float0)
+        public static List<PolyLineTool> Simplify(IReadOnlyList<PolyLineTool> list0, float float0)
         {
             List<PolyLineTool> list = [];
             foreach (PolyLineTool item in list0)
@@ -24,6 +24,7 @@ namespace SteelsCAM.CadCam.CAMHelper
 
         public static IEnumerable<UnitPoint> Simplify(List<UnitPoint> list0, float float0)
         {
+            System.ArgumentNullException.ThrowIfNull(list0);
             Vertices vertices =
             [
                 .. list0.ConvertAll(unitPoint_0 => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)),
@@ -35,6 +36,7 @@ namespace SteelsCAM.CadCam.CAMHelper
         public static PolyLineTool Simplify(List<IDrawObject> list0, float float0)
         {
             Vertices vertices_0 = [];
+            System.ArgumentNullException.ThrowIfNull(list0);
             list0.ForEach(idrawObject_0 =>
             {
                 vertices_0.AddRange(idrawObject_0.GetPolylinePoints(isAllPoints: false).ToList().ConvertAll(unitPoint_0 => new Vector2((float)unitPoint_0.XWhole, (float)unitPoint_0.YWhole)));
@@ -47,6 +49,7 @@ namespace SteelsCAM.CadCam.CAMHelper
         {
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];
+            System.ArgumentNullException.ThrowIfNull(closeShapeTool0);
             foreach (IDrawObject drawingObject in closeShapeTool0.CloseShapeParam.DrawingObjects)
             {
                 if (drawingObject is CircleTool)

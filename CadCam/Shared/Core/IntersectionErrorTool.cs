@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new IntersectionErrorTool(IntersectionErrorParameter.CloneParameter() as IntersectionErrorParameter);
+            return new IntersectionErrorTool((IntersectionErrorParameter)IntersectionErrorParameter.CloneParameter());
         }
     }
 }

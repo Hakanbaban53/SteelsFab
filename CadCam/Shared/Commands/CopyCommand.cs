@@ -56,6 +56,10 @@ namespace SteelsCAM.CadCam.Command
                         CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
                         CurrentCanvas.CurrentCommand = new NoneCommand();
                         break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
+                        break;
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
@@ -78,6 +82,10 @@ namespace SteelsCAM.CadCam.Command
                     case CommandEnums.CommandSenderType.MouseUp:
                         CurrentCanvas.MCommandHelper.HandleMouseDownForMove(CommandParam.MousePoint, CommonEnums.eCommandType.Copy);
                         CurrentCanvas.CurrentCommand = new NoneCommand();
+                        break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
                         break;
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);

@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Command
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
+            } = double_6;
 
             [field: CompilerGenerated]
             [LocCategory("Top Bevel")]
@@ -80,36 +80,6 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        [CompilerGenerated]
-        private static class Class757
-        {
-            public static CallSite<Action<CallSite, Dictionary<CloseShapeTool, Dictionary<int, IDrawObject>>, CloseShapeTool, object>> callSite_0;
-
-            public static CallSite<Action<CallSite, Dictionary<CloseShapeTool, Dictionary<IDrawObject, UnitPoint>>, CloseShapeTool, object>> callSite_1;
-        }
-
-        [CompilerGenerated]
-        private sealed class Class760
-        {
-            private sealed class Class761
-            {
-
-                public IDrawObject idrawObject_0;
-
-                public bool method_0(IDrawObject idrawObject_1)
-                {
-                    return ShapeHelper.IsObjectsConnected(idrawObject_1, idrawObject_0);
-                }
-            }
-
-            public List<IDrawObject> list_0;
-
-            public bool method_0(IDrawObject idrawObject_0)
-            {
-                return list_0.Any(idrawObject_1 => ShapeHelper.IsObjectsConnected(idrawObject_1, idrawObject_0));
-            }
-        }
-
         private int int_0;
 
         private int int_1;
@@ -126,14 +96,14 @@ namespace SteelsCAM.CadCam.Command
         private bool bool_3;
 
         [field: CompilerGenerated]
-        private bool mIsCanceled
+        private bool MIsCanceled
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        public bool IsCanceled => mIsCanceled;
+        public bool IsCanceled => MIsCanceled;
 
         [field: CompilerGenerated]
         private CommonEnums.ApplyOperationMode ApplyOperationMode
@@ -171,22 +141,22 @@ namespace SteelsCAM.CadCam.Command
 
         internal async Task ApplyBevel()
         {
-            mIsCanceled = true;
+            MIsCanceled = true;
             if (!CanExecute())
             {
                 return;
             }
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             bool isBevelEdgeSelectionModeOn;
             if (!(isBevelEdgeSelectionModeOn = camCanvas.IsBevelEdgeSelectionModeOn) && camCanvas.DataModel.SelectedCount > 1)
             {
                 method_2(camCanvas, isBevelEdgeSelectionModeOn);
                 return;
             }
-            CAMShapeTool cAMShapeTool = null;
+            CAMShapeTool? cAMShapeTool = null;
             List<string> list_0 = [];
-            BevelCuttingSequence bevelCuttingSequence_ = null;
-            CloseShapeCuttingSequence closeShapeCuttingSequence = null;
+            BevelCuttingSequence? bevelCuttingSequence_ = null;
+            CloseShapeCuttingSequence? closeShapeCuttingSequence = null;
             if (isBevelEdgeSelectionModeOn)
             {
                 cAMShapeTool = (from camshapeTool_0 in camCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
@@ -198,7 +168,7 @@ namespace SteelsCAM.CadCam.Command
                 });
                 int_1 = 0;
                 IDrawObject idrawObject_0 = camCanvas.DataModel.SelectedObjects.Last();
-                CloseShapeTool closeShapeTool = null;
+                CloseShapeTool? closeShapeTool = null;
                 closeShapeTool = (!cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) ? cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.CloseShapeParam.DrawingObjects.Contains(idrawObject_0)) : cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                 if (closeShapeTool != null)
                 {
@@ -232,7 +202,7 @@ namespace SteelsCAM.CadCam.Command
                 method_2(camCanvas, isBevelEdgeSelectionModeOn);
                 return;
             }
-            string text = new MaterialThickness().FetchThicknessByMaterialThicknessID(CurrentCanvas.ConfigurationSettings.MaterialThicknessId);
+            string text = MaterialThickness.FetchThicknessByMaterialThicknessID(CurrentCanvas.ConfigurationSettings.MaterialThicknessId);
             double_2 = text.ConvertToDoubleSafe();
             BevelOffsetInput bevelOffsetInput = new()
             {
@@ -245,7 +215,7 @@ namespace SteelsCAM.CadCam.Command
                 Mode = int_1
             };
             BevelOffsetInput bevelOffsetInput_ = bevelOffsetInput;
-            IDrawObject drawObject = null;
+            IDrawObject? drawObject = null;
             if (!isBevelEdgeSelectionModeOn)
             {
                 drawObject = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects.FirstOrDefault(drawObject2 => drawObject2.ShapeParam.Bevel != null);
@@ -303,7 +273,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         CloseShapeBevelShapeIndexMapping = [];
                         InnerCloseShapeBevelShapeIndexMapping = [];
-                        Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.smethod_15(cAMShapeTool, list_0);
+                        Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.Smethod15(cAMShapeTool, list_0);
                         foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item in dictionary)
                         {
                             CloseShapeTool key = item.Key;
@@ -364,6 +334,9 @@ namespace SteelsCAM.CadCam.Command
                                             BevelShapeHelper.UpdateOffsetBevelProperty(item.Key, BevelCuttingType.Top, bool1: true);
                                         }
                                         break;
+                                    case BevelCuttingType.Side:
+                                    default:
+                                        break;
                                 }
                             }
                             CloseShapeCuttingSequence.SetCloseShapeCuttingSequence(key, CurrentCanvas.ConfigurationSettings.BevelSetting.BevelCuttingSequence);
@@ -386,7 +359,7 @@ namespace SteelsCAM.CadCam.Command
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             method_2(camCanvas, isBevelEdgeSelectionModeOn);
-            mIsCanceled = false;
+            MIsCanceled = false;
             CurrentCanvas.DoInvalidate();
         }
 
@@ -399,7 +372,7 @@ namespace SteelsCAM.CadCam.Command
             if (CurrentCanvas.DataModel.SelectedCount == 0)
             {
                 _ = CurrentCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("SELECTION_ERROR_SELECTSHAPE"), CommonFunction.GetUIMessage("SELECT_SHAPE"), MessageBoxIcon.Error);
-                CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+                CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
                 method_2(wPFCamCanvas, wPFCamCanvas.IsBevelEdgeSelectionModeOn);
                 return false;
             }
@@ -630,10 +603,13 @@ namespace SteelsCAM.CadCam.Command
             switch (bevelCuttingType_0)
             {
                 case BevelCuttingType.Top:
-                    list = BevelShapeHelper.smethod_17(BevelCuttingType.Top, ibevel_0.TopAngle, ibevel_0.TopHeight, ienumerable_1);
+                    list = BevelShapeHelper.Smethod17(BevelCuttingType.Top, ibevel_0.TopAngle, ibevel_0.TopHeight, ienumerable_1);
                     break;
                 case BevelCuttingType.Bottom:
-                    list = BevelShapeHelper.smethod_17(BevelCuttingType.Bottom, ibevel_0.BottomAngle, ibevel_0.BottomHeight, ienumerable_1);
+                    list = BevelShapeHelper.Smethod17(BevelCuttingType.Bottom, ibevel_0.BottomAngle, ibevel_0.BottomHeight, ienumerable_1);
+                    break;
+                case BevelCuttingType.Side:
+                default:
                     break;
             }
             if (list.IsNullOrEmpty())
@@ -741,7 +717,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 while (enumerator.MoveNext())
                 {
-                    Func<LeadPoint, bool> func = null;
+                    Func<LeadPoint, bool>? func = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     func = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
                     List<LeadPoint> list = [.. toolPath.Where(func)];
@@ -760,7 +736,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             List<CAMShapeTool> list2 = [.. list_0.Where(cAMShapeTool => dictionary_0.ContainsKey(cAMShapeTool.UniqueID))];
-            List<LeadPoint> list3 = LeadHelper.smethod_45(wpfcamCanvas_0, list2);
+            List<LeadPoint> list3 = LeadHelper.Smethod45(wpfcamCanvas_0, list2);
             if (list3.IsNullOrEmpty())
             {
                 return;
@@ -826,12 +802,15 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     }
+                case CommonEnums.ApplyOperationMode.Cancel:
+                default:
+                    break;
             }
         }
 
         private List<string> method_12(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, IBevel ibevel_0, bool bool_5)
         {
-            CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             List<string> list = [];
             for (int i = 0; i < list_0.Count; i++)
             {
@@ -878,7 +857,7 @@ namespace SteelsCAM.CadCam.Command
                         List<CAMShapeTool> list2 = [.. from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                     where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                                     select cAMShapeTool];
-                        List<string> list_3 = method_19(list2, camshapeTool_0, ibevel_0, bool_5: true);
+                        List<string> list_3 = Method19(list2, camshapeTool_0, ibevel_0, bool_5: true);
                         if (!list_3.IsNullOrEmpty())
                         {
                             List<CAMShapeTool> list_4 = [.. list2.Where(cAMShapeTool => list_3.Contains(cAMShapeTool.UniqueID))];
@@ -895,7 +874,7 @@ namespace SteelsCAM.CadCam.Command
                         List<CAMShapeTool> list = [.. from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                    where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                                    select cAMShapeTool];
-                        List<string> list_1 = method_19(list, camshapeTool_0, ibevel_0, bool_5: false);
+                        List<string> list_1 = Method19(list, camshapeTool_0, ibevel_0, bool_5: false);
                         if (!list_1.IsNullOrEmpty())
                         {
                             List<CAMShapeTool> list_2 = [.. list.Where(cAMShapeTool => list_1.Contains(cAMShapeTool.UniqueID))];
@@ -905,13 +884,15 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.ApplyOperationMode.Cancel:
                     break;
+                default:
+                    break;
             }
         }
 
         private bool method_14(CAMShapeTool camshapeTool_0, IBevel ibevel_0)
         {
             List<string> list_0 = [];
-            CloseShapeTool closeShapeTool = null;
+            CloseShapeTool? closeShapeTool = null;
             foreach (KeyValuePair<CloseShapeTool, Dictionary<int, IDrawObject>> item in CloseShapeBevelShapeIndexMapping)
             {
                 closeShapeTool = item.Key;
@@ -928,17 +909,17 @@ namespace SteelsCAM.CadCam.Command
                 {
                     continue;
                 }
-                List<UnitPoint> list_1 = method_20(value2, camshapeTool_0, camshapeTool_0);
+                List<UnitPoint> list_1 = Method20(value2, camshapeTool_0, camshapeTool_0);
                 List<string> list = method_18(closeShapeTool, list_1, closeShapeTool);
                 if (!list.IsNullOrEmpty())
                 {
                     list_0.AddRange(list);
                 }
-                List<CloseShapeTool> list_2 = ShapeHelper.smethod_72(camshapeTool_0, closeShapeTool, BevelCuttingType.Side);
-                List<CloseShapeTool> list2 = ShapeHelper.smethod_75(camshapeTool_0, list_2, BevelCuttingType.Side);
+                List<CloseShapeTool> list_2 = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool, BevelCuttingType.Side);
+                List<CloseShapeTool> list2 = ShapeHelper.Smethod75(camshapeTool_0, list_2, BevelCuttingType.Side);
                 if (!list2.IsNullOrEmpty())
                 {
-                    list_1 = method_20(value2, camshapeTool_0, camshapeTool_0);
+                    list_1 = Method20(value2, camshapeTool_0, camshapeTool_0);
                     List<string> list3 = method_16(list2, list_1, closeShapeTool);
                     if (!list3.IsNullOrEmpty())
                     {
@@ -946,12 +927,12 @@ namespace SteelsCAM.CadCam.Command
                         list_0.AddRange(collection2);
                     }
                 }
-                ShapeHelper.smethod_79(list_2);
+                ShapeHelper.Smethod79(list_2);
             }
-            return !list_0.IsNullOrEmpty() && method_21(camshapeTool_0, list_0, ibevel_0) && method_22(camshapeTool_0, list_0, ibevel_0);
+            return !list_0.IsNullOrEmpty() && Method21(camshapeTool_0, list_0, ibevel_0) && method_22(camshapeTool_0, list_0, ibevel_0);
         }
 
-        private static List<string> method_15(List<CloseShapeTool> list_0, Dictionary<int, IDrawObject> dictionary_2, CloseShapeTool closeShapeTool_0)
+        private static List<string>? Method15(List<CloseShapeTool> list_0, Dictionary<int, IDrawObject> dictionary_2, CloseShapeTool closeShapeTool_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -979,7 +960,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private List<string> method_16(List<CloseShapeTool> list_0, List<UnitPoint> list_1, CloseShapeTool closeShapeTool_0)
+        private List<string>? method_16(List<CloseShapeTool> list_0, List<UnitPoint> list_1, CloseShapeTool closeShapeTool_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -1033,7 +1014,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     while (enumerator.MoveNext())
                     {
-                        Func<IDrawObject, bool> func = null;
+                        Func<IDrawObject, bool>? func = null;
                         KeyValuePair<int, string> keyValuePair_0 = enumerator.Current;
                         func = idrawObject_0 =>
                         {
@@ -1078,7 +1059,7 @@ namespace SteelsCAM.CadCam.Command
                         unitPoint3 = PointHelper.GetRotatedPoint(unitPoint3, closeShapeTool_1.CenterOfGravityPoint, 0.0 - closeShapeTool_0.RotationAngle);
                     }
                     UnitPoint unitPoint4 = unitPoint3 + unitPoint2;
-                    Tuple<int, IDrawObject> tuple = ShapeHelper.smethod_91(drawingObjects, unitPoint4, hitWidth);
+                    Tuple<int, IDrawObject> tuple = ShapeHelper.Smethod91(drawingObjects, unitPoint4, hitWidth);
                     if (tuple != null)
                     {
                         int item = tuple.Item1;
@@ -1093,7 +1074,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private List<string> method_19(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, IBevel ibevel_0, bool bool_5)
+        private List<string> Method19(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, IBevel ibevel_0, bool bool_5)
         {
             List<string> list = [];
             for (int i = 0; i < list_0.Count; i++)
@@ -1106,14 +1087,14 @@ namespace SteelsCAM.CadCam.Command
                     {
                         continue;
                     }
-                    CloseShapeTool closeShapeTool_0 = null;
+                    CloseShapeTool? closeShapeTool_0 = null;
                     foreach (KeyValuePair<CloseShapeTool, Dictionary<int, IDrawObject>> item in CloseShapeBevelShapeIndexMapping)
                     {
                         closeShapeTool_0 = item.Key;
                         Dictionary<int, IDrawObject> value = item.Value;
                         List<CloseShapeTool> list2 = [cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer];
                         List<CloseShapeTool> list_2 = list2;
-                        List<string> list3 = method_15(list_2, value, closeShapeTool_0);
+                        List<string> list3 = Method15(list_2, value, closeShapeTool_0);
                         if (!list3.IsNullOrEmpty())
                         {
                             list_1.AddRange(list3);
@@ -1128,18 +1109,18 @@ namespace SteelsCAM.CadCam.Command
                         {
                             continue;
                         }
-                        CloseShapeTool closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.FamilyId == closeShapeTool_0.FamilyId);
-                        List<UnitPoint> list_3 = method_20(value2, camshapeTool_0, cAMShapeTool);
+                        CloseShapeTool? closeShapeTool = cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => closeShapeTool2.FamilyId == closeShapeTool_0.FamilyId);
+                        List<UnitPoint> list_3 = Method20(value2, camshapeTool_0, cAMShapeTool);
                         List<string> list4 = method_18(closeShapeTool, list_3, closeShapeTool);
                         if (!list4.IsNullOrEmpty())
                         {
                             list_1.AddRange(list4);
                         }
-                        List<CloseShapeTool> list_4 = ShapeHelper.smethod_72(camshapeTool_0, closeShapeTool_0, BevelCuttingType.Side);
-                        List<CloseShapeTool> list5 = ShapeHelper.smethod_75(cAMShapeTool, list_4, BevelCuttingType.Side);
+                        List<CloseShapeTool> list_4 = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool_0, BevelCuttingType.Side);
+                        List<CloseShapeTool> list5 = ShapeHelper.Smethod75(cAMShapeTool, list_4, BevelCuttingType.Side);
                         if (!list5.IsNullOrEmpty())
                         {
-                            list_3 = method_20(value2, camshapeTool_0, cAMShapeTool);
+                            list_3 = Method20(value2, camshapeTool_0, cAMShapeTool);
                             List<string> list6 = method_16(list5, list_3, closeShapeTool);
                             if (!list6.IsNullOrEmpty())
                             {
@@ -1147,8 +1128,8 @@ namespace SteelsCAM.CadCam.Command
                                 list_1.AddRange(collection);
                             }
                         }
-                        ShapeHelper.smethod_79(list_4);
-                        ShapeHelper.smethod_79(list5);
+                        ShapeHelper.Smethod79(list_4);
+                        ShapeHelper.Smethod79(list5);
                     }
                     _ = method_22(cAMShapeTool, list_1, ibevel_0);
                     if (!list.Contains(cAMShapeTool.UniqueID))
@@ -1164,7 +1145,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static List<UnitPoint> method_20(Dictionary<IDrawObject, UnitPoint> dictionary_2, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
+        private static List<UnitPoint> Method20(Dictionary<IDrawObject, UnitPoint> dictionary_2, CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
         {
             Configuration configuration = Configuration.GetConfiguration();
             List<UnitPoint> list = [];
@@ -1220,7 +1201,7 @@ namespace SteelsCAM.CadCam.Command
                             break;
                     }
                 }
-                UnitPoint item = LeadHelper.smethod_124(camshapeTool_0, camshapeTool_1, centerOfGravityPoint, value, unitPoint_, unitPoint_2, unitPoint_3, unitPoint_4, num);
+                UnitPoint item = LeadHelper.Smethod124(camshapeTool_0, camshapeTool_1, centerOfGravityPoint, value, unitPoint_, unitPoint_2, unitPoint_3, unitPoint_4, num);
                 list.Add(item);
             }
             return list;
@@ -1228,6 +1209,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static void DeleteBevelData(IDrawObject idrawObject0)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             if (idrawObject0.ShapeParam.HasBevel())
             {
                 idrawObject0.ShapeParam.Bevel.SideHeight += idrawObject0.ShapeParam.Bevel.TopHeight;
@@ -1264,7 +1246,7 @@ namespace SteelsCAM.CadCam.Command
 
         public void DeleteAndApplyBevel(CAMShapeTool camshapeTool0, List<string> list0, IBevel ibevel0)
         {
-            Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.smethod_15(camshapeTool0, list0);
+            Dictionary<CloseShapeTool, List<IDrawObject>> dictionary = BevelOffset.Smethod15(camshapeTool0, list0);
             foreach (KeyValuePair<CloseShapeTool, List<IDrawObject>> item in dictionary)
             {
                 CloseShapeTool key = item.Key;
@@ -1290,7 +1272,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_21(CAMShapeTool camshapeTool_0, List<string> list_0, IBevel ibevel_0)
+        private bool Method21(CAMShapeTool camshapeTool_0, List<string> list_0, IBevel ibevel_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -1317,7 +1299,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_22(CAMShapeTool camshapeTool_0, List<string> list_0, IBevel ibevel_0)
         {
-            CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             DeleteAndApplyBevel(camshapeTool_0, list_0, ibevel_0);
             return method_23(camshapeTool_0, wpfcamCanvas_);
         }
@@ -1338,7 +1320,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_24(CAMShapeTool camshapeTool_0, IBevel ibevel_0, List<string> list_0, double double_5)
         {
-            string text = new MaterialThickness().FetchThicknessByMaterialThicknessID(CurrentCanvas.ConfigurationSettings.MaterialThicknessId);
+            string text = MaterialThickness.FetchThicknessByMaterialThicknessID(CurrentCanvas.ConfigurationSettings.MaterialThicknessId);
             Preview3DBevelHelper.Initialize3DPreview(CurrentCanvas, camshapeTool_0, ibevel_0.AppliedOn, text.ConvertToDoubleSafe(), list_0, double_5);
             Preview3DBevelHelper.GeneratePreviewDataOnDemand(ibevel_0);
             Preview3DBevelHelper.Dispose();

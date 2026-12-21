@@ -27,8 +27,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void SetPropertyNameAndDescription(string controlName)
         {
-            string propertyName = string.Empty;
-            string propertyDescription = string.Empty;
+            string? propertyName = string.Empty;
+            string? propertyDescription = string.Empty;
             if (tbLeadLength.Name == controlName)
             {
                 propertyName = tbLeadLength.Text;

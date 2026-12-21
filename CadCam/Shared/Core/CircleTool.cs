@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(CustomResourceManager.GetUIMessage("CIRCLE") + " :" + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2}", CircleParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CircleParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CircleParam.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("CIRCLE") + " :" + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2}", CircleParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CircleParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), CircleParam.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         public override RectangleF GetRectangle()
@@ -61,11 +61,12 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_1(CircleParam.CenterPoint, CircleParam.Radius, CircleParam.Radius);
+            return ScreenUtils.Smethod1(CircleParam.CenterPoint, CircleParam.Radius, CircleParam.Radius);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return CircleHelper.IsPointInCircle(CircleParam.CenterPoint, CircleParam.Radius, point, canvas.CoOrdinateSys.GetHitWidth());
         }
 
@@ -77,6 +78,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.IsPointInCircle(ShapeParam.Points[num], CircleParam.Radius, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
                     {
                         break;
@@ -266,6 +268,7 @@ namespace SteelsCAM.CadCam
             List<ISnapPoint> list = [];
             int i = 0;
             int num = 0;
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.QuadrantSnapPointEnable)
             {
                 num = 90;
@@ -293,7 +296,7 @@ namespace SteelsCAM.CadCam
             {
                 if (snapPointSettings.PerpendicularSnapPointEnable)
                 {
-                    UnitPoint unitPoint = SnapPointHelper.smethod_2(canvas, newDrawingObject, this, mousePoint);
+                    UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
                     if (unitPoint != UnitPoint.Empty)
                     {
                         list.Add(new PerpendicularSnapPoint(this, unitPoint));
@@ -345,6 +348,7 @@ namespace SteelsCAM.CadCam
                 list.Add(snapPoint2);
             }
             ShapeParam.AddNonCalculativeSnapPoints(CommonEnums.SnapPointType.DivisionSnapPoint, list);
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.CenterSnapPointEnable)
             {
                 list = [];
@@ -370,6 +374,7 @@ namespace SteelsCAM.CadCam
             unitPoint_ = CircleHelper.PointOnCircle(CircleParam.CenterPoint, CircleParam.Radius, num);
             lXDEntity.AddCordinate(unitPoint_, double_);
             lXDEntity.AddCordinate(pointOnShape);
+            ArgumentNullException.ThrowIfNull(list);
             list.Add(lXDEntity);
         }
     }

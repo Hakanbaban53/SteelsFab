@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam
             _ = EllipseParam.AnglePoint(90 + Angle, EllipseParam.YRadius);
             _ = EllipseParam.AnglePoint(180 + Angle, EllipseParam.XRadius);
             _ = EllipseParam.AnglePoint(270 + Angle, EllipseParam.YRadius);
-            return string.Format(CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} : {3} ", EllipseParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.XRadius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.YRadius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} : {3} ", EllipseParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.XRadius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), EllipseParam.YRadius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         public override RectangleF GetRectangle()
@@ -95,6 +95,7 @@ namespace SteelsCAM.CadCam
                 {
                     if (num is not 1 and not 3)
                     {
+                        ArgumentNullException.ThrowIfNull(canvas);
                         if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                         {
                             PointToEdit = 4;
@@ -233,7 +234,7 @@ namespace SteelsCAM.CadCam
             return EllipseParam.IsFullEllipse
                 ? []
                 : [
-                new(EllipseParam.StartPoint, EllipseParam.EndPoint, ObjectType)
+                new(EllipseParam.StartPoint, EllipseParam.EndPoint)
             ];
         }
 
@@ -341,6 +342,7 @@ namespace SteelsCAM.CadCam
                 }
             }
             int num3 = 0;
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.QuadrantSnapPointEnable)
             {
                 num3 = 90;
@@ -382,7 +384,7 @@ namespace SteelsCAM.CadCam
             {
                 if (snapPointSettings.PerpendicularSnapPointEnable)
                 {
-                    UnitPoint unitPoint = SnapPointHelper.smethod_2(canvas, newDrawingObject, this, mousePoint);
+                    UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
                     if (unitPoint != UnitPoint.Empty)
                     {
                         list.Add(new PerpendicularSnapPoint(this, unitPoint));

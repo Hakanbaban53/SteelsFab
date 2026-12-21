@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -13,153 +12,10 @@ namespace SteelsCAM.CadCam.Command
 {
     public static class ExportHelper
     {
-        [CompilerGenerated]
-        private sealed class Class2056
-        {
-            private sealed class Class2057
-            {
-
-                public string string_0;
-
-                public bool method_0(LeadPoint leadPoint_0)
-                {
-                    return leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
-                }
-            }
-
-            public CAMShapeTool shape;
-
-            public List<LeadPoint> list_0;
-
-            public bool method_0(LeadPoint leadPoint_0)
-            {
-                return leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(shape.UniqueID, StringComparison.OrdinalIgnoreCase);
-            }
-
-            public bool method_1(string string_0)
-            {
-                return !Enumerable.Any(list_0, leadPoint_0 => leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase));
-            }
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2058
-        {
-            public CAMShapeTool camshapeTool_0;
-
-            public bool method_0(LeadPoint leadPoint_0)
-            {
-                return leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_0.UniqueID, StringComparison.OrdinalIgnoreCase);
-            }
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2059
-        {
-            private sealed class Class2060
-            {
-
-                public Class2058 class2058_0;
-
-                public string string_0;
-
-                public bool method_0(LeadPoint leadPoint_0)
-                {
-                    if (leadPoint_0 is LastCutCloseShapeLeadPoint)
-                    {
-                        LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = leadPoint_0 as LastCutCloseShapeLeadPoint;
-                        return lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase));
-                    }
-                    return leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
-                }
-
-                public bool method_1(LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0)
-                {
-                    return lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
-                }
-            }
-
-            public Class2058 class2058_0;
-
-            public List<LeadPoint> list_0;
-
-            public int int_0;
-
-            public List<string> list_1;
-
-            public void method_0(CloseShapeTool closeShapeTool_0)
-            {
-                int_0++;
-                list_1.Add(closeShapeTool_0.Id);
-            }
-
-            public void method_1(CloseShapeTool closeShapeTool_0)
-            {
-                int_0++;
-                list_1.Add(closeShapeTool_0.Id);
-            }
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2061
-        {
-            public CAMShapeTool camshapeTool_0;
-
-            public bool method_0(LeadPoint leadPoint_0)
-            {
-                return leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_0.UniqueID, StringComparison.OrdinalIgnoreCase);
-            }
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2062
-        {
-            private sealed class Class2063
-            {
-
-                public Class2061 class2061_0;
-
-                public string string_0;
-
-                public bool method_0(LeadPoint leadPoint_0)
-                {
-                    if (leadPoint_0 is LastCutCloseShapeLeadPoint)
-                    {
-                        LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = leadPoint_0 as LastCutCloseShapeLeadPoint;
-                        return lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase));
-                    }
-                    return leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
-                }
-
-                public bool method_1(LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0)
-                {
-                    return lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
-                }
-            }
-
-            public Class2061 class2061_0;
-
-            public List<LeadPoint> list_0;
-
-            public int int_0;
-
-            public List<string> list_1;
-
-            public void method_0(CloseShapeTool closeShapeTool_0)
-            {
-                int_0++;
-                list_1.Add(closeShapeTool_0.Id);
-            }
-
-            public void method_1(CloseShapeTool closeShapeTool_0)
-            {
-                int_0++;
-                list_1.Add(closeShapeTool_0.Id);
-            }
-        }
 
         public static bool IsValidToExport(CamCanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             if (!canvas.IsToolPathCurrent)
             {
                 _ = Common.ShowMessage(CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"),
@@ -189,14 +45,14 @@ namespace SteelsCAM.CadCam.Command
                 using List<CAMShapeTool>.Enumerator enumerator = list2.GetEnumerator();
                 while (enumerator.MoveNext())
                 {
-                    Predicate<LeadPoint> predicate = null;
+                    Predicate<LeadPoint>? predicate = null;
                     CAMShapeTool camshapeTool_0 = enumerator.Current;
                     predicate = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_0.UniqueID, StringComparison.OrdinalIgnoreCase);
                     List<LeadPoint> list_0 = list.FindAll(predicate);
                     int int_0 = 0;
                     List<string> list_1 = [];
                     CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;
-                    bool flag2 = LeadHelper.smethod_43(closedShapeOuterLayer);
+                    bool flag2 = LeadHelper.Smethod43(closedShapeOuterLayer);
                     bool flag3 = LeadPoint.smethod_3(closedShapeOuterLayer);
                     if (flag2)
                     {
@@ -261,7 +117,7 @@ namespace SteelsCAM.CadCam.Command
                     List<CloseShapeTool> closedShapeInnerObjects = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects;
                     foreach (CloseShapeTool item in closedShapeInnerObjects)
                     {
-                        if (flag2 = LeadHelper.smethod_43(item))
+                        if (flag2 = LeadHelper.Smethod43(item))
                         {
                             int_0++;
                             list_1.Add(item.Id);
@@ -289,12 +145,9 @@ namespace SteelsCAM.CadCam.Command
                     });
                     if (list_1.Any(string_0 => !Enumerable.Any(list_0, leadPoint_0 =>
                     {
-                        if (leadPoint_0 is LastCutCloseShapeLeadPoint)
-                        {
-                            LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = leadPoint_0 as LastCutCloseShapeLeadPoint;
-                            return lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase));
-                        }
-                        return leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
+                        return leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
+                            ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase))
+                            : leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
                     })))
                     {
                         flag = true;
@@ -309,7 +162,7 @@ namespace SteelsCAM.CadCam.Command
                     using List<CAMShapeTool>.Enumerator enumerator5 = list3.GetEnumerator();
                     while (enumerator5.MoveNext())
                     {
-                        Predicate<LeadPoint> predicate2 = null;
+                        Predicate<LeadPoint>? predicate2 = null;
                         CAMShapeTool camshapeTool_1 = enumerator5.Current;
                         predicate2 = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_1.UniqueID, StringComparison.OrdinalIgnoreCase);
                         List<LeadPoint> list_2 = list.FindAll(predicate2);
@@ -318,7 +171,7 @@ namespace SteelsCAM.CadCam.Command
                         List<CloseShapeTool> closedShapeInnerObjects2 = camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects;
                         foreach (CloseShapeTool item2 in closedShapeInnerObjects2)
                         {
-                            if (LeadHelper.smethod_43(item2))
+                            if (LeadHelper.Smethod43(item2))
                             {
                                 int_1++;
                                 list_3.Add(item2.Id);
@@ -346,12 +199,9 @@ namespace SteelsCAM.CadCam.Command
                         });
                         if (list_3.Any(string_0 => !Enumerable.Any(list_2, leadPoint_0 =>
                         {
-                            if (leadPoint_0 is LastCutCloseShapeLeadPoint)
-                            {
-                                LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = leadPoint_0 as LastCutCloseShapeLeadPoint;
-                                return lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase));
-                            }
-                            return leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
+                            return leadPoint_0 is LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint
+                                ? lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Any(lastCutEdgeLeadPoint_0 => lastCutEdgeLeadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase))
+                                : leadPoint_0.OriginalDrawObject.Id.Equals(string_0, StringComparison.OrdinalIgnoreCase);
                         })))
                         {
                             flag = true;
@@ -371,10 +221,10 @@ namespace SteelsCAM.CadCam.Command
                             using List<CAMShapeTool>.Enumerator enumerator7 = list3.ToList().GetEnumerator();
                             while (enumerator7.MoveNext())
                             {
-                                Func<LeadPoint, bool> func = null;
+                                Func<LeadPoint, bool>? func = null;
                                 CAMShapeTool camshapeTool_2 = enumerator7.Current;
                                 func = leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID.Equals(camshapeTool_2.UniqueID, StringComparison.OrdinalIgnoreCase);
-                                LeadPoint leadPoint = list6.FirstOrDefault(func);
+                                LeadPoint? leadPoint = list6.FirstOrDefault(func);
                                 if (leadPoint != null)
                                 {
                                     CloseShapeTool closedShapeOuterLayer2 = camshapeTool_2.CAMShapeParam.ClosedShapeOuterLayer;

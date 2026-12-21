@@ -64,8 +64,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             try
             {
-                List<IDrawObject> shapes = DrawingShapes ?? (DrawingShape is { } shape ? [shape] : null);
-                RenderTargetBitmap bitmap = shapes?.Count > 0
+                List<IDrawObject>? shapes = DrawingShapes ?? (DrawingShape is { } shape ? [shape] : null);
+                RenderTargetBitmap? bitmap = shapes?.Count > 0
                     ? CanvasObjectDrawing.RenderPreview(shapes, (int)Width, (int)Height, screen: true)
                     : null;
                 ReplacePreview(bitmap);
@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void ReplacePreview(Bitmap bitmap)
         {
-            Bitmap previous = Source as Bitmap;
+            Bitmap? previous = Source as Bitmap;
             Source = bitmap;
             previous?.Dispose();
         }

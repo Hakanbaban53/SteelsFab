@@ -35,9 +35,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return origin + GetScaledPoint(point - origin, scaleX, scaleY);
         }
 
-        public static UnitPoint GetNearestPoint(UnitPoint unitPoint0, List<UnitPoint> list0)
+        public static UnitPoint GetNearestPoint(UnitPoint unitPoint0, IReadOnlyList<UnitPoint> list0)
         {
             UnitPoint result = default;
+            ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count > 0)
             {
                 result = list0[0];

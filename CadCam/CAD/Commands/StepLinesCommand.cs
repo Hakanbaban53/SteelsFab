@@ -14,8 +14,6 @@ namespace SteelsCAM.CadCam.Command
     {
         private StepLinesInputValues stepLinesInputValues_0;
 
-        private readonly int int_0;
-
         private List<IDrawObject> list_0 = [];
 
         private List<IDrawObject> list_1 = [];
@@ -80,6 +78,12 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     string_ = CurrentCanvas.GetStatusBarMessage("INPUT_THE_DIMENSION");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
@@ -170,10 +174,10 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task<bool> method_3()
         {
-            LineParameter lineParameter = CommandParam.FirstLine.ShapeParam as LineParameter;
-            LineParameter lineParameter2 = CommandParam.SecondLine.ShapeParam as LineParameter;
-            LineTool line = LineTool.GetLine(lineParameter.CloneParameter() as LineParameter);
-            LineTool line2 = LineTool.GetLine(lineParameter2.CloneParameter() as LineParameter);
+            LineParameter? lineParameter = CommandParam.FirstLine.ShapeParam as LineParameter;
+            LineParameter? lineParameter2 = CommandParam.SecondLine.ShapeParam as LineParameter;
+            LineTool line = LineTool.GetLine((LineParameter)lineParameter.CloneParameter());
+            LineTool line2 = LineTool.GetLine((LineParameter)lineParameter2.CloneParameter());
             double num = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint).RoundToThreePrecision();
             double num2 = PointHelper.Distance(lineParameter2.StartPoint, lineParameter2.EndPoint).RoundToThreePrecision();
             double double_ = LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint);
@@ -234,7 +238,7 @@ namespace SteelsCAM.CadCam.Command
             }
             double num3 = num - stepLinesInputValues_0.XDim;
             double num4 = num2 - stepLinesInputValues_0.YDim;
-            if (!(num3 < int_0) && num4 >= int_0)
+            if (!(num3 < 0.0) && num4 >= 0.0)
             {
                 if (!flag)
                 {
@@ -263,8 +267,8 @@ namespace SteelsCAM.CadCam.Command
                 }
                 CommandParam.NewLines =
                 [
-                    ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, unitPoint5)) as LineTool,
-                    ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint, unitPoint5)) as LineTool,
+                    (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag) ? lineParameter.EndPoint : lineParameter.StartPoint, unitPoint5)),
+                    (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter((!flag2) ? lineParameter2.StartPoint : lineParameter2.EndPoint, unitPoint5)),
                 ];
                 return true;
             }

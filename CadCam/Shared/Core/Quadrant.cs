@@ -247,6 +247,8 @@ namespace SteelsCAM.CadCam
                 case CommonEnums.Quadrant.Fourth:
                     rectangleF_ = new RectangleF(unitPoint_0.X, unitPoint_0.Y - num2, num, num2);
                     break;
+                default:
+                    break;
             }
             return new Quadrant(Level, double_0, RectangleHelper.RectangleCenterPoint(rectangleF_), rectangleF_);
         }

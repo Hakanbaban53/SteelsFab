@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.Command
 
         internal bool IsXyPreview { get; init; }
         internal bool CurrentSheetOnly { get; init; }
-        internal Action<IReadOnlyList<string>, int> OutputWritten { get; init; }
+        internal Action<IReadOnlyList<string>, int>? OutputWritten { get; init; }
 
         public ExportGCodeCommand()
         {
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
 
-            Window owner = canvas.GetOwnerWindow();
+            Window? owner = canvas.GetOwnerWindow();
             if (!canvas.IsToolPathCurrent ||
                 ((CurrentSheetOnly || canvas.MultiSheetFileNames.Count <= 1) && canvas.ToolPath.Count < 2))
             {
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 Configuration settings = canvas.ConfigurationSettings;
                 bool inches = settings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH;
-                double feed = IsXyPreview ? MaterialThicknessDataProvider.GetMaterialThicknessDataProvider().GetCuttingSpeed(settings.MaterialThicknessId) : 0;
+                double feed = IsXyPreview ? MaterialThicknessDataProvider.GetCuttingSpeed(settings.MaterialThicknessId) : 0;
                 if (CurrentSheetOnly)
                 {
                     Collect(SheetHelper.GetSheet(canvas), 0, false);
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.Command
                 UpdateFileCounterV7(targets[0].Path, written.Count, settings, bool4: false);
                 Configuration.Save(settings);
                 Configuration.ReadAndUpdateLastJobConfig();
-                string message = string.Format(LocalizedText.Get("Program.ExportResult"), written.Count, skipped);
+                string message = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.ExportResult"), written.Count, skipped);
                 if (OutputWritten == null)
                 {
                     _ = DialogHelper.ShowMessage(owner, message, "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -141,14 +141,14 @@ namespace SteelsCAM.CadCam.Command
                     }
                     catch (InvalidDataException error)
                     {
-                        invalidSheets.Add(string.Format(LocalizedText.Get("Program.SheetError"), index + 1, error.Message));
+                        invalidSheets.Add(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.SheetError"), index + 1, error.Message));
                     }
                 }
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {
                 ExceptionHelper.LogError(error);
-                _ = DialogHelper.ShowMessage(owner, string.Format(LocalizedText.Get("Program.ExportResult"), written.Count, skipped) +
+                _ = DialogHelper.ShowMessage(owner, string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.ExportResult"), written.Count, skipped) +
                     Environment.NewLine + error.Message, CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
             finally
@@ -188,7 +188,7 @@ namespace SteelsCAM.CadCam.Command
             double coordinateScale = !preview && inches ? 25.4 : 1;
             if (preview && feed > 0 && double.IsFinite(feed))
             {
-                _ = code.AppendLine($"F{Number(feed)}");
+                _ = code.AppendLine(CultureInfo.CurrentCulture, $"F{Number(feed)}");
             }
 
             UnitPoint cursor = new(0, 0);
@@ -354,7 +354,7 @@ namespace SteelsCAM.CadCam.Command
             }
             void Move(string command, UnitPoint end, string words)
             {
-                _ = code.AppendLine($"{command} X{Coordinate(end.XWhole)} Y{Coordinate(end.YWhole)}{words}");
+                _ = code.AppendLine(CultureInfo.CurrentCulture, $"{command} X{Coordinate(end.XWhole)} Y{Coordinate(end.YWhole)}{words}");
                 cursor = end;
             }
             void RequireConnected(UnitPoint start)
@@ -371,7 +371,7 @@ namespace SteelsCAM.CadCam.Command
 
             InvalidDataException Unsupported(string shape)
             {
-                return new(string.Format(LocalizedText.Get("Program.OperationError"), operation, shape));
+                return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.OperationError"), operation, shape));
             }
         }
 

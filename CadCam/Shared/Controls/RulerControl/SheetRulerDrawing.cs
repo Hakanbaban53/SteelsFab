@@ -112,6 +112,8 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
                 case enumRulerAlignment.raBottomOrRight:
                     markTop = text.Height;
                     break;
+                default:
+                    break;
             }
             if (tick != 0 || originOffset != 0 || tick == size.Width)
             {
@@ -144,6 +146,8 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
                     markLeft = size.Width;
                     markRight = text.Width + (inset * 3);
                     break;
+                default:
+                    break;
             }
             if (tick != 0 || originOffset != 0 || tick == size.Height)
             {
@@ -155,7 +159,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
 
         private FormattedText FormatLabel(int tick)
         {
-            return new(tick.ToString(), LabelCulture, FlowDirection.LeftToRight, typeface, fontSize, ink);
+            return new(tick.ToString(CultureInfo.CurrentCulture), LabelCulture, FlowDirection.LeftToRight, typeface, fontSize, ink);
         }
     }
 }

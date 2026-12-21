@@ -5,15 +5,21 @@ using System.Security;
 
 namespace SteelsCAM.Data.Storage
 {
+    /// <summary>Specifies which rendering backend is preferred for interactive 3D views.</summary>
     public enum SceneRenderingMode
     {
+        /// <summary>Selects a compatible rendering backend automatically.</summary>
         Automatic,
+        /// <summary>Prefers the hardware OpenGL backend.</summary>
         Gpu,
+        /// <summary>Uses the CPU renderer.</summary>
         Cpu
     }
 
+    /// <summary>Persists the preferred interactive 3D rendering backend.</summary>
     public static class SceneRenderingPreference
     {
+        /// <summary>Reads the stored renderer or selects automatic mode if no preference is available.</summary>
         public static SceneRenderingMode Read()
         {
             return Read(UserSettingsPaths.SceneRenderingPreference);
@@ -42,6 +48,7 @@ namespace SteelsCAM.Data.Storage
             }
         }
 
+        /// <summary>Saves the preferred rendering backend in the active profile.</summary>
         public static void Save(SceneRenderingMode mode)
         {
             Save(UserSettingsPaths.SceneRenderingPreference, mode);

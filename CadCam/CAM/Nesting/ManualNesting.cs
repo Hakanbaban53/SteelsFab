@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam
 
         private static CommonCanvas wpfcommonCanvas_0;
 
-        private static RectangleLight rectangleLight_0;
+        private static RectangleLight? rectangleLight_0;
 
         [field: CompilerGenerated]
         public static CAMShapeTool CurrentShape
@@ -80,6 +80,7 @@ namespace SteelsCAM.CadCam
 
         public static void SetCommand(CommonCanvas wpfcommonCanvas1)
         {
+            System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
             if (wpfcommonCanvas1.CommandType != CommonEnums.eCommandType.ManualNesting)
             {
                 wpfcommonCanvas1.SetCommand(CommonEnums.eCommandType.ManualNesting);
@@ -89,6 +90,7 @@ namespace SteelsCAM.CadCam
 
         public static void SetSheetRectange(CommonCanvas wpfcommonCanvas1)
         {
+            System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas1);
             double num = wpfcommonCanvas1.CanvasRect.X + wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin;
             double double_ = wpfcommonCanvas1.CanvasRect.Y + wpfcommonCanvas1.ConfigurationSettings.SheetTopMargin;
             double double_2 = wpfcommonCanvas1.CanvasRect.Width - wpfcommonCanvas1.ConfigurationSettings.SheetLeftMargin - wpfcommonCanvas1.ConfigurationSettings.SheetRightMargin;

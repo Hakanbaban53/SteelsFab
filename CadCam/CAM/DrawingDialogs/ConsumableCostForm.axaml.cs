@@ -13,8 +13,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     internal partial class ConsumableCostForm : UserControl
     {
         private readonly ConsumableCostInfo consumableCostInfo;
-        internal string Title => (string)Resources["ConsumableCost"];
-        internal event Action Finished;
+        internal string Title => (string?)Resources["ConsumableCost"];
+        internal event Action? Finished;
 
         private sealed class CurrencyOption(string code, string culture, string name)
         {
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     return;
                 }
             }
-            ConsumableCostInfo edited = (ConsumableCostInfo)DataContext;
+            ConsumableCostInfo? edited = (ConsumableCostInfo?)DataContext;
             if (cbCurrency.SelectedItem is CurrencyOption selected)
             {
                 edited.Currency = selected.Culture;
@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private CurrencyOption CreateCurrency(string code, string culture)
         {
-            return new(code, culture, (string)Resources[code]);
+            return new(code, culture, (string?)Resources[code]);
         }
     }
 }

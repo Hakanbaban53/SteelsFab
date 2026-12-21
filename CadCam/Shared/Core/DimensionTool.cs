@@ -68,6 +68,9 @@ namespace SteelsCAM.CadCam
                     break;
                 case CommonEnums.DimensionType.Diagonal:
                     break;
+                case CommonEnums.DimensionType.Radius:
+                default:
+                    break;
             }
         }
 
@@ -104,7 +107,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_5(DimensionParam.DimensionObjects);
+            return ScreenUtils.Smethod5(DimensionParam.DimensionObjects);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -127,7 +130,7 @@ namespace SteelsCAM.CadCam
         public Block GetDXFBlock()
         {
             Block block = new();
-            block.SetHandle(blockID.ToString());
+            block.SetHandle(blockID.ToString(System.Globalization.CultureInfo.CurrentCulture));
             block.AddData(100, "AcDbEntity");
             block.SetLayer("Dimensions");
             block.AddData(100, "AcDbBlockBegin");
@@ -168,8 +171,8 @@ namespace SteelsCAM.CadCam
             {
                 if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)
                 {
-                    LineTool @object = DimensionParam.Object1 as LineTool;
-                    LineTool object2 = DimensionParam.Object2 as LineTool;
+                    LineTool? @object = DimensionParam.Object1 as LineTool;
+                    LineTool? object2 = DimensionParam.Object2 as LineTool;
                     dimension.Object1 = @object;
                     dimension.Object2 = object2;
                     dimension.ArcDefinitionPoint = new DrawingGeometry.PointF(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole);
@@ -304,8 +307,8 @@ namespace SteelsCAM.CadCam
                 case CommonEnums.DimensionType.Angular:
                     if (DimensionParam.Object1 is LineTool && DimensionParam.Object2 is LineTool)
                     {
-                        LineTool lineTool2 = DimensionParam.Object1 as LineTool;
-                        LineTool lineTool3 = DimensionParam.Object2 as LineTool;
+                        LineTool? lineTool2 = DimensionParam.Object1 as LineTool;
+                        LineTool? lineTool3 = DimensionParam.Object2 as LineTool;
                         Angular2LineDimension angular2LineDimension = new(new netDxf.Entities.Line(new Vector2(lineTool2.LineParam.StartPoint.XWhole, lineTool2.LineParam.StartPoint.YWhole), new Vector2(lineTool2.LineParam.EndPoint.XWhole, lineTool2.LineParam.EndPoint.YWhole)), new netDxf.Entities.Line(new Vector2(lineTool3.LineParam.StartPoint.XWhole, lineTool3.LineParam.StartPoint.YWhole), new Vector2(lineTool3.LineParam.EndPoint.XWhole, lineTool3.LineParam.EndPoint.YWhole)), 1.0);
                         angular2LineDimension.SetDxfArcDefinitionPoint(new Vector3(DimensionParam.ArcCenterPoint.XWhole, DimensionParam.ArcCenterPoint.YWhole, 0.0));
                         angular2LineDimension.SetDxfDefinitionPoint(new Vector3(lineTool3.LineParam.EndPoint.XWhole, lineTool3.LineParam.EndPoint.YWhole, 0.0));
@@ -313,6 +316,8 @@ namespace SteelsCAM.CadCam
                         return angular2LineDimension;
                     }
                     goto default;
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Radius:
                 default:
                     return null;
                 case CommonEnums.DimensionType.Diameter:

@@ -1,5 +1,5 @@
 using System;
-using ExceptionHelper = CommonHelpers.ExceptionHelper;
+using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
 using ProtoBuf;
 using SteelsCAM.CadCam;
 using SteelsCAM.Data.Storage;

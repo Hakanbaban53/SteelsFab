@@ -18,7 +18,7 @@ namespace SteelsCAM.Printing.Utils
 {
     internal sealed partial class PrintUtility
     {
-        private static IReadOnlyList<PrintDestination> GetCupsPrinters()
+        private static List<PrintDestination> GetCupsPrinters()
         {
             int count = Cups.cupsGetDests(out IntPtr destinations);
             try
@@ -27,9 +27,11 @@ namespace SteelsCAM.Printing.Utils
                 for (int i = 0; i < count; i++)
                 {
                     Cups.Destination destination = Marshal.PtrToStructure<Cups.Destination>(destinations + (i * Marshal.SizeOf<Cups.Destination>()));
-                    string name = Marshal.PtrToStringUTF8(destination.Name);
-                    string instance = Marshal.PtrToStringUTF8(destination.Instance);
-                    printers.Add(new PrintDestination(instance == null ? name : name + "/" + instance, destination.IsDefault != 0));
+                    if (Marshal.PtrToStringUTF8(destination.Name) is { Length: > 0 } name)
+                    {
+                        string? instance = Marshal.PtrToStringUTF8(destination.Instance);
+                        printers.Add(new PrintDestination(instance == null ? name : name + "/" + instance, destination.IsDefault != 0));
+                    }
                 }
                 return printers;
             }
@@ -42,7 +44,7 @@ namespace SteelsCAM.Printing.Utils
             }
         }
 
-        private static PrintSettings GetCupsSettings(PrintDestination printer, PrintPaper paper = null,
+        private static PrintSettings GetCupsSettings(PrintDestination printer, PrintPaper? paper = null,
             PageOrientation? orientation = null, bool save = false)
         {
             string[] address = printer.FullName.Split('/', 2);
@@ -62,7 +64,7 @@ namespace SteelsCAM.Printing.Utils
                 }
 
                 Cups.Destination options = Marshal.PtrToStructure<Cups.Destination>(destination);
-                string defaultMedia = Marshal.PtrToStringUTF8(Cups.cupsGetOption("media", options.OptionCount, options.Options));
+                string? defaultMedia = Marshal.PtrToStringUTF8(Cups.cupsGetOption("media", options.OptionCount, options.Options));
                 Dictionary<string, (PrintPaper Paper, Thickness Margins)> media = new(StringComparer.Ordinal);
                 int count = Cups.cupsGetDestMediaCount(IntPtr.Zero, destination, info, 0);
                 for (int i = 0; i < count; i++)
@@ -83,10 +85,10 @@ namespace SteelsCAM.Printing.Utils
                 }
 
                 string settingsPath = GetSettingsPath(printer);
-                CupsSettings saved = File.Exists(settingsPath) ? JsonSerializer.Deserialize<CupsSettings>(File.ReadAllBytes(settingsPath)) : null;
+                CupsSettings? saved = File.Exists(settingsPath) ? JsonSerializer.Deserialize<CupsSettings>(File.ReadAllBytes(settingsPath)) : null;
                 (PrintPaper Paper, Thickness Margins) = FindMedia(media, paper?.Id) ?? FindMedia(media, saved?.Media) ?? FindMedia(media, defaultMedia)
                     ?? media.Values.First();
-                string defaultOrientation = Marshal.PtrToStringUTF8(Cups.cupsGetOption("orientation-requested",
+                string? defaultOrientation = Marshal.PtrToStringUTF8(Cups.cupsGetOption("orientation-requested",
                     options.OptionCount, options.Options));
                 PageOrientation selectedOrientation = orientation ?? saved?.Orientation ?? (defaultOrientation is "4" or "5"
                     ? PageOrientation.Landscape : PageOrientation.Portrait);
@@ -114,7 +116,7 @@ namespace SteelsCAM.Printing.Utils
             }
         }
 
-        private static string AddMedia(Dictionary<string, (PrintPaper Paper, Thickness Margins)> media,
+        private static string? AddMedia(Dictionary<string, (PrintPaper Paper, Thickness Margins)> media,
             IntPtr destination, IntPtr info, ref Cups.Media size)
         {
             if (size.Width <= 0 || size.Length <= 0)
@@ -131,7 +133,7 @@ namespace SteelsCAM.Printing.Utils
             if (!media.ContainsKey(id))
             {
                 const double dipsPerHundredthMillimeter = 96.0 / 2540.0;
-                string name = Marshal.PtrToStringUTF8(Cups.cupsLocalizeDestMedia(IntPtr.Zero, destination, info, 0, ref size));
+                string? name = Marshal.PtrToStringUTF8(Cups.cupsLocalizeDestMedia(IntPtr.Zero, destination, info, 0, ref size));
                 PrintPaper paper = new(id, string.IsNullOrEmpty(name) ? id : name,
                     new Size(size.Width * dipsPerHundredthMillimeter, size.Length * dipsPerHundredthMillimeter));
                 Thickness margins = new(size.Left * dipsPerHundredthMillimeter, size.Top * dipsPerHundredthMillimeter,
@@ -142,7 +144,7 @@ namespace SteelsCAM.Printing.Utils
         }
 
         private static (PrintPaper Paper, Thickness Margins)? FindMedia(
-            Dictionary<string, (PrintPaper Paper, Thickness Margins)> media, string id)
+            Dictionary<string, (PrintPaper Paper, Thickness Margins)> media, string? id)
         {
             return id != null && media.TryGetValue(id, out (PrintPaper Paper, Thickness Margins) selection) ? selection : null;
         }
@@ -171,9 +173,12 @@ namespace SteelsCAM.Printing.Utils
                 for (int i = 0; i < selected.OptionCount; i++)
                 {
                     int offset = i * 2 * IntPtr.Size;
-                    string key = Marshal.PtrToStringUTF8(Marshal.ReadIntPtr(selected.Options, offset));
-                    string value = Marshal.PtrToStringUTF8(Marshal.ReadIntPtr(selected.Options, offset + IntPtr.Size));
-                    count = Cups.cupsAddOption(key, value, count, ref options);
+                    string? key = Marshal.PtrToStringUTF8(Marshal.ReadIntPtr(selected.Options, offset));
+                    string? value = Marshal.PtrToStringUTF8(Marshal.ReadIntPtr(selected.Options, offset + IntPtr.Size));
+                    if (key is not null && value is not null)
+                    {
+                        count = Cups.cupsAddOption(key, value, count, ref options);
+                    }
                 }
                 count = Cups.cupsAddOption("media", paper.Id, count, ref options);
                 count = Cups.cupsAddOption("orientation-requested", orientation == PageOrientation.Landscape ? "4" : "3", count, ref options);
@@ -263,32 +268,46 @@ namespace SteelsCAM.Printing.Utils
                 return new(Marshal.PtrToStringUTF8(cupsLastErrorString()) ?? "CUPS print service error.");
             }
 
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial int cupsGetDests(out IntPtr destinations);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial void cupsFreeDests(int count, IntPtr destinations);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups", StringMarshalling = StringMarshalling.Utf8)]
-            internal static partial IntPtr cupsGetNamedDest(IntPtr http, string name, string instance);
+            internal static partial IntPtr cupsGetNamedDest(IntPtr http, string name, string? instance);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial IntPtr cupsCopyDestInfo(IntPtr http, IntPtr destination);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial void cupsFreeDestInfo(IntPtr info);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial int cupsGetDestMediaCount(IntPtr http, IntPtr destination, IntPtr info, uint flags);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial int cupsGetDestMediaByIndex(IntPtr http, IntPtr destination, IntPtr info, int index, uint flags, out Media media);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial int cupsGetDestMediaDefault(IntPtr http, IntPtr destination, IntPtr info, uint flags, out Media media);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial IntPtr cupsLocalizeDestMedia(IntPtr http, IntPtr destination, IntPtr info, uint flags, ref Media media);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial IntPtr cupsGetOption(string key, int count, IntPtr options);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int cupsAddOption(string key, string value, int count, ref IntPtr options);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             internal static partial void cupsFreeOptions(int count, IntPtr options);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups", StringMarshalling = StringMarshalling.Utf8)]
             internal static partial int cupsPrintFile(string name, string path, string title, int count, IntPtr options);
+            [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
             [LibraryImport("cups")]
             private static partial IntPtr cupsLastErrorString();
         }

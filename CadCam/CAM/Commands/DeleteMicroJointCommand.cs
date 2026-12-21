@@ -47,13 +47,13 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_1()
         {
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
-            ShapeFinder.Class2134 class2134_0 = ShapeFinder.smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
+            ShapeFinder.Class2134? class2134_0 = ShapeFinder.smethod_3(MousePoint, camCanvas, null, LeadHelper.HasMicroJoint);
             if (class2134_0 == null)
             {
                 return;
             }
-            List<CAMShapeTool> list = null;
+            List<CAMShapeTool>? list = null;
             if (class2134_0.CAMShapeTool_0.CommoncutGroupId > 0)
             {
                 list = [.. from CAMShapeTool camshapeTool_0 in camCanvas.DataModel.DrawingObjects

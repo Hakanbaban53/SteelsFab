@@ -17,7 +17,7 @@ using SteelsCAM.CadCam.Rendering;
 
 namespace SteelsCAM.Desktop
 {
-    internal partial class MainWorkspace
+    public partial class MainWorkspace
     {
         public bool IsCompactBottomPanel { get; private set; }
         public bool IsNarrowBottomPanel { get; private set; }

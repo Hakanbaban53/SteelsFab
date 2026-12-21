@@ -21,8 +21,7 @@ namespace SteelsCAM.Desktop
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             CopyrightText.IsVisible = !string.IsNullOrWhiteSpace(ProductIdentity.Copyright);
 
-            if (Uri.TryCreate(ProductIdentity.RepositoryUrl, UriKind.Absolute, out Uri repository)
-                && repository.Scheme == Uri.UriSchemeHttps)
+            if (ProductIdentity.RepositoryUri is { } repository && repository.Scheme == Uri.UriSchemeHttps)
             {
                 RepositoryLink.NavigateUri = repository;
                 RepositoryLink.IsVisible = true;

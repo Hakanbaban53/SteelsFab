@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0()
         {
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             Dictionary<CAMShapeTool, List<CommonCutType>> autoCommonCutShapes = CommonCutCommand.GetAutoCommonCutShapes(ShapeToCommonCut);
             if (autoCommonCutShapes == null || autoCommonCutShapes.Count == 0)
             {
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.Command
         private static Tuple<CAMShapeTool, List<CommonCutType>> method_1(CAMShapeTool camshapeTool_2, List<CommonCutType> list_1)
         {
             UnitPoint unitPoint_0 = camshapeTool_2.BoundingBoxCenter;
-            CAMShapeTool cAMShapeTool = camshapeTool_2.Clone() as CAMShapeTool;
+            CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_2.Clone();
             int int_0 = 0;
             int num = 0;
             int num2 = 5;

@@ -30,15 +30,15 @@ namespace SteelsCAM.CadCam.Command
                 if (!method_0(shapesToPerformMarking, selectedMarkingValue, isCAD, out bool_, isOverWrite))
                 {
                     _ = bool_
-                        ? Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
-                        : Common.ShowMessage(string.Format("{0} ", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                        ? Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
+                        : Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} ", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
                 }
             }
             else if (!MarkingCommandOptionHelper.PerformRevertOperation(CurrentCanvas, selectedMarkingOption, shapesToPerformMarking, selectedMarkingValue, isCAD, bool1: true, out bool_))
             {
                 _ = bool_
-                    ? Common.ShowMessage(string.Format("{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
-                    : Common.ShowMessage(string.Format("{0} ", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                    ? Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING"), CommonFunction.GetUIMessage("TRYLEADDELETE_INFO")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information)
+                    : Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} ", CommonFunction.GetUIMessage("NOMATCH_SHAPES_FOUND_FOR_MARKING")), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.Command
                             continue;
                         }
                         IDrawObject drawObject = (closeShapeTool.ShapeParam as CloseShapeParameter).DrawingObjects.First();
-                        CircleParameter circleParameter = drawObject.ShapeParam as CircleParameter;
+                        CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
                         UnitPoint centerPoint = circleParameter.CenterPoint;
                         double radius = circleParameter.Radius;
                         List<CloseShapeTool> list3 = MarkingCommandOptionHelper.CreateCrossLineCloseShape(centerPoint, radius);
@@ -88,12 +88,12 @@ namespace SteelsCAM.CadCam.Command
                         {
                             continue;
                         }
-                        CAMShapeTool cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
+                        CAMShapeTool? cAMShapeTool = list.FirstOrDefault(camshapeTool_0 => camshapeTool_0.UniqueID.Equals(string_0, StringComparison.Ordinal));
                         if (cAMShapeTool != null)
                         {
                             cAMShapeTool.CAMShapeParam.MarkingShapes.AddRange(list3);
                             closeShapeTool.CloseShapeParam.MarkingMappingShapes = [.. list3];
-                            _ = CutEdgeNotCutEdgeHelper.smethod_10(closeShapeTool);
+                            _ = CutEdgeNotCutEdgeHelper.Smethod10(closeShapeTool);
                             if (!dictionary.ContainsKey(string_0))
                             {
                                 dictionary.Add(string_0,
@@ -106,7 +106,7 @@ namespace SteelsCAM.CadCam.Command
                             }
                             else
                             {
-                                List<MappedData> value = [];
+                                List<MappedData>? value = [];
                                 _ = dictionary.TryGetValue(string_0, out value);
                                 value.Add(new MappedData
                                 {
@@ -153,9 +153,9 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private List<IDrawObject> AddMark(IDrawObject drawObject)
+        private List<IDrawObject>? AddMark(IDrawObject drawObject)
         {
-            CircleParameter circleParameter = drawObject.ShapeParam as CircleParameter;
+            CircleParameter? circleParameter = drawObject.ShapeParam as CircleParameter;
             UnitPoint centerPoint = circleParameter.CenterPoint;
             double radius = circleParameter.Radius;
             List<IDrawObject> list = MarkingCommandOptionHelper.CreateCadCrossLineIDrawObjects(centerPoint, radius);

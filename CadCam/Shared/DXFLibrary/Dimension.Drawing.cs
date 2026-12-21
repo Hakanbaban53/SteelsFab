@@ -32,6 +32,14 @@ namespace DXFLibrary
                 case CommonEnums.DimensionType.Vertical:
                     num = 90.0;
                     break;
+                case CommonEnums.DimensionType.Horizontal:
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Align:
+                case CommonEnums.DimensionType.Angular:
+                case CommonEnums.DimensionType.Diameter:
+                case CommonEnums.DimensionType.Radius:
+                default:
+                    break;
             }
             dataAcceptanceList.AddRange(new int[17]
             {
@@ -60,8 +68,8 @@ namespace DXFLibrary
             {
                 case CommonEnums.DimensionType.Angular:
                     {
-                        LineTool lineTool = Object1 as LineTool;
-                        LineTool lineTool2 = Object2 as LineTool;
+                        LineTool? lineTool = Object1 as LineTool;
+                        LineTool? lineTool2 = Object2 as LineTool;
                         AddReplace(10, lineTool2.LineParam.EndPoint.XWhole);
                         AddReplace(20, lineTool2.LineParam.EndPoint.YWhole);
                         AddReplace(13, lineTool.LineParam.StartPoint.XWhole);
@@ -79,6 +87,13 @@ namespace DXFLibrary
                     AddReplace(20, OppositeCircumferencePoint.Y);
                     AddReplace(15, CircumferencePoint.X);
                     AddReplace(25, CircumferencePoint.Y);
+                    break;
+                case CommonEnums.DimensionType.Horizontal:
+                case CommonEnums.DimensionType.Vertical:
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Align:
+                case CommonEnums.DimensionType.Radius:
+                default:
                     break;
             }
         }

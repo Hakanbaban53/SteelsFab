@@ -6,19 +6,32 @@ using System.Resources;
 
 namespace SteelsCAM.Localization
 {
+    /// <summary>Looks up translated strings in the shared application resources.</summary>
     public static class LocalizedText
     {
         private static readonly ResourceManager Strings = new("SteelsCAM.Localization.Strings", typeof(LocalizedText).Assembly);
         // ResourceManager caches fallback sets under the culture originally requested.
         private static readonly ResourceManager ExactStrings = new("SteelsCAM.Localization.Strings", typeof(LocalizedText).Assembly);
 
-        public static string Get(string key, CultureInfo culture = null)
+        /// <summary>Reads a translation using the requested culture or the current UI culture.</summary>
+        /// <returns>The translated string, or <see langword="null"/> if the key is absent.</returns>
+        public static string? Get(string key, CultureInfo? culture = null)
         {
             return Strings.GetString(key, culture);
         }
 
+        /// <summary>Reads a translation for a key that must exist in the shared resources.</summary>
+        /// <exception cref="MissingManifestResourceException">The key is absent from the resource catalog.</exception>
+        public static string GetRequired(string key, CultureInfo? culture = null)
+        {
+            return Get(key, culture) ?? throw new MissingManifestResourceException(key);
+        }
+
+        /// <summary>Reads a section with the specified culture's entries overlaid on the neutral defaults.</summary>
         public static IReadOnlyDictionary<string, string> GetSection(string section, CultureInfo culture)
         {
+            ArgumentNullException.ThrowIfNull(culture);
+
             Dictionary<string, string> entries = new(StringComparer.Ordinal);
             foreach (KeyValuePair<string, string> entry in ReadSection(section, CultureInfo.InvariantCulture))
             {
@@ -39,7 +52,7 @@ namespace SteelsCAM.Localization
         private static IEnumerable<KeyValuePair<string, string>> ReadSection(string section, CultureInfo culture)
         {
             string prefix = section + ".";
-            ResourceSet resources = ExactStrings.GetResourceSet(culture, createIfNotExists: true, tryParents: false);
+            ResourceSet? resources = ExactStrings.GetResourceSet(culture, createIfNotExists: true, tryParents: false);
             if (resources == null)
             {
                 yield break;
@@ -47,39 +60,39 @@ namespace SteelsCAM.Localization
 
             foreach (DictionaryEntry entry in resources)
             {
-                string key = (string)entry.Key;
-                if (key.StartsWith(prefix, StringComparison.Ordinal))
+                if (entry.Key is string key && key.StartsWith(prefix, StringComparison.Ordinal) && entry.Value is string value)
                 {
-                    yield return new KeyValuePair<string, string>(key[prefix.Length..], (string)entry.Value);
+                    yield return new KeyValuePair<string, string>(key[prefix.Length..], value);
                 }
             }
         }
 
-        public static ResourceManager ForSection(string section, ResourceManager assets = null)
+        /// <summary>Creates a resource manager that looks up translations within a section and can fall back to shared assets.</summary>
+        public static ResourceManager ForSection(string section, ResourceManager? assets = null)
         {
             return new SectionResourceManager(section, assets);
         }
 
-        private sealed class SectionResourceManager(string section, ResourceManager assets) : ResourceManager
+        private sealed class SectionResourceManager(string section, ResourceManager? assets) : ResourceManager
         {
-            public override string GetString(string name)
+            public override string? GetString(string name)
             {
                 return GetString(name, null);
             }
 
-            public override string GetString(string name, CultureInfo culture)
+            public override string? GetString(string name, CultureInfo? culture)
             {
                 return Get(section + "." + name, culture);
             }
 
-            public override object GetObject(string name)
+            public override object? GetObject(string name)
             {
                 return GetObject(name, null);
             }
 
-            public override object GetObject(string name, CultureInfo culture)
+            public override object? GetObject(string name, CultureInfo? culture)
             {
-                return (object)GetString(name, culture) ?? assets?.GetObject(name, culture);
+                return GetString(name, culture) ?? assets?.GetObject(name, culture);
             }
         }
     }

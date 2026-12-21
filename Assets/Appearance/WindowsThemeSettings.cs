@@ -12,11 +12,11 @@ namespace SteelsCAM.Appearance
     {
         private static readonly string PreferenceKey = $@"Software\{ProductBuildMetadata.Get("ApplicationProfileName")}\Appearance";
 
-        internal static object ReadMode()
+        internal static object? ReadMode()
         {
             try
             {
-                using RegistryKey key = Registry.CurrentUser.OpenSubKey(PreferenceKey);
+                using RegistryKey? key = Registry.CurrentUser.OpenSubKey(PreferenceKey);
                 return key?.GetValue("Mode");
             }
             catch (Exception ex) when (ex is SecurityException or UnauthorizedAccessException or IOException)

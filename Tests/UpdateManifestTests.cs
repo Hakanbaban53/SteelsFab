@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -25,7 +24,7 @@ namespace SteelsCAM.Tests
         public void ProductionUpdatePublicKeyIsAValidRsaKey()
         {
             using RSA rsa = RSA.Create();
-            rsa.ImportFromPem(UpdateCatalog.EmbeddedPublicKey);
+            rsa.ImportFromPem(UpdateCatalog.ReadEmbeddedPublicKey());
             Assert.True(rsa.KeySize >= 2048);
         }
 
@@ -62,7 +61,7 @@ namespace SteelsCAM.Tests
             Assert.Null(catalog.Find("android-arm64"));
             Assert.Null(catalog.Find("android-armv7"));
             Assert.Null(catalog.Find("android-x64"));
-            Assert.Equal(new[] { "linux-x64" }, catalog.Artifacts.Keys.ToArray());
+            Assert.Equal("linux-x64", Assert.Single(catalog.Artifacts.Keys));
         }
 
         [Fact]
@@ -70,12 +69,12 @@ namespace SteelsCAM.Tests
         {
             byte[] catalog = File.ReadAllBytes(FixturePath("updater.json"));
             byte[] payload = File.ReadAllBytes(FixturePath("fixture.deb"));
-            using HttpClient http = new(new FixtureHandler(catalog, payload));
+            using FixtureHandler handler = new(catalog, payload);
+            using HttpClient http = new(handler, disposeHandler: false);
             UpdateClient client = new(new Uri("https://github.example/owner/repository"), http,
                 FixturePublicKey);
 
-            UpdateClient.AvailableUpdate update = await client.CheckAsync("1.0.0", "linux-x64", TestContext.Current.CancellationToken);
-            Assert.NotNull(update);
+            AvailableUpdate update = Assert.IsType<AvailableUpdate>(await client.CheckAsync("1.0.0", "linux-x64", TestContext.Current.CancellationToken));
             Assert.Equal("9.9.9", update.Version);
             string directory = Directory.CreateTempSubdirectory("steelscam-update-").FullName;
             try
@@ -92,7 +91,8 @@ namespace SteelsCAM.Tests
         [Fact]
         public void UpdateClientAllowsOnlyLoopbackHttpForManualServerEndpoints()
         {
-            using HttpClient http = new(new FixtureHandler([], []));
+            using FixtureHandler handler = new([], []);
+            using HttpClient http = new(handler, disposeHandler: false);
             UpdateClient client = new(new Uri("https://github.example/owner/repository"), http,
                 FixturePublicKey, new Uri("http://127.0.0.1:8765/repos/test/steelscam/releases"));
             Assert.Equal("http://127.0.0.1:8765/repos/test/steelscam/releases", client.ReleasesUri.ToString());
@@ -151,22 +151,18 @@ namespace SteelsCAM.Tests
         {
             protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
             {
-                string body;
-                string contentType = "application/json";
-                if (request.RequestUri.AbsolutePath.EndsWith("/releases", StringComparison.Ordinal))
+                return Task.FromResult(CreateResponse(request.RequestUri?.AbsolutePath ?? string.Empty));
+            }
+
+            private HttpResponseMessage CreateResponse(string path)
+            {
+                const string body = /*lang=json,strict*/ "[{\"tag_name\":\"v9.9.9\",\"draft\":false,\"prerelease\":false,\"html_url\":\"https://github.example/release\",\"assets\":[{\"name\":\"updater.json\",\"browser_download_url\":\"https://github.example/updater.json\"},{\"name\":\"fixture.deb\",\"browser_download_url\":\"https://github.example/fixture.deb\"}]}]";
+                return new HttpResponseMessage(HttpStatusCode.OK)
                 {
-                    body = /*lang=json,strict*/ "[{\"tag_name\":\"v9.9.9\",\"draft\":false,\"prerelease\":false,\"html_url\":\"https://github.example/release\",\"assets\":[{\"name\":\"updater.json\",\"browser_download_url\":\"https://github.example/updater.json\"},{\"name\":\"fixture.deb\",\"browser_download_url\":\"https://github.example/fixture.deb\"}]}]";
-                }
-                else
-                {
-                    return request.RequestUri.AbsolutePath.EndsWith("updater.json", StringComparison.Ordinal)
-                        ? Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(catalog) })
-                        : Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(payload) });
-                }
-                return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
-                {
-                    Content = new StringContent(body, System.Text.Encoding.UTF8, contentType)
-                });
+                    Content = path.EndsWith("/releases", StringComparison.Ordinal)
+                        ? new StringContent(body, System.Text.Encoding.UTF8, "application/json")
+                        : new ByteArrayContent(path.EndsWith("updater.json", StringComparison.Ordinal) ? catalog : payload)
+                };
             }
         }
     }

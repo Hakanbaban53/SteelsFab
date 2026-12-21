@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new MultipleParentErrorTool(MultipleParentErrorParameter.CloneParameter() as MultipleParentErrorParameter);
+            return new MultipleParentErrorTool((MultipleParentErrorParameter)MultipleParentErrorParameter.CloneParameter());
         }
     }
 }

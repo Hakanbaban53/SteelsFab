@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 using SaveFileDialogWithPreview dialog = new(CommonEnums.eApplicationMode.CAM, CommonEnums.FileExtension.EXCEL)
                 {
-                    Title = (string)Resources["ExportExcel"],
+                    Title = (string?)Resources["ExportExcel"],
                     FileName = name,
                     InitialDirectory = Configuration.GetConfiguration().ExportDirectoryPath.Trim(),
                     SelectPathOnly = true

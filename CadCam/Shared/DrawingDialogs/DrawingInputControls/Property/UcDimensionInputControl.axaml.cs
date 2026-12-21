@@ -17,11 +17,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
 
         public delegate void OnThirdPointButtonClick(object object0);
 
-        private OnFirstPointButtonClick onFirstPointButtonClick_0;
+        private OnFirstPointButtonClick? onFirstPointButtonClick_0;
 
-        private OnSecondPointButtonClick onSecondPointButtonClick_0;
+        private OnSecondPointButtonClick? onSecondPointButtonClick_0;
 
-        private OnThirdPointButtonClick onThirdPointButtonClick_0;
+        private OnThirdPointButtonClick? onThirdPointButtonClick_0;
 
         [field: CompilerGenerated]
         public CommonEnums.DimensionType DimensionType
@@ -35,27 +35,27 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
         {
             add
             {
-                OnFirstPointButtonClick onFirstPointButtonClick = onFirstPointButtonClick_0;
-                OnFirstPointButtonClick onFirstPointButtonClick2;
+                OnFirstPointButtonClick? onFirstPointButtonClick = onFirstPointButtonClick_0;
+                OnFirstPointButtonClick? onFirstPointButtonClick2;
                 do
                 {
                     onFirstPointButtonClick2 = onFirstPointButtonClick;
                     OnFirstPointButtonClick value2 = (OnFirstPointButtonClick)Delegate.Combine(onFirstPointButtonClick2, value);
                     onFirstPointButtonClick = Interlocked.CompareExchange(ref onFirstPointButtonClick_0, value2, onFirstPointButtonClick2);
                 }
-                while ((object)onFirstPointButtonClick != onFirstPointButtonClick2);
+                while ((object?)onFirstPointButtonClick != onFirstPointButtonClick2);
             }
             remove
             {
-                OnFirstPointButtonClick onFirstPointButtonClick = onFirstPointButtonClick_0;
-                OnFirstPointButtonClick onFirstPointButtonClick2;
+                OnFirstPointButtonClick? onFirstPointButtonClick = onFirstPointButtonClick_0;
+                OnFirstPointButtonClick? onFirstPointButtonClick2;
                 do
                 {
                     onFirstPointButtonClick2 = onFirstPointButtonClick;
-                    OnFirstPointButtonClick value2 = (OnFirstPointButtonClick)Delegate.Remove(onFirstPointButtonClick2, value);
+                    OnFirstPointButtonClick? value2 = (OnFirstPointButtonClick?)Delegate.Remove(onFirstPointButtonClick2, value);
                     onFirstPointButtonClick = Interlocked.CompareExchange(ref onFirstPointButtonClick_0, value2, onFirstPointButtonClick2);
                 }
-                while ((object)onFirstPointButtonClick != onFirstPointButtonClick2);
+                while ((object?)onFirstPointButtonClick != onFirstPointButtonClick2);
             }
         }
 
@@ -63,27 +63,27 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
         {
             add
             {
-                OnSecondPointButtonClick onSecondPointButtonClick = onSecondPointButtonClick_0;
-                OnSecondPointButtonClick onSecondPointButtonClick2;
+                OnSecondPointButtonClick? onSecondPointButtonClick = onSecondPointButtonClick_0;
+                OnSecondPointButtonClick? onSecondPointButtonClick2;
                 do
                 {
                     onSecondPointButtonClick2 = onSecondPointButtonClick;
                     OnSecondPointButtonClick value2 = (OnSecondPointButtonClick)Delegate.Combine(onSecondPointButtonClick2, value);
                     onSecondPointButtonClick = Interlocked.CompareExchange(ref onSecondPointButtonClick_0, value2, onSecondPointButtonClick2);
                 }
-                while ((object)onSecondPointButtonClick != onSecondPointButtonClick2);
+                while ((object?)onSecondPointButtonClick != onSecondPointButtonClick2);
             }
             remove
             {
-                OnSecondPointButtonClick onSecondPointButtonClick = onSecondPointButtonClick_0;
-                OnSecondPointButtonClick onSecondPointButtonClick2;
+                OnSecondPointButtonClick? onSecondPointButtonClick = onSecondPointButtonClick_0;
+                OnSecondPointButtonClick? onSecondPointButtonClick2;
                 do
                 {
                     onSecondPointButtonClick2 = onSecondPointButtonClick;
-                    OnSecondPointButtonClick value2 = (OnSecondPointButtonClick)Delegate.Remove(onSecondPointButtonClick2, value);
+                    OnSecondPointButtonClick? value2 = (OnSecondPointButtonClick?)Delegate.Remove(onSecondPointButtonClick2, value);
                     onSecondPointButtonClick = Interlocked.CompareExchange(ref onSecondPointButtonClick_0, value2, onSecondPointButtonClick2);
                 }
-                while ((object)onSecondPointButtonClick != onSecondPointButtonClick2);
+                while ((object?)onSecondPointButtonClick != onSecondPointButtonClick2);
             }
         }
 
@@ -91,27 +91,27 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
         {
             add
             {
-                OnThirdPointButtonClick onThirdPointButtonClick = onThirdPointButtonClick_0;
-                OnThirdPointButtonClick onThirdPointButtonClick2;
+                OnThirdPointButtonClick? onThirdPointButtonClick = onThirdPointButtonClick_0;
+                OnThirdPointButtonClick? onThirdPointButtonClick2;
                 do
                 {
                     onThirdPointButtonClick2 = onThirdPointButtonClick;
                     OnThirdPointButtonClick value2 = (OnThirdPointButtonClick)Delegate.Combine(onThirdPointButtonClick2, value);
                     onThirdPointButtonClick = Interlocked.CompareExchange(ref onThirdPointButtonClick_0, value2, onThirdPointButtonClick2);
                 }
-                while ((object)onThirdPointButtonClick != onThirdPointButtonClick2);
+                while ((object?)onThirdPointButtonClick != onThirdPointButtonClick2);
             }
             remove
             {
-                OnThirdPointButtonClick onThirdPointButtonClick = onThirdPointButtonClick_0;
-                OnThirdPointButtonClick onThirdPointButtonClick2;
+                OnThirdPointButtonClick? onThirdPointButtonClick = onThirdPointButtonClick_0;
+                OnThirdPointButtonClick? onThirdPointButtonClick2;
                 do
                 {
                     onThirdPointButtonClick2 = onThirdPointButtonClick;
-                    OnThirdPointButtonClick value2 = (OnThirdPointButtonClick)Delegate.Remove(onThirdPointButtonClick2, value);
+                    OnThirdPointButtonClick? value2 = (OnThirdPointButtonClick?)Delegate.Remove(onThirdPointButtonClick2, value);
                     onThirdPointButtonClick = Interlocked.CompareExchange(ref onThirdPointButtonClick_0, value2, onThirdPointButtonClick2);
                 }
-                while ((object)onThirdPointButtonClick != onThirdPointButtonClick2);
+                while ((object?)onThirdPointButtonClick != onThirdPointButtonClick2);
             }
         }
 
@@ -128,6 +128,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
             DialogHelper.ApplyLocalizedResources(this, "ucdimensioninputcontrol");
             DataContext = this;
             ShapeType = CommonEnums.eShape.Dimension;
+            ArgumentNullException.ThrowIfNull(drawingObjectParameter);
             DimensionType = drawingObjectParameter.DimensionType;
         }
 
@@ -147,6 +148,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
                     method_4(false, BtnFirstPoint, BtnSecondPoint, txtFirstPointY, txtFirstPointX, txtSecondPointY, txtSecondPointX);
                     break;
                 case CommonEnums.DimensionType.Diagonal:
+                    break;
+                default:
                     break;
             }
         }

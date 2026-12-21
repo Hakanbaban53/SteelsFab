@@ -43,6 +43,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             bool result = method_0(canvas.DataModel);
             canvas.DataModel.UpdateRTree();
             return result;
@@ -50,6 +51,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             bool result = method_1(canvas.DataModel);
             canvas.DataModel.UpdateRTree();
             return result;
@@ -60,11 +62,11 @@ namespace SteelsCAM.CadCam.UndoRedo
             using List<ParameterePair>.Enumerator enumerator = ParameterePairs.GetEnumerator();
             while (enumerator.MoveNext())
             {
-                Predicate<IDrawObject> predicate = null;
+                Predicate<IDrawObject>? predicate = null;
                 ParameterePair pair = enumerator.Current;
                 List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
                 predicate = idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId, StringComparison.Ordinal);
-                IDrawObject drawObject = drawingObjects.Find(predicate);
+                IDrawObject? drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
                     drawObject.ShapeParam = pair.OldShapeParam;
@@ -88,11 +90,11 @@ namespace SteelsCAM.CadCam.UndoRedo
             using List<ParameterePair>.Enumerator enumerator = ParameterePairs.GetEnumerator();
             while (enumerator.MoveNext())
             {
-                Predicate<IDrawObject> predicate = null;
+                Predicate<IDrawObject>? predicate = null;
                 ParameterePair pair = enumerator.Current;
                 List<IDrawObject> drawingObjects = imodel_0.DrawingObjects;
                 predicate = idrawObject_0 => idrawObject_0.Id.Equals(pair.shapeId, StringComparison.Ordinal);
-                IDrawObject drawObject = drawingObjects.Find(predicate);
+                IDrawObject? drawObject = drawingObjects.Find(predicate);
                 if (drawObject != null)
                 {
                     drawObject.ShapeParam = pair.NewShapeParam;

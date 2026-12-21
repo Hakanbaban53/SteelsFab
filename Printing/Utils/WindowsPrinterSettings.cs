@@ -5,7 +5,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Runtime.InteropServices.ComTypes;
 using System.Runtime.Versioning;
 using System.Text;
 using System.Xml.Linq;
@@ -27,7 +26,7 @@ namespace SteelsCAM.Printing.Utils
         private static readonly XNamespace Framework = "http://schemas.microsoft.com/windows/2003/08/printing/printschemaframework";
         private static readonly XNamespace Keywords = "http://schemas.microsoft.com/windows/2003/08/printing/printschemakeywords";
 
-        internal sealed record Selection(PrintSettings Settings, byte[] Ticket, string OutputExtension);
+        internal sealed record Selection(PrintSettings Settings, byte[] Ticket, string? OutputExtension);
 
         internal static IReadOnlyList<PrintDestination> GetPrinters()
         {
@@ -45,12 +44,14 @@ namespace SteelsCAM.Printing.Utils
                     throw new Win32Exception();
                 }
 
-                string defaultName = GetDefaultPrinterName();
+                string? defaultName = GetDefaultPrinterName();
                 List<PrintDestination> printers = new((int)returned);
                 for (int index = 0; index < returned; index++)
                 {
-                    string name = Marshal.PtrToStringUni(((PrinterInfo4*)data)[index].Name);
-                    printers.Add(new PrintDestination(name, string.Equals(name, defaultName, StringComparison.OrdinalIgnoreCase)));
+                    if (Marshal.PtrToStringUni(((PrinterInfo4*)data)[index].Name) is { Length: > 0 } name)
+                    {
+                        printers.Add(new PrintDestination(name, string.Equals(name, defaultName, StringComparison.OrdinalIgnoreCase)));
+                    }
                 }
                 if (defaultName != null && !printers.Any(printer => printer.IsDefault))
                 {
@@ -61,7 +62,7 @@ namespace SteelsCAM.Printing.Utils
             }
         }
 
-        internal static Selection GetSettings(PrintDestination printer, PrintPaper requestedPaper, PageOrientation? requestedOrientation, bool save)
+        internal static Selection GetSettings(PrintDestination printer, PrintPaper? requestedPaper, PageOrientation? requestedOrientation, bool save)
         {
             string path = Path.Combine(ApplicationPaths.PrintSettingsDirectory, printer.FullName.Replace('\\', '_') + "_printTicket.xml");
             Marshal.ThrowExceptionForHR(PTOpenProvider(printer.FullName, 1, out IntPtr provider));
@@ -75,7 +76,7 @@ namespace SteelsCAM.Printing.Utils
 
                 using WindowsPrintStream ticketStream = new(ticket);
                 using WindowsPrintStream capabilitiesStream = new();
-                Marshal.ThrowExceptionForHR(PTGetPrintCapabilities(provider, ticketStream.Value, capabilitiesStream.Value, IntPtr.Zero));
+                Marshal.ThrowExceptionForHR(PTGetPrintCapabilities(provider, ticketStream.Pointer, capabilitiesStream.Pointer, IntPtr.Zero));
 
                 XElement selected = ParseXml(ticket);
                 XElement capabilities = ParseXml(capabilitiesStream.ToArray());
@@ -103,12 +104,12 @@ namespace SteelsCAM.Printing.Utils
             using WindowsPrintStream baseTicket = new(ticket);
             using WindowsPrintStream deltaTicket = new(Encoding.UTF8.GetBytes(delta.ToString(SaveOptions.DisableFormatting)));
             using WindowsPrintStream result = new();
-            Marshal.ThrowExceptionForHR(PTMergeAndValidatePrintTicket(provider, baseTicket.Value, deltaTicket.Value,
-                JobTicketScope, result.Value, IntPtr.Zero));
+            Marshal.ThrowExceptionForHR(PTMergeAndValidatePrintTicket(provider, baseTicket.Pointer, deltaTicket.Pointer,
+                JobTicketScope, result.Pointer, IntPtr.Zero));
             return result.ToArray();
         }
 
-        private static XElement CreateDeltaTicket(PrintPaper paper, PageOrientation? orientation)
+        private static XElement CreateDeltaTicket(PrintPaper? paper, PageOrientation? orientation)
         {
             XElement delta = new(Framework + "PrintTicket", new XAttribute("version", "1"),
                 new XAttribute(XNamespace.Xmlns + "psf", Framework), new XAttribute(XNamespace.Xmlns + "psk", Keywords),
@@ -137,7 +138,7 @@ namespace SteelsCAM.Printing.Utils
 
         private static List<PrintPaper> GetPaperSizes(XElement capabilities)
         {
-            XElement media = FindNamed(capabilities, "Feature", "PageMediaSize");
+            XElement? media = FindNamed(capabilities, "Feature", "PageMediaSize");
             List<PrintPaper> papers = [];
             if (media == null)
             {
@@ -146,14 +147,14 @@ namespace SteelsCAM.Printing.Utils
 
             foreach (XElement option in media.Elements(Framework + "Option"))
             {
-                XName id = ReadName(option);
+                XName? id = ReadName(option);
                 Size size = GetPaperSize(option, capabilities);
                 if (id == null || id.Namespace == XNamespace.None || size.Width <= 0 || size.Height <= 0)
                 {
                     continue;
                 }
 
-                string label = FindNamed(option, "Property", "DisplayName")?.Element(Framework + "Value")?.Value;
+                string? label = FindNamed(option, "Property", "DisplayName")?.Element(Framework + "Value")?.Value;
                 papers.Add(new PrintPaper(id.ToString(), string.IsNullOrWhiteSpace(label) ? id.LocalName : label, size));
             }
             return papers;
@@ -161,14 +162,14 @@ namespace SteelsCAM.Printing.Utils
 
         private static PrintPaper GetSelectedPaper(XElement ticket, List<PrintPaper> papers)
         {
-            XElement option = FindNamed(ticket, "Feature", "PageMediaSize")?.Element(Framework + "Option");
-            XName id = ReadName(option);
+            XElement? option = FindNamed(ticket, "Feature", "PageMediaSize")?.Element(Framework + "Option");
+            XName? id = ReadName(option);
             Size size = GetPaperSize(option, ticket);
-            PrintPaper paper = papers.FirstOrDefault(candidate => candidate.Id == id?.ToString()
+            PrintPaper? paper = papers.FirstOrDefault(candidate => candidate.Id == id?.ToString()
                 && (size.Width <= 0 || size == candidate.PortraitSize));
             if (paper == null && size.Width > 0 && size.Height > 0)
             {
-                paper = new PrintPaper(string.Empty, id?.LocalName ?? LocalizedText.Get("PrintPreview.CustomPaper"), size);
+                paper = new PrintPaper(string.Empty, id?.LocalName ?? LocalizedText.GetRequired("PrintPreview.CustomPaper"), size);
                 papers.Add(paper);
             }
             if (paper != null)
@@ -184,7 +185,7 @@ namespace SteelsCAM.Printing.Utils
             return papers[0];
         }
 
-        private static Size GetPaperSize(XElement option, XElement root)
+        private static Size GetPaperSize(XElement? option, XElement root)
         {
             return new(
             ReadLength(FindNamed(option, "ScoredProperty", "MediaSizeWidth"), root),
@@ -193,15 +194,15 @@ namespace SteelsCAM.Printing.Utils
 
         private static PageOrientation GetOrientation(XElement ticket)
         {
-            XElement option = FindNamed(ticket, "Feature", "PageOrientation")?.Element(Framework + "Option");
+            XElement? option = FindNamed(ticket, "Feature", "PageOrientation")?.Element(Framework + "Option");
             return ReadName(option)?.LocalName is "Landscape" or "ReverseLandscape"
                 ? PageOrientation.Landscape : PageOrientation.Portrait;
         }
 
         private static Thickness GetMargins(XElement capabilities, Size page)
         {
-            XElement imageableSize = FindNamed(capabilities, "Property", "PageImageableSize");
-            XElement area = FindNamed(imageableSize, "Property", "ImageableArea");
+            XElement? imageableSize = FindNamed(capabilities, "Property", "PageImageableSize");
+            XElement? area = FindNamed(imageableSize, "Property", "ImageableArea");
             double width = ReadLength(FindNamed(area, "Property", "ExtentWidth"), capabilities);
             double height = ReadLength(FindNamed(area, "Property", "ExtentHeight"), capabilities);
             if (width <= 0 || height <= 0)
@@ -217,10 +218,10 @@ namespace SteelsCAM.Printing.Utils
                 ? new Thickness(left, top, right, bottom) : default;
         }
 
-        private static double ReadLength(XElement element, XElement root)
+        private static double ReadLength(XElement? element, XElement root)
         {
-            string value = element?.Element(Framework + "Value")?.Value;
-            XName parameter = ReadName(element?.Element(Framework + "ParameterRef"));
+            string? value = element?.Element(Framework + "Value")?.Value;
+            XName? parameter = ReadName(element?.Element(Framework + "ParameterRef"));
             if (parameter != null)
             {
                 value = root.Elements(Framework + "ParameterInit").FirstOrDefault(item => ReadName(item) == parameter)
@@ -231,20 +232,20 @@ namespace SteelsCAM.Printing.Utils
                 ? microns * DipsPerMicron : 0;
         }
 
-        private static XElement FindNamed(XElement parent, string kind, string name)
+        private static XElement? FindNamed(XElement? parent, string kind, string name)
         {
             return parent?.Elements(Framework + kind).FirstOrDefault(item => ReadName(item)?.LocalName == name);
         }
 
-        private static XName ReadName(XElement element)
+        private static XName? ReadName(XElement? element)
         {
-            string value = (string)element?.Attribute("name");
-            if (string.IsNullOrWhiteSpace(value))
+            string? value = (string?)element?.Attribute("name");
+            if (element is null || string.IsNullOrWhiteSpace(value))
             {
                 return null;
             }
 
-            int separator = value.IndexOf(':');
+            int separator = value.IndexOf(':', StringComparison.Ordinal);
             return separator < 0 ? XName.Get(value) : XName.Get(value[(separator + 1)..],
                 element.GetNamespaceOfPrefix(value[..separator])?.NamespaceName ?? string.Empty);
         }
@@ -293,7 +294,7 @@ namespace SteelsCAM.Printing.Utils
                     }
 
                     using WindowsPrintStream stream = new();
-                    Marshal.ThrowExceptionForHR(PTConvertDevModeToPrintTicket(provider, (uint)devModeSize, data, JobTicketScope, stream.Value));
+                    Marshal.ThrowExceptionForHR(PTConvertDevModeToPrintTicket(provider, (uint)devModeSize, data, JobTicketScope, stream.Pointer));
                     return stream.ToArray();
                 }
             }
@@ -303,7 +304,7 @@ namespace SteelsCAM.Printing.Utils
             }
         }
 
-        private static string GetOutputExtension(string name)
+        private static string? GetOutputExtension(string name)
         {
             if (!OpenPrinter(name, out IntPtr printer, IntPtr.Zero))
             {
@@ -326,13 +327,13 @@ namespace SteelsCAM.Printing.Utils
                     }
 
                     PrinterInfo2 info = *(PrinterInfo2*)data;
-                    string port = Marshal.PtrToStringUni(info.Port);
+                    string? port = Marshal.PtrToStringUni(info.Port);
                     if (port is not ("FILE:" or "PORTPROMPT:"))
                     {
                         return null;
                     }
 
-                    string driver = Marshal.PtrToStringUni(info.Driver);
+                    string? driver = Marshal.PtrToStringUni(info.Driver);
                     return string.Equals(driver, "Microsoft Print To PDF", StringComparison.OrdinalIgnoreCase) ? "pdf"
                         : driver?.Contains("XPS", StringComparison.OrdinalIgnoreCase) == true ? "xps" : "prn";
                 }
@@ -343,7 +344,7 @@ namespace SteelsCAM.Printing.Utils
             }
         }
 
-        private static string GetDefaultPrinterName()
+        private static string? GetDefaultPrinterName()
         {
             uint required = 0;
             if (!GetDefaultPrinter(null, ref required))
@@ -393,42 +394,53 @@ namespace SteelsCAM.Printing.Utils
             public IntPtr Driver;
         }
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("winspool.drv", EntryPoint = "EnumPrintersW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        private static partial bool EnumPrinters(uint flags, string name, uint level, byte* buffer, uint size, out uint required, out uint returned);
+        private static partial bool EnumPrinters(uint flags, string? name, uint level, byte* buffer, uint size, out uint required, out uint returned);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("winspool.drv", EntryPoint = "GetDefaultPrinterW", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static partial bool GetDefaultPrinter(char* name, ref uint length);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("winspool.drv", EntryPoint = "OpenPrinterW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static partial bool OpenPrinter(string name, out IntPtr printer, IntPtr defaults);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("winspool.drv", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static partial bool ClosePrinter(IntPtr printer);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("winspool.drv", EntryPoint = "GetPrinterW", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
         private static partial bool GetPrinter(IntPtr printer, uint level, byte* buffer, uint size, out uint required);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("winspool.drv", EntryPoint = "DocumentPropertiesW", StringMarshalling = StringMarshalling.Utf16, SetLastError = true)]
         private static partial int DocumentProperties(IntPtr window, IntPtr printer, string name, byte* output, IntPtr input, uint mode);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("prntvpt.dll", StringMarshalling = StringMarshalling.Utf16)]
         private static partial int PTOpenProvider(string name, uint version, out IntPtr provider);
 
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [LibraryImport("prntvpt.dll")]
         private static partial int PTCloseProvider(IntPtr provider);
 
-        [DllImport("prntvpt.dll", ExactSpelling = true)]
-        private static extern int PTConvertDevModeToPrintTicket(IntPtr provider, uint size, byte* devMode, int scope, IStream ticket);
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [LibraryImport("prntvpt.dll")]
+        private static partial int PTConvertDevModeToPrintTicket(IntPtr provider, uint size, byte* devMode, int scope, nint ticket);
 
-        [DllImport("prntvpt.dll", ExactSpelling = true)]
-        private static extern int PTGetPrintCapabilities(IntPtr provider, IStream ticket, IStream capabilities, IntPtr error);
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [LibraryImport("prntvpt.dll")]
+        private static partial int PTGetPrintCapabilities(IntPtr provider, nint ticket, nint capabilities, IntPtr error);
 
-        [DllImport("prntvpt.dll", ExactSpelling = true)]
-        private static extern int PTMergeAndValidatePrintTicket(IntPtr provider, IStream ticket, IStream delta, int scope, IStream result, IntPtr error);
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [LibraryImport("prntvpt.dll")]
+        private static partial int PTMergeAndValidatePrintTicket(IntPtr provider, nint ticket, nint delta, int scope, nint result, IntPtr error);
     }
 }

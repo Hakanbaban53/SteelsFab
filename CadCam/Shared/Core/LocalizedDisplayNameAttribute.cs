@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                ResourceManager resourceManager = Property.ResourceManager;
+                ResourceManager resourceManager = DrawingPropertyText.ResourceManager;
                 return resourceManager.GetString(string_0, Thread.CurrentThread.CurrentUICulture) + string_1;
             }
         }

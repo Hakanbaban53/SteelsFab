@@ -7,7 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
 using SteelsCAM.CadCam.DrawingDialogs;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.Simulator.Visuals;
 using AvaloniaThumb = Avalonia.Controls.Primitives.Thumb;
 using SceneBrush = Avalonia.Media.SolidColorBrush;

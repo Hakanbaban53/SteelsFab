@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam
         }
 
         public static void ApplySessionValues(string legacyPath, Configuration value, Configuration defaults, Action apply,
-            Configuration savedValue = null)
+            Configuration? savedValue = null)
         {
             string path = OverridePath(legacyPath);
             Dictionary<string, byte[]> before = [];
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam
 
             Dictionary<string, byte[]> view = new(snapshot.View);
             Dictionary<string, byte[]> durable = new(snapshot.Durable);
-            Snapshot saved = null;
+            Snapshot? saved = null;
             if (savedValue != null)
             {
                 _ = TryGetSnapshot(savedValue, path, out saved);
@@ -165,7 +165,7 @@ namespace SteelsCAM.CadCam
         private static T ReadLegacyConfiguration<T>(string path) where T : class
         {
             using FileStream input = AtomicUserFile.OpenRead(path);
-            return input.ReadByte() is not 'P' or not 'B'
+            return !ProtobufDrawingFile.ReadHeader(input)
                 ? throw new InvalidDataException($"Unsupported legacy settings format in '{path}'.")
                 : Serializer.Deserialize<T>(input);
         }
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam
 
         private static void ApplyChange(Dictionary<string, byte[]> target, Dictionary<string, byte[]> values, string key)
         {
-            if (values.TryGetValue(key, out byte[] bytes))
+            if (values.TryGetValue(key, out byte[]? bytes))
             {
                 target[key] = bytes;
             }
@@ -196,7 +196,7 @@ namespace SteelsCAM.CadCam
         private static bool TryGetSnapshot(object value, string path, out Snapshot snapshot)
         {
             snapshot = null;
-            return snapshots.TryGetValue(value, out ConcurrentDictionary<string, Snapshot> profiles) && profiles.TryGetValue(path, out snapshot);
+            return snapshots.TryGetValue(value, out ConcurrentDictionary<string, Snapshot>? profiles) && profiles.TryGetValue(path, out snapshot);
         }
 
         private static void Remember(object value, string path, Snapshot snapshot)
@@ -204,7 +204,7 @@ namespace SteelsCAM.CadCam
             snapshots.GetValue(value, _ => new ConcurrentDictionary<string, Snapshot>(pathComparer))[path] = snapshot;
         }
 
-        private sealed class Snapshot(Dictionary<string, byte[]> durable, Dictionary<string, byte[]> view = null)
+        private sealed class Snapshot(Dictionary<string, byte[]> durable, Dictionary<string, byte[]>? view = null)
         {
             public Dictionary<string, byte[]> Durable { get; } = durable;
             public Dictionary<string, byte[]> View { get; } = view ?? durable;
@@ -277,7 +277,7 @@ namespace SteelsCAM.CadCam
                     throw new InvalidDataException($"Invalid setting '{path[index]}'.");
                 }
 
-                SettingMember member = GetMembers(target.GetType()).FirstOrDefault(m => m.Tag == tag);
+                SettingMember? member = GetMembers(target.GetType()).FirstOrDefault(m => m.Tag == tag);
                 if (member == null)
                 {
                     return;
@@ -309,11 +309,11 @@ namespace SteelsCAM.CadCam
 
         private static bool SameValue(Dictionary<string, byte[]> left, Dictionary<string, byte[]> right, string key)
         {
-            bool present = left.TryGetValue(key, out byte[] leftBytes);
-            return present == right.TryGetValue(key, out byte[] rightBytes) && (!present || EqualBytes(leftBytes, rightBytes));
+            bool present = left.TryGetValue(key, out byte[]? leftBytes);
+            return present == right.TryGetValue(key, out byte[]? rightBytes) && (!present || EqualBytes(leftBytes, rightBytes));
         }
 
-        private static byte[] Encode(Type type, object value)
+        private static byte[]? Encode(Type type, object value)
         {
             if (value == null)
             {
@@ -321,13 +321,13 @@ namespace SteelsCAM.CadCam
             }
 
             using MemoryStream output = new();
-            ISettingValue holder = (ISettingValue)Activator.CreateInstance(typeof(SettingValue<>).MakeGenericType(type));
+            ISettingValue? holder = (ISettingValue?)Activator.CreateInstance(typeof(SettingValue<>).MakeGenericType(type));
             holder.Value = value;
             Serializer.NonGeneric.Serialize(output, holder);
             return output.ToArray();
         }
 
-        private static object Decode(Type type, byte[] bytes)
+        private static object? Decode(Type type, byte[] bytes)
         {
             if (bytes == null)
             {

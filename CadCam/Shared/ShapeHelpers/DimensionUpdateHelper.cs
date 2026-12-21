@@ -89,16 +89,19 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         [Obsolete("Not in use now", true)]
         public static void MapOriginalCloneObject(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list1, IDrawObject idrawObject0, IDrawObject idrawObject1)
         {
+            ArgumentNullException.ThrowIfNull(list1);
             if (list1.Count == 0)
             {
                 return;
             }
-            Class1254 @class = list_0.FirstOrDefault(class1254_0 => class1254_0.String_0 == idrawObject0.Id);
+            Class1254? @class = list_0.FirstOrDefault(class1254_0 => class1254_0.String_0 == idrawObject0.Id);
             if (@class != null)
             {
+                ArgumentNullException.ThrowIfNull(idrawObject1);
                 @class.String_1 = idrawObject1.Id;
                 return;
             }
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             List<DimensionTool> list = [.. wpfcommonCanvas0.DataModel.InactiveLayer.Objects.Where(drawObject => drawObject.ObjectType == CommonEnums.eShape.Dimension).Cast<DimensionTool>()];
             if (list == null || list.Count == 0)
             {
@@ -112,6 +115,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Count > 1)
                 {
+                    ArgumentNullException.ThrowIfNull(idrawObject0);
                     if (dimensionTool_0.DimensionParam.AssociatedIDrawObjects.First() == idrawObject0.Id)
                     {
                         if (list1.Exists(drawObject => drawObject.Id == dimensionTool_0.DimensionParam.AssociatedIDrawObjects.Last()))
@@ -149,7 +153,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static void MapOriginalCloneObject(List<IDrawObject> list1, List<IDrawObject> list2)
+        public static void MapOriginalCloneObject(IReadOnlyList<IDrawObject> list1, IReadOnlyList<IDrawObject> list2)
         {
             for (int i = 0; i < list1.Count; i++)
             {
@@ -163,7 +167,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static void UpdateCloneObjectsInMapping(List<IDrawObject> list1)
+        public static void UpdateCloneObjectsInMapping(IReadOnlyList<IDrawObject> list1)
         {
             for (int i = 0; i < list_0.Count; i++)
             {
@@ -171,12 +175,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static void UpdateAssociatedDrawingObjectIds(DataModel dataModel0, List<IDrawObject> list1)
+        public static void UpdateAssociatedDrawingObjectIds(DataModel dataModel0, IReadOnlyList<IDrawObject> list1)
         {
             if (list1 == null || list1.Count == 0 || list_0.Count == 0)
             {
                 return;
             }
+            ArgumentNullException.ThrowIfNull(dataModel0);
             List<DimensionTool> list = [.. dataModel0.InactiveLayer.Objects.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Dimension).Cast<DimensionTool>()];
             if (list == null || list.Count == 0)
             {
@@ -217,7 +222,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     continue;
                 }
-                CAMShapeTool cAMShapeTool = item as CAMShapeTool;
+                CAMShapeTool? cAMShapeTool = item as CAMShapeTool;
                 foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
                 {
                     list.Add(drawingObject);
@@ -235,11 +240,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsAnyDimensionExistOnCanvas(CommonCanvas wpfcommonCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             return wpfcommonCanvas0.DataModel.InactiveLayer.Objects.Any();
         }
 
         public static bool IsAnyDimensionExistOnCanvas(ICanvasLayer icanvasLayer0)
         {
+            ArgumentNullException.ThrowIfNull(icanvasLayer0);
             return icanvasLayer0.Objects.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Dimension);
         }
 

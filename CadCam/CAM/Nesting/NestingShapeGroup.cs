@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting
     {
         private double double_0;
 
-        public bool IsPairCreated;
+        public bool IsPairCreated { get; set; }
         [CompilerGenerated]
         private SizeF sizeF_0;
 

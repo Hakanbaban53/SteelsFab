@@ -29,23 +29,23 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new AlignDimensionTool(AlignDimensionParameter.CloneParameter() as AlignDimensionParameter);
+            return new AlignDimensionTool((AlignDimensionParameter)AlignDimensionParameter.CloneParameter());
         }
 
         public override string GetInfoAsString()
         {
             StringBuilder stringBuilder = new();
-            _ = stringBuilder.Append($"{DimensionType}: ");
+            _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $"{DimensionType}: ");
             if (!AlignDimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 DimensionOwnerDetail dimensionOwnerDetail = AlignDimensionParameter.DimensionOwnerDetails.First();
                 _ = dimensionOwnerDetail.Points.IsNullOrEmpty();
                 UnitPoint roundToThreePrecisionUnitPoint = PointHelper.GetRoundToThreePrecisionUnitPoint(AlignDimensionParameter.Step1point);
                 UnitPoint roundToThreePrecisionUnitPoint2 = PointHelper.GetRoundToThreePrecisionUnitPoint(AlignDimensionParameter.Step2point);
-                _ = stringBuilder.Append($" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
-                _ = stringBuilder.Append($" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
+                _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
+                _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
             }
-            _ = stringBuilder.Append($" Dimension Value= {AlignDimensionParameter.DimensionText}");
+            _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Dimension Value= {AlignDimensionParameter.DimensionText}");
             return stringBuilder.ToString();
         }
 
@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            AlignDimensionParameter alignDimensionParameter = DimensionParameter as AlignDimensionParameter;
+            AlignDimensionParameter? alignDimensionParameter = DimensionParameter as AlignDimensionParameter;
             UnitPoint unitPoint = UnitPoint.Empty;
             UnitPoint unitPoint2 = UnitPoint.Empty;
             UnitPoint unitPoint3 = UnitPoint.Empty;
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam
             {
                 if (DimensionParameter.DimensionOwnerDetails.Count == 1)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
                     if (dimensionOwnerDetail == null || dimensionOwnerDetail.Points.IsNullOrEmpty())
                     {
                         return null;
@@ -108,12 +108,12 @@ namespace SteelsCAM.CadCam
                 }
                 else if (DimensionParameter.DimensionOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail2 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
                     if (dimensionOwnerDetail2 == null || dimensionOwnerDetail2.Points.IsNullOrEmpty())
                     {
                         return null;
                     }
-                    DimensionOwnerDetail dimensionOwnerDetail3 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
                     if (dimensionOwnerDetail3 == null || dimensionOwnerDetail3.Points.IsNullOrEmpty())
                     {
                         return null;
@@ -142,7 +142,7 @@ namespace SteelsCAM.CadCam
             {
                 if (DimensionParameter.DimensionOwnerDetails.Count == 1)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail4 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail4 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
                     if (dimensionOwnerDetail4 == null || dimensionOwnerDetail4.Points.IsNullOrEmpty())
                     {
                         return null;
@@ -152,12 +152,12 @@ namespace SteelsCAM.CadCam
                 }
                 else if (DimensionParameter.DimensionOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail5 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
                     if (dimensionOwnerDetail5 == null || dimensionOwnerDetail5.Points.IsNullOrEmpty())
                     {
                         return null;
                     }
-                    DimensionOwnerDetail dimensionOwnerDetail6 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail6 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
                     if (dimensionOwnerDetail6 == null || dimensionOwnerDetail6.Points.IsNullOrEmpty())
                     {
                         return null;
@@ -178,10 +178,10 @@ namespace SteelsCAM.CadCam
                 alignedDimension2.SetDxfStep(3, new Vector3(alignDimensionParameter.Step3point.XWhole, alignDimensionParameter.Step3point.YWhole, 0.0));
                 return alignedDimension2;
             }
-            DimensionOwnerDetail dimensionOwnerDetail7 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail7 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail7 != null && !dimensionOwnerDetail7.Points.IsNullOrEmpty())
             {
-                DimensionOwnerDetail dimensionOwnerDetail8 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
+                DimensionOwnerDetail? dimensionOwnerDetail8 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
                 if (dimensionOwnerDetail8 != null && !dimensionOwnerDetail8.Points.IsNullOrEmpty())
                 {
                     unitPoint = dimensionOwnerDetail7.Points.First();

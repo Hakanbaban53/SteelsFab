@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam.Command
     public abstract class GenerateFileBaseCommand : BaseCommand
     {
 
-        private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string> func_0;
+        private Func<CamCanvas, CommonEnums.FileExtension, SheetInfo, string>? func_0;
 
         [field: CompilerGenerated]
         public string ExportDirectory
@@ -62,11 +62,12 @@ namespace SteelsCAM.CadCam.Command
             string empty = string.Empty;
             if (wpfcamCanvas0.ConfigurationSettings.PdfExportSettings.IsAddNumberCounterForFileName && func_0 != null)
             {
-                empty = Path.Combine(ExportDirectory, string.Format("{0}.{1}", method_0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, string3, int1, bool4), string4.Trim(".".ToCharArray())));
+                ArgumentNullException.ThrowIfNull(string4);
+                empty = Path.Combine(ExportDirectory, string.Format(CultureInfo.CurrentCulture, "{0}.{1}", method_0(wpfcamCanvas0.ConfigurationSettings.PdfExportSettings, string3, int1, bool4), string4.Trim(".".ToCharArray())));
             }
             else if (int1 == 0)
             {
-                empty = Path.Combine(ExportDirectory, string.Format("{0}.{1}", string3, string4.Trim(".".ToCharArray())));
+                empty = Path.Combine(ExportDirectory, string.Format(CultureInfo.CurrentCulture, "{0}.{1}", string3, string4.Trim(".".ToCharArray())));
             }
             else
             {
@@ -113,6 +114,7 @@ namespace SteelsCAM.CadCam.Command
 
         protected static void UpdateFileCounterV7(string string3, int int1, Configuration configuration0, bool bool4)
         {
+            ArgumentNullException.ThrowIfNull(configuration0);
             PdfExportSettings pdfExportSettings = configuration0.PdfExportSettings;
             if (pdfExportSettings.IsAddNumberCounterForFileName)
             {

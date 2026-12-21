@@ -21,6 +21,10 @@ namespace SteelsCAM.CadCam.Command
                     case CommandEnums.CommandSenderType.MouseUp:
                         method_2();
                         break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
+                        break;
                 }
                 CurrentCanvas.DoInvalidate();
             }

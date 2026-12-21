@@ -17,8 +17,8 @@ namespace DXFLibrary
             set;
         }
 
-        internal UnitPoint BasePoint => new(Convert.ToDouble(method_10(10).data), Convert.ToDouble(method_10(20).data));
-        internal double Elevation => Convert.ToDouble(method_10(30).data);
+        internal UnitPoint BasePoint => new(Convert.ToDouble(method_10(10).data, CultureInfo.InvariantCulture), Convert.ToDouble(method_10(20).data, CultureInfo.InvariantCulture));
+        internal double Elevation => Convert.ToDouble(method_10(30).data, CultureInfo.InvariantCulture);
 
         public Block()
         {
@@ -76,6 +76,7 @@ namespace DXFLibrary
         public static Block ReadBlock(Block block, Reader reader)
         {
             block = new Block();
+            ArgumentNullException.ThrowIfNull(reader);
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
@@ -95,7 +96,7 @@ namespace DXFLibrary
                     case "10":
                     case "20":
                     case "30":
-                        int code = int.Parse(reader.CurrentLineString);
+                        int code = int.Parse(reader.CurrentLineString, CultureInfo.InvariantCulture);
                         block.AddReplace(code, reader.ReadFiniteCoordinate("BLOCK", value));
                         break;
                 }

@@ -13,9 +13,9 @@ namespace SteelsCAM.CadCam.Command
 
         private UnitPoint unitPoint_3;
 
-        private IDrawObject idrawObject_0;
+        private IDrawObject? idrawObject_0;
 
-        private IDrawObject idrawObject_1;
+        private IDrawObject? idrawObject_1;
 
         public AlignDimensionCommand()
         {
@@ -74,6 +74,12 @@ namespace SteelsCAM.CadCam.Command
                     empty = string.Empty;
                     string_ = string.Empty;
                     break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
@@ -89,6 +95,11 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                         method_4(unitPoint_4);
+                        break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseDown:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
                         break;
                 }
                 ShowCommandStatus();
@@ -117,6 +128,13 @@ namespace SteelsCAM.CadCam.Command
                         CompleteDimensionTool(CurrentCanvas);
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
                         break;
+                    case CommandEnums.CommandStatusExtended.None:
+                    case CommandEnums.CommandStatusExtended.Select:
+                    case CommandEnums.CommandStatusExtended.OperationFailed:
+                    case CommandEnums.CommandStatusExtended.EditProperty:
+                    case CommandEnums.CommandStatusExtended.Step4:
+                    default:
+                        break;
                 }
             }
             else
@@ -131,6 +149,13 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
                         method_7(unitPoint_4);
+                        break;
+                    case CommandEnums.CommandStatusExtended.None:
+                    case CommandEnums.CommandStatusExtended.Select:
+                    case CommandEnums.CommandStatusExtended.OperationFailed:
+                    case CommandEnums.CommandStatusExtended.EditProperty:
+                    case CommandEnums.CommandStatusExtended.Step4:
+                    default:
                         break;
                 }
             }
@@ -352,7 +377,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static void method_14(CompositeDimensionTool dimensionToolV7_1, UnitPoint unitPoint_4, UnitPoint unitPoint_5, UnitPoint unitPoint_6)
         {
-            AlignDimensionParameter alignDimensionParameter = dimensionToolV7_1.ShapeParam as AlignDimensionParameter;
+            AlignDimensionParameter? alignDimensionParameter = dimensionToolV7_1.ShapeParam as AlignDimensionParameter;
             alignDimensionParameter.Step1point = unitPoint_4;
             alignDimensionParameter.Step2point = unitPoint_5;
             alignDimensionParameter.Step3point = unitPoint_6;

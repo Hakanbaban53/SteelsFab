@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         private static IEnumerable<(IDrawObject Shape, string Layer)> Enumerate(IEnumerable<IDrawObject> shapes,
-            string inheritedLayer = null)
+            string? inheritedLayer = null)
         {
             foreach (IDrawObject shape in shapes)
             {
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
                     continue;
                 }
 
-                string layer = shape.DxfLayerName ?? inheritedLayer;
+                string? layer = shape.DxfLayerName ?? inheritedLayer;
                 yield return (shape, layer);
                 IEnumerable<IDrawObject> children = shape switch
                 {

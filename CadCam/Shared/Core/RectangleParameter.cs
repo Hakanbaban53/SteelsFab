@@ -26,16 +26,12 @@ namespace SteelsCAM.CadCam
                 if (mEndPoint.YWhole < mStartPoint.YWhole)
                 {
                     (mStartPoint, mEndPoint) = (mEndPoint, mStartPoint);
-                    unitPoint = mSecondPoint;
-                    mSecondPoint = mFirstPoint;
-                    mFirstPoint = unitPoint;
+                    (mFirstPoint, mSecondPoint) = (mSecondPoint, mFirstPoint);
                 }
                 if (mStartPoint.XWhole > mFirstPoint.XWhole)
                 {
                     (mStartPoint, mFirstPoint) = (mFirstPoint, mStartPoint);
-                    unitPoint2 = mSecondPoint;
-                    mSecondPoint = mEndPoint;
-                    mEndPoint = unitPoint2;
+                    (mEndPoint, mSecondPoint) = (mSecondPoint, mEndPoint);
                 }
                 mEndPoint = new UnitPoint(mEndPoint.XWhole, mStartPoint.YWhole + _browsableHeight);
                 mFirstPoint = new UnitPoint(mEndPoint.XWhole, mStartPoint.YWhole);
@@ -64,16 +60,12 @@ namespace SteelsCAM.CadCam
                 if (mEndPoint.YWhole < mStartPoint.YWhole)
                 {
                     (mStartPoint, mEndPoint) = (mEndPoint, mStartPoint);
-                    unitPoint = mSecondPoint;
-                    mSecondPoint = mFirstPoint;
-                    mFirstPoint = unitPoint;
+                    (mFirstPoint, mSecondPoint) = (mSecondPoint, mFirstPoint);
                 }
                 if (mStartPoint.XWhole > mFirstPoint.XWhole)
                 {
                     (mStartPoint, mFirstPoint) = (mFirstPoint, mStartPoint);
-                    unitPoint2 = mSecondPoint;
-                    mSecondPoint = mEndPoint;
-                    mEndPoint = unitPoint2;
+                    (mEndPoint, mSecondPoint) = (mSecondPoint, mEndPoint);
                 }
                 mEndPoint = new UnitPoint(mStartPoint.XWhole + _browsableWidth, mEndPoint.YWhole);
                 mFirstPoint = new UnitPoint(mEndPoint.XWhole, mStartPoint.YWhole);

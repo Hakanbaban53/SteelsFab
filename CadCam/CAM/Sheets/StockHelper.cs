@@ -91,6 +91,7 @@ namespace SteelsCAM.CadCam
 
         public static List<UsedPortionTool> CreateUsedPortionTools(StockUsedSheetInfo stockUsedSheetInfo0)
         {
+            ArgumentNullException.ThrowIfNull(stockUsedSheetInfo0);
             List<UsedPortionTool> usedPortionTools = stockUsedSheetInfo0.UsedPortionInfo.GetUsedPortionTools();
             return usedPortionTools != null && usedPortionTools.Count != 0 ? usedPortionTools : usedPortionTools;
         }
@@ -110,7 +111,7 @@ namespace SteelsCAM.CadCam
             return StockUsedPortionInfo.CreateNew(list1, list0);
         }
 
-        private static List<IDrawObject> smethod_2(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0)
+        private static List<IDrawObject>? Smethod2(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0)
         {
             if (list_0 != null && closeShapeTool_0 != null)
             {
@@ -141,7 +142,6 @@ namespace SteelsCAM.CadCam
             };
             StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
             Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
-            _ = MachineMasterDataProvider.GetMachineMasterDataProvider();
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
             int machineId = configurationSettings.MachineId;
             if (machineId <= 0)
@@ -153,14 +153,14 @@ namespace SteelsCAM.CadCam
                 stockUsedSheetInfo2.MachineName = value;
             }
             stockUsedSheetInfo2.MachineId = machineId;
-            MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
+            MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
             Dictionary<int, string> materialMasterByMachineId = materialMasterDataProvider.GetMaterialMasterByMachineId(machineId);
             if (materialMasterByMachineId.TryGetValue(configurationSettings.MaterialId, out string? value1))
             {
                 stockUsedSheetInfo2.MaterialName = value1;
             }
             stockUsedSheetInfo2.MaterialId = configurationSettings.MaterialId;
-            MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
+            MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
             Dictionary<int, double> materialThicknessValue = materialThicknessDataProvider.GetMaterialThicknessValue(configurationSettings.MaterialThicknessId);
             if (materialThicknessValue.Count > 0)
             {
@@ -192,21 +192,20 @@ namespace SteelsCAM.CadCam
                 MeasurementUnit = wpfcamCanvas_0.ConfigurationSettings.MeasurementUnit
             };
             StockUsedSheetInfo stockUsedSheetInfo2 = stockUsedSheetInfo;
-            _ = MachineMasterDataProvider.GetMachineMasterDataProvider();
             Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
             if (machineMastersMachineNames.TryGetValue(stockSheetInfo_0.MachineId, out string? value))
             {
                 stockUsedSheetInfo2.MachineName = value;
             }
             stockUsedSheetInfo2.MachineId = stockSheetInfo_0.MachineId;
-            MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
+            MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
             Dictionary<int, string> materialMasterByMachineId = materialMasterDataProvider.GetMaterialMasterByMachineId(stockSheetInfo_0.MachineId);
             if (materialMasterByMachineId.TryGetValue(stockSheetInfo_0.MaterialId, out string? value1))
             {
                 stockUsedSheetInfo2.MaterialName = value1;
             }
             stockUsedSheetInfo2.MaterialId = stockSheetInfo_0.MaterialId;
-            MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
+            MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
             Dictionary<int, double> materialThicknessValue = materialThicknessDataProvider.GetMaterialThicknessValue(stockSheetInfo_0.MaterialThicknessId);
             if (materialThicknessValue.Count > 0)
             {
@@ -335,7 +334,7 @@ namespace SteelsCAM.CadCam
             : "SHEET_QUANTITY_IS_NOT_DEDUCTED_FROM_STOCK_MANAGEMENT");
         }
 
-        internal static DummyUsedSheetInfo smethod_7(CamCanvas wpfcamCanvas_0)
+        internal static DummyUsedSheetInfo? smethod_7(CamCanvas wpfcamCanvas_0)
         {
             if (wpfcamCanvas_0.DataModel.ActiveDrawingObjects.Count == 0)
             {
@@ -346,7 +345,7 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             List<UsedPortionTool> list = [.. from usedPortionTool_0 in wpfcamCanvas_0.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()
-                                          select usedPortionTool_0.Clone() as UsedPortionTool];
+                                          select (UsedPortionTool)usedPortionTool_0.Clone()];
             List<RemnantHelper.Class2260> list_0 = RemnantHelper.smethod_19(wpfcamCanvas_0.CanvasRect, [.. wpfcamCanvas_0.GetCamShapes()], wpfcamCanvas_0.RemnantShapes, list);
             if (list_0 != null && list_0.Count != 0)
             {
@@ -356,7 +355,7 @@ namespace SteelsCAM.CadCam
                 for (int num = 0; num < list_0.Count; num++)
                 {
                     RemnantHelper.Class2260 @class = list_0[num];
-                    List<RemnantHelper.Class2260> list4 = smethod_8(@class, list_0);
+                    List<RemnantHelper.Class2260> list4 = Smethod8(@class, list_0);
                     List<CloseShapeTool> list_2 = @class.List_0;
                     CloseShapeTool closeShapeTool_ = @class.CloseShapeTool_0;
                     if (list_2 == null || closeShapeTool_ == null)
@@ -365,7 +364,7 @@ namespace SteelsCAM.CadCam
                     }
                     RectangleF boundingBox = closeShapeTool_.BoundingBox;
                     List<UsedPortionTool> list5 = [];
-                    List<UsedPortionTool> list6 = smethod_10(list_2, list_1);
+                    List<UsedPortionTool> list6 = Smethod10(list_2, list_1);
                     if (list6 != null)
                     {
                         list5.AddRange(list6);
@@ -404,7 +403,7 @@ namespace SteelsCAM.CadCam
                         stockUsedSheetInfo2.RemnantMarkingTexts.Add(item);
                     }
                 }
-                StockUsedSheetInfo oldStockUsedSheetInfo = null;
+                StockUsedSheetInfo? oldStockUsedSheetInfo = null;
                 if (list != null && list.Count > 0)
                 {
                     using SKPath remaining = ShapeClippingHelper.Rectangle(new Avalonia.Rect(0, -wpfcamCanvas_0.Height,
@@ -500,7 +499,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static List<RemnantHelper.Class2260> smethod_8(RemnantHelper.Class2260 class2260_0, List<RemnantHelper.Class2260> list_0)
+        private static List<RemnantHelper.Class2260>? Smethod8(RemnantHelper.Class2260 class2260_0, List<RemnantHelper.Class2260> list_0)
         {
             if (class2260_0 != null && list_0 != null && list_0.Count != 0 && list_0.Count != 1)
             {
@@ -523,7 +522,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        internal static List<UsedPortionTool> smethod_10(List<CloseShapeTool> list_0, List<IDrawObject> list_1)
+        internal static List<UsedPortionTool>? Smethod10(List<CloseShapeTool> list_0, List<IDrawObject> list_1)
         {
             List<UsedPortionTool> list = [];
             double num = 1.0 * CommonConstants.MMScan;
@@ -543,7 +542,7 @@ namespace SteelsCAM.CadCam
             {
                 UsedPortionTool usedPortionTool = new();
                 usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = item;
-                List<IDrawObject> list2 = smethod_2(list_1, item);
+                List<IDrawObject> list2 = Smethod2(list_1, item);
                 if (list2 != null)
                 {
                     usedPortionTool.UsedIDrawObjs.AddRange(list2);

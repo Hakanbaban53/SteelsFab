@@ -7,19 +7,26 @@ using SteelsCAM.Printing.Views;
 
 namespace SteelsCAM.Printing.Utils
 {
+    /// <summary>Creates print previews for Avalonia drawings.</summary>
     public static class PrintControlFactory
     {
-        public static Window Create(Drawing drawing, Size size, Func<Window, string, string> selectOutputFile)
+        /// <summary>Creates a print preview window and uses the supplied file selector for file printers.</summary>
+        public static Window Create(Drawing drawing, Size size, Func<Window, string, string?> selectOutputFile)
         {
+            ArgumentNullException.ThrowIfNull(drawing);
+
             return CreateViewModel(drawing, size, selectOutputFile).CreatePrintPreviewWindow();
         }
 
+        /// <summary>Creates an embeddable print preview for a drawing and its bounds.</summary>
         public static PrintControlView CreatePreview(Drawing drawing, Size size)
         {
+            ArgumentNullException.ThrowIfNull(drawing);
+
             return CreateViewModel(drawing, size, null).CreatePreview();
         }
 
-        private static PrintControlViewModel CreateViewModel(Drawing drawing, Size size, Func<Window, string, string> selectOutputFile)
+        private static PrintControlViewModel CreateViewModel(Drawing drawing, Size size, Func<Window, string, string?>? selectOutputFile)
         {
             return new(new PrintControlView())
             {

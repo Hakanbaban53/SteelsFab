@@ -16,8 +16,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly CopyAsArrayByOptionCadInputParam inputParameters;
 
         internal bool Accepted { get; private set; }
-        internal string Title => (string)Resources["Title"];
-        internal event Action Finished;
+        internal string Title => (string?)Resources["Title"];
+        internal event Action? Finished;
 
         public CopyArrayInput() : this(new CopyAsArrayByOptionCadInputParam())
         {
@@ -78,8 +78,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         internal void UpdatePickedCenter()
         {
             Accepted = false;
-            txtCenterPointX.Text = inputParameters.CenterPointX.ToString();
-            txtCenterPointY.Text = inputParameters.CenterPointY.ToString();
+            txtCenterPointX.Text = inputParameters.CenterPointX.ToString(CultureInfo.CurrentCulture);
+            txtCenterPointY.Text = inputParameters.CenterPointY.ToString(CultureInfo.CurrentCulture);
         }
 
         private void LoadParameters()
@@ -87,13 +87,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             radioAsRectangularArray.IsChecked = inputParameters.IsRectangularArray;
             radioAsPolarArray.IsChecked = !inputParameters.IsRectangularArray;
             chkOrientElementsAboutAxis.IsChecked = inputParameters.IsOrientElementsAboutAxis;
-            txtRowQuantity.Text = inputParameters.RowPartsQty.ToString();
-            txtColumnQuantity.Text = inputParameters.ColumnPartsQty.ToString();
-            txtHorizontalDistance.Text = inputParameters.HorizontalDistanceBetweenParts.ToString();
-            txtVerticalDistance.Text = inputParameters.VerticalDistanceBetweenParts.ToString();
-            txtPartQuantity.Text = inputParameters.PartsQty.ToString();
-            txtCenterPointX.Text = inputParameters.CenterPointX.ToString();
-            txtCenterPointY.Text = inputParameters.CenterPointY.ToString();
+            txtRowQuantity.Text = inputParameters.RowPartsQty.ToString(CultureInfo.CurrentCulture);
+            txtColumnQuantity.Text = inputParameters.ColumnPartsQty.ToString(CultureInfo.CurrentCulture);
+            txtHorizontalDistance.Text = inputParameters.HorizontalDistanceBetweenParts.ToString(CultureInfo.CurrentCulture);
+            txtVerticalDistance.Text = inputParameters.VerticalDistanceBetweenParts.ToString(CultureInfo.CurrentCulture);
+            txtPartQuantity.Text = inputParameters.PartsQty.ToString(CultureInfo.CurrentCulture);
+            txtCenterPointX.Text = inputParameters.CenterPointX.ToString(CultureInfo.CurrentCulture);
+            txtCenterPointY.Text = inputParameters.CenterPointY.ToString(CultureInfo.CurrentCulture);
             UpdateFields();
         }
 
@@ -192,7 +192,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return field == txtRowQuantity || field == txtColumnQuantity || field == txtPartQuantity;
         }
 
-        private void NumericField_TextInput(object sender, TextInputEventArgs e)
+        private void NumericField_TextInput(object? sender, TextInputEventArgs e)
         {
             if (sender is not TextBox field || string.IsNullOrEmpty(e.Text))
             {

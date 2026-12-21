@@ -7,6 +7,8 @@ namespace SteelsCAM.Tests
 {
     public sealed class ApplicationArgumentsTests
     {
+        private static readonly string[] ExpectedUninstallArguments = ["/x", "{01234567-89AB-CDEF-0123-456789ABCDEF}"];
+
         [Fact]
         public void DesktopRecognizesDrawingVerificationAndLegacyUninstall()
         {
@@ -19,7 +21,7 @@ namespace SteelsCAM.Tests
             Assert.EndsWith("activated.dxf", DesktopArguments.Parse([drawing], activation).DrawingPath);
 
             DesktopArguments uninstall = DesktopArguments.Parse(["/U={01234567-89AB-CDEF-0123-456789ABCDEF}"], null);
-            Assert.Equal(new[] { "/x", "{01234567-89AB-CDEF-0123-456789ABCDEF}" }, uninstall.CreateUninstallStartInfo().ArgumentList);
+            Assert.Equal(ExpectedUninstallArguments, uninstall.CreateUninstallStartInfo().ArgumentList);
             Assert.Null(DesktopArguments.Parse(["/u="], null).UninstallProduct);
         }
 

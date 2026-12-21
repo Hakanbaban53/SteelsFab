@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return [];
             }
 
-            int separator = Math.Max(text.LastIndexOf(Path.DirectorySeparatorChar), text.LastIndexOf(Path.AltDirectorySeparatorChar));
+            int separator = Math.Max(text.LastIndexOf(Path.DirectorySeparatorChar, StringComparison.Ordinal), text.LastIndexOf(Path.AltDirectorySeparatorChar, StringComparison.Ordinal));
             if (separator < 0)
             {
                 return [];
@@ -30,7 +30,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             try
             {
                 return [.. new DirectoryInfo(directory).EnumerateDirectories()
-                    .Where(folder => !folder.Name.StartsWith('.')
+                    .Where(folder => !folder.Name.StartsWith('.', StringComparison.Ordinal)
                         && folder.Name.StartsWith(prefix, PathComparison)
                         && (folder.Attributes & FileAttributes.Hidden) == 0)
                     .Select(folder => directory + folder.Name)];

@@ -49,6 +49,7 @@ namespace SteelsCAM.CadCam
         public override CommonEnums.eDrawObjectMouseDown OnMouseDown(ICanvas canvas, UnitPoint point)
         {
             CommonEnums.eDrawObjectMouseDown result = base.OnMouseDown(canvas, point);
+            ArgumentNullException.ThrowIfNull(canvas);
             if (canvas.CommandType == CommonEnums.eCommandType.Draw)
             {
                 PolygonParam.Radius = PointHelper.Distance(PolygonParam.CenterPoint, point);
@@ -102,7 +103,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(CustomResourceManager.GetUIMessage("POLYGON") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} | " + CustomResourceManager.GetUIMessage("SIDES") + "={3} ", PolygonParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.Sides.ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POLYGON") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={2} | " + CustomResourceManager.GetUIMessage("SIDES") + "={3} ", PolygonParam.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolygonParam.Sides.ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         public override RectangleF GetRectangle()
@@ -121,6 +122,7 @@ namespace SteelsCAM.CadCam
             {
                 return false;
             }
+            ArgumentNullException.ThrowIfNull(canvas);
             if (CircleHelper.PointInPoint(PolygonParam.CenterPoint, point, canvas.CoOrdinateSys.GetHitWidth()))
             {
                 return true;
@@ -152,6 +154,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num2 < num)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.PointInPoint(ShapeParam.Points[num2], pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
                     {
                         break;
@@ -190,6 +193,7 @@ namespace SteelsCAM.CadCam
             int num = PolygonParam.PolygonPoints.Count - 1;
             for (int i = 1; i < num; i++)
             {
+                ArgumentNullException.ThrowIfNull(sr);
                 sr.Write("G00 X" + PolygonParam.PolygonPoints[i - 1].X + " Y" + PolygonParam.PolygonPoints[i - 1].Y + " \n");
                 sr.Write("G01 X" + PolygonParam.PolygonPoints[i].X + " Y" + PolygonParam.PolygonPoints[i].Y + " \n");
             }
@@ -260,7 +264,7 @@ namespace SteelsCAM.CadCam
             int vertexCount = points.Length - 1;
             for (int i = 0; i < vertexCount; i++)
             {
-                result.Add(new EndPointsInfo(points[i], points[(i + 1) % vertexCount], CommonEnums.eShape.Line));
+                result.Add(new EndPointsInfo(points[i], points[(i + 1) % vertexCount]));
             }
 
             return result;
@@ -301,6 +305,7 @@ namespace SteelsCAM.CadCam
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 IEnumerable<UnitPoint> enumerable = PolygonParam.Points.Take(PolygonParam.Points.Length - 1);
@@ -338,7 +343,7 @@ namespace SteelsCAM.CadCam
             {
                 if (snapPointSettings.PerpendicularSnapPointEnable)
                 {
-                    UnitPoint unitPoint = SnapPointHelper.smethod_2(canvas, newDrawingObject, this, mousePoint);
+                    UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
                     if (unitPoint != UnitPoint.Empty)
                     {
                         list.Add(new PerpendicularSnapPoint(this, unitPoint));

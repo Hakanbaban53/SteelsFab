@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -12,14 +11,12 @@ namespace SteelsCAM.CadCam.Command
     {
         private List<IDrawObject> list_0 = [];
 
-        private List<CompositeDimensionTool> list_1 = [];
 
         private CopyAsArrayByOptionCadInputParam copyAsArrayByOptionCadInputParam_0;
 
         private CopyArrayInput options;
         private bool optionsOpen;
 
-        private readonly bool bool_3;
 
         public override void Execute()
         {
@@ -48,6 +45,11 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseMove:
                     CurrentCanvas.DoInvalidate();
                     break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseUp:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
+                    break;
             }
         }
 
@@ -65,6 +67,13 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                     string_ = CurrentCanvas.GetStatusBarMessage("SELECT_CENTER_POINT");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
@@ -154,15 +163,9 @@ namespace SteelsCAM.CadCam.Command
             method_5(list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_0);
-            if (!list_1.IsNullOrEmpty())
-            {
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, [.. list_1.Cast<IDrawObject>()]);
-            }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             list_0.Clear();
-            list_1.Clear();
             list_0 = [];
-            list_1 = [];
         }
 
         private void method_3()
@@ -171,15 +174,9 @@ namespace SteelsCAM.CadCam.Command
             method_4(list_);
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, list_0);
-            if (!list_1.IsNullOrEmpty())
-            {
-                CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.DimensionLayer, [.. list_1.Cast<IDrawObject>()]);
-            }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             list_0.Clear();
-            list_1.Clear();
             list_0 = [];
-            list_1 = [];
         }
 
         private void method_4(List<IDrawObject> list_2)
@@ -199,45 +196,16 @@ namespace SteelsCAM.CadCam.Command
                         continue;
                     }
                     List<IDrawObject> list = [];
-                    List<CompositeDimensionTool> list2 = [];
                     for (int j = 0; j < list_2.Count; j++)
                     {
                         IDrawObject drawObject = list_2[j];
                         IDrawObject drawObject2 = drawObject.Clone();
-                        if (bool_3)
-                        {
-                            List<CompositeDimensionTool> list3 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject);
-                            if (!list3.IsNullOrEmpty())
-                            {
-                                for (int k = 0; k < list3.Count; k++)
-                                {
-                                    CompositeDimensionTool dimensionToolV = list3[k];
-                                    int num3 = list2.IndexOf(dimensionToolV);
-                                    if (num3 < 0)
-                                    {
-                                        CompositeDimensionTool dimensionToolV2 = dimensionToolV.Clone() as CompositeDimensionTool;
-                                        dimensionToolV2.UpdateOwnerObject(drawObject, drawObject2);
-                                        dimensionToolV2.RotateDimension(i * num2, unitPoint);
-                                        list2.Add(dimensionToolV2);
-                                    }
-                                    else
-                                    {
-                                        list2.ElementAtOrDefault(num3)?.UpdateOwnerObject(drawObject, drawObject2);
-                                    }
-                                }
-                            }
-                        }
                         drawObject2.IsSelected = false;
                         drawObject2.RotateShape(i * num2, unitPoint);
                         list.Add(drawObject2);
                     }
                     list_0.AddRange(list);
-                    if (!list2.IsNullOrEmpty())
-                    {
-                        list_1.AddRange(list2);
-                    }
                     list.Clear();
-                    list2.Clear();
                 }
                 return;
             }
@@ -249,7 +217,6 @@ namespace SteelsCAM.CadCam.Command
                     continue;
                 }
                 List<IDrawObject> list4 = [];
-                List<CompositeDimensionTool> list5 = [];
                 UnitPoint unitPoint3 = new(unitPoint2.X, unitPoint2.Y);
                 UnitPoint rotatedPoint = PointHelper.GetRotatedPoint(unitPoint3, unitPoint, l * num2);
                 UnitPoint offSet = rotatedPoint - unitPoint2;
@@ -257,40 +224,12 @@ namespace SteelsCAM.CadCam.Command
                 {
                     IDrawObject drawObject3 = list_2[m];
                     IDrawObject drawObject4 = drawObject3.Clone();
-                    if (bool_3)
-                    {
-                        List<CompositeDimensionTool> list6 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject3);
-                        if (!list6.IsNullOrEmpty())
-                        {
-                            for (int n = 0; n < list6.Count; n++)
-                            {
-                                CompositeDimensionTool dimensionToolV3 = list6[n];
-                                int num4 = list5.IndexOf(dimensionToolV3);
-                                if (num4 < 0)
-                                {
-                                    CompositeDimensionTool dimensionToolV4 = dimensionToolV3.Clone() as CompositeDimensionTool;
-                                    dimensionToolV4.UpdateOwnerObject(drawObject3, drawObject4);
-                                    dimensionToolV4.MoveDimension(offSet);
-                                    list5.Add(dimensionToolV4);
-                                }
-                                else
-                                {
-                                    list5.ElementAtOrDefault(num4)?.UpdateOwnerObject(drawObject3, drawObject4);
-                                }
-                            }
-                        }
-                    }
                     drawObject4.IsSelected = false;
                     drawObject4.Move(offSet);
                     list4.Add(drawObject4);
                 }
                 list_0.AddRange(list4);
-                if (!list5.IsNullOrEmpty())
-                {
-                    list_1.AddRange(list5);
-                }
                 list4.Clear();
-                list5.Clear();
             }
         }
 
@@ -307,46 +246,17 @@ namespace SteelsCAM.CadCam.Command
                         continue;
                     }
                     List<IDrawObject> list = [];
-                    List<CompositeDimensionTool> list2 = [];
                     for (int k = 0; k < list_2.Count; k++)
                     {
                         IDrawObject drawObject = list_2[k];
                         IDrawObject drawObject2 = drawObject.Clone();
                         UnitPoint offSet = new(j * horizontalDistanceBetweenParts, i * verticalDistanceBetweenParts);
-                        if (bool_3)
-                        {
-                            List<CompositeDimensionTool> list3 = DimensionHelper.FindAssociatedDimensions(CurrentCanvas, drawObject);
-                            if (!list3.IsNullOrEmpty())
-                            {
-                                for (int l = 0; l < list3.Count; l++)
-                                {
-                                    CompositeDimensionTool dimensionToolV = list3[l];
-                                    int num = list2.IndexOf(dimensionToolV);
-                                    if (num < 0)
-                                    {
-                                        CompositeDimensionTool dimensionToolV2 = dimensionToolV.Clone() as CompositeDimensionTool;
-                                        dimensionToolV2.UpdateOwnerObject(drawObject, drawObject2);
-                                        dimensionToolV2.MoveDimension(offSet);
-                                        list2.Add(dimensionToolV2);
-                                    }
-                                    else
-                                    {
-                                        list2.ElementAtOrDefault(num)?.UpdateOwnerObject(drawObject, drawObject2);
-                                    }
-                                }
-                            }
-                        }
                         drawObject2.Move(offSet);
                         drawObject2.IsSelected = false;
                         list.Add(drawObject2);
                     }
                     list_0.AddRange(list);
-                    if (!list2.IsNullOrEmpty())
-                    {
-                        list_1.AddRange(list2);
-                    }
                     list.Clear();
-                    list2.Clear();
                 }
             }
         }

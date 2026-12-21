@@ -15,7 +15,7 @@ using DXFLibrary;
 namespace SteelsCAM.CadCam
 {
     [Serializable]
-    public abstract partial class IDrawObject : IDisposable
+    public abstract partial class IDrawObject
     {
         public static int BoundingRectCount;
 
@@ -23,8 +23,6 @@ namespace SteelsCAM.CadCam
         private RTreeNode _RTreeNode;
 
         private static long DrawingObjectsCounter;
-
-        private bool disposed;
 
         public string MarkingGroupId
         {
@@ -254,7 +252,7 @@ namespace SteelsCAM.CadCam
 
         protected static string GetMarkgroupIdInCommentFormat(string mGroupId)
         {
-            return string.IsNullOrEmpty(mGroupId) ? string.Empty : string.Format("{0}|{1}", "MarkGroupId", mGroupId);
+            return string.IsNullOrEmpty(mGroupId) ? string.Empty : string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}|{1}", "MarkGroupId", mGroupId);
         }
 
         public virtual void DrawDx(CanvasRenderTarget target, ICanvas canvas)
@@ -273,6 +271,10 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eOperationMode.OpenShape:
                         DrawShapeDx(target, canvas, target.DisplayBrush.OpenShapeBrush, null, target.StrokeWidth);
                         break;
+                    case CommonEnums.eOperationMode.Cutting:
+                    case CommonEnums.eOperationMode.Loop:
+                    case CommonEnums.eOperationMode.CommonCutConsider:
+                    case CommonEnums.eOperationMode.CommoncutIgnore:
                     default:
                         DrawShapeDx(target, canvas, target.DisplayBrush.DrawingBrush, null, target.StrokeWidth);
                         break;
@@ -282,9 +284,8 @@ namespace SteelsCAM.CadCam
                 return;
             }
             DrawShapeDx(target, canvas, target.DisplayBrush.SelectedObjectBrush, null, target.StrokeWidth);
-            if (canvas is CadCanvas)
+            if (canvas is CadCanvas wPFCadCanvas)
             {
-                CadCanvas wPFCadCanvas = canvas as CadCanvas;
                 if (!CanDrawCADSnapPoints(wPFCadCanvas) || !CanDrawCADSnapPointsForCurrentObject() || !wPFCadCanvas.CanDrawNonCalculativeSnapPoints(this))
                 {
                     return;
@@ -312,7 +313,7 @@ namespace SteelsCAM.CadCam
                 {
                     return;
                 }
-                CamCanvas wPFCamCanvas = canvas as CamCanvas;
+                CamCanvas? wPFCamCanvas = canvas as CamCanvas;
                 if (!CanDrawCAMSnapPointsForCurrentObject(wPFCamCanvas))
                 {
                     return;
@@ -379,6 +380,7 @@ namespace SteelsCAM.CadCam
         protected virtual List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 UnitPoint[] points = ShapeParam.Points;
@@ -411,10 +413,11 @@ namespace SteelsCAM.CadCam
         protected virtual List<ISnapPoint> CalculateIntersectingSnapPoints(ICanvas canvas, UnitPoint mousePoint)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(canvas);
             IEnumerable<IDrawObject> mouseHoverObjects = canvas.DataModel.MouseHoverObjects;
             if (!mouseHoverObjects.IsNullOrEmpty() && mouseHoverObjects.Count() > 1)
             {
-                UnitPoint unitPoint = SnapPointHelper.smethod_5(canvas, this, mouseHoverObjects, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
+                UnitPoint unitPoint = SnapPointHelper.Smethod5(canvas, this, mouseHoverObjects, mousePoint, canvas.CoOrdinateSys.GetHitWidth());
                 if (unitPoint != UnitPoint.Empty)
                 {
                     list.Add(new IntersectSnapPoint(this, unitPoint));
@@ -705,15 +708,13 @@ namespace SteelsCAM.CadCam
             {
                 ProductionRole.Cut => CommonEnums.eOperationMode.Cutting,
                 ProductionRole.Marking => CommonEnums.eOperationMode.Marking,
-                ProductionRole.Unspecified => throw new NotImplementedException(),
-                ProductionRole.Auxiliary => throw new NotImplementedException(),
-                ProductionRole.Excluded => throw new NotImplementedException(),
                 _ => OperationMode.Mode
             });
         }
 
         public void SetProperties(IDrawObject sourceDrawingObject)
         {
+            ArgumentNullException.ThrowIfNull(sourceDrawingObject);
             ShapeParam.DAngle = sourceDrawingObject.ShapeParam.DAngle;
             OperationMode = new OperationInfo(sourceDrawingObject.OperationMode.Mode);
             ProductionRole = sourceDrawingObject.ProductionRole;
@@ -741,27 +742,5 @@ namespace SteelsCAM.CadCam
             MarkingGroupId = sourceDrawingObject.MarkingGroupId;
         }
 
-        public void Dispose()
-        {
-            DisposeInternal(disposing: true);
-            GC.SuppressFinalize(this);
-        }
-
-        protected virtual void DisposeInternal(bool disposing)
-        {
-            if (!disposed)
-            {
-                if (disposing)
-                {
-                    ShapeParam.Dispose();
-                }
-                disposed = true;
-            }
-        }
-
-        ~IDrawObject()
-        {
-            DisposeInternal(disposing: false);
-        }
     }
 }

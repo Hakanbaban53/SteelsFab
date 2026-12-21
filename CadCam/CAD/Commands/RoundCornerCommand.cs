@@ -16,8 +16,6 @@ namespace SteelsCAM.CadCam.Command
     {
         private RoundCornerLinesInputValues roundCornerLinesInputValues_0;
 
-        private readonly int int_0;
-
         private List<IDrawObject> list_0 = [];
 
         private List<IDrawObject> list_1 = [];
@@ -82,6 +80,12 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     string_ = CurrentCanvas.GetStatusBarMessage("INPUT_RADIUS");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
@@ -188,7 +192,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.RemoveSelectedObjects();
         }
 
-        private async Task<RoundCornerLinesInputValues> ReadRadius()
+        private async Task<RoundCornerLinesInputValues>? ReadRadius()
         {
             RoundCornerLinesInputValues roundCorner = CurrentCanvas.ConfigurationSettings.RoundCorner;
             DistanceInputParam distanceInputParam = new()
@@ -212,8 +216,8 @@ namespace SteelsCAM.CadCam.Command
         {
             LineParameter lineParameter = CommandParam.FirstObject.ShapeParam as LineParameter;
             LineParameter lineParameter2 = CommandParam.SecondObject.ShapeParam as LineParameter;
-            LineTool line = LineTool.GetLine(lineParameter.CloneParameter() as LineParameter);
-            LineTool line2 = LineTool.GetLine(lineParameter2.CloneParameter() as LineParameter);
+            LineTool line = LineTool.GetLine((LineParameter)lineParameter.CloneParameter());
+            LineTool line2 = LineTool.GetLine((LineParameter)lineParameter2.CloneParameter());
             double num = PointHelper.Distance(lineParameter.StartPoint, lineParameter.EndPoint).RoundToThreePrecision();
             double num2 = PointHelper.Distance(lineParameter2.StartPoint, lineParameter2.EndPoint).RoundToThreePrecision();
             double double_ = LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint);
@@ -261,7 +265,7 @@ namespace SteelsCAM.CadCam.Command
             double double_5 = Math.Abs(radius / Math.Sin(ConversionHelper.DegressToRadians(num3 / 2.0)));
             double num5 = num - radius;
             double num6 = num2 - radius;
-            if (!(num5 < int_0) && num6 >= int_0)
+            if (!(num5 < 0.0) && num6 >= 0.0)
             {
                 if (!flag)
                 {
@@ -293,16 +297,16 @@ namespace SteelsCAM.CadCam.Command
                 double num7 = LineHelper.LineAngle(centerPoint, unitPoint4);
                 UnitPoint unitPoint6 = HitUtil.LineEndpointFloating(centerPoint, ConversionHelper.DegressToRadians(num7 - (num4 / 2.0)), radius, bool0: false);
                 double num8 = PointHelper.Distance(unitPoint6, unitPoint4);
-                CurveTool curveTool = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(centerPoint, radius, num7 + (num4 / 2.0), num7 - (num4 / 2.0))) as CurveTool;
+                CurveTool curveTool = (CurveTool)ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(centerPoint, radius, num7 + (num4 / 2.0), num7 - (num4 / 2.0)));
                 if (curveTool.CurveParam.Direction == CommonEnums.eArc3PDirection.kCW)
                 {
                     curveTool.CurveParam.ChangeParameterOrder();
                 }
                 CurveParameter curveParam = curveTool.CurveParam;
-                ArcTool roundCornerArc = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(curveParam.CenterPoint, curveParam.Radius, curveParam.StartAngle, curveParam.EndAngle)) as ArcTool;
+                ArcTool roundCornerArc = (ArcTool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(curveParam.CenterPoint, curveParam.Radius, curveParam.StartAngle, curveParam.EndAngle));
                 num5 = num - num8;
                 num6 = num2 - num8;
-                if (!(num5 < int_0) && num6 >= int_0)
+                if (!(num5 < 0.0) && num6 >= 0.0)
                 {
                     if (!flag)
                     {
@@ -428,17 +432,17 @@ namespace SteelsCAM.CadCam.Command
             }
             UnitPoint unitPoint = iP;
             UnitPoint unitPoint2 = method_11(arcTool_0, lineTool_1);
-            if (ShapeHelper.smethod_66(arcTool_0, unitPoint2))
+            if (ShapeHelper.Smethod66(arcTool_0, unitPoint2))
             {
                 UnitPoint unitPoint3 = method_13(arcTool_0, unitPoint);
-                UnitPoint unitPoint4 = method_15(lineTool_1, unitPoint, double_0);
+                UnitPoint unitPoint4 = Method15(lineTool_1, unitPoint, double_0);
                 ArcTool arc = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint3, unitPoint4, CommonEnums.eArc3PDirection.kCCW));
                 if (flag)
                 {
                     arc = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint4, unitPoint3, CommonEnums.eArc3PDirection.kCCW));
                 }
                 arcTool_0.ArcParam.StartPoint = unitPoint3;
-                if (ShapeHelper.smethod_66(lineTool_1, unitPoint2))
+                if (ShapeHelper.Smethod66(lineTool_1, unitPoint2))
                 {
                     lineTool_1.LineParam.StartPoint = unitPoint4;
                 }
@@ -450,14 +454,14 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                UnitPoint unitPoint5 = method_15(lineTool_1, unitPoint, double_0);
+                UnitPoint unitPoint5 = Method15(lineTool_1, unitPoint, double_0);
                 UnitPoint unitPoint6 = method_13(arcTool_0, unitPoint);
                 ArcTool arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint5, unitPoint6, CommonEnums.eArc3PDirection.kCCW));
                 if (flag)
                 {
                     arc2 = ArcTool.GetArc(new ArcParameter(unitPoint, double_0, unitPoint6, unitPoint5, CommonEnums.eArc3PDirection.kCCW));
                 }
-                if (ShapeHelper.smethod_66(lineTool_1, unitPoint2))
+                if (ShapeHelper.Smethod66(lineTool_1, unitPoint2))
                 {
                     lineTool_1.LineParam.StartPoint = unitPoint5;
                 }
@@ -488,10 +492,10 @@ namespace SteelsCAM.CadCam.Command
 
         private LineTool method_12(ArcTool arcTool_0, LineTool lineTool_1, double double_0, bool bool_3 = false)
         {
-            LineTool lineTool = lineTool_1.Clone() as LineTool;
+            LineTool lineTool = (LineTool)lineTool_1.Clone();
             UnitPoint unitPoint = method_11(arcTool_0, lineTool_1);
-            bool flag = ShapeHelper.smethod_66(arcTool_0, unitPoint);
-            bool flag2 = ShapeHelper.smethod_66(lineTool, unitPoint);
+            bool flag = ShapeHelper.Smethod66(arcTool_0, unitPoint);
+            bool flag2 = ShapeHelper.Smethod66(lineTool, unitPoint);
             if (flag)
             {
                 if (flag2)
@@ -526,7 +530,7 @@ namespace SteelsCAM.CadCam.Command
             return ArcHelper.GetPointOnCurveAtAngle(curveTool_0.CurveParam, angle);
         }
 
-        private static UnitPoint method_15(LineTool lineTool_1, UnitPoint unitPoint_1, double double_0)
+        private static UnitPoint Method15(LineTool lineTool_1, UnitPoint unitPoint_1, double double_0)
         {
             double double_1 = ConversionHelper.DegressToRadians(lineTool_1.LineParam.Angle + 90.0);
             UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, double_1, double_0, bool0: false);

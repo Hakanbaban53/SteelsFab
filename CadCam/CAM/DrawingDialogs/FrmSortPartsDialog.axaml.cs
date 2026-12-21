@@ -36,12 +36,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly string string_8 = "RSortGrid";
 
         private const double MinimumDragDistance = 4;
-        private Grid dragSource;
-        private IPointer dragPointer;
+        private Grid? dragSource;
+        private IPointer? dragPointer;
 
         public bool Accepted { get; private set; }
-        internal event Action Finished;
-        internal Action<EditPartQuantityForm> PresentEmbeddedEditPart { get; set; }
+        internal event Action? Finished;
+        internal Action<EditPartQuantityForm>? PresentEmbeddedEditPart { get; set; }
         private bool finished;
 
         private readonly double double_0 = 190.0;
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        private List<IPartInfo> _SortedPartsCollection
+        private List<IPartInfo>? _SortedPartsCollection
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -185,7 +185,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             method_16(_PartsCollection);
         }
 
-        private void Window_KeyDown(object sender, KeyEventArgs e)
+        private void Window_KeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key == Key.Escape && PartsColorPicker.IsOpen)
             {
@@ -213,7 +213,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void WindowBase_PreviewMouseMove(object sender, PointerEventArgs e)
+        private void WindowBase_PreviewMouseMove(object? sender, PointerEventArgs e)
         {
             if (!_DragStart || !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             {
@@ -235,7 +235,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_1(object sender, PointerPressedEventArgs e)
+        private void method_1(object? sender, PointerPressedEventArgs e)
         {
             if (sender is not Grid grid || !method_56(grid) || method_59(grid) ||
                 !e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
@@ -257,11 +257,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             else
             {
-                method_31(grid);
+                Method31(grid);
             }
         }
 
-        private void FinishDrag(object sender, PointerReleasedEventArgs e)
+        private void FinishDrag(object? sender, PointerReleasedEventArgs e)
         {
             if (!_DragStart || e.InitialPressMouseButton != MouseButton.Left)
             {
@@ -272,12 +272,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 _DragStart = false;
                 dragSource = null;
-                method_36();
+                Method36();
                 return;
             }
 
-            Visual hit = gridPartsContainer.InputHitTest(e.GetPosition(gridPartsContainer)) as Visual;
-            Grid target = hit?.GetSelfAndVisualAncestors().OfType<Grid>()
+            Visual? hit = gridPartsContainer.InputHitTest(e.GetPosition(gridPartsContainer)) as Visual;
+            Grid? target = hit?.GetSelfAndVisualAncestors().OfType<Grid>()
                 .FirstOrDefault(gridPartsContainer.Children.Contains);
             IPointer pointer = dragPointer;
             dragPointer = null;
@@ -360,21 +360,21 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     else
                     {
-                        method_52(grid_, grid);
+                        Method52(grid_, grid);
                     }
                 }
             }
-            method_37();
+            Method37();
         }
 
-        private void method_7(object sender, PointerPressedEventArgs e)
+        private void method_7(object? sender, PointerPressedEventArgs e)
         {
             if (sender is Grid grid && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             {
                 _DragStart = true;
                 _DragStartPoint = e.GetPosition(this);
                 dragSource = grid;
-                method_33(grid, grid.Name.Contains(string_3));
+                Method33(grid, grid.Name.Contains(string_3, StringComparison.Ordinal));
             }
         }
         private void method_9(Grid grid_, Grid grid)
@@ -405,13 +405,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     else
                     {
-                        method_52(grid_, grid);
+                        Method52(grid_, grid);
                     }
                 }
             }
             _DragStart = false;
             method_43();
-            method_36();
+            Method36();
         }
 
         private void btnRestoreDefaults_Click(object sender, RoutedEventArgs e)
@@ -443,7 +443,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             finished = true;
             if (!Accepted)
             {
-                method_21();
+                Method21();
             }
 
             Finished?.Invoke();
@@ -457,14 +457,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             method_54(chkFillPartsWithColor.IsChecked == true);
-            method_20();
+            Method20();
         }
-        private void method_12(object sender, RoutedEventArgs e)
+        private void method_12(object? sender, RoutedEventArgs e)
         {
             method_48(bool_4: true);
         }
 
-        private void method_13(object sender, RoutedEventArgs e)
+        private void method_13(object? sender, RoutedEventArgs e)
         {
             method_48(bool_4: false);
         }
@@ -503,7 +503,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             PartsColorPicker.IsOpen = true;
         }
 
-        private void cpPartsColorGallery_SelectedColorChanged(object sender, ColorChangedEventArgs e)
+        private void cpPartsColorGallery_SelectedColorChanged(object? sender, ColorChangedEventArgs e)
         {
             if (sender == cpPartsColorGallery && !PartsColorPicker.IsOpen)
             {
@@ -532,7 +532,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             e.Handled = true;
         }
-        private void method_15(IPartInfo ipartInfo_0)
+        private void Method15(IPartInfo ipartInfo_0)
         {
             if (ipartInfo_0 == null)
             {
@@ -608,8 +608,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             gridPartsContainer.Children.Clear();
             gridPartsContainer.RowDefinitions.Clear();
             method_18(list_6);
-            method_19();
-            method_30();
+            Method19();
+            Method30();
         }
 
         private void method_17()
@@ -652,7 +652,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     IPartInfo partInfo = list_6[i];
                     if (partInfo != null)
                     {
-                        UcPartPreview ucPartPreview = method_26(partInfo, bool_4: true);
+                        UcPartPreview ucPartPreview = Method26(partInfo, bool_4: true);
                         if (ucPartPreview != null)
                         {
                             int num2 = gridPartsContainer.RowDefinitions.Count - 1;
@@ -696,7 +696,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             });
         }
 
-        private void method_19()
+        private void Method19()
         {
             if (_PartsCollection == null)
             {
@@ -757,7 +757,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             });
         }
 
-        private void method_20()
+        private void Method20()
         {
             if (gridPartsContainer == null || gridPartsContainer.RowDefinitions.Count == 0)
             {
@@ -779,7 +779,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_21()
+        private void Method21()
         {
             if (_InitialPartsDetailsCollection == null)
             {
@@ -810,7 +810,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (_InitialPartsDetailsCollection != null)
             {
-                method_21();
+                Method21();
                 method_16(_PartsCollection);
             }
         }
@@ -866,7 +866,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return border;
         }
 
-        private UcPartPreview method_26(IPartInfo ipartInfo_0, bool bool_4)
+        private UcPartPreview Method26(IPartInfo ipartInfo_0, bool bool_4)
         {
             UcPartPreview ucPartPreview = new(ipartInfo_0, 100.0, 100.0, showTitle: true, showSize: true, showQuantity: true)
             {
@@ -876,7 +876,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (ucPartPreview != null)
             {
                 ucPartPreview.Margin = new Thickness(2.0);
-                ucPartPreview.DeletePart += method_15;
+                ucPartPreview.DeletePart += Method15;
                 if (bool_4)
                 {
                     ucPartPreview.Cursor = new Cursor(StandardCursorType.Hand);
@@ -910,7 +910,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             grid_0.AddHandler(PointerPressedEvent, method_7, RoutingStrategies.Tunnel);
         }
 
-        private void method_30()
+        private void Method30()
         {
             _MovingCanvas ??= new Canvas { IsHitTestVisible = false, ZIndex = int.MaxValue };
             _MovingCanvas.IsVisible = false;
@@ -919,13 +919,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Grid.SetColumn(_MovingCanvas, 0);
         }
 
-        private void method_31(Grid grid_0)
+        private void Method31(Grid grid_0)
         {
             if (grid_0 == null || !method_56(grid_0) || !(grid_0.Children[0] is Border { Child: UcPartPreview child }))
             {
                 return;
             }
-            UcPartPreview ucPartPreview = method_26(child.PartInfo, bool_4: false);
+            UcPartPreview ucPartPreview = Method26(child.PartInfo, bool_4: false);
             if (ucPartPreview == null)
             {
                 return;
@@ -939,7 +939,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     border2.Classes.Set("selected", true);
                     border2.Child = ucPartPreview;
                     grid.Children.Add(border2);
-                    method_34(grid);
+                    Method34(grid);
                 }
             }
         }
@@ -988,7 +988,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     continue;
                 }
-                UcPartPreview ucPartPreview = method_26(child.PartInfo, bool_4: false);
+                UcPartPreview ucPartPreview = Method26(child.PartInfo, bool_4: false);
                 if (ucPartPreview == null)
                 {
                     continue;
@@ -1009,16 +1009,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 }
             }
-            method_34(grid2);
+            Method34(grid2);
         }
 
-        private void method_33(Grid grid_0, bool bool_4)
+        private void Method33(Grid grid_0, bool bool_4)
         {
             if (grid_0 == null || !method_57(grid_0))
             {
                 return;
             }
-            List<Control> list = null;
+            List<Control>? list = null;
             list = (!bool_4) ? [.. from uielement_0 in gridPartsContainer.Children.OfType<Control>()
                                 where Grid.GetRow(uielement_0) == Grid.GetRow(grid_0)
                                 select uielement_0] : [.. from uielement_0 in gridPartsContainer.Children.OfType<Control>()
@@ -1061,7 +1061,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         continue;
                     }
-                    UcPartPreview ucPartPreview = method_26(child.PartInfo, bool_4: false);
+                    UcPartPreview ucPartPreview = Method26(child.PartInfo, bool_4: false);
                     if (ucPartPreview == null)
                     {
                         continue;
@@ -1137,10 +1137,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                 }
             }
-            method_34(grid2);
+            Method34(grid2);
         }
 
-        private void method_34(Grid grid_0)
+        private void Method34(Grid grid_0)
         {
             grid_0.IsHitTestVisible = false;
             _MovingCanvas.Children.Clear();
@@ -1167,7 +1167,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_36()
+        private void Method36()
         {
             _MovingCanvas.Children.Clear();
             _MovingCanvas.IsVisible = false;
@@ -1177,18 +1177,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Grid.SetColumn(_MovingCanvas, 0);
         }
 
-        private void method_37()
+        private void Method37()
         {
             _DragStart = false;
             method_43();
-            method_36();
+            Method36();
         }
 
         private void method_38()
         {
             _DragStart = false;
             method_43();
-            method_36();
+            Method36();
         }
 
         private void method_39()
@@ -1222,7 +1222,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _SelectedPartsCollection ??= [];
             if (controlPressed)
             {
-                Tuple<Grid, Border, UcPartPreview> tuple = _SelectedPartsCollection.FirstOrDefault(tuple2 => tuple2.Item1.Name == tuple_0.Item1.Name);
+                Tuple<Grid, Border, UcPartPreview>? tuple = _SelectedPartsCollection.FirstOrDefault(tuple2 => tuple2.Item1.Name == tuple_0.Item1.Name);
                 if (tuple != null)
                 {
                     tuple.Item2.Classes.Set("selected", false);
@@ -1338,7 +1338,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     continue;
                 }
                 int int_2 = Grid.GetRow(item);
-                Control uIElement = list2.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == int_2);
+                Control? uIElement = list2.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == int_2);
                 if (uIElement == null)
                 {
                     if (grid.Children[0] is not Border element)
@@ -1401,7 +1401,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     continue;
                 }
                 int int_2 = Grid.GetColumn(item);
-                Control uIElement = list2.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == int_2);
+                Control? uIElement = list2.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == int_2);
                 if (uIElement == null)
                 {
                     if (grid.Children[0] is not Border element)
@@ -1493,7 +1493,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         int_2 = int_0;
                         int_3 = flag2 ? int_1 + 1 : int_1 - 1;
                     }
-                    Control uIElement = source.FirstOrDefault(uielement_0 => uielement_0 is Grid && Grid.GetRow(uielement_0) == int_0 && Grid.GetColumn(uielement_0) == int_1);
+                    Control? uIElement = source.FirstOrDefault(uielement_0 => uielement_0 is Grid && Grid.GetRow(uielement_0) == int_0 && Grid.GetColumn(uielement_0) == int_1);
                     if (uIElement == null)
                     {
                         int_0 = int_2;
@@ -1505,7 +1505,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     }
                     else if (uIElement is Grid grid && method_56(grid))
                     {
-                        Control uIElement2 = source.FirstOrDefault(uielement_0 => uielement_0 is Grid && Grid.GetRow(uielement_0) == int_2 && Grid.GetColumn(uielement_0) == int_3);
+                        Control? uIElement2 = source.FirstOrDefault(uielement_0 => uielement_0 is Grid && Grid.GetRow(uielement_0) == int_2 && Grid.GetColumn(uielement_0) == int_3);
                         if (uIElement2 == null)
                         {
                             int_0 = int_2;
@@ -1699,7 +1699,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     Height = GridLength.Auto
                 });
-                Control uIElement = source.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i && Grid.GetColumn(uielement_0) == int_0);
+                Control? uIElement = source.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i && Grid.GetColumn(uielement_0) == int_0);
                 if (uIElement != null)
                 {
                     _ = gridPartsContainer.Children.Remove(uIElement);
@@ -1759,14 +1759,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int i;
             for (i = 1; i < int_1; i++)
             {
-                Control uIElement = list_6.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i);
-                Control uIElement2 = list_7.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i);
+                Control? uIElement = list_6.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i);
+                Control? uIElement2 = list_7.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == i);
                 if (uIElement == null && uIElement2 == null)
                 {
                     continue;
                 }
-                Grid grid = null;
-                Grid grid2 = null;
+                Grid? grid = null;
+                Grid? grid2 = null;
                 if (uIElement != null)
                 {
                     grid = uIElement as Grid;
@@ -1823,7 +1823,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_52(Grid grid_0, Grid grid_1)
+        private void Method52(Grid grid_0, Grid grid_1)
         {
             if (!method_57(grid_0) || grid_0.Name == grid_1.Name)
             {
@@ -1849,7 +1849,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     Width = GridLength.Auto
                 });
-                Control uIElement = source.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == int_0 && Grid.GetColumn(uielement_0) == i);
+                Control? uIElement = source.FirstOrDefault(uielement_0 => Grid.GetRow(uielement_0) == int_0 && Grid.GetColumn(uielement_0) == i);
                 if (uIElement != null)
                 {
                     _ = gridPartsContainer.Children.Remove(uIElement);
@@ -1909,14 +1909,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int i;
             for (i = 1; i < int_1; i++)
             {
-                Control uIElement = list_6.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == i);
-                Control uIElement2 = list_7.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == i);
+                Control? uIElement = list_6.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == i);
+                Control? uIElement2 = list_7.FirstOrDefault(uielement_0 => Grid.GetColumn(uielement_0) == i);
                 if (uIElement == null && uIElement2 == null)
                 {
                     continue;
                 }
-                Grid grid = null;
-                Grid grid2 = null;
+                Grid? grid = null;
+                Grid? grid2 = null;
                 if (uIElement != null)
                 {
                     grid = uIElement as Grid;
@@ -2036,7 +2036,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return method_56(grid_0) && method_56(grid_1) && grid_0.Name != grid_1.Name;
         }
 
-        private static Tuple<Grid, Border, UcPartPreview> method_63(Grid grid_0)
+        private static Tuple<Grid, Border, UcPartPreview>? method_63(Grid grid_0)
         {
             return grid_0 != null && !method_59(grid_0)
                 ? grid_0.Children[0] is not Border border
@@ -2093,7 +2093,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = menu.Items.Add(partColor);
             return menu;
         }
-        private Grid method_66(IPartInfo ipartInfo_0)
+        private Grid? method_66(IPartInfo ipartInfo_0)
         {
             if (ipartInfo_0 == null)
             {

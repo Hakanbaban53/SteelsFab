@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Property
             if (HasControlPointMatched && ControlPointsMatchCount > 0)
             {
                 IsEnableControl = false;
-                cbControlPointIndex.ItemsSource = new List<string> { ControlPointsMatchCount.ToString() };
+                cbControlPointIndex.ItemsSource = new List<string> { ControlPointsMatchCount.ToString(System.Globalization.CultureInfo.CurrentCulture) };
                 cbControlPointIndex.SelectedIndex = 0;
                 return;
             }

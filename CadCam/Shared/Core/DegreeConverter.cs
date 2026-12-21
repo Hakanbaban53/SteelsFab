@@ -7,12 +7,12 @@ namespace SteelsCAM.CadCam
 {
     public class DegreeConverter : TypeConverter
     {
-        public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
+        public override bool CanConvertFrom(ITypeDescriptorContext? context, Type sourceType)
         {
             return sourceType == typeof(string) || base.CanConvertFrom(context, sourceType);
         }
 
-        public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+        public override object ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
         {
             if (value is not string)
             {
@@ -30,11 +30,11 @@ namespace SteelsCAM.CadCam
             return num is < -36000.0 or > 36000.0 ? throw new FormatException("ROTATION_VALUE_MESSAGE") : (object)num;
         }
 
-        public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
+        public override object ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destinationType)
         {
             ArgumentNullException.ThrowIfNull(destinationType);
             return destinationType == typeof(string)
-                ? ((double)Convert.ToSingle(value, Thread.CurrentThread.CurrentUICulture)).ToString()
+                ? ((double)Convert.ToSingle(value, Thread.CurrentThread.CurrentUICulture)).ToString(CultureInfo.CurrentCulture)
                 : base.ConvertTo(context, Thread.CurrentThread.CurrentUICulture, value, destinationType);
         }
     }

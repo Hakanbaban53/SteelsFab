@@ -10,14 +10,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (closeShapeTool_0 != null && !list_0.IsNullOrEmpty())
             {
-                List<CompareLineData> list = null;
-                List<CompareCircleData> list2 = null;
-                List<CompareCurveData> list3 = null;
-                List<CompareEllipseData> list4 = null;
-                List<CompareLineData> list5 = null;
-                List<CompareCircleData> list6 = null;
-                List<CompareCurveData> list7 = null;
-                List<CompareEllipseData> list8 = null;
+                List<CompareLineData>? list = null;
+                List<CompareCircleData>? list2 = null;
+                List<CompareCurveData>? list3 = null;
+                List<CompareEllipseData>? list4 = null;
+                List<CompareLineData>? list5 = null;
+                List<CompareCircleData>? list6 = null;
+                List<CompareCurveData>? list7 = null;
+                List<CompareEllipseData>? list8 = null;
                 Precision4ComparerDescending precision4ComparerDescending = new();
                 bool flag = false;
                 bool flag2 = false;
@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 list3 = [];
                 list2 = [];
                 list4 = [];
-                if (!smethod_10(closeShapeTool_0, ref list, ref list3, ref list2, ref list4))
+                if (!Smethod10(closeShapeTool_0, ref list, ref list3, ref list2, ref list4))
                 {
                     return [];
                 }
@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             list7 = [];
                             list6 = [];
                             list8 = [];
-                            if (!smethod_10(item, ref list5, ref list7, ref list6, ref list8) || !smethod_1(precision4ComparerDescending, list, list3, list2, list4, ref list5, ref list7, ref list6, ref list8))
+                            if (!Smethod10(item, ref list5, ref list7, ref list6, ref list8) || !Smethod1(precision4ComparerDescending, list, list3, list2, list4, ref list5, ref list7, ref list6, ref list8))
                             {
                                 continue;
                             }
@@ -143,13 +143,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     IDrawObject drawingObject = list2[0].DrawingObject;
                                     IDrawObject drawingObject2 = list6[0].DrawingObject;
-                                    smethod_2(closeShapeTool_0, item, drawingObject, drawingObject2);
+                                    Smethod2(closeShapeTool_0, item, drawingObject, drawingObject2);
                                 }
                                 else if (flag4)
                                 {
                                     IDrawObject drawingObject = list4[0].DrawingObject;
                                     IDrawObject drawingObject2 = list8[0].DrawingObject;
-                                    smethod_2(closeShapeTool_0, item, drawingObject, drawingObject2);
+                                    Smethod2(closeShapeTool_0, item, drawingObject, drawingObject2);
                                 }
                             }
                             else
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 }
                                 else if (flag7)
                                 {
-                                    if (!smethod_8(closeShapeTool_0, item, list2, list6))
+                                    if (!Smethod8(closeShapeTool_0, item, list2, list6))
                                     {
                                         continue;
                                     }
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return [];
         }
 
-        private static bool smethod_1(Precision4ComparerDescending precision4ComparerDescending_0, List<CompareLineData> list_0, List<CompareCurveData> list_1, List<CompareCircleData> list_2, List<CompareEllipseData> list_3, ref List<CompareLineData> list_4, ref List<CompareCurveData> list_5, ref List<CompareCircleData> list_6, ref List<CompareEllipseData> list_7)
+        private static bool Smethod1(Precision4ComparerDescending precision4ComparerDescending_0, List<CompareLineData> list_0, List<CompareCurveData> list_1, List<CompareCircleData> list_2, List<CompareEllipseData> list_3, ref List<CompareLineData> list_4, ref List<CompareCurveData> list_5, ref List<CompareCircleData> list_6, ref List<CompareEllipseData> list_7)
         {
             if (list_0 != null && list_4 != null && list_4.Count > 0)
             {
@@ -268,7 +268,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        private static void smethod_2(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static void Smethod2(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             double num = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, idrawObject_0.ShapeParam.Points[0]);
             double num2 = LineHelper.LineAngle(closeShapeTool_1.CenterOfGravityPoint, idrawObject_1.ShapeParam.Points[0]);
@@ -354,7 +354,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        private static bool smethod_8(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareCircleData> list_0, List<CompareCircleData> list_1)
+        private static bool Smethod8(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, List<CompareCircleData> list_0, List<CompareCircleData> list_1)
         {
             CompareCircleData compareCircleData = list_0[0];
             double double_ = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, compareCircleData.DrawingObject.ShapeParam.Points[0]);
@@ -418,10 +418,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return true;
         }
 
-        private static bool smethod_10(CloseShapeTool closeShapeTool_0, ref List<CompareLineData> list_0, ref List<CompareCurveData> list_1, ref List<CompareCircleData> list_2, ref List<CompareEllipseData> list_3)
+        private static bool Smethod10(CloseShapeTool closeShapeTool_0, ref List<CompareLineData> list_0, ref List<CompareCurveData> list_1, ref List<CompareCircleData> list_2, ref List<CompareEllipseData> list_3)
         {
-            CompareShapeDataBase compareShapeDataBase2 = null;
-            CompareShapeDataBase compareShapeDataBase3 = null;
+            CompareShapeDataBase? compareShapeDataBase2 = null;
+            CompareShapeDataBase? compareShapeDataBase3 = null;
             int num = 0;
             while (true)
             {
@@ -441,7 +441,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         else if (drawObject.ObjectType == CommonEnums.eShape.Arc)
                         {
-                            ArcTool arcTool = drawObject as ArcTool;
+                            ArcTool arcTool = (ArcTool)drawObject;
                             double double_2 = LineHelper.LineAngle(closeShapeTool_0.CenterOfGravityPoint, arcTool.ArcParam.Points[0]);
                             CompareCurveData compareCurveData = new(drawObject, num, arcTool.ArcParam.Radius, ArcHelper.GetCurveLenght(arcTool.ArcParam.Radius, Math.Abs(arcTool.ArcParam.SweepAngle) % 360.0), double_2);
                             list_1.Add(compareCurveData);
@@ -449,7 +449,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         else if (drawObject.ObjectType == CommonEnums.eShape.Curve)
                         {
-                            CurveTool curveTool = drawObject as CurveTool;
+                            CurveTool curveTool = (CurveTool)drawObject;
                             CompareCurveData compareCurveData2 = new(drawObject, num, curveTool.CurveParam.Radius, ArcHelper.GetCurveLenght(curveTool.CurveParam), curveTool.CurveParam.StartAngle);
                             list_1.Add(compareCurveData2);
                             compareShapeDataBase = compareCurveData2;
@@ -466,7 +466,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 break;
                             }
-                            EllipseTool ellipseTool = drawObject as EllipseTool;
+                            EllipseTool? ellipseTool = drawObject as EllipseTool;
                             CompareEllipseData compareEllipseData = new(drawObject, num, ellipseTool.EllipseParam.XRadius, ellipseTool.EllipseParam.YRadius);
                             list_3.Add(compareEllipseData);
                             compareShapeDataBase = compareEllipseData;

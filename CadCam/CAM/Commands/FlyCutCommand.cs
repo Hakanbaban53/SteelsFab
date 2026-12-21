@@ -79,10 +79,10 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private List<List<IDrawObject>> method_1(CAMShapeTool camshapeTool_0, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0)
+        private List<List<IDrawObject>>? method_1(CAMShapeTool camshapeTool_0, out Dictionary<CloseShapeTool, List<IDrawObject>> dictionary_0)
         {
             dictionary_0 = [];
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             if (camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count == 0)
             {
                 return null;
@@ -99,19 +99,19 @@ namespace SteelsCAM.CadCam.Command
                     continue;
                 }
                 LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(item);
-                if (leadPoint != null || !item.CloseShapeParam.DrawingObjects.TrueForAll(idrawObject_0 => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.None) || !ShapeHelper.smethod_110(item.CloseShapeParam.DrawingObjects))
+                if (leadPoint != null || !item.CloseShapeParam.DrawingObjects.TrueForAll(idrawObject_0 => idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode == CommonEnums.CutEdgeNotCutEdgeMode.None) || !ShapeHelper.Smethod110(item.CloseShapeParam.DrawingObjects))
                 {
                     continue;
                 }
                 List<List<IDrawObject>> list4 = method_3(flyCutAxisOption_0, item.CloseShapeParam.DrawingObjects);
                 if (!list4.IsNullOrEmpty())
                 {
-                    List<IDrawObject> list5 = list4.FirstOrDefault();
+                    List<IDrawObject>? list5 = list4.FirstOrDefault();
                     if (list5 != null)
                     {
                         list.AddRange(list5);
                     }
-                    List<IDrawObject> list6 = (list4.Count > 1) ? list4[1] : null;
+                    List<IDrawObject>? list6 = (list4.Count > 1) ? list4[1] : null;
                     if (list6 != null)
                     {
                         list2.AddRange(list6);
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static List<List<IDrawObject>> method_3(CommonEnums.FlyCutAxisOption flyCutAxisOption_1, List<IDrawObject> list_0)
+        private static List<List<IDrawObject>>? method_3(CommonEnums.FlyCutAxisOption flyCutAxisOption_1, List<IDrawObject> list_0)
         {
             IEnumerable<LineTool> enumerable = list_0.Where(idrawObject_0 => !idrawObject_0.ShapeParam.IsGeneratedObject()).OfType<LineTool>();
             if (enumerable.IsNullOrEmpty())
@@ -147,22 +147,22 @@ namespace SteelsCAM.CadCam.Command
                 case CommonEnums.FlyCutAxisOption.XAxisCuttingDirection:
                     {
                         IOrderedEnumerable<LineTool> iorderedEnumerable_2 = from lineTool_1 in enumerable
-                                                                            where ShapeHelper.smethod_84(lineTool_1.LineParam.Angle, 0.0)
+                                                                            where ShapeHelper.Smethod84(lineTool_1.LineParam.Angle, 0.0)
                                                                             orderby lineTool_1.LineParam.StartPoint.X
                                                                             select lineTool_1;
                         list.AddRange(iorderedEnumerable_2);
                         IOrderedEnumerable<LineTool> collection3 = from lineTool_1 in enumerable
-                                                                   where !iorderedEnumerable_2.Contains(lineTool_1) && ShapeHelper.smethod_84(lineTool_1.LineParam.Angle, 180.0)
+                                                                   where !iorderedEnumerable_2.Contains(lineTool_1) && ShapeHelper.Smethod84(lineTool_1.LineParam.Angle, 180.0)
                                                                    orderby lineTool_1.LineParam.StartPoint.X descending
                                                                    select lineTool_1;
                         list.AddRange(collection3);
                         IOrderedEnumerable<LineTool> iorderedEnumerable_3 = from lineTool_1 in enumerable
-                                                                            where ShapeHelper.smethod_84(lineTool_1.LineParam.Angle, 90.0)
+                                                                            where ShapeHelper.Smethod84(lineTool_1.LineParam.Angle, 90.0)
                                                                             orderby lineTool_1.LineParam.StartPoint.Y
                                                                             select lineTool_1;
                         list2.AddRange(iorderedEnumerable_3);
                         IOrderedEnumerable<LineTool> collection4 = from lineTool_1 in enumerable
-                                                                   where !iorderedEnumerable_3.Contains(lineTool_1) && ShapeHelper.smethod_84(lineTool_1.LineParam.Angle, 270.0)
+                                                                   where !iorderedEnumerable_3.Contains(lineTool_1) && ShapeHelper.Smethod84(lineTool_1.LineParam.Angle, 270.0)
                                                                    orderby lineTool_1.LineParam.StartPoint.Y descending
                                                                    select lineTool_1;
                         list2.AddRange(collection4);
@@ -171,27 +171,30 @@ namespace SteelsCAM.CadCam.Command
                 case CommonEnums.FlyCutAxisOption.YAxisCuttingDirection:
                     {
                         IOrderedEnumerable<LineTool> iorderedEnumerable_0 = from lineTool_1 in enumerable
-                                                                            where ShapeHelper.smethod_84(lineTool_1.LineParam.Angle, 90.0)
+                                                                            where ShapeHelper.Smethod84(lineTool_1.LineParam.Angle, 90.0)
                                                                             orderby lineTool_1.LineParam.StartPoint.Y
                                                                             select lineTool_1;
                         list.AddRange(iorderedEnumerable_0);
                         IOrderedEnumerable<LineTool> collection = from lineTool_1 in enumerable
-                                                                  where !iorderedEnumerable_0.Contains(lineTool_1) && ShapeHelper.smethod_84(lineTool_1.LineParam.Angle, 270.0)
+                                                                  where !iorderedEnumerable_0.Contains(lineTool_1) && ShapeHelper.Smethod84(lineTool_1.LineParam.Angle, 270.0)
                                                                   orderby lineTool_1.LineParam.StartPoint.Y descending
                                                                   select lineTool_1;
                         list.AddRange(collection);
                         IOrderedEnumerable<LineTool> iorderedEnumerable_1 = from lineTool_1 in enumerable
-                                                                            where ShapeHelper.smethod_84(lineTool_1.LineParam.Angle, 0.0)
+                                                                            where ShapeHelper.Smethod84(lineTool_1.LineParam.Angle, 0.0)
                                                                             orderby lineTool_1.LineParam.StartPoint.X
                                                                             select lineTool_1;
                         list2.AddRange(iorderedEnumerable_1);
                         IOrderedEnumerable<LineTool> collection2 = from lineTool_1 in enumerable
-                                                                   where !iorderedEnumerable_1.Contains(lineTool_1) && ShapeHelper.smethod_84(lineTool_1.LineParam.Angle, 180.0)
+                                                                   where !iorderedEnumerable_1.Contains(lineTool_1) && ShapeHelper.Smethod84(lineTool_1.LineParam.Angle, 180.0)
                                                                    orderby lineTool_1.LineParam.StartPoint.X descending
                                                                    select lineTool_1;
                         list2.AddRange(collection2);
                         break;
                     }
+                case CommonEnums.FlyCutAxisOption.Cancel:
+                default:
+                    break;
             }
             return result;
         }
@@ -204,8 +207,8 @@ namespace SteelsCAM.CadCam.Command
                 for (int i = 0; i < list_0.Count; i++)
                 {
                     int nextIndex = ShapeHelper.GetNextIndex(i, list_0.Count);
-                    LineTool lineTool = list_0[i] as LineTool;
-                    LineTool lineTool2 = list_0[nextIndex] as LineTool;
+                    LineTool? lineTool = list_0[i] as LineTool;
+                    LineTool? lineTool2 = list_0[nextIndex] as LineTool;
                     bool flag = ShapeHelper.IsObjectsConnected(lineTool, lineTool2, bool0: false, bool1: true);
                     int num = i + 1;
                     List<IDrawObject> list2 = [];
@@ -254,7 +257,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_7(UnitPoint unitPoint_1)
         {
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             try
             {
                 ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1);
@@ -288,7 +291,7 @@ namespace SteelsCAM.CadCam.Command
                     return;
                 }
                 List<IDrawObject> list = closeShapeTool_.CloseShapeParam.DrawingObjects.CloneWithSameId(bool0: true);
-                if (!CutEdgeNotCutEdgeHelper.smethod_11(idrawObject_, closeShapeTool_))
+                if (!CutEdgeNotCutEdgeHelper.Smethod11(idrawObject_, closeShapeTool_))
                 {
                     closeShapeTool_.CloseShapeParam.DrawingObjects.Clear();
                     closeShapeTool_.CloseShapeParam.DrawingObjects.AddRange(list);
@@ -359,7 +362,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             return;
                         }
-                        CloseShapeTool closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
+                        CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
                         if (!hashSet.Contains(@class.IDrawObject_0))
                         {
                             _ = hashSet.Add(closeShapeTool);
@@ -375,7 +378,7 @@ namespace SteelsCAM.CadCam.Command
                         });
                         _ = wPFCamCanvas.ToolPath.FindLeadPointIndex(iDrawObject_, midPoint);
                         LeadHelper.SetLeadValidationParameters();
-                        flag = LeadHelper.smethod_130(iDrawObject_, cAMShapeTool_, midPoint, wPFCamCanvas, boolean_);
+                        flag = LeadHelper.Smethod130(iDrawObject_, cAMShapeTool_, midPoint, wPFCamCanvas, boolean_);
                     }
                 }
                 foreach (CloseShapeTool item2 in hashSet)
@@ -387,7 +390,7 @@ namespace SteelsCAM.CadCam.Command
                     CAxisHelper.ShowInvalidCAxisWarningMessage(wPFCamCanvas);
                 }
                 configuration.PipeZeroLeadInOut = pipeZeroLeadInOut;
-                LeadHelper.smethod_5();
+                LeadHelper.Smethod5();
             }
             catch (Exception exception_)
             {

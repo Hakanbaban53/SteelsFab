@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam
             return CreateGeometry(objects.Where(item => item != null).SelectMany(DescribeCadContours), retainFigures);
         }
 
-        private static Geometry CreateGeometry(IEnumerable<CanvasContour> contours, bool retainFigures)
+        private static Geometry? CreateGeometry(IEnumerable<CanvasContour> contours, bool retainFigures)
         {
             using IEnumerator<CanvasContour> enumerator = contours.GetEnumerator();
             if (!enumerator.MoveNext())
@@ -151,7 +151,7 @@ namespace SteelsCAM.CadCam
 
         internal static IEnumerable<CanvasContour> DescribeCadContours(IDrawObject item)
         {
-            CanvasContour contour;
+            CanvasContour? contour;
             switch (item.ObjectType)
             {
                 case CommonEnums.eShape.ErrorTool:
@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam
                     contour = DescribePoints(((SplineParameter)item.ShapeParam).SplinePoints);
                     break;
                 case CommonEnums.eShape.Text:
-                    List<IDrawObject> text = ((TextTool)item).TextParam?.lstShapePolyLines;
+                    List<IDrawObject>? text = ((TextTool)item).TextParam?.lstShapePolyLines;
                     if (text is { Count: > 0 })
                     {
                         return DescribeTextContours(text);
@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam
 
                     goto default;
                 case CommonEnums.eShape.MText:
-                    List<IDrawObject> mtext = ((MTextTool)item).MTextParam?.lstShapePolyLines;
+                    List<IDrawObject>? mtext = ((MTextTool)item).MTextParam?.lstShapePolyLines;
                     if (mtext is { Count: > 0 })
                     {
                         return DescribeTextContours(mtext);
@@ -270,7 +270,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static CanvasContour DescribePoints(IEnumerable<UnitPoint> points, bool isClosed = false, bool repeatSinglePoint = false)
+        internal static CanvasContour? DescribePoints(IEnumerable<UnitPoint> points, bool isClosed = false, bool repeatSinglePoint = false)
         {
             using IEnumerator<UnitPoint> enumerator = points.GetEnumerator();
             if (!enumerator.MoveNext())
@@ -293,7 +293,7 @@ namespace SteelsCAM.CadCam
             return new CanvasContour(start, segments, isClosed: isClosed);
         }
 
-        private static CanvasContour DescribeArc3(Arc3Parameter arc)
+        private static CanvasContour? DescribeArc3(Arc3Parameter arc)
         {
             return arc.IsPointsInLine() || !(arc.Radius > 0.0 && arc.Radius < 100000000.0)
                 ? null
@@ -335,7 +335,7 @@ namespace SteelsCAM.CadCam
                     Clockwise: true, RadiusY: radiusY)], transform: rotation);
         }
 
-        internal static CanvasContour PrepareContour(List<IDrawObject> objects, bool useFullPrecision = false)
+        internal static CanvasContour? PrepareContour(List<IDrawObject> objects, bool useFullPrecision = false)
         {
             if (objects == null || objects.Count == 0)
             {
@@ -409,7 +409,7 @@ namespace SteelsCAM.CadCam
         private readonly GeometryGroup marking = new();
         private readonly GeometryGroup open = new();
 
-        internal GeometryGroup GetGroup(CommonEnums.eOperationMode mode)
+        internal GeometryGroup? GetGroup(CommonEnums.eOperationMode mode)
         {
             return mode switch
             {

@@ -98,6 +98,7 @@ namespace DXFLibrary
         public static Point DxfPointRead(Reader reader)
         {
             const string entity = "POINT";
+            System.ArgumentNullException.ThrowIfNull(reader);
             int line = reader.FileLineNumber;
             double? x = null, y = null;
             double nx = 0, ny = 0, nz = 1;

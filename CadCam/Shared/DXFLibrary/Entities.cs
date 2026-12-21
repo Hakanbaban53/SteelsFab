@@ -18,11 +18,13 @@ namespace DXFLibrary
         {
             while (true)
             {
+                System.ArgumentNullException.ThrowIfNull(reader0);
                 if (reader0.IsStartElement())
                 {
                     Entity entity = Entity.ReadEntity(reader0);
                     if (entity != null)
                     {
+                        System.ArgumentNullException.ThrowIfNull(entities0);
                         entities0.AddEntity(entity);
                     }
                 }

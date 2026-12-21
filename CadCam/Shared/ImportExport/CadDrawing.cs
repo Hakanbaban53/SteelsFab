@@ -36,6 +36,7 @@ namespace SteelsCAM.CadCam
         public static CadDrawing Read(Stream stream, CancellationToken cancellationToken = default)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            ArgumentNullException.ThrowIfNull(stream);
             long start = stream.Position;
             DxfVersion version = DxfDocument.CheckDxfFileVersion(stream, out bool binary);
             stream.Position = start;
@@ -113,7 +114,7 @@ namespace SteelsCAM.CadCam
                 return false;
             }
 
-            EntityObject entity = tool switch
+            EntityObject? entity = tool switch
             {
                 CommonEnums.eShape.Line => DxfGeometry.CreateLine(first, second),
                 CommonEnums.eShape.Circle => DxfGeometry.CreateCircle(first, PointHelper.Distance(first, second)),

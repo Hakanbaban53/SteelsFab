@@ -3,8 +3,9 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using SteelsCAM.Localization;
+using DXFLibrary;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     // Present binary DXF groups to the same entity readers that consume the ASCII group and value lines.
     internal sealed class BinaryDxfReader : TextReader
@@ -116,7 +117,7 @@ namespace DXFLibrary
             return Convert.ToHexString(chunk);
         }
 
-        private static InvalidDataException ReadError(long position, Exception inner = null)
+        private static InvalidDataException ReadError(long position, Exception? inner = null)
         {
             return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidBinary"), position), inner);
         }

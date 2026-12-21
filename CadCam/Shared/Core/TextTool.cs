@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(CustomResourceManager.GetUIMessage("TEXT") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "= {0},{1} | " + CustomResourceManager.GetUIMessage("TEXT") + "= {2}", TextParam.FirstPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), TextParam.SecondPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), TextParam.Text);
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("TEXT") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "= {0},{1} | " + CustomResourceManager.GetUIMessage("TEXT") + "= {2}", TextParam.FirstPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), TextParam.SecondPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), TextParam.Text);
         }
 
         protected override IDrawObject CloneMembers()
@@ -83,6 +83,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
@@ -99,6 +100,7 @@ namespace SteelsCAM.CadCam
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
             DrawingGroup drawing = CanvasObjectDrawing.Record([this], lineBrush, strokeWidth);
+            ArgumentNullException.ThrowIfNull(target);
             target.DrawAvaloniaLayer(drawing, strokeWidth, EdgeMode.Antialias);
         }
 
@@ -147,7 +149,7 @@ namespace SteelsCAM.CadCam
 
         public override Entity GetDXFEntity()
         {
-            return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d").Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, TextParam.FontSize, TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode());
+            return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d", StringComparison.Ordinal).Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, TextParam.FontSize, TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode());
         }
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
@@ -210,7 +212,7 @@ namespace SteelsCAM.CadCam
 
         public Entity GetDimensionDXFEntity()
         {
-            return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d").Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, Math.Abs(TextParam.FourthPoint.YWhole - TextParam.FirstPoint.YWhole), TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode(), "SerifStyle");
+            return new DXFLibrary.Text(TextParam.Text.Replace('°'.ToString(), "%%d", StringComparison.Ordinal).Replace('Ø'.ToString(), "%%c"), TextParam.FourthPoint.XWhole, TextParam.FourthPoint.YWhole, Math.Abs(TextParam.FourthPoint.YWhole - TextParam.FirstPoint.YWhole), TextParam.XScaleFactor, TextParam.Angle, TextParam.ObliqueAngle, "0", OperationMode.ToColorCode(), "SerifStyle");
         }
 
         public EntityObject GetNetDimensionDXFEntity()

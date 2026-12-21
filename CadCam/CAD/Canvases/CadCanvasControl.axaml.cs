@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.Rendering
             Loaded += CadCanvasControl_Loaded;
         }
 
-        private void CadCanvasControl_Loaded(object sender, RoutedEventArgs e)
+        private void CadCanvasControl_Loaded(object? sender, RoutedEventArgs e)
         {
             CanvasD2D.IsReadyForRendering = false;
             if (CurrentCanvas is CadCanvas canvas)
@@ -97,11 +97,12 @@ namespace SteelsCAM.CadCam.Rendering
         {
             if (!Design.IsDesignMode && CreateResourcesIfNeeded(renderTarget))
             {
-                IModel model = CurrentCanvas?.DataModel;
+                IModel? model = CurrentCanvas?.DataModel;
                 if (!ReferenceEquals(renderedModel, model))
                 {
                     renderedModel = model;
                     dictionary_0.Clear();
+                    ArgumentNullException.ThrowIfNull(bitmaps);
                     bitmaps.method_0();
                     CanvasD2D.PanImage?.Dispose();
                     CanvasD2D.PanImage = null;
@@ -134,6 +135,7 @@ namespace SteelsCAM.CadCam.Rendering
                 }
                 else
                 {
+                    ArgumentNullException.ThrowIfNull(list0);
                     list0.Clear();
                 }
                 return CanvasImageEncoder.CreatePanBitmap(CanvasD2D.CanvasRenderTarget, dictionary1, list0, CurrentCanvas.DataModel.ImageLayer, rectangleF);
@@ -290,7 +292,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
 
             Color color = target.UsesScreenColors ? target.DisplayBrush.DisplayColor.SnapPointColor : Colors.Blue;
-            target.DrawMarker(CanvasMarkerGeometry.OrientationIndicator, color, false, inset, size.Height - inset);
+            target.DrawMarker(global::SteelsCAM.CadCam.Shared.Core.CanvasMarkerGeometry.OrientationIndicator, color, false, inset, size.Height - inset);
         }
 
         private void DrawTemporaryLayer(CanvasRenderTarget target, float strokeWidth)
@@ -345,7 +347,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         private void method_10(List<ICanvasLayer> list_0)
         {
-            ICanvasLayer canvasLayer = null;
+            ICanvasLayer? canvasLayer = null;
             foreach (ICanvasLayer item in list_0)
             {
                 if (item.Type == CommonEnums.CanvasLayers.BackgroundLayer)
@@ -366,7 +368,7 @@ namespace SteelsCAM.CadCam.Rendering
         private void method_11(ICanvasLayer icanvasLayer_0)
         {
             icanvasLayer_0.LayerGeometry ??= LayerFactory.CreateLayerGeometry(CanvasD2D.CanvasRenderTarget, CurrentCanvas, icanvasLayer_0);
-            if (!dictionary_0.TryGetValue(icanvasLayer_0.Type, out LayerGeometryBase value))
+            if (!dictionary_0.TryGetValue(icanvasLayer_0.Type, out LayerGeometryBase? value))
             {
                 dictionary_0.Add(icanvasLayer_0.Type, icanvasLayer_0.LayerGeometry);
             }
@@ -430,7 +432,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private void method_15()
+        private void Method15()
         {
             foreach (KeyValuePair<CommonEnums.CanvasLayers, LayerGeometryBase> item in dictionary_0)
             {
@@ -441,7 +443,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         public override void ResetToNew()
         {
-            method_15();
+            Method15();
             CanvasD2D.bitmaps.method_0();
         }
 

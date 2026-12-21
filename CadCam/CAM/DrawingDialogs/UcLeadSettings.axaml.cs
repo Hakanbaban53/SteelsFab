@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadCalculatedLeadValues();
         }
 
-        internal Action RestoreWorkspaceFormulas { get; set; }
+        internal Action? RestoreWorkspaceFormulas { get; set; }
 
         internal void LoadCalculatedLeadValues()
         {
@@ -118,10 +118,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Configuration configuration = Configuration.GetConfiguration();
             if (LeadStrategyHelper.IsValidConfigurationForInnnerLeadOutZero((SelectedMachineId <= 0) ? configuration.MachineId : SelectedMachineId, (SelectedMaterialId <= 0) ? configuration.MaterialId : SelectedMaterialId, (SelectedMaterialTypeId <= 0) ? configuration.MaterialTypeId : SelectedMaterialTypeId, (MaterialThicknessId <= 0) ? configuration.MaterialThicknessId : MaterialThicknessId))
             {
-                txtDefaultInnerLeadOutLineAngle.Text = 0.ToString();
-                txtDefaultInnerLeadOutLineLength.Text = 0.ToString();
-                txtDefaultInnerLeadOutArcRadius.Text = 0.ToString();
-                txtDefaultInnerLeadOutArcLength.Text = 0.ToString();
+                txtDefaultInnerLeadOutLineAngle.Text = 0.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtDefaultInnerLeadOutLineLength.Text = 0.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtDefaultInnerLeadOutArcRadius.Text = 0.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtDefaultInnerLeadOutArcLength.Text = 0.ToString(System.Globalization.CultureInfo.CurrentCulture);
                 txtAlterInnerLeadOutLineAngle.Text = txtDefaultInnerLeadOutLineAngle.Text;
                 txtAlterInnerLeadOutLineLength.Text = txtDefaultInnerLeadOutLineLength.Text;
                 txtAlterInnerLeadOutArcRadius.Text = txtDefaultInnerLeadOutArcRadius.Text;
@@ -134,16 +134,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DefaultLeadSettings = leadSettings2;
             AlternativeLeadSettings = leadSettings3;
             MaterialThicknessId = int4;
-            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
-            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
+            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.Instance;
+            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.Instance;
             method_1();
         }
 
         public void Load(int int4)
         {
             MaterialThicknessId = int4;
-            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
-            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
+            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.Instance;
+            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.Instance;
             UseLeadSettingFromDatabase();
         }
 
@@ -153,8 +153,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SelectedMachineId = int4;
             SelectedMaterialId = int5;
             SelectedMaterialTypeId = int6;
-            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
-            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
+            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.Instance;
+            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.Instance;
             UseLeadSettingFromDatabase();
         }
 
@@ -245,41 +245,41 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 method_6();
                 return;
             }
-            txtDefaultOuterLeadInLineAngle.Text = materialLeadSettingsRow.OuterLeadInLineAngle.ToString();
-            txtDefaultOuterLeadInLineLength.Text = materialLeadSettingsRow.OuterLeadInLineLength.ToString();
-            txtDefaultOuterLeadInArcRadius.Text = materialLeadSettingsRow.OuterLeadInArcRadius.ToString();
-            txtDefaultOuterLeadInArcLength.Text = materialLeadSettingsRow.OuterLeadInArcLength.ToString();
-            txtDefaultOuterLeadOutLineAngle.Text = materialLeadSettingsRow.OuterLeadOutLineAngle.ToString();
-            txtDefaultOuterLeadOutLineLength.Text = materialLeadSettingsRow.OuterLeadOutLineLength.ToString();
-            txtDefaultOuterLeadOutArcRadius.Text = materialLeadSettingsRow.OuterLeadOutArcRadius.ToString();
-            txtDefaultOuterLeadOutArcLength.Text = materialLeadSettingsRow.OuterLeadOutArcLength.ToString();
-            txtDefaultInnerLeadInLineAngle.Text = materialLeadSettingsRow.InnerLeadInLineAngle.ToString();
-            txtDefaultInnerLeadInLineLength.Text = materialLeadSettingsRow.InnerLeadInLineLength.ToString();
-            txtDefaultInnerLeadInArcRadius.Text = materialLeadSettingsRow.InnerLeadInArcRadius.ToString();
-            txtDefaultInnerLeadInArcLength.Text = materialLeadSettingsRow.InnerLeadInArcLength.ToString();
-            txtDefaultInnerLeadOutLineAngle.Text = materialLeadSettingsRow.InnerLeadOutLineAngle.ToString();
-            txtDefaultInnerLeadOutLineLength.Text = materialLeadSettingsRow.InnerLeadOutLineLength.ToString();
-            txtDefaultInnerLeadOutArcRadius.Text = materialLeadSettingsRow.InnerLeadOutArcRadius.ToString();
-            txtDefaultInnerLeadOutArcLength.Text = materialLeadSettingsRow.InnerLeadOutArcLength.ToString();
+            txtDefaultOuterLeadInLineAngle.Text = materialLeadSettingsRow.OuterLeadInLineAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInLineLength.Text = materialLeadSettingsRow.OuterLeadInLineLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInArcRadius.Text = materialLeadSettingsRow.OuterLeadInArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInArcLength.Text = materialLeadSettingsRow.OuterLeadInArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutLineAngle.Text = materialLeadSettingsRow.OuterLeadOutLineAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutLineLength.Text = materialLeadSettingsRow.OuterLeadOutLineLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutArcRadius.Text = materialLeadSettingsRow.OuterLeadOutArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutArcLength.Text = materialLeadSettingsRow.OuterLeadOutArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInLineAngle.Text = materialLeadSettingsRow.InnerLeadInLineAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInLineLength.Text = materialLeadSettingsRow.InnerLeadInLineLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInArcRadius.Text = materialLeadSettingsRow.InnerLeadInArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInArcLength.Text = materialLeadSettingsRow.InnerLeadInArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutLineAngle.Text = materialLeadSettingsRow.InnerLeadOutLineAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutLineLength.Text = materialLeadSettingsRow.InnerLeadOutLineLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutArcRadius.Text = materialLeadSettingsRow.InnerLeadOutArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutArcLength.Text = materialLeadSettingsRow.InnerLeadOutArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
             MaterialDataSet.MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow = materialAlternativeLeadSettingsRow_0;
             if (materialAlternativeLeadSettingsRow != null && materialAlternativeLeadSettingsRow.IsCalculatedUsingFormulas)
             {
-                txtAlterOuterLeadInLineAngle.Text = materialAlternativeLeadSettingsRow.OuterLeadInLineAngle.ToString();
-                txtAlterOuterLeadInLineLength.Text = materialAlternativeLeadSettingsRow.OuterLeadInLineLength.ToString();
-                txtAlterOuterLeadInArcRadius.Text = materialAlternativeLeadSettingsRow.OuterLeadInArcRadius.ToString();
-                txtAlterOuterLeadInArcLength.Text = materialAlternativeLeadSettingsRow.OuterLeadInArcLength.ToString();
-                txtAlterOuterLeadOutLineAngle.Text = materialAlternativeLeadSettingsRow.OuterLeadOutLineAngle.ToString();
-                txtAlterOuterLeadOutLineLength.Text = materialAlternativeLeadSettingsRow.OuterLeadOutLineLength.ToString();
-                txtAlterOuterLeadOutArcRadius.Text = materialAlternativeLeadSettingsRow.OuterLeadOutArcRadius.ToString();
-                txtAlterOuterLeadOutArcLength.Text = materialAlternativeLeadSettingsRow.OuterLeadOutArcLength.ToString();
-                txtAlterInnerLeadInLineAngle.Text = materialAlternativeLeadSettingsRow.InnerLeadInLineAngle.ToString();
-                txtAlterInnerLeadInLineLength.Text = materialAlternativeLeadSettingsRow.InnerLeadInLineLength.ToString();
-                txtAlterInnerLeadInArcRadius.Text = materialAlternativeLeadSettingsRow.InnerLeadInArcRadius.ToString();
-                txtAlterInnerLeadInArcLength.Text = materialAlternativeLeadSettingsRow.InnerLeadInArcLength.ToString();
-                txtAlterInnerLeadOutLineAngle.Text = materialAlternativeLeadSettingsRow.InnerLeadOutLineAngle.ToString();
-                txtAlterInnerLeadOutLineLength.Text = materialAlternativeLeadSettingsRow.InnerLeadOutLineLength.ToString();
-                txtAlterInnerLeadOutArcRadius.Text = materialAlternativeLeadSettingsRow.InnerLeadOutArcRadius.ToString();
-                txtAlterInnerLeadOutArcLength.Text = materialAlternativeLeadSettingsRow.InnerLeadOutArcLength.ToString();
+                txtAlterOuterLeadInLineAngle.Text = materialAlternativeLeadSettingsRow.OuterLeadInLineAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterOuterLeadInLineLength.Text = materialAlternativeLeadSettingsRow.OuterLeadInLineLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterOuterLeadInArcRadius.Text = materialAlternativeLeadSettingsRow.OuterLeadInArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterOuterLeadInArcLength.Text = materialAlternativeLeadSettingsRow.OuterLeadInArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterOuterLeadOutLineAngle.Text = materialAlternativeLeadSettingsRow.OuterLeadOutLineAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterOuterLeadOutLineLength.Text = materialAlternativeLeadSettingsRow.OuterLeadOutLineLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterOuterLeadOutArcRadius.Text = materialAlternativeLeadSettingsRow.OuterLeadOutArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterOuterLeadOutArcLength.Text = materialAlternativeLeadSettingsRow.OuterLeadOutArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterInnerLeadInLineAngle.Text = materialAlternativeLeadSettingsRow.InnerLeadInLineAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterInnerLeadInLineLength.Text = materialAlternativeLeadSettingsRow.InnerLeadInLineLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterInnerLeadInArcRadius.Text = materialAlternativeLeadSettingsRow.InnerLeadInArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterInnerLeadInArcLength.Text = materialAlternativeLeadSettingsRow.InnerLeadInArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterInnerLeadOutLineAngle.Text = materialAlternativeLeadSettingsRow.InnerLeadOutLineAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterInnerLeadOutLineLength.Text = materialAlternativeLeadSettingsRow.InnerLeadOutLineLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterInnerLeadOutArcRadius.Text = materialAlternativeLeadSettingsRow.InnerLeadOutArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtAlterInnerLeadOutArcLength.Text = materialAlternativeLeadSettingsRow.InnerLeadOutArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
             }
         }
 
@@ -290,38 +290,38 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void method_1()
         {
-            txtDefaultOuterLeadInLineAngle.Text = DefaultLeadSettings.OuterLeadInAngle.ToString();
-            txtDefaultOuterLeadInLineLength.Text = DefaultLeadSettings.OuterLeadInLength.ToString();
-            txtDefaultOuterLeadInArcRadius.Text = DefaultLeadSettings.OuterLeadInArcRadius.ToString();
-            txtDefaultOuterLeadInArcLength.Text = DefaultLeadSettings.OuterLeadInArcLength.ToString();
-            txtDefaultOuterLeadOutLineAngle.Text = DefaultLeadSettings.OuterLeadOutAngle.ToString();
-            txtDefaultOuterLeadOutLineLength.Text = DefaultLeadSettings.OuterLeadOutLength.ToString();
-            txtDefaultOuterLeadOutArcRadius.Text = DefaultLeadSettings.OuterLeadOutArcRadius.ToString();
-            txtDefaultOuterLeadOutArcLength.Text = DefaultLeadSettings.OuterLeadOutArcLength.ToString();
-            txtDefaultInnerLeadInLineAngle.Text = DefaultLeadSettings.InnerLeadInAngle.ToString();
-            txtDefaultInnerLeadInLineLength.Text = DefaultLeadSettings.InnerLeadInLength.ToString();
-            txtDefaultInnerLeadInArcRadius.Text = DefaultLeadSettings.InnerLeadInArcRadius.ToString();
-            txtDefaultInnerLeadInArcLength.Text = DefaultLeadSettings.InnerLeadInArcLength.ToString();
-            txtDefaultInnerLeadOutLineAngle.Text = DefaultLeadSettings.InnerLeadOutAngle.ToString();
-            txtDefaultInnerLeadOutLineLength.Text = DefaultLeadSettings.InnerLeadOutLength.ToString();
-            txtDefaultInnerLeadOutArcRadius.Text = DefaultLeadSettings.InnerLeadOutArcRadius.ToString();
-            txtDefaultInnerLeadOutArcLength.Text = DefaultLeadSettings.InnerLeadOutArcLength.ToString();
-            txtAlterOuterLeadInLineAngle.Text = AlternativeLeadSettings.OuterLeadInAngle.ToString();
-            txtAlterOuterLeadInLineLength.Text = AlternativeLeadSettings.OuterLeadInLength.ToString();
-            txtAlterOuterLeadInArcRadius.Text = AlternativeLeadSettings.OuterLeadInArcRadius.ToString();
-            txtAlterOuterLeadInArcLength.Text = AlternativeLeadSettings.OuterLeadInArcLength.ToString();
-            txtAlterOuterLeadOutLineAngle.Text = AlternativeLeadSettings.OuterLeadOutAngle.ToString();
-            txtAlterOuterLeadOutLineLength.Text = AlternativeLeadSettings.OuterLeadOutLength.ToString();
-            txtAlterOuterLeadOutArcRadius.Text = AlternativeLeadSettings.OuterLeadOutArcRadius.ToString();
-            txtAlterOuterLeadOutArcLength.Text = AlternativeLeadSettings.OuterLeadOutArcLength.ToString();
-            txtAlterInnerLeadInLineAngle.Text = AlternativeLeadSettings.InnerLeadInAngle.ToString();
-            txtAlterInnerLeadInLineLength.Text = AlternativeLeadSettings.InnerLeadInLength.ToString();
-            txtAlterInnerLeadInArcRadius.Text = AlternativeLeadSettings.InnerLeadInArcRadius.ToString();
-            txtAlterInnerLeadInArcLength.Text = AlternativeLeadSettings.InnerLeadInArcLength.ToString();
-            txtAlterInnerLeadOutLineAngle.Text = AlternativeLeadSettings.InnerLeadOutAngle.ToString();
-            txtAlterInnerLeadOutLineLength.Text = AlternativeLeadSettings.InnerLeadOutLength.ToString();
-            txtAlterInnerLeadOutArcRadius.Text = AlternativeLeadSettings.InnerLeadOutArcRadius.ToString();
-            txtAlterInnerLeadOutArcLength.Text = AlternativeLeadSettings.InnerLeadOutArcLength.ToString();
+            txtDefaultOuterLeadInLineAngle.Text = DefaultLeadSettings.OuterLeadInAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInLineLength.Text = DefaultLeadSettings.OuterLeadInLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInArcRadius.Text = DefaultLeadSettings.OuterLeadInArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInArcLength.Text = DefaultLeadSettings.OuterLeadInArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutLineAngle.Text = DefaultLeadSettings.OuterLeadOutAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutLineLength.Text = DefaultLeadSettings.OuterLeadOutLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutArcRadius.Text = DefaultLeadSettings.OuterLeadOutArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutArcLength.Text = DefaultLeadSettings.OuterLeadOutArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInLineAngle.Text = DefaultLeadSettings.InnerLeadInAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInLineLength.Text = DefaultLeadSettings.InnerLeadInLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInArcRadius.Text = DefaultLeadSettings.InnerLeadInArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInArcLength.Text = DefaultLeadSettings.InnerLeadInArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutLineAngle.Text = DefaultLeadSettings.InnerLeadOutAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutLineLength.Text = DefaultLeadSettings.InnerLeadOutLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutArcRadius.Text = DefaultLeadSettings.InnerLeadOutArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutArcLength.Text = DefaultLeadSettings.InnerLeadOutArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterOuterLeadInLineAngle.Text = AlternativeLeadSettings.OuterLeadInAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterOuterLeadInLineLength.Text = AlternativeLeadSettings.OuterLeadInLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterOuterLeadInArcRadius.Text = AlternativeLeadSettings.OuterLeadInArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterOuterLeadInArcLength.Text = AlternativeLeadSettings.OuterLeadInArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterOuterLeadOutLineAngle.Text = AlternativeLeadSettings.OuterLeadOutAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterOuterLeadOutLineLength.Text = AlternativeLeadSettings.OuterLeadOutLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterOuterLeadOutArcRadius.Text = AlternativeLeadSettings.OuterLeadOutArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterOuterLeadOutArcLength.Text = AlternativeLeadSettings.OuterLeadOutArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterInnerLeadInLineAngle.Text = AlternativeLeadSettings.InnerLeadInAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterInnerLeadInLineLength.Text = AlternativeLeadSettings.InnerLeadInLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterInnerLeadInArcRadius.Text = AlternativeLeadSettings.InnerLeadInArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterInnerLeadInArcLength.Text = AlternativeLeadSettings.InnerLeadInArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterInnerLeadOutLineAngle.Text = AlternativeLeadSettings.InnerLeadOutAngle.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterInnerLeadOutLineLength.Text = AlternativeLeadSettings.InnerLeadOutLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterInnerLeadOutArcRadius.Text = AlternativeLeadSettings.InnerLeadOutArcRadius.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            txtAlterInnerLeadOutArcLength.Text = AlternativeLeadSettings.InnerLeadOutArcLength.ToString(System.Globalization.CultureInfo.CurrentCulture);
             rbtnDefaultOuterLeadInLine.IsChecked = !DefaultLeadSettings.IsOuterLeadInAsArcSelected;
             rbtnDefaultOuterLeadInArc.IsChecked = DefaultLeadSettings.IsOuterLeadInAsArcSelected;
             rbtnDefaultOuterLeadOutLine.IsChecked = !DefaultLeadSettings.IsOuterLeadOutAsArcSelected;
@@ -446,16 +446,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             Configuration configuration = Configuration.GetConfiguration();
             bool flag = configuration.IsLaserMachine;
-            MaterialThickness materialThickness = new();
             if (MaterialThicknessId >= 0)
             {
-                DataSet machineDetailsByMaterialThicknessId = materialThickness.GetMachineDetailsByMaterialThicknessId(MaterialThicknessId);
+                DataSet machineDetailsByMaterialThicknessId = MaterialThickness.GetMachineDetailsByMaterialThicknessId(MaterialThicknessId);
                 if (machineDetailsByMaterialThicknessId != null && machineDetailsByMaterialThicknessId != null && machineDetailsByMaterialThicknessId.Tables.Count > 0 && machineDetailsByMaterialThicknessId.Tables[0].Rows.Count > 0)
                 {
                     DataRow dataRow = machineDetailsByMaterialThicknessId.Tables[0].Rows[0];
                     if (dataRow != null && dataRow.ItemArray.Length > 0)
                     {
-                        string string_ = Convert.ToString(dataRow.ItemArray[1]);
+                        string? string_ = Convert.ToString(dataRow.ItemArray[1]);
                         flag = CommonConstants.MachineTypes.IsLaserMachine(string_);
                     }
                 }
@@ -569,11 +568,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     return true;
                 }
-                if (leadSettings_2.OuterLeadInLength != leadSettings_3.OuterLeadInLength)
-                {
-                    return true;
-                }
-                return leadSettings_2.OuterLeadOutAngle != leadSettings_3.OuterLeadOutAngle || leadSettings_2.OuterLeadOutArcLength != leadSettings_3.OuterLeadOutArcLength || leadSettings_2.OuterLeadOutArcRadius != leadSettings_3.OuterLeadOutArcRadius || leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength;
+                return leadSettings_2.OuterLeadInLength != leadSettings_3.OuterLeadInLength
+                    ? true
+                    : leadSettings_2.OuterLeadOutAngle != leadSettings_3.OuterLeadOutAngle || leadSettings_2.OuterLeadOutArcLength != leadSettings_3.OuterLeadOutArcLength || leadSettings_2.OuterLeadOutArcRadius != leadSettings_3.OuterLeadOutArcRadius || leadSettings_2.OuterLeadOutLength != leadSettings_3.OuterLeadOutLength;
             }
             return false;
         }

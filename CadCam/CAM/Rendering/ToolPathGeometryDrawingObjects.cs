@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam
             ZeroLeadInPiercingHoleDrawObjects = [];
         }
 
-        private ScreenPaths screenPaths;
+        private ScreenPaths? screenPaths;
 
         internal void DrawScreen(CanvasRenderTarget target, DisplayColors colors, float strokeWidth, double leadThickness)
         {

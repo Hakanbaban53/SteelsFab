@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         }
 
         [field: NonSerialized]
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public UndoRedoBuffer()
         {

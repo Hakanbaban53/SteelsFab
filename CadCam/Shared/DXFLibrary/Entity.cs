@@ -41,6 +41,7 @@ namespace DXFLibrary
 
         public static Entity ReadEntity(Reader reader)
         {
+            System.ArgumentNullException.ThrowIfNull(reader);
             EntityDisplayAttributes display = reader.CurrentEntityAttributes;
             reader.IncreaseCurrentLineNumberBy1();
             string type = reader.CurrentLineString;
@@ -66,7 +67,7 @@ namespace DXFLibrary
                 "DIMENSION" => Dimension.DxfDimensionRead(reader),
                 "MTEXT" => MText.DxfTextRead(reader),
                 "POINT" => Point.DxfPointRead(reader),
-                "HATCH" => SolidHatch.Read(reader, line),
+                "HATCH" => global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch.Read(reader, line),
                 _ => ReadUnconvertedRecord(reader, type, line)
             };
             if (entity != null)
@@ -77,7 +78,7 @@ namespace DXFLibrary
             return entity;
         }
 
-        private static Entity ReadUnconvertedRecord(Reader reader, string type, int line)
+        private static Entity? ReadUnconvertedRecord(Reader reader, string type, int line)
         {
             while (!reader.IsStartElement())
             {

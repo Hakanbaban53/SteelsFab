@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam
 
         public bool CreateSheetPlan(string string0, List<StockSheetInfo> list0, Dictionary<string, string> dictionary0)
         {
-            SpreadsheetDocument spreadsheetDocument = null;
+            SpreadsheetDocument? spreadsheetDocument = null;
             class2230_0 = new Class2230(0, 0);
             try
             {
@@ -637,18 +637,18 @@ namespace SteelsCAM.CadCam
                     DyDescent = 0.25
                 };
                 Row row4 = row3;
-                row4.Append(method_6(class2230_0.method_0(), 2, CellValues.Number, (i + 1).ToString()));
+                row4.Append(method_6(class2230_0.method_0(), 2, CellValues.Number, (i + 1).ToString(System.Globalization.CultureInfo.CurrentCulture)));
                 row4.Append(method_5(class2230_0.method_3(), 2, list_0[i].Code));
                 row4.Append(method_5(class2230_0.method_3(), 2, list_0[i].MachineName));
                 row4.Append(method_5(class2230_0.method_3(), 2, list_0[i].MaterialName));
-                row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].MaterialThickness.ToString()));
+                row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].MaterialThickness.ToString(System.Globalization.CultureInfo.CurrentCulture)));
                 row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Width, 4).ToString()));
                 row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Height, 4).ToString()));
-                row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].Quantity.ToString()));
+                row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, list_0[i].Quantity.ToString(System.Globalization.CultureInfo.CurrentCulture)));
                 row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Weight, 4).ToString()));
                 row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].Cost, 4).ToString()));
                 row4.Append(method_6(class2230_0.method_3(), 2, CellValues.Number, Math.Round(list_0[i].TotalCost, 4).ToString()));
-                row4.Append(method_5(class2230_0.method_3(), 2, list_0[i].Date.ToString()));
+                row4.Append(method_5(class2230_0.method_3(), 2, list_0[i].Date.ToString(System.Globalization.CultureInfo.CurrentCulture)));
                 row4.Append(method_5(class2230_0.method_3(), 2, string.IsNullOrEmpty(list_0[i].UserData) ? string.Empty : list_0[i].UserData.ToString()));
                 row4.Append(method_5(class2230_0.method_3(), 2, list_0[i].IsBlocked ? "Yes" : "No"));
                 sheetData_0.Append(row4);

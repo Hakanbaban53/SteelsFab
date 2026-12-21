@@ -62,6 +62,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             UnitPoint liPointOnShape = unitPoint0.First();
             UnitPoint loPointOnShape = unitPoint0.Last();
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             leadPoint0.LiPointOnShape = liPointOnShape;
             leadPoint0.LoPointOnShape = loPointOnShape;
             leadPoint0.IsLiloPointOnShapeDifferent = true;

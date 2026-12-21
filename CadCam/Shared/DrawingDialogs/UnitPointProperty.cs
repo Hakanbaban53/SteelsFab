@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private UnitPoint unitPoint_0;
 
         private PointStatus pointStatus_0;
-        private PropertyChangedEventHandler propertyChangedEventHandler_0;
+        private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
         public UnitPoint Point
         {
@@ -41,27 +41,27 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             add
             {
-                PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler propertyChangedEventHandler2;
+                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
+                PropertyChangedEventHandler? propertyChangedEventHandler2;
                 do
                 {
                     propertyChangedEventHandler2 = propertyChangedEventHandler;
                     PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Combine(propertyChangedEventHandler2, value);
                     propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
                 }
-                while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
+                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
             }
             remove
             {
-                PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler propertyChangedEventHandler2;
+                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
+                PropertyChangedEventHandler? propertyChangedEventHandler2;
                 do
                 {
                     propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Remove(propertyChangedEventHandler2, value);
+                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Remove(propertyChangedEventHandler2, value);
                     propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
                 }
-                while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
+                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
             }
         }
 

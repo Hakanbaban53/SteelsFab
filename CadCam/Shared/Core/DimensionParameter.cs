@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam
         public DimensionParameter(UnitPoint dimensionReferencePoint1, UnitPoint dimensionReferencePoint2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
             : this()
         {
-            Action<IDrawObject> action = null;
+            Action<IDrawObject>? action = null;
             DimensionReferencePoint1 = dimensionReferencePoint1;
             DimensionReferencePoint2 = dimensionReferencePoint2;
             DimensionLocationPoint = dimensionLocationPoint;
@@ -98,6 +98,7 @@ namespace SteelsCAM.CadCam
             {
                 DimensionObjects.Add(s.Clone());
             };
+            ArgumentNullException.ThrowIfNull(dimensionObjects);
             dimensionObjects.ForEach(action);
             DimensionType = dimensionType;
             DimensionText = dimensionText;
@@ -138,7 +139,7 @@ namespace SteelsCAM.CadCam
         public DimensionParameter(IDrawObject object1, IDrawObject object2, UnitPoint dimensionLocationPoint, CommonEnums.DimensionType dimensionType, List<IDrawObject> dimensionObjects, string dimensionText)
             : this()
         {
-            Action<IDrawObject> action = null;
+            Action<IDrawObject>? action = null;
             Object1 = object1;
             Object2 = object2;
             DimensionLocationPoint = dimensionLocationPoint;
@@ -147,6 +148,7 @@ namespace SteelsCAM.CadCam
             {
                 DimensionObjects.Add(s.Clone());
             };
+            ArgumentNullException.ThrowIfNull(dimensionObjects);
             dimensionObjects.ForEach(action);
             DimensionType = dimensionType;
             DimensionText = dimensionText;
@@ -251,8 +253,14 @@ namespace SteelsCAM.CadCam
                 case CommonEnums.DimensionType.Align:
                     num = Math.Round(Math.Abs(PointHelper.Distance(p1, p2)), 4);
                     break;
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Angular:
+                case CommonEnums.DimensionType.Diameter:
+                case CommonEnums.DimensionType.Radius:
+                default:
+                    break;
             }
-            return num.ToString();
+            return num.ToString(System.Globalization.CultureInfo.CurrentCulture);
         }
 
         private List<IDrawObject> GetDimensionObjects()
@@ -279,6 +287,10 @@ namespace SteelsCAM.CadCam
                     break;
                 case CommonEnums.DimensionType.Diameter:
                     result = DiameterDimensionHelper.GetDimensionObjects(@object, dimensionLocationPoint, DimensionType);
+                    break;
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Radius:
+                default:
                     break;
             }
             return result;

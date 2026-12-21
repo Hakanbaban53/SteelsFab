@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class PrintCommand : BaseCommand
     {
-        internal Action<PrintControlView> PresentPreview { get; set; }
+        internal Action<PrintControlView>? PresentPreview { get; set; }
 
         public override void Execute()
         {
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.Command
             List<IDrawObject> list_0 = [];
             if (CurrentCanvas is CamCanvas)
             {
-                CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+                CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
                 list_0.AddRange(CurrentCanvas.DataModel.DrawingObjects);
                 bool flag = list_0.Any(idrawObject_0 => BevelShapeHelper.HasAnyBevelCloseShape(idrawObject_0 as CAMShapeTool));
                 IEnumerable<IDrawObject> objects = CurrentCanvas.DataModel.DimensionLayer.Objects;
@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
             DialogHelper.ShowAvaloniaDialog(null, preview);
         }
 
-        private string SelectPrintOutput(Window owner, string extension)
+        private string? SelectPrintOutput(Window owner, string extension)
         {
             CommonEnums.FileExtension format = extension switch
             {

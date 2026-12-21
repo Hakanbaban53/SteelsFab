@@ -14,7 +14,7 @@ namespace SteelsCAM.Desktop
     {
         private readonly UpdateClient client;
         private readonly string target;
-        private UpdateClient.AvailableUpdate availableUpdate;
+        private AvailableUpdate? availableUpdate;
         private string downloadedPackage;
         private CancellationTokenSource cancellation;
 
@@ -23,7 +23,7 @@ namespace SteelsCAM.Desktop
 
         internal string Title => (string)Resources["UpdateTitle"];
 
-        internal UpdateContent(UpdateClient client, string target, UpdateClient.AvailableUpdate availableUpdate = null)
+        internal UpdateContent(UpdateClient client, string target, AvailableUpdate? availableUpdate = null)
         {
             this.client = client ?? throw new ArgumentNullException(nameof(client));
             this.target = target ?? string.Empty;
@@ -32,9 +32,9 @@ namespace SteelsCAM.Desktop
             DialogHelper.ApplyLocalizedResources(this, "update");
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             TargetText.Text = string.IsNullOrWhiteSpace(target) ? Text("UnsupportedPlatform") : target;
-            if (Uri.TryCreate(ProductIdentity.RepositoryUrl + "/releases", UriKind.Absolute, out Uri releaseNotes))
+            if (ProductIdentity.RepositoryUri is { } repository)
             {
-                ReleaseLink.NavigateUri = releaseNotes;
+                ReleaseLink.NavigateUri = new Uri(repository.AbsoluteUri.TrimEnd('/') + "/releases", UriKind.Absolute);
             }
 
             if (availableUpdate != null)
@@ -90,7 +90,7 @@ namespace SteelsCAM.Desktop
             }
             catch (Exception error)
             {
-                CommonHelpers.ExceptionHelper.LogError(error);
+                Data.CommonHelpers.ExceptionHelper.LogError(error);
                 SetStatus("UpdateCheckFailed", error.Message);
             }
             finally
@@ -100,14 +100,14 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void ShowAvailableUpdate(UpdateClient.AvailableUpdate update)
+        private void ShowAvailableUpdate(AvailableUpdate update)
         {
             AvailableCard.IsVisible = true;
             AvailableVersionText.Text = string.Format(CultureInfo.CurrentUICulture, Text("AvailableVersion"), update.Version);
             PackageText.Text = $"{update.Artifact.Asset} · {FormatSize(update.Artifact.Size)}";
             ChecksumText.Text = string.Format(CultureInfo.CurrentUICulture, Text("Checksum"), update.Artifact.Sha256);
             SetStatus("UpdateReady", Text("UpdateReadyDetails"));
-            if (Uri.TryCreate(update.ReleaseUrl, UriKind.Absolute, out Uri release))
+            if (update.ReleaseUri is { } release)
             {
                 ReleaseLink.NavigateUri = release;
             }
@@ -138,7 +138,7 @@ namespace SteelsCAM.Desktop
             }
             catch (Exception error)
             {
-                CommonHelpers.ExceptionHelper.LogError(error);
+                Data.CommonHelpers.ExceptionHelper.LogError(error);
                 SetStatus("UpdateDownloadFailed", error.Message);
             }
             finally
@@ -162,7 +162,7 @@ namespace SteelsCAM.Desktop
             }
             catch (Exception error)
             {
-                CommonHelpers.ExceptionHelper.LogError(error);
+                Data.CommonHelpers.ExceptionHelper.LogError(error);
                 SetStatus("UpdateInstallFailed", error.Message);
             }
         }

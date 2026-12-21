@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.RotatingCalipers
             return new UnitPoint(unitPoint0.XWhole + (num4 * unitPoint1.XWhole), unitPoint0.YWhole + (num4 * unitPoint1.YWhole));
         }
 
-        public List<UnitPoint> CalcOmbb(List<UnitPoint> list2)
+        public List<UnitPoint> CalcOmbb(IReadOnlyList<UnitPoint> list2)
         {
             double_0 = double.MaxValue;
             list_0 = [];

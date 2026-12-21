@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
@@ -12,55 +11,34 @@ namespace SteelsCAM.CadCam.Command
 {
     public class DeleteCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private sealed class Class2048
-        {
-            private sealed class Class2049
-            {
 
-                public CAMShapeTool camshapeTool_0;
-
-                public bool method_0(LeadPoint leadPoint_0)
-                {
-                    return leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
-                }
-            }
-
-            public CamCanvas camCanvas;
-
-            public void method_0(CAMShapeTool camshapeTool_0)
-            {
-                camCanvas.ToolPath.RemoveAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
-            }
-        }
-
-        private EventHandler eventHandler_0;
+        private EventHandler? eventHandler_0;
 
         public event EventHandler OnManualNestingPartRemoved
         {
             add
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
+                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -108,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
         public void DeleteAllObjets()
         {
             bool flag = false;
-            List<CAMShapeTool> list = null;
+            List<CAMShapeTool>? list = null;
             if (eventHandler_0 != null)
             {
                 list = [.. CurrentCanvas.DataModel.DrawingObjects.Cast<CAMShapeTool>()];
@@ -175,7 +153,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_3()
         {
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             List<CompositeDimensionTool> list2 = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CompositeDimensionTool>()];
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();

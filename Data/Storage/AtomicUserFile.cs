@@ -7,10 +7,14 @@ using System.Text.Json;
 
 namespace SteelsCAM.Data.Storage
 {
+    /// <summary>Serializes updates to a profile file and publishes complete replacements.</summary>
     public static class AtomicUserFile
     {
+        /// <summary>Runs an update while holding the cross-process mutex for the given file.</summary>
         public static void Update(string path, Action update)
         {
+            ArgumentNullException.ThrowIfNull(update);
+
             string normalized = Path.GetFullPath(path);
             if (Path.DirectorySeparatorChar == '\\')
             {
@@ -40,14 +44,19 @@ namespace SteelsCAM.Data.Storage
             }
         }
 
+        /// <summary>Opens a read stream that allows the file to be replaced by another process.</summary>
         public static FileStream OpenRead(string path)
         {
             return new(path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
         }
 
+        /// <summary>Writes a staged file and atomically replaces the destination after flushing it.</summary>
         public static void Replace(string path, Action<Stream> write)
         {
-            string directory = Path.GetDirectoryName(Path.GetFullPath(path));
+            ArgumentNullException.ThrowIfNull(write);
+
+            string directory = Path.GetDirectoryName(Path.GetFullPath(path))
+                ?? throw new ArgumentException("A file path is required.", nameof(path));
             _ = Directory.CreateDirectory(directory);
             string temporary = Path.Combine(directory, Guid.NewGuid().ToString("N") + ".tmp");
             try
@@ -77,8 +86,10 @@ namespace SteelsCAM.Data.Storage
         }
     }
 
+    /// <summary>Validates the versioned structure of a user settings document.</summary>
     public static class UserSettingsSchema
     {
+        /// <summary>Reads the JSON settings object and verifies its version.</summary>
         public static JsonElement ReadCurrentDocument(Stream input, int currentVersion)
         {
             using JsonDocument document = JsonDocument.Parse(input);
@@ -97,6 +108,7 @@ namespace SteelsCAM.Data.Storage
             return version != currentVersion ? throw new InvalidDataException($"Unsupported settings version {version}.") : document;
         }
 
+        /// <summary>Checks that the requested settings property contains a JSON object.</summary>
         public static void RequireObject(JsonElement document, string property)
         {
             if (!document.TryGetProperty(property, out JsonElement value) || value.ValueKind != JsonValueKind.Object)

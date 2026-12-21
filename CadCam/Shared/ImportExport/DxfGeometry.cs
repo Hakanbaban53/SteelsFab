@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam
         {
             string layer = entity.Layer.Name;
             short color = entity.Color.Index;
-            string comment = DxfExportCompatibility.GetDxfComment(entity);
+            string? comment = DxfExportCompatibility.GetDxfComment(entity);
             return entity switch
             {
                 Line line => new DXFLibrary.Line(layer, line.StartPoint.X, line.StartPoint.Y, line.EndPoint.X, line.EndPoint.Y, color, comment),

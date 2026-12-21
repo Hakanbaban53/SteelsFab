@@ -137,6 +137,7 @@ namespace DXFLibrary
             double x = 0, y = 0, z = 0, normalX = 0, normalY = 0, normalZ = 1;
             double scaleX = 1, scaleY = 1, scaleZ = 1, rotationDegrees = 0;
             bool isArray = false;
+            System.ArgumentNullException.ThrowIfNull(reader);
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();

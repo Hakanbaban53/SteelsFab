@@ -14,6 +14,7 @@ namespace DXFLibrary
         {
             while (true)
             {
+                System.ArgumentNullException.ThrowIfNull(reader0);
                 _ = reader0.IsStartElement();
                 if (reader0.IsEndSection())
                 {

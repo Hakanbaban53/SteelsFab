@@ -42,10 +42,10 @@ namespace SteelsCAM.CadCam
         private List<UnitPoint> mFitPoints;
 
         [ProtoMember(11)]
-        private List<double> preciseKnots;
+        private List<double>? preciseKnots;
 
         [ProtoMember(12)]
-        private List<double> preciseWeights;
+        private List<double>? preciseWeights;
 
         [ProtoMember(13)]
         internal bool IsPeriodic { get; private set; }
@@ -139,6 +139,7 @@ namespace SteelsCAM.CadCam
 
         public SplineParameter(List<UnitPoint> controlPoints, List<float> knotValues, int degree, double controlPointTolerance, double knotPointTolerance, List<float> weights)
         {
+            ArgumentNullException.ThrowIfNull(knotValues);
             calculateKnotVector = knotValues.Count == 0;
             mControlPoints = controlPoints;
             mKnotVector = knotValues;
@@ -166,6 +167,7 @@ namespace SteelsCAM.CadCam
 
         public SplineParameter(List<UnitPoint> controlPoints, List<float> knotValues, int degree, double controlPointTolerance, double knotPointTolerance, List<float> weights, List<UnitPoint> calculatedKnotPoints)
         {
+            ArgumentNullException.ThrowIfNull(knotValues);
             calculateKnotVector = knotValues.Count == 0;
             mControlPoints = controlPoints;
             mKnotVector = knotValues;
@@ -274,6 +276,7 @@ namespace SteelsCAM.CadCam
         public static SplineParameter NewSpline(SplineParameter spline)
         {
             SplineParameter splineParameter = new(spline);
+            ArgumentNullException.ThrowIfNull(spline);
             spline.CloneExtraPropertiesTo(splineParameter);
             return splineParameter;
         }

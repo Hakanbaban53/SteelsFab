@@ -42,6 +42,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CommonEnums.DimensionType.Align:
                     result = HitUtil.LineEndpoint(unitPoint0, double4, double5, bool0: false);
                     break;
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Angular:
+                case CommonEnums.DimensionType.Diameter:
+                case CommonEnums.DimensionType.Radius:
+                default:
+                    break;
             }
             return result;
         }
@@ -60,8 +66,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CommonEnums.DimensionType.Align:
                     num = Math.Round(Math.Abs(PointHelper.Distance(unitPoint0, unitPoint1)), 4);
                     break;
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Angular:
+                case CommonEnums.DimensionType.Diameter:
+                case CommonEnums.DimensionType.Radius:
+                default:
+                    break;
             }
-            return num.ToString();
+            return num.ToString(System.Globalization.CultureInfo.CurrentCulture);
         }
 
         internal static Avalonia.Size GetTextSize(string text, double height)
@@ -122,7 +134,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        public static List<IDrawObject> GetAssociatedDimensions(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list0 = null)
+        public static List<IDrawObject> GetAssociatedDimensions(CommonCanvas wpfcommonCanvas0, List<IDrawObject>? list0 = null)
         {
             List<IDrawObject> list = [];
             if (wpfcommonCanvas0.DataModel.InactiveLayer.Objects != null && wpfcommonCanvas0.DataModel.InactiveLayer.Objects.Any())
@@ -137,7 +149,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             using List<string>.Enumerator enumerator2 = dimensionTool_0.DimensionParam.AssociatedIDrawObjects.GetEnumerator();
                             while (enumerator2.MoveNext())
                             {
-                                Predicate<IDrawObject> predicate = null;
+                                Predicate<IDrawObject>? predicate = null;
                                 string string_0 = enumerator2.Current;
                                 predicate = idrawObject_0 => idrawObject_0.Id == string_0;
                                 if (!list2.Exists(predicate))

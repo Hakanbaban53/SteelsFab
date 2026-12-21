@@ -44,6 +44,7 @@ namespace SteelsCAM.CadCam
         public void Insert(int index, IDrawObject drawObject)
         {
             mlstIdrawObjects.Insert(index, drawObject);
+            ArgumentNullException.ThrowIfNull(drawObject);
             drawObject.ShapeParam.Layer = this;
             method_1(drawObject);
             method_5(drawObject);
@@ -64,6 +65,7 @@ namespace SteelsCAM.CadCam
         public void AddObject(IDrawObject drawobject)
         {
             mlstIdrawObjects.Add(drawobject);
+            ArgumentNullException.ThrowIfNull(drawobject);
             drawobject.ShapeParam.Layer = this;
             method_1(drawobject);
             method_5(drawobject);
@@ -127,6 +129,7 @@ namespace SteelsCAM.CadCam
             method_4([.. _SelectedObjects]);
             ClearDrawingObjectsLayerReference(_SelectedObjects);
             _ = mlstIdrawObjects.RemoveAll(idrawObject_0 => idrawObject_0.IsSelected);
+            ArgumentNullException.ThrowIfNull(undoRedoBuffer);
             if (undoRedoBuffer.CanCapture)
             {
                 switch (Type)
@@ -138,6 +141,13 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.CanvasLayers.InActiveLayer:
                     case CommonEnums.CanvasLayers.DimensionLayer:
                         undoRedoBuffer.AddCommand(new UndoRedoRemove(this, [.. _SelectedObjects]));
+                        break;
+                    case CommonEnums.CanvasLayers.BackgroundLayer:
+                    case CommonEnums.CanvasLayers.InformerLayer:
+                    case CommonEnums.CanvasLayers.SnapPointLayer:
+                    case CommonEnums.CanvasLayers.CrossHairLinesLayer:
+                    case CommonEnums.CanvasLayers.TemporaryLayer:
+                    default:
                         break;
                 }
             }
@@ -249,7 +259,7 @@ namespace SteelsCAM.CadCam
         {
             if (_CanUpdate)
             {
-                if (Objects.Count() == Enumerable.Count)
+                if (Objects.Count() == list_0.Count)
                 {
                     ClearRTree();
                 }

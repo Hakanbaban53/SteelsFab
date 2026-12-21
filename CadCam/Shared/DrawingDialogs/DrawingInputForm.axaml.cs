@@ -26,10 +26,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public object SelectedObject { get; }
         internal bool Accepted { get; private set; }
-        internal event Action Finished;
+        internal event Action? Finished;
 
-        internal Func<Task> SelectStock { get; set; }
-        internal Func<Task> ImportSheet { get; set; }
+        internal Func<Task>? SelectStock { get; set; }
+        internal Func<Task>? ImportSheet { get; set; }
 
         internal void UseTouchLayout()
         {
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return button;
         }
 
-        private void method_7(object sender, RoutedEventArgs e)
+        private void method_7(object? sender, RoutedEventArgs e)
         {
             foreach (Expander group in groups)
             {
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return true;
             }
 
-            object value = text;
+            object? value = text;
             if (field.Editor is DrawingNumericTextBox number)
             {
                 try
@@ -212,7 +212,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void RefreshField(Field field)
         {
-            object value = field.Property.GetValue(SelectedObject);
+            object? value = field.Property.GetValue(SelectedObject);
             if (value is double number)
             {
                 value = number.RoundToThreePrecision();
@@ -241,7 +241,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             List<ValidationResult> results = [];
             if (!Validator.TryValidateObject(SelectedObject, new ValidationContext(SelectedObject), results, validateAllProperties: true))
             {
-                Field field = fields.Find(candidate => results.Any(result => result.MemberNames.Contains(candidate.Property.Name)));
+                Field? field = fields.Find(candidate => results.Any(result => result.MemberNames.Contains(candidate.Property.Name)));
                 if (field != null)
                 {
                     ShowInvalidField(field);
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             if (SelectedObject is ScaleInputParam scale)
             {
-                TextBox dimensionEditor = fields.Find(field => field.Property.Name == nameof(ScaleInputParam.DesiredScalingFactor))?.Editor;
+                TextBox? dimensionEditor = fields.Find(field => field.Property.Name == nameof(ScaleInputParam.DesiredScalingFactor))?.Editor;
                 if (groups.Exists(group => group.IsExpanded &&
                     group.Content is Border { Child: StackPanel panel } && panel.Children.Contains(dimensionEditor)))
                 {
@@ -296,7 +296,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            TextBox editor = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as TextBox;
+            TextBox? editor = TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() as TextBox;
             editor ??= lastEditor is { IsEffectivelyVisible: true }
                 ? lastEditor
                 : fields.Find(field => field.Editor.IsEffectivelyVisible)?.Editor;

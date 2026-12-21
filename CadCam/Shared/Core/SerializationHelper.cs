@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam
             {
                 XmlSerializer xmlSerializer = new(typeof(T));
                 using FileStream stream = File.OpenRead(string0);
-                return (T)xmlSerializer.Deserialize(stream);
+                return (T?)xmlSerializer.Deserialize(stream);
             }
             catch (Exception exception_)
             {

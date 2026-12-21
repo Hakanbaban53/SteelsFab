@@ -120,7 +120,7 @@ namespace SteelsCAM.CadCam
             foreach (CamGeometry shape in shapes)
             {
                 CAMShapeTool part = shape.CamShape;
-                IBrush fill = part.IsShadowShape || !settings.IsFillPartsWithColor
+                IBrush? fill = part.IsShadowShape || !settings.IsFillPartsWithColor
                     ? null
                     : part.IsSelected && !screen
                         ? colors.GetBrush(colors.SelectedObjectColor)
@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static DrawingGroup CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth)
+        private static DrawingGroup? CreateToolPathDrawing(CamCanvas canvas, DisplayColors colors, float strokeWidth)
         {
             return canvas.ToolPath.GetToolPathGeometryDrawingObjects()?.CreateDrawing(colors, strokeWidth, Configuration.GetConfiguration().LeadInOutThickness);
         }

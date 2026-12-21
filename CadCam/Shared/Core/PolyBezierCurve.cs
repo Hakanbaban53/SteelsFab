@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam
             return points.Length < 2
                 ? []
                 : [
-                new(points[0], points[^1], CommonEnums.eShape.PolyBezierCurve)
+                new(points[0], points[^1])
             ];
         }
 
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam
             string text = "PolyBezierCurve:";
             for (int i = 0; i < PolybezierCurveParam.PolyBezierPoints.Count; i++)
             {
-                text += string.Format(" Point" + i + "= {0},{1}", PolybezierCurveParam.PolyBezierPoints[i].X, PolybezierCurveParam.PolyBezierPoints[i].Y);
+                text += string.Format(System.Globalization.CultureInfo.CurrentCulture, " Point" + i + "= {0},{1}", PolybezierCurveParam.PolyBezierPoints[i].X, PolybezierCurveParam.PolyBezierPoints[i].Y);
             }
             return text;
         }
@@ -84,6 +84,7 @@ namespace SteelsCAM.CadCam
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
             UnitPoint[] points = GetPolylinePoints(isAllPoints: false);
+            ArgumentNullException.ThrowIfNull(canvas);
             double hitWidth = canvas.CoOrdinateSys.GetHitWidth();
             for (int i = 1; i < points.Length; i++)
             {
@@ -104,6 +105,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < PolybezierCurveParam.PolyBezierPoints.Count)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.CircleHitPoint(PolybezierCurveParam.PolyBezierPoints[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
@@ -199,6 +201,7 @@ namespace SteelsCAM.CadCam
                     PolybezierCurveParam.PolyBezierPoints.RemoveAt(PolybezierCurveParam.PolyBezierPoints.Count - 1);
                 }
 
+                ArgumentNullException.ThrowIfNull(canvas);
                 canvas.DataModel.AddObject(this);
             }
         }

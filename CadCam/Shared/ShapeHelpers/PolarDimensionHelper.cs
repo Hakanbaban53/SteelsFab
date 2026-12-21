@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double num2 = PointHelper.Distance(unitPoint2, unitPoint1, bool0: false);
             UnitPoint unitPoint_3 = (num < num2) ? unitPoint0 : unitPoint1;
             double double_ = smethod_0(unitPoint2, unitPoint_3, line.LineParam.Angle);
-            double double_2 = CommonDimensionHelper.GetMousePointDirection(line.Clone() as LineTool, unitPoint2) ? (line.LineParam.Angle - 90.0) : (line.LineParam.Angle + 90.0);
+            double double_2 = CommonDimensionHelper.GetMousePointDirection((LineTool)line.Clone(), unitPoint2) ? (line.LineParam.Angle - 90.0) : (line.LineParam.Angle + 90.0);
             double double_3 = ConversionHelper.DegressToRadians(double_2);
             LineTool dimensionLine = CommonDimensionHelper.GetDimensionLine(unitPoint0, unitPoint2, double_3, double_, dimensionType0);
             LineTool dimensionLine2 = CommonDimensionHelper.GetDimensionLine(unitPoint1, unitPoint2, double_3, double_, dimensionType0);

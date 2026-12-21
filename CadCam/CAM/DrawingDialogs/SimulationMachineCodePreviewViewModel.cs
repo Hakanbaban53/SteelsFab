@@ -30,6 +30,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public List<MachineCode> MachineCodes { get; private set; } = [];
 
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
     }
 }

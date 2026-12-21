@@ -19,11 +19,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
             InputParameter = parameter;
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-        internal event Action<bool> CompletionRequested;
+        public event PropertyChangedEventHandler? PropertyChanged;
+        internal event Action<bool>? CompletionRequested;
 
         public void SetButtonEvents(UcButtonsControl buttons)
         {
+            ArgumentNullException.ThrowIfNull(buttons);
             buttons.OnOkButtonClcik -= Accept;
             buttons.OnCancelButtonClcik -= Cancel;
             buttons.OnOkButtonClcik += Accept;

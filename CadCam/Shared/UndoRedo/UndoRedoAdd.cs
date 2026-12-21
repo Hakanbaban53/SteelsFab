@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.Canvases;
 
 using ProtoBuf;
@@ -13,37 +11,6 @@ namespace SteelsCAM.CadCam.UndoRedo
     [ProtoContract(SkipConstructor = true)]
     public class UndoRedoAdd : IUndoRedoBase
     {
-        [CompilerGenerated]
-        private sealed class Class2204
-        {
-            private sealed class Class2205
-            {
-                public Class2204 class2204_0;
-
-                public CAMShapeTool camshapeTool_0;
-
-                public bool method_0(LeadPoint leadPoint_0)
-                {
-                    return leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID;
-                }
-            }
-
-            public CamCanvas camCanvas;
-
-            public List<LeadPoint> method_0(CAMShapeTool camshapeTool_0)
-            {
-                return camCanvas.ToolPath.FindAll(leadPoint_0 => leadPoint_0.CamShape != null && leadPoint_0.CamShape.UniqueID == camshapeTool_0.UniqueID);
-            }
-
-            public UndoRedoLeadPoint method_1(List<LeadPoint> list_0, LeadPoint leadPoint_0)
-            {
-                return new UndoRedoLeadPoint
-                {
-                    LeadPoint = leadPoint_0,
-                    LeadPointIndex = camCanvas.ToolPath.IndexOf(leadPoint_0)
-                };
-            }
-        }
 
         [ProtoMember(1, AsReference = true)]
         private readonly List<IDrawObject> _drawObjects;
@@ -66,7 +33,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _drawObjects.Add(idrawObject0);
         }
 
-        public UndoRedoAdd(ICanvasLayer icanvasLayer0, List<IDrawObject> list0)
+        public UndoRedoAdd(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> list0)
             : this(icanvasLayer0)
         {
             _drawObjects.AddRange(list0);
@@ -79,6 +46,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             ICanvasLayer layer = canvas.DataModel.GetLayer(_CanvasLayerType);
             if (layer == null)
             {
@@ -102,6 +70,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             ICanvasLayer layer = canvas.DataModel.GetLayer(_CanvasLayerType);
             if (layer == null)
             {

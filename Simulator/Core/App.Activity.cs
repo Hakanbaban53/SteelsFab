@@ -5,18 +5,35 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
-using ExceptionHelper = CommonHelpers.ExceptionHelper;
+using ExceptionHelper = SteelsCAM.Data.CommonHelpers.ExceptionHelper;
 using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 using System.Collections.Generic;
 
 namespace SteelsCAM.Simulator
 {
-    internal sealed partial class App
+    public sealed partial class App
     {
         internal static Func<string, string, Task> ActivityShareHandler { get; set; }
         private static string pendingActivityPath;
         internal static event Action<string> ActivityFileReceived;
+
+        internal static void SetActivityFilePath(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                return;
+            }
+
+            if (ActivityFileReceived is { } handler)
+            {
+                Dispatcher.UIThread.Post(() => handler(path));
+            }
+            else
+            {
+                pendingActivityPath = path;
+            }
+        }
 
         internal static string ConsumeActivityFilePath()
         {
@@ -77,7 +94,7 @@ namespace SteelsCAM.Simulator
             {
                 try
                 {
-                    string contents = await File.ReadAllTextAsync(path).ConfigureAwait(false);
+                    string contents = await File.ReadAllTextAsync(path);
                     ShowWorkspace(SimulationController.ReadDocument(Path.GetFileName(path), contents));
                 }
                 catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or FormatException)
@@ -113,15 +130,15 @@ namespace SteelsCAM.Simulator
                             Patterns = ["*.mpg", "*.nc", "*.cam", "*.gcode"],
                             MimeTypes = ["video/mpeg", "application/octet-stream", "text/plain"]
                         }]
-                    }).ConfigureAwait(false);
+                    });
                     if (selected.Count == 0 || !host.IsLoaded)
                     {
                         return;
                     }
 
                     using IStorageFile file = selected[0];
-                    using StreamReader reader = new(await file.OpenReadAsync().ConfigureAwait(false));
-                    SimulationDocument document = SimulationController.ReadDocument(file.Name, await reader.ReadToEndAsync().ConfigureAwait(false));
+                    using StreamReader reader = new(await file.OpenReadAsync());
+                    SimulationDocument document = SimulationController.ReadDocument(file.Name, await reader.ReadToEndAsync());
                     if (host.IsLoaded)
                     {
                         ShowWorkspace(document);

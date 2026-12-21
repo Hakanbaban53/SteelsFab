@@ -12,6 +12,10 @@ namespace SteelsCAM.CadCam.UndoRedo
     {
         [ProtoMember(1)]
         private readonly string _camShapeUniqeId = string0;
+
+        [ProtoMember(2)]
+        private readonly string _closeShapeId = string1;
+
         [ProtoMember(3, AsReference = true)]
         private readonly List<IDrawObject> mWorking = list0;
 
@@ -49,7 +53,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             if (icanvas_0 is CamCanvas wpfcamCanvas_)
             {
-                ShapeFinder.smethod_23(wpfcamCanvas_, _camShapeUniqeId)?.CAMShapeParam.SetDirty(isDirty: true);
+                ShapeFinder.Smethod23(wpfcamCanvas_, _camShapeUniqeId)?.CAMShapeParam.SetDirty(isDirty: true);
             }
         }
     }

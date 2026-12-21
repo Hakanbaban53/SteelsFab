@@ -9,13 +9,13 @@ namespace SteelsCAM.CadCam
 {
     public static class QuadrantMatrixHelper
     {
-        public static QuadrantMatrix DistributeDrawingObjects(List<QuadrantDrawingObject> list0)
+        public static QuadrantMatrix? DistributeDrawingObjects(List<QuadrantDrawingObject>? list0)
         {
             if (list0.IsNullOrEmpty())
             {
                 return null;
             }
-            RectangleF rectangleF_ = smethod_5(list0);
+            RectangleF rectangleF_ = Smethod5(list0);
             if (rectangleF_.IsEmpty)
             {
                 return null;
@@ -25,12 +25,13 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            smethod_1(quadrantMatrix.Quadrants, list0);
+            Smethod1(quadrantMatrix.Quadrants, list0);
             return quadrantMatrix;
         }
 
         public static List<QuadrantDrawingObject> GetSharedQuadrantDrawingObjects(Quadrant quadrant0, QuadrantDrawingObject quadrantDrawingObject0, Dictionary<string, object> dictionary0)
         {
+            ArgumentNullException.ThrowIfNull(quadrantDrawingObject0);
             if (quadrantDrawingObject0.Quadrants.Count < 2)
             {
                 return [];
@@ -75,16 +76,16 @@ namespace SteelsCAM.CadCam
             return new QuadrantMatrix(num, num2, dictionary);
         }
 
-        private static void smethod_1(Dictionary<string, Quadrant> dictionary_0, List<QuadrantDrawingObject> list_0)
+        private static void Smethod1(Dictionary<string, Quadrant> dictionary_0, List<QuadrantDrawingObject> list_0)
         {
             List<Quadrant> list_1 = [.. dictionary_0.Values];
             foreach (QuadrantDrawingObject item in list_0)
             {
-                smethod_2(item, list_1);
+                Smethod2(item, list_1);
             }
         }
 
-        private static void smethod_2(QuadrantDrawingObject quadrantDrawingObject_0, List<Quadrant> list_0)
+        private static void Smethod2(QuadrantDrawingObject quadrantDrawingObject_0, List<Quadrant> list_0)
         {
             Quadrant[] quadrant_0 = new Quadrant[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>
@@ -123,7 +124,7 @@ namespace SteelsCAM.CadCam
             return new RectangleF(double_2, double_3, sizeF_0.Width, sizeF_0.Height);
         }
 
-        private static RectangleF smethod_5(List<QuadrantDrawingObject> list_0)
+        private static RectangleF Smethod5(List<QuadrantDrawingObject> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

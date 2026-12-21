@@ -4,7 +4,7 @@ using System.Numerics;
 using Avalonia;
 using Avalonia.Input;
 
-namespace SteelsCAM.CadCam.Scene3D
+namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
 {
     internal sealed class ViewportInteraction(
         Func<ViewportCamera> getPose, Action<ViewportCamera> applyPose, Func<Size> getViewSize,

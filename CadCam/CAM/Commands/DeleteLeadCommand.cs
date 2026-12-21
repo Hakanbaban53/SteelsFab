@@ -25,6 +25,14 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandStatusExtended.Step2:
                     string_ = CurrentCanvas.GetStatusBarMessage("SELECT_APPLICATION_ON_THE_WINDOW");
                     break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
@@ -37,7 +45,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            IDrawObject idrawObject_ = null;
+            IDrawObject? idrawObject_ = null;
             List<CAMShapeTool> currentCamShapes = wPFCamCanvas.GetCurrentCamShapes();
             double double_ = 0.0;
             foreach (CAMShapeTool item in currentCamShapes)

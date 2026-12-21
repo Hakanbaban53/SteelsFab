@@ -21,7 +21,7 @@ internal sealed class Class2613<_003CUniqueID_003Ej__TPar>(_003CUniqueID_003Ej__
     }
 
     [DebuggerHidden]
-    public override bool Equals(object value)
+    public override bool Equals(object? value)
     {
         return value is Class2613<_003CUniqueID_003Ej__TPar> @class && EqualityComparer<_003CUniqueID_003Ej__TPar>.Default.Equals(UniqueID, @class.UniqueID);
     }

@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         private static bool bool_1;
 
-        private static CAMShapeTool camshapeTool_0;
+        private static CAMShapeTool? camshapeTool_0;
 
         public static List<IDrawObject> CalculateCAxis(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool bool2, CommonEnums.eRotationDirection eRotationDirection0, ref bool bool3, bool bool4 = false, bool bool5 = true)
         {
@@ -47,8 +47,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             int num7 = bool2 ? 2 : 3;
             num = (num7 != 2) ? 0.0 : 360.0;
             CommonEnums.eArc3PDirection eArc3PDirection = CommonEnums.eArc3PDirection.kCW;
-            list0 = smethod_25(bool2, list0);
-            list0 = smethod_26(list0);
+            list0 = Smethod25(bool2, list0);
+            list0 = Smethod26(list0);
             List<IDrawObject> list = [];
             bool flag5 = true;
             list = smethod_6(list0);
@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             case CommonEnums.eShape.Curve:
                                 {
                                     flag4 = false;
-                                    CurveTool curveTool = edge as CurveTool;
+                                    CurveTool? curveTool = edge as CurveTool;
                                     num4 = curveTool.CurveParam.StartAngle;
                                     num5 = curveTool.CurveParam.EndAngle;
                                     eArc3PDirection = curveTool.CurveParam.Direction;
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             case CommonEnums.eShape.Arc:
                                 {
                                     flag4 = false;
-                                    ArcTool arcTool = edge as ArcTool;
+                                    ArcTool? arcTool = edge as ArcTool;
                                     num4 = arcTool.ArcParam.StartAngle;
                                     num5 = arcTool.ArcParam.EndAngle;
                                     eArc3PDirection = arcTool.ArcParam.Direction;
@@ -126,6 +126,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         num4 += 270 - (num6 * 180);
                                         num5 += 270 - (num6 * 180);
                                         break;
+                                    default:
+                                        break;
                                 }
                             }
                             else
@@ -147,6 +149,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         }
                                         num4 -= 90 - (num6 * 180);
                                         num5 -= 90 - (num6 * 180);
+                                        break;
+                                    default:
                                         break;
                                 }
                             }
@@ -206,13 +210,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num3 = num5;
                         }
                         bool flag6;
-                        if ((flag6 = smethod_2(num2, num3)) && !flag4 && !list2.Exists(idrawObject_0 => idrawObject_0 == edge) && edge.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)
+                        if ((flag6 = Smethod2(num2, num3)) && !flag4 && !list2.Exists(idrawObject_0 => idrawObject_0 == edge) && edge.OperationMode.Mode == CommonEnums.eOperationMode.Cutting)
                         {
                             switch (edge.ObjectType)
                             {
                                 case CommonEnums.eShape.Curve:
                                     {
-                                        CurveTool curveTool2 = edge as CurveTool;
+                                        CurveTool? curveTool2 = edge as CurveTool;
                                         List<CurveTool> list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool2);
                                         if (list4 != null)
                                         {
@@ -231,7 +235,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     }
                                 case CommonEnums.eShape.Arc:
                                     {
-                                        ArcTool arcTool2 = edge as ArcTool;
+                                        ArcTool? arcTool2 = edge as ArcTool;
                                         List<ArcTool> list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool2);
                                         if (list3 != null)
                                         {
@@ -296,8 +300,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<IDrawObject> CalculateCAxisForEdges(List<IDrawObject> list0, BevelCuttingType bevelCuttingType0, bool bool2, ref bool bool3, bool bool4 = true, double double0 = -1.0)
         {
-            list0 = smethod_25(bool2, list0);
-            list0 = smethod_26(list0);
+            list0 = Smethod25(bool2, list0);
+            list0 = Smethod26(list0);
             bool flag = true;
             List<IDrawObject> list = [];
             list = smethod_6(list0);
@@ -338,7 +342,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     case CommonEnums.eShape.Curve:
                                         {
-                                            CurveTool curveTool = edge as CurveTool;
+                                            CurveTool? curveTool = edge as CurveTool;
                                             List<CurveTool> list4 = ArcHelper.BreakCurveAtBisectionalAngle(curveTool);
                                             if (list4 != null)
                                             {
@@ -350,7 +354,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                         }
                                     case CommonEnums.eShape.Arc:
                                         {
-                                            ArcTool arcTool = edge as ArcTool;
+                                            ArcTool? arcTool = edge as ArcTool;
                                             List<ArcTool> list3 = ArcHelper.BreakArcAtBisectionalAngle(arcTool);
                                             if (list3 != null)
                                             {
@@ -431,7 +435,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CommonEnums.eShape.Curve:
                     {
                         flag = false;
-                        CurveTool curveTool = idrawObject_0 as CurveTool;
+                        CurveTool? curveTool = idrawObject_0 as CurveTool;
                         num3 = curveTool.CurveParam.StartAngle;
                         num4 = curveTool.CurveParam.EndAngle;
                         eArc3PDirection_1 = curveTool.CurveParam.Direction;
@@ -455,7 +459,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case CommonEnums.eShape.Arc:
                     {
                         flag = false;
-                        ArcTool arcTool = idrawObject_0 as ArcTool;
+                        ArcTool? arcTool = idrawObject_0 as ArcTool;
                         num3 = arcTool.ArcParam.StartAngle;
                         num4 = arcTool.ArcParam.EndAngle;
                         eArc3PDirection_1 = arcTool.ArcParam.Direction;
@@ -484,6 +488,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             num3 += 270 - (num5 * 180);
                             num4 += 270 - (num5 * 180);
                             break;
+                        default:
+                            break;
                     }
                 }
                 else
@@ -505,6 +511,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             }
                             num3 -= 90 - (num5 * 180);
                             num4 -= 90 - (num5 * 180);
+                            break;
+                        default:
                             break;
                     }
                 }
@@ -549,7 +557,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 num2 = num4;
                 num = num3;
             }
-            bool flag2 = smethod_2(num, num2);
+            bool flag2 = Smethod2(num, num2);
             if (bool_2 && flag2)
             {
                 bool_4 = false;
@@ -582,7 +590,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     continue;
                 }
                 IDrawObject drawObject = ShapeHelper.smethod_64(item, list0, bool_0: false);
-                IDrawObject drawObject2 = ShapeHelper.smethod_65(item, list0, bool_0: false);
+                IDrawObject drawObject2 = ShapeHelper.Smethod65(item, list0, bool_0: false);
                 if (drawObject != null && drawObject2 != null && drawObject.ShapeParam.Bevel != null && drawObject2.ShapeParam.Bevel != null)
                 {
                     if (item.ObjectType == CommonEnums.eShape.Line)
@@ -604,7 +612,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        private static bool smethod_2(double double_0, double double_1, int int_0 = 1)
+        private static bool Smethod2(double double_0, double double_1, int int_0 = 1)
         {
             if (Configuration.GetConfiguration().IsNewTorch)
             {
@@ -672,6 +680,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             bool_1 = false;
             CAMShapeTool shape = camshapeTool_0;
             camshapeTool_0 = null;
+            ArgumentNullException.ThrowIfNull(canvas);
             bool fillShape = canvas.ConfigurationSettings.IsFillPartsWithColor;
             if (canvas.PresentInvalidCAxisWarning is { } present)
             {
@@ -700,7 +709,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (bevelLeadPoint0.DrawObjects != null && bevelLeadPoint0.DrawObjects.Count != 0 && bevelLeadPoint0.Type != BevelCuttingType.Side)
             {
-                smethod_5(bevelLeadPoint0, bevelLeadPoint0.Type, bevelLeadPoint0.CuttingDirection, bevelLeadPoint0.OriginalSideCloseShape.IsOuterShape);
+                Smethod5(bevelLeadPoint0, bevelLeadPoint0.Type, bevelLeadPoint0.CuttingDirection, bevelLeadPoint0.OriginalSideCloseShape.IsOuterShape);
             }
         }
 
@@ -708,11 +717,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (lastCutEdgeLeadPoint0.DrawObjects != null && lastCutEdgeLeadPoint0.DrawObjects.Count != 0 && lastCutEdgeLeadPoint0.Type != BevelCuttingType.Side)
             {
-                smethod_5(lastCutEdgeLeadPoint0, lastCutEdgeLeadPoint0.Type, lastCutEdgeLeadPoint0.CuttingDirection, lastCutEdgeLeadPoint0.OriginalSideCloseShape.IsOuterShape);
+                Smethod5(lastCutEdgeLeadPoint0, lastCutEdgeLeadPoint0.Type, lastCutEdgeLeadPoint0.CuttingDirection, lastCutEdgeLeadPoint0.OriginalSideCloseShape.IsOuterShape);
             }
         }
 
-        private static void smethod_5(LeadPoint leadPoint_0, BevelCuttingType bevelCuttingType_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2)
+        private static void Smethod5(LeadPoint leadPoint_0, BevelCuttingType bevelCuttingType_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2)
         {
             List<IDrawObject> list = leadPoint_0.DrawObjects.CloneWithSameId();
             bool bool_3 = false;
@@ -765,6 +774,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool CalculateCAxisForLeadPoint(LeadPoint leadPoint0, BevelCuttingType bevelCuttingType0, bool bool2, bool bool3, bool bool4)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             List<IDrawObject> drawObjects = leadPoint0.DrawObjects;
             bool result = false;
             bool bool_5 = false;
@@ -774,7 +784,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 leadPoint0.DrawObjects.Clear();
                 leadPoint0.DrawObjects.AddRange(collection);
-                if (result = LeadStrategyHelper.smethod_69(leadPoint0))
+                if (result = LeadStrategyHelper.Smethod69(leadPoint0))
                 {
                     SetCAxisStatus(bool2: true);
                 }
@@ -784,6 +794,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool CalculateCAxisForLeadPointV2(LeadPoint leadPoint0, BevelCuttingType bevelCuttingType0, bool bool2, bool bool3, bool bool4, bool bool5 = false)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             List<IDrawObject> list_ = leadPoint0.DrawObjects.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_);
             bool result = false;
@@ -798,7 +809,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     leadPoint0.CuttingDrawingObjects.Clear();
                     leadPoint0.CuttingDrawingObjects.AddRange(collection);
                 }
-                if (result = LeadStrategyHelper.smethod_69(leadPoint0))
+                if (result = LeadStrategyHelper.Smethod69(leadPoint0))
                 {
                     SetCAxisStatus(bool2: true);
                 }
@@ -841,14 +852,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             bool flag = list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top);
             bool flag2 = list0.Any(idrawObject_0 => idrawObject_0.ShapeParam.Bevel != null && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom);
-            return !flag && !flag2 ? null : smethod_8(list0, eRotationDirection0, bool2, flag, flag2, bool3);
+            return !flag && !flag2 ? null : Smethod8(list0, eRotationDirection0, bool2, flag, flag2, bool3);
         }
 
-        private static List<IDrawObject> smethod_7(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
+        private static List<IDrawObject>? smethod_7(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
         {
             bool flag = bool_3 && bool_4;
-            List<IDrawObject> list = null;
-            List<IDrawObject> list2 = null;
+            List<IDrawObject>? list = null;
+            List<IDrawObject>? list2 = null;
             if (bool_3)
             {
                 list = smethod_9(BevelCuttingType.Top, list_0, eRotationDirection_0, bool_2, bool_5);
@@ -873,17 +884,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return null;
                 }
             }
-            return list != null && list2 != null ? smethod_12(list_0, list, list2) : null;
+            return list != null && list2 != null ? Smethod12(list_0, list, list2) : null;
         }
 
-        private static List<IDrawObject> smethod_8(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
+        private static List<IDrawObject>? Smethod8(List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3, bool bool_4, bool bool_5)
         {
             bool flag = bool_3 && bool_4;
-            List<IDrawObject> list = null;
-            List<IDrawObject> list2 = null;
+            List<IDrawObject>? list = null;
+            List<IDrawObject>? list2 = null;
             if (bool_3)
             {
-                list = smethod_10(BevelCuttingType.Top, list_0, eRotationDirection_0, bool_2, bool_5);
+                list = Smethod10(BevelCuttingType.Top, list_0, eRotationDirection_0, bool_2, bool_5);
                 if (!flag)
                 {
                     return list;
@@ -895,7 +906,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (bool_4)
             {
-                list2 = smethod_10(BevelCuttingType.Bottom, list_0, eRotationDirection_0, bool_2, bool_5);
+                list2 = Smethod10(BevelCuttingType.Bottom, list_0, eRotationDirection_0, bool_2, bool_5);
                 if (!flag)
                 {
                     return list2;
@@ -905,10 +916,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     return null;
                 }
             }
-            return list != null && list2 != null ? smethod_13(list_0, list, list2) : null;
+            return list != null && list2 != null ? Smethod13(list_0, list, list2) : null;
         }
 
-        private static List<IDrawObject> smethod_9(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
+        private static List<IDrawObject>? smethod_9(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
         {
             List<IDrawObject> list = list_0.CloneWithSameId();
             BevelVGroove bevelVGroove = new()
@@ -933,6 +944,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 item.ShapeParam.Bevel.TopAngle = 0.0;
                                 item.ShapeParam.Bevel.TopHeight = 0.0;
                                 break;
+                            case BevelCuttingType.Side:
+                            default:
+                                break;
                         }
                         item.ShapeParam.Bevel.IsTemp = true;
                     }
@@ -953,7 +967,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        private static List<IDrawObject> smethod_10(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
+        private static List<IDrawObject>? Smethod10(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
         {
             List<IDrawObject> list_1 = list_0.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_1);
@@ -979,6 +993,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 item.ShapeParam.Bevel.TopAngle = 0.0;
                                 item.ShapeParam.Bevel.TopHeight = 0.0;
                                 break;
+                            case BevelCuttingType.Side:
+                            default:
+                                break;
                         }
                         item.ShapeParam.Bevel.IsTemp = true;
                     }
@@ -999,10 +1016,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        private static List<IDrawObject> smethod_12(List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
+        private static List<IDrawObject>? Smethod12(List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
         {
-            List<List<IDrawObject>> list = smethod_14(list_1, smethod_15);
-            List<List<IDrawObject>> list2 = smethod_14(list_2, smethod_15);
+            List<List<IDrawObject>> list = Smethod14(list_1, Smethod15);
+            List<List<IDrawObject>> list2 = Smethod14(list_2, Smethod15);
             List<IDrawObject> list_3 = list_0.CloneWithSameId();
             BevelVGroove bevelVGroove = new()
             {
@@ -1017,7 +1034,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     drawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(currentBevel);
                 }
             }
-            List<List<IDrawObject>> list3 = smethod_14(list_3, smethod_16);
+            List<List<IDrawObject>> list3 = Smethod14(list_3, Smethod16);
             if (list3 == null)
             {
                 return null;
@@ -1028,13 +1045,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num < list3.Count)
                 {
                     List<IDrawObject> source = list3[num];
-                    IDrawObject idrawObject_0 = source.FirstOrDefault();
+                    IDrawObject? idrawObject_0 = source.FirstOrDefault();
                     int num2 = list_3.IndexOf(idrawObject_0);
                     if (num2 < 0)
                     {
                         break;
                     }
-                    List<IDrawObject> list4 = null;
+                    List<IDrawObject>? list4 = null;
                     for (int j = 0; j < list.Count; j++)
                     {
                         List<IDrawObject> list5 = list[j];
@@ -1054,7 +1071,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 IDrawObject idrawObject_1 = list4[num3];
                                 if (idrawObject_1 != null)
                                 {
-                                    IDrawObject drawObject2 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
+                                    IDrawObject? drawObject2 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
                                     if (drawObject2 != null)
                                     {
                                         list6.Add(drawObject2);
@@ -1072,7 +1089,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     num++;
                     continue;
                 }
-                List<List<IDrawObject>> list7 = smethod_14(list_3, smethod_17);
+                List<List<IDrawObject>> list7 = Smethod14(list_3, Smethod17);
                 if (list7 == null)
                 {
                     return null;
@@ -1083,13 +1100,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     if (num4 < list7.Count)
                     {
                         List<IDrawObject> source2 = list7[num4];
-                        IDrawObject idrawObject_2 = source2.FirstOrDefault();
+                        IDrawObject? idrawObject_2 = source2.FirstOrDefault();
                         int num5 = list_3.IndexOf(idrawObject_2);
                         if (num5 < 0)
                         {
                             break;
                         }
-                        List<IDrawObject> list8 = null;
+                        List<IDrawObject>? list8 = null;
                         for (int num6 = 0; num6 < list2.Count; num6++)
                         {
                             List<IDrawObject> list9 = list2[num6];
@@ -1109,7 +1126,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     IDrawObject idrawObject_3 = list8[num7];
                                     if (idrawObject_3 != null)
                                     {
-                                        IDrawObject drawObject3 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
+                                        IDrawObject? drawObject3 = list_3.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
                                         if (drawObject3 != null)
                                         {
                                             list10.Add(drawObject3);
@@ -1133,7 +1150,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         {
                             continue;
                         }
-                        IDrawObject drawObject4 = list_1.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
+                        IDrawObject? drawObject4 = list_1.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
@@ -1162,14 +1179,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        private static List<IDrawObject> smethod_13(List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
+        private static List<IDrawObject>? Smethod13(List<IDrawObject> list_0, List<IDrawObject> list_1, List<IDrawObject> list_2)
         {
             List<IDrawObject> list_3 = list_1.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_3);
-            List<List<IDrawObject>> list = smethod_14(list_3, smethod_15);
+            List<List<IDrawObject>> list = Smethod14(list_3, Smethod15);
             List<IDrawObject> list_4 = list_2.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_4);
-            List<List<IDrawObject>> list2 = smethod_14(list_4, smethod_15);
+            List<List<IDrawObject>> list2 = Smethod14(list_4, Smethod15);
             List<IDrawObject> list_5 = list_0.CloneWithSameId();
             ShapeHelper.ReverseShapes(ref list_5);
             BevelVGroove bevelVGroove = new()
@@ -1185,7 +1202,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     drawObject.ShapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(currentBevel);
                 }
             }
-            List<List<IDrawObject>> list3 = smethod_14(list_5, smethod_16);
+            List<List<IDrawObject>> list3 = Smethod14(list_5, Smethod16);
             if (list3 == null)
             {
                 return null;
@@ -1196,13 +1213,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 if (num < list3.Count)
                 {
                     List<IDrawObject> source = list3[num];
-                    IDrawObject idrawObject_0 = source.FirstOrDefault();
+                    IDrawObject? idrawObject_0 = source.FirstOrDefault();
                     int num2 = list_5.IndexOf(idrawObject_0);
                     if (num2 < 0)
                     {
                         break;
                     }
-                    List<IDrawObject> list4 = null;
+                    List<IDrawObject>? list4 = null;
                     for (int j = 0; j < list.Count; j++)
                     {
                         List<IDrawObject> list5 = list[j];
@@ -1222,7 +1239,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 IDrawObject idrawObject_1 = list4[num3];
                                 if (idrawObject_1 != null)
                                 {
-                                    IDrawObject drawObject2 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
+                                    IDrawObject? drawObject2 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_1.FamilyId);
                                     if (drawObject2 != null)
                                     {
                                         list6.Add(drawObject2);
@@ -1240,7 +1257,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     num++;
                     continue;
                 }
-                List<List<IDrawObject>> list7 = smethod_14(list_5, smethod_17);
+                List<List<IDrawObject>> list7 = Smethod14(list_5, Smethod17);
                 if (list7 == null)
                 {
                     return null;
@@ -1251,13 +1268,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     if (num4 < list7.Count)
                     {
                         List<IDrawObject> source2 = list7[num4];
-                        IDrawObject idrawObject_2 = source2.FirstOrDefault();
+                        IDrawObject? idrawObject_2 = source2.FirstOrDefault();
                         int num5 = list_5.IndexOf(idrawObject_2);
                         if (num5 < 0)
                         {
                             break;
                         }
-                        List<IDrawObject> list8 = null;
+                        List<IDrawObject>? list8 = null;
                         for (int num6 = 0; num6 < list2.Count; num6++)
                         {
                             List<IDrawObject> list9 = list2[num6];
@@ -1277,7 +1294,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                     IDrawObject idrawObject_3 = list8[num7];
                                     if (idrawObject_3 != null)
                                     {
-                                        IDrawObject drawObject3 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
+                                        IDrawObject? drawObject3 = list_5.FirstOrDefault(drawObject6 => drawObject6.FamilyId == idrawObject_3.FamilyId);
                                         if (drawObject3 != null)
                                         {
                                             list10.Add(drawObject3);
@@ -1301,7 +1318,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         {
                             continue;
                         }
-                        IDrawObject drawObject4 = list_1.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
+                        IDrawObject? drawObject4 = list_1.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         drawObject4 ??= list_2.FirstOrDefault(drawObject6 => drawObject6.Id == idrawObject_4.Id || drawObject6.FamilyId == idrawObject_4.FamilyId);
                         if (drawObject4 == null)
                         {
@@ -1330,7 +1347,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        private static List<List<IDrawObject>> smethod_14(List<IDrawObject> list_0, Func<IDrawObject, bool> func_21)
+        private static List<List<IDrawObject>>? Smethod14(List<IDrawObject> list_0, Func<IDrawObject, bool> func_21)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -1364,31 +1381,31 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list2;
         }
 
-        private static bool smethod_15(IDrawObject idrawObject_0)
+        private static bool Smethod15(IDrawObject idrawObject_0)
         {
             return !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint;
         }
 
-        private static bool smethod_16(IDrawObject idrawObject_0)
+        private static bool Smethod16(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ShapeParam.Bevel != null && !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Top;
         }
 
-        private static bool smethod_17(IDrawObject idrawObject_0)
+        private static bool Smethod17(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ShapeParam.Bevel != null && !idrawObject_0.ShapeParam.Bevel.IsTemp && idrawObject_0.OperationMode.Mode != CommonEnums.eOperationMode.MicroJoint && LeadPoint.GetTransitType(idrawObject_0) == BevelCuttingType.Bottom;
         }
 
         public static List<CloseShapeTool> GetSplittedCloseShapesAccordingToCAxis(List<IDrawObject> list0, CloseShapeTool closeShapeTool0, BevelCuttingType bevelCuttingType0, bool bool2, CommonEnums.eRotationDirection eRotationDirection0, bool bool3 = false)
         {
-            List<IDrawObject> list = smethod_19(list0, closeShapeTool0, bevelCuttingType0, bool3);
+            List<IDrawObject> list = Smethod19(list0, closeShapeTool0, bevelCuttingType0, bool3);
             if (list == null)
             {
                 return null;
             }
             bool bool_4 = false;
             bool bool_5 = BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool0);
-            List<CloseShapeTool> list2 = smethod_23(list);
+            List<CloseShapeTool> list2 = Smethod23(list);
             if (list2 != null)
             {
                 list2.ForEach(closeShapeTool =>
@@ -1435,18 +1452,18 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 bool_4 = false;
             }
-            List<IDrawObject> list = null;
-            List<IDrawObject> list2 = null;
-            List<IDrawObject> list3 = null;
-            List<IDrawObject> list4 = null;
+            List<IDrawObject>? list = null;
+            List<IDrawObject>? list2 = null;
+            List<IDrawObject>? list3 = null;
+            List<IDrawObject>? list4 = null;
             if (flag)
             {
-                list = smethod_22(list0, closeShapeTool0, BevelCuttingType.Top, bool_2: true);
+                list = Smethod22(list0, closeShapeTool0, BevelCuttingType.Top, bool_2: true);
                 if (list == null)
                 {
                     return null;
                 }
-                list3 = smethod_18(BevelCuttingType.Top, list, eRotationDirection0, bool2, bool_4);
+                list3 = Smethod18(BevelCuttingType.Top, list, eRotationDirection0, bool2, bool_4);
                 if (list3 == null)
                 {
                     return null;
@@ -1463,12 +1480,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (flag2)
             {
-                list2 = smethod_22(list0, closeShapeTool0, BevelCuttingType.Bottom, bool_2: true);
+                list2 = Smethod22(list0, closeShapeTool0, BevelCuttingType.Bottom, bool_2: true);
                 if (list2 == null)
                 {
                     return null;
                 }
-                list4 = smethod_18(BevelCuttingType.Bottom, list2, eRotationDirection0, bool2, bool_4);
+                list4 = Smethod18(BevelCuttingType.Bottom, list2, eRotationDirection0, bool2, bool_4);
                 if (list4 == null)
                 {
                     return null;
@@ -1485,7 +1502,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (list3 != null && list4 != null)
             {
-                List<IDrawObject> list7 = smethod_12(list0, list3, list4);
+                List<IDrawObject> list7 = Smethod12(list0, list3, list4);
                 if (list7 == null)
                 {
                     return null;
@@ -1500,12 +1517,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        private static List<IDrawObject> smethod_18(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
+        private static List<IDrawObject> Smethod18(BevelCuttingType bevelCuttingType_0, List<IDrawObject> list_0, CommonEnums.eRotationDirection eRotationDirection_0, bool bool_2, bool bool_3)
         {
             return smethod_9(bevelCuttingType_0, list_0, eRotationDirection_0, !bool_2, bool_3);
         }
 
-        private static List<IDrawObject> smethod_19(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_2 = false)
+        private static List<IDrawObject>? Smethod19(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_2 = false)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -1546,6 +1563,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         item.ShapeParam.Bevel.BottomAngle = 0.0;
                         item.ShapeParam.Bevel.BottomHeight = 0.0;
                         break;
+                    case BevelCuttingType.Side:
+                    default:
+                        break;
                 }
             }
             List<List<IDrawObject>> loops = LoopHelper.GetLoops(list_0);
@@ -1561,7 +1581,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             for (int num2 = 0; num2 < list_1.Count; num2++)
             {
                 IDrawObject gparam_ = list_1[num2];
-                Tuple<int, IDrawObject> tuple = ShapeHelper.smethod_106(gparam_, list_0, smethod_21);
+                Tuple<int, IDrawObject> tuple = ShapeHelper.Smethod106(gparam_, list_0, Smethod21);
                 if (tuple != null)
                 {
                     list_1[num2] = tuple.Item2;
@@ -1586,7 +1606,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         continue;
                     }
-                    List<int> list2 = ShapeHelper.smethod_51(item2, list_1);
+                    List<int> list2 = ShapeHelper.Smethod51(item2, list_1);
                     if (list2.IsNullOrEmpty())
                     {
                         continue;
@@ -1610,10 +1630,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     IDrawObject idrawObject_ = item3.First();
                     IDrawObject idrawObject_2 = item3.Last();
-                    List<int> list3 = ShapeHelper.smethod_51(idrawObject_, list_1);
+                    List<int> list3 = ShapeHelper.Smethod51(idrawObject_, list_1);
                     if (list3.IsNullOrEmpty())
                     {
-                        list3 = ShapeHelper.smethod_51(idrawObject_2, list_1);
+                        list3 = ShapeHelper.Smethod51(idrawObject_2, list_1);
                         if (!list3.IsNullOrEmpty())
                         {
                             list_1.InsertRange(list3.First(), item3);
@@ -1635,12 +1655,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list_1;
         }
 
-        private static bool smethod_21(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static bool Smethod21(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             return idrawObject_0.Id == idrawObject_1.Id || idrawObject_0.FamilyId == idrawObject_1.FamilyId;
         }
 
-        private static List<IDrawObject> smethod_22(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_2 = false)
+        private static List<IDrawObject>? Smethod22(List<IDrawObject> list_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0, bool bool_2 = false)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -1650,7 +1670,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_1, (!closeShapeTool_0.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
             if (bool_2)
             {
-                IDrawObject idrawObject_0 = null;
+                IDrawObject? idrawObject_0 = null;
                 List<IDrawObject> list = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
@@ -1715,7 +1735,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             bool flag = LoopHelper.HasLoops(list_1);
-            List<List<IDrawObject>> list3 = null;
+            List<List<IDrawObject>>? list3 = null;
             if (flag)
             {
                 list3 = LoopHelper.GetLoops(list_1);
@@ -1743,22 +1763,25 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         item.ShapeParam.Bevel.BottomAngle = 0.0;
                         item.ShapeParam.Bevel.BottomHeight = 0.0;
                         break;
+                    case BevelCuttingType.Side:
+                    default:
+                        break;
                 }
             }
             using (List<IDrawObject>.Enumerator enumerator2 = list_1.ToList().GetEnumerator())
             {
                 while (enumerator2.MoveNext())
                 {
-                    Func<IDrawObject, bool> func = null;
+                    Func<IDrawObject, bool>? func = null;
                     IDrawObject idrawObject_2 = enumerator2.Current;
                     List<IDrawObject> source = list_0;
                     func = drawObject2 => drawObject2.Id == idrawObject_2.Id || drawObject2.FamilyId == idrawObject_2.FamilyId;
-                    IDrawObject drawObject = source.FirstOrDefault(func);
+                    IDrawObject? drawObject = source.FirstOrDefault(func);
                     if (drawObject == null)
                     {
                         continue;
                     }
-                    List<List<IDrawObject>> list4 = null;
+                    List<List<IDrawObject>>? list4 = null;
                     if (flag)
                     {
                         list4 = LoopHelper.GetConnectedLoops(list3, idrawObject_2);
@@ -1785,7 +1808,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list_1;
         }
 
-        private static List<CloseShapeTool> smethod_23(List<IDrawObject> list_0)
+        private static List<CloseShapeTool> Smethod23(List<IDrawObject> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -1965,7 +1988,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list2;
         }
 
-        private static List<IDrawObject> smethod_25(bool bool_2, List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod25(bool bool_2, List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
             if (list_0.Any(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Arc))
@@ -2005,7 +2028,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        private static List<IDrawObject> smethod_26(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod26(List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
             for (int i = 0; i < list_0.Count; i++)

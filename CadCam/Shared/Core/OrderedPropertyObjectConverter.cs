@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
 {
     public class OrderedPropertyObjectConverter : ExpandableObjectConverter
     {
-        public override PropertyDescriptorCollection GetProperties(ITypeDescriptorContext context, object value, Attribute[] attributes)
+        public override PropertyDescriptorCollection GetProperties(ITypeDescriptorContext? context, object value, Attribute[]? attributes)
         {
             List<PropertyDescriptor> list = [.. base.GetProperties(context, value, attributes).Cast<PropertyDescriptor>()];
             list = [.. list.OrderBy(propertyDescriptor_0 => propertyDescriptor_0.Attributes.OfType<Attribute0>().FirstOrDefault()?.Int32_0 ?? int.MaxValue)];

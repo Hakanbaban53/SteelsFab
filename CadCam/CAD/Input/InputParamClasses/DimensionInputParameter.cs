@@ -140,42 +140,44 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             {
                 case CommonEnums.DimensionType.Horizontal:
                     {
-                        HorizontalDimensionParameter horizontalDimensionParameter = dimenstionParameter as HorizontalDimensionParameter;
+                        HorizontalDimensionParameter? horizontalDimensionParameter = dimenstionParameter as HorizontalDimensionParameter;
                         SetMembers(horizontalDimensionParameter.Step1point, horizontalDimensionParameter.Step2point, horizontalDimensionParameter.Step3point);
                         break;
                     }
                 case CommonEnums.DimensionType.Vertical:
                     {
-                        VerticalDimensionParameter verticalDimensionParameter = dimenstionParameter as VerticalDimensionParameter;
+                        VerticalDimensionParameter? verticalDimensionParameter = dimenstionParameter as VerticalDimensionParameter;
                         SetMembers(verticalDimensionParameter.Step1point, verticalDimensionParameter.Step2point, verticalDimensionParameter.Step3point);
                         break;
                     }
                 case CommonEnums.DimensionType.Align:
                     {
-                        AlignDimensionParameter alignDimensionParameter = dimenstionParameter as AlignDimensionParameter;
+                        AlignDimensionParameter? alignDimensionParameter = dimenstionParameter as AlignDimensionParameter;
                         SetMembers(alignDimensionParameter.Step1point, alignDimensionParameter.Step2point, alignDimensionParameter.Step3point);
                         break;
                     }
                 case CommonEnums.DimensionType.Angular:
                     {
-                        AngularDimensionParameter angularDimensionParameter = dimenstionParameter as AngularDimensionParameter;
+                        AngularDimensionParameter? angularDimensionParameter = dimenstionParameter as AngularDimensionParameter;
                         _ = angularDimensionParameter.Points;
                         SetMembers(angularDimensionParameter.Step1point, angularDimensionParameter.Step2point, angularDimensionParameter.Step3point);
                         break;
                     }
                 case CommonEnums.DimensionType.Diameter:
                     {
-                        DiameterDimensionParameter diameterDimensionParameter = dimenstionParameter as DiameterDimensionParameter;
+                        DiameterDimensionParameter? diameterDimensionParameter = dimenstionParameter as DiameterDimensionParameter;
                         SetMembers(diameterDimensionParameter.PointOnTargetObject, UnitPoint.Empty, diameterDimensionParameter.Step3point);
                         break;
                     }
                 case CommonEnums.DimensionType.Radius:
                     {
-                        RadiusDimensionParameter radiusDimensionParameter = dimenstionParameter as RadiusDimensionParameter;
+                        RadiusDimensionParameter? radiusDimensionParameter = dimenstionParameter as RadiusDimensionParameter;
                         SetMembers(radiusDimensionParameter.PointOnTargetObject, UnitPoint.Empty, radiusDimensionParameter.Step3point);
                         break;
                     }
                 case CommonEnums.DimensionType.Diagonal:
+                    break;
+                default:
                     break;
             }
         }
@@ -230,10 +232,10 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                             }
                             _ = idrawObject.Id;
                             _ = idrawObject.ShapeParam.Layer;
-                            CadCanvas wPFCadCanvas = iCurrentCanvas as CadCanvas;
+                            CadCanvas? wPFCadCanvas = iCurrentCanvas as CadCanvas;
                             if (wPFCadCanvas.NewDrawingObject is CompositeDimensionTool drawobject)
                             {
-                                IDrawObject drawObject = wPFCadCanvas.DataModel.DimensionLayer.Objects.FirstOrDefault(d => d.Id == idrawObject.Id);
+                                IDrawObject? drawObject = wPFCadCanvas.DataModel.DimensionLayer.Objects.FirstOrDefault(d => d.Id == idrawObject.Id);
                                 if (drawObject != null)
                                 {
                                     wPFCadCanvas.DataModel.DeleteObject(wPFCadCanvas.DataModel.DimensionLayer, drawObject);
@@ -264,6 +266,9 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
                             idrawObject.ShapeParam.Layer = layer;
                             break;
                         }
+                    case CommonEnums.DimensionType.Diagonal:
+                    default:
+                        break;
                 }
                 idrawObject.UpdateInRTree();
             }

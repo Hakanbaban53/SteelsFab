@@ -8,8 +8,9 @@ using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.Command.CommandParameter;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.DrawingGeometry;
+using SteelsCAM.CadCam.DrawingDialogs;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal sealed class StockSheetPreview
     {
@@ -51,7 +52,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        internal DrawingImage Render(List<UsedPortionTool> usedPortions, double width, double height,
+        internal DrawingImage? Render(List<UsedPortionTool> usedPortions, double width, double height,
             Size viewport, bool rotated, bool showSheetSize = false)
         {
             Rect sheet = new(0, -height, width, height);
@@ -121,7 +122,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             context.DrawGeometry(brush, null, geometry);
         }
 
-        internal static List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> list_2)
+        internal static List<TextMarkTool>? GetRemnantTextTools(List<RemnantTextMarkInfo> list_2)
         {
             if (list_2.IsNullOrEmpty())
             {
@@ -173,7 +174,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return list;
         }
 
-        private static List<IDrawObject> method_0(UnitPoint unitPoint_0, VectorTextParam vectorTextParam_0)
+        private static List<IDrawObject>? method_0(UnitPoint unitPoint_0, VectorTextParam vectorTextParam_0)
         {
             List<IDrawObject> vectorTextDrawObjs = VectorTextCommand.GetVectorTextDrawObjs(unitPoint_0, vectorTextParam_0);
             return vectorTextDrawObjs.Count == 0 ? null : vectorTextDrawObjs;

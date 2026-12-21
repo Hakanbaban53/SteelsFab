@@ -7,12 +7,10 @@ using SteelsCAM.CadCam.ShapeHelpers;
 namespace SteelsCAM.CadCam
 {
     [Serializable]
-    public abstract partial class IShapeParameter : IDisposable
+    public abstract partial class IShapeParameter
     {
         [NonSerialized]
         private Dictionary<CommonEnums.SnapPointType, List<ISnapPoint>> dicNonCalculativeSnapPoints = [];
-
-        private bool disposed;
 
         public ICanvasLayer Layer
         {
@@ -129,6 +127,7 @@ namespace SteelsCAM.CadCam
 
         public void CloneExtraPropertiesTo(IShapeParameter shapeParam)
         {
+            ArgumentNullException.ThrowIfNull(shapeParam);
             shapeParam.SpExtendedDistance = SpExtendedDistance;
             shapeParam.EpExtendedDistance = EpExtendedDistance;
             shapeParam.Bevel = BevelShapeHelper.CloneBevelParameters(Bevel);
@@ -166,6 +165,9 @@ namespace SteelsCAM.CadCam
                         return true;
                     }
                     break;
+                case BevelCuttingType.Side:
+                default:
+                    break;
             }
             return false;
         }
@@ -180,23 +182,5 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public void Dispose()
-        {
-            DisposeInternal(disposing: true);
-            GC.SuppressFinalize(this);
-        }
-
-        protected virtual void DisposeInternal(bool disposing)
-        {
-            if (!disposed)
-            {
-                disposed = true;
-            }
-        }
-
-        ~IShapeParameter()
-        {
-            DisposeInternal(disposing: false);
-        }
     }
 }

@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             catch (Exception exception)
             {
                 ExceptionHelper.LogError(exception);
-                SetPreview((List<IDrawObject>)null);
+                SetPreview((List<IDrawObject>?)null);
             }
         }
 
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SetBitmap(Bitmap bitmap)
         {
-            Bitmap previous = imgPreviewCanvas.Source as Bitmap;
+            Bitmap? previous = imgPreviewCanvas.Source as Bitmap;
             imgPreviewCanvas.Source = bitmap;
             tbNoDataMessage.IsVisible = bitmap == null;
             previous?.Dispose();

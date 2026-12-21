@@ -29,21 +29,21 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new VerticalDimensionTool(VerticalDimensionParameter.CloneParameter() as VerticalDimensionParameter);
+            return new VerticalDimensionTool((VerticalDimensionParameter)VerticalDimensionParameter.CloneParameter());
         }
 
         public override string GetInfoAsString()
         {
             StringBuilder stringBuilder = new();
-            _ = stringBuilder.Append($"{DimensionType}: ");
+            _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $"{DimensionType}: ");
             if (!VerticalDimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 UnitPoint roundToThreePrecisionUnitPoint = PointHelper.GetRoundToThreePrecisionUnitPoint(VerticalDimensionParameter.Step1point);
                 UnitPoint roundToThreePrecisionUnitPoint2 = PointHelper.GetRoundToThreePrecisionUnitPoint(VerticalDimensionParameter.Step2point);
-                _ = stringBuilder.Append($" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
-                _ = stringBuilder.Append($" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
+                _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" First Point={roundToThreePrecisionUnitPoint.X} : {roundToThreePrecisionUnitPoint.Y} |");
+                _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Second Point={roundToThreePrecisionUnitPoint2.X} : {roundToThreePrecisionUnitPoint2.Y} |");
             }
-            _ = stringBuilder.Append($" Dimension Value= {VerticalDimensionParameter.DimensionText}");
+            _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Dimension Value= {VerticalDimensionParameter.DimensionText}");
             return stringBuilder.ToString();
         }
 
@@ -87,16 +87,16 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            VerticalDimensionParameter verticalDimensionParameter = DimensionParameter as VerticalDimensionParameter;
+            VerticalDimensionParameter? verticalDimensionParameter = DimensionParameter as VerticalDimensionParameter;
             UnitPoint empty;
             UnitPoint empty2;
             UnitPoint empty3;
             if (DimensionParameter.DimensionOwnerType is not CommonEnums.DimensionOwnerType.NoOwner and not CommonEnums.DimensionOwnerType.SingleOwner)
             {
-                DimensionOwnerDetail dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+                DimensionOwnerDetail? dimensionOwnerDetail = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
                 if (dimensionOwnerDetail != null && !dimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail2 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionParameter.DimensionOwnerDetails.LastOrDefault();
                     if (dimensionOwnerDetail2 != null && !dimensionOwnerDetail2.Points.IsNullOrEmpty())
                     {
                         empty = dimensionOwnerDetail.Points.First();
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam
                 }
                 return null;
             }
-            DimensionOwnerDetail dimensionOwnerDetail3 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionParameter.DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail3 != null && !dimensionOwnerDetail3.Points.IsNullOrEmpty())
             {
                 empty = dimensionOwnerDetail3.Points.First();

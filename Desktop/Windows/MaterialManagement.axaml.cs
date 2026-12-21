@@ -136,11 +136,11 @@ namespace SteelsCAM.Desktop
         private void InitializeMaterialGrids(int machineIndex = 0, int materialIndex = 0, int typeIndex = 0, int thicknessIndex = 0)
         {
             MaterialGridColumn cuttingType = dgvMaterialType.Columns.OfType<MaterialGridColumn>().Single(column => column.Field == "CuttingType");
-            cuttingType.Choices = MaterialTypeDataProvider.GetMaterialTypeDataProvider().GetCuttingTypes();
+            cuttingType.Choices = MaterialTypeDataProvider.CuttingTypes;
             loadingGrids = true;
             try
             {
-                SetRows(dgvMachines, MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineMasters(), machineIndex);
+                SetRows(dgvMachines, MachineMasterDataProvider.Machines, machineIndex);
                 LoadMaterials(materialIndex);
                 LoadMaterialTypes(typeIndex);
                 LoadThicknesses(thicknessIndex);
@@ -155,19 +155,19 @@ namespace SteelsCAM.Desktop
         private void LoadMaterials(int selectedIndex = 0)
         {
             SetRows(dgvMaterials, HasSelectedRow(dgvMachines)
-                ? MaterialMasterDataProvider.GetMaterialMasterDataProvider().GetMaterialMasters(SelectedMachineId) : null, selectedIndex);
+                ? MaterialMasterDataProvider.Instance.GetMaterialMasters(SelectedMachineId) : null, selectedIndex);
         }
 
         private void LoadMaterialTypes(int selectedIndex = 0)
         {
             SetRows(dgvMaterialType, HasSelectedRow(dgvMaterials)
-                ? MaterialTypeDataProvider.GetMaterialTypeDataProvider().GetMaterialTypes(SelectedMaterialId) : null, selectedIndex);
+                ? MaterialTypeDataProvider.Instance.GetMaterialTypes(SelectedMaterialId) : null, selectedIndex);
         }
 
         private void LoadThicknesses(int selectedIndex = 0)
         {
             SetRows(dgvMaterialThickness, HasSelectedRow(dgvMaterialType)
-                ? MaterialThicknessDataProvider.GetMaterialThicknessDataProvider().GetMaterialThicknesses(SelectedMaterialId, SelectedMaterialTypeId)
+                ? MaterialThicknessDataProvider.Instance.GetMaterialThicknesses(SelectedMaterialId, SelectedMaterialTypeId)
                 : null, selectedIndex);
             method_12((dgvMaterialType.SelectedItem as MaterialGridRow)?["CuttingType"] as string);
         }

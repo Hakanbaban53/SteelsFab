@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(CustomResourceManager.GetUIMessage("ARC") + ": " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("START_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={6} | SA={7} | EA={8} ", Arc3Param.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.P1.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.P1.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.P3.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.P3.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.StartAngle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.EndAngle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ARC") + ": " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("START_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("RADIUS") + "={6} | SA={7} | EA={8} ", Arc3Param.CenterPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.CenterPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.P1.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.P1.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.P3.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.P3.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.Radius.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.StartAngle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), Arc3Param.EndAngle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         public override RectangleF GetRectangle()
@@ -65,17 +65,19 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_2(Arc3Param.Direction, Arc3Param.P1, Arc3Param.P3, Arc3Param.StartAngle, Arc3Param.EndAngle, Arc3Param.CenterPoint, Arc3Param.Radius);
+            return ScreenUtils.Smethod2(Arc3Param.Direction, Arc3Param.P1, Arc3Param.P3, Arc3Param.StartAngle, Arc3Param.EndAngle, Arc3Param.CenterPoint, Arc3Param.Radius);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return ArcHelper.IsPointInCurve(Arc3Param.CenterPoint, Arc3Param.Radius, Arc3Param.StartAngle, Arc3Param.EndAngle, point, canvas.CoOrdinateSys.GetHitWidth(), Arc3Param.Direction);
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
+            ArgumentNullException.ThrowIfNull(canvas);
             if (CircleHelper.PointInPoint(Arc3Param.P1, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
             {
                 PointToEdit = 0;
@@ -356,7 +358,7 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            List<EndPointsInfo> list = [new EndPointsInfo(Arc3Param.P1, Arc3Param.P3, CommonEnums.eShape.Arc)];
+            List<EndPointsInfo> list = [new EndPointsInfo(Arc3Param.P1, Arc3Param.P3)];
             return list;
         }
 
@@ -380,6 +382,7 @@ namespace SteelsCAM.CadCam
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 VertextSnapPoint item = new(this, Arc3Param.P1);
@@ -424,7 +427,7 @@ namespace SteelsCAM.CadCam
                 {
                     if (snapPointSettings.PerpendicularSnapPointEnable)
                     {
-                        UnitPoint unitPoint = SnapPointHelper.smethod_2(canvas, newDrawingObject, this, mousePoint);
+                        UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
                         if (unitPoint != UnitPoint.Empty)
                         {
                             list.Add(new PerpendicularSnapPoint(this, unitPoint));

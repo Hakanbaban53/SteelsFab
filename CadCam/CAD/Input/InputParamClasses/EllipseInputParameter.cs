@@ -61,6 +61,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public EllipseInputParameter(EllipseParameter ellipseParam)
         {
+            System.ArgumentNullException.ThrowIfNull(ellipseParam);
             Xs = ellipseParam.CenterPoint.XWhole;
             Ys = ellipseParam.CenterPoint.YWhole;
             XRadius = ellipseParam.XRadius;

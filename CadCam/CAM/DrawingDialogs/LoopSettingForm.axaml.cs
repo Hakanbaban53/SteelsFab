@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly LoopSetting loopSetting;
 
         internal bool Accepted { get; private set; }
-        internal event Action Finished;
+        internal event Action? Finished;
         internal static string Title => LocalizedText.Get("Wpf.frmloopsettingdialog.LoopCutSettingDialog");
 
         internal LoopSettingForm(LoopSetting loopSetting)
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             string separator = CultureInfo.CurrentCulture.NumberFormat.NumberDecimalSeparator;
             foreach (char character in text)
             {
-                if (!char.IsDigit(character) && !separator.Contains(character))
+                if (!char.IsDigit(character) && !separator.Contains(character, StringComparison.Ordinal))
                 {
                     e.Handled = true;
                     break;

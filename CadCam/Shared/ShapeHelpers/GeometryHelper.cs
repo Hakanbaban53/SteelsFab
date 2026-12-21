@@ -19,11 +19,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     Point point = list0[num % list0.Count];
                     Point point2 = smethod_3(result.X, result.Y, point.X, point.Y);
                     double num2 = smethod_4(result.X, result.Y, point.X, point.Y, 0.0);
-                    Point point3 = smethod_2(point2.X, point2.Y, num2 + (Math.PI / 2.0), double_, bool_0: false);
-                    if (!smethod_5(list0, point3))
+                    Point point3 = Smethod2(point2.X, point2.Y, num2 + (Math.PI / 2.0), double_, bool_0: false);
+                    if (!Smethod5(list0, point3))
                     {
-                        point4 = smethod_2(point2.X, point2.Y, num2 - (Math.PI / 2.0), double_, bool_0: false);
-                        if (smethod_5(list0, point4))
+                        point4 = Smethod2(point2.X, point2.Y, num2 - (Math.PI / 2.0), double_, bool_0: false);
+                        if (Smethod5(list0, point4))
                         {
                             break;
                         }
@@ -38,7 +38,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return point4;
         }
 
-        private static Point smethod_2(double double_0, double double_1, double double_2, double double_3, bool bool_0)
+        private static Point Smethod2(double double_0, double double_1, double double_2, double double_3, bool bool_0)
         {
             if (bool_0)
             {
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num3;
         }
 
-        private static bool smethod_5(List<Point> list_0, Point point_0)
+        private static bool Smethod5(List<Point> list_0, Point point_0)
         {
             int num = 0;
             Point point = list_0[0];

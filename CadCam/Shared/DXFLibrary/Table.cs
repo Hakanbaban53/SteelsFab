@@ -20,24 +20,25 @@ namespace DXFLibrary
 
         public static Table ReadTable(Reader reader0)
         {
-            Table table = null;
-            Layer layer_ = null;
-            TableEntry tableEntry = null;
+            Table? table = null;
+            Layer? layer_ = null;
+            TableEntry? tableEntry = null;
             while (true)
             {
-                if (!(reader0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2))))
+                ArgumentNullException.ThrowIfNull(reader0);
+                if (!(reader0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2, System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture)))
                 {
                     if (reader0.CurrentLineString == "70")
                     {
                         reader0.IncreaseCurrentLineNumberBy1();
-                        tableEntry?.AddData(70, Convert.ToInt16(reader0.CurrentLineString));
+                        tableEntry?.AddData(70, Convert.ToInt16(reader0.CurrentLineString, System.Globalization.CultureInfo.InvariantCulture));
                     }
                     else if (reader0.IsStartElement())
                     {
                         reader0.IncreaseCurrentLineNumberBy1();
                         if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER))
                         {
-                            layer_ = smethod_1(reader0);
+                            layer_ = Smethod1(reader0);
                             tableEntry = new TableEntry(reader0.CurrentLineString);
                         }
                         else
@@ -77,7 +78,7 @@ namespace DXFLibrary
 
                     if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LTYPE))
                     {
-                        return ReadEntries(table, reader0, "LTYPE", LineType.ReadLineType);
+                        return ReadEntries(table, reader0, "LTYPE", global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType.ReadLineType);
                     }
                 }
                 if (reader0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
@@ -120,8 +121,8 @@ namespace DXFLibrary
 
         private static Style smethod_0(Reader reader_0)
         {
-            string string_ = null;
-            string string_2 = null;
+            string? string_ = null;
+            string? string_2 = null;
             bool bool_ = false;
             bool bool_2 = false;
             double result = 0.0;
@@ -133,12 +134,12 @@ namespace DXFLibrary
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
                 }
-                if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2)))
+                if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2, System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture))
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
                     string_ = reader_0.CurrentLineString;
                 }
-                else if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.STYLEFONTFILE)))
+                else if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.STYLEFONTFILE, System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture))
                 {
                     reader_0.IncreaseCurrentLineNumberBy1();
                     string_2 = reader_0.CurrentLineString;
@@ -183,7 +184,7 @@ namespace DXFLibrary
                         bool_2 = true;
                     }
                 }
-                else if (!(reader_0.CurrentLineString == "42") && !(reader_0.CurrentLineString == "70") && !(reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.SUBCLASSMARKER100))))
+                else if (!(reader_0.CurrentLineString == "42") && !(reader_0.CurrentLineString == "70") && !(reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.SUBCLASSMARKER100, System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture)))
                 {
                     if (reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.ENDTAB))
                     {
@@ -199,7 +200,7 @@ namespace DXFLibrary
             return new Style(string_, bool0: false, result, result2, result3, bool_, bool_2, string_2);
         }
 
-        private static Layer smethod_1(Reader reader_0)
+        private static Layer Smethod1(Reader reader_0)
         {
             string string_ = string.Empty;
             string string_2 = string.Empty;
@@ -208,7 +209,7 @@ namespace DXFLibrary
             {
                 if (!reader_0.IsSectionByCurrentLine(CommonEnums.eDXFSections.LAYER))
                 {
-                    if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2)))
+                    if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.NAME2, System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture))
                     {
                         reader_0.IncreaseCurrentLineNumberBy1();
                         string_2 = reader_0.CurrentLineString;
@@ -216,12 +217,12 @@ namespace DXFLibrary
                     else if (reader_0.CurrentLineString == "70")
                     {
                         reader_0.IncreaseCurrentLineNumberBy1();
-                        _ = Convert.ToInt16(reader_0.CurrentLineString);
+                        _ = Convert.ToInt16(reader_0.CurrentLineString, System.Globalization.CultureInfo.InvariantCulture);
                     }
-                    else if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.COLOR62)))
+                    else if (reader_0.CurrentLineString == Convert.ToString(Convert.ToInt16(CommonEnums.eDXFCodes.COLOR62, System.Globalization.CultureInfo.InvariantCulture), System.Globalization.CultureInfo.InvariantCulture))
                     {
                         reader_0.IncreaseCurrentLineNumberBy1();
-                        short_ = Convert.ToInt16(reader_0.CurrentLineString);
+                        short_ = Convert.ToInt16(reader_0.CurrentLineString, System.Globalization.CultureInfo.InvariantCulture);
                     }
                     else if (reader_0.CurrentLineString == "6")
                     {

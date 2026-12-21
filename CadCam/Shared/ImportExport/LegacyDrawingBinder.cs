@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam
                     _ => null
                 };
             }
-            if (RenamedTypes.TryGetValue(typeName, out Type replacement))
+            if (RenamedTypes.TryGetValue(typeName, out Type? replacement))
             {
                 return replacement;
             }

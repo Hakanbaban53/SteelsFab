@@ -44,33 +44,6 @@ internal class Class1542
             }
         }
 
-        [CompilerGenerated]
-        private sealed class Class1545
-        {
-            public LeadPoint leadPoint_0;
-
-            public bool method_0(KeyValuePair<int, List<Class1544>> keyValuePair_0)
-            {
-                return keyValuePair_0.Key != leadPoint_0.CommonCutGroupIndex;
-            }
-
-            public bool method_1(Class1544 class1544_0)
-            {
-                return class1544_0.LeadPoint_0.OriginalDrawObject == leadPoint_0.OriginalDrawObject;
-            }
-        }
-
-        [CompilerGenerated]
-        private sealed class Class1546
-        {
-            public LeadPoint leadPoint_0;
-
-            public bool method_0(Class1544 class1544_0)
-            {
-                return class1544_0.LeadPoint_0.OriginalDrawObject == leadPoint_0.OriginalDrawObject;
-            }
-        }
-
         private readonly ToolPath toolPath_0;
 
         private readonly CAMShapeTool camshapeTool_0;
@@ -81,7 +54,7 @@ internal class Class1542
 
         public Class1543(ToolPath toolPath_1, CAMShapeTool camshapeTool_1)
         {
-            Func<LeadPoint, bool> func = null;
+            Func<LeadPoint, bool>? func = null;
             int_0 = -1;
             camshapeTool_0 = camshapeTool_1;
             toolPath_0 = toolPath_1;
@@ -116,7 +89,7 @@ internal class Class1542
                 {
                     while (enumerator2.MoveNext())
                     {
-                        Func<KeyValuePair<int, List<Class1544>>, bool> func = null;
+                        Func<KeyValuePair<int, List<Class1544>>, bool>? func = null;
                         LeadPoint leadPoint_0 = enumerator2.Current;
                         SortedDictionary<int, List<Class1544>> source = sortedDictionary_0;
                         func = keyValuePair_0 => keyValuePair_0.Key != leadPoint_0.CommonCutGroupIndex;
@@ -135,7 +108,7 @@ internal class Class1542
                     using List<LeadPoint>.Enumerator enumerator4 = item.Value.GetEnumerator();
                     while (enumerator4.MoveNext())
                     {
-                        Predicate<Class1544> predicate = null;
+                        Predicate<Class1544>? predicate = null;
                         LeadPoint leadPoint_1 = enumerator4.Current;
                         predicate = class1544_0 => class1544_0.LeadPoint_0.OriginalDrawObject == leadPoint_1.OriginalDrawObject;
                         int num2 = list.FindIndex(predicate);
@@ -180,8 +153,13 @@ internal class Class1542
 
     private class Class1547 : IEqualityComparer<LeadPoint>
     {
-        public bool Equals(LeadPoint x, LeadPoint y)
+        public bool Equals(LeadPoint? x, LeadPoint? y)
         {
+            if (x is null || y is null)
+            {
+                return ReferenceEquals(x, y);
+            }
+
             return x.OriginalDrawObject == y.OriginalDrawObject;
         }
 
@@ -290,7 +268,7 @@ internal class Class1542
         }
     }
 
-    internal static List<UnitPoint> smethod_0(List<CommonCutType> list_0, UnitPoint unitPoint_0, double double_0)
+    internal static List<UnitPoint>? smethod_0(List<CommonCutType> list_0, UnitPoint unitPoint_0, double double_0)
     {
         int num = list_0.FindIndex(commonCutType => commonCutType.ModifiedShape.CAMShapeParam.ClosedShapeOuterLayer.IsPointOnOrInside(unitPoint_0, bool0: false, double_0));
         if (num < 0)
@@ -298,12 +276,12 @@ internal class Class1542
             return null;
         }
         CommonCutType commonCutType_ = list_0[num];
-        UnitPoint unitPoint_1 = smethod_2(commonCutType_, unitPoint_0);
+        UnitPoint unitPoint_1 = Smethod2(commonCutType_, unitPoint_0);
         Dictionary<CommonCutType, UnitPoint> dictionary_0 = [];
-        return [.. list_0.Select(commonCutType_2 => smethod_1(commonCutType_2, unitPoint_1, dictionary_0))];
+        return [.. list_0.Select(commonCutType_2 => Smethod1(commonCutType_2, unitPoint_1, dictionary_0))];
     }
 
-    private static UnitPoint smethod_1(CommonCutType commonCutType_0, UnitPoint unitPoint_0, Dictionary<CommonCutType, UnitPoint> dictionary_0)
+    private static UnitPoint Smethod1(CommonCutType commonCutType_0, UnitPoint unitPoint_0, Dictionary<CommonCutType, UnitPoint> dictionary_0)
     {
         if (commonCutType_0.Parent != null && dictionary_0.TryGetValue(commonCutType_0.Parent, out UnitPoint value))
         {
@@ -315,25 +293,23 @@ internal class Class1542
             dictionary_0[commonCutType_0] = unitPoint_0;
             return unitPoint + unitPoint_0;
         }
-        if (commonCutType_0 is MirroredCommonCut)
+        if (commonCutType_0 is MirroredCommonCut mirroredCommonCut)
         {
-            MirroredCommonCut mirroredCommonCut = commonCutType_0 as MirroredCommonCut;
-            CAMShapeTool cAMShapeTool = commonCutType_0.OriginalShape.Clone() as CAMShapeTool;
+            CAMShapeTool cAMShapeTool = (CAMShapeTool)commonCutType_0.OriginalShape.Clone();
             cAMShapeTool.MoveShape(commonCutType_0.ModifiedShape.CurrentLocation.Location);
             cAMShapeTool.UpdateMeasurementsAndLocation();
             CloseShapeTool closeShapeTool_ = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
             UnitPoint unitPoint2 = new(closeShapeTool_.GetBoundingRectangle().Location);
             UnitPoint unitPoint_1 = unitPoint2 + unitPoint_0;
-            smethod_5(ref closeShapeTool_, mirroredCommonCut.RefLine);
+            Smethod5(ref closeShapeTool_, mirroredCommonCut.RefLine);
             unitPoint2 = new UnitPoint(closeShapeTool_.GetBoundingRectangle().Location);
             UnitPoint unitPoint3 = smethod_3(unitPoint_1, mirroredCommonCut.RefLine);
             UnitPoint unitPoint4 = dictionary_0[mirroredCommonCut] = unitPoint3 - unitPoint2;
             UnitPoint unitPoint6 = new(commonCutType_0.ModifiedShape.CurrentLocation.Location);
             return unitPoint6 + unitPoint4;
         }
-        if (commonCutType_0 is RotatedCommonCut)
+        if (commonCutType_0 is RotatedCommonCut rotatedCommonCut)
         {
-            RotatedCommonCut rotatedCommonCut = commonCutType_0 as RotatedCommonCut;
             CloseShapeTool closedShapeOuterLayer = commonCutType_0.OriginalShape.CAMShapeParam.ClosedShapeOuterLayer;
             UnitPoint unitPoint7 = new(closedShapeOuterLayer.GetBoundingRectangle().Location);
             UnitPoint unitPoint_2 = unitPoint7 + unitPoint_0;
@@ -345,7 +321,7 @@ internal class Class1542
         return UnitPoint.Empty;
     }
 
-    private static UnitPoint smethod_2(CommonCutType commonCutType_0, UnitPoint unitPoint_0)
+    private static UnitPoint Smethod2(CommonCutType commonCutType_0, UnitPoint unitPoint_0)
     {
         if (commonCutType_0 is NormalCommonCut)
         {
@@ -355,22 +331,20 @@ internal class Class1542
             {
                 UnitPoint unitPoint3 = new(commonCutType_0.Parent.ModifiedShape.CAMShapeParam.ClosedShapeOuterLayer.GetBoundingRectangle().Location);
                 UnitPoint unitPoint_1 = unitPoint3 + unitPoint2;
-                return smethod_2(commonCutType_0.Parent, unitPoint_1);
+                return Smethod2(commonCutType_0.Parent, unitPoint_1);
             }
             return unitPoint2;
         }
-        if (commonCutType_0 is MirroredCommonCut)
+        if (commonCutType_0 is MirroredCommonCut mirroredCommonCut)
         {
-            MirroredCommonCut mirroredCommonCut = commonCutType_0 as MirroredCommonCut;
             CAMShapeTool modifiedShape = commonCutType_0.ModifiedShape;
             CloseShapeTool closedShapeOuterLayer = modifiedShape.CAMShapeParam.ClosedShapeOuterLayer;
             _ = new UnitPoint(closedShapeOuterLayer.GetBoundingRectangle().Location);
             UnitPoint unitPoint4 = smethod_3(unitPoint_0, mirroredCommonCut.RefLine);
-            return mirroredCommonCut.Parent != null ? smethod_2(commonCutType_0.Parent, unitPoint4) : unitPoint4;
+            return mirroredCommonCut.Parent != null ? Smethod2(commonCutType_0.Parent, unitPoint4) : unitPoint4;
         }
-        if (commonCutType_0 is RotatedCommonCut)
+        if (commonCutType_0 is RotatedCommonCut rotatedCommonCut)
         {
-            RotatedCommonCut rotatedCommonCut = commonCutType_0 as RotatedCommonCut;
             CAMShapeTool modifiedShape2 = commonCutType_0.ModifiedShape;
             CloseShapeTool closedShapeOuterLayer2 = modifiedShape2.CAMShapeParam.ClosedShapeOuterLayer;
             UnitPoint unitPoint5 = new(closedShapeOuterLayer2.GetBoundingRectangle().Location);
@@ -380,7 +354,7 @@ internal class Class1542
             {
                 UnitPoint unitPoint7 = new(commonCutType_0.Parent.ModifiedShape.CAMShapeParam.ClosedShapeOuterLayer.GetBoundingRectangle().Location);
                 rotatedPoint = unitPoint7 + unitPoint6;
-                return smethod_2(commonCutType_0.Parent, rotatedPoint);
+                return Smethod2(commonCutType_0.Parent, rotatedPoint);
             }
             return rotatedPoint;
         }
@@ -389,7 +363,7 @@ internal class Class1542
 
     private static UnitPoint smethod_3(UnitPoint unitPoint_0, LineTool lineTool_0)
     {
-        LineTool lineTool = lineTool_0.Clone() as LineTool;
+        LineTool lineTool = (LineTool)lineTool_0.Clone();
         double xWhole;
         if (lineTool.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.XWhole))
         {
@@ -415,7 +389,7 @@ internal class Class1542
         return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint0: unitPoint_0, double0: 180.0);
     }
 
-    private static void smethod_5(ref CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
+    private static void Smethod5(ref CloseShapeTool closeShapeTool_0, LineTool lineTool_0)
     {
         List<IDrawObject> list_ = closeShapeTool_0.CloseShapeParam.DrawingObjects;
         smethod_6(ref list_, lineTool_0);
@@ -424,7 +398,7 @@ internal class Class1542
 
     private static void smethod_6(ref List<IDrawObject> list_0, LineTool lineTool_0)
     {
-        LineTool lineTool = lineTool_0.Clone() as LineTool;
+        LineTool lineTool = (LineTool)lineTool_0.Clone();
         double xWhole;
         if (lineTool.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool.LineParam.EndPoint.XWhole))
         {
@@ -505,12 +479,12 @@ internal class Class1542
         return list;
     }
 
-    public static List<LeadPoint> smethod_10(CAMShapeTool camshapeTool_0, CommonCutPartInfo commonCutPartInfo_0, NewLeadPointInput newLeadPointInput_0)
+    public static List<LeadPoint> Smethod10(CAMShapeTool camshapeTool_0, CommonCutPartInfo commonCutPartInfo_0, NewLeadPointInput newLeadPointInput_0)
     {
         try
         {
             List<LeadPoint> list = [];
-            List<Class1548> list2 = smethod_11(camshapeTool_0, commonCutPartInfo_0);
+            List<Class1548> list2 = Smethod11(camshapeTool_0, commonCutPartInfo_0);
             int num = 0;
             List<CloseShapeTool> list3 = [.. camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects];
             camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Clear();
@@ -520,7 +494,7 @@ internal class Class1542
                 {
                     while (enumerator.MoveNext())
                     {
-                        Func<Class1548, int> func = null;
+                        Func<Class1548, int>? func = null;
                         CloseShapeTool closeShapeTool_0 = enumerator.Current;
                         func = class1548_0 => Enumerable.Count(class1548_0.List_0, closeShapeTool => closeShapeTool.Id == closeShapeTool_0.Id);
                         if (list2.Sum(func) == 0)
@@ -610,15 +584,15 @@ internal class Class1542
         }
     }
 
-    private static List<Class1548> smethod_11(CAMShapeTool camshapeTool_0, CommonCutPartInfo commonCutPartInfo_0)
+    private static List<Class1548> Smethod11(CAMShapeTool camshapeTool_0, CommonCutPartInfo commonCutPartInfo_0)
     {
         List<Class1548> list = [];
         CAMShapeTool cAMShapeTool = camshapeTool_0;
         List<IDrawObject> drawingObjects = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
         List<IDrawObject> commonCutObjects = cAMShapeTool.CAMShapeParam.CommonCutObjects;
         List<CloseShapeTool> list2 = [.. cAMShapeTool.CAMShapeParam.ClosedShapeInnerObjects];
-        Dictionary<UnitPoint, IDrawObject> dictionary = smethod_14(drawingObjects, CommonEnums.eArc3PDirection.kCW).ToDictionary(smethod_13, idrawObject_0 => idrawObject_0);
-        Dictionary<UnitPoint, IDrawObject> dictionary2 = smethod_14(commonCutObjects, CommonEnums.eArc3PDirection.kCW).ToDictionary(smethod_13, idrawObject_0 => idrawObject_0);
+        Dictionary<UnitPoint, IDrawObject> dictionary = Smethod14(drawingObjects, CommonEnums.eArc3PDirection.kCW).ToDictionary(Smethod13, idrawObject_0 => idrawObject_0);
+        Dictionary<UnitPoint, IDrawObject> dictionary2 = Smethod14(commonCutObjects, CommonEnums.eArc3PDirection.kCW).ToDictionary(Smethod13, idrawObject_0 => idrawObject_0);
         List<CommonCutType> list3 = [.. commonCutPartInfo_0.CommonCutTypes];
         if (list3.Count > 0)
         {
@@ -646,11 +620,11 @@ internal class Class1542
                 });
             }
         }
-        list3 = smethod_12([.. commonCutPartInfo_0.CommonCutTypes]);
+        list3 = Smethod12([.. commonCutPartInfo_0.CommonCutTypes]);
         List<List<IDrawObject>> list4 = [.. list3.Select(commonCutType_0 =>
         {
             List<IDrawObject> drawingObjects2 = commonCutType_0.ModifiedShape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
-            return smethod_14(drawingObjects2, CommonEnums.eArc3PDirection.kCW);
+            return Smethod14(drawingObjects2, CommonEnums.eArc3PDirection.kCW);
         })];
         for (int num = 0; num < list3.Count; num++)
         {
@@ -659,7 +633,7 @@ internal class Class1542
             List<IDrawObject> list6 = [];
             foreach (IDrawObject item in list5)
             {
-                UnitPoint unitPoint_2 = smethod_13(item);
+                UnitPoint unitPoint_2 = Smethod13(item);
                 KeyValuePair<UnitPoint, IDrawObject> keyValuePair = dictionary.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.EqualsInPrecision(unitPoint_2, 0.001));
                 KeyValuePair<UnitPoint, IDrawObject> keyValuePair2 = dictionary2.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key.EqualsInPrecision(unitPoint_2, 0.001));
                 if (!keyValuePair.Equals(default(KeyValuePair<UnitPoint, IDrawObject>)))
@@ -718,7 +692,7 @@ internal class Class1542
         return list;
     }
 
-    public static List<CommonCutType> smethod_12(List<CommonCutType> list_0)
+    public static List<CommonCutType> Smethod12(List<CommonCutType> list_0)
     {
         RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list_0.Select(commonCutType_0 => commonCutType_0.ModifiedShape).ToList());
         double height = list_0[0].ModifiedShape.BoundingBox.Height;
@@ -756,14 +730,14 @@ internal class Class1542
         return list;
     }
 
-    private static UnitPoint smethod_13(IDrawObject idrawObject_0)
+    private static UnitPoint Smethod13(IDrawObject idrawObject_0)
     {
         return idrawObject_0 is LineTool
             ? (idrawObject_0 as LineTool).GetCenterPoint()
             : idrawObject_0 is ArcTool ? (idrawObject_0.ShapeParam as ArcParameter).ArcCenter : idrawObject_0.GetCenterPoint();
     }
 
-    private static List<IDrawObject> smethod_14(List<IDrawObject> list_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
+    private static List<IDrawObject> Smethod14(List<IDrawObject> list_0, CommonEnums.eArc3PDirection eArc3PDirection_0)
     {
         List<IDrawObject> list_1 = ShapeHelper.ArrangeShapesInContinuousOrder(list_0, eArc3PDirection_0);
         return ShapeHelper.ConvertCurveToArc(list_1);
@@ -772,9 +746,9 @@ internal class Class1542
     public static ToolPath smethod_15(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, ToolPath toolPath_0)
     {
         List<Class1550> list = [];
-        CommonCutPartInfo commonCutPartInfo_ = smethod_16(camshapeTool_0, wpfcamCanvas_0).Clone() as CommonCutPartInfo;
-        List<CommonCutType> list_ = smethod_17(camshapeTool_0, commonCutPartInfo_);
-        list = smethod_18(closeShapeTool_0, list_, unitPoint_0);
+        CommonCutPartInfo? commonCutPartInfo_ = Smethod16(camshapeTool_0, wpfcamCanvas_0).Clone() as CommonCutPartInfo;
+        List<CommonCutType> list_ = Smethod17(camshapeTool_0, commonCutPartInfo_);
+        list = Smethod18(closeShapeTool_0, list_, unitPoint_0);
         if (list.Count == 0)
         {
             return toolPath_0;
@@ -784,22 +758,22 @@ internal class Class1542
         {
             if (class1550_0.CloseShapeTool_0 != null)
             {
-                CloseShapeTool closeShapeTool = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => RectangleHelper.RectangleCenterPoint(closeShapeTool2.BoundingBox).EqualsInPrecision(RectangleHelper.RectangleCenterPoint(class1550_0.CloseShapeTool_0.BoundingBox), 0.001));
+                CloseShapeTool? closeShapeTool = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool2 => RectangleHelper.RectangleCenterPoint(closeShapeTool2.BoundingBox).EqualsInPrecision(RectangleHelper.RectangleCenterPoint(class1550_0.CloseShapeTool_0.BoundingBox), 0.001));
                 if (closeShapeTool != null)
                 {
-                    _ = smethod_27(closeShapeTool, camshapeTool_0, class1550_0.UnitPoint_0, wpfcamCanvas_0, bool_0: true, LeadPointValidityInput.EnableValidationConditions(), toolPath_0);
+                    _ = Smethod27(closeShapeTool, camshapeTool_0, class1550_0.UnitPoint_0, wpfcamCanvas_0, bool_0: true, LeadPointValidityInput.EnableValidationConditions(), toolPath_0);
                 }
             }
         }
         return toolPath_0;
     }
 
-    private static CommonCutPartInfo smethod_16(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
+    private static CommonCutPartInfo? Smethod16(CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0)
     {
         return wpfcamCanvas_0.PartsCollection.FirstOrDefault(ipartInfo_0 => ipartInfo_0 is CommonCutPartInfo && ipartInfo_0 is not ConnectedPartInfo && ipartInfo_0.Data.ToString() == camshapeTool_0.Data.ToString()) as CommonCutPartInfo;
     }
 
-    private static List<CommonCutType> smethod_17(CAMShapeTool camshapeTool_0, CommonCutPartInfo commonCutPartInfo_0)
+    private static List<CommonCutType> Smethod17(CAMShapeTool camshapeTool_0, CommonCutPartInfo commonCutPartInfo_0)
     {
         List<CommonCutType> list = [.. commonCutPartInfo_0.CommonCutTypes];
         if (list.Count > 0)
@@ -825,19 +799,19 @@ internal class Class1542
         return list;
     }
 
-    private static List<Class1550> smethod_18(CloseShapeTool closeShapeTool_0, List<CommonCutType> list_0, UnitPoint unitPoint_0)
+    private static List<Class1550> Smethod18(CloseShapeTool closeShapeTool_0, List<CommonCutType> list_0, UnitPoint unitPoint_0)
     {
         List<Class1550> list = [];
         if (closeShapeTool_0 == null)
         {
             return list;
         }
-        CloseShapeTool closeShapeTool = null;
-        CommonCutType commonCutType_ = null;
+        CloseShapeTool? closeShapeTool = null;
+        CommonCutType? commonCutType_ = null;
         int num = 0;
         foreach (CommonCutType item3 in list_0)
         {
-            closeShapeTool = smethod_26(closeShapeTool_0, item3.ModifiedShape.CAMShapeParam.ClosedShapeInnerObjects);
+            closeShapeTool = Smethod26(closeShapeTool_0, item3.ModifiedShape.CAMShapeParam.ClosedShapeInnerObjects);
             if (closeShapeTool == null)
             {
                 num++;
@@ -857,8 +831,8 @@ internal class Class1542
             };
             Class1550 item = @class;
             list.Add(item);
-            CAMShapeTool camshapeTool_ = list_0[num].ModifiedShape.Clone() as CAMShapeTool;
-            camshapeTool_ = smethod_28(list_0[num].ModifiedShape, camshapeTool_);
+            CAMShapeTool camshapeTool_ = (CAMShapeTool)list_0[num].ModifiedShape.Clone();
+            camshapeTool_ = Smethod28(list_0[num].ModifiedShape, camshapeTool_);
             Class1549 class2 = new()
             {
                 Index = num,
@@ -867,12 +841,12 @@ internal class Class1542
             };
             Class1549 item2 = class2;
             List<Class1549> list2 = [item2];
-            list = smethod_19(list2, list_0, list);
+            list = Smethod19(list2, list_0, list);
         }
         return list;
     }
 
-    private static List<Class1550> smethod_19(List<Class1549> list_0, List<CommonCutType> list_1, List<Class1550> list_2)
+    private static List<Class1550> Smethod19(List<Class1549> list_0, List<CommonCutType> list_1, List<Class1550> list_2)
     {
         List<Class1549> list = [.. list_0];
         for (int i = 0; i < list_0.Count; i++)
@@ -888,14 +862,13 @@ internal class Class1542
                     continue;
                 }
                 CommonCutType commonCutType = list_1[j];
-                if (commonCutType is MirroredCommonCut)
+                if (commonCutType is MirroredCommonCut mirroredCommonCut)
                 {
-                    MirroredCommonCut mirroredCommonCut = commonCutType as MirroredCommonCut;
                     CloseShapeTool closedShapeOuterLayer = cAMShapeTool_.CAMShapeParam.ClosedShapeOuterLayer;
                     if (closedShapeOuterLayer.IsPointOn(mirroredCommonCut.RefLine.LineParam.StartPoint, bool0: false) && closedShapeOuterLayer.IsPointOn(mirroredCommonCut.RefLine.LineParam.EndPoint, bool0: false))
                     {
-                        CAMShapeTool camshapeTool_ = mirroredCommonCut.ModifiedShape.Clone() as CAMShapeTool;
-                        camshapeTool_ = smethod_28(mirroredCommonCut.ModifiedShape, camshapeTool_);
+                        CAMShapeTool camshapeTool_ = (CAMShapeTool)mirroredCommonCut.ModifiedShape.Clone();
+                        camshapeTool_ = Smethod28(mirroredCommonCut.ModifiedShape, camshapeTool_);
                         Class1549 @class = new()
                         {
                             Index = j,
@@ -904,9 +877,9 @@ internal class Class1542
                         };
                         Class1549 item = @class;
                         list.Add(item);
-                        CloseShapeTool closeShapeTool_ = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone() as CloseShapeTool;
+                        CloseShapeTool closeShapeTool_ = (CloseShapeTool)list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone();
                         UnitPoint unitPoint_ = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).UnitPoint_0;
-                        Class1550 class2 = smethod_20(cAMShapeTool_.Clone() as CAMShapeTool, commonCutType_, camshapeTool_.Clone() as CAMShapeTool, commonCutType, closeShapeTool_, unitPoint_);
+                        Class1550 class2 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_.Clone(), commonCutType, closeShapeTool_, unitPoint_);
                         class2.Index = j;
                         list_2.Add(class2);
                     }
@@ -920,8 +893,8 @@ internal class Class1542
                         CloseShapeTool closedShapeOuterLayer2 = commonCutType.ModifiedShape.CAMShapeParam.ClosedShapeOuterLayer;
                         if (closedShapeOuterLayer2.IsPointOn(mirroredCommonCut.RefLine.LineParam.StartPoint, bool0: false) && closedShapeOuterLayer2.IsPointOn(mirroredCommonCut.RefLine.LineParam.EndPoint, bool0: false))
                         {
-                            CAMShapeTool camshapeTool_2 = commonCutType.ModifiedShape.Clone() as CAMShapeTool;
-                            camshapeTool_2 = smethod_28(commonCutType.ModifiedShape, camshapeTool_2);
+                            CAMShapeTool camshapeTool_2 = (CAMShapeTool)commonCutType.ModifiedShape.Clone();
+                            camshapeTool_2 = Smethod28(commonCutType.ModifiedShape, camshapeTool_2);
                             Class1549 class3 = new()
                             {
                                 Index = j,
@@ -930,21 +903,20 @@ internal class Class1542
                             };
                             Class1549 item2 = class3;
                             list.Add(item2);
-                            CloseShapeTool closeShapeTool_2 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone() as CloseShapeTool;
+                            CloseShapeTool closeShapeTool_2 = (CloseShapeTool)list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone();
                             UnitPoint unitPoint_2 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).UnitPoint_0;
-                            Class1550 class4 = smethod_20(cAMShapeTool_.Clone() as CAMShapeTool, commonCutType, camshapeTool_2.Clone() as CAMShapeTool, commonCutType_, closeShapeTool_2, unitPoint_2);
+                            Class1550 class4 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType, (CAMShapeTool)camshapeTool_2.Clone(), commonCutType_, closeShapeTool_2, unitPoint_2);
                             class4.Index = j;
                             list_2.Add(class4);
                         }
                     }
                 }
-                else if (commonCutType is RotatedCommonCut)
+                else if (commonCutType is RotatedCommonCut rotatedCommonCut)
                 {
-                    RotatedCommonCut rotatedCommonCut = commonCutType as RotatedCommonCut;
                     if (cAMShapeTool_.CenterOfGravityPoint.EqualsInPrecision4(rotatedCommonCut.RefPoint))
                     {
-                        CAMShapeTool camshapeTool_3 = rotatedCommonCut.ModifiedShape.Clone() as CAMShapeTool;
-                        camshapeTool_3 = smethod_28(rotatedCommonCut.ModifiedShape, camshapeTool_3);
+                        CAMShapeTool camshapeTool_3 = (CAMShapeTool)rotatedCommonCut.ModifiedShape.Clone();
+                        camshapeTool_3 = Smethod28(rotatedCommonCut.ModifiedShape, camshapeTool_3);
                         Class1549 class5 = new()
                         {
                             Index = j,
@@ -953,9 +925,9 @@ internal class Class1542
                         };
                         Class1549 item3 = class5;
                         list.Add(item3);
-                        CloseShapeTool closeShapeTool_3 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone() as CloseShapeTool;
+                        CloseShapeTool closeShapeTool_3 = (CloseShapeTool)list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone();
                         UnitPoint unitPoint_3 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).UnitPoint_0;
-                        Class1550 class6 = smethod_20(cAMShapeTool_.Clone() as CAMShapeTool, commonCutType_, camshapeTool_3.Clone() as CAMShapeTool, commonCutType, closeShapeTool_3, unitPoint_3);
+                        Class1550 class6 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_3.Clone(), commonCutType, closeShapeTool_3, unitPoint_3);
                         class6.Index = j;
                         list_2.Add(class6);
                     }
@@ -968,8 +940,8 @@ internal class Class1542
                         rotatedCommonCut = commonCutType_ as RotatedCommonCut;
                         if (commonCutType.ModifiedShape.CenterOfGravityPoint.EqualsInPrecision4(rotatedCommonCut.RefPoint))
                         {
-                            CAMShapeTool camshapeTool_4 = commonCutType.ModifiedShape.Clone() as CAMShapeTool;
-                            camshapeTool_4 = smethod_28(commonCutType.ModifiedShape, camshapeTool_4);
+                            CAMShapeTool camshapeTool_4 = (CAMShapeTool)commonCutType.ModifiedShape.Clone();
+                            camshapeTool_4 = Smethod28(commonCutType.ModifiedShape, camshapeTool_4);
                             Class1549 class7 = new()
                             {
                                 Index = j,
@@ -978,9 +950,9 @@ internal class Class1542
                             };
                             Class1549 item4 = class7;
                             list.Add(item4);
-                            CloseShapeTool closeShapeTool_4 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone() as CloseShapeTool;
+                            CloseShapeTool closeShapeTool_4 = (CloseShapeTool)list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone();
                             UnitPoint unitPoint_4 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).UnitPoint_0;
-                            Class1550 class8 = smethod_20(cAMShapeTool_.Clone() as CAMShapeTool, commonCutType, camshapeTool_4.Clone() as CAMShapeTool, commonCutType_, closeShapeTool_4, unitPoint_4);
+                            Class1550 class8 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType, (CAMShapeTool)camshapeTool_4.Clone(), commonCutType_, closeShapeTool_4, unitPoint_4);
                             class8.Index = j;
                             list_2.Add(class8);
                         }
@@ -992,14 +964,13 @@ internal class Class1542
                     {
                         continue;
                     }
-                    if (commonCutType_ is MirroredCommonCut)
+                    if (commonCutType_ is MirroredCommonCut mirroredCommonCut2)
                     {
-                        MirroredCommonCut mirroredCommonCut2 = commonCutType_ as MirroredCommonCut;
                         CloseShapeTool closedShapeOuterLayer3 = commonCutType.ModifiedShape.CAMShapeParam.ClosedShapeOuterLayer;
                         if (closedShapeOuterLayer3.IsPointOn(mirroredCommonCut2.RefLine.LineParam.StartPoint, bool0: false) && closedShapeOuterLayer3.IsPointOn(mirroredCommonCut2.RefLine.LineParam.EndPoint, bool0: false))
                         {
-                            CAMShapeTool camshapeTool_5 = commonCutType.ModifiedShape.Clone() as CAMShapeTool;
-                            camshapeTool_5 = smethod_28(commonCutType.ModifiedShape, camshapeTool_5);
+                            CAMShapeTool camshapeTool_5 = (CAMShapeTool)commonCutType.ModifiedShape.Clone();
+                            camshapeTool_5 = Smethod28(commonCutType.ModifiedShape, camshapeTool_5);
                             Class1549 class9 = new()
                             {
                                 Index = j,
@@ -1008,20 +979,19 @@ internal class Class1542
                             };
                             Class1549 item5 = class9;
                             list.Add(item5);
-                            CloseShapeTool closeShapeTool_5 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone() as CloseShapeTool;
+                            CloseShapeTool closeShapeTool_5 = (CloseShapeTool)list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone();
                             UnitPoint unitPoint_5 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).UnitPoint_0;
-                            Class1550 class10 = smethod_20(cAMShapeTool_.Clone() as CAMShapeTool, commonCutType_, camshapeTool_5.Clone() as CAMShapeTool, commonCutType, closeShapeTool_5, unitPoint_5);
+                            Class1550 class10 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_5.Clone(), commonCutType, closeShapeTool_5, unitPoint_5);
                             class10.Index = j;
                             list_2.Add(class10);
                         }
                     }
-                    else if (commonCutType_ is RotatedCommonCut)
+                    else if (commonCutType_ is RotatedCommonCut rotatedCommonCut2)
                     {
-                        RotatedCommonCut rotatedCommonCut2 = commonCutType_ as RotatedCommonCut;
                         if (commonCutType.ModifiedShape.CenterOfGravityPoint.EqualsInPrecision4(rotatedCommonCut2.RefPoint))
                         {
-                            CAMShapeTool camshapeTool_6 = commonCutType.ModifiedShape.Clone() as CAMShapeTool;
-                            camshapeTool_6 = smethod_28(commonCutType.ModifiedShape, camshapeTool_6);
+                            CAMShapeTool camshapeTool_6 = (CAMShapeTool)commonCutType.ModifiedShape.Clone();
+                            camshapeTool_6 = Smethod28(commonCutType.ModifiedShape, camshapeTool_6);
                             Class1549 class11 = new()
                             {
                                 Index = j,
@@ -1030,17 +1000,17 @@ internal class Class1542
                             };
                             Class1549 item6 = class11;
                             list.Add(item6);
-                            CloseShapeTool closeShapeTool_6 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone() as CloseShapeTool;
+                            CloseShapeTool closeShapeTool_6 = (CloseShapeTool)list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone();
                             UnitPoint unitPoint_6 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).UnitPoint_0;
-                            Class1550 class12 = smethod_20(cAMShapeTool_.Clone() as CAMShapeTool, commonCutType_, camshapeTool_6.Clone() as CAMShapeTool, commonCutType, closeShapeTool_6, unitPoint_6);
+                            Class1550 class12 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_6.Clone(), commonCutType, closeShapeTool_6, unitPoint_6);
                             class12.Index = j;
                             list_2.Add(class12);
                         }
                     }
                     else if (commonCutType_ is NormalCommonCut)
                     {
-                        CAMShapeTool camshapeTool_7 = commonCutType.ModifiedShape.Clone() as CAMShapeTool;
-                        camshapeTool_7 = smethod_28(commonCutType.ModifiedShape, camshapeTool_7);
+                        CAMShapeTool camshapeTool_7 = (CAMShapeTool)commonCutType.ModifiedShape.Clone();
+                        camshapeTool_7 = Smethod28(commonCutType.ModifiedShape, camshapeTool_7);
                         Class1549 class13 = new()
                         {
                             Index = j,
@@ -1049,9 +1019,9 @@ internal class Class1542
                         };
                         Class1549 item7 = class13;
                         list.Add(item7);
-                        CloseShapeTool closeShapeTool_7 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone() as CloseShapeTool;
+                        CloseShapeTool closeShapeTool_7 = (CloseShapeTool)list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).CloseShapeTool_0.Clone();
                         UnitPoint unitPoint_7 = list_2.FirstOrDefault(class1550_0 => class1550_0.Index == int_0).UnitPoint_0;
-                        Class1550 class14 = smethod_20(cAMShapeTool_.Clone() as CAMShapeTool, commonCutType_, camshapeTool_7.Clone() as CAMShapeTool, commonCutType, closeShapeTool_7, unitPoint_7);
+                        Class1550 class14 = Smethod20((CAMShapeTool)cAMShapeTool_.Clone(), commonCutType_, (CAMShapeTool)camshapeTool_7.Clone(), commonCutType, closeShapeTool_7, unitPoint_7);
                         class14.Index = j;
                         list_2.Add(class14);
                     }
@@ -1062,69 +1032,65 @@ internal class Class1542
         list_0.AddRange(list);
         if (list_0.Count < list_1.Count)
         {
-            _ = smethod_19(list_0, list_1, list_2);
+            _ = Smethod19(list_0, list_1, list_2);
         }
         return list_2;
     }
 
-    private static Class1550 smethod_20(CAMShapeTool camshapeTool_0, CommonCutType commonCutType_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
+    private static Class1550 Smethod20(CAMShapeTool camshapeTool_0, CommonCutType commonCutType_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
     {
-        return smethod_21(camshapeTool_0, closeShapeTool_0, commonCutType_0, unitPoint_0, camshapeTool_1, commonCutType_1);
+        return Smethod21(camshapeTool_0, closeShapeTool_0, commonCutType_0, unitPoint_0, camshapeTool_1, commonCutType_1);
     }
 
-    private static Class1550 smethod_21(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, CommonCutType commonCutType_0, UnitPoint unitPoint_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1)
+    private static Class1550 Smethod21(CAMShapeTool camshapeTool_0, CloseShapeTool closeShapeTool_0, CommonCutType commonCutType_0, UnitPoint unitPoint_0, CAMShapeTool camshapeTool_1, CommonCutType commonCutType_1)
     {
         UnitPoint unitPoint_1 = default;
         if (commonCutType_1 is NormalCommonCut)
         {
-            if (commonCutType_0 is MirroredCommonCut)
+            if (commonCutType_0 is MirroredCommonCut mirroredCommonCut)
             {
-                MirroredCommonCut mirroredCommonCut = commonCutType_0 as MirroredCommonCut;
                 CommonCutCommand.GetMirroredShape(ref camshapeTool_0, mirroredCommonCut.RefLine);
                 UnitPoint unitPoint_2 = new UnitPoint(camshapeTool_1.CurrentLocation.Location) - new UnitPoint(camshapeTool_0.CurrentLocation.Location);
-                camshapeTool_0 = smethod_23(camshapeTool_0, unitPoint_2);
+                camshapeTool_0 = Smethod23(camshapeTool_0, unitPoint_2);
                 smethod_24(ref unitPoint_0, mirroredCommonCut.RefLine);
                 unitPoint_1 = unitPoint_0;
             }
-            else if (commonCutType_0 is RotatedCommonCut)
+            else if (commonCutType_0 is RotatedCommonCut rotatedCommonCut)
             {
-                RotatedCommonCut rotatedCommonCut = commonCutType_0 as RotatedCommonCut;
                 double double_ = camshapeTool_1.RotationAngle - camshapeTool_0.RotationAngle;
-                camshapeTool_0 = smethod_22(camshapeTool_0, double_, rotatedCommonCut.RefPoint);
+                camshapeTool_0 = Smethod22(camshapeTool_0, double_, rotatedCommonCut.RefPoint);
                 UnitPoint unitPoint_3 = new UnitPoint(camshapeTool_1.CurrentLocation.Location) - new UnitPoint(camshapeTool_0.CurrentLocation.Location);
-                camshapeTool_0 = smethod_23(camshapeTool_0, unitPoint_3);
+                camshapeTool_0 = Smethod23(camshapeTool_0, unitPoint_3);
                 unitPoint_1 = PointHelper.GetRotatedPoint(unitPoint_0, rotatedCommonCut.RefPoint, double_).Add(unitPoint_3);
             }
             else
             {
                 UnitPoint unitPoint_4 = new UnitPoint(camshapeTool_1.CurrentLocation.Location) - new UnitPoint(camshapeTool_0.CurrentLocation.Location);
-                camshapeTool_0 = smethod_23(camshapeTool_0, unitPoint_4);
+                camshapeTool_0 = Smethod23(camshapeTool_0, unitPoint_4);
                 unitPoint_1 = unitPoint_0.Add(unitPoint_4);
             }
         }
-        else if (commonCutType_1 is MirroredCommonCut)
+        else if (commonCutType_1 is MirroredCommonCut mirroredCommonCut2)
         {
-            MirroredCommonCut mirroredCommonCut2 = commonCutType_1 as MirroredCommonCut;
             CommonCutCommand.GetMirroredShape(ref camshapeTool_0, mirroredCommonCut2.RefLine);
             UnitPoint unitPoint_5 = new UnitPoint(camshapeTool_1.CurrentLocation.Location) - new UnitPoint(camshapeTool_0.CurrentLocation.Location);
-            camshapeTool_0 = smethod_23(camshapeTool_0, unitPoint_5);
+            camshapeTool_0 = Smethod23(camshapeTool_0, unitPoint_5);
             smethod_24(ref unitPoint_0, mirroredCommonCut2.RefLine);
             unitPoint_1 = unitPoint_0;
         }
-        else if (commonCutType_1 is RotatedCommonCut)
+        else if (commonCutType_1 is RotatedCommonCut rotatedCommonCut2)
         {
-            RotatedCommonCut rotatedCommonCut2 = commonCutType_1 as RotatedCommonCut;
             double double_2 = camshapeTool_1.RotationAngle - camshapeTool_0.RotationAngle;
-            camshapeTool_0 = smethod_22(camshapeTool_0, double_2, rotatedCommonCut2.RefPoint);
+            camshapeTool_0 = Smethod22(camshapeTool_0, double_2, rotatedCommonCut2.RefPoint);
             UnitPoint unitPoint_6 = new UnitPoint(camshapeTool_1.CurrentLocation.Location) - new UnitPoint(camshapeTool_0.CurrentLocation.Location);
-            camshapeTool_0 = smethod_23(camshapeTool_0, unitPoint_6);
+            camshapeTool_0 = Smethod23(camshapeTool_0, unitPoint_6);
             unitPoint_1 = PointHelper.GetRotatedPoint(unitPoint_0, rotatedCommonCut2.RefPoint, double_2).Add(unitPoint_6);
         }
         closeShapeTool_0 = camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.FirstOrDefault(closeShapeTool => closeShapeTool.FamilyId.Equals(closeShapeTool_0.FamilyId, StringComparison.Ordinal));
-        CloseShapeTool closeShapeTool_1 = null;
+        CloseShapeTool? closeShapeTool_1 = null;
         if (closeShapeTool_0 != null)
         {
-            closeShapeTool_1 = smethod_26(closeShapeTool_0, camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects);
+            closeShapeTool_1 = Smethod26(closeShapeTool_0, camshapeTool_1.CAMShapeParam.ClosedShapeInnerObjects);
         }
         Class1550 @class = new()
         {
@@ -1135,14 +1101,14 @@ internal class Class1542
         return @class;
     }
 
-    private static CAMShapeTool smethod_22(CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0)
+    private static CAMShapeTool Smethod22(CAMShapeTool camshapeTool_0, double double_0, UnitPoint unitPoint_0)
     {
         camshapeTool_0.RotateShape(double_0, unitPoint_0);
         camshapeTool_0.UpdateMeasurementsAndLocation();
         return camshapeTool_0;
     }
 
-    private static CAMShapeTool smethod_23(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0)
+    private static CAMShapeTool Smethod23(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0)
     {
         camshapeTool_0.Move(unitPoint_0);
         camshapeTool_0.UpdateMeasurementsAndLocation();
@@ -1155,13 +1121,13 @@ internal class Class1542
         if (lineTool_0.LineParam.StartPoint.XWhole.EqualsInPrecision4(lineTool_0.LineParam.EndPoint.XWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint).XWhole;
-            unitPoint_0 = smethod_25(xWhole, unitPoint_0, CommonEnums.eFlipType.XFlip);
+            unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.eFlipType.XFlip);
             return;
         }
         if (lineTool_0.LineParam.StartPoint.YWhole.EqualsInPrecision4(lineTool_0.LineParam.EndPoint.YWhole))
         {
             xWhole = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint).YWhole;
-            unitPoint_0 = smethod_25(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
+            unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
             return;
         }
         double num = LineHelper.LineAngle(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint);
@@ -1169,18 +1135,18 @@ internal class Class1542
         lineTool_0.RotateShape(0.0 - num, startPoint);
         unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, 0.0 - num);
         xWhole = LineHelper.LineMidpoint(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint).YWhole;
-        unitPoint_0 = smethod_25(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
+        unitPoint_0 = Smethod25(xWhole, unitPoint_0, CommonEnums.eFlipType.YFlip);
         unitPoint_0 = PointHelper.GetRotatedPoint(unitPoint_0, startPoint, num);
     }
 
-    private static UnitPoint smethod_25(double double_0, UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0)
+    private static UnitPoint Smethod25(double double_0, UnitPoint unitPoint_0, CommonEnums.eFlipType eFlipType_0)
     {
         return PointHelper.GetRotatedPoint(unitPoint1: (eFlipType_0 != CommonEnums.eFlipType.XFlip) ? new UnitPoint(unitPoint_0.X, double_0) : new UnitPoint(double_0, unitPoint_0.Y), unitPoint0: unitPoint_0, double0: 180.0);
     }
 
-    private static CloseShapeTool smethod_26(CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0)
+    private static CloseShapeTool Smethod26(CloseShapeTool closeShapeTool_0, List<CloseShapeTool> list_0)
     {
-        CloseShapeTool result = null;
+        CloseShapeTool? result = null;
         UnitPoint unitPoint_ = closeShapeTool_0.PolylinePoints.First();
         foreach (CloseShapeTool item in list_0)
         {
@@ -1193,7 +1159,7 @@ internal class Class1542
         return result;
     }
 
-    private static bool smethod_27(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, bool bool_0, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0)
+    private static bool Smethod27(IDrawObject idrawObject_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, bool bool_0, LeadPointValidityInput leadPointValidityInput_0, ToolPath toolPath_0)
     {
         Configuration configurationSettings = wpfcamCanvas_0.ConfigurationSettings;
         double num = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
@@ -1205,7 +1171,7 @@ internal class Class1542
         LeadPoint leadPoint = toolPath_0.FindLeadPoint(idrawObject_0);
         if (leadPoint == null && idrawObject_0 is CloseShapeTool)
         {
-            CloseShapeTool closeShapeTool = idrawObject_0 as CloseShapeTool;
+            CloseShapeTool? closeShapeTool = idrawObject_0 as CloseShapeTool;
             bool isOuterShape = closeShapeTool.IsOuterShape;
             int num3 = toolPath_0.FindIndex(leadPoint_0 => leadPoint_0.CamShape == camshapeTool_0 && leadPoint_0 is AutoCommonCutLeadPoint);
             if (!isOuterShape || num3 <= -1)
@@ -1224,7 +1190,7 @@ internal class Class1542
                                     select cAMShapeTool];
         if (num2 < 0)
         {
-            LeadPoint leadPoint2 = LeadHelper.smethod_10(idrawObject_0, camshapeTool_0, unitPoint_0, toolPath_0, out int int_, num, bool_0, list_, configurationSettings, leadPointValidityInput_0);
+            LeadPoint leadPoint2 = LeadHelper.Smethod10(idrawObject_0, camshapeTool_0, unitPoint_0, toolPath_0, out int int_, num, bool_0, list_, configurationSettings, leadPointValidityInput_0);
             if (leadPoint2 != null)
             {
                 toolPath_0.Insert(int_, leadPoint2);
@@ -1243,7 +1209,7 @@ internal class Class1542
         return false;
     }
 
-    private static CAMShapeTool smethod_28(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
+    private static CAMShapeTool Smethod28(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
     {
         camshapeTool_1.Id = camshapeTool_0.Id;
         for (int i = 0; i < camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects.Count; i++)

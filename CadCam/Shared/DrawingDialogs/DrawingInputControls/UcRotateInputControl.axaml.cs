@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 {
     public partial class UcRotateInputControl : UcRotateInputControlBase
     {
-        private Func<Task> enterAngleAsync;
+        private Func<Task>? enterAngleAsync;
 
         public UcRotateInputControl() : this(CommandEnums.CommandStatusExtended.Step1)
         {
@@ -139,6 +139,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                         }
                         break;
                     }
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
@@ -172,6 +179,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                 case CommandEnums.CommandStatusExtended.Step1:
                     ReferencePoint.SetPoint(mousePoint.X, mousePoint.Y);
                     mousePoint = ReferencePoint.Point;
+                    break;
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             SelectAllText(GetFocusedElement());
@@ -210,6 +224,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                         txtAngle.IsVisible = false;
                         enterAngle.IsVisible = true;
                     }
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
         }

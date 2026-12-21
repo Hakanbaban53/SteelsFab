@@ -75,13 +75,14 @@ namespace SteelsCAM.CadCam
             }
             Avalonia.Point center = CanvasContour.ToContourPoint(PointParam.Point);
             Rect bounds = new(center.X - pointRadius, center.Y - pointRadius, pointRadius * 2, pointRadius * 2);
+            ArgumentNullException.ThrowIfNull(target);
             target.DrawAvaloniaLayer(bounds,
                 context => context.DrawEllipse(lineBrush, null, center, pointRadius, pointRadius), Avalonia.Media.EdgeMode.Antialias);
         }
 
         public override string GetInfoAsString()
         {
-            return string.Format("{0}: X= {1} ,Y= {2}", CustomResourceManager.GetUIMessage("POINT"), PointParam.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointParam.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}: X= {1} ,Y= {2}", CustomResourceManager.GetUIMessage("POINT"), PointParam.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointParam.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         public override DrawingGeometry.RectangleF GetRectangle()
@@ -91,7 +92,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_1(PointParam.Point, pointRadius, pointRadius);
+            return ScreenUtils.Smethod1(PointParam.Point, pointRadius, pointRadius);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -116,6 +117,7 @@ namespace SteelsCAM.CadCam
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
+            ArgumentNullException.ThrowIfNull(sr);
             sr.Write("G01 X" + Math.Round(ShapeParam.Points[0].X, 1) + " Y" + Math.Round(ShapeParam.Points[0].Y, 1) + " \n");
         }
 
@@ -157,6 +159,7 @@ namespace SteelsCAM.CadCam
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.NodeSnapPointEnable)
             {
                 if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)

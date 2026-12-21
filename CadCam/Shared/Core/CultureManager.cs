@@ -7,7 +7,7 @@ namespace SteelsCAM.CadCam
     public class CultureManager
     {
         [field: CompilerGenerated]
-        private CultureInfo Culture
+        private CultureInfo? Culture
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        private CultureInfo UICulture
+        private CultureInfo? UICulture
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

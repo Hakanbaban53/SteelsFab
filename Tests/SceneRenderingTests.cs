@@ -3,7 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Numerics;
 using Avalonia;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.Pipe;
 using Xunit;
@@ -198,7 +198,7 @@ namespace SteelsCAM.Tests
         [InlineData(SceneRenderingMode.Gpu, true, 3, 0, "OpenGL ES GLSL ES 1.00", "Intel", "UnsupportedProfile")]
         [InlineData(SceneRenderingMode.Cpu, false, 4, 6, "4.60", "Intel", "CpuSelected")]
         public void RenderingModeValidatesProfilesAndSoftwareProviders(SceneRenderingMode mode, bool embedded,
-            int major, int minor, string glsl, string renderer, string reason)
+            int major, int minor, string glsl, string renderer, string? reason)
         {
             Assert.Equal(reason, GlSceneControl.Rejection(mode, embedded, major, minor, glsl, renderer));
         }

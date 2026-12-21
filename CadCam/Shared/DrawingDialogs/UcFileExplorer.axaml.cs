@@ -26,11 +26,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     : [.. from item in lstFiles.SelectedItems.OfType<KeyValuePair<string, string>>()
                           select item.Key];
 
-        public event delOnFileDoubleClick OnFileDoubleClick;
+        public event delOnFileDoubleClick? OnFileDoubleClick;
 
-        public event delOnSelectionChanged OnSelectionChanged;
+        public event delOnSelectionChanged? OnSelectionChanged;
 
-        public event MultipleFilesSelected OnMultipleFilesSelected;
+        public event MultipleFilesSelected? OnMultipleFilesSelected;
 
         public void SetSelectionMode(SelectionMode mode)
         {

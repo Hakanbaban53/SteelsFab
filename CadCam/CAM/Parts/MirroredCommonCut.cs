@@ -26,9 +26,9 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
             MirroredCommonCut mirroredCommonCut = new()
             {
-                ModifiedShape = ModifiedShape.Clone() as CAMShapeTool,
-                OriginalShape = OriginalShape.Clone() as CAMShapeTool,
-                RefLine = RefLine.Clone() as LineTool
+                ModifiedShape = (CAMShapeTool)ModifiedShape.Clone(),
+                OriginalShape = (CAMShapeTool)OriginalShape.Clone(),
+                RefLine = (LineTool)RefLine.Clone()
             };
             return mirroredCommonCut;
         }

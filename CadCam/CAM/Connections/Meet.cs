@@ -27,10 +27,13 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         public IDrawObject PerformRevert(CAMShapeTool selectedCamshapeToDisconnect, ShapeData shapeData, List<CAMShapeTool> participantCamShapes, LineTool connectionLine1, LineTool connectionLine2)
         {
+            ArgumentNullException.ThrowIfNull(selectedCamshapeToDisconnect);
             List<IDrawObject> list_ = [.. selectedCamshapeToDisconnect.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects];
             ShapeHelper.ConvertArcToCurve(list_, bool0: true);
             list_ = ShapeHelper.ArrangeShapesInContinuousOrder(list_, CommonEnums.eArc3PDirection.kCW);
+            ArgumentNullException.ThrowIfNull(connectionLine1);
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine1.LineParam.StartPoint, connectionLine1.LineParam.EndPoint);
+            ArgumentNullException.ThrowIfNull(connectionLine2);
             UnitPoint unitPoint_2 = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
             List<IDrawObject> list = [];
             int num = -1;
@@ -38,12 +41,12 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             for (int i = 0; i < list_.Count; i++)
             {
                 IDrawObject drawObject = list_[i];
-                if (num.Equals(-1) && ShapeHelper.smethod_105(drawObject, unitPoint_, CommonConstants.MeetTolerance))
+                if (num.Equals(-1) && ShapeHelper.Smethod105(drawObject, unitPoint_, CommonConstants.MeetTolerance))
                 {
                     num = i;
                     list.Add(drawObject);
                 }
-                else if (num2.Equals(-1) && ShapeHelper.smethod_105(drawObject, unitPoint_2, CommonConstants.MeetTolerance))
+                else if (num2.Equals(-1) && ShapeHelper.Smethod105(drawObject, unitPoint_2, CommonConstants.MeetTolerance))
                 {
                     num2 = i;
                     list.Add(drawObject);
@@ -72,7 +75,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         UnitPoint unitPoint_6 = shapeData.EffectiveObject2.GetPolylinePoints(isAllPoints: true).First();
                         foreach (IDrawObject item in list2)
                         {
-                            if (ShapeHelper.smethod_105(item, unitPoint_4, CommonConstants.MeetTolerance) || ShapeHelper.smethod_105(item, unitPoint_3, CommonConstants.MeetTolerance))
+                            if (ShapeHelper.Smethod105(item, unitPoint_4, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item, unitPoint_3, CommonConstants.MeetTolerance))
                             {
                                 flag = true;
                                 break;
@@ -82,7 +85,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         {
                             foreach (IDrawObject item2 in list2)
                             {
-                                if (ShapeHelper.smethod_105(item2, unitPoint_6, CommonConstants.MeetTolerance) || ShapeHelper.smethod_105(item2, unitPoint_5, CommonConstants.MeetTolerance))
+                                if (ShapeHelper.Smethod105(item2, unitPoint_6, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item2, unitPoint_5, CommonConstants.MeetTolerance))
                                 {
                                     flag = true;
                                     break;
@@ -93,7 +96,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         {
                             foreach (IDrawObject item3 in list3)
                             {
-                                if (ShapeHelper.smethod_105(item3, unitPoint_4, CommonConstants.MeetTolerance) || ShapeHelper.smethod_105(item3, unitPoint_3, CommonConstants.MeetTolerance))
+                                if (ShapeHelper.Smethod105(item3, unitPoint_4, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item3, unitPoint_3, CommonConstants.MeetTolerance))
                                 {
                                     flag = false;
                                     break;
@@ -102,7 +105,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                         }
                         foreach (IDrawObject item4 in list3)
                         {
-                            if (ShapeHelper.smethod_105(item4, unitPoint_6, CommonConstants.MeetTolerance) || ShapeHelper.smethod_105(item4, unitPoint_5, CommonConstants.MeetTolerance))
+                            if (ShapeHelper.Smethod105(item4, unitPoint_6, CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(item4, unitPoint_5, CommonConstants.MeetTolerance))
                             {
                                 flag = false;
                                 break;
@@ -134,7 +137,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             return null;
         }
 
-        private List<IDrawObject> method_1(List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1, ShapeData shapeData_0)
+        private List<IDrawObject>? method_1(List<IDrawObject> list_0, LineTool lineTool_0, LineTool lineTool_1, ShapeData shapeData_0)
         {
             IDrawObject drawObject = list_0.First().Clone();
             IDrawObject drawObject2 = list_0.Last().Clone();
@@ -169,9 +172,9 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 {
                     list_0.AddRange(shapeData_0.ListOfRemovedObjects);
                 }
-                if (!ShapeHelper.smethod_105(shapeData_0.EffectiveObject1, drawObject.ShapeParam.Points.First(), CommonConstants.MeetTolerance) && !ShapeHelper.smethod_105(shapeData_0.EffectiveObject1, drawObject.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
+                if (!ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject.ShapeParam.Points.First(), CommonConstants.MeetTolerance) && !ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                 {
-                    if (ShapeHelper.smethod_105(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.smethod_105(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
+                    if (ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(shapeData_0.EffectiveObject1, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
                         method_4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
                     }
@@ -180,9 +183,9 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                 {
                     method_4(drawObject3, idrawObject_, MeetingPoint1, MeetingPoint2, unitPoint_, unitPoint_2);
                 }
-                if (!ShapeHelper.smethod_105(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.First(), CommonConstants.CheckCloseShapeTolerance) && !ShapeHelper.smethod_105(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.Last(), CommonConstants.CheckCloseShapeTolerance))
+                if (!ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.First(), CommonConstants.CheckCloseShapeTolerance) && !ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject.ShapeParam.Points.Last(), CommonConstants.CheckCloseShapeTolerance))
                 {
-                    if (ShapeHelper.smethod_105(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.smethod_105(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
+                    if (ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.First(), CommonConstants.MeetTolerance) || ShapeHelper.Smethod105(shapeData_0.EffectiveObject2, drawObject2.ShapeParam.Points.Last(), CommonConstants.MeetTolerance))
                     {
                         method_4(drawObject3, idrawObject_, MeetingPoint2, MeetingPoint1, unitPoint_, unitPoint_2);
                     }
@@ -234,8 +237,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             if (idrawObject_0 is LineTool && idrawObject_1 is LineTool)
             {
-                LineTool lineTool = idrawObject_0 as LineTool;
-                LineTool lineTool2 = idrawObject_1 as LineTool;
+                LineTool? lineTool = idrawObject_0 as LineTool;
+                LineTool? lineTool2 = idrawObject_1 as LineTool;
                 LineParameter lineParam = lineTool.LineParam;
                 LineParameter lineParam2 = lineTool2.LineParam;
                 if (lineTool != null && idrawObject_1 is LineTool)
@@ -260,8 +263,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             }
             if ((idrawObject_0 is LineTool && idrawObject_1 is CurveTool) || (idrawObject_1 is LineTool && idrawObject_0 is CurveTool))
             {
-                LineTool lineTool3 = idrawObject_0 as LineTool;
-                CurveTool curveTool = idrawObject_1 as CurveTool;
+                LineTool? lineTool3 = idrawObject_0 as LineTool;
+                CurveTool? curveTool = idrawObject_1 as CurveTool;
                 lineTool3 ??= idrawObject_1 as LineTool;
                 curveTool ??= idrawObject_0 as CurveTool;
                 CurveParameter curveParam = curveTool.CurveParam;
@@ -307,8 +310,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
             }
             if (idrawObject_0 is CurveTool && idrawObject_1 is CurveTool)
             {
-                CurveTool curveTool2 = idrawObject_0 as CurveTool;
-                CurveTool curveTool3 = idrawObject_1 as CurveTool;
+                CurveTool? curveTool2 = idrawObject_0 as CurveTool;
+                CurveTool? curveTool3 = idrawObject_1 as CurveTool;
                 CurveParameter curveParam2 = curveTool2.CurveParam;
                 CurveParameter curveParam3 = curveTool3.CurveParam;
                 if (curveParam2.StartPoint.EqualsInPrecision4(unitPoint_2))

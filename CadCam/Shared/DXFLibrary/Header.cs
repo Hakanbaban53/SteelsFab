@@ -36,9 +36,10 @@ namespace DXFLibrary
         {
             while (true)
             {
+                ArgumentNullException.ThrowIfNull(reader0);
                 if (reader0.IsElementNumberOnCurrentLine(CommonEnums.eDXFSections.VARIABLE))
                 {
-                    Variable variable = null;
+                    Variable? variable = null;
                     reader0.IncreaseCurrentLineNumberBy1();
                     if (reader0.CurrentLineString == "$ACADVER")
                     {
@@ -131,7 +132,7 @@ namespace DXFLibrary
                     {
                         string string_ = reader0.CurrentLineString;
                         reader0.IncreaseCurrentLineNumberBy1();
-                        int int_ = Convert.ToInt32(reader0.CurrentLineString);
+                        int int_ = Convert.ToInt32(reader0.CurrentLineString, CultureInfo.InvariantCulture);
                         reader0.IncreaseCurrentLineNumberBy1();
                         object object_ = reader0.CurrentLineString;
                         variable = new Variable(string_, int_, object_);

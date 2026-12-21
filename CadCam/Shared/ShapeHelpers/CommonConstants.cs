@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static double InsideTestDistance = smethod_0();
 
-        public static double InsideTestDistancePointFive = smethod_1();
+        public static double InsideTestDistancePointFive = Smethod1();
 
         public static double MaximumSheetLength = GetMaximumSheetLength();
 
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 0.03937 : 0.1;
         }
 
-        private static double smethod_1()
+        private static double Smethod1()
         {
             return Configuration.GetConfiguration().MeasurementUnit != CommonEnums.eMeasurementUnit.MM ? 0.019685 : 0.5;
         }
@@ -222,7 +222,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         {
             if (eMeasurementUnit0 == CommonEnums.eMeasurementUnit.INCH)
             {
-                smethod_2();
+                Smethod2();
             }
             else
             {
@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        private static void smethod_2()
+        private static void Smethod2()
         {
             CurrentMeasurementUnit = CommonEnums.eMeasurementUnit.INCH;
             MMScan = 0.03937;

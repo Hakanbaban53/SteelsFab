@@ -7,7 +7,7 @@ using Avalonia;
 using Avalonia.OpenGL;
 using Silk.NET.OpenGLES;
 
-namespace SteelsCAM.CadCam.Scene3D
+namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
 {
     internal sealed class GlSceneRenderer(GL gl) : IDisposable
     {
@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Scene3D
         private readonly List<object> unusedMeshes = [];
         private readonly List<object> unusedSegments = [];
         private int frameNumber;
-        private object bufferScope;
+        private object? bufferScope;
         private uint program;
         private Uniforms uniforms;
         private uint framebuffer;
@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.Scene3D
         private PixelSize size;
         private Matrix4x4? transform;
         private (SceneMaterial? Front, SceneMaterial? Back)? materials;
-        private SceneLight[] uploadedLights;
+        private SceneLight[]? uploadedLights;
         private Vector3? uploadedAmbient;
         internal int SampleCount { get; private set; }
 
@@ -37,12 +37,12 @@ namespace SteelsCAM.CadCam.Scene3D
             internal readonly uint Indices = indices;
             internal readonly int Vectors = vectors;
             internal int Count;
-            internal object Source;
+            internal object? Source;
             internal int LastFrame;
             internal bool Retain;
         }
 
-        private sealed class Uniforms(GL gl, uint program)
+        private readonly struct Uniforms(GL gl, uint program)
         {
             internal readonly int WorldToClip = gl.GetUniformLocation(program, "worldToClip");
             internal readonly int Model = gl.GetUniformLocation(program, "model");
@@ -372,7 +372,7 @@ namespace SteelsCAM.CadCam.Scene3D
             }
 
             object key = instance.DynamicBufferOwner ?? instance.Mesh;
-            if (!meshes.TryGetValue(key, out Buffers buffers) || !ReferenceEquals(buffers.Source, instance.Mesh))
+            if (!meshes.TryGetValue(key, out Buffers? buffers) || !ReferenceEquals(buffers.Source, instance.Mesh))
             {
                 buffers = UploadMesh(instance.Mesh, buffers, instance.DynamicBufferOwner != null);
                 meshes[key] = buffers;
@@ -406,7 +406,7 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
-        private unsafe Buffers UploadMesh(SceneMesh mesh, Buffers previous, bool dynamic)
+        private unsafe Buffers UploadMesh(SceneMesh mesh, Buffers? previous, bool dynamic)
         {
             bool indexed = mesh.Normals.Length == mesh.Vertices.Length;
             bool quads = mesh.QuadFacingNormals != null;
@@ -419,9 +419,9 @@ namespace SteelsCAM.CadCam.Scene3D
                 {
                     data[i * vectors] = mesh.Vertices[i];
                     data[(i * vectors) + 1] = mesh.Normals[i];
-                    if (quads)
+                    if (mesh.QuadFacingNormals is { } quadNormals)
                     {
-                        data[(i * vectors) + 2] = mesh.QuadFacingNormals[i];
+                        data[(i * vectors) + 2] = quadNormals[i];
                     }
                 }
             }
@@ -463,7 +463,7 @@ namespace SteelsCAM.CadCam.Scene3D
             }
 
             object key = stroke.DynamicBufferOwner ?? stroke.Segments;
-            if (!segments.TryGetValue(key, out Buffers buffers) || !ReferenceEquals(buffers.Source, stroke.Segments))
+            if (!segments.TryGetValue(key, out Buffers? buffers) || !ReferenceEquals(buffers.Source, stroke.Segments))
             {
                 buffers = UploadVertices(buffers, stroke.Segments.Endpoints, 2, indexed: false, instanced: true,
                     dynamic: stroke.DynamicBufferOwner != null);
@@ -485,7 +485,7 @@ namespace SteelsCAM.CadCam.Scene3D
             gl.DepthFunc(DepthFunction.Greater);
         }
 
-        private unsafe Buffers UploadVertices(Buffers buffers, Vector3[] data, int vectors, bool indexed,
+        private unsafe Buffers UploadVertices(Buffers? buffers, Vector3[] data, int vectors, bool indexed,
             bool instanced, bool dynamic)
         {
             if (buffers != null && (buffers.Vectors != vectors || buffers.Indices != 0 != indexed))
@@ -563,7 +563,19 @@ namespace SteelsCAM.CadCam.Scene3D
             }
         }
 
-        public void Dispose()
+        internal void ReleaseResources()
+        {
+            try
+            {
+                DeleteSceneResources();
+            }
+            finally
+            {
+                Dispose();
+            }
+        }
+
+        private void DeleteSceneResources()
         {
             foreach (Buffers buffers in meshes.Values)
             {
@@ -595,10 +607,9 @@ namespace SteelsCAM.CadCam.Scene3D
                 gl.DeleteProgram(program);
             }
 
-            gl.Dispose();
         }
 
-        internal void Abandon()
+        public void Dispose()
         {
             gl.Dispose();
         }

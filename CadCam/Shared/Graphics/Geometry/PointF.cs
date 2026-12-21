@@ -183,8 +183,13 @@ namespace SteelsCAM.DrawingGeometry
             return x.GetHashCode() + y.GetHashCode();
         }
 
-        public override bool Equals(object obj)
+        public override readonly bool Equals(object? obj)
         {
+            if (obj is null)
+            {
+                return false;
+            }
+
             return obj is PointF ? Equals((PointF)obj) : base.Equals(obj);
         }
 
@@ -196,11 +201,6 @@ namespace SteelsCAM.DrawingGeometry
         public static PointF Add(PointF pointF0, SizeF sizeF0)
         {
             return new PointF(pointF0.x + sizeF0.Width, pointF0.y + sizeF0.Height);
-        }
-
-        public bool Equals(PointF other)
-        {
-            throw new NotImplementedException();
         }
     }
 }

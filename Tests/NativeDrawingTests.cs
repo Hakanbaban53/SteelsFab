@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using Avalonia;
 using netDxf.Entities;
@@ -19,6 +20,21 @@ namespace SteelsCAM.Tests
     public sealed class NativeDrawingTests
     {
         internal static string Fixture => Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "workspace.CCA");
+
+        [Theory]
+        [InlineData("PBpayload", true)]
+        [InlineData("PPpayload", false)]
+        [InlineData("B", false)]
+        public void ProtobufHeaderRequiresBothMagicBytes(string prefix, bool expected)
+        {
+            using MemoryStream input = new(Encoding.ASCII.GetBytes(prefix));
+
+            Assert.Equal(expected, ProtobufDrawingFile.ReadHeader(input));
+            if (expected)
+            {
+                Assert.Equal(2, input.Position);
+            }
+        }
 
         [Fact]
         public void SavingACopyAndFailedWritesPreserveTheDrawingDirtyState()

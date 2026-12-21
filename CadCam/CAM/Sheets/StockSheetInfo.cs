@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
     [XmlInclude(typeof(StockUsedSheetInfo))]
     public class StockSheetInfo : ICloneable, IDataErrorInfo, INotifyPropertyChanged
     {
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         [XmlIgnore]
         private double? nullable_0;
@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        private int mMachineId
+        private int MMachineId
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -50,18 +50,18 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                if (mMachineId <= 0)
+                if (MMachineId <= 0)
                 {
                     method_3();
                 }
-                return mMachineId;
+                return MMachineId;
             }
 
-            set => mMachineId = value;
+            set => MMachineId = value;
         }
 
         [field: CompilerGenerated]
-        private string mMachineName
+        private string MMachineName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -72,14 +72,14 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                if (string.IsNullOrEmpty(mMachineName))
+                if (string.IsNullOrEmpty(MMachineName))
                 {
                     method_3();
                 }
-                return mMachineName;
+                return MMachineName;
             }
 
-            set => mMachineName = value;
+            set => MMachineName = value;
         }
 
         [field: CompilerGenerated]
@@ -210,7 +210,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        private Dictionary<int, string> materialTypes
+        private Dictionary<int, string> MaterialTypes
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -223,7 +223,7 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                string result = null;
+                string? result = null;
                 if (columnName == "Code" && string.IsNullOrEmpty(Code))
                 {
                     result = "Please enter a sheet code";
@@ -310,33 +310,32 @@ namespace SteelsCAM.CadCam
 
         internal IEnumerable method_1()
         {
-            return materialTypes;
+            return MaterialTypes;
         }
 
         internal void method_2(Dictionary<int, string> dictionary_2)
         {
-            materialTypes = dictionary_2;
+            MaterialTypes = dictionary_2;
         }
 
         private void method_3()
         {
-            if (mMachineId <= 0 || string.IsNullOrEmpty(mMachineName))
+            if (MMachineId <= 0 || string.IsNullOrEmpty(MMachineName))
             {
-                MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
                 Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
-                KeyValuePair<int, string> keyValuePair = (mMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key == mMachineId);
+                KeyValuePair<int, string> keyValuePair = (MMachineId <= 0) ? machineMastersMachineNames.FirstOrDefault() : machineMastersMachineNames.FirstOrDefault(keyValuePair_0 => keyValuePair_0.Key == MMachineId);
                 _ = keyValuePair.Key;
                 if (keyValuePair.Key != 0)
                 {
-                    mMachineId = keyValuePair.Key;
-                    mMachineName = keyValuePair.Value;
+                    MMachineId = keyValuePair.Key;
+                    MMachineName = keyValuePair.Value;
                 }
             }
         }
 
         protected virtual double GetWeight()
         {
-            _ = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
+            _ = MaterialMasterDataProvider.Instance;
             double value = SheetHelper.CalculateWeight(double3: (MeasurementUnit != CommonEnums.eMeasurementUnit.INCH) ? MaterialMasterDataProvider.GetMaterialDensityMm(MaterialId) : MaterialMasterDataProvider.GetMaterialDensityInch(MaterialId), double0: Width, double1: Height, double2: MaterialThickness, eMeasurementUnit0: MeasurementUnit);
             return Math.Round(value, 2);
         }

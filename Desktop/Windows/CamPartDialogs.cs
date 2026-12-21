@@ -347,7 +347,7 @@ namespace SteelsCAM.Desktop
                 Title = form.Title,
                 AllowMultiple = true,
                 FileTypeFilter = [FilePickerFileTypes.All]
-            }).ConfigureAwait(false);
+            });
             try
             {
                 foreach (IStorageFile file in files)
@@ -362,10 +362,10 @@ namespace SteelsCAM.Desktop
                         string name = Path.GetFileName(file.Name);
                         if (!FileManager.HasSupportedExtension(name, AddPart.SupportedPartFileTypes()))
                         {
-                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning).ConfigureAwait(false);
+                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("INVALID_OPERATION"), form.Title, Buttons.Ok, IconKind.Warning);
                             continue;
                         }
-                        if (await PreviewImportedFile(form, file, name, AddPart.SupportedPartFileTypes(), "ImportedParts").ConfigureAwait(false) is { } path)
+                        if (await PreviewImportedFile(form, file, name, AddPart.SupportedPartFileTypes(), "ImportedParts") is { } path)
                         {
                             paths.Add(path);
                         }
@@ -375,7 +375,7 @@ namespace SteelsCAM.Desktop
                         ExceptionHelper.LogError(error);
                         if (form.IsAttachedToVisualTree())
                         {
-                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), form.Title, Buttons.Ok, IconKind.Error).ConfigureAwait(false);
+                            _ = await ShowWorkspaceMessage(CommonFunction.GetUIMessage("FILE_NOT_FOUND"), form.Title, Buttons.Ok, IconKind.Error);
                         }
                     }
                 }
@@ -397,10 +397,10 @@ namespace SteelsCAM.Desktop
             try
             {
                 string preview = Path.Combine(folder.FullName, name);
-                await using (Stream input = (await file.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false))
-                await using (FileStream output = File.Create(preview).ConfigureAwait(false).ConfigureAwait(false))
+                await using (Stream input = await file.OpenReadAsync())
+                await using (FileStream output = File.Create(preview))
                 {
-                    await input.CopyToAsync(output).ConfigureAwait(false);
+                    await input.CopyToAsync(output);
                 }
 
                 if (!form.IsAttachedToVisualTree())
@@ -410,16 +410,16 @@ namespace SteelsCAM.Desktop
 
                 using OpenFileSelection selection = new(null, fileSystemOnly: true, extensions);
                 selection.PreviewDocument(preview);
-                await ShowWorkspaceDialog(selection, name, handler => selection.Finished += handler, selection.FocusCancel, width: 750).ConfigureAwait(false);
+                await ShowWorkspaceDialog(selection, name, handler => selection.Finished += handler, selection.FocusCancel, width: 750);
                 if (selection.SelectedFiles.Count == 0 || !form.IsAttachedToVisualTree())
                 {
                     return null;
                 }
 
                 byte[] hash;
-                await using (FileStream input = File.OpenRead(preview).ConfigureAwait(false).ConfigureAwait(false))
+                await using (FileStream input = File.OpenRead(preview))
                 {
-                    hash = await SHA256.HashDataAsync(input).ConfigureAwait(false);
+                    hash = await SHA256.HashDataAsync(input);
                 }
 
                 string destination = Path.Combine(ApplicationPaths.ProfileRoot, profileFolder, Convert.ToHexString(hash));

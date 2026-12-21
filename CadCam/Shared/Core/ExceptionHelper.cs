@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
         {
             if (bool0)
             {
-                smethod_1(exception0);
+                Smethod1(exception0);
             }
             else
             {
@@ -33,11 +33,11 @@ namespace SteelsCAM.CadCam
             try
             {
                 string text = ApplicationPaths.CreateLogsDirectory();
-                string path = DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff");
+                string path = DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff", System.Globalization.CultureInfo.CurrentCulture);
                 string text2 = Path.Combine(text, path);
                 if (File.Exists(text2))
                 {
-                    text2 += DateTime.Now.ToString("fffff");
+                    text2 += DateTime.Now.ToString("fffff", System.Globalization.CultureInfo.CurrentCulture);
                 }
                 using FileStream stream = new(text2, FileMode.Create, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);
@@ -69,14 +69,14 @@ namespace SteelsCAM.CadCam
                 _ = stringBuilder.AppendLine(exception_0.StackTrace);
             }
             _ = stringBuilder.AppendLine();
-            _ = stringBuilder.AppendLine($"{RuntimeInformation.OSDescription} - {RuntimeInformation.OSArchitecture}");
+            _ = stringBuilder.AppendLine(System.Globalization.CultureInfo.CurrentCulture, $"{RuntimeInformation.OSDescription} - {RuntimeInformation.OSArchitecture}");
             _ = stringBuilder.AppendLine("---------------------------------------------------------------------------------");
             _ = stringBuilder.AppendLine(RuntimeInformation.FrameworkDescription);
             _ = stringBuilder.AppendLine("---------------------------------------------------------------------------------");
             return stringBuilder.ToString();
         }
 
-        private static void smethod_1(Exception exception_0)
+        private static void Smethod1(Exception exception_0)
         {
             string string_ = smethod_0(exception_0);
             LogErrorWithCreateFileByDate(string_, bool0: true);
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam
                 {
                     _ = Directory.CreateDirectory(text);
                 }
-                string path = DateTime.Now.ToString("yyyy-MM-dd");
+                string path = DateTime.Now.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.CurrentCulture);
                 string path2 = Path.Combine(text, path);
                 using FileStream stream = new(path2, FileMode.Append, FileAccess.Write, FileShare.Read);
                 using StreamWriter streamWriter = new(stream);

@@ -7,11 +7,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public static class LeadPointFactory
     {
-        internal static LeadPoint smethod_0(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? smethod_0(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 =>
+                return Smethod47(newLeadPointInput_1 =>
                 {
                     MarkingShapeLeadPoint markingShapeLeadPoint = new(newLeadPointInput_1);
                     markingShapeLeadPoint.SetLeadObject();
@@ -24,11 +24,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_1(UpdateLeadPointInput updateLeadPointInput_0)
+        internal static LeadPoint? Smethod1(UpdateLeadPointInput updateLeadPointInput_0)
         {
             try
             {
-                return smethod_47(updateLeadPointInput_1 =>
+                return Smethod47(updateLeadPointInput_1 =>
                 {
                     MarkingShapeLeadPoint markingShapeLeadPoint = new(updateLeadPointInput_1);
                     markingShapeLeadPoint.SetLeadObject();
@@ -41,11 +41,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_2(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0)
+        internal static LeadPoint? Smethod2(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0)
         {
             try
             {
-                return smethod_47(updateLeadPointInput_1 =>
+                return Smethod47(updateLeadPointInput_1 =>
                 {
                     MarkingShapeLeadPoint markingShapeLeadPoint = new(updateLeadPointInput_1, bool_0);
                     markingShapeLeadPoint.SetLeadObject();
@@ -58,11 +58,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_3(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? smethod_3(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 =>
+                return Smethod47(newLeadPointInput_1 =>
                 {
                     OpenShapeLeadPoint openShapeLeadPoint = new(newLeadPointInput_1);
                     openShapeLeadPoint.SetLeadObject();
@@ -75,11 +75,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_4(UpdateLeadPointInput updateLeadPointInput_0)
+        internal static LeadPoint? smethod_4(UpdateLeadPointInput updateLeadPointInput_0)
         {
             try
             {
-                return smethod_47(updateLeadPointInput_1 =>
+                return Smethod47(updateLeadPointInput_1 =>
                 {
                     OpenShapeLeadPoint openShapeLeadPoint = new(updateLeadPointInput_1);
                     openShapeLeadPoint.SetLeadObject();
@@ -92,11 +92,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_5(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0)
+        internal static LeadPoint? Smethod5(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0)
         {
             try
             {
-                return smethod_47(updateLeadPointInput_1 =>
+                return Smethod47(updateLeadPointInput_1 =>
                 {
                     OpenShapeLeadPoint openShapeLeadPoint = new(updateLeadPointInput_1, bool_0);
                     openShapeLeadPoint.SetLeadObject();
@@ -109,11 +109,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_6(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? smethod_6(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput_1 =>
+                return Smethod49(newLeadPointInput_1 =>
                 {
                     InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new(newLeadPointInput_1);
                     innerCloseShapeLeadPoint.SetLeadObject();
@@ -131,11 +131,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_7(NewLeadPointInput newLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
+        internal static LeadPoint? smethod_7(NewLeadPointInput newLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput_1 =>
+                return Smethod49(newLeadPointInput_1 =>
                 {
                     InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new(newLeadPointInput_1, int_0, unitPoint_0);
                     innerCloseShapeLeadPoint.SetLeadObject();
@@ -153,11 +153,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_8(UpdateLeadPointInput updateLeadPointInput_0)
+        internal static LeadPoint? smethod_8(UpdateLeadPointInput updateLeadPointInput_0)
         {
             try
             {
-                return smethod_50(updateLeadPointInput_1 =>
+                return Smethod50(updateLeadPointInput_1 =>
                 {
                     InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new(updateLeadPointInput_1);
                     innerCloseShapeLeadPoint.SetLeadObject();
@@ -175,11 +175,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_9(UpdateLeadPointInput updateLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
+        internal static LeadPoint? smethod_9(UpdateLeadPointInput updateLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
         {
             try
             {
-                return smethod_50(updateLeadPointInput_1 =>
+                return Smethod50(updateLeadPointInput_1 =>
                 {
                     InnerCloseShapeLeadPoint innerCloseShapeLeadPoint = new(updateLeadPointInput_1, int_0, unitPoint_0);
                     innerCloseShapeLeadPoint.SetLeadObject();
@@ -197,11 +197,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_10(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod10(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput_1 =>
+                return Smethod49(newLeadPointInput_1 =>
                 {
                     OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput_1);
                     outerCloseShapeLeadPoint.SetLeadObject();
@@ -212,10 +212,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (newLeadPointInput_0.CanUseAlternativeLeadSettings)
                 {
-                    LeadPoint leadPoint = null;
+                    LeadPoint? leadPoint = null;
                     try
                     {
-                        leadPoint = smethod_49(newLeadPointInput_1 =>
+                        leadPoint = Smethod49(newLeadPointInput_1 =>
                         {
                             newLeadPointInput_0.CanUseAlternativeLeadSettings = false;
                             newLeadPointInput_0.TryLeadAt = CommonEnums.TryLeadAt.IntersectionPoint;
@@ -233,7 +233,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         try
                         {
-                            leadPoint = smethod_49(newLeadPointInput_1 =>
+                            leadPoint = Smethod49(newLeadPointInput_1 =>
                             {
                                 if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings)
                                 {
@@ -267,11 +267,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_11(NewLeadPointInput newLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
+        internal static LeadPoint? smethod_11(NewLeadPointInput newLeadPointInput_0, int int_0, UnitPoint unitPoint_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput_1 =>
+                return Smethod49(newLeadPointInput_1 =>
                 {
                     OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput_1, int_0, unitPoint_0);
                     outerCloseShapeLeadPoint.SetLeadObject();
@@ -282,7 +282,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (newLeadPointInput_0.CanUseAlternativeLeadSettings)
                 {
-                    LeadPoint leadPoint = smethod_49(newLeadPointInput_1 =>
+                    LeadPoint leadPoint = Smethod49(newLeadPointInput_1 =>
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = false;
                         OuterCloseShapeLeadPoint.TryAtBisectionalAngle = true;
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         outerCloseShapeLeadPoint.SetLeadObject();
                         return outerCloseShapeLeadPoint;
                     }, newLeadPointInput_0);
-                    return leadPoint ?? smethod_49(newLeadPointInput_1 =>
+                    return leadPoint ?? Smethod49(newLeadPointInput_1 =>
                     {
                         if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings)
                         {
@@ -311,11 +311,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_12(UpdateLeadPointInput updateLeadPointInput_0, int int_0, UnitPoint unitPoint_0, double double_0 = 0.0)
+        internal static LeadPoint? Smethod12(UpdateLeadPointInput updateLeadPointInput_0, int int_0, UnitPoint unitPoint_0, double double_0 = 0.0)
         {
             try
             {
-                return smethod_50(updateLeadPointInput_1 =>
+                return Smethod50(updateLeadPointInput_1 =>
                 {
                     OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(updateLeadPointInput_1, int_0, unitPoint_0, double_0);
                     outerCloseShapeLeadPoint.SetLeadObject();
@@ -333,11 +333,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_13(NewLeadPointManuallyInput newLeadPointManuallyInput_0, double double_0, bool bool_0)
+        internal static LeadPoint? smethod_13(NewLeadPointManuallyInput newLeadPointManuallyInput_0, double double_0, bool bool_0)
         {
             try
             {
-                return smethod_49(newLeadPointManuallyInput_1 =>
+                return Smethod49(newLeadPointManuallyInput_1 =>
                 {
                     LeadPoint leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(newLeadPointManuallyInput_1, double_0) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(newLeadPointManuallyInput_1, double_0));
                     leadPoint?.SetLeadObject();
@@ -355,13 +355,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_14(UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_0)
+        internal static LeadPoint? smethod_14(UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_0)
         {
             try
             {
-                return smethod_48(updateLeadPointInput =>
+                return Smethod48(updateLeadPointInput =>
                 {
-                    LeadPoint leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, double_0));
+                    LeadPoint? leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, double_0));
                     if (leadPoint != null && !((!updateLeadPointInput.IsValid) ?? false))
                     {
                         leadPoint.SetLeadObject();
@@ -384,13 +384,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_15(UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_0)
+        internal static LeadPoint? smethod_15(UpdateLeadPointInput updateLeadPointInput_0, double double_0, bool bool_0)
         {
             try
             {
-                return smethod_48(updateLeadPointInput =>
+                return Smethod48(updateLeadPointInput =>
                 {
-                    LeadPoint leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0, bool0: true) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool0: true));
+                    LeadPoint? leadPoint = (!bool_0) ? new OuterCloseShapeLeadPoint(updateLeadPointInput, double_0, bool0: true) : ((CloseShapeLeadPoint)new InnerCloseShapeLeadPoint(updateLeadPointInput, bool0: true));
                     if (leadPoint != null && !((!updateLeadPointInput.IsValid) ?? false))
                     {
                         leadPoint.SetLeadObject();
@@ -413,11 +413,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_16(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? smethod_16(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput_1 =>
+                return Smethod49(newLeadPointInput_1 =>
                 {
                     AutoCommonCutLeadPoint autoCommonCutLeadPoint = new(newLeadPointInput_1);
                     autoCommonCutLeadPoint.SetLeadObject();
@@ -430,11 +430,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_17(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod17(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput_1 => new ManualCommonCutLeadPoint(newLeadPointInput_1), newLeadPointInput_0);
+                return Smethod49(newLeadPointInput_1 => new ManualCommonCutLeadPoint(newLeadPointInput_1), newLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -442,11 +442,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_18(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0 = false)
+        internal static LeadPoint? smethod_18(UpdateLeadPointInput updateLeadPointInput_0, bool bool_0 = false)
         {
             try
             {
-                return smethod_48(updateLeadPointInput_1 => new ManualCommonCutLeadPoint(updateLeadPointInput_1, bool_0), updateLeadPointInput_0);
+                return Smethod48(updateLeadPointInput_1 => new ManualCommonCutLeadPoint(updateLeadPointInput_1, bool_0), updateLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -454,11 +454,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_19(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0)
+        internal static LeadPoint? smethod_19(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new GroupedCommonCutLeadPoint(newLeadPointInput_1, idrawObject_0), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new GroupedCommonCutLeadPoint(newLeadPointInput_1, idrawObject_0), newLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -466,11 +466,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_20(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject> list_0 = null)
+        internal static LeadPoint? smethod_20(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, list_0), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, list_0), newLeadPointInput_0);
             }
             catch (Exception)
             {
@@ -479,7 +479,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings)
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = true;
-                        return smethod_47(newLeadPointInput =>
+                        return Smethod47(newLeadPointInput =>
                         {
                             newLeadPointInput.CanUseAlternativeLeadSettings = true;
                             return new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, list_0);
@@ -489,7 +489,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 catch (LeadPointFailedException)
                 {
-                    LeadHelper.smethod_112(bool_2: true);
+
                     return null;
                 }
                 catch (Exception exception_)
@@ -499,11 +499,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_21(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0)
+        internal static LeadPoint? Smethod21(bool bool_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0), newLeadPointInput_0);
             }
             catch (Exception)
             {
@@ -512,7 +512,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings)
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = true;
-                        return smethod_47(newLeadPointInput =>
+                        return Smethod47(newLeadPointInput =>
                         {
                             newLeadPointInput.CanUseAlternativeLeadSettings = true;
                             return new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0);
@@ -522,7 +522,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 catch (LeadPointFailedException)
                 {
-                    LeadHelper.smethod_112(bool_2: true);
+
                     return null;
                 }
                 catch (Exception exception_)
@@ -532,11 +532,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_22(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject> list_0 = null)
+        internal static LeadPoint? Smethod22(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, List<IDrawObject>? list_0 = null)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(newLeadPointInput_1, leadPoint_0, bool_0, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, list_0), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(newLeadPointInput_1, leadPoint_0, bool_0, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, list_0), newLeadPointInput_0);
             }
             catch (Exception)
             {
@@ -545,7 +545,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings)
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = true;
-                        return smethod_47(newLeadPointInput =>
+                        return Smethod47(newLeadPointInput =>
                         {
                             newLeadPointInput.CanUseAlternativeLeadSettings = true;
                             return new AutoOrderedCommonCutLeadPoint(bool_0, newLeadPointInput, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0);
@@ -555,7 +555,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 catch (LeadPointFailedException)
                 {
-                    LeadHelper.smethod_112(bool_2: true);
+
                     return null;
                 }
                 catch (Exception exception_)
@@ -565,11 +565,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_23(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject> list_0 = null)
+        internal static LeadPoint? Smethod23(CamCanvas wpfcamCanvas_0, NewLeadPointInput newLeadPointInput_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0, List<IDrawObject>? list_0 = null)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(wpfcamCanvas_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, unitPoint_0, list_0), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new AutoOrderedCommonCutLeadPoint(wpfcamCanvas_0, newLeadPointInput_1, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, unitPoint_0, list_0), newLeadPointInput_0);
             }
             catch (Exception)
             {
@@ -578,7 +578,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings)
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = true;
-                        return smethod_47(newLeadPointInput =>
+                        return Smethod47(newLeadPointInput =>
                         {
                             newLeadPointInput.CanUseAlternativeLeadSettings = true;
                             return new AutoOrderedCommonCutLeadPoint(wpfcamCanvas_0, newLeadPointInput, autoOrderedCommonCutCloseShapeLeadPoint_0, idrawObject_0, unitPoint_0, list_0);
@@ -588,7 +588,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 catch (LeadPointFailedException)
                 {
-                    LeadHelper.smethod_112(bool_2: true);
+
                     return null;
                 }
                 catch (Exception exception_)
@@ -598,11 +598,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_25(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod25(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput =>
+                return Smethod49(newLeadPointInput =>
                 {
                     bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
                     AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, bool_);
@@ -617,7 +617,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings)
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = true;
-                        return smethod_49(newLeadPointInput =>
+                        return Smethod49(newLeadPointInput =>
                         {
                             newLeadPointInput.CanUseAlternativeLeadSettings = true;
                             bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
@@ -630,7 +630,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 catch (LeadPointFailedException)
                 {
-                    LeadHelper.smethod_112(bool_2: true);
+
                     return null;
                 }
                 catch (Exception exception_)
@@ -640,11 +640,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_27(NewLeadPointInput newLeadPointInput_0, UnitPoint unitPoint_0)
+        internal static LeadPoint? smethod_27(NewLeadPointInput newLeadPointInput_0, UnitPoint unitPoint_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput =>
+                return Smethod49(newLeadPointInput =>
                 {
                     bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
                     AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint = new(newLeadPointInput, bool_, unitPoint_0);
@@ -659,7 +659,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (newLeadPointInput_0.Configuration.UseManualLeadInLeadOutSettings)
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = true;
-                        return smethod_49(newLeadPointInput =>
+                        return Smethod49(newLeadPointInput =>
                         {
                             newLeadPointInput.CanUseAlternativeLeadSettings = true;
                             bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
@@ -672,7 +672,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 catch (LeadPointFailedException)
                 {
-                    LeadHelper.smethod_112(bool_2: true);
+
                     return null;
                 }
                 catch (Exception exception_)
@@ -682,11 +682,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_28(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? smethod_28(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput =>
+                return Smethod49(newLeadPointInput =>
                 {
                     bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
                     BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, bool_);
@@ -705,11 +705,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_29(UpdateLeadPointInput updateLeadPointInput_0, double double_0)
+        internal static LeadPoint? smethod_29(UpdateLeadPointInput updateLeadPointInput_0, double double_0)
         {
             try
             {
-                return smethod_50(updateLeadPointInput_1 =>
+                return Smethod50(updateLeadPointInput_1 =>
                 {
                     BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(updateLeadPointInput_1, double_0);
                     bevelCloseShapeLeadPoint.SetLeadObject();
@@ -727,11 +727,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_30(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0)
+        internal static LeadPoint? Smethod30(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new BevelLeadPoint(newLeadPointInput_1, idrawObject_0), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new BevelLeadPoint(newLeadPointInput_1, idrawObject_0), newLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -739,11 +739,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_31(UpdateLeadPointInput updateLeadPointInput_0, IDrawObject idrawObject_0, bool bool_0)
+        internal static LeadPoint? Smethod31(UpdateLeadPointInput updateLeadPointInput_0, IDrawObject idrawObject_0, bool bool_0)
         {
             try
             {
-                return smethod_50(updateLeadPointInput_1 => new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_0), updateLeadPointInput_0);
+                return Smethod50(updateLeadPointInput_1 => new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_0), updateLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -751,11 +751,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_32(UpdateLeadPointInput updateLeadPointInput_0, IDrawObject idrawObject_0, bool bool_0, bool bool_1)
+        internal static LeadPoint? Smethod32(UpdateLeadPointInput updateLeadPointInput_0, IDrawObject idrawObject_0, bool bool_0, bool bool_1)
         {
             try
             {
-                return smethod_50(updateLeadPointInput_1 => (!bool_0) ? new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_1, !(idrawObject_0 as CloseShapeTool).IsOuterShape) : new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_0, bool_1, !(idrawObject_0 as CloseShapeTool).IsOuterShape), updateLeadPointInput_0);
+                return Smethod50(updateLeadPointInput_1 => (!bool_0) ? new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_1, !(idrawObject_0 as CloseShapeTool).IsOuterShape) : new BevelLeadPoint(updateLeadPointInput_1, idrawObject_0, bool_0, bool_1, !(idrawObject_0 as CloseShapeTool).IsOuterShape), updateLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -768,11 +768,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_34(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod34(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput =>
+                return Smethod49(newLeadPointInput =>
                 {
                     bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
                     LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint = new(newLeadPointInput, bool_);
@@ -791,11 +791,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_35(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0, bool bool_0 = false)
+        internal static LeadPoint? Smethod35(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0, bool bool_0 = false)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new LastCutEdgeLeadPoint(newLeadPointInput_1, idrawObject_0, bool_0), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new LastCutEdgeLeadPoint(newLeadPointInput_1, idrawObject_0, bool_0), newLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -803,11 +803,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_36(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0, LeadPoint leadPoint_0, bool bool_0 = false)
+        internal static LeadPoint? Smethod36(NewLeadPointInput newLeadPointInput_0, IDrawObject idrawObject_0, LeadPoint leadPoint_0, bool bool_0 = false)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new LastCutEdgeLeadPoint(newLeadPointInput_1, idrawObject_0, leadPoint_0, bool_0), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new LastCutEdgeLeadPoint(newLeadPointInput_1, idrawObject_0, leadPoint_0, bool_0), newLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -820,11 +820,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_37(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? smethod_37(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput =>
+                return Smethod49(newLeadPointInput =>
                 {
                     bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
                     CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = new(newLeadPointInput, bool_);
@@ -843,11 +843,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_38(NewLeadPointInput newLeadPointInput_0, bool bool_0, bool bool_1)
+        internal static LeadPoint? Smethod38(NewLeadPointInput newLeadPointInput_0, bool bool_0, bool bool_1)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new CutEdgeNotCutEdgeLeadPoint(newLeadPointInput_1, bool_0, bool_1), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new CutEdgeNotCutEdgeLeadPoint(newLeadPointInput_1, bool_0, bool_1), newLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -855,11 +855,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_39(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
+        internal static LeadPoint? Smethod39(NewLeadPointInput newLeadPointInput_0, LeadPoint leadPoint_0, bool bool_0, bool bool_1)
         {
             try
             {
-                return smethod_47(newLeadPointInput_1 => new CutEdgeNotCutEdgeLeadPoint(newLeadPointInput_1, leadPoint_0, bool_0, bool_1), newLeadPointInput_0);
+                return Smethod47(newLeadPointInput_1 => new CutEdgeNotCutEdgeLeadPoint(newLeadPointInput_1, leadPoint_0, bool_0, bool_1), newLeadPointInput_0);
             }
             catch (LeadPointFailedException)
             {
@@ -867,13 +867,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_40(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod40(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_47(newLeadPointInput =>
+                return Smethod47(newLeadPointInput =>
                 {
-                    RemnantTool remnantTool_ = newLeadPointInput.TargetShape as RemnantTool;
+                    RemnantTool? remnantTool_ = newLeadPointInput.TargetShape as RemnantTool;
                     return new RemnantLeadPoint(remnantTool_);
                 }, newLeadPointInput_0);
             }
@@ -883,13 +883,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_41(UpdateLeadPointInput updateLeadPointInput_0)
+        internal static LeadPoint? Smethod41(UpdateLeadPointInput updateLeadPointInput_0)
         {
             try
             {
-                return smethod_47(updateLeadPointInput =>
+                return Smethod47(updateLeadPointInput =>
                 {
-                    RemnantTool remnantTool_ = updateLeadPointInput.TargetShape as RemnantTool;
+                    RemnantTool? remnantTool_ = updateLeadPointInput.TargetShape as RemnantTool;
                     return new RemnantLeadPoint(remnantTool_, updateLeadPointInput);
                 }, updateLeadPointInput_0);
             }
@@ -899,11 +899,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_42(NewLeadPointInput newLeadPointInput_0)
+        internal static LeadPoint? Smethod42(NewLeadPointInput newLeadPointInput_0)
         {
             try
             {
-                return smethod_49(newLeadPointInput =>
+                return Smethod49(newLeadPointInput =>
                 {
                     bool bool_ = !(newLeadPointInput.TargetShape as CloseShapeTool).IsOuterShape;
                     MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = new(newLeadPointInput, bool_);
@@ -922,11 +922,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_44(NewLeadPointManuallyInput newLeadPointManuallyInput_0, double double_0, bool bool_0)
+        internal static LeadPoint? Smethod44(NewLeadPointManuallyInput newLeadPointManuallyInput_0, double double_0, bool bool_0)
         {
             try
             {
-                return smethod_49(newLeadPointManuallyInput_1 =>
+                return Smethod49(newLeadPointManuallyInput_1 =>
                 {
                     LeadPoint leadPoint = new MicroJointCloseShapeLeadPoint(newLeadPointManuallyInput_1, bool_0, double_0);
                     leadPoint?.SetLeadObject();
@@ -944,11 +944,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_45(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_0 = false)
+        internal static LeadPoint? Smethod45(NewLeadPointInput newLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_0 = false)
         {
             try
             {
-                return smethod_49(newLeadPointInput_1 =>
+                return Smethod49(newLeadPointInput_1 =>
                 {
                     bool bool_1 = !closeShapeTool_0.IsOuterShape;
                     MicroJointLeadPoint microJointLeadPoint = new(newLeadPointInput_1, bool_1, closeShapeTool_0, bool_0);
@@ -962,11 +962,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static LeadPoint smethod_46(UpdateLeadPointInput updateLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_0 = false)
+        internal static LeadPoint? Smethod46(UpdateLeadPointInput updateLeadPointInput_0, CloseShapeTool closeShapeTool_0, bool bool_0 = false)
         {
             try
             {
-                return smethod_50(updateLeadPointInput_1 =>
+                return Smethod50(updateLeadPointInput_1 =>
                 {
                     bool bool_1 = !closeShapeTool_0.IsOuterShape;
                     MicroJointLeadPoint microJointLeadPoint = new(updateLeadPointInput_1, bool_1, closeShapeTool_0, bool_0);
@@ -980,7 +980,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static LeadPoint smethod_47<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : LeadPointInput
+        private static LeadPoint? Smethod47<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : LeadPointInput
         {
             gparam_0.IsValid = null;
             if (!gparam_0.Validity.IsAllowedToContinue)
@@ -994,7 +994,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return func_19(gparam_0);
         }
 
-        private static LeadPoint smethod_48<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : LeadPointInput
+        private static LeadPoint? Smethod48<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : LeadPointInput
         {
             gparam_0.IsValid = null;
             if (!gparam_0.Validity.IsAllowedToContinue)
@@ -1032,7 +1032,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return result;
         }
 
-        private static LeadPoint smethod_49<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : NewLeadPointInput
+        private static LeadPoint? Smethod49<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : NewLeadPointInput
         {
             gparam_0.IsValid = null;
             if (!gparam_0.Validity.IsAllowedToContinue)
@@ -1068,7 +1068,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         gparam_0.AllBevelObjectsAreOccupiedForTransit = false;
                         throw;
                     }
-                    LeadHelper.smethod_112(bool_2: true);
+
                     throw;
                 }
                 catch (Exception exception_)
@@ -1089,7 +1089,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return leadPoint;
         }
 
-        private static LeadPoint smethod_50<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : LeadPointInput
+        private static LeadPoint? Smethod50<T>(Func<T, LeadPoint> func_19, T gparam_0) where T : LeadPointInput
         {
             gparam_0.IsValid = null;
             if (!gparam_0.Validity.IsAllowedToContinue)

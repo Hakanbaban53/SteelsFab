@@ -15,14 +15,14 @@ namespace SteelsCAM.CadCam.Command
         private void method_0()
         {
             CurrentCanvas.SetCommand(CommonEnums.eCommandType.None);
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             List<CAMShapeTool> selectedCAMShapes = wPFCamCanvas.GetSelectedCAMShapes();
             Dictionary<CAMShapeTool, ConnectedPartInfo> dictionary = [];
             Dictionary<CAMShapeTool, int> dictionary2 = [];
             for (int i = 0; i < selectedCAMShapes.Count; i++)
             {
                 CAMShapeTool camshapeTool_0 = selectedCAMShapes[i];
-                IPartInfo partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault(ipartInfo_0 => string.Equals(ipartInfo_0.Data.ToUpperInvariant(), camshapeTool_0.Data.ToString().ToUpperInvariant(), System.StringComparison.Ordinal));
+                IPartInfo? partInfo = wPFCamCanvas.PartsCollection.FirstOrDefault(ipartInfo_0 => string.Equals(ipartInfo_0.Data.ToUpperInvariant(), camshapeTool_0.Data.ToString().ToUpperInvariant(), System.StringComparison.Ordinal));
                 if (partInfo == null)
                 {
                     continue;
@@ -73,17 +73,17 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_1(CAMShapeTool camshapeTool_0)
         {
-            CAMShapeTool cAMShapeTool = camshapeTool_0.Clone() as CAMShapeTool;
+            CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
             List<CAMShapeTool> participantCamShapes = cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
             if (participantCamShapes != null && participantCamShapes.Count > 0)
             {
                 for (int i = 0; i < participantCamShapes.Count; i++)
                 {
-                    CutEdgeNotCutEdgeHelper.smethod_17(participantCamShapes[i]);
+                    CutEdgeNotCutEdgeHelper.Smethod17(participantCamShapes[i]);
                 }
             }
             CurrentCanvas.DataModel.DeleteObject(camshapeTool_0);
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. (IEnumerable<IDrawObject>)participantCamShapes]);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. (IEnumerable<IDrawObject>?)participantCamShapes]);
             participantCamShapes.ForEach(cAMShapeTool2 =>
             {
                 cAMShapeTool2.IsSelected = false;
@@ -101,11 +101,11 @@ namespace SteelsCAM.CadCam.Command
             {
                 for (int i = 0; i < list.Count; i++)
                 {
-                    CutEdgeNotCutEdgeHelper.smethod_17(list[i]);
+                    CutEdgeNotCutEdgeHelper.Smethod17(list[i]);
                 }
             }
             CurrentCanvas.DataModel.DeleteObject(camshapeTool_0);
-            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. (IEnumerable<IDrawObject>)list]);
+            CurrentCanvas.DataModel.AddObjects(CurrentCanvas.DataModel.ActiveLayer, [.. (IEnumerable<IDrawObject>?)list]);
             list.ForEach(cAMShapeTool =>
             {
                 cAMShapeTool.IsSelected = false;

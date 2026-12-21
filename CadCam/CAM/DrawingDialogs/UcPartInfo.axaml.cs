@@ -16,10 +16,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private INotifyPropertyChanged observedPart;
         private IPartInfo GenericPartInfo => DataContext as IPartInfo;
 
-        public event Action<IPartInfo> PartSelected;
-        public event Action<IPartInfo> PartDeleted;
-        public event Action<FrmEditPartQuantityDialog> EditPartRequested;
-        public event Action<EditPartQuantityForm> EmbeddedEditPartRequested;
+        public event Action<IPartInfo>? PartSelected;
+        public event Action<IPartInfo>? PartDeleted;
+        public event Action<FrmEditPartQuantityDialog>? EditPartRequested;
+        public event Action<EditPartQuantityForm>? EmbeddedEditPartRequested;
 
         public UcPartInfo()
         {
@@ -115,16 +115,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (PartSizeCaption != null)
             {
-                PartSizeCaption.Text = PartSizeToString.Format(GenericPartInfo?.Part, brackets: true);
+                PartSizeCaption.Text = global::SteelsCAM.CadCam.Shared.Converters.PartSizeToString.Format(GenericPartInfo?.Part, brackets: true);
             }
 
-            List<IDrawObject> shapes = (GenericPartInfo as BasePartInfo)?.PreviewParts;
+            List<IDrawObject>? shapes = (GenericPartInfo as BasePartInfo)?.PreviewParts;
             if (shapes == null && GenericPartInfo?.Part is { } part)
             {
                 shapes = [part];
             }
 
-            RenderTargetBitmap bitmap = shapes is { Count: > 0 }
+            RenderTargetBitmap? bitmap = shapes is { Count: > 0 }
                 ? CanvasObjectDrawing.RenderPreview(shapes, (int)imgPreviewCanvas.Width, (int)imgPreviewCanvas.Height, screen: true)
                 : null;
             SetPreview(bitmap, shapes is not { Count: > 0 });
@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SetPreview(Bitmap bitmap, bool showNoData)
         {
-            Bitmap previous = imgPreviewCanvas.Source as Bitmap;
+            Bitmap? previous = imgPreviewCanvas.Source as Bitmap;
             imgPreviewCanvas.Source = bitmap;
             previous?.Dispose();
             tbNoDataMessage.IsVisible = showNoData;

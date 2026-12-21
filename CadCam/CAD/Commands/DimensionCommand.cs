@@ -83,6 +83,11 @@ namespace SteelsCAM.CadCam.Command
                     case CommandEnums.CommandSenderType.MouseUp:
                         method_0();
                         break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseDown:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
+                        break;
                 }
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -101,6 +106,11 @@ namespace SteelsCAM.CadCam.Command
                     case CommandEnums.CommandSenderType.MouseUp:
                         method_0();
                         break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseDown:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
+                        break;
                 }
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -110,7 +120,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step3 && CurrentCanvas.NewDrawingObject != null && CurrentCanvas.NewDrawingObject.ObjectType == CommonEnums.eShape.Dimension)
             {
-                IDrawObject drawObject = CurrentCanvas.DataModel.BackgroundLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == CurrentCanvas.NewDrawingObject.Id);
+                IDrawObject? drawObject = CurrentCanvas.DataModel.BackgroundLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == CurrentCanvas.NewDrawingObject.Id);
                 if (drawObject != null)
                 {
                     CurrentCanvas.DataModel.DeleteObject(drawObject);
@@ -141,6 +151,12 @@ namespace SteelsCAM.CadCam.Command
                             string_2 = string.Empty;
                             string_ = string.Empty;
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.DimensionType.Vertical:
@@ -159,6 +175,12 @@ namespace SteelsCAM.CadCam.Command
                         case CommandEnums.CommandStatusExtended.Step3:
                             string_2 = string.Empty;
                             string_ = string.Empty;
+                            break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
                             break;
                     }
                     break;
@@ -179,6 +201,12 @@ namespace SteelsCAM.CadCam.Command
                             string_2 = string.Empty;
                             string_ = string.Empty;
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.DimensionType.Angular:
@@ -198,6 +226,12 @@ namespace SteelsCAM.CadCam.Command
                             string_ = string.Empty;
                             string_2 = string.Empty;
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
                     break;
                 case CommonEnums.DimensionType.Diameter:
@@ -214,7 +248,18 @@ namespace SteelsCAM.CadCam.Command
                             string_ = string.Empty;
                             string_2 = string.Empty;
                             break;
+                        case CommandEnums.CommandStatusExtended.None:
+                        case CommandEnums.CommandStatusExtended.Select:
+                        case CommandEnums.CommandStatusExtended.EditProperty:
+                        case CommandEnums.CommandStatusExtended.Step2:
+                        case CommandEnums.CommandStatusExtended.Step4:
+                        default:
+                            break;
                     }
+                    break;
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Radius:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(string_2, string_);
@@ -281,6 +326,9 @@ namespace SteelsCAM.CadCam.Command
                             }
                         case CommonEnums.DimensionType.Diagonal:
                             break;
+                        case CommonEnums.DimensionType.Radius:
+                        default:
+                            break;
                     }
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
@@ -321,6 +369,10 @@ namespace SteelsCAM.CadCam.Command
                             }
                         case CommonEnums.DimensionType.Diagonal:
                             break;
+                        case CommonEnums.DimensionType.Diameter:
+                        case CommonEnums.DimensionType.Radius:
+                        default:
+                            break;
                     }
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
@@ -332,10 +384,17 @@ namespace SteelsCAM.CadCam.Command
                     CommandParam = new DimensionParameter();
                     ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                     break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
-        private IDrawObject method_1(UnitPoint unitPoint_1)
+        private IDrawObject? method_1(UnitPoint unitPoint_1)
         {
             if (CurrentCanvas is CadCanvas)
             {
@@ -354,7 +413,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return null;
                 }
-                CAMShapeTool cAMShapeTool = hitObjects.First() as CAMShapeTool;
+                CAMShapeTool? cAMShapeTool = hitObjects.First() as CAMShapeTool;
                 foreach (IDrawObject drawingObject in cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects)
                 {
                     if (drawingObject.PointInObject(CurrentCanvas, unitPoint_1))
@@ -433,6 +492,10 @@ namespace SteelsCAM.CadCam.Command
                         CurrentCanvas.NewDrawingObject = drawObject;
                         break;
                     }
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Radius:
+                default:
+                    break;
             }
             if (IsDimensionCommandCompleted)
             {
@@ -447,7 +510,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private IDrawObject method_3(UnitPoint unitPoint_1)
+        private IDrawObject? method_3(UnitPoint unitPoint_1)
         {
             CadCam.DimensionParameter dimensionParameter = new(CommandParam.Point1, CommandParam.Point2, unitPoint_1, DimensionType);
             if (dimensionParameter == null)
@@ -466,7 +529,7 @@ namespace SteelsCAM.CadCam.Command
             return ShapeFactory.CreateShape(CommonEnums.eShape.Dimension, dimensionParameter);
         }
 
-        private IDrawObject method_4(UnitPoint unitPoint_1)
+        private IDrawObject? method_4(UnitPoint unitPoint_1)
         {
             CadCam.DimensionParameter dimensionParameter = new(CommandParam.Object1, CommandParam.Object2, unitPoint_1, DimensionType);
             if (dimensionParameter.DimensionObjects.IsNullOrEmpty())

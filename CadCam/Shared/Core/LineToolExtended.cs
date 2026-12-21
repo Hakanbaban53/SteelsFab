@@ -58,6 +58,7 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return LineHelper.IsPointInLine(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint, point, canvas.CoOrdinateSys.GetHitWidth());
         }
 
@@ -69,6 +70,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
@@ -113,6 +115,7 @@ namespace SteelsCAM.CadCam
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)
         {
+            ArgumentNullException.ThrowIfNull(sr);
             sr.Write("G00 X" + ShapeParam.Points[0].X + " Y" + ShapeParam.Points[0].Y + " \n");
             double num = 10.0;
             sr.Write("G01 X" + ShapeParam.Points[1].X + " Y" + ShapeParam.Points[1].Y + " F" + num + " \n");
@@ -137,7 +140,7 @@ namespace SteelsCAM.CadCam
         {
             return
             [
-                new(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint, CommonEnums.eShape.Line)
+                new(LineExtendedParam.StartPoint, LineExtendedParam.EndPoint)
             ];
         }
 

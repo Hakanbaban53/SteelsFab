@@ -3,7 +3,7 @@ using Avalonia.Layout;
 using Avalonia.Markup.Xaml.MarkupExtensions;
 using SteelsCAM.Localization;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.Shared.Core
 {
     internal sealed class PleaseWaitDialog : Window
     {

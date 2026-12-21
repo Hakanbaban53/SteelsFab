@@ -50,10 +50,10 @@ namespace SteelsCAM.CadCam
         public bool mIsBottomBevelDirty;
 
         [ProtoMember(4, AsReference = true)]
-        private CloseShapeTool mTopBevelCloseShape;
+        private CloseShapeTool? mTopBevelCloseShape;
 
         [ProtoMember(5, AsReference = true)]
-        private CloseShapeTool mBottomBevelCloseShape;
+        private CloseShapeTool? mBottomBevelCloseShape;
         [ProtoMember(9)]
         private bool mIsCogAreaPositive = true;
 

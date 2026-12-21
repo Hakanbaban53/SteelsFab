@@ -16,8 +16,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             set => SetValue(ButtonOkIsEnableProperty, value);
         }
 
-        public event Action OnOkButtonClcik;
-        public event Action OnCancelButtonClcik;
+        public event Action? OnOkButtonClcik;
+        public event Action? OnCancelButtonClcik;
 
         public UcButtonsControl()
         {

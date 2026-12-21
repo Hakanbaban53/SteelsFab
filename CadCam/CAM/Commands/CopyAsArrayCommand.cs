@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.CAM.Parts;
@@ -18,53 +17,8 @@ namespace SteelsCAM.CadCam.Command
 {
     public class CopyAsArrayCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private sealed class Class2038
-        {
-            private sealed class Class2039
-            {
-                public Class2038 class2038_0;
 
-                public string string_0;
-
-                public bool method_0(CAMShapeTool camshapeTool_0)
-                {
-                    return (string)camshapeTool_0.Data == string_0;
-                }
-            }
-
-            private sealed class Class2040
-            {
-                public Class2038 class2038_0;
-
-                public string string_0;
-
-                public bool method_0(KeyValuePair<IPartInfo, int> keyValuePair_0)
-                {
-                    return keyValuePair_0.Key.Data == string_0;
-                }
-            }
-
-            public CamCanvas camCanvas;
-
-            public Dictionary<string, int> dictionary_0;
-
-            public Dictionary<IPartInfo, int> dictionary_1;
-
-            public IEnumerable<CAMShapeTool> ienumerable_0;
-
-            public IPartInfo method_0(string string_0)
-            {
-                return PartPanelHelper.GetPartInfoFromData(string_0, camCanvas);
-            }
-
-            public int method_1(string string_0)
-            {
-                return ienumerable_0.Count(camshapeTool_0 => (string)camshapeTool_0.Data == string_0);
-            }
-        }
-
-        private EventHandler eventHandler_0;
+        private EventHandler? eventHandler_0;
 
         private UnitPoint unitPoint_1;
 
@@ -96,27 +50,27 @@ namespace SteelsCAM.CadCam.Command
         {
             add
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
+                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -337,7 +291,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CurrentCanvas is CamCanvas)
             {
-                CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+                CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
                 double num10 = wPFCamCanvas.ConfigurationSettings.SheetHeight - wPFCamCanvas.ConfigurationSettings.SheetTopMargin - wPFCamCanvas.ConfigurationSettings.SheetBottomMargin;
                 if (num9 * num3 > num10)
                 {
@@ -416,11 +370,11 @@ namespace SteelsCAM.CadCam.Command
                 {
                     while (enumerator2.MoveNext())
                     {
-                        Func<CAMShapeTool, bool> func = null;
+                        Func<CAMShapeTool, bool>? func = null;
                         Tuple<string, UnitPoint> tuple_0 = enumerator2.Current;
                         List<CAMShapeTool> source = list_1;
                         func = camshapeTool_0 => camshapeTool_0.UniqueID == tuple_0.Item1;
-                        CAMShapeTool cAMShapeTool = source.SingleOrDefault(func);
+                        CAMShapeTool? cAMShapeTool = source.SingleOrDefault(func);
                         if (cAMShapeTool != null)
                         {
                             CAMShapeTool cAMShapeTool2 = (CAMShapeTool)cAMShapeTool.Clone();
@@ -589,7 +543,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static ManualNestingCollisionResult method_6(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3)
         {
-            CloseShapeTool closeShapeTool_4 = null;
+            CloseShapeTool? closeShapeTool_4 = null;
             bool flag = false;
             bool flag2;
             if (flag2 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_1, BevelCuttingType.Bottom))
@@ -597,7 +551,7 @@ namespace SteelsCAM.CadCam.Command
                 closeShapeTool_4 = closeShapeTool_1.BottomBevelCloseShape;
                 flag = ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShapeTool_0);
             }
-            CloseShapeTool closeShapeTool_5 = null;
+            CloseShapeTool? closeShapeTool_5 = null;
             bool flag3 = false;
             bool flag4;
             if (flag4 = BevelShapeHelper.HasBevelCloseShape(closeShapeTool_3, BevelCuttingType.Bottom))
@@ -687,7 +641,7 @@ namespace SteelsCAM.CadCam.Command
 
         private Dictionary<string, int> method_7(IEnumerable<CAMShapeTool> ienumerable_0, out Dictionary<IPartInfo, int> dictionary_0)
         {
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             int currentSheetReplicateCount = camCanvas.CurrentSheetReplicateCount;
             Dictionary<string, int> dictionary_1 = [];
             Dictionary<IPartInfo, int> dictionary = [];
@@ -757,14 +711,14 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_8(IEnumerable<CAMShapeTool> ienumerable_0)
         {
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             bool result = true;
             Dictionary<string, int> dictionary = method_11(ienumerable_0);
             using (Dictionary<string, int>.Enumerator enumerator = dictionary.GetEnumerator())
             {
                 while (enumerator.MoveNext())
                 {
-                    Func<IPartInfo, bool> func = null;
+                    Func<IPartInfo, bool>? func = null;
                     KeyValuePair<string, int> part = enumerator.Current;
                     ObservableCollection<IPartInfo> partsCollection = wPFCamCanvas.PartsCollection;
                     func = ipartInfo_0 =>
@@ -773,7 +727,7 @@ namespace SteelsCAM.CadCam.Command
                         KeyValuePair<string, int> keyValuePair2 = part;
                         return data.Equals(keyValuePair2.Key, StringComparison.Ordinal);
                     };
-                    IPartInfo partInfo = partsCollection.FirstOrDefault(func);
+                    IPartInfo? partInfo = partsCollection.FirstOrDefault(func);
                     if (partInfo != null)
                     {
                         int remainingParts = partInfo.RemainingParts;
@@ -804,7 +758,7 @@ namespace SteelsCAM.CadCam.Command
 
         private IEnumerable<string> method_10(string string_0)
         {
-            CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             return from keyValuePair_0 in PartPanelHelper.GetSingleParts(PartPanelHelper.GetPartInfoFromData(string_0, wpfcamCanvas_), 1)
                    select keyValuePair_0.Key.Data;
         }

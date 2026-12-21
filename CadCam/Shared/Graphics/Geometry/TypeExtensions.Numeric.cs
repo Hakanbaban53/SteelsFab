@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam
 
         public static double ConvertToDouble(this float float0)
         {
-            return smethod_0(float0.ToString());
+            return smethod_0(float0.ToString(CultureInfo.CurrentCulture));
         }
 
         private static double smethod_0(string string_0)
@@ -111,7 +111,7 @@ namespace SteelsCAM.CadCam
                 : Convert.ToDouble(string_0, CultureInfo.CurrentUICulture);
         }
 
-        public static double ConvertToDoubleSafe(this string string0)
+        public static double ConvertToDoubleSafe(this string? string0)
         {
             if (double.TryParse(string0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result))
             {
@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static double ConvertToDoubleSafe(this object object0)
+        public static double ConvertToDoubleSafe(this object? object0)
         {
             if (object0 == null)
             {
@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static float ConvertToSingleSafe(this object object0)
+        public static float ConvertToSingleSafe(this object? object0)
         {
             if (object0 == null)
             {

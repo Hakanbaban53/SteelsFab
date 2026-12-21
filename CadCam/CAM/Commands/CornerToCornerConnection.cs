@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Command
             return resultCamshape != null;
         }
 
-        private CAMShapeTool method_1(CornerToCornerConnectionStrategyInput cornerToCornerConnectionStrategyInput_1)
+        private CAMShapeTool? method_1(CornerToCornerConnectionStrategyInput cornerToCornerConnectionStrategyInput_1)
         {
             CAMShapeTool camShape = cornerToCornerConnectionStrategyInput_1.CamShape1;
             CAMShapeTool camShape2 = cornerToCornerConnectionStrategyInput_1.CamShape2;
@@ -30,8 +30,8 @@ namespace SteelsCAM.CadCam.Command
             CamCanvas camCanvas = cornerToCornerConnectionStrategyInput_1.CamCanvas;
             UnitPoint unitPoint = UnitPoint.Null;
             UnitPoint unitPoint2 = UnitPoint.Null;
-            LineTool lineTool = null;
-            LineTool lineTool2 = null;
+            LineTool? lineTool = null;
+            LineTool? lineTool2 = null;
             List<IDrawObject> list_ = GetEffectingAndCornerShapes(cornerToCornerConnectionStrategyInput_1.ConnectingResult2, point, hitWidth);
             if (list_.IsNullOrEmpty())
             {
@@ -109,7 +109,7 @@ namespace SteelsCAM.CadCam.Command
                 cornerToCornerConnectionStrategyInput_1.CornerConnectingPoint1 = unitPoint;
                 LineParameter lineParam3 = (idrawObject_3 as LineTool).LineParam;
                 CurveParameter curveParam = (idrawObject_2 as CurveTool).CurveParam;
-                LineTool lineTool3 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParam.ArcCenter, unitPoint)) as LineTool;
+                LineTool lineTool3 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParam.ArcCenter, unitPoint));
                 List<LineTool> connectingLinesFromPointsV2 = GetConnectingLinesFromPointsV3(unitPoint, unitPoint2, cornerToCornerConnectionStrategyInput_1.LineOffset, lineParam3.StartPoint, lineParam3.EndPoint, lineTool3.LineParam.EndPoint, lineTool3.LineParam.StartPoint, lineParam3.Angle, lineTool3.LineParam.Angle, ref list_2, ref list_, cornerToCornerConnectionStrategyInput_1.ConnectingResult1.OuterCloseShapeDrawObjects, cornerToCornerConnectionStrategyInput_1.ConnectingResult2.OuterCloseShapeDrawObjects, out bool_);
                 if (connectingLinesFromPointsV2.IsNullOrEmpty())
                 {
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.Command
                 cornerToCornerConnectionStrategyInput_1.CornerConnectingPoint1 = unitPoint;
                 CurveParameter curveParam2 = (idrawObject_3 as CurveTool).CurveParam;
                 LineParameter lineParam4 = (idrawObject_2 as LineTool).LineParam;
-                LineTool lineTool4 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParam2.ArcCenter, unitPoint)) as LineTool;
+                LineTool lineTool4 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(curveParam2.ArcCenter, unitPoint));
                 List<LineTool> connectingLinesFromPointsV3 = GetConnectingLinesFromPointsV3(unitPoint, unitPoint2, cornerToCornerConnectionStrategyInput_1.LineOffset, lineTool4.LineParam.EndPoint, lineTool4.LineParam.StartPoint, lineParam4.EndPoint, lineParam4.StartPoint, lineParam4.Angle, lineTool4.LineParam.Angle, ref list_2, ref list_, cornerToCornerConnectionStrategyInput_1.ConnectingResult1.OuterCloseShapeDrawObjects, cornerToCornerConnectionStrategyInput_1.ConnectingResult2.OuterCloseShapeDrawObjects, out bool_);
                 if (connectingLinesFromPointsV3.IsNullOrEmpty())
                 {
@@ -166,7 +166,7 @@ namespace SteelsCAM.CadCam.Command
             }
             List<IDrawObject> list_3 = [];
             List<IDrawObject> list_4 = [];
-            IDrawObject idrawObject_4 = null;
+            IDrawObject? idrawObject_4 = null;
             list_3 = cornerToCornerConnectionStrategyInput_1.ConnectingResult1.OuterCloseShapeDrawObjects;
             list_4 = cornerToCornerConnectionStrategyInput_1.ConnectingResult2.OuterCloseShapeDrawObjects;
             int int_ = list_3.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData1.EffectiveObject1.Id, System.StringComparison.Ordinal));
@@ -196,8 +196,8 @@ namespace SteelsCAM.CadCam.Command
             IDrawObject drawObject2 = list_3[index2];
             list_3.RemoveAt(index2);
             list_3.Insert(index2, idrawObject_2);
-            LineTool connectionLine = connectionData_0.ConnectionLine1;
-            LineTool connectionLine2 = connectionData_0.ConnectionLine2;
+            LineTool? connectionLine = connectionData_0.ConnectionLine1;
+            LineTool? connectionLine2 = connectionData_0.ConnectionLine2;
             UnitPoint unitPoint_ = LineHelper.LineMidpoint(connectionLine.LineParam.StartPoint, connectionLine2.LineParam.EndPoint);
             UnitPoint unitPoint_2 = LineHelper.LineMidpoint(connectionLine2.LineParam.StartPoint, connectionLine.LineParam.EndPoint);
             UnitPoint unitPoint_3 = UnitPoint.Null;
@@ -257,7 +257,7 @@ namespace SteelsCAM.CadCam.Command
                 _ = list_3.RemoveAll(drawObject5 => list_3.FirstOrDefault(drawObject6 => drawObject6 is LineTool && (drawObject6 as LineTool).LineParam.Length.EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, System.StringComparison.Ordinal) ?? false);
                 _ = list_3.RemoveAll(drawObject5 => list_3.FirstOrDefault(drawObject6 => drawObject6 is CurveTool && GetRoundedSweepAngle((drawObject6 as CurveTool).CurveParam.SweepAngle).EqualsInPrecision4(0.0))?.Id.Equals(drawObject5.Id, System.StringComparison.Ordinal) ?? false);
             }
-            IDrawObject idrawObject_5 = null;
+            IDrawObject? idrawObject_5 = null;
             int_ = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData2.EffectiveObject1.Id, System.StringComparison.Ordinal));
             int_2 = list_4.FindIndex(drawObject5 => drawObject5.Id.Equals(connectionData_0.ShapeData2.EffectiveObject2.Id, System.StringComparison.Ordinal));
             objectsBetweenIndexes = ShapeHelper.GetObjectsBetweenIndexes(list_4, int_, int_2);
@@ -375,7 +375,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    ConnectionData connectionData2 = cornerToCornerConnectionStrategyInput_1.CamShape1.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
+                    ConnectionData? connectionData2 = cornerToCornerConnectionStrategyInput_1.CamShape1.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
                     if (connectionData2 != null)
                     {
                         connectionData.ParticipantCamShapes.AddRange(connectionData2.ParticipantCamShapes);
@@ -387,7 +387,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    ConnectionData connectionData3 = cornerToCornerConnectionStrategyInput_1.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
+                    ConnectionData? connectionData3 = cornerToCornerConnectionStrategyInput_1.CamShape2.CAMShapeParam.ConnectionDataContainer.ConnectionsList.LastOrDefault();
                     if (connectionData3 != null)
                     {
                         connectionData.ParticipantCamShapes.AddRange(connectionData3.ParticipantCamShapes);
@@ -401,7 +401,7 @@ namespace SteelsCAM.CadCam.Command
         public List<LineTool> GetConnectingLinesFromPointsV3(UnitPoint unitPoint0, UnitPoint unitPoint1, double double0, UnitPoint unitPoint2, UnitPoint unitPoint3, UnitPoint unitPoint4, UnitPoint unitPoint5, double double1, double double2, ref List<IDrawObject> list0, ref List<IDrawObject> list1, List<IDrawObject> list2, List<IDrawObject> list3, out bool bool0)
         {
             bool0 = true;
-            LineTool lineTool = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, unitPoint1)) as LineTool;
+            LineTool lineTool = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(unitPoint0, unitPoint1));
             double num = LineHelper.AngleBetweenTwoLines(unitPoint2, unitPoint3, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
             double num2 = LineHelper.AngleBetweenTwoLines(unitPoint4, unitPoint5, lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
             UnitPoint p = UnitPoint.Empty;
@@ -438,8 +438,8 @@ namespace SteelsCAM.CadCam.Command
                 p3 = HitUtil.LineEndpointFloating(unitPoint, double_3, double0, bool0: false);
                 p4 = HitUtil.LineEndpointFloating(unitPoint0, double_3, double0, bool0: false);
             }
-            LineTool lineTool2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2)) as LineTool;
-            LineTool lineTool3 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4)) as LineTool;
+            LineTool lineTool2 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
+            LineTool lineTool3 = (LineTool)ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p3, p4));
             lineTool2.RotateShape(angle, unitPoint0);
             lineTool3.RotateShape(angle, unitPoint0);
             _ = list0.First();
@@ -471,8 +471,8 @@ namespace SteelsCAM.CadCam.Command
                         drawObject3 = possibleConnectionObject2.DrawObject;
                         list1[0] = drawObject3;
                         list0[1] = drawObject2;
-                        List<LineTool> list2 = CreateConnectionLines(lineTool3, drawObject3, drawObject2, unitPoint1, unitPoint0);
-                        lineTool3 = list2[0];
+                        List<LineTool> connectingLines = CreateConnectionLines(lineTool3, drawObject3, drawObject2, unitPoint1, unitPoint0);
+                        lineTool3 = connectingLines[0];
                         bool0 = true;
                     }
                     else if (num.EqualsInPrecision4(num2))
@@ -481,8 +481,8 @@ namespace SteelsCAM.CadCam.Command
                         drawObject3 = possibleConnectionObject2.DrawObject;
                         list1[0] = drawObject3;
                         list0[1] = drawObject2;
-                        List<LineTool> list3 = CreateConnectionLines(lineTool3, drawObject3, drawObject2, unitPoint1, unitPoint0);
-                        lineTool3 = list3[0];
+                        List<LineTool> connectingLines = CreateConnectionLines(lineTool3, drawObject3, drawObject2, unitPoint1, unitPoint0);
+                        lineTool3 = connectingLines[0];
                         bool0 = true;
                     }
                 }

@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam
 
         public List<IDrawObject> Open(string FileName)
         {
-            List<IDrawObject> result = null;
+            List<IDrawObject>? result = null;
             if (!File.Exists(FileName))
             {
                 return result;

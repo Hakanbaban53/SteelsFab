@@ -22,6 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             this.input = input;
             cbVectorType.ItemsSource = Enum.GetValues<VectorTextParam.VectorType>();
             cbTextStyle.ItemsSource = Enum.GetValues<CadFontStyle>();
+            ArgumentNullException.ThrowIfNull(input);
             cbFontFamily.ItemsSource = TextHelper.SystemFontNames(input.FontFamily);
             cbFontFamily.SelectedItem = input.FontFamily;
             cbFontFamily.SelectionChanged += FontFamily_SelectionChanged;

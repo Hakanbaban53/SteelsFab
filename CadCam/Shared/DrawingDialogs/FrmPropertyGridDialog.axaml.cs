@@ -7,7 +7,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class FrmPropertyGridDialog : Window
     {
         private readonly PropertyGridForm form;
-        private readonly object input;
 
         public FrmPropertyGridDialog()
         {
@@ -18,7 +17,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public FrmPropertyGridDialog(PropertyType type, object input, bool useApplyButton = false)
             : this(new PropertyGridForm(type, input, useApplyButton))
         {
-            this.input = input;
         }
 
         internal FrmPropertyGridDialog(PropertyGridForm form) : this()
@@ -31,7 +29,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Closed += (_, _) => form.Finished -= Close;
         }
 
-        public bool ShowModal(Window owner = null)
+        public bool ShowModal(Window? owner = null)
         {
             DialogHelper.ShowAvaloniaDialog(owner, this);
             return form?.Accepted == true;

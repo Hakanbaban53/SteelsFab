@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam.Command
             for (int num = 0; num < list.Count; num++)
             {
                 CircleTool circle = list[num];
-                PointTool pointTool = list2.FirstOrDefault(pointTool_0 => IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint));
+                PointTool? pointTool = list2.FirstOrDefault(pointTool_0 => IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint));
                 if (pointTool != null)
                 {
                     list3.Add(pointTool);
@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam.Command
             for (int num = 0; num < list.Count; num++)
             {
                 CircleTool circle = list[num];
-                PointTool pointTool = list2.FirstOrDefault(pointTool_0 => IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint));
+                PointTool? pointTool = list2.FirstOrDefault(pointTool_0 => IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint));
                 if (pointTool != null)
                 {
                     if (isOverWrite)
@@ -163,7 +163,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private static List<IDrawObject> method_0(List<CircleTool> list_0)
+        private static List<IDrawObject>? method_0(List<CircleTool> list_0)
         {
             return list_0.IsNullOrEmpty()
                 ? null
@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.Command
 
         private static IDrawObject method_1(UnitPoint unitPoint_1)
         {
-            PointTool pointTool = ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(unitPoint_1)) as PointTool;
+            PointTool pointTool = (PointTool)ShapeFactory.CreateShape(CommonEnums.eShape.Point, new PointParameter(unitPoint_1));
             pointTool.OperationMode.Mode = CommonEnums.eOperationMode.Marking;
             pointTool.IsMarkingCommandApplied = true;
             return pointTool;

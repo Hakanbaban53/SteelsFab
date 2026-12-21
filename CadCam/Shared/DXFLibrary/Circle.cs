@@ -88,6 +88,7 @@ namespace DXFLibrary
         {
             const string entity = "CIRCLE";
             Circle circle = new(0, 0, 0, 0) { ExtrusionZ = 1 };
+            System.ArgumentNullException.ThrowIfNull(reader);
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();

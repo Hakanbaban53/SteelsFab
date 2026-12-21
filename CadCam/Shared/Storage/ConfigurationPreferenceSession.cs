@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam
             private Configuration baseline;
             private readonly string path;
             private readonly Func<Configuration> defaults;
-            private readonly Func<Configuration> getModeProfile;
+            private readonly Func<Configuration>? getModeProfile;
 
             public PreferenceSession(CommonEnums.eApplicationMode mode = CommonEnums.eApplicationMode.CAD)
             {
@@ -101,6 +101,8 @@ namespace SteelsCAM.CadCam
                         defaults = CreatePipeDefaults;
                         getModeProfile = GetPipeConfiguration;
                         break;
+                    case CommonEnums.eApplicationMode.CAD:
+                    case CommonEnums.eApplicationMode.PipeCad:
                     default:
                         path = ConfigurationFileName;
                         defaults = CreateApplicationDefaults;

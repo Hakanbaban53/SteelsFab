@@ -42,6 +42,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
 
         public List<CloseShapeTool> RemoveConnection(CAMShapeTool camshapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(camshapeTool0);
             List<CAMShapeTool> participantCamShapes = camshapeTool0.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
             if (ShapeData1.PeformRevertFor(camshapeTool0, participantCamShapes, ConnectionLine1, ConnectionLine2) is not CloseShapeTool item)
             {
@@ -86,8 +87,8 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
         {
             ConnectionData connectionData = new()
             {
-                ConnectionLine1 = ConnectionLine1.Clone() as LineTool,
-                ConnectionLine2 = ConnectionLine2.Clone() as LineTool,
+                ConnectionLine1 = (LineTool)ConnectionLine1.Clone(),
+                ConnectionLine2 = (LineTool)ConnectionLine2.Clone(),
                 ShapeData1 = ShapeData1.method_0(),
                 ShapeData2 = ShapeData2.method_0()
             };

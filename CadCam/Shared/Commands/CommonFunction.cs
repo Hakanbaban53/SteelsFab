@@ -57,12 +57,16 @@ namespace SteelsCAM.CadCam.Command
                 case CommonEnums.eLanguare.German:
                     culture = new CultureInfo("de-DE");
                     break;
+                case CommonEnums.eLanguare.English:
+                default:
+                    break;
             }
             return resourceManager_0.GetString(string0, culture);
         }
 
         public static void HandleSelection(ICollection<IDrawObject> icollection0, CommonCanvas wpfcommonCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             bool flag = wpfcommonCanvas0.InputModifiers == KeyModifiers.Shift;
             bool flag2 = wpfcommonCanvas0.InputModifiers == KeyModifiers.Control;
             bool flag3 = false;

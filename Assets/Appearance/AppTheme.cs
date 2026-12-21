@@ -22,10 +22,10 @@ namespace SteelsCAM.CadCam
 
     public static partial class AppTheme
     {
-        private static Application application;
-        private static ResourceDictionary palette;
+        private static Application? application;
+        private static ResourceDictionary? palette;
 
-        public static event EventHandler Changed;
+        public static event EventHandler? Changed;
         public static AppThemeMode Mode { get; private set; }
         public static bool IsDark { get; private set; }
 
@@ -118,7 +118,6 @@ namespace SteelsCAM.CadCam
             {
                 AppThemeMode.Light => ThemeVariant.Light,
                 AppThemeMode.Dark => ThemeVariant.Dark,
-                AppThemeMode.System => throw new NotImplementedException(),
                 _ => ThemeVariant.Default
             };
         }
@@ -143,7 +142,7 @@ namespace SteelsCAM.CadCam
             return resources;
         }
 
-        private static void OnThemeChanged(object sender, EventArgs args)
+        private static void OnThemeChanged(object? sender, EventArgs args)
         {
             bool dark = application.ActualThemeVariant == ThemeVariant.Dark;
             if (palette != null && IsDark == dark)

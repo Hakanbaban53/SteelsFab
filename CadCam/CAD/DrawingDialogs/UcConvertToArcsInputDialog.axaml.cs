@@ -30,8 +30,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void SetPropertyNameAndDescription(string controlName)
         {
-            string propertyName = string.Empty;
-            string text = string.Empty;
+            string? propertyName = string.Empty;
+            string? text = string.Empty;
             if (tbNodesNumber.Name == controlName)
             {
                 propertyName = tbNodesNumber.Text;
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.INCH)
             {
-                text = text.Replace("0.5mm", "0.02 INCH");
+                text = text.Replace("0.5mm", "0.02 INCH", System.StringComparison.Ordinal);
             }
             SetDescription(propertyName, text);
         }

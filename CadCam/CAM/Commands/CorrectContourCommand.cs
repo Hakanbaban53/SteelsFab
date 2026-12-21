@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Command
 
         public delegate void DelAssignContourNodes(int int0, int int1);
 
-        public DelAssignContourNodes HandleAssignContourNodes;
+        public DelAssignContourNodes? HandleAssignContourNodes { get; set; }
 
         private Avalonia.Controls.Window window_0;
 
@@ -114,6 +114,13 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandStatusExtended.Step2:
                     string_ = CurrentCanvas.GetStatusBarMessage("INPUT_TOLERANCE_VALUE");
                     break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
         }
@@ -159,7 +166,7 @@ namespace SteelsCAM.CadCam.Command
                 if (idrawObject_0.ObjectType == CommonEnums.eShape.PolyLine)
                 {
                     List<IDrawObject> list2 = [idrawObject_0];
-                    List<IDrawObject> list3 = smethod_2(list2, CommonConstants.CamCorrectCountourTolerance, null, null);
+                    List<IDrawObject> list3 = Smethod2(list2, CommonConstants.CamCorrectCountourTolerance, null, null);
                     if (list3.IsNullOrEmpty())
                     {
                         list.Add(idrawObject_0);
@@ -192,7 +199,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Text || idrawObject_0.ObjectType == CommonEnums.eShape.Insert || idrawObject_0.ObjectType == CommonEnums.eShape.Dimension || idrawObject_0.ObjectType == CommonEnums.eShape.MText || idrawObject_0.ObjectType == CommonEnums.eShape.ErrorTool || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.Marking || idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)];
                 list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
-                List<IDrawObject> list3 = smethod_2(list, Tolerance, list_0, CorrectContourTaskContext);
+                List<IDrawObject> list3 = Smethod2(list, Tolerance, list_0, CorrectContourTaskContext);
                 method_1(list3);
                 CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
                 list.ForEach(CurrentCanvas.DataModel.DeleteObject);
@@ -212,12 +219,12 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
             Canvases.CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
-                _ = DialogHelper.ShowMessage(ParentWindow, string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, NodesCount), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
+                _ = DialogHelper.ShowMessage(ParentWindow, string.Format(System.Globalization.CultureInfo.CurrentCulture, CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_0, NodesCount), CommonFunction.GetUIMessage("REDUCE_NODES"), MessageBoxButtons.Ok, MessageBoxIcon.Information);
             });
             return true;
         }
 
-        private static void smethod_1(NestingTaskContext nestingTaskContext_1, Class2047 class2047_0)
+        private static void Smethod1(NestingTaskContext nestingTaskContext_1, Class2047 class2047_0)
         {
             if (nestingTaskContext_1 != null && nestingTaskContext_1.CancellationToken.IsCancellationRequested)
             {
@@ -229,7 +236,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static List<IDrawObject> smethod_2(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>> list_2, NestingTaskContext nestingTaskContext_1)
+        private static List<IDrawObject> Smethod2(List<IDrawObject> list_1, double double_1, List<List<IDrawObject>> list_2, NestingTaskContext nestingTaskContext_1)
         {
             return smethod_3(list_1, double_1, list_2, nestingTaskContext_1);
         }
@@ -247,7 +254,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (list_2.IsNullOrEmpty())
             {
-                list_2 = smethod_11(list_1, nestingTaskContext_1);
+                list_2 = Smethod11(list_1, nestingTaskContext_1);
             }
             list_2.ForEach(list =>
             {
@@ -266,10 +273,10 @@ namespace SteelsCAM.CadCam.Command
 
         private static List<List<IDrawObject>> smethod_4(List<IDrawObject> list_1, double double_1, NestingTaskContext nestingTaskContext_1)
         {
-            return smethod_5(list_1, double_1, nestingTaskContext_1);
+            return Smethod5(list_1, double_1, nestingTaskContext_1);
         }
 
-        private static List<List<IDrawObject>> smethod_5(List<IDrawObject> list_1, double double_1, NestingTaskContext nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod5(List<IDrawObject> list_1, double double_1, NestingTaskContext nestingTaskContext_1)
         {
             string uIMessage = CommonFunction.GetUIMessage("ContourAndNodeCount");
             string uIMessage2 = CommonFunction.GetUIMessage("PLEASE_WAIT");
@@ -277,7 +284,7 @@ namespace SteelsCAM.CadCam.Command
             int count = list_1.Count;
             while (list_1.Count > 0)
             {
-                smethod_1(nestingTaskContext_1, new Class2047((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
+                Smethod1(nestingTaskContext_1, new Class2047((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
                 List<IDrawObject> list2 = [];
                 IDrawObject drawObject = list_1[0];
                 UnitPoint unitPoint = drawObject.ShapeParam.Points.First();
@@ -291,7 +298,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 for (int i = 0; i < list_1.Count; i++)
                 {
-                    smethod_1(nestingTaskContext_1, null);
+                    Smethod1(nestingTaskContext_1, null);
                     IDrawObject drawObject2 = list_1[i];
                     UnitPoint unitPoint3 = drawObject2.ShapeParam.Points.First();
                     UnitPoint unitPoint4 = drawObject2.ShapeParam.Points.Last();
@@ -358,7 +365,7 @@ namespace SteelsCAM.CadCam.Command
             }
             for (int i = 0; i < list_1.Count; i++)
             {
-                smethod_1(nestingTaskContext_1, new Class2047((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
+                Smethod1(nestingTaskContext_1, new Class2047((count - list_1.Count) * 100 / count, uIMessage2, uIMessage));
                 IDrawObject drawObject = list_1[i];
                 List<UnitPoint> list2 = list[i];
                 for (int j = 0; j < list2.Count; j++)
@@ -372,10 +379,10 @@ namespace SteelsCAM.CadCam.Command
                             continue;
                         }
                         IDrawObject idrawObject_0 = list_1[k];
-                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && list2.All(unitPoint_3 => smethod_8(idrawObject_0, unitPoint_3, double_0)))
+                        if (j == 0 && drawObject.ObjectType == idrawObject_0.ObjectType && list2.All(unitPoint_3 => Smethod8(idrawObject_0, unitPoint_3, double_0)))
                         {
                             UnitPoint unitPoint_2 = LineHelper.LineMidpointWhole(list2[0], list2[1]);
-                            if (smethod_8(idrawObject_0, unitPoint_2, double_0))
+                            if (Smethod8(idrawObject_0, unitPoint_2, double_0))
                             {
                                 list_1.RemoveAt(i);
                                 list.RemoveAt(i);
@@ -384,7 +391,7 @@ namespace SteelsCAM.CadCam.Command
                                 break;
                             }
                         }
-                        if (smethod_8(idrawObject_0, unitPoint_, double_0))
+                        if (Smethod8(idrawObject_0, unitPoint_, double_0))
                         {
                             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
                             if (!polylinePoints.First().EqualsInPrecision(unitPoint_, 1.0) && !polylinePoints.Last().EqualsInPrecision(unitPoint_, 1.0))
@@ -406,7 +413,7 @@ namespace SteelsCAM.CadCam.Command
             return list_1;
         }
 
-        private static bool smethod_8(IDrawObject idrawObject_0, UnitPoint unitPoint_1, double double_1)
+        private static bool Smethod8(IDrawObject idrawObject_0, UnitPoint unitPoint_1, double double_1)
         {
             bool result = false;
             switch (idrawObject_0.ObjectType)
@@ -416,7 +423,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommonEnums.eShape.PolyLine:
                     {
-                        List<UnitPoint> polylinePoints = (idrawObject_0 as PolyLineTool).PolyLineParam.PolylinePoints;
+                        List<UnitPoint> polylinePoints = ((PolyLineTool)idrawObject_0).PolyLineParam.PolylinePoints;
                         for (int i = 0; i < polylinePoints.Count - 1; i++)
                         {
                             if (result = LineHelper.IsPointInLine(polylinePoints[i], polylinePoints[i + 1], unitPoint_1, double_1))
@@ -438,13 +445,13 @@ namespace SteelsCAM.CadCam.Command
 
         private static List<IDrawObject> smethod_9(IEnumerable<IDrawObject> ienumerable_0)
         {
-            Dictionary<IDrawObject, double> source = ienumerable_0.ToDictionary(idrawObject_0 => idrawObject_0, smethod_10);
+            Dictionary<IDrawObject, double> source = ienumerable_0.ToDictionary(idrawObject_0 => idrawObject_0, Smethod10);
             return [.. from keyValuePair_0 in source
                     orderby keyValuePair_0.Value
                     select keyValuePair_0.Key];
         }
 
-        private static double smethod_10(IDrawObject idrawObject_0)
+        private static double Smethod10(IDrawObject idrawObject_0)
         {
             UnitPoint[] polylinePoints = idrawObject_0.GetPolylinePoints(isAllPoints: false);
             double num = 0.0;
@@ -455,7 +462,7 @@ namespace SteelsCAM.CadCam.Command
             return num;
         }
 
-        private void method_1(List<IDrawObject> list_1 = null)
+        private void method_1(List<IDrawObject>? list_1 = null)
         {
             List<IDrawObject> list = list_1 ?? [.. CurrentCanvas.DataModel.DrawingObjects];
             if (list.Count != 0)
@@ -463,22 +470,22 @@ namespace SteelsCAM.CadCam.Command
                 List<IDrawObject> list2 = [.. list.Where(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.ErrorTool or CommonEnums.eShape.MText)];
                 list2.ForEach(CurrentCanvas.DataModel.RemoveFromSelectedObjectList);
                 _ = list.RemoveAll(idrawObject_0 => idrawObject_0.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert or CommonEnums.eShape.Dimension or CommonEnums.eShape.MText or CommonEnums.eShape.ErrorTool);
-                List<List<IDrawObject>> list3 = smethod_11([.. list], CorrectContourTaskContext);
+                List<List<IDrawObject>> list3 = Smethod11([.. list], CorrectContourTaskContext);
                 ContourCount = list3.Count;
-                NodesCount = smethod_12(list);
+                NodesCount = Smethod12(list);
                 _ = $"Contour = {ContourCount},  Nodes = {NodesCount}";
                 list_0 = list3;
                 HandleAssignContourNodes?.Invoke(ContourCount, NodesCount);
             }
         }
 
-        private static List<List<IDrawObject>> smethod_11(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
+        private static List<List<IDrawObject>> Smethod11(List<IDrawObject> list_1, NestingTaskContext nestingTaskContext_1)
         {
             double double_ = 0.1 * CommonConstants.MMScan;
             return smethod_4(list_1, double_, nestingTaskContext_1);
         }
 
-        private static int smethod_12(List<IDrawObject> list_1)
+        private static int Smethod12(List<IDrawObject> list_1)
         {
             int num = 0;
             foreach (IDrawObject item in list_1)

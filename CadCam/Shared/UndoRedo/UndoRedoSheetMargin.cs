@@ -35,6 +35,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                 case CommonEnums.MarginType.Top: margins.Top = value; break;
                 case CommonEnums.MarginType.Right: margins.Right = value; break;
                 case CommonEnums.MarginType.Bottom: margins.Bottom = value; break;
+                default:
+                    break;
             }
         }
 
@@ -83,6 +85,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                     break;
                 case CommonEnums.MarginType.Bottom:
                     configurationSettings.SheetBottomMargin = double_0;
+                    break;
+                default:
                     break;
             }
             ManualNesting.SetSheetRectange(wpfcamCanvas_0);

@@ -71,14 +71,14 @@ namespace SteelsCAM.CadCam
             UpdateBounds();
         }
 
-        private static List<IDrawObject> method_1(BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
+        private static List<IDrawObject>? method_1(BevelCuttingType bevelCuttingType_0, ToolPath toolPath_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
         {
             if (closeShapeTool_1 == null)
             {
                 return null;
             }
             List<IDrawObject> list = [.. closeShapeTool_1.CloseShapeParam.DrawingObjects];
-            LeadPoint leadPoint = toolPath_0?.FindLeadPointByCloseShapeID(closeShapeTool_1.Id);
+            LeadPoint? leadPoint = toolPath_0?.FindLeadPointByCloseShapeID(closeShapeTool_1.Id);
             if (leadPoint == null)
             {
                 leadPoint = toolPath_0?.FindLeadPointByCloseShapeID(closeShapeTool_0.Id);
@@ -132,6 +132,9 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge:
                         list3.Add(drawingObject);
                         continue;
+                    case CommonEnums.CutEdgeNotCutEdgeMode.None:
+                    default:
+                        break;
                 }
                 if (LeadHelper.HasMicroJoint(drawingObject) && !drawingObject.ShapeParam.HasBevel())
                 {
@@ -150,6 +153,9 @@ namespace SteelsCAM.CadCam
                         case CommonEnums.CutEdgeNotCutEdgeMode.NotCutEdge:
                             list3.Add(drawingObject2);
                             continue;
+                        case CommonEnums.CutEdgeNotCutEdgeMode.None:
+                        default:
+                            break;
                     }
                     if (LeadHelper.HasMicroJoint(drawingObject2) && !drawingObject2.ShapeParam.HasBevel())
                     {
@@ -234,14 +240,14 @@ namespace SteelsCAM.CadCam
 
         internal void DrawPreview(DrawingContext context, DisplayColors colors, float strokeWidth, bool fillShape)
         {
-            IBrush fill = fillShape ? PartBrush([], CamShape.DrawingFillColor) : null;
+            IBrush? fill = fillShape ? PartBrush([], CamShape.DrawingFillColor) : null;
             DrawShape(context.DrawGeometry, colors, strokeWidth, screenColors: true, fill, (fillShape, true, true, true));
             DrawMicroJoints(context, colors, strokeWidth);
         }
 
         internal void DrawPrint(Action<IBrush, IPen, Geometry> drawGeometry, DisplayColors colors, float strokeWidth, bool fillShape)
         {
-            IBrush fill = CamShape.IsShadowShape || !fillShape ? null : PartBrush([], CamShape.DrawingFillColor);
+            IBrush? fill = CamShape.IsShadowShape || !fillShape ? null : PartBrush([], CamShape.DrawingFillColor);
             DrawShape(drawGeometry, colors, strokeWidth, screenColors: false, fill, (fillShape, true, true, true));
             Draw(drawGeometry, CreateGeometry(CamShape.CAMShapeParam.CommonCutObjects, _retainFigures),
                 new Pen(colors.GetBrush(colors.CommonCutColor), strokeWidth));
@@ -258,7 +264,7 @@ namespace SteelsCAM.CadCam
                 Color outline = CamShape.IsShadowShape ? colors.ShadowShapeColor
                     : CamShape.IsSelected && (!filled || screenColors) ? colors.SelectedObjectColor : colors.DrawingColor;
                 float outlineWidth = interactiveSelection ? 1.75f * strokeWidth : strokeWidth;
-                IBrush highlight = interactiveSelection && filled ? colors.SelectedPartFill : null;
+                IBrush? highlight = interactiveSelection && filled ? colors.SelectedPartFill : null;
                 Draw(drawGeometry, CloseShape, fill: filled ? fill : null);
                 Draw(drawGeometry, CloseShape, fill: highlight);
                 Stroke(CloseShape, outline, outlineWidth);
@@ -331,7 +337,7 @@ namespace SteelsCAM.CadCam
                 return Brushes.Black;
             }
 
-            if (!brushes.TryGetValue(text, out IBrush brush))
+            if (!brushes.TryGetValue(text, out IBrush? brush))
             {
                 brushes.Add(text, brush = new SolidColorBrush(ParsePartColor(text)));
             }
@@ -362,7 +368,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void Draw(Action<IBrush, IPen, Geometry> drawGeometry, Geometry geometry, IPen pen = null, IBrush fill = null)
+        private static void Draw(Action<IBrush, IPen, Geometry> drawGeometry, Geometry geometry, IPen? pen = null, IBrush? fill = null)
         {
             if (geometry != null && (pen != null || fill != null))
             {
@@ -500,7 +506,7 @@ namespace SteelsCAM.CadCam
                 Preview3DBevelHelper.PointsData pointsData2 = list_5[num];
                 int num2 = num + 1;
                 int num3 = num - 1;
-                List<Point> list2 = null;
+                List<Point>? list2 = null;
                 if (pointsData.ObjectType == CommonEnums.eShape.Circle)
                 {
                     int num4 = 1;
@@ -584,8 +590,8 @@ namespace SteelsCAM.CadCam
                 }
                 if (num2 < list_4.Count && list_5[num2].ObjectType == CommonEnums.eShape.Point)
                 {
-                    list.AddRange([.. (from unitPoint_0 in list_4[num2].Points.Skip(1)
-                                   select ToContourPoint(unitPoint_0))]);
+                    list.AddRange([.. from unitPoint_0 in list_4[num2].Points.Skip(1)
+                                   select ToContourPoint(unitPoint_0)]);
                     list.Add(ToContourPoint(list_5[num2].Points[0]));
                     num++;
                 }
@@ -610,7 +616,7 @@ namespace SteelsCAM.CadCam
             return pathGeometry;
         }
 
-        private List<IDrawObject> method_24(CloseShapeTool closeShapeTool_0)
+        private List<IDrawObject>? method_24(CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];

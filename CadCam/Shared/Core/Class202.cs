@@ -22,30 +22,30 @@ internal class Class202
                 list3.Add(item);
             }
         }
-        list.AddRange(smethod_1(list2));
+        list.AddRange(Smethod1(list2));
         foreach (IDrawObject item2 in list3)
         {
             list2 = [.. item2.GetPolylinePoints(isAllPoints: false)];
-            list.AddRange(smethod_1(list2));
+            list.AddRange(Smethod1(list2));
         }
         return list;
     }
 
-    internal static List<IDrawObject> smethod_1(List<UnitPoint> list_0)
+    internal static List<IDrawObject> Smethod1(List<UnitPoint> list_0)
     {
         List<IDrawObject> list = smethod_4(list_0);
-        return list.IsNullOrEmpty() ? list : smethod_5(list);
+        return list.IsNullOrEmpty() ? list : Smethod5(list);
     }
 
-    internal static List<IDrawObject> smethod_2(bool bool_0, List<UnitPoint> list_0)
+    internal static List<IDrawObject> Smethod2(bool bool_0, List<UnitPoint> list_0)
     {
         List<IDrawObject> list = smethod_4(list_0);
-        return list.IsNullOrEmpty() ? list : !bool_0 ? list : smethod_5(list);
+        return list.IsNullOrEmpty() ? list : !bool_0 ? list : Smethod5(list);
     }
 
     internal static List<IDrawObject> smethod_3(List<IDrawObject> list_0)
     {
-        return smethod_5(list_0);
+        return Smethod5(list_0);
     }
 
     private static List<IDrawObject> smethod_4(List<UnitPoint> list_0)
@@ -142,10 +142,10 @@ internal class Class202
         return list;
     }
 
-    private static List<IDrawObject> smethod_5(List<IDrawObject> list_0)
+    private static List<IDrawObject> Smethod5(List<IDrawObject> list_0)
     {
         List<IDrawObject> list = [];
-        IDrawObject drawObject = null;
+        IDrawObject? drawObject = null;
         foreach (IDrawObject item in list_0)
         {
             if (drawObject == null)
@@ -170,7 +170,7 @@ internal class Class202
             }
             else if (item.ObjectType == CommonEnums.eShape.Arc && drawObject.ObjectType == CommonEnums.eShape.Arc)
             {
-                ArcParameter arcParam = (item as ArcTool).ArcParam;
+                ArcParameter arcParam = ((ArcTool)item).ArcParam;
                 ArcParameter arcParam2 = (drawObject as ArcTool).ArcParam;
                 bool flag = false;
                 if (arcParam.Radius.EqualsInPrecision4(arcParam2.Radius) && arcParam.CenterPoint.IsConnected(arcParam2.CenterPoint))
@@ -222,7 +222,7 @@ internal class Class202
         double double_2 = ConversionHelper.DegressToRadians(num2 - 90.0);
         UnitPoint unitPoint_3 = HitUtil.LineEndpointFloating(unitPoint, double_2, 1.0, bool0: false);
         UnitPoint unitPoint2 = LineHelper.FindApparentIntersectPoint(unitPoint_, unitPoint_2, unitPoint, unitPoint_3, bool0: true, bool1: true);
-        ArcParameter result = null;
+        ArcParameter? result = null;
         if (unitPoint2.IsNaN)
         {
             return result;
@@ -248,7 +248,7 @@ internal class Class202
         return num3 <= num;
     }
 
-    private static ArcParameter GetValidArcParamFromThreePoints(UnitPoint p1, UnitPoint p2, UnitPoint p3, bool checkStraightLine)
+    private static ArcParameter? GetValidArcParamFromThreePoints(UnitPoint p1, UnitPoint p2, UnitPoint p3, bool checkStraightLine)
     {
         double num = PointHelper.Distance(p1, p2);
         double num2 = PointHelper.Distance(p3, p2);
@@ -286,7 +286,7 @@ internal class Class202
             : null;
     }
 
-    private static ArcParameter GetValidArcParamFromPreviousPoints(UnitPoint p1, UnitPoint p2, UnitPoint p3)
+    private static ArcParameter? GetValidArcParamFromPreviousPoints(UnitPoint p1, UnitPoint p2, UnitPoint p3)
     {
         ArcParameter validArcParamFromThreePoints = GetValidArcParamFromThreePoints(p1, p2, p3, checkStraightLine: false);
         if (validArcParamFromThreePoints != null && ArcHelper.IsPointOnArc(validArcParamFromThreePoints, p2))

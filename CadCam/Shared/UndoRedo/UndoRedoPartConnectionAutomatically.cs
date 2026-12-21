@@ -21,6 +21,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.UndoRedoBuffer.CanCapture = false;
             canvas.DataModel.DeleteObject(_newConnectedShape);
             canvas.DataModel.AddObjects([.. _shapes.Cast<IDrawObject>()]);
@@ -33,6 +34,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.UndoRedoBuffer.CanCapture = false;
             canvas.DataModel.DeleteObjects(_shapes);
             _newConnectedShape.UpdateMeasurementsAndLocation();

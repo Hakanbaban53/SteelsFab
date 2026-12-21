@@ -214,6 +214,8 @@ namespace DXFLibrary
                 case CommonEnums.DimensionType.Align:
                     AddReplace(70, (short)1);
                     break;
+                default:
+                    break;
             }
             AddReplace(62, short1);
             AddReplace(1, bool1 ? string.Empty : string7);
@@ -244,6 +246,14 @@ namespace DXFLibrary
             {
                 case CommonEnums.DimensionType.Vertical:
                     num = 90.0;
+                    break;
+                case CommonEnums.DimensionType.Horizontal:
+                case CommonEnums.DimensionType.Diagonal:
+                case CommonEnums.DimensionType.Align:
+                case CommonEnums.DimensionType.Angular:
+                case CommonEnums.DimensionType.Diameter:
+                case CommonEnums.DimensionType.Radius:
+                default:
                     break;
             }
             dataAcceptanceList.AddRange(new int[17]
@@ -278,6 +288,7 @@ namespace DXFLibrary
             double rotation = 0;
             double?[,] coordinates = new double?[4, 3];
             System.Drawing.PointF step1 = default, step2 = default, step3 = default;
+            ArgumentNullException.ThrowIfNull(reader);
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
@@ -327,7 +338,7 @@ namespace DXFLibrary
             UnitPoint textMidpoint = PointAt(1);
             UnitPoint first = PointAt(2);
             UnitPoint second = PointAt(3);
-            Dimension dimension = smethod_1(blockName, LegacyPoint(first), LegacyPoint(second), LegacyPoint(definition), LegacyPoint(textMidpoint),
+            Dimension dimension = Smethod1(blockName, LegacyPoint(first), LegacyPoint(second), LegacyPoint(definition), LegacyPoint(textMidpoint),
                 step1, step2, step3, type, color, text);
             dimension.DefinitionPoint = definition;
             dimension.FirstReferencePoint = first;
@@ -359,7 +370,7 @@ namespace DXFLibrary
             }
         }
 
-        private static Dimension smethod_1(string string_5, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType_1, short short_1, string string_6)
+        private static Dimension Smethod1(string string_5, System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, System.Drawing.PointF pointF_12, System.Drawing.PointF pointF_13, System.Drawing.PointF pointF_14, System.Drawing.PointF pointF_15, System.Drawing.PointF pointF_16, CommonEnums.DimensionType dimensionType_1, short short_1, string string_6)
         {
             bool bool_ = false;
             if (string_6 == " ")
@@ -369,12 +380,12 @@ namespace DXFLibrary
             string_6 = string_6.Trim();
             if (string_6.Equals("null", StringComparison.OrdinalIgnoreCase) || string_6 == "<>")
             {
-                string_6 = smethod_2(pointF_10, pointF_11, dimensionType_1);
+                string_6 = Smethod2(pointF_10, pointF_11, dimensionType_1);
             }
             return new Dimension(string_5, pointF_10, pointF_11, pointF_12, pointF_13, pointF_14, pointF_15, pointF_16, dimensionType_1, short_1, string_6, bool_);
         }
 
-        private static string smethod_2(System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, CommonEnums.DimensionType dimensionType_1)
+        private static string Smethod2(System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, CommonEnums.DimensionType dimensionType_1)
         {
             return Math.Abs((dimensionType_1 == CommonEnums.DimensionType.Horizontal) ? (pointF_10.X - pointF_11.X) : (pointF_10.Y - pointF_11.Y)).ToString();
         }

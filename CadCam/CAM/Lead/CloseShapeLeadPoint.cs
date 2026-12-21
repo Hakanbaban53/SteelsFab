@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : this(updateLeadPointInput0.OldLeadPoint)
         {
             CAMShapeTool targetCamShape = updateLeadPointInput0.TargetCamShape;
-            CloseShapeTool closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool;
+            CloseShapeTool? closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool;
             UnitPoint unitPoint_ = updateLeadPointInput0.MousePoint;
             List<CAMShapeTool> nestedShapes = updateLeadPointInput0.NestedShapes;
             CamShape = targetCamShape;
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             : this(newLeadPointManuallyInput0.GetLeadSettings(), bool0)
         {
             CAMShapeTool targetCamShape = newLeadPointManuallyInput0.TargetCamShape;
-            CloseShapeTool closeShapeTool = newLeadPointManuallyInput0.TargetShape as CloseShapeTool;
+            CloseShapeTool? closeShapeTool = newLeadPointManuallyInput0.TargetShape as CloseShapeTool;
             UnitPoint unitPoint_ = newLeadPointManuallyInput0.MousePoint;
             List<CAMShapeTool> nestedShapes = newLeadPointManuallyInput0.NestedShapes;
             CamShape = targetCamShape;
@@ -96,11 +96,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static bool smethod_24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0, ref UnitPoint unitPoint_0, bool bool_0, double double_0, NewLeadPointManuallyInput newLeadPointManuallyInput_0 = null, UpdateLeadPointInput updateLeadPointInput_0 = null)
+        private static bool smethod_24(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0, ref UnitPoint unitPoint_0, bool bool_0, double double_0, NewLeadPointManuallyInput? newLeadPointManuallyInput_0 = null, UpdateLeadPointInput? updateLeadPointInput_0 = null)
         {
             bool flag = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Ellipse;
             bool flag2 = true;
-            Func<bool> func = null;
+            Func<bool>? func = null;
             if (newLeadPointManuallyInput_0 != null)
             {
                 flag2 = newLeadPointManuallyInput_0.IsAllowedToValidate;
@@ -167,9 +167,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         case CommonEnums.eShape.Line:
                             {
-                                LineParameter lineParameter = leadPoint_0.LeadInObject.ShapeParam as LineParameter;
+                                LineParameter? lineParameter = leadPoint_0.LeadInObject.ShapeParam as LineParameter;
                                 double_1 = lineParameter.Length;
-                                IDrawObject drawObject = null;
+                                IDrawObject? drawObject = null;
                                 for (int num5 = 0; num5 < list_.Count; num5++)
                                 {
                                     bool flag11 = false;
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                         case CommonEnums.eShape.Arc:
                             {
-                                ArcParameter arcParameter = leadPoint_0.LeadInObject.ShapeParam as ArcParameter;
+                                ArcParameter? arcParameter = leadPoint_0.LeadInObject.ShapeParam as ArcParameter;
                                 double arcLenght = ArcHelper.GetArcLenght(arcParameter);
                                 double_2 = arcParameter.Radius;
                                 double_4 = arcLenght;
@@ -213,9 +213,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         case CommonEnums.eShape.Line:
                             {
-                                LineParameter lineParameter2 = leadPoint_0.LeadOutObject.ShapeParam as LineParameter;
+                                LineParameter? lineParameter2 = leadPoint_0.LeadOutObject.ShapeParam as LineParameter;
                                 num4 = lineParameter2.Length;
-                                IDrawObject drawObject3 = null;
+                                IDrawObject? drawObject3 = null;
                                 for (int num8 = 0; num8 < list_.Count; num8++)
                                 {
                                     bool flag12 = false;
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                         case CommonEnums.eShape.Arc:
                             {
-                                ArcParameter arcParameter2 = leadPoint_0.LeadOutObject.ShapeParam as ArcParameter;
+                                ArcParameter? arcParameter2 = leadPoint_0.LeadOutObject.ShapeParam as ArcParameter;
                                 double arcLenght2 = ArcHelper.GetArcLenght(arcParameter2);
                                 double_3 = arcParameter2.Radius;
                                 double_5 = arcLenght2;
@@ -254,9 +254,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            IDrawObject drawObject5 = null;
+            IDrawObject? drawObject5 = null;
             int num11 = -1;
-            Tuple<int, IDrawObject> tuple = ShapeHelper.smethod_91(list_, unitPoint_0, double_0);
+            Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(list_, unitPoint_0, double_0);
             if (tuple == null)
             {
                 return false;
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
-            Configuration configuration = null;
+            Configuration? configuration = null;
             if (newLeadPointManuallyInput_0 != null)
             {
                 configuration = newLeadPointManuallyInput_0.Configuration;
@@ -277,8 +277,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 configuration = updateLeadPointInput_0.Configuration;
             }
             double num12 = Class208.smethod_1(configuration, !bool_0);
-            CommonEnums.eShape eShape_ = ShapeHelper.smethod_97(list_);
-            _ = ShapeHelper.smethod_98(eShape_, list_);
+            CommonEnums.eShape eShape_ = ShapeHelper.Smethod97(list_);
+            _ = ShapeHelper.Smethod98(eShape_, list_);
             bool flag13 = false;
             while (true)
             {
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     {
                         OuterCloseShapeLeadPoint.HitWidth = double_0;
                         OuterCloseShapeLeadPoint.IsClickedOnLoop = false;
-                        LoopDetails loopDetails = null;
+                        LoopDetails? loopDetails = null;
                         List<LoopDetails> loopDetails2 = LeadHelper.GetLoopDetails(closeShapeTool);
                         if (drawObject5.OperationMode.Mode == CommonEnums.eOperationMode.Loop)
                         {
@@ -321,10 +321,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 unitPoint_1 = unitPoint_0;
                             }
-                            LeadPoint leadPoint = LeadPointFactory.smethod_11(newLeadPointManuallyInput_0, num11, unitPoint_1);
+                            LeadPoint? leadPoint = LeadPointFactory.smethod_11(newLeadPointManuallyInput_0, num11, unitPoint_1);
                             if (leadPoint != null)
                             {
-                                LeadHelper.smethod_105(ref leadPoint_0, leadPoint);
+                                LeadHelper.Smethod105(ref leadPoint_0, leadPoint);
                                 return true;
                             }
                         }
@@ -338,10 +338,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 unitPoint_2 = unitPoint_0;
                             }
-                            LeadPoint leadPoint2 = LeadPointFactory.smethod_12(updateLeadPointInput_0, num11, unitPoint_2, double_0);
+                            LeadPoint? leadPoint2 = LeadPointFactory.Smethod12(updateLeadPointInput_0, num11, unitPoint_2, double_0);
                             if (leadPoint2 != null)
                             {
-                                LeadHelper.smethod_105(ref leadPoint_0, leadPoint2);
+                                LeadHelper.Smethod105(ref leadPoint_0, leadPoint2);
                                 return true;
                             }
                         }
@@ -352,11 +352,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             if (!flag13)
                             {
-                                LeadHelper.smethod_104(ref leadPoint_0, updateLeadPointInput_0.Configuration.DefaultLeadSettings);
+                                LeadHelper.Smethod104(ref leadPoint_0, updateLeadPointInput_0.Configuration.DefaultLeadSettings);
                             }
                             else
                             {
-                                LeadHelper.smethod_104(ref leadPoint_0, updateLeadPointInput_0.Configuration.AlternativeLeadSettings);
+                                LeadHelper.Smethod104(ref leadPoint_0, updateLeadPointInput_0.Configuration.AlternativeLeadSettings);
                             }
                         }
                         leadPoint_0.CuttingDirection = CommonEnums.eRotationDirection.CW;
@@ -409,7 +409,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                     }
                 }
-                if (bool_0 && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.smethod_100(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
+                if (bool_0 && !configuration.UseManualLeadInLeadOutSettings && ShapeHelper.Smethod100(list_, bool_0: true) == CommonEnums.DrawingObjectCollectionType.OnlyLines)
                 {
                     UnitPoint unitPoint_3 = UnitPoint.Empty;
                     if (LeadHelper.CanGenerateLeadPointUsingExtensionMethod(drawObject5, unitPoint_0, double_0, ref unitPoint_3))
@@ -420,20 +420,20 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         if (newLeadPointManuallyInput_0 != null)
                         {
-                            LeadPoint leadPoint3 = LeadPointFactory.smethod_7(newLeadPointManuallyInput_0, num11, unitPoint_3);
+                            LeadPoint? leadPoint3 = LeadPointFactory.smethod_7(newLeadPointManuallyInput_0, num11, unitPoint_3);
                             if (leadPoint3 != null)
                             {
-                                LeadHelper.smethod_105(ref leadPoint_0, leadPoint3);
+                                LeadHelper.Smethod105(ref leadPoint_0, leadPoint3);
                                 leadPoint_0.CamShape.InvalidateOverlayGeometry();
                                 return true;
                             }
                         }
                         if (updateLeadPointInput_0 != null)
                         {
-                            LeadPoint leadPoint4 = LeadPointFactory.smethod_9(updateLeadPointInput_0, num11, unitPoint_3);
+                            LeadPoint? leadPoint4 = LeadPointFactory.smethod_9(updateLeadPointInput_0, num11, unitPoint_3);
                             if (leadPoint4 != null)
                             {
-                                LeadHelper.smethod_105(ref leadPoint_0, leadPoint4);
+                                LeadHelper.Smethod105(ref leadPoint_0, leadPoint4);
                                 leadPoint_0.CamShape.InvalidateOverlayGeometry();
                                 return true;
                             }
@@ -480,8 +480,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         leadPoint_0.LeadOutLength = double_5;
                         if (configuration.IsLaserMachine)
                         {
-                            LeadStrategyHelper.smethod_72(ref double_5, ref double_3);
-                            LeadStrategyHelper.smethod_70(leadPoint_0);
+                            LeadStrategyHelper.Smethod72(ref double_5, ref double_3);
+                            LeadStrategyHelper.Smethod70(leadPoint_0);
                         }
                         if (drawObject5.ObjectType == CommonEnums.eShape.Circle)
                         {
@@ -698,7 +698,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
-                                        LeadStrategyHelper.smethod_70(leadPoint_0);
+                                        LeadStrategyHelper.Smethod70(leadPoint_0);
                                     }
                                     flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                     if (!flag17 && func != null)
@@ -819,7 +819,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
-                                        LeadStrategyHelper.smethod_70(leadPoint_0);
+                                        LeadStrategyHelper.Smethod70(leadPoint_0);
                                     }
                                     flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                     if (!flag17 && func != null)
@@ -1061,7 +1061,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
-                                    LeadStrategyHelper.smethod_70(leadPoint_0);
+                                    LeadStrategyHelper.Smethod70(leadPoint_0);
                                 }
                                 flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 if (!flag17 && func != null)
@@ -1252,7 +1252,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
-                                    LeadStrategyHelper.smethod_70(leadPoint_0);
+                                    LeadStrategyHelper.Smethod70(leadPoint_0);
                                 }
                                 flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 if (!flag17 && func != null)
@@ -1323,13 +1323,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 leadPoint_0.LeadOutPoint = CircleHelper.PointOnCircle(unitPoint, double_5, double_7, bool0: true);
                                 if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
-                                    LeadStrategyHelper.smethod_70(leadPoint_0);
+                                    LeadStrategyHelper.Smethod70(leadPoint_0);
                                 }
                                 flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 if (!flag17)
                                 {
-                                    leadPoint_0.LeadInPoint = smethod_25(unitPoint, double_4, double_6);
-                                    leadPoint_0.LeadOutPoint = smethod_25(unitPoint, double_5, double_7);
+                                    leadPoint_0.LeadInPoint = Smethod25(unitPoint, double_4, double_6);
+                                    leadPoint_0.LeadOutPoint = Smethod25(unitPoint, double_5, double_7);
                                     flag17 = LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                 }
                                 if (!flag17 && func != null)
@@ -1358,7 +1358,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             }
                         case CommonEnums.eShape.Ellipse:
                             {
-                                EllipseTool ellipseTool = drawObject5 as EllipseTool;
+                                EllipseTool? ellipseTool = drawObject5 as EllipseTool;
                                 CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
                                 num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0);
                                 double num15 = (ellipseTool.EllipseParam.XRadius > ellipseTool.EllipseParam.YRadius) ? ellipseTool.EllipseParam.XRadius : ellipseTool.EllipseParam.YRadius;
@@ -1456,7 +1456,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     }
                                     if (configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                     {
-                                        LeadStrategyHelper.smethod_70(leadPoint_0);
+                                        LeadStrategyHelper.Smethod70(leadPoint_0);
                                     }
                                     flag17 = !flag2 || LeadValidationHelper.IsValidLeadInOutPoints(closeShapeTool, ref leadPoint_0, bool_0);
                                     if (!flag17 && func != null)
@@ -1530,16 +1530,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     {
                                         leadPoint_0.DrawObjects.Clear();
                                         leadPoint_0.DrawObjects.AddRange(list3);
-                                        flag17 = LeadStrategyHelper.smethod_69(leadPoint_0);
+                                        flag17 = LeadStrategyHelper.Smethod69(leadPoint_0);
                                     }
                                     if (!flag17)
                                     {
                                         return false;
                                     }
                                 }
-                                if (LeadHelper.smethod_108(leadPoint_0))
+                                if (LeadHelper.Smethod108(leadPoint_0))
                                 {
-                                    LeadHelper.smethod_110(leadPoint_0, num12, configuration.IsLaserMachine);
+                                    LeadHelper.Smethod110(leadPoint_0, num12, configuration.IsLaserMachine);
                                 }
                                 if (leadPoint_0.IsGeneratedBasedOnNewStrategy)
                                 {
@@ -1550,7 +1550,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             {
                                 if (flag17 && configuration != null && !configuration.UseManualLeadInLeadOutSettings && configuration.IsLaserMachine)
                                 {
-                                    LeadStrategyHelper.smethod_70(leadPoint_0);
+                                    LeadStrategyHelper.Smethod70(leadPoint_0);
                                 }
                                 return flag17;
                             }
@@ -1562,16 +1562,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 flag13 = true;
             }
-            LeadPoint leadPoint5 = LeadPointFactory.smethod_8(updateLeadPointInput_0);
+            LeadPoint? leadPoint5 = LeadPointFactory.smethod_8(updateLeadPointInput_0);
             if (leadPoint5 == null)
             {
                 return false;
             }
-            LeadHelper.smethod_105(ref leadPoint_0, leadPoint5);
+            LeadHelper.Smethod105(ref leadPoint_0, leadPoint5);
             return true;
         }
 
-        private static UnitPoint smethod_25(UnitPoint unitPoint_0, double double_0, double double_1)
+        private static UnitPoint Smethod25(UnitPoint unitPoint_0, double double_0, double double_1)
         {
             return CircleHelper.PointOnCircle(unitPoint_0, double_0, 180.0 + double_1, bool0: true);
         }

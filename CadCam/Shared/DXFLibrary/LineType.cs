@@ -2,8 +2,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using SteelsCAM.CadCam;
+using DXFLibrary;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     internal sealed class LineType(string name, DxfLinePattern pattern) : TableEntry("LTYPE")
     {

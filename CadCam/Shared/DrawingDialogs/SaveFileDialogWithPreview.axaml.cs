@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class SaveFileDialogWithPreview : Window, IDisposable
     {
         private readonly Dictionary<CommonEnums.FileExtension, string> fileNames = [];
-        private UcDesktopFolderBrowser fileBrowser;
+        private UcDesktopFolderBrowser? fileBrowser;
         private string stockDirectory;
         private bool isBlankSheet;
         private string initialDirectory;
@@ -32,8 +32,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private Configuration previewConfiguration;
         private bool previewRotated;
 
-        public Func<SaveFileDialogWithPreview, bool> FuncCustomConfirmSave;
-        public bool IsExecuteDefaultConfirmSave = true;
+        public Func<SaveFileDialogWithPreview, bool>? FuncCustomConfirmSave { get; set; }
+        public bool IsExecuteDefaultConfirmSave { get; set; } = true;
         internal bool SelectPathOnly { get; init; }
         public bool ExportEssiOnly { get; private set; }
         public CommonEnums.eApplicationMode ApplicationMode { get; }
@@ -95,13 +95,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             mFilePath = path;
         }
 
-        internal bool ShowForSave(Window owner = null)
+        internal bool ShowForSave(Window? owner = null)
         {
             DialogHelper.ShowAvaloniaDialog(owner, this);
             return accepted;
         }
 
-        internal void SetOutputPreview(SheetInfo sheet, string sheetSize = null)
+        internal void SetOutputPreview(SheetInfo sheet, string? sheetSize = null)
         {
             SetOutputPreview(sheet, Configuration.GetConfiguration(), false, sheetSize);
         }
@@ -110,7 +110,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             Configuration settings = canvas.ConfigurationSettings;
             SetOutputPreview(SheetHelper.GetSheetForPreview(canvas, canvas.CanvasRect.Size), settings,
-                Configuration.SheetPosition == CommonEnums.SheetPosition.Type2, null);
+                settings.SheetPosition == CommonEnums.SheetPosition.Type2, null);
         }
 
         private void SetOutputPreview(SheetInfo sheet, Configuration settings, bool rotated, string sheetSize)
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             CommonEnums.FileExtension preferredFormat = Configuration.GetConfiguration().DefaultSaveFileTypeExtension;
-            KeyValuePair<CommonEnums.FileExtension, string> initialFormat = !SelectPathOnly && FileFilter.TryGetValue(preferredFormat, out string label)
+            KeyValuePair<CommonEnums.FileExtension, string> initialFormat = !SelectPathOnly && FileFilter.TryGetValue(preferredFormat, out string? label)
                 ? new KeyValuePair<CommonEnums.FileExtension, string>(preferredFormat, label)
                 : FileFilter.FirstOrDefault();
             cmbFileTypes.SelectedItem = initialFormat;
@@ -220,7 +220,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RenderOutputPreview();
         }
 
-        private void ThemeChanged(object sender, EventArgs e)
+        private void ThemeChanged(object? sender, EventArgs e)
         {
             RenderOutputPreview();
         }
@@ -247,7 +247,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void SetPreviewBitmap(Bitmap bitmap)
         {
-            Bitmap previous = outputPreview.Source as Bitmap;
+            Bitmap? previous = outputPreview.Source as Bitmap;
             outputPreview.Source = bitmap;
             outputNoData.IsVisible = bitmap == null;
             previous?.Dispose();
@@ -255,7 +255,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         internal string ResourceText(string key)
         {
-            return (string)Resources[key];
+            return (string?)Resources[key];
         }
 
         private void UpdateSaveAvailability()
@@ -429,7 +429,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
             catch (UnauthorizedAccessException)
             {
-                _ = DialogHelper.ShowMessage(this, string.Format("{0} {1} {2}", string_6, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
+                _ = DialogHelper.ShowMessage(this, string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", string_6, Environment.NewLine, ResourceText("UnauthorizedAccessException")), ResourceText("ConfirmSave"), MessageBoxButtons.Ok, MessageBoxIcon.Warning);
             }
             catch (Exception)
             {
@@ -454,7 +454,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public void SetInitialFilePostFix()
         {
             Configuration configuration = Configuration.GetConfiguration();
-            if ((ApplicationMode == CommonEnums.eApplicationMode.CAM || ApplicationMode == CommonEnums.eApplicationMode.PipeCam) && configuration != null && configuration.PdfExportSettings.IsAddNumberCounterForFileName && !configuration.PdfExportSettings.IsExcludeFirstFileFromCounting && !FileName.EndsWith(configuration.PdfExportSettings.FileCounterV7.ToString()))
+            if ((ApplicationMode == CommonEnums.eApplicationMode.CAM || ApplicationMode == CommonEnums.eApplicationMode.PipeCam) && configuration != null && configuration.PdfExportSettings.IsAddNumberCounterForFileName && !configuration.PdfExportSettings.IsExcludeFirstFileFromCounting && !FileName.EndsWith(configuration.PdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture)))
             {
                 FileName = $"{txtFileName.Text}{configuration.PdfExportSettings.FileCounterV7}";
             }

@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_5(RadiusSlotParameter.DrawingObjects);
+            return ScreenUtils.Smethod5(RadiusSlotParameter.DrawingObjects);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

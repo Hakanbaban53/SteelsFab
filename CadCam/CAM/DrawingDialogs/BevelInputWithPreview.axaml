@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:scene3D="using:SteelsCAM.CadCam.Scene3D"
+             xmlns:scene3D="using:SteelsCAM.CadCam.Shared.Graphics.Scene3D"
              xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
              x:Class="SteelsCAM.CadCam.DrawingDialogs.BevelInputWithPreview"
              Background="{DynamicResource ThemeWindow}" Foreground="{DynamicResource ThemeText}"

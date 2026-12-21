@@ -38,12 +38,13 @@ namespace DXFLibrary
         public static void Write(Document document0, Stream stream0)
         {
             using StreamWriter streamWriter = new(stream0);
-            smethod_5(new Data(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
+            Smethod5(new Data(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
+            ArgumentNullException.ThrowIfNull(document0);
             smethod_0(document0.header_0, streamWriter);
             smethod_3(document0.tables_0, streamWriter);
-            smethod_2(document0.blocks_0, streamWriter);
-            smethod_1(document0.entities, streamWriter);
-            smethod_5(new Data(0, "EOF"), streamWriter);
+            Smethod2(document0.blocks_0, streamWriter);
+            Smethod1(document0.entities, streamWriter);
+            Smethod5(new Data(0, "EOF"), streamWriter);
             streamWriter.Close();
         }
 
@@ -55,7 +56,7 @@ namespace DXFLibrary
             }
         }
 
-        private static void smethod_1(Entities entities_0, StreamWriter streamWriter_0)
+        private static void Smethod1(Entities entities_0, StreamWriter streamWriter_0)
         {
             if (entities_0 != null)
             {
@@ -63,7 +64,7 @@ namespace DXFLibrary
             }
         }
 
-        private static void smethod_2(Blocks blocks_0, StreamWriter streamWriter_0)
+        private static void Smethod2(Blocks blocks_0, StreamWriter streamWriter_0)
         {
             if (blocks_0 != null)
             {
@@ -90,19 +91,19 @@ namespace DXFLibrary
                 streamWriter_0.Write(element_0.string_0);
                 return;
             }
-            smethod_5(element_0.data_0, streamWriter_0);
+            Smethod5(element_0.data_0, streamWriter_0);
             for (int i = 0; i < element_0.method_11(); i++)
             {
-                smethod_5(element_0.method_8(i), streamWriter_0);
+                Smethod5(element_0.method_8(i), streamWriter_0);
             }
             for (int j = 0; j < element_0.method_4(); j++)
             {
                 smethod_4(element_0.method_3(j), streamWriter_0);
             }
-            smethod_5(element_0.data_1, streamWriter_0);
+            Smethod5(element_0.data_1, streamWriter_0);
         }
 
-        private static void smethod_5(Data data_0, StreamWriter streamWriter_0)
+        private static void Smethod5(Data data_0, StreamWriter streamWriter_0)
         {
             if (data_0.code != -10)
             {
@@ -114,7 +115,7 @@ namespace DXFLibrary
                 }
                 else
                 {
-                    streamWriter_0.Write(Convert.ToDouble(data_0.data).ToString(CultureInfo.InvariantCulture));
+                    streamWriter_0.Write(Convert.ToDouble(data_0.data, CultureInfo.InvariantCulture).ToString(CultureInfo.InvariantCulture));
                 }
                 streamWriter_0.Write("\n");
             }

@@ -83,7 +83,7 @@ namespace SteelsCAM.Desktop
                 Title = (string)Resources["PipeOpenDraft"],
                 AllowMultiple = false,
                 FileTypeFilter = [new FilePickerFileType((string)Resources["PipeOpenDraft"]) { Patterns = ["*.pipejob"] }]
-            }).ConfigureAwait(false);
+            });
             if (files.Count == 0)
             {
                 return;
@@ -91,13 +91,13 @@ namespace SteelsCAM.Desktop
 
             try
             {
-                await using Stream stream = (await files[0].OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
+                await using Stream stream = await files[0].OpenReadAsync();
                 string temporary = Path.Combine(Path.GetTempPath(), "steelscam-pipe-" + Guid.NewGuid().ToString("N") + ".pipejob");
                 try
                 {
-                    await using (FileStream output = File.Create(temporary).ConfigureAwait(false).ConfigureAwait(false))
+                    await using (FileStream output = File.Create(temporary))
                     {
-                        await stream.CopyToAsync(output).ConfigureAwait(false);
+                        await stream.CopyToAsync(output);
                     }
 
                     _ = ((PipeWorkspace)DataContext).OpenDraft(temporary, Path.GetFileNameWithoutExtension(files[0].Name));
@@ -126,7 +126,7 @@ namespace SteelsCAM.Desktop
                 SuggestedFileName = "pipe-draft.pipejob",
                 DefaultExtension = "pipejob",
                 FileTypeChoices = [new FilePickerFileType((string)Resources["PipeSaveDraft"]) { Patterns = ["*.pipejob"] }]
-            }).ConfigureAwait(false);
+            });
             if (file == null)
             {
                 return;
@@ -136,14 +136,14 @@ namespace SteelsCAM.Desktop
             try
             {
                 _ = ((PipeWorkspace)DataContext).SaveSelectedDraft(temporary);
-                await using FileStream input = File.OpenRead(temporary).ConfigureAwait(false).ConfigureAwait(false);
-                await using Stream output = (await file.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
+                await using FileStream input = File.OpenRead(temporary);
+                await using Stream output = await file.OpenWriteAsync();
                 if (output.CanSeek)
                 {
                     output.SetLength(0);
                 }
 
-                await input.CopyToAsync(output).ConfigureAwait(false);
+                await input.CopyToAsync(output);
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {

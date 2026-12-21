@@ -3,8 +3,9 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Styling;
 using ApplyMode = SteelsCAM.CadCam.CommonEnums.ApplyOperationMode;
+using SteelsCAM.CadCam.DrawingDialogs;
 
-namespace SteelsCAM.CadCam.DrawingDialogs
+namespace SteelsCAM.CadCam.CAM.DrawingDialogs
 {
     internal sealed class PartScopePreview : Control
     {

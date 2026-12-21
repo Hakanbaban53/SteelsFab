@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             dgvMain.AddHandler(KeyDownEvent, RawCommand_KeyDown, RoutingStrategies.Tunnel);
         }
 
-        public event Action<int> LineRequested;
+        public event Action<int>? LineRequested;
 
         public int CurrentLineIndex
         {

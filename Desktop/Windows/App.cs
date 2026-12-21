@@ -215,7 +215,7 @@ namespace SteelsCAM.Desktop
         private static Assembly ResolveEmbeddedAssembly(object sender, ResolveEventArgs args)
         {
             string dllName = new AssemblyName(args.Name).Name + ".dll";
-            Assembly assembly = typeof(CommonResources.CommonResources).Assembly;
+            Assembly assembly = typeof(CommonResources.MessageContainer).Assembly;
             string resource = assembly.GetManifestResourceNames().FirstOrDefault(name => name.EndsWith(dllName));
             if (string.IsNullOrEmpty(resource))
             {

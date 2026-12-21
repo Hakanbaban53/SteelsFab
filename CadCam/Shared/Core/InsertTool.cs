@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_5(InsertParam.InsertObjects);
+            return ScreenUtils.Smethod5(InsertParam.InsertObjects);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam
         {
             Block block = new();
             block.SetName("*U" + int_0);
-            block.SetHandle(int_0.ToString());
+            block.SetHandle(int_0.ToString(System.Globalization.CultureInfo.CurrentCulture));
             block.SetLayer("Insert");
             foreach (IDrawObject insertObject in InsertParam.InsertObjects)
             {

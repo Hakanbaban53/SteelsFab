@@ -11,9 +11,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         private IntProperty intProperty_0;
 
-        public int MinSides = 3;
+        public int MinSides { get; set; } = 3;
 
-        public int MaxSides = int.MaxValue;
+        public int MaxSides { get; set; } = int.MaxValue;
 
         public UnitPointProperty CenterPoint
         {

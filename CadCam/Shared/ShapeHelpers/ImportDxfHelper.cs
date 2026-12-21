@@ -255,7 +255,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             else if (idrawObject0.ObjectType == CommonEnums.eShape.Line && idrawObject1.ObjectType == CommonEnums.eShape.Curve)
             {
-                int num2 = IntersectionHelper.CurveLineIntersection((idrawObject1 as CurveTool).CurveParam, (idrawObject0 as LineTool).LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
+                int num2 = IntersectionHelper.CurveLineIntersection(((CurveTool)idrawObject1).CurveParam, (idrawObject0 as LineTool).LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
                 if (num2 > 0)
                 {
                     unitPoint0 = iP;
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             else if (idrawObject0.ObjectType == CommonEnums.eShape.Curve && idrawObject1.ObjectType == CommonEnums.eShape.Line)
             {
-                int num3 = IntersectionHelper.CurveLineIntersection((idrawObject0 as CurveTool).CurveParam, (idrawObject1 as LineTool).LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
+                int num3 = IntersectionHelper.CurveLineIntersection(((CurveTool)idrawObject0).CurveParam, (idrawObject1 as LineTool).LineParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
                 if (num3 > 0)
                 {
                     unitPoint0 = iP;
@@ -273,7 +273,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             else if (idrawObject0.ObjectType == CommonEnums.eShape.Curve && idrawObject1.ObjectType == CommonEnums.eShape.Curve)
             {
-                int num4 = IntersectionHelper.CurveCurveIntersection((idrawObject0 as CurveTool).CurveParam, (idrawObject1 as CurveTool).CurveParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
+                int num4 = IntersectionHelper.CurveCurveIntersection(((CurveTool)idrawObject0).CurveParam, ((CurveTool)idrawObject1).CurveParam, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2);
                 if (num4 > 0)
                 {
                     unitPoint0 = iP;
@@ -284,7 +284,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 UnitPoint ciP = UnitPoint.Empty;
                 UnitPoint ciP2 = UnitPoint.Empty;
-                int num5 = IntersectionHelper.CircleLineIntersection((idrawObject0 as CircleTool).CircleParam, (idrawObject1 as LineTool).LineParam, ref iP, ref iP2, ref ciP, ref ciP2);
+                int num5 = IntersectionHelper.CircleLineIntersection(((CircleTool)idrawObject0).CircleParam, (idrawObject1 as LineTool).LineParam, ref iP, ref iP2, ref ciP, ref ciP2);
                 if (num5 > 0)
                 {
                     unitPoint0 = iP;
@@ -372,8 +372,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     if (lineOverLapType == CommonEnums.LineOverLapType.Line1FullyInsideLine2)
                     {
                         List<IDrawObject> list = [];
-                        LineTool lineTool = item4 as LineTool;
-                        LineTool lineTool2 = item5 as LineTool;
+                        LineTool? lineTool = item4 as LineTool;
+                        LineTool? lineTool2 = item5 as LineTool;
                         if (lineTool.LineParam.StartPoint.EqualsInPrecision(lineTool2.LineParam.StartPoint, double_))
                         {
                             IDrawObject item = lineTool.Clone();
@@ -431,7 +431,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     if (!ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, bool0: false, bool1: true))
                     {
-                        IDrawObject drawObject = ShapeHelper.smethod_52(idrawObject_, bool_0: false, bool_1: true, list0);
+                        IDrawObject? drawObject = ShapeHelper.Smethod52(idrawObject_, bool_0: false, bool_1: true, list0);
                         if (drawObject != null)
                         {
                             possibleCloseShape0.SheetObjects.Insert(index, drawObject);
@@ -442,7 +442,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 else if (!ShapeHelper.IsObjectsConnected(idrawObject_, idrawObject_2, bool0: true, bool1: false))
                 {
-                    IDrawObject drawObject2 = ShapeHelper.smethod_52(idrawObject_, bool_0: true, bool_1: false, list0);
+                    IDrawObject? drawObject2 = ShapeHelper.Smethod52(idrawObject_, bool_0: true, bool_1: false, list0);
                     if (drawObject2 != null)
                     {
                         possibleCloseShape0.SheetObjects.Insert(index, drawObject2);
@@ -466,7 +466,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static List<CloseShapeTool> GetUsedOuterCloseShapes(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             List<IDrawObject> list_ = closeShapeTool0.CloseShapeParam.DrawingObjects.CloneWithSameId();
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             List<IDrawObject> list_2 = closeShapeTool1.CloseShapeParam.DrawingObjects.CloneWithSameId();
             bool bool_ = false;
             List<IDrawObject> list = ConvertShapes(list_2, ref bool_);
@@ -514,7 +516,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             foreach (IDrawObject item5 in list_2)
             {
                 bool flag = false;
-                IDrawObject drawObject = ShapeHelper.smethod_52(item5, bool_0: true, bool_1: true, list_);
+                IDrawObject? drawObject = ShapeHelper.Smethod52(item5, bool_0: true, bool_1: true, list_);
                 if (drawObject != null)
                 {
                     flag = true;
@@ -529,7 +531,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     list4.Add(item);
                     _ = list_.Remove(drawObject);
                 }
-                drawObject = ShapeHelper.smethod_52(item5, bool_0: false, bool_1: false, list_);
+                drawObject = ShapeHelper.Smethod52(item5, bool_0: false, bool_1: false, list_);
                 if (drawObject != null)
                 {
                     flag = true;
@@ -575,7 +577,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     bool flag3 = true;
                     while (flag3)
                     {
-                        IDrawObject drawObject2 = ShapeHelper.smethod_52(idrawObject_, bool_0: false, bool_1: true, list3);
+                        IDrawObject? drawObject2 = ShapeHelper.Smethod52(idrawObject_, bool_0: false, bool_1: true, list3);
                         if (drawObject2 != null)
                         {
                             possibleCloseShape_.OuterObjects.Add(drawObject2);
@@ -601,7 +603,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     bool flag4 = true;
                     while (flag4)
                     {
-                        IDrawObject drawObject3 = ShapeHelper.smethod_52(idrawObject_3, bool_0: true, bool_1: false, list3);
+                        IDrawObject? drawObject3 = ShapeHelper.Smethod52(idrawObject_3, bool_0: true, bool_1: false, list3);
                         if (drawObject3 != null)
                         {
                             possibleCloseShape_.OuterObjects.Add(drawObject3);
@@ -676,7 +678,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             foreach (PossibleCloseShape item7 in list5)
             {
                 List<IDrawObject> list_3 = [.. item7.AllObjects.Distinct()];
-                CloseShapeTool closeShapeTool = CloseShapeTool.GetClosedShape(list_3, 0.5, bool0: false, bool1: false, bool2: false).FirstOrDefault();
+                CloseShapeTool? closeShapeTool = CloseShapeTool.GetClosedShape(list_3, 0.5, bool0: false, bool1: false, bool2: false).FirstOrDefault();
                 if (closeShapeTool != null)
                 {
                     list6.Add(closeShapeTool);
@@ -688,14 +690,15 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         public static UsedPortionTool CreateUsedPortionTool(CloseShapeTool closeShapeTool0, bool bool0)
         {
             UsedPortionTool usedPortionTool = new();
-            CloseShapeTool closeShapeTool = closeShapeTool0.Clone() as CloseShapeTool;
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool0.Clone();
             closeShapeTool.IsOuterShape = bool0;
             usedPortionTool.CAMShapeParam.ClosedShapeOuterLayer = closeShapeTool;
             usedPortionTool.UpdateShapeLocation();
             return usedPortionTool;
         }
 
-        public static List<IDrawObject> ConvertShapes(List<IDrawObject> list0, ref bool bool0)
+        public static List<IDrawObject> ConvertShapes(IReadOnlyList<IDrawObject> list0, ref bool bool0)
         {
             List<IDrawObject> list = [];
             foreach (IDrawObject item in list0)

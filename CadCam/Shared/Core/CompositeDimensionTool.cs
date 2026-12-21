@@ -56,6 +56,7 @@ namespace SteelsCAM.CadCam
 
         public override void DrawShapeDx(CanvasRenderTarget target, ICanvas canvas, IBrush lineBrush, IDashStyle strokeStyle, float strokeWidth)
         {
+            ArgumentNullException.ThrowIfNull(target);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
             DrawingGroup drawing = CanvasObjectDrawing.Record([this], colors.GetBrush(colors.DimensionColor), strokeWidth);
             target.DrawAvaloniaLayer(drawing, strokeWidth, EdgeMode.Antialias);
@@ -73,7 +74,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_5(DimensionParameter.DimensionObjects);
+            return ScreenUtils.Smethod5(DimensionParameter.DimensionObjects);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -295,7 +296,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        private DimensionOwnerDetail method_0(IDrawObject idrawObject_0)
+        private DimensionOwnerDetail? method_0(IDrawObject idrawObject_0)
         {
             if (idrawObject_0 != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
@@ -321,7 +322,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private List<DimensionOwnerDetail> method_1(IDrawObject idrawObject_0)
+        private List<DimensionOwnerDetail>? method_1(IDrawObject idrawObject_0)
         {
             return idrawObject_0 != null && !DimensionParameter.DimensionOwnerDetails.IsNullOrEmpty()
                 ? [.. DimensionParameter.DimensionOwnerDetails.Where((DimensionOwnerDetail dimensionOwnerDetail_0) => dimensionOwnerDetail_0.OwnerObject == idrawObject_0)]

@@ -48,6 +48,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             _lstUndoRedoCommands.Reverse();
+            ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
             bool bool_0 = true;
             _lstUndoRedoCommands.ForEach(iundoRedoBase_0 =>
@@ -63,6 +64,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             bool bool_0 = true;
+            ArgumentNullException.ThrowIfNull(canvas);
             canvas.DataModel.SetLayerGeometryUpdateRequired(updateRequired: false);
             _lstUndoRedoCommands.ForEach(iundoRedoBase_0 =>
             {

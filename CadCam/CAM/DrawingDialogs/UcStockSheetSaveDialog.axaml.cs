@@ -13,8 +13,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private StockUsedSheetInfo _SelectedStockSheetInfo;
 
-        public event EventHandler ExecuteOkMethod;
-        public event EventHandler ExecuteCancelMethod;
+        public event EventHandler? ExecuteOkMethod;
+        public event EventHandler? ExecuteCancelMethod;
 
         public UcStockSheetSaveDialog()
         {
@@ -164,7 +164,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     List<CloseShapeTool> list_1 = [];
                     item.TextMarkToolParam.TextMarkCloseShapes.ForEach(closeShapeTool_0 =>
                     {
-                        list_1.Add(closeShapeTool_0.Clone() as CloseShapeTool);
+                        list_1.Add((CloseShapeTool)closeShapeTool_0.Clone());
                     });
                     foreach (CloseShapeTool item2 in list_1)
                     {

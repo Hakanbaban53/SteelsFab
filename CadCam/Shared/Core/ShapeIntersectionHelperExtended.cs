@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam
             Parallel
         }
 
-        public static List<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangleF0, List<IShapeParameter> list0)
+        public static List<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangleF0, IReadOnlyList<IShapeParameter> list0)
         {
             List<IShapeParameter> list = [];
             foreach (IShapeParameter item in list0)
@@ -37,6 +37,7 @@ namespace SteelsCAM.CadCam
 
         public static bool RectangleCurveIntersectionExtended(ref RectangleF rectanglePara, LightCurveParameter curve)
         {
+            ArgumentNullException.ThrowIfNull(curve);
             if (rectanglePara.ContainsIn4Precision(curve.X1, curve.Y1))
             {
                 return true;
@@ -70,6 +71,7 @@ namespace SteelsCAM.CadCam
 
         public static bool RectangleLineIntersectionExtended(ref RectangleF rectangle, LightLineParameter line)
         {
+            ArgumentNullException.ThrowIfNull(line);
             return RectangleLineIntersectionExtended(ref rectangle, line.X1, line.Y1, line.X2, line.Y2);
         }
 
@@ -207,6 +209,7 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(curve);
             int num = CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, upperPointX, upperPointY, lowerPointX, lowerPointY, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -232,6 +235,7 @@ namespace SteelsCAM.CadCam
             double double_ = 0.0;
             double double_2 = 0.0;
             LineHelper.LineMidpointWhole(ref ip1, ref ip2, ref double_, ref double_2);
+            ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, 0.0);
             double double_3 = 0.0;
             double double_4 = 0.0;
@@ -240,6 +244,7 @@ namespace SteelsCAM.CadCam
             double double_6 = 0.0;
             double double_7 = 0.0;
             double double_8 = 0.0;
+            ArgumentNullException.ThrowIfNull(curve);
             _ = CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, double_, double_2, double_3, double_4, ref double_5, ref double_6, ref double_7, ref double_8);
             UnitPoint unitPoint_ = (double_6 < double_8) ? new UnitPoint(double_5, double_6) : new UnitPoint(double_7, double_8);
             if (ArcHelper.IsPointInCurve(ref curve.CX, ref curve.CY, ref curve.Radius, ref curve.StartAngle, ref curve.EndAngle, ref unitPoint_, 1.0, curve.Direction))
@@ -279,6 +284,7 @@ namespace SteelsCAM.CadCam
             UnitPoint ciP2 = UnitPoint.Empty;
             if (CircleLineIntersectionExtended(movingCircle, fixedLine, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2) == 0)
             {
+                ArgumentNullException.ThrowIfNull(fixedLine);
                 if (CircleHelper.IsPointInsideCircle(movingCircle, new UnitPoint(fixedLine.X1, fixedLine.Y1)))
                 {
                     collisionStatus.Intersection = CollisionStatus.IntersectionStatus.IsInside;
@@ -350,6 +356,7 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(movingCircle);
             int num = CircleHelper.CircleLineIntersects(movingCircle.CenterPoint.XWhole, movingCircle.CenterPoint.YWhole, movingCircle.Radius, lineUpperX, lineUpperY, lineLowerX, lineLowerY, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -374,12 +381,14 @@ namespace SteelsCAM.CadCam
         public static double LineCirclePerpendicularVerticalDistanceUpwardExtended(LightLineParameter line, CircleParameter circle, ref UnitPoint p1, ref UnitPoint p2)
         {
             UnitPoint unitPoint = LineHelper.LineMidpoint(p1, p2);
+            ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.X1, line.Y1, line.X2, line.Y2, 0.0);
             UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(circle);
             _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             double num2 = (double_2 < double_4) ? double_2 : double_4;
             double num3 = (double_2 < double_4) ? double_ : double_3;
@@ -397,6 +406,7 @@ namespace SteelsCAM.CadCam
             UnitPoint ciP2 = UnitPoint.Empty;
             if (CircleLineIntersectionExtended(movingCircle, fixedLine, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2) == 0)
             {
+                ArgumentNullException.ThrowIfNull(fixedLine);
                 if (CircleHelper.IsPointInsideCircle(movingCircle, new UnitPoint(fixedLine.X1, fixedLine.Y1)))
                 {
                     collisionStatus.Intersection = CollisionStatus.IntersectionStatus.IsInside;
@@ -619,6 +629,7 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(arc);
             switch (CircleHelper.CircleLineIntersects(arc.CX, arc.CY, arc.Radius, lineLowerX, lineLowerY, lineUpperX, lineUpperY, ref double_, ref double_2, ref double_3, ref double_4))
             {
                 case 0:
@@ -650,6 +661,7 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(arc);
             switch (CircleHelper.CircleLineIntersects(arc.CX, arc.CY, arc.Radius, lineUpperX, lineUpperY, lineLowerX, lineLowerY, ref double_, ref double_2, ref double_3, ref double_4))
             {
                 case 0:
@@ -698,6 +710,8 @@ namespace SteelsCAM.CadCam
 
         public static double CurveCircleVerticalDistanceExtended(LightCurveParameter fixedCurve, LightCurveParameter movingCurve)
         {
+            ArgumentNullException.ThrowIfNull(fixedCurve);
+            ArgumentNullException.ThrowIfNull(movingCurve);
             return CircleCircleVerticalDistanceExtended(ref fixedCurve.CX, ref fixedCurve.CY, ref fixedCurve.Radius, ref movingCurve.CX, ref movingCurve.CY, ref movingCurve.Radius);
         }
 
@@ -884,12 +898,14 @@ namespace SteelsCAM.CadCam
         public static double LineMidPointToCurveVerticalDistanceExtended(LightCurveParameter curve, LightLineParameter line, ref UnitPoint ip1, ref UnitPoint ip2)
         {
             UnitPoint unitPoint = LineHelper.LineMidpoint(ip1, ip2);
+            ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, 0.0);
             UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(curve);
             _ = CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             double ty = (double_2 > double_4) ? double_2 : double_4;
             double tx = (double_2 > double_4) ? double_ : double_3;
@@ -1057,6 +1073,8 @@ namespace SteelsCAM.CadCam
 
         public static double CurveCircleVerticalDistanceExtended(LightCurveParameter fixedCurve, CircleParameter movingCircle)
         {
+            ArgumentNullException.ThrowIfNull(fixedCurve);
+            ArgumentNullException.ThrowIfNull(movingCircle);
             return CircleCircleVerticalDistanceExtended(ref fixedCurve.CX, ref fixedCurve.CY, ref fixedCurve.Radius, movingCircle.CenterPoint.XWhole, movingCircle.CenterPoint.YWhole, movingCircle.Radius);
         }
 
@@ -1147,6 +1165,7 @@ namespace SteelsCAM.CadCam
             UnitPoint ciP2 = UnitPoint.Empty;
             if (CircleLineIntersectionExtended(fixedCircle, movingLine, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2) == 0)
             {
+                ArgumentNullException.ThrowIfNull(movingLine);
                 if (!CircleHelper.IsPointInsideCircle(fixedCircle, ref movingLine.X1, ref movingLine.Y1))
                 {
                     return collisionStatus;
@@ -1220,6 +1239,7 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(circle);
             int num = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, ux2, uy2, lx1, ly1, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -1245,6 +1265,7 @@ namespace SteelsCAM.CadCam
             double double_ = 0.0;
             double double_2 = 0.0;
             LineHelper.LineMidpointWhole(ref ip1, ref ip2, ref double_, ref double_2);
+            ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(ref line.X1, ref line.Y1, ref line.X2, ref line.Y2, 0.0);
             double double_3 = 0.0;
             double double_4 = 0.0;
@@ -1253,6 +1274,7 @@ namespace SteelsCAM.CadCam
             double double_6 = 0.0;
             double double_7 = 0.0;
             double double_8 = 0.0;
+            ArgumentNullException.ThrowIfNull(circle);
             _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, double_, double_2, double_3, double_4, ref double_5, ref double_6, ref double_7, ref double_8);
             if (double_6 > double_8)
             {
@@ -1274,6 +1296,7 @@ namespace SteelsCAM.CadCam
             UnitPoint ciP2 = UnitPoint.Empty;
             if (CircleLineIntersectionExtended(fixedCircle, movingLine, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2) == 0)
             {
+                ArgumentNullException.ThrowIfNull(movingLine);
                 if (!CircleHelper.IsPointInsideCircle(fixedCircle, ref movingLine.X1, ref movingLine.Y1))
                 {
                     return collisionStatus;
@@ -1478,6 +1501,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(circle);
+            ArgumentNullException.ThrowIfNull(line);
             int num = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, line.X1, line.Y1, line.X2, line.Y2, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -1511,6 +1536,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(curve);
+            ArgumentNullException.ThrowIfNull(line);
             int num = CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, line.X1, line.Y1, line.X2, line.Y2, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -1546,6 +1573,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(curve);
+            ArgumentNullException.ThrowIfNull(line);
             int num = CircleHelper.CircleLineIntersects(curve.CX, curve.CY, curve.Radius, line.X1, line.Y1, line.X2, line.Y2, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -1583,6 +1612,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsPointOnCurveExtended(LightCurveParameter curve, ref double tx, ref double ty, double tolerance)
         {
+            ArgumentNullException.ThrowIfNull(curve);
             double double_ = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(ref curve.CX, ref curve.CY, ref tx, ref ty, 0.0)).RoundToSmallPrecision();
             tolerance = ArcHelper.GetArcSweepAngle(curve.Radius, tolerance);
             return IsAngleOnCurve(curve.StartAngle, curve.EndAngle, curve.Direction, double_, tolerance);
@@ -1624,6 +1654,8 @@ namespace SteelsCAM.CadCam
 
         public static IntersectionResult LineSegmentsIntersectExtended(LightLineParameter line1, LightLineParameter line2, ref double ix, ref double iy)
         {
+            ArgumentNullException.ThrowIfNull(line1);
+            ArgumentNullException.ThrowIfNull(line2);
             return LineSegmentsIntersectExtended(ref line1.X1, ref line1.Y1, ref line1.X2, ref line1.Y2, ref line2.X1, ref line2.Y1, ref line2.X2, ref line2.Y2, ref ix, ref iy);
         }
 
@@ -1641,6 +1673,7 @@ namespace SteelsCAM.CadCam
                         return 0;
                     }
                     return 2;
+                case IntersectionResult.Intersection:
                 default:
                     iP1 = new UnitPoint(ix, iy);
                     if (LineHelper.IsFloatingPointInLine(ref fixedLine.X1, ref fixedLine.Y1, ref fixedLine.X2, ref fixedLine.Y2, ref ix, ref iy, ref tolerance) && LineHelper.IsFloatingPointInLine(ref movingLine.X1, ref movingLine.Y1, ref movingLine.X2, ref movingLine.Y2, ref ix, ref iy, ref tolerance))
@@ -1658,6 +1691,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(first);
+            ArgumentNullException.ThrowIfNull(second);
             int num2 = CircleHelper.CircleCirlceIntersects(first.CX, first.CY, first.Radius, second.CX, second.CY, second.Radius, ref double_, ref double_2, ref double_3, ref double_4);
             if (num2 < 1)
             {
@@ -1701,6 +1736,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(first);
+            ArgumentNullException.ThrowIfNull(second);
             int num2 = CircleHelper.CircleCirlceIntersects(first.CX, first.CY, first.Radius, second.CenterPoint.XWhole, second.CenterPoint.YWhole, second.Radius, ref double_, ref double_2, ref double_3, ref double_4);
             if (num2 < 1)
             {
@@ -1761,27 +1798,26 @@ namespace SteelsCAM.CadCam
             return 0.0;
         }
 
-        public static double CircleInsideRemovalVerticalDistanceExtended(CircleParameter fixedShape, List<IShapeParameter> lineCurveList)
+        public static double CircleInsideRemovalVerticalDistanceExtended(CircleParameter fixedShape, IReadOnlyList<IShapeParameter> lineCurveList)
         {
+            ArgumentNullException.ThrowIfNull(fixedShape);
             double y = fixedShape.CenterPoint.YWhole + fixedShape.Radius + 1.0;
             IShapeParameter shapeParameter = lineCurveList[0];
             UnitPoint unitPoint;
-            if (shapeParameter is LightLineParameter)
+            if (shapeParameter is LightLineParameter lightLineParameter)
             {
-                LightLineParameter lightLineParameter = shapeParameter as LightLineParameter;
                 unitPoint = lightLineParameter.GetLowerPoint();
             }
             else
             {
-                LightCurveParameter lightCurveParameter = shapeParameter as LightCurveParameter;
+                LightCurveParameter? lightCurveParameter = shapeParameter as LightCurveParameter;
                 unitPoint = lightCurveParameter.GetLowerPoint();
             }
             for (int i = 1; i < lineCurveList.Count; i++)
             {
                 shapeParameter = lineCurveList[i];
-                if (shapeParameter is LightLineParameter)
+                if (shapeParameter is LightLineParameter lightLineParameter2)
                 {
-                    LightLineParameter lightLineParameter2 = shapeParameter as LightLineParameter;
                     UnitPoint lowerPoint = lightLineParameter2.GetLowerPoint();
                     if (unitPoint.YWhole > lowerPoint.YWhole)
                     {
@@ -1790,7 +1826,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    LightCurveParameter lightCurveParameter2 = shapeParameter as LightCurveParameter;
+                    LightCurveParameter? lightCurveParameter2 = shapeParameter as LightCurveParameter;
                     UnitPoint lowerPoint2 = lightCurveParameter2.GetLowerPoint();
                     if (unitPoint.YWhole > lowerPoint2.YWhole)
                     {
@@ -1802,27 +1838,26 @@ namespace SteelsCAM.CadCam
             return collisionStatus.CollisionRemovalDistanceY;
         }
 
-        public static double LineCurveInsideRemovalVerticalDistanceExtended(List<IShapeParameter> lineCurveList, CircleParameter movingShape)
+        public static double LineCurveInsideRemovalVerticalDistanceExtended(IReadOnlyList<IShapeParameter> lineCurveList, CircleParameter movingShape)
         {
+            ArgumentNullException.ThrowIfNull(movingShape);
             double y = movingShape.CenterPoint.YWhole - movingShape.Radius - 1.0;
             IShapeParameter shapeParameter = lineCurveList[0];
             UnitPoint unitPoint;
-            if (shapeParameter is LightLineParameter)
+            if (shapeParameter is LightLineParameter lightLineParameter)
             {
-                LightLineParameter lightLineParameter = shapeParameter as LightLineParameter;
                 unitPoint = lightLineParameter.GetUpperPoint();
             }
             else
             {
-                LightCurveParameter lightCurveParameter = shapeParameter as LightCurveParameter;
+                LightCurveParameter? lightCurveParameter = shapeParameter as LightCurveParameter;
                 unitPoint = lightCurveParameter.GetUpperPoint();
             }
             for (int i = 1; i < lineCurveList.Count; i++)
             {
                 shapeParameter = lineCurveList[i];
-                if (shapeParameter is LightLineParameter)
+                if (shapeParameter is LightLineParameter lightLineParameter2)
                 {
-                    LightLineParameter lightLineParameter2 = shapeParameter as LightLineParameter;
                     UnitPoint upperPoint = lightLineParameter2.GetUpperPoint();
                     if (unitPoint.YWhole < upperPoint.YWhole)
                     {
@@ -1831,7 +1866,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    LightCurveParameter lightCurveParameter2 = shapeParameter as LightCurveParameter;
+                    LightCurveParameter? lightCurveParameter2 = shapeParameter as LightCurveParameter;
                     UnitPoint upperPoint2 = lightCurveParameter2.GetUpperPoint();
                     if (unitPoint.YWhole < upperPoint2.YWhole)
                     {
@@ -1860,11 +1895,11 @@ namespace SteelsCAM.CadCam
             {
                 return (shape as LightCurveParameter).GetLowerPoint();
             }
-            if (shape is CircleParameter)
+            if (shape is CircleParameter circleParameter)
             {
-                CircleParameter circleParameter = shape as CircleParameter;
                 return new UnitPoint(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole - circleParameter.Radius);
             }
+            ArgumentNullException.ThrowIfNull(shape);
             UnitPoint result = shape.Points[0];
             UnitPoint result2 = shape.Points[^1];
             return !(result.YWhole > result2.YWhole) ? result : result2;
@@ -1984,6 +2019,7 @@ namespace SteelsCAM.CadCam
                         CircleParameter circle = new(new UnitPoint(first.CX, first.CY), first.Radius);
                         _ = CircleLineIntersectionExtended(circle, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
                         UnitPoint unitPoint_ = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
+                        ArgumentNullException.ThrowIfNull(second);
                         CircleParameter circle2 = new(new UnitPoint(second.CX, second.CY), second.Radius);
                         _ = CircleLineIntersectionExtended(circle2, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
                         UnitPoint unitPoint_2 = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
@@ -2035,7 +2071,9 @@ namespace SteelsCAM.CadCam
                     return true;
                 case 2:
                     {
+                        ArgumentNullException.ThrowIfNull(first);
                         LineParameter line = new(new UnitPoint(first.X1, first.Y1), new UnitPoint(first.X2, first.Y2));
+                        ArgumentNullException.ThrowIfNull(second);
                         LineParameter line2 = new(new UnitPoint(second.X1, second.Y1), new UnitPoint(second.X2, second.Y2));
                         return LineHelper.IsLinesOverlapping(line, line2) == CommonEnums.LineOverLapType.NoOverlap;
                     }
@@ -2050,8 +2088,10 @@ namespace SteelsCAM.CadCam
 
         public static bool IsObjectsAreConnectedAtIntersectingPoint(IShapeParameter first, IShapeParameter second, UnitPoint pointToCheck, double tolerance)
         {
+            ArgumentNullException.ThrowIfNull(first);
             UnitPoint unitPoint = first.Points.First();
             UnitPoint unitPoint2 = first.Points.Last();
+            ArgumentNullException.ThrowIfNull(second);
             UnitPoint unitPoint3 = second.Points.First();
             UnitPoint unitPoint4 = second.Points.Last();
             return (unitPoint.IsConnected(pointToCheck, tolerance) || unitPoint2.IsConnected(pointToCheck, tolerance)) && (unitPoint3.IsConnected(pointToCheck, tolerance) || unitPoint4.IsConnected(pointToCheck, tolerance));
@@ -2093,6 +2133,8 @@ namespace SteelsCAM.CadCam
 
         public static IntersectionResult CloseShapeLineSegmentsIntersectExtended(LightLineParameter line1, LightLineParameter line2, ref double ix, ref double iy)
         {
+            ArgumentNullException.ThrowIfNull(line1);
+            ArgumentNullException.ThrowIfNull(line2);
             return CloseShapeLineSegmentsIntersectExtended(ref line1.X1, ref line1.Y1, ref line1.X2, ref line1.Y2, ref line2.X1, ref line2.Y1, ref line2.X2, ref line2.Y2, ref ix, ref iy);
         }
 
@@ -2110,6 +2152,7 @@ namespace SteelsCAM.CadCam
                         return 0;
                     }
                     return 2;
+                case IntersectionResult.Intersection:
                 default:
                     iP1 = new UnitPoint(ix, iy);
                     return 1;
@@ -2213,6 +2256,7 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(curve);
             int num = CircleHelper.CircleLineIntersects(curve.CenterPoint.XWhole, curve.CenterPoint.YWhole, curve.Radius, verticalLineUpperPoint.XWhole, verticalLineUpperPoint.YWhole, verticalLineLowerPoint.XWhole, verticalLineLowerPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -2238,12 +2282,14 @@ namespace SteelsCAM.CadCam
         public static double LineCurvePerpendicularVerticalDistanceUpward(LineParameter line, CurveParameter curve, UnitPoint ip1, UnitPoint ip2)
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
+            ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
             UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(curve);
             _ = CircleHelper.CircleLineIntersects(curve.CenterPoint.XWhole, curve.CenterPoint.YWhole, curve.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             UnitPoint unitPoint3 = (double_2 < double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
             if (ArcHelper.IsPointInCurve(curve.CenterPoint, curve.Radius, curve.StartAngle, curve.EndAngle, unitPoint3, 1.0, curve.Direction))
@@ -2271,6 +2317,7 @@ namespace SteelsCAM.CadCam
             UnitPoint ciP2 = UnitPoint.Empty;
             if (CircleLineIntersection(movingCircle, fixedLine, CommonConstants.IntersectionTestTolerance, ref iP, ref iP2, ref ciP, ref ciP2) == 0)
             {
+                ArgumentNullException.ThrowIfNull(fixedLine);
                 if (CircleHelper.IsPointInsideCircle(movingCircle, fixedLine.StartPoint))
                 {
                     collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.IsInside;
@@ -2344,6 +2391,7 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(movingCircle);
             int num = CircleHelper.CircleLineIntersects(movingCircle.CenterPoint.XWhole, movingCircle.CenterPoint.YWhole, movingCircle.Radius, verticalLineUpperPoint.XWhole, verticalLineUpperPoint.YWhole, verticalLineLowerPoint.XWhole, verticalLineLowerPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -2369,12 +2417,14 @@ namespace SteelsCAM.CadCam
         public static double LineCirclePerpendicularVerticalDistanceUpward(LineParameter line, CircleParameter circle, UnitPoint ip1, UnitPoint ip2)
         {
             UnitPoint unitPoint = LineHelper.LineMidpointWhole(ip1, ip2);
+            ArgumentNullException.ThrowIfNull(line);
             double num = LineHelper.LineAngleR(line.StartPoint, line.EndPoint, 0.0);
             UnitPoint unitPoint2 = HitUtil.LineEndpoint(unitPoint.XWhole, unitPoint.YWhole, num + (Math.PI / 2.0), 1.0, bool0: false);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(circle);
             _ = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, unitPoint.XWhole, unitPoint.YWhole, unitPoint2.XWhole, unitPoint2.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             UnitPoint unitPoint_ = (double_2 < double_4) ? new UnitPoint(double_, double_2) : new UnitPoint(double_3, double_4);
             double double_5 = ((line.StartPoint.YWhole > line.EndPoint.YWhole) ? line.StartPoint.YWhole : line.EndPoint.YWhole) + 1.0;
@@ -2546,6 +2596,8 @@ namespace SteelsCAM.CadCam
 
         public static double CircleCircleVerticalDistance(CircleParameter fixedCircle, CircleParameter movingCircle)
         {
+            ArgumentNullException.ThrowIfNull(fixedCircle);
+            ArgumentNullException.ThrowIfNull(movingCircle);
             return CircleCircleVerticalDistance(fixedCircle.CenterPoint, fixedCircle.Radius, movingCircle.CenterPoint, movingCircle.Radius);
         }
 
@@ -2657,6 +2709,8 @@ namespace SteelsCAM.CadCam
 
         public static IntersectionResult LineSegmentsIntersect(LineParameter line1, LineParameter line2, ref double ix, ref double iy)
         {
+            ArgumentNullException.ThrowIfNull(line1);
+            ArgumentNullException.ThrowIfNull(line2);
             return LineSegmentsIntersect(line1.StartPoint.XWhole, line1.StartPoint.YWhole, line1.EndPoint.XWhole, line1.EndPoint.YWhole, line2.StartPoint.XWhole, line2.StartPoint.YWhole, line2.EndPoint.XWhole, line2.EndPoint.YWhole, ref ix, ref iy);
         }
 
@@ -2674,6 +2728,7 @@ namespace SteelsCAM.CadCam
                         return 0;
                     }
                     return 2;
+                case IntersectionResult.Intersection:
                 default:
                     iP1 = new UnitPoint(ix, iy);
                     return 1;
@@ -2686,6 +2741,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(curve);
+            ArgumentNullException.ThrowIfNull(line);
             int num = CircleHelper.CircleLineIntersects(curve.CenterPoint.XWhole, curve.CenterPoint.YWhole, curve.Radius, line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -2721,6 +2778,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(arc);
+            ArgumentNullException.ThrowIfNull(line);
             int num = CircleHelper.CircleLineIntersects(arc.CenterPoint.XWhole, arc.CenterPoint.YWhole, arc.Radius, line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -2748,22 +2807,22 @@ namespace SteelsCAM.CadCam
 
         public static bool IsPointOnCurve(CurveParameter curve, UnitPoint point, double tolerance)
         {
+            ArgumentNullException.ThrowIfNull(curve);
             double angleToTest = ConversionHelper.RadiansToDegrees(LineHelper.LineAngleR(curve.CenterPoint, point, 0.0)).RoundToSmallPrecision();
             return IsAngleOnCurve(curve, angleToTest, tolerance);
         }
 
         public static bool IsAngleOnCurve(CurveParameter curve, double angleToTest, double tolerance)
         {
+            ArgumentNullException.ThrowIfNull(curve);
             double num = curve.StartAngle % 360.0;
             double num2 = curve.EndAngle % 360.0;
             angleToTest %= 360.0;
-            if (curve.Direction == CommonEnums.eArc3PDirection.kCCW)
-            {
-                return num > num2
+            return curve.Direction == CommonEnums.eArc3PDirection.kCCW
+                ? num > num2
                     ? (angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(360.0, tolerance)) || (angleToTest.GreaterOrEqualsInPrecision(0.0, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance))
-                    : angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance);
-            }
-            return curve.Direction == CommonEnums.eArc3PDirection.kCW && (num > num2
+                    : angleToTest.GreaterOrEqualsInPrecision(num, tolerance) && angleToTest.LessOrEqualsInPrecision(num2, tolerance)
+                : curve.Direction == CommonEnums.eArc3PDirection.kCW && (num > num2
                     ? angleToTest.LessOrEqualsInPrecision(num, tolerance) && angleToTest.GreaterOrEqualsInPrecision(num2, tolerance)
                     : (angleToTest.GreaterOrEqualsInPrecision(num2, tolerance) && angleToTest.LessOrEqualsInPrecision(360.0, tolerance)) || (angleToTest.GreaterOrEqualsInPrecision(0.0, tolerance) && angleToTest.LessOrEqualsInPrecision(num, tolerance)));
         }
@@ -2810,6 +2869,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(circle);
+            ArgumentNullException.ThrowIfNull(line);
             int num = CircleHelper.CircleLineIntersects(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, circle.Radius, line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole, ref double_, ref double_2, ref double_3, ref double_4);
             if (num == 0)
             {
@@ -2844,6 +2905,8 @@ namespace SteelsCAM.CadCam
             double double_2 = 0.0;
             double double_3 = 0.0;
             double double_4 = 0.0;
+            ArgumentNullException.ThrowIfNull(first);
+            ArgumentNullException.ThrowIfNull(second);
             int num2 = CircleHelper.CircleCirlceIntersects(first.CenterPoint.XWhole, first.CenterPoint.YWhole, first.Radius, second.CenterPoint.XWhole, second.CenterPoint.YWhole, second.Radius, ref double_, ref double_2, ref double_3, ref double_4);
             if (num2 < 1)
             {
@@ -2956,9 +3019,11 @@ namespace SteelsCAM.CadCam
             UnitPoint iP4 = UnitPoint.Empty;
             UnitPoint ciP3 = UnitPoint.Empty;
             UnitPoint ciP4 = UnitPoint.Empty;
+            ArgumentNullException.ThrowIfNull(first);
             CircleParameter circle = new(first.CenterPoint, first.Radius);
             _ = CircleLineIntersection(circle, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
             UnitPoint unitPoint_ = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;
+            ArgumentNullException.ThrowIfNull(second);
             CircleParameter circle2 = new(second.CenterPoint, second.Radius);
             _ = CircleLineIntersection(circle2, line, tolerance, ref iP3, ref iP4, ref ciP3, ref ciP4);
             UnitPoint unitPoint_2 = (PointHelper.Distance(unitPoint, iP3) < PointHelper.Distance(unitPoint, iP4)) ? iP3 : iP4;

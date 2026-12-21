@@ -96,6 +96,7 @@ namespace DXFLibrary
         public static PolyLine DxfPolyLineRead(Reader reader)
         {
             const string entity = "POLYLINE";
+            System.ArgumentNullException.ThrowIfNull(reader);
             int line = reader.FileLineNumber;
             PolyLine polyline = new(0) { ExtrusionZ = 1, Vertices = [] };
             while (!reader.IsStartElement())

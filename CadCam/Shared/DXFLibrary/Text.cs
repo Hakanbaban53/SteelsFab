@@ -214,7 +214,7 @@ namespace DXFLibrary
             short short_3 = 0;
             while (true)
             {
-                if (!Expressions.NumericRegex.IsMatch(reader0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader0.CurrentLineString)))
+                if (!Expressions.NumericRegex.IsMatch(reader0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader0.CurrentLineString, System.Globalization.CultureInfo.InvariantCulture)))
                 {
                     if (reader0.IsExtendedData())
                     {
@@ -259,7 +259,7 @@ namespace DXFLibrary
                         break;
                     case CommonEnums.eDXFCodes.COLOR62:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        short_ = Convert.ToInt16(reader0.CurrentLineString);
+                        short_ = Convert.ToInt16(reader0.CurrentLineString, System.Globalization.CultureInfo.InvariantCulture);
                         break;
                     case CommonEnums.eDXFCodes.STARTANGLE50:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -279,11 +279,11 @@ namespace DXFLibrary
                         break;
                     case CommonEnums.eDXFCodes.HZTEXTJUST72:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        short_2 = Convert.ToInt16(reader0.CurrentLineString);
+                        short_2 = Convert.ToInt16(reader0.CurrentLineString, System.Globalization.CultureInfo.InvariantCulture);
                         break;
                     case CommonEnums.eDXFCodes.VTTEXTJUST73:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        short_3 = Convert.ToInt16(reader0.CurrentLineString);
+                        short_3 = Convert.ToInt16(reader0.CurrentLineString, System.Globalization.CultureInfo.InvariantCulture);
                         break;
                     case CommonEnums.eDXFCodes.HANDLE5:
                     case CommonEnums.eDXFCodes.THICKNESS39:

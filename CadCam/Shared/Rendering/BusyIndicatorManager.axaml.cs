@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.Rendering
         private int progress;
         private string title = string.Empty;
         private string message = string.Empty;
-        private EventHandler cancelHandler;
+        private EventHandler? cancelHandler;
         private Point dragStart;
         private Vector originalOffset;
 
@@ -70,14 +70,14 @@ namespace SteelsCAM.CadCam.Rendering
             set => ElapsedTime.IsVisible = value;
         }
 
-        internal event EventHandler BusyChanged;
+        internal event EventHandler? BusyChanged;
 
         public event EventHandler OnCancel
         {
             add => Interlocked.Exchange(ref cancelHandler, value);
             remove
             {
-                EventHandler current = Volatile.Read(ref cancelHandler);
+                EventHandler? current = Volatile.Read(ref cancelHandler);
                 if (current == value)
                 {
                     _ = Interlocked.CompareExchange(ref cancelHandler, null, current);

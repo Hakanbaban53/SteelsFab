@@ -7,24 +7,24 @@ internal class Class775(Type type_1) : EnumConverter(type_1)
 {
     private readonly Type type_0 = type_1;
 
-    public override bool CanConvertTo(ITypeDescriptorContext context, Type destType)
+    public override bool CanConvertTo(ITypeDescriptorContext? context, Type? destType)
     {
         return destType == typeof(string);
     }
 
-    public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destType)
+    public override object ConvertTo(ITypeDescriptorContext? context, CultureInfo? culture, object? value, Type destType)
     {
-        FieldInfo field = type_0.GetField(Enum.GetName(type_0, value));
-        DescriptionAttribute descriptionAttribute = (DescriptionAttribute)Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute));
+        FieldInfo? field = type_0.GetField(Enum.GetName(type_0, value));
+        DescriptionAttribute? descriptionAttribute = (DescriptionAttribute?)Attribute.GetCustomAttribute(field, typeof(DescriptionAttribute));
         return descriptionAttribute != null ? descriptionAttribute.Description : (object?)value.ToString();
     }
 
-    public override bool CanConvertFrom(ITypeDescriptorContext context, Type srcType)
+    public override bool CanConvertFrom(ITypeDescriptorContext? context, Type srcType)
     {
         return srcType == typeof(string);
     }
 
-    public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+    public override object ConvertFrom(ITypeDescriptorContext? context, CultureInfo? culture, object value)
     {
         FieldInfo[] fields = type_0.GetFields();
         int num = 0;
@@ -34,7 +34,7 @@ internal class Class775(Type type_1) : EnumConverter(type_1)
             if (num < fields.Length)
             {
                 fieldInfo = fields[num];
-                DescriptionAttribute descriptionAttribute = (DescriptionAttribute)Attribute.GetCustomAttribute(fieldInfo, typeof(DescriptionAttribute));
+                DescriptionAttribute? descriptionAttribute = (DescriptionAttribute?)Attribute.GetCustomAttribute(fieldInfo, typeof(DescriptionAttribute));
                 if (descriptionAttribute != null && (string)value == descriptionAttribute.Description)
                 {
                     break;

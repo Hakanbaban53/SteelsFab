@@ -132,6 +132,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         }
                         break;
                     }
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
@@ -144,7 +150,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             UpdateControl(commandStatus);
             if (drawingObject != null)
             {
-                EllipseParameter ellipseParameter = drawingObject.ShapeParam as EllipseParameter;
+                EllipseParameter? ellipseParameter = drawingObject.ShapeParam as EllipseParameter;
                 ellipseParameter.YRadius = GetRadius(YRadius.Value);
                 ellipseParameter.XRadius = GetRadius(XRadius.Value);
             }
@@ -207,6 +213,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     CenterPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                     mousePoint = CenterPoint.Point;
                     break;
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             SelectAllText(GetFocusedElement());
             return mousePoint;
@@ -246,6 +258,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     method_0(true);
                     EnableDisableControls(false, txtCenterPointX, txtCenterPointY, txtYRadius);
                     SetFocus(txtXRadius);
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
         }

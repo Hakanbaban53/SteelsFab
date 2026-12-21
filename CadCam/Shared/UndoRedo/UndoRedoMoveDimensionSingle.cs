@@ -38,9 +38,9 @@ namespace SteelsCAM.CadCam.UndoRedo
             return true;
         }
 
-        private CompositeDimensionTool method_0(ICanvas icanvas_0)
+        private CompositeDimensionTool? method_0(ICanvas icanvas_0)
         {
-            return icanvas_0.DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().FirstOrDefault(dimensionToolV7_0 => _shapeId.Contains(dimensionToolV7_0.Id));
+            return icanvas_0.DataModel.DimensionLayer.Objects.OfType<CompositeDimensionTool>().FirstOrDefault(dimensionToolV7_0 => _shapeId.Contains(dimensionToolV7_0.Id, StringComparison.Ordinal));
         }
 
     }

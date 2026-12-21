@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam
 
         public InsertParameter(double x, double y, List<IDrawObject> insertObjects, bool moveObjects = true)
         {
-            Action<IDrawObject> action = null;
+            Action<IDrawObject>? action = null;
             StartX = x;
             StartY = y;
             InsertObjects = [];
@@ -37,6 +37,7 @@ namespace SteelsCAM.CadCam
             {
                 InsertObjects.Add(s.Clone());
             };
+            ArgumentNullException.ThrowIfNull(insertObjects);
             insertObjects.ForEach(action);
             UnitPoint offset = default;
             ref UnitPoint reference = ref offset;

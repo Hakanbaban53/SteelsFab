@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal void DrawSnapPoint(SnapPointType type, float x, float y)
         {
-            AvaloniaGeometry geometry = CanvasMarkerGeometry.GetSnapPoint(type);
+            AvaloniaGeometry geometry = global::SteelsCAM.CadCam.Shared.Core.CanvasMarkerGeometry.GetSnapPoint(type);
             if (geometry == null)
             {
                 return;
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.Rendering
                 SnapPointType.ExtensionSnapPoint => throw new NotImplementedException(),
                 _ => colors.SnapPointColor,
             };
-            DrawMarker(geometry, color, CanvasMarkerGeometry.IsSnapPointFilled(type), x, y);
+            DrawMarker(geometry, color, global::SteelsCAM.CadCam.Shared.Core.CanvasMarkerGeometry.IsSnapPointFilled(type), x, y);
         }
 
         internal void DrawMarker(AvaloniaGeometry geometry, Color color, bool fill, float x, float y)
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal void DrawGrid()
         {
-            DisplayColors colors = DisplayBrush?.DisplayColor;
+            DisplayColors? colors = DisplayBrush?.DisplayColor;
             if (colors == null || !colors.UsesScreenColors)
             {
                 return;

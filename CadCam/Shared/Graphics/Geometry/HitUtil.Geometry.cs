@@ -36,6 +36,7 @@ namespace SteelsCAM.CadCam
         public static CommonEnums.eRotationDirection GetDirection(UnitPoint[] unitPoint0)
         {
             double num = 0.0;
+            ArgumentNullException.ThrowIfNull(unitPoint0);
             int num2 = unitPoint0.Length;
             for (int i = 0; i < num2; i++)
             {

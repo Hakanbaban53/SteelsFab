@@ -3,7 +3,7 @@ using System.Numerics;
 using Avalonia;
 using Vector = Avalonia.Vector;
 
-namespace SteelsCAM.CadCam.Scene3D
+namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
 {
     internal readonly record struct ViewportProjection
     {

@@ -8,27 +8,6 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ShapesMatrix
     {
-        [CompilerGenerated]
-        private sealed class Class1913
-        {
-            private sealed class Class1914
-            {
-
-                public CloseShapeTool closeShapeTool_0;
-
-                public bool method_0(UnitPoint unitPoint_0)
-                {
-                    return !closeShapeTool_0.IsPointOn(unitPoint_0, bool0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0);
-                }
-            }
-
-            public IEnumerable<UnitPoint> ienumerable_0;
-
-            public bool method_0(CloseShapeTool closeShapeTool_0)
-            {
-                return ienumerable_0.Any(unitPoint_0 => !closeShapeTool_0.IsPointOn(unitPoint_0, bool0: false, 0.1) && closeShapeTool_0.IsPointInside(unitPoint_0));
-            }
-        }
 
         [field: CompilerGenerated]
         public List<ShapesMatrixEntry> ShapesMatrixEntries
@@ -97,7 +76,7 @@ namespace SteelsCAM.CadCam.Command
             TempHoles = [];
         }
 
-        public void AddShapesMatrixEntry(UnitPoint unitPoint0, List<string> list4, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string> list5 = null)
+        public void AddShapesMatrixEntry(UnitPoint unitPoint0, List<string> list4, CloseShapeTool closeShapeTool1, CAMShapeTool camshapeTool0, CommonCutType commonCutType0, List<string>? list5 = null)
         {
             ShapesMatrixEntries.Add(new ShapesMatrixEntry(unitPoint0, list4, closeShapeTool1, camshapeTool0, commonCutType0, list5));
         }
@@ -116,6 +95,7 @@ namespace SteelsCAM.CadCam.Command
 
         public bool IsIntersectWithEntries(CloseShapeTool closeShapeTool1)
         {
+            System.ArgumentNullException.ThrowIfNull(closeShapeTool1);
             UnitPoint[] ienumerable_ = [.. closeShapeTool1.CloseShapeParam.DrawingObjects.Select(idrawObject_0 =>
             {
                 if (idrawObject_0 is LineTool)

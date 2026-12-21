@@ -94,14 +94,14 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0(ICanvas icanvas_0, UnitPoint unitPoint_1)
         {
-            CamCanvas wPFCamCanvas = icanvas_0 as CamCanvas;
+            CamCanvas? wPFCamCanvas = icanvas_0 as CamCanvas;
             double hitWidth = wPFCamCanvas.CoOrdinateSys.GetHitWidth();
             ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1, bool_0: false);
             if (@class == null)
             {
                 return;
             }
-            CloseShapeTool closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
+            CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
             LeadPoint leadPoint = wPFCamCanvas.ToolPath.FindLeadPoint(closeShapeTool);
             if (leadPoint == null && closeShapeTool.IsOuterShape)
             {
@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private List<IDrawObject> method_6(ICanvas icanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_1, double double_1)
+        private List<IDrawObject>? method_6(ICanvas icanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_1, double double_1)
         {
             double num = double_1 / 2.0;
             int num2 = -1;
@@ -500,8 +500,8 @@ namespace SteelsCAM.CadCam.Command
             {
                 case CommonEnums.eShape.Curve:
                     {
-                        CurveParameter curveParameter = idrawObject_0.ShapeParam as CurveParameter;
-                        if (method_15(curveParameter.StartPoint, unitPoint_1, currentHitWidth))
+                        CurveParameter? curveParameter = idrawObject_0.ShapeParam as CurveParameter;
+                        if (Method15(curveParameter.StartPoint, unitPoint_1, currentHitWidth))
                         {
                             double arcSweepAngle = ArcHelper.GetArcSweepAngle(curveParameter.Radius, double_1);
                             double angle = curveParameter.StartAngle + arcSweepAngle;
@@ -527,8 +527,8 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Line:
                     {
-                        LineParameter lineParameter = idrawObject_0.ShapeParam as LineParameter;
-                        if (method_15(lineParameter.StartPoint, unitPoint_1, currentHitWidth))
+                        LineParameter? lineParameter = idrawObject_0.ShapeParam as LineParameter;
+                        if (Method15(lineParameter.StartPoint, unitPoint_1, currentHitWidth))
                         {
                             double num = LineHelper.LineAngleR(lineParameter.StartPoint, lineParameter.EndPoint, 0.0);
                             result = HitUtil.LineEndpointFloating(lineParameter.StartPoint, num, double_1, bool0: false);
@@ -542,8 +542,8 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Arc:
                     {
-                        ArcParameter arcParameter = idrawObject_0.ShapeParam as ArcParameter;
-                        if (method_15(arcParameter.StartPoint, unitPoint_1, currentHitWidth))
+                        ArcParameter? arcParameter = idrawObject_0.ShapeParam as ArcParameter;
+                        if (Method15(arcParameter.StartPoint, unitPoint_1, currentHitWidth))
                         {
                             double arcSweepAngle3 = ArcHelper.GetArcSweepAngle(arcParameter.Radius, double_1);
                             double num = ConversionHelper.DegressToRadians(arcSweepAngle3 + arcParameter.StartAngle);
@@ -559,16 +559,16 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.PolyLine:
                     {
-                        PolyLineParameter polyLineParameter = idrawObject_0.ShapeParam as PolyLineParameter;
+                        PolyLineParameter? polyLineParameter = idrawObject_0.ShapeParam as PolyLineParameter;
                         List<UnitPoint> polylinePoints = polyLineParameter.PolylinePoints;
                         for (int i = 0; i < polylinePoints.Count - 1; i++)
                         {
                             UnitPoint unitPoint_2 = polylinePoints[i];
                             UnitPoint unitPoint_3 = polylinePoints[i + 1];
                             double num;
-                            if (!method_15(unitPoint_2, unitPoint_1, currentHitWidth))
+                            if (!Method15(unitPoint_2, unitPoint_1, currentHitWidth))
                             {
-                                if (method_15(unitPoint_3, unitPoint_1, currentHitWidth))
+                                if (Method15(unitPoint_3, unitPoint_1, currentHitWidth))
                                 {
                                     num = LineHelper.LineAngleR(unitPoint_3, unitPoint_2, 0.0);
                                     result = HitUtil.LineEndpointFloating(unitPoint_3, num, double_1, bool0: false);
@@ -589,13 +589,13 @@ namespace SteelsCAM.CadCam.Command
         private List<IDrawObject> method_9(IDrawObject idrawObject_0, ref UnitPoint unitPoint_1)
         {
             List<IDrawObject> list = [];
-            IDrawObject drawObject = null;
-            IDrawObject drawObject2 = null;
+            IDrawObject? drawObject = null;
+            IDrawObject? drawObject2 = null;
             switch (idrawObject_0.ObjectType)
             {
                 case CommonEnums.eShape.Curve:
                     {
-                        CurveParameter curveParameter = idrawObject_0.ShapeParam as CurveParameter;
+                        CurveParameter? curveParameter = idrawObject_0.ShapeParam as CurveParameter;
                         double angle = LineHelper.LineAngle(curveParameter.CenterPoint, unitPoint_1);
                         unitPoint_1 = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, ConversionHelper.DegressToRadians(angle), curveParameter.Radius, bool0: false);
                         if (!method_14(unitPoint_1, curveParameter.StartPoint) && !method_14(unitPoint_1, curveParameter.EndPoint))
@@ -617,7 +617,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Line:
                     {
-                        LineParameter lineParameter = idrawObject_0.ShapeParam as LineParameter;
+                        LineParameter? lineParameter = idrawObject_0.ShapeParam as LineParameter;
                         UnitPoint startPoint = lineParameter.StartPoint;
                         UnitPoint endPoint = lineParameter.EndPoint;
                         unitPoint_1 = LineHelper.NearestPointOnLineShortExtended(startPoint.XWhole, startPoint.YWhole, endPoint.XWhole, endPoint.YWhole, unitPoint_1.XWhole, unitPoint_1.YWhole, bool0: false);
@@ -634,7 +634,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Circle:
                     {
-                        CircleParameter circleParameter = idrawObject_0.ShapeParam as CircleParameter;
+                        CircleParameter? circleParameter = idrawObject_0.ShapeParam as CircleParameter;
                         double num3 = LineHelper.LineAngle(circleParameter.CenterPoint, unitPoint_1);
                         double num4 = num3 + 180.0;
                         drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(circleParameter.CenterPoint, circleParameter.Radius, num3, num4));
@@ -643,7 +643,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Arc:
                     {
-                        ArcParameter arcParameter = idrawObject_0.ShapeParam as ArcParameter;
+                        ArcParameter? arcParameter = idrawObject_0.ShapeParam as ArcParameter;
                         double angle = LineHelper.LineAngle(arcParameter.CenterPoint, unitPoint_1);
                         unitPoint_1 = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(angle), arcParameter.Radius, bool0: false);
                         if (!method_14(unitPoint_1, arcParameter.StartPoint) && !method_14(unitPoint_1, arcParameter.EndPoint))
@@ -662,7 +662,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.PolyLine:
                     {
-                        PolyLineParameter polyLineParameter = idrawObject_0.ShapeParam as PolyLineParameter;
+                        PolyLineParameter? polyLineParameter = idrawObject_0.ShapeParam as PolyLineParameter;
                         List<UnitPoint> polylinePoints = polyLineParameter.PolylinePoints;
                         double num = CurrentCanvas.CoOrdinateSys.GetHitWidth();
                         if (num > 3.0)
@@ -727,7 +727,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 case CommonEnums.eShape.Curve:
                     {
-                        CurveParameter curveParameter = idrawObject_0.ShapeParam as CurveParameter;
+                        CurveParameter? curveParameter = idrawObject_0.ShapeParam as CurveParameter;
                         num = LineHelper.LineAngle(curveParameter.CenterPoint, unitPoint_1);
                         unitPoint_1 = HitUtil.LineEndpointFloating(curveParameter.CenterPoint, ConversionHelper.DegressToRadians(num), curveParameter.Radius, bool0: false);
                         if (!ArcHelper.IsPointOnCurve(curveParameter, unitPoint_1, 0.0))
@@ -740,7 +740,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Line:
                     {
-                        LineParameter lineParameter = idrawObject_0.ShapeParam as LineParameter;
+                        LineParameter? lineParameter = idrawObject_0.ShapeParam as LineParameter;
                         unitPoint_1 = LineHelper.NearestPointOnLine(lineParameter.StartPoint, lineParameter.EndPoint, unitPoint_1);
                         if (!LineHelper.IsFloatingPointInLine(lineParameter, unitPoint_1, 0.0001))
                         {
@@ -750,14 +750,14 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Circle:
                     {
-                        CircleParameter circleParameter = idrawObject_0.ShapeParam as CircleParameter;
+                        CircleParameter? circleParameter = idrawObject_0.ShapeParam as CircleParameter;
                         num = LineHelper.LineAngle(circleParameter.CenterPoint, unitPoint_1);
                         unitPoint_1 = HitUtil.LineEndpointFloating(circleParameter.CenterPoint, ConversionHelper.DegressToRadians(num), circleParameter.Radius, bool0: false);
                         break;
                     }
                 case CommonEnums.eShape.Arc:
                     {
-                        ArcParameter arcParameter = idrawObject_0.ShapeParam as ArcParameter;
+                        ArcParameter? arcParameter = idrawObject_0.ShapeParam as ArcParameter;
                         num = LineHelper.LineAngle(arcParameter.CenterPoint, unitPoint_1);
                         unitPoint_1 = HitUtil.LineEndpointFloating(arcParameter.CenterPoint, ConversionHelper.DegressToRadians(num), arcParameter.Radius, bool0: false);
                         if (!ArcHelper.IsPointOnArc(arcParameter, unitPoint_1, 0.0))
@@ -770,7 +770,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.PolyLine:
                     {
-                        PolyLineParameter polyLineParameter = idrawObject_0.ShapeParam as PolyLineParameter;
+                        PolyLineParameter? polyLineParameter = idrawObject_0.ShapeParam as PolyLineParameter;
                         List<UnitPoint> polylinePoints = polyLineParameter.PolylinePoints;
                         for (int i = 0; i < polylinePoints.Count - 1; i++)
                         {
@@ -803,7 +803,7 @@ namespace SteelsCAM.CadCam.Command
                     return (idrawObject_0.ShapeParam as LineParameter).Length;
                 case CommonEnums.eShape.Circle:
                     {
-                        CircleParameter circleParameter = idrawObject_0.ShapeParam as CircleParameter;
+                        CircleParameter? circleParameter = idrawObject_0.ShapeParam as CircleParameter;
                         return Math.PI * 2.0 * circleParameter.Radius;
                     }
                 case CommonEnums.eShape.Arc:
@@ -812,7 +812,7 @@ namespace SteelsCAM.CadCam.Command
                     return 0.0;
                 case CommonEnums.eShape.PolyLine:
                     {
-                        List<LineTool> source = PolylineHelper.DividePolyLineToLines(idrawObject_0 as PolyLineTool);
+                        List<LineTool> source = PolylineHelper.DividePolyLineToLines((PolyLineTool)idrawObject_0);
                         return source.Sum(lineTool_1 => lineTool_1.LineParam.Length);
                     }
             }
@@ -824,7 +824,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 UnitPoint[] unitPoint_0 = idrawObject_0.GetPolylinePoints(isAllPoints: false);
                 UnitPoint[] polylinePoints = list_0[1].GetPolylinePoints(isAllPoints: false);
-                if (polylinePoints.Any(unitPoint_1 => method_15(unitPoint_1, unitPoint_0.First(), 0.009) || method_15(unitPoint_1, unitPoint_0.Last(), 0.009)))
+                if (polylinePoints.Any(unitPoint_1 => Method15(unitPoint_1, unitPoint_0.First(), 0.009) || Method15(unitPoint_1, unitPoint_0.Last(), 0.009)))
                 {
                     list_0.Reverse();
                 }
@@ -856,10 +856,10 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_14(UnitPoint unitPoint_1, UnitPoint unitPoint_2)
         {
-            return method_15(unitPoint_1, unitPoint_2, double_0);
+            return Method15(unitPoint_1, unitPoint_2, double_0);
         }
 
-        private static bool method_15(UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1)
+        private static bool Method15(UnitPoint unitPoint_1, UnitPoint unitPoint_2, double double_1)
         {
             return unitPoint_1.IsConnected(unitPoint_2, double_1);
         }

@@ -905,7 +905,7 @@ namespace SteelsCAM.CadCam
         public static void SetAllSheetStockDetails()
         {
             string text = ApplicationExtensions.SheetStockHoldingDirectory();
-            List<string> list = [.. Directory.GetFiles(text, string.Format("*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
+            List<string> list = [.. Directory.GetFiles(text, string.Format(System.Globalization.CultureInfo.CurrentCulture, "*{0}", ".SSH".ToLower(System.Globalization.CultureInfo.CurrentCulture)))];
             foreach (string item in list)
             {
                 SheetStockDetails sheetStockDetails = SerializationHelper.ProtoDeserialize<SheetStockDetails>(item);
@@ -914,7 +914,7 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
                 Console.Write(sheetStockDetails.SheetFilePath);
-                string directoryName = Path.GetDirectoryName(sheetStockDetails.SheetFilePath);
+                string? directoryName = Path.GetDirectoryName(sheetStockDetails.SheetFilePath);
                 if (!string.IsNullOrEmpty(directoryName) && !string.Equals(text, directoryName, StringComparison.OrdinalIgnoreCase))
                 {
                     string fileName = Path.GetFileName(sheetStockDetails.SheetFilePath);
@@ -939,6 +939,9 @@ namespace SteelsCAM.CadCam
                     break;
                 case CommonEnums.eApplicationMode.CAD:
                     GetConfiguration().ActivateMeasurementContext();
+                    break;
+                case CommonEnums.eApplicationMode.PipeCad:
+                default:
                     break;
             }
             return GetConfiguration();
@@ -978,6 +981,8 @@ namespace SteelsCAM.CadCam
 
         public static void CopyOld(Configuration source, Configuration destination)
         {
+            ArgumentNullException.ThrowIfNull(destination);
+            ArgumentNullException.ThrowIfNull(source);
             destination.AcquiredSnapPointColor = source.AcquiredSnapPointColor;
             destination.AllowLeadOutsideSheet = source.AllowLeadOutsideSheet;
             destination.AlternativeLeadSettings = source.AlternativeLeadSettings;
@@ -1063,7 +1068,7 @@ namespace SteelsCAM.CadCam
             destination.SheetBottomMargin = source.SheetBottomMargin;
             destination.SheetHeight = source.SheetHeight;
             destination.SheetLeftMargin = source.SheetLeftMargin;
-            SheetPosition = SheetPosition;
+            destination.SheetPosition = source.SheetPosition;
             destination.SheetRightMargin = source.SheetRightMargin;
             destination.SheetTopMargin = source.SheetTopMargin;
             destination.SheetWidth = source.SheetWidth;
@@ -1271,6 +1276,8 @@ namespace SteelsCAM.CadCam
                     break;
                 case ConfigurationType.CAD:
                     break;
+                default:
+                    break;
             }
         }
 
@@ -1335,6 +1342,8 @@ namespace SteelsCAM.CadCam
                     }
                 case CommonEnums.eApplicationMode.CAD:
                 case CommonEnums.eApplicationMode.PipeCad:
+                    break;
+                default:
                     break;
             }
         }
@@ -1502,6 +1511,7 @@ namespace SteelsCAM.CadCam
             {
                 if (!isCreateConfiguration && !isSimulationApp)
                 {
+                    ArgumentNullException.ThrowIfNull(conf);
                     conf.IsMute = GetConfiguration().IsMute;
                 }
                 ConfigurationOverrides.Save(ConfigurationFileName, conf, CreateApplicationDefaults());
@@ -1574,7 +1584,7 @@ namespace SteelsCAM.CadCam
             }
             if (!DoNotUseMicroJointThicknessFromDatabase)
             {
-                MicroJointLength = new MaterialThickness().GetMicroJointThicknessValueByThicknessIdAndTypeId(
+                MicroJointLength = MaterialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(
                     MaterialTypeId, MaterialThicknessId);
             }
         }
@@ -1590,7 +1600,7 @@ namespace SteelsCAM.CadCam
         private void SetLeadCuttingOffset(double cuttingOffset)
         {
             mLeadCuttingOffset = cuttingOffset.EqualsInPrecision4(0.0)
-                ? new MaterialThickness().GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble()
+                ? MaterialThickness.GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble()
                 : cuttingOffset;
         }
 

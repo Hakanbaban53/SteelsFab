@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            List<EndPointsInfo> list = [new EndPointsInfo(BezierCurveParam.StartPoint, BezierCurveParam.EndPoint, CommonEnums.eShape.BezierCurve)];
+            List<EndPointsInfo> list = [new EndPointsInfo(BezierCurveParam.StartPoint, BezierCurveParam.EndPoint)];
             return list;
         }
 
@@ -63,12 +63,14 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return HitUtil.IsPointOnBezierCurve(BezierCurveParam.StartPoint, BezierCurveParam.ControlPoint1, BezierCurveParam.ControlPoint2, BezierCurveParam.EndPoint, point, canvas.CoOrdinateSys.GetHitWidth());
         }
 
         public override int IsHitPoint(ICanvas canvas, UnitPoint pointToCheck)
         {
             PointToEdit = -1;
+            ArgumentNullException.ThrowIfNull(canvas);
             if (CircleHelper.PointInPoint(BezierCurveParam.StartPoint, pointToCheck, canvas.CoOrdinateSys.GetHitWidth()))
             {
                 PointToEdit = 0;

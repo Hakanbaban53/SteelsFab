@@ -91,7 +91,8 @@ namespace SteelsCAM.CadCam.Command
             ShapesMatrixEntry shapesMatrixEntry_0 = this;
             AllotedCenterPoint = unitPoint1;
             AssociatedCamShape = camshapeTool1;
-            CloseShapeTool closeShapeTool = closeShapeTool1.Clone() as CloseShapeTool;
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
+            CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool1.Clone();
             closeShapeTool.Id = closeShapeTool1.Id;
             for (int i = 0; i < closeShapeTool1.CloseShapeParam.DrawingObjects.Count; i++)
             {
@@ -111,6 +112,7 @@ namespace SteelsCAM.CadCam.Command
             }
             list = [.. list.Where(idrawObject_0 => !ReflectedLineIds.Contains(idrawObject_0.Id))];
             AllEdges = [.. list.Select(idrawObject_0 => new Edge(idrawObject_0))];
+            ArgumentNullException.ThrowIfNull(camshapeTool1);
             CommonDrawObjs.AddRange(camshapeTool1.CAMShapeParam.CommonCutObjects);
             CommonCutType = commonCutType1;
         }

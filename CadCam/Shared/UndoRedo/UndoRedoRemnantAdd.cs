@@ -16,9 +16,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            if (canvas is CamCanvas)
+            if (canvas is CamCanvas wPFCamCanvas)
             {
-                CamCanvas wPFCamCanvas = canvas as CamCanvas;
                 if (wPFCamCanvas.RemnantShapes.IsNullOrEmpty())
                 {
                     return false;
@@ -37,9 +36,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            if (canvas is CamCanvas)
+            if (canvas is CamCanvas wPFCamCanvas)
             {
-                CamCanvas wPFCamCanvas = canvas as CamCanvas;
                 if (wPFCamCanvas.RemnantShapes == null)
                 {
                     return false;

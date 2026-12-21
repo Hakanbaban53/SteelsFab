@@ -22,13 +22,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IDrawObject targetShape = newLeadPointInput0.TargetShape;
             Configuration configuration = newLeadPointInput0.Configuration;
             CamShape = targetCamShape;
-            CloseShapeTool closeShapeTool = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Clone() as CloseShapeTool;
+            CloseShapeTool closeShapeTool = (CloseShapeTool)targetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Clone();
             closeShapeTool.Id = targetCamShape.CAMShapeParam.ClosedShapeOuterLayer.Id;
             CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(targetCamShape.CAMShapeParam.CommonCutObjects);
             closeShapeTool2.Id = targetShape.Id;
             DrawObjects = [targetShape.Clone()];
             OriginalDrawObject = targetShape;
-            if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? smethod_24(this, closeShapeTool) : smethod_26(this, closeShapeTool)))
+            if (!((configuration.CommonCutStrategy != CommonEnums.CommonCutType.Type2) ? smethod_24(this, closeShapeTool) : Smethod26(this, closeShapeTool)))
             {
                 throw new LeadPointFailedException();
             }
@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool_0.Clone();
             closeShapeTool.Id = closeShapeTool_0.Id;
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-            List<UnitPoint> list = null;
+            List<UnitPoint>? list = null;
             if (drawObject.ShapeParam is PolyLineParameter)
             {
                 list = ((PolyLineParameter)drawObject.ShapeParam).PolylinePoints;
@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 list = [.. ((LineParameter)drawObject.ShapeParam).Points];
             }
-            LineParameter lineParameter = null;
+            LineParameter? lineParameter = null;
             for (int i = 0; i < list.Count - 1; i++)
             {
                 lineParameter = new LineParameter(list[i], list[i + 1]);
@@ -80,13 +80,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter curveParameter = drawObject2.ShapeParam as CurveParameter;
+                            CurveParameter? curveParameter = drawObject2.ShapeParam as CurveParameter;
                             flag = startPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter lineParameter2 = drawObject2.ShapeParam as LineParameter;
+                            LineParameter? lineParameter2 = drawObject2.ShapeParam as LineParameter;
                             flag = startPoint.EqualsInPrecision(lineParameter2.StartPoint, 0.001);
                             break;
                         }
@@ -108,13 +108,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter curveParameter2 = drawObject3.ShapeParam as CurveParameter;
+                            CurveParameter? curveParameter2 = drawObject3.ShapeParam as CurveParameter;
                             flag2 = endPoint.EqualsInPrecision(curveParameter2.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter lineParameter3 = drawObject3.ShapeParam as LineParameter;
+                            LineParameter? lineParameter3 = drawObject3.ShapeParam as LineParameter;
                             flag2 = endPoint.EqualsInPrecision(lineParameter3.StartPoint, 0.001);
                             break;
                         }
@@ -177,8 +177,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 UnitPoint unitPoint_ = list2[0].ShapeParam.Points.First();
                 IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
                 list2.Insert(0, drawObject4);
-                bool flag3 = smethod_25(drawObject4.ShapeParam.Points[0], list2);
-                bool flag4 = smethod_25(drawObject4.ShapeParam.Points.Last(), list2);
+                bool flag3 = Smethod25(drawObject4.ShapeParam.Points[0], list2);
+                bool flag4 = Smethod25(drawObject4.ShapeParam.Points.Last(), list2);
                 if (flag3 && !flag4)
                 {
                     leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points.Last();
@@ -207,7 +207,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        private static bool smethod_25(UnitPoint unitPoint_0, List<IDrawObject> list_0)
+        private static bool Smethod25(UnitPoint unitPoint_0, List<IDrawObject> list_0)
         {
             bool result = false;
             foreach (IDrawObject item in list_0)
@@ -216,13 +216,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter curveParameter = item.ShapeParam as CurveParameter;
+                            CurveParameter? curveParameter = item.ShapeParam as CurveParameter;
                             result = unitPoint_0.EqualsInPrecision(curveParameter.StartPoint, 0.001 * CommonConstants.MMScan);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter lineParameter = item.ShapeParam as LineParameter;
+                            LineParameter? lineParameter = item.ShapeParam as LineParameter;
                             result = unitPoint_0.EqualsInPrecision(lineParameter.StartPoint, 0.001 * CommonConstants.MMScan);
                             break;
                         }
@@ -231,7 +231,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return result;
         }
 
-        private static bool smethod_26(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
+        private static bool Smethod26(LeadPoint leadPoint_0, CloseShapeTool closeShapeTool_0)
         {
             IDrawObject drawObject = leadPoint_0.DrawObjects.First();
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
@@ -246,7 +246,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CloseShapeTool closeShapeTool = (CloseShapeTool)closeShapeTool_0.Clone();
             closeShapeTool.Id = closeShapeTool_0.Id;
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
-            List<UnitPoint> list = null;
+            List<UnitPoint>? list = null;
             if (drawObject.ShapeParam is PolyLineParameter)
             {
                 list = ((PolyLineParameter)drawObject.ShapeParam).PolylinePoints;
@@ -255,7 +255,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 list = [.. ((LineParameter)drawObject.ShapeParam).Points];
             }
-            LineParameter lineParameter = null;
+            LineParameter? lineParameter = null;
             for (int i = 0; i < list.Count - 1; i++)
             {
                 lineParameter = new LineParameter(list[i], list[i + 1]);
@@ -271,13 +271,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter curveParameter = drawObject2.ShapeParam as CurveParameter;
+                            CurveParameter? curveParameter = drawObject2.ShapeParam as CurveParameter;
                             flag = startPoint.EqualsInPrecision(curveParameter.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter lineParameter2 = drawObject2.ShapeParam as LineParameter;
+                            LineParameter? lineParameter2 = drawObject2.ShapeParam as LineParameter;
                             flag = startPoint.EqualsInPrecision(lineParameter2.StartPoint, 0.001);
                             break;
                         }
@@ -299,13 +299,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     case CommonEnums.eShape.Curve:
                         {
-                            CurveParameter curveParameter2 = drawObject3.ShapeParam as CurveParameter;
+                            CurveParameter? curveParameter2 = drawObject3.ShapeParam as CurveParameter;
                             flag2 = endPoint.EqualsInPrecision(curveParameter2.StartPoint, 0.001);
                             break;
                         }
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter lineParameter3 = drawObject3.ShapeParam as LineParameter;
+                            LineParameter? lineParameter3 = drawObject3.ShapeParam as LineParameter;
                             flag2 = endPoint.EqualsInPrecision(lineParameter3.StartPoint, 0.001);
                             break;
                         }
@@ -354,8 +354,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 UnitPoint unitPoint_ = list2[0].ShapeParam.Points.First();
                 IDrawObject drawObject4 = (!unitPoint_.EqualsInPrecision(lineParameter.EndPoint, 0.001)) ? ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineParameter.EndPoint, lineParameter.StartPoint)) : ShapeFactory.CreateShape(CommonEnums.eShape.Line, lineParameter);
                 list2.Insert(0, drawObject4);
-                bool flag3 = smethod_25(drawObject4.ShapeParam.Points[0], list2);
-                bool flag4 = smethod_25(drawObject4.ShapeParam.Points.Last(), list2);
+                bool flag3 = Smethod25(drawObject4.ShapeParam.Points[0], list2);
+                bool flag4 = Smethod25(drawObject4.ShapeParam.Points.Last(), list2);
                 if (flag3 && !flag4)
                 {
                     leadPoint_0.LiPointOnShape = drawObject4.ShapeParam.Points.Last();

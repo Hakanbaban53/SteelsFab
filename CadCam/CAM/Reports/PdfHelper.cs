@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam
     {
         static PdfHelper()
         {
-            GlobalFontSettings.FontResolver = new PdfReportFontResolver();
+            GlobalFontSettings.FontResolver = new global::SteelsCAM.CadCam.CAM.Reports.PdfReportFontResolver();
         }
 
         private static string GetReportLogo(string path)
@@ -288,13 +288,14 @@ namespace SteelsCAM.CadCam
 
         public static bool SavePdfSheetBySheet(string string5, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0, bool bool0, Func<int, string> func3)
         {
+            ArgumentNullException.ThrowIfNull(nestingReport0);
             if (nestingReport0.Content.IsNullOrEmpty())
             {
                 return false;
             }
             try
             {
-                string directoryName = Path.GetDirectoryName(string5);
+                string? directoryName = Path.GetDirectoryName(string5);
                 string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string5);
                 int num = nestingReport0.Content.Select(nestingReportSheet_0 => nestingReportSheet_0.EssiFileName).Distinct().Count();
                 bool flag = num == 1;
@@ -333,10 +334,10 @@ namespace SteelsCAM.CadCam
                         }
                         empty = Path.Combine(directoryName, fileNameWithoutExtension2 + ".pdf");
                     }
-                    smethod_2(nestingReportHeader, nestingReportSheet, section_);
+                    Smethod2(nestingReportHeader, nestingReportSheet, section_);
                     smethod_6(nestingReportSheet, pdfExportSettings0, section_);
-                    smethod_1(section_);
-                    smethod_11(!pdfExportSettings0.SavePdfSeparately, section_);
+                    Smethod1(section_);
+                    Smethod11(!pdfExportSettings0.SavePdfSeparately, section_);
                     PdfDocumentRenderer pdfDocumentRenderer = new()
                     {
                         Document = document
@@ -348,7 +349,7 @@ namespace SteelsCAM.CadCam
                 if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
                 {
                     Document document2 = new();
-                    smethod_10(nestingReport0, nestingReport0.Headers.First().LogoPath, document2, pdfExportSettings0);
+                    Smethod10(nestingReport0, nestingReport0.Headers.First().LogoPath, document2, pdfExportSettings0);
                     PdfDocumentRenderer pdfDocumentRenderer3 = new()
                     {
                         Document = document2
@@ -413,6 +414,7 @@ namespace SteelsCAM.CadCam
 
         public static bool CreateSheetPlan(string string5, NestingReport nestingReport0, PdfExportSettings pdfExportSettings0)
         {
+            ArgumentNullException.ThrowIfNull(nestingReport0);
             if (nestingReport0.Content.IsNullOrEmpty())
             {
                 return false;
@@ -422,22 +424,22 @@ namespace SteelsCAM.CadCam
                 Document document = new();
                 if (pdfExportSettings0.ShowTotalCutList || pdfExportSettings0.ShowTotalJobList)
                 {
-                    smethod_10(nestingReport0, nestingReport0.Headers.IsNullOrEmpty() ? string.Empty : nestingReport0.Headers.First().LogoPath, document, pdfExportSettings0);
+                    Smethod10(nestingReport0, nestingReport0.Headers.IsNullOrEmpty() ? string.Empty : nestingReport0.Headers.First().LogoPath, document, pdfExportSettings0);
                 }
                 for (int i = 0; i < nestingReport0.Content.Count; i++)
                 {
                     Section section = document.AddSection();
                     nestingReport0.Headers[i].FileName = nestingReport0.Content[i].EssiFileName;
-                    smethod_1(section);
-                    smethod_2(nestingReport0.Headers[i], nestingReport0.Content[i], section);
+                    Smethod1(section);
+                    Smethod2(nestingReport0.Headers[i], nestingReport0.Content[i], section);
                     smethod_6(nestingReport0.Content[i], pdfExportSettings0, section);
                     if (i == 0 && !pdfExportSettings0.ShowTotalCutList && !pdfExportSettings0.ShowTotalJobList)
                     {
-                        smethod_11(pdfExportSettings0.SavePdfSeparately, section);
+                        Smethod11(pdfExportSettings0.SavePdfSeparately, section);
                         continue;
                     }
                     section.PageSetup.DifferentFirstPageHeaderFooter = false;
-                    smethod_13(section);
+                    Smethod13(section);
                 }
                 smethod_9(nestingReport0, nestingReport0.Headers.First().LogoPath, document, pdfExportSettings0);
                 PdfDocumentRenderer pdfDocumentRenderer = new()
@@ -477,7 +479,7 @@ namespace SteelsCAM.CadCam
             return true;
         }
 
-        private static void smethod_1(Section section_0)
+        private static void Smethod1(Section section_0)
         {
             section_0.PageSetup.PageFormat = PageFormat.A4;
             section_0.PageSetup.TopMargin = "2.3mm";
@@ -487,7 +489,7 @@ namespace SteelsCAM.CadCam
             section_0.PageSetup.BottomMargin = "14mm";
         }
 
-        private static void smethod_2(NestingReportHeader nestingReportHeader_0, NestingReportSheet nestingReportSheet_0, Section section_0)
+        private static void Smethod2(NestingReportHeader nestingReportHeader_0, NestingReportSheet nestingReportSheet_0, Section section_0)
         {
             Table table = section_0.AddTable();
             _ = table.AddColumn("105mm");
@@ -500,7 +502,7 @@ namespace SteelsCAM.CadCam
             Image image = paragraph.AddImage(GetReportLogo(nestingReportHeader_0.LogoPath));
             image.Height = "13mm";
             Cell cell2 = table.Rows[0].Cells[1];
-            smethod_21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
+            Smethod21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
             cell2.Format.Alignment = ParagraphAlignment.Right;
             cell2.Format.Borders.DistanceFromTop = 1;
             Table table2 = section_0.AddTable();
@@ -519,40 +521,40 @@ namespace SteelsCAM.CadCam
             _ = table2.AddColumn(59);
             Row row = table2.AddRow();
             row.Height = 13;
-            smethod_19(smethod_14("CUSTOMER_NAME"), row.Cells[0], bool_0: true);
+            Smethod19(Smethod14("CUSTOMER_NAME"), row.Cells[0], bool_0: true);
             Cell cell3 = row.Cells[1];
-            smethod_17(nestingReportHeader_0.CustomerName, cell3);
+            Smethod17(nestingReportHeader_0.CustomerName, cell3);
             cell3.MergeRight = 2;
-            smethod_19(smethod_14("MACHINE_TYPE"), row.Cells[4], bool_0: true);
-            smethod_17(nestingReportHeader_0.MachineName, row.Cells[5]);
-            smethod_19(smethod_14("FILE_NAME"), row.Cells[6], bool_0: true);
+            Smethod19(Smethod14("MACHINE_TYPE"), row.Cells[4], bool_0: true);
+            Smethod17(nestingReportHeader_0.MachineName, row.Cells[5]);
+            Smethod19(Smethod14("FILE_NAME"), row.Cells[6], bool_0: true);
             Cell cell4 = row.Cells[7];
-            smethod_17(nestingReportHeader_0.FileName, cell4);
+            Smethod17(nestingReportHeader_0.FileName, cell4);
             cell4.MergeRight = 2;
             Row row2 = table2.AddRow();
             row2.Height = 13;
-            smethod_19(smethod_14("SHEET_SIZE"), row2.Cells[0], bool_0: true);
-            smethod_17(ReportHelper.AppendUnit((nestingReportHeader_0.SheetWidth.ToString("#.##").Replace(" ", "") + "X" + nestingReportHeader_0.SheetHeight.ToString("#.##")).Replace(" ", "")), row2.Cells[1]);
-            smethod_19(smethod_14("REPEAT_SHEET_NO"), row2.Cells[2], bool_0: true);
-            smethod_17(Convert.ToString(nestingReportHeader_0.Repeats), row2.Cells[3]);
-            smethod_19(ReportHelper.AppendUnitV2(smethod_14("THICKNESS")), row2.Cells[4], bool_0: true);
-            smethod_17(nestingReportHeader_0.SheetThickness, row2.Cells[5]);
-            smethod_19(smethod_14("AMPERAGE"), row2.Cells[6], bool_0: true);
-            smethod_17(nestingReportHeader_0.SheetAmperage, row2.Cells[7]);
-            smethod_19(smethod_14("MATERIAL"), row2.Cells[8], bool_0: true);
-            smethod_17(nestingReportHeader_0.SheetMaterial, row2.Cells[9]);
+            Smethod19(Smethod14("SHEET_SIZE"), row2.Cells[0], bool_0: true);
+            Smethod17(ReportHelper.AppendUnit((nestingReportHeader_0.SheetWidth.ToString("#.##", CultureInfo.CurrentCulture).Replace(" ", "") + "X" + nestingReportHeader_0.SheetHeight.ToString("#.##", CultureInfo.CurrentCulture)).Replace(" ", "", StringComparison.Ordinal)), row2.Cells[1]);
+            Smethod19(Smethod14("REPEAT_SHEET_NO"), row2.Cells[2], bool_0: true);
+            Smethod17(Convert.ToString(nestingReportHeader_0.Repeats, CultureInfo.CurrentCulture), row2.Cells[3]);
+            Smethod19(ReportHelper.AppendUnitV2(Smethod14("THICKNESS")), row2.Cells[4], bool_0: true);
+            Smethod17(nestingReportHeader_0.SheetThickness, row2.Cells[5]);
+            Smethod19(Smethod14("AMPERAGE"), row2.Cells[6], bool_0: true);
+            Smethod17(nestingReportHeader_0.SheetAmperage, row2.Cells[7]);
+            Smethod19(Smethod14("MATERIAL"), row2.Cells[8], bool_0: true);
+            Smethod17(nestingReportHeader_0.SheetMaterial, row2.Cells[9]);
             Row row3 = table2.AddRow();
             row3.Height = 13;
-            smethod_19(smethod_14("LEFT_EDGE"), row3.Cells[0], bool_0: true);
-            smethod_17(ReportHelper.AppendUnit(nestingReportSheet_0.LeftMargin.ToString()), row3.Cells[1]);
-            smethod_19(smethod_14("RIGHT_EDGE"), row3.Cells[2], bool_0: true);
-            smethod_17(ReportHelper.AppendUnit(nestingReportSheet_0.RightMargin.ToString()), row3.Cells[3]);
-            smethod_19(smethod_14("BOTTOM_EDGE"), row3.Cells[4], bool_0: true);
-            smethod_17(ReportHelper.AppendUnit(nestingReportSheet_0.BottomMargin.ToString()), row3.Cells[5]);
-            smethod_19(smethod_14("TOP_EDGE"), row3.Cells[6], bool_0: true);
-            smethod_17(ReportHelper.AppendUnit(nestingReportSheet_0.TopMargin.ToString()), row3.Cells[7]);
-            smethod_19(smethod_14("PART_SPACING"), row3.Cells[8], bool_0: true);
-            smethod_17(ReportHelper.AppendUnit(nestingReportSheet_0.DistanceBetweenShapes.ToString()), row3.Cells[9]);
+            Smethod19(Smethod14("LEFT_EDGE"), row3.Cells[0], bool_0: true);
+            Smethod17(ReportHelper.AppendUnit(nestingReportSheet_0.LeftMargin.ToString(CultureInfo.CurrentCulture)), row3.Cells[1]);
+            Smethod19(Smethod14("RIGHT_EDGE"), row3.Cells[2], bool_0: true);
+            Smethod17(ReportHelper.AppendUnit(nestingReportSheet_0.RightMargin.ToString(CultureInfo.CurrentCulture)), row3.Cells[3]);
+            Smethod19(Smethod14("BOTTOM_EDGE"), row3.Cells[4], bool_0: true);
+            Smethod17(ReportHelper.AppendUnit(nestingReportSheet_0.BottomMargin.ToString(CultureInfo.CurrentCulture)), row3.Cells[5]);
+            Smethod19(Smethod14("TOP_EDGE"), row3.Cells[6], bool_0: true);
+            Smethod17(ReportHelper.AppendUnit(nestingReportSheet_0.TopMargin.ToString(CultureInfo.CurrentCulture)), row3.Cells[7]);
+            Smethod19(Smethod14("PART_SPACING"), row3.Cells[8], bool_0: true);
+            Smethod17(ReportHelper.AppendUnit(nestingReportSheet_0.DistanceBetweenShapes.ToString(CultureInfo.CurrentCulture)), row3.Cells[9]);
         }
 
         private static Table smethod_3(Section section_0)
@@ -585,7 +587,7 @@ namespace SteelsCAM.CadCam
             return table;
         }
 
-        private static void smethod_5(Section section_0, Unit unit_0)
+        private static void Smethod5(Section section_0, Unit unit_0)
         {
             TextFrame textFrame = section_0.AddTextFrame();
             textFrame.Height = unit_0;
@@ -593,7 +595,7 @@ namespace SteelsCAM.CadCam
 
         private static void smethod_6(NestingReportSheet nestingReportSheet_0, PdfExportSettings pdfExportSettings_0, Section section_0)
         {
-            smethod_5(section_0, 10);
+            Smethod5(section_0, 10);
             Table table = section_0.AddTable();
             table.LeftPadding = 0;
             _ = table.AddColumn("206mm");
@@ -606,7 +608,7 @@ namespace SteelsCAM.CadCam
             paragraph.Format.Alignment = ParagraphAlignment.Left;
             Image image = paragraph.AddImage(nestingReportSheet_0.Nesting);
             image.Width = "206mm";
-            smethod_5(section_0, 8);
+            Smethod5(section_0, 8);
             _ = new Dictionary<string, string>();
             _ = Math.Round(nestingReportSheet_0.SheetWeight, 4);
             _ = nestingReportSheet_0.TotalPartsWeight;
@@ -615,8 +617,8 @@ namespace SteelsCAM.CadCam
             DisplayTimeDetails displayTimeDetails = new(nestingReportSheet_0.PiercingTime, nestingReportSheet_0.LeadInLeadOutTime, timeSpan_, nestingReportSheet_0.RapidTraversingTime, nestingReportSheet_0.ExtraTime.LoopsCuttingTime, nestingReportSheet_0.ExtraTime.MicroJointCuttingTime, nestingReportSheet_0.ExtraTime.CommonConsiderLinesCuttingTime, nestingReportSheet_0.MarkingTime);
             int num = 10;
             int num2 = 10;
-            smethod_5(section_0, 2);
-            smethod_5(section_0, 2);
+            Smethod5(section_0, 2);
+            Smethod5(section_0, 2);
             if (pdfExportSettings_0.ShowPartCuttingTime.Value)
             {
                 Table table2 = smethod_3(section_0);
@@ -626,12 +628,12 @@ namespace SteelsCAM.CadCam
                 row2.Cells[2].Format.LeftIndent = "1mm";
                 row2.Cells[4].Format.LeftIndent = "1mm";
                 row2.Cells[6].Format.LeftIndent = "1mm";
-                smethod_22(string.Format("{0} {1}", smethod_14("PART_CUTTING_TIME"), "="), row2.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalPartCuttingTime, bool0: false), row2.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_PIERCING"), "="), row2.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(nestingReportSheet_0.PiercingNo.ToString(), row2.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("PART_CUTTING_TIME"), "="), row2.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalPartCuttingTime, bool0: false), row2.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_PIERCING"), "="), row2.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(nestingReportSheet_0.PiercingNo.ToString(CultureInfo.CurrentCulture), row2.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             }
-            smethod_5(section_0, 2);
+            Smethod5(section_0, 2);
             double num3 = nestingReportSheet_0.TotalPartsWeight.Round(2);
             double num4 = nestingReportSheet_0.TotalWasteWeight.Round(2);
             double num5 = num3;
@@ -650,11 +652,11 @@ namespace SteelsCAM.CadCam
             row3.Cells[2].Format.LeftIndent = "1mm";
             row3.Cells[4].Format.LeftIndent = "1mm";
             row3.Cells[6].Format.LeftIndent = "1mm";
-            smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_PIERCING_TIME"), "="), row3.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-            smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, bool0: false), row3.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-            smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("TOTAL_PARTS_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), row3.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-            smethod_22(string.Format("{0} (% {1})", num5.ToString("0.00"), num9.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row3.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-            smethod_5(section_0, 2);
+            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_PIERCING_TIME"), "="), row3.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+            Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalPiercingTime, bool0: false), row3.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Smethod14("TOTAL_PARTS_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), row3.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", num5.ToString("0.00", CultureInfo.CurrentCulture), num9.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row3.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+            Smethod5(section_0, 2);
             if (pdfExportSettings_0.ShowLeadInOutCuttingTime.Value)
             {
                 Table table4 = smethod_3(section_0);
@@ -664,12 +666,12 @@ namespace SteelsCAM.CadCam
                 row4.Cells[2].Format.LeftIndent = "1mm";
                 row4.Cells[4].Format.LeftIndent = "1mm";
                 row4.Cells[6].Format.LeftIndent = "1mm";
-                smethod_22(string.Format("{0} {1}", smethod_14("LEAD_IN_OUT_TIME"), "="), row4.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, bool0: false), row4.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("REUSABLE"), nestingReportSheet_0.MeasurementUnit), "="), row4.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(string.Format("{0} (% {1})", num7.ToString("0.00"), num10.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("LEAD_IN_OUT_TIME"), "="), row4.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalLeadInOutTime, bool0: false), row4.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Smethod14("REUSABLE"), nestingReportSheet_0.MeasurementUnit), "="), row4.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", num7.ToString("0.00", CultureInfo.CurrentCulture), num10.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             }
-            smethod_5(section_0, 2);
+            Smethod5(section_0, 2);
             if (pdfExportSettings_0.ShowRapidTraverseTime.Value)
             {
                 Table table5 = smethod_3(section_0);
@@ -679,12 +681,12 @@ namespace SteelsCAM.CadCam
                 row5.Cells[2].Format.LeftIndent = "1mm";
                 row5.Cells[4].Format.LeftIndent = "1mm";
                 row5.Cells[6].Format.LeftIndent = "1mm";
-                smethod_22(string.Format("{0} {1}", smethod_14("RAPID_TRAVERSE_TIME"), "="), row5.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, bool0: false), row5.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("SCRAP"), nestingReportSheet_0.MeasurementUnit), "="), row5.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(string.Format("{0} (% {1})", num6.ToString("0.00"), num11.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("RAPID_TRAVERSE_TIME"), "="), row5.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalRapidTraverseTime, bool0: false), row5.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Smethod14("SCRAP"), nestingReportSheet_0.MeasurementUnit), "="), row5.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", num6.ToString("0.00", CultureInfo.CurrentCulture), num11.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             }
-            smethod_5(section_0, 2);
+            Smethod5(section_0, 2);
             Table table6 = section_0.AddTable();
             table6.LeftPadding = 0;
             table6.TopPadding = 0;
@@ -711,31 +713,31 @@ namespace SteelsCAM.CadCam
                 row7.Cells[0].Format.LeftIndent = "1mm";
                 row7.Cells[1].Format.LeftIndent = "1mm";
                 row7.Cells[3].Format.LeftIndent = "1mm";
-                smethod_22(smethod_14("LOOPS"), row7.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalLoopsCuttingTime, bool0: false), row7.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(Smethod14("LOOPS"), row7.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalLoopsCuttingTime, bool0: false), row7.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                 Row row8 = table7.AddRow();
                 row8.Height = num2;
                 row8.Cells[0].Format.LeftIndent = "1mm";
                 row8.Cells[1].Format.LeftIndent = "1mm";
                 row8.Cells[3].Format.LeftIndent = "1mm";
-                smethod_22(smethod_14("MICROJOINT"), row8.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalMicroJointCuttingTime, bool0: false), row8.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(Smethod14("MICROJOINT"), row8.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalMicroJointCuttingTime, bool0: false), row8.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                 Row row9 = table7.AddRow();
                 row9.Height = num2;
                 row9.Cells[0].Format.LeftIndent = "1mm";
                 row9.Cells[1].Format.LeftIndent = "1mm";
                 row9.Cells[3].Format.LeftIndent = "1mm";
-                smethod_22(smethod_14("COMMON_LINES"), row9.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalCommoncutLinesCuttingTime, bool0: false), row9.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(Smethod14("COMMON_LINES"), row9.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalCommoncutLinesCuttingTime, bool0: false), row9.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                 Row row10 = table7.AddRow();
                 row10.Height = num2;
                 row10.Cells[0].Format.LeftIndent = "1mm";
                 row10.Cells[1].Format.LeftIndent = "1mm";
                 row10.Cells[3].Format.LeftIndent = "1mm";
-                smethod_22(smethod_14("MARKING"), row10.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalMarkingTime, bool0: false), row10.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(Smethod14("MARKING"), row10.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalMarkingTime, bool0: false), row10.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                 row7.Cells[0].MergeDown = 3;
-                smethod_24(string.Format("{0} =", smethod_14("EXTRA_CUTTING_TIME")), row7.Cells[0], Colors.Black, ParagraphAlignment.Center, VerticalAlignment.Center, 50, row7.Cells[0].Column.Width, color_2, bool_0: true);
+                smethod_24(string.Format(CultureInfo.CurrentCulture, "{0} =", Smethod14("EXTRA_CUTTING_TIME")), row7.Cells[0], Colors.Black, ParagraphAlignment.Center, VerticalAlignment.Center, 50, row7.Cells[0].Column.Width, color_2, bool_0: true);
             }
             else
             {
@@ -753,8 +755,8 @@ namespace SteelsCAM.CadCam
                 row11.Height = num2;
                 row11.Cells[0].Format.LeftIndent = "1mm";
                 row11.Cells[2].Format.LeftIndent = "1mm";
-                smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_CUTTING_TIME"), "="), row11.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false), row11.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_CUTTING_TIME"), "="), row11.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false), row11.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             }
             TextFrame textFrame3 = row6.Cells[2].AddTextFrame();
             textFrame3.Height = row6.Cells[2].Row.Height;
@@ -765,8 +767,8 @@ namespace SteelsCAM.CadCam
             _ = table9.AddColumn("40mm");
             Row row12 = table9.AddRow();
             row12.Height = num2;
-            smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("TOTAL_SHEET_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), row12.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-            smethod_22(num8.ToString("0.00"), row12.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Smethod14("TOTAL_SHEET_WEIGHT"), nestingReportSheet_0.MeasurementUnit), "="), row12.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+            Smethod22(num8.ToString("0.00", CultureInfo.CurrentCulture), row12.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             Table table10 = textFrame3.AddTable();
             table10.Rows.HeightRule = RowHeightRule.Exactly;
             _ = table10.AddColumn("40mm");
@@ -774,16 +776,16 @@ namespace SteelsCAM.CadCam
             _ = table10.AddColumn("40mm");
             Row row13 = table10.AddRow();
             row13.Height = 2;
-            smethod_22($"{string.Empty}", row13.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-            smethod_22(string.Empty, row13.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+            Smethod22($"{string.Empty}", row13.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+            Smethod22(string.Empty, row13.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
             Table table11 = textFrame3.AddTable();
             _ = table11.AddColumn("40mm");
             _ = table11.AddColumn(text);
             _ = table11.AddColumn("40mm");
             Row row14 = table11.AddRow();
             row14.Height = num2;
-            smethod_22(string.Format("{0} ({1}) {2}", smethod_14("CUTTING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit.ToString().ToLowerInvariant(), "="), row14.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-            smethod_22(nestingReportSheet_0.CuttingLength.ToString("0.00"), row14.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} ({1}) {2}", Smethod14("CUTTING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit.ToString().ToLowerInvariant(), "="), row14.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+            Smethod22(nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture), row14.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             Table table12 = textFrame3.AddTable();
             table12.Rows.HeightRule = RowHeightRule.Exactly;
             _ = table12.AddColumn("40mm");
@@ -791,19 +793,19 @@ namespace SteelsCAM.CadCam
             _ = table12.AddColumn("40mm");
             Row row15 = table12.AddRow();
             row15.Height = 2;
-            smethod_22($"{string.Empty}", row15.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-            smethod_22(string.Empty, row15.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+            Smethod22($"{string.Empty}", row15.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+            Smethod22(string.Empty, row15.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
             Table table13 = textFrame3.AddTable();
             _ = table13.AddColumn("40mm");
             _ = table13.AddColumn(text);
             _ = table13.AddColumn("40mm");
             Row row16 = table13.AddRow();
             row16.Height = num2;
-            smethod_22(string.Format("{0} ({1}) {2}", smethod_14("MARKING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit.ToString().ToLowerInvariant(), "="), row16.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-            smethod_22(nestingReportSheet_0.MarkingCuttingLength.ToString("0.00"), row16.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+            Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} ({1}) {2}", Smethod14("MARKING_PATH_LENGTH"), Configuration.GetConfiguration().MeasurementUnit.ToString().ToLowerInvariant(), "="), row16.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+            Smethod22(nestingReportSheet_0.MarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture), row16.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             if (pdfExportSettings_0.ShowExtraCutting)
             {
-                smethod_5(section_0, 2);
+                Smethod5(section_0, 2);
                 Table table14 = smethod_3(section_0);
                 Row row17 = table14.AddRow();
                 row17.Height = num2;
@@ -811,13 +813,13 @@ namespace SteelsCAM.CadCam
                 row17.Cells[2].Format.LeftIndent = "1mm";
                 row17.Cells[4].Format.LeftIndent = "1mm";
                 row17.Cells[6].Format.LeftIndent = "1mm";
-                smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_CUTTING_TIME"), "="), row17.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                smethod_22(ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false), row17.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_CUTTING_TIME"), "="), row17.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                Smethod22(ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false), row17.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
             }
-            smethod_5(section_0, 2);
-            smethod_5(section_0, 10);
-            smethod_5(section_0, 10);
-            smethod_5(section_0, 10);
+            Smethod5(section_0, 2);
+            Smethod5(section_0, 10);
+            Smethod5(section_0, 10);
+            Smethod5(section_0, 10);
             Table table15 = section_0.AddTable();
             table15.LeftPadding = 0;
             _ = table15.AddColumn("35");
@@ -832,16 +834,16 @@ namespace SteelsCAM.CadCam
             _ = table15.AddColumn("65");
             Row row18 = table15.AddRow();
             row18.Height = 13;
-            smethod_20(smethod_14("PART_NO"), bool_0: true, 5, row18.Cells[0], Colors.Black, color_1, bool_1: true);
-            smethod_21(smethod_14("PART_NAME"), row18.Cells[1], Colors.Black, color_1, bool_0: true);
+            Smethod20(Smethod14("PART_NO"), bool_0: true, 5, row18.Cells[0], Colors.Black, color_1, bool_1: true);
+            Smethod21(Smethod14("PART_NAME"), row18.Cells[1], Colors.Black, color_1, bool_0: true);
             row18.Cells[1].MergeRight = 1;
-            smethod_21(smethod_14("PART_SIZE"), row18.Cells[3], Colors.Black, color_1, bool_0: true);
-            smethod_21(ReportHelper.AppendWeightV2(smethod_14("PART_WEIGHT"), nestingReportSheet_0.MeasurementUnit), row18.Cells[4], Colors.Black, color_1, bool_0: true);
-            smethod_21(smethod_14("PART_CUTTING_TIME"), row18.Cells[5], Colors.Black, color_1, bool_0: true);
-            smethod_21(smethod_14("QNTY"), row18.Cells[6], Colors.Black, color_1, bool_0: true);
-            smethod_21(ReportHelper.AppendUnitV2(smethod_14("PART_PERIMETER")), row18.Cells[7], Colors.Black, color_1, bool_0: true);
-            smethod_21(smethod_14("PART_NOTE"), row18.Cells[8], Colors.Black, color_1, bool_0: true);
-            smethod_21(smethod_14("PART_NOTE_1"), row18.Cells[9], Colors.Black, color_1, bool_0: true);
+            Smethod21(Smethod14("PART_SIZE"), row18.Cells[3], Colors.Black, color_1, bool_0: true);
+            Smethod21(ReportHelper.AppendWeightV2(Smethod14("PART_WEIGHT"), nestingReportSheet_0.MeasurementUnit), row18.Cells[4], Colors.Black, color_1, bool_0: true);
+            Smethod21(Smethod14("PART_CUTTING_TIME"), row18.Cells[5], Colors.Black, color_1, bool_0: true);
+            Smethod21(Smethod14("QNTY"), row18.Cells[6], Colors.Black, color_1, bool_0: true);
+            Smethod21(ReportHelper.AppendUnitV2(Smethod14("PART_PERIMETER")), row18.Cells[7], Colors.Black, color_1, bool_0: true);
+            Smethod21(Smethod14("PART_NOTE"), row18.Cells[8], Colors.Black, color_1, bool_0: true);
+            Smethod21(Smethod14("PART_NOTE_1"), row18.Cells[9], Colors.Black, color_1, bool_0: true);
             if (pdfExportSettings_0.ShowPartBarcodeCode)
             {
                 nestingReportSheet_0.BarcodeImgFilePaths = [];
@@ -850,8 +852,8 @@ namespace SteelsCAM.CadCam
             {
                 string name = nestingReportSheet_0.Parts[i].Name;
                 Row row19 = table15.AddRow();
-                smethod_17((i + 1).ToString(), row19.Cells[0]);
-                smethod_25(name, nestingReportSheet_0.ShapesImgFilePaths[i], 17, row19.Cells[1], row19.Cells[2]);
+                Smethod17((i + 1).ToString(CultureInfo.CurrentCulture), row19.Cells[0]);
+                Smethod25(name, nestingReportSheet_0.ShapesImgFilePaths[i], 17, row19.Cells[1], row19.Cells[2]);
                 row19.Cells[1].Borders.Bottom.Color = Colors.Black;
                 row19.Cells[1].Borders.Bottom.Width = float_0;
                 if (pdfExportSettings_0.ShowPartBarcodeCode && Utils.IsStringASCII(name))
@@ -871,50 +873,50 @@ namespace SteelsCAM.CadCam
                     row20.Cells[5].MergeRight = 2;
                     string text2 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
                     BarcodeHelper.GenerateBarcode((name.Length > 15) ? name[..15] : name, text2);
-                    smethod_26(text2, 18, row20.Cells[5]);
+                    Smethod26(text2, 18, row20.Cells[5]);
                     nestingReportSheet_0.BarcodeImgFilePaths.Add(text2);
                 }
                 row19.Cells[2].Borders.Left.Color = Colors.White;
-                string text3 = nestingReportSheet_0.Parts[i].Width.ToString(".##") + "X" + nestingReportSheet_0.Parts[i].Height.ToString(".##");
+                string text3 = nestingReportSheet_0.Parts[i].Width.ToString(".##", CultureInfo.CurrentCulture) + "X" + nestingReportSheet_0.Parts[i].Height.ToString(".##", CultureInfo.CurrentCulture);
                 if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
                 {
                     text3 = nestingReportSheet_0.Parts[i].Width.Round() + "X" + nestingReportSheet_0.Parts[i].Height.Round();
                 }
                 text3 = text3 + Environment.NewLine + nestingReportSheet_0.Parts[i].StrCirlceDiameters;
-                smethod_17(text3, row19.Cells[3]);
-                smethod_17(nestingReportSheet_0.Parts[i].NetWeight.ToString("0.000"), row19.Cells[4]);
-                smethod_17(ReportHelper.AppendTime(nestingReportSheet_0.Parts[i].CuttingTime), row19.Cells[5]);
-                smethod_17(nestingReportSheet_0.Parts[i].Quantity.ToString(), row19.Cells[6]);
-                smethod_17(nestingReportSheet_0.Parts[i].Perimeter.ToString("0.00"), row19.Cells[7]);
-                smethod_18(nestingReportSheet_0.Parts[i].Note, bool_0: true, 15, row19.Cells[8]);
-                smethod_18(nestingReportSheet_0.Parts[i].Note1, bool_0: true, 15, row19.Cells[9]);
+                Smethod17(text3, row19.Cells[3]);
+                Smethod17(nestingReportSheet_0.Parts[i].NetWeight.ToString("0.000", CultureInfo.CurrentCulture), row19.Cells[4]);
+                Smethod17(ReportHelper.AppendTime(nestingReportSheet_0.Parts[i].CuttingTime), row19.Cells[5]);
+                Smethod17(nestingReportSheet_0.Parts[i].Quantity.ToString(CultureInfo.CurrentCulture), row19.Cells[6]);
+                Smethod17(nestingReportSheet_0.Parts[i].Perimeter.ToString("0.00", CultureInfo.CurrentCulture), row19.Cells[7]);
+                Smethod18(nestingReportSheet_0.Parts[i].Note, bool_0: true, 15, row19.Cells[8]);
+                Smethod18(nestingReportSheet_0.Parts[i].Note1, bool_0: true, 15, row19.Cells[9]);
             }
             _ = pdfExportSettings_0.ShowExtraCutting;
             Row row21 = table15.AddRow();
             row21.Height = 20;
-            smethod_19(smethod_14("TOTAL"), row21.Cells[0], bool_0: true);
-            smethod_19("", row21.Cells[1], bool_0: true);
+            Smethod19(Smethod14("TOTAL"), row21.Cells[0], bool_0: true);
+            Smethod19("", row21.Cells[1], bool_0: true);
             row21.Cells[1].Borders.Right.Color = color_0;
-            smethod_19("", row21.Cells[2], bool_0: true);
-            smethod_19("", row21.Cells[3], bool_0: true);
-            smethod_19(nestingReportSheet_0.TotalPartsWeight.ToString("0.000"), row21.Cells[4], bool_0: true);
-            smethod_19(ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false), row21.Cells[5], bool_0: true);
-            smethod_19("", row21.Cells[6], bool_0: true);
-            smethod_19(nestingReportSheet_0.CuttingLength.ToString("0.00"), row21.Cells[7], bool_0: true);
-            smethod_19("", row21.Cells[8], bool_0: true);
-            smethod_19("", row21.Cells[9], bool_0: true);
+            Smethod19("", row21.Cells[2], bool_0: true);
+            Smethod19("", row21.Cells[3], bool_0: true);
+            Smethod19(nestingReportSheet_0.TotalPartsWeight.ToString("0.000", CultureInfo.CurrentCulture), row21.Cells[4], bool_0: true);
+            Smethod19(ReportHelper.AppendTime(displayTimeDetails.TotalCuttingTime, bool0: false), row21.Cells[5], bool_0: true);
+            Smethod19("", row21.Cells[6], bool_0: true);
+            Smethod19(nestingReportSheet_0.CuttingLength.ToString("0.00", CultureInfo.CurrentCulture), row21.Cells[7], bool_0: true);
+            Smethod19("", row21.Cells[8], bool_0: true);
+            Smethod19("", row21.Cells[9], bool_0: true);
             if (pdfExportSettings_0.ShowCuttingCost && nestingReportSheet_0.TotalCuttingCost.Round(2) > 0.0)
             {
-                smethod_5(section_0, 2);
+                Smethod5(section_0, 2);
                 Table table16 = section_0.AddTable();
                 table16.LeftPadding = 1;
                 _ = table16.AddColumn("370");
                 _ = table16.AddColumn("150");
                 _ = table16.AddColumn("65");
-                string arg = smethod_14("CUTTING_COST");
-                string arg2 = smethod_14("METAL_COST");
-                string arg3 = smethod_14("SCRAP_METAL_COST");
-                string arg4 = smethod_14("TOTAL_COST");
+                string arg = Smethod14("CUTTING_COST");
+                string arg2 = Smethod14("METAL_COST");
+                string arg3 = Smethod14("SCRAP_METAL_COST");
+                string arg4 = Smethod14("TOTAL_COST");
                 string name2 = Thread.CurrentThread.CurrentUICulture.Name;
                 Thread.CurrentThread.CurrentUICulture = new CultureInfo(nestingReportSheet_0.CurrencyCulture);
                 Thread.CurrentThread.CurrentUICulture.NumberFormat.CurrencyDecimalSeparator = ".";
@@ -923,34 +925,34 @@ namespace SteelsCAM.CadCam
                 row22.Height = num;
                 row22.Cells[1].Format.LeftIndent = "1mm";
                 row22.Cells[2].Format.LeftIndent = "1mm";
-                smethod_22(string.Format("{0} {1}", arg, "="), row22.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_1, bool_0: true);
-                smethod_22(nestingReportSheet_0.CuttingCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture), row22.Cells[2], Colors.Black, ParagraphAlignment.Right, VerticalAlignment.Center, color_1, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", arg, "="), row22.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_1, bool_0: true);
+                Smethod22(nestingReportSheet_0.CuttingCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture), row22.Cells[2], Colors.Black, ParagraphAlignment.Right, VerticalAlignment.Center, color_1, bool_0: true);
                 Row row23 = table16.AddRow();
                 row23.Height = num;
                 row23.Cells[1].Format.LeftIndent = "1mm";
                 row23.Cells[2].Format.LeftIndent = "1mm";
-                smethod_22(string.Format("{0} {1}", arg2, "="), row23.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_1, bool_0: true);
-                smethod_22(nestingReportSheet_0.MetalCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture), row23.Cells[2], Colors.Black, ParagraphAlignment.Right, VerticalAlignment.Center, color_1, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", arg2, "="), row23.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_1, bool_0: true);
+                Smethod22(nestingReportSheet_0.MetalCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture), row23.Cells[2], Colors.Black, ParagraphAlignment.Right, VerticalAlignment.Center, color_1, bool_0: true);
                 Row row24 = table16.AddRow();
                 row24.Height = num;
                 row24.Cells[1].Format.LeftIndent = "1mm";
                 row24.Cells[2].Format.LeftIndent = "1mm";
-                smethod_22(string.Format("{0} {1}", arg3, "="), row24.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_1, bool_0: true);
-                smethod_22(nestingReportSheet_0.ScrapMetalCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture), row24.Cells[2], Colors.Black, ParagraphAlignment.Right, VerticalAlignment.Center, color_1, bool_0: true);
+                Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", arg3, "="), row24.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_1, bool_0: true);
+                Smethod22(nestingReportSheet_0.ScrapMetalCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture), row24.Cells[2], Colors.Black, ParagraphAlignment.Right, VerticalAlignment.Center, color_1, bool_0: true);
                 if (pdfExportSettings_0.ShowTotalCutList)
                 {
                     Row row25 = table16.AddRow();
                     row25.Height = num;
                     row25.Cells[1].Format.LeftIndent = "1mm";
                     row25.Cells[2].Format.LeftIndent = "1mm";
-                    smethod_22(string.Format("{0} {1}", arg4, "="), row25.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_1, bool_0: true);
-                    smethod_22(nestingReportSheet_0.TotalCuttingCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture), row25.Cells[2], Colors.Black, ParagraphAlignment.Right, VerticalAlignment.Center, color_1, bool_0: true);
+                    Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", arg4, "="), row25.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_1, bool_0: true);
+                    Smethod22(nestingReportSheet_0.TotalCuttingCost.Round(2).ToString("C", Thread.CurrentThread.CurrentUICulture), row25.Cells[2], Colors.Black, ParagraphAlignment.Right, VerticalAlignment.Center, color_1, bool_0: true);
                 }
                 Thread.CurrentThread.CurrentUICulture = new CultureInfo(name2);
             }
         }
 
-        private static Table smethod_8()
+        private static Table Smethod8()
         {
             Table table = new();
             _ = table.AddColumn("35");
@@ -966,14 +968,14 @@ namespace SteelsCAM.CadCam
             cell2.VerticalAlignment = VerticalAlignment.Top;
             cell2.Borders.Color = Colors.White;
             cell2.Borders.Width = float_0;
-            string string_ = smethod_14("PART_NOTE") + ":";
-            string string_2 = smethod_14("PAGE_NOTE");
-            smethod_22(string_, cell, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, bool_0: true, 10.0);
-            smethod_22(string_2, cell2, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, bool_0: false, 10.0);
+            string string_ = Smethod14("PART_NOTE") + ":";
+            string string_2 = Smethod14("PAGE_NOTE");
+            Smethod22(string_, cell, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, bool_0: true, 10.0);
+            Smethod22(string_2, cell2, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White, bool_0: false, 10.0);
             Row row2 = table.AddRow();
             row2.Height = 13;
             Cell cell_ = row2.Cells[2];
-            smethod_23(cell_, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White);
+            Smethod23(cell_, Colors.White, ParagraphAlignment.Justify, VerticalAlignment.Top, Colors.White);
             return table;
         }
 
@@ -982,6 +984,7 @@ namespace SteelsCAM.CadCam
             int num = 0;
             while (true)
             {
+                ArgumentNullException.ThrowIfNull(nestingReport0);
                 if (num < nestingReport0.Content.Count)
                 {
                     NestingReportSheet nestingReportSheet = nestingReport0.Content[num];
@@ -1004,7 +1007,7 @@ namespace SteelsCAM.CadCam
                 return;
             }
             Section section = document_0.AddSection();
-            smethod_1(section);
+            Smethod1(section);
             Table table = section.AddTable();
             _ = table.AddColumn("52mm");
             _ = table.AddColumn("53mm");
@@ -1017,10 +1020,10 @@ namespace SteelsCAM.CadCam
             Image image = paragraph.AddImage(GetReportLogo(string_5));
             image.Height = "13mm";
             Cell cell2 = row.Cells[1];
-            smethod_21(smethod_14("Bevel_Operation_Report"), cell2, Colors.White);
+            Smethod21(Smethod14("Bevel_Operation_Report"), cell2, Colors.White);
             cell2.Format.Alignment = ParagraphAlignment.Left;
             Cell cell3 = row.Cells[2];
-            smethod_21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell3, Colors.White);
+            Smethod21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell3, Colors.White);
             cell3.Format.Alignment = ParagraphAlignment.Right;
             cell3.Format.Borders.DistanceFromTop = 1;
             Table table2 = section.AddTable();
@@ -1031,10 +1034,10 @@ namespace SteelsCAM.CadCam
             _ = table2.AddColumn("420");
             Row row2 = table2.AddRow();
             row2.Height = 13;
-            smethod_20(smethod_14("PART_NO"), bool_0: true, 5, row2.Cells[0], Colors.Black, color_1, bool_1: true);
-            smethod_21(smethod_14("PART_NAME"), row2.Cells[1], Colors.Black, color_1, bool_0: true);
+            Smethod20(Smethod14("PART_NO"), bool_0: true, 5, row2.Cells[0], Colors.Black, color_1, bool_1: true);
+            Smethod21(Smethod14("PART_NAME"), row2.Cells[1], Colors.Black, color_1, bool_0: true);
             row2.Cells[1].MergeRight = 1;
-            smethod_21(smethod_14("PART_NOTE"), row2.Cells[3], Colors.Black, color_1, bool_0: true);
+            Smethod21(Smethod14("PART_NOTE"), row2.Cells[3], Colors.Black, color_1, bool_0: true);
             int num = 0;
             for (int i = 0; i < nestingReport_0.Content.Count; i++)
             {
@@ -1055,8 +1058,8 @@ namespace SteelsCAM.CadCam
                         PartInfo partInfo = bevelSummary[j].BevelParts[k];
                         num++;
                         Row row3 = table2.AddRow();
-                        smethod_17(num.ToString(), row3.Cells[0]);
-                        smethod_25(partInfo.Name, partInfo.ShapesImgFilePath, 17, row3.Cells[1], row3.Cells[2]);
+                        Smethod17(num.ToString(CultureInfo.CurrentCulture), row3.Cells[0]);
+                        Smethod25(partInfo.Name, partInfo.ShapesImgFilePath, 17, row3.Cells[1], row3.Cells[2]);
                         row3.Cells[1].Borders.Bottom.Color = Colors.Black;
                         row3.Cells[1].Borders.Bottom.Width = float_0;
                         string string_6 = $"{partInfo.Note}";
@@ -1067,7 +1070,7 @@ namespace SteelsCAM.CadCam
                         ParagraphFormat format = row3.Cells[3].Format;
                         Unit rightIndent = row3.Cells[3].Format.LeftIndent = 2;
                         format.RightIndent = rightIndent;
-                        smethod_22(string_6, row3.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center);
+                        Smethod22(string_6, row3.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center);
                         row3.Cells[2].Borders.Left.Color = Colors.White;
                     }
                 }
@@ -1075,27 +1078,27 @@ namespace SteelsCAM.CadCam
             if (!pdfExportSettings_0.SavePdfSeparately)
             {
                 section.PageSetup.DifferentFirstPageHeaderFooter = false;
-                smethod_13(section);
+                Smethod13(section);
                 return;
             }
-            smethod_11(pdfExportSettings_0.SavePdfSeparately, section);
+            Smethod11(pdfExportSettings_0.SavePdfSeparately, section);
             if (!pdfExportSettings_0.SavePdfSeparately)
             {
                 section.PageSetup.DifferentFirstPageHeaderFooter = false;
-                smethod_13(section);
+                Smethod13(section);
             }
             else
             {
-                smethod_11(pdfExportSettings_0.SavePdfSeparately, section);
+                Smethod11(pdfExportSettings_0.SavePdfSeparately, section);
             }
         }
 
-        private static void smethod_10(NestingReport nestingReport_0, string string_5, Document document_0, PdfExportSettings pdfExportSettings_0)
+        private static void Smethod10(NestingReport nestingReport_0, string string_5, Document document_0, PdfExportSettings pdfExportSettings_0)
         {
             Configuration configuration = Configuration.GetConfiguration();
             int num = 10;
             Section section = document_0.AddSection();
-            smethod_1(section);
+            Smethod1(section);
             Table table = section.AddTable();
             _ = table.AddColumn("52mm");
             _ = table.AddColumn("53mm");
@@ -1108,7 +1111,7 @@ namespace SteelsCAM.CadCam
             Image image = paragraph.AddImage(GetReportLogo(string_5));
             image.Height = "13mm";
             Cell cell2 = row.Cells[2];
-            smethod_21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
+            Smethod21(DateTime.Now.ToString(string_3, Thread.CurrentThread.CurrentUICulture), cell2, Colors.White);
             cell2.Format.Alignment = ParagraphAlignment.Right;
             cell2.Format.Borders.DistanceFromTop = 1;
             if (pdfExportSettings_0.ShowTotalJobList)
@@ -1117,17 +1120,17 @@ namespace SteelsCAM.CadCam
                 if (jobSummary != null)
                 {
                     Cell cell3 = row.Cells[1];
-                    smethod_21(smethod_14("TOTAL_JOB_LIST"), cell3, Colors.White);
+                    Smethod21(Smethod14("TOTAL_JOB_LIST"), cell3, Colors.White);
                     cell3.Format.Alignment = ParagraphAlignment.Right;
-                    smethod_5(section, 2);
+                    Smethod5(section, 2);
                     Table table2 = smethod_3(section);
                     Row row2 = table2.AddRow();
                     row2.Height = num;
                     row2.Cells[0].Format.LeftIndent = "1mm";
                     row2.Cells[2].Format.LeftIndent = "1mm";
-                    smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_USED_SHEET"), "="), row2.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                    smethod_22(jobSummary.TotalUsedSheets.ToString(), row2.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                    smethod_5(section, 2);
+                    Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_USED_SHEET"), "="), row2.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                    Smethod22(jobSummary.TotalUsedSheets.ToString(CultureInfo.CurrentCulture), row2.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                    Smethod5(section, 2);
                     if (pdfExportSettings_0.ShowPartCuttingTime.Value)
                     {
                         Table table3 = smethod_4(section);
@@ -1137,12 +1140,12 @@ namespace SteelsCAM.CadCam
                         row3.Cells[2].Format.LeftIndent = "1mm";
                         row3.Cells[4].Format.LeftIndent = "1mm";
                         row3.Cells[6].Format.LeftIndent = "1mm";
-                        smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), smethod_14("PART_CUTTING_TIME"), "="), row3.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalPartCuttingTime, bool0: false), row3.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                        smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_PIERCING_QTY"), "="), row3.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(jobSummary.TotalSheetsPiericing.ToString(), row3.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Smethod14("TOTAL"), Smethod14("PART_CUTTING_TIME"), "="), row3.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalPartCuttingTime, bool0: false), row3.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_PIERCING_QTY"), "="), row3.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(jobSummary.TotalSheetsPiericing.ToString(CultureInfo.CurrentCulture), row3.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     }
-                    smethod_5(section, 2);
+                    Smethod5(section, 2);
                     double num2 = jobSummary.TotalPartsWeight / jobSummary.TotalSheetsWeight;
                     double num3 = jobSummary.TotalReusableSheetsWeight / jobSummary.TotalSheetsWeight;
                     double num4 = jobSummary.TotalWasteSheetsWeight / jobSummary.TotalSheetsWeight;
@@ -1155,11 +1158,11 @@ namespace SteelsCAM.CadCam
                     row4.Cells[2].Format.LeftIndent = "1mm";
                     row4.Cells[4].Format.LeftIndent = "1mm";
                     row4.Cells[6].Format.LeftIndent = "1mm";
-                    smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_PIERCING_TIME"), "="), row4.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                    smethod_22(ReportHelper.AppendTime(jobSummary.TotalPiercingTime, bool0: false), row4.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                    smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), row4.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                    smethod_22(string.Format("{0} (% {1})", jobSummary.TotalPartsWeight.ToString("0.00"), num2.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                    smethod_5(section, 2);
+                    Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_PIERCING_TIME"), "="), row4.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                    Smethod22(ReportHelper.AppendTime(jobSummary.TotalPiercingTime, bool0: false), row4.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                    Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Smethod14("TOTAL_PARTS_WEIGHT"), configuration.MeasurementUnit), "="), row4.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                    Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalPartsWeight.ToString("0.00", CultureInfo.CurrentCulture), num2.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row4.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                    Smethod5(section, 2);
                     if (pdfExportSettings_0.ShowLeadInOutCuttingTime.Value)
                     {
                         Table table5 = smethod_4(section);
@@ -1169,12 +1172,12 @@ namespace SteelsCAM.CadCam
                         row5.Cells[2].Format.LeftIndent = "1mm";
                         row5.Cells[4].Format.LeftIndent = "1mm";
                         row5.Cells[6].Format.LeftIndent = "1mm";
-                        smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), smethod_14("LEAD_IN_OUT_TIME"), "="), row5.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalLeadInOutTime, bool0: false), row5.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                        smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), ReportHelper.AppendWeightV2(smethod_14("REUSABLE"), configuration.MeasurementUnit), "="), row5.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(string.Format("{0} (% {1})", jobSummary.TotalReusableSheetsWeight.ToString("0.00"), num3.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Smethod14("TOTAL"), Smethod14("LEAD_IN_OUT_TIME"), "="), row5.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalLeadInOutTime, bool0: false), row5.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Smethod14("TOTAL"), ReportHelper.AppendWeightV2(Smethod14("REUSABLE"), configuration.MeasurementUnit), "="), row5.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalReusableSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), num3.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row5.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     }
-                    smethod_5(section, 2);
+                    Smethod5(section, 2);
                     if (pdfExportSettings_0.ShowRapidTraverseTime.Value)
                     {
                         Table table6 = smethod_4(section);
@@ -1184,12 +1187,12 @@ namespace SteelsCAM.CadCam
                         row6.Cells[2].Format.LeftIndent = "1mm";
                         row6.Cells[4].Format.LeftIndent = "1mm";
                         row6.Cells[6].Format.LeftIndent = "1mm";
-                        smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), smethod_14("RAPID_TRAVERSE_TIME"), "="), row6.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalRapidTraverseTime, bool0: false), row6.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
-                        smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), ReportHelper.AppendWeightV2(smethod_14("SCRAP"), configuration.MeasurementUnit), "="), row6.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(string.Format("{0} (% {1})", jobSummary.TotalWasteSheetsWeight.ToString("0.00"), num4.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row6.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Smethod14("TOTAL"), Smethod14("RAPID_TRAVERSE_TIME"), "="), row6.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalRapidTraverseTime, bool0: false), row6.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Smethod14("TOTAL"), ReportHelper.AppendWeightV2(Smethod14("SCRAP"), configuration.MeasurementUnit), "="), row6.Cells[4], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} (% {1})", jobSummary.TotalWasteSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), num4.ToString("P", percentageFormat).Replace("%", string.Empty).Trim()), row6.Cells[6], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     }
-                    smethod_5(section, 2);
+                    Smethod5(section, 2);
                     Table table7 = section.AddTable();
                     table7.LeftPadding = 0;
                     table7.TopPadding = 0;
@@ -1216,31 +1219,31 @@ namespace SteelsCAM.CadCam
                         row8.Cells[0].Format.LeftIndent = "1mm";
                         row8.Cells[1].Format.LeftIndent = "1mm";
                         row8.Cells[3].Format.LeftIndent = "1mm";
-                        smethod_22(smethod_14("LOOPS"), row8.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalExraCuttingLoopTime, bool0: false), row8.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(Smethod14("LOOPS"), row8.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalExraCuttingLoopTime, bool0: false), row8.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                         Row row9 = table8.AddRow();
                         row9.Height = num;
                         row9.Cells[0].Format.LeftIndent = "1mm";
                         row9.Cells[1].Format.LeftIndent = "1mm";
                         row9.Cells[3].Format.LeftIndent = "1mm";
-                        smethod_22(smethod_14("MICROJOINT"), row9.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalExraCuttingMicroJointTime, bool0: false), row9.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(Smethod14("MICROJOINT"), row9.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalExraCuttingMicroJointTime, bool0: false), row9.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                         Row row10 = table8.AddRow();
                         row10.Height = num;
                         row10.Cells[0].Format.LeftIndent = "1mm";
                         row10.Cells[1].Format.LeftIndent = "1mm";
                         row10.Cells[3].Format.LeftIndent = "1mm";
-                        smethod_22(smethod_14("COMMON_LINES"), row10.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalExraCuttingCommonLinesTime, bool0: false), row10.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(Smethod14("COMMON_LINES"), row10.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalExraCuttingCommonLinesTime, bool0: false), row10.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                         Row row11 = table8.AddRow();
                         row11.Height = num;
                         row11.Cells[0].Format.LeftIndent = "1mm";
                         row11.Cells[1].Format.LeftIndent = "1mm";
                         row11.Cells[3].Format.LeftIndent = "1mm";
-                        smethod_22(smethod_14("MARKING"), row11.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalExraCuttingMarkingTime, bool0: false), row11.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(Smethod14("MARKING"), row11.Cells[1], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalExraCuttingMarkingTime, bool0: false), row11.Cells[3], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                         row8.Cells[0].MergeDown = 3;
-                        smethod_24(string.Format("{0} {1} =", smethod_14("TOTAL"), smethod_14("EXTRA_CUTTING_TIME")), row8.Cells[0], Colors.Black, ParagraphAlignment.Center, VerticalAlignment.Center, 50, row8.Cells[0].Column.Width, color_2, bool_0: true);
+                        smethod_24(string.Format(CultureInfo.CurrentCulture, "{0} {1} =", Smethod14("TOTAL"), Smethod14("EXTRA_CUTTING_TIME")), row8.Cells[0], Colors.Black, ParagraphAlignment.Center, VerticalAlignment.Center, 50, row8.Cells[0].Column.Width, color_2, bool_0: true);
                     }
                     else
                     {
@@ -1258,8 +1261,8 @@ namespace SteelsCAM.CadCam
                         row12.Height = num;
                         row12.Cells[0].Format.LeftIndent = "1mm";
                         row12.Cells[2].Format.LeftIndent = "1mm";
-                        smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_CUTTING_TIME"), "="), row12.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalCuttingTime, bool0: false), row12.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_CUTTING_TIME"), "="), row12.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalCuttingTime, bool0: false), row12.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     }
                     TextFrame textFrame3 = row7.Cells[2].AddTextFrame();
                     textFrame3.Height = row7.Cells[2].Row.Height;
@@ -1270,8 +1273,8 @@ namespace SteelsCAM.CadCam
                     _ = table10.AddColumn("35mm");
                     Row row13 = table10.AddRow();
                     row13.Height = num;
-                    smethod_22(string.Format("{0} {1}", ReportHelper.AppendWeightV2(smethod_14("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "="), row13.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                    smethod_22(jobSummary.TotalSheetsWeight.ToString("0.00"), row13.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                    Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", ReportHelper.AppendWeightV2(Smethod14("TOTAL_SHEET_WEIGHT"), configuration.MeasurementUnit), "="), row13.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                    Smethod22(jobSummary.TotalSheetsWeight.ToString("0.00", CultureInfo.CurrentCulture), row13.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     Table table11 = textFrame3.AddTable();
                     table11.Rows.HeightRule = RowHeightRule.Exactly;
                     _ = table11.AddColumn("40mm");
@@ -1279,16 +1282,16 @@ namespace SteelsCAM.CadCam
                     _ = table11.AddColumn("40mm");
                     Row row14 = table11.AddRow();
                     row14.Height = 2;
-                    smethod_22($"{string.Empty}", row14.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-                    smethod_22(string.Empty, row14.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+                    Smethod22($"{string.Empty}", row14.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+                    Smethod22(string.Empty, row14.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
                     Table table12 = textFrame3.AddTable();
                     _ = table12.AddColumn("45mm");
                     _ = table12.AddColumn(text);
                     _ = table12.AddColumn("35mm");
                     Row row15 = table12.AddRow();
                     row15.Height = num;
-                    smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), ReportHelper.AppendUnitV2(smethod_14("CUTTING_PATH_LENGTH")), "="), row15.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                    smethod_22(jobSummary.TotalCuttingPathLength.ToString("0.00"), row15.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                    Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Smethod14("TOTAL"), ReportHelper.AppendUnitV2(Smethod14("CUTTING_PATH_LENGTH")), "="), row15.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                    Smethod22(jobSummary.TotalCuttingPathLength.ToString("0.00", CultureInfo.CurrentCulture), row15.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     Table table13 = textFrame3.AddTable();
                     table13.Rows.HeightRule = RowHeightRule.Exactly;
                     _ = table13.AddColumn("40mm");
@@ -1296,19 +1299,19 @@ namespace SteelsCAM.CadCam
                     _ = table13.AddColumn("40mm");
                     Row row16 = table13.AddRow();
                     row16.Height = 2;
-                    smethod_22($"{string.Empty}", row16.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
-                    smethod_22(string.Empty, row16.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+                    Smethod22($"{string.Empty}", row16.Cells[0], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
+                    Smethod22(string.Empty, row16.Cells[2], Colors.Transparent, ParagraphAlignment.Left, VerticalAlignment.Center, Colors.Transparent);
                     Table table14 = textFrame3.AddTable();
                     _ = table14.AddColumn("45mm");
                     _ = table14.AddColumn(text);
                     _ = table14.AddColumn("35mm");
                     Row row17 = table14.AddRow();
                     row17.Height = num;
-                    smethod_22(string.Format("{0} {1} {2}", smethod_14("TOTAL"), ReportHelper.AppendUnitV2(smethod_14("MARKING_PATH_LENGTH")), "="), row17.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                    smethod_22(jobSummary.TotalMarkingCuttingLength.ToString("0.00"), row17.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                    Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1} {2}", Smethod14("TOTAL"), ReportHelper.AppendUnitV2(Smethod14("MARKING_PATH_LENGTH")), "="), row17.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                    Smethod22(jobSummary.TotalMarkingCuttingLength.ToString("0.00", CultureInfo.CurrentCulture), row17.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     if (pdfExportSettings_0.ShowExtraCutting)
                     {
-                        smethod_5(section, 2);
+                        Smethod5(section, 2);
                         Table table15 = smethod_3(section);
                         Row row18 = table15.AddRow();
                         row18.Height = num;
@@ -1316,16 +1319,16 @@ namespace SteelsCAM.CadCam
                         row18.Cells[2].Format.LeftIndent = "1mm";
                         row18.Cells[4].Format.LeftIndent = "1mm";
                         row18.Cells[6].Format.LeftIndent = "1mm";
-                        smethod_22(string.Format("{0} {1}", smethod_14("TOTAL_CUTTING_TIME"), "="), row18.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
-                        smethod_22(ReportHelper.AppendTime(jobSummary.TotalCuttingTime, bool0: false), row18.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
+                        Smethod22(string.Format(CultureInfo.CurrentCulture, "{0} {1}", Smethod14("TOTAL_CUTTING_TIME"), "="), row18.Cells[0], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_2, bool_0: true);
+                        Smethod22(ReportHelper.AppendTime(jobSummary.TotalCuttingTime, bool0: false), row18.Cells[2], Colors.Black, ParagraphAlignment.Left, VerticalAlignment.Center, color_0, bool_0: true);
                     }
                 }
-                smethod_5(section, 2);
+                Smethod5(section, 2);
             }
-            smethod_5(section, 2);
-            smethod_5(section, 10);
-            smethod_5(section, 10);
-            smethod_5(section, 10);
+            Smethod5(section, 2);
+            Smethod5(section, 10);
+            Smethod5(section, 10);
+            Smethod5(section, 10);
             if (pdfExportSettings_0.ShowTotalCutList)
             {
                 Table table16 = section.AddTable();
@@ -1334,9 +1337,9 @@ namespace SteelsCAM.CadCam
                 _ = table16.AddColumn("103mm");
                 Row row19 = table16.AddRow();
                 Cell cell4 = row19.Cells[1];
-                smethod_21(smethod_14("Total_Cut_List"), cell4, Colors.White);
+                Smethod21(Smethod14("Total_Cut_List"), cell4, Colors.White);
                 cell4.Format.Alignment = ParagraphAlignment.Right;
-                smethod_5(section, 10);
+                Smethod5(section, 10);
                 Table table17 = section.AddTable();
                 table17.LeftPadding = 0;
                 _ = table17.AddColumn("35");
@@ -1351,16 +1354,16 @@ namespace SteelsCAM.CadCam
                 _ = table17.AddColumn("65");
                 Row row20 = table17.AddRow();
                 row20.Height = 20;
-                smethod_20(smethod_14("PAGE"), bool_0: true, 5, row20.Cells[0], Colors.Black, color_1, bool_1: true);
-                smethod_21(smethod_14("PART_NAME"), row20.Cells[1], Colors.Black, color_1, bool_0: true);
+                Smethod20(Smethod14("PAGE"), bool_0: true, 5, row20.Cells[0], Colors.Black, color_1, bool_1: true);
+                Smethod21(Smethod14("PART_NAME"), row20.Cells[1], Colors.Black, color_1, bool_0: true);
                 row20.Cells[1].MergeRight = 1;
-                smethod_21(smethod_14("PART_SIZE"), row20.Cells[3], Colors.Black, color_1, bool_0: true);
-                smethod_21(ReportHelper.AppendWeightV2(smethod_14("PART_WEIGHT"), Configuration.GetConfiguration().MeasurementUnit), row20.Cells[4], Colors.Black, color_1, bool_0: true);
-                smethod_21(smethod_14("PART_CUTTING_TIME"), row20.Cells[5], Colors.Black, color_1, bool_0: true);
-                smethod_21(smethod_14("QNTY"), row20.Cells[6], Colors.Black, color_1, bool_0: true);
-                smethod_21(ReportHelper.AppendUnitV2(smethod_14("PART_PERIMETER")), row20.Cells[7], Colors.Black, color_1, bool_0: true);
-                smethod_21(smethod_14("PART_NOTE"), row20.Cells[8], Colors.Black, color_1, bool_0: true);
-                smethod_21(smethod_14("PART_NOTE_1"), row20.Cells[9], Colors.Black, color_1, bool_0: true);
+                Smethod21(Smethod14("PART_SIZE"), row20.Cells[3], Colors.Black, color_1, bool_0: true);
+                Smethod21(ReportHelper.AppendWeightV2(Smethod14("PART_WEIGHT"), Configuration.GetConfiguration().MeasurementUnit), row20.Cells[4], Colors.Black, color_1, bool_0: true);
+                Smethod21(Smethod14("PART_CUTTING_TIME"), row20.Cells[5], Colors.Black, color_1, bool_0: true);
+                Smethod21(Smethod14("QNTY"), row20.Cells[6], Colors.Black, color_1, bool_0: true);
+                Smethod21(ReportHelper.AppendUnitV2(Smethod14("PART_PERIMETER")), row20.Cells[7], Colors.Black, color_1, bool_0: true);
+                Smethod21(Smethod14("PART_NOTE"), row20.Cells[8], Colors.Black, color_1, bool_0: true);
+                Smethod21(Smethod14("PART_NOTE_1"), row20.Cells[9], Colors.Black, color_1, bool_0: true);
                 List<PartSummary> list = [];
                 NestedSheetSummary nestedSheetSummary = new();
                 double num5 = 0.0;
@@ -1390,17 +1393,17 @@ namespace SteelsCAM.CadCam
                     for (int_0 = 0; int_0 < content.Parts.Count; int_0++)
                     {
                         PartInfo partInfo = content.Parts[int_0];
-                        PartSummary partSummary = list.FirstOrDefault(partSummary_0 => Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0]), StringComparison.Ordinal));
+                        PartSummary? partSummary = list.FirstOrDefault(partSummary_0 => Path.GetFileNameWithoutExtension(partSummary_0.Picture).Equals(Path.GetFileNameWithoutExtension(content.ShapesImgFilePaths[int_0]), StringComparison.Ordinal));
                         bool flag = false;
                         if (partSummary == null)
                         {
                             flag = true;
                             partSummary = new PartSummary();
                         }
-                        partSummary.Page += flag ? (i + 1).ToString() : (", " + (i + 1));
+                        partSummary.Page += flag ? (i + 1).ToString(CultureInfo.CurrentCulture) : (", " + (i + 1));
                         partSummary.Picture = content.ShapesImgFilePaths[int_0];
                         partSummary.PartName = partInfo.Name;
-                        string text2 = partInfo.Width.ToString(".###") + "X" + partInfo.Height.ToString(".###");
+                        string text2 = partInfo.Width.ToString(".###", CultureInfo.CurrentCulture) + "X" + partInfo.Height.ToString(".###", CultureInfo.CurrentCulture);
                         if (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM)
                         {
                             text2 = partInfo.Width.Round() + "X" + partInfo.Height.Round();
@@ -1448,33 +1451,33 @@ namespace SteelsCAM.CadCam
                         }
                         string text3 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
                         BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, text3);
-                        smethod_26(text3, 18, row22.Cells[5]);
+                        Smethod26(text3, 18, row22.Cells[5]);
                         if (nestingReport_0.Content[0].BarcodeImgFilePaths == null)
                         {
                             nestingReport_0.Content[0].BarcodeImgFilePaths = [];
                         }
                         nestingReport_0.Content[0].BarcodeImgFilePaths.Add(text3);
                     }
-                    smethod_17(partSummary2.Page, row21.Cells[0]);
-                    smethod_25(partSummary2.PartName, partSummary2.Picture, 17, row21.Cells[1], row21.Cells[2]);
+                    Smethod17(partSummary2.Page, row21.Cells[0]);
+                    Smethod25(partSummary2.PartName, partSummary2.Picture, 17, row21.Cells[1], row21.Cells[2]);
                     row21.Cells[1].Borders.Bottom.Color = Colors.Black;
                     row21.Cells[1].Borders.Bottom.Width = float_0;
                     row21.Cells[2].Borders.Left.Color = Colors.White;
-                    smethod_17(partSummary2.Rectangle, row21.Cells[3]);
-                    smethod_17(partSummary2.NetWeight.ToString("N3"), row21.Cells[4]);
-                    smethod_17(ReportHelper.AppendTime(partSummary2.CuttingTime), row21.Cells[5]);
-                    smethod_17(partSummary2.Quantity.ToString(), row21.Cells[6]);
-                    smethod_17(partSummary2.Perimeter.ToString("0.00"), row21.Cells[7]);
-                    smethod_18(partSummary2.UserData, bool_0: true, 15, row21.Cells[8]);
-                    smethod_18(partSummary2.UserData2, bool_0: true, 15, row21.Cells[9]);
+                    Smethod17(partSummary2.Rectangle, row21.Cells[3]);
+                    Smethod17(partSummary2.NetWeight.ToString("N3", CultureInfo.CurrentCulture), row21.Cells[4]);
+                    Smethod17(ReportHelper.AppendTime(partSummary2.CuttingTime), row21.Cells[5]);
+                    Smethod17(partSummary2.Quantity.ToString(CultureInfo.CurrentCulture), row21.Cells[6]);
+                    Smethod17(partSummary2.Perimeter.ToString("0.00", CultureInfo.CurrentCulture), row21.Cells[7]);
+                    Smethod18(partSummary2.UserData, bool_0: true, 15, row21.Cells[8]);
+                    Smethod18(partSummary2.UserData2, bool_0: true, 15, row21.Cells[9]);
                 }
             }
-            smethod_11(bool_0: false, section);
+            Smethod11(bool_0: false, section);
         }
 
-        private static void smethod_11(bool bool_0, Section section_0)
+        private static void Smethod11(bool bool_0, Section section_0)
         {
-            Table table = smethod_8().Clone();
+            Table table = Smethod8().Clone();
             if (bool_0)
             {
                 section_0.PageSetup.DifferentFirstPageHeaderFooter = false;
@@ -1484,14 +1487,14 @@ namespace SteelsCAM.CadCam
             {
                 section_0.PageSetup.DifferentFirstPageHeaderFooter = true;
                 section_0.Footers.FirstPage.Add(table);
-                smethod_13(section_0);
+                Smethod13(section_0);
             }
         }
 
-        private static void smethod_13(Section section_0)
+        private static void Smethod13(Section section_0)
         {
             Paragraph paragraph = new();
-            string text = string.Format("{0} : ", smethod_14("PAGE"));
+            string text = string.Format(CultureInfo.CurrentCulture, "{0} : ", Smethod14("PAGE"));
             _ = paragraph.AddText(text);
             _ = paragraph.AddPageField();
             paragraph.Format.RightIndent = "1mm";
@@ -1502,47 +1505,47 @@ namespace SteelsCAM.CadCam
             section_0.Footers.Primary.Add(paragraph);
         }
 
-        private static string smethod_14(string string_5)
+        private static string Smethod14(string string_5)
         {
             return resourceManager_0.GetString(string_5, Thread.CurrentThread.CurrentUICulture);
         }
 
-        private static void smethod_17(string string_5, Cell cell_0)
+        private static void Smethod17(string string_5, Cell cell_0)
         {
-            smethod_21(string_5, cell_0, Colors.Black);
+            Smethod21(string_5, cell_0, Colors.Black);
         }
 
-        private static void smethod_18(string string_5, bool bool_0, int int_1, Cell cell_0)
+        private static void Smethod18(string string_5, bool bool_0, int int_1, Cell cell_0)
         {
             if (bool_0)
             {
                 string_5 = Utils.WrapLargeWord(string_5, int_1);
             }
-            smethod_21(string_5, cell_0, Colors.Black);
+            Smethod21(string_5, cell_0, Colors.Black);
         }
 
-        private static void smethod_19(string string_5, Cell cell_0, bool bool_0)
+        private static void Smethod19(string string_5, Cell cell_0, bool bool_0)
         {
             if (bool_0)
             {
-                smethod_21(string_5, cell_0, Colors.Black, color_0, bool_0: true);
+                Smethod21(string_5, cell_0, Colors.Black, color_0, bool_0: true);
             }
             else
             {
-                smethod_21(string_5, cell_0, Colors.Black);
+                Smethod21(string_5, cell_0, Colors.Black);
             }
         }
 
-        private static void smethod_20(string string_5, bool bool_0, int int_1, Cell cell_0, Color color_3, Color? nullable_0 = null, bool bool_1 = false)
+        private static void Smethod20(string string_5, bool bool_0, int int_1, Cell cell_0, Color color_3, Color? nullable_0 = null, bool bool_1 = false)
         {
             if (bool_0)
             {
                 string_5 = Utils.WrapLargeWord(string_5, int_1);
             }
-            smethod_21(string_5, cell_0, color_3, nullable_0, bool_1);
+            Smethod21(string_5, cell_0, color_3, nullable_0, bool_1);
         }
 
-        private static void smethod_21(string string_5, Cell cell_0, Color color_3, Color? nullable_0 = null, bool bool_0 = false)
+        private static void Smethod21(string string_5, Cell cell_0, Color color_3, Color? nullable_0 = null, bool bool_0 = false)
         {
             if (string.IsNullOrEmpty(string_5))
             {
@@ -1569,7 +1572,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void smethod_22(string string_5, Cell cell_0, Color color_3, ParagraphAlignment paragraphAlignment_0, VerticalAlignment verticalAlignment_0, Color? nullable_0 = null, bool bool_0 = false, double double_0 = 7.0)
+        private static void Smethod22(string string_5, Cell cell_0, Color color_3, ParagraphAlignment paragraphAlignment_0, VerticalAlignment verticalAlignment_0, Color? nullable_0 = null, bool bool_0 = false, double double_0 = 7.0)
         {
             if (string.IsNullOrEmpty(string_5))
             {
@@ -1596,11 +1599,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void smethod_23(Cell cell_0, Color color_3, ParagraphAlignment paragraphAlignment_0, VerticalAlignment verticalAlignment_0, Color? nullable_0 = null)
+        private static void Smethod23(Cell cell_0, Color color_3, ParagraphAlignment paragraphAlignment_0, VerticalAlignment verticalAlignment_0, Color? nullable_0 = null)
         {
             try
             {
-                string text = string.Format("{0} : ", smethod_14("PAGE"));
+                string text = string.Format(CultureInfo.CurrentCulture, "{0} : ", Smethod14("PAGE"));
                 Paragraph paragraph = cell_0.AddParagraph();
                 _ = paragraph.AddText(text);
                 _ = paragraph.AddPageField();
@@ -1660,7 +1663,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void smethod_25(string string_5, string string_6, int int_1, Cell cell_0, Cell cell_1)
+        private static void Smethod25(string string_5, string string_6, int int_1, Cell cell_0, Cell cell_1)
         {
             try
             {
@@ -1670,7 +1673,7 @@ namespace SteelsCAM.CadCam
                 image.Height = int_1;
                 cell_0.VerticalAlignment = VerticalAlignment.Center;
                 paragraph.Format.Borders.DistanceFromTop = 2;
-                smethod_17(string_5, cell_1);
+                Smethod17(string_5, cell_1);
             }
             catch (Exception exception_)
             {
@@ -1678,7 +1681,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void smethod_26(string string_5, int int_1, Cell cell_0)
+        private static void Smethod26(string string_5, int int_1, Cell cell_0)
         {
             try
             {

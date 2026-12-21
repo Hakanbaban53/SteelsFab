@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.ImportExport
             set;
         }
 
-        public static List<CAngleData> CloneCAngleDataList(List<CAngleData> list0)
+        public static List<CAngleData> CloneCAngleDataList(IReadOnlyList<CAngleData> list0)
         {
             List<CAngleData> list = [];
             foreach (CAngleData item in list0)

@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ManualNestingCommand : BaseCommand
     {
-        public EventHandler OnManualNestingPartAdded;
+        public EventHandler? OnManualNestingPartAdded;
 
         private bool bool_3;
 
@@ -37,6 +37,11 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseUp:
                     method_0(mousePoint);
                     break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseDown:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
+                    break;
             }
             CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
         }
@@ -52,6 +57,11 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                         method_0(mousePoint);
+                        break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseDown:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
                         break;
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);

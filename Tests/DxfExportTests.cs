@@ -1513,6 +1513,32 @@ namespace SteelsCAM.Tests
             }
         }
 
+        /// <summary>Verifies that DXF block coordinates use the same decimal separator in both cultures.</summary>
+        [Theory]
+        [InlineData("en-US")]
+        [InlineData("tr-TR")]
+        public void ReadsTheSameDxfBlockOriginAcrossCultures(string cultureName)
+        {
+            CultureInfo previousCulture = CultureInfo.CurrentCulture;
+            try
+            {
+                CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo(cultureName);
+                const string content = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nBody\n10\n2.75\n20\n-1.25\n30\n0.5\n" +
+                    "0\nLINE\n10\n0\n20\n0\n11\n10\n21\n0\n0\nENDBLK\n0\nENDSEC\n" +
+                    "0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nBody\n10\n0\n20\n0\n0\nENDSEC\n0\nEOF\n";
+                using MemoryStream input = new(Encoding.ASCII.GetBytes(content));
+                DXFLibrary.Document document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
+                DXFLibrary.Block block = Assert.Single(document.getBlocks().method_12().OfType<DXFLibrary.Block>(), item => item.BlockName == "Body");
+
+                Assert.Equal((2.75, -1.25), (block.BasePoint.X, block.BasePoint.Y));
+                Assert.Equal(0.5, block.Elevation);
+            }
+            finally
+            {
+                CultureInfo.CurrentCulture = previousCulture;
+            }
+        }
+
         [Theory]
         [InlineData("not a DXF drawing")]
         [InlineData("0\nSECTION\n2\nCLASSES\n")]

@@ -6,9 +6,9 @@ namespace SteelsCAM.CadCam
     {
         public UnitPoint PointOfObject;
 
-        public IDrawObject DrawObject;
+        public IDrawObject DrawObject { get; set; }
 
-        public CommonEnums.eShapePoints WhichPoint;
+        public CommonEnums.eShapePoints WhichPoint { get; set; }
 
         [field: CompilerGenerated]
         public int Id

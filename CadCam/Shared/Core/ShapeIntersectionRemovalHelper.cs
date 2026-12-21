@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -9,76 +8,13 @@ namespace SteelsCAM.CadCam
 {
     public static class ShapeIntersectionRemovalHelper
     {
-        [CompilerGenerated]
-        private sealed class Class2568
-        {
-            private sealed class Class2569
-            {
-
-                public CAMShapeTool camshapeTool_0;
-
-                public bool method_0(CAMShapeTool camshapeTool_1)
-                {
-                    return ManualNestingCloseShapeIntersectsForCopyAsArray(camshapeTool_1.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection;
-                }
-            }
-
-            public List<CAMShapeTool> list_0;
-
-            public bool method_0(CAMShapeTool camshapeTool_0)
-            {
-                return list_0.Any(cAMShapeTool => ManualNestingCloseShapeIntersectsForCopyAsArray(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection);
-            }
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2570
-        {
-            private sealed class Class2571
-            {
-
-                public CloseShapeTool closeShapeTool_0;
-
-                public bool method_0(CloseShapeTool closeShapeTool_1)
-                {
-                    return ManualNestingCloseShapeIntersectsForCopyAsArray(closeShapeTool_1, closeShapeTool_0).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection;
-                }
-            }
-
-            public List<CloseShapeTool> list_0;
-
-            public bool method_0(CloseShapeTool closeShapeTool_0)
-            {
-                return list_0.Any(closeShapeTool_1 => ManualNestingCloseShapeIntersectsForCopyAsArray(closeShapeTool_1, closeShapeTool_0).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection);
-            }
-        }
-
-        [CompilerGenerated]
-        private sealed class Class2572
-        {
-            private sealed class Class2573
-            {
-
-                public CloseShapeTool closeShapeTool_0;
-
-                public bool method_0(CloseShapeTool closeShapeTool_1)
-                {
-                    return ManualNestingCloseShapeIntersectsForCopyAsArray(closeShapeTool_1, closeShapeTool_0).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection;
-                }
-            }
-
-            public List<CloseShapeTool> list_0;
-
-            public bool method_0(CloseShapeTool closeShapeTool_0)
-            {
-                return list_0.Any(closeShapeTool_1 => ManualNestingCloseShapeIntersectsForCopyAsArray(closeShapeTool_1, closeShapeTool_0).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection);
-            }
-        }
 
         public static ShapeIntersectionResult CheckAndRemoveCollisionQuicklyExtended(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1)
         {
             double num = (Configuration.GetConfiguration().MeasurementUnit == CommonEnums.eMeasurementUnit.MM) ? 0.03 : 0.0394;
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF currentLocation = closeShapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF currentLocation2 = closeShapeTool1.CurrentLocation;
             if (!currentLocation.IntersectsWith(currentLocation2))
             {
@@ -86,18 +22,18 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool0.IsCircle)
             {
-                CircleParameter circleParameter = closeShapeTool0.LineCurvesLight[0] as CircleParameter;
+                CircleParameter? circleParameter = closeShapeTool0.LineCurvesLight[0] as CircleParameter;
                 if (!closeShapeTool0.DistanceOffset.IsZero)
                 {
-                    circleParameter = circleParameter.CloneParameter() as CircleParameter;
+                    circleParameter = (CircleParameter)circleParameter.CloneParameter();
                     circleParameter.AddOffset(closeShapeTool0.DistanceOffset);
                 }
                 if (closeShapeTool1.IsCircle)
                 {
-                    CircleParameter circleParameter2 = closeShapeTool1.LineCurvesLight[0] as CircleParameter;
+                    CircleParameter? circleParameter2 = closeShapeTool1.LineCurvesLight[0] as CircleParameter;
                     if (!closeShapeTool1.DistanceOffset.IsZero)
                     {
-                        circleParameter2 = circleParameter2.CloneParameter() as CircleParameter;
+                        circleParameter2 = (CircleParameter)circleParameter2.CloneParameter();
                         circleParameter2.AddOffset(closeShapeTool1.DistanceOffset);
                     }
                     CollisionStatus collisionStatus = ShapeIntersectionHelperExtended.CircleCircleIntersection(circleParameter, circleParameter2, num);
@@ -114,9 +50,8 @@ namespace SteelsCAM.CadCam
                 List<CollisionStatus> list2 = [];
                 foreach (IShapeParameter item in list)
                 {
-                    if (item is LightLineParameter)
+                    if (item is LightLineParameter movingLine)
                     {
-                        LightLineParameter movingLine = item as LightLineParameter;
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circleParameter, movingLine, num);
                         if (collisionStatus2.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                         {
@@ -124,9 +59,8 @@ namespace SteelsCAM.CadCam
                         }
                         list2.Add(collisionStatus2);
                     }
-                    else if (item is LightCurveParameter)
+                    else if (item is LightCurveParameter movingCurve)
                     {
-                        LightCurveParameter movingCurve = item as LightCurveParameter;
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.CircleCurveIntersectionExtended(circleParameter, movingCurve, num);
                         if (collisionStatus3.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                         {
@@ -144,25 +78,23 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool1.IsCircle)
             {
-                CircleParameter circleParameter3 = closeShapeTool1.LineCurvesLight[0] as CircleParameter;
+                CircleParameter? circleParameter3 = closeShapeTool1.LineCurvesLight[0] as CircleParameter;
                 List<IShapeParameter> lineCurvesLight2 = closeShapeTool0.LineCurvesLight;
                 RectangleF rectangleF_2 = RectangleF.Intersect(currentLocation, currentLocation2);
                 rectangleF_2.Inflate(1.0, 1.0);
                 List<IShapeParameter> list3 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_2, lineCurvesLight2);
                 foreach (IShapeParameter item2 in list3)
                 {
-                    if (item2 is LightLineParameter)
+                    if (item2 is LightLineParameter fixedLine)
                     {
-                        LightLineParameter fixedLine = item2 as LightLineParameter;
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.LineCircleIntersectionExtended(fixedLine, circleParameter3, num);
                         if (collisionStatus4.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                         {
                             return smethod_0(collisionStatus4);
                         }
                     }
-                    else if (item2 is LightCurveParameter)
+                    else if (item2 is LightCurveParameter fixedCurve)
                     {
-                        LightCurveParameter fixedCurve = item2 as LightCurveParameter;
                         CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.CurveCircleIntersectionExtended(fixedCurve, circleParameter3, num);
                         if (collisionStatus5.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                         {
@@ -185,14 +117,12 @@ namespace SteelsCAM.CadCam
             List<IShapeParameter> list5 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_3, lineCurvesLight4);
             foreach (IShapeParameter item3 in list4)
             {
-                if (item3 is LightLineParameter)
+                if (item3 is LightLineParameter fixedLine2)
                 {
-                    LightLineParameter fixedLine2 = item3 as LightLineParameter;
                     foreach (IShapeParameter item4 in list5)
                     {
-                        if (item4 is LightLineParameter)
+                        if (item4 is LightLineParameter movingLine2)
                         {
-                            LightLineParameter movingLine2 = item4 as LightLineParameter;
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineLineIntersectionExtended(fixedLine2, movingLine2, num);
                             if (collisionStatus6.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
@@ -201,7 +131,7 @@ namespace SteelsCAM.CadCam
                         }
                         else
                         {
-                            LightCurveParameter movingCurve2 = item4 as LightCurveParameter;
+                            LightCurveParameter? movingCurve2 = item4 as LightCurveParameter;
                             CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.LineCurveIntersectionExtended(fixedLine2, movingCurve2, num);
                             if (collisionStatus7.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
@@ -211,12 +141,11 @@ namespace SteelsCAM.CadCam
                     }
                     continue;
                 }
-                LightCurveParameter fixedCurve2 = item3 as LightCurveParameter;
+                LightCurveParameter? fixedCurve2 = item3 as LightCurveParameter;
                 foreach (IShapeParameter item5 in list5)
                 {
-                    if (item5 is LightLineParameter)
+                    if (item5 is LightLineParameter movingLine3)
                     {
-                        LightLineParameter movingLine3 = item5 as LightLineParameter;
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(fixedCurve2, movingLine3, num);
                         if (collisionStatus8.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
@@ -225,7 +154,7 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        LightCurveParameter movingCurve3 = item5 as LightCurveParameter;
+                        LightCurveParameter? movingCurve3 = item5 as LightCurveParameter;
                         CollisionStatus collisionStatus9 = ShapeIntersectionHelperExtended.CurveCurveIntersectionExtended(fixedCurve2, movingCurve3, num);
                         if (collisionStatus9.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
@@ -270,7 +199,9 @@ namespace SteelsCAM.CadCam
 
         public static ShapeIntersectionResult CheckAndRemoveCollisionInHolesQuicklyExtended(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF currentLocation = closeShapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF currentLocation2 = closeShapeTool1.CurrentLocation;
             if (!currentLocation.IntersectsWith(currentLocation2))
             {
@@ -278,18 +209,18 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool0.IsCircle)
             {
-                CircleParameter circleParameter = closeShapeTool0.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                CircleParameter? circleParameter = closeShapeTool0.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                 if (!closeShapeTool0.GeometryOffset.IsZero)
                 {
-                    circleParameter = circleParameter.CloneParameter() as CircleParameter;
+                    circleParameter = (CircleParameter)circleParameter.CloneParameter();
                     circleParameter.AddOffset(closeShapeTool0.GeometryOffset);
                 }
                 if (closeShapeTool1.IsCircle)
                 {
-                    CircleParameter circleParameter2 = closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                    CircleParameter? circleParameter2 = closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                     if (!closeShapeTool1.GeometryOffset.IsZero)
                     {
-                        circleParameter2 = circleParameter2.CloneParameter() as CircleParameter;
+                        circleParameter2 = (CircleParameter)circleParameter2.CloneParameter();
                         circleParameter2.AddOffset(closeShapeTool1.GeometryOffset);
                     }
                     CollisionStatus collisionStatus_ = ShapeIntersectionHelperExtended.CircleCircleInsideIntersection(circleParameter, circleParameter2, 1.0);
@@ -301,18 +232,16 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_, lineCurvesLight);
                 foreach (IShapeParameter item in list)
                 {
-                    if (item is LightLineParameter)
+                    if (item is LightLineParameter movingLine)
                     {
-                        LightLineParameter movingLine = item as LightLineParameter;
                         CollisionStatus collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionExtended(circleParameter, movingLine, 1.0);
                         if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
                             return smethod_0(collisionStatus);
                         }
                     }
-                    else if (item is LightCurveParameter)
+                    else if (item is LightCurveParameter movingCurve)
                     {
-                        LightCurveParameter movingCurve = item as LightCurveParameter;
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleCurveInsideIntersectionExtended(circleParameter, movingCurve, 1.0);
                         if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
@@ -326,10 +255,10 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool1.IsCircle)
             {
-                CircleParameter circleParameter3 = closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                CircleParameter? circleParameter3 = closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                 if (!closeShapeTool1.GeometryOffset.IsZero)
                 {
-                    circleParameter3 = circleParameter3.CloneParameter() as CircleParameter;
+                    circleParameter3 = (CircleParameter)circleParameter3.CloneParameter();
                     circleParameter3.AddOffset(closeShapeTool1.GeometryOffset);
                 }
                 List<IShapeParameter> lineCurvesLight2 = closeShapeTool0.LineCurvesLight;
@@ -338,18 +267,16 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_2, lineCurvesLight2);
                 foreach (IShapeParameter item2 in list2)
                 {
-                    if (item2 is LightLineParameter)
+                    if (item2 is LightLineParameter fixedLine)
                     {
-                        LightLineParameter fixedLine = item2 as LightLineParameter;
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.LineCircleIntersectionExtended(fixedLine, circleParameter3, 1.0);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
                             return smethod_0(collisionStatus3);
                         }
                     }
-                    else if (item2 is LightCurveParameter)
+                    else if (item2 is LightCurveParameter fixedCurve)
                     {
-                        LightCurveParameter fixedCurve = item2 as LightCurveParameter;
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.CurveCircleInsideIntersectionExtended(fixedCurve, circleParameter3, 1.0);
                         if (collisionStatus4.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
@@ -369,14 +296,12 @@ namespace SteelsCAM.CadCam
             List<IShapeParameter> list4 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_3, lineCurvesLight4);
             foreach (IShapeParameter item3 in list3)
             {
-                if (item3 is LightLineParameter)
+                if (item3 is LightLineParameter fixedLine2)
                 {
-                    LightLineParameter fixedLine2 = item3 as LightLineParameter;
                     foreach (IShapeParameter item4 in list4)
                     {
-                        if (item4 is LightLineParameter)
+                        if (item4 is LightLineParameter movingLine2)
                         {
-                            LightLineParameter movingLine2 = item4 as LightLineParameter;
                             CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.LineLineIntersectionExtended(fixedLine2, movingLine2, 1.0);
                             if (collisionStatus5.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
@@ -385,7 +310,7 @@ namespace SteelsCAM.CadCam
                         }
                         else
                         {
-                            LightCurveParameter movingCurve2 = item4 as LightCurveParameter;
+                            LightCurveParameter? movingCurve2 = item4 as LightCurveParameter;
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineCurveIntersectionExtended(fixedLine2, movingCurve2, 1.0);
                             if (collisionStatus6.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
@@ -395,12 +320,11 @@ namespace SteelsCAM.CadCam
                     }
                     continue;
                 }
-                LightCurveParameter fixedCurve2 = item3 as LightCurveParameter;
+                LightCurveParameter? fixedCurve2 = item3 as LightCurveParameter;
                 foreach (IShapeParameter item5 in list4)
                 {
-                    if (item5 is LightLineParameter)
+                    if (item5 is LightLineParameter movingLine3)
                     {
-                        LightLineParameter movingLine3 = item5 as LightLineParameter;
                         CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(fixedCurve2, movingLine3, 1.0);
                         if (collisionStatus7.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
@@ -409,7 +333,7 @@ namespace SteelsCAM.CadCam
                     }
                     else
                     {
-                        LightCurveParameter movingCurve3 = item5 as LightCurveParameter;
+                        LightCurveParameter? movingCurve3 = item5 as LightCurveParameter;
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveCurveInsideIntersectionExtended(fixedCurve2, movingCurve3, 1.0);
                         if (collisionStatus8.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
@@ -436,7 +360,9 @@ namespace SteelsCAM.CadCam
 
         public static ManualNestingCollisionResult ManualNestingCloseShapeIntersectsForCopyAsArray(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF currentLocation = closeShapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF currentLocation2 = closeShapeTool1.CurrentLocation;
             if (!currentLocation.IntersectsWith(currentLocation2))
             {
@@ -444,11 +370,11 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool0.IsCircle)
             {
-                CircleParameter circleParameter = closeShapeTool0.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                CircleParameter? circleParameter = closeShapeTool0.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                 circleParameter.CenterPoint = closeShapeTool0.CenterOfGravityPoint;
                 if (closeShapeTool1.IsCircle)
                 {
-                    CircleParameter circleParameter2 = closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                    CircleParameter? circleParameter2 = closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                     IntersectionDetectionHelper.IntersectionResult intersectionResult_ = IntersectionDetectionHelper.CheckIntersection(closeShapeTool0.CenterOfGravityPoint, circleParameter.Radius, closeShapeTool1.CenterOfGravityPoint, circleParameter2.Radius);
                     return new ManualNestingCollisionResult(intersectionResult_);
                 }
@@ -458,22 +384,20 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_, lineCurvesLight);
                 foreach (IShapeParameter item in list)
                 {
-                    if (item is LightLineParameter)
+                    if (item is LightLineParameter movingLine)
                     {
-                        LightLineParameter movingLine = item as LightLineParameter;
                         CollisionStatus collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(circleParameter, movingLine);
                         if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus);
+                            return Smethod2(collisionStatus);
                         }
                     }
-                    else if (item is LightCurveParameter)
+                    else if (item is LightCurveParameter movingCurve)
                     {
-                        LightCurveParameter movingCurve = item as LightCurveParameter;
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleCurveIntersectionOnly(circleParameter, movingCurve);
                         if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus2);
+                            return Smethod2(collisionStatus2);
                         }
                     }
                 }
@@ -483,7 +407,7 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool1.IsCircle)
             {
-                CircleParameter circleParameter3 = closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                CircleParameter? circleParameter3 = closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                 circleParameter3.CenterPoint = closeShapeTool1.CenterOfGravityPoint;
                 List<IShapeParameter> lineCurvesLight2 = closeShapeTool0.LineCurvesLight;
                 RectangleF rectangleF_2 = RectangleF.Intersect(currentLocation, currentLocation2);
@@ -491,22 +415,20 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_2, lineCurvesLight2);
                 foreach (IShapeParameter item2 in list2)
                 {
-                    if (item2 is LightLineParameter)
+                    if (item2 is LightLineParameter fixedLine)
                     {
-                        LightLineParameter fixedLine = item2 as LightLineParameter;
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.LineCircleIntersectionOnly(fixedLine, circleParameter3);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus3);
+                            return Smethod2(collisionStatus3);
                         }
                     }
-                    else if (item2 is LightCurveParameter)
+                    else if (item2 is LightCurveParameter fixedCurve)
                     {
-                        LightCurveParameter fixedCurve = item2 as LightCurveParameter;
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.CurveCircleIntersectionOnly(fixedCurve, circleParameter3);
                         if (collisionStatus4.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus4);
+                            return Smethod2(collisionStatus4);
                         }
                     }
                 }
@@ -522,51 +444,48 @@ namespace SteelsCAM.CadCam
             List<IShapeParameter> list4 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_3, lineCurvesLight4);
             foreach (IShapeParameter item3 in list3)
             {
-                if (item3 is LightLineParameter)
+                if (item3 is LightLineParameter fixedLine2)
                 {
-                    LightLineParameter fixedLine2 = item3 as LightLineParameter;
                     foreach (IShapeParameter item4 in list4)
                     {
-                        if (item4 is LightLineParameter)
+                        if (item4 is LightLineParameter movingLine2)
                         {
-                            LightLineParameter movingLine2 = item4 as LightLineParameter;
                             CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(fixedLine2, movingLine2);
                             if (collisionStatus5.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_2(collisionStatus5);
+                                return Smethod2(collisionStatus5);
                             }
                         }
                         else
                         {
-                            LightCurveParameter movingCurve2 = item4 as LightCurveParameter;
+                            LightCurveParameter? movingCurve2 = item4 as LightCurveParameter;
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineCurveIntersectionOnly(fixedLine2, movingCurve2);
                             if (collisionStatus6.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_2(collisionStatus6);
+                                return Smethod2(collisionStatus6);
                             }
                         }
                     }
                     continue;
                 }
-                LightCurveParameter fixedCurve2 = item3 as LightCurveParameter;
+                LightCurveParameter? fixedCurve2 = item3 as LightCurveParameter;
                 foreach (IShapeParameter item5 in list4)
                 {
-                    if (item5 is LightLineParameter)
+                    if (item5 is LightLineParameter movingLine3)
                     {
-                        LightLineParameter movingLine3 = item5 as LightLineParameter;
                         CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(fixedCurve2, movingLine3);
                         if (collisionStatus7.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus7);
+                            return Smethod2(collisionStatus7);
                         }
                     }
                     else
                     {
-                        LightCurveParameter movingCurve3 = item5 as LightCurveParameter;
+                        LightCurveParameter? movingCurve3 = item5 as LightCurveParameter;
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveCurveIntersectionOnly(fixedCurve2, movingCurve3);
                         if (collisionStatus8.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus8);
+                            return Smethod2(collisionStatus8);
                         }
                     }
                 }
@@ -578,7 +497,9 @@ namespace SteelsCAM.CadCam
 
         public static ManualNestingCollisionResult ManualNestingCloseShapeIntersects(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF currentLocation = closeShapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF currentLocation2 = closeShapeTool1.CurrentLocation;
             if (!currentLocation.IntersectsWith(currentLocation2))
             {
@@ -586,10 +507,10 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool0.IsCircle)
             {
-                CircleParameter circleParameter = closeShapeTool0.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                CircleParameter? circleParameter = closeShapeTool0.LineCurvesLight.FirstOrDefault() as CircleParameter;
                 if (closeShapeTool1.IsCircle)
                 {
-                    CircleParameter circleParameter2 = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                    CircleParameter? circleParameter2 = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
                     IntersectionDetectionHelper.IntersectionResult intersectionResult_ = IntersectionDetectionHelper.CheckIntersection(circleParameter.CenterPoint, circleParameter.Radius, circleParameter2.CenterPoint, circleParameter2.Radius);
                     return new ManualNestingCollisionResult(intersectionResult_);
                 }
@@ -599,22 +520,20 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_, lineCurvesLight);
                 foreach (IShapeParameter item in list)
                 {
-                    if (item is LightLineParameter)
+                    if (item is LightLineParameter movingLine)
                     {
-                        LightLineParameter movingLine = item as LightLineParameter;
                         CollisionStatus collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(circleParameter, movingLine);
                         if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus);
+                            return Smethod2(collisionStatus);
                         }
                     }
-                    else if (item is LightCurveParameter)
+                    else if (item is LightCurveParameter movingCurve)
                     {
-                        LightCurveParameter movingCurve = item as LightCurveParameter;
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleCurveIntersectionOnly(circleParameter, movingCurve);
                         if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus2);
+                            return Smethod2(collisionStatus2);
                         }
                     }
                 }
@@ -624,29 +543,27 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool1.IsCircle)
             {
-                CircleParameter movingCircle = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                CircleParameter? movingCircle = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
                 List<IShapeParameter> lineCurvesLight2 = closeShapeTool0.LineCurvesLight;
                 RectangleF rectangleF_2 = RectangleF.Intersect(currentLocation, currentLocation2);
                 rectangleF_2.Inflate(1.0, 1.0);
                 List<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_2, lineCurvesLight2);
                 foreach (IShapeParameter item2 in list2)
                 {
-                    if (item2 is LightLineParameter)
+                    if (item2 is LightLineParameter fixedLine)
                     {
-                        LightLineParameter fixedLine = item2 as LightLineParameter;
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.LineCircleIntersectionOnly(fixedLine, movingCircle);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus3);
+                            return Smethod2(collisionStatus3);
                         }
                     }
-                    else if (item2 is LightCurveParameter)
+                    else if (item2 is LightCurveParameter fixedCurve)
                     {
-                        LightCurveParameter fixedCurve = item2 as LightCurveParameter;
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.CurveCircleIntersectionOnly(fixedCurve, movingCircle);
                         if (collisionStatus4.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus4);
+                            return Smethod2(collisionStatus4);
                         }
                     }
                 }
@@ -662,51 +579,48 @@ namespace SteelsCAM.CadCam
             List<IShapeParameter> list4 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_3, lineCurvesLight4);
             foreach (IShapeParameter item3 in list3)
             {
-                if (item3 is LightLineParameter)
+                if (item3 is LightLineParameter fixedLine2)
                 {
-                    LightLineParameter fixedLine2 = item3 as LightLineParameter;
                     foreach (IShapeParameter item4 in list4)
                     {
-                        if (item4 is LightLineParameter)
+                        if (item4 is LightLineParameter movingLine2)
                         {
-                            LightLineParameter movingLine2 = item4 as LightLineParameter;
                             CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(fixedLine2, movingLine2);
                             if (collisionStatus5.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_2(collisionStatus5);
+                                return Smethod2(collisionStatus5);
                             }
                         }
                         else
                         {
-                            LightCurveParameter movingCurve2 = item4 as LightCurveParameter;
+                            LightCurveParameter? movingCurve2 = item4 as LightCurveParameter;
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineCurveIntersectionOnly(fixedLine2, movingCurve2);
                             if (collisionStatus6.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_2(collisionStatus6);
+                                return Smethod2(collisionStatus6);
                             }
                         }
                     }
                     continue;
                 }
-                LightCurveParameter fixedCurve2 = item3 as LightCurveParameter;
+                LightCurveParameter? fixedCurve2 = item3 as LightCurveParameter;
                 foreach (IShapeParameter item5 in list4)
                 {
-                    if (item5 is LightLineParameter)
+                    if (item5 is LightLineParameter movingLine3)
                     {
-                        LightLineParameter movingLine3 = item5 as LightLineParameter;
                         CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(fixedCurve2, movingLine3);
                         if (collisionStatus7.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus7);
+                            return Smethod2(collisionStatus7);
                         }
                     }
                     else
                     {
-                        LightCurveParameter movingCurve3 = item5 as LightCurveParameter;
+                        LightCurveParameter? movingCurve3 = item5 as LightCurveParameter;
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveCurveIntersectionOnly(fixedCurve2, movingCurve3);
                         if (collisionStatus8.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus8);
+                            return Smethod2(collisionStatus8);
                         }
                     }
                 }
@@ -716,7 +630,7 @@ namespace SteelsCAM.CadCam
                 : new ManualNestingCollisionResult(IntersectionDetectionHelper.IntersectionResult.IsInside);
         }
 
-        private static CollisionStatus.IntersectionStatus smethod_1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
+        private static CollisionStatus.IntersectionStatus Smethod1(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1)
         {
             UnitPoint unitPoint = RectangleHelper.RectangleCenterPoint(closeShapeTool_0.BoundingBox);
             foreach (IDrawObject drawingObject in closeShapeTool_0.CloseShapeParam.DrawingObjects)
@@ -738,7 +652,9 @@ namespace SteelsCAM.CadCam
 
         public static ManualNestingCollisionResult ManualNestingInsideCloseShapeIntersects(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF currentLocation = closeShapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF currentLocation2 = closeShapeTool1.CurrentLocation;
             if (!currentLocation.IntersectsWith(currentLocation2))
             {
@@ -746,10 +662,10 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool0.IsCircle)
             {
-                CircleParameter circleParameter = closeShapeTool0.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                CircleParameter? circleParameter = closeShapeTool0.LineCurvesLight.FirstOrDefault() as CircleParameter;
                 if (closeShapeTool1.IsCircle)
                 {
-                    CircleParameter circleParameter2 = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                    CircleParameter? circleParameter2 = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
                     IntersectionDetectionHelper.IntersectionResult intersectionResult_ = IntersectionDetectionHelper.CheckIntersection(circleParameter.CenterPoint, circleParameter.Radius, circleParameter2.CenterPoint, circleParameter2.Radius);
                     return new ManualNestingCollisionResult(intersectionResult_);
                 }
@@ -759,22 +675,20 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_, lineCurvesLight);
                 foreach (IShapeParameter item in list)
                 {
-                    if (item is LightLineParameter)
+                    if (item is LightLineParameter movingLine)
                     {
-                        LightLineParameter movingLine = item as LightLineParameter;
                         CollisionStatus collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(circleParameter, movingLine);
                         if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus);
+                            return Smethod2(collisionStatus);
                         }
                     }
-                    else if (item is LightCurveParameter)
+                    else if (item is LightCurveParameter movingCurve)
                     {
-                        LightCurveParameter movingCurve = item as LightCurveParameter;
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleCurveIntersectionOnly(circleParameter, movingCurve);
                         if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus2);
+                            return Smethod2(collisionStatus2);
                         }
                     }
                 }
@@ -784,29 +698,27 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool1.IsCircle)
             {
-                CircleParameter movingCircle = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                CircleParameter? movingCircle = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
                 List<IShapeParameter> lineCurvesLight2 = closeShapeTool0.LineCurvesLight;
                 RectangleF rectangleF_2 = RectangleF.Intersect(currentLocation, currentLocation2);
                 rectangleF_2.Inflate(1.0, 1.0);
                 List<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_2, lineCurvesLight2);
                 foreach (IShapeParameter item2 in list2)
                 {
-                    if (item2 is LightLineParameter)
+                    if (item2 is LightLineParameter fixedLine)
                     {
-                        LightLineParameter fixedLine = item2 as LightLineParameter;
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.LineCircleIntersectionOnly(fixedLine, movingCircle);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus3);
+                            return Smethod2(collisionStatus3);
                         }
                     }
-                    else if (item2 is LightCurveParameter)
+                    else if (item2 is LightCurveParameter fixedCurve)
                     {
-                        LightCurveParameter fixedCurve = item2 as LightCurveParameter;
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.CurveCircleIntersectionOnly(fixedCurve, movingCircle);
                         if (collisionStatus4.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus4);
+                            return Smethod2(collisionStatus4);
                         }
                     }
                 }
@@ -822,51 +734,48 @@ namespace SteelsCAM.CadCam
             List<IShapeParameter> list4 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_3, lineCurvesLight4);
             foreach (IShapeParameter item3 in list3)
             {
-                if (item3 is LightLineParameter)
+                if (item3 is LightLineParameter fixedLine2)
                 {
-                    LightLineParameter fixedLine2 = item3 as LightLineParameter;
                     foreach (IShapeParameter item4 in list4)
                     {
-                        if (item4 is LightLineParameter)
+                        if (item4 is LightLineParameter movingLine2)
                         {
-                            LightLineParameter movingLine2 = item4 as LightLineParameter;
                             CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(fixedLine2, movingLine2);
                             if (collisionStatus5.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                             {
-                                return smethod_2(collisionStatus5);
+                                return Smethod2(collisionStatus5);
                             }
                         }
                         else
                         {
-                            LightCurveParameter movingCurve2 = item4 as LightCurveParameter;
+                            LightCurveParameter? movingCurve2 = item4 as LightCurveParameter;
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineCurveIntersectionOnly(fixedLine2, movingCurve2);
                             if (collisionStatus6.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                             {
-                                return smethod_2(collisionStatus6);
+                                return Smethod2(collisionStatus6);
                             }
                         }
                     }
                     continue;
                 }
-                LightCurveParameter fixedCurve2 = item3 as LightCurveParameter;
+                LightCurveParameter? fixedCurve2 = item3 as LightCurveParameter;
                 foreach (IShapeParameter item5 in list4)
                 {
-                    if (item5 is LightLineParameter)
+                    if (item5 is LightLineParameter movingLine3)
                     {
-                        LightLineParameter movingLine3 = item5 as LightLineParameter;
                         CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(fixedCurve2, movingLine3);
                         if (collisionStatus7.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
-                            return smethod_2(collisionStatus7);
+                            return Smethod2(collisionStatus7);
                         }
                     }
                     else
                     {
-                        LightCurveParameter movingCurve3 = item5 as LightCurveParameter;
+                        LightCurveParameter? movingCurve3 = item5 as LightCurveParameter;
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveCurveIntersectionOnly(fixedCurve2, movingCurve3);
                         if (collisionStatus8.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
                         {
-                            return smethod_2(collisionStatus8);
+                            return Smethod2(collisionStatus8);
                         }
                     }
                 }
@@ -908,7 +817,7 @@ namespace SteelsCAM.CadCam
             return list1.Any(closeShapeTool_0 => list0.Any(closeShapeTool_1 => ManualNestingCloseShapeIntersectsForCopyAsArray(closeShapeTool_1, closeShapeTool_0).IntersectionResult != IntersectionDetectionHelper.IntersectionResult.NoIntersection));
         }
 
-        private static ManualNestingCollisionResult smethod_2(CollisionStatus collisionStatus_0)
+        private static ManualNestingCollisionResult Smethod2(CollisionStatus collisionStatus_0)
         {
             return collisionStatus_0.Intersection switch
             {
@@ -935,6 +844,7 @@ namespace SteelsCAM.CadCam
         public static bool LeadPointCloseShapeIntersectsOnly(CloseShapeTool closeShapeTool0, IShapeParameter ishapeParameter0, IShapeParameter ishapeParameter1, RectangleF rectangleF0)
         {
             List<IShapeParameter> list = [];
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             if (closeShapeTool0.IsCircle)
             {
                 list.Add(closeShapeTool0.CloseShapeParam.DrawingObjects[0].ShapeParam);
@@ -962,9 +872,8 @@ namespace SteelsCAM.CadCam
                     {
                         collisionStatus = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(shapeParameter as LightLineParameter, movingLine);
                     }
-                    else if (shapeParameter is LightCurveParameter)
+                    else if (shapeParameter is LightCurveParameter fixedCurve)
                     {
-                        LightCurveParameter fixedCurve = shapeParameter as LightCurveParameter;
                         collisionStatus = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(fixedCurve, movingLine);
                     }
                     if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
@@ -974,7 +883,7 @@ namespace SteelsCAM.CadCam
                 }
                 return false;
             }
-            CurveParameter curveParameter = leadObject as CurveParameter;
+            CurveParameter? curveParameter = leadObject as CurveParameter;
             LightCurveParameter movingCurve = new(curveParameter.CenterPoint.XWhole, curveParameter.CenterPoint.YWhole, curveParameter.Radius, curveParameter.StartPoint.XWhole, curveParameter.StartPoint.YWhole, curveParameter.EndPoint.XWhole, curveParameter.EndPoint.YWhole, curveParameter.StartAngle, curveParameter.EndAngle, CommonEnums.eArc3PDirection.kCCW);
             foreach (IShapeParameter shapeParameter2 in shapeParameters)
             {
@@ -986,9 +895,8 @@ namespace SteelsCAM.CadCam
                 {
                     collisionStatus = ShapeIntersectionHelperExtended.LineCurveIntersectionOnly(shapeParameter2 as LightLineParameter, movingCurve);
                 }
-                else if (shapeParameter2 is LightCurveParameter)
+                else if (shapeParameter2 is LightCurveParameter fixedCurve2)
                 {
-                    LightCurveParameter fixedCurve2 = shapeParameter2 as LightCurveParameter;
                     collisionStatus = ShapeIntersectionHelperExtended.CurveCurveIntersectionOnly(fixedCurve2, movingCurve);
                 }
                 if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
@@ -1001,7 +909,9 @@ namespace SteelsCAM.CadCam
 
         public static ManualNestingCollisionResult ManualNestingCloseShapeIntersectsIncludingBevel(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, bool bool0, bool bool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF currentLocation = closeShapeTool0.CurrentLocation;
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF currentLocation2 = closeShapeTool1.CurrentLocation;
             if (!currentLocation.IntersectsWith(currentLocation2))
             {
@@ -1037,10 +947,10 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool0.IsCircle)
             {
-                CircleParameter circleParameter = closeShapeTool0.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                CircleParameter? circleParameter = closeShapeTool0.LineCurvesLight.FirstOrDefault() as CircleParameter;
                 if (closeShapeTool1.IsCircle)
                 {
-                    CircleParameter circleParameter2 = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                    CircleParameter? circleParameter2 = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
                     IntersectionDetectionHelper.IntersectionResult intersectionResult_ = IntersectionDetectionHelper.CheckIntersection(circleParameter.CenterPoint, circleParameter.Radius, circleParameter2.CenterPoint, circleParameter2.Radius);
                     return new ManualNestingCollisionResult(intersectionResult_);
                 }
@@ -1050,22 +960,20 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list3 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_, lineCurvesLight);
                 foreach (IShapeParameter item in list3)
                 {
-                    if (item is LightLineParameter)
+                    if (item is LightLineParameter movingLine)
                     {
-                        LightLineParameter movingLine = item as LightLineParameter;
                         CollisionStatus collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(circleParameter, movingLine);
                         if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus);
+                            return Smethod2(collisionStatus);
                         }
                     }
-                    else if (item is LightCurveParameter)
+                    else if (item is LightCurveParameter movingCurve)
                     {
-                        LightCurveParameter movingCurve = item as LightCurveParameter;
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleCurveIntersectionOnly(circleParameter, movingCurve);
                         if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus2);
+                            return Smethod2(collisionStatus2);
                         }
                     }
                 }
@@ -1109,29 +1017,27 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool1.IsCircle)
             {
-                CircleParameter movingCircle = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
+                CircleParameter? movingCircle = closeShapeTool1.LineCurvesLight.FirstOrDefault() as CircleParameter;
                 List<IShapeParameter> lineCurvesLight2 = closeShapeTool0.LineCurvesLight;
                 RectangleF rectangleF_2 = RectangleF.Intersect(currentLocation, currentLocation2);
                 rectangleF_2.Inflate(1.0, 1.0);
                 List<IShapeParameter> list4 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_2, lineCurvesLight2);
                 foreach (IShapeParameter item2 in list4)
                 {
-                    if (item2 is LightLineParameter)
+                    if (item2 is LightLineParameter fixedLine)
                     {
-                        LightLineParameter fixedLine = item2 as LightLineParameter;
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.LineCircleIntersectionOnly(fixedLine, movingCircle);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus3);
+                            return Smethod2(collisionStatus3);
                         }
                     }
-                    else if (item2 is LightCurveParameter)
+                    else if (item2 is LightCurveParameter fixedCurve)
                     {
-                        LightCurveParameter fixedCurve = item2 as LightCurveParameter;
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.CurveCircleIntersectionOnly(fixedCurve, movingCircle);
                         if (collisionStatus4.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus4);
+                            return Smethod2(collisionStatus4);
                         }
                     }
                 }
@@ -1181,51 +1087,48 @@ namespace SteelsCAM.CadCam
             List<IShapeParameter> list6 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_3, lineCurvesLight4);
             foreach (IShapeParameter item3 in list5)
             {
-                if (item3 is LightLineParameter)
+                if (item3 is LightLineParameter fixedLine2)
                 {
-                    LightLineParameter fixedLine2 = item3 as LightLineParameter;
                     foreach (IShapeParameter item4 in list6)
                     {
-                        if (item4 is LightLineParameter)
+                        if (item4 is LightLineParameter movingLine2)
                         {
-                            LightLineParameter movingLine2 = item4 as LightLineParameter;
                             CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(fixedLine2, movingLine2);
                             if (collisionStatus5.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_2(collisionStatus5);
+                                return Smethod2(collisionStatus5);
                             }
                         }
                         else
                         {
-                            LightCurveParameter movingCurve2 = item4 as LightCurveParameter;
+                            LightCurveParameter? movingCurve2 = item4 as LightCurveParameter;
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineCurveIntersectionOnly(fixedLine2, movingCurve2);
                             if (collisionStatus6.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_2(collisionStatus6);
+                                return Smethod2(collisionStatus6);
                             }
                         }
                     }
                     continue;
                 }
-                LightCurveParameter fixedCurve2 = item3 as LightCurveParameter;
+                LightCurveParameter? fixedCurve2 = item3 as LightCurveParameter;
                 foreach (IShapeParameter item5 in list6)
                 {
-                    if (item5 is LightLineParameter)
+                    if (item5 is LightLineParameter movingLine3)
                     {
-                        LightLineParameter movingLine3 = item5 as LightLineParameter;
                         CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(fixedCurve2, movingLine3);
                         if (collisionStatus7.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus7);
+                            return Smethod2(collisionStatus7);
                         }
                     }
                     else
                     {
-                        LightCurveParameter movingCurve3 = item5 as LightCurveParameter;
+                        LightCurveParameter? movingCurve3 = item5 as LightCurveParameter;
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveCurveIntersectionOnly(fixedCurve2, movingCurve3);
                         if (collisionStatus8.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus8);
+                            return Smethod2(collisionStatus8);
                         }
                     }
                 }
@@ -1305,8 +1208,8 @@ namespace SteelsCAM.CadCam
         {
             if (bool_0 && bool_1)
             {
-                CollisionStatus.IntersectionStatus intersectionStatus = smethod_1(closeShapeTool_0, closeShapeTool_1);
-                CollisionStatus.IntersectionStatus intersectionStatus2 = smethod_1(closeShapeTool_1, closeShapeTool_0);
+                CollisionStatus.IntersectionStatus intersectionStatus = Smethod1(closeShapeTool_0, closeShapeTool_1);
+                CollisionStatus.IntersectionStatus intersectionStatus2 = Smethod1(closeShapeTool_1, closeShapeTool_0);
                 return intersectionStatus != CollisionStatus.IntersectionStatus.Intersection && intersectionStatus2 != CollisionStatus.IntersectionStatus.Intersection
                     ? CollisionStatus.IntersectionStatus.NoIntersection
                     : CollisionStatus.IntersectionStatus.Intersection;
@@ -1314,11 +1217,11 @@ namespace SteelsCAM.CadCam
             return CollisionStatus.IntersectionStatus.NoIntersection;
         }
 
-        public static bool IsShapeIntersectionForCopyAsArray(List<CloseShapeTool> list0, List<CloseShapeTool> list1)
+        public static bool IsShapeIntersectionForCopyAsArray(IReadOnlyList<CloseShapeTool> list0, IReadOnlyList<CloseShapeTool> list1)
         {
             foreach (CloseShapeTool item in list1)
             {
-                CloseShapeTool closeShapeTool_ = null;
+                CloseShapeTool? closeShapeTool_ = null;
                 bool bool_ = false;
                 bool bool_2;
                 if (bool_2 = BevelShapeHelper.HasBevelCloseShape(item, BevelCuttingType.Bottom))
@@ -1328,7 +1231,7 @@ namespace SteelsCAM.CadCam
                 }
                 foreach (CloseShapeTool item2 in list0)
                 {
-                    CloseShapeTool closeShapeTool_2 = null;
+                    CloseShapeTool? closeShapeTool_2 = null;
                     bool bool_3 = false;
                     bool bool_4;
                     if (bool_4 = BevelShapeHelper.HasBevelCloseShape(item2, BevelCuttingType.Bottom))
@@ -1336,7 +1239,7 @@ namespace SteelsCAM.CadCam
                         closeShapeTool_2 = item2.BottomBevelCloseShape;
                         bool_3 = CheckIntersectionForBothCloseShapes(item2);
                     }
-                    if (smethod_5(item, closeShapeTool_, item2, closeShapeTool_2, bool_, bool_2, bool_3, bool_4) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
+                    if (Smethod5(item, closeShapeTool_, item2, closeShapeTool_2, bool_, bool_2, bool_3, bool_4) != IntersectionDetectionHelper.IntersectionResult.NoIntersection)
                     {
                         return true;
                     }
@@ -1350,7 +1253,7 @@ namespace SteelsCAM.CadCam
             return BevelShapeHelper.IsBevelAppliedOnEdges(closeShapeTool0);
         }
 
-        private static IntersectionDetectionHelper.IntersectionResult smethod_5(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3, bool bool_0, bool bool_1, bool bool_2, bool bool_3)
+        private static IntersectionDetectionHelper.IntersectionResult Smethod5(CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, CloseShapeTool closeShapeTool_2, CloseShapeTool closeShapeTool_3, bool bool_0, bool bool_1, bool bool_2, bool bool_3)
         {
             IntersectionDetectionHelper.IntersectionResult intersectionResult;
             bool flag;
@@ -1439,11 +1342,11 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool_0.IsCircle)
             {
-                CircleParameter circleParameter = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                CircleParameter? circleParameter = closeShapeTool_0.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                 circleParameter.CenterPoint = closeShapeTool_0.CenterOfGravityPoint;
                 if (closeShapeTool_1.IsCircle)
                 {
-                    CircleParameter circleParameter2 = closeShapeTool_1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                    CircleParameter? circleParameter2 = closeShapeTool_1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                     IntersectionDetectionHelper.IntersectionResult intersectionResult_ = IntersectionDetectionHelper.CheckIntersection(closeShapeTool_0.CenterOfGravityPoint, circleParameter.Radius, closeShapeTool_1.CenterOfGravityPoint, circleParameter2.Radius);
                     return new ManualNestingCollisionResult(intersectionResult_);
                 }
@@ -1453,22 +1356,20 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_, lineCurvesLight);
                 foreach (IShapeParameter item in list)
                 {
-                    if (item is LightLineParameter)
+                    if (item is LightLineParameter movingLine)
                     {
-                        LightLineParameter movingLine = item as LightLineParameter;
                         CollisionStatus collisionStatus = ShapeIntersectionHelperExtended.CircleLineIntersectionOnly(circleParameter, movingLine);
                         if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus);
+                            return Smethod2(collisionStatus);
                         }
                     }
-                    else if (item is LightCurveParameter)
+                    else if (item is LightCurveParameter movingCurve)
                     {
-                        LightCurveParameter movingCurve = item as LightCurveParameter;
                         CollisionStatus collisionStatus2 = ShapeIntersectionHelperExtended.CircleCurveIntersectionOnly(circleParameter, movingCurve);
                         if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus2);
+                            return Smethod2(collisionStatus2);
                         }
                     }
                 }
@@ -1512,7 +1413,7 @@ namespace SteelsCAM.CadCam
             }
             if (closeShapeTool_1.IsCircle)
             {
-                CircleParameter circleParameter3 = closeShapeTool_1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
+                CircleParameter? circleParameter3 = closeShapeTool_1.CloseShapeParam.DrawingObjects[0].ShapeParam as CircleParameter;
                 circleParameter3.CenterPoint = closeShapeTool_1.CenterOfGravityPoint;
                 List<IShapeParameter> lineCurvesLight2 = closeShapeTool_0.LineCurvesLight;
                 RectangleF rectangleF_2 = RectangleF.Intersect(currentLocation, currentLocation2);
@@ -1520,22 +1421,20 @@ namespace SteelsCAM.CadCam
                 List<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_2, lineCurvesLight2);
                 foreach (IShapeParameter item2 in list2)
                 {
-                    if (item2 is LightLineParameter)
+                    if (item2 is LightLineParameter fixedLine)
                     {
-                        LightLineParameter fixedLine = item2 as LightLineParameter;
                         CollisionStatus collisionStatus3 = ShapeIntersectionHelperExtended.LineCircleIntersectionOnly(fixedLine, circleParameter3);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus3);
+                            return Smethod2(collisionStatus3);
                         }
                     }
-                    else if (item2 is LightCurveParameter)
+                    else if (item2 is LightCurveParameter fixedCurve)
                     {
-                        LightCurveParameter fixedCurve = item2 as LightCurveParameter;
                         CollisionStatus collisionStatus4 = ShapeIntersectionHelperExtended.CurveCircleIntersectionOnly(fixedCurve, circleParameter3);
                         if (collisionStatus4.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus4);
+                            return Smethod2(collisionStatus4);
                         }
                     }
                 }
@@ -1585,51 +1484,48 @@ namespace SteelsCAM.CadCam
             List<IShapeParameter> list4 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF_3, lineCurvesLight4);
             foreach (IShapeParameter item3 in list3)
             {
-                if (item3 is LightLineParameter)
+                if (item3 is LightLineParameter fixedLine2)
                 {
-                    LightLineParameter fixedLine2 = item3 as LightLineParameter;
                     foreach (IShapeParameter item4 in list4)
                     {
-                        if (item4 is LightLineParameter)
+                        if (item4 is LightLineParameter movingLine2)
                         {
-                            LightLineParameter movingLine2 = item4 as LightLineParameter;
                             CollisionStatus collisionStatus5 = ShapeIntersectionHelperExtended.LineLineIntersectionOnly(fixedLine2, movingLine2);
                             if (collisionStatus5.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_2(collisionStatus5);
+                                return Smethod2(collisionStatus5);
                             }
                         }
                         else
                         {
-                            LightCurveParameter movingCurve2 = item4 as LightCurveParameter;
+                            LightCurveParameter? movingCurve2 = item4 as LightCurveParameter;
                             CollisionStatus collisionStatus6 = ShapeIntersectionHelperExtended.LineCurveIntersectionOnly(fixedLine2, movingCurve2);
                             if (collisionStatus6.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
-                                return smethod_2(collisionStatus6);
+                                return Smethod2(collisionStatus6);
                             }
                         }
                     }
                     continue;
                 }
-                LightCurveParameter fixedCurve2 = item3 as LightCurveParameter;
+                LightCurveParameter? fixedCurve2 = item3 as LightCurveParameter;
                 foreach (IShapeParameter item5 in list4)
                 {
-                    if (item5 is LightLineParameter)
+                    if (item5 is LightLineParameter movingLine3)
                     {
-                        LightLineParameter movingLine3 = item5 as LightLineParameter;
                         CollisionStatus collisionStatus7 = ShapeIntersectionHelperExtended.CurveLineIntersectionOnly(fixedCurve2, movingLine3);
                         if (collisionStatus7.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus7);
+                            return Smethod2(collisionStatus7);
                         }
                     }
                     else
                     {
-                        LightCurveParameter movingCurve3 = item5 as LightCurveParameter;
+                        LightCurveParameter? movingCurve3 = item5 as LightCurveParameter;
                         CollisionStatus collisionStatus8 = ShapeIntersectionHelperExtended.CurveCurveIntersectionOnly(fixedCurve2, movingCurve3);
                         if (collisionStatus8.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
-                            return smethod_2(collisionStatus8);
+                            return Smethod2(collisionStatus8);
                         }
                     }
                 }

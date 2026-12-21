@@ -149,7 +149,8 @@ namespace SteelsCAM.CadCam.Command
 
         public string FileNamePrefix
         {
-            get => ""; set => fileNamePrefix = value;
+            get => fileNamePrefix;
+            set => fileNamePrefix = value;
         }
 
         [ProtoMember(21)]

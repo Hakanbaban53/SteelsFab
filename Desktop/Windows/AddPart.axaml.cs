@@ -357,7 +357,7 @@ namespace SteelsCAM.Desktop
                     cAMShapeTool.Rotation = 1;
                     if (item3.OffsetDrawingShapes.IsNullOrEmpty())
                     {
-                        CAMShapeTool cAMShapeTool2 = new ShapeHelperExtended().OffsetCamShape(double_1 / 2.0, cAMShapeTool.Clone() as CAMShapeTool);
+                        CAMShapeTool cAMShapeTool2 = ShapeHelperExtended.OffsetCamShape(double_1 / 2.0, cAMShapeTool.Clone() as CAMShapeTool);
                         if (cAMShapeTool2 != null)
                         {
                             item3.OffsetDrawingShapes.Add(cAMShapeTool2);
@@ -1212,7 +1212,7 @@ namespace SteelsCAM.Desktop
             List<(CAMShapeTool Shape, CAMShapeTool Offset)> prepared = [];
             foreach (CAMShapeTool part in parts)
             {
-                CAMShapeTool offset = new ShapeHelperExtended().OffsetCamShape(method_39(), (CAMShapeTool)part.Clone());
+                CAMShapeTool offset = ShapeHelperExtended.OffsetCamShape(method_39(), (CAMShapeTool)part.Clone());
                 if (offset == null)
                 {
                     return false;
@@ -1579,7 +1579,7 @@ namespace SteelsCAM.Desktop
 
         private async Task<CAMShapeTool> OffsetPart(CAMShapeTool shape)
         {
-            CAMShapeTool offset = new ShapeHelperExtended().OffsetCamShape(method_39(), (CAMShapeTool)shape.Clone());
+            CAMShapeTool offset = ShapeHelperExtended.OffsetCamShape(method_39(), (CAMShapeTool)shape.Clone());
             if (offset == null)
             {
                 _ = await ShowMessage(CommonFunction.GetUIMessage("INVALID_SHAPE_FOR_OFFSET"), CommonFunction.GetUIMessage("Offset_Failure_Warning"), MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);

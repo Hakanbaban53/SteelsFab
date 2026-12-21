@@ -121,6 +121,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public LineInputParameter(LineParameter lineParam)
         {
+            System.ArgumentNullException.ThrowIfNull(lineParam);
             Angle = lineParam.Angle;
             Length = lineParam.Length;
             Xs = lineParam.StartPoint.XWhole;

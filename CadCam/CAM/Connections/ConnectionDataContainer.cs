@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam.Shapes.DataClasses.ConnectPartData
                     }
                     list.Add(list2);
                 }
-                List<CAMShapeTool> list_0 = [.. ParticipantCamShapes.Select(camshapeTool_0 => camshapeTool_0.Clone() as CAMShapeTool)];
+                List<CAMShapeTool> list_0 = [.. ParticipantCamShapes.Select(camshapeTool_0 => (CAMShapeTool)camshapeTool_0.Clone())];
                 connectionDataContainer_0.ConnectionsList = [.. ConnectionsList.Select(connectionData => connectionData.Clone())];
                 int int_0;
                 for (int_0 = 0; int_0 < connectionDataContainer_0.ConnectionsList.Count; int_0++)

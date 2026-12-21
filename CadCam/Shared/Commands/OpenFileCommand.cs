@@ -86,11 +86,11 @@ namespace SteelsCAM.CadCam.Command
 
         private readonly CommonEnums.FileExtension[] fileExtension_0;
 
-        private EventHandler<EssiImportEventArgs> eventHandler_0;
+        private EventHandler<EssiImportEventArgs>? eventHandler_0;
 
-        private EventHandler<OpenNestingEventArgs> eventHandler_1;
+        private EventHandler<OpenNestingEventArgs>? eventHandler_1;
 
-        private List<IDrawObject> list_0;
+        private List<IDrawObject>? list_0;
         [CompilerGenerated]
         private RectangleF rectangleF_0;
 
@@ -129,27 +129,27 @@ namespace SteelsCAM.CadCam.Command
         {
             add
             {
-                EventHandler<EssiImportEventArgs> eventHandler = eventHandler_0;
-                EventHandler<EssiImportEventArgs> eventHandler2;
+                EventHandler<EssiImportEventArgs>? eventHandler = eventHandler_0;
+                EventHandler<EssiImportEventArgs>? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler<EssiImportEventArgs> value2 = (EventHandler<EssiImportEventArgs>)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler<EssiImportEventArgs> eventHandler = eventHandler_0;
-                EventHandler<EssiImportEventArgs> eventHandler2;
+                EventHandler<EssiImportEventArgs>? eventHandler = eventHandler_0;
+                EventHandler<EssiImportEventArgs>? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler<EssiImportEventArgs> value2 = (EventHandler<EssiImportEventArgs>)Delegate.Remove(eventHandler2, value);
+                    EventHandler<EssiImportEventArgs>? value2 = (EventHandler<EssiImportEventArgs>?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -157,27 +157,27 @@ namespace SteelsCAM.CadCam.Command
         {
             add
             {
-                EventHandler<OpenNestingEventArgs> eventHandler = eventHandler_1;
-                EventHandler<OpenNestingEventArgs> eventHandler2;
+                EventHandler<OpenNestingEventArgs>? eventHandler = eventHandler_1;
+                EventHandler<OpenNestingEventArgs>? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler<OpenNestingEventArgs> value2 = (EventHandler<OpenNestingEventArgs>)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler<OpenNestingEventArgs> eventHandler = eventHandler_1;
-                EventHandler<OpenNestingEventArgs> eventHandler2;
+                EventHandler<OpenNestingEventArgs>? eventHandler = eventHandler_1;
+                EventHandler<OpenNestingEventArgs>? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler<OpenNestingEventArgs> value2 = (EventHandler<OpenNestingEventArgs>)Delegate.Remove(eventHandler2, value);
+                    EventHandler<OpenNestingEventArgs>? value2 = (EventHandler<OpenNestingEventArgs>?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -231,6 +231,11 @@ namespace SteelsCAM.CadCam.Command
                         };
                         CurrentCanvas.DoInvalidate();
                         break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseUp:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
+                        break;
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
                 ShowImportedDxfSize();
@@ -272,10 +277,10 @@ namespace SteelsCAM.CadCam.Command
             IUndoRedoBase redo = model.UndoRedoBuffer.GetLastRedoCommand();
             string originalPath = CurrentCanvas.FileName;
             ICommand command = CurrentCanvas.CurrentCommand;
-            List<IDrawObject> drawing = null;
+            List<IDrawObject>? drawing = null;
             RectangleF bounds;
-            string drawingSize = null;
-            if (Class1276.smethod_1(file))
+            string? drawingSize = null;
+            if (Class1276.Smethod1(file))
             {
                 Size size = Class1276.GetCadImageSize(file);
                 bounds = new RectangleF(0.0, 0.0, size.Width, size.Height);
@@ -283,7 +288,7 @@ namespace SteelsCAM.CadCam.Command
             else
             {
                 Interface0 importer = Class2453.smethod_0(file);
-                DXFImportExportExtended dxf = importer as DXFImportExportExtended;
+                DXFImportExportExtended? dxf = importer as DXFImportExportExtended;
                 try
                 {
                     drawing = dxf != null
@@ -327,7 +332,7 @@ namespace SteelsCAM.CadCam.Command
         private async Task<List<IDrawObject>> OpenDxfForPlacementAsync(string path, DXFImportExportExtended importer)
         {
             using CancellationTokenSource cancellation = new();
-            BusyIndicatorManager progress = CurrentCanvas.DirectXCanvas?.ProgressOverlay;
+            BusyIndicatorManager? progress = CurrentCanvas.DirectXCanvas?.ProgressOverlay;
             void cancel(object? _1, EventArgs _2)
             {
                 cancellation.Cancel();
@@ -450,19 +455,19 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            string text = ImportFiles.FirstOrDefault();
+            string? text = ImportFiles.FirstOrDefault();
             if (!File.Exists(text))
             {
                 return;
             }
-            if (Class1276.smethod_1(text))
+            if (Class1276.Smethod1(text))
             {
                 (CurrentCanvas as CadCanvas).AddCadImage(text,
                     new RectangleF(MousePoint.X, MousePoint.Y, BoundingRectangle.Width, BoundingRectangle.Height));
             }
             else
             {
-                List<IDrawObject> list = list_0;
+                List<IDrawObject>? list = list_0;
                 if (!list.IsNullOrEmpty())
                 {
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
@@ -583,7 +588,7 @@ namespace SteelsCAM.CadCam.Command
         private bool method_9()
         {
             string text = ImportFiles.First();
-            CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             bool isNewSheet = false;
             if (CurrentCanvas.DataModel.DrawingObjects.Count > 0)
             {
@@ -591,7 +596,7 @@ namespace SteelsCAM.CadCam.Command
                 isNewSheet = true;
             }
             bool isAllowAddPartsToPanel = false;
-            if (!new ESSIImportExport().Open(text, ref wpfcamCanvas_, ref isAllowAddPartsToPanel))
+            if (!ESSIImportExport.Open(text, ref wpfcamCanvas_, ref isAllowAddPartsToPanel))
             {
                 wpfcamCanvas_.DoInvalidate();
                 return false;

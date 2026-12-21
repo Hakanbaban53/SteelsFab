@@ -20,11 +20,9 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return new LineToolDimension(shapeParameter as LineParameter);
                 }
-                if (shapeParameter is RectangleParameter)
-                {
-                    return new RectangleToolDimension(shapeParameter as RectangleParameter);
-                }
-                return shapeParameter is CircleParameter
+                return shapeParameter is RectangleParameter
+                    ? new RectangleToolDimension(shapeParameter as RectangleParameter)
+                    : shapeParameter is CircleParameter
                     ? new CircleToolDimension(shapeParameter as CircleParameter)
                     : shapeParameter is PolygonParameter
                     ? new PolygonToolDimension(shapeParameter as PolygonParameter)
@@ -61,6 +59,7 @@ namespace SteelsCAM.CadCam.Command
 
             public void SetValues(LineParameter lineParameter0)
             {
+                System.ArgumentNullException.ThrowIfNull(lineParameter0);
                 Angle = LineHelper.LineAngle(lineParameter0.StartPoint, lineParameter0.EndPoint);
                 Length = PointHelper.Distance(lineParameter0.StartPoint, lineParameter0.EndPoint);
             }
@@ -102,6 +101,7 @@ namespace SteelsCAM.CadCam.Command
 
             public void SetValues(RectangleParameter rectangleParameter0)
             {
+                System.ArgumentNullException.ThrowIfNull(rectangleParameter0);
                 Height = rectangleParameter0.Height;
                 Width = rectangleParameter0.Width;
             }
@@ -133,6 +133,7 @@ namespace SteelsCAM.CadCam.Command
 
             public void SetValues(CircleParameter circleParameter0)
             {
+                System.ArgumentNullException.ThrowIfNull(circleParameter0);
                 Diameter = circleParameter0.Radius * 2.0;
             }
 
@@ -174,6 +175,7 @@ namespace SteelsCAM.CadCam.Command
 
             public void SetValues(PolygonParameter polygonParameter0)
             {
+                System.ArgumentNullException.ThrowIfNull(polygonParameter0);
                 Radius = polygonParameter0.Radius;
                 Sides = polygonParameter0.Sides;
             }
@@ -225,6 +227,7 @@ namespace SteelsCAM.CadCam.Command
 
             public void SetValues(ArcParameter arcParameter0)
             {
+                System.ArgumentNullException.ThrowIfNull(arcParameter0);
                 Radius = arcParameter0.Radius;
                 StartAngle = arcParameter0.StartAngle;
                 EndAngle = arcParameter0.EndAngle;
@@ -268,6 +271,7 @@ namespace SteelsCAM.CadCam.Command
 
             public void SetValues(EllipseParameter ellipseParameter0)
             {
+                System.ArgumentNullException.ThrowIfNull(ellipseParameter0);
                 Height = ellipseParameter0.YRadius;
                 Width = ellipseParameter0.XRadius;
             }

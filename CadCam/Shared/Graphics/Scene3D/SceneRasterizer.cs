@@ -5,10 +5,10 @@ using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
 using Avalonia;
 
-namespace SteelsCAM.CadCam.Scene3D
+namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
 {
     internal sealed record SceneMesh(Vector3[] Vertices, Vector3[] Normals, int[] Triangles,
-        Vector3[] QuadFacingNormals = null);
+        Vector3[]? QuadFacingNormals = null);
 
     internal readonly record struct SceneMaterial(Vector3 Diffuse, Vector3 Emission, Vector3 Specular, float Shininess,
         float PipeBrightness = 0)
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Scene3D
 
     internal readonly record struct SceneMeshInstance(SceneMesh Mesh, Matrix4x4 Transform,
         SceneMaterial? Front, SceneMaterial? Back, bool IncludeInFit = true, bool RetainBuffer = false,
-        object DynamicBufferOwner = null);
+        object? DynamicBufferOwner = null);
 
     internal readonly record struct SceneLight(Vector3 Direction, Vector3 Color);
 

@@ -7,35 +7,30 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
 {
     public static class ExplodeHelper
     {
-        public static List<IDrawObject> ExplodeObjects(List<IDrawObject> list0, bool bool0 = false)
+        public static List<IDrawObject> ExplodeObjects(IList<IDrawObject> list0, bool bool0 = false)
         {
             List<IDrawObject> list = [];
             for (int i = 0; i < list0.Count; i++)
             {
                 IDrawObject drawObject = list0[i];
-                if (drawObject is PolygonTool)
+                if (drawObject is PolygonTool polygonTool)
                 {
-                    PolygonTool polygonTool = drawObject as PolygonTool;
                     list.AddRange(smethod_0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
                 }
-                else if (drawObject is PolyLineTool)
+                else if (drawObject is PolyLineTool polyLineTool)
                 {
-                    PolyLineTool polyLineTool = drawObject as PolyLineTool;
                     list.AddRange(smethod_0(polyLineTool.PolyLineParam.Points, bool_0: false));
                 }
-                else if (drawObject is RectangleTool)
+                else if (drawObject is RectangleTool rectangleTool)
                 {
-                    RectangleTool rectangleTool = drawObject as RectangleTool;
                     list.AddRange(smethod_0(rectangleTool.RectangleParam.Points, bool_0: true));
                 }
-                else if (drawObject is OvalTool)
+                else if (drawObject is OvalTool ovalTool)
                 {
-                    OvalTool ovalTool = drawObject as OvalTool;
                     list.AddRange(ovalTool.OvalParam.DrawingObjects);
                 }
-                else if (drawObject is SplineTool)
+                else if (drawObject is SplineTool splineTool)
                 {
-                    SplineTool splineTool = drawObject as SplineTool;
                     PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. splineTool.SplineParam.SplinePoints]);
                     List<IDrawObject> list2 = [polyLine];
                     List<IDrawObject> list_1 = CorrectContourCommand.CorrectShapesForCam(list2);
@@ -43,12 +38,11 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 }
                 else if (drawObject is JoinTool { IsDxfHatch: false })
                 {
-                    JoinTool joinTool = drawObject as JoinTool;
+                    JoinTool? joinTool = drawObject as JoinTool;
                     list.AddRange(joinTool.JointToolParameter.DrawingObjects);
                 }
-                else if (drawObject is EllipseTool)
+                else if (drawObject is EllipseTool ellipseTool)
                 {
-                    EllipseTool ellipseTool = drawObject as EllipseTool;
                     UnitPoint[] polylinePoints = ellipseTool.GetPolylinePoints(isAllPoints: true);
                     list.AddRange(smethod_0(polylinePoints, bool_0: false));
                 }
@@ -94,9 +88,10 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
 
         public static List<IDrawObject> ExplodeComplexToSimple(CommonCanvas wpfcommonCanvas0, List<IDrawObject> list0)
         {
-            List<IDrawObject> list = smethod_1(list0);
+            List<IDrawObject> list = Smethod1(list0);
             if (list.Count > 0)
             {
+                System.ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
                 lock (wpfcommonCanvas0.DataModel.UndoRedoBuffer)
                 {
                     wpfcommonCanvas0.DataModel.UndoRedoBuffer.CanCapture = false;
@@ -108,7 +103,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
             return list;
         }
 
-        private static List<IDrawObject> smethod_1(List<IDrawObject> list_0)
+        private static List<IDrawObject> Smethod1(List<IDrawObject> list_0)
         {
             List<IDrawObject> list = [];
             for (int i = 0; i < list_0.Count; i++)
@@ -118,29 +113,24 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 {
                     list.Add(drawObject);
                 }
-                else if (drawObject is PolygonTool)
+                else if (drawObject is PolygonTool polygonTool)
                 {
-                    PolygonTool polygonTool = drawObject as PolygonTool;
                     list.AddRange(smethod_0(polygonTool.PolygonParam.Points.Take(polygonTool.PolygonParam.Points.Length - 1), bool_0: true));
                 }
-                else if (drawObject is PolyLineTool)
+                else if (drawObject is PolyLineTool polyLineTool)
                 {
-                    PolyLineTool polyLineTool = drawObject as PolyLineTool;
                     list.AddRange(smethod_0(polyLineTool.PolyLineParam.Points, bool_0: false));
                 }
-                else if (drawObject is RectangleTool)
+                else if (drawObject is RectangleTool rectangleTool)
                 {
-                    RectangleTool rectangleTool = drawObject as RectangleTool;
                     list.AddRange(smethod_0(rectangleTool.RectangleParam.Points, bool_0: true));
                 }
-                else if (drawObject is OvalTool)
+                else if (drawObject is OvalTool ovalTool)
                 {
-                    OvalTool ovalTool = drawObject as OvalTool;
                     list.AddRange(ovalTool.OvalParam.DrawingObjects);
                 }
-                else if (drawObject is SplineTool)
+                else if (drawObject is SplineTool splineTool)
                 {
-                    SplineTool splineTool = drawObject as SplineTool;
                     PolyLineTool polyLine = PolyLineTool.GetPolyLine([.. splineTool.SplineParam.SplinePoints]);
                     List<IDrawObject> list2 = [polyLine];
                     List<IDrawObject> collection = CorrectContourCommand.CorrectShapesForCam(list2);
@@ -148,7 +138,7 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
                 }
                 else if (drawObject is JoinTool { IsDxfHatch: false })
                 {
-                    JoinTool joinTool = drawObject as JoinTool;
+                    JoinTool? joinTool = drawObject as JoinTool;
                     list.AddRange(joinTool.JointToolParameter.DrawingObjects);
                 }
                 else

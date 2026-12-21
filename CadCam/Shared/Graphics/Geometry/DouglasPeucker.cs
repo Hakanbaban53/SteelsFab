@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.CAMHelper
 {
     public static class DouglasPeucker
     {
-        public static List<IDrawObject> DouglasPeuckerSimplify(List<IDrawObject> list0, float float0)
+        public static List<IDrawObject> DouglasPeuckerSimplify(IReadOnlyList<IDrawObject> list0, float float0)
         {
             List<UnitPoint> list = [];
             List<IDrawObject> list2 = [];
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.CAMHelper
             int num2 = 0;
             for (int i = int_0; i < int_1; i++)
             {
-                double num3 = smethod_1(list_0[int_0], list_0[int_1], list_0[i]);
+                double num3 = Smethod1(list_0[int_0], list_0[int_1], list_0[i]);
                 if (num3 > num)
                 {
                     num = num3;
@@ -76,12 +76,12 @@ namespace SteelsCAM.CadCam.CAMHelper
             }
         }
 
-        private static double smethod_1(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static double Smethod1(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
         {
-            return smethod_2(unitPoint_2, unitPoint_0, unitPoint_1);
+            return Smethod2(unitPoint_2, unitPoint_0, unitPoint_1);
         }
 
-        private static double smethod_2(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
+        private static double Smethod2(UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2)
         {
             double num = unitPoint_2.X - unitPoint_1.X;
             double num2 = unitPoint_2.Y - unitPoint_1.Y;

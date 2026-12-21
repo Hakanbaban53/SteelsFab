@@ -19,19 +19,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         internal string Title { get; }
         internal bool Accepted { get; private set; }
-        internal event Action Finished;
+        internal event Action? Finished;
 
         internal PropertyGridForm(PropertyType type, object input, bool useApplyButton)
         {
             InitializeComponent();
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
             DialogHelper.ApplyLocalizedResources(this, "frmpropertygriddialog");
-            if (Resources.TryGetResource(type.ToString(), ActualThemeVariant, out object title))
+            if (Resources.TryGetResource(type.ToString(), ActualThemeVariant, out object? title))
             {
                 Title = title as string;
             }
 
-            PropertyDialogPanel panel = type switch
+            PropertyDialogPanel? panel = type switch
             {
                 PropertyType.TextSettings => new UcTextToolsInputDialog((TextToolInputData)input),
                 PropertyType.SheetMargins => new UcSheetMarginsInputDialog((SheetMargins)input),
@@ -88,7 +88,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void ConfigureKeyboards(object sender, RoutedEventArgs e)
+        private void ConfigureKeyboards(object? sender, RoutedEventArgs e)
         {
             Loaded -= ConfigureKeyboards;
             foreach (PropertyInputBox editor in controlContainer.GetVisualDescendants().OfType<PropertyInputBox>())

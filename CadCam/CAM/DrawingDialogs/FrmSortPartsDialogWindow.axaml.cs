@@ -12,6 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
             DialogHelper.ApplyDialogResources(this, "frmsortpartsdialog");
             Content = form;
+            System.ArgumentNullException.ThrowIfNull(form);
             FlowDirection = form.FlowDirection;
             form.Finished += Close;
             Closing += (_, _) => form.Finish();

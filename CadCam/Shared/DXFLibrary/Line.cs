@@ -89,6 +89,7 @@ namespace DXFLibrary
             short color = 0;
             string comment = string.Empty;
             string layer = string.Empty;
+            System.ArgumentNullException.ThrowIfNull(reader);
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();

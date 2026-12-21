@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private bool closing;
         private readonly bool fileSystemOnly;
         private string selectedDocument;
-        internal event Action Finished;
+        internal event Action? Finished;
 
         public List<string> SelectedFiles { get; } = [];
         public int MaterialThicknessId { get; set; }
@@ -139,7 +139,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (cmbFileTypes.SelectedItem is not FileTypeOption item || !item.Pattern.Split('|')
                 .Any(pattern => string.Equals(pattern.TrimStart('*'), extension, StringComparison.OrdinalIgnoreCase)))
             {
-                Window owner = TopLevel.GetTopLevel(this) as Window;
+                Window? owner = TopLevel.GetTopLevel(this) as Window;
                 _ = DialogHelper.ShowMessage(owner, CommonFunction.GetUIMessage("INVALID_OPERATION"), owner?.Title,
                     MessageBoxButtons.Ok, MessageBoxIcon.Warning);
                 return true;
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            List<string> selection;
+            List<string>? selection;
             if (item.IsStock)
             {
                 selection = ucSheetStockHolding_0?.GetSelectedSheets();
@@ -272,7 +272,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             AppTheme.Changed += ThemeChanged;
         }
 
-        private void ThemeChanged(object sender, EventArgs e)
+        private void ThemeChanged(object? sender, EventArgs e)
         {
             ucSheetStockHolding_0?.RenderPreview();
         }

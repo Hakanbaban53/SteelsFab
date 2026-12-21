@@ -7,6 +7,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         public static string GetMemberLabel(MemberInfo memberInfo0)
         {
+            ArgumentNullException.ThrowIfNull(memberInfo0);
             string result = memberInfo0.Name;
             if (Attribute.GetCustomAttribute(memberInfo0, typeof(LocalizedDisplayNameAttribute)) is LocalizedDisplayNameAttribute localizedDisplayNameAttribute)
             {

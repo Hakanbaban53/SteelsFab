@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam
 
         public ScalingFactor()
         {
-            ScallingMessage = Resources.SCALLING_NOTE;
+            ScallingMessage = LegacyDrawingText.ScalingNote;
             Y = 1.0;
             X = 1.0;
         }

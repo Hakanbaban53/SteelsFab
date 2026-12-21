@@ -18,17 +18,17 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
-            IDrawObject drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID));
+            ArgumentNullException.ThrowIfNull(canvas);
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
             }
             UnitPoint unitPoint = new(0.0 - _offset.X, 0.0 - _offset.Y);
             drawObject.Move(unitPoint);
-            if (canvas is CamCanvas)
+            if (canvas is CamCanvas wPFCamCanvas)
             {
-                CamCanvas wPFCamCanvas = canvas as CamCanvas;
-                CAMShapeTool camshapeTool_ = drawObject as CAMShapeTool;
+                CAMShapeTool? camshapeTool_ = drawObject as CAMShapeTool;
                 wPFCamCanvas.ToolPath.MoveLeadPoint(camshapeTool_, unitPoint);
             }
             drawObject.UpdateInRTreeDirect();
@@ -37,16 +37,16 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            IDrawObject drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID));
+            ArgumentNullException.ThrowIfNull(canvas);
+            IDrawObject? drawObject = canvas.DataModel.DrawingObjects.FirstOrDefault(idrawObject_0 => (idrawObject_0 is not CAMShapeTool) ? _shapeId.Contains(idrawObject_0.Id, StringComparison.Ordinal) : _shapeId.Contains((idrawObject_0 as CAMShapeTool).UniqueID, StringComparison.Ordinal));
             if (drawObject == null)
             {
                 return false;
             }
             drawObject.Move(_offset);
-            if (canvas is CamCanvas)
+            if (canvas is CamCanvas wPFCamCanvas)
             {
-                CamCanvas wPFCamCanvas = canvas as CamCanvas;
-                CAMShapeTool camshapeTool_ = drawObject as CAMShapeTool;
+                CAMShapeTool? camshapeTool_ = drawObject as CAMShapeTool;
                 wPFCamCanvas.ToolPath.MoveLeadPoint(camshapeTool_, _offset);
             }
             drawObject.UpdateInRTreeDirect();

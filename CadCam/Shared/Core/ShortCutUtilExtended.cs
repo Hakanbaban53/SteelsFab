@@ -16,10 +16,10 @@ namespace SteelsCAM.CadCam
                 return null;
             }
             string text = smethod_3(string_0);
-            return string.IsNullOrEmpty(text) ? smethod_1(string_0) : text;
+            return string.IsNullOrEmpty(text) ? Smethod1(string_0) : text;
         }
 
-        private static string smethod_1(string string_0)
+        private static string Smethod1(string string_0)
         {
             try
             {
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
                     if (num6 > -1)
                     {
                         int startIndex = text.IndexOf("\\\\", num6 + 2) + 2;
-                        startIndex = text.IndexOf('\0', startIndex) + 1;
+                        startIndex = text.IndexOf('\0', startIndex, StringComparison.Ordinal) + 1;
                         string text2 = text[..num6];
                         string text3 = text[startIndex..];
                         return text2 + text3;
@@ -66,11 +66,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static string smethod_3(string string_0)
+        private static string? smethod_3(string string_0)
         {
             try
             {
-                WshShell wshShell = (WshShell)Activator.CreateInstance(Marshal.GetTypeFromCLSID(new Guid("72C24DD5-D70A-438B-8A42-98424B88AFB8")));
+                WshShell? wshShell = (WshShell?)Activator.CreateInstance(Marshal.GetTypeFromCLSID(new Guid("72C24DD5-D70A-438B-8A42-98424B88AFB8")));
                 IWshShortcut wshShortcut = (IWshShortcut)(dynamic)wshShell.CreateShortcut(string_0);
                 return wshShortcut.TargetPath;
             }

@@ -25,29 +25,29 @@ internal class Class208
         double result = configuration_0.LeadCuttingOffset;
         if (configuration_0.IsLaserMachine)
         {
-            result = smethod_2(bool_0);
+            result = Smethod2(bool_0);
         }
         return result;
     }
 
-    internal static double smethod_2(bool bool_0)
+    internal static double Smethod2(bool bool_0)
     {
         return bool_0 ? 0.3 * CommonConstants.MMScan : 0.1 * CommonConstants.MMScan;
     }
 
-    internal static LeadFormulaOutput smethod_3(Class209 class209_0)
+    internal static LeadFormulaOutput? smethod_3(Class209 class209_0)
     {
-        return class209_0 == null ? null : class209_0.Boolean_0 ? smethod_8(class209_0) : smethod_11(class209_0);
+        return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod8(class209_0) : Smethod11(class209_0);
     }
 
-    internal static LeadFormulaOutput smethod_4(Class209 class209_0)
+    internal static LeadFormulaOutput? smethod_4(Class209 class209_0)
     {
-        return class209_0 == null ? null : class209_0.Boolean_0 ? smethod_9(class209_0) : smethod_12(class209_0);
+        return class209_0 == null ? null : class209_0.Boolean_0 ? smethod_9(class209_0) : Smethod12(class209_0);
     }
 
-    internal static LeadFormulaOutput smethod_5(Class209 class209_0)
+    internal static LeadFormulaOutput? smethod_5(Class209 class209_0)
     {
-        return class209_0 == null ? null : class209_0.Boolean_0 ? smethod_10(class209_0) : smethod_13(class209_0);
+        return class209_0 == null ? null : class209_0.Boolean_0 ? Smethod10(class209_0) : Smethod13(class209_0);
     }
 
     internal static double smethod_6(Configuration configuration_0, bool bool_0)
@@ -55,7 +55,7 @@ internal class Class208
         return smethod_1(configuration_0, bool_0) * 1.5 / 2.0;
     }
 
-    private static LeadFormulaOutput smethod_8(Class209 class209_0)
+    private static LeadFormulaOutput Smethod8(Class209 class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -71,6 +71,13 @@ internal class Class208
             case CommonEnums.LeadFormulaType.OnlyArc:
                 num2 = 3.0 * class209_0.Double_0;
                 num = (num2 * 2.0 * 3.14 / 5.0) + class209_0.Double_1;
+                break;
+            case CommonEnums.LeadFormulaType.LineLine:
+            case CommonEnums.LeadFormulaType.LineArc:
+            case CommonEnums.LeadFormulaType.ArcLine:
+            case CommonEnums.LeadFormulaType.ArcArc:
+            case CommonEnums.LeadFormulaType.Ellipse:
+            default:
                 break;
         }
         LeadFormulaOutput leadFormulaOutput = new()
@@ -97,6 +104,13 @@ internal class Class208
                 num2 = 3.0 * class209_0.Double_0;
                 num = (1.5 * class209_0.Double_0) + class209_0.Double_1;
                 break;
+            case CommonEnums.LeadFormulaType.LineLine:
+            case CommonEnums.LeadFormulaType.LineArc:
+            case CommonEnums.LeadFormulaType.ArcLine:
+            case CommonEnums.LeadFormulaType.ArcArc:
+            case CommonEnums.LeadFormulaType.Ellipse:
+            default:
+                break;
         }
         if (class209_0.Boolean_1)
         {
@@ -110,7 +124,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput smethod_10(Class209 class209_0)
+    private static LeadFormulaOutput Smethod10(Class209 class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -126,14 +140,14 @@ internal class Class208
                 num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
                 if (class209_0.IDrawObject_1 != null)
                 {
-                    num4 = smethod_14(class209_0.IDrawObject_1);
+                    num4 = Smethod14(class209_0.IDrawObject_1);
                 }
                 num3 = (1.5 * class209_0.Double_0) + class209_0.Double_1;
                 break;
             case CommonEnums.LeadFormulaType.ArcLine:
                 if (class209_0.IDrawObject_0 != null)
                 {
-                    num2 = smethod_14(class209_0.IDrawObject_0);
+                    num2 = Smethod14(class209_0.IDrawObject_0);
                 }
                 num = (2.0 * class209_0.Double_0) + class209_0.Double_1;
                 num3 = (1.5 * class209_0.Double_0) + class209_0.Double_1;
@@ -150,6 +164,11 @@ internal class Class208
                 num4 = 2.0 * class209_0.Double_0;
                 num3 = (num4 * 2.0 * 3.14 / 4.0) + class209_0.Double_1;
                 break;
+            case CommonEnums.LeadFormulaType.Ellipse:
+            case CommonEnums.LeadFormulaType.OnlyLine:
+            case CommonEnums.LeadFormulaType.OnlyArc:
+            default:
+                break;
         }
         if (class209_0.Boolean_1)
         {
@@ -164,7 +183,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput smethod_11(Class209 class209_0)
+    private static LeadFormulaOutput Smethod11(Class209 class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -184,7 +203,7 @@ internal class Class208
                 }
                 if (class209_0.Boolean_1)
                 {
-                    double num3 = smethod_14(class209_0.IDrawObject_0);
+                    double num3 = Smethod14(class209_0.IDrawObject_0);
                     double num4 = num3 * 2.0;
                     if (num4 <= 3.0 * CommonConstants.MMScan)
                     {
@@ -194,13 +213,20 @@ internal class Class208
                 }
                 else
                 {
-                    double num5 = smethod_14(class209_0.IDrawObject_0) * 2.0;
+                    double num5 = Smethod14(class209_0.IDrawObject_0) * 2.0;
                     if (num5.LessOrEqualsInPrecision4(25.0 * mMScan))
                     {
                         num2 = num5 / 4.0;
                         num = 0.79 * num5;
                     }
                 }
+                break;
+            case CommonEnums.LeadFormulaType.LineLine:
+            case CommonEnums.LeadFormulaType.LineArc:
+            case CommonEnums.LeadFormulaType.ArcLine:
+            case CommonEnums.LeadFormulaType.ArcArc:
+            case CommonEnums.LeadFormulaType.Ellipse:
+            default:
                 break;
         }
         LeadFormulaOutput leadFormulaOutput = new()
@@ -210,7 +236,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput smethod_12(Class209 class209_0)
+    private static LeadFormulaOutput Smethod12(Class209 class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -225,6 +251,13 @@ internal class Class208
                 num2 = mMScan;
                 num = mMScan;
                 break;
+            case CommonEnums.LeadFormulaType.LineLine:
+            case CommonEnums.LeadFormulaType.LineArc:
+            case CommonEnums.LeadFormulaType.ArcLine:
+            case CommonEnums.LeadFormulaType.ArcArc:
+            case CommonEnums.LeadFormulaType.Ellipse:
+            default:
+                break;
         }
         if (class209_0.Boolean_1)
         {
@@ -238,7 +271,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    private static LeadFormulaOutput smethod_13(Class209 class209_0)
+    private static LeadFormulaOutput Smethod13(Class209 class209_0)
     {
         double num = 0.0;
         double num2 = 0.0;
@@ -263,7 +296,7 @@ internal class Class208
                 {
                     if (class209_0.Boolean_1)
                     {
-                        double num8 = smethod_14(class209_0.IDrawObject_0);
+                        double num8 = Smethod14(class209_0.IDrawObject_0);
                         double num9 = num8 * 2.0;
                         if (num9 <= 3.0 * CommonConstants.MMScan)
                         {
@@ -273,7 +306,7 @@ internal class Class208
                     }
                     else
                     {
-                        double num10 = smethod_14(class209_0.IDrawObject_0) * 2.0;
+                        double num10 = Smethod14(class209_0.IDrawObject_0) * 2.0;
                         if (num10.LessOrEqualsInPrecision4(25.0 * mMScan))
                         {
                             num2 = num10 / 4.0;
@@ -291,7 +324,7 @@ internal class Class208
                 {
                     if (class209_0.Boolean_1)
                     {
-                        double num5 = smethod_14(class209_0.IDrawObject_0);
+                        double num5 = Smethod14(class209_0.IDrawObject_0);
                         double num6 = num5 * 2.0;
                         if (num6 <= 3.0 * CommonConstants.MMScan)
                         {
@@ -301,7 +334,7 @@ internal class Class208
                     }
                     else
                     {
-                        double num7 = smethod_14(class209_0.IDrawObject_0) * 2.0;
+                        double num7 = Smethod14(class209_0.IDrawObject_0) * 2.0;
                         if (num7.LessOrEqualsInPrecision4(25.0 * mMScan))
                         {
                             num2 = num7 / 4.0;
@@ -311,6 +344,11 @@ internal class Class208
                 }
                 num4 = mMScan;
                 num3 = mMScan;
+                break;
+            case CommonEnums.LeadFormulaType.Ellipse:
+            case CommonEnums.LeadFormulaType.OnlyLine:
+            case CommonEnums.LeadFormulaType.OnlyArc:
+            default:
                 break;
         }
         if (class209_0.Boolean_1)
@@ -333,7 +371,7 @@ internal class Class208
         return leadFormulaOutput;
     }
 
-    internal static double smethod_14(IDrawObject idrawObject_0)
+    internal static double Smethod14(IDrawObject idrawObject_0)
     {
         return idrawObject_0 == null
             ? 0.0

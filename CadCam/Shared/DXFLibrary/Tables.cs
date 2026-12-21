@@ -22,6 +22,7 @@ namespace DXFLibrary
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     Table table = Table.ReadTable(reader0);
+                    System.ArgumentNullException.ThrowIfNull(tables0);
                     tables0.addTable(table);
                 }
                 if (reader0.IsEndSection())

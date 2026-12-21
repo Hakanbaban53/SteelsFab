@@ -13,8 +13,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public delegate void ImageOpacitySliderValueChangedDelegate(double opacity);
         public delegate void ApplyResetImageOpacityDelegate(bool apply);
 
-        public event ImageOpacitySliderValueChangedDelegate HandleImageOpacitySliderValueChanged;
-        public event ApplyResetImageOpacityDelegate HandleApplyResetImageOpacityDelegate;
+        public event ImageOpacitySliderValueChangedDelegate? HandleImageOpacitySliderValueChanged;
+        public event ApplyResetImageOpacityDelegate? HandleApplyResetImageOpacityDelegate;
 
         public UcImageOpacity()
         {

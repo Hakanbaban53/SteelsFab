@@ -13,12 +13,12 @@ using Avalonia.Platform;
 using Avalonia.Styling;
 using SteelsCAM.Appearance;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using RasterColor = System.Drawing.Color;
 
 namespace SteelsCAM.Pipe
 {
-    internal sealed class PipePreviewControl : SceneView, IDisposable
+    internal sealed class PipePreviewControl : SceneView
     {
         private static readonly Cursor OrbitCursor = new(StandardCursorType.Hand);
         private static readonly Cursor PanCursor = new(StandardCursorType.SizeAll);
@@ -137,7 +137,7 @@ namespace SteelsCAM.Pipe
         public override void Render(DrawingContext context)
         {
             Rect bounds = new(Bounds.Size);
-            if (bounds.Width <= 0 || bounds.Height <= 0)
+            if (IsSceneDisposed || bounds.Width <= 0 || bounds.Height <= 0)
             {
                 return;
             }
@@ -488,9 +488,16 @@ namespace SteelsCAM.Pipe
             }
         }
 
-        public void Dispose()
+        protected override void Dispose(bool disposing)
         {
-            throw new NotImplementedException();
+            if (disposing && !IsSceneDisposed)
+            {
+                ReleaseBitmap();
+                gpuModel = null;
+                submitted = null;
+            }
+
+            base.Dispose(disposing);
         }
     }
 }

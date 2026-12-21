@@ -4,7 +4,7 @@ using System.Numerics;
 using Vector = Avalonia.Vector;
 using Avalonia;
 
-namespace SteelsCAM.CadCam.Scene3D
+namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
 {
     internal readonly record struct ViewportCamera(Vector3 Position, Vector3 Look, Vector3 Up,
         double FieldOfView = 45, double OrthographicWidth = 0, double Near = 0.125, double Far = double.PositiveInfinity)

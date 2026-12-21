@@ -10,7 +10,7 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class ImageParameter : IShapeParameter
+    public sealed class ImageParameter : IShapeParameter, IDisposable
     {
         [ProtoMember(1)]
         private double _OldOpacity = -1.0;
@@ -34,10 +34,10 @@ namespace SteelsCAM.CadCam
         private RectangleTool _DisplayBoundingRectangle { get; set; }
 
         [NonSerialized]
-        private byte[] imageData;
+        private byte[]? imageData;
 
         [NonSerialized]
-        private Bitmap canvasImage;
+        private Bitmap? canvasImage;
 
         public double Opacity => _Opacity;
 
@@ -51,7 +51,7 @@ namespace SteelsCAM.CadCam
 
         public RectangleTool DisplayBoundingRectangle => _DisplayBoundingRectangle;
 
-        internal Bitmap CanvasImage
+        internal Bitmap? CanvasImage
         {
             get
             {
@@ -177,12 +177,22 @@ namespace SteelsCAM.CadCam
             SetDirty(isDirty: true);
         }
 
-        protected override void DisposeInternal(bool disposing)
+        public void Dispose()
+        {
+            ReleaseBitmap();
+            GC.SuppressFinalize(this);
+        }
+
+        private void ReleaseBitmap()
         {
             canvasImage?.Dispose();
             canvasImage = null;
             imageData = null;
-            base.DisposeInternal(disposing);
+        }
+
+        ~ImageParameter()
+        {
+            ReleaseBitmap();
         }
     }
 }

@@ -15,9 +15,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly RadiusSlotParameter parameter;
 
         internal bool Accepted { get; private set; }
-        internal string Title => (string)Resources["Title"];
-        internal event Action Finished;
-        internal Func<string, string, Task> PresentWarning { get; set; }
+        internal string Title => (string?)Resources["Title"];
+        internal event Action? Finished;
+        internal Func<string, string, Task>? PresentWarning { get; set; }
 
         public RadiusSlotInput() : this(new RadiusSlotParameter(UnitPoint.Empty))
         {
@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             string error = Validate(outer, inner, start, end);
             if (error != null)
             {
-                string message = (string)Resources[error];
+                string? message = (string?)Resources[error];
                 string title = CommonFunction.GetUIMessage("INVALID");
                 if (PresentWarning is { } present)
                 {
@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private static string Validate(double outer, double inner, double start, double end)
+        private static string? Validate(double outer, double inner, double start, double end)
         {
             return outer.EqualsInPrecision4(0.0)
                 ? "OuterRadiusIsZero"

@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class FrmStockSheetSaveDialogNew : Window
     {
-        public Command.RemnantCommand.SaveSheetStockDelegate SaveSheetStockDelegate;
+        public Command.RemnantCommand.SaveSheetStockDelegate? SaveSheetStockDelegate;
 
         public FrmStockSheetSaveDialogNew() : this(new StockHelper.DummyUsedSheetInfo())
         {
@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public FrmStockSheetSaveDialogNew(StockHelper.DummyUsedSheetInfo sheets) : this(new RemnantSavePreview(sheets))
         {
-            ((RemnantSavePreview)Content).SaveStock = sheet => Task.FromResult(SaveSheetStockDelegate?.Invoke(sheet, false) == true);
+            ((RemnantSavePreview?)Content).SaveStock = sheet => Task.FromResult(SaveSheetStockDelegate?.Invoke(sheet, false) == true);
         }
 
         internal FrmStockSheetSaveDialogNew(RemnantSavePreview preview)

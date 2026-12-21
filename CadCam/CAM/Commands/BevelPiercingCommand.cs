@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_0(UnitPoint unitPoint_1)
         {
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             SelectedLeadPoint selectedLeadPoint_0 = LeadSelectionHelper.GetLeadPoint(camCanvas, unitPoint_1);
             if (selectedLeadPoint_0 == null)
             {
@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            IDrawObject drawObject = leadPoint_0.DrawObjects.FirstOrDefault();
+            IDrawObject? drawObject = leadPoint_0.DrawObjects.FirstOrDefault();
             return drawObject != null && drawObject.ShapeParam.Bevel != null && (drawObject.ShapeParam.Bevel.TopAngle != 0.0 || drawObject.ShapeParam.Bevel.TopHeight != 0.0 || drawObject.ShapeParam.Bevel.BottomAngle != 0.0 || drawObject.ShapeParam.Bevel.BottomHeight != 0.0) && (leadPoint_0.Type != BevelCuttingType.Side || drawObject.ShapeParam.Bevel.SideHeight <= 0.0);
         }
     }

@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private bool mApplyOnSamePositionParts
+        private bool MApplyOnSamePositionParts
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private bool mOperationCompleted
+        private bool MOperationCompleted
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private Enum18 mOperationMode
+        private Enum18 MOperationMode
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private List<SelectedLeadPoint> mSelectedLeadPoints
+        private List<SelectedLeadPoint> MSelectedLeadPoints
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -49,14 +49,14 @@ namespace SteelsCAM.CadCam.Command
 
         public RepeatLeadOnIdenticalPartsCommand()
         {
-            mApplyOnSamePositionParts = true;
+            MApplyOnSamePositionParts = true;
         }
 
         public RepeatLeadOnIdenticalPartsCommand(bool bool5)
         {
-            mOperationMode = 0;
-            mOperationCompleted = true;
-            mApplyOnSamePositionParts = bool5;
+            MOperationMode = 0;
+            MOperationCompleted = true;
+            MApplyOnSamePositionParts = bool5;
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.Command
             switch (commandSenderType)
             {
                 case CommandEnums.CommandSenderType.MouseDown:
-                    if (mOperationCompleted)
+                    if (MOperationCompleted)
                     {
                         method_0(mousePoint);
                     }
@@ -80,14 +80,19 @@ namespace SteelsCAM.CadCam.Command
                     }
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
-                    if (!mOperationCompleted)
+                    if (!MOperationCompleted)
                     {
-                        Enum18 @enum = mOperationMode;
+                        Enum18 @enum = MOperationMode;
                         if (@enum == (Enum18)1)
                         {
                             method_4(mousePoint);
                         }
                     }
+                    break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseUp:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
                     break;
             }
             CurrentCanvas.DoInvalidate();
@@ -100,7 +105,7 @@ namespace SteelsCAM.CadCam.Command
             CommandEnums.CommandStatusExtended currentCommandStatusExtended = CurrentCommandStatusExtended;
             if (currentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                string_ = string.Format("{0} {1}", CurrentCanvas.GetStatusBarMessage("SELECT_A_NEW_LEAD_IN_LEAD_OUT_POSITION_ON_THE_CONTOUR"), CurrentCanvas.GetStatusBarMessage("NEW_POSITION_WILL_BE_APPLIED_ON_ALL_IDENTICAL_PARTS"));
+                string_ = string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0} {1}", CurrentCanvas.GetStatusBarMessage("SELECT_A_NEW_LEAD_IN_LEAD_OUT_POSITION_ON_THE_CONTOUR"), CurrentCanvas.GetStatusBarMessage("NEW_POSITION_WILL_BE_APPLIED_ON_ALL_IDENTICAL_PARTS"));
             }
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
@@ -113,13 +118,13 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (method_2(wpfcamCanvas_, leadPoint))
                 {
-                    mOperationCompleted = false;
-                    mOperationMode = (Enum18)1;
+                    MOperationCompleted = false;
+                    MOperationMode = (Enum18)1;
                 }
             }
             else
             {
-                ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1);
+                ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1);
                 if (@class != null && @class.BevelCuttingType_0 == BevelCuttingType.Side)
                 {
                     method_8(wpfcamCanvas_, @class, unitPoint_1);
@@ -129,16 +134,18 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_1()
         {
-            if (!mOperationCompleted)
+            if (!MOperationCompleted)
             {
-                mOperationCompleted = true;
-                switch (mOperationMode)
+                MOperationCompleted = true;
+                switch (MOperationMode)
                 {
                     case (Enum18)1:
                         method_6();
-                        mSelectedLeadPoints.Clear();
+                        MSelectedLeadPoints.Clear();
                         break;
                     case (Enum18)2:
+                        break;
+                    default:
                         break;
                 }
             }
@@ -146,7 +153,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_2(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0)
         {
-            mSelectedLeadPoints = [selectedLeadPoint_0];
+            MSelectedLeadPoints = [selectedLeadPoint_0];
             CAMShapeTool camShape = selectedLeadPoint_0.OriginalLeadPoint.CamShape;
             if (camShape == null)
             {
@@ -158,7 +165,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     continue;
                 }
-                if (mApplyOnSamePositionParts)
+                if (MApplyOnSamePositionParts)
                 {
                     double double_ = item.CamShape.RotationAngle % 360.0;
                     double double_2 = camShape.RotationAngle % 360.0;
@@ -172,7 +179,7 @@ namespace SteelsCAM.CadCam.Command
                     SelectedLeadPoint selectedLeadPoint = method_3(wpfcamCanvas_0.ToolPath, selectedLeadPoint_0, item);
                     if (selectedLeadPoint != null)
                     {
-                        mSelectedLeadPoints.Add(selectedLeadPoint);
+                        MSelectedLeadPoints.Add(selectedLeadPoint);
                     }
                 }
             }
@@ -183,7 +190,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (selectedLeadPoint_0.Type == BevelCuttingType.Side)
             {
-                LeadPoint leadPoint = leadPoint_0.Clone() as LeadPoint;
+                LeadPoint? leadPoint = leadPoint_0.Clone() as LeadPoint;
                 SelectedLeadPoint selectedLeadPoint2 = new()
                 {
                     OriginalLeadPoint = leadPoint_0,
@@ -195,8 +202,8 @@ namespace SteelsCAM.CadCam.Command
                 };
                 return selectedLeadPoint2;
             }
-            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint_0 as BevelCloseShapeLeadPoint;
-            BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint2 = bevelCloseShapeLeadPoint.Clone() as LeadPoint as BevelCloseShapeLeadPoint;
+            BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = leadPoint_0 as BevelCloseShapeLeadPoint;
+            BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint2 = bevelCloseShapeLeadPoint.Clone() as LeadPoint as BevelCloseShapeLeadPoint;
             SelectedLeadPoint selectedLeadPoint3 = new()
             {
                 OriginalLeadPoint = bevelCloseShapeLeadPoint,
@@ -214,11 +221,11 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_4(UnitPoint unitPoint_1)
         {
-            if (mSelectedLeadPoints == null || mSelectedLeadPoints.Count == 0)
+            if (MSelectedLeadPoints == null || MSelectedLeadPoints.Count == 0)
             {
                 return;
             }
-            CAMShapeTool camshapeTool_0 = mSelectedLeadPoints.First().OriginalLeadPoint.CamShape;
+            CAMShapeTool camshapeTool_0 = MSelectedLeadPoints.First().OriginalLeadPoint.CamShape;
             if (camshapeTool_0 == null)
             {
                 return;
@@ -275,12 +282,12 @@ namespace SteelsCAM.CadCam.Command
                 }
             }
             UnitPoint unitPoint_7 = unitPoint_1;
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             CurrentCanvas.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
             {
-                for (int i = 0; i < mSelectedLeadPoints.Count; i++)
+                for (int i = 0; i < MSelectedLeadPoints.Count; i++)
                 {
-                    SelectedLeadPoint selectedLeadPoint = mSelectedLeadPoints[i];
+                    SelectedLeadPoint selectedLeadPoint = MSelectedLeadPoints[i];
                     if (i > 0)
                     {
                         CAMShapeTool camShape = selectedLeadPoint.OriginalLeadPoint.CamShape;
@@ -384,13 +391,13 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_6()
         {
-            if (mSelectedLeadPoints == null || mSelectedLeadPoints.Count == 0)
+            if (MSelectedLeadPoints == null || MSelectedLeadPoints.Count == 0)
             {
                 return;
             }
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             CurrentCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            foreach (SelectedLeadPoint selectedLeadPoint_0 in mSelectedLeadPoints)
+            foreach (SelectedLeadPoint selectedLeadPoint_0 in MSelectedLeadPoints)
             {
                 if (selectedLeadPoint_0.Type == BevelCuttingType.Side)
                 {
@@ -497,16 +504,16 @@ namespace SteelsCAM.CadCam.Command
             CAMShapeTool cAMShapeTool_ = class2133_0.CAMShapeTool_0;
             LeadHelper.SetLeadValidationParameters();
             wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-            LeadHelper.SetManualCuttingOrderWithIdenticalParts(iDrawObject_, cAMShapeTool_, unitPoint_1, wpfcamCanvas_0, mApplyOnSamePositionParts);
+            LeadHelper.SetManualCuttingOrderWithIdenticalParts(iDrawObject_, cAMShapeTool_, unitPoint_1, wpfcamCanvas_0, MApplyOnSamePositionParts);
             wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
         private static void method_9(LeadPoint leadPoint_0, Configuration configuration_0)
         {
-            if (LeadHelper.smethod_108(leadPoint_0))
+            if (LeadHelper.Smethod108(leadPoint_0))
             {
                 configuration_0 ??= Configuration.GetConfiguration();
-                LeadHelper.smethod_110(leadPoint_0, Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
+                LeadHelper.Smethod110(leadPoint_0, Class208.smethod_1(configuration_0, leadPoint_0.IsOuterLead), configuration_0.IsLaserMachine);
             }
         }
     }

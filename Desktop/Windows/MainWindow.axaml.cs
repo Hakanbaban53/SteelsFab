@@ -31,6 +31,7 @@ using SteelsCAM.Data.Providers;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
+using SteelsCAM.Simulator;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -217,14 +218,6 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        [field: CompilerGenerated]
-        private double _ExistingPartSpacing
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
         public event PropertyChangedEventHandler PropertyChanged
         {
             add
@@ -334,7 +327,7 @@ namespace SteelsCAM.Desktop
         private Pipe.PipeWorkspace pipeWorkspace;
         private MainWindowRibbon ribbonMain1;
         private UpdateClient updateClient;
-        private UpdateClient.AvailableUpdate availableUpdate;
+        private AvailableUpdate? availableUpdate;
         private CancellationTokenSource updateCancellation;
         private readonly MainWindowSideTools sideTools;
         private readonly MainWindowTopTools topTools;
@@ -663,23 +656,23 @@ namespace SteelsCAM.Desktop
         {
             try
             {
-                DataSet dataSet = new MaterialMaster().FetchByMaterialID(camCanvas.ConfigurationSettings.MaterialId);
+                DataSet dataSet = MaterialMaster.FetchByMaterialID(camCanvas.ConfigurationSettings.MaterialId);
                 if (dataSet.Tables[0].Rows.Count == 0)
                 {
                     return;
                 }
                 string string_ = Convert.ToString(dataSet.Tables[0].Rows[0]["MaterialName"]);
-                DataSet dataSet2 = new MaterialThickness().FetchByMaterialThicknessID(camCanvas.ConfigurationSettings.MaterialThicknessId);
+                DataSet dataSet2 = MaterialThickness.FetchByMaterialThicknessID(camCanvas.ConfigurationSettings.MaterialThicknessId);
                 if (dataSet2.Tables[0].Rows.Count == 0)
                 {
                     return;
                 }
                 string string_2 = dataSet2.Tables[0].Rows[0]["Thickness"].ToString();
-                DataSet dataSet3 = new MaterialType().FetchByMaterialTypeID(camCanvas.ConfigurationSettings.MaterialTypeId);
+                DataSet dataSet3 = MaterialType.FetchByMaterialTypeID(camCanvas.ConfigurationSettings.MaterialTypeId);
                 if (dataSet3.Tables[0].Rows.Count != 0)
                 {
                     string string_3 = Convert.ToString(dataSet3.Tables[0].Rows[0]["MaterialTypeName"]);
-                    DataSet dataSet4 = new MachineMaster().FetchByMachineID(camCanvas.ConfigurationSettings.MachineId);
+                    DataSet dataSet4 = MachineMaster.FetchByMachineID(camCanvas.ConfigurationSettings.MachineId);
                     if (dataSet4.Tables[0].Rows.Count != 0)
                     {
                         string string_4 = dataSet4.Tables[0].Rows[0]["MachineType"].ToString();
@@ -1440,7 +1433,7 @@ namespace SteelsCAM.Desktop
             Action<string, string, MessageBoxIcon> presentResult = null;
             if (OwnerWindow is { } owner)
             {
-                FrmDetectErrorDialog dialog = new(input, modifiedData);
+                FrmDetectErrorDialog dialog = new(input);
                 DialogHelper.FitToWorkingArea(owner, dialog);
                 await dialog.ShowDialog(owner).ConfigureAwait(false);
             }
@@ -1707,7 +1700,7 @@ namespace SteelsCAM.Desktop
             }
             catch (Exception error)
             {
-                CommonHelpers.ExceptionHelper.LogError(error);
+                Data.CommonHelpers.ExceptionHelper.LogError(error);
             }
         }
 
@@ -1734,7 +1727,7 @@ namespace SteelsCAM.Desktop
                 }
                 else
                 {
-                    CommonHelpers.ExceptionHelper.LogError(error);
+                    Data.CommonHelpers.ExceptionHelper.LogError(error);
                 }
             }
         }
@@ -2197,7 +2190,7 @@ namespace SteelsCAM.Desktop
             List<CAMShapeTool> list = list_2;
             if (list == null)
             {
-                list = new CCAImportExport().OpenCamShapes(groupedPartInfo_0.Data);
+                list = CCAImportExport.OpenCamShapes(groupedPartInfo_0.Data);
                 if (list == null)
                 {
                     return;
@@ -4307,13 +4300,6 @@ namespace SteelsCAM.Desktop
                     ibusyIndicator_1.IsBusy = true;
                 });
             };
-            nestingTaskContext_0.OnHideProgressbar = () =>
-            {
-                Dispatcher.UIThread.EnsureUIThread(() =>
-                {
-                    ibusyIndicator_1.IsBusy = false;
-                });
-            };
             connectPartsAutomaticallyCommand2.ConnectPartTaskContext = nestingTaskContext_0;
             CurrentCommand.Execute();
         }
@@ -4495,20 +4481,20 @@ namespace SteelsCAM.Desktop
                 if (!File.Exists(path))
                 {
                     _ = await ShowWorkspaceMessage(LocalizedText.Get("Program.SimulatorUnavailable"), ProductIdentity.Name,
-                        MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                        MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return;
                 }
 
                 SimulationWorkspace view = new();
                 view.Classes.Add("touch");
-                view.LoadActivityDocument(Path.GetFileName(path), await File.ReadAllTextAsync(path).ConfigureAwait(false));
-                await ShowWorkspaceDialog(view, title: null, subscribeToFinish: _ => { }, focus: null, width: 1200).ConfigureAwait(false);
+                view.LoadActivityDocument(Path.GetFileName(path), await File.ReadAllTextAsync(path));
+                await ShowWorkspaceDialog(view, title: null, subscribeToFinish: _ => { }, focus: null, width: 1200);
             }
             catch (Exception exception)
             {
                 ExceptionHelper.LogError(exception);
                 _ = await ShowWorkspaceMessage(LocalizedText.Get("Simulation.CannotOpenJob") + Environment.NewLine + exception.Message,
-                    ProductIdentity.Name, MessageBoxButtons.Ok, MessageBoxIcon.Error).ConfigureAwait(false);
+                    ProductIdentity.Name, MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
             finally
             {
@@ -5559,14 +5545,14 @@ namespace SteelsCAM.Desktop
         private static bool method_179(string stockName, string metadataPath, CamCanvas canvas)
         {
             Configuration settings = canvas.ConfigurationSettings;
-            DataSet machine = new MachineMaster().FetchByMachineID(settings.MachineId);
+            DataSet machine = MachineMaster.FetchByMachineID(settings.MachineId);
             if (machine.Tables[0].Rows.Count == 0)
             {
                 return false;
             }
-            DataSet material = new MaterialMaster().FetchByMaterialID(settings.MaterialId);
-            DataSet materialType = new MaterialType().FetchByMaterialTypeID(settings.MaterialTypeId);
-            DataSet thickness = new MaterialThickness().FetchByMaterialThicknessID(settings.MaterialThicknessId);
+            DataSet material = MaterialMaster.FetchByMaterialID(settings.MaterialId);
+            DataSet materialType = MaterialType.FetchByMaterialTypeID(settings.MaterialTypeId);
+            DataSet thickness = MaterialThickness.FetchByMaterialThicknessID(settings.MaterialThicknessId);
             string nestPath = Path.Combine(Path.GetDirectoryName(metadataPath), Guid.NewGuid().ToString("N") + ".nest");
             SheetStockDetails stock = new()
             {
@@ -5742,7 +5728,7 @@ namespace SteelsCAM.Desktop
                 SelectedPanel.SetDynamicSheetImage();
                 method_134(bool_6: true);
             }
-            string machineType = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineType(camCanvas.ConfigurationSettings.MachineId);
+            string machineType = MachineMasterDataProvider.GetMachineType(camCanvas.ConfigurationSettings.MachineId);
             camCanvas.ConfigurationSettings.IsLaserMachine = CommonConstants.MachineTypes.IsLaserMachine(machineType?.ToUpper(CultureInfo.CurrentCulture) ?? string.Empty);
             camCanvas.CalculateRemnantSheetArea();
             method_81();
@@ -5779,10 +5765,9 @@ namespace SteelsCAM.Desktop
                     string string_2;
                     if (sheetStockDetails.MachineName == null)
                     {
-                        MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
+                        MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
                         string machineId = MaterialMasterDataProvider.GetMachineId(sheetStockDetails.MaterialId);
                         int machineId2 = Convert.ToInt32(machineId);
-                        MachineMasterDataProvider machineMasterDataProvider = MachineMasterDataProvider.GetMachineMasterDataProvider();
                         string_2 = MachineMasterDataProvider.GetMachineType(machineId2);
                         sheetStockDetails.MachineId = machineId2;
                     }
@@ -5854,7 +5839,7 @@ namespace SteelsCAM.Desktop
 
         private void method_185(CamCanvas wpfcamCanvas_0, SheetInfo sheetInfo_0, int int_1)
         {
-            double num = Convert.ToDouble(new MaterialThickness().GetOffSetValueforSelectedThicknessId(int_1));
+            double num = Convert.ToDouble(MaterialThickness.GetOffSetValueforSelectedThicknessId(int_1));
             if (wpfcamCanvas_0.MultiSheetFileNames.Count == 0)
             {
                 pnlMultiSheet.Children.Clear();
@@ -6656,7 +6641,6 @@ namespace SteelsCAM.Desktop
         {
             if (topTools.chkUseMicroJointThicknessFromDatabase.IsChecked == true)
             {
-                _ = new MaterialThickness();
                 float microJointThicknessValueByThicknessIdAndTypeId = MaterialThickness.GetMicroJointThicknessValueByThicknessIdAndTypeId(camCanvas.ConfigurationSettings.MaterialTypeId, camCanvas.ConfigurationSettings.MaterialThicknessId);
                 topTools.txtMicroJointLenght.Text = microJointThicknessValueByThicknessIdAndTypeId.ToString();
                 topTools.txtMicroJointLenght.IsEnabled = false;
@@ -6894,7 +6878,6 @@ namespace SteelsCAM.Desktop
                         field.SetCurrentValue(TextBox.TextProperty, DistanceBwShapes);
                         return;
                     }
-                    _ExistingPartSpacing = previousSpacing;
                 }
                 finally
                 {
@@ -7257,7 +7240,7 @@ namespace SteelsCAM.Desktop
             string file = FileManager.SelectFile(CommonEnums.FileExtension.ESSI);
             if (file != null)
             {
-                new ExportEssiCommand().TestsimulationFile(file);
+                ExportEssiCommand.TestsimulationFile(file);
             }
         }
 

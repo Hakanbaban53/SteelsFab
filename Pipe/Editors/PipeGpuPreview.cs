@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Numerics;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using RasterColor = System.Drawing.Color;
 
 namespace SteelsCAM.Pipe

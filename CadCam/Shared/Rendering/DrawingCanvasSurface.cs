@@ -50,10 +50,10 @@ namespace SteelsCAM.CadCam.Rendering
         public System.Drawing.Size ClientSize { get; private set; }
         public static bool IsCAMInitialized;
         public static bool DisableResize;
-        public string AppMode;
-        public Bitmap PanImage;
-        public RectangleF PanRect;
-        public bool IsPanning;
+        public string AppMode { get; set; }
+        public Bitmap PanImage { get; set; }
+        public RectangleF PanRect { get; set; }
+        public bool IsPanning { get; set; }
         public Vector2 MousePoint { get; private set; }
         public Bitmaps bitmaps { get; } = new();
         public RectangleF ViewPort { get; set; }
@@ -87,31 +87,31 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal float ViewScale => CanvasViewport.IsValidScale(viewTransform.M11) ? viewTransform.M11 : 1f;
 
-        public event DelOnRender RenderFrame;
-        public event EventHandler OnMouseMoveHandle;
-        public event EventHandler OnMouseWheelHandle;
-        public event EventHandler OnMouseLeftDown;
+        public event DelOnRender? RenderFrame;
+        public event EventHandler? OnMouseMoveHandle;
+        public event EventHandler? OnMouseWheelHandle;
+        public event EventHandler? OnMouseLeftDown;
 
         internal PointerPressedEventArgs CurrentPointerPress { get; private set; }
         private readonly TwoFingerGesture touchGesture = new();
         private readonly DispatcherTimer touchLongPressTimer;
-        private IPointer pendingTouchPointer;
+        private IPointer? pendingTouchPointer;
         private Vector2 pendingTouchPosition;
         private int pendingTouchClickCount;
         private bool touchLongPressTriggered;
         private Vector2 touchPressPosition;
         private const float TouchLongPressMoveThreshold = 14f;
-        internal Func<bool> TouchContextMenuAllowed { get; set; }
-        internal Action TouchContextMenuRequested { get; set; }
-        public event EventHandler OnMouseMiddleDown;
-        public event EventHandler OnMouseRightDown;
-        public event EventHandler OnMouseLeftUp;
-        public event EventHandler OnMouseRightUp;
-        public event PanCompletedEventHandler OnMouseMiddleUp;
-        public event EventHandler OnMouseLeftDownDoubleClick;
-        public event EventHandler OnMouseMiddleDownDoubleClick;
-        public event DelegateOnRenderTargetChanged OnRenderTargetChanged;
-        public event DelegateOnRenderTargetChanged OnFrameBuffersReleased;
+        internal Func<bool>? TouchContextMenuAllowed { get; set; }
+        internal Action? TouchContextMenuRequested { get; set; }
+        public event EventHandler? OnMouseMiddleDown;
+        public event EventHandler? OnMouseRightDown;
+        public event EventHandler? OnMouseLeftUp;
+        public event EventHandler? OnMouseRightUp;
+        public event PanCompletedEventHandler? OnMouseMiddleUp;
+        public event EventHandler? OnMouseLeftDownDoubleClick;
+        public event EventHandler? OnMouseMiddleDownDoubleClick;
+        public event DelegateOnRenderTargetChanged? OnRenderTargetChanged;
+        public event DelegateOnRenderTargetChanged? OnFrameBuffersReleased;
 
         public DrawingCanvasSurface()
         {
@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.Rendering
             };
         }
 
-        private void TouchLongPressTimer_Tick(object sender, EventArgs e)
+        private void TouchLongPressTimer_Tick(object? sender, EventArgs e)
         {
             touchLongPressTimer.Stop();
             if (pendingTouchPointer == null || touchGesture.IsClaimed || TouchContextMenuRequested == null || TouchContextMenuAllowed?.Invoke() != true)
@@ -155,6 +155,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             base.Render(context);
             Rect bounds = new(Bounds.Size);
+            ArgumentNullException.ThrowIfNull(context);
             context.FillRectangle(backgroundBrush, bounds);
             SetClientSize(bounds.Size);
             if (!PrepareFrame())
@@ -239,6 +240,7 @@ namespace SteelsCAM.CadCam.Rendering
         protected override void OnPointerEntered(PointerEventArgs e)
         {
             base.OnPointerEntered(e);
+            ArgumentNullException.ThrowIfNull(e);
             InputModifiers = e.KeyModifiers;
             if (FocusOnPointerEntry && !IsFocused)
             {
@@ -257,6 +259,7 @@ namespace SteelsCAM.CadCam.Rendering
         protected override void OnPointerMoved(PointerEventArgs e)
         {
             base.OnPointerMoved(e);
+            ArgumentNullException.ThrowIfNull(e);
             if (e.Pointer.Type == PointerType.Touch)
             {
                 if (touchGesture.IsClaimed)
@@ -286,6 +289,7 @@ namespace SteelsCAM.CadCam.Rendering
         protected override void OnPointerPressed(PointerPressedEventArgs e)
         {
             base.OnPointerPressed(e);
+            ArgumentNullException.ThrowIfNull(e);
             if (e.Pointer.Type == PointerType.Touch)
             {
                 touchGesture.Press(this, e);
@@ -344,6 +348,7 @@ namespace SteelsCAM.CadCam.Rendering
         protected override void OnPointerReleased(PointerReleasedEventArgs e)
         {
             base.OnPointerReleased(e);
+            ArgumentNullException.ThrowIfNull(e);
             if (e.Pointer.Type == PointerType.Touch)
             {
                 bool claimed = touchGesture.IsClaimed;
@@ -404,6 +409,7 @@ namespace SteelsCAM.CadCam.Rendering
         protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
         {
             base.OnPointerCaptureLost(e);
+            ArgumentNullException.ThrowIfNull(e);
             if (e.Pointer.Type == PointerType.Touch)
             {
                 CancelTouchLongPress();
@@ -489,7 +495,7 @@ namespace SteelsCAM.CadCam.Rendering
                     OnMouseRightDown?.Invoke(this, EventArgs.Empty);
                     break;
                 case MouseButton.Left:
-                    EventHandler onDown = clickCount > 1 ? OnMouseLeftDownDoubleClick : OnMouseLeftDown;
+                    EventHandler? onDown = clickCount > 1 ? OnMouseLeftDownDoubleClick : OnMouseLeftDown;
                     onDown?.Invoke(this, EventArgs.Empty);
                     break;
             }
@@ -515,6 +521,11 @@ namespace SteelsCAM.CadCam.Rendering
                     break;
                 case MouseButton.Left:
                     OnMouseLeftUp?.Invoke(this, EventArgs.Empty);
+                    break;
+                case MouseButton.None:
+                case MouseButton.XButton1:
+                case MouseButton.XButton2:
+                default:
                     break;
             }
             return true;

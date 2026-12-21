@@ -26,11 +26,11 @@ namespace SteelsCAM.CadCam.Rendering
 
         private UnitPoint unitPoint_0 = new(0.0, 0.0);
 
-        private delegateOnMeasurementChange delegateOnMeasurementChange_0;
+        private delegateOnMeasurementChange? delegateOnMeasurementChange_0;
 
-        private delOnMouseMoveHanldle delOnMouseMoveHanldle_0;
+        private delOnMouseMoveHanldle? delOnMouseMoveHanldle_0;
 
-        internal Action OpenContextMenu { get; set; }
+        internal Action? OpenContextMenu { get; set; }
 
         public static readonly StyledProperty<CommonCanvas> CurrentCanvasProperty =
             AvaloniaProperty.Register<DrawingCanvasControl, CommonCanvas>(nameof(CurrentCanvas));
@@ -106,57 +106,57 @@ namespace SteelsCAM.CadCam.Rendering
         {
             add
             {
-                delegateOnMeasurementChange delegateOnMeasurementChange2 = delegateOnMeasurementChange_0;
-                delegateOnMeasurementChange delegateOnMeasurementChange3;
+                delegateOnMeasurementChange? delegateOnMeasurementChange2 = delegateOnMeasurementChange_0;
+                delegateOnMeasurementChange? delegateOnMeasurementChange3;
                 do
                 {
                     delegateOnMeasurementChange3 = delegateOnMeasurementChange2;
                     delegateOnMeasurementChange value2 = (delegateOnMeasurementChange)Delegate.Combine(delegateOnMeasurementChange3, value);
                     delegateOnMeasurementChange2 = Interlocked.CompareExchange(ref delegateOnMeasurementChange_0, value2, delegateOnMeasurementChange3);
                 }
-                while ((object)delegateOnMeasurementChange2 != delegateOnMeasurementChange3);
+                while ((object?)delegateOnMeasurementChange2 != delegateOnMeasurementChange3);
             }
             remove
             {
-                delegateOnMeasurementChange delegateOnMeasurementChange2 = delegateOnMeasurementChange_0;
-                delegateOnMeasurementChange delegateOnMeasurementChange3;
+                delegateOnMeasurementChange? delegateOnMeasurementChange2 = delegateOnMeasurementChange_0;
+                delegateOnMeasurementChange? delegateOnMeasurementChange3;
                 do
                 {
                     delegateOnMeasurementChange3 = delegateOnMeasurementChange2;
-                    delegateOnMeasurementChange value2 = (delegateOnMeasurementChange)Delegate.Remove(delegateOnMeasurementChange3, value);
+                    delegateOnMeasurementChange? value2 = (delegateOnMeasurementChange?)Delegate.Remove(delegateOnMeasurementChange3, value);
                     delegateOnMeasurementChange2 = Interlocked.CompareExchange(ref delegateOnMeasurementChange_0, value2, delegateOnMeasurementChange3);
                 }
-                while ((object)delegateOnMeasurementChange2 != delegateOnMeasurementChange3);
+                while ((object?)delegateOnMeasurementChange2 != delegateOnMeasurementChange3);
             }
         }
 
-        public event EventHandler ViewportPanned;
+        public event EventHandler? ViewportPanned;
 
         public event delOnMouseMoveHanldle CustomMouseMove
         {
             add
             {
-                delOnMouseMoveHanldle delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
-                delOnMouseMoveHanldle delOnMouseMoveHanldle3;
+                delOnMouseMoveHanldle? delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
+                delOnMouseMoveHanldle? delOnMouseMoveHanldle3;
                 do
                 {
                     delOnMouseMoveHanldle3 = delOnMouseMoveHanldle2;
                     delOnMouseMoveHanldle value2 = (delOnMouseMoveHanldle)Delegate.Combine(delOnMouseMoveHanldle3, value);
                     delOnMouseMoveHanldle2 = Interlocked.CompareExchange(ref delOnMouseMoveHanldle_0, value2, delOnMouseMoveHanldle3);
                 }
-                while ((object)delOnMouseMoveHanldle2 != delOnMouseMoveHanldle3);
+                while ((object?)delOnMouseMoveHanldle2 != delOnMouseMoveHanldle3);
             }
             remove
             {
-                delOnMouseMoveHanldle delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
-                delOnMouseMoveHanldle delOnMouseMoveHanldle3;
+                delOnMouseMoveHanldle? delOnMouseMoveHanldle2 = delOnMouseMoveHanldle_0;
+                delOnMouseMoveHanldle? delOnMouseMoveHanldle3;
                 do
                 {
                     delOnMouseMoveHanldle3 = delOnMouseMoveHanldle2;
-                    delOnMouseMoveHanldle value2 = (delOnMouseMoveHanldle)Delegate.Remove(delOnMouseMoveHanldle3, value);
+                    delOnMouseMoveHanldle? value2 = (delOnMouseMoveHanldle?)Delegate.Remove(delOnMouseMoveHanldle3, value);
                     delOnMouseMoveHanldle2 = Interlocked.CompareExchange(ref delOnMouseMoveHanldle_0, value2, delOnMouseMoveHanldle3);
                 }
-                while ((object)delOnMouseMoveHanldle2 != delOnMouseMoveHanldle3);
+                while ((object?)delOnMouseMoveHanldle2 != delOnMouseMoveHanldle3);
             }
         }
 
@@ -182,12 +182,13 @@ namespace SteelsCAM.CadCam.Rendering
 
         protected void AttachDrawingSurface(Decorator host, BusyIndicatorManager progressOverlay)
         {
+            ArgumentNullException.ThrowIfNull(host);
             host.Child = CanvasD2D;
             ProgressOverlay = progressOverlay;
             ProgressOverlay.BusyChanged += (_, _) => host.IsEnabled = !ProgressOverlay.IsBusy;
         }
 
-        protected void AttachCursorOverlay(UcCursorImage image, UcCursorToolTip toolTip = null)
+        protected void AttachCursorOverlay(UcCursorImage image, UcCursorToolTip? toolTip = null)
         {
             cursorOverlay = image;
             cursorToolTipOverlay = toolTip;
@@ -300,7 +301,7 @@ namespace SteelsCAM.CadCam.Rendering
             return new Point(point.X / scale, point.Y / scale);
         }
 
-        private void DrawingCanvasControl_Loaded(object sender, RoutedEventArgs e)
+        private void DrawingCanvasControl_Loaded(object? sender, RoutedEventArgs e)
         {
             CanvasD2D.IsReadyForRendering = false;
             CanvasD2D.RenderFrame -= CanvasD2DOnRender;
@@ -460,6 +461,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         protected bool CreateResourcesIfNeeded(CanvasRenderTarget renderTargetD2D0)
         {
+            ArgumentNullException.ThrowIfNull(renderTargetD2D0);
             if (!renderTargetD2D0.IsReady)
             {
                 return false;
@@ -666,6 +668,7 @@ namespace SteelsCAM.CadCam.Rendering
                 return;
             }
 
+            ArgumentNullException.ThrowIfNull(target);
             DisplayColors colors = target.DisplayBrush.DisplayColor;
             IBrush brush = colors.GetBrush(colors.SelectedObjectColor);
             target.DrawAvaloniaLayer(selection.DrawingBounds.Inflate(strokeWidth),

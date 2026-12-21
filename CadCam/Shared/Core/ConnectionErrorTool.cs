@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new ConnectionErrorTool(ConnectionErrorParameter.CloneParameter() as ConnectionErrorParameter);
+            return new ConnectionErrorTool((ConnectionErrorParameter)ConnectionErrorParameter.CloneParameter());
         }
     }
 }

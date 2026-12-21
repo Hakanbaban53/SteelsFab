@@ -15,8 +15,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly DetectErrorInputParam input;
         private readonly bool usesInches;
         internal CommandEnums.ErrorDisplayCommandType CommandType { get; private set; }
-        internal string Title => (string)Resources["DetectError"];
-        internal event Action Finished;
+        internal string Title => (string?)Resources["DetectError"];
+        internal event Action? Finished;
 
         public bool IsOkClicked { get; private set; }
 
@@ -35,8 +35,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             tbMeasurementUnit.Text = usesInches ? "in" : "mm";
             txtTolerance.Text = input.Tolerance.ToString(CultureInfo.CurrentCulture);
             txtTolerance.AddHandler(TextInputEvent, Tolerance_TextInput, RoutingStrategies.Tunnel);
-            string hint = (string)Resources["ToleranceDesc"];
-            txtToleranceHint.Text = usesInches ? hint.Replace("0.1 mm", "0.004 in").Replace("0,1 mm", "0,004 in") : hint;
+            string? hint = (string?)Resources["ToleranceDesc"];
+            txtToleranceHint.Text = usesInches ? hint.Replace("0.1 mm", "0.004 in", StringComparison.Ordinal).Replace("0,1 mm", "0,004 in") : hint;
         }
 
         internal void UseTouchLayout()

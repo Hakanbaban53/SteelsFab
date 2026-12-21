@@ -39,7 +39,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
             FontStyle slant = (style & CadFontStyle.Italic) != 0 ? FontStyle.Italic : FontStyle.Normal;
             FontWeight weight = (style & CadFontStyle.Bold) != 0 ? FontWeight.Bold : FontWeight.Normal;
-            return FontManager.Current.SystemFonts.TryGetGlyphTypeface(familyName, slant, weight, FontStretch.Normal, out GlyphTypeface face)
+            return FontManager.Current.SystemFonts.TryGetGlyphTypeface(familyName, slant, weight, FontStretch.Normal, out GlyphTypeface? face)
                 && string.Equals(face.FamilyName, familyName, StringComparison.OrdinalIgnoreCase)
                 && face.Style == slant
                 && face.Weight == weight
@@ -133,7 +133,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
         internal static List<List<Point>> FlattenOutline(SKPath path, Matrix transform, double tolerance = 0.001)
         {
             List<List<Point>> contours = [];
-            List<Point> contour = null;
+            List<Point>? contour = null;
             using SKPath.RawIterator iterator = path.CreateRawIterator();
             Span<SKPoint> points = stackalloc SKPoint[4];
             SKPathVerb verb;
@@ -164,6 +164,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         break;
                     case SKPathVerb.Close:
                         FinishContour();
+                        break;
+                    case SKPathVerb.Done:
+                    default:
                         break;
                 }
             }

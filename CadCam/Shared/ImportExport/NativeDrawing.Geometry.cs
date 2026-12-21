@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam
             };
             shape.mOperationMode = operation;
             const string markingPrefix = "MarkGroupId|";
-            string comment = DxfExportCompatibility.GetDxfComment(entity);
+            string? comment = DxfExportCompatibility.GetDxfComment(entity);
             if (comment != null && comment.StartsWith(markingPrefix, StringComparison.OrdinalIgnoreCase))
             {
                 shape.markingGroupId = comment[markingPrefix.Length..];

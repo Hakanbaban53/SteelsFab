@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         internal Result CloseResult { get; } = Result.Cancel;
         internal bool RequireChoice { get; }
-        internal event Action Finished;
+        internal event Action? Finished;
 
         internal Result Outcome { get; private set; }
 
@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             InitializeComponent();
         }
 
-        internal DialogMessage(string text, Buttons buttons, IconKind icon, string verification = null,
+        internal DialogMessage(string text, Buttons buttons, IconKind icon, string? verification = null,
             bool noIsCancel = false) : this()
         {
             FlowDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
@@ -61,6 +61,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     ConfigureButton(btnNo, Result.No, "No", isCancel: canDismiss);
                     RequireChoice = !canDismiss;
                     CloseResult = Result.No;
+                    break;
+                default:
                     break;
             }
         }

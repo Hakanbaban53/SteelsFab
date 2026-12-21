@@ -50,6 +50,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public PolygonInputParameter(PolygonParameter polyParam)
         {
+            ArgumentNullException.ThrowIfNull(polyParam);
             Xs = polyParam.CenterPoint.XWhole;
             Ys = polyParam.CenterPoint.YWhole;
             Radius = polyParam.Radius;

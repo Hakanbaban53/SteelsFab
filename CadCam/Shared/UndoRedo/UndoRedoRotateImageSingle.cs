@@ -21,7 +21,8 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             double double_ = (360.0 - _degree) % 360.0;
-            IDrawObject drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == _shapeId);
+            ArgumentNullException.ThrowIfNull(canvas);
+            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == _shapeId);
             if (drawObject == null)
             {
                 return false;
@@ -32,7 +33,8 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoRedo(ICanvas canvas)
         {
-            IDrawObject drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == _shapeId);
+            ArgumentNullException.ThrowIfNull(canvas);
+            IDrawObject? drawObject = canvas.DataModel.ImageLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id == _shapeId);
             if (drawObject == null)
             {
                 return false;

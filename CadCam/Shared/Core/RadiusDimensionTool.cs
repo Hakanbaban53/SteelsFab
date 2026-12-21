@@ -29,22 +29,22 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new RadiusDimensionTool(RadiusDimensionParameter.CloneParameter() as RadiusDimensionParameter);
+            return new RadiusDimensionTool((RadiusDimensionParameter)RadiusDimensionParameter.CloneParameter());
         }
 
         public override string GetInfoAsString()
         {
             StringBuilder stringBuilder = new();
-            _ = stringBuilder.Append($"{DimensionType}: ");
+            _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $"{DimensionType}: ");
             if (!RadiusDimensionParameter.DimensionOwnerDetails.IsNullOrEmpty())
             {
                 DimensionOwnerDetail dimensionOwnerDetail = RadiusDimensionParameter.DimensionOwnerDetails.First();
                 if (!dimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
-                    _ = stringBuilder.Append($" Center Point={dimensionOwnerDetail.Points.First().X} : {dimensionOwnerDetail.Points.First().Y} |");
+                    _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Center Point={dimensionOwnerDetail.Points.First().X} : {dimensionOwnerDetail.Points.First().Y} |");
                 }
             }
-            _ = stringBuilder.Append($" Dimension Value: {RadiusDimensionParameter.DimensionText}");
+            _ = stringBuilder.Append(System.Globalization.CultureInfo.CurrentCulture, $" Dimension Value: {RadiusDimensionParameter.DimensionText}");
             return stringBuilder.ToString();
         }
 

@@ -27,6 +27,7 @@ namespace SteelsCAM.CadCam
 
         public static implicit operator Color(ColorSurrogate colorSurrogate_0)
         {
+            System.ArgumentNullException.ThrowIfNull(colorSurrogate_0);
             return Color.FromName(colorSurrogate_0.ColorValue);
         }
 

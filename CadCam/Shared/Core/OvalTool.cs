@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("WIDTH") + "={2}  | " + CustomResourceManager.GetUIMessage("HEIGHT") + " {3} ", OvalParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.Width.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.Height.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("ELLIPSE") + " : " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("WIDTH") + "={2}  | " + CustomResourceManager.GetUIMessage("HEIGHT") + " {3} ", OvalParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.Width.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), OvalParam.Height.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         public override RectangleF GetRectangle()
@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_5(OvalParam.DrawingObjects);
+            return ScreenUtils.Smethod5(OvalParam.DrawingObjects);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)

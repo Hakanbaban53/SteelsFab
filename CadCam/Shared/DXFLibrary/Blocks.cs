@@ -21,13 +21,14 @@ namespace DXFLibrary
 
         public static Blocks ReadBlocks(Reader reader0, Blocks blocks0)
         {
-            Block block_ = null;
+            Block? block_ = null;
             while (true)
             {
                 if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.eDXFSections.BLOCK))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     block_ = Block.ReadBlock(block_, reader0);
+                    System.ArgumentNullException.ThrowIfNull(blocks0);
                     blocks0.addBlock(block_);
                 }
                 if (reader0.IsEndSection())

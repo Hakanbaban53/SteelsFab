@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
         private const int MaxCamSubdivisionDepth = 32;
         private const int MaxCamPolylineSegments = 32_768;
 
-        internal UnitPoint[] ApproximateForCam(double maxDeviation)
+        internal UnitPoint[]? ApproximateForCam(double maxDeviation)
         {
             int count = mControlPoints?.Count ?? 0;
             if (mDegree is < 1 or > MaxDegree || count <= mDegree || count > MaxCamPolylineSegments)

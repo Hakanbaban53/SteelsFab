@@ -9,7 +9,7 @@ using Avalonia.OpenGL;
 using Avalonia.OpenGL.Controls;
 using Avalonia.Threading;
 using Silk.NET.OpenGLES;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.Data.Storage;
 
 namespace SteelsCAM.AndroidGraphics;

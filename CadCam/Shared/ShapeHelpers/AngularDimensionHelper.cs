@@ -82,17 +82,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 line2.RotateShape(180.0, line2.GetCenterPoint());
             }
-            LineTool lineTool_2 = null;
+            LineTool? lineTool_2 = null;
             bool flag = LineHelper.IsPointInLine(line.LineParam, unitPoint, 0.0);
-            LineTool lineTool = line.Clone() as LineTool;
+            LineTool lineTool = (LineTool)line.Clone();
             lineTool.RotateShape(180.0, flag ? line.LineParam.StartPoint : unitPoint);
             if (flag)
             {
                 lineTool_2 = LineTool.GetLine(new LineParameter(unitPoint, line.LineParam.StartPoint));
             }
-            LineTool lineTool_3 = null;
+            LineTool? lineTool_3 = null;
             bool flag2 = LineHelper.IsPointInLine(line2.LineParam, unitPoint, 0.0);
-            LineTool lineTool2 = line2.Clone() as LineTool;
+            LineTool lineTool2 = (LineTool)line2.Clone();
             lineTool2.RotateShape(180.0, flag2 ? line2.LineParam.StartPoint : unitPoint);
             if (flag2)
             {
@@ -171,13 +171,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         LineTool line3 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
                         list.Add(line3);
-                        smethod_1(dimensionParameter_0, line3);
+                        Smethod1(dimensionParameter_0, line3);
                     }
                     else if (num12 > num15)
                     {
                         LineTool line4 = LineTool.GetLine(new LineParameter(list2[num8].Line.LineParam.EndPoint, curve.CurveParam.StartPoint));
                         list.Add(line4);
-                        smethod_1(dimensionParameter_0, line4);
+                        Smethod1(dimensionParameter_0, line4);
                     }
                 }
             }
@@ -187,14 +187,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     LineTool line5 = LineTool.GetLine(new LineParameter(list2[num8].Line.LineParam.StartPoint, curve.CurveParam.StartPoint));
                     list.Add(line5);
-                    smethod_1(dimensionParameter_0, line5);
+                    Smethod1(dimensionParameter_0, line5);
                 }
             }
             else
             {
                 LineTool line6 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.StartPoint));
                 list.Add(line6);
-                smethod_1(dimensionParameter_0, line6);
+                Smethod1(dimensionParameter_0, line6);
             }
             if (!list2[num9].Boolean_0)
             {
@@ -206,13 +206,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         LineTool line7 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.EndPoint));
                         list.Add(line7);
-                        smethod_1(dimensionParameter_0, line7);
+                        Smethod1(dimensionParameter_0, line7);
                     }
                     else if (num12 > num17)
                     {
                         LineTool line8 = LineTool.GetLine(new LineParameter(list2[num9].Line.LineParam.EndPoint, curve.CurveParam.EndPoint));
                         list.Add(line8);
-                        smethod_1(dimensionParameter_0, line8);
+                        Smethod1(dimensionParameter_0, line8);
                     }
                 }
             }
@@ -222,14 +222,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     LineTool line9 = LineTool.GetLine(new LineParameter(list2[num9].Line.LineParam.StartPoint, curve.CurveParam.EndPoint));
                     list.Add(line9);
-                    smethod_1(dimensionParameter_0, line9);
+                    Smethod1(dimensionParameter_0, line9);
                 }
             }
             else
             {
                 LineTool line10 = LineTool.GetLine(new LineParameter(unitPoint, curve.CurveParam.EndPoint));
                 list.Add(line10);
-                smethod_1(dimensionParameter_0, line10);
+                Smethod1(dimensionParameter_0, line10);
             }
             LineTool arrowLine = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, 0.0 - CommonDimensionHelper.ArrowAngle, num);
             LineTool arrowLine2 = CommonDimensionHelper.GetArrowLine(curve.CurveParam.StartPoint, curve.CurveParam.StartAngle + 90.0, CommonDimensionHelper.ArrowAngle, num);
@@ -332,7 +332,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        private static void smethod_1(DimensionParameter dimensionParameter_0, LineTool lineTool_0)
+        private static void Smethod1(DimensionParameter dimensionParameter_0, LineTool lineTool_0)
         {
             if (dimensionParameter_0.ReferencedLine1 == null)
             {
@@ -346,7 +346,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static LineTool GetLineObjectFromIdrawObject(IDrawObject idrawObject0, UnitPoint unitPoint0, double double0)
         {
-            LineTool result = null;
+            LineTool? result = null;
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             if (idrawObject0.ObjectType == CommonEnums.eShape.Line)
             {
                 result = idrawObject0 as LineTool;
@@ -357,21 +358,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 List<IDrawObject> list2 = ExplodeHelper.ExplodeObjects(list);
                 if (list2 != null && list2.Count > 0)
                 {
-                    result = smethod_2(list2, unitPoint0, double0);
+                    result = Smethod2(list2, unitPoint0, double0);
                 }
             }
             return result;
         }
 
-        private static LineTool smethod_2(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
+        private static LineTool Smethod2(List<IDrawObject> list_0, UnitPoint unitPoint_0, double double_0)
         {
-            LineTool result = null;
+            LineTool? result = null;
             List<IDrawObject> list = [.. list_0.Where(idrawObject_0 => idrawObject_0.ObjectType == CommonEnums.eShape.Line)];
             if (list != null && list.Count > 0)
             {
                 foreach (IDrawObject item in list)
                 {
-                    LineTool lineTool = item as LineTool;
+                    LineTool? lineTool = item as LineTool;
                     if (LineHelper.IsPointInLine(lineTool.LineParam, unitPoint_0, double_0))
                     {
                         result = lineTool;

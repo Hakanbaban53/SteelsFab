@@ -9,8 +9,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     internal partial class LeadSpacingWarning : UserControl
     {
         internal bool Confirmed { get; private set; }
-        internal string Title => (string)Resources["Title"];
-        internal event Action Finished;
+        internal string Title => (string?)Resources["Title"];
+        internal event Action? Finished;
 
         public LeadSpacingWarning()
         {

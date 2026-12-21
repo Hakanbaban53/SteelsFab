@@ -15,7 +15,7 @@ internal class Class2453
         };
     }
 
-    public static Interface0 smethod_1(string string_0, CancellationToken cancellationToken_0)
+    public static Interface0 Smethod1(string string_0, CancellationToken cancellationToken_0)
     {
         Interface0 @interface = smethod_0(string_0);
         @interface.CancellationToken_0 = cancellationToken_0;

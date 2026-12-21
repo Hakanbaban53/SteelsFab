@@ -49,7 +49,7 @@ namespace SteelsCAM.CadCam.Command
                 deletePartConnectionCommand_old2.Execute(unitPoint_1, CommandEnums.CommandSenderType.MouseDown);
                 return;
             }
-            CAMShapeTool cAMShapeTool2 = cAMShapeTool.Clone() as CAMShapeTool;
+            CAMShapeTool cAMShapeTool2 = (CAMShapeTool)cAMShapeTool.Clone();
             int index = cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.IndexOf(connectionData_);
             ConnectionData connectionData_2 = cAMShapeTool2.CAMShapeParam.ConnectionDataContainer.ConnectionsList[index];
             List<CAMShapeTool> list = ConnectPartCommandHelper.DeletePartConnectionV2(cAMShapeTool2, connectionData_2);
@@ -75,7 +75,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static CAMShapeTool method_1(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1, out ConnectionData connectionData_0)
+        private static CAMShapeTool? method_1(CommonCanvas wpfcommonCanvas_1, UnitPoint unitPoint_1, out ConnectionData connectionData_0)
         {
             connectionData_0 = null;
             if (wpfcommonCanvas_1 is not CamCanvas wPFCamCanvas)
@@ -107,10 +107,10 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_6(CAMShapeTool camshapeTool_0)
         {
-            CamCanvas camCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
             if (!camCanvas.PartsCollection.Any(ipartInfo_0 => Equals(ipartInfo_0.Data, camshapeTool_0.Data)))
             {
-                CAMShapeTool cAMShapeTool = camshapeTool_0.Clone() as CAMShapeTool;
+                CAMShapeTool cAMShapeTool = (CAMShapeTool)camshapeTool_0.Clone();
                 List<CAMShapeTool> participantCamShapes = cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ParticipantCamShapes;
                 List<LineTool> list_ = [.. cAMShapeTool.CAMShapeParam.ConnectionDataContainer.ConnectionsList.SelectMany(method_7)];
                 ConnectedPartInfo connectedPartInfo_0 = PartPanelHelper.CreateConnectedPart(cAMShapeTool, participantCamShapes, list_, camCanvas);

@@ -12,10 +12,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IntersectsWith(RectangleF rectangleF0, RectangleF rectangleF1)
         {
-            return smethod_1(rectangleF1.X, rectangleF0.X + rectangleF0.Width) && smethod_1(rectangleF0.X, rectangleF1.X + rectangleF1.Width) && smethod_1(rectangleF1.Y, rectangleF0.Y + rectangleF0.Height) && smethod_1(rectangleF0.Y, rectangleF1.Y + rectangleF1.Height);
+            return Smethod1(rectangleF1.X, rectangleF0.X + rectangleF0.Width) && Smethod1(rectangleF0.X, rectangleF1.X + rectangleF1.Width) && Smethod1(rectangleF1.Y, rectangleF0.Y + rectangleF0.Height) && Smethod1(rectangleF0.Y, rectangleF1.Y + rectangleF1.Height);
         }
 
-        private static bool smethod_1(double double_0, double double_1)
+        private static bool Smethod1(double double_0, double double_1)
         {
             double num = 0.0001;
             double num2 = Math.Floor(double_0 / num);

@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.Command
             for (int num = 0; num < list.Count; num++)
             {
                 CircleTool circle = list[num];
-                PointTool pointTool = list2.FirstOrDefault(pointTool_0 => IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint));
+                PointTool? pointTool = list2.FirstOrDefault(pointTool_0 => IsMatching(pointTool_0.PointParam.Point, circle.CircleParam.CenterPoint));
                 if (pointTool != null)
                 {
                     if (isOverWrite)

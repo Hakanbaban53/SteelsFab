@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.Command
     public class ExtendBevelCommand : BaseCommand
     {
         [field: CompilerGenerated]
-        private CAMShapeTool CamShape
+        private CAMShapeTool? CamShape
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -19,7 +19,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private ExtendBevelObjectDetail FirstObject
+        private ExtendBevelObjectDetail? FirstObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -27,7 +27,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private ExtendBevelObjectDetail SecondObject
+        private ExtendBevelObjectDetail? SecondObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             CamShape = cAMShapeTool;
-            CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             method_3(wpfcamCanvas_, cAMShapeTool, mousePoint);
             if (!method_2())
             {
@@ -83,6 +83,13 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     string_ = CurrentCanvas.GetStatusBarMessage("PRESS_PLUS_MINUS_TO_MODIFY_OBJECT_LENGTH") + " | " + CurrentCanvas.GetStatusBarMessage("PRESS_CTRL_PLUS_TO_MEET_OBJECTS");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(empty, string_);
@@ -184,7 +191,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 case CommonEnums.eShape.Curve:
                     {
-                        CurveTool curveTool = idrawObject_0 as CurveTool;
+                        CurveTool curveTool = (CurveTool)idrawObject_0;
                         double num = PointHelper.Distance(curveTool.CurveParam.StartPoint, unitPoint_1);
                         double num2 = PointHelper.Distance(curveTool.CurveParam.EndPoint, unitPoint_1);
                         if (num < num2)
@@ -203,7 +210,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Line:
                     {
-                        LineTool lineTool = idrawObject_0 as LineTool;
+                        LineTool? lineTool = idrawObject_0 as LineTool;
                         double num = PointHelper.Distance(lineTool.LineParam.StartPoint, unitPoint_1);
                         double num2 = PointHelper.Distance(lineTool.LineParam.EndPoint, unitPoint_1);
                         if (num < num2)
@@ -222,7 +229,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                 case CommonEnums.eShape.Arc:
                     {
-                        ArcTool arcTool = idrawObject_0 as ArcTool;
+                        ArcTool arcTool = (ArcTool)idrawObject_0;
                         double num = PointHelper.Distance(arcTool.ArcParam.StartPoint, unitPoint_1);
                         double num2 = PointHelper.Distance(arcTool.ArcParam.EndPoint, unitPoint_1);
                         if (num < num2)

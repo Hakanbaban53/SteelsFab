@@ -12,7 +12,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             double dimensionTextSize = CommonDimensionHelper.GetDimensionTextSize();
             double dimensionTextGuideLineLength = CommonDimensionHelper.GetDimensionTextGuideLineLength();
             List<IDrawObject> list = [];
-            CurveTool curveTool = null;
+            CurveTool? curveTool = null;
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             switch (idrawObject0.ObjectType)
             {
                 case CommonEnums.eShape.Curve:
@@ -20,13 +21,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     break;
                 case CommonEnums.eShape.Circle:
                     {
-                        CircleTool circleTool = idrawObject0 as CircleTool;
+                        CircleTool circleTool = (CircleTool)idrawObject0;
                         curveTool = CurveTool.GetCurve(new CurveParameter(circleTool.CircleParam.CenterPoint, circleTool.CircleParam.Radius, 0.0, 360.0));
                         break;
                     }
                 case CommonEnums.eShape.Arc:
                     {
-                        ArcTool arcTool = idrawObject0 as ArcTool;
+                        ArcTool arcTool = (ArcTool)idrawObject0;
                         CurveParameter curveParameter = new(arcTool.ArcParam.CenterPoint, arcTool.ArcParam.Radius, arcTool.ArcParam.StartAngle, arcTool.ArcParam.EndAngle)
                         {
                             Direction = arcTool.ArcParam.Direction

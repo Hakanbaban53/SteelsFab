@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.ShapeHelpers;
@@ -9,90 +8,6 @@ namespace SteelsCAM.CadCam.Command
 {
     public class AutoToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode1) : BaseCommand
     {
-        [CompilerGenerated]
-        private sealed class Class1860
-        {
-            private sealed class Class1861
-            {
-                public Class1860 class1860_0;
-
-                public CamCanvas camCanvas;
-
-                public SheetInfo sheetInfo_0;
-
-                public void method_0()
-                {
-                    camCanvas.DataModel.DeleteAllObject();
-                    camCanvas.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                    camCanvas.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
-                    camCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
-                    camCanvas.RebuildCanvasGeometry();
-                }
-            }
-
-            private sealed class Class1862
-            {
-                public Class1860 class1860_0;
-
-                public CamCanvas camCanvas;
-
-                public SheetInfo sheetInfo_0;
-
-                public void method_0()
-                {
-                    camCanvas.DataModel.DeleteAllObject();
-                    camCanvas.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                    camCanvas.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
-                    camCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
-                    camCanvas.RebuildCanvasGeometry();
-                }
-            }
-
-            public AutoToolPathCommand autoToolPathCommand_0;
-
-            public CamCanvas wpfcamCanvas_0;
-
-            public void method_0(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0, bool bool_0)
-            {
-                LeadHelper.SetLeadValidationParameters();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (bool_0)
-                {
-                    wpfcamCanvas_1.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-                    {
-                        wpfcamCanvas_1.DataModel.DeleteAllObject();
-                        wpfcamCanvas_1.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                        wpfcamCanvas_1.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
-                        wpfcamCanvas_1.LoadRemnantFromSheetInfo(sheetInfo_0);
-                        wpfcamCanvas_1.RebuildCanvasGeometry();
-                    });
-                }
-                AutoToolPathCommand.method_1(wpfcamCanvas_1, ref sheetInfo_0);
-                wpfcamCanvas_1.UpdateOriginPoint(sheetInfo_0.OriginPoint);
-                wpfcamCanvas_1.ToolPath = sheetInfo_0.ToolPath;
-                wpfcamCanvas_1.ToolPath.GenerateToolPathAsPerSequence();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            }
-
-            public void method_1(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
-            {
-                LeadHelper.SetLeadValidationParameters();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                wpfcamCanvas_1.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-                {
-                    wpfcamCanvas_1.DataModel.DeleteAllObject();
-                    wpfcamCanvas_1.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                    wpfcamCanvas_1.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
-                    wpfcamCanvas_1.LoadRemnantFromSheetInfo(sheetInfo_0);
-                    wpfcamCanvas_1.RebuildCanvasGeometry();
-                });
-                AutoToolPathCommand.method_1(wpfcamCanvas_1, ref sheetInfo_0);
-                wpfcamCanvas_1.UpdateOriginPoint(sheetInfo_0.OriginPoint);
-                wpfcamCanvas_1.ToolPath = sheetInfo_0.ToolPath;
-                wpfcamCanvas_1.ToolPath.GenerateToolPathAsPerSequence();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            }
-        }
 
         private readonly CommonEnums.SheetOperationMode sheetOperationMode_0 = sheetOperationMode1;
 
@@ -128,22 +43,24 @@ namespace SteelsCAM.CadCam.Command
 
         public void GenerateToolPathForSelectedSheet(CamCanvas wpfcamCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
-            LeadHelper.smethod_112(bool_2: false);
+
             LeadHelper.smethod_4(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             LeadHelper.SetLeadValidationParameters();
             wpfcamCanvas0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
             wpfcamCanvas0.ToolPath.GenerateToolPathAsPerSequence();
             wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-            LeadHelper.smethod_5(CurrentCanvas);
+            LeadHelper.Smethod5(CurrentCanvas);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 
         public void GenerateToolPathForAllSheet(CamCanvas wpfcamCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings.BevelSetting.BevelCuttingSequence;
-            LeadHelper.smethod_112(bool_2: false);
+
             LeadHelper.smethod_4(bool_2: false, bool_3: true);
             LeadHelper.InitializeLeadValidationParameters(wpfcamCanvas0);
             SheetHelper.ExecuteOnSheets(wpfcamCanvas0, (wPFCamCanvas, sheetInfo_0, int_0, bool_0) =>
@@ -184,7 +101,7 @@ namespace SteelsCAM.CadCam.Command
                 wPFCamCanvas.ToolPath.GenerateToolPathAsPerSequence();
                 wpfcamCanvas0.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             });
-            LeadHelper.smethod_5(CurrentCanvas);
+            LeadHelper.Smethod5(CurrentCanvas);
             CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
         }
 

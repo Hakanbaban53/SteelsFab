@@ -129,7 +129,7 @@ namespace SteelsCAM.CadCam.ImportExport
             return list0;
         }
 
-        public static void UpdateNext(List<CAngleData> list0, int int0)
+        public static void UpdateNext(IReadOnlyList<CAngleData> list0, int int0)
         {
             double startAngle = list0[int0].StartAngle;
             double endAngle = list0[int0 - 1].EndAngle;
@@ -163,7 +163,7 @@ namespace SteelsCAM.CadCam.ImportExport
             list0[int0].IsChanged = true;
         }
 
-        public static void UpdatePrev(List<CAngleData> list0, int int0)
+        public static void UpdatePrev(IReadOnlyList<CAngleData> list0, int int0)
         {
             double startAngle = list0[int0 + 1].StartAngle;
             double endAngle = list0[int0].EndAngle;

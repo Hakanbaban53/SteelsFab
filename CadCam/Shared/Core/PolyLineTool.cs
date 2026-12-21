@@ -85,6 +85,7 @@ namespace SteelsCAM.CadCam
             {
                 IsSelected = false;
                 PolyLineParam.PolylinePoints.RemoveAt(PolyLineParam.PolylinePoints.Count - 1);
+                ArgumentNullException.ThrowIfNull(canvas);
                 canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, this);
             }
         }
@@ -94,7 +95,7 @@ namespace SteelsCAM.CadCam
             string text = CustomResourceManager.GetUIMessage("POLY_LINE") + ":";
             for (int i = 0; i < PolyLineParam.PolylinePoints.Count; i++)
             {
-                text += string.Format(CustomResourceManager.GetUIMessage("POINT") + i + "={0} : {1} ", PolyLineParam.PolylinePoints[i].X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolyLineParam.PolylinePoints[i].Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+                text += string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POINT") + i + "={0} : {1} ", PolyLineParam.PolylinePoints[i].X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PolyLineParam.PolylinePoints[i].Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
             }
             return text;
         }
@@ -111,7 +112,7 @@ namespace SteelsCAM.CadCam
             }
             for (int i = 0; i < list.Count; i++)
             {
-                text += string.Format(CustomResourceManager.GetUIMessage("POINT") + i + "={0} : {1} ", list[i].X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), list[i].Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+                text += string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("POINT") + i + "={0} : {1} ", list[i].X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), list[i].Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
             }
             return text;
         }
@@ -130,6 +131,7 @@ namespace SteelsCAM.CadCam
         {
             bool result = false;
             int num = PolyLineParam.PolylinePoints.Count - 1;
+            ArgumentNullException.ThrowIfNull(canvas);
             double hitWidth = canvas.CoOrdinateSys.GetHitWidth();
             for (int i = 0; i < num; i++)
             {
@@ -150,6 +152,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < PolyLineParam.PolylinePoints.Count)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.CircleHitPoint(PolyLineParam.PolylinePoints[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
@@ -324,6 +327,7 @@ namespace SteelsCAM.CadCam
             {
                 LXDEntity lXDEntity = new(CommonEnums.eShape.Point);
                 lXDEntity.AddCordinate(unitPoint_);
+                ArgumentNullException.ThrowIfNull(list);
                 list.Add(lXDEntity);
             }
         }
@@ -343,7 +347,7 @@ namespace SteelsCAM.CadCam
             List<EndPointsInfo> list = [];
             for (int i = 0; i < PolyLineParam.PolylinePoints.Count - 1; i++)
             {
-                list.Add(new EndPointsInfo(PolyLineParam.PolylinePoints[i], PolyLineParam.PolylinePoints[i + 1], CommonEnums.eShape.Line));
+                list.Add(new EndPointsInfo(PolyLineParam.PolylinePoints[i], PolyLineParam.PolylinePoints[i + 1]));
             }
             return list;
         }
@@ -356,6 +360,7 @@ namespace SteelsCAM.CadCam
         public static List<IDrawObject> GetLines(UnitPoint[] unitPoint0)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(unitPoint0);
             if (unitPoint0.Length < 2)
             {
                 return list;
@@ -398,6 +403,7 @@ namespace SteelsCAM.CadCam
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 if (snapPointMode == CommonEnums.SnapPointMode.Calculative)
@@ -435,7 +441,7 @@ namespace SteelsCAM.CadCam
             {
                 if (snapPointSettings.PerpendicularSnapPointEnable)
                 {
-                    UnitPoint unitPoint = SnapPointHelper.smethod_2(canvas, newDrawingObject, this, mousePoint);
+                    UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
                     if (unitPoint != UnitPoint.Empty)
                     {
                         list.Add(new PerpendicularSnapPoint(this, unitPoint));

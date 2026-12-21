@@ -32,6 +32,7 @@ namespace SteelsCAM.CadCam
 
         public ErrorTool(ErrorParameter errorParameter0, ErrorToolType errorToolType1)
         {
+            ArgumentNullException.ThrowIfNull(errorParameter0);
             ShapeParam = new ErrorParameter(errorParameter0.ShapesToDrawError, errorParameter0.ShapesToCheckError);
             ErrorType = errorToolType1;
         }

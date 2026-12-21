@@ -26,7 +26,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         public static List<IDrawObject> OpenFile(string string0, CancellationToken cancellationToken1)
         {
-            return Class2453.smethod_1(string0, cancellationToken1).Open(string0);
+            return Class2453.Smethod1(string0, cancellationToken1).Open(string0);
         }
 
         public static CAMShapeTool GetCamShapeFromFile(string string0)
@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.Canvases
         internal static Bitmap GetBitmapImageFromCamShapesForPdf(CamCanvas canvas,
             Size imageSize, SizeF sheetSize, PdfExportSettings settings, bool showDimensions)
         {
-            RenderTargetBitmap bitmap = null;
+            RenderTargetBitmap? bitmap = null;
             try
             {
                 double margin = showDimensions ? 100 * CommonConstants.MMScan : 0;
@@ -93,7 +93,7 @@ namespace SteelsCAM.CadCam.Canvases
 
                 if (canvas.RemnantShapes != null)
                 {
-                    List<RemnantHelper.Class2260> regions = RemnantHelper.smethod_19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
+                    List<RemnantHelper.Class2260>? regions = RemnantHelper.smethod_19(new RectangleF(0, 0, sheetSize.Width, sheetSize.Height),
                         parts, canvas.RemnantShapes, usedPortions);
                     DrawingBrush hatch = CreateReportHatch();
                     Pen hatchOutline = new(Brushes.Black, 1);
@@ -123,7 +123,7 @@ namespace SteelsCAM.CadCam.Canvases
                         continue;
                     }
 
-                    LeadPoint lead = toolPath?.FirstOrDefault(point => point.CamShape?.UniqueID == part.UniqueID);
+                    LeadPoint? lead = toolPath?.FirstOrDefault(point => point.CamShape?.UniqueID == part.UniqueID);
                     lead ??= toolPath?.OfType<AutoOrderedCommonCutCloseShapeLeadPoint>().FirstOrDefault(point =>
                         point.IsSliceCut && point.ParticipatedCamShapesUniqueIds?.Contains(part.UniqueID) == true);
                     if (settings.ShowOnlyLeadGeneratedParts.Value && lead == null)
@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     IBrush ink = colors.GetBrush(colors.OriginPointColor);
                     context.DrawGeometry(ink, new Pen(ink),
-                        CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
+                        global::SteelsCAM.CadCam.Shared.Core.CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
                 }
                 if (showDimensions)
                 {
@@ -170,7 +170,7 @@ namespace SteelsCAM.CadCam.Canvases
                 {
                     using (context.PushTransform(transform))
                     {
-                        SolidColorBrush uncutFill = hasLead ? null : new SolidColorBrush(Color.FromRgb(244, 247, 252));
+                        SolidColorBrush? uncutFill = hasLead ? null : new SolidColorBrush(Color.FromRgb(244, 247, 252));
                         CanvasObjectDrawing.DrawCamPart(context, part, partPen, settings.IsFillColorAllowed, colors, uncutFill);
                     }
                     if (!settings.IsAddNumbersAllowed)
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.Canvases
                     }
 
                     CamCanvas parent = toolPath?.ParentCamCanvas ?? canvas;
-                    IPartInfo partInfo = PartPanelHelper.GetPartInfoFromData(part.Data as string, parent);
+                    IPartInfo? partInfo = PartPanelHelper.GetPartInfoFromData(part.Data as string, parent);
                     if (partInfo is CommonCutPartInfo and not ConnectedPartInfo)
                     {
                         partInfo = PartPanelHelper.GetSingleParts(partInfo, 1).First().Key;
@@ -251,12 +251,12 @@ namespace SteelsCAM.CadCam.Canvases
             double width = bounds.Width * scale;
             double height = bounds.Height * scale;
             SolidColorBrush ink = new(settings.NumbersFillColor);
-            FormattedText label = FormatReportText(partNumber.ToString(), 22, ink);
+            FormattedText label = FormatReportText(partNumber.ToString(System.Globalization.CultureInfo.CurrentCulture), 22, ink);
             bool tooLarge = centerFits ? width * height < label.Width * label.Height
                 : height < width ? height < label.Height : width < label.Width;
             if (tooLarge)
             {
-                label = FormatReportText(partNumber.ToString(), Math.Min(width, height) * 0.8, ink);
+                label = FormatReportText(partNumber.ToString(System.Globalization.CultureInfo.CurrentCulture), Math.Min(width, height) * 0.8, ink);
             }
 
             Point anchor = CanvasContour.ToContourPoint(point).Transform(transform);
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.Canvases
             double width, double height, double margin, double scale, double bottom)
         {
             // The report measures from the boundary of the first remnant.
-            RemnantTool remnant = canvas.RemnantShapes?.FirstOrDefault();
+            RemnantTool? remnant = canvas.RemnantShapes?.FirstOrDefault();
             RectangleF extent = remnant?.GetBoundingRect() ?? RectangleF.Empty;
             double right = remnant == null ? 0 : extent.Right + margin;
             double top = remnant == null ? 0 : extent.Bottom + margin;
@@ -346,7 +346,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         internal static Bitmap GetBitmapImageFromCamShapeForPdf(CAMShapeTool part, PixelSize pixels, bool fill)
         {
-            RenderTargetBitmap bitmap = null;
+            RenderTargetBitmap? bitmap = null;
             try
             {
                 RectangleF bounds = RectangleHelper.GetBoundingRectangle(part);

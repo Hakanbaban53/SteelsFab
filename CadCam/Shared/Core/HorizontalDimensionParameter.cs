@@ -108,7 +108,7 @@ namespace SteelsCAM.CadCam
                 UnitPoint endPoint2 = UnitPoint.Empty;
                 if (DimensionOwnerDetails.Count == 1)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
                     if (dimensionOwnerDetail3 == null || dimensionOwnerDetail3.Points.IsNullOrEmpty())
                     {
                         return null;
@@ -126,12 +126,12 @@ namespace SteelsCAM.CadCam
                 }
                 else if (DimensionOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail4 = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail4 = DimensionOwnerDetails.FirstOrDefault();
                     if (dimensionOwnerDetail4 == null || dimensionOwnerDetail4.Points.IsNullOrEmpty())
                     {
                         return null;
                     }
-                    DimensionOwnerDetail dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
                     if (dimensionOwnerDetail5 == null || dimensionOwnerDetail5.Points.IsNullOrEmpty())
                     {
                         return null;
@@ -149,10 +149,10 @@ namespace SteelsCAM.CadCam
                 }
                 return GetHorizontalDimensionObjects(startPoint2, endPoint2);
             }
-            DimensionOwnerDetail dimensionOwnerDetail6 = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail6 = DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail6 != null && !dimensionOwnerDetail6.Points.IsNullOrEmpty())
             {
-                DimensionOwnerDetail dimensionOwnerDetail7 = DimensionOwnerDetails.LastOrDefault();
+                DimensionOwnerDetail? dimensionOwnerDetail7 = DimensionOwnerDetails.LastOrDefault();
                 if (dimensionOwnerDetail7 != null && !dimensionOwnerDetail7.Points.IsNullOrEmpty())
                 {
                     UnitPoint startPoint3 = dimensionOwnerDetail6.Points.First();
@@ -201,7 +201,7 @@ namespace SteelsCAM.CadCam
             UnitPoint empty2;
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner && DimensionOwnerDetails.Count == 1)
             {
-                DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
                 if (dimensionOwnerDetail == null || dimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
                     return;
@@ -225,12 +225,12 @@ namespace SteelsCAM.CadCam
                 }
                 return;
             }
-            DimensionOwnerDetail dimensionOwnerDetail2 = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail2 == null || dimensionOwnerDetail2.Points.IsNullOrEmpty())
             {
                 return;
             }
-            DimensionOwnerDetail dimensionOwnerDetail3 = DimensionOwnerDetails.LastOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.LastOrDefault();
             if (dimensionOwnerDetail3 == null || dimensionOwnerDetail3.Points.IsNullOrEmpty())
             {
                 return;
@@ -285,8 +285,8 @@ namespace SteelsCAM.CadCam
             {
                 if (DimensionOwnerDetails.Count == 1)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
-                    DimensionOwnerDetail dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail2))
                     {
                         return;
@@ -313,8 +313,8 @@ namespace SteelsCAM.CadCam
                 }
                 else if (DimensionOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
-                    DimensionOwnerDetail dimensionOwnerDetail4 = participatedOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail4 = participatedOwnerDetails.FirstOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail4))
                     {
                         dimensionOwnerDetail4 = dimensionOwnerDetail3;
@@ -342,8 +342,8 @@ namespace SteelsCAM.CadCam
                             dimensionOwnerDetail3.Points[0] = unitPoint;
                         }
                     }
-                    DimensionOwnerDetail dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
-                    DimensionOwnerDetail dimensionOwnerDetail6 = participatedOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail6 = participatedOwnerDetails.LastOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail6))
                     {
                         dimensionOwnerDetail6 = dimensionOwnerDetail5;
@@ -381,8 +381,8 @@ namespace SteelsCAM.CadCam
             }
             bool flag = false;
             bool flag2 = false;
-            DimensionOwnerDetail dimensionOwnerDetail7 = DimensionOwnerDetails.FirstOrDefault();
-            DimensionOwnerDetail dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail7 = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail8))
             {
                 dimensionOwnerDetail8 = dimensionOwnerDetail7;
@@ -405,8 +405,8 @@ namespace SteelsCAM.CadCam
                 }
                 flag = true;
             }
-            DimensionOwnerDetail dimensionOwnerDetail9 = DimensionOwnerDetails.LastOrDefault();
-            DimensionOwnerDetail dimensionOwnerDetail10 = participatedOwnerDetails.LastOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail9 = DimensionOwnerDetails.LastOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail10 = participatedOwnerDetails.LastOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail10))
             {
                 dimensionOwnerDetail10 = dimensionOwnerDetail9;
@@ -469,7 +469,7 @@ namespace SteelsCAM.CadCam
             UnitPoint empty2;
             if (DimensionOwnerType == CommonEnums.DimensionOwnerType.SingleOwner && DimensionOwnerDetails.Count == 1)
             {
-                DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
                 if (dimensionOwnerDetail == null || dimensionOwnerDetail.Points.IsNullOrEmpty())
                 {
                     return;
@@ -493,12 +493,12 @@ namespace SteelsCAM.CadCam
                 }
                 return;
             }
-            DimensionOwnerDetail dimensionOwnerDetail2 = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail2 = DimensionOwnerDetails.FirstOrDefault();
             if (dimensionOwnerDetail2 == null || dimensionOwnerDetail2.Points.IsNullOrEmpty())
             {
                 return;
             }
-            DimensionOwnerDetail dimensionOwnerDetail3 = DimensionOwnerDetails.LastOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.LastOrDefault();
             if (dimensionOwnerDetail3 == null || dimensionOwnerDetail3.Points.IsNullOrEmpty())
             {
                 return;
@@ -547,8 +547,8 @@ namespace SteelsCAM.CadCam
             {
                 if (DimensionOwnerDetails.Count == 1)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
-                    DimensionOwnerDetail dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail2 = participatedOwnerDetails.FirstOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail2))
                     {
                         return;
@@ -575,8 +575,8 @@ namespace SteelsCAM.CadCam
                 }
                 else if (DimensionOwnerDetails.Count == 2)
                 {
-                    DimensionOwnerDetail dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
-                    DimensionOwnerDetail dimensionOwnerDetail4 = participatedOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail3 = DimensionOwnerDetails.FirstOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail4 = participatedOwnerDetails.FirstOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail4))
                     {
                         dimensionOwnerDetail4 = dimensionOwnerDetail3;
@@ -604,8 +604,8 @@ namespace SteelsCAM.CadCam
                             dimensionOwnerDetail3.Points[0] = unitPoint;
                         }
                     }
-                    DimensionOwnerDetail dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
-                    DimensionOwnerDetail dimensionOwnerDetail6 = participatedOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail5 = DimensionOwnerDetails.LastOrDefault();
+                    DimensionOwnerDetail? dimensionOwnerDetail6 = participatedOwnerDetails.LastOrDefault();
                     if (IsNullOrEmpty(dimensionOwnerDetail6))
                     {
                         dimensionOwnerDetail6 = dimensionOwnerDetail5;
@@ -643,8 +643,8 @@ namespace SteelsCAM.CadCam
             }
             bool flag = false;
             bool flag2 = false;
-            DimensionOwnerDetail dimensionOwnerDetail7 = DimensionOwnerDetails.FirstOrDefault();
-            DimensionOwnerDetail dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail7 = DimensionOwnerDetails.FirstOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail8 = participatedOwnerDetails.FirstOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail8))
             {
                 dimensionOwnerDetail8 = dimensionOwnerDetail7;
@@ -667,8 +667,8 @@ namespace SteelsCAM.CadCam
                 }
                 flag = true;
             }
-            DimensionOwnerDetail dimensionOwnerDetail9 = DimensionOwnerDetails.LastOrDefault();
-            DimensionOwnerDetail dimensionOwnerDetail10 = participatedOwnerDetails.LastOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail9 = DimensionOwnerDetails.LastOrDefault();
+            DimensionOwnerDetail? dimensionOwnerDetail10 = participatedOwnerDetails.LastOrDefault();
             if (IsNullOrEmpty(dimensionOwnerDetail10))
             {
                 dimensionOwnerDetail10 = dimensionOwnerDetail9;

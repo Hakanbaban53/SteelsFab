@@ -121,6 +121,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         }
                         break;
                     }
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step1:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
@@ -172,6 +180,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         XRadius.SetValue(GetDiameter(ellipseParameter.XRadius));
                     }
                     break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step1:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             SelectAllText(GetFocusedElement());
             return mousePoint;
@@ -197,6 +213,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     SetControlsVisibility(true, txtXRadius);
                     EnableDisableControls(false, txtCenterPointX, txtCenterPointY, txtYRadius);
                     SetFocus(txtXRadius);
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step1:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
         }

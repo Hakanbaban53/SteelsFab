@@ -69,6 +69,7 @@ namespace SteelsCAM.CadCam
             {
                 Pen pen = new(DisplayColors.ErrorBrush, strokeWidth);
                 ImmutableSolidColorBrush fill = new(Colors.Red, Opacity);
+                System.ArgumentNullException.ThrowIfNull(target);
                 target.DrawAvaloniaLayer(CanvasOperationPaths.IncludeStrokeBounds(null, marker, strokeWidth), context =>
                 {
                     context.DrawGeometry(null, pen, marker);

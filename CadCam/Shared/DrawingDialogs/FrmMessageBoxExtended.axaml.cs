@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
         }
 
-        internal FrmMessageBoxExtended(string text, string caption, Buttons buttons, IconKind icon, string verification = null,
+        internal FrmMessageBoxExtended(string text, string caption, Buttons buttons, IconKind icon, string? verification = null,
             bool noIsCancel = false) : this(new DialogMessage(text, buttons, icon, verification, noIsCancel), caption)
         {
         }

@@ -6,6 +6,7 @@ namespace SteelsCAM.CadCam
     {
         public LayerGeometryBase CreateLayerGeometry(CanvasRenderTarget target, ICanvas canvas, ICanvasLayer layer)
         {
+            System.ArgumentNullException.ThrowIfNull(layer);
             return layer.Type switch
             {
                 CommonEnums.CanvasLayers.SnapPointLayer => new TemporaryTrackingPointLayerGeometry(target, canvas, layer),

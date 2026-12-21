@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Controls.RulerControl;
@@ -126,15 +127,16 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        protected static List<UnitPoint> GetTargetPoints(IDrawObject targetParentObject, IDrawObject targetChildObject = null)
+        protected static List<UnitPoint> GetTargetPoints(IDrawObject targetParentObject, IDrawObject? targetChildObject = null)
         {
+            ArgumentNullException.ThrowIfNull(targetParentObject);
             if (targetParentObject.ObjectType == CommonEnums.eShape.CAMShape)
             {
                 switch (targetChildObject.ObjectType)
                 {
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter lineParameter = targetChildObject.ShapeParam as LineParameter;
+                            LineParameter? lineParameter = targetChildObject.ShapeParam as LineParameter;
                             List<UnitPoint> list3 = [lineParameter.StartPoint, lineParameter.EndPoint];
                             return list3;
                         }
@@ -143,7 +145,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Polygon:
                         if (targetChildObject != null && targetChildObject.ObjectType == CommonEnums.eShape.Line)
                         {
-                            LineParameter lineParameter = targetChildObject.ShapeParam as LineParameter;
+                            LineParameter? lineParameter = targetChildObject.ShapeParam as LineParameter;
                             List<UnitPoint> list2 = [lineParameter.StartPoint, lineParameter.EndPoint];
                             return list2;
                         }
@@ -154,7 +156,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Arc3:
                     case CommonEnums.eShape.Curve:
                         {
-                            List<UnitPoint> list = [ShapeHelper.smethod_88(targetChildObject)];
+                            List<UnitPoint> list = [ShapeHelper.Smethod88(targetChildObject)];
                             return list;
                         }
                 }
@@ -166,7 +168,7 @@ namespace SteelsCAM.CadCam
                 {
                     case CommonEnums.eShape.Line:
                         {
-                            LineParameter lineParameter2 = drawObject.ShapeParam as LineParameter;
+                            LineParameter? lineParameter2 = drawObject.ShapeParam as LineParameter;
                             List<UnitPoint> list6 = [lineParameter2.StartPoint, lineParameter2.EndPoint];
                             return list6;
                         }
@@ -175,7 +177,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Polygon:
                         if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line)
                         {
-                            LineParameter lineParameter2 = drawObject.ShapeParam as LineParameter;
+                            LineParameter? lineParameter2 = drawObject.ShapeParam as LineParameter;
                             List<UnitPoint> list5 = [lineParameter2.StartPoint, lineParameter2.EndPoint];
                             return list5;
                         }
@@ -186,7 +188,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.eShape.Arc3:
                     case CommonEnums.eShape.Curve:
                         {
-                            List<UnitPoint> list4 = [ShapeHelper.smethod_88(drawObject)];
+                            List<UnitPoint> list4 = [ShapeHelper.Smethod88(drawObject)];
                             return list4;
                         }
                 }
@@ -295,12 +297,12 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        protected static bool IsNullOrEmpty(DimensionOwnerDetail dimensionOwnerDetail)
+        protected static bool IsNullOrEmpty([NotNullWhen(false)] DimensionOwnerDetail? dimensionOwnerDetail)
         {
             return dimensionOwnerDetail?.Points.IsNullOrEmpty() ?? true;
         }
 
-        private UnitPoint[] GetPoints()
+        private UnitPoint[]? GetPoints()
         {
             if (DimensionOwnerDetails.IsNullOrEmpty())
             {
@@ -327,13 +329,13 @@ namespace SteelsCAM.CadCam
             return DipHelper.PtToDip(double_);
         }
 
-        private static TextParameter GetDimensionTextParameter(List<IDrawObject> drawingObjects)
+        private static TextParameter? GetDimensionTextParameter(List<IDrawObject> drawingObjects)
         {
             if (drawingObjects.IsNullOrEmpty())
             {
                 return null;
             }
-            IDrawObject drawObject = drawingObjects.FirstOrDefault(x => x.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert);
+            IDrawObject? drawObject = drawingObjects.FirstOrDefault(x => x.ObjectType is CommonEnums.eShape.Text or CommonEnums.eShape.Insert);
             return drawObject == null
                 ? null
                 : drawObject.ObjectType == CommonEnums.eShape.Text

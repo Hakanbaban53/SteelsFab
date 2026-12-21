@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Point = Avalonia.Point;
 using System.Numerics;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using NetTopologySuite;
 using NetTopologySuite.Algorithm;
 using NetTopologySuite.Geometries;
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
             public Surface3DHelperData(List<Point> list1, List<List<Point>> list2, double double1)
             {
-                Action<List<Point>> action = null;
+                Action<List<Point>>? action = null;
                 InnerSurfaces = [];
                 OuterSurface = new Surface();
                 OuterSurface.SetPoints(list1);
@@ -56,6 +56,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     InnerSurfaces.Add(Surface.Create(list_3));
                 };
+                ArgumentNullException.ThrowIfNull(list2);
                 list2.ForEach(action);
                 ZValue = double1;
             }
@@ -92,7 +93,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        internal static SceneMesh CreateSurface(Surface3DHelperData surface3DHelperData_0)
+        internal static SceneMesh? CreateSurface(Surface3DHelperData surface3DHelperData_0)
         {
             try
             {

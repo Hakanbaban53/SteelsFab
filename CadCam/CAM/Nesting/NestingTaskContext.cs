@@ -44,27 +44,25 @@ namespace SteelsCAM.CadCam.CAM.Nesting
 
         private List<NestingProgressChangeHandler> list_0 = [];
 
-        private NestingProgressChangeHandler nestingProgressChangeHandler_0;
+        private NestingProgressChangeHandler? nestingProgressChangeHandler_0;
 
         private List<NestingCancellationHandler> list_1 = [];
 
-        private NestingCancellationHandler nestingCancellationHandler_0;
+        private NestingCancellationHandler? nestingCancellationHandler_0;
 
         private List<NestingExceptionHandler> list_2 = [];
 
-        private NestingExceptionHandler nestingExceptionHandler_0;
+        private NestingExceptionHandler? nestingExceptionHandler_0;
 
         private List<NestingCompletionHandler> list_3 = [];
 
-        private NestingCompletionHandler nestingCompletionHandler_0;
+        private NestingCompletionHandler? nestingCompletionHandler_0;
 
         private List<Action> list_4 = [];
 
-        private Action action_0;
+        private Action? action_0;
 
-        private Action action_1;
-
-        private Action action_2;
+        private Action? action_1;
 
         [field: CompilerGenerated]
         public Task NestingTask
@@ -87,11 +85,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         public Action OnShowProgressbar
         {
             set => action_1 = value;
-        }
-
-        public Action OnHideProgressbar
-        {
-            set => action_2 = value;
         }
 
         [field: CompilerGenerated]
@@ -175,141 +168,141 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         [SpecialName]
         private void method_0(NestingProgressChangeHandler nestingProgressChangeHandler_1)
         {
-            NestingProgressChangeHandler nestingProgressChangeHandler = nestingProgressChangeHandler_0;
-            NestingProgressChangeHandler nestingProgressChangeHandler2;
+            NestingProgressChangeHandler? nestingProgressChangeHandler = nestingProgressChangeHandler_0;
+            NestingProgressChangeHandler? nestingProgressChangeHandler2;
             do
             {
                 nestingProgressChangeHandler2 = nestingProgressChangeHandler;
                 NestingProgressChangeHandler value = (NestingProgressChangeHandler)Delegate.Combine(nestingProgressChangeHandler2, nestingProgressChangeHandler_1);
                 nestingProgressChangeHandler = Interlocked.CompareExchange(ref nestingProgressChangeHandler_0, value, nestingProgressChangeHandler2);
             }
-            while ((object)nestingProgressChangeHandler != nestingProgressChangeHandler2);
+            while ((object?)nestingProgressChangeHandler != nestingProgressChangeHandler2);
         }
 
         [SpecialName]
         private void method_1(NestingProgressChangeHandler nestingProgressChangeHandler_1)
         {
-            NestingProgressChangeHandler nestingProgressChangeHandler = nestingProgressChangeHandler_0;
-            NestingProgressChangeHandler nestingProgressChangeHandler2;
+            NestingProgressChangeHandler? nestingProgressChangeHandler = nestingProgressChangeHandler_0;
+            NestingProgressChangeHandler? nestingProgressChangeHandler2;
             do
             {
                 nestingProgressChangeHandler2 = nestingProgressChangeHandler;
-                NestingProgressChangeHandler value = (NestingProgressChangeHandler)Delegate.Remove(nestingProgressChangeHandler2, nestingProgressChangeHandler_1);
+                NestingProgressChangeHandler? value = (NestingProgressChangeHandler?)Delegate.Remove(nestingProgressChangeHandler2, nestingProgressChangeHandler_1);
                 nestingProgressChangeHandler = Interlocked.CompareExchange(ref nestingProgressChangeHandler_0, value, nestingProgressChangeHandler2);
             }
-            while ((object)nestingProgressChangeHandler != nestingProgressChangeHandler2);
+            while ((object?)nestingProgressChangeHandler != nestingProgressChangeHandler2);
         }
 
         [SpecialName]
         private void method_2(NestingCancellationHandler nestingCancellationHandler_1)
         {
-            NestingCancellationHandler nestingCancellationHandler = nestingCancellationHandler_0;
-            NestingCancellationHandler nestingCancellationHandler2;
+            NestingCancellationHandler? nestingCancellationHandler = nestingCancellationHandler_0;
+            NestingCancellationHandler? nestingCancellationHandler2;
             do
             {
                 nestingCancellationHandler2 = nestingCancellationHandler;
                 NestingCancellationHandler value = (NestingCancellationHandler)Delegate.Combine(nestingCancellationHandler2, nestingCancellationHandler_1);
                 nestingCancellationHandler = Interlocked.CompareExchange(ref nestingCancellationHandler_0, value, nestingCancellationHandler2);
             }
-            while ((object)nestingCancellationHandler != nestingCancellationHandler2);
+            while ((object?)nestingCancellationHandler != nestingCancellationHandler2);
         }
 
         [SpecialName]
         private void method_3(NestingCancellationHandler nestingCancellationHandler_1)
         {
-            NestingCancellationHandler nestingCancellationHandler = nestingCancellationHandler_0;
-            NestingCancellationHandler nestingCancellationHandler2;
+            NestingCancellationHandler? nestingCancellationHandler = nestingCancellationHandler_0;
+            NestingCancellationHandler? nestingCancellationHandler2;
             do
             {
                 nestingCancellationHandler2 = nestingCancellationHandler;
-                NestingCancellationHandler value = (NestingCancellationHandler)Delegate.Remove(nestingCancellationHandler2, nestingCancellationHandler_1);
+                NestingCancellationHandler? value = (NestingCancellationHandler?)Delegate.Remove(nestingCancellationHandler2, nestingCancellationHandler_1);
                 nestingCancellationHandler = Interlocked.CompareExchange(ref nestingCancellationHandler_0, value, nestingCancellationHandler2);
             }
-            while ((object)nestingCancellationHandler != nestingCancellationHandler2);
+            while ((object?)nestingCancellationHandler != nestingCancellationHandler2);
         }
 
         [SpecialName]
         private void method_4(NestingExceptionHandler nestingExceptionHandler_1)
         {
-            NestingExceptionHandler nestingExceptionHandler = nestingExceptionHandler_0;
-            NestingExceptionHandler nestingExceptionHandler2;
+            NestingExceptionHandler? nestingExceptionHandler = nestingExceptionHandler_0;
+            NestingExceptionHandler? nestingExceptionHandler2;
             do
             {
                 nestingExceptionHandler2 = nestingExceptionHandler;
                 NestingExceptionHandler value = (NestingExceptionHandler)Delegate.Combine(nestingExceptionHandler2, nestingExceptionHandler_1);
                 nestingExceptionHandler = Interlocked.CompareExchange(ref nestingExceptionHandler_0, value, nestingExceptionHandler2);
             }
-            while ((object)nestingExceptionHandler != nestingExceptionHandler2);
+            while ((object?)nestingExceptionHandler != nestingExceptionHandler2);
         }
 
         [SpecialName]
         private void method_5(NestingExceptionHandler nestingExceptionHandler_1)
         {
-            NestingExceptionHandler nestingExceptionHandler = nestingExceptionHandler_0;
-            NestingExceptionHandler nestingExceptionHandler2;
+            NestingExceptionHandler? nestingExceptionHandler = nestingExceptionHandler_0;
+            NestingExceptionHandler? nestingExceptionHandler2;
             do
             {
                 nestingExceptionHandler2 = nestingExceptionHandler;
-                NestingExceptionHandler value = (NestingExceptionHandler)Delegate.Remove(nestingExceptionHandler2, nestingExceptionHandler_1);
+                NestingExceptionHandler? value = (NestingExceptionHandler?)Delegate.Remove(nestingExceptionHandler2, nestingExceptionHandler_1);
                 nestingExceptionHandler = Interlocked.CompareExchange(ref nestingExceptionHandler_0, value, nestingExceptionHandler2);
             }
-            while ((object)nestingExceptionHandler != nestingExceptionHandler2);
+            while ((object?)nestingExceptionHandler != nestingExceptionHandler2);
         }
 
         [SpecialName]
         private void method_6(NestingCompletionHandler nestingCompletionHandler_1)
         {
-            NestingCompletionHandler nestingCompletionHandler = nestingCompletionHandler_0;
-            NestingCompletionHandler nestingCompletionHandler2;
+            NestingCompletionHandler? nestingCompletionHandler = nestingCompletionHandler_0;
+            NestingCompletionHandler? nestingCompletionHandler2;
             do
             {
                 nestingCompletionHandler2 = nestingCompletionHandler;
                 NestingCompletionHandler value = (NestingCompletionHandler)Delegate.Combine(nestingCompletionHandler2, nestingCompletionHandler_1);
                 nestingCompletionHandler = Interlocked.CompareExchange(ref nestingCompletionHandler_0, value, nestingCompletionHandler2);
             }
-            while ((object)nestingCompletionHandler != nestingCompletionHandler2);
+            while ((object?)nestingCompletionHandler != nestingCompletionHandler2);
         }
 
         [SpecialName]
         private void method_7(NestingCompletionHandler nestingCompletionHandler_1)
         {
-            NestingCompletionHandler nestingCompletionHandler = nestingCompletionHandler_0;
-            NestingCompletionHandler nestingCompletionHandler2;
+            NestingCompletionHandler? nestingCompletionHandler = nestingCompletionHandler_0;
+            NestingCompletionHandler? nestingCompletionHandler2;
             do
             {
                 nestingCompletionHandler2 = nestingCompletionHandler;
-                NestingCompletionHandler value = (NestingCompletionHandler)Delegate.Remove(nestingCompletionHandler2, nestingCompletionHandler_1);
+                NestingCompletionHandler? value = (NestingCompletionHandler?)Delegate.Remove(nestingCompletionHandler2, nestingCompletionHandler_1);
                 nestingCompletionHandler = Interlocked.CompareExchange(ref nestingCompletionHandler_0, value, nestingCompletionHandler2);
             }
-            while ((object)nestingCompletionHandler != nestingCompletionHandler2);
+            while ((object?)nestingCompletionHandler != nestingCompletionHandler2);
         }
 
         [SpecialName]
         private void method_8(Action action_5)
         {
-            Action action = action_0;
-            Action action2;
+            Action? action = action_0;
+            Action? action2;
             do
             {
                 action2 = action;
                 Action value = (Action)Delegate.Combine(action2, action_5);
                 action = Interlocked.CompareExchange(ref action_0, value, action2);
             }
-            while ((object)action != action2);
+            while ((object?)action != action2);
         }
 
         [SpecialName]
         private void method_9(Action action_5)
         {
-            Action action = action_0;
-            Action action2;
+            Action? action = action_0;
+            Action? action2;
             do
             {
                 action2 = action;
-                Action value = (Action)Delegate.Remove(action2, action_5);
+                Action? value = (Action?)Delegate.Remove(action2, action_5);
                 action = Interlocked.CompareExchange(ref action_0, value, action2);
             }
-            while ((object)action != action2);
+            while ((object?)action != action2);
         }
 
         public NestingTaskContext(TaskScheduler taskScheduler1)
@@ -383,7 +376,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting
         {
             ReportProgress(0.0, null, CommonFunction.GetUIMessage("CancellingOperation"));
             action_1 = null;
-            action_2 = null;
             cancellationTokenSource_0.Cancel();
         }
 
@@ -425,7 +417,6 @@ namespace SteelsCAM.CadCam.CAM.Nesting
             list_4.Clear();
             list_4 = [];
             action_1 = null;
-            action_2 = null;
         }
 
         public void Dispose()

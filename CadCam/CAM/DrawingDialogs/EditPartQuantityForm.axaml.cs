@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         internal bool IsCancel { get; private set; } = true;
         internal IPartInfo PartInfo { get; }
-        internal event Action Finished;
+        internal event Action? Finished;
 
         public EditPartQuantityForm()
         {
@@ -24,6 +24,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             PartInfo = partInfo;
             DataContext = partInfo;
+            ArgumentNullException.ThrowIfNull(partInfo);
             txtQuantity.Text = partInfo.TotalParts.ToString(CultureInfo.CurrentCulture);
             rbtnInclude.IsChecked = !partInfo.Exclude;
             rbtnExclude.IsChecked = partInfo.Exclude;

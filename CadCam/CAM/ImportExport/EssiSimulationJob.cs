@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam
                 switch (command.Trim())
                 {
                     case "3":
-                        ESSIImportExport.EssiHeaderDetail header = ESSIImportExport.ReadEssiComment(input, ref command, ref lineNumber, ref shapeId);
+                        ESSIImportExport.EssiHeaderDetail? header = ESSIImportExport.ReadEssiComment(input, ref command, ref lineNumber, ref shapeId);
                         if (header != null)
                         {
                             job.Header = header;
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam
 
             string ReadLine()
             {
-                string line = input.ReadLine();
+                string? line = input.ReadLine();
                 if (line != null)
                 {
                     lineNumber++;
@@ -294,8 +294,13 @@ namespace SteelsCAM.CadCam
 
         private double StartAngle => Math.Atan2(Start.YWhole - Center.Value.YWhole, Start.XWhole - Center.Value.XWhole);
 
-        public override bool Equals(object obj)
+        public override bool Equals(object? obj)
         {
+            if (obj is null)
+            {
+                return false;
+            }
+
             throw new NotImplementedException();
         }
 

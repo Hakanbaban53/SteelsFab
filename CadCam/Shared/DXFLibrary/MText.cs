@@ -222,7 +222,7 @@ namespace DXFLibrary
             bool useDirection = false;
             while (true)
             {
-                if (!Expressions.NumericRegex.IsMatch(reader0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader0.CurrentLineString)))
+                if (!Expressions.NumericRegex.IsMatch(reader0.CurrentLineString) || !Enum.IsDefined(typeof(CommonEnums.eDXFCodes), Convert.ToInt32(reader0.CurrentLineString, CultureInfo.InvariantCulture)))
                 {
                     if (int.TryParse(reader0.CurrentLineString, out int result) && result >= 1000 && result <= 1071)
                     {
@@ -252,7 +252,7 @@ namespace DXFLibrary
                         break;
                     case CommonEnums.eDXFCodes.COLOR62:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        short_ = Convert.ToInt16(reader0.CurrentLineString);
+                        short_ = Convert.ToInt16(reader0.CurrentLineString, CultureInfo.InvariantCulture);
                         break;
                     case CommonEnums.eDXFCodes.X11:
                         reader0.IncreaseCurrentLineNumberBy1();
@@ -275,7 +275,7 @@ namespace DXFLibrary
                         break;
                     case CommonEnums.eDXFCodes.TEXTFLAG71:
                         reader0.IncreaseCurrentLineNumberBy1();
-                        short_2 = Convert.ToInt16(reader0.CurrentLineString);
+                        short_2 = Convert.ToInt16(reader0.CurrentLineString, CultureInfo.InvariantCulture);
                         break;
                     case CommonEnums.eDXFCodes.STYLEFONTFILE:
                         reader0.IncreaseCurrentLineNumberBy1();

@@ -10,13 +10,13 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.Data;
 using SteelsCAM.DrawingGeometry;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SceneColor = Avalonia.Media.Color;
 using Vector3 = System.Numerics.Vector3;
 
 namespace SteelsCAM.Simulator
 {
-    internal partial class SimulationController : IDisposable
+    public partial class SimulationController : IDisposable
     {
         internal enum NavigationMode
         {
@@ -548,20 +548,20 @@ namespace SteelsCAM.Simulator
             double_18 = 15000.0 * unitScale;
             double_19 = 6350.0 * unitScale;
             ConfigurePreviewCuttingSpeed();
-            DataSet dataSet = new MaterialMaster().FetchByMaterialID(configuration.MaterialId);
+            DataSet dataSet = MaterialMaster.FetchByMaterialID(configuration.MaterialId);
             if (dataSet == null || dataSet.Tables.Count == 0)
             {
                 return;
             }
-            DataSet dataSet2 = new MaterialType().FetchByMaterialTypeID(configuration.MaterialTypeId);
+            DataSet dataSet2 = MaterialType.FetchByMaterialTypeID(configuration.MaterialTypeId);
             if (dataSet2 == null || dataSet2.Tables.Count == 0)
             {
                 return;
             }
-            DataSet dataSet3 = new MaterialThickness().FetchByMaterialThicknessID(configuration.MaterialThicknessId);
+            DataSet dataSet3 = MaterialThickness.FetchByMaterialThicknessID(configuration.MaterialThicknessId);
             if (dataSet3 != null && dataSet3.Tables.Count != 0)
             {
-                DataSet dataSet4 = new MachineMaster().FetchByMachineID(configuration.MachineId);
+                DataSet dataSet4 = MachineMaster.FetchByMachineID(configuration.MachineId);
                 string string_ = dataSet4.Tables[0].Rows[0]["MachineType"].ToString();
                 DataRow dataRow = dataSet3.Tables[0].Rows[0];
                 double cuttingSpeed = dataRow["CuttingSpeed"].ToString().ConvertToDoubleSafe();

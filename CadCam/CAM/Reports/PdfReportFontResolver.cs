@@ -4,7 +4,7 @@ using System.IO;
 using Avalonia.Media;
 using PdfSharp.Fonts;
 
-namespace SteelsCAM.CadCam
+namespace SteelsCAM.CadCam.CAM.Reports
 {
     internal sealed class PdfReportFontResolver : IFontResolver
     {
@@ -23,9 +23,9 @@ namespace SteelsCAM.CadCam
             FontStyle style = isItalic ? FontStyle.Italic : FontStyle.Normal;
             foreach (FontFamily family in candidates)
             {
-                if (!manager.TryGetGlyphTypeface(new Typeface(family, style, weight), out GlyphTypeface face) ||
+                if (!manager.TryGetGlyphTypeface(new Typeface(family, style, weight), out GlyphTypeface? face) ||
                     !string.Equals(face.FamilyName, family.Name, StringComparison.OrdinalIgnoreCase) ||
-                    !face.PlatformTypeface.TryGetStream(out Stream stream))
+                    !face.PlatformTypeface.TryGetStream(out Stream? stream))
                 {
                     continue;
                 }

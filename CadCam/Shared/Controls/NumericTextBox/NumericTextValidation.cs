@@ -1,4 +1,5 @@
-namespace SteelsCAM.CadCam.Controls.NumericTextBox
+using SteelsCAM.CadCam.Controls.NumericTextBox;
+namespace SteelsCAM.CadCam.Shared.Controls.NumericTextBox
 {
     internal static class NumericTextValidation
     {

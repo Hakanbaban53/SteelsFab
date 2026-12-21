@@ -139,6 +139,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         }
                         break;
                     }
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
@@ -148,6 +154,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
             if (commandStatus == CommandEnums.CommandStatusExtended.Step2)
             {
+                System.ArgumentNullException.ThrowIfNull(drawingObject);
                 (drawingObject.ShapeParam as Arc3Parameter).P2 = StartPoint.Point;
             }
             UpdateControl(commandStatus);
@@ -198,6 +205,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     StartPoint.SetPoint(mousePoint.XWhole, mousePoint.YWhole);
                     mousePoint = StartPoint.Point;
                     break;
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             SelectAllText(GetFocusedElement());
             return mousePoint;
@@ -228,6 +241,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     method_1(true);
                     EnableDisableControls(false, txtStartPointX, txtStartPointY);
                     SetFocus(txtLength);
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
         }

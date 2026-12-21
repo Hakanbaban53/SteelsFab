@@ -77,7 +77,7 @@ namespace SteelsCAM.CadCam.Command
 
         private CommonCanvas wpfcommonCanvas_1;
 
-        private UcDrawingInputControlBase ucDrawingInputControlBase_0;
+        private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
 
         private bool bool_3;
 
@@ -87,14 +87,12 @@ namespace SteelsCAM.CadCam.Command
 
         public CrossSheetCommands CrossSheetCommandHelper;
 
-        private EventHandler eventHandler_0;
+        private EventHandler? eventHandler_0;
 
-        private EventHandler eventHandler_1;
+        private EventHandler? eventHandler_1;
 
-        private readonly EventHandler eventHandler_2;
 
-        private EventHandler eventHandler_3;
-        private UnitPoint unitPoint_3 = new(0.0, 0.0);
+        private EventHandler? eventHandler_3;
         [CompilerGenerated]
         private UnitPoint unitPoint_5;
 
@@ -105,7 +103,7 @@ namespace SteelsCAM.CadCam.Command
         private UnitPoint unitPoint_7;
 
         [field: CompilerGenerated]
-        private bool mCanShowMoveCursor
+        private bool MCanShowMoveCursor
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -165,27 +163,27 @@ namespace SteelsCAM.CadCam.Command
         {
             add
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
+                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -193,27 +191,27 @@ namespace SteelsCAM.CadCam.Command
         {
             add
             {
-                EventHandler eventHandler = eventHandler_1;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_1;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler eventHandler = eventHandler_1;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_1;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
+                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_1, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -221,27 +219,27 @@ namespace SteelsCAM.CadCam.Command
         {
             add
             {
-                EventHandler eventHandler = eventHandler_3;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_3;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_3, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler eventHandler = eventHandler_3;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_3;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
+                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_3, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -307,7 +305,6 @@ namespace SteelsCAM.CadCam.Command
                     method_0(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandSenderType.MouseMove:
-                    unitPoint_3 = mousePoint;
                     method_1(CommandParam.MousePoint);
                     break;
                 case CommandEnums.CommandSenderType.MouseDownRight:
@@ -464,14 +461,14 @@ namespace SteelsCAM.CadCam.Command
 
         public bool CanShowMoveCursor()
         {
-            return mCanShowMoveCursor;
+            return MCanShowMoveCursor;
         }
 
         private void method_0(UnitPoint unitPoint_8)
         {
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2)
             {
-                unitPoint_8 = method_15(unitPoint_8);
+                unitPoint_8 = Method15(unitPoint_8);
             }
             if (CurrentCanvas is CamCanvas)
             {
@@ -507,7 +504,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void method_1(UnitPoint unitPoint_8)
         {
-            unitPoint_8 = method_15(unitPoint_8);
+            unitPoint_8 = Method15(unitPoint_8);
             if (CurrentCanvas is CamCanvas)
             {
                 method_8(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, unitPoint_8);
@@ -663,7 +660,6 @@ namespace SteelsCAM.CadCam.Command
                     sheetInfo_0.ActiveLayer.DeleteAll();
                     allCamShapes.ForEach(sheetInfo_0.ActiveLayer.AddObject);
                     _ = SheetHelper.SaveSheet(sheetInfo_0);
-                    eventHandler_2?.Invoke(CrossSheetCommandHelper, null);
                     CrossSheetCommandHelper = null;
                 }
             }
@@ -676,12 +672,12 @@ namespace SteelsCAM.CadCam.Command
                 bool flag;
                 if (!(flag = CurrentCanvas.MCommandHelper.HandleMouseDownForMoveCAMShapesExtended([.. wPFCamCanvas.DataModel.SelectedObjects], ref unitPoint_8, ParentCommandType)))
                 {
-                    mCanShowMoveCursor = true;
+                    MCanShowMoveCursor = true;
                     wPFCamCanvas.SetCursor(CommonEnums.CursorType.Move);
                 }
                 else
                 {
-                    mCanShowMoveCursor = false;
+                    MCanShowMoveCursor = false;
                 }
                 if (flag)
                 {
@@ -773,7 +769,7 @@ namespace SteelsCAM.CadCam.Command
             ucDrawingInputControlBase_0 = null;
         }
 
-        private UnitPoint method_15(UnitPoint unitPoint_8)
+        private UnitPoint Method15(UnitPoint unitPoint_8)
         {
             if (CurrentCanvas.CanDrawStraight && !CurrentCanvas.MCommandHelper.OriginPoint.IsNullOrEmpty())
             {

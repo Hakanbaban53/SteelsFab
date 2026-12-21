@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
                 {
                     case CommonEnums.eShape.Arc:
                         {
-                            ArcParameter arcParameter = drawObject.ShapeParam as ArcParameter;
+                            ArcParameter? arcParameter = drawObject.ShapeParam as ArcParameter;
                             IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, new CurveParameter(arcParameter.CenterPoint, arcParameter.Radius, arcParameter.StartPoint, arcParameter.EndPoint, arcParameter.Direction));
                             drawObject2.Id = drawObject.Id;
                             drawObject2.OperationMode = drawObject.OperationMode;
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam
                     IDrawObject drawObject3 = item2[num2];
                     if (drawObject3.ObjectType == CommonEnums.eShape.Curve)
                     {
-                        CurveParameter curveParameter = drawObject3.ShapeParam as CurveParameter;
+                        CurveParameter? curveParameter = drawObject3.ShapeParam as CurveParameter;
                         if (curveParameter.Direction == CommonEnums.eArc3PDirection.kCW)
                         {
                             curveParameter.ChangeParameterOrder();

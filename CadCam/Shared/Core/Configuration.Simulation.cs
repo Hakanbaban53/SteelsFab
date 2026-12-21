@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam
             }
             catch (Exception error) when (IsSettingsStorageException(error))
             {
-                CommonHelpers.ExceptionHelper.LogError(error);
+                Data.CommonHelpers.ExceptionHelper.LogError(error);
                 configuration = CreateSimulationDefaults();
             }
             configuration.ActivateMaterialCatalog();
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam
         public bool IsLaserMachine { get; set; }
 
         [ProtoMember(97)]
-        public static CommonEnums.SheetPosition SheetPosition
+        public CommonEnums.SheetPosition SheetPosition
         {
             get => CommonEnums.SheetPosition.Type1;
             set
@@ -164,15 +164,15 @@ namespace SteelsCAM.CadCam
 
         private double ReadCatalogCuttingOffset()
         {
-            MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider();
+            MaterialThicknessDataProvider materialThicknessDataProvider = MaterialThicknessDataProvider.Instance;
             if (MaterialId < 1)
             {
-                MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.GetMaterialMasterDataProvider();
+                MaterialMasterDataProvider materialMasterDataProvider = MaterialMasterDataProvider.Instance;
                 DataView materialMasters = materialMasterDataProvider.GetMaterialMasters(-1);
                 if (materialMasters != null && materialMasters.Count > 0)
                 {
                     MaterialId = materialMasters[0]["MaterialId"].ConvertToInt32Safe();
-                    MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.GetMaterialTypeDataProvider();
+                    MaterialTypeDataProvider materialTypeDataProvider = MaterialTypeDataProvider.Instance;
                     materialMasters = materialTypeDataProvider.GetMaterialTypes(MaterialId);
                     if (materialMasters != null && materialMasters.Count > 0)
                     {
@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam
             }
             if (MaterialTypeId < 1)
             {
-                MaterialTypeDataProvider materialTypeDataProvider2 = MaterialTypeDataProvider.GetMaterialTypeDataProvider();
+                MaterialTypeDataProvider materialTypeDataProvider2 = MaterialTypeDataProvider.Instance;
                 DataView materialTypes = materialTypeDataProvider2.GetMaterialTypes(MaterialId);
                 if (materialTypes != null && materialTypes.Count > 0)
                 {
@@ -197,8 +197,7 @@ namespace SteelsCAM.CadCam
                     MaterialThicknessId = materialThicknesses[0]["MaterialThicknessId"].ConvertToInt32Safe();
                 }
             }
-            MaterialThickness materialThickness = new();
-            return materialThickness.GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble();
+            return MaterialThickness.GetOffSetValueforSelectedThicknessId(MaterialThicknessId).ConvertToDouble();
         }
 
         private static Configuration CreateSimulationDefaults()

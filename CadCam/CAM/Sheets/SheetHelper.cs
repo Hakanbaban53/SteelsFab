@@ -43,6 +43,7 @@ namespace SteelsCAM.CadCam
 
         public static SheetInfo GetSheet(CamCanvas wpfcamCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             SheetInfo sheetInfo = new()
             {
                 OriginPoint = wpfcamCanvas0.OriginPoint,
@@ -75,7 +76,7 @@ namespace SteelsCAM.CadCam
             return sheet;
         }
 
-        public static bool SaveSheet(CamCanvas wpfcamCanvas0, string string0 = null)
+        public static bool SaveSheet(CamCanvas wpfcamCanvas0, string? string0 = null)
         {
             if (string.IsNullOrEmpty(string0))
             {
@@ -86,7 +87,7 @@ namespace SteelsCAM.CadCam
             return SaveSheet(sheet);
         }
 
-        public static bool SaveNestedSheet(CamCanvas wpfcamCanvas0, string string0 = null)
+        public static bool SaveNestedSheet(CamCanvas wpfcamCanvas0, string? string0 = null)
         {
             if (string.IsNullOrEmpty(string0))
             {
@@ -114,7 +115,7 @@ namespace SteelsCAM.CadCam
             {
                 if (part is not GroupedPartInfo)
                 {
-                    Class2574 class2 = list.FirstOrDefault(class2574_0 => class2574_0.String_0.Equals(part.Part.Id, StringComparison.Ordinal));
+                    Class2574? class2 = list.FirstOrDefault(class2574_0 => class2574_0.String_0.Equals(part.Part.Id, StringComparison.Ordinal));
                     if (class2 != null)
                     {
                         part.NestedParts = class2.NestedParts;
@@ -150,11 +151,13 @@ namespace SteelsCAM.CadCam
 
         public static void SetCanvasSize(CamCanvas wpfcamCanvas0, SheetInfo sheetInfo0)
         {
+            ArgumentNullException.ThrowIfNull(sheetInfo0);
             SetCanvasSize(wpfcamCanvas0, sheetInfo0.SheetSize.Width, sheetInfo0.SheetSize.Height);
         }
 
         public static void SetCanvasSize(CamCanvas wpfcamCanvas0, double double0, double double1)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             wpfcamCanvas0.ConfigurationSettings.SheetWidth = double0;
             wpfcamCanvas0.ConfigurationSettings.SheetHeight = double1;
             wpfcamCanvas0.Width = double0;
@@ -164,6 +167,7 @@ namespace SteelsCAM.CadCam
 
         public static bool SaveSheet(SheetInfo sheetInfo0)
         {
+            ArgumentNullException.ThrowIfNull(sheetInfo0);
             if (string.IsNullOrEmpty(sheetInfo0.FileName))
             {
                 sheetInfo0.FileName = GetFileName();
@@ -232,7 +236,9 @@ namespace SteelsCAM.CadCam
 
         public static void LoadCanvasFromSheetInfo(SheetInfo sheetInfo0, CamCanvas wpfcamCanvas0, bool bool0 = false)
         {
+            ArgumentNullException.ThrowIfNull(sheetInfo0);
             sheetInfo0.ApplyStoredContourOffsets();
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             wpfcamCanvas0.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
             {
                 wpfcamCanvas0.DataModel.DeleteAllObject();
@@ -267,6 +273,7 @@ namespace SteelsCAM.CadCam
 
         public static void ExecuteOnSheets(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool bool0 = false)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             List<string> multiSheetFileNames = wpfcamCanvas0.MultiSheetFileNames;
             if (multiSheetFileNames.Count > 1)
             {
@@ -327,6 +334,7 @@ namespace SteelsCAM.CadCam
 
         public static void ExecuteOnSheetsInSquence(CamCanvas wpfcamCanvas0, Action<CamCanvas, SheetInfo, int, bool> action1, Action<CamCanvas, SheetInfo, int> action2, bool bool0 = false)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             List<string> multiSheetFileNames = wpfcamCanvas0.MultiSheetFileNames;
             if (multiSheetFileNames.Count > 1)
             {
@@ -416,6 +424,7 @@ namespace SteelsCAM.CadCam
 
         public static void SaveEmptyObjectsToFile(string string0, CamCanvas wpfcamCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             _ = wpfcamCanvas0.ConfigurationSettings;
             FileManager.CheckDirectoryExistsOrCreate(ApplicationPaths.MultiSheetDirectory);
             wpfcamCanvas0.CreateRemnantMarkingTexts();
@@ -538,6 +547,7 @@ namespace SteelsCAM.CadCam
                 {
                     text = fileNameWithoutExtension + "_" + fileNameWithoutExtension2.Split('_').LastOrDefault();
                 }
+                ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
                 text += wpfcommonCanvas0.GetUIMessage("CCM_FILE_EXT");
                 empty = Path.Combine(ApplicationPaths.MultiSheetDirectory, text);
                 if (File.Exists(empty))

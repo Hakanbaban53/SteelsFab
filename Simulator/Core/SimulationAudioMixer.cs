@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using CommonHelpers;
+using SteelsCAM.Data.CommonHelpers;
 
 namespace SteelsCAM.Simulator
 {

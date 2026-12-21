@@ -73,10 +73,10 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        internal Func<DrawingProperties, Task> PresentProperties { get; set; }
-        internal Func<RadiusSlotInput, Task> PresentRadiusSlotInput { get; set; }
-        internal Func<CopyArrayInput, Task> PresentCopyArrayInput { get; set; }
-        internal Func<ScaleInputParam, Task<bool>> PresentScaleInput { get; set; }
+        internal Func<DrawingProperties, Task>? PresentProperties { get; set; }
+        internal Func<RadiusSlotInput, Task>? PresentRadiusSlotInput { get; set; }
+        internal Func<CopyArrayInput, Task>? PresentCopyArrayInput { get; set; }
+        internal Func<ScaleInputParam, Task<bool>>? PresentScaleInput { get; set; }
 
         internal override async void OnMouseLeftButtonDownDoubleClick(PointF position)
         {
@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam.Canvases
             List<IDrawObject> list = [.. DataModel.MouseHoverObjects];
             if (list.IsNullOrEmpty())
             {
-                list = ShapeFinder.smethod_20(this, DataModel.ImageLayer.Objects, mousePoint);
+                list = ShapeFinder.Smethod20(this, DataModel.ImageLayer.Objects, mousePoint);
             }
             list ??= [];
             bool flag = method_46();
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
             if (CurrentCommand is DrawCommand && (snapPointSettings.TemporaryTrackSnapPointEnable || snapPointSettings.ExtensionSnapPointEnable))
             {
-                List<IDrawObject> list2 = ShapeFinder.smethod_19(this, DataModel.SnapPointLayer, mousePoint);
+                List<IDrawObject> list2 = ShapeFinder.Smethod19(this, DataModel.SnapPointLayer, mousePoint);
                 if (!list2.IsNullOrEmpty())
                 {
                     list.AddRange(list2);
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.Canvases
                 }
                 if (flag && NewDrawingObject.Id == drawObject.Id)
                 {
-                    ISnapPoint snapPoint = snapPoints.FirstOrDefault(isnapPoint_2 => isnapPoint_2.SnapPoint.EqualsInPrecision4(MousePoint));
+                    ISnapPoint? snapPoint = snapPoints.FirstOrDefault(isnapPoint_2 => isnapPoint_2.SnapPoint.EqualsInPrecision4(MousePoint));
                     if (snapPoint == null)
                     {
                         continue;
@@ -242,6 +242,7 @@ namespace SteelsCAM.CadCam.Canvases
 
         public override CommonEnums.SnapPointMode GetSnapPointMode(IDrawObject drawingObject)
         {
+            ArgumentNullException.ThrowIfNull(drawingObject);
             bool isSelected = drawingObject.IsSelected;
             return CurrentCommand is NoneCommand && isSelected
                 ? CommonEnums.SnapPointMode.NonCalculative
@@ -270,7 +271,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        internal string GetDrawingPreviewDetails()
+        internal string? GetDrawingPreviewDetails()
         {
             if (CurrentCommand is not DrawCommand || NewDrawingObject == null)
             {

@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
         public virtual int RemainingParts => TotalParts - NestedParts;
 
         [field: NonSerialized]
-        public event PropertyChangedEventHandler PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public void RaisePropertyChanged(string string0)
         {
@@ -170,14 +170,26 @@ namespace SteelsCAM.CadCam.CAM.Parts
         {
         }
 
-        public int Compare(IPartInfo x, IPartInfo y)
+        public int Compare(IPartInfo? x, IPartInfo? y)
         {
+            if (x is null)
+            {
+                return y is null ? 0 : -1;
+            }
+
+            if (y is null)
+            {
+                return 1;
+            }
+
+            ArgumentNullException.ThrowIfNull(x);
+            ArgumentNullException.ThrowIfNull(y);
             return x.Data.CompareTo(y.Data);
         }
 
         public virtual object Clone()
         {
-            BasePartInfo partInfo = (BasePartInfo)Activator.CreateInstance(GetType());
+            BasePartInfo? partInfo = (BasePartInfo?)Activator.CreateInstance(GetType());
             partInfo.BackgroundString = BackgroundString;
             partInfo.Data = Data;
             partInfo.DependentParts = DependentParts;

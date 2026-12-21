@@ -14,14 +14,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     public partial class UcPartPreview : UserControl
     {
         public delegate void PartDeletionHandler(IPartInfo part);
-        internal Action<EditPartQuantityForm> PresentEmbeddedEditPart { get; set; }
+        internal Action<EditPartQuantityForm>? PresentEmbeddedEditPart { get; set; }
 
         public IPartInfo PartInfo { get; private set; }
         public bool ShowEditButton { get => btnEdit.IsVisible; set => btnEdit.IsVisible = value && PartInfo is SinglePartInfo; }
         public bool ShowDeleteButton { get => btnDelete.IsVisible; set => btnDelete.IsVisible = value && PartInfo is not SinglePartInfo; }
         internal bool FillPart { get; set; }
 
-        public event PartDeletionHandler DeletePart;
+        public event PartDeletionHandler? DeletePart;
 
         public UcPartPreview()
         {
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return;
             }
 
-            List<IDrawObject> shapes = (PartInfo as BasePartInfo)?.PreviewParts;
+            List<IDrawObject>? shapes = (PartInfo as BasePartInfo)?.PreviewParts;
             if (shapes is not { Count: > 0 } && PartInfo?.Part is { } part)
             {
                 shapes = [part];
@@ -82,13 +82,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ? CanvasObjectDrawing.RenderPreview(shapes, (int)imgPreview.Width, (int)imgPreview.Height, screen: true, fillCamParts: FillPart)
                 : null);
             tbNoDataMessage.IsVisible = imgPreview.Source == null;
-            tbPartSize.Text = PartSizeToString.Format(PartInfo?.Part, brackets: false);
+            tbPartSize.Text = global::SteelsCAM.CadCam.Shared.Converters.PartSizeToString.Format(PartInfo?.Part, brackets: false);
             imgPreview.Opacity = PartInfo?.Exclude == true || PartInfo?.RemainingParts == 0 ? 0.45 : 1;
         }
 
         private void SetBitmap(Bitmap bitmap)
         {
-            Bitmap previous = imgPreview.Source as Bitmap;
+            Bitmap? previous = imgPreview.Source as Bitmap;
             imgPreview.Source = bitmap;
             previous?.Dispose();
         }

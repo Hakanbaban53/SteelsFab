@@ -17,8 +17,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private readonly CAMShapeTool original;
         private readonly CAMShapeTool rotated;
 
-        internal string Title => (string)Resources["Warning"];
-        internal event Action Finished;
+        internal string Title => (string?)Resources["Warning"];
+        internal event Action? Finished;
 
         internal InvalidCAxisWarning(bool fillShape, CAMShapeTool shape)
         {
@@ -60,12 +60,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static void ReleasePreview(Image preview)
         {
-            RenderTargetBitmap bitmap = preview.Source as RenderTargetBitmap;
+            RenderTargetBitmap? bitmap = preview.Source as RenderTargetBitmap;
             preview.Source = null;
             bitmap?.Dispose();
         }
 
-        private RenderTargetBitmap RenderPreview(Image preview, CAMShapeTool shape, DisplayColors colors, double renderScaling)
+        private RenderTargetBitmap? RenderPreview(Image preview, CAMShapeTool shape, DisplayColors colors, double renderScaling)
         {
             if (shape?.CAMShapeParam.ClosedShapeOuterLayer is not { } outer)
             {

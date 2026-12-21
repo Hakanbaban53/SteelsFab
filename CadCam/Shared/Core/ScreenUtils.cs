@@ -50,6 +50,7 @@ namespace SteelsCAM.CadCam
 
         public static RectangleF GetRect(UnitPoint[] unitPoint0)
         {
+            ArgumentNullException.ThrowIfNull(unitPoint0);
             if (unitPoint0.Length > 0)
             {
                 double xWhole = unitPoint0[0].XWhole;
@@ -126,6 +127,7 @@ namespace SteelsCAM.CadCam
         {
             double num;
             double num2;
+            ArgumentNullException.ThrowIfNull(curveParam);
             if (curveParam.StartPoint.XWhole < curveParam.EndPoint.XWhole)
             {
                 num = curveParam.StartPoint.XWhole;
@@ -177,8 +179,9 @@ namespace SteelsCAM.CadCam
             return GetRect(double_2, double_3, double_4, double_5);
         }
 
-        public static RectangleF GetRect(List<UnitPoint> list0)
+        public static RectangleF GetRect(IReadOnlyList<UnitPoint> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count > 0)
             {
                 double xWhole = list0[0].XWhole;
@@ -218,7 +221,7 @@ namespace SteelsCAM.CadCam
             return GetEnvelope(double_, double_2, double_3, double_4);
         }
 
-        internal static Envelope smethod_1(UnitPoint unitPoint_0, double double_0, double double_1)
+        internal static Envelope Smethod1(UnitPoint unitPoint_0, double double_0, double double_1)
         {
             double double_2 = unitPoint_0.XWhole - double_0;
             double double_3 = unitPoint_0.YWhole - double_1;
@@ -227,7 +230,7 @@ namespace SteelsCAM.CadCam
             return GetEnvelope(double_2, double_3, double_4, double_5);
         }
 
-        internal static Envelope smethod_2(CommonEnums.eArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1, UnitPoint unitPoint_2, double double_2)
+        internal static Envelope Smethod2(CommonEnums.eArc3PDirection eArc3PDirection_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, double double_0, double double_1, UnitPoint unitPoint_2, double double_2)
         {
             if (double_1 > 360.0)
             {
@@ -344,7 +347,7 @@ namespace SteelsCAM.CadCam
             return GetEnvelope(xWhole, yWhole, xWhole2, yWhole2);
         }
 
-        internal static Envelope smethod_5(List<IDrawObject> list_0)
+        internal static Envelope Smethod5(List<IDrawObject> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {

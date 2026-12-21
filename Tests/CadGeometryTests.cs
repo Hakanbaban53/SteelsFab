@@ -22,6 +22,29 @@ namespace SteelsCAM.Tests
 {
     public sealed class CadGeometryTests
     {
+        /// <summary>Verifies that missing parts sort before defined parts.</summary>
+        [Fact]
+        public void CamShapeAreaComparerOrdersMissingParts()
+        {
+            CAMShapeComparerAreaWise comparer = new();
+            CAMShapeTool shape = new();
+
+            Assert.Equal(0, comparer.Compare(null, null));
+            Assert.Equal(-1, comparer.Compare(null, shape));
+            Assert.Equal(1, comparer.Compare(shape, null));
+        }
+
+        [Fact]
+        public void UnitPointEqualityWorksInHashCollections()
+        {
+            UnitPoint point = new(10.0000001, 20.0000001);
+            HashSet<UnitPoint> points = [new UnitPoint(10, 20), UnitPoint.Empty];
+
+            Assert.Contains(point, points);
+            Assert.Contains(new UnitPoint(double.NaN, double.NaN), points);
+            Assert.DoesNotContain(new UnitPoint(10.000001, 20), points);
+        }
+
         [Fact]
         public void LineMeasurementsUseTheSameLengthAndAngleSource()
         {
@@ -142,7 +165,7 @@ namespace SteelsCAM.Tests
             DXFLibrary.SpLine legacy = Assert.IsType<DXFLibrary.SpLine>(curve.GetDXFEntity());
             Assert.Equal(4, legacy.ControlPoints.Count);
             SplineTool reopened = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(legacy));
-            Assert.Equal(curve.BezierCurveParam.Points, [.. reopened.SplineParam.ControlPoints]);
+            Assert.Equal(curve.BezierCurveParam.Points, reopened.SplineParam.ControlPoints.ToArray());
             Assert.Equal(curve.GetInfoAsString(), curve.Clone().GetInfoAsString());
         }
 
@@ -384,7 +407,7 @@ namespace SteelsCAM.Tests
                 Line(0, 0, 200, 0), Line(200, 0, 200, 100), Line(200, 100, 0, 100), Line(0, 100, 0, 0),
                 hole, mark
             ];
-            PartTransferGeometry validated = PartTransferGeometry.Check(source);
+            PartTransferGeometry? validated = PartTransferGeometry.Check(source);
             Assert.NotNull(validated);
 
             CAMShapeTool part = new(source.CloneWithSameId());
@@ -406,6 +429,8 @@ namespace SteelsCAM.Tests
             holeInPart.Move(new UnitPoint(3, 0));
             Assert.False(validated.Matches([part], 0.1));
             Assert.Null(PartTransferGeometry.Check([Line(0.09, 0, 200, 0), .. source.Skip(1)]));
+            Assert.Null(PartTransferGeometry.Check(
+                [Line(0, 0, 200, 100), Line(200, 100, 200, 0), Line(200, 0, 0, 100), Line(0, 100, 0, 0)]));
         }
 
         [Fact]

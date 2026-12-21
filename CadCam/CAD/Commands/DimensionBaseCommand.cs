@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam.Command
             }
 
             ICanvasLayer layer = CurrentCanvas.DataModel.DimensionLayer;
-            IDrawObject provisionalObject = layer.Objects.FirstOrDefault(item => item.Id == dimension.Id);
+            IDrawObject? provisionalObject = layer.Objects.FirstOrDefault(item => item.Id == dimension.Id);
             if (provisionalObject != null)
             {
                 layer.DeleteObject(provisionalObject);
@@ -107,7 +107,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     case CommonEnums.eShape.JoinTool:
                         {
-                            IDrawObject drawObject2 = method_0(unitPoint1, wpfcommonCanvas1, (idrawObject0 as JoinTool).JointToolParameter.DrawingObjects);
+                            IDrawObject drawObject2 = method_0(unitPoint1, wpfcommonCanvas1, ((JoinTool)idrawObject0).JointToolParameter.DrawingObjects);
                             if (drawObject2 != null)
                             {
                                 switch (drawObject2.ObjectType)
@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                     case CommonEnums.eShape.CAMShape:
                         {
-                            CAMShapeTool cAMShapeTool = idrawObject0 as CAMShapeTool;
+                            CAMShapeTool cAMShapeTool = (CAMShapeTool)idrawObject0;
                             IDrawObject drawObject = method_1(unitPoint1, cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, wpfcommonCanvas1);
                             if (drawObject != null)
                             {
@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private static IDrawObject method_0(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
+        private static IDrawObject? method_0(UnitPoint unitPoint_1, CommonCanvas wpfcommonCanvas_1, List<IDrawObject> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -198,7 +198,7 @@ namespace SteelsCAM.CadCam.Command
             return drawObject;
         }
 
-        private static IDrawObject method_1(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
+        private static IDrawObject? method_1(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
         {
             if (closeShapeTool_0 == null)
             {
@@ -218,7 +218,7 @@ namespace SteelsCAM.CadCam.Command
             return drawObject ?? null;
         }
 
-        private static IDrawObject method_2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
+        private static IDrawObject? method_2(UnitPoint unitPoint_1, CloseShapeTool closeShapeTool_0, CommonCanvas wpfcommonCanvas_1)
         {
             return closeShapeTool_0 == null ? null : method_0(unitPoint_1, wpfcommonCanvas_1, closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
@@ -234,6 +234,7 @@ namespace SteelsCAM.CadCam.Command
 
         protected void SetUpdatedParameter(CompositeDimensionTool dimensionToolV71)
         {
+            System.ArgumentNullException.ThrowIfNull(dimensionToolV71);
             LocalDimensionInputParameter.UpdatedDimensionParameter = dimensionToolV71.ShapeParam;
         }
 

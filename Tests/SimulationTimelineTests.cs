@@ -8,7 +8,7 @@ using SteelsCAM.CadCam;
 using SteelsCAM.Simulator;
 using SteelsCAM.Simulator.Visuals;
 using Xunit;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using Avalonia;
 using System.Collections.Generic;
 

@@ -10,13 +10,23 @@ using SteelsCAM.Printing.Paginators;
 
 namespace SteelsCAM.Printing.Utils
 {
+    /// <summary>Describes a print destination exposed by the operating system.</summary>
+    /// <param name="FullName">The name used to identify the destination.</param>
+    /// <param name="IsDefault">Whether the system has selected this destination by default.</param>
     public sealed record PrintDestination(string FullName, bool IsDefault);
 
+    /// <summary>Describes a paper size available on a print destination.</summary>
+    /// <param name="Id">The printer’s identifier for the paper.</param>
+    /// <param name="PaperName">The display name of the paper.</param>
+    /// <param name="PortraitSize">The dimensions in device-independent pixels in portrait orientation.</param>
     public sealed record PrintPaper(string Id, string PaperName, Size PortraitSize);
 
+    /// <summary>Specifies the orientation of a printed page.</summary>
     public enum PageOrientation
     {
+        /// <summary>Places the shorter edge horizontally.</summary>
         Portrait,
+        /// <summary>Places the longer edge horizontally.</summary>
         Landscape
     }
 
@@ -25,8 +35,8 @@ namespace SteelsCAM.Printing.Utils
 
     internal sealed partial class PrintUtility
     {
-        private WindowsPrinterSettings.Selection windowsSelection;
-        internal string OutputExtension => OperatingSystem.IsWindows() ? windowsSelection?.OutputExtension : null;
+        private WindowsPrinterSettings.Selection? windowsSelection;
+        internal string? OutputExtension => OperatingSystem.IsWindows() ? windowsSelection?.OutputExtension : null;
 
         internal static Task<IReadOnlyList<PrintDestination>> GetPrintersAsync()
         {
@@ -35,7 +45,7 @@ namespace SteelsCAM.Printing.Utils
                 : Task.Run(() => OperatingSystem.IsWindows() ? WindowsPrinterSettings.GetPrinters() : GetCupsPrinters());
         }
 
-        internal Task<PrintSettings> GetSettingsAsync(PrintDestination printer, PrintPaper paper = null,
+        internal Task<PrintSettings> GetSettingsAsync(PrintDestination printer, PrintPaper? paper = null,
             PageOrientation? orientation = null, bool save = false)
         {
             return Task.Run(() =>
@@ -51,7 +61,7 @@ namespace SteelsCAM.Printing.Utils
         }
 
         internal Task SubmitDocumentAsync(PrintDestination printer, PrintPaper paper, PageOrientation orientation,
-            VisualPaginator layout, Drawing drawing, string title, string outputPath)
+            VisualPaginator layout, Drawing drawing, string title, string? outputPath)
         {
             return OperatingSystem.IsWindows()
                 ? SubmitWindowsDocumentAsync(printer, layout, drawing, title, outputPath)
@@ -60,9 +70,9 @@ namespace SteelsCAM.Printing.Utils
 
         [SupportedOSPlatform("windows")]
         private Task SubmitWindowsDocumentAsync(PrintDestination printer, VisualPaginator layout, Drawing drawing,
-            string title, string outputPath)
+            string title, string? outputPath)
         {
-            byte[] ticket = windowsSelection.Ticket;
+            byte[] ticket = windowsSelection?.Ticket ?? throw new InvalidOperationException("Windows print settings are unavailable.");
             return WriteAndSubmitAsync(layout, drawing, "xps", path => SKDocument.CreateXps(path, 300),
                 path => Task.Run(() => WindowsXpsPrintJob.Submit(printer.FullName, title, ticket, path, outputPath)));
         }

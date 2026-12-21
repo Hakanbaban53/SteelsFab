@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             selection.OpenDirectory(initialDirectory, allowMultiple);
         }
 
-        internal bool OpenForSelection(Window owner = null)
+        internal bool OpenForSelection(Window? owner = null)
         {
             if (owner == null)
             {

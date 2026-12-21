@@ -64,6 +64,7 @@ namespace SteelsCAM.CadCam
         public static IEnumerable<LightLineParameter> GetLines(IList<UnitPoint> unitPoints)
         {
             List<LightLineParameter> list = [];
+            ArgumentNullException.ThrowIfNull(unitPoints);
             if (unitPoints.Count < 2)
             {
                 return list;
@@ -77,11 +78,13 @@ namespace SteelsCAM.CadCam
 
         public static LightLineParameter NewLine(LineParameter line)
         {
+            ArgumentNullException.ThrowIfNull(line);
             return new LightLineParameter(line.StartPoint.XWhole, line.StartPoint.YWhole, line.EndPoint.XWhole, line.EndPoint.YWhole);
         }
 
         public static LightLineParameter NewLine(LightLineParameter line)
         {
+            ArgumentNullException.ThrowIfNull(line);
             return new LightLineParameter(line.X1, line.Y1, line.X2, line.Y2);
         }
 

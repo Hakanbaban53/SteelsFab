@@ -48,6 +48,11 @@ namespace SteelsCAM.CadCam.Command
                     case CommandEnums.CommandSenderType.MouseMove:
                         CurrentCanvas.DoInvalidate();
                         break;
+                    case CommandEnums.CommandSenderType.None:
+                    case CommandEnums.CommandSenderType.MouseUp:
+                    case CommandEnums.CommandSenderType.MouseDownRight:
+                    default:
+                        break;
                 }
                 ShowCommandStatus(CurrentCommandStatusExtended);
             }
@@ -72,6 +77,13 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                     string_ = CurrentCanvas.GetStatusBarMessage("INPUT_SCALE_VALUE");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
@@ -199,8 +211,8 @@ namespace SteelsCAM.CadCam.Command
             if (idrawObject_0 is LineTool)
             {
                 LineTool lineTool = (LineTool)idrawObject_0.CloneDrawingObjectWithSameId();
-                lineTool.LineParam.StartPoint = smethod_1(unitPoint_3, lineTool.LineParam.StartPoint, double_0, double_1);
-                lineTool.LineParam.EndPoint = smethod_1(unitPoint_3, lineTool.LineParam.EndPoint, double_0, double_1);
+                lineTool.LineParam.StartPoint = Smethod1(unitPoint_3, lineTool.LineParam.StartPoint, double_0, double_1);
+                lineTool.LineParam.EndPoint = Smethod1(unitPoint_3, lineTool.LineParam.EndPoint, double_0, double_1);
                 return lineTool;
             }
             if (idrawObject_0 is ArcTool arc)
@@ -212,9 +224,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 Arc3Tool arc3Tool = (Arc3Tool)idrawObject_0.CloneDrawingObjectWithSameId();
                 Arc3Parameter arc3Param = arc3Tool.Arc3Param;
-                UnitPoint p3 = smethod_1(unitPoint_3, arc3Param.P1, double_0, double_1);
-                UnitPoint p4 = smethod_1(unitPoint_3, arc3Param.P2, double_0, double_1);
-                UnitPoint p5 = smethod_1(unitPoint_3, arc3Param.P3, double_0, double_1);
+                UnitPoint p3 = Smethod1(unitPoint_3, arc3Param.P1, double_0, double_1);
+                UnitPoint p4 = Smethod1(unitPoint_3, arc3Param.P2, double_0, double_1);
+                UnitPoint p5 = Smethod1(unitPoint_3, arc3Param.P3, double_0, double_1);
                 arc3Param.P1 = p3;
                 arc3Param.P2 = p4;
                 arc3Param.P3 = p5;
@@ -224,7 +236,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 CurveTool curveTool = (CurveTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 CurveParameter curveParam = curveTool.CurveParam;
-                curveParam.CenterPoint = smethod_1(unitPoint_3, curveParam.CenterPoint, double_0, double_1);
+                curveParam.CenterPoint = Smethod1(unitPoint_3, curveParam.CenterPoint, double_0, double_1);
                 curveParam.Radius *= Math.Max(double_0, double_1);
                 return curveTool;
             }
@@ -232,7 +244,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 CircleTool circleTool = (CircleTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 CircleParameter circleParam = circleTool.CircleParam;
-                UnitPoint center = smethod_1(unitPoint_3, circleParam.CenterPoint, double_0, double_1);
+                UnitPoint center = Smethod1(unitPoint_3, circleParam.CenterPoint, double_0, double_1);
                 double radiusX = circleParam.Radius * Math.Abs(double_0);
                 double radiusY = circleParam.Radius * Math.Abs(double_1);
                 if (radiusX != radiusY)
@@ -250,22 +262,22 @@ namespace SteelsCAM.CadCam.Command
             {
                 RectangleTool rectangleTool = (RectangleTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 RectangleParameter rectangleParam = rectangleTool.RectangleParam;
-                rectangleParam.Points = [.. rectangleParam.Points.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
+                rectangleParam.Points = [.. rectangleParam.Points.Select(unitPoint_4 => Smethod1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 return rectangleTool;
             }
             if (idrawObject_0 is PolyLineTool)
             {
                 PolyLineTool polyLineTool = (PolyLineTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 PolyLineParameter polyLineParam = polyLineTool.PolyLineParam;
-                polyLineParam.PolylinePoints = [.. polyLineParam.PolylinePoints.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
+                polyLineParam.PolylinePoints = [.. polyLineParam.PolylinePoints.Select(unitPoint_4 => Smethod1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 return polyLineTool;
             }
             if (idrawObject_0 is PolygonTool)
             {
                 PolygonTool polygonTool = (PolygonTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 PolygonParameter polygonParam = polygonTool.PolygonParam;
-                polygonParam.PolygonPoints = [.. polygonParam.PolygonPoints.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
-                polygonParam.CenterPoint = smethod_1(unitPoint_3, polygonParam.CenterPoint, double_0, double_1);
+                polygonParam.PolygonPoints = [.. polygonParam.PolygonPoints.Select(unitPoint_4 => Smethod1(unitPoint_3, unitPoint_4, double_0, double_1))];
+                polygonParam.CenterPoint = Smethod1(unitPoint_3, polygonParam.CenterPoint, double_0, double_1);
                 polygonParam.Radius *= Math.Max(double_0, double_1);
                 return polygonTool;
             }
@@ -273,7 +285,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 PointTool pointTool = (PointTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 PointParameter pointParam = pointTool.PointParam;
-                pointParam.Point = smethod_1(unitPoint_3, pointParam.Point, double_0, double_1);
+                pointParam.Point = Smethod1(unitPoint_3, pointParam.Point, double_0, double_1);
                 return pointTool;
             }
             if (idrawObject_0 is EllipseTool)
@@ -287,7 +299,7 @@ namespace SteelsCAM.CadCam.Command
                 TextTool textTool = (TextTool)idrawObject_0.CloneDrawingObjectWithSameId();
                 TextParameter textParam = textTool.TextParam;
                 textParam.FontSize *= Math.Max(double_0, double_1);
-                textParam.Points = [.. textParam.Points.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
+                textParam.Points = [.. textParam.Points.Select(unitPoint_4 => Smethod1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 textParam.TextWidth *= Math.Max(double_0, double_1);
                 textParam.CalculatePoints();
                 return textTool;
@@ -295,7 +307,7 @@ namespace SteelsCAM.CadCam.Command
             if (idrawObject_0 is SplineTool)
             {
                 SplineTool splineTool = (SplineTool)idrawObject_0.CloneDrawingObjectWithSameId();
-                UnitPoint[] points = [.. splineTool.SplineParam.Points.Select(unitPoint_4 => smethod_1(unitPoint_3, unitPoint_4, double_0, double_1))];
+                UnitPoint[] points = [.. splineTool.SplineParam.Points.Select(unitPoint_4 => Smethod1(unitPoint_3, unitPoint_4, double_0, double_1))];
                 splineTool.ShapeParam.Points = points;
                 return splineTool;
             }
@@ -303,7 +315,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 MTextTool scaled = (MTextTool)text.CloneDrawingObjectWithSameId();
                 MTextParameter parameter = scaled.MTextParam;
-                parameter.Points = [.. parameter.Points.Select(point => smethod_1(unitPoint_3, point, double_0, double_1))];
+                parameter.Points = [.. parameter.Points.Select(point => Smethod1(unitPoint_3, point, double_0, double_1))];
                 parameter.FontSize *= double_0;
                 return scaled;
             }
@@ -357,7 +369,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static UnitPoint smethod_1(UnitPoint unitPoint_2, UnitPoint unitPoint_3, double double_0, double double_1)
+        private static UnitPoint Smethod1(UnitPoint unitPoint_2, UnitPoint unitPoint_3, double double_0, double double_1)
         {
             return PointHelper.GetScaledPoint(unitPoint_2, unitPoint_3, double_0, double_1);
         }

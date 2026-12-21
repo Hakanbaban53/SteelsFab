@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls.Base
 
         private double double_0;
 
-        public double MaxSides = double.MaxValue;
+        public double MaxSides { get; set; } = double.MaxValue;
 
         public UnitPointProperty StartPoint
         {

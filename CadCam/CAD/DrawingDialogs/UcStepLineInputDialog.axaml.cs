@@ -33,8 +33,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void SetPropertyNameAndDescription(string controlName)
         {
-            string propertyName = string.Empty;
-            string propertyDescription = Resources["SteplLineDistanceDesc"].ToString();
+            string? propertyName = string.Empty;
+            string? propertyDescription = Resources["SteplLineDistanceDesc"].ToString();
             if (tbFirstDistance.Name == controlName)
             {
                 propertyName = tbFirstDistance.Text;

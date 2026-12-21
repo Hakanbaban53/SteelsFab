@@ -15,7 +15,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         internal string Title => Resources["Title"] as string;
         internal bool Applied { get; private set; }
         internal ApplyMode Result => Applied ? Selection : ApplyMode.Cancel;
-        internal event Action Finished;
+        internal event Action? Finished;
 
         internal ApplyMode Selection
         {
@@ -33,9 +33,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Selection = mode;
             if (showLeadPreviews)
             {
-                option1.Child = new PartScopePreview(ApplyMode.OnlyCurrentPart);
-                option2.Child = new PartScopePreview(ApplyMode.SamePositionParts);
-                option3.Child = new PartScopePreview(ApplyMode.AllIdenticalParts);
+                option1.Child = new global::SteelsCAM.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.OnlyCurrentPart);
+                option2.Child = new global::SteelsCAM.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.SamePositionParts);
+                option3.Child = new global::SteelsCAM.CadCam.CAM.DrawingDialogs.PartScopePreview(ApplyMode.AllIdenticalParts);
             }
         }
 
@@ -45,8 +45,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             foreach (RadioButton option in new[] { rbtnApplyForThisPartOnly, rbtnApplyForSamePositionParts, rbtnApplyForAllIdenticalParts })
             {
                 option.Classes.Add("radio-card");
-                Grid row = (Grid)option.Parent;
-                Control label = (Control)option.Content;
+                Grid? row = (Grid?)option.Parent;
+                Control? label = (Control?)option.Content;
                 Control preview = row.Children[1];
                 option.Content = null;
                 _ = row.Children.Remove(preview);
@@ -78,8 +78,6 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 ApplyMode.SamePositionParts => rbtnApplyForSamePositionParts,
                 ApplyMode.AllIdenticalParts => rbtnApplyForAllIdenticalParts,
-                ApplyMode.Cancel => throw new NotImplementedException(),
-                ApplyMode.OnlyCurrentPart => throw new NotImplementedException(),
                 _ => rbtnApplyForThisPartOnly
             };
         }
@@ -106,7 +104,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void ScopeKeyDown(object sender, KeyEventArgs e)
+        private void ScopeKeyDown(object? sender, KeyEventArgs e)
         {
             if (e.Key is not (Key.Enter or Key.Escape))
             {

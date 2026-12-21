@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.Simulator;
 using TorchPoint = (double X, double Y, double Z);
 
@@ -36,7 +36,7 @@ internal class Class59
         sheetHeight = height;
         sheetThickness = thickness;
         double_4 = configuration.BevelSetting.WorkDistance;
-        sheetPosition = Configuration.SheetPosition;
+        sheetPosition = configuration.SheetPosition;
         double_5 = double_4 + 20.0;
         Double_1 = double_4;
         Double_2 = double_5;

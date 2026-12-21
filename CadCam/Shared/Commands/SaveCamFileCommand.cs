@@ -24,7 +24,7 @@ namespace SteelsCAM.CadCam.Command
 
         public bool WorkspaceSaved { get; private set; }
 
-        public Func<string, bool> SaveNesting { get; set; }
+        public Func<string, bool>? SaveNesting { get; set; }
 
         [field: CompilerGenerated]
         public CommonEnums.eApplicationMode ApplicationMode
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam.Command
 
         internal bool GCodeOnly { get; init; }
         internal bool ExportCurrentSheetOnly { get; init; }
-        internal Action<IReadOnlyList<string>, int> GCodeWritten { get; init; }
+        internal Action<IReadOnlyList<string>, int>? GCodeWritten { get; init; }
 
         public override void Execute()
         {
@@ -244,7 +244,7 @@ namespace SteelsCAM.CadCam.Command
         private bool method_1(SaveFileDialogWithPreview saveFileDialogWithPreview_0)
         {
             int_0 = 0;
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             string filePath = saveFileDialogWithPreview_0.GetFilePath();
             string extension = Path.GetExtension(filePath).ToUpperInvariant();
             return extension is ".PDF" or ".XLSX"
@@ -276,6 +276,9 @@ namespace SteelsCAM.CadCam.Command
 
                         path = FindNumberedReportPath(path, naming, report, reportSheetCount, multipleSheets);
                         break;
+                    case MessageBoxResult.None:
+                    case MessageBoxResult.Ok:
+                    case MessageBoxResult.Cancel:
                     default:
                         return false;
                 }
@@ -313,7 +316,7 @@ namespace SteelsCAM.CadCam.Command
         internal static string FindNumberedReportPath(string path, PdfExportSettings naming, PdfExportSettings report,
             int reportSheetCount, bool multipleSheets)
         {
-            string directory = Path.GetDirectoryName(path);
+            string? directory = Path.GetDirectoryName(path);
             string stem = Path.GetFileNameWithoutExtension(path);
             string extension = Path.GetExtension(path);
             for (long number = Math.Max(1, naming.FileCounterV7); ; number++)
@@ -327,7 +330,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static string FindReportConflict(string path, PdfExportSettings naming, PdfExportSettings report,
+        private static string? FindReportConflict(string path, PdfExportSettings naming, PdfExportSettings report,
             int reportSheetCount, bool multipleSheets)
         {
             if (!report.SavePdfSeparately)
@@ -340,7 +343,7 @@ namespace SteelsCAM.CadCam.Command
                 return null;
             }
 
-            string directory = Path.GetDirectoryName(path);
+            string? directory = Path.GetDirectoryName(path);
             string stem = Path.GetFileNameWithoutExtension(path);
             string extension = Path.GetExtension(path);
             for (int index = 0; index < reportSheetCount; index++)
@@ -368,7 +371,7 @@ namespace SteelsCAM.CadCam.Command
         {
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
             string extension = Path.GetExtension(string_1);
-            string directoryName = Path.GetDirectoryName(string_1);
+            string? directoryName = Path.GetDirectoryName(string_1);
             bool flag = false;
             PdfExportSettings pdfExportSettings = CurrentCanvas.ConfigurationSettings.PdfExportSettings;
             int fileCounterV = pdfExportSettings.FileCounterV7;
@@ -378,7 +381,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 path = !flag2 || pdfExportSettings.IsExcludeFirstFileFromCounting
                     ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}")
-                    : (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString(), StringComparison.Ordinal)) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
+                    : (!Path.GetFileNameWithoutExtension(string_1).Equals(pdfExportSettings.FileCounterV7.ToString(CultureInfo.CurrentCulture), StringComparison.Ordinal)) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i}{extension}") : Path.Combine(directoryName, $"{i}{extension}");
                 if (pdfExportSettings.IsAddNumberCounterForFileName && pdfExportSettings.IsExcludeFirstFileFromCounting)
                 {
                     path = (i != fileCounterV) ? Path.Combine(directoryName, $"{fileNameWithoutExtension}{string_2}{i - 1}{extension}") : Path.Combine(directoryName, $"{fileNameWithoutExtension}{extension}");
@@ -430,7 +433,7 @@ namespace SteelsCAM.CadCam.Command
         {
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
             string extension = Path.GetExtension(string_1);
-            string directoryName = Path.GetDirectoryName(string_1);
+            string? directoryName = Path.GetDirectoryName(string_1);
             string text = Regex.IsMatch(fileNameWithoutExtension, "^\\d+") ? $"{string_2}*" : $"{fileNameWithoutExtension}{string_2}*";
             bool flag = Regex.IsMatch(fileNameWithoutExtension, "^\\d+");
             DirectoryInfo directoryInfo = new(directoryName);
@@ -481,6 +484,7 @@ namespace SteelsCAM.CadCam.Command
 
         public static string Reverse(string string1)
         {
+            ArgumentNullException.ThrowIfNull(string1);
             char[] array = string1.ToCharArray();
             Array.Reverse(array);
             return new string(array);

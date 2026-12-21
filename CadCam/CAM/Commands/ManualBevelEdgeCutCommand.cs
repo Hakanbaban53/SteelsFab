@@ -12,27 +12,6 @@ namespace SteelsCAM.CadCam.Command
 {
     public class ManualBevelEdgeCutCommand : BaseCommand
     {
-        [CompilerGenerated]
-        private sealed class Class1046
-        {
-            private sealed class Class1047
-            {
-
-                public BevelLeadPoint bevelLeadPoint_0;
-
-                public bool method_0(BevelLeadPoint bevelLeadPoint_1)
-                {
-                    return bevelLeadPoint_1 == bevelLeadPoint_0;
-                }
-            }
-
-            public List<BevelLeadPoint> list_0;
-
-            public bool method_0(BevelLeadPoint bevelLeadPoint_0)
-            {
-                return !list_0.Any(bevelLeadPoint => bevelLeadPoint == bevelLeadPoint_0);
-            }
-        }
 
         private bool bool_3;
 
@@ -68,7 +47,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             if (!method_11(mousePoint))
             {
                 return;
@@ -109,6 +88,9 @@ namespace SteelsCAM.CadCam.Command
                         method_8(list_, ReferenceCamShapeDetail.CAMShapeTool_0, bool_4: false);
                     }
                     break;
+                case CommonEnums.ApplyOperationMode.Cancel:
+                default:
+                    break;
             }
             wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
@@ -135,7 +117,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool method_0(UnitPoint unitPoint_1)
         {
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint_1);
             if (@class == null)
             {
@@ -208,7 +190,7 @@ namespace SteelsCAM.CadCam.Command
             try
             {
                 BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = new(newLeadPointInput, flag);
-                if (bevelCloseShapeLeadPoint != null && (flag || LeadHelper.smethod_1(bevelCloseShapeLeadPoint)))
+                if (bevelCloseShapeLeadPoint != null && (flag || LeadHelper.Smethod1(bevelCloseShapeLeadPoint)))
                 {
                     bevelCloseShapeLeadPoint.SetLeadObject();
                     toolPath.Add(bevelCloseShapeLeadPoint);
@@ -257,7 +239,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return;
                 }
-                List<BevelLeadPoint> list_0 = null;
+                List<BevelLeadPoint>? list_0 = null;
                 if (leadPoint is not null and BevelCloseShapeLeadPoint)
                 {
                     if (leadPoint.Clone() is not BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint2)
@@ -280,7 +262,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     bevelCloseShapeLeadPoint2.BevelLeadPoints.AddRange(list_0);
                     bevelCloseShapeLeadPoint2.SetLeadObject();
-                    if (flag || LeadHelper.smethod_1(bevelCloseShapeLeadPoint2))
+                    if (flag || LeadHelper.Smethod1(bevelCloseShapeLeadPoint2))
                     {
                         _ = toolPath.Remove(leadPoint);
                         toolPath.Add(bevelCloseShapeLeadPoint2);
@@ -289,7 +271,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 list_0 = method_7(bevelLeadPoint, bevelCloseShapeLeadPoint.BevelLeadPoints);
                 _ = bevelCloseShapeLeadPoint.BevelLeadPoints.RemoveAll(bevelLeadPoint_0 => !list_0.Any(bevelLeadPoint2 => bevelLeadPoint2 == bevelLeadPoint_0));
-                if (flag || LeadHelper.smethod_1(bevelCloseShapeLeadPoint))
+                if (flag || LeadHelper.Smethod1(bevelCloseShapeLeadPoint))
                 {
                     bevelCloseShapeLeadPoint.SetLeadObject();
                     toolPath.Add(bevelCloseShapeLeadPoint);
@@ -300,7 +282,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static BevelLeadPoint method_3(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, IDrawObject idrawObject_0)
+        private static BevelLeadPoint? method_3(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, IDrawObject idrawObject_0)
         {
             if (bevelCloseShapeLeadPoint_0 != null && !bevelCloseShapeLeadPoint_0.BevelLeadPoints.IsNullOrEmpty())
             {
@@ -334,9 +316,8 @@ namespace SteelsCAM.CadCam.Command
             if (leadPoint != null)
             {
                 bool flag = false;
-                if (leadPoint is BevelCloseShapeLeadPoint)
+                if (leadPoint is BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint)
                 {
-                    BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint = leadPoint as BevelCloseShapeLeadPoint;
                     foreach (BevelLeadPoint bevelLeadPoint in bevelCloseShapeLeadPoint.BevelLeadPoints)
                     {
                         if (bevelLeadPoint.DrawObjects != null && (flag = bevelLeadPoint.DrawObjects.Any(drawObject => drawObject.Id == idrawObject_0.Id || drawObject.FamilyId == idrawObject_0.FamilyId)))
@@ -360,9 +341,8 @@ namespace SteelsCAM.CadCam.Command
                 {
                     flag2 = leadPoint.DrawObjects.Any(drawObject => drawObject.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel && drawObject.FamilyId == idrawObject_0.FamilyId);
                 }
-                else if (leadPoint is MicroJointCloseShapeLeadPoint)
+                else if (leadPoint is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
                 {
-                    MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint = leadPoint as MicroJointCloseShapeLeadPoint;
                     foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                     {
                         if (microJointLeadPoint.DrawObjects != null && (flag2 = microJointLeadPoint.DrawObjects.Any(drawObject => drawObject.BevelOperationMode == CommonEnums.BevelOperationMode.Bevel && drawObject.FamilyId == idrawObject_0.FamilyId)))
@@ -446,13 +426,13 @@ namespace SteelsCAM.CadCam.Command
                     {
                         continue;
                     }
-                    CloseShapeTool closeShapeTool = ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool;
+                    CloseShapeTool? closeShapeTool = ReferenceCamShapeDetail.IDrawObject_0 as CloseShapeTool;
                     if (!closeShapeTool.IsOuterShape)
                     {
                         _ = method_10(cAMShapeTool, closeShapeTool, ReferenceCamShapeDetail.BevelCuttingType_0);
                         continue;
                     }
-                    CloseShapeTool closeShapeTool2 = null;
+                    CloseShapeTool? closeShapeTool2 = null;
                     if (ReferenceCamShapeDetail.BevelCuttingType_0 == BevelCuttingType.Bottom)
                     {
                         closeShapeTool2 = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.BottomBevelCloseShape;
@@ -480,7 +460,7 @@ namespace SteelsCAM.CadCam.Command
             for (int i = 0; i < list_0.Count; i++)
             {
                 CloseShapeTool closeShapeTool = list_0[i];
-                IDrawObject idrawObject_ = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault();
+                IDrawObject? idrawObject_ = closeShapeTool.CloseShapeParam.DrawingObjects.FirstOrDefault();
                 UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
                 _ = method_0(midPoint);
             }
@@ -490,20 +470,20 @@ namespace SteelsCAM.CadCam.Command
         {
             if (!closeShapeTool_0.IsOuterShape)
             {
-                List<CloseShapeTool> list_ = ShapeHelper.smethod_72(camshapeTool_0, closeShapeTool_0, bevelCuttingType_0);
-                List<CloseShapeTool> list = ShapeHelper.smethod_75(camshapeTool_0, list_, bevelCuttingType_0);
+                List<CloseShapeTool> list_ = ShapeHelper.Smethod72(camshapeTool_0, closeShapeTool_0, bevelCuttingType_0);
+                List<CloseShapeTool> list = ShapeHelper.Smethod75(camshapeTool_0, list_, bevelCuttingType_0);
                 if (!list.IsNullOrEmpty())
                 {
                     method_9(list);
                 }
-                ShapeHelper.smethod_79(list_);
+                ShapeHelper.Smethod79(list_);
             }
             return true;
         }
 
         private bool method_11(UnitPoint unitPoint_1)
         {
-            CamCanvas wpfcamCanvas_ = CurrentCanvas as CamCanvas;
+            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
             ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1);
             return @class != null && @class.BevelCuttingType_0 != BevelCuttingType.Side && @class.IDrawObject_1 is CloseShapeTool;
         }

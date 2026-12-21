@@ -12,20 +12,20 @@ using Silk.NET.OpenGLES;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
 
-namespace SteelsCAM.CadCam.Scene3D
+namespace SteelsCAM.CadCam.Shared.Graphics.Scene3D
 {
     internal sealed class GlSceneControl(SceneRenderingMode mode, string viewName) : OpenGlControlBase, IDisposable
     {
-        private GlSceneRenderer renderer;
-        private SceneFrame frame;
-        private IDisposable startupTimeout;
+        private GlSceneRenderer? renderer;
+        private SceneFrame? frame;
+        private IDisposable? startupTimeout;
         private bool active;
         private bool failed;
         private string context = "Avalonia compositor";
-        internal string RendererName { get; private set; }
+        internal string? RendererName { get; private set; }
         internal int SampleCount => renderer?.SampleCount ?? 0;
-        internal event Action<bool, string> RenderingChanged;
-        internal event Action FrameDrawn;
+        internal event Action<bool, string?>? RenderingChanged;
+        internal event Action? FrameDrawn;
 
         internal void Submit(SceneFrame next)
         {
@@ -91,16 +91,16 @@ namespace SteelsCAM.CadCam.Scene3D
                 context = $"Avalonia {version.Type}, GL {gl.Version}, GL_VENDOR={gl.Vendor}, GL_RENDERER={RendererName}";
                 GL api = GlSceneRenderer.Bind(gl);
                 renderer = new GlSceneRenderer(api);
-                string shadingLanguage = api.GetStringS(StringName.ShadingLanguageVersion);
+                string? shadingLanguage = api.GetStringS(StringName.ShadingLanguageVersion);
                 context += $", GLSL {shadingLanguage}";
                 // Avalonia's profile can describe the requested context. Drivers may
                 // return a newer compatible context, such as GL 3.3 for a 3.2 request.
                 int major = api.GetInteger(GLEnum.MajorVersion);
                 int minor = api.GetInteger(GLEnum.MinorVersion);
-                string reason = Rejection(mode, embedded, major, minor, shadingLanguage, RendererName);
+                string? reason = Rejection(mode, embedded, major, minor, shadingLanguage, RendererName);
                 if (reason != null)
                 {
-                    renderer.Dispose();
+                    renderer.ReleaseResources();
                     renderer = null;
                     Fallback(reason, "The context does not meet the 3D rendering preference or profile requirements.");
                     return;
@@ -109,13 +109,13 @@ namespace SteelsCAM.CadCam.Scene3D
             }
             catch (Exception error) when (error is InvalidOperationException or NotSupportedException or IOException or EntryPointNotFoundException)
             {
-                renderer?.Dispose();
+                renderer?.ReleaseResources();
                 renderer = null;
                 Fallback("InitializationFailed", error.ToString());
             }
         }
 
-        internal static string Rejection(SceneRenderingMode mode, bool embedded, int major, int minor, string glsl, string renderer)
+        internal static string? Rejection(SceneRenderingMode mode, bool embedded, int major, int minor, string? glsl, string? renderer)
         {
             return mode == SceneRenderingMode.Cpu
                 ? "CpuSelected"
@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.Scene3D
                 : IsSoftwareRenderer(renderer) ? "SoftwareContext" : null;
         }
 
-        private static bool SupportsShaderVersion(bool embedded, string version)
+        private static bool SupportsShaderVersion(bool embedded, string? version)
         {
             if (string.IsNullOrWhiteSpace(version))
             {
@@ -148,7 +148,7 @@ namespace SteelsCAM.CadCam.Scene3D
             return new(Math.Max(1, (int)(bounds.Width * scaling)), Math.Max(1, (int)(bounds.Height * scaling)));
         }
 
-        private static bool IsSoftwareRenderer(string renderer)
+        private static bool IsSoftwareRenderer(string? renderer)
         {
             if (renderer == null)
             {
@@ -204,20 +204,26 @@ namespace SteelsCAM.CadCam.Scene3D
             Report(false, reason);
         }
 
-        private void Report(bool gpu, string reason)
+        private void Report(bool gpu, string? reason)
         {
             Dispatcher.UIThread.Post(() => RenderingChanged?.Invoke(gpu, reason));
         }
 
         protected override void OnOpenGlDeinit(GlInterface gl)
         {
-            renderer?.Dispose();
-            renderer = null;
+            try
+            {
+                renderer?.ReleaseResources();
+            }
+            finally
+            {
+                renderer = null;
+            }
         }
 
         protected override void OnOpenGlLost()
         {
-            renderer?.Abandon();
+            renderer?.Dispose();
             renderer = null;
             active = false;
             Log(mode, viewName, "CPU", $"{context}, OpenGL context was lost. Awaiting Avalonia recreation.");
@@ -249,7 +255,13 @@ namespace SteelsCAM.CadCam.Scene3D
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            // Detaching invokes OnOpenGlDeinit with the context current. If it was lost,
+            // only release the managed bindings here.
+            failed = true;
+            frame = null;
+            StopTimeout();
+            renderer?.Dispose();
+            renderer = null;
         }
     }
 }

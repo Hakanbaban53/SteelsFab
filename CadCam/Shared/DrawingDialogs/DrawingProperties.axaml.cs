@@ -22,15 +22,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class DrawingProperties : UserControl
     {
-        [CompilerGenerated]
-        private static class Class2344
-        {
-            public static CallSite<Func<CallSite, object, ShapeEditInputParameters>> callSite_0;
-        }
 
         public const string All = "All";
 
-        private UcPropertyGridControlBase ucPropertyGridControlBase_0;
+        private UcPropertyGridControlBase? ucPropertyGridControlBase_0;
 
         [field: CompilerGenerated]
         public IEnumerable<IDrawObject> SelectedIDrawObjects
@@ -70,13 +65,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private bool initialized;
         private bool populating;
-        private Control pointSelectionButton;
+        private Control? pointSelectionButton;
 
         internal bool Accepted { get; private set; }
-        internal event Action Finished;
-        internal Action SelectPoint { get; set; }
-        internal Func<bool> ShowNative { get; set; }
-        internal Action<Control> ResumeEmbedded { get; set; }
+        internal event Action? Finished;
+        internal Action? SelectPoint { get; set; }
+        internal Func<bool>? ShowNative { get; set; }
+        internal Action<Control>? ResumeEmbedded { get; set; }
 
         public DrawingProperties()
         {
@@ -179,7 +174,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         CurrentCanvas.NewDrawingObject = (CurrentCanvas.CurrentCommand as DimensionBaseCommand).ExistingObject;
                     }
-                    UcDimensionInputControl ucDimensionInputControl = CurrentControl as UcDimensionInputControl;
+                    UcDimensionInputControl? ucDimensionInputControl = CurrentControl as UcDimensionInputControl;
                     CommonEnums.DimensionType dimensionType = ucDimensionInputControl.DimensionType;
                     string string_0 = $"{CommonEnums.eShape.Dimension}-{dimensionType}";
                     UpdateDrawingItems.First(keyValuePair => keyValuePair.Key.StartsWith(CurrentControl.ShapeType.ToString()) && keyValuePair.Value.ShapeType == string_0).Value.MatchedObjectParameter = null;
@@ -257,7 +252,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return false;
             }
 
-            Control invalid = gridContainer.GetVisualDescendants().OfType<Control>().FirstOrDefault(DataValidationErrors.GetHasErrors);
+            Control? invalid = gridContainer.GetVisualDescendants().OfType<Control>().FirstOrDefault(DataValidationErrors.GetHasErrors);
             if (invalid == null)
             {
                 return true;
@@ -274,7 +269,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 key = "Dimension";
             }
 
-            return Resources.TryGetResource(key, ActualThemeVariant, out object value) ? value?.ToString() ?? string.Empty : string.Empty;
+            return Resources.TryGetResource(key, ActualThemeVariant, out object? value) ? value?.ToString() ?? string.Empty : string.Empty;
         }
         private void method_6()
         {
@@ -296,14 +291,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 UpdateDrawingItems.Add(allShapes);
                 foreach (IDrawObject selectedIDrawObject in SelectedIDrawObjects)
                 {
-                    string text = smethod_2(selectedIDrawObject);
+                    string text = Smethod2(selectedIDrawObject);
                     DrawingItem group = UpdateDrawingItems.FirstOrDefault(item => item.Key == text).Value;
                     if (group == null)
                     {
                         DrawingItem drawingItem2 = new()
                         {
                             ObjectList = [selectedIDrawObject],
-                            ShapeType = smethod_2(selectedIDrawObject),
+                            ShapeType = Smethod2(selectedIDrawObject),
                             Count = 1,
                             ShapeTypeAsPerCulture = method_5(text)
                         };
@@ -328,7 +323,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         group.Count = group.ObjectList.Count;
                     }
                 }
-                method_15();
+                Method15();
                 if (UpdateDrawingItems.Count < 3)
                 {
                     _ = UpdateDrawingItems.Remove(allShapes);
@@ -353,7 +348,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private static string smethod_2(IDrawObject idrawObject_0)
+        private static string Smethod2(IDrawObject idrawObject_0)
         {
             switch (idrawObject_0.ObjectType)
             {
@@ -426,7 +421,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     if (CurrentControl is UcDimensionInputControl)
                     {
-                        UcDimensionInputControl ucDimensionInputControl = CurrentControl as UcDimensionInputControl;
+                        UcDimensionInputControl? ucDimensionInputControl = CurrentControl as UcDimensionInputControl;
                         ucDimensionInputControl.OnFirstPointButton += method_9;
                         ucDimensionInputControl.OnSecondPointButton += method_10;
                         ucDimensionInputControl.OnThirdPointButton += method_11;
@@ -480,6 +475,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                         CurrentCanvas.CurrentCommand.Execute();
                         break;
                     }
+                case CommonEnums.DimensionType.Diagonal:
+                default:
+                    break;
             }
         }
 
@@ -561,9 +559,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private static UcDrawingPropertyInputControlBase GetInputControl(DrawingItem selectedObject, List<IShapeParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingParam)
+        private static UcDrawingPropertyInputControlBase? GetInputControl(DrawingItem selectedObject, List<IShapeParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingParam)
         {
-            IShapeParameter shapeParameter = selectedObjectShapeParamList.FirstOrDefault();
+            IShapeParameter? shapeParameter = selectedObjectShapeParamList.FirstOrDefault();
             if (shapeParameter == null)
             {
                 return null;
@@ -608,7 +606,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 if (selectedObject.ShapeType.StartsWith(CommonEnums.eShape.Dimension.ToString()))
                 {
                     List<CompositeDimensionParameter> dimensionParameterlist = [.. selectedObjectShapeParamList.Cast<CompositeDimensionParameter>()];
-                    return selectedObject.ShapeType.Contains('-')
+                    return selectedObject.ShapeType.Contains('-', StringComparison.Ordinal)
                         ? GetDimensionPropertyInputControlWithMatchedValue(dimensionParameterlist, existingParam)
                         : null;
                 }
@@ -617,9 +615,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return GetArcPropertyInputControlWithMatchedValue(selectedObjectShapeParamList, existingParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetDimensionPropertyInputControlWithMatchedValue(List<CompositeDimensionParameter> dimensionParameterlist, ShapeEditInputParameters existingParam)
+        private static UcDrawingPropertyInputControlBase? GetDimensionPropertyInputControlWithMatchedValue(List<CompositeDimensionParameter> dimensionParameterlist, ShapeEditInputParameters existingParam)
         {
-            CompositeDimensionParameter dimensionParameterV = dimensionParameterlist.FirstOrDefault();
+            CompositeDimensionParameter? dimensionParameterV = dimensionParameterlist.FirstOrDefault();
             if (dimensionParameterV == null)
             {
                 return null;
@@ -630,39 +628,33 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     return null;
                 }
-                if (dimensionParameterV is HorizontalDimensionParameter)
+                if (dimensionParameterV is HorizontalDimensionParameter horizontalParam)
                 {
-                    HorizontalDimensionParameter horizontalParam = dimensionParameterV as HorizontalDimensionParameter;
                     DimensionInputParameter drawingObjectParameter = new(horizontalParam);
                     return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter);
                 }
-                if (dimensionParameterV is VerticalDimensionParameter)
+                if (dimensionParameterV is VerticalDimensionParameter verticalParam)
                 {
-                    VerticalDimensionParameter verticalParam = dimensionParameterV as VerticalDimensionParameter;
                     DimensionInputParameter drawingObjectParameter2 = new(verticalParam);
                     return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter2);
                 }
-                if (dimensionParameterV is AlignDimensionParameter)
+                if (dimensionParameterV is AlignDimensionParameter alignParam)
                 {
-                    AlignDimensionParameter alignParam = dimensionParameterV as AlignDimensionParameter;
                     DimensionInputParameter drawingObjectParameter3 = new(alignParam);
                     return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter3);
                 }
-                if (dimensionParameterV is AngularDimensionParameter)
+                if (dimensionParameterV is AngularDimensionParameter angularParam)
                 {
-                    AngularDimensionParameter angularParam = dimensionParameterV as AngularDimensionParameter;
                     DimensionInputParameter drawingObjectParameter4 = new(angularParam);
                     return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter4);
                 }
-                if (dimensionParameterV is RadiusDimensionParameter)
+                if (dimensionParameterV is RadiusDimensionParameter radiusParam)
                 {
-                    RadiusDimensionParameter radiusParam = dimensionParameterV as RadiusDimensionParameter;
                     DimensionInputParameter drawingObjectParameter5 = new(radiusParam);
                     return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter5);
                 }
-                if (dimensionParameterV is DiameterDimensionParameter)
+                if (dimensionParameterV is DiameterDimensionParameter diameterParam)
                 {
-                    DiameterDimensionParameter diameterParam = dimensionParameterV as DiameterDimensionParameter;
                     DimensionInputParameter drawingObjectParameter6 = new(diameterParam);
                     return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, drawingObjectParameter6);
                 }
@@ -671,9 +663,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Dimension, existingParam);
         }
 
-        private static UcPropertyGridControlBase GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
+        private static UcPropertyGridControlBase? GetTextPropertyControlWithMatchedValues(List<TextParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
         {
-            TextParameter firstObjectfromList = selectedObjectShapeParamList.FirstOrDefault();
+            TextParameter? firstObjectfromList = selectedObjectShapeParamList.FirstOrDefault();
             if (firstObjectfromList == null)
             {
                 return null;
@@ -708,9 +700,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return new UcTextToolsInputShapeDialog(existinglineInputParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetPointPropertyInputControlWithMatchedValue(List<PointParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
+        private static UcDrawingPropertyInputControlBase? GetPointPropertyInputControlWithMatchedValue(List<PointParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
         {
-            PointParameter pointParameter = selectedObjectShapeParamList.FirstOrDefault();
+            PointParameter? pointParameter = selectedObjectShapeParamList.FirstOrDefault();
             if (pointParameter == null)
             {
                 return null;
@@ -739,9 +731,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Point, existinglineInputParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetSplinePropertyInputControlWithMatchedValue(List<SplineParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
+        private static UcDrawingPropertyInputControlBase? GetSplinePropertyInputControlWithMatchedValue(List<SplineParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
         {
-            SplineParameter splineParameter = selectedObjectShapeParamList.FirstOrDefault();
+            SplineParameter? splineParameter = selectedObjectShapeParamList.FirstOrDefault();
             if (splineParameter == null)
             {
                 return null;
@@ -776,9 +768,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Spline, existinglineInputParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetEllipsePropertyInputControlWithMatchedValue(List<EllipseParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
+        private static UcDrawingPropertyInputControlBase? GetEllipsePropertyInputControlWithMatchedValue(List<EllipseParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
         {
-            EllipseParameter ellipseParameter = selectedObjectShapeParamList.FirstOrDefault();
+            EllipseParameter? ellipseParameter = selectedObjectShapeParamList.FirstOrDefault();
             if (ellipseParameter == null)
             {
                 return null;
@@ -807,9 +799,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Ellipse, existinglineInputParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetLinePropertyInputControlWithMatchedValue(List<LineParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
+        private static UcDrawingPropertyInputControlBase? GetLinePropertyInputControlWithMatchedValue(List<LineParameter> selectedObjectShapeParamList, ShapeEditInputParameters existinglineInputParam)
         {
-            LineParameter lineParameter = selectedObjectShapeParamList.FirstOrDefault();
+            LineParameter? lineParameter = selectedObjectShapeParamList.FirstOrDefault();
             if (lineParameter == null)
             {
                 return null;
@@ -844,9 +836,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Line, existinglineInputParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetRectanglePropertyInputControlWithMatchedValue(List<RectangleParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
+        private static UcDrawingPropertyInputControlBase? GetRectanglePropertyInputControlWithMatchedValue(List<RectangleParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
         {
-            RectangleParameter rectangleParameter = selectedObjectShapeParamList.FirstOrDefault();
+            RectangleParameter? rectangleParameter = selectedObjectShapeParamList.FirstOrDefault();
             if (rectangleParameter == null)
             {
                 return null;
@@ -908,9 +900,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Rectangle, existingInputParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetCirclePropertyInputControlWithMatchedValue(List<CircleParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
+        private static UcDrawingPropertyInputControlBase? GetCirclePropertyInputControlWithMatchedValue(List<CircleParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
         {
-            CircleParameter circleParameter = selectedObjectShapeParamList.FirstOrDefault();
+            CircleParameter? circleParameter = selectedObjectShapeParamList.FirstOrDefault();
             if (circleParameter == null)
             {
                 return null;
@@ -937,9 +929,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Circle, existingInputParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetPolygonPropertyInputControlWithMatchedValue(List<PolygonParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
+        private static UcDrawingPropertyInputControlBase? GetPolygonPropertyInputControlWithMatchedValue(List<PolygonParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
         {
-            PolygonParameter polygonParameter = selectedObjectShapeParamList.FirstOrDefault();
+            PolygonParameter? polygonParameter = selectedObjectShapeParamList.FirstOrDefault();
             if (polygonParameter == null)
             {
                 return null;
@@ -970,13 +962,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return DrawingInputControlHelper.GetPropertyInputControlV2(CommonEnums.eShape.Polygon, existingInputParam);
         }
 
-        private static UcDrawingPropertyInputControlBase GetArcPropertyInputControlWithMatchedValue(List<IShapeParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
+        private static UcDrawingPropertyInputControlBase? GetArcPropertyInputControlWithMatchedValue(List<IShapeParameter> selectedObjectShapeParamList, ShapeEditInputParameters existingInputParam)
         {
-            IShapeParameter shapeParameter = selectedObjectShapeParamList.FirstOrDefault();
+            IShapeParameter? shapeParameter = selectedObjectShapeParamList.FirstOrDefault();
             CommonEnums.eShape drawingObjectType = CommonEnums.eShape.Arc;
             if (existingInputParam == null)
             {
-                ArcParameter firstArcParam = (shapeParameter is Arc3Parameter) ? (shapeParameter as Arc3Parameter).GetArcParameter() : (shapeParameter as ArcParameter);
+                ArcParameter? firstArcParam = (shapeParameter is Arc3Parameter) ? (shapeParameter as Arc3Parameter).GetArcParameter() : (shapeParameter as ArcParameter);
                 if (selectedObjectShapeParamList.Count > 1)
                 {
                     if (firstArcParam == null)
@@ -1021,7 +1013,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void UpdateAllSelectedItems()
         {
-            CadCanvas wPFCadCanvas = CurrentCanvas as CadCanvas;
+            CadCanvas? wPFCadCanvas = CurrentCanvas as CadCanvas;
             IEnumerable<IDrawObject> selectedIDrawObjects = SelectedIDrawObjects;
             CurrentCanvas.DataModel.RemoveSelectedObjects();
             selectedIDrawObjects.ToList().ForEach(CurrentCanvas.DataModel.AddObjectToSelectedList);
@@ -1063,7 +1055,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             wPFCadCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
 
-        private void method_15()
+        private void Method15()
         {
             if (UpdateDrawingItems.Count <= 0)
             {
@@ -1109,6 +1101,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     {
                         linearDimensionCommand.UpdateDimensionToolAndParameter();
                     }
+                    break;
+                case CommonEnums.DimensionType.Diagonal:
+                default:
                     break;
             }
         }

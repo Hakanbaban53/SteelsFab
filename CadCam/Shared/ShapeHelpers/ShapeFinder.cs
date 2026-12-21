@@ -69,7 +69,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 set;
             }
 
-            public Class2133(IDrawObject idrawObject_2, UnitPoint unitPoint_1, CAMShapeTool camshapeTool_1, double double_1, bool bool_1, BevelCuttingType bevelCuttingType_1 = BevelCuttingType.Side, IDrawObject idrawObject_3 = null)
+            public Class2133(IDrawObject idrawObject_2, UnitPoint unitPoint_1, CAMShapeTool camshapeTool_1, double double_1, bool bool_1, BevelCuttingType bevelCuttingType_1 = BevelCuttingType.Side, IDrawObject? idrawObject_3 = null)
             {
                 CAMShapeTool_0 = camshapeTool_1;
                 UnitPoint_0 = unitPoint_1;
@@ -144,12 +144,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
         }
 
-        internal static Class2133 smethod_1(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
+        internal static Class2133? Smethod1(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
         {
             List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
             foreach (CAMShapeTool item in currentCamShapes)
             {
-                Class2133 @class = smethod_2(unitPoint_0, item, wpfcamCanvas_0, func_0);
+                Class2133 @class = Smethod2(unitPoint_0, item, wpfcamCanvas_0, func_0);
                 if (@class != null)
                 {
                     return @class;
@@ -158,9 +158,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static Class2133 smethod_2(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null)
+        internal static Class2133? Smethod2(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null)
         {
-            IDrawObject idrawObject_ = null;
+            IDrawObject? idrawObject_ = null;
             double double_ = 0.0;
             int int_ = -1;
             CAMShapeTool cAMShapeTool;
@@ -179,48 +179,48 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return new Class2133(idrawObject_, unitPoint_0, cAMShapeTool, double_, bool_);
         }
 
-        internal static Class2134 smethod_3(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null, Func<IDrawObject, bool> func_1 = null)
+        internal static Class2134? smethod_3(UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
             double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            Class2133 @class = smethod_1(unitPoint_0, wpfcamCanvas_0, func_0);
+            Class2133 @class = Smethod1(unitPoint_0, wpfcamCanvas_0, func_0);
             if (@class != null && @class.IDrawObject_0 is CloseShapeTool)
             {
-                CloseShapeTool closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
+                CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
                 int num = smethod_8(closeShapeTool, unitPoint_0, hitWidth, func_1);
                 return num == -1 ? null : new Class2134(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
             }
             return null;
         }
 
-        internal static Class2134 smethod_4(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool> func_0 = null, Func<IDrawObject, bool> func_1 = null)
+        internal static Class2134? smethod_4(UnitPoint unitPoint_0, CAMShapeTool camshapeTool_0, CamCanvas wpfcamCanvas_0, Func<CAMShapeTool, IDrawObject, bool>? func_0 = null, Func<IDrawObject, bool>? func_1 = null)
         {
-            Class2133 @class = smethod_2(unitPoint_0, camshapeTool_0, wpfcamCanvas_0, func_0);
+            Class2133 @class = Smethod2(unitPoint_0, camshapeTool_0, wpfcamCanvas_0, func_0);
             if (@class == null)
             {
                 return null;
             }
-            CloseShapeTool closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
+            CloseShapeTool? closeShapeTool = @class.IDrawObject_0 as CloseShapeTool;
             double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             int num = smethod_8(closeShapeTool, unitPoint_0, hitWidth, func_1);
             return num == -1 ? null : new Class2134(num, closeShapeTool, unitPoint_0, @class.CAMShapeTool_0, @class.Double_0, @class.Boolean_0);
         }
 
-        internal static Class2134 smethod_7(Class2133 class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool> func_0 = null, double double_0 = -1.0, bool bool_0 = true)
+        internal static Class2134? smethod_7(Class2133 class2133_0, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_0, Func<IDrawObject, bool>? func_0 = null, double double_0 = -1.0, bool bool_0 = true)
         {
             if (double_0 == -1.0)
             {
                 double_0 = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
             }
-            CloseShapeTool closeShapeTool = class2133_0.IDrawObject_0 as CloseShapeTool;
+            CloseShapeTool? closeShapeTool = class2133_0.IDrawObject_0 as CloseShapeTool;
             int num = smethod_8(closeShapeTool, unitPoint_0, double_0, func_0, bool_0);
             return num == -1
                 ? null
                 : new Class2134(num, closeShapeTool, unitPoint_0, class2133_0.CAMShapeTool_0, class2133_0.Double_0, class2133_0.Boolean_0);
         }
 
-        internal static int smethod_8(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, double double_0, Func<IDrawObject, bool> func_0 = null, bool bool_0 = true)
+        internal static int smethod_8(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, double double_0, Func<IDrawObject, bool>? func_0 = null, bool bool_0 = true)
         {
-            IDrawObject drawObject = null;
+            IDrawObject? drawObject = null;
             List<IDrawObject> drawingObjects = closeShapeTool_0.CloseShapeParam.DrawingObjects;
             int num = -1;
             for (int i = 0; i < drawingObjects.Count; i++)
@@ -284,17 +284,17 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return num;
         }
 
-        internal static Class2133 smethod_9(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
+        internal static Class2133? smethod_9(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true, bool bool_1 = false)
         {
             List<CAMShapeTool> currentCamShapes = wpfcamCanvas_0.GetCurrentCamShapes();
-            return currentCamShapes.IsNullOrEmpty() ? null : smethod_10(wpfcamCanvas_0, currentCamShapes, unitPoint_0, bool_0, bool_1);
+            return currentCamShapes.IsNullOrEmpty() ? null : Smethod10(wpfcamCanvas_0, currentCamShapes, unitPoint_0, bool_0, bool_1);
         }
 
-        private static Class2133 smethod_10(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
+        private static Class2133? Smethod10(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
         {
             foreach (CAMShapeTool item in list_0)
             {
-                Class2133 @class = smethod_11(wpfcamCanvas_0, item, unitPoint_0, bool_0, bool_1);
+                Class2133 @class = Smethod11(wpfcamCanvas_0, item, unitPoint_0, bool_0, bool_1);
                 if (@class != null)
                 {
                     return @class;
@@ -303,11 +303,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        private static Class2133 smethod_11(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
+        private static Class2133? Smethod11(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0, bool bool_1)
         {
             CAMShapeTool cAMShapeTool;
-            IDrawObject idrawObject_ = null;
-            IDrawObject idrawObject_2 = null;
+            IDrawObject? idrawObject_ = null;
+            IDrawObject? idrawObject_2 = null;
             double double_ = 0.0;
             int int_ = -1;
             BevelCuttingType bevelCuttingType_ = BevelCuttingType.Side;
@@ -322,7 +322,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return new Class2133(idrawObject_, unitPoint_0, cAMShapeTool, double_, bool_2, bevelCuttingType_, idrawObject_2);
         }
 
-        internal static List<CAMShapeTool> smethod_12(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CAMShapeTool>? Smethod12(CamCanvas wpfcamCanvas_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
             IEnumerable<RTreeNode> ienumerable_ = wpfcamCanvas_0.DataModel.ActiveLayer.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, wpfcamCanvas_0.CoOrdinateSys.GetHitWidth());
             List<IDrawObject> list = RTreeHelper.ExtractIDrawObjects(ienumerable_);
@@ -331,10 +331,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 return null;
             }
             List<CAMShapeTool> list2 = [.. list.OfType<CAMShapeTool>()];
-            return list2.IsNullOrEmpty() ? null : smethod_13(list2, unitPoint_0, bool_0);
+            return list2.IsNullOrEmpty() ? null : Smethod13(list2, unitPoint_0, bool_0);
         }
 
-        internal static List<CAMShapeTool> smethod_13(List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CAMShapeTool>? Smethod13(List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -369,7 +369,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool> smethod_14(List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CloseShapeTool>? Smethod14(List<CAMShapeTool> list_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -379,7 +379,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     CAMShapeTool cAMShapeTool = list_0[i];
                     if (cAMShapeTool != null)
                     {
-                        List<CloseShapeTool> list2 = smethod_15(cAMShapeTool, unitPoint_0, bool_0);
+                        List<CloseShapeTool> list2 = Smethod15(cAMShapeTool, unitPoint_0, bool_0);
                         if (list2 != null)
                         {
                             list.AddRange(list2);
@@ -391,14 +391,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static List<CloseShapeTool> smethod_15(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0 = true)
+        internal static List<CloseShapeTool>? Smethod15(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, bool bool_0 = true)
         {
             if (camshapeTool_0 == null)
             {
                 return null;
             }
             List<CloseShapeTool> list = [];
-            List<CloseShapeTool> list2 = smethod_16(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_0, bool_0);
+            List<CloseShapeTool> list2 = Smethod16(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_0, bool_0);
             if (list2 != null)
             {
                 list.AddRange(list2);
@@ -407,7 +407,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             for (int i = 0; i < closedShapeInnerObjects.Count; i++)
             {
                 CloseShapeTool closeShapeTool_ = closedShapeInnerObjects[i];
-                List<CloseShapeTool> list3 = smethod_16(closeShapeTool_, unitPoint_0, bool_0);
+                List<CloseShapeTool> list3 = Smethod16(closeShapeTool_, unitPoint_0, bool_0);
                 if (list3 != null)
                 {
                     list.AddRange(list3);
@@ -416,7 +416,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        private static List<CloseShapeTool> smethod_16(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, bool bool_0)
+        private static List<CloseShapeTool>? Smethod16(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0, bool bool_0)
         {
             if (closeShapeTool_0 == null)
             {
@@ -443,7 +443,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        internal static List<IDrawObject> smethod_17(ICanvas icanvas_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject>? Smethod17(ICanvas icanvas_0, List<CloseShapeTool> list_0, UnitPoint unitPoint_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -453,7 +453,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     CloseShapeTool closeShapeTool = list_0[i];
                     if (closeShapeTool != null)
                     {
-                        List<IDrawObject> list2 = smethod_18(icanvas_0, closeShapeTool, unitPoint_0);
+                        List<IDrawObject> list2 = Smethod18(icanvas_0, closeShapeTool, unitPoint_0);
                         if (list2 != null)
                         {
                             list.AddRange(list2);
@@ -465,12 +465,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static List<IDrawObject> smethod_18(ICanvas icanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject>? Smethod18(ICanvas icanvas_0, CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
         {
-            return closeShapeTool_0 == null ? null : smethod_20(icanvas_0, closeShapeTool_0.CloseShapeParam.DrawingObjects, unitPoint_0);
+            return closeShapeTool_0 == null ? null : Smethod20(icanvas_0, closeShapeTool_0.CloseShapeParam.DrawingObjects, unitPoint_0);
         }
 
-        internal static List<IDrawObject> smethod_19(ICanvas icanvas_0, ICanvasLayer icanvasLayer_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject> Smethod19(ICanvas icanvas_0, ICanvasLayer icanvasLayer_0, UnitPoint unitPoint_0)
         {
             List<IDrawObject> list = [];
             IEnumerable<RTreeNode> ienumerable_ = icanvasLayer_0.RTree.Search(unitPoint_0.XWhole, unitPoint_0.YWhole, icanvas_0.CoOrdinateSys.GetHitWidth());
@@ -479,7 +479,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 return list;
             }
-            List<IDrawObject> list2 = smethod_20(icanvas_0, ienumerable_2, unitPoint_0);
+            List<IDrawObject> list2 = Smethod20(icanvas_0, ienumerable_2, unitPoint_0);
             if (list2.IsNullOrEmpty())
             {
                 return list;
@@ -488,7 +488,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        internal static List<IDrawObject> smethod_20(ICanvas icanvas_0, IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject> Smethod20(ICanvas icanvas_0, IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_0)
         {
             List<IDrawObject> list = [];
             if (ienumerable_0.IsNullOrEmpty())
@@ -497,7 +497,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             foreach (IDrawObject item in ienumerable_0)
             {
-                if (smethod_21(icanvas_0, item, unitPoint_0))
+                if (Smethod21(icanvas_0, item, unitPoint_0))
                 {
                     list.Add(item);
                 }
@@ -505,7 +505,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        internal static bool smethod_21(ICanvas icanvas_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0)
+        internal static bool Smethod21(ICanvas icanvas_0, IDrawObject idrawObject_0, UnitPoint unitPoint_0)
         {
             if (idrawObject_0 == null)
             {
@@ -518,7 +518,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     case CommonEnums.eShape.Image:
                         {
-                            RectangleTool displayBoundingRectangle = (idrawObject_0 as ImageTool).ImageParameter.DisplayBoundingRectangle;
+                            RectangleTool displayBoundingRectangle = ((ImageTool)idrawObject_0).ImageParameter.DisplayBoundingRectangle;
                             if (displayBoundingRectangle != null)
                             {
                                 result = RectangleHelper.IsPointInsideRectangleQuick(displayBoundingRectangle, unitPoint_0);
@@ -565,7 +565,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     case CommonEnums.eShape.Arc3:
                         {
-                            Arc3Parameter arc3Param = (idrawObject_0 as Arc3Tool).Arc3Param;
+                            Arc3Parameter arc3Param = ((Arc3Tool)idrawObject_0).Arc3Param;
                             if (!(result = ArcHelper.IsPointInsideArcSegment(arc3Param.CenterPoint, arc3Param.Radius, arc3Param.StartAngle, arc3Param.EndAngle, unitPoint_0)))
                             {
                                 result = idrawObject_0.PointInObject(icanvas_0, unitPoint_0);
@@ -593,11 +593,11 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         break;
                     case CommonEnums.eShape.JoinTool:
                         {
-                            JointToolParameter jointToolParameter = idrawObject_0.ShapeParam as JointToolParameter;
+                            JointToolParameter? jointToolParameter = idrawObject_0.ShapeParam as JointToolParameter;
                             for (int i = 0; i < jointToolParameter.DrawingObjects.Count; i++)
                             {
                                 IDrawObject idrawObject_1 = jointToolParameter.DrawingObjects[i];
-                                if (result = smethod_21(icanvas_0, idrawObject_1, unitPoint_0))
+                                if (result = Smethod21(icanvas_0, idrawObject_1, unitPoint_0))
                                 {
                                     break;
                                 }
@@ -615,7 +615,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return result;
         }
 
-        internal static List<IDrawObject> smethod_22(ICanvas icanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
+        internal static List<IDrawObject>? Smethod22(ICanvas icanvas_0, List<IDrawObject> list_0, UnitPoint unitPoint_0)
         {
             if (list_0 != null && list_0.Count != 0 && !unitPoint_0.IsEmpty)
             {
@@ -633,7 +633,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return null;
         }
 
-        internal static CAMShapeTool smethod_23(CamCanvas wpfcamCanvas_0, string string_0)
+        internal static CAMShapeTool Smethod23(CamCanvas wpfcamCanvas_0, string string_0)
         {
             return wpfcamCanvas_0.DataModel.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }

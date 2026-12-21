@@ -35,7 +35,9 @@ namespace SteelsCAM.CadCam.Command
 
         protected static bool IsLineBelongToCircle(LineTool lineTool1, CircleTool circleTool0)
         {
+            System.ArgumentNullException.ThrowIfNull(circleTool0);
             double double_ = circleTool0.CircleParam.Radius * 2.0;
+            System.ArgumentNullException.ThrowIfNull(lineTool1);
             if (!IsMatching(lineTool1.LineParam.Length, double_))
             {
                 return false;

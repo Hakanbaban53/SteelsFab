@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
                 list = ScaleCommand.ScaleShapes(list, new UnitPoint(boundingRect.Location), num, double_2);
             }
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
-            smethod_1(list, double_1);
+            Smethod1(list, double_1);
             UnitPoint unitPoint_0 = new UnitPoint(boundingRectangle.Location) - new UnitPoint(RectangleHelper.GetBoundingRectangle(list).Location);
             list.ForEach(idrawObject_0 =>
             {
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.Command
             return list2;
         }
 
-        private static void smethod_1(List<IDrawObject> list_0, double double_1)
+        private static void Smethod1(List<IDrawObject> list_0, double double_1)
         {
             IEnumerable<PolyLineTool> enumerable = list_0.OfType<PolyLineTool>();
             foreach (PolyLineTool item in enumerable)

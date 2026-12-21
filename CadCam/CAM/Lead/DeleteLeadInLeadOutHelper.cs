@@ -4,7 +4,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 {
     public static class DeleteLeadInLeadOutHelper
     {
-        public static bool DeleteLeadIn(List<LeadPoint> list0, LeadPoint leadPoint0)
+        public static bool DeleteLeadIn(IList<LeadPoint> list0, LeadPoint leadPoint0)
         {
             if (list0 != null && leadPoint0 != null)
             {
@@ -20,6 +20,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return false;
             }
+            System.ArgumentNullException.ThrowIfNull(toolPath0);
             _ = toolPath0.Remove(leadPoint0);
             return true;
         }

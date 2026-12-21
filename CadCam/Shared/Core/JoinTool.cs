@@ -217,7 +217,7 @@ namespace SteelsCAM.CadCam
 
         public override Envelope GetEnvelope()
         {
-            return ScreenUtils.smethod_5(JointToolParameter.DrawingObjects);
+            return ScreenUtils.Smethod5(JointToolParameter.DrawingObjects);
         }
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
@@ -456,6 +456,7 @@ namespace SteelsCAM.CadCam
 
         public static JoinTool CreateJoinToolFromShapes(List<IDrawObject> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count == 0)
             {
                 return null;
@@ -599,7 +600,7 @@ namespace SteelsCAM.CadCam
             return new Hatch(HatchPattern.Solid, paths, associative: false);
         }
 
-        private EntityObject method_6(List<IDrawObject> list_0)
+        private EntityObject? method_6(List<IDrawObject> list_0)
         {
             string markgroupIdInCommentFormat = GetMarkgroupIdInCommentFormat(MarkingGroupId);
             List<IDrawObject> list_1 = method_7(list_0).CloneWithSameId();
@@ -669,7 +670,7 @@ namespace SteelsCAM.CadCam
                     return 0.0;
                 case CommonEnums.eShape.Curve:
                     {
-                        CurveParameter curveParam = (idrawObject_0 as CurveTool).CurveParam;
+                        CurveParameter curveParam = ((CurveTool)idrawObject_0).CurveParam;
                         return curveParam.SweepAngle;
                     }
                 case CommonEnums.eShape.Arc2:

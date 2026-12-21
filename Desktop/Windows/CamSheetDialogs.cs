@@ -96,7 +96,7 @@ namespace SteelsCAM.Desktop
                     Patterns = ["*.xlsx"],
                     MimeTypes = ["application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"]
                 }]
-            }).ConfigureAwait(false);
+            });
             if (document == null)
             {
                 return null;
@@ -106,19 +106,19 @@ namespace SteelsCAM.Desktop
             try
             {
                 string path = Path.Combine(folder.FullName, "stock.xlsx");
-                if (!await write(path).ConfigureAwait(false))
+                if (!await write(path))
                 {
                     return false;
                 }
 
-                await using FileStream input = File.OpenRead(path).ConfigureAwait(false).ConfigureAwait(false);
-                await using Stream output = (await document.OpenWriteAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false);
+                await using FileStream input = File.OpenRead(path);
+                await using Stream output = await document.OpenWriteAsync();
                 if (output.CanSeek)
                 {
                     output.SetLength(0);
                 }
 
-                await input.CopyToAsync(output).ConfigureAwait(false);
+                await input.CopyToAsync(output);
                 return true;
             }
             finally
@@ -145,7 +145,7 @@ namespace SteelsCAM.Desktop
                     Title = title,
                     // Android providers may publish DXF files with bytestream MIME types.
                     FileTypeFilter = [FilePickerFileTypes.All]
-                }).ConfigureAwait(false);
+                });
                 if (documents.Count == 0)
                 {
                     return false;
@@ -163,16 +163,16 @@ namespace SteelsCAM.Desktop
                     try
                     {
                         string path = Path.Combine(folder.FullName, "drawing.dxf");
-                        await using (Stream input = (await document.OpenReadAsync().ConfigureAwait(false)).ConfigureAwait(false).ConfigureAwait(false))
-                        await using (FileStream output = File.Create(path).ConfigureAwait(false).ConfigureAwait(false))
+                        await using (Stream input = await document.OpenReadAsync())
+                        await using (FileStream output = File.Create(path))
                         {
-                            await input.CopyToAsync(output).ConfigureAwait(false);
+                            await input.CopyToAsync(output);
                         }
 
                         using OpenFileSelection selection = new(null, fileSystemOnly: false, CommonEnums.FileExtension.DXF);
                         selection.PreviewDocument(path);
                         await ShowWorkspaceDialog(selection, $"{title} · {document.Name}", handler => selection.Finished += handler,
-                            selection.FocusCancel, width: 750).ConfigureAwait(false);
+                            selection.FocusCancel, width: 750);
                         if (selection.SelectedFiles.Count == 0)
                         {
                             return false;
@@ -199,7 +199,7 @@ namespace SteelsCAM.Desktop
                 _ = (previousFocus?.Focus());
             }
 
-            _ = await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning).ConfigureAwait(false);
+            _ = await ShowWorkspaceMessage(LocalizedText.Get("Wpf.ucoptiondialog.FailedToAddDXFSheet"), title, Buttons.Ok, IconKind.Warning);
             return false;
         }
     }

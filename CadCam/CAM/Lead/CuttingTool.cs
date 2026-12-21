@@ -97,6 +97,7 @@ namespace SteelsCAM.CadCam
 
         public static CuttingTool GetCuttingTool(CuttingToolParameter cuttingToolParameter0)
         {
+            ArgumentNullException.ThrowIfNull(cuttingToolParameter0);
             return new CuttingTool(cuttingToolParameter0.CAMShape);
         }
 

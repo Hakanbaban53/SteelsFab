@@ -8,9 +8,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     internal partial class ToolPathScope : UserControl
     {
-        internal string Title => (string)Resources["Title"];
+        internal string Title => (string?)Resources["Title"];
         internal CommonEnums.SheetOperationMode Selection { get; private set; } = CommonEnums.SheetOperationMode.Cancel;
-        internal event Action Finished;
+        internal event Action? Finished;
 
         public ToolPathScope() : this(marking: false)
         {
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (marking)
             {
                 FirstSheet.Template = SecondSheet.Template = ThirdSheet.Template =
-                    (Avalonia.Controls.Templates.IControlTemplate)Resources["MarkingSheetPreview"];
+                    (Avalonia.Controls.Templates.IControlTemplate?)Resources["MarkingSheetPreview"];
                 FirstSheet[!ForegroundProperty] = SecondSheet[!ForegroundProperty] =
                     new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension("ThemeSuccess");
                 ThirdSheet[!ForegroundProperty] = new Avalonia.Markup.Xaml.MarkupExtensions.DynamicResourceExtension("ThemeMuted");

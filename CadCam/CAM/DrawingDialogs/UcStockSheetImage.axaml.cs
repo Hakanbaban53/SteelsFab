@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         public static readonly StyledProperty<bool> SetSheetPositionProperty =
             AvaloniaProperty.Register<UcStockSheetImage, bool>(nameof(SetSheetPosition));
 
-        private readonly StockSheetPreview preview = new();
+        private readonly global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview preview = new();
 
         public StockSheetInfo SheetInfo
         {
@@ -61,6 +61,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
         {
             base.OnPropertyChanged(change);
+            ArgumentNullException.ThrowIfNull(change);
             if (change.Property == SheetInfoProperty)
             {
                 preview.Reset();
@@ -72,7 +73,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void ThemeChanged(object sender, EventArgs args)
+        private void ThemeChanged(object? sender, EventArgs args)
         {
             Invalidate();
         }
@@ -94,7 +95,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 Math.Max(0, Bounds.Height - img.Margin.Top - img.Margin.Bottom));
             try
             {
-                List<UsedPortionTool> usedPortions = null;
+                List<UsedPortionTool>? usedPortions = null;
                 if (sheet is StockUsedSheetInfo { UsedPortionInfo: not null } used)
                 {
                     preview.LoadRemnantText(used);
@@ -112,7 +113,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public static List<TextMarkTool> GetRemnantTextTools(List<RemnantTextMarkInfo> markings)
         {
-            return StockSheetPreview.GetRemnantTextTools(markings);
+            return global::SteelsCAM.CadCam.CAM.DrawingDialogs.StockSheetPreview.GetRemnantTextTools(markings);
         }
     }
 }

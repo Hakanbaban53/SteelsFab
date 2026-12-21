@@ -44,9 +44,9 @@ namespace SteelsCAM.CadCam.Command
 
         private NestingTaskContext nestingTaskContext_0;
 
-        private List<IDrawObject> list_0;
+        private List<IDrawObject>? list_0;
 
-        private Dictionary<CommonEnums.eOperationMode, List<List<IDrawObject>>> dictionary_0;
+        private Dictionary<CommonEnums.eOperationMode, List<List<IDrawObject>>>? dictionary_0;
 
         private readonly string string_0 = CommonFunction.GetUIMessage("CONVERT_TO_ARCS");
 
@@ -90,7 +90,7 @@ namespace SteelsCAM.CadCam.Command
             method_17();
             method_18();
             CurrentCanvas.EnableMouseMove();
-            method_20(CommonFunction.GetUIMessage("OperationCancelled"));
+            Method20(CommonFunction.GetUIMessage("OperationCancelled"));
         }
 
         private void method_1(Exception exception_0)
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.Command
             method_17();
             method_18();
             CurrentCanvas.EnableMouseMove();
-            method_20(CommonFunction.GetUIMessage("OperationCancelled"));
+            Method20(CommonFunction.GetUIMessage("OperationCancelled"));
             if (exception_0 != null)
             {
                 ExceptionHelper.LogError(exception_0);
@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam.Command
                     CurrentCanvas.EnableMouseMove();
                     CommonCanvas.Dispatcher.Post(() =>
                     {
-                        _ = CurrentCanvas.ShowCommandMessage(string.Concat(string.Format(CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format("{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxIcon.Information);
+                        _ = CurrentCanvas.ShowCommandMessage(string.Concat(string.Format(System.Globalization.CultureInfo.CurrentCulture, CommonFunction.GetUIMessage("NODES_REDUCED_FROM_TO"), int_1, int_2), Environment.NewLine + Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_ARCS"), int_4), Environment.NewLine, string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}{1}", CommonFunction.GetUIMessage("NUMBER_OF_LINES"), int_3)), string_0, MessageBoxIcon.Information);
                     });
                     break;
             }
@@ -146,14 +146,14 @@ namespace SteelsCAM.CadCam.Command
             ibusyIndicator_0.OnCancel += ibusyIndicator_0_OnCancel;
         }
 
-        private void ibusyIndicator_0_OnCancel(object sender, EventArgs e)
+        private void ibusyIndicator_0_OnCancel(object? sender, EventArgs e)
         {
             nestingTaskContext_0?.CancelTask();
         }
 
         private async Task StartConversion()
         {
-            List<IDrawObject> list = method_15(CurrentCanvas.DataModel.SelectedObjects);
+            List<IDrawObject> list = Method15(CurrentCanvas.DataModel.SelectedObjects);
             if (list.IsNullOrEmpty())
             {
                 await CurrentCanvas.ShowCommandMessage(string_3, string_0, MessageBoxIcon.Information).ConfigureAwait(false);
@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam.Command
             if (apply)
             {
                 nestingTaskContext_0.ReportProgress(0.0, string_1, string_0);
-                method_19();
+                Method19();
                 ConvertToArcs();
             }
         }
@@ -258,8 +258,13 @@ namespace SteelsCAM.CadCam.Command
                 IsCancellationRequested(nestingTaskContext_0);
                 if (!keyValuePair_0.Value.IsNullOrEmpty())
                 {
-                    List<QuadrantDrawingObject> list2 = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.GetContour, keyValuePair_0.Value);
-                    QuadrantMatrix quadrantMatrix_ = QuadrantMatrixHelper.DistributeDrawingObjects(list2);
+                    List<QuadrantDrawingObject>? list2 = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(CommonEnums.QuadrantWiseOperationType.GetContour, keyValuePair_0.Value);
+                    QuadrantMatrix? quadrantMatrix_ = QuadrantMatrixHelper.DistributeDrawingObjects(list2);
+                    if (quadrantMatrix_ is null)
+                    {
+                        return;
+                    }
+
                     List<List<IDrawObject>> contours = new ContourChainBuilder().GetContours(bool0: true, double_1, quadrantMatrix_, nestingTaskContext_0.CancellationToken);
                     switch (keyValuePair_0.Key)
                     {
@@ -271,6 +276,12 @@ namespace SteelsCAM.CadCam.Command
                             break;
                         case CommonEnums.eOperationMode.OpenShape:
                             list_3 = contours;
+                            break;
+                        case CommonEnums.eOperationMode.Loop:
+                        case CommonEnums.eOperationMode.MicroJoint:
+                        case CommonEnums.eOperationMode.CommonCutConsider:
+                        case CommonEnums.eOperationMode.CommoncutIgnore:
+                        default:
                             break;
                     }
                 }
@@ -310,7 +321,7 @@ namespace SteelsCAM.CadCam.Command
                 bool_3 = true;
                 while (bool_3)
                 {
-                    if (method_21(dateTime_0, int_5))
+                    if (Method21(dateTime_0, int_5))
                     {
                         nestingTaskContext_0.ReportProgressUsingDispatcher(int_6 * 100 / int_7, string_2, string_0);
                         dateTime_0 = DateTime.Now;
@@ -387,7 +398,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         list2.AddRange(list3);
                     }
-                    ArcTool arcTool = ArcHelper.ConvertCurveToArc(drawObject as CurveTool);
+                    ArcTool arcTool = ArcHelper.ConvertCurveToArc((CurveTool)drawObject);
                     arcTool.IsSelected = false;
                     list2.Add(arcTool);
                     item = UnitPoint.Empty;
@@ -454,7 +465,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (double_0 > 0.0)
             {
-                list = Class202.smethod_2(bool_0: false, list2);
+                list = Class202.Smethod2(bool_0: false, list2);
             }
             else
             {
@@ -479,9 +490,9 @@ namespace SteelsCAM.CadCam.Command
 
         private static Dictionary<CommonEnums.eOperationMode, List<IDrawObject>> method_12(List<IDrawObject> list_1)
         {
-            IDrawObject[] idrawObject_0 = new IDrawObject[list_1.Count];
-            IDrawObject[] idrawObject_1 = new IDrawObject[list_1.Count];
-            IDrawObject[] idrawObject_2 = new IDrawObject[list_1.Count];
+            IDrawObject[]? idrawObject_0 = new IDrawObject[list_1.Count];
+            IDrawObject[]? idrawObject_1 = new IDrawObject[list_1.Count];
+            IDrawObject[]? idrawObject_2 = new IDrawObject[list_1.Count];
             _ = Parallel.For(0, list_1.Count, int_0 =>
             {
                 IDrawObject drawObject = list_1[int_0];
@@ -495,6 +506,12 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommonEnums.eOperationMode.OpenShape:
                         idrawObject_1[int_0] = drawObject;
+                        break;
+                    case CommonEnums.eOperationMode.Loop:
+                    case CommonEnums.eOperationMode.MicroJoint:
+                    case CommonEnums.eOperationMode.CommonCutConsider:
+                    case CommonEnums.eOperationMode.CommoncutIgnore:
+                    default:
                         break;
                 }
             });
@@ -618,7 +635,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private List<IDrawObject> method_15(IEnumerable<IDrawObject> ienumerable_0)
+        private List<IDrawObject> Method15(IEnumerable<IDrawObject> ienumerable_0)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [];
@@ -694,7 +711,7 @@ namespace SteelsCAM.CadCam.Command
             });
         }
 
-        private void method_19()
+        private void Method19()
         {
             CommonCanvas.Dispatcher.EnsureUIThread(() =>
             {
@@ -702,7 +719,7 @@ namespace SteelsCAM.CadCam.Command
             });
         }
 
-        private static void method_20(string string_4)
+        private static void Method20(string string_4)
         {
             CommonCanvas.Dispatcher.Post(() =>
             {
@@ -710,7 +727,7 @@ namespace SteelsCAM.CadCam.Command
             });
         }
 
-        private static bool method_21(DateTime dateTime_0, int int_8)
+        private static bool Method21(DateTime dateTime_0, int int_8)
         {
             return (DateTime.Now - dateTime_0).TotalMilliseconds > int_8;
         }

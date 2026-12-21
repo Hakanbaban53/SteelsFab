@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.Command
 
         private double double_0 = double.NaN;
 
-        private UcDrawingInputControlBase ucDrawingInputControlBase_0;
+        private UcDrawingInputControlBase? ucDrawingInputControlBase_0;
         private bool enteringAngle;
         [CompilerGenerated]
         private UnitPoint unitPoint_1;
@@ -89,6 +89,9 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                         break;
+                    case CommandEnums.CommandSenderType.None:
+                    default:
+                        break;
                 }
             }
         }
@@ -113,7 +116,7 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Cancel()
         {
-            method_15();
+            Method15();
         }
 
         public override bool CanExecute()
@@ -150,6 +153,12 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step3:
                     string_ = CurrentCanvas.GetStatusBarMessage("INPUT_ROTATE_ANGLE");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
@@ -339,7 +348,7 @@ namespace SteelsCAM.CadCam.Command
             list_1 = [];
         }
 
-        private void method_15()
+        private void Method15()
         {
             DeleteGuideLine();
             ucDrawingInputControlBase_0 = null;

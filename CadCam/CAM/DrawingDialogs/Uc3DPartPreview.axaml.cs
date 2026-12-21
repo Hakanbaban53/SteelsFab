@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Media;
 using SteelsCAM.CadCam.Command;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 Preview3DBevelHelper.Initialize3DPreview(canvas, part, input.Mode, thickness, edgeIds,
                     canvas.ConfigurationSettings.CuttingOffset);
-                Func<List<SceneMesh>> generateMeshes = Preview3DBevelHelper.Prepare3DMeshGeneration();
+                Func<List<SceneMesh>>? generateMeshes = Preview3DBevelHelper.Prepare3DMeshGeneration();
                 if (generateMeshes == null)
                 {
                     return;
@@ -102,8 +102,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void RefreshScene()
         {
-            _ = Resources.TryGetResource("ThemePreviewSheet", ActualThemeVariant, out object fill);
-            _ = Resources.TryGetResource("ThemeText", ActualThemeVariant, out object text);
+            _ = Resources.TryGetResource("ThemePreviewSheet", ActualThemeVariant, out object? fill);
+            _ = Resources.TryGetResource("ThemeText", ActualThemeVariant, out object? text);
             Color color = (fill as ISolidColorBrush)?.Color ?? Colors.LightSlateGray;
             viewPort.CoordinateSystemLabelForeground = (text as ISolidColorBrush)?.Color ?? Colors.Black;
             viewPort.Meshes.Clear();
@@ -153,7 +153,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Vector3 endX = new((float)(bounds.Width / 2), y, z);
             Vector3 endY = new(x, (float)(bounds.Height / 2), z);
             Vector3 endZ = new(x, y, (float)(bounds.Height / 2));
-            PartPreviewAxes.Update(viewPort, origin, endX, endY, endZ, axisDiameter, viewPort.CoordinateSystemLabelForeground);
+            global::SteelsCAM.CadCam.CAM.DrawingDialogs.PartPreviewAxes.Update(viewPort, origin, endX, endY, endZ, axisDiameter, viewPort.CoordinateSystemLabelForeground);
             viewPort.SceneLabels =
             [
                 ("X", endX + new Vector3(labelOffset, 0, 0)),

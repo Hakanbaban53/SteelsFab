@@ -9,53 +9,6 @@ namespace SteelsCAM.CadCam
 {
     public class StockUsedPortionInfo : ICloneable
     {
-        [CompilerGenerated]
-        private sealed class Class1855
-        {
-            private sealed class Class1856
-            {
-
-                public UsedPortionTool usedPortionTool_0;
-
-                public CloseShapeTool closeShapeTool_0;
-
-                public void method_0(IDrawObject idrawObject_0)
-                {
-                    if (closeShapeTool_0.IsPointInside(idrawObject_0.GetPolylinePoints(isAllPoints: false).First()))
-                    {
-                        usedPortionTool_0.UsedIDrawObjs.Add(idrawObject_0);
-                    }
-                }
-            }
-
-            public List<UsedPortionTool> list_0;
-
-            public StockUsedPortionInfo stockUsedPortionInfo_0;
-
-            public void method_0(List<UnitPoint> list_1)
-            {
-                UsedPortionTool usedPortionTool_0 = new();
-                List<UnitPoint> list = [.. list_1];
-                UnitPoint unitPoint = list.First();
-                UnitPoint unitPoint_ = list.Last();
-                if (!unitPoint.EqualsInPrecision4(unitPoint_))
-                {
-                    list.Add(unitPoint);
-                }
-                PolyLineTool polyLine = PolyLineTool.GetPolyLine(new PolyLineParameter([.. list]));
-                CloseShapeTool closeShapeTool_0 = CloseShapeTool.CreateCloseShapeFromDrawObject(polyLine);
-                usedPortionTool_0.CAMShapeParam.ClosedShapeOuterLayer = closeShapeTool_0;
-                stockUsedPortionInfo_0.SheetDrawObjs.ForEach(idrawObject_0 =>
-                {
-                    if (closeShapeTool_0.IsPointInside(idrawObject_0.GetPolylinePoints(isAllPoints: false).First()))
-                    {
-                        usedPortionTool_0.UsedIDrawObjs.Add(idrawObject_0);
-                    }
-                });
-                usedPortionTool_0.UpdateShapeLocation();
-                list_0.Add(usedPortionTool_0);
-            }
-        }
 
         [XmlIgnore]
         private List<IDrawObject> list_0;

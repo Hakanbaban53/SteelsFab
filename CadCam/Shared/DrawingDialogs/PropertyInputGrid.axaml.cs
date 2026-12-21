@@ -153,9 +153,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private Control CreateEditor(PropertyDescriptor property)
         {
-            object value = property.GetValue(selectedObject);
+            object? value = property.GetValue(selectedObject);
             TypeConverter converter = property.Converter;
-            IEnumerable<object> choices = !property.IsReadOnly && converter.GetStandardValuesExclusive()
+            IEnumerable<object>? choices = !property.IsReadOnly && converter.GetStandardValuesExclusive()
                 ? converter.GetStandardValues()?.Cast<object>() : null;
 
             Control editor;
@@ -194,14 +194,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             helpName.Text = property.DisplayName;
             helpDescription.Text = property.Description;
-            inputError.Text = (string)ToolTip.GetTip(editor);
+            inputError.Text = (string?)ToolTip.GetTip(editor);
             inputError.IsVisible = !string.IsNullOrEmpty(inputError.Text);
         }
 
         private bool CommitEditor(PropertyDescriptor property, Control editor)
         {
-            object current = property.GetValue(selectedObject);
-            string error = null;
+            object? current = property.GetValue(selectedObject);
+            string? error = null;
             if (editor is TextBox { IsReadOnly: false } textBox)
             {
                 string text = textBox.Text ?? string.Empty;
@@ -230,7 +230,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return error == null;
         }
 
-        private static string Format(PropertyDescriptor property, object value)
+        private static string? Format(PropertyDescriptor property, object value)
         {
             return value == null
                 ? property.PropertyType == typeof(string) ? string.Empty : LocalizedText.Get("Wpf.frminputdialog.None")

@@ -7,7 +7,8 @@ namespace SteelsCAM.Data.Storage
     {
         public static DataTable Table(string name)
         {
-            return MaterialDataProvider.MaterialDataSet.Tables[name];
+            return MaterialDataProvider.MaterialDataSet.Tables[name]
+                ?? throw new DataException($"Missing material catalog table '{name}'.");
         }
 
         public static DataSet Select(DataTable source, string filter = "", string sort = "")
@@ -25,9 +26,9 @@ namespace SteelsCAM.Data.Storage
             return result;
         }
 
-        public static DataRow Find(DataTable source, long id)
+        public static DataRow? Find(DataTable source, long id)
         {
-            DataRow row = source.Rows.Find(id);
+            DataRow? row = source.Rows.Find(id);
             return row?.RowState == DataRowState.Deleted ? null : row;
         }
     }

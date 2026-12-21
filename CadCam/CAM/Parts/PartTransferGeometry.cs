@@ -24,13 +24,13 @@ namespace SteelsCAM.CadCam.CAM.Parts
             this.connectionTolerance = connectionTolerance;
         }
 
-        internal static List<IDrawObject> ExpandMarkingText(List<IDrawObject> drawing, out int excludedAnnotations)
+        internal static List<IDrawObject>? ExpandMarkingText(List<IDrawObject> drawing, out int excludedAnnotations)
         {
             excludedAnnotations = 0;
             List<IDrawObject> geometry = [];
             foreach (IDrawObject shape in drawing)
             {
-                List<IDrawObject> outlines = shape switch
+                List<IDrawObject>? outlines = shape switch
                 {
                     TextTool text => text.TextParam.lstShapePolyLines,
                     MTextTool text when !text.MTextParam.ContainsDxfFormatting => text.MTextParam.lstShapePolyLines,
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
             return geometry;
         }
 
-        internal static PartTransferGeometry Check(List<IDrawObject> geometry)
+        internal static PartTransferGeometry? Check(List<IDrawObject> geometry)
         {
             double tolerance = CommonConstants.ConnectionTolerance * CommonConstants.MMScan;
             if (geometry.Count == 0 || geometry.Any(shape => shape.OperationMode.Mode is not

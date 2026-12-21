@@ -70,12 +70,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private double double_7;
 
-        private PropertyChangedEventHandler propertyChangedEventHandler_0;
+        private PropertyChangedEventHandler? propertyChangedEventHandler_0;
 
-        public CloseWindowDelegate CloseWindowHandler;
-        internal Func<string, Task> PresentRequiredMessage { get; set; }
+        public CloseWindowDelegate? CloseWindowHandler;
+        internal Func<string, Task>? PresentRequiredMessage { get; set; }
 
-        private EventHandler eventHandler_0;
+        private EventHandler? eventHandler_0;
 
         public double PipeLength
         {
@@ -186,27 +186,27 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             add
             {
-                PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler propertyChangedEventHandler2;
+                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
+                PropertyChangedEventHandler? propertyChangedEventHandler2;
                 do
                 {
                     propertyChangedEventHandler2 = propertyChangedEventHandler;
                     PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Combine(propertyChangedEventHandler2, value);
                     propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
                 }
-                while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
+                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
             }
             remove
             {
-                PropertyChangedEventHandler propertyChangedEventHandler = propertyChangedEventHandler_0;
-                PropertyChangedEventHandler propertyChangedEventHandler2;
+                PropertyChangedEventHandler? propertyChangedEventHandler = propertyChangedEventHandler_0;
+                PropertyChangedEventHandler? propertyChangedEventHandler2;
                 do
                 {
                     propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Remove(propertyChangedEventHandler2, value);
+                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Remove(propertyChangedEventHandler2, value);
                     propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
                 }
-                while ((object)propertyChangedEventHandler != propertyChangedEventHandler2);
+                while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
             }
         }
 
@@ -214,27 +214,27 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             add
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
+                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -249,7 +249,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             tabControl.SelectionChanged += tabControl_SelectionChanged;
             txtPipeSheetWidth.TextChanged += Sheet_TextChanged;
-            txtPipeSheetWidth.Text = double_0.ToString();
+            txtPipeSheetWidth.Text = double_0.ToString(System.Globalization.CultureInfo.CurrentCulture);
             PipeLength = double_0;
             Diameter = double_1;
             DataContext = this;
@@ -257,8 +257,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            _ = MaterialLeadSettingsDataProvider.GetMaterialLeadSettingsDataProvider();
-            _ = MaterialAlternativeLeadSettingsDataProvider.GetMaterialAlternativeLeadSettingsDataProvider();
+            _ = MaterialLeadSettingsDataProvider.Instance;
+            _ = MaterialAlternativeLeadSettingsDataProvider.Instance;
             method_9();
             method_0();
             LoadTabs(OptionDialogTabs);
@@ -323,6 +323,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     case CommonEnums.PipeOptionDialogTabs.PipeCuttingPathStrategy:
                         tabCuttingDirection.IsVisible = true;
                         break;
+                    case CommonEnums.PipeOptionDialogTabs.PipeSimulation:
+                    default:
+                        break;
                 }
             }
             if (OptionDialogTabs.Count > 0)
@@ -377,7 +380,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             method_6(tabControl.SelectedIndex, bool_3: false);
         }
 
-        public void btnUpdateClick(object sender, RoutedEventArgs e)
+        public void btnUpdate_Click(object sender, RoutedEventArgs e)
         {
             if (!method_8())
             {
@@ -434,7 +437,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (CurrentMachineId >= 0)
             {
-                cmbMateril.ItemsSource = MaterialMasterDataProvider.GetMaterialMasterDataProvider().GetMaterialMasterByMachineId(CurrentMachineId);
+                cmbMateril.ItemsSource = MaterialMasterDataProvider.Instance.GetMaterialMasterByMachineId(CurrentMachineId);
             }
             cmbMateril.SelectedIndex = 0;
             e.Handled = true;
@@ -444,7 +447,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (CurrentMaterialId >= 0)
             {
-                cmbMaterilType.ItemsSource = MaterialTypeDataProvider.GetMaterialTypeDataProvider().GetMaterialTypeNames(CurrentMaterialId);
+                cmbMaterilType.ItemsSource = MaterialTypeDataProvider.Instance.GetMaterialTypeNames(CurrentMaterialId);
             }
             cmbMaterilType.SelectedIndex = 0;
             e.Handled = true;
@@ -454,7 +457,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (CurrentMaterialId >= 0 && CurrentMaterialTypeId >= 0)
             {
-                cmbThickness.ItemsSource = MaterialThicknessDataProvider.GetMaterialThicknessDataProvider().GetMaterialThicknessValues(CurrentMaterialId, CurrentMaterialTypeId);
+                cmbThickness.ItemsSource = MaterialThicknessDataProvider.Instance.GetMaterialThicknessValues(CurrentMaterialId, CurrentMaterialTypeId);
             }
             cmbThickness.SelectedIndex = 0;
             e.Handled = true;
@@ -520,7 +523,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return true;
             }
-            object obj = tabControl.Items[int_0];
+            object? obj = tabControl.Items[int_0];
             return obj == null || obj != tabPipeSheetSize || method_8();
         }
 
@@ -569,7 +572,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void method_9()
         {
-            Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMasterDataProvider().GetMachineMastersMachineNames();
+            Dictionary<int, string> machineMastersMachineNames = MachineMasterDataProvider.GetMachineMastersMachineNames();
             Dictionary<int, string> itemsSource = machineMastersMachineNames.Where(keyValuePair_0 => keyValuePair_0.Value.Equals("PLASMA", StringComparison.OrdinalIgnoreCase)).ToDictionary(keyValuePair_0 => keyValuePair_0.Key, keyValuePair_0 => keyValuePair_0.Value);
             cmbMachine.ItemsSource = itemsSource;
         }

@@ -173,19 +173,19 @@ namespace SteelsCAM.DrawingGeometry
             return width.GetHashCode() + height.GetHashCode();
         }
 
-        public override bool Equals(object obj)
+        public override readonly bool Equals(object? obj)
         {
+            if (obj is null)
+            {
+                return false;
+            }
+
             return obj is SizeF ? Equals((SizeF)obj) : base.Equals(obj);
         }
 
         public readonly bool Equals(SizeF sizeF_0)
         {
             return width == sizeF_0.width && height == sizeF_0.height;
-        }
-
-        public bool Equals(SizeF other)
-        {
-            throw new NotImplementedException();
         }
     }
 }

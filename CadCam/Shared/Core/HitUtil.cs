@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam
         }
 
 
-        public static bool IsShapeSelfIntersectsForAll(List<IDrawObject> list0, double double0, ref List<IDrawObject> list1)
+        public static bool IsShapeSelfIntersectsForAll(IReadOnlyList<IDrawObject> list0, double double0, ref List<IDrawObject> list1)
         {
             for (int i = 1; i < list0.Count; i++)
             {
@@ -210,7 +210,7 @@ namespace SteelsCAM.CadCam
             return list1.Count > 0;
         }
 
-        public static bool IsShapeSelfIntersectsForAllExtended(List<IShapeParameter> list0, ref List<IShapeParameter> list1, double double0)
+        public static bool IsShapeSelfIntersectsForAllExtended(IReadOnlyList<IShapeParameter> list0, ref List<IShapeParameter> list1, double double0)
         {
             for (int i = 1; i < list0.Count; i++)
             {
@@ -285,9 +285,11 @@ namespace SteelsCAM.CadCam
 
         public static ResolveIntersectionStatus IsIntersectsWithLine(LineTool lineTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             if (idrawObject0.ObjectType == CommonEnums.eShape.Arc)
             {
                 ArcParameter arcParameter = (ArcParameter)idrawObject0.ShapeParam;
+                ArgumentNullException.ThrowIfNull(lineTool0);
                 switch (IntersectionHelper.ArcLineIntersection(arcParameter, lineTool0.LineParam, ref unitPoint0, ref unitPoint1))
                 {
                     case 0:
@@ -325,6 +327,13 @@ namespace SteelsCAM.CadCam
                     case ResolveIntersectionStatus.Parallel:
                         resolveIntersectionStatus = LineHelper.GetParallelLinesIntersectionType(lineTool0.LineParam, lineParameter, double0, ref unitPoint0);
                         break;
+                    case ResolveIntersectionStatus.NonIntersecting:
+                    case ResolveIntersectionStatus.Shape1InsideShape2:
+                    case ResolveIntersectionStatus.Shape2InsideShape1:
+                    case ResolveIntersectionStatus.ShapeClosed:
+                    case ResolveIntersectionStatus.Overlaps:
+                    default:
+                        break;
                 }
                 return resolveIntersectionStatus;
             }
@@ -359,9 +368,11 @@ namespace SteelsCAM.CadCam
 
         public static ResolveIntersectionStatus IsIntersectsWithCurve(CurveTool curveTool0, IDrawObject idrawObject0, ref UnitPoint unitPoint0, ref UnitPoint unitPoint1, double double0)
         {
+            ArgumentNullException.ThrowIfNull(idrawObject0);
             if (idrawObject0.ObjectType == CommonEnums.eShape.Curve)
             {
                 CurveParameter curveParameter = (CurveParameter)idrawObject0.ShapeParam;
+                ArgumentNullException.ThrowIfNull(curveTool0);
                 switch (IntersectionHelper.CurveCurveIntersection(curveTool0.CurveParam, curveParameter, double0, ref unitPoint0, ref unitPoint1))
                 {
                     case 0:

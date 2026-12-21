@@ -39,11 +39,11 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static void smethod_1(CommonCanvas wpfcommonCanvas_0, ISnapPoint isnapPoint_0, UnitPoint unitPoint_0)
+        internal static void Smethod1(CommonCanvas wpfcommonCanvas_0, ISnapPoint isnapPoint_0, UnitPoint unitPoint_0)
         {
             if (wpfcommonCanvas_0 is CadCanvas && isnapPoint_0 != null && !(isnapPoint_0.SnapPoint == UnitPoint.Empty) && !(unitPoint_0 == UnitPoint.Empty) && isnapPoint_0.SnapPoint.EqualsInPrecision4(unitPoint_0))
             {
-                smethod_10(wpfcommonCanvas_0 as CadCanvas, isnapPoint_0);
+                Smethod10(wpfcommonCanvas_0 as CadCanvas, isnapPoint_0);
                 wpfcommonCanvas_0.DoInvalidate();
             }
         }
@@ -52,15 +52,14 @@ namespace SteelsCAM.CadCam
         {
             if (wpfcommonCanvas_0 is CadCanvas && isnapPoint_0 != null && !(isnapPoint_0.SnapPoint == UnitPoint.Empty) && isnapPoint_0.Type != CommonEnums.SnapPointType.GridSnapPoint && isnapPoint_0.Type != CommonEnums.SnapPointType.OriginSnapPoint)
             {
-                smethod_10(wpfcommonCanvas_0 as CadCanvas, isnapPoint_0);
+                Smethod10(wpfcommonCanvas_0 as CadCanvas, isnapPoint_0);
             }
         }
 
         public static void ClearAllTrackingPointsAndObjects(CommonCanvas wpfcommonCanvas0)
         {
-            if (wpfcommonCanvas0 is CadCanvas)
+            if (wpfcommonCanvas0 is CadCanvas wpfcadCanvas_)
             {
-                CadCanvas wpfcadCanvas_ = wpfcommonCanvas0 as CadCanvas;
                 ClearAllTrackingPointsAndObjects(wpfcadCanvas_);
             }
         }
@@ -132,7 +131,7 @@ namespace SteelsCAM.CadCam
             });
         }
 
-        internal static TemporaryTrackPointData smethod_3(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
+        internal static TemporaryTrackPointData? smethod_3(CadCanvas wpfcadCanvas_0, IDrawObject idrawObject_0)
         {
             if (wpfcadCanvas_0 != null && wpfcadCanvas_0.TemporaryTrackPointData != null && idrawObject_0 != null)
             {
@@ -170,7 +169,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static bool smethod_5(CadCanvas wpfcadCanvas_0, UnitPoint unitPoint_0, IDrawObject idrawObject_0 = null)
+        internal static bool Smethod5(CadCanvas wpfcadCanvas_0, UnitPoint unitPoint_0, IDrawObject? idrawObject_0 = null)
         {
             if (wpfcadCanvas_0 != null && wpfcadCanvas_0.TemporaryTrackPointData != null)
             {
@@ -198,7 +197,7 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        internal static List<UnitPoint> smethod_6(CommonCanvas wpfcommonCanvas_0, bool bool_0)
+        internal static List<UnitPoint>? smethod_6(CommonCanvas wpfcommonCanvas_0, bool bool_0)
         {
             if (wpfcommonCanvas_0 is not CadCanvas)
             {
@@ -210,7 +209,7 @@ namespace SteelsCAM.CadCam
             }
             if (wPFCadCanvas.TemporaryTrackPointData != null && wPFCadCanvas.TemporaryTrackPointData.Count != 0)
             {
-                List<UnitPoint> list = null;
+                List<UnitPoint>? list = null;
                 list = (!bool_0) ? [.. wPFCadCanvas.TemporaryTrackPointData.Select((TemporaryTrackPointData temporaryTrackPointData_0) => temporaryTrackPointData_0.PointOnTrackObject)] : [.. from temporaryTrackPointData_0 in wPFCadCanvas.TemporaryTrackPointData
                                                                                                                                                                                                 where temporaryTrackPointData_0.TrackObject.IsMouseHover
                                                                                                                                                                                                 select temporaryTrackPointData_0.PointOnTrackObject];
@@ -252,7 +251,7 @@ namespace SteelsCAM.CadCam
                 return;
             }
             wpfcadCanvas0.UpdateViewPort();
-            List<IDrawObject> list = smethod_14(wpfcadCanvas0.ViewPort, [180.0, 270.0], wpfcadCanvas0.MousePoint, bool_0: true);
+            List<IDrawObject> list = Smethod14(wpfcadCanvas0.ViewPort, [180.0, 270.0], wpfcadCanvas0.MousePoint, bool_0: true);
             if (list == null || list.Count == 0)
             {
                 return;
@@ -276,7 +275,7 @@ namespace SteelsCAM.CadCam
             {
                 double angle = trackLineTool_0.LineParam.Angle;
                 double double_ = (rectangleF_0.Height > rectangleF_0.Width) ? rectangleF_0.Height : rectangleF_0.Width;
-                List<UnitPoint> list = smethod_16(angle, double_, unitPoint_0, bool_0);
+                List<UnitPoint> list = Smethod16(angle, double_, unitPoint_0, bool_0);
                 if (list != null && list.Count >= 2)
                 {
                     trackLineTool_0.LineParam.StartPoint = list.First();
@@ -293,7 +292,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void smethod_10(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+        private static void Smethod10(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
         {
             if (wpfcadCanvas_0 == null || wpfcadCanvas_0.CurrentCommand is not DrawCommand)
             {
@@ -339,19 +338,19 @@ namespace SteelsCAM.CadCam
             {
                 if (wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.TemporaryTrackSnapPointEnable)
                 {
-                    smethod_11(wpfcadCanvas_0, isnapPoint_0);
+                    Smethod11(wpfcadCanvas_0, isnapPoint_0);
                 }
                 if (wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.ExtensionSnapPointEnable && isnapPoint_0.Type == CommonEnums.SnapPointType.VertexSnapPoint)
                 {
-                    smethod_12(wpfcadCanvas_0, isnapPoint_0);
+                    Smethod12(wpfcadCanvas_0, isnapPoint_0);
                 }
             }
         }
 
-        private static void smethod_11(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+        private static void Smethod11(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
         {
             wpfcadCanvas_0.TemporaryTrackPointData ??= [];
-            List<double> list = null;
+            List<double>? list = null;
             if (wpfcadCanvas_0.ConfigurationSettings.SnapPointSettings.TrackOrthogonallyOnly)
             {
                 List<double> list2 = [0.0, 90.0];
@@ -406,7 +405,7 @@ namespace SteelsCAM.CadCam
                     }
                 }
             }
-            List<IDrawObject> list3 = smethod_13(wpfcadCanvas_0, list, isnapPoint_0.SnapPoint);
+            List<IDrawObject> list3 = Smethod13(wpfcadCanvas_0, list, isnapPoint_0.SnapPoint);
             if (list3 == null || list3.Count == 0)
             {
                 return;
@@ -437,10 +436,10 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static void smethod_12(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
+        private static void Smethod12(CadCanvas wpfcadCanvas_0, ISnapPoint isnapPoint_0)
         {
             wpfcadCanvas_0.TemporaryTrackPointData ??= [];
-            List<IDrawObject> list = ShapeFinder.smethod_22(wpfcadCanvas_0, wpfcadCanvas_0.DataModel.ActiveDrawingObjects, isnapPoint_0.SnapPoint);
+            List<IDrawObject> list = ShapeFinder.Smethod22(wpfcadCanvas_0, wpfcadCanvas_0.DataModel.ActiveDrawingObjects, isnapPoint_0.SnapPoint);
             if (list == null || list.Count == 0)
             {
                 return;
@@ -453,7 +452,7 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                List<IDrawObject> list3 = ShapeHelper.smethod_89(drawObject);
+                List<IDrawObject> list3 = ShapeHelper.Smethod89(drawObject);
                 if (list3 == null || list3.Count == 0)
                 {
                     continue;
@@ -461,13 +460,13 @@ namespace SteelsCAM.CadCam
                 for (int j = 0; j < list3.Count; j++)
                 {
                     IDrawObject drawObject2 = list3[j];
-                    if (drawObject2 != null && smethod_18(drawObject2) && !smethod_19(drawObject2, wpfcadCanvas_0.TemporaryTrackPointData))
+                    if (drawObject2 != null && Smethod18(drawObject2) && !Smethod19(drawObject2, wpfcadCanvas_0.TemporaryTrackPointData))
                     {
-                        if (ShapeHelper.smethod_66(drawObject2, isnapPoint_0.SnapPoint))
+                        if (ShapeHelper.Smethod66(drawObject2, isnapPoint_0.SnapPoint))
                         {
                             list2.Add(Tuple.Create(drawObject2, item2: true));
                         }
-                        else if (ShapeHelper.smethod_67(drawObject2, isnapPoint_0.SnapPoint))
+                        else if (ShapeHelper.Smethod67(drawObject2, isnapPoint_0.SnapPoint))
                         {
                             list2.Add(Tuple.Create(drawObject2, item2: false));
                         }
@@ -487,7 +486,7 @@ namespace SteelsCAM.CadCam
                 }
                 IDrawObject item = tuple.Item1;
                 bool item2 = tuple.Item2;
-                IDrawObject idrawObject_0 = smethod_15(wpfcadCanvas_0.ViewPort, item, item2);
+                IDrawObject idrawObject_0 = Smethod15(wpfcadCanvas_0.ViewPort, item, item2);
                 if (idrawObject_0 != null)
                 {
                     TemporaryTrackPointData temporaryTrackPointData = new()
@@ -511,7 +510,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static List<IDrawObject> smethod_13(CadCanvas wpfcadCanvas_0, List<double> list_0, UnitPoint unitPoint_0)
+        private static List<IDrawObject>? Smethod13(CadCanvas wpfcadCanvas_0, List<double> list_0, UnitPoint unitPoint_0)
         {
             if (wpfcadCanvas_0 != null && list_0 != null && list_0.Count != 0)
             {
@@ -537,7 +536,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static List<IDrawObject> smethod_14(RectangleF rectangleF_0, List<double> list_0, UnitPoint unitPoint_0, bool bool_0)
+        private static List<IDrawObject>? Smethod14(RectangleF rectangleF_0, List<double> list_0, UnitPoint unitPoint_0, bool bool_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {
@@ -550,7 +549,7 @@ namespace SteelsCAM.CadCam
                 List<IDrawObject> list = [];
                 for (int i = 0; i < list_0.Count; i++)
                 {
-                    List<UnitPoint> list2 = smethod_16(list_0[i], double_, unitPoint_0, bool_0);
+                    List<UnitPoint> list2 = Smethod16(list_0[i], double_, unitPoint_0, bool_0);
                     if (list2 != null && list2.Count >= 2)
                     {
                         UnitPoint p = list2.First();
@@ -567,7 +566,7 @@ namespace SteelsCAM.CadCam
             return null;
         }
 
-        private static IDrawObject smethod_15(RectangleF rectangleF_0, IDrawObject idrawObject_0, bool bool_0)
+        private static IDrawObject? Smethod15(RectangleF rectangleF_0, IDrawObject idrawObject_0, bool bool_0)
         {
             if (idrawObject_0 == null)
             {
@@ -581,7 +580,7 @@ namespace SteelsCAM.CadCam
                     return null;
                 }
                 double double_ = (rectangleF.Height > rectangleF.Width) ? rectangleF.Height : rectangleF.Width;
-                LineParameter lineParameter = idrawObject_0.ShapeParam as LineParameter;
+                LineParameter? lineParameter = idrawObject_0.ShapeParam as LineParameter;
                 UnitPoint unitPoint = bool_0 ? lineParameter.StartPoint : lineParameter.EndPoint;
                 double num = LineHelper.LineAngle(lineParameter.StartPoint, lineParameter.EndPoint);
                 if (bool_0)
@@ -602,7 +601,7 @@ namespace SteelsCAM.CadCam
             UnitPoint empty3;
             if (idrawObject_0.ObjectType == CommonEnums.eShape.Arc3)
             {
-                Arc3Parameter arc3Parameter = idrawObject_0.ShapeParam as Arc3Parameter;
+                Arc3Parameter? arc3Parameter = idrawObject_0.ShapeParam as Arc3Parameter;
                 empty2 = arc3Parameter.P3;
                 empty3 = arc3Parameter.P1;
                 empty = arc3Parameter.CenterPoint;
@@ -610,7 +609,7 @@ namespace SteelsCAM.CadCam
             }
             else
             {
-                ArcParameter arcParameter = idrawObject_0.ShapeParam as ArcParameter;
+                ArcParameter? arcParameter = idrawObject_0.ShapeParam as ArcParameter;
                 empty2 = arcParameter.EndPoint;
                 empty3 = arcParameter.StartPoint;
                 empty = arcParameter.CenterPoint;
@@ -627,7 +626,7 @@ namespace SteelsCAM.CadCam
             return extensionTrackArc;
         }
 
-        private static List<UnitPoint> smethod_16(double double_0, double double_1, UnitPoint unitPoint_0, bool bool_0)
+        private static List<UnitPoint> Smethod16(double double_0, double double_1, UnitPoint unitPoint_0, bool bool_0)
         {
             UnitPoint empty;
             UnitPoint empty2;
@@ -645,12 +644,12 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static bool smethod_18(IDrawObject idrawObject_0)
+        private static bool Smethod18(IDrawObject idrawObject_0)
         {
             return idrawObject_0.ObjectType is CommonEnums.eShape.Line or CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 or CommonEnums.eShape.Arc3 or CommonEnums.eShape.Rectangle or CommonEnums.eShape.PolyLine or CommonEnums.eShape.Polygon;
         }
 
-        private static bool smethod_19(IDrawObject idrawObject_0, List<TemporaryTrackPointData> list_0)
+        private static bool Smethod19(IDrawObject idrawObject_0, List<TemporaryTrackPointData> list_0)
         {
             if (list_0 != null && list_0.Count != 0)
             {

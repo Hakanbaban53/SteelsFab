@@ -95,6 +95,13 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandStatusExtended.Step2:
                     string_ = CurrentCanvas.GetStatusBarMessage("SELECT_START_POINT");
                     break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);
         }
@@ -140,6 +147,11 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandSenderType.MouseMove:
                     CurrentCanvas.DoInvalidate();
                     break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseUp:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
+                    break;
             }
         }
 
@@ -183,7 +195,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (CommandType == TextToolsCommandType.VectorTextTool)
             {
-                TextToolInputData textToolInputData_ = InputParam as TextToolInputData;
+                TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
                 VectorTextParam vectorTextParam = method_8(textToolInputData_);
                 if (vectorTextParam != null)
                 {
@@ -211,6 +223,8 @@ namespace SteelsCAM.CadCam.Command
                         IsVector = true
                     };
                     break;
+                default:
+                    break;
             }
         }
 
@@ -235,9 +249,9 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task EditSelectedText()
         {
-            TextTool textTool = CurrentCanvas.DataModel.SelectedObjects.First() as TextTool;
+            TextTool? textTool = CurrentCanvas.DataModel.SelectedObjects.First() as TextTool;
             IShapeParameter oldShapeParam = textTool.TextParam.CloneParameter();
-            TextToolInputData textToolInputData = new()
+            TextToolInputData? textToolInputData = new()
             {
                 Font = textTool.TextParam.TextFont,
                 FontFamily = textTool.TextParam.TextFont.FamilyName,
@@ -275,7 +289,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else if (CommandType == TextToolsCommandType.VectorTextTool)
             {
-                TextToolInputData textToolInputData_ = InputParam as TextToolInputData;
+                TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
                 VectorTextParam vectorTextParam = method_8(textToolInputData_);
                 if (vectorTextParam != null)
                 {
@@ -300,7 +314,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static VectorTextParam method_8(TextToolInputData textToolInputData_0)
+        private static VectorTextParam? method_8(TextToolInputData textToolInputData_0)
         {
             if (textToolInputData_0 == null)
             {

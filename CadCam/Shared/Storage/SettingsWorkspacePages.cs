@@ -55,7 +55,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             dgvExShapeDetails.HeadersVisibility = DataGridHeadersVisibility.Column;
             dgvExShapeDetails.GridLinesVisibility = DataGridGridLinesVisibility.Horizontal;
             Border notesCard = WorkspaceCard(AvaloniaWorkspaceLabel("UserData"), dgvExShapeDetails);
-            notesCard.IsVisible = mPartInfosList is { Count: > 0 };
+            notesCard.IsVisible = MPartInfosList is { Count: > 0 };
 
             StackPanel page = new();
             page.Children.Add(WorkspaceColumns(WorkspaceCard(AvaloniaWorkspaceLabel("Settings.Calculations"), calculations),
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             PdfExportSettings options = Configuration.GetConfiguration().PdfExportSettings;
             bool numbered = options.IsAddNumberCounterForFileName;
             chkExcludeFirstfileFromCounting.IsEnabled = txtFileCounter.IsEnabled = txtSymbolBetweenFileNameAndNumber.IsEnabled = numbered;
-            string stem = SettingsText("Settings.Part");
+            string? stem = SettingsText("Settings.Part");
             numberingPreview.Text = numbered
                 ? string.Join(Environment.NewLine, Enumerable.Range(0, 3).Select(index =>
                     GenerateFileBaseCommand.FormatExportStem(options, stem, index, multipleSheets: true) + ".mpg"))
@@ -277,7 +277,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static void MoveWorkspaceControl(Control editor)
         {
-            _ = ((Panel)editor.Parent).Children.Remove(editor);
+            _ = ((Panel?)editor.Parent).Children.Remove(editor);
             editor.HorizontalAlignment = AvLayout.HorizontalAlignment.Stretch;
             editor.VerticalAlignment = AvLayout.VerticalAlignment.Center;
         }

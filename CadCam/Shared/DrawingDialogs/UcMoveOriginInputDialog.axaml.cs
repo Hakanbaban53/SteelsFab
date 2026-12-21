@@ -56,8 +56,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void SetPropertyNameAndDescription(string controlName)
         {
-            string propertyName = string.Empty;
-            string propertyDescription = string.Empty;
+            string? propertyName = string.Empty;
+            string? propertyDescription = string.Empty;
             if (tbXShift.Name == controlName)
             {
                 propertyName = tbXShift.Text;
@@ -75,8 +75,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (txtXShift != null && txtYShift != null && originDetails_0 != null)
             {
-                txtXShift.Text = (originDetails_0.NewOriginPoint.X - originDetails_0.CurrentOriginPoint.X).ToString();
-                txtYShift.Text = (originDetails_0.NewOriginPoint.Y - originDetails_0.CurrentOriginPoint.Y).ToString();
+                txtXShift.Text = (originDetails_0.NewOriginPoint.X - originDetails_0.CurrentOriginPoint.X).ToString(System.Globalization.CultureInfo.CurrentCulture);
+                txtYShift.Text = (originDetails_0.NewOriginPoint.Y - originDetails_0.CurrentOriginPoint.Y).ToString(System.Globalization.CultureInfo.CurrentCulture);
             }
         }
 

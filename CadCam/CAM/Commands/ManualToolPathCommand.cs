@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            ShapeFinder.Class2133 @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint1, bool_0: false, bool_1: true);
+            ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wPFCamCanvas, unitPoint1, bool_0: false, bool_1: true);
             if (@class == null)
             {
                 return;
@@ -73,7 +73,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 CAxisHelper.ShowInvalidCAxisWarningMessage(wPFCamCanvas);
             }
-            LeadHelper.smethod_5();
+            LeadHelper.Smethod5();
         }
 
         private static bool method_0(ShapeFinder.Class2133 class2133_0)
@@ -98,7 +98,7 @@ namespace SteelsCAM.CadCam.Command
                     NewLeadPointManuallyInput newLeadPointInput_ = new(null, camshapeTool_0, currentCamShapes, leadPointValidityInput, null, wpfcamCanvas_0.ConfigurationSettings, unitPoint_1);
                     List<CAMShapeTool> source = [.. currentCamShapes.Where(cAMShapeTool3 => cAMShapeTool3.CommoncutGroupId == camshapeTool_0.CommoncutGroupId)];
                     List<CloseShapeTool> list_ = [.. source.Select(cAMShapeTool3 => cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer)];
-                    LeadPoint leadPoint = LeadHelper.smethod_35(newLeadPointInput_, list_, UnitPoint.Empty, wpfcamCanvas_0);
+                    LeadPoint leadPoint = LeadHelper.Smethod35(newLeadPointInput_, list_, UnitPoint.Empty, wpfcamCanvas_0);
                     if (leadPoint != null)
                     {
                         toolPath.Add(leadPoint);
@@ -132,15 +132,15 @@ namespace SteelsCAM.CadCam.Command
                     newLeadPointInput.NestedShapes = currentCamShapes;
                     CloseShapeTool closedShapeOuterLayer = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;
                     newLeadPointInput.TargetShape = closedShapeOuterLayer;
-                    LeadPoint leadPoint2 = null;
+                    LeadPoint? leadPoint2 = null;
                     if (num2 == 0)
                     {
                         leadPoint2 = LeadPointFactory.smethod_27(newLeadPointInput, unitPoint_1);
-                        leadPoint2 ??= LeadPointFactory.smethod_25(newLeadPointInput);
+                        leadPoint2 ??= LeadPointFactory.Smethod25(newLeadPointInput);
                     }
                     else
                     {
-                        leadPoint2 = LeadPointFactory.smethod_25(newLeadPointInput);
+                        leadPoint2 = LeadPointFactory.Smethod25(newLeadPointInput);
                     }
                     if (leadPoint2 == null)
                     {

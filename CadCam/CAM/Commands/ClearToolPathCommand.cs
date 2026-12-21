@@ -1,90 +1,10 @@
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.CAM.Lead;
-using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Canvases;
 
 namespace SteelsCAM.CadCam.Command
 {
     public class ClearToolPathCommand(CommonEnums.SheetOperationMode sheetOperationMode1) : BaseCommand
     {
-        [CompilerGenerated]
-        private sealed class Class1864
-        {
-            private sealed class Class1865
-            {
-                public Class1864 class1864_0;
-
-                public CamCanvas camCanvas;
-
-                public SheetInfo sheetInfo_0;
-
-                public void method_0()
-                {
-                    camCanvas.ClearAll();
-                    camCanvas.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                    camCanvas.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
-                    camCanvas.ToolPath = sheetInfo_0.ToolPath;
-                    camCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
-                    camCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
-                }
-            }
-
-            private sealed class Class1866
-            {
-                public Class1864 class1864_0;
-
-                public CamCanvas camCanvas;
-
-                public SheetInfo sheetInfo_0;
-
-                public void method_0()
-                {
-                    camCanvas.ClearAll();
-                    camCanvas.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                    camCanvas.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
-                    camCanvas.ToolPath = sheetInfo_0.ToolPath;
-                    camCanvas.LoadRemnantFromSheetInfo(sheetInfo_0);
-                    camCanvas.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
-                }
-            }
-
-            public CamCanvas wpfcamCanvas_0;
-
-            public void method_0(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0, bool bool_0)
-            {
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                if (bool_0)
-                {
-                    wpfcamCanvas_1.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-                    {
-                        wpfcamCanvas_1.ClearAll();
-                        wpfcamCanvas_1.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                        wpfcamCanvas_1.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
-                        wpfcamCanvas_1.ToolPath = sheetInfo_0.ToolPath;
-                        wpfcamCanvas_1.LoadRemnantFromSheetInfo(sheetInfo_0);
-                        wpfcamCanvas_1.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
-                    });
-                }
-                wpfcamCanvas_1.ToolPath.Clear();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
-            }
-
-            public void method_1(CamCanvas wpfcamCanvas_1, SheetInfo sheetInfo_0, int int_0)
-            {
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                wpfcamCanvas_1.DataModel.UndoRedoBuffer.ExecuteUnnotifiable(() =>
-                {
-                    wpfcamCanvas_1.ClearAll();
-                    wpfcamCanvas_1.DataModel.ActiveLayer.AddObject([.. sheetInfo_0.ActiveLayer.Objects]);
-                    wpfcamCanvas_1.DataModel.InformerLayer.AddObject([.. sheetInfo_0.InformerLayer.Objects]);
-                    wpfcamCanvas_1.ToolPath = sheetInfo_0.ToolPath;
-                    wpfcamCanvas_1.LoadRemnantFromSheetInfo(sheetInfo_0);
-                    wpfcamCanvas_1.CurrentSheetReplicateCount = sheetInfo_0.ReplicationCount;
-                });
-                wpfcamCanvas_1.ToolPath.Clear();
-                wpfcamCanvas_0.DataModel.UndoRedoBuffer.CompleteCommandBunch(bool0: true);
-            }
-        }
 
         private readonly CommonEnums.SheetOperationMode sheetOperationMode_0 = sheetOperationMode1;
 
@@ -92,7 +12,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (CanExecute())
             {
-                LeadHelper.smethod_112(bool_2: false);
+
                 CurrentCanvas.DisableMouseMove();
                 if (sheetOperationMode_0 == CommonEnums.SheetOperationMode.Selected)
                 {

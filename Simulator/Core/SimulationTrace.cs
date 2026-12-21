@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Numerics;
 using Avalonia;
 using SteelsCAM.CadCam;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Vector = Avalonia.Vector;
 

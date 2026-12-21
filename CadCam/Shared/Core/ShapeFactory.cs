@@ -6,7 +6,7 @@ namespace SteelsCAM.CadCam
     {
         public static IDrawObject CreateShape(CommonEnums.eShape enShape, IShapeParameter shapeParam)
         {
-            IDrawObject drawObject = null;
+            IDrawObject? drawObject = null;
             switch (enShape)
             {
                 case CommonEnums.eShape.Arc:
@@ -90,6 +90,7 @@ namespace SteelsCAM.CadCam
             {
                 throw new Exception("ShapeFactory: Invalid Shape Request. Please add Shape in Factory.");
             }
+            ArgumentNullException.ThrowIfNull(shapeParam);
             shapeParam.CloneExtraPropertiesTo(drawObject.ShapeParam);
             return drawObject;
         }

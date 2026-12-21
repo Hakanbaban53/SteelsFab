@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 return;
             }
-            string string_0 = comboBox.SelectedItem as string;
+            string? string_0 = comboBox.SelectedItem as string;
             if (comboBox.Name.Equals("cbTextStyle2", StringComparison.Ordinal))
             {
                 bool flag = ListFontStyle.Any(text => text.Equals(string_0, StringComparison.Ordinal));

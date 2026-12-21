@@ -52,7 +52,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format(CustomResourceManager.GetUIMessage("RECTANGLE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("HEIGHT") + "= {4} | " + CustomResourceManager.GetUIMessage("WIDTH") + "= {5}", RectangleParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.FirstPoint, RectangleParam.EndPoint, bool0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.StartPoint, RectangleParam.FirstPoint, bool0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("RECTANGLE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("HEIGHT") + "= {4} | " + CustomResourceManager.GetUIMessage("WIDTH") + "= {5}", RectangleParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), RectangleParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.FirstPoint, RectangleParam.EndPoint, bool0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), PointHelper.Distance(RectangleParam.StartPoint, RectangleParam.FirstPoint, bool0: true).RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         public override RectangleF GetRectangle()
@@ -68,6 +68,7 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             if (CircleHelper.PointInPoint(GetCenterPoint(), point, canvas.CoOrdinateSys.GetHitWidth()))
             {
                 return true;
@@ -104,6 +105,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
@@ -205,7 +207,7 @@ namespace SteelsCAM.CadCam
 
             for (int i = 0; i < points.Length; i++)
             {
-                result.Add(new EndPointsInfo(points[i], points[(i + 1) % points.Length], CommonEnums.eShape.Line));
+                result.Add(new EndPointsInfo(points[i], points[(i + 1) % points.Length]));
             }
 
             return result;
@@ -250,6 +252,7 @@ namespace SteelsCAM.CadCam
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 UnitPoint[] points = RectangleParam.Points;
@@ -286,7 +289,7 @@ namespace SteelsCAM.CadCam
             {
                 if (snapPointSettings.PerpendicularSnapPointEnable)
                 {
-                    UnitPoint unitPoint = SnapPointHelper.smethod_2(canvas, newDrawingObject, this, mousePoint);
+                    UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
                     if (unitPoint != UnitPoint.Empty)
                     {
                         list.Add(new PerpendicularSnapPoint(this, unitPoint));

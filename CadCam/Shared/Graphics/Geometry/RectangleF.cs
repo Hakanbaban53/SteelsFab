@@ -117,7 +117,7 @@ namespace SteelsCAM.DrawingGeometry
             return new RectangleF(double0, double1, double2 - double0, double3 - double1);
         }
 
-        public bool Contains(int int0, int int1)
+        public readonly bool Contains(int int0, int int1)
         {
             return Contains(new PointF(int0, int1));
         }
@@ -129,7 +129,7 @@ namespace SteelsCAM.DrawingGeometry
             return num >= Math.Round(Left, 4) && num2 >= Math.Round(Top, 4) && num <= Math.Round(Right, 4) && num2 <= Math.Round(Bottom, 4);
         }
 
-        public bool Contains(RectangleF rectangleF0)
+        public readonly bool Contains(RectangleF rectangleF0)
         {
             return Contains(rectangleF0.Location) && Contains(PointF.Add(rectangleF0.Location, rectangleF0.Size));
         }
@@ -139,7 +139,7 @@ namespace SteelsCAM.DrawingGeometry
             return ContainsIn4Precision(rectangleF0.Location) && ContainsIn4Precision(PointF.Add(rectangleF0.Location, rectangleF0.Size));
         }
 
-        public bool ContainsIn4Precision(PointF pointF0)
+        public readonly bool ContainsIn4Precision(PointF pointF0)
         {
             return ContainsIn4Precision(pointF0.X, pointF0.Y);
         }
@@ -185,8 +185,13 @@ namespace SteelsCAM.DrawingGeometry
             return $"{{X={X},Y={Y},Width={Width},Height={Height}}}";
         }
 
-        public override bool Equals(object obj)
+        public override readonly bool Equals(object? obj)
         {
+            if (obj is null)
+            {
+                return false;
+            }
+
             return obj is RectangleF ? Equals((RectangleF)obj) : base.Equals(obj);
         }
 
@@ -254,16 +259,6 @@ namespace SteelsCAM.DrawingGeometry
             Y = Math.Round(Y, int_0);
             Height = Math.Round(Height, int_0);
             Width = Math.Round(Width, int_0);
-        }
-
-        public bool Equals(RectangleF other)
-        {
-            throw new NotImplementedException();
-        }
-
-        public static System.Drawing.RectangleF ToRectangleF(RectangleF left, RectangleF right)
-        {
-            throw new NotImplementedException();
         }
     }
 }

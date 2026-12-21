@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam.UndoRedo
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class UndoRedoBevelOffsetExtended(string string0, string string1, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, List<IDrawObject> list0, LeadPoint leadPoint0 = null) : IUndoRedoBase
+    public class UndoRedoBevelOffsetExtended(string string0, string string1, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, List<IDrawObject> list0, LeadPoint? leadPoint0 = null) : IUndoRedoBase
     {
         [ProtoMember(1)]
         private readonly string _camShapeUniqId = string0;
@@ -41,11 +41,13 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             method_4(canvas as CamCanvas);
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_0(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_1(canvas.DataModel);
         }
 
@@ -100,12 +102,12 @@ namespace SteelsCAM.CadCam.UndoRedo
             return imodel_0.DrawingObjects.Find(idrawObject_0 => idrawObject_0 is CAMShapeTool && (idrawObject_0 as CAMShapeTool).UniqueID.Equals(string_0, StringComparison.OrdinalIgnoreCase)) as CAMShapeTool;
         }
 
-        private static CloseShapeTool method_3(IModel imodel_0, string string_0, string string_1)
+        private static CloseShapeTool? method_3(IModel imodel_0, string string_0, string string_1)
         {
             CAMShapeTool cAMShapeTool = method_2(imodel_0, string_0);
             if (cAMShapeTool != null)
             {
-                CloseShapeTool result = null;
+                CloseShapeTool? result = null;
                 if (cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer.Id == string_1)
                 {
                     result = cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer;

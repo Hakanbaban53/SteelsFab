@@ -1,6 +1,6 @@
 using Avalonia.Automation;
 using Avalonia.Controls;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 
 namespace SteelsCAM.Simulator
 {

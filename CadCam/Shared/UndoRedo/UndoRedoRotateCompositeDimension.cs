@@ -32,7 +32,7 @@ namespace SteelsCAM.CadCam.UndoRedo
             _Dimensions.Add(dimensionToolV70, method_2(dimensionToolV70));
         }
 
-        public UndoRedoRotateCompositeDimension(double double0, UnitPoint unitPoint0, List<CompositeDimensionTool> list0)
+        public UndoRedoRotateCompositeDimension(double double0, UnitPoint unitPoint0, IReadOnlyList<CompositeDimensionTool> list0)
             : this(double0, unitPoint0)
         {
             foreach (CompositeDimensionTool item in list0)

@@ -36,6 +36,7 @@ namespace SteelsCAM.CadCam
         public static LineTool GetLine(LineParameter lineParameter0)
         {
             LineTool lineTool = new(lineParameter0);
+            ArgumentNullException.ThrowIfNull(lineParameter0);
             lineParameter0.CloneExtraPropertiesTo(lineTool.LineParam);
             return lineTool;
         }
@@ -43,7 +44,7 @@ namespace SteelsCAM.CadCam
         public override string GetInfoAsString()
         {
             UnitPoint centerPoint = GetCenterPoint();
-            return string.Format(CustomResourceManager.GetUIMessage("LINE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={4}  : {5} | " + CustomResourceManager.GetUIMessage("LENGTH") + "={6} | " + CustomResourceManager.GetUIMessage("ANGLE") + "={7}", LineParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), centerPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), centerPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.Length.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.Angle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("LINE") + " : " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3} | " + CustomResourceManager.GetUIMessage("CENTER_POINT") + "={4}  : {5} | " + CustomResourceManager.GetUIMessage("LENGTH") + "={6} | " + CustomResourceManager.GetUIMessage("ANGLE") + "={7}", LineParam.StartPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.StartPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.EndPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.EndPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), centerPoint.X.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), centerPoint.Y.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.Length.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture), LineParam.Angle.RoundToThreePrecision().ToString(Thread.CurrentThread.CurrentUICulture));
         }
 
         protected override IDrawObject CloneMembers()
@@ -70,6 +71,7 @@ namespace SteelsCAM.CadCam
 
         public override bool GetPointInShape(ICanvas canvas, UnitPoint point)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return LineHelper.IsPointInLine(LineParam.StartPoint, LineParam.EndPoint, point, canvas.CoOrdinateSys.GetHitWidth());
         }
 
@@ -81,6 +83,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < ShapeParam.Points.Length)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.CircleHitPoint(ShapeParam.Points[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
@@ -151,6 +154,7 @@ namespace SteelsCAM.CadCam
         {
             LXDEntity lXDEntity = new(CommonEnums.eShape.Point);
             lXDEntity.AddCordinate(ShapeParam.Points[1]);
+            ArgumentNullException.ThrowIfNull(list);
             list.Add(lXDEntity);
         }
 
@@ -161,7 +165,7 @@ namespace SteelsCAM.CadCam
 
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
-            List<EndPointsInfo> list = [new EndPointsInfo(LineParam.StartPoint, LineParam.EndPoint, ObjectType)];
+            List<EndPointsInfo> list = [new EndPointsInfo(LineParam.StartPoint, LineParam.EndPoint)];
             return list;
         }
 
@@ -177,6 +181,7 @@ namespace SteelsCAM.CadCam
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 list.Add(new VertextSnapPoint(this, LineParam.StartPoint));
@@ -192,7 +197,7 @@ namespace SteelsCAM.CadCam
                 {
                     if (snapPointSettings.PerpendicularSnapPointEnable)
                     {
-                        UnitPoint unitPoint = SnapPointHelper.smethod_2(canvas, newDrawingObject, this, mousePoint);
+                        UnitPoint unitPoint = SnapPointHelper.Smethod2(canvas, newDrawingObject, this, mousePoint);
                         if (unitPoint != UnitPoint.Empty)
                         {
                             list.Add(new PerpendicularSnapPoint(this, unitPoint));

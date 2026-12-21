@@ -33,8 +33,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public override void SetPropertyNameAndDescription(string controlName)
         {
-            string propertyName = string.Empty;
-            string propertyDescription = Resources["EnterNewSheetSize"].ToString();
+            string? propertyName = string.Empty;
+            string? propertyDescription = Resources["EnterNewSheetSize"].ToString();
             if (tbWidth.Name == controlName)
             {
                 propertyName = tbWidth.Text;

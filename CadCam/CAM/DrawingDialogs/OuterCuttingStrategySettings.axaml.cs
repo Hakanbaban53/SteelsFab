@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         {
             if (IsLoaded)
             {
-                CuttingStrategyPreview.Update(imgStretegy, inner: false, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
+                global::SteelsCAM.CadCam.CAM.DrawingDialogs.CuttingStrategyPreview.Update(imgStretegy, inner: false, strategies, directions, ActualThemeVariant == ThemeVariant.Dark);
             }
         }
 

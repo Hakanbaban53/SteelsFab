@@ -6,7 +6,7 @@ using System.Linq;
 using System.Numerics;
 using System.Xml.Linq;
 using Avalonia.Media;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using Vector = Avalonia.Vector;
 
 namespace SteelsCAM.Simulator

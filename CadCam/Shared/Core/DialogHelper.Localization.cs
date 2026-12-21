@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam
         {
             foreach (KeyValuePair<string, string> entry in LocalizedText.GetSection("Wpf." + section, CultureInfo.CurrentUICulture))
             {
-                control.Resources[entry.Key] = entry.Value.Replace("%PRODUCT%", ProductIdentity.Name);
+                control.Resources[entry.Key] = entry.Value.Replace("%PRODUCT%", ProductIdentity.Name, System.StringComparison.Ordinal);
             }
         }
 

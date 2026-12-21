@@ -10,10 +10,10 @@ namespace SteelsCAM.CadCam.Command
 {
     public class MoveOriginCommand : BaseCommand
     {
-        private List<CloseShapeTool> list_0;
+        private List<CloseShapeTool>? list_0;
 
         [field: CompilerGenerated]
-        private OriginDetails _OriginDetails
+        private OriginDetails? _OriginDetails
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -80,6 +80,14 @@ namespace SteelsCAM.CadCam.Command
                 case CommandEnums.CommandStatusExtended.Step2:
                     string_ = CurrentCanvas.GetStatusBarMessage("SELECT_REFERENCE_POINT");
                     break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             CurrentCanvas.SetStatusBarMessage(empty, string_);
         }
@@ -112,7 +120,7 @@ namespace SteelsCAM.CadCam.Command
         private List<CloseShapeTool> method_1()
         {
             List<UsedPortionTool> list = [.. CurrentCanvas.DataModel.InformerDrawingObjects.OfType<UsedPortionTool>()];
-            return RemnantHelper.smethod_37(CurrentCanvas.CanvasRect, list);
+            return RemnantHelper.Smethod37(CurrentCanvas.CanvasRect, list);
         }
 
         private bool method_2()

@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Command
         private sealed record RepairChange(IDrawObject Original, ICanvasLayer Layer, IDrawObject[] Replacement);
         private sealed record RepairPlan(RepairChange[] Changes, double MaximumDisplacement, double BeforeLength, double AfterLength);
 
-        internal Func<string, Task<bool>> ConfirmRepair { get; set; }
+        internal Func<string, Task<bool>>? ConfirmRepair { get; set; }
 
         public FixErrorCommand(double tolerance, IBusyIndicator busyIndicator)
         {
@@ -61,7 +61,7 @@ namespace SteelsCAM.CadCam.Command
             });
         }
 
-        private RepairPlan ProposeRepair(Dictionary<IDrawObject, IDrawObject> source, ICanvasLayer layer)
+        private RepairPlan? ProposeRepair(Dictionary<IDrawObject, IDrawObject> source, ICanvasLayer layer)
         {
             Dictionary<IDrawObject, List<IDrawObject>> paths = source.ToDictionary(pair => pair.Key,
                 pair => ConvertArcsToCurves(ExplodeDrawingObjects([pair.Value])));

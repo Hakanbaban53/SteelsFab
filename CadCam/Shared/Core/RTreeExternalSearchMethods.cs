@@ -9,6 +9,7 @@ namespace SteelsCAM.CadCam
         {
             try
             {
+                System.ArgumentNullException.ThrowIfNull(envelope0);
                 List<IDrawObject> list =
                 [
                     LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y1))),
@@ -63,6 +64,7 @@ namespace SteelsCAM.CadCam
         {
             try
             {
+                System.ArgumentNullException.ThrowIfNull(envelope0);
                 List<IDrawObject> list =
                 [
                     LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y1), new UnitPoint(envelope0.X2, envelope0.Y1))),

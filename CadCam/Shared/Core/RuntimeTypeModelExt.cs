@@ -6,6 +6,7 @@ namespace SteelsCAM.CadCam
     {
         public static MetaType Add<T>(this RuntimeTypeModel runtimeTypeModel0)
         {
+            System.ArgumentNullException.ThrowIfNull(runtimeTypeModel0);
             return runtimeTypeModel0.Add(typeof(T), applyDefaultBehaviour: true);
         }
     }

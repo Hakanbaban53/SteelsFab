@@ -139,6 +139,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     StartPoint.SetPoint(mousePoint.X, mousePoint.Y);
                     mousePoint = StartPoint.Point;
                     break;
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             SelectAllText(GetFocusedElement());
             return mousePoint;

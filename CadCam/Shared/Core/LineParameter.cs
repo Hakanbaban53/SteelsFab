@@ -82,6 +82,7 @@ namespace SteelsCAM.CadCam
 
         public LineParameter(LineParameter P1)
         {
+            ArgumentNullException.ThrowIfNull(P1);
             mStartPoint = P1.StartPoint;
             mEndPoint = P1.EndPoint;
             IsGenerated = P1.IsGenerated;
@@ -183,6 +184,7 @@ namespace SteelsCAM.CadCam
         public static IEnumerable<LineParameter> GetLines(IList<UnitPoint> unitPoints)
         {
             List<LineParameter> list = [];
+            ArgumentNullException.ThrowIfNull(unitPoints);
             if (unitPoints.Count < 2)
             {
                 return list;
@@ -196,6 +198,7 @@ namespace SteelsCAM.CadCam
 
         public static LineParameter NewLine(LineParameter line)
         {
+            ArgumentNullException.ThrowIfNull(line);
             return new LineParameter(new UnitPoint(line.StartPoint.XWhole, line.StartPoint.YWhole), new UnitPoint(line.EndPoint.XWhole, line.EndPoint.YWhole));
         }
     }

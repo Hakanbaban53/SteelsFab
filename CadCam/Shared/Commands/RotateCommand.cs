@@ -41,9 +41,9 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        public bool IsRotateWithMouse = bool4;
+        public bool IsRotateWithMouse { get; set; } = bool4;
         private UnitPoint unitPoint_1;
-        private EventHandler eventHandler_0;
+        private EventHandler? eventHandler_0;
 
         private double double_1;
 
@@ -61,27 +61,27 @@ namespace SteelsCAM.CadCam.Command
         {
             add
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
                     EventHandler value2 = (EventHandler)Delegate.Combine(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
             remove
             {
-                EventHandler eventHandler = eventHandler_0;
-                EventHandler eventHandler2;
+                EventHandler? eventHandler = eventHandler_0;
+                EventHandler? eventHandler2;
                 do
                 {
                     eventHandler2 = eventHandler;
-                    EventHandler value2 = (EventHandler)Delegate.Remove(eventHandler2, value);
+                    EventHandler? value2 = (EventHandler?)Delegate.Remove(eventHandler2, value);
                     eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value2, eventHandler2);
                 }
-                while ((object)eventHandler != eventHandler2);
+                while ((object?)eventHandler != eventHandler2);
             }
         }
 
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.Command
                     List<CAMShapeTool> list = [.. CurrentCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
                     if (list != null && list.Count > 0)
                     {
-                        method_15(CurrentCanvas as CamCanvas, list);
+                        Method15(CurrentCanvas as CamCanvas, list);
                     }
                     method_16(IsRotateWithMouse);
                     bool_3 = true;
@@ -174,7 +174,7 @@ namespace SteelsCAM.CadCam.Command
             if (unitPoint_3.IsNull)
             {
                 List<UnitPoint> list2 = [source.ElementAt(0).CenterOfGravityPoint];
-                for (int num = 1; num < Enumerable.Count; num++)
+                for (int num = 1; num < source.Count(); num++)
                 {
                     list2.Add(source.ElementAt(num).CenterOfGravityPoint);
                 }
@@ -199,7 +199,7 @@ namespace SteelsCAM.CadCam.Command
             if (unitPoint_3.IsNull)
             {
                 List<UnitPoint> list = [source.ElementAt(0).CenterOfGravityPoint];
-                for (int i = 1; i < Enumerable.Count; i++)
+                for (int i = 1; i < source.Count(); i++)
                 {
                     list.Add(source.ElementAt(i).CenterOfGravityPoint);
                 }
@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            CamCanvas wPFCamCanvas = CurrentCanvas as CamCanvas;
+            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
             List<CAMShapeTool> list = [.. wPFCamCanvas.DataModel.SelectedObjects.OfType<CAMShapeTool>()];
             double_1 = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationAngle;
             UnitPoint rotationReferencePoint = wPFCamCanvas.MCommandHelper.ManualNestingMovingCamShapeData.RotationReferencePoint;
@@ -249,7 +249,7 @@ namespace SteelsCAM.CadCam.Command
             for (int i = 0; i < list.Count; i++)
             {
                 CAMShapeTool camshapeTool_0 = list[i];
-                Class2090 class2090_0 = null;
+                Class2090? class2090_0 = null;
                 if (!list_0.IsNullOrEmpty())
                 {
                     class2090_0 = list_0.FirstOrDefault(@class => @class.String_0 == camshapeTool_0.UniqueID);
@@ -294,7 +294,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            Class2090 @class = null;
+            Class2090? @class = null;
             if (list_0 != null)
             {
                 @class = list_0.FirstOrDefault(class2090_0 => class2090_0.String_0 == camshapeTool_0.UniqueID);
@@ -332,7 +332,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.SetCommand(new NoneCommand());
         }
 
-        private void method_15(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_2)
+        private void Method15(CamCanvas wpfcamCanvas_0, List<CAMShapeTool> list_2)
         {
             list_0 = [];
             if (wpfcamCanvas_0 == null || list_2 == null)
@@ -347,7 +347,7 @@ namespace SteelsCAM.CadCam.Command
             using List<CAMShapeTool>.Enumerator enumerator = list_2.GetEnumerator();
             while (enumerator.MoveNext())
             {
-                Func<LeadPoint, bool> func = null;
+                Func<LeadPoint, bool>? func = null;
                 CAMShapeTool camshapeTool_0 = enumerator.Current;
                 func = leadPoint_0 => leadPoint_0.CamShape == camshapeTool_0;
                 List<LeadPoint> list = [.. toolPath.Where(func)];

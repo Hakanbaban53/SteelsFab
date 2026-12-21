@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam.Command
                 CamCanvas = (CamCanvas)CurrentCanvas;
                 if (CamCanvas.ToolPath.Count < 2)
                 {
-                    Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+                    Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
                     _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 }
                 else if (ExportHelper.IsValidToExport(CamCanvas))
@@ -81,7 +81,7 @@ namespace SteelsCAM.CadCam.Command
                     method_3(string_1, sheetInfo_0.ToolPath);
                 }
             }, bool0: true);
-            Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+            Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("FILES_SAVED"), string.Empty, MessageBoxButtons.Ok, MessageBoxIcon.Information);
         }
 
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam.Command
                     UnitPoint unitPoint = item.IsLiloPointOnShapeDifferent ? item.LiPointOnShape : item.LiloPointOnShape;
                     if (item is RemnantLeadPoint)
                     {
-                        RemnantTool remnantTool = item.DrawObjects.First() as RemnantTool;
+                        RemnantTool? remnantTool = item.DrawObjects.First() as RemnantTool;
                         List<LXDEntity> list = [];
                         method_5(list, item.LeadInPoint);
                         remnantTool.GetLXDEntity(list, unitPoint);
@@ -154,7 +154,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         if (item.LeadInObject is ArcTool)
                         {
-                            ArcTool arcTool = item.LeadInObject as ArcTool;
+                            ArcTool? arcTool = item.LeadInObject as ArcTool;
                             AddArc(list3, arcTool.ArcParam);
                         }
                     }
@@ -192,7 +192,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         if (item.LeadInObject is ArcTool && item.LeadOutObject is ArcTool)
                         {
-                            ArcTool arcTool2 = item.LeadOutObject as ArcTool;
+                            ArcTool? arcTool2 = item.LeadOutObject as ArcTool;
                             AddArc(list3, arcTool2.ArcParam);
                         }
                     }
@@ -216,8 +216,8 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (item.ShapeType == CommonEnums.eShape.Curve)
                 {
-                    LXDCordinates lXDCordinates = list.LastOrDefault();
-                    LXDCordinates lXDCordinates2 = item.CordinateList.FirstOrDefault();
+                    LXDCordinates? lXDCordinates = list.LastOrDefault();
+                    LXDCordinates? lXDCordinates2 = item.CordinateList.FirstOrDefault();
                     if (lXDCordinates.X == lXDCordinates2.X && lXDCordinates.Y == lXDCordinates2.Y && double.IsNaN(lXDCordinates.Bulge))
                     {
                         list.RemoveAt(list.Count - 1);
@@ -227,11 +227,11 @@ namespace SteelsCAM.CadCam.Command
             }
             if (!bool_4)
             {
-                streamWriter_0.WriteLine(string.Format("<Polyline2D ChannelPort=\"1\" Handle=\"{1}\"  PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
+                streamWriter_0.WriteLine(string.Format(System.Globalization.CultureInfo.CurrentCulture, "<Polyline2D ChannelPort=\"1\" Handle=\"{1}\"  PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
             }
             else
             {
-                streamWriter_0.WriteLine(string.Format("<Polyline2D ChannelPort=\"2\" Handle=\"{1}\" PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
+                streamWriter_0.WriteLine(string.Format(System.Globalization.CultureInfo.CurrentCulture, "<Polyline2D ChannelPort=\"2\" Handle=\"{1}\" PointCount=\"{0}\"><ToolCompensation/><MicroConnects/>", list.Count, int_1));
             }
             foreach (LXDCordinates item2 in list)
             {
@@ -261,7 +261,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (string.IsNullOrEmpty(string_3) && bool_4 && bevelCuttingType_0 == BevelCuttingType.Side)
             {
-                string_3 = string.Format(mDefaultBevelString, "+0", "+0");
+                string_3 = string.Format(System.Globalization.CultureInfo.CurrentCulture, mDefaultBevelString, "+0", "+0");
             }
             return string_3;
         }
@@ -279,7 +279,7 @@ namespace SteelsCAM.CadCam.Command
                     double num2 = double_1;
                     string arg = (num >= 0.0) ? ("+" + num) : ("-" + Math.Abs(num));
                     string arg2 = (num2 >= 0.0) ? ("+" + num2) : ("-" + Math.Abs(num2));
-                    result = string.Format(mDefaultBevelString, arg, arg2);
+                    result = string.Format(System.Globalization.CultureInfo.CurrentCulture, mDefaultBevelString, arg, arg2);
                 }
                 return result;
             }

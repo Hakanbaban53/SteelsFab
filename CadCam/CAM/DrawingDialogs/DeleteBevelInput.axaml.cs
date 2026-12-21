@@ -13,11 +13,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
     {
         private bool selectingScope;
 
-        internal Func<Preview, Task<ApplyMode>> SelectScope { get; set; }
-        internal string Title => (string)Resources["Title"];
+        internal Func<Preview, Task<ApplyMode>>? SelectScope { get; set; }
+        internal string Title => (string?)Resources["Title"];
         internal ApplyMode Result { get; private set; } = ApplyMode.Cancel;
         internal int RemovalType => bevelType.SelectedIndex switch { 1 => 2, 2 => 3, _ => 0 };
-        internal event Action Finished;
+        internal event Action? Finished;
 
         internal DeleteBevelInput(int removalType)
         {

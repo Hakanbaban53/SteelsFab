@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
@@ -13,28 +12,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
     [ProtoContract]
     public class CutEdgeNotCutEdgeCloseShapeLeadPoint : LeadPoint
     {
-        [CompilerGenerated]
-        private sealed class Class232
-        {
-            private sealed class Class233
-            {
-                public Class232 class232_0;
-
-                public IDrawObject idrawObject_0;
-
-                public bool method_0(IDrawObject idrawObject_1)
-                {
-                    return idrawObject_1.Id == idrawObject_0.Id;
-                }
-            }
-
-            public List<IDrawObject> list_0;
-
-            public bool method_0(IDrawObject idrawObject_0)
-            {
-                return list_0.Any(drawObject => drawObject.Id == idrawObject_0.Id);
-            }
-        }
 
         [ProtoMember(1, AsReference = true)]
         public CloseShapeTool OriginalSideCloseShape { get; set; }
@@ -71,7 +48,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
-            CloseShapeTool closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
+            CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
             bool isAllowedToValidate = newLeadPointInput0.IsAllowedToValidate;
             Type = newLeadPointInput0.BevelType;
             CamShape = targetCamShape;
@@ -95,12 +72,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             CommonEnums.eArc3PDirection eArc3PDirection_ = bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
             method_9(closeShapeTool, eArc3PDirection_);
             DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, bool_0 ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
-            CloseShapeTool closeShapeTool2 = newLeadPointInput_0.TargetShape as CloseShapeTool;
+            CloseShapeTool? closeShapeTool2 = newLeadPointInput_0.TargetShape as CloseShapeTool;
             if (closeShapeTool2.IsOuterShape)
             {
                 CloseShapeTool closeShapeTool3 = method_11(DrawObjects, closeShapeTool2.CloseShapeCuttingSequence, bool_0: true);
                 closeShapeTool3.IsOuterShape = closeShapeTool2.IsOuterShape;
-                BevelShapeHelper.smethod_8(closeShapeTool3, closeShapeTool2);
+                BevelShapeHelper.Smethod8(closeShapeTool3, closeShapeTool2);
                 DrawObjects = MergeBevelToSideWhileSideIsZero(closeShapeTool3);
             }
             if (smethod_3(closeShapeTool2))
@@ -154,7 +131,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return leadPointInput_0 is not NewLeadPointManuallyInput || closeShapeTool_0.IsPointOn((leadPointInput_0 as NewLeadPointManuallyInput).MousePoint, bool0: false);
         }
 
-        private List<CutEdgeNotCutEdgeLeadPoint> method_7(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0, bool bool_1)
+        private List<CutEdgeNotCutEdgeLeadPoint>? method_7(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0, bool bool_1)
         {
             bool isOuterShape = closeShapeTool_1.IsOuterShape;
             List<CloseShapeTool> list;
@@ -180,7 +157,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     BevelType = bevelCuttingType_0
                 };
                 NewLeadPointInput newLeadPointInput_1 = newLeadPointInput;
-                if (LeadPointFactory.smethod_38(newLeadPointInput_1, bool_0, bool_1) is CutEdgeNotCutEdgeLeadPoint item)
+                if (LeadPointFactory.Smethod38(newLeadPointInput_1, bool_0, bool_1) is CutEdgeNotCutEdgeLeadPoint item)
                 {
                     list3.Add(item);
                     continue;
@@ -190,12 +167,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list3;
         }
 
-        private static List<CloseShapeTool> method_8(CloseShapeTool closeShapeTool_0, bool bool_0)
+        private static List<CloseShapeTool>? method_8(CloseShapeTool closeShapeTool_0, bool bool_0)
         {
             if (closeShapeTool_0 != null && closeShapeTool_0.CloseShapeParam.DrawingObjects != null)
             {
-                List<IDrawObject> list_ = CutEdgeNotCutEdgeHelper.smethod_18([.. closeShapeTool_0.CloseShapeParam.DrawingObjects]);
-                Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>> tuple = CutEdgeNotCutEdgeHelper.smethod_19(list_, bool_0);
+                List<IDrawObject> list_ = CutEdgeNotCutEdgeHelper.Smethod18([.. closeShapeTool_0.CloseShapeParam.DrawingObjects]);
+                Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>> tuple = CutEdgeNotCutEdgeHelper.Smethod19(list_, bool_0);
                 if (tuple == null)
                 {
                     return null;
@@ -268,6 +245,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 if (flag2)
                 {
+                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
                     if (!(flag5 = closeShapeTool0.IsLeadPointValid(leadPoint0.LeadInPoint, leadPoint0.IsOuterLead, bool1: true)))
                     {
                         return false;
@@ -334,7 +312,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public override IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
         {
-            LeadPoint leadPoint = null;
+            LeadPoint? leadPoint = null;
             foreach (CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint in CutEdgeNotCutEdgeLeadPoints)
             {
                 if (leadPoint != null)
@@ -385,7 +363,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return base.Rotate(degree, refPoint);
         }
 
-        public static LeadPoint MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint0 = null)
+        public static LeadPoint MirrorCutEdgeNotCutEdgeCloseShapeLeadPoints(CAMShapeTool camshapeTool0, CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, Configuration configuration0, bool bool0, List<CAMShapeTool> list0, CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint0 = null)
         {
             LeadPointValidityInput leadPointValidityInput_ = LeadPointValidityInput.EnableValidationConditions();
             NewLeadPointInput newLeadPointInput = new(null, camshapeTool0, null, leadPointValidityInput_, null, configuration0)
@@ -449,9 +427,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return;
             }
+            ArgumentNullException.ThrowIfNull(camCanvas);
             ToolPath toolPath = camCanvas.ToolPath;
             int int_ = toolPath.IndexOf(this);
-            CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint = Clone() as LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
+            CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint = Clone() as LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
             CutEdgeNotCutEdgeLeadPoint leadPoint_ = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[childLeadPointIndex];
             if (deleteLeadIn)
             {
@@ -461,7 +440,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     if (DeleteLeadInLeadOutHelper.DeleteLeadIn(list, leadPoint_))
                     {
                         cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints = [.. list.Cast<CutEdgeNotCutEdgeLeadPoint>()];
-                        LeadHelper.smethod_91(camCanvas, toolPath, this, cutEdgeNotCutEdgeCloseShapeLeadPoint, int_);
+                        LeadHelper.Smethod91(camCanvas, toolPath, this, cutEdgeNotCutEdgeCloseShapeLeadPoint, int_);
                     }
                 }
                 else
@@ -471,7 +450,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else if (DeleteLeadInLeadOutHelper.DeleteLeadOut(leadPoint_))
             {
-                LeadHelper.smethod_91(camCanvas, toolPath, this, cutEdgeNotCutEdgeCloseShapeLeadPoint, int_);
+                LeadHelper.Smethod91(camCanvas, toolPath, this, cutEdgeNotCutEdgeCloseShapeLeadPoint, int_);
             }
         }
 
@@ -485,7 +464,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return method_10();
         }
 
-        private List<IDrawObject> method_10()
+        private List<IDrawObject>? method_10()
         {
             if (OriginalSideCloseShape == null)
             {
@@ -496,8 +475,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 CommonEnums.eArc3PDirection eArc3PDirection_ = (!OriginalSideCloseShape.IsOuterShape) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
                 list = ShapeHelper.ArrangeShapesInContinuousOrder(list, eArc3PDirection_, bool0: true);
-                list = CutEdgeNotCutEdgeHelper.smethod_18([.. list]);
-                Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>> tuple = CutEdgeNotCutEdgeHelper.smethod_19(list, MicroJointHelper.HasMicroJoint(list));
+                list = CutEdgeNotCutEdgeHelper.Smethod18([.. list]);
+                Tuple<List<List<IDrawObject>>, List<List<IDrawObject>>> tuple = CutEdgeNotCutEdgeHelper.Smethod19(list, MicroJointHelper.HasMicroJoint(list));
                 if (tuple == null)
                 {
                     return null;
@@ -559,7 +538,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             using List<CutEdgeNotCutEdgeLeadPoint>.Enumerator enumerator = list_1.GetEnumerator();
             while (enumerator.MoveNext())
             {
-                Predicate<LeadPoint> predicate = null;
+                Predicate<LeadPoint>? predicate = null;
                 CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0 = enumerator.Current;
                 predicate = leadPoint_0 => leadPoint_0 == cutEdgeNotCutEdgeLeadPoint_0;
                 if (!list_2.Exists(predicate) && cutEdgeNotCutEdgeLeadPoint_0.DrawObjects.Any(idrawObject_0 => list_0.Any(drawObject => drawObject.Id == idrawObject_0.Id)))

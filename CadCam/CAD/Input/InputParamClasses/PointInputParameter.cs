@@ -32,6 +32,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public PointInputParameter(PointParameter pointParam)
         {
+            System.ArgumentNullException.ThrowIfNull(pointParam);
             X = pointParam.X;
             Y = pointParam.Y;
         }
@@ -42,7 +43,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             {
                 if (item.ObjectType == CommonEnums.eShape.Point)
                 {
-                    PointParameter pointParameter = item.ShapeParam as PointParameter;
+                    PointParameter? pointParameter = item.ShapeParam as PointParameter;
                     if (ParameterHelper.IsValidValue(X))
                     {
                         pointParameter.X = X;

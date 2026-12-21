@@ -15,12 +15,12 @@ namespace SteelsCAM.CadCam
             return IntersectionHelper.CheckIntersection(rectangleF_0.Left, rectangleF_0.Top, rectangleF_0.Right, rectangleF_0.Bottom, unitPoint_0.XWhole, unitPoint_0.YWhole, unitPoint_1.XWhole, unitPoint_1.YWhole);
         }
 
-        private static bool smethod_1(RectangleF rectangleF_0, Edge edge_0)
+        private static bool Smethod1(RectangleF rectangleF_0, Edge edge_0)
         {
             return IntersectionHelper.CheckIntersection(rectangleF_0.Left, rectangleF_0.Top, rectangleF_0.Right, rectangleF_0.Bottom, edge_0.StartPoint.XWhole, edge_0.StartPoint.YWhole, edge_0.EndPoint.XWhole, edge_0.EndPoint.YWhole);
         }
 
-        private static bool smethod_2(LWBoundingBox lwboundingBox_0, Edge edge_0)
+        private static bool Smethod2(LWBoundingBox lwboundingBox_0, Edge edge_0)
         {
             return IntersectionHelper.CheckIntersection(lwboundingBox_0.Left, lwboundingBox_0.Top, lwboundingBox_0.Right, lwboundingBox_0.Bottom, edge_0.StartPoint.XWhole, edge_0.StartPoint.YWhole, edge_0.EndPoint.XWhole, edge_0.EndPoint.YWhole);
         }
@@ -28,7 +28,9 @@ namespace SteelsCAM.CadCam
         public static PolygonCollisionResult CheckCollision(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, int int0, double double0)
         {
             PolygonCollisionResult result = new(bool0: true);
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF boundingBox = closeShapeTool0.BoundingBox;
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF boundingBox2 = closeShapeTool1.BoundingBox;
             boundingBox.Inflate(double0, double0);
             boundingBox2.Inflate(double0, double0);
@@ -44,7 +46,7 @@ namespace SteelsCAM.CadCam
                 CircleParameter circleParameter = (CircleParameter)closeShapeTool0.CloseShapeParam.DrawingObjects[0].ShapeParam;
                 CircleParameter circleParameter2 = (CircleParameter)closeShapeTool1.CloseShapeParam.DrawingObjects[0].ShapeParam;
                 CollisionStatus collisionStatus_ = IntersectionHelper.CheckIntersection(closeShapeTool0.CenterOfGravityPoint, circleParameter.Radius + double0, closeShapeTool1.CenterOfGravityPoint, circleParameter2.Radius, 1.0);
-                return smethod_8(collisionStatus_, closeShapeTool0.CenterOfGravityPoint.Y, circleParameter2.Radius, closeShapeTool1.DistanceOffset.Y);
+                return Smethod8(collisionStatus_, closeShapeTool0.CenterOfGravityPoint.Y, circleParameter2.Radius, closeShapeTool1.DistanceOffset.Y);
             }
             if (closeShapeTool0.IsCircle)
             {
@@ -94,7 +96,7 @@ namespace SteelsCAM.CadCam
                     result.WillIntersect = false;
                     return result;
                 }
-                return smethod_8(collisionStatus2, closeShapeTool1.CenterOfGravityPoint.Y, circleParameter4.Radius, closeShapeTool1.DistanceOffset.Y);
+                return Smethod8(collisionStatus2, closeShapeTool1.CenterOfGravityPoint.Y, circleParameter4.Radius, closeShapeTool1.DistanceOffset.Y);
             }
             List<Edge> list = [];
             List<Edge> list2 = [];
@@ -138,7 +140,7 @@ namespace SteelsCAM.CadCam
                 {
                     for (int l = 0; l < list4.Count; l++)
                     {
-                        if (smethod_2(list3[k].LWBoundingBox, list4[l]))
+                        if (Smethod2(list3[k].LWBoundingBox, list4[l]))
                         {
                             PolygonCollisionResult result2 = LineLineIntersection(list3[k].StartPoint, list3[k].EndPoint, list4[l].StartPoint, list4[l].EndPoint, int0);
                             if (result2.IntersectionResult == CommonEnums.eIntersectionResult.IsIntersect)
@@ -199,6 +201,7 @@ namespace SteelsCAM.CadCam
                         result.IntersectionResult = CommonEnums.eIntersectionResult.IsIntersect;
                         return result;
                     }
+                case IntersectionHelper.IntersectionResult.NoIntersection:
                 default:
                     result.WillIntersect = false;
                     result.Intersect = false;
@@ -293,16 +296,18 @@ namespace SteelsCAM.CadCam
 
         public static bool IsShapeWithinHitWidth(CloseShapeTool closeShapeTool0, CloseShapeTool closeShapeTool1, double double0)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool1);
             RectangleF rectangleF_0 = closeShapeTool1.BoundingBox;
             rectangleF_0.Inflate(double0, double0);
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             RectangleF rectangleF_1 = closeShapeTool0.BoundingBox;
             rectangleF_1.Inflate(double0, double0);
-            IEnumerable<Edge> enumerable = closeShapeTool1.Edges.Where(edge_0 => smethod_1(rectangleF_1, edge_0));
-            IEnumerable<Edge> source = closeShapeTool0.Edges.Where(edge_0 => smethod_1(rectangleF_0, edge_0));
+            IEnumerable<Edge> enumerable = closeShapeTool1.Edges.Where(edge_0 => Smethod1(rectangleF_1, edge_0));
+            IEnumerable<Edge> source = closeShapeTool0.Edges.Where(edge_0 => Smethod1(rectangleF_0, edge_0));
             foreach (Edge item in enumerable)
             {
                 RectangleF rectangleF_2 = ScreenUtils.GetRectInflated(item.StartPoint, item.EndPoint, double0);
-                IEnumerable<Edge> enumerable2 = source.Where(edge_0 => smethod_1(rectangleF_2, edge_0));
+                IEnumerable<Edge> enumerable2 = source.Where(edge_0 => Smethod1(rectangleF_2, edge_0));
                 foreach (Edge item2 in enumerable2)
                 {
                     if (!(LineHelper.FindDistanceBetweenSegments(item.StartPoint, item.EndPoint, item2.StartPoint, item2.EndPoint) >= double0))
@@ -334,12 +339,14 @@ namespace SteelsCAM.CadCam
                 case CollisionStatus.IntersectionStatus.IsInside:
                     result.IntersectionResult = CommonEnums.eIntersectionResult.IsInSide;
                     break;
+                default:
+                    break;
             }
             result.MinimumTranslationVector = new Vector2(0f, (float)collisionStatus_0.CollisionRemovalDistanceY);
             return result;
         }
 
-        private static PolygonCollisionResult smethod_8(CollisionStatus collisionStatus_0, double double_0, double double_1, double double_2)
+        private static PolygonCollisionResult Smethod8(CollisionStatus collisionStatus_0, double double_0, double double_1, double double_2)
         {
             PolygonCollisionResult result = new(bool0: true)
             {
@@ -358,6 +365,8 @@ namespace SteelsCAM.CadCam
                     break;
                 case CollisionStatus.IntersectionStatus.IsInside:
                     result.IntersectionResult = CommonEnums.eIntersectionResult.IsInSide;
+                    break;
+                default:
                     break;
             }
             result.MinimumTranslationVector = new Vector2(0f, (float)(double_0 + collisionStatus_0.CollisionRemovalDistanceY - double_1 - double_2));

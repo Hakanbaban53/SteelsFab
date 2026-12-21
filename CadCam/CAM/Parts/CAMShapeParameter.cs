@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam
         {
             CAMShapeParameter cloneParameter = new()
             {
-                ClosedShapeOuterLayer = ClosedShapeOuterLayer.Clone() as CloseShapeTool
+                ClosedShapeOuterLayer = (CloseShapeTool)ClosedShapeOuterLayer.Clone()
             };
             if (ConnectionDataContainer.IsNullOrEmpty())
             {
@@ -146,6 +146,9 @@ namespace SteelsCAM.CadCam
                 case BevelCuttingType.Bottom:
                     closeShapeTool_0.SetBottomBevelCloseShape(closeShapeTool);
                     break;
+                case BevelCuttingType.Side:
+                default:
+                    break;
             }
             method_1(closeShapeTool_0, closeShapeTool, bevelCuttingType_0);
         }
@@ -159,7 +162,7 @@ namespace SteelsCAM.CadCam
             }
             foreach (CloseShapeTool closeShape in closeShapes)
             {
-                list.Add(closeShape.Clone() as CloseShapeTool);
+                list.Add((CloseShapeTool)closeShape.Clone());
             }
             return list;
         }

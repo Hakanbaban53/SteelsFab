@@ -78,11 +78,13 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static bool IsPointInsideCircle(CircleParameter circle, UnitPoint testPoint)
         {
+            ArgumentNullException.ThrowIfNull(circle);
             return IsPointInsideCircle(circle.CenterPoint, circle.Radius, testPoint);
         }
 
         public static bool IsPointInsideCircle(CircleParameter circle, ref double testPointX, ref double testPointY)
         {
+            ArgumentNullException.ThrowIfNull(circle);
             double num = PointHelper.Distance(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole, testPointX, testPointY);
             return num < circle.Radius;
         }
@@ -237,7 +239,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     };
                     ArcTool arc = ArcTool.GetArc(arcParameter);
                     arc.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.smethod_83(circleTool0, arc);
+                    ShapeHelper.Smethod83(circleTool0, arc);
                     list.Add(arc);
                     num2 += num;
                     double_ = num2 + num;
@@ -274,7 +276,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     };
                     CurveTool curve = CurveTool.GetCurve(curveParameter);
                     curve.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.smethod_83(circleTool0, curve);
+                    ShapeHelper.Smethod83(circleTool0, curve);
                     list.Add(curve);
                     num2 = (num2 + num) % 360.0;
                     num3 = (num3 + num) % 360.0;
@@ -311,7 +313,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     };
                     CurveTool curve = CurveTool.GetCurve(curveParameter);
                     curve.BevelOperationMode = circleTool0.BevelOperationMode;
-                    ShapeHelper.smethod_83(circleTool0, curve);
+                    ShapeHelper.Smethod83(circleTool0, curve);
                     list.Add(curve);
                     num2 = (num2 + num) % 360.0;
                     num3 = (num3 + num) % 360.0;
@@ -324,6 +326,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static UnitPoint[] GetPolylinePoints(CircleTool circleTool0, int int0)
         {
+            ArgumentNullException.ThrowIfNull(circleTool0);
             return SampleCircle(circleTool0.CircleParam.CenterPoint, circleTool0.CircleParam.Radius, int0);
         }
     }

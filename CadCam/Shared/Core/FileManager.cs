@@ -78,16 +78,16 @@ namespace SteelsCAM.CadCam
                 switch (item)
                 {
                     case CommonEnums.FileExtension.DXF:
-                        dictionary.Add(item, string.Format("DXF Files {0} (*{0})", ".DXF"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "DXF Files {0} (*{0})", ".DXF"));
                         break;
                     case CommonEnums.FileExtension.ESSI:
-                        dictionary.Add(item, string.Format("ESSI Files {0} (*{0})", ".MPG"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "ESSI Files {0} (*{0})", ".MPG"));
                         break;
                     case CommonEnums.FileExtension.ESSIPDF:
-                        dictionary.Add(item, string.Format("ESSI & PDF Files {0} (*{0})", ".MPG"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "ESSI & PDF Files {0} (*{0})", ".MPG"));
                         break;
                     case CommonEnums.FileExtension.PDF:
-                        dictionary.Add(item, string.Format("PDF Files {0} (*{0})", ".PDF"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "PDF Files {0} (*{0})", ".PDF"));
                         break;
                     case CommonEnums.FileExtension.XPS:
                         dictionary.Add(item, "XPS (*.xps)");
@@ -102,25 +102,25 @@ namespace SteelsCAM.CadCam
                         dictionary.Add(item, Localization.LocalizedText.Get("Program.AjanCam"));
                         break;
                     case CommonEnums.FileExtension.EXCEL:
-                        dictionary.Add(item, string.Format("Excel Files {0} (*{0})", ".XLSX"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "Excel Files {0} (*{0})", ".XLSX"));
                         break;
                     case CommonEnums.FileExtension.CCA:
-                        dictionary.Add(item, string.Format("Nested Files {0} (*{0})", ".NEST"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "Nested Files {0} (*{0})", ".NEST"));
                         break;
                     case CommonEnums.FileExtension.CAM:
-                        dictionary.Add(item, string.Format("CAM Files {0} (*{0})", ".CCM"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "CAM Files {0} (*{0})", ".CCM"));
                         break;
                     case CommonEnums.FileExtension.IMAGE:
                         dictionary.Add(item, "IMAGE Files (*.jpg|*.gif|*.png|*.bmp))");
                         break;
                     case CommonEnums.FileExtension.PIPE:
-                        dictionary.Add(item, string.Format("Pipe Files {0} (*{0})", ".PIPE"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "Pipe Files {0} (*{0})", ".PIPE"));
                         break;
                     case CommonEnums.FileExtension.NC:
                         dictionary.Add(item, Localization.LocalizedText.Get("Program.AjanNc"));
                         break;
                     case CommonEnums.FileExtension.LXD:
-                        dictionary.Add(item, string.Format("LXD Files {0} (*{0})", ".LXD"));
+                        dictionary.Add(item, string.Format(System.Globalization.CultureInfo.CurrentCulture, "LXD Files {0} (*{0})", ".LXD"));
                         break;
                     case CommonEnums.FileExtension.LegacyCca:
                         dictionary.Add(item, Localization.LocalizedText.Get("Messages.CAD_CAM_FILE_FILTER").Split('|', 2)[0].Trim());
@@ -130,6 +130,8 @@ namespace SteelsCAM.CadCam
                         break;
                     case CommonEnums.FileExtension.LogoImage:
                         dictionary.Add(item, "*.jpeg, *.png, *.jpg, *.gif");
+                        break;
+                    default:
                         break;
                 }
             }
@@ -168,7 +170,7 @@ namespace SteelsCAM.CadCam
             {
                 return string.Empty;
             }
-            int num = string0.LastIndexOf('.');
+            int num = string0.LastIndexOf('.', StringComparison.Ordinal);
             return num < 0 ? string.Empty : string0[num..];
         }
 
@@ -209,6 +211,7 @@ namespace SteelsCAM.CadCam
 
         public static string SelectFile(params CommonEnums.FileExtension[] types)
         {
+            ArgumentNullException.ThrowIfNull(types);
             if (types.Length == 0)
             {
                 return null;
@@ -227,6 +230,7 @@ namespace SteelsCAM.CadCam
         public static string SelectSaveFile(Window owner, string title, string initialDirectory, string fileName,
             params CommonEnums.FileExtension[] types)
         {
+            ArgumentNullException.ThrowIfNull(types);
             if (types.Length == 0)
             {
                 return null;
@@ -257,10 +261,10 @@ namespace SteelsCAM.CadCam
         {
             return fileExtension0 is not CommonEnums.FileExtension.ESSIPDF and not CommonEnums.FileExtension.ESSI and not CommonEnums.FileExtension.PDF and not CommonEnums.FileExtension.NC
                 ? string.Empty
-                : smethod_1(configuration0.PdfExportSettings.FileNamePrefix, configuration0.PdfExportSettings.FileCounter);
+                : Smethod1(configuration0.PdfExportSettings.FileNamePrefix, configuration0.PdfExportSettings.FileCounter);
         }
 
-        private static string smethod_1(string string_0, int int_0)
+        private static string Smethod1(string string_0, int int_0)
         {
             return $"{string_0.Trim()}{int_0 + 1}".Trim();
         }

@@ -8,9 +8,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     internal partial class CamShapeError : UserControl
     {
-        internal string Title => (string)Resources["Title"];
+        internal string Title => (string?)Resources["Title"];
         internal bool EditInCad { get; private set; }
-        internal event Action Finished;
+        internal event Action? Finished;
 
         public CamShapeError()
         {

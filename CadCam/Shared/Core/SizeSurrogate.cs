@@ -28,6 +28,7 @@ namespace SteelsCAM.CadCam
 
         public static implicit operator SizeF(SizeSurrogate sizeSurrogate_0)
         {
+            System.ArgumentNullException.ThrowIfNull(sizeSurrogate_0);
             string[] array = sizeSurrogate_0.SizeString.Split(':');
             string s = array[0].Replace(',', '.');
             string s2 = array[1].Replace(',', '.');

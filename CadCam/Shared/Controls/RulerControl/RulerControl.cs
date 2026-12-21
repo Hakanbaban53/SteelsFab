@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam.Controls.RulerControl
 
             double pointer = horizontal ? canvas.MousePoint.X : canvas.MousePoint.Y;
             double position = origin + ((horizontal ? pointer : -pointer) * layout.Scale);
-            Rect band = RulerTracking.GetBand(outline.Bounds, orientation, origin, position);
+            Rect band = global::SteelsCAM.CadCam.Shared.Controls.RulerControl.RulerTracking.GetBand(outline.Bounds, orientation, origin, position);
             if (band.Width <= 0 || band.Height <= 0)
             {
                 return;

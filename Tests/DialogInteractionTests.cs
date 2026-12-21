@@ -69,7 +69,7 @@ namespace SteelsCAM.Tests
     }
 
     [CollectionDefinition(nameof(DialogInteractionTests), DisableParallelization = true)]
-    internal sealed class DialogInteractionTestCollection;
+    public sealed class DialogInteractionTestCollection;
 
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DialogInteractionTests
@@ -1756,7 +1756,7 @@ namespace SteelsCAM.Tests
                     canvas.DataModel.AddObject(existing);
                     bool addedParts = false;
 
-                    Assert.False(new ESSIImportExport().Open(path, ref canvas, ref addedParts));
+                    Assert.False(ESSIImportExport.Open(path, ref canvas, ref addedParts));
                     Assert.Contains(existing, canvas.DataModel.ActiveLayer.Objects);
                     Assert.False(addedParts);
                     return true;
@@ -2110,7 +2110,7 @@ namespace SteelsCAM.Tests
                         _ = ready.TrySetResult();
                     }
                 };
-                preview.Finished += () => workspace.Children.Remove(preview);
+                preview.Finished += (_, _) => workspace.Children.Remove(preview);
                 window.Show();
                 try
                 {

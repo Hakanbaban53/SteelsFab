@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam.Rendering
             }
         }
 
-        private static AvaloniaBitmap RenderViewport(CanvasRenderTarget target, RectangleF viewport,
+        private static AvaloniaBitmap? RenderViewport(CanvasRenderTarget target, RectangleF viewport,
             Action<DrawingContext, DisplayColors, float> draw)
         {
             float scale = target.Transform.M11;
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.Rendering
                 return null;
             }
 
-            Avalonia.Media.Imaging.RenderTargetBitmap bitmap = null;
+            Avalonia.Media.Imaging.RenderTargetBitmap? bitmap = null;
             try
             {
                 PixelSize size = new(checked((int)viewport.Width), checked((int)viewport.Height));

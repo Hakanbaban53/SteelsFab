@@ -130,6 +130,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                         }
                         break;
                     }
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
         }
 
@@ -175,6 +182,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                     ReferencePoint.SetPoint(mousePoint.X, mousePoint.Y);
                     mousePoint = ReferencePoint.Point;
                     break;
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
+                    break;
             }
             SelectAllText(GetFocusedElement());
             return mousePoint;
@@ -204,6 +218,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
                     method_0(true);
                     EnableDisableControls(false, txtReferencePointX, txtReferencePointY);
                     SetFocus(txtLength);
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.OperationFailed:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
         }

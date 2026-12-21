@@ -32,6 +32,7 @@ namespace SteelsCAM.CadCam
 
         public ErrorParameter(List<IDrawObject> shapesToDraw, List<IDrawObject> shapesToCheck)
         {
+            ArgumentNullException.ThrowIfNull(shapesToDraw);
             shapesToDraw.ForEach(p =>
             {
                 p.IsSelected = false;

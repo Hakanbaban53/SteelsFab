@@ -56,6 +56,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public override void UpdateOriginalObjects(List<IDrawObject> shapesToUpdate)
         {
+            System.ArgumentNullException.ThrowIfNull(shapesToUpdate);
             if (shapesToUpdate.Count > 1)
             {
                 return;
@@ -64,7 +65,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
             {
                 if (item.ObjectType == CommonEnums.eShape.Spline)
                 {
-                    SplineParameter splineParameter = item.ShapeParam as SplineParameter;
+                    SplineParameter? splineParameter = item.ShapeParam as SplineParameter;
                     splineParameter.Points = SplineInputParamActual.Points;
                     item.ShapeParam = splineParameter;
                     item.UpdateInRTree();

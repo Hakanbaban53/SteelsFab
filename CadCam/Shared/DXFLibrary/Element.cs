@@ -19,7 +19,7 @@ namespace DXFLibrary
 
         internal string string_0;
 
-        public bool IsVariable;
+        public bool IsVariable { get; set; }
 
         [field: CompilerGenerated]
         public string LayerName
@@ -60,7 +60,7 @@ namespace DXFLibrary
 
         internal Element method_3(int int_0)
         {
-            return (Element)elements[int_0];
+            return (Element?)elements[int_0];
         }
 
         internal int method_4()
@@ -136,11 +136,9 @@ namespace DXFLibrary
             {
                 return data2.data.GetType().ToString() == "System.Int16";
             }
-            if (data2.code is (>= 90 and <= 99) or 1071)
-            {
-                return data2.data.GetType().ToString() == "System.Int32";
-            }
-            return data2.code is (>= 10 and <= 59) or (>= 110 and <= 149) or (>= 210 and <= 239) or (>= 1010 and <= 1059)
+            return data2.code is (>= 90 and <= 99) or 1071
+                ? data2.data.GetType().ToString() == "System.Int32"
+                : data2.code is (>= 10 and <= 59) or (>= 110 and <= 149) or (>= 210 and <= 239) or (>= 1010 and <= 1059)
                 ? data2.data.GetType().ToString() is "System.Double" or "System.Single"
                 : data2.code is not 100 and not 102 and not 105 and not 999 and (< 300 or > 369) and (< 390 or > 399) and (< 410 or > 419)
                 ? data2.code is (>= 0 and <= 9) or (>= 1000 and <= 1009) && data2.data.GetType().ToString() == "System.String"

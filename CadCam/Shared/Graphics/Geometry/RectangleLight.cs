@@ -133,6 +133,8 @@ namespace SteelsCAM.DrawingGeometry
 
         public static RectangleLight Union(RectangleLight rectangleLight0, RectangleLight rectangleLight1)
         {
+            ArgumentNullException.ThrowIfNull(rectangleLight0);
+            ArgumentNullException.ThrowIfNull(rectangleLight1);
             double double_ = Math.Min(rectangleLight0.Left, rectangleLight1.Left);
             double double_2 = Math.Max(rectangleLight0.Right, rectangleLight1.Right);
             double double_3 = Math.Min(rectangleLight0.Top, rectangleLight1.Top);
@@ -140,8 +142,9 @@ namespace SteelsCAM.DrawingGeometry
             return FromLTRB(double_, double_3, double_2, double_4);
         }
 
-        public static RectangleLight UnionAll(List<RectangleLight> list0)
+        public static RectangleLight UnionAll(IReadOnlyList<RectangleLight> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             if (list0.Count == 0)
             {
                 return Zero;

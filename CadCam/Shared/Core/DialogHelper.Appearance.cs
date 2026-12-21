@@ -14,14 +14,14 @@ namespace SteelsCAM.CadCam
 {
     public static partial class DialogHelper
     {
-        public static void ApplyDialogResources(Window window, string section = null)
+        public static void ApplyDialogResources(Window window, string? section = null)
         {
             if (section != null)
             {
                 ApplyLocalizedResources(window, section);
             }
 
-            void ApplyTheme(object sender, EventArgs args)
+            void ApplyTheme(object? sender, EventArgs args)
             {
                 window.RequestedThemeVariant = AppTheme.IsDark ? ThemeVariant.Dark : ThemeVariant.Light;
                 ApplyThemeResources(window);
@@ -36,7 +36,7 @@ namespace SteelsCAM.CadCam
             AppTheme.ApplyResources(control);
         }
 
-        internal static CommonEnums.MessageBoxResult ShowMessage(Window owner, string text, string title = null,
+        internal static CommonEnums.MessageBoxResult ShowMessage(Window owner, string text, string? title = null,
             CommonEnums.MessageBoxButtons buttons = CommonEnums.MessageBoxButtons.Ok,
             CommonEnums.MessageBoxIcon icon = CommonEnums.MessageBoxIcon.None, bool noIsCancel = false)
         {
@@ -86,12 +86,12 @@ namespace SteelsCAM.CadCam
             }
 
             DispatcherFrame frame = new();
-            void EndFrameOnClose(object sender, EventArgs e)
+            void EndFrameOnClose(object? sender, EventArgs e)
             {
                 frame.Continue = false;
             }
 
-            void EndFrameOnHide(object sender, AvaloniaPropertyChangedEventArgs e)
+            void EndFrameOnHide(object? sender, AvaloniaPropertyChangedEventArgs e)
             {
                 if (e.Property == Visual.IsVisibleProperty && !dialog.IsVisible)
                 {
@@ -141,7 +141,7 @@ namespace SteelsCAM.CadCam
 
         internal static void FitToWorkingArea(Window owner, Window dialog)
         {
-            Screen screen = (owner?.Screens.ScreenFromWindow(owner))
+            Screen? screen = (owner?.Screens.ScreenFromWindow(owner))
                 ?? dialog.Screens.Primary ?? dialog.Screens.All.FirstOrDefault();
             if (screen == null)
             {

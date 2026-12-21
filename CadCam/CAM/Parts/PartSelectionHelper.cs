@@ -16,11 +16,11 @@ namespace SteelsCAM.CadCam
         {
             if (icommand0 != null && IsCommandEligible(icommand0))
             {
-                smethod_1(selectionMode0, icommand0);
+                Smethod1(selectionMode0, icommand0);
             }
         }
 
-        private static void smethod_1(CommonEnums.SelectionMode selectionMode_0, ICommand icommand_0)
+        private static void Smethod1(CommonEnums.SelectionMode selectionMode_0, ICommand icommand_0)
         {
             if (icommand_0 is CutEdgeNotCutEdgeCommand)
             {
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public static void HandleRectangleSelectionWithEdges(List<IDrawObject> list0, RectangleF rectangleF0, ref List<IDrawObject> list1)
+        public static void HandleRectangleSelectionWithEdges(IReadOnlyList<IDrawObject> list0, RectangleF rectangleF0, ref List<IDrawObject> list1)
         {
             for (int i = 0; i < list0.Count; i++)
             {

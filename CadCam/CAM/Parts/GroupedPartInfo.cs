@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
                     _ = item.Key.DependentParts.Add(this);
                 }
             }
-            List<CAMShapeTool> list = new CCAImportExport().OpenCamShapes(string0);
+            List<CAMShapeTool> list = CCAImportExport.OpenCamShapes(string0);
             if (list != null)
             {
                 Parts = [.. list.Cast<IDrawObject>()];
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.CAM.Parts
 
         public override object Clone()
         {
-            GroupedPartInfo groupedPartInfo = base.Clone() as GroupedPartInfo;
+            GroupedPartInfo? groupedPartInfo = base.Clone() as GroupedPartInfo;
             groupedPartInfo.Parts = [];
             groupedPartInfo.Parts.AddRange(Parts);
             return groupedPartInfo;

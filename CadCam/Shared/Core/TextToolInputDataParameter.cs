@@ -158,7 +158,7 @@ namespace SteelsCAM.CadCam
         {
             foreach (IDrawObject item in shapesToUpdate)
             {
-                TextParameter textParameter = item.ShapeParam as TextParameter;
+                TextParameter? textParameter = item.ShapeParam as TextParameter;
                 if (!IsVector)
                 {
                     if (!string.IsNullOrEmpty(Text) && !Text.Equals("*VARIES*", StringComparison.Ordinal))
@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam
                     UnitPoint unitPoint_ = new(item.GetBoundingRect().Location);
                     if (iCurrentCanvas != null)
                     {
-                        CommonCanvas wPFCommonCanvas = iCurrentCanvas as CommonCanvas;
+                        CommonCanvas? wPFCommonCanvas = iCurrentCanvas as CommonCanvas;
                         bool isCommandBunchStarted;
                         if (!(isCommandBunchStarted = wPFCommonCanvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted))
                         {
@@ -228,7 +228,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static VectorTextParam method_0(TextToolInputDataParameter textToolInputDataParameter_0)
+        private static VectorTextParam? method_0(TextToolInputDataParameter textToolInputDataParameter_0)
         {
             if (textToolInputDataParameter_0 == null)
             {

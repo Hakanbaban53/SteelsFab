@@ -42,13 +42,15 @@ namespace SteelsCAM.CadCam.Command
                         break;
                     case CommonEnums.eApplicationMode.PipeCad:
                         break;
+                    default:
+                        break;
                 }
             }
         }
 
         private void method_0()
         {
-            CadCanvas wPFCadCanvas = CurrentCanvas as CadCanvas;
+            CadCanvas? wPFCadCanvas = CurrentCanvas as CadCanvas;
             string text = Path.GetExtension(wPFCadCanvas.FileName).ToUpperInvariant();
             if (text == ".DXF")
             {

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam.CAMHelper;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 
@@ -10,27 +8,6 @@ namespace SteelsCAM.CadCam
 {
     public static class CopyAsArrayHelper
     {
-        [CompilerGenerated]
-        private sealed class Class1497
-        {
-            private sealed class Class1498
-            {
-
-                public CloseShapeTool closeShapeTool_0;
-
-                public bool method_0(CloseShapeTool closeShapeTool_1)
-                {
-                    return closeShapeTool_0.CompareContour(closeShapeTool_1) == ContourRelation.Disjoint;
-                }
-            }
-
-            public List<CloseShapeTool> list_0;
-
-            public bool method_0(CloseShapeTool closeShapeTool_0)
-            {
-                return list_0.All(closeShapeTool => closeShapeTool_0.CompareContour(closeShapeTool) == ContourRelation.Disjoint);
-            }
-        }
 
         private static void smethod_0(CloseShapeTool closeShapeTool_0, UnitPoint unitPoint_0)
         {
@@ -39,12 +16,12 @@ namespace SteelsCAM.CadCam
             closeShapeTool_0.BottomBevelCloseShape?.UpdateMeasurementsAndLocation();
         }
 
-        private static bool smethod_1(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1)
+        private static bool Smethod1(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1)
         {
             return ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray(list_0, list_1);
         }
 
-        public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action action0 = null)
+        public static SizeF GetSizeForCopyAsArray(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action? action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
@@ -101,7 +78,7 @@ namespace SteelsCAM.CadCam
                         smethod_0(closeShapeTool_0, unitPoint_1);
                     });
                     rectangleF.Y -= num2;
-                    if (smethod_1(list, list2))
+                    if (Smethod1(list, list2))
                     {
                         smethod_4(list, list2, verticalScanDistance, bool_0);
                         flag = true;
@@ -127,7 +104,7 @@ namespace SteelsCAM.CadCam
                 action0?.Invoke();
                 ref UnitPoint reference3 = ref unitPoint_2;
                 reference3 = new UnitPoint(0.0, num3 * num5);
-                List<CAMShapeTool> list7 = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.Clone() as CAMShapeTool)];
+                List<CAMShapeTool> list7 = [.. ienumerable0.Select(camshapeTool_0 => (CAMShapeTool)camshapeTool_0.Clone())];
                 list7.ForEach(camshapeTool_0 =>
                 {
                     smethod_0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_2);
@@ -195,7 +172,7 @@ namespace SteelsCAM.CadCam
                         smethod_0(closeShapeTool_0, unitPoint_4);
                     });
                     rectangleF2.Y -= num7;
-                    if (smethod_1(list5, list8))
+                    if (Smethod1(list5, list8))
                     {
                         smethod_4(list5, list8, verticalScanDistance, bool_0);
                         flag = true;
@@ -215,7 +192,7 @@ namespace SteelsCAM.CadCam
             return new SizeF(num8, num3);
         }
 
-        public static SizeF GetSizeForCopyAsArrayCommand(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action action0 = null)
+        public static SizeF GetSizeForCopyAsArrayCommand(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action? action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
@@ -277,7 +254,7 @@ namespace SteelsCAM.CadCam
                         smethod_0(closeShapeTool_0, unitPoint_1);
                     });
                     rectangleF.Y -= num2;
-                    if (smethod_1(list, list2))
+                    if (Smethod1(list, list2))
                     {
                         smethod_4(list, list2, verticalScanDistance, bool_0);
                         flag = true;
@@ -365,7 +342,7 @@ namespace SteelsCAM.CadCam
                         smethod_0(closeShapeTool_0, unitPoint_4);
                     });
                     rectangleF2.Y -= num7;
-                    if (smethod_1(list6, list3))
+                    if (Smethod1(list6, list3))
                     {
                         smethod_4(list6, list3, verticalScanDistance, bool_0);
                         flag = true;
@@ -387,7 +364,7 @@ namespace SteelsCAM.CadCam
             return new SizeF(num8, num3);
         }
 
-        public static SizeF GetSizeForCopyAsArraySingleRow(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action action0 = null)
+        public static SizeF GetSizeForCopyAsArraySingleRow(IEnumerable<CAMShapeTool> ienumerable0, RectangleF rectangleF0, Action? action0 = null)
         {
             Configuration configuration = Configuration.GetConfiguration();
             double verticalScanDistance = configuration.VerticalScanDistance;
@@ -444,7 +421,7 @@ namespace SteelsCAM.CadCam
                         smethod_0(closeShapeTool_0, unitPoint_1);
                     });
                     rectangleF.Y -= num2;
-                    if (smethod_1(list, list2))
+                    if (Smethod1(list, list2))
                     {
                         smethod_4(list, list2, verticalScanDistance, bool_0);
                         flag = true;
@@ -470,7 +447,7 @@ namespace SteelsCAM.CadCam
                 action0?.Invoke();
                 ref UnitPoint reference3 = ref unitPoint_2;
                 reference3 = new UnitPoint(0.0, num3 * num5);
-                List<CAMShapeTool> list7 = [.. ienumerable0.Select(camshapeTool_0 => camshapeTool_0.Clone() as CAMShapeTool)];
+                List<CAMShapeTool> list7 = [.. ienumerable0.Select(camshapeTool_0 => (CAMShapeTool)camshapeTool_0.Clone())];
                 list7.ForEach(camshapeTool_0 =>
                 {
                     smethod_0(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_2);
@@ -540,7 +517,7 @@ namespace SteelsCAM.CadCam
                         smethod_0(closeShapeTool_0, unitPoint_4);
                     });
                     rectangleF2.Y -= num7;
-                    if (smethod_1(list5, list8))
+                    if (Smethod1(list5, list8))
                     {
                         smethod_4(list5, list8, verticalScanDistance, bool_0);
                         flag = true;
@@ -564,7 +541,7 @@ namespace SteelsCAM.CadCam
 
         private static void smethod_4(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1, double double_0, bool bool_0)
         {
-            double num = smethod_5(list_0, list_1, double_0);
+            double num = Smethod5(list_0, list_1, double_0);
             if (bool_0)
             {
                 List<CloseShapeTool> list_2 = [.. from closeShapeTool_0 in list_0
@@ -577,17 +554,17 @@ namespace SteelsCAM.CadCam
                 {
                     smethod_6(list, num, double_0);
                 }
-                num = smethod_5(list_0, list, double_0);
+                num = Smethod5(list_0, list, double_0);
                 if (num > 0.0)
                 {
                     smethod_6(list_1, num, double_0);
                 }
-                num = smethod_5(list_2, list_1, double_0);
+                num = Smethod5(list_2, list_1, double_0);
                 if (num > 0.0)
                 {
                     smethod_6(list, num, double_0);
                 }
-                num = smethod_5(list_2, list, double_0);
+                num = Smethod5(list_2, list, double_0);
                 if (num > 0.0)
                 {
                     smethod_6(list_1, num, double_0);
@@ -595,7 +572,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private static double smethod_5(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1, double double_0)
+        private static double Smethod5(List<CloseShapeTool> list_0, List<CloseShapeTool> list_1, double double_0)
         {
             double num = 0.0;
             for (int i = 0; i < list_1.Count; i++)

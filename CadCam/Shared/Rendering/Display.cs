@@ -1,37 +1,17 @@
 using RectangleF = System.Drawing.RectangleF;
 using System;
 using System.Collections.Generic;
+using System.Numerics;
+using Avalonia;
+using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using SteelsCAM.CadCam.ShapeHelpers;
 using static SteelsCAM.CadCam.CanvasContour;
-using AvMedia = Avalonia.Media;
-using Avalonia.Media;
-using Avalonia;
-using System.Numerics;
 
 namespace SteelsCAM.CadCam.Rendering
 {
     public static class Display
     {
-        private static volatile Display display_0;
-
-        private static readonly object object_0 = new();
-
-
-        public static Display Instance
-        {
-            get
-            {
-                if (display_0 == null)
-                {
-                    lock (object_0)
-                    {
-                        display_0 ??= new Display();
-                    }
-                }
-                return display_0;
-            }
-        }
-
         public static void DrawLine(CanvasRenderTarget target, IBrush brush, IDashStyle style, float width, UnitPoint start, UnitPoint end)
         {
             DrawStroke(target, brush, style, width, new LineGeometry(ToContourPoint(start), ToContourPoint(end)));
@@ -115,15 +95,10 @@ namespace SteelsCAM.CadCam.Rendering
             target.DrawSnapPoint(type, point.X, point.Y);
         }
 
-        public static void DrawImage(CanvasRenderTarget target, AvMedia.Imaging.Bitmap bitmap, RectangleF rectangle, float opacity)
+        public static void DrawImage(CanvasRenderTarget target, Bitmap bitmap, RectangleF rectangle, float opacity)
         {
+            ArgumentNullException.ThrowIfNull(target);
             target.DrawBitmap(bitmap, rectangle, opacity);
-        }
-
-        public static void DrawRectangle(CanvasRenderTarget target, float x, float y, float width, float height, IBrush brush, float strokeWidth)
-        {
-            RectangleGeometry geometry = new(new Rect(x, y, width, height));
-            DrawStroke(target, brush, null, strokeWidth, geometry);
         }
 
         internal static void DrawCamSheet(CanvasRenderTarget target, RectangleF sheet, List<UsedPortionTool> usedPortions, float strokeWidth)
@@ -166,7 +141,7 @@ namespace SteelsCAM.CadCam.Rendering
 
                         void AddContour(CloseShapeTool shape)
                         {
-                            CanvasContour contour = PrepareContour(shape.GetCloseShapeDrawingObjectsToRender());
+                            CanvasContour? contour = PrepareContour(shape.GetCloseShapeDrawingObjectsToRender());
                             if (contour != null)
                             {
                                 group.Children.Add(contour.CreateGeometry());

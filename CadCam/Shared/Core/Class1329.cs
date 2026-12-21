@@ -5,7 +5,7 @@ using SteelsCAM.CadCam;
 
 internal class Class1329
 {
-    internal static List<Class1335> smethod_0(List<CloseShapeTool> list_0)
+    internal static List<Class1335>? smethod_0(List<CloseShapeTool> list_0)
     {
         if (list_0 != null && list_0.Count != 0)
         {
@@ -23,12 +23,12 @@ internal class Class1329
         return null;
     }
 
-    internal static List<CloseShapeTool> smethod_1(List<Class1335> list_0)
+    internal static List<CloseShapeTool>? Smethod1(List<Class1335> list_0)
     {
         return list_0?.Select(class1335_0 => class1335_0.CloseShapeTool_0).ToList();
     }
 
-    internal static List<Class1335> smethod_2(CloseShapeTool closeShapeTool_0, List<Class1335> list_0)
+    internal static List<Class1335>? smethod_2(CloseShapeTool closeShapeTool_0, List<Class1335> list_0)
     {
         return list_0.FirstOrDefault(class1335_0 => class1335_0.CloseShapeTool_0 == closeShapeTool_0)?.List_0;
     }
@@ -54,7 +54,7 @@ internal class Class1329
                 {
                     list2 = smethod_3(list2);
                 }
-                smethod_5(list2, list_0);
+                Smethod5(list2, list_0);
                 list2.ForEach(class1335_0.List_0.Add);
             }
         }
@@ -79,19 +79,19 @@ internal class Class1329
         return list;
     }
 
-    private static void smethod_5(List<Class1335> list_0, List<Class1335> list_1)
+    private static void Smethod5(List<Class1335> list_0, List<Class1335> list_1)
     {
         foreach (Class1335 class1335_0 in list_0)
         {
             if (class1335_0.List_0 != null && class1335_0.List_0.Count > 0)
             {
-                smethod_5(class1335_0.List_0, list_1);
+                Smethod5(class1335_0.List_0, list_1);
             }
             _ = list_1.Remove(list_1.FirstOrDefault(@class => @class.CloseShapeTool_0 == class1335_0.CloseShapeTool_0));
         }
     }
 
-    private static List<Class1335> smethod_6(List<CloseShapeTool> list_0)
+    private static List<Class1335>? smethod_6(List<CloseShapeTool> list_0)
     {
         if (list_0 != null && list_0.Count != 0)
         {

@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         [ProtoMember(2, AsReference = true)]
         private readonly ICanvasLayer _CanvasLayer;
 
-        public UndoRedoRemoveImage(ICanvasLayer icanvasLayer0, List<IDrawObject> list0)
+        public UndoRedoRemoveImage(ICanvasLayer icanvasLayer0, IReadOnlyList<IDrawObject> list0)
         {
             _CanvasLayer = icanvasLayer0;
             _ImageTools = [.. list0];
@@ -28,11 +28,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_0(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_1(canvas.DataModel);
         }
 

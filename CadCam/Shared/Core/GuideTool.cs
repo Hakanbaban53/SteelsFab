@@ -37,6 +37,7 @@ namespace SteelsCAM.CadCam
 
         public static bool IsExistOnCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.eShape eShape0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             return wpfcommonCanvas0.DataModel.TemporaryLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.ObjectType == eShape0) != null;
         }
 
@@ -65,7 +66,7 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new GuideTool(GuideParam.CloneParameter() as GuideParameter)
+            return new GuideTool((GuideParameter)GuideParam.CloneParameter())
             {
                 mGuideType = mGuideType
             };
@@ -97,6 +98,7 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
 
+                ArgumentNullException.ThrowIfNull(target);
                 target.DrawAvaloniaLayer(CanvasOperationPaths.IncludeStrokeBounds(null, geometry, strokeWidth), context =>
                 {
                     context.DrawGeometry(null, pen, geometry);
@@ -206,6 +208,7 @@ namespace SteelsCAM.CadCam
 
         public static void RemoveGuideFromCanvas(CommonCanvas wpfcommonCanvas0, CommonEnums.eShape eShape0)
         {
+            ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
             wpfcommonCanvas0.DataModel.TemporaryLayer.GuideObjects.Where(idrawObject_0 => idrawObject_0.ObjectType == eShape0 || idrawObject_0 is GuideLineTool).ToList().ForEach(wpfcommonCanvas0.DataModel.TemporaryLayer.DeleteGuideObject);
         }
 
@@ -213,6 +216,7 @@ namespace SteelsCAM.CadCam
         {
             if (guideTool0 != null)
             {
+                ArgumentNullException.ThrowIfNull(wpfcommonCanvas0);
                 wpfcommonCanvas0.DataModel.TemporaryLayer.DeleteGuideObject(guideTool0);
             }
         }
@@ -230,6 +234,8 @@ namespace SteelsCAM.CadCam
                     break;
                 case CommonEnums.GuideType.CommonCutLeadDirectionGuide:
                     result = CommonEnums.eShape.CommonCutLeadDirectionGuide;
+                    break;
+                default:
                     break;
             }
             return result;

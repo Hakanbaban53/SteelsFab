@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Avalonia;
-using SteelsCAM.CadCam.Scene3D;
+using SteelsCAM.CadCam.Shared.Graphics.Scene3D;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
 
@@ -67,7 +67,7 @@ namespace SteelsCAM.Tests
         private static SceneMesh CreateSurface(List<Point> outer, List<List<Point>> holes, double zValue)
         {
             Surface3DHelper.Surface3DHelperData data = new(outer, holes, zValue);
-            return new Surface3DHelper().CreateSurface(data);
+            return Surface3DHelper.CreateSurface(data);
         }
 
         private static List<Point> Square(double x, double y, double size)

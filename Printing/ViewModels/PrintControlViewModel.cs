@@ -10,30 +10,37 @@ using SteelsCAM.Printing.Utils;
 
 namespace SteelsCAM.Printing.ViewModels
 {
+    /// <summary>Paginates an Avalonia drawing for print preview and submission.</summary>
     public sealed class PrintControlViewModel : APrintControlViewModel
     {
         private bool _fitToPaper;
-        private string _scaleRatio;
+        private string _scaleRatio = "1";
         private double _scale;
 
-        public Drawing Drawing { get; init; }
+        /// <summary>Gets the drawing to paginate and print.</summary>
+        public required Drawing Drawing { get; init; }
         internal Rect DrawingBounds { get; init; }
 
+        /// <summary>Gets the command that scales the drawing to fit one sheet.</summary>
         public ICommand ApplyFitToPaperCommand { get; }
+        /// <summary>Gets the command that applies the entered scale ratio.</summary>
         public ICommand ApplyFitToScaleRatioCommand { get; }
 
+        /// <summary>Gets or sets the displayed print scale as a decimal or a colon-separated ratio.</summary>
         public string ScaleRatio
         {
             get => _scaleRatio;
             set => SetProperty(ref _scaleRatio, value);
         }
 
+        /// <summary>Initializes the scale commands for the supplied view.</summary>
         public PrintControlViewModel(PrintControlView view) : base(view)
         {
             ApplyFitToPaperCommand = new DelegateCommand(async () => await UpdatePreviewAsync(() => _fitToPaper = true).ConfigureAwait(false));
             ApplyFitToScaleRatioCommand = new DelegateCommand(ExecuteFitToScaleRatio);
         }
 
+        /// <inheritdoc/>
         protected override void ResetScale()
         {
             _fitToPaper = false;
@@ -41,14 +48,15 @@ namespace SteelsCAM.Printing.ViewModels
             ScaleRatio = "1";
         }
 
+        /// <inheritdoc/>
         protected override void ReloadPreview()
         {
-            if (CurrentPaper == null || Drawing == null)
+            if (CurrentPaper is not { } paper)
             {
                 return;
             }
 
-            Size printSize = GetPrintSize(CurrentPaper, PageOrientation);
+            Size printSize = GetPrintSize(paper, PageOrientation);
             Thickness margin = PrinterMargins;
             Rect bounds = DrawingBounds;
             double scale = _scale;
@@ -67,15 +75,18 @@ namespace SteelsCAM.Printing.ViewModels
                 ApproaxNumberOfPages = paginator.PageCount;
                 DisplayPagePreviewsAll(paginator, Drawing);
             }
-            catch (Exception)
+            catch (Exception error) when (error is ArgumentException or OverflowException)
             {
                 ApproaxNumberOfPages = 0;
                 ClearPagePreviews();
             }
         }
 
+        /// <summary>Gets the paper size in the requested orientation.</summary>
         public static Size GetPrintSize(PrintPaper paper, PageOrientation orientation)
         {
+            ArgumentNullException.ThrowIfNull(paper);
+
             return orientation == PageOrientation.Landscape
                 ? new Size(paper.PortraitSize.Height, paper.PortraitSize.Width)
                 : paper.PortraitSize;
@@ -96,10 +107,11 @@ namespace SteelsCAM.Printing.ViewModels
             }).ConfigureAwait(false);
         }
 
-        public static bool TryParseScale(string input, CultureInfo culture, out double scale)
+        /// <summary>Parses a positive finite print scale using the supplied culture.</summary>
+        public static bool TryParseScale(string? input, CultureInfo culture, out double scale)
         {
             scale = 0.0;
-            string[] terms = input?.Split(':');
+            string[]? terms = input?.Split(':');
             if (terms == null || terms.Length > 2 || !double.TryParse(terms[0], NumberStyles.Float, culture, out double numerator))
             {
                 return false;

@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam
 {
     [Serializable]
     [ProtoContract(SkipConstructor = true)]
-    public class ImageTool : IDrawObject
+    public sealed class ImageTool : IDrawObject, IDisposable
     {
         public ImageParameter ImageParameter => (ImageParameter)ShapeParam;
 
@@ -37,6 +37,11 @@ namespace SteelsCAM.CadCam
             return new ImageTool(imageParameter0);
         }
 
+        public void Dispose()
+        {
+            ImageParameter.Dispose();
+        }
+
         public override List<EndPointsInfo> GetEndPointsInfo()
         {
             UnitPoint[] points = ImageParameter?.Points ?? [];
@@ -48,7 +53,7 @@ namespace SteelsCAM.CadCam
             List<EndPointsInfo> endpoints = [];
             for (int index = 0; index < points.Length; index++)
             {
-                endpoints.Add(new EndPointsInfo(points[index], points[(index + 1) % points.Length], ObjectType));
+                endpoints.Add(new EndPointsInfo(points[index], points[(index + 1) % points.Length]));
             }
 
             return endpoints;
@@ -61,7 +66,7 @@ namespace SteelsCAM.CadCam
 
         protected override IDrawObject CloneMembers()
         {
-            return new ImageTool(ImageParameter.CloneParameter() as ImageParameter);
+            return new ImageTool((ImageParameter)ImageParameter.CloneParameter());
         }
 
         public override CommonEnums.eDrawObjectMouseDown GetMouseDownDrawingStatus()
@@ -81,7 +86,7 @@ namespace SteelsCAM.CadCam
 
         public override string GetInfoAsString()
         {
-            return string.Format("{0}: {1}={2} | {3}={4} | {5}={6} | {7}={8}%", CustomResourceManager.GetUIMessage("IMAGE"), CustomResourceManager.GetUIMessage("NAME"), ImageParameter.FileName, CustomResourceManager.GetUIMessage("HEIGHT"), ImageParameter.FixedBoundingRectangle.Height, CustomResourceManager.GetUIMessage("WIDTH"), ImageParameter.FixedBoundingRectangle.Width, CustomResourceManager.GetUIMessage("TRANSPARENCY"), ImageParameter.Opacity.ToPercentage(2));
+            return string.Format(System.Globalization.CultureInfo.CurrentCulture, "{0}: {1}={2} | {3}={4} | {5}={6} | {7}={8}%", CustomResourceManager.GetUIMessage("IMAGE"), CustomResourceManager.GetUIMessage("NAME"), ImageParameter.FileName, CustomResourceManager.GetUIMessage("HEIGHT"), ImageParameter.FixedBoundingRectangle.Height, CustomResourceManager.GetUIMessage("WIDTH"), ImageParameter.FixedBoundingRectangle.Width, CustomResourceManager.GetUIMessage("TRANSPARENCY"), ImageParameter.Opacity.ToPercentage(2));
         }
 
         public override RectangleF GetRectangle()
@@ -219,7 +224,7 @@ namespace SteelsCAM.CadCam
             ImageParameter.CommitOpacity();
         }
 
-        internal void DrawRaster(DrawingContext context, IPen outline = null, bool rotate = true)
+        internal void DrawRaster(DrawingContext context, IPen? outline = null, bool rotate = true)
         {
             if (GetRaster(rotate) is not { } raster)
             {
@@ -238,7 +243,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal Drawing RecordRaster()
+        internal Drawing? RecordRaster()
         {
             return GetRaster(rotate: true) is not { Fill: not null } raster
                 ? null

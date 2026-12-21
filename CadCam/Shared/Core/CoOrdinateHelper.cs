@@ -9,11 +9,7 @@ namespace SteelsCAM.CadCam
     {
         private double double_0 = 1.0;
 
-        private PointF pointF_0;
-
         private RectangleF rectangleF_0;
-
-        private PointF pointF_1;
 
         private RectangleF rectangleF_1;
 
@@ -123,8 +119,6 @@ namespace SteelsCAM.CadCam
         {
             double_0 = 1.0;
             ZoomingFactorInPercentage = 100;
-            pointF_0 = new PointF(0.0, 0.0);
-            pointF_1 = new PointF(0.0, 0.0);
         }
 
         public double ToUnitX(double double2)

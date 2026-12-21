@@ -27,7 +27,7 @@ namespace SteelsCAM.Desktop
         private Task ShowPrintPreview(PrintControlView preview)
         {
             preview.Classes.Add("touch");
-            return ShowWorkspaceDialog(preview, PrintControlView.PreviewLabel, handler => preview.Finished += handler,
+            return ShowWorkspaceDialog(preview, PrintControlView.PreviewLabel, handler => preview.Finished += (_, _) => handler(),
                 focus: null, width: 760, canDismiss: () => preview.CanDismiss);
         }
 

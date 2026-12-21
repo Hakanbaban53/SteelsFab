@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam
             foreach (CamGeometry shape in shapes)
             {
                 CAMShapeTool part = shape.CamShape;
-                IBrush fill = part.IsShadowShape || shape.CloseShape == null ? null : CamGeometry.PartBrush(palette,
+                IBrush? fill = part.IsShadowShape || shape.CloseShape == null ? null : CamGeometry.PartBrush(palette,
                     part.IsSelected ? drawingCanvas.ConfigurationSettings.SelectedObjectColor.ToString() : part.DrawingFillColor);
                 shape.DrawOutline(context, colors, strokeWidth, fill);
             }

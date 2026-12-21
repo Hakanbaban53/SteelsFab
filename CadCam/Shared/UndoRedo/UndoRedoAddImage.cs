@@ -20,11 +20,13 @@ namespace SteelsCAM.CadCam.UndoRedo
 
         public bool DoUndo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             return method_1(canvas.DataModel);
         }
 
         public bool DoRedo(ICanvas canvas)
         {
+            ArgumentNullException.ThrowIfNull(canvas);
             if (method_2(canvas.DataModel))
             {
                 _ImageTools.Clear();
@@ -40,7 +42,7 @@ namespace SteelsCAM.CadCam.UndoRedo
                 _ImageTools.Clear();
                 _ImageToolIds.ForEach(string_0 =>
                 {
-                    IDrawObject drawObject = _CanvasLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(string_0, StringComparison.Ordinal));
+                    IDrawObject? drawObject = _CanvasLayer.Objects.FirstOrDefault(idrawObject_0 => idrawObject_0.Id.Equals(string_0, StringComparison.Ordinal));
                     if (drawObject != null)
                     {
                         _ImageTools.Add(drawObject);

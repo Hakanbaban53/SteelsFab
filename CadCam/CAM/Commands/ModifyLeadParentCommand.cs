@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private CommonEnums.ApplyOperationMode mApplyOperationMode
+        private CommonEnums.ApplyOperationMode MApplyOperationMode
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam.Command
         public ModifyLeadParentCommand(CommonEnums.ApplyOperationMode applyOperationMode1)
         {
             CaptureSnapPoint = true;
-            mApplyOperationMode = applyOperationMode1;
+            MApplyOperationMode = applyOperationMode1;
         }
 
         public override async void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
@@ -53,6 +53,11 @@ namespace SteelsCAM.CadCam.Command
                     {
                         RunningCommand.Execute(mousePoint, CommandEnums.CommandSenderType.MouseMove);
                     }
+                    break;
+                case CommandEnums.CommandSenderType.None:
+                case CommandEnums.CommandSenderType.MouseUp:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                default:
                     break;
             }
             if (CaptureSnapPoint)
@@ -79,12 +84,12 @@ namespace SteelsCAM.CadCam.Command
 
         public void SetOperationMode(CommonEnums.ApplyOperationMode applyOperationMode1)
         {
-            mApplyOperationMode = applyOperationMode1;
+            MApplyOperationMode = applyOperationMode1;
         }
 
         public CommonEnums.ApplyOperationMode GetOperationMode()
         {
-            return mApplyOperationMode;
+            return MApplyOperationMode;
         }
 
         internal async Task<bool> ModifyLeadViaInputDialog(UnitPoint point)
@@ -107,7 +112,7 @@ namespace SteelsCAM.CadCam.Command
 
         private ModifyLeadOnCanvasCommand CreateLeadEditor()
         {
-            return new(mApplyOperationMode)
+            return new(MApplyOperationMode)
             {
                 CurrentCanvas = CurrentCanvas,
                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1,
@@ -141,11 +146,11 @@ namespace SteelsCAM.CadCam.Command
                 RunningCommand = pending;
                 return;
             }
-            if (ShapeFinder.smethod_1(point, canvas) != null)
+            if (ShapeFinder.Smethod1(point, canvas) != null)
             {
                 LeadHelper.InitializeLeadValidationParameters(canvas);
                 canvas.SetDrawingShape(CommonEnums.eShape.LeadInLeadOut);
-                MoveLeadCommand move = new(mApplyOperationMode) { CurrentCanvas = canvas };
+                MoveLeadCommand move = new(MApplyOperationMode) { CurrentCanvas = canvas };
                 await move.MoveAt(point).ConfigureAwait(false);
             }
         }

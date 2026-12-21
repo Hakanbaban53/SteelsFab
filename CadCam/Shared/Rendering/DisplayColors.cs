@@ -60,6 +60,7 @@ namespace SteelsCAM.CadCam.Rendering
         {
             brushes.Clear();
             UsesScreenColors = screen;
+            ArgumentNullException.ThrowIfNull(configuration0);
             Color configuredBackground = configuration0.BackgroundColor;
             BackgroundColor = screen ? CanvasTheme.Background(configuredBackground, AppTheme.IsDark) : configuredBackground;
             SheetColor = screen ? CanvasTheme.Sheet(BackgroundColor) : BackgroundColor;
@@ -138,7 +139,7 @@ namespace SteelsCAM.CadCam.Rendering
             return UsesScreenColors ? CanvasTheme.Ink(configured, BackgroundColor) : configured;
         }
 
-        internal IBrush GetStrokeCasing(Color stroke)
+        internal IBrush? GetStrokeCasing(Color stroke)
         {
             return !UsesScreenColors || stroke.A < byte.MaxValue
                 ? null
@@ -147,7 +148,7 @@ namespace SteelsCAM.CadCam.Rendering
 
         internal IBrush GetBrush(Color color)
         {
-            if (!brushes.TryGetValue(color, out IBrush brush))
+            if (!brushes.TryGetValue(color, out IBrush? brush))
             {
                 brushes.Add(color, brush = new ImmutableSolidColorBrush(color));
             }

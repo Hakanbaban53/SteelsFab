@@ -9,7 +9,7 @@ namespace SteelsCAM.CadCam
     public class StockManager
     {
         [XmlIgnore]
-        private static StockManager stockManager_0;
+        private static StockManager? stockManager_0;
         [XmlIgnore]
         public static bool IsStable = true;
 
@@ -78,8 +78,8 @@ namespace SteelsCAM.CadCam
         {
             if (SelectedSheetInfo != null)
             {
-                StockUsedSheetInfo stockUsedSheetInfo = SelectedSheetInfo as StockUsedSheetInfo;
-                StockSheetInfo stockSheetInfo = null;
+                StockUsedSheetInfo? stockUsedSheetInfo = SelectedSheetInfo as StockUsedSheetInfo;
+                StockSheetInfo? stockSheetInfo = null;
                 if (stockUsedSheetInfo == null)
                 {
                     stockSheetInfo = SelectedSheetInfo;
@@ -142,9 +142,10 @@ namespace SteelsCAM.CadCam
 
         public void UpdateSheetInfo(List<SheetInfo> list1)
         {
+            System.ArgumentNullException.ThrowIfNull(list1);
             list1.ForEach(sheetInfo_0 =>
             {
-                StockSheetInfo stockSheetInfo = StockSheetInfos.Find(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
+                StockSheetInfo? stockSheetInfo = StockSheetInfos.Find(stockSheetInfo_0 => stockSheetInfo_0.StockSheetInfoId == sheetInfo_0.StockSheetId);
                 if (stockSheetInfo != null)
                 {
                     stockSheetInfo.Quantity -= sheetInfo_0.ReplicationCount;

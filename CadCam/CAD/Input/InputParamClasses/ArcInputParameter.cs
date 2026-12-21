@@ -168,6 +168,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public ArcInputParameter(ArcParameter arcParam)
         {
+            System.ArgumentNullException.ThrowIfNull(arcParam);
             Direction = arcParam.Direction;
             _Radius = arcParam.Radius;
             mStartAngle = arcParam.StartAngle;
@@ -185,6 +186,7 @@ namespace SteelsCAM.CadCam.DrawingHelperForms.InputParamClasses
 
         public ArcInputParameter(ArcInputParameter arcParam)
         {
+            System.ArgumentNullException.ThrowIfNull(arcParam);
             Direction = arcParam.Direction;
             _Radius = arcParam.Radius;
             mStartAngle = arcParam.StartAngle;

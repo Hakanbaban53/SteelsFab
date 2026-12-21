@@ -120,7 +120,7 @@ namespace DXFLibrary
             _ = method_5(new Data(230, double8));
         }
 
-        public SpLine(double double5, List<float> list2, List<PointF> list3, string string3, List<float> weights = null)
+        public SpLine(double double5, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, List<float>? weights = null)
             : base(CommonEnums.eDXFSections.SPLINE.ToString(), string3)
         {
             dataAcceptanceList.AddRange(new int[21]

@@ -39,6 +39,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         protected override void OnKeyDown(KeyEventArgs e)
         {
             base.OnKeyDown(e);
+            ArgumentNullException.ThrowIfNull(e);
             if (e.Key == Key.Escape)
             {
                 e.Handled = true;

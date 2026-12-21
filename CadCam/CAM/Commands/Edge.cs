@@ -91,6 +91,7 @@ namespace SteelsCAM.CadCam.Command
         {
             Id = Guid.NewGuid().ToString();
             IsAdded = false;
+            ArgumentNullException.ThrowIfNull(idrawObject1);
             BoundingRectangle = idrawObject1.GetBoundingRect();
             DrawObject = idrawObject1;
         }

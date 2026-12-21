@@ -209,7 +209,7 @@ namespace SteelsCAM.CadCam
         }
 
         internal static void DrawCamPart(DrawingContext context, CAMShapeTool part, IPen pen, bool fillCamParts,
-            DisplayColors operationColors = null, IBrush fillOverride = null)
+            DisplayColors? operationColors = null, IBrush? fillOverride = null)
         {
             DrawCamPart(context.DrawGeometry, part, pen, fillCamParts, operationColors, fillOverride, retainFigures: false);
         }
@@ -227,7 +227,7 @@ namespace SteelsCAM.CadCam
                 }
                 else
                 {
-                    IBrush fill = fillCamParts ? fillOverride ?? CamGeometry.PartBrush([], part.DrawingFillColor) : null;
+                    IBrush? fill = fillCamParts ? fillOverride ?? CamGeometry.PartBrush([], part.DrawingFillColor) : null;
                     DrawGeometry(drawGeometry, part, fill, pen, retainFigures);
                 }
             }
@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static RenderTargetBitmap RenderSheetPreview(SheetInfo sheet, Size viewport, Vector dpi,
+        internal static RenderTargetBitmap? RenderSheetPreview(SheetInfo sheet, Size viewport, Vector dpi,
             Configuration settings, bool rotated = false)
         {
             if (sheet == null || viewport.Width <= 0 || viewport.Height <= 0)
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam
 
             DisplayColors colors = new(settings, screen: true);
             float strokeWidth = 1f / scale;
-            IEnumerable<IDrawObject> objects = sheet.ActiveLayer?.Objects;
+            IEnumerable<IDrawObject>? objects = sheet.ActiveLayer?.Objects;
             List<UsedPortionTool> usedPortions = [.. (sheet.InformerLayer?.Objects ?? []).OfType<UsedPortionTool>()
                 .Concat((objects ?? []).OfType<UsedPortionTool>()).Distinct()];
             Matrix transform = Matrix.CreateTranslation(-bounds.Center.X, -bounds.Center.Y) * Matrix.CreateScale(scale, scale);
@@ -352,7 +352,7 @@ namespace SteelsCAM.CadCam
                     Point position = CanvasContour.ToContourPoint(sheet.OriginPoint).Transform(transform);
                     using DrawingContext.PushedState offset = context.PushTransform(Matrix.CreateTranslation(position.X, position.Y));
                     IBrush brush = colors.GetBrush(colors.OriginPointColor);
-                    context.DrawGeometry(brush, new Pen(brush), CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
+                    context.DrawGeometry(brush, new Pen(brush), global::SteelsCAM.CadCam.Shared.Core.CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
                 }
                 return bitmap;
             }
@@ -363,7 +363,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static RenderTargetBitmap RenderPreview(List<IDrawObject> objects, int width, int height,
+        internal static RenderTargetBitmap? RenderPreview(List<IDrawObject> objects, int width, int height,
             CancellationToken cancellationToken = default, bool screen = false, bool operationColors = false,
             bool fillCamParts = true, int padding = 0)
         {
@@ -372,7 +372,7 @@ namespace SteelsCAM.CadCam
                 return null;
             }
 
-            RenderTargetBitmap bitmap = null;
+            RenderTargetBitmap? bitmap = null;
             try
             {
                 RectangleF bounds = RectangleHelper.GetFullBoundingRectangle(objects);

@@ -55,6 +55,9 @@ namespace SteelsCAM.CadCam.Command
                     case CommandEnums.CommandSenderType.MouseUp:
                     case CommandEnums.CommandSenderType.MouseDownRight:
                         break;
+                    case CommandEnums.CommandSenderType.None:
+                    default:
+                        break;
                 }
             }
         }
@@ -86,6 +89,13 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 case CommandEnums.CommandStatusExtended.Step2:
                     string_ = CurrentCanvas.GetStatusBarMessage("SELECT_MIRROR_LINE_SECOND_POINT");
+                    break;
+                case CommandEnums.CommandStatusExtended.None:
+                case CommandEnums.CommandStatusExtended.Select:
+                case CommandEnums.CommandStatusExtended.EditProperty:
+                case CommandEnums.CommandStatusExtended.Step3:
+                case CommandEnums.CommandStatusExtended.Step4:
+                default:
                     break;
             }
             CurrentCanvas.SetStatusBarMessage(statusBarMessage, string_);

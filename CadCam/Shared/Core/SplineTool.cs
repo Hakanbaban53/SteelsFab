@@ -47,6 +47,7 @@ namespace SteelsCAM.CadCam
                 }
                 if (SplineParam.ControlPoints.Count >= 4)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, this);
                 }
             }
@@ -57,7 +58,7 @@ namespace SteelsCAM.CadCam
             List<EndPointsInfo> list = [];
             for (int i = 0; i < SplineParam.ControlPoints.Count - 1; i++)
             {
-                list.Add(new EndPointsInfo(SplineParam.ControlPoints[i], SplineParam.ControlPoints[i + 1], CommonEnums.eShape.Line));
+                list.Add(new EndPointsInfo(SplineParam.ControlPoints[i], SplineParam.ControlPoints[i + 1]));
             }
             return list;
         }
@@ -86,8 +87,8 @@ namespace SteelsCAM.CadCam
             return SplineParam.ControlPoints.Count == 0
                 ? CustomResourceManager.GetUIMessage("Spline")
                 : SplineParam.ControlPoints.Count < 4
-                ? string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision())
-                : string.Format(CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("ControlPoints") + " : " + CustomResourceManager.GetUIMessage("First") + "={2} : {3} " + CustomResourceManager.GetUIMessage("Last") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={6} : {7}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints[1].X.RoundToThreePrecision(), SplineParam.ControlPoints[1].Y.RoundToThreePrecision(), SplineParam.ControlPoints[^2].X.RoundToThreePrecision(), SplineParam.ControlPoints[^2].Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision());
+                ? string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={2} : {3}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision())
+                : string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomResourceManager.GetUIMessage("Spline") + ": " + CustomResourceManager.GetUIMessage("START_POINT") + "={0} : {1} | " + CustomResourceManager.GetUIMessage("ControlPoints") + " : " + CustomResourceManager.GetUIMessage("First") + "={2} : {3} " + CustomResourceManager.GetUIMessage("Last") + "={4} : {5} | " + CustomResourceManager.GetUIMessage("END_POINT") + "={6} : {7}", SplineParam.ControlPoints.First().X.RoundToThreePrecision(), SplineParam.ControlPoints.First().Y.RoundToThreePrecision(), SplineParam.ControlPoints[1].X.RoundToThreePrecision(), SplineParam.ControlPoints[1].Y.RoundToThreePrecision(), SplineParam.ControlPoints[^2].X.RoundToThreePrecision(), SplineParam.ControlPoints[^2].Y.RoundToThreePrecision(), SplineParam.ControlPoints.Last().X.RoundToThreePrecision(), SplineParam.ControlPoints.Last().Y.RoundToThreePrecision());
         }
 
         public override RectangleF GetRectangle()
@@ -107,6 +108,7 @@ namespace SteelsCAM.CadCam
             {
                 for (int i = 0; i < SplineParam.Points.Length - 1; i++)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (LineHelper.IsPointInLine(SplineParam.Points[i], SplineParam.Points[i + 1], point, canvas.CoOrdinateSys.GetHitWidth()))
                     {
                         flag = true;
@@ -136,6 +138,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < SplineParam.ControlPoints.Count)
                 {
+                    ArgumentNullException.ThrowIfNull(canvas);
                     if (CircleHelper.CircleHitPoint(SplineParam.ControlPoints[num], canvas.CoOrdinateSys.GetHitWidth(), pointToCheck))
                     {
                         break;
@@ -241,6 +244,7 @@ namespace SteelsCAM.CadCam
         public static List<IDrawObject> GetLines(UnitPoint[] unitPoint0)
         {
             List<IDrawObject> list = [];
+            ArgumentNullException.ThrowIfNull(unitPoint0);
             if (unitPoint0.Length < 2)
             {
                 return list;
@@ -285,6 +289,7 @@ namespace SteelsCAM.CadCam
         protected override List<ISnapPoint> CalculateSnapPoints(CommonEnums.SnapPointMode snapPointMode, ICanvas canvas, SnapPointSettings snapPointSettings, UnitPoint mousePoint, IDrawObject newDrawingObject)
         {
             List<ISnapPoint> list = [];
+            ArgumentNullException.ThrowIfNull(snapPointSettings);
             if (snapPointSettings.VertexSnapPointEnable)
             {
                 if (snapPointMode == CommonEnums.SnapPointMode.NonCalculative)

@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.Command
                 camCanvas = (CamCanvas)CurrentCanvas;
                 if (camCanvas.ToolPath.Count < 2)
                 {
-                    Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+                    Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
                     _ = DialogHelper.ShowMessage(parentWindow, CommonFunction.GetUIMessage("GENERATE_TOOLPATH_BEFORE_EXPORT_FILE"), CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                 }
                 else if (ExportHelper.IsValidToExport(camCanvas))
@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam.Command
             camCanvas.DataModel.RemoveSelectedObjects();
             CamCanvas.SetFitToScreen();
             string name = camCanvas.SelectedPanel.Name;
-            Func<int, string> func_ = null;
+            Func<int, string>? func_ = null;
             if (!pdfExportSettings.IsAddNumberCounterForFileName)
             {
                 func_ = method_1;
@@ -131,7 +131,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 flag = ReportHelper.CreateSheetReport(name, text, camCanvas, list_, pdfExportSettings, configuration.ExcelExportSettings, ExportToExcel, func_);
             }
-            Avalonia.Controls.Window parentWindow = CurrentCanvas.GetOwnerWindow();
+            Avalonia.Controls.Window? parentWindow = CurrentCanvas.GetOwnerWindow();
             if (flag)
             {
                 Configuration.Save(configuration);

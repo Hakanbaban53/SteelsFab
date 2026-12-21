@@ -282,6 +282,7 @@ namespace SteelsCAM.CadCam
 
         public MTextParameter(MTextParameter source)
         {
+            ArgumentNullException.ThrowIfNull(source);
             Points = source.Points;
             MidPoint12 = source.MidPoint12;
             MidPoint23 = source.MidPoint23;
@@ -299,10 +300,10 @@ namespace SteelsCAM.CadCam
 
         // These fields are read only by the old binary drawing importer.
         [OptionalField]
-        private LegacyDrawingFont mFont;
+        private LegacyDrawingFont? mFont;
 
         [OptionalField]
-        private readonly CadFontStyle mFontStyle;
+        private readonly CadFontStyle mFontStyle = CadFontStyle.Regular;
 
         [ProtoAfterDeserialization]
         [OnDeserialized]

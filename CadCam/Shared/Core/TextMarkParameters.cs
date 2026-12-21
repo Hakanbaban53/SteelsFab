@@ -89,7 +89,7 @@ namespace SteelsCAM.CadCam
                     cloneShapes.Add(closeShapeTool_0.CloneWithSameId());
                 }
             });
-            RemnantTextInputParam textInputParameter = TextInputParameter == null
+            RemnantTextInputParam? textInputParameter = TextInputParameter == null
                 ? null
                 : new RemnantTextInputParam
                 {

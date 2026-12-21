@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            if (ExportData.TryGetValue(entity, out EntityData data) && data.DefinitionPoint is Vector3 point)
+            if (ExportData.TryGetValue(entity, out EntityData? data) && data.DefinitionPoint is Vector3 point)
             {
                 Vector2 position = new(point.X, point.Y);
                 switch (entity)
@@ -57,9 +57,9 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        internal static string GetDxfComment(EntityObject entity)
+        internal static string? GetDxfComment(EntityObject entity)
         {
-            return ExportData.TryGetValue(entity, out EntityData data) ? data.Comment : null;
+            return ExportData.TryGetValue(entity, out EntityData? data) ? data.Comment : null;
         }
 
         internal static void SetDxfStep(this Dimension dimension, int step, Vector3 point)
@@ -142,7 +142,7 @@ namespace SteelsCAM.CadCam
                     record.Comment = FormattableString.Invariant(
                         $"Step1:{points[0].X:R},{points[0].Y:R}|Step2:{points[1].X:R},{points[1].Y:R}|Step3:{points[2].X:R},{points[2].Y:R}");
                 }
-                if (!string.IsNullOrEmpty(entity.Handle) && ExportData.TryGetValue(entity, out EntityData data))
+                if (!string.IsNullOrEmpty(entity.Handle) && ExportData.TryGetValue(entity, out EntityData? data))
                 {
                     records[entity.Handle] = data;
                 }
@@ -190,8 +190,8 @@ namespace SteelsCAM.CadCam
             Encoding bytes = Encoding.GetEncoding(28591);
             using StreamReader reader = new(source, bytes, detectEncodingFromByteOrderMarks: false);
             using StreamWriter writer = new(destination, false, bytes);
-            EntityData current = null;
-            string codeLine;
+            EntityData? current = null;
+            string? codeLine;
             while ((codeLine = reader.ReadLine()) != null)
             {
                 string value = reader.ReadLine() ?? throw new InvalidDataException("Incomplete DXF group.");
@@ -226,7 +226,7 @@ namespace SteelsCAM.CadCam
                         {
                             value = coordinate.Value.ToString("R", CultureInfo.InvariantCulture);
                             // Legacy readers can mistake a whole coordinate for a DXF group code.
-                            if (value.IndexOf('.') < 0 && value.IndexOf('E') < 0)
+                            if (value.IndexOf('.', StringComparison.Ordinal) < 0 && value.IndexOf('E', StringComparison.Ordinal) < 0)
                             {
                                 value += ".0";
                             }

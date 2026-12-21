@@ -11,6 +11,7 @@ namespace SteelsCAM.CadCam
         {
             double0 = 0.0;
             double1 = 0.0;
+            System.ArgumentNullException.ThrowIfNull(camshapeTool0);
             RectangleF boundingBox = camshapeTool0.BoundingBox;
             bool flag;
             UnitPoint unitPoint_;
@@ -43,7 +44,7 @@ namespace SteelsCAM.CadCam
             return LineHelper.LineMidpointWhole(lineTool.LineParam.StartPoint, lineTool.LineParam.EndPoint);
         }
 
-        private static LineTool smethod_0(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        private static LineTool? smethod_0(CAMShapeTool camshapeTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             double tolerance = CommonConstants.LineIntersectionTolerance;
             LightLineParameter lightLineParameter = new(unitPoint_0, unitPoint_1);
@@ -62,18 +63,16 @@ namespace SteelsCAM.CadCam
             IEnumerable<IShapeParameter> enumerable = list2.SelectMany(closeShapeTool_0 => closeShapeTool_0.LineCurvesLight);
             foreach (IShapeParameter item in enumerable)
             {
-                if (item is LightCurveParameter)
+                if (item is LightCurveParameter curve)
                 {
-                    LightCurveParameter curve = item as LightCurveParameter;
                     int num = ShapeIntersectionHelperExtended.CurveLineIntersectionExtended(curve, lightLineParameter, tolerance, ref iP, ref iP2);
                     if (num is not 0 and not 2 and 1)
                     {
                         list.Add(iP);
                     }
                 }
-                else if (item is LightLineParameter)
+                else if (item is LightLineParameter lightLineParameter2)
                 {
-                    LightLineParameter lightLineParameter2 = item as LightLineParameter;
                     switch (ShapeIntersectionHelperExtended.LineLineIntersectionExtended(lightLineParameter2, lightLineParameter, tolerance, ref iP))
                     {
                         case 1:

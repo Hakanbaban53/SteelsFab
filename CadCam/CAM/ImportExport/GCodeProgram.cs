@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam
             int motion = -1;
             int lineNumber = 0;
             ProgramMotionKind process = ProgramMotionKind.Feed;
-            EssiSimulationContour contour = null;
+            EssiSimulationContour? contour = null;
             while (input.ReadLine() is { } raw)
             {
                 lineNumber++;

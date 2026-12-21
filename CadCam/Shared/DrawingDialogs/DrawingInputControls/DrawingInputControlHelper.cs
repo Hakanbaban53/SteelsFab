@@ -11,7 +11,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         {
             return eCommandType0 switch
             {
-                CommonEnums.eCommandType.EditNode => smethod_1(eShape0, commandStatusExtended0),
+                CommonEnums.eCommandType.EditNode => Smethod1(eShape0, commandStatusExtended0),
                 CommonEnums.eCommandType.Draw => smethod_0(eShape0, commandStatusExtended0),
                 CommonEnums.eCommandType.None => throw new System.NotImplementedException(),
                 CommonEnums.eCommandType.Select => throw new System.NotImplementedException(),
@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
 
         public static UcDrawingInputControlBase GetOtherInputControl(CommonEnums.eCommandType eCommandType0, CommandEnums.CommandStatusExtended commandStatusExtended0)
         {
-            return smethod_2(eCommandType0, commandStatusExtended0);
+            return Smethod2(eCommandType0, commandStatusExtended0);
         }
 
         public static UcDrawingPropertyInputControlBase GetPropertyInputControl(CommonEnums.eShape drawingObjectType, IShapeParameter drawingObjectParameter)
@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             return icommand0 is DrawCommand or EditDrawingNodesCommand or MoveCommand or RotateCadCommand;
         }
 
-        private static UcDrawingInputControlBase smethod_0(CommonEnums.eShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        private static UcDrawingInputControlBase? smethod_0(CommonEnums.eShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
         {
             return eShape_0 switch
             {
@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             };
         }
 
-        private static UcDrawingInputControlBase smethod_1(CommonEnums.eShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        private static UcDrawingInputControlBase? Smethod1(CommonEnums.eShape eShape_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
         {
             return eShape_0 switch
             {
@@ -171,7 +171,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             };
         }
 
-        private static UcDrawingInputControlBase smethod_2(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
+        private static UcDrawingInputControlBase? Smethod2(CommonEnums.eCommandType eCommandType_0, CommandEnums.CommandStatusExtended commandStatusExtended_0)
         {
             return eCommandType_0 switch
             {
@@ -215,7 +215,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             };
         }
 
-        private static UcDrawingPropertyInputControlBase GetPropertyCommandInputControl(CommonEnums.eShape drawingObjectType, IShapeParameter drawingObjectParameter)
+        private static UcDrawingPropertyInputControlBase? GetPropertyCommandInputControl(CommonEnums.eShape drawingObjectType, IShapeParameter drawingObjectParameter)
         {
             return drawingObjectType switch
             {
@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             };
         }
 
-        private static UcDrawingPropertyInputControlBase GetPropertyCommandInputControlV2(CommonEnums.eShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
+        private static UcDrawingPropertyInputControlBase? GetPropertyCommandInputControlV2(CommonEnums.eShape drawingObjectType, ShapeEditInputParameters drawingObjectParameter)
         {
             return drawingObjectType switch
             {
