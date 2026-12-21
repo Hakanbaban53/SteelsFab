@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam
         }
 
         public CircleParameter(CircleParameter P)
-            : this(P.CenterPoint, P.Radius)
+            : this((P ?? throw new ArgumentNullException(nameof(P))).CenterPoint, P.Radius)
         {
         }
 

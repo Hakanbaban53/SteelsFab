@@ -62,19 +62,21 @@ namespace SteelsCAM.CadCam.Command.CommandHelper
         private static IEnumerable<LineTool> Smethod0(IEnumerable<UnitPoint> ienumerable_0, bool bool_0)
         {
             List<LineTool> list = [];
-            if (!ienumerable_0.Any())
+            using IEnumerator<UnitPoint> points = ienumerable_0.GetEnumerator();
+            if (!points.MoveNext())
             {
                 return list;
             }
-            UnitPoint p = ienumerable_0.First();
-            foreach (UnitPoint item in ienumerable_0.Skip(1))
+            UnitPoint first = points.Current;
+            UnitPoint p = first;
+            while (points.MoveNext())
             {
-                list.Add(LineTool.GetLine(new LineParameter(p, item)));
-                p = item;
+                list.Add(LineTool.GetLine(new LineParameter(p, points.Current)));
+                p = points.Current;
             }
             if (bool_0)
             {
-                list.Add(LineTool.GetLine(new LineParameter(p, ienumerable_0.First())));
+                list.Add(LineTool.GetLine(new LineParameter(p, first)));
                 List<IDrawObject> list_ = [.. list.Cast<IDrawObject>()];
                 CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_);
                 if (direction == CommonEnums.eArc3PDirection.kCCW)

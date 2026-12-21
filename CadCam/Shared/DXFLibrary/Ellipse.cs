@@ -2,13 +2,14 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Ellipse : Entity
     {
+        private static readonly int[] SupportedGroupCodes = [10, 20, 11, 21, 40, 41, 42, 210, 220, 230];
+
         [field: CompilerGenerated]
         public double StartX
         {
@@ -66,7 +67,7 @@ namespace DXFLibrary
         public Ellipse(double double5, double double6, double double7, double double8, double double9, double double10, double double11, string string3, short short1)
             : base(CommonEnums.eDXFSections.ELLIPSE.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[10] { 10, 20, 11, 21, 40, 41, 42, 210, 220, 230 });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double5);
             AddReplace(20, double6);
             AddReplace(11, double7);
@@ -87,10 +88,6 @@ namespace DXFLibrary
             StartParameter = double10;
             EndParameter = double11;
             Color = short1;
-            data = null;
-            elements = null;
-            dataAcceptanceList = null;
-            elementAcceptanceList = null;
         }
 
         public static Ellipse DxfEllipseRead(Reader reader)
@@ -102,8 +99,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "10": ellipse.StartX = reader.ReadFiniteCoordinate(entity, value); break;
                     case "20": ellipse.StartY = reader.ReadFiniteCoordinate(entity, value); break;
@@ -120,12 +117,14 @@ namespace DXFLibrary
                     case "41": ellipse.StartParameter = reader.ReadFiniteCoordinate(entity, value); break;
                     case "42": ellipse.EndParameter = reader.ReadFiniteCoordinate(entity, value); break;
                     case "62": ellipse.Color = short.Parse(value, CultureInfo.InvariantCulture); break;
+                    default:
+                        break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }
             double axisLength = double.Hypot(ellipse.EndX, ellipse.EndY);
             return !double.IsFinite(axisLength) || axisLength <= 0 || ellipse.Ratio is <= 0 or > 1 || ellipse.NormalZ == 0
-                ? throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidEllipse"), line))
+                ? throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("DxfImport.InvalidEllipse"), line))
                 : ellipse;
         }
     }

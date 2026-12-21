@@ -15,13 +15,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public ManualCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base(newLeadPointInput0.GetLeadSettings())
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings())
         {
             Method5(newLeadPointInput0, bool_0: false);
         }
 
         public ManualCommonCutLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
-            : base(updateLeadPointInput0.OldLeadPoint)
+            : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).OldLeadPoint)
         {
             Method5(updateLeadPointInput0, bool0);
         }

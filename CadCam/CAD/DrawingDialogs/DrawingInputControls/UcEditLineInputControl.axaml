@@ -22,12 +22,12 @@
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource StartPoint}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtStartPointX, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtStartPointX" LostFocus="txtStartPointX_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=StartPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartPoint.Point.X, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtStartPointY" LostFocus="txtStartPointY_LostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=StartPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartPoint.Point.Y, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtStartPointX" LostFocus="TxtStartPointXLostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=StartPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartPoint.Point.X, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtStartPointY" LostFocus="TxtStartPointYLostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=StartPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=StartPoint.Point.Y, Mode=OneWay}" />
       <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Length}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtLength, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtLength" LostFocus="txtLength_LostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Length.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Length.Value, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtLength" LostFocus="TxtLengthLostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Length.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Length.Value, Mode=OneWay}" />
       <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource Angle}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtAngle, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtAngle" LostFocus="txtAngle_LostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=Angle.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Angle.Value, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtAngle" LostFocus="TxtAngleLostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=Angle.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Angle.Value, Mode=OneWay}" />
     </Grid>
   </Border>
 </drawing:UcLineInputControlBase>

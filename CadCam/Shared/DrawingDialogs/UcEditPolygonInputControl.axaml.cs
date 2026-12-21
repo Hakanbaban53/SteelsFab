@@ -25,22 +25,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = txtRadius.Focus();
         }
 
-        private void txtCenterPointX_LostFocus(object sender, RoutedEventArgs e)
+        private void TxtCenterPointXLostFocus(object sender, RoutedEventArgs e)
         {
             OnCenterPointXLostFocus(txtCenterPointX);
         }
 
-        private void txtCenterPointY_LostFocus(object sender, RoutedEventArgs e)
+        private void TxtCenterPointYLostFocus(object sender, RoutedEventArgs e)
         {
             OnCenterPointYLostFocus(txtCenterPointY);
         }
 
-        private void txtRadius_LostFocus(object sender, RoutedEventArgs e)
+        private void TxtRadiusLostFocus(object sender, RoutedEventArgs e)
         {
             OnRadiusLostFocus(txtRadius);
         }
 
-        private void txtSides_LostFocus(object sender, RoutedEventArgs e)
+        private void TxtSidesLostFocus(object sender, RoutedEventArgs e)
         {
             OnSidesLostFocus(txtSides);
         }

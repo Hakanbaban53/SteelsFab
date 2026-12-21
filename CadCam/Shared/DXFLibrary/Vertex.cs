@@ -1,11 +1,12 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Vertex : Entity
     {
+        private static readonly int[] SupportedGroupCodes = [10, 20, 30, 70, 40, 41, 42, 50, 71, 72, 73, 74];
+
         [field: CompilerGenerated]
         public double X
         {
@@ -33,11 +34,7 @@ namespace DXFLibrary
         public Vertex(double double3, double double4, string string3)
             : base(CommonEnums.eDXFSections.VERTEX.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[12]
-            {
-                10, 20, 30, 70, 40, 41, 42, 50, 71, 72,
-                73, 74
-            });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double3);
             AddReplace(20, double4);
         }
@@ -45,11 +42,7 @@ namespace DXFLibrary
         public Vertex(double double3, double double4, string string3, double double5)
             : base(CommonEnums.eDXFSections.VERTEX.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[12]
-            {
-                10, 20, 30, 70, 40, 41, 42, 50, 71, 72,
-                73, 74
-            });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double3);
             AddReplace(20, double4);
             AddReplace(42, double5);
@@ -57,10 +50,6 @@ namespace DXFLibrary
 
         public Vertex(double double3, double double4, double double5)
         {
-            data = null;
-            elements = null;
-            dataAcceptanceList = null;
-            elementAcceptanceList = null;
             X = double3;
             Y = double4;
             Bulge = double5;
@@ -68,10 +57,6 @@ namespace DXFLibrary
 
         public Vertex(double double3, double double4)
         {
-            data = null;
-            elements = null;
-            dataAcceptanceList = null;
-            elementAcceptanceList = null;
             X = double3;
             Y = double4;
         }
@@ -85,8 +70,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "10": x = reader.ReadFiniteCoordinate(entity, value); break;
                     case "20": y = reader.ReadFiniteCoordinate(entity, value); break;
@@ -104,6 +89,8 @@ namespace DXFLibrary
                             throw Reader.InvalidPolyline(entity, line);
                         }
 
+                        break;
+                    default:
                         break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();

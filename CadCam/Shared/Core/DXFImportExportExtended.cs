@@ -11,7 +11,7 @@ using SteelsCAM.CadCam.Controls.RulerControl;
 using netDxf;
 using netDxf.Header;
 using netDxf.Units;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 
 using SteelsCAM.Data;
 using SteelsCAM.Localization;
@@ -58,17 +58,17 @@ namespace SteelsCAM.CadCam
                 {
                     if (item is OvalTool ovalTool)
                     {
-                        ovalTool.GetAllDXFEntity().ForEach(document.add);
+                        ovalTool.GetAllDXFEntity().ForEach(document.Add);
                         continue;
                     }
-                    document.add(item.GetDXFEntity());
+                    document.Add(item.GetDXFEntity());
                     if (item is DimensionTool)
                     {
-                        document.add(((DimensionTool)item).GetDXFBlock());
+                        document.Add(((DimensionTool)item).GetDXFBlock());
                     }
                     else if (item is InsertTool)
                     {
-                        document.add(((InsertTool)item).GetDXFBlock());
+                        document.Add(((InsertTool)item).GetDXFBlock());
                     }
                 }
                 try
@@ -162,19 +162,19 @@ namespace SteelsCAM.CadCam
                 {
                     if (item is OvalTool ovalTool)
                     {
-                        ovalTool.GetAllDXFEntity().ForEach(document.add);
+                        ovalTool.GetAllDXFEntity().ForEach(document.Add);
                         continue;
                     }
-                    Entity entity = item.GetDXFEntity();
+                    Entity? entity = item.GetDXFEntity();
                     if (GetDxfExportColor(item, inBlock: false) is { } color)
                     {
                         entity?.AddReplace(62, color.Index);
                     }
 
-                    document.add(entity);
+                    document.Add(entity);
                     if (item is DimensionTool)
                     {
-                        document.add(((DimensionTool)item).GetDXFBlock());
+                        document.Add(((DimensionTool)item).GetDXFBlock());
                         if (!flag)
                         {
                             Smethod11(document);
@@ -183,7 +183,7 @@ namespace SteelsCAM.CadCam
                     }
                     else if (item is InsertTool)
                     {
-                        document.add(((InsertTool)item).GetDXFBlock());
+                        document.Add(((InsertTool)item).GetDXFBlock());
                     }
                 }
                 _ = Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(string0)));
@@ -377,7 +377,7 @@ namespace SteelsCAM.CadCam
         {
             List<IDrawObject> list = [];
             bool bool_ = false;
-            Reader reader = new();
+            using Reader reader = new();
             try
             {
                 reader.Initialize(FileName, CancellationToken_0);
@@ -387,7 +387,7 @@ namespace SteelsCAM.CadCam
                         ? throw new InvalidDataException(LocalizedText.Get("Messages.Input_String_Was_Not_In_Correct_Format"))
                         : [];
                 }
-                DrawingUnits sourceUnits = reader.D.header_0?.valueOf("$INSUNITS") is short unit
+                DrawingUnits sourceUnits = reader.D.header_0?.GetVariableValue("$INSUNITS") is short unit
                     ? (DrawingUnits)unit : DrawingUnits.Unitless;
                 if (!Enum.IsDefined(sourceUnits))
                 {
@@ -403,11 +403,11 @@ namespace SteelsCAM.CadCam
                         bool_ = true;
                     }
                 }
-                double globalLinetypeScale = reader.D.header_0?.valueOf("$LTSCALE") is not string drawingScale ? 1 : Reader.TryReadDouble(drawingScale, out double factor) ? factor : double.NaN;
-                LayerVisibility visibility = new(reader.D.getTables(), globalLinetypeScale);
+                double globalLinetypeScale = reader.D.header_0?.GetVariableValue("$LTSCALE") is not string drawingScale ? 1 : Reader.TryReadDouble(drawingScale, out double factor) ? factor : double.NaN;
+                LayerVisibility visibility = new(reader.D.Tables, globalLinetypeScale);
                 Dictionary<IDrawObject, Dimension> dimensions = [];
                 BlockExpansion? blockExpansion = null;
-                foreach (Entity entity_0 in reader.D.getEntities().method_12())
+                foreach (Entity entity_0 in reader.D.Entities.GetChildren())
                 {
                     if (entity_0 == null)
                     {
@@ -421,9 +421,8 @@ namespace SteelsCAM.CadCam
                         }
 
                         IDrawObject? drawObject = null;
-                        string value = entity_0.ToString().Replace("DXFLibrary.", string.Empty);
-                        CommonEnums.eDXFSections type = entity_0 is global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch ? CommonEnums.eDXFSections.HATCH
-                            : Enum.Parse<CommonEnums.eDXFSections>(value, ignoreCase: true);
+                        CommonEnums.eDXFSections type = entity_0 is SolidHatch ? CommonEnums.eDXFSections.HATCH
+                            : Enum.Parse<CommonEnums.eDXFSections>(entity_0.GetType().Name, ignoreCase: true);
                         switch (type)
                         {
                             case CommonEnums.eDXFSections.LINE:
@@ -473,11 +472,11 @@ namespace SteelsCAM.CadCam
                                 drawObject = DrawSPLineDXF(entity_0);
                                 break;
                             case CommonEnums.eDXFSections.INSERT:
-                                blockExpansion ??= new BlockExpansion(reader.D.getBlocks(), visibility, bool_, CancellationToken_0);
+                                blockExpansion ??= new BlockExpansion(reader.D.Blocks, visibility, bool_, CancellationToken_0);
                                 drawObject = blockExpansion.Expand((Insert)entity_0);
                                 break;
                             case CommonEnums.eDXFSections.DIMENSION:
-                                drawObject = DrawDimensionDXF(entity_0, reader.D.getBlocks(), reader.D.getTables(), bool_);
+                                drawObject = DrawDimensionDXF(entity_0, reader.D.Blocks, reader.D.Tables, bool_);
                                 if (drawObject != null)
                                 {
                                     dimensions.Add(drawObject, (Dimension)entity_0);
@@ -547,10 +546,6 @@ namespace SteelsCAM.CadCam
             catch (OperationCanceledException) when (CancellationToken_0.IsCancellationRequested)
             {
                 return [];
-            }
-            finally
-            {
-                reader.CloseFile();
             }
         }
 
@@ -715,7 +710,7 @@ namespace SteelsCAM.CadCam
             return drawObject;
         }
 
-        private static void Smethod3(string string_0, IDrawObject idrawObject_0)
+        private static void Smethod3(string? string_0, IDrawObject idrawObject_0)
         {
             if (string.IsNullOrEmpty(string_0) || !string_0.Contains("MarkGroupId", StringComparison.Ordinal))
             {
@@ -995,9 +990,12 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.MText, parameter, text.Color);
         }
 
-        public static IDrawObject DrawDimensionDXF(Entity entity0, Blocks blocks0, Tables tables0, bool bool0)
+        public static IDrawObject? DrawDimensionDXF(Entity entity0, Blocks blocks0, Tables? tables0, bool bool0)
         {
-            Dimension? dimension = entity0 as Dimension;
+            if (entity0 is not Dimension dimension)
+            {
+                return null;
+            }
             List<IDrawObject> list = [];
             UnitPoint unitPoint_ = dimension.DefinitionPoint;
             UnitPoint unitPoint_2 = dimension.FirstReferencePoint;
@@ -1013,13 +1011,13 @@ namespace SteelsCAM.CadCam
             if (!string.IsNullOrEmpty(dimension.BlockName))
             {
                 ArgumentNullException.ThrowIfNull(blocks0);
-                foreach (Block item in blocks0.method_12())
+                foreach (Block item in blocks0.GetChildren())
                 {
                     if (!(item.BlockName == dimension.BlockName))
                     {
                         continue;
                     }
-                    foreach (object item2 in item.method_12())
+                    foreach (object item2 in item.GetChildren())
                     {
                         if (item2 is global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch hatch)
                         {
@@ -1036,8 +1034,7 @@ namespace SteelsCAM.CadCam
                             throw unsupported.ImportError();
                         }
 
-                        string value = item2.ToString().Replace("DXFLibrary.", string.Empty);
-                        switch (Enum.Parse<CommonEnums.eDXFSections>(value, ignoreCase: true))
+                        switch (Enum.Parse<CommonEnums.eDXFSections>(item2.GetType().Name, ignoreCase: true))
                         {
                             case CommonEnums.eDXFSections.POLYLINE:
                                 list.AddRange(DrawPolyLineDxf((PolyLine)item2));
@@ -1070,7 +1067,7 @@ namespace SteelsCAM.CadCam
                                 }
                             case CommonEnums.eDXFSections.TEXT:
                                 {
-                                    IDrawObject drawObject = DrawDimensionTextDxf((Text)item2, tables0, bool0);
+                                    IDrawObject? drawObject = DrawDimensionTextDxf((Text)item2, tables0, bool0);
                                     if (drawObject != null)
                                     {
                                         list.Add(drawObject);
@@ -1098,7 +1095,7 @@ namespace SteelsCAM.CadCam
             return drawing;
         }
 
-        private static IDrawObject? CreateImportedDimension(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> list_0, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
+        private static CompositeDimensionTool? CreateImportedDimension(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, List<IDrawObject> list_0, UnitPoint unitPoint_3, UnitPoint unitPoint_4, UnitPoint unitPoint_5)
         {
             switch (dimensionType_0)
             {
@@ -1168,21 +1165,21 @@ namespace SteelsCAM.CadCam
             return new BlockExpansion(blocks0, new LayerVisibility(null), bool0, CancellationToken.None).Expand((Insert)entity0);
         }
 
-        private sealed class LayerVisibility(Tables tables, double globalLinetypeScale = 1)
+        private sealed class LayerVisibility(Tables? tables, double globalLinetypeScale = 1)
         {
-            private readonly Dictionary<string, Layer> layers = (tables?.method_12().OfType<Table>() ?? [])
+            private readonly Dictionary<string, Layer> layers = (tables?.GetChildren().OfType<Table>() ?? [])
                 .Where(table => table.Name == "LAYER")
-                .SelectMany(table => table.method_12().OfType<Layer>())
+                .SelectMany(table => table.GetChildren().OfType<Layer>())
                 .GroupBy(layer => layer.Name, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
 
-            private readonly Dictionary<string, global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType> linetypes = (tables?.method_12().OfType<Table>() ?? [])
+            private readonly Dictionary<string, global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType> linetypes = (tables?.GetChildren().OfType<Table>() ?? [])
                 .Where(table => table.Name == "LTYPE")
-                .SelectMany(table => table.method_12().OfType<global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType>())
+                .SelectMany(table => table.GetChildren().OfType<global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType>())
                 .GroupBy(type => type.PatternName, StringComparer.OrdinalIgnoreCase)
                 .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
 
-            internal static string ResolveLayer(Entity entity, string inheritedLayer)
+            internal static string ResolveLayer(Entity entity, string? inheritedLayer)
             {
                 return entity.DisplayAttributes?.Layer is { Length: > 0 } and not Layer.DefaultLayer and var layer
                     ? layer : inheritedLayer ?? Layer.DefaultLayer;
@@ -1190,7 +1187,7 @@ namespace SteelsCAM.CadCam
 
             internal DxfColor ResolveColor(Entity entity, string layer, DxfColor? insertColor)
             {
-                EntityDisplayAttributes attributes = entity.DisplayAttributes;
+                EntityDisplayAttributes? attributes = entity.DisplayAttributes;
                 DxfColor color = (attributes?.ColorIndex ?? DxfColor.ByLayer) switch
                 {
                     DxfColor.ByLayer => layers.TryGetValue(layer, out Layer? definition) ? definition.Color : new DxfColor(DxfColor.DefaultIndex),
@@ -1203,11 +1200,10 @@ namespace SteelsCAM.CadCam
 
             private static string EntityLinetype(Entity entity)
             {
-                return string.IsNullOrEmpty(entity.DisplayAttributes?.Linetype) ? DxfLinePattern.ByLayer
-                    : entity.DisplayAttributes.Linetype.ToUpperInvariant();
+                return entity.DisplayAttributes?.Linetype is { Length: > 0 } linetype ? linetype.ToUpperInvariant() : DxfLinePattern.ByLayer;
             }
 
-            internal DxfLinePattern? ResolveLinetype(Entity entity, string layer, DxfLinePattern insertPattern)
+            internal DxfLinePattern? ResolveLinetype(Entity entity, string layer, DxfLinePattern? insertPattern)
             {
                 string? name = EntityLinetype(entity);
                 if (name == DxfLinePattern.ByBlock)
@@ -1225,7 +1221,7 @@ namespace SteelsCAM.CadCam
                     : linetypes.TryGetValue(name, out global::SteelsCAM.CadCam.Shared.DXFLibrary.LineType? linetype) && linetype.Pattern is { } pattern
                     ? pattern
                     : throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
-                    LocalizedText.Get("DxfImport.UnsupportedLinetype"), name, entity.SourceLine));
+                    LocalizedText.GetRequired("DxfImport.UnsupportedLinetype"), name, entity.SourceLine));
             }
 
             internal void Apply(Entity entity, IDrawObject shape, string? inheritedLayer = null,
@@ -1239,7 +1235,7 @@ namespace SteelsCAM.CadCam
                 shape.DxfLayerFrozen = definition?.IsFrozen == true;
                 shape.DxfEntityHidden = entity.DisplayAttributes is
                 { Invisible: true } or { LayerOff: true } or { PaperSpace: true };
-                EntityDisplayAttributes attributes = entity.DisplayAttributes;
+                EntityDisplayAttributes? attributes = entity.DisplayAttributes;
                 if (attributes == null)
                 {
                     return;
@@ -1261,7 +1257,7 @@ namespace SteelsCAM.CadCam
                     !double.IsFinite(lengthScale * displayPattern.Segments.Sum(double.Abs))))
                 {
                     throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
-                        LocalizedText.Get("DxfImport.UnsupportedLinetype"), displayPattern.Name, entity.SourceLine));
+                        LocalizedText.GetRequired("DxfImport.UnsupportedLinetype"), displayPattern.Name, entity.SourceLine));
                 }
 
                 ApplyAppearance(shape);
@@ -1293,7 +1289,7 @@ namespace SteelsCAM.CadCam
             private const int MaximumDepth = 32;
             private const int MaximumExpandedEntities = 100_000;
 
-            private readonly ILookup<string, Block> definitions = blocks.method_12().OfType<Block>()
+            private readonly ILookup<string, Block> definitions = blocks.GetChildren().OfType<Block>()
                 .ToLookup(block => block.BlockName, StringComparer.OrdinalIgnoreCase);
             private readonly HashSet<string> activeBlocks = new(StringComparer.OrdinalIgnoreCase);
             private int remainingEntities = MaximumExpandedEntities;
@@ -1326,7 +1322,7 @@ namespace SteelsCAM.CadCam
                     DxfColor color = visibility.ResolveColor(insert, layer, inheritedColor);
                     DxfLinePattern? pattern = visibility.ResolveLinetype(insert, layer, inheritedPattern);
                     List<IDrawObject> geometry = [];
-                    foreach (object entity in definition.method_12())
+                    foreach (object entity in definition.GetChildren())
                     {
                         cancellationToken.ThrowIfCancellationRequested();
                         if (remainingEntities-- <= 0)
@@ -1657,26 +1653,26 @@ namespace SteelsCAM.CadCam
             Table table = new("STYLE");
             table.AddTableEntry(new Style("SerifStyle", bool0: false, 0.0, 1.0, 0.0, bool1: false, bool2: false, "Microsoft Sans Serif"));
             Tables tables = new();
-            tables.addTable(table);
+            tables.AddTable(table);
             document_0.SetTables(tables);
         }
 
         private static string Smethod12(Tables tables_0, string string_0)
         {
-            foreach (Table item in tables_0.method_12())
+            foreach (Table item in tables_0.GetChildren())
             {
-                foreach (TableEntry item2 in item.method_12())
+                foreach (TableEntry item2 in item.GetChildren())
                 {
                     if (!(item2.Name == string_0))
                     {
                         continue;
                     }
-                    for (int i = 0; i < item2.method_11(); i++)
+                    for (int i = 0; i < item2.GetGroupCount(); i++)
                     {
-                        string text = item2.method_8(i).code.ToString();
+                        string text = item2.GetGroupAt(i).code.ToString();
                         if (text == "3")
                         {
-                            return Convert.ToString(item2.method_8(i).data).Trim();
+                            return Convert.ToString(item2.GetGroupAt(i).data).Trim();
                         }
                     }
                 }
@@ -1709,14 +1705,13 @@ namespace SteelsCAM.CadCam
             return ShapeFactory.CreateShape(CommonEnums.eShape.Text, parameter, text.Color);
         }
 
-        public static IDrawObject DrawDimensionTextDxf(Entity entity0, Tables tables0, bool bool0)
+        public static IDrawObject? DrawDimensionTextDxf(Entity entity0, Tables? tables0, bool bool0)
         {
-            Text? text = entity0 as Text;
-            string textString = text.TextString;
-            if (string.IsNullOrEmpty(textString))
+            if (entity0 is not Text text || string.IsNullOrEmpty(text.TextString))
             {
                 return null;
             }
+            string textString = text.TextString;
             double num = text.Height;
             if (bool0)
             {
@@ -1736,7 +1731,7 @@ namespace SteelsCAM.CadCam
                 FontSize = num
             };
             TextParameter textParameter2 = textParameter;
-            if (!string.IsNullOrEmpty(text.StyleName))
+            if (tables0 != null && !string.IsNullOrEmpty(text.StyleName))
             {
                 string text2 = Smethod12(tables0, text.StyleName);
                 if (!string.IsNullOrEmpty(text2))

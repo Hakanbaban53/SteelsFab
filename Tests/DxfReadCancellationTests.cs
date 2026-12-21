@@ -5,7 +5,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Threading;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using netDxf.Units;
 using SteelsCAM.CadCam;
 using Xunit;
@@ -36,12 +36,45 @@ namespace SteelsCAM.Tests
         public void ReadsEntitiesAndLayerAcrossTheChunkBoundary(bool binary)
         {
             using MemoryStream input = new(CreateDrawing(binary));
-            ArrayList entities = Reader.Read(input, TestContext.Current.CancellationToken).getEntities().method_12();
+            ArrayList entities = Reader.Read(input, TestContext.Current.CancellationToken).Entities.GetChildren();
 
             Assert.Equal(20_000, entities.Count);
             Line line = Assert.IsType<Line>(entities[8_332]);
-            Assert.Equal("Plates", line.DisplayAttributes.Layer);
+            Assert.Equal("Plates", line.DisplayAttributes?.Layer);
             Assert.Equal(100_000, line.SourceLine);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void DisposingReaderReleasesAnOwnedFileWithUnreadGroups(bool binary)
+        {
+            DirectoryInfo temporary = Directory.CreateTempSubdirectory("steelscam-dxf-dispose-");
+            try
+            {
+                string path = Path.Combine(temporary.FullName, "drawing.dxf");
+                File.WriteAllBytes(path, CreateDrawing(binary));
+                using (Reader reader = new())
+                {
+                    reader.Initialize(path, TestContext.Current.CancellationToken);
+                    Assert.True(reader.IsStartElement());
+                }
+                using FileStream exclusive = File.Open(path, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+                Assert.True(exclusive.CanRead);
+            }
+            finally
+            {
+                temporary.Delete(recursive: true);
+            }
+        }
+
+        [Fact]
+        public void TruncatedDrawingLeavesCallerStreamOpen()
+        {
+            using MemoryStream input = new("0\nSECTION\n2\nENTITIES\n0\nLINE\n8\n"u8.ToArray());
+
+            _ = Assert.Throws<InvalidDataException>(() => Reader.Read(input, TestContext.Current.CancellationToken));
+            Assert.True(input.CanRead);
         }
 
         [Fact]

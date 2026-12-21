@@ -10,7 +10,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {
@@ -196,7 +196,7 @@ namespace SteelsCAM.CadCam
 
         public abstract UnitPoint GetCenterPoint();
 
-        public abstract Entity GetDXFEntity();
+        public abstract Entity? GetDXFEntity();
 
         public virtual PolyLineTool GetPolyLine()
         {

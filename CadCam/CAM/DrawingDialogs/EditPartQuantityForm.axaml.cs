@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = txtQuantity.Focus();
         }
 
-        private void btnOk_Click(object sender, RoutedEventArgs e)
+        private void OnOkClick(object sender, RoutedEventArgs e)
         {
             if (!int.TryParse(txtQuantity.Text, out int quantity))
             {
@@ -66,7 +66,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }

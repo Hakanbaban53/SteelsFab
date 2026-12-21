@@ -3,7 +3,7 @@
              xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="using:SteelsCAM.CadCam.DrawingDialogs"
              xmlns:cad="using:SteelsCAM.CadCam" xmlns:icons="using:SteelsCAM.Appearance"
-             x:DataType="cad:StockUsedSheetInfo" x:Name="frmMain" Loaded="frmMain_Loaded" SizeChanged="EditorSizeChanged"
+             x:DataType="cad:StockUsedSheetInfo" x:Name="frmMain" Loaded="OnFrmMainLoaded" SizeChanged="EditorSizeChanged"
              UseLayoutRounding="True">
   <UserControl.Styles>
     <Style Selector="TextBox.application-dialog">
@@ -51,7 +51,7 @@
             <TextBlock Text="{DynamicResource UserData}" TextWrapping="Wrap" />
           </Label>
           <TextBox Name="txtSheetCode" Grid.Column="1" VerticalContentAlignment="Center" Classes="application-dialog"
-                   Text="{Binding Code, Mode=TwoWay}" TextChanged="txtSheetCode_TextChanged" />
+                   Text="{Binding Code, Mode=TwoWay}" TextChanged="OnSheetCodeTextChanged" />
           <TextBox Name="txtUserData" Grid.Row="1" Grid.Column="1" Margin="0,3" VerticalContentAlignment="Center"
                    Classes="application-dialog" Text="{Binding UserData, Mode=TwoWay}" />
         </Grid>
@@ -61,19 +61,19 @@
                                  MaxHeight="375" MaxWidth="600" FlowDirection="LeftToRight" Background="Transparent" />
         <Grid Grid.Row="1" Name="editorActions" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" Margin="3">
           <WrapPanel Name="transformActions" Orientation="Horizontal">
-            <Button Name="btnMirrorH" Classes="application-dialog remnant-transform" Click="btnMirrorH_Click"
+            <Button Name="btnMirrorH" Classes="application-dialog remnant-transform" Click="OnMirrorHClick"
                     ToolTip.Tip="{DynamicResource HorizontalMirror}" AutomationProperties.Name="{DynamicResource HorizontalMirror}">
               <icons:AvaloniaCommandIcon IconName="mirror-h" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
             </Button>
-            <Button Name="btnMirrorV" Classes="application-dialog remnant-transform" Click="btnMirrorV_Click"
+            <Button Name="btnMirrorV" Classes="application-dialog remnant-transform" Click="OnMirrorVClick"
                     ToolTip.Tip="{DynamicResource VerticalMirror}" AutomationProperties.Name="{DynamicResource VerticalMirror}">
               <icons:AvaloniaCommandIcon IconName="mirror-v" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
             </Button>
-            <Button Name="btnRotateCW" Classes="application-dialog remnant-transform" Click="btnRotateCW_Click"
+            <Button Name="btnRotateCW" Classes="application-dialog remnant-transform" Click="OnRotateCWClick"
                     ToolTip.Tip="{DynamicResource RotateClockWise}" AutomationProperties.Name="{DynamicResource RotateClockWise}">
               <icons:AvaloniaCommandIcon IconName="rotate-clockwise" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
             </Button>
-            <Button Name="btnRotateCCW" Classes="application-dialog remnant-transform" Click="btnRotateCCW_Click"
+            <Button Name="btnRotateCCW" Classes="application-dialog remnant-transform" Click="OnRotateCCWClick"
                     ToolTip.Tip="{DynamicResource RotateCounterClockWise}" AutomationProperties.Name="{DynamicResource RotateCounterClockWise}">
               <icons:AvaloniaCommandIcon IconName="rotate-anticlockwise" Width="24" Height="24" Foreground="{DynamicResource ThemeText}" />
             </Button>
@@ -81,9 +81,9 @@
           <WrapPanel Name="saveActions" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
             <Button Name="btnOK" Classes="application-dialog" Margin="3,0,0,0" MinWidth="75"
                     IsDefault="True" IsEnabled="False"
-                    Content="{DynamicResource Save}" Click="btnOK_Click" />
+                    Content="{DynamicResource Save}" Click="OnOKClick" />
             <Button Name="btnCancel" Classes="application-dialog" Margin="3,0,0,0" MinWidth="75"
-                    Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+                    Content="{DynamicResource Cancel}" Click="OnCancelClick" />
           </WrapPanel>
         </Grid>
       </Grid>

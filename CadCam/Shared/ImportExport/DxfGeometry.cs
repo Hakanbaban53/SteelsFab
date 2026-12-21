@@ -5,6 +5,7 @@ using System.Linq;
 using netDxf;
 using netDxf.Entities;
 using SteelsCAM.CadCam.ShapeHelpers;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {

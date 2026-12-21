@@ -105,22 +105,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return [.. Enum.GetNames<VectorTextParam.VectorType>()];
         }
 
-        private void cbTextStyle2_GotFocus(object sender, RoutedEventArgs e)
+        private void OnCbTextStyle2GotFocus(object sender, RoutedEventArgs e)
         {
             Method2(sender);
         }
 
-        private void cbTextStyle2_LostFocus(object sender, RoutedEventArgs e)
+        private void OnCbTextStyle2LostFocus(object sender, RoutedEventArgs e)
         {
             Method3(sender);
         }
 
-        private void cbFontFamily_GotFocus(object sender, RoutedEventArgs e)
+        private void OnCbFontFamilyGotFocus(object sender, RoutedEventArgs e)
         {
             Method2(sender);
         }
 
-        private void cbFontFamily_LostFocus(object sender, RoutedEventArgs e)
+        private void OnCbFontFamilyLostFocus(object sender, RoutedEventArgs e)
         {
             Method3(sender);
         }

@@ -615,7 +615,7 @@ namespace SteelsCAM.CadCam.CAM.Rendering
             return new PathGeometry { Figures = figures };
         }
 
-        private List<IDrawObject>? Method24(CloseShapeTool closeShapeTool_0)
+        private static List<IDrawObject>? Method24(CloseShapeTool closeShapeTool_0)
         {
             List<IDrawObject> list = [];
             List<IDrawObject> list2 = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects];

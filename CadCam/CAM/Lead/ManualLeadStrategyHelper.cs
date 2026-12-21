@@ -1756,12 +1756,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         else
                         {
-                            unitPoint4 = IntersectionHelper.smethod_4(curveTool4, curveTool3, unitPoint_5, unitPoint_6);
+                            unitPoint4 = IntersectionHelper.ChooseCurveCurveIntersection(curveTool4, curveTool3, unitPoint_5, unitPoint_6);
                         }
                     }
                     else
                     {
-                        unitPoint4 = IntersectionHelper.smethod_4(curveTool4, curveTool3, unitPoint_5, unitPoint_6);
+                        unitPoint4 = IntersectionHelper.ChooseCurveCurveIntersection(curveTool4, curveTool3, unitPoint_5, unitPoint_6);
                     }
                     if (unitPoint4 == UnitPoint.Empty)
                     {

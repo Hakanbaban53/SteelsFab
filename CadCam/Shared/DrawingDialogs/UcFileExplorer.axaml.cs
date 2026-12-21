@@ -72,7 +72,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void lstFiles_MouseDoubleClick(object sender, TappedEventArgs e)
+        private void OnFilesMouseDoubleClick(object sender, TappedEventArgs e)
         {
             if (e.Source is Visual source && source.FindAncestorOfType<ListBoxItem>(includeSelf: true) is { IsSelected: true })
             {
@@ -81,12 +81,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void lstFiles_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnFilesSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             OnSelectionChanged?.Invoke();
         }
 
-        private void lstFiles_KeyDown(object sender, KeyEventArgs e)
+        private void OnFilesKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key == Key.Enter && lstFiles.SelectedItems.Count != 0 && OnMultipleFilesSelected != null)
             {

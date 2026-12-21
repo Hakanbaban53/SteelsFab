@@ -235,6 +235,8 @@ namespace SteelsCAM.CadCam
                         SetDirty(isDirty: true);
                         break;
                     }
+                default:
+                    break;
             }
         }
 

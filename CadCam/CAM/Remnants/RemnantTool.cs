@@ -8,7 +8,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
 
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam
             return RemnantParam.Remnant.GetCenterPoint();
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             return RemnantParam.Remnant.GetDXFEntity();
         }

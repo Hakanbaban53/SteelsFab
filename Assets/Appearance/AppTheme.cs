@@ -125,7 +125,7 @@ namespace SteelsCAM.CadCam
         internal static void ApplyResources(Control control)
         {
             ResourceDictionary resources = palette ?? CreatePalette(IsDark);
-            foreach (KeyValuePair<object, object> resource in resources)
+            foreach (KeyValuePair<object, object?> resource in resources)
             {
                 control.Resources[resource.Key] = resource.Value;
             }

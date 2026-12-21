@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             bool_0 = true;
         }
 
-        private void txtXShift_TextChanged(object sender, TextChangedEventArgs e)
+        private void OnXShiftTextChanged(object sender, TextChangedEventArgs e)
         {
             if (bool_0)
             {
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void txtYShift_TextChanged(object sender, TextChangedEventArgs e)
+        private void OnYShiftTextChanged(object sender, TextChangedEventArgs e)
         {
             if (bool_0)
             {
@@ -45,7 +45,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnPickOiriginPoint_Click(object sender, RoutedEventArgs e)
+        private void OnPickOiriginPointClick(object sender, RoutedEventArgs e)
         {
             originDetails_0.PickOriginPoint = true;
             if (!AcceptDialog())

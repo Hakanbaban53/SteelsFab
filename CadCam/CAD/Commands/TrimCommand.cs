@@ -68,12 +68,12 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        private void method_0(IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_1)
+        private void method_0(List<IDrawObject> hits, UnitPoint unitPoint_1)
         {
-            if (ienumerable_0.Any())
+            if (hits.Count > 0)
             {
                 MousePoint = unitPoint_1;
-                SelectedObjectToTrim = ienumerable_0.First();
+                SelectedObjectToTrim = hits[0];
                 CuttingObjects = [.. CurrentCanvas.DataModel.DrawingObjects];
                 _ = CuttingObjects.Remove(SelectedObjectToTrim);
                 if (!CuttingObjects.Contains(SelectedObjectToTrim))

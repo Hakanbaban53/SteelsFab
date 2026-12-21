@@ -61,22 +61,22 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = txtStartPointX.Focus();
         }
 
-        private void txtStartPointX_LostFocus(object sender, RoutedEventArgs e)
+        private void OnStartPointXLostFocus(object sender, RoutedEventArgs e)
         {
             Method7();
         }
 
-        private void txtStartPointY_LostFocus(object sender, RoutedEventArgs e)
+        private void OnStartPointYLostFocus(object sender, RoutedEventArgs e)
         {
             method_8();
         }
 
-        private void txtWidth_LostFocus(object sender, RoutedEventArgs e)
+        private void OnWidthLostFocus(object sender, RoutedEventArgs e)
         {
             Method9();
         }
 
-        private void txtHeight_LostFocus(object sender, RoutedEventArgs e)
+        private void OnHeightLostFocus(object sender, RoutedEventArgs e)
         {
             Method10();
         }

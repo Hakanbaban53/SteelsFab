@@ -55,12 +55,12 @@
   <Grid>
     <Grid Name="StockWorkspace" Margin="16" RowDefinitions="Auto,*,Auto">
       <WrapPanel Margin="0,0,0,6">
-        <Button Classes="application-dialog" Name="btnCreate" Margin="0,0,6,4" Padding="12,3" Content="{DynamicResource AddSheet}" Click="btnCreate_Click" />
+        <Button Classes="application-dialog" Name="btnCreate" Margin="0,0,6,4" Padding="12,3" Content="{DynamicResource AddSheet}" Click="OnCreateClick" />
         <Button Classes="application-dialog" Name="btnEdit" Margin="0,0,6,4" Padding="12,3"
-                Content="{DynamicResource EditSheet}" Click="btnEdit_Click" />
+                Content="{DynamicResource EditSheet}" Click="OnEditClick" />
         <Button Classes="application-dialog" Name="btnRemove" Margin="0,0,6,4" Padding="12,3"
-                Content="{DynamicResource RemoveSheet}" Click="btnRemove_Click" />
-        <Button Classes="application-dialog" Name="btnExportExcel" Margin="0,0,6,4" Padding="10,3" Content="{DynamicResource ExportStockToExcel}" Click="btnExportExcel_Click" />
+                Content="{DynamicResource RemoveSheet}" Click="OnRemoveClick" />
+        <Button Classes="application-dialog" Name="btnExportExcel" Margin="0,0,6,4" Padding="10,3" Content="{DynamicResource ExportStockToExcel}" Click="OnExportExcelClick" />
       </WrapPanel>
       <ScrollViewer Grid.Row="1" Name="StockBodyScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
         <Grid Name="StockBody" RowDefinitions="1.25*,12,*">
@@ -69,7 +69,7 @@
                       HeadersVisibility="Column" ColumnHeaderHeight="34" GridLinesVisibility="Horizontal"
                       SelectionMode="Single"
                       HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-                      SelectionChanged="grdSheets_SelectionChanged"
+                      SelectionChanged="OnGrdSheetsSelectionChanged"
                       AutomationProperties.Name="{DynamicResource SelectStockSheet}">
               <DataGrid.Columns>
                 <DataGridTextColumn Header="Code" MinWidth="100" Width="*" Binding="{Binding Code}" />
@@ -138,27 +138,27 @@
                            FontWeight="SemiBold" VerticalAlignment="Center" />
                 <WrapPanel>
                   <Button Name="btnMirrorH" Margin="0,0,4,0" Classes="application-dialog stock-preview-action"
-                          ToolTip.Tip="{DynamicResource HorizontalMirror}" AutomationProperties.Name="{DynamicResource HorizontalMirror}" Click="btnMirrorH_Click">
+                          ToolTip.Tip="{DynamicResource HorizontalMirror}" AutomationProperties.Name="{DynamicResource HorizontalMirror}" Click="OnMirrorHClick">
                     <Path Width="17" Height="17" Stretch="Uniform" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1.25" StrokeJoin="Round" Data="M 9,2 V 16 M 6,4 L 2,9 L 6,14 Z M 12,4 L 16,9 L 12,14 Z" />
                   </Button>
                   <Button Name="btnMirrorV" Margin="0,0,4,0" Classes="application-dialog stock-preview-action"
-                          ToolTip.Tip="{DynamicResource VerticalMirror}" AutomationProperties.Name="{DynamicResource VerticalMirror}" Click="btnMirrorV_Click">
+                          ToolTip.Tip="{DynamicResource VerticalMirror}" AutomationProperties.Name="{DynamicResource VerticalMirror}" Click="OnMirrorVClick">
                     <Path Width="17" Height="17" Stretch="Uniform" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1.25" StrokeJoin="Round" Data="M 2,9 H 16 M 4,6 L 9,2 L 14,6 Z M 4,12 L 9,16 L 14,12 Z" />
                   </Button>
                   <Button Name="btnRotateCW" Margin="0,0,4,0" Classes="application-dialog stock-preview-action"
-                          ToolTip.Tip="{DynamicResource RotateClockWise}" AutomationProperties.Name="{DynamicResource RotateClockWise}" Click="btnRotateCW_Click">
+                          ToolTip.Tip="{DynamicResource RotateClockWise}" AutomationProperties.Name="{DynamicResource RotateClockWise}" Click="OnRotateCWClick">
                     <Path Width="17" Height="17" Stretch="Uniform" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1.25" StrokeJoin="Round" Data="M 4,13 A 5,5 0 1 1 13,6 M 10,6 H 14 V 2 M 6,9 H 11 V 14 H 6 Z" />
                   </Button>
                   <Button Name="btnRotateCCW" Margin="0,0,4,0" Classes="application-dialog stock-preview-action"
-                          ToolTip.Tip="{DynamicResource RotateCounterClockWise}" AutomationProperties.Name="{DynamicResource RotateCounterClockWise}" Click="btnRotateCCW_Click">
+                          ToolTip.Tip="{DynamicResource RotateCounterClockWise}" AutomationProperties.Name="{DynamicResource RotateCounterClockWise}" Click="OnRotateCCWClick">
                     <Path Width="17" Height="17" Stretch="Uniform" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
                           StrokeThickness="1.25" StrokeJoin="Round" Data="M 14,13 A 5,5 0 1 0 5,6 M 8,6 H 4 V 2 M 7,9 H 12 V 14 H 7 Z" />
                   </Button>
                   <Button Classes="application-dialog" Name="btnSave" Margin="6,0,0,0" Padding="10,3"
-                          Content="{DynamicResource SaveSheet}" Click="btnSave_Click" />
+                          Content="{DynamicResource SaveSheet}" Click="OnSaveClick" />
                 </WrapPanel>
               </WrapPanel>
               <Border Background="{DynamicResource ThemeCanvas}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0"
@@ -180,8 +180,8 @@
       </ScrollViewer>
       <WrapPanel Grid.Row="2" Margin="0,12,0,0" HorizontalAlignment="Right">
         <Button Classes="application-dialog" Name="btnOK" MinWidth="113" Padding="12,3" IsDefault="True"
-                Content="{DynamicResource UseThisSheet}" Click="btnOK_Click" />
-        <Button Classes="application-dialog" Name="btnCancel" Margin="8,0,0,0" MinWidth="92" Padding="12,3" IsCancel="True" Click="btnCancel_Click" Content="{DynamicResource Cancel}" />
+                Content="{DynamicResource UseThisSheet}" Click="OnOKClick" />
+        <Button Classes="application-dialog" Name="btnCancel" Margin="8,0,0,0" MinWidth="92" Padding="12,3" IsCancel="True" Click="OnCancelClick" Content="{DynamicResource Cancel}" />
       </WrapPanel>
     </Grid>
     <Border Name="busyIndicator" IsVisible="False" Background="{DynamicResource ThemeWindow}" Opacity="0.7" />

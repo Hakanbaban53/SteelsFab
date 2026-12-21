@@ -99,7 +99,7 @@
         <base:PropertyInputBox x:Name="txtYLocation" Classes="application-dialog property-input" TextAlignment="Left" Text="{Binding YLocation, Mode=TwoWay, UpdateSourceTrigger=Explicit}" />
       </StackPanel>
       <Button x:Name="btnPickLocation" Grid.Column="2" VerticalAlignment="Bottom" Classes="property-action" Margin="0,0,0,6"
-              Content="{DynamicResource PickTextLocation}" Click="btnPickLocation_Click" />
+              Content="{DynamicResource PickTextLocation}" Click="OnPickLocationClick" />
     </Grid>
   </StackPanel>
 </base:PropertyDialogPanel>

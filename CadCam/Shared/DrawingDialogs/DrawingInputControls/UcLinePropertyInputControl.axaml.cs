@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         }
 
         public UcLinePropertyInputControl(IShapeParameter drawingObjectParameter)
-            : base(new LineInputParam(drawingObjectParameter.CloneParameter() as LineParameter))
+            : base(new LineInputParam((drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as LineParameter))
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "uclineinputcontrol");

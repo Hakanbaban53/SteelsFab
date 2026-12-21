@@ -180,7 +180,7 @@ namespace SteelsCAM.CadCam
         }
 
         public SplineParameter(SplineParameter splineParam)
-            : this([.. splineParam.ControlPoints], [.. splineParam.KnotVector], splineParam.Degree, splineParam.ControlPointTolerance, splineParam.KnotPointTolerance, [.. splineParam.Weights], [.. splineParam.SplinePoints])
+            : this([.. (splineParam ?? throw new ArgumentNullException(nameof(splineParam))).ControlPoints], [.. splineParam.KnotVector], splineParam.Degree, splineParam.ControlPointTolerance, splineParam.KnotPointTolerance, [.. splineParam.Weights], [.. splineParam.SplinePoints])
         {
             preciseKnots = splineParam.preciseKnots?.ToList();
             preciseWeights = splineParam.preciseWeights?.ToList();

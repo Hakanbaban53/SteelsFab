@@ -6,7 +6,7 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
 
@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam
         {
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             return null;
         }
@@ -272,13 +272,13 @@ namespace SteelsCAM.CadCam
             for (int i = 0; i < list.Count; i++)
             {
                 IDrawObject drawObject = list[i];
-                if (drawObject is TextTool)
+                if (drawObject is TextTool text)
                 {
-                    block.Entities.Add((drawObject as TextTool).GetNetDimensionDXFEntity());
+                    block.Entities.Add(text.GetNetDimensionDXFEntity());
                 }
-                else if (drawObject is CloseShapeTool)
+                else if (drawObject is CloseShapeTool closeShape)
                 {
-                    List<IDrawObject> drawingObjects = (drawObject as CloseShapeTool).CloseShapeParam.DrawingObjects;
+                    List<IDrawObject> drawingObjects = closeShape.CloseShapeParam.DrawingObjects;
                     for (int j = 0; j < drawingObjects.Count; j++)
                     {
                         block.Entities.Add(drawingObjects[j].GetNetDXFEntity());

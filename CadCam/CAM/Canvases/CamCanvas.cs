@@ -696,13 +696,24 @@ namespace SteelsCAM.CadCam.Canvases
             }
             if (partSort == PartSort.Size)
             {
-                IEnumerable<(IPartInfo Part, CAMShapeTool Shape)> parts = PartsCollection.Select(part => (Part: part, Shape: part.Part as CAMShapeTool));
-                IEnumerable<(IPartInfo Part, CAMShapeTool Shape)> sizedParts = parts.Where(item => item.Shape?.CAMShapeParam?.ClosedShapeOuterLayer != null);
-                IOrderedEnumerable<(IPartInfo Part, CAMShapeTool Shape)> sorted = partSortAscending
-                    ? sizedParts.OrderBy(item => item.Shape.BoundingBox.Width).ThenBy(item => item.Shape.BoundingBox.Height)
-                    : sizedParts.OrderByDescending(item => item.Shape.BoundingBox.Width).ThenByDescending(item => item.Shape.BoundingBox.Height);
-                return sorted.Select(item => item.Part)
-                    .Concat(parts.Where(item => item.Shape?.CAMShapeParam?.ClosedShapeOuterLayer == null).Select(item => item.Part));
+                List<(IPartInfo Part, double Width, double Height)> sizedParts = [];
+                List<IPartInfo> otherParts = [];
+                foreach (IPartInfo part in PartsCollection)
+                {
+                    if (part.Part is CAMShapeTool { CAMShapeParam.ClosedShapeOuterLayer: not null } shape)
+                    {
+                        RectangleF bounds = shape.BoundingBox;
+                        sizedParts.Add((part, bounds.Width, bounds.Height));
+                    }
+                    else
+                    {
+                        otherParts.Add(part);
+                    }
+                }
+                IOrderedEnumerable<(IPartInfo Part, double Width, double Height)> sorted = partSortAscending
+                    ? sizedParts.OrderBy(item => item.Width).ThenBy(item => item.Height)
+                    : sizedParts.OrderByDescending(item => item.Width).ThenByDescending(item => item.Height);
+                return sorted.Select(item => item.Part).Concat(otherParts);
             }
             int quantity(IPartInfo part)
             {

@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public CutEdgeNotCutEdgeCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
-            : this(newLeadPointInput0.GetLeadSettings(), bool0)
+            : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
         {
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;

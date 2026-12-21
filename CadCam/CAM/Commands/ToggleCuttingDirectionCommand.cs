@@ -642,7 +642,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        public bool ModifyInnerLeadPoints(CamCanvas wpfcamCanvas0, IReadOnlyList<CloseShapeTool>? list0, UpdateLeadPointInput updateLeadPointInput0, SelectedLeadPoint selectedLeadPoint0, bool bool3)
+        public static bool ModifyInnerLeadPoints(CamCanvas wpfcamCanvas0, IReadOnlyList<CloseShapeTool>? list0, UpdateLeadPointInput updateLeadPointInput0, SelectedLeadPoint selectedLeadPoint0, bool bool3)
         {
             int num = -1;
             bool result = false;
@@ -680,7 +680,7 @@ namespace SteelsCAM.CadCam.Command
             return result;
         }
 
-        private bool Method10(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
+        private static bool Method10(CamCanvas wpfcamCanvas_0, SelectedLeadPoint selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
         {
             bool flag = false;
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;

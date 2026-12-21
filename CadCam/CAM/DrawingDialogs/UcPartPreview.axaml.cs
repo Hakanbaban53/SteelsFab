@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private async void btnEdit_Click(object sender, RoutedEventArgs e)
+        private async void OnEditClick(object sender, RoutedEventArgs e)
         {
             if (PartInfo is not SinglePartInfo part)
             {
@@ -119,7 +119,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        private void OnDeleteClick(object sender, RoutedEventArgs e)
         {
             DeletePart?.Invoke(PartInfo);
         }

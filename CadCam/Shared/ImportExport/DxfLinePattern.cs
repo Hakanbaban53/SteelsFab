@@ -1,7 +1,9 @@
+using System;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam
 {
+    [Serializable]
     [ProtoContract]
     internal sealed class DxfLinePattern
     {
@@ -16,7 +18,7 @@ namespace SteelsCAM.CadCam
         }
 
         [ProtoMember(1)]
-        internal string Name { get; private set; }
+        internal string Name { get; private set; } = string.Empty;
 
         [ProtoMember(2)]
         internal double[] Segments { get; private set; } = [];

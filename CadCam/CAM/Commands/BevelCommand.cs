@@ -347,6 +347,8 @@ namespace SteelsCAM.CadCam.Command
                     Method4(cAMShapeTool, ibevel_);
                     CloseShapeCuttingSequence.SetCloseShapeCuttingSequence(cAMShapeTool, CurrentCanvas.ConfigurationSettings.BevelSetting.BevelCuttingSequence);
                     break;
+                default:
+                    break;
             }
             BevelOffset.CurrentCanvas ??= CurrentCanvas;
             if (camCanvas.IsBevelEdgeSelectionModeOn)
@@ -1197,6 +1199,8 @@ namespace SteelsCAM.CadCam.Command
                             unitPoint_2 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.SecondRotation - configuration.FourthRotation);
                             unitPoint_3 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
                             unitPoint_4 = value;
+                            break;
+                        default:
                             break;
                     }
                 }

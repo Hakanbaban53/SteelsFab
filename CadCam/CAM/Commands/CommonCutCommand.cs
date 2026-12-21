@@ -1128,7 +1128,8 @@ namespace SteelsCAM.CadCam.Command
             shapesMatrix_1.CommonCutObjects = [];
             List<Edge> list = [];
             List<Edge> source = [.. shapesMatrix_1.ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.CommonDrawObjs.Select(idrawObject_0 => new Edge(idrawObject_0)))];
-            IEnumerable<CloseShapeTool> ienumerable_0 = shapesMatrix_1.Holes.Union([shapesMatrix_1.OuterCloseshape]).Union(shapesMatrix_1.TempHoles);
+            CloseShapeTool[] boundaries = [.. shapesMatrix_1.Holes.Union([shapesMatrix_1.OuterCloseshape]).Union(shapesMatrix_1.TempHoles)];
+            CloseShapeTool[] holes = [.. shapesMatrix_1.Holes.Union(shapesMatrix_1.TempHoles)];
             int num = 0;
             do
             {
@@ -1139,15 +1140,16 @@ namespace SteelsCAM.CadCam.Command
                 }
                 List<Edge> list2 = [];
                 Edge? edge_0 = (from edge in list
-                               where ienumerable_0.Any(closeShapeTool_0 => closeShapeTool_0.IsPointOn(edge.StartPoint, bool0: true) || closeShapeTool_0.IsPointOn(edge.EndPoint, bool0: true))
+                               where boundaries.Any(shape => shape.IsPointOn(edge.StartPoint, bool0: true) || shape.IsPointOn(edge.EndPoint, bool0: true))
                                orderby edge.BoundingRectangle.Location.X, edge.BoundingRectangle.Location.Y
                                select edge).FirstOrDefault();
                 if (edge_0 == null)
                 {
                     break;
                 }
-                IEnumerable<CloseShapeTool> source2 = shapesMatrix_1.Holes.Union(shapesMatrix_1.TempHoles);
-                if (!shapesMatrix_1.OuterCloseshape.IsPointOn(edge_0.EndPoint, bool0: true) && !shapesMatrix_1.OuterCloseshape.IsPointOn(edge_0.StartPoint, bool0: true) && !source2.Any(closeShapeTool_0 => closeShapeTool_0.IsPointOn(edge_0.EndPoint, bool0: true)) && !source2.Any(closeShapeTool_0 => closeShapeTool_0.IsPointOn(edge_0.StartPoint, bool0: true)))
+                if (!shapesMatrix_1.OuterCloseshape.IsPointOn(edge_0.EndPoint, bool0: true)
+                    && !shapesMatrix_1.OuterCloseshape.IsPointOn(edge_0.StartPoint, bool0: true)
+                    && !holes.Any(hole => hole.IsPointOn(edge_0.EndPoint, bool0: true) || hole.IsPointOn(edge_0.StartPoint, bool0: true)))
                 {
                     edge_0.IsAdded = true;
                     list = [.. source.Where(edge => !edge.IsAdded)];
@@ -1234,8 +1236,9 @@ namespace SteelsCAM.CadCam.Command
                 }
                 List<IDrawObject> list_ = [.. list2.Select(edge => edge.DrawObject)];
                 PolyLineTool polyLineTool_0 = PolyLineTool.GetPolyLine([.. ShapeHelper.GetShapePoints(list_)]);
-                _ = ienumerable_0.SelectMany(closeShapeTool_0 => closeShapeTool_0.GetPolylinePoints(isAllPoints: false)).ToArray();
-                if (ienumerable_0.Any(closeShapeTool_0 => closeShapeTool_0.IsPointOn(polyLineTool_0.PolyLineParam.Points.First(), bool0: true)) && ienumerable_0.Any(closeShapeTool_0 => closeShapeTool_0.IsPointOn(polyLineTool_0.PolyLineParam.Points.Last(), bool0: true)))
+                UnitPoint[] points = polyLineTool_0.PolyLineParam.Points;
+                if (points.Length > 0 && boundaries.Any(shape => shape.IsPointOn(points[0], bool0: true))
+                    && boundaries.Any(shape => shape.IsPointOn(points[^1], bool0: true)))
                 {
                     if (shapesMatrix_1.CommonCutObjects.Count > 0)
                     {
@@ -1301,7 +1304,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 Edge edge_1 = list2[num2];
                 string string_0 = list2[num2].Id;
-                IEnumerable<Edge> source = from edge in list.Where(edge => !edge.Id.Equals(string_0, StringComparison.Ordinal) && !list_0.Contains(edge.Id)).Select(edge =>
+                Edge[] candidates = [.. list.Where(edge => !edge.Id.Equals(string_0, StringComparison.Ordinal) && !list_0.Contains(edge.Id)).Select(edge =>
                 {
                     if (edge.StartPoint.EqualsInPrecision(edge_1.EndPoint, 0.01))
                     {
@@ -1315,14 +1318,12 @@ namespace SteelsCAM.CadCam.Command
                         return edge;
                     }
                     return null;
-                })
-                                           where edge != null
-                                           select edge;
-                if (!source.Any())
+                }).OfType<Edge>()];
+                if (candidates.Length == 0)
                 {
                     break;
                 }
-                Edge edge_2 = source.Aggregate((edge, edge2) =>
+                Edge edge_2 = candidates.Aggregate((edge, edge2) =>
                 {
                     double num4 = Smethod29(edge_1, edge);
                     double num5 = Smethod29(edge_1, edge2);
@@ -1447,8 +1448,8 @@ namespace SteelsCAM.CadCam.Command
             list_1 = [];
             RectangleF rectangleF_0 = closeShapeTool_0.BoundingBox;
             rectangleF_0.Inflate(1.0, 1.0);
-            IEnumerable<ShapesMatrixEntry> enumerable = list_0.Where(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCloseShape.BoundingBox.IntersectsWith(rectangleF_0));
-            foreach (ShapesMatrixEntry item in enumerable)
+            ShapesMatrixEntry[] candidates = [.. list_0.Where(entry => entry.AssociatedCloseShape.BoundingBox.IntersectsWith(rectangleF_0))];
+            foreach (ShapesMatrixEntry item in candidates)
             {
                 CloseShapeTool associatedCloseShape = item.AssociatedCloseShape;
                 List<string> list_2 = [];
@@ -1459,7 +1460,7 @@ namespace SteelsCAM.CadCam.Command
                     return false;
                 }
             }
-            foreach (ShapesMatrixEntry item2 in enumerable)
+            foreach (ShapesMatrixEntry item2 in candidates)
             {
                 CloseShapeTool associatedCloseShape2 = item2.AssociatedCloseShape;
                 List<string> list_3 = [];
@@ -2224,15 +2225,11 @@ namespace SteelsCAM.CadCam.Command
         private static List<IDrawObject> Smethod35(IEnumerable<IDrawObject> ienumerable_0)
         {
             List<IDrawObject> list = [];
-            if (!ienumerable_0.Any())
-            {
-                return list;
-            }
             foreach (IDrawObject item in ienumerable_0)
             {
-                if (item is PolyLineTool)
+                if (item is PolyLineTool polyline)
                 {
-                    list.AddRange(Smethod34(item as PolyLineTool));
+                    list.AddRange(Smethod34(polyline));
                 }
                 else
                 {

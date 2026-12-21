@@ -361,7 +361,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     Smethod28(curveTool, idrawObject_, lineTool5);
                     if (IntersectionHelper.CurveLineIntersection(curveTool, lineTool5, ref unitPoint_7, ref unitPoint_8, bool0: false) != 0 && unitPoint_7 != UnitPoint.Empty)
                     {
-                        UnitPoint unitPoint3 = IntersectionHelper.smethod_3(lineTool5, curveTool, unitPoint_7, unitPoint_8, bool_0: false);
+                        UnitPoint unitPoint3 = IntersectionHelper.ChooseLineCurveIntersection(lineTool5, curveTool, unitPoint_7, unitPoint_8, bool_0: false);
                         if (!Smethod29(lineTool5, curveTool, unitPoint3))
                         {
                             unitPoint3 = UnitPoint.Empty;
@@ -439,7 +439,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     Smethod28(lineTool7, idrawObject_, curveTool3);
                     if (IntersectionHelper.CurveLineIntersection(curveTool3, lineTool7, ref unitPoint_15, ref unitPoint_16, bool0: true) != 0 && unitPoint_15 != UnitPoint.Empty)
                     {
-                        UnitPoint unitPoint4 = IntersectionHelper.smethod_3(lineTool7, curveTool3, unitPoint_15, unitPoint_16, bool_0: true);
+                        UnitPoint unitPoint4 = IntersectionHelper.ChooseLineCurveIntersection(lineTool7, curveTool3, unitPoint_15, unitPoint_16, bool_0: true);
                         if (!Smethod29(lineTool7, curveTool3, unitPoint4))
                         {
                             unitPoint4 = UnitPoint.Empty;
@@ -539,12 +539,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     else
                     {
-                        unitPoint5 = IntersectionHelper.smethod_4(curveTool5, curveTool6, unitPoint_23, unitPoint_24);
+                        unitPoint5 = IntersectionHelper.ChooseCurveCurveIntersection(curveTool5, curveTool6, unitPoint_23, unitPoint_24);
                     }
                 }
                 else
                 {
-                    unitPoint5 = IntersectionHelper.smethod_4(curveTool5, curveTool6, unitPoint_23, unitPoint_24);
+                    unitPoint5 = IntersectionHelper.ChooseCurveCurveIntersection(curveTool5, curveTool6, unitPoint_23, unitPoint_24);
                 }
                 if (!Smethod29(curveTool5, curveTool6, unitPoint5))
                 {
@@ -898,7 +898,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (IntersectionHelper.CurveLineIntersection(curveTool2, lineTool5, ref unitPoint_5, ref unitPoint_6, bool0: false) != 0 && unitPoint_5 != UnitPoint.Empty)
                 {
-                    UnitPoint unitPoint3 = IntersectionHelper.smethod_3(lineTool5, curveTool2, unitPoint_5, unitPoint_6, bool_0: false);
+                    UnitPoint unitPoint3 = IntersectionHelper.ChooseLineCurveIntersection(lineTool5, curveTool2, unitPoint_5, unitPoint_6, bool_0: false);
                     if (unitPoint3 == UnitPoint.Empty)
                     {
                         return false;
@@ -986,7 +986,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 if (IntersectionHelper.CurveLineIntersection(curveTool4, lineTool7, ref unitPoint_13, ref unitPoint_14, bool0: true) != 0 && unitPoint_13 != UnitPoint.Empty)
                 {
-                    UnitPoint unitPoint4 = IntersectionHelper.smethod_3(lineTool7, curveTool4, unitPoint_13, unitPoint_14, bool_0: true);
+                    UnitPoint unitPoint4 = IntersectionHelper.ChooseLineCurveIntersection(lineTool7, curveTool4, unitPoint_13, unitPoint_14, bool_0: true);
                     if (unitPoint4 == UnitPoint.Empty)
                     {
                         return false;
@@ -1092,12 +1092,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         else
                         {
-                            unitPoint5 = IntersectionHelper.smethod_4(curveTool6, curveTool7, unitPoint_21, unitPoint_22);
+                            unitPoint5 = IntersectionHelper.ChooseCurveCurveIntersection(curveTool6, curveTool7, unitPoint_21, unitPoint_22);
                         }
                     }
                     else
                     {
-                        unitPoint5 = IntersectionHelper.smethod_4(curveTool6, curveTool7, unitPoint_21, unitPoint_22);
+                        unitPoint5 = IntersectionHelper.ChooseCurveCurveIntersection(curveTool6, curveTool7, unitPoint_21, unitPoint_22);
                     }
                     if (unitPoint5 == UnitPoint.Empty)
                     {

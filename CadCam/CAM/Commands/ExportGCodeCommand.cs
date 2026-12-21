@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam.Command
                 UpdateFileCounterV7(targets[0].Path, written.Count, settings, bool4: false);
                 Configuration.Save(settings);
                 Configuration.ReadAndUpdateLastJobConfig();
-                string message = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.ExportResult"), written.Count, skipped);
+                string message = string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Program.ExportResult"), written.Count, skipped);
                 if (OutputWritten == null)
                 {
                     _ = DialogHelper.ShowMessage(owner, message, "", MessageBoxButtons.Ok, MessageBoxIcon.Information);
@@ -141,14 +141,14 @@ namespace SteelsCAM.CadCam.Command
                     }
                     catch (InvalidDataException error)
                     {
-                        invalidSheets.Add(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.SheetError"), index + 1, error.Message));
+                        invalidSheets.Add(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Program.SheetError"), index + 1, error.Message));
                     }
                 }
             }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException)
             {
                 ExceptionHelper.LogError(error);
-                _ = DialogHelper.ShowMessage(owner, string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.ExportResult"), written.Count, skipped) +
+                _ = DialogHelper.ShowMessage(owner, string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Program.ExportResult"), written.Count, skipped) +
                     Environment.NewLine + error.Message, CommonFunction.GetUIMessage("EXPORT_ERROR"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
             }
             finally
@@ -371,7 +371,7 @@ namespace SteelsCAM.CadCam.Command
 
             InvalidDataException Unsupported(string shape)
             {
-                return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("Program.OperationError"), operation, shape));
+                return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("Program.OperationError"), operation, shape));
             }
         }
 

@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {
@@ -681,7 +681,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private Entity Method11(List<IDrawObject> list_0)
+        private LWPolyLine Method11(List<IDrawObject> list_0)
         {
             string text = "0";
             LWPolyLine lWPolyLine = new(text, OperationMode.ToColorCode());

@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam
         }
 
         public InsertParameter(InsertParameter insertParameter)
-            : this(insertParameter.StartX, insertParameter.StartY, insertParameter.InsertObjects)
+            : this((insertParameter ?? throw new ArgumentNullException(nameof(insertParameter))).StartX, insertParameter.StartY, insertParameter.InsertObjects)
         {
         }
 

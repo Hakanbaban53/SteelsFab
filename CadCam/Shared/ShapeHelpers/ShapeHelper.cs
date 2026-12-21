@@ -1913,9 +1913,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list2);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list2);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(list2);
             if (offsetShape_0.OffsetInside)
             {
                 if (eArc3PDirection == CommonEnums.eArc3PDirection.kCW)
@@ -2318,9 +2316,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list9);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list9);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(list9);
             if (offsetShape_0.OffsetInside)
             {
                 if (eArc3PDirection == CommonEnums.eArc3PDirection.kCW)
@@ -2716,9 +2712,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list_1);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list_1);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(list_1);
             if (offsetShape_0.OffsetInside)
             {
                 if (eArc3PDirection == CommonEnums.eArc3PDirection.kCW)
@@ -3172,19 +3166,24 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return !bool0 ? ConvertShapesToLinesAndCurves(list0) : ConvertShapesToLineCurveCirclEllipseOnly(list0, bool0: true, bool0);
         }
 
-        public static CommonEnums.eArc3PDirection GetDirection(List<IDrawObject> list0)
+        public static CommonEnums.eArc3PDirection GetDirection(IReadOnlyList<IDrawObject>? list0)
         {
-            if (list0.IsNullOrEmpty())
+            if (list0 is not { Count: > 0 })
             {
                 return CommonEnums.eArc3PDirection.kCCW;
             }
-            UnitPoint[] array = [.. GetShapePoints(list0)];
-            if (array.First().IsEqual(array.Last()))
+
+            return GetDirection(GetPolygonPoints(list0));
+        }
+
+        internal static List<UnitPoint> GetPolygonPoints(IReadOnlyList<IDrawObject> shapes)
+        {
+            List<UnitPoint> points = JoinPolylinePoints(shapes.Select(shape => shape.GetPolylinePoints(isAllPoints: true)));
+            if (points.Count > 0 && points[0].IsEqual(points[^1]))
             {
-                array = [.. array.Take(array.Length - 1)];
+                points.RemoveAt(points.Count - 1);
             }
-            CommonEnums.eRotationDirection direction = HitUtil.GetDirection(array);
-            return direction != CommonEnums.eRotationDirection.CW ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
+            return points;
         }
 
         public static CommonEnums.eArc3PDirection GetDirection(List<IDrawObject> list0, List<CommonEnums.eOperationMode> list1)
@@ -3205,21 +3204,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return direction != CommonEnums.eRotationDirection.CW ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
         }
 
-        public static IEnumerable<UnitPoint> GetShapePointsForDirection(List<IDrawObject> list0)
+        public static IEnumerable<UnitPoint> GetShapePointsForDirection(IEnumerable<IDrawObject> list0)
         {
-            List<UnitPoint> list = [];
-            foreach (UnitPoint[] item in list0.Select(idrawObject_0 => idrawObject_0.GetPolyLinePointsForDirection()))
-            {
-                if (list.Count > 0)
-                {
-                    list.AddRange(list.Last().IsEqual(item.First()) ? item.Skip(1) : item);
-                }
-                else
-                {
-                    list.AddRange(item);
-                }
-            }
-            return list;
+            ArgumentNullException.ThrowIfNull(list0);
+            return JoinPolylinePoints(list0.Select(shape => shape.GetPolyLinePointsForDirection()));
         }
 
         public static CommonEnums.eArc3PDirection GetDirection(IEnumerable<UnitPoint> ienumerable0)
@@ -3228,26 +3216,34 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return direction != CommonEnums.eRotationDirection.CW ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
         }
 
-        public static IEnumerable<UnitPoint> GetShapePoints(List<IDrawObject> list0)
+        public static IEnumerable<UnitPoint> GetShapePoints(IEnumerable<IDrawObject> list0)
         {
             return GetShapePoints(list0, bool0: true);
         }
 
-        public static IEnumerable<UnitPoint> GetShapePoints(List<IDrawObject> list0, bool bool0 = false)
+        public static IEnumerable<UnitPoint> GetShapePoints(IEnumerable<IDrawObject> list0, bool bool0 = false)
         {
-            List<UnitPoint> list = [];
-            foreach (UnitPoint[] item in list0.Select(idrawObject_0 => idrawObject_0.GetPolylinePoints(bool0)))
+            ArgumentNullException.ThrowIfNull(list0);
+            return JoinPolylinePoints(list0.Select(shape => shape.GetPolylinePoints(bool0)));
+        }
+
+        private static List<UnitPoint> JoinPolylinePoints(IEnumerable<UnitPoint[]?> segments)
+        {
+            List<UnitPoint> points = [];
+            foreach (UnitPoint[]? segment in segments)
             {
-                if (list.Count > 0)
+                if (segment is not { Length: > 0 })
                 {
-                    list.AddRange(list.Last().IsEqual(item.First()) ? item.Skip(1) : item);
+                    continue;
                 }
-                else
+
+                int start = points.Count > 0 && points[^1].IsEqual(segment[0]) ? 1 : 0;
+                for (int i = start; i < segment.Length; i++)
                 {
-                    list.AddRange(item);
+                    points.Add(segment[i]);
                 }
             }
-            return list;
+            return points;
         }
 
         public static void ReverseShapes(ref List<IDrawObject> list0)
@@ -4181,9 +4177,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list_2);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list_2);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection direction = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection direction = GetDirection(list_2);
             bool flag2 = !closeShapeTool_0.IsOuterShape;
             if (bevelCuttingType_0 == BevelCuttingType.Top)
             {
@@ -4866,9 +4860,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return null;
                 }
-                shapePoints = GetShapePoints(list_3);
-                ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-                direction = GetDirection(ienumerable_);
+                direction = GetDirection(list_3);
                 list_3 = !closeShapeTool_0.IsOuterShape
                     ? ArrangeShapesInContinuousOrder(list_3, CommonEnums.eArc3PDirection.kCCW, bool0: true)
                     : ArrangeShapesInContinuousOrder(list_3, CommonEnums.eArc3PDirection.kCW, bool0: true);
@@ -5653,9 +5645,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list_2);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list_2);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(list_2);
             if (offsetShape_0.OffsetInside)
             {
                 if (eArc3PDirection == CommonEnums.eArc3PDirection.kCW)
@@ -5980,9 +5970,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list_);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list_);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(list_);
             if (offsetShape_0.OffsetInside)
             {
                 if (eArc3PDirection == CommonEnums.eArc3PDirection.kCW)
@@ -6378,9 +6366,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list_1);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list_1);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(list_1);
             list_1 = ArrangeShapesInContinuousOrder(list_1, eArc3PDirection, bool0: true);
             if (offsetShape_0.OffsetInside)
             {
@@ -9482,7 +9468,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             if (shape is SplineTool spline)
             {
                 UnitPoint[] vertices = spline.SplineParam.ApproximateForCam(tolerance) ?? throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
-                        LocalizedText.Get("Workspace.SplineConversionFailed"), CamSplineToleranceMillimeters));
+                        LocalizedText.GetRequired("Workspace.SplineConversionFailed"), CamSplineToleranceMillimeters));
                 PolyLineTool polyline = PolyLineTool.GetPolyLine(vertices);
                 polyline.SetProperties(spline);
                 return polyline;

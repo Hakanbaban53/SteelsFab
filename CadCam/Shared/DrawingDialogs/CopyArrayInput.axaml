@@ -42,11 +42,11 @@
   <Grid Margin="12" RowDefinitions="Auto,*,Auto,Auto" KeyboardNavigation.TabNavigation="Cycle">
     <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,0,0,6">
       <RadioButton x:Name="radioAsRectangularArray" HorizontalAlignment="Center" VerticalAlignment="Center"
-                     GroupName="ArrayStyle" IsChecked="True" Click="radioAsPolarArray_Click">
+                     GroupName="ArrayStyle" IsChecked="True" Click="OnRadioAsPolarArrayClick">
         <TextBlock Text="{DynamicResource RectangularArray}" TextWrapping="Wrap" />
       </RadioButton>
       <RadioButton Grid.Column="1" x:Name="radioAsPolarArray" HorizontalAlignment="Center" VerticalAlignment="Center"
-                     GroupName="ArrayStyle" Click="radioAsPolarArray_Click">
+                     GroupName="ArrayStyle" Click="OnRadioAsPolarArrayClick">
         <TextBlock Text="{DynamicResource PolarArray}" TextWrapping="Wrap" />
       </RadioButton>
     </Grid>
@@ -91,7 +91,7 @@
             </Label>
             <TextBox x:Name="txtCenterPointY" Grid.Row="2" Grid.Column="1" Classes="application-dialog array-value" />
             <Button x:Name="btnPickCenterPoint" Grid.Row="3" Grid.ColumnSpan="2" Classes="application-dialog array-action" HorizontalAlignment="Right"
-                    Click="btnPickCenterPoint_Click">
+                    Click="OnPickCenterPointClick">
               <TextBlock Text="{DynamicResource PickCenterPoint}" TextWrapping="Wrap" />
             </Button>
             <CheckBox x:Name="chkOrientElementsAboutAxis" Grid.Row="4" Grid.ColumnSpan="2" HorizontalAlignment="Left"
@@ -106,9 +106,9 @@
                Foreground="{DynamicResource ThemeDanger}" Margin="4,0" />
     <WrapPanel Grid.Row="3" HorizontalAlignment="Right" Margin="0,6,0,0">
       <Button x:Name="btnYes" Classes="application-dialog array-action" MinWidth="78" Content="{DynamicResource Ok}"
-              IsDefault="True" Margin="4" Click="btnYes_Click" />
+              IsDefault="True" Margin="4" Click="OnYesClick" />
       <Button x:Name="btnNo" Classes="application-dialog array-action" MinWidth="78" Content="{DynamicResource Cancel}"
-              IsCancel="True" Margin="4" Click="btnNo_Click" />
+              IsCancel="True" Margin="4" Click="OnNoClick" />
     </WrapPanel>
   </Grid>
 </UserControl>

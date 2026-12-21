@@ -141,6 +141,8 @@ namespace SteelsCAM.CadCam.RotatingCalipers
                             unitPoint_2.negate();
                             num4 = (num4 + 1) % list2.Count;
                             break;
+                        default:
+                            break;
                     }
                     break;
                 }

@@ -7,6 +7,7 @@ using System.Text;
 using netDxf;
 using netDxf.Blocks;
 using netDxf.Entities;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {
@@ -49,7 +50,7 @@ namespace SteelsCAM.CadCam
             document.Entities.Add(entity);
         }
 
-        internal static void SetDxfComment(this EntityObject entity, string comment)
+        internal static void SetDxfComment(this EntityObject entity, string? comment)
         {
             if (!string.IsNullOrEmpty(comment))
             {

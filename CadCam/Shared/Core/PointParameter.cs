@@ -67,7 +67,7 @@ namespace SteelsCAM.CadCam
         }
 
         public PointParameter(PointParameter pointParameter)
-            : this(pointParameter.Point, pointParameter.Thickness)
+            : this((pointParameter ?? throw new ArgumentNullException(nameof(pointParameter))).Point, pointParameter.Thickness)
         {
         }
 

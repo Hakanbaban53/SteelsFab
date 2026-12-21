@@ -61,6 +61,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                     case 2:
                     case 3:
                         return arc3Parameter.P2;
+                    default:
+                        break;
                 }
             }
             else
@@ -74,6 +76,8 @@ namespace SteelsCAM.CadCam.UndoRedo
                     case 2:
                     case 3:
                         return arc3Parameter.P3;
+                    default:
+                        break;
                 }
             }
             return UnitPoint.Empty;

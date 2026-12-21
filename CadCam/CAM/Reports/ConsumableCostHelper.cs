@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam
             {
                 return 0.0;
             }
-            List<PartInfo> parts = nestingReportSheet0.Parts;
+            IReadOnlyList<PartInfo> parts = nestingReportSheet0.Parts;
             if (parts == null)
             {
                 return 0.0;

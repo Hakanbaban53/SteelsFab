@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam;
-
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Style : TableEntry
     {
+        private static readonly int[] SupportedGroupCodes = [2, 3, 4, 40, 41, 42, 50, 70, 71];
+
         public Style(string string2, bool bool0, double double0, double double1, double double2, bool bool1, bool bool2, string string3)
             : base(CommonEnums.eDXFSections.STYLE.ToString())
         {
-            dataAcceptanceList.AddRange(new int[9] { 2, 3, 4, 40, 41, 42, 50, 70, 71 });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddData(2, string2);
             AddData(3, string3);
             AddData(40, double0);

@@ -56,11 +56,11 @@
       <Border DockPanel.Dock="Bottom" Classes="notice-footer">
         <WrapPanel HorizontalAlignment="Right">
           <Button Name="btnPreview" Classes="application-dialog" IsVisible="False" MinWidth="80"
-                  Content="{DynamicResource Preview}" Margin="4" Click="btnPreview_Click" />
+                  Content="{DynamicResource Preview}" Margin="4" Click="OnPreviewClick" />
           <Button Name="btnApply" Classes="application-dialog" MinWidth="80" IsDefault="True"
-                  Content="{DynamicResource Apply}" Margin="4" Click="btnApply_Click" />
+                  Content="{DynamicResource Apply}" Margin="4" Click="OnApplyClick" />
           <Button Name="btnCancel" Classes="application-dialog" MinWidth="80" IsCancel="True"
-                  Content="{DynamicResource Cancel}" Margin="4" Click="btnCancel_Click" />
+                  Content="{DynamicResource Cancel}" Margin="4" Click="OnCancelClick" />
         </WrapPanel>
       </Border>
       <Grid Name="bevelLayout" RowDefinitions="*,0">
@@ -108,40 +108,40 @@
                     </Grid.RowDefinitions>
                     <TextBlock Name="txtAngleValidationMessage" Margin="5 0 0 5" Grid.Row="0" Grid.ColumnSpan="2" TextWrapping="Wrap" TextAlignment="Left" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Foreground="{DynamicResource ThemeDanger}" Text="{DynamicResource AngleValidationMessage}" />
                     <Border Grid.Row="1" Grid.Column="0" Classes="bevel-field">
-                      <TextBlock Name="tbTopAngle" Text="{DynamicResource Top_Bevel_Angle}" Grid.Row="1" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="tbTopAngle_MouseDown" />
+                      <TextBlock Name="tbTopAngle" Text="{DynamicResource Top_Bevel_Angle}" Grid.Row="1" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="OnTopAngleMouseDown" />
                     </Border>
                     <Border Grid.Row="1" Grid.Column="1" BorderThickness="1" Classes="bevel-field">
-                      <TextBox x:Name="txtTopAngle" AutomationProperties.Name="{DynamicResource Top_Bevel_Angle}" Classes="application-dialog bevel-number" GotFocus="txtTopAngle_GotFocus" Margin="3 0 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" />
+                      <TextBox x:Name="txtTopAngle" AutomationProperties.Name="{DynamicResource Top_Bevel_Angle}" Classes="application-dialog bevel-number" GotFocus="OnTopAngleGotFocus" Margin="3 0 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" />
                     </Border>
                     <Border Grid.Row="2" Grid.Column="0" Classes="bevel-field">
-                      <TextBlock Name="tbTopHeight" Text="{DynamicResource Top_Bevel_Height}" Grid.Row="0" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="tbTopHeight_MouseDown" />
+                      <TextBlock Name="tbTopHeight" Text="{DynamicResource Top_Bevel_Height}" Grid.Row="0" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="OnTopHeightMouseDown" />
                     </Border>
                     <Border Grid.Row="2" Grid.Column="1" BorderThickness="1" Classes="bevel-field">
-                      <TextBox x:Name="txtTopHeight" AutomationProperties.Name="{DynamicResource Top_Bevel_Height}" Classes="application-dialog bevel-number" GotFocus="txtTopHeight_GotFocus" Margin="3 0 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" />
+                      <TextBox x:Name="txtTopHeight" AutomationProperties.Name="{DynamicResource Top_Bevel_Height}" Classes="application-dialog bevel-number" GotFocus="OnTopHeightGotFocus" Margin="3 0 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" />
                     </Border>
                     <Border Grid.Row="3" Grid.Column="0" Classes="bevel-field">
-                      <TextBlock Name="tbSideHeight" Text="{DynamicResource Side_Height}" Grid.Row="0" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="tbSideHeight_MouseDown" />
+                      <TextBlock Name="tbSideHeight" Text="{DynamicResource Side_Height}" Grid.Row="0" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="OnSideHeightMouseDown" />
                     </Border>
                     <Border Grid.Row="3" Grid.Column="1" BorderThickness="1" Classes="bevel-field">
-                      <TextBox x:Name="txtSideHeight" AutomationProperties.Name="{DynamicResource Side_Height}" Classes="application-dialog bevel-number" GotFocus="txtSideHeight_GotFocus" Margin="3 0 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" IsEnabled="False" />
+                      <TextBox x:Name="txtSideHeight" AutomationProperties.Name="{DynamicResource Side_Height}" Classes="application-dialog bevel-number" GotFocus="OnSideHeightGotFocus" Margin="3 0 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" IsEnabled="False" />
                     </Border>
                     <Border Grid.Row="4" Grid.Column="0" Classes="bevel-field">
-                      <TextBlock Name="tbBottomAngle" Text="{DynamicResource Bottom_Bevel_Angle}" Grid.Row="0" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="tbBottomAngle_MouseDown" />
+                      <TextBlock Name="tbBottomAngle" Text="{DynamicResource Bottom_Bevel_Angle}" Grid.Row="0" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="OnBottomAngleMouseDown" />
                     </Border>
                     <Border Grid.Row="4" Grid.Column="1" BorderThickness="1" Classes="bevel-field">
-                      <TextBox x:Name="txtBottomAngle" AutomationProperties.Name="{DynamicResource Bottom_Bevel_Angle}" Classes="application-dialog bevel-number" GotFocus="txtBottomAngle_GotFocus" Margin="3 0 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" />
+                      <TextBox x:Name="txtBottomAngle" AutomationProperties.Name="{DynamicResource Bottom_Bevel_Angle}" Classes="application-dialog bevel-number" GotFocus="OnBottomAngleGotFocus" Margin="3 0 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" />
                     </Border>
                     <Border Grid.Row="5" Grid.Column="0" Classes="bevel-field">
-                      <TextBlock Name="tbBottomHeight" Text="{DynamicResource Bottom_Bevel_Height}" Grid.Row="0" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="tbBottomHeight_MouseDown" />
+                      <TextBlock Name="tbBottomHeight" Text="{DynamicResource Bottom_Bevel_Height}" Grid.Row="0" Grid.Column="0" Padding="5 2 3 0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="OnBottomHeightMouseDown" />
                     </Border>
                     <Border Grid.Row="5" Grid.Column="1" BorderThickness="1" Classes="bevel-field">
-                      <TextBox x:Name="txtBottomHeight" AutomationProperties.Name="{DynamicResource Bottom_Bevel_Height}" Classes="application-dialog bevel-number" GotFocus="txtBottomHeight_GotFocus" Margin="3 2 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" />
+                      <TextBox x:Name="txtBottomHeight" AutomationProperties.Name="{DynamicResource Bottom_Bevel_Height}" Classes="application-dialog bevel-number" GotFocus="OnBottomHeightGotFocus" Margin="3 2 5 1" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" Text="0" />
                     </Border>
                     <Border Grid.Row="6" Grid.Column="0" BorderThickness="1" Classes="bevel-field">
-                      <TextBlock Name="tbMode" IsVisible="False" IsEnabled="False" Padding="5 5 3 3" Text="{DynamicResource Bevel_Mode}" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="tbMode_MouseDown" />
+                      <TextBlock Name="tbMode" IsVisible="False" IsEnabled="False" Padding="5 5 3 3" Text="{DynamicResource Bevel_Mode}" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" PointerPressed="OnModeMouseDown" />
                     </Border>
                     <Border Grid.Row="6" Grid.Column="1" BorderThickness="1" Classes="bevel-field">
-                      <ComboBox Name="ddlMode" IsVisible="False" IsEnabled="False" HorizontalAlignment="Stretch" SelectedIndex="0" VerticalAlignment="Center" Margin="3 3 5 3" SelectionChanged="ddlMode_SelectionChanged" GotFocus="ddlMode_GotFocus">
+                      <ComboBox Name="ddlMode" IsVisible="False" IsEnabled="False" HorizontalAlignment="Stretch" SelectedIndex="0" VerticalAlignment="Center" Margin="3 3 5 3" SelectionChanged="OnDdlModeSelectionChanged" GotFocus="OnDdlModeGotFocus">
                         <ComboBoxItem Content="{DynamicResource Selected_IdrawObject}" />
                         <ComboBoxItem Content="{DynamicResource Selected_CloseShape}" />
                         <ComboBoxItem Content="{DynamicResource Selected_CamShape}" />

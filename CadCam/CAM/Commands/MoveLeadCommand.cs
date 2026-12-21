@@ -124,7 +124,7 @@ namespace SteelsCAM.CadCam.Command
             return LeadHelper.MoveLeadPointManually(idrawObject_0, camshapeTool_0, unitPoint_1, wpfcamCanvas_0, bool_3, ref bool_4);
         }
 
-        private void Method4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4)
+        private static void Method4(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0, IDrawObject idrawObject_0, UnitPoint unitPoint_1, bool bool_3, bool bool_4)
         {
             Configuration configuration = Configuration.GetConfiguration();
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
@@ -177,6 +177,8 @@ namespace SteelsCAM.CadCam.Command
                         unitPoint2 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration.SecondRotation - configuration.FourthRotation);
                         unitPoint3 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
                         unitPoint4 = unitPoint_1;
+                        break;
+                    default:
                         break;
                 }
             }
@@ -635,6 +637,8 @@ namespace SteelsCAM.CadCam.Command
                         item2 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.SecondRotation - configuration_0.FourthRotation);
                         item3 = PointHelper.GetRotatedPoint(unitPoint_1, centerOfGravityPoint, configuration_0.ThirdRotation - configuration_0.FourthRotation);
                         item4 = unitPoint_1;
+                        break;
+                    default:
                         break;
                 }
             }

@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void Method5(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
+        private static void Method5(CamCanvas wpfcamCanvas_0, CAMShapeTool camshapeTool_0)
         {
             ToolPath toolPath = wpfcamCanvas_0.ToolPath;
             CloseShapeTool closedShapeOuterLayer = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer;

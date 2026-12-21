@@ -502,6 +502,8 @@ namespace SteelsCAM.CadCam.Command
                             case 3:
                                 unitPoint_2 = (!arcParam.EndPoint.IsNaN) ? arcParam.EndPoint : MousePoint;
                                 break;
+                            default:
+                                break;
                         }
                     }
                     break;
@@ -1117,6 +1119,8 @@ namespace SteelsCAM.CadCam.Command
                                         break;
                                     case 3:
                                         ShowCommandStatus(CommandEnums.CommandStatusExtended.Step4);
+                                        break;
+                                    default:
                                         break;
                                 }
                                 ucDrawingInputControlBase_0?.OnContinue(CurrentCommandStatusExtended);

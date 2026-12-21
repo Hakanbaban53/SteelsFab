@@ -76,10 +76,10 @@
     </ScrollViewer>
     <Border Name="QuantityActions" Classes="notice-footer">
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-        <Button x:Name="btnCancel" Classes="application-dialog" MinWidth="88" IsCancel="True" Click="btnCancel_Click"
+        <Button x:Name="btnCancel" Classes="application-dialog" MinWidth="88" IsCancel="True" Click="OnCancelClick"
                 Content="{DynamicResource Cancel}" />
         <Button x:Name="btnOk" Classes="application-dialog" MinWidth="88" IsDefault="True" IsEnabled="False" Margin="8,0,0,0"
-                BorderBrush="{DynamicResource ThemeAccent}" Content="{DynamicResource Ok}" Click="btnOk_Click" />
+                BorderBrush="{DynamicResource ThemeAccent}" Content="{DynamicResource Ok}" Click="OnOkClick" />
       </StackPanel>
     </Border>
   </Grid>

@@ -1186,7 +1186,7 @@ namespace SteelsCAM.CadCam
                         continue;
                     }
                     mCanvas.DataModel.ObjectToEdit = selectedObject;
-                    mCanvas.DataModel.ObjectToEdit.PointToDraw = editPoint;
+                    selectedObject.PointToDraw = editPoint;
                     bool1 = true;
                     mCanvas.DoInvalidate();
                     return true;
@@ -1207,9 +1207,9 @@ namespace SteelsCAM.CadCam
             {
                 bool flag = true;
                 item.RotateShape(double0, unitPoint3);
-                if (mCanvas is CamCanvas && item is CAMShapeTool)
+                if (mCanvas is CamCanvas && item is CAMShapeTool cAMShape)
                 {
-                    flag = Method22(double0, unitPoint3, item as CAMShapeTool);
+                    flag = Method22(double0, unitPoint3, cAMShape);
                 }
                 if (!flag)
                 {
@@ -1267,13 +1267,13 @@ namespace SteelsCAM.CadCam
             ArgumentNullException.ThrowIfNull(list9);
             list9.ForEach(idrawObject_0 =>
             {
-                if (idrawObject_0 is CAMShapeTool)
+                if (idrawObject_0 is CAMShapeTool cAMShape2)
                 {
-                    (idrawObject_0 as CAMShapeTool).UpdateMeasurementsAndLocation();
+                    cAMShape2.UpdateMeasurementsAndLocation();
                 }
-                else if (idrawObject_0 is CloseShapeTool)
+                else if (idrawObject_0 is CloseShapeTool closeShape)
                 {
-                    (idrawObject_0 as CloseShapeTool).UpdateMeasurementsAndLocation();
+                    closeShape.UpdateMeasurementsAndLocation();
                 }
             });
             RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list9.Where(idrawObject_0 => idrawObject_0 is CAMShapeTool).ToList());
@@ -1581,6 +1581,8 @@ namespace SteelsCAM.CadCam
                 case 2:
                     unitPoint_3 = new UnitPoint(0.0, unitPoint_3.YWhole);
                     break;
+                default:
+                    break;
             }
             bool flag = false;
             UnitPoint unitPoint = unitPoint_3;
@@ -1669,6 +1671,8 @@ namespace SteelsCAM.CadCam
                     break;
                 case 2:
                     unitPoint_3 = new UnitPoint(0.0, unitPoint_3.YWhole);
+                    break;
+                default:
                     break;
             }
             bool flag = false;

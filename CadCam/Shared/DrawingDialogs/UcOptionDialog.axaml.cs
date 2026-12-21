@@ -1400,18 +1400,18 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private Task<bool> ValidateLeadSpacing()
         {
-            if (!tabLeadInLeadOut.IsVisible || ChkManualLeadInput.IsChecked == false
+            if (!tabLeadInLeadOut.IsVisible || ChkManualLeadInput.IsChecked != true
                 || (ApplicationInfo.ApplicationMode == CommonEnums.eApplicationMode.PipeCam && !ChkManualLeadInput.IsEnabled))
             {
                 return Task.FromResult(true);
             }
 
-            double spacing = TxtDistanceBetweenShapes.Text.Trim().ConvertToDoubleSafe();
+            double spacing = (TxtDistanceBetweenShapes.Text?.Trim()).ConvertToDoubleSafe();
             if (!LeadSettings.CheckLeadInLeadOutLength(spacing)
-                && TxtSheetLeftMargin.Text.Trim().ConvertToDoubleSafe() <= spacing
-                && TxtSheetRightMargin.Text.Trim().ConvertToDoubleSafe() <= spacing
-                && TxtSheetTopMargin.Text.Trim().ConvertToDoubleSafe() <= spacing
-                && TxtSheetBottomMargin.Text.Trim().ConvertToDoubleSafe() <= spacing)
+                && (TxtSheetLeftMargin.Text?.Trim()).ConvertToDoubleSafe() <= spacing
+                && (TxtSheetRightMargin.Text?.Trim()).ConvertToDoubleSafe() <= spacing
+                && (TxtSheetTopMargin.Text?.Trim()).ConvertToDoubleSafe() <= spacing
+                && (TxtSheetBottomMargin.Text?.Trim()).ConvertToDoubleSafe() <= spacing)
             {
                 return Task.FromResult(true);
             }
@@ -1734,6 +1734,8 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 case "German":
                     name = "de-DE";
                     break;
+                default:
+                    break;
             }
             Thread.CurrentThread.CurrentUICulture = new CultureInfo(name);
             SetLanguangeDictionary();
@@ -1884,7 +1886,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 int num = int_0 = dictionary_0.FirstOrDefault().Key;
                 for (int i = 0; i < CmbMaterilType.Items.Count; i++)
                 {
-                    if (((KeyValuePair<int, string>)CmbMaterilType.Items[i]).Key == num)
+                    if (CmbMaterilType.Items[i] is KeyValuePair<int, string> material && material.Key == num)
                     {
                         result = i;
                         break;

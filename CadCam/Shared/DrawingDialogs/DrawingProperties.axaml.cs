@@ -151,7 +151,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             {
                 populating = false;
             }
-            cmbSelectedObjects_SelectionChanged(cmbSelectedObjects, null);
+            OnSelectedObjectsSelectionChanged(cmbSelectedObjects, null);
         }
 
         internal void FocusSelection()
@@ -193,7 +193,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void cmbSelectedObjects_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnSelectedObjectsSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (!populating && sender is ComboBox { SelectedItem: not null } comboBox)
             {
@@ -303,9 +303,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                             ShapeTypeAsPerCulture = Method5(text)
                         };
                         DrawingItem drawingItem3 = drawingItem2;
-                        if (selectedIDrawObject is CompositeDimensionTool)
+                        if (selectedIDrawObject is CompositeDimensionTool compositeDimension)
                         {
-                            CommonEnums.DimensionType dimensionType = (selectedIDrawObject as CompositeDimensionTool).DimensionType;
+                            CommonEnums.DimensionType dimensionType = compositeDimension.DimensionType;
                             try
                             {
                                 drawingItem3.ShapeTypeAsPerCulture = $"{Method5(CommonEnums.eShape.Dimension.ToString())}-{Method5(dimensionType.ToString())}";
@@ -353,9 +353,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             switch (idrawObject_0.ObjectType)
             {
                 case CommonEnums.eShape.Dimension:
-                    if (idrawObject_0 is CompositeDimensionTool)
+                    if (idrawObject_0 is CompositeDimensionTool compositeDimension2)
                     {
-                        CommonEnums.DimensionType dimensionType = (idrawObject_0 as CompositeDimensionTool).DimensionType;
+                        CommonEnums.DimensionType dimensionType = compositeDimension2.DimensionType;
                         return $"{CommonEnums.eShape.Dimension}-{dimensionType}";
                     }
                     return idrawObject_0.ObjectType.ToString();

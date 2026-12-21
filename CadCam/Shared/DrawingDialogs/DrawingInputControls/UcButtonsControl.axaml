@@ -5,8 +5,8 @@
   <Grid ColumnDefinitions="*,*" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
     <Button Name="btnOk" Grid.Column="0" Content="{DynamicResource Ok}" IsDefault="True"
             Classes="application-dialog" HorizontalAlignment="Right" Margin="3"
-            IsEnabled="{Binding #Buttons.ButtonOkIsEnable}" Click="btnOk_Click" />
+            IsEnabled="{Binding #Buttons.ButtonOkIsEnable}" Click="OnOkClick" />
     <Button Name="btnCancel" Grid.Column="1" Content="{DynamicResource Cancel}"
-            Classes="application-dialog" HorizontalAlignment="Left" Margin="3" Click="btnCancel_Click" />
+            Classes="application-dialog" HorizontalAlignment="Left" Margin="3" Click="OnCancelClick" />
   </Grid>
 </UserControl>

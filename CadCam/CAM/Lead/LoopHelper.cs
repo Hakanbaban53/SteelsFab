@@ -1516,8 +1516,8 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    CollisionStatus collisionStatus = IntersectionHelper.CheckIntersection(item, item2);
-                    if (collisionStatus.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
+                    CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(item, item2);
+                    if (collisionStatus?.Intersection is CollisionStatus.IntersectionStatus.Intersection or CollisionStatus.IntersectionStatus.IsInside)
                     {
                         return !ShapeHelper.IsObjectsConnected(item, item2);
                     }

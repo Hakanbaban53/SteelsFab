@@ -122,7 +122,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             await method_0().ConfigureAwait(true);
         }
 
-        private void method_1(object sender, RoutedEventArgs e)
+        private void OnMethod1(object sender, RoutedEventArgs e)
         {
             if (sender is Button { DataContext: SheetStockDetails row })
             {
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             dgSheetStock.SelectedIndex = Math.Min(index, observableCollection_0.Count - 1);
         }
 
-        private void dgSheetStock_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+        private void OnSheetStockSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             sheetStockDetails_0 = dgSheetStock.SelectedItem as SheetStockDetails;
             previewSheet = null;
@@ -224,7 +224,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return SerializationHelper.ProtoDeserialize<SheetStockDetails>(path);
         }
 
-        private async void btnImport_Click(object sender, RoutedEventArgs e)
+        private async void OnImportClick(object sender, RoutedEventArgs e)
         {
             if (IsBusy)
             {
@@ -308,7 +308,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private async void btnExport_Click(object sender, RoutedEventArgs e)
+        private async void OnExportClick(object sender, RoutedEventArgs e)
         {
             if (IsBusy)
             {
@@ -501,7 +501,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             disposed = true;
             archiveCancellation?.Cancel();
-            dgSheetStock.SelectionChanged -= dgSheetStock_SelectionChanged;
+            dgSheetStock.SelectionChanged -= OnSheetStockSelectionChanged;
             SetPreviewBitmap(null);
         }
 

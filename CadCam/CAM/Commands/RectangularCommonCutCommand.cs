@@ -1594,8 +1594,8 @@ namespace SteelsCAM.CadCam.Command
             list_4 = [];
             RectangleF rectangleF_0 = closeShapeTool_0.BoundingBox;
             rectangleF_0.Inflate(1.0, 1.0);
-            IEnumerable<ShapesMatrixEntry> enumerable = list_3.Where(shapesMatrixEntry_0 => shapesMatrixEntry_0.AssociatedCloseShape.BoundingBox.IntersectsWith(rectangleF_0));
-            foreach (ShapesMatrixEntry item in enumerable)
+            ShapesMatrixEntry[] candidates = [.. list_3.Where(entry => entry.AssociatedCloseShape.BoundingBox.IntersectsWith(rectangleF_0))];
+            foreach (ShapesMatrixEntry item in candidates)
             {
                 CloseShapeTool associatedCloseShape = item.AssociatedCloseShape;
                 List<string> list_5 = [];
@@ -1606,7 +1606,7 @@ namespace SteelsCAM.CadCam.Command
                     return false;
                 }
             }
-            foreach (ShapesMatrixEntry item2 in enumerable)
+            foreach (ShapesMatrixEntry item2 in candidates)
             {
                 CloseShapeTool associatedCloseShape2 = item2.AssociatedCloseShape;
                 List<string> list_6 = [];
@@ -2352,9 +2352,9 @@ namespace SteelsCAM.CadCam.Command
         {
             UnitPoint[] ienumerable_ = [.. closeShapeTool_0.CloseShapeParam.DrawingObjects.Select(idrawObject_0 =>
             {
-                if (idrawObject_0 is LineTool)
+                if (idrawObject_0 is LineTool line2)
                 {
-                    LineParameter lineParam = (idrawObject_0 as LineTool).LineParam;
+                    LineParameter lineParam = line2.LineParam;
                     return LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint);
                 }
                 return idrawObject_0 is CurveTool
@@ -2372,9 +2372,9 @@ namespace SteelsCAM.CadCam.Command
                 CloseShapeTool closedShapeOuterLayer = item.CAMShapeParam.ClosedShapeOuterLayer;
                 _ = closedShapeOuterLayer.CloseShapeParam.DrawingObjects.Select(idrawObject_0 =>
                 {
-                    if (idrawObject_0 is LineTool)
+                    if (idrawObject_0 is LineTool line3)
                     {
-                        LineParameter lineParam = (idrawObject_0 as LineTool).LineParam;
+                        LineParameter lineParam = line3.LineParam;
                         return LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint);
                     }
                     return idrawObject_0 is CurveTool

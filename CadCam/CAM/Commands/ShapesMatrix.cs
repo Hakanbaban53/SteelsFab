@@ -98,9 +98,9 @@ namespace SteelsCAM.CadCam.Command
             System.ArgumentNullException.ThrowIfNull(closeShapeTool1);
             UnitPoint[] ienumerable_ = [.. closeShapeTool1.CloseShapeParam.DrawingObjects.Select(idrawObject_0 =>
             {
-                if (idrawObject_0 is LineTool)
+                if (idrawObject_0 is LineTool line)
                 {
-                    LineParameter lineParam = (idrawObject_0 as LineTool).LineParam;
+                    LineParameter lineParam = line.LineParam;
                     return LineHelper.LineMidpointWhole(lineParam.StartPoint, lineParam.EndPoint);
                 }
                 return idrawObject_0 is CurveTool

@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         public UcCirclePropertyInputControl(IShapeParameter drawingObjectParameter)
-            : base(new CircleInputParam(drawingObjectParameter.CloneParameter() as CircleParameter))
+            : base(new CircleInputParam((drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as CircleParameter))
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "uccircleinputcontrol");

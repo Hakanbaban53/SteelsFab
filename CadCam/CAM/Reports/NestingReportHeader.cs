@@ -4,21 +4,9 @@ namespace SteelsCAM.CadCam
 {
     public class NestingReportHeader
     {
-        [field: CompilerGenerated]
-        public string LogoPath
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string LogoPath { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public string MachineName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string MachineName { get; set; } = string.Empty;
 
         [field: CompilerGenerated]
         public double SheetHeight
@@ -36,29 +24,11 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        [field: CompilerGenerated]
-        public string SheetMaterial
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string SheetMaterial { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public string FileName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string FileName { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public string SheetThickness
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string SheetThickness { get; set; } = string.Empty;
 
         [field: CompilerGenerated]
         public int Repeats
@@ -68,28 +38,10 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        [field: CompilerGenerated]
-        public int[] ArrRepeats
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public int[] ArrRepeats { get; init; } = [];
 
-        [field: CompilerGenerated]
-        public string SheetAmperage
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string SheetAmperage { get; set; } = string.Empty;
 
-        [field: CompilerGenerated]
-        public string CustomerName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string CustomerName { get; set; } = string.Empty;
     }
 }

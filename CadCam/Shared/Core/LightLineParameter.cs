@@ -34,7 +34,7 @@ namespace SteelsCAM.CadCam
         }
 
         public LightLineParameter(LineParameter p1)
-            : this(p1.StartPoint, p1.EndPoint)
+            : this((p1 ?? throw new ArgumentNullException(nameof(p1))).StartPoint, p1.EndPoint)
         {
         }
 

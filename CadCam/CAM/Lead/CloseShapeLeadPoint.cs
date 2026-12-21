@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         protected CloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0, double double0)
-            : this(updateLeadPointInput0.OldLeadPoint)
+            : this((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).OldLeadPoint)
         {
             CAMShapeTool targetCamShape = updateLeadPointInput0.TargetCamShape;
             CloseShapeTool? closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool;
@@ -63,7 +63,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         protected CloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, bool bool0, double double0)
-            : this(newLeadPointManuallyInput0.GetLeadSettings(), bool0)
+            : this((newLeadPointManuallyInput0 ?? throw new ArgumentNullException(nameof(newLeadPointManuallyInput0))).GetLeadSettings(), bool0)
         {
             CAMShapeTool targetCamShape = newLeadPointManuallyInput0.TargetCamShape;
             CloseShapeTool? closeShapeTool = newLeadPointManuallyInput0.TargetShape as CloseShapeTool;

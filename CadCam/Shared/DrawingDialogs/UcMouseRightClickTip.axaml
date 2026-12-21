@@ -19,7 +19,7 @@
     <Border x:Name="noticeFooter" Classes="notice-footer">
       <DockPanel>
         <Button x:Name="btnClose" DockPanel.Dock="Right" Classes="application-dialog" MinWidth="76" MinHeight="30" IsDefault="True" IsCancel="True"
-                Content="{DynamicResource Close}" Click="btnClose_Click" />
+                Content="{DynamicResource Close}" Click="OnCloseClick" />
         <CheckBox x:Name="chkDontShow" VerticalAlignment="Center" AutomationProperties.Name="{DynamicResource DontShowThisAgain}">
           <TextBlock Text="{DynamicResource DontShowThisAgain}" TextWrapping="Wrap" />
         </CheckBox>

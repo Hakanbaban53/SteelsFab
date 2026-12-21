@@ -89,12 +89,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = btnCancel.Focus();
         }
 
-        private async void btnOpen_Click(object sender, RoutedEventArgs e)
+        private async void OnOpenClick(object sender, RoutedEventArgs e)
         {
             await ConfirmSelection().ConfigureAwait(false);
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             CancelSelection();
         }
@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void cmbFileTypes_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnFileTypesSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cmbFileTypes.SelectedItem is not FileTypeOption item)
             {

@@ -697,9 +697,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool_3 = true;
             }
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line)
             {
-                Method19(idrawObject_0 as LineTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_3, bool_1);
+                Method19(line, leadPoint_0, configuration_0, extraOffsetDistance, bool_3, bool_1);
             }
             else
             {
@@ -720,9 +720,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool_0 = false;
             }
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line2)
             {
-                Method21(idrawObject_0 as LineTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
+                Method21(line2, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
             }
             else
             {
@@ -743,9 +743,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool_0 = false;
             }
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line3)
             {
-                Method23(idrawObject_0 as LineTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
+                Method23(line3, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
             }
             else
             {
@@ -758,7 +758,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        private bool Method16(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0, bool bool_0, bool bool_1, bool bool_2)
+        private static bool Method16(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0, bool bool_0, bool bool_1, bool bool_2)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = ShapeHelper.GetEndPoint(idrawObject_0);
@@ -767,9 +767,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool_3 = true;
             }
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line4)
             {
-                Method20(idrawObject_0 as LineTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_3, bool_1);
+                Method20(line4, leadPoint_0, configuration_0, extraOffsetDistance, bool_3, bool_1);
             }
             else
             {
@@ -782,7 +782,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        private bool Method17(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0, bool bool_0, bool bool_1)
+        private static bool Method17(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0, bool bool_0, bool bool_1)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = ShapeHelper.GetEndPoint(idrawObject_0);
@@ -790,9 +790,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool_0 = false;
             }
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line5)
             {
-                Method22(idrawObject_0 as LineTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
+                Method22(line5, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
             }
             else
             {
@@ -805,7 +805,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        private bool Method18(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0, bool bool_0, bool bool_1)
+        private static bool Method18(BevelCuttingType bevelCuttingType_0, IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0, bool bool_0, bool bool_1)
         {
             double extraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = ShapeHelper.GetEndPoint(idrawObject_0);
@@ -813,9 +813,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 bool_0 = false;
             }
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line6)
             {
-                Method24(idrawObject_0 as LineTool, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
+                Method24(line6, leadPoint_0, configuration_0, extraOffsetDistance, bool_0);
             }
             else
             {

@@ -31,7 +31,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             btnReset.Content = LocalizedText.Get("Wpf.ucimageopacity.Reset");
         }
 
-        private void method_0(object sender, RangeBaseValueChangedEventArgs e)
+        private void OnMethod0(object sender, RangeBaseValueChangedEventArgs e)
         {
             if (lblPercentage != null)
             {
@@ -46,13 +46,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             HandleImageOpacitySliderValueChanged?.Invoke(e.NewValue);
         }
 
-        private void btnApply_Click(object sender, RoutedEventArgs e)
+        private void OnApplyClick(object sender, RoutedEventArgs e)
         {
             btnReset.IsEnabled = false;
             HandleApplyResetImageOpacityDelegate?.Invoke(true);
         }
 
-        private void btnReset_Click(object sender, RoutedEventArgs e)
+        private void OnResetClick(object sender, RoutedEventArgs e)
         {
             btnReset.IsEnabled = false;
             HandleApplyResetImageOpacityDelegate?.Invoke(false);

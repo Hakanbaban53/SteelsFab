@@ -62,7 +62,7 @@ namespace SteelsCAM.CadCam
         }
 
         public Envelope(Envelope envelope0)
-            : this(envelope0.X1, envelope0.Y1, envelope0.X2, envelope0.Y2)
+            : this((envelope0 ?? throw new ArgumentNullException(nameof(envelope0))).X1, envelope0.Y1, envelope0.X2, envelope0.Y2)
         {
         }
 

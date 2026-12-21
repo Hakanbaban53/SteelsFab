@@ -1331,9 +1331,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list_);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list_);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection eArc3PDirection = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection eArc3PDirection = ShapeHelper.GetDirection(list_);
             ArgumentNullException.ThrowIfNull(offsetShape0);
             if (offsetShape0.OffsetInside)
             {
@@ -1552,37 +1550,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
             }
             ArrangeShapesInStartEndFormat(ref list_1);
-            IEnumerable<UnitPoint> shapePoints = GetShapePoints(list_1);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection direction = GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_1);
             if (eArc3PDirection0 != direction)
             {
                 ReverseShapes(ref list_1);
             }
             return list_1;
-        }
-
-        public static CommonEnums.eArc3PDirection GetDirection(IEnumerable<UnitPoint> ienumerable0)
-        {
-            CommonEnums.eRotationDirection direction = HitUtil.GetDirection([.. ienumerable0]);
-            return direction != CommonEnums.eRotationDirection.CW ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW;
-        }
-
-        public static IEnumerable<UnitPoint> GetShapePoints(List<IDrawObject> list0)
-        {
-            List<UnitPoint> list = [];
-            foreach (UnitPoint[] item in list0.Select(idrawObject_0 => idrawObject_0.GetPolylinePoints(isAllPoints: true)))
-            {
-                if (list.Count > 0)
-                {
-                    list.AddRange(list.Last().IsEqual(item.First()) ? item.Skip(1) : item);
-                }
-                else
-                {
-                    list.AddRange(item);
-                }
-            }
-            return list;
         }
 
         public static void ReverseShapes(ref List<IDrawObject> list0)

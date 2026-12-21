@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RestoreSavedValues();
         }
 
-        private void btnSave_Click(object sender, RoutedEventArgs e)
+        private void OnSaveClick(object sender, RoutedEventArgs e)
         {
             foreach (PropertyInputBox input in this.GetVisualDescendants().OfType<PropertyInputBox>())
             {
@@ -74,12 +74,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void btnReset_Click(object sender, RoutedEventArgs e)
+        private void OnResetClick(object sender, RoutedEventArgs e)
         {
             RestoreSavedValues();
         }

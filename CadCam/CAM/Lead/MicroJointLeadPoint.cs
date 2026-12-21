@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public MicroJointLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0, CloseShapeTool closeShapeTool0, bool bool1)
-            : base(newLeadPointInput0.GetLeadSettings(), bool0)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
         {
             IsLiloPointOnShapeDifferent = true;
             CuttingDirection = bool0 ? CommonEnums.eRotationDirection.CCW : CommonEnums.eRotationDirection.CW;
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public MicroJointLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0, CloseShapeTool closeShapeTool0, bool bool1)
-            : base(updateLeadPointInput0.Configuration.DefaultLeadSettings, bool0)
+            : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, bool0)
         {
             IsLiloPointOnShapeDifferent = true;
             CuttingDirection = (!bool0) ? CommonEnums.eRotationDirection.CW : CommonEnums.eRotationDirection.CCW;
@@ -182,8 +182,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 ShapeHelper.ReverseShapes(ref list_1);
             }
-            leadPoint_0.CuttingDrawingObjects.Clear();
-            leadPoint_0.CuttingDrawingObjects.AddRange(list_1);
+            List<IDrawObject> cuttingObjects = leadPoint_0.CuttingDrawingObjects ??= [];
+            cuttingObjects.Clear();
+            cuttingObjects.AddRange(list_1);
             list_1 = [.. list_1.Where(idrawObject_2 => !LeadHelper.HasMicroJoint(idrawObject_2))];
             IDrawObject idrawObject_ = list_1.First();
             IDrawObject drawObject = list_1.Last();
@@ -316,7 +317,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool GenerateMicroJointLeadForCutEdgeNotCutEdgeV2(LeadPoint leadPoint0, IReadOnlyList<CAMShapeTool> list0, ref bool bool0, bool bool1, CloseShapeTool closeShapeTool0, Configuration configuration0, bool bool2, Func<bool> func0)
         {
             ArgumentNullException.ThrowIfNull(leadPoint0);
-            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint0.CuttingDrawingObjects);
+            if (leadPoint0.CuttingDrawingObjects is not { Count: > 0 } cuttingObjects)
+            {
+                return false;
+            }
+            CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes(cuttingObjects);
             _ = closeShapeTool.Id;
             List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
             leadPoint0.IsOuterLead = !bool1;

@@ -178,6 +178,8 @@ namespace SteelsCAM.CadCam
                                 case 3: units = value == 20 ? 25.4 : 1; break;
                                 case 4: incremental = value == 91; break;
                                 case 5: absoluteCenter = value == 90.1; break;
+                                default:
+                                    break;
                             }
                             break;
                         case 'M':
@@ -314,7 +316,7 @@ namespace SteelsCAM.CadCam
             InvalidDataException Error(string command, string reason)
             {
                 return new(string.Format(CultureInfo.CurrentCulture,
-                LocalizedText.Get("Program.LineError"), lineNumber, command, LocalizedText.Get(reason)));
+                LocalizedText.GetRequired("Program.LineError"), lineNumber, command, LocalizedText.Get(reason)));
             }
         }
     }

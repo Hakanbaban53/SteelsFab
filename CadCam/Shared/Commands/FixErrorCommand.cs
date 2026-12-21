@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.Command
             try
             {
                 string unit = CurrentCanvas.ConfigurationSettings.MeasurementUnit == CommonEnums.eMeasurementUnit.INCH ? "in" : "mm";
-                string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("ContourRepair.Preview"),
+                string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("ContourRepair.Preview"),
                     plan.Changes.Length, plan.Changes.Count(change => change.Replacement.Length == 0),
                     plan.MaximumDisplacement, unit, plan.BeforeLength, plan.AfterLength);
                 bool approved = ConfirmRepair != null

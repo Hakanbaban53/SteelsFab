@@ -54,7 +54,7 @@ namespace SteelsCAM.CadCam
         }
 
         public LightCurveParameter(LightCurveParameter curveParameter)
-            : this(curveParameter.CX, curveParameter.CY, curveParameter.Radius, curveParameter.X1, curveParameter.Y1, curveParameter.X2, curveParameter.Y2, curveParameter.StartAngle, curveParameter.EndAngle, curveParameter.Direction)
+            : this((curveParameter ?? throw new ArgumentNullException(nameof(curveParameter))).CX, curveParameter.CY, curveParameter.Radius, curveParameter.X1, curveParameter.Y1, curveParameter.X2, curveParameter.Y2, curveParameter.StartAngle, curveParameter.EndAngle, curveParameter.Direction)
         {
         }
 

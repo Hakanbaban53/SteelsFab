@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using SteelsCAM.CadCam.UndoRedo;
@@ -7,26 +8,25 @@ namespace SteelsCAM.CadCam
 {
     public abstract class IModel
     {
-        private ICanvasLayer icanvasLayer_0;
+        private ICanvasLayer? activeLayer;
 
-        private ICanvasLayer icanvasLayer_1;
+        private ICanvasLayer? informerLayer;
 
-        private ICanvasLayer icanvasLayer_2;
+        private ICanvasLayer? backgroundLayer;
 
-        private ICanvasLayer icanvasLayer_3;
+        private ICanvasLayer? inactiveLayer;
 
-        private ICanvasLayer icanvasLayer_4;
+        private ICanvasLayer? snapPointLayer;
 
-        private ICanvasLayer icanvasLayer_5;
+        private ICanvasLayer? crossHairLinesLayer;
 
-        private ICanvasLayer icanvasLayer_6;
+        private ICanvasLayer? temporaryLayer;
 
-        private ICanvasLayer icanvasLayer_7;
+        private ICanvasLayer? dimensionLayer;
 
-        private ICanvasLayer icanvasLayer_8;
-        protected UndoRedoBuffer _undoBuffer = new();
+        private ICanvasLayer? imageLayer;
 
-        public IDrawObject ObjectToEdit { get; set; }
+        public IDrawObject? ObjectToEdit { get; set; }
 
         public List<IDrawObject> DrawingObjects
         {
@@ -62,160 +62,158 @@ namespace SteelsCAM.CadCam
         {
             get
             {
-                if (icanvasLayer_0 == null)
+                if (activeLayer == null)
                 {
                     if (CanvasLayers.Count > 0)
                     {
-                        icanvasLayer_0 = CanvasLayers[0];
+                        activeLayer = CanvasLayers[0];
                     }
                     else
                     {
-                        icanvasLayer_0 = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool0: true);
-                        CanvasLayers.Add(icanvasLayer_0);
-                        AllCanvasLayers.Add(icanvasLayer_0);
+                        activeLayer = new DrawingLayer(CommonEnums.CanvasLayers.ActiveLayer, bool0: true);
+                        CanvasLayers.Add(activeLayer);
+                        AllCanvasLayers.Add(activeLayer);
                     }
                 }
-                return icanvasLayer_0;
+                return activeLayer;
             }
 
-            set => icanvasLayer_0 = value;
+            set => activeLayer = value;
         }
 
         public ICanvasLayer InformerLayer
         {
             get
             {
-                if (icanvasLayer_1 == null)
+                if (informerLayer == null)
                 {
                     if (CanvasLayers.Count > 1)
                     {
-                        icanvasLayer_1 = CanvasLayers[1];
+                        informerLayer = CanvasLayers[1];
                     }
                     else
                     {
-                        icanvasLayer_1 = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool0: false);
-                        if (ActiveLayer != null)
-                        {
-                            CanvasLayers.Insert(1, icanvasLayer_1);
-                        }
-                        AllCanvasLayers.Add(icanvasLayer_1);
+                        informerLayer = new DrawingLayer(CommonEnums.CanvasLayers.InformerLayer, bool0: false);
+                        _ = ActiveLayer;
+                        CanvasLayers.Insert(1, informerLayer);
+                        AllCanvasLayers.Add(informerLayer);
                     }
                 }
-                return icanvasLayer_1;
+                return informerLayer;
             }
 
-            set => icanvasLayer_1 = value;
+            set => informerLayer = value;
         }
 
         public ICanvasLayer BackgroundLayer
         {
             get
             {
-                if (icanvasLayer_2 == null)
+                if (backgroundLayer == null)
                 {
-                    icanvasLayer_2 = new DrawingLayer(CommonEnums.CanvasLayers.BackgroundLayer, bool0: false);
-                    AllCanvasLayers.Add(icanvasLayer_2);
+                    backgroundLayer = new DrawingLayer(CommonEnums.CanvasLayers.BackgroundLayer, bool0: false);
+                    AllCanvasLayers.Add(backgroundLayer);
                 }
-                return icanvasLayer_2;
+                return backgroundLayer;
             }
 
-            set => icanvasLayer_2 = value;
+            set => backgroundLayer = value;
         }
 
         public ICanvasLayer InactiveLayer
         {
             get
             {
-                if (icanvasLayer_3 == null)
+                if (inactiveLayer == null)
                 {
-                    icanvasLayer_3 = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, bool0: false);
-                    AllCanvasLayers.Add(icanvasLayer_3);
+                    inactiveLayer = new DrawingLayer(CommonEnums.CanvasLayers.InActiveLayer, bool0: false);
+                    AllCanvasLayers.Add(inactiveLayer);
                 }
-                return icanvasLayer_3;
+                return inactiveLayer;
             }
 
-            set => icanvasLayer_3 = value;
+            set => inactiveLayer = value;
         }
 
         public ICanvasLayer DimensionLayer
         {
             get
             {
-                if (icanvasLayer_7 == null)
+                if (dimensionLayer == null)
                 {
-                    icanvasLayer_7 = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, bool0: true);
-                    AllCanvasLayers.Add(icanvasLayer_7);
+                    dimensionLayer = new DrawingLayer(CommonEnums.CanvasLayers.DimensionLayer, bool0: true);
+                    AllCanvasLayers.Add(dimensionLayer);
                 }
-                return icanvasLayer_7;
+                return dimensionLayer;
             }
 
-            set => icanvasLayer_7 = value;
+            set => dimensionLayer = value;
         }
 
         public ICanvasLayer ImageLayer
         {
             get
             {
-                if (icanvasLayer_8 == null)
+                if (imageLayer == null)
                 {
-                    icanvasLayer_8 = new DrawingLayer(CommonEnums.CanvasLayers.ImageLayer, bool0: false);
-                    AllCanvasLayers.Add(icanvasLayer_8);
+                    imageLayer = new DrawingLayer(CommonEnums.CanvasLayers.ImageLayer, bool0: false);
+                    AllCanvasLayers.Add(imageLayer);
                 }
-                return icanvasLayer_8;
+                return imageLayer;
             }
 
-            set => icanvasLayer_8 = value;
+            set => imageLayer = value;
         }
 
         public ICanvasLayer SnapPointLayer
         {
             get
             {
-                if (icanvasLayer_4 == null)
+                if (snapPointLayer == null)
                 {
-                    icanvasLayer_4 = new DrawingLayer(CommonEnums.CanvasLayers.SnapPointLayer, bool0: true);
-                    AllCanvasLayers.Add(icanvasLayer_4);
+                    snapPointLayer = new DrawingLayer(CommonEnums.CanvasLayers.SnapPointLayer, bool0: true);
+                    AllCanvasLayers.Add(snapPointLayer);
                 }
-                return icanvasLayer_4;
+                return snapPointLayer;
             }
 
-            set => icanvasLayer_4 = value;
+            set => snapPointLayer = value;
         }
 
         public ICanvasLayer CrossHairLinesLayer
         {
             get
             {
-                if (icanvasLayer_5 == null)
+                if (crossHairLinesLayer == null)
                 {
-                    icanvasLayer_5 = new DrawingLayer(CommonEnums.CanvasLayers.CrossHairLinesLayer, bool0: false)
+                    crossHairLinesLayer = new DrawingLayer(CommonEnums.CanvasLayers.CrossHairLinesLayer, bool0: false)
                     {
                         Visible = false
                     };
-                    AllCanvasLayers.Add(icanvasLayer_5);
+                    AllCanvasLayers.Add(crossHairLinesLayer);
                 }
-                return icanvasLayer_5;
+                return crossHairLinesLayer;
             }
 
-            set => icanvasLayer_5 = value;
+            set => crossHairLinesLayer = value;
         }
 
         public ICanvasLayer TemporaryLayer
         {
             get
             {
-                if (icanvasLayer_6 == null)
+                if (temporaryLayer == null)
                 {
-                    icanvasLayer_6 = new DrawingLayer(CommonEnums.CanvasLayers.TemporaryLayer, bool0: false);
-                    AllCanvasLayers.Add(icanvasLayer_6);
+                    temporaryLayer = new DrawingLayer(CommonEnums.CanvasLayers.TemporaryLayer, bool0: false);
+                    AllCanvasLayers.Add(temporaryLayer);
                 }
-                return icanvasLayer_6;
+                return temporaryLayer;
             }
 
-            set => icanvasLayer_6 = value;
+            set => temporaryLayer = value;
         }
 
-        public UndoRedoBuffer UndoRedoBuffer => _undoBuffer;
+        public UndoRedoBuffer UndoRedoBuffer { get; private set; } = new();
 
         public abstract IEnumerable<IDrawObject> SelectedObjects { get; }
 
@@ -233,7 +231,8 @@ namespace SteelsCAM.CadCam
 
         public void SetUndoRedoBuffer(UndoRedoBuffer undoRedoBuffer0)
         {
-            _undoBuffer = undoRedoBuffer0;
+            ArgumentNullException.ThrowIfNull(undoRedoBuffer0);
+            UndoRedoBuffer = undoRedoBuffer0;
         }
 
         public abstract void Insert(ICanvasLayer layer, int index, IDrawObject drawObject, bool isSilent = false);
@@ -356,7 +355,7 @@ namespace SteelsCAM.CadCam
 
         public abstract void UpdateRTree();
 
-        public ICanvasLayer GetLayer(CommonEnums.CanvasLayers canvasLayers0)
+        public ICanvasLayer? GetLayer(CommonEnums.CanvasLayers canvasLayers0)
         {
             return canvasLayers0 switch
             {

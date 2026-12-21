@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam
@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam
             throw new Exception("The method or operation is not implemented.");
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             return null;
         }

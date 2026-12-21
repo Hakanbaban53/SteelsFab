@@ -121,7 +121,7 @@ namespace SteelsCAM.CadCam
 
         [Obsolete("Not in use now", true)]
         public DimensionParameter(DimensionParameter dimensionParameter, bool AngularDimension = true)
-            : this(dimensionParameter.Object1, dimensionParameter.Object2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
+            : this((dimensionParameter ?? throw new ArgumentNullException(nameof(dimensionParameter))).Object1, dimensionParameter.Object2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
         {
         }
 
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam
         }
 
         public DimensionParameter(DimensionParameter dimensionParameter)
-            : this(dimensionParameter.DimensionReferencePoint1, dimensionParameter.DimensionReferencePoint2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
+            : this((dimensionParameter ?? throw new ArgumentNullException(nameof(dimensionParameter))).DimensionReferencePoint1, dimensionParameter.DimensionReferencePoint2, dimensionParameter.DimensionLocationPoint, dimensionParameter.DimensionType, dimensionParameter.DimensionObjects, dimensionParameter.DimensionText)
         {
         }
 

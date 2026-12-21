@@ -1456,6 +1456,8 @@ namespace SteelsCAM.CadCam.Canvases
                         arcParameter.UpdatePointFromRAndPoints();
                         break;
                     }
+                default:
+                    break;
             }
             return true;
         }
@@ -1524,6 +1526,8 @@ namespace SteelsCAM.CadCam.Canvases
                         arcParameter.UpdatePointFromRAndPoints();
                         break;
                     }
+                default:
+                    break;
             }
             return true;
         }

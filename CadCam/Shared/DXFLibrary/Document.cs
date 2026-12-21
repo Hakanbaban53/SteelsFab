@@ -1,21 +1,21 @@
 using System.Runtime.CompilerServices;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Document
     {
-        internal Header header_0;
+        internal Header? header_0;
 
-        public Entities entities;
+        public Entities Entities { get; private set; }
 
-        internal Objects objects_0;
+        internal Objects? objects_0;
 
-        internal Blocks blocks_0;
+        public Blocks Blocks { get; private set; }
 
-        internal Tables tables_0;
+        public Tables? Tables { get; private set; }
 
         [field: CompilerGenerated]
-        public string CreatedBy
+        public string? CreatedBy
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -24,8 +24,8 @@ namespace DXFLibrary
 
         public Document()
         {
-            entities = new Entities();
-            blocks_0 = new Blocks();
+            Entities = new Entities();
+            Blocks = new Blocks();
         }
 
         public void SetHeader(Header header1)
@@ -35,7 +35,7 @@ namespace DXFLibrary
 
         public void SetEntities(Entities entities0)
         {
-            entities = entities0;
+            Entities = entities0;
         }
 
         public void SetObjects(Objects objects1)
@@ -45,37 +45,25 @@ namespace DXFLibrary
 
         public void SetBlocks(Blocks blocks1)
         {
-            blocks_0 = blocks1;
+            Blocks = blocks1;
         }
 
         public void SetTables(Tables tables1)
         {
-            tables_0 = tables1;
+            Tables = tables1;
         }
 
-        public void add(Entity entity0)
+        public void Add(Entity? entity)
         {
-            entities.AddEntity(entity0);
+            if (entity != null)
+            {
+                Entities.AddEntity(entity);
+            }
         }
 
-        public void add(Block block0)
+        public void Add(Block block0)
         {
-            blocks_0.addBlock(block0);
-        }
-
-        public Entities getEntities()
-        {
-            return entities;
-        }
-
-        public Blocks getBlocks()
-        {
-            return blocks_0;
-        }
-
-        public Tables getTables()
-        {
-            return tables_0;
+            Blocks.AddBlock(block0);
         }
     }
 }

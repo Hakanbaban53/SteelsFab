@@ -251,7 +251,7 @@ namespace SteelsCAM.CadCam
         }
 
         public RectangleParameter(RectangleParameter P)
-            : this(P.StartPoint, P.EndPoint, P.FirstPoint, P.SecondPoint, P.Status)
+            : this((P ?? throw new ArgumentNullException(nameof(P))).StartPoint, P.EndPoint, P.FirstPoint, P.SecondPoint, P.Status)
         {
             _angle = P.Angle;
         }
@@ -309,6 +309,8 @@ namespace SteelsCAM.CadCam
                     break;
                 case 4:
                     SetPointInternal(ref mFirstPoint, ref mSecondPoint, ref mEndPoint, ref mStartPoint, ref PreviousPE, ref PreviousPS, point);
+                    break;
+                default:
                     break;
             }
             SetDirty(isDirty: true);

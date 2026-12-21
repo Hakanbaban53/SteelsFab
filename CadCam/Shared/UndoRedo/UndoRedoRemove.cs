@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             foreach (KeyValuePair<ICanvasLayer, List<IDrawObject>> drawObj in _drawObjs)
             {
-                ICanvasLayer layer = imodel_0.GetLayer(drawObj.Key.Type);
+                ICanvasLayer? layer = imodel_0.GetLayer(drawObj.Key.Type);
                 if (layer != null)
                 {
                     List<IDrawObject> value = drawObj.Value;
@@ -102,7 +102,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         {
             foreach (KeyValuePair<ICanvasLayer, List<IDrawObject>> drawObj in _drawObjs)
             {
-                ICanvasLayer layer = imodel_0.GetLayer(drawObj.Key.Type);
+                ICanvasLayer? layer = imodel_0.GetLayer(drawObj.Key.Type);
                 if (layer != null)
                 {
                     imodel_0.DeleteObjects(layer, drawObj.Value);

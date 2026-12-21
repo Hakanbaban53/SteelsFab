@@ -5,7 +5,7 @@ using System.Linq;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam
@@ -147,7 +147,7 @@ namespace SteelsCAM.CadCam
             return bounds.IsEmpty ? UnitPoint.Empty : RectangleHelper.RectangleCenterPoint(bounds);
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             return null;
         }

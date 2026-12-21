@@ -315,6 +315,6 @@
         </Grid>
       </TabItem>
     </TabControl>
-    <Button Classes="application-dialog" Name="btnRestoreFormulaValues" Margin="0,5,0,0" Content="{DynamicResource RestoreFormulaValues}" MinWidth="100" HorizontalAlignment="Left" Click="btnRestoreFormulaValues_Click" />
+    <Button Classes="application-dialog" Name="btnRestoreFormulaValues" Margin="0,5,0,0" Content="{DynamicResource RestoreFormulaValues}" MinWidth="100" HorizontalAlignment="Left" Click="OnRestoreFormulaValuesClick" />
   </StackPanel>
 </UserControl>

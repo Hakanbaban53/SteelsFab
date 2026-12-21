@@ -279,6 +279,8 @@ namespace SteelsCAM.CadCam.Command
                         unitPoint_5 = PointHelper.GetRotatedPoint(unitPoint_1, unitPoint_2, configurationSettings.ThirdRotation - configurationSettings.FourthRotation);
                         unitPoint_6 = unitPoint_1;
                         break;
+                    default:
+                        break;
                 }
             }
             UnitPoint unitPoint_7 = unitPoint_1;
@@ -319,6 +321,8 @@ namespace SteelsCAM.CadCam.Command
                                     break;
                                 case 4:
                                     unitPoint = centerOfGravityPoint + (unitPoint_6 - unitPoint_2);
+                                    break;
+                                default:
                                     break;
                             }
                         }

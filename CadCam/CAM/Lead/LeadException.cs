@@ -14,7 +14,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public LeadException(Exception exception0)
-            : base(exception0.Message, exception0)
+            : base((exception0 ?? throw new ArgumentNullException(nameof(exception0))).Message, exception0)
         {
         }
 

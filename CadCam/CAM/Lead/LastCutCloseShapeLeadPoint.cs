@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public LastCutCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
-            : this(newLeadPointInput0.GetLeadSettings(), bool0)
+            : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
         {
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             OriginalTopCloseShape = newLeadPointInput0.OriginalSideCloseShape.TopBevelCloseShape;
@@ -1390,12 +1390,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         else
                         {
-                            unitPoint2 = IntersectionHelper.smethod_4(curveTool2, curveTool, unitPoint_5, unitPoint_6);
+                            unitPoint2 = IntersectionHelper.ChooseCurveCurveIntersection(curveTool2, curveTool, unitPoint_5, unitPoint_6);
                         }
                     }
                     else
                     {
-                        unitPoint2 = IntersectionHelper.smethod_4(curveTool2, curveTool, unitPoint_5, unitPoint_6);
+                        unitPoint2 = IntersectionHelper.ChooseCurveCurveIntersection(curveTool2, curveTool, unitPoint_5, unitPoint_6);
                     }
                     if (unitPoint2 == UnitPoint.Empty)
                     {

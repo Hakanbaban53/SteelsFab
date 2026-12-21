@@ -24,7 +24,10 @@ namespace SteelsCAM.Tests
 
         [Theory]
         [InlineData("PBpayload", true)]
+        [InlineData("PB", true)]
         [InlineData("PPpayload", false)]
+        [InlineData("P", false)]
+        [InlineData("", false)]
         [InlineData("B", false)]
         public void ProtobufHeaderRequiresBothMagicBytes(string prefix, bool expected)
         {

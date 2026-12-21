@@ -18,13 +18,13 @@ namespace SteelsCAM.CadCam
                     LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y1))),
                 ];
                 List<IDrawObject> list2;
-                if (idrawObject0 is CAMShapeTool)
+                if (idrawObject0 is CAMShapeTool cAMShape)
                 {
-                    List<IDrawObject> drawingObjects = (idrawObject0 as CAMShapeTool).CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                    List<IDrawObject> drawingObjects = cAMShape.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                     list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
                     if (bool0)
                     {
-                        List<CloseShapeTool> closedShapeInnerObjects = (idrawObject0 as CAMShapeTool).CAMShapeParam.ClosedShapeInnerObjects;
+                        List<CloseShapeTool> closedShapeInnerObjects = cAMShape.CAMShapeParam.ClosedShapeInnerObjects;
                         foreach (CloseShapeTool item in closedShapeInnerObjects)
                         {
                             list2.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(item.CloseShapeParam.DrawingObjects));
@@ -40,7 +40,11 @@ namespace SteelsCAM.CadCam
                 {
                     foreach (IDrawObject item3 in list2)
                     {
-                        CollisionStatus collisionStatus = IntersectionHelper.CheckIntersection(item3, item2);
+                        CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(item3, item2);
+                        if (collisionStatus is null)
+                        {
+                            continue;
+                        }
                         if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.Intersection)
                         {
                             if (bool0 && envelope0.method_1(item3.GetEnvelope()))
@@ -73,13 +77,13 @@ namespace SteelsCAM.CadCam
                     LineTool.GetLine(new LineParameter(new UnitPoint(envelope0.X1, envelope0.Y2), new UnitPoint(envelope0.X1, envelope0.Y1))),
                 ];
                 List<IDrawObject> list2;
-                if (idrawObject0 is CAMShapeTool)
+                if (idrawObject0 is CAMShapeTool cAMShape2)
                 {
-                    List<IDrawObject> drawingObjects = (idrawObject0 as CAMShapeTool).CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
+                    List<IDrawObject> drawingObjects = cAMShape2.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
                     list2 = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects, bool0: true);
                     if (bool0)
                     {
-                        List<CloseShapeTool> closedShapeInnerObjects = (idrawObject0 as CAMShapeTool).CAMShapeParam.ClosedShapeInnerObjects;
+                        List<CloseShapeTool> closedShapeInnerObjects = cAMShape2.CAMShapeParam.ClosedShapeInnerObjects;
                         foreach (CloseShapeTool item in closedShapeInnerObjects)
                         {
                             list2.AddRange(ShapeHelper.ConvertShapesToLinesAndCurves(item.CloseShapeParam.DrawingObjects, bool0: true));
@@ -95,8 +99,8 @@ namespace SteelsCAM.CadCam
                 {
                     foreach (IDrawObject item3 in list2)
                     {
-                        CollisionStatus collisionStatus = IntersectionHelper.CheckIntersection(item3, item2);
-                        if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
+                        CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(item3, item2);
+                        if (collisionStatus?.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {
                             return true;
                         }

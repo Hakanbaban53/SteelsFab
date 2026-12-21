@@ -4575,6 +4575,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     return true;
                                 }
                                 break;
+                            default:
+                                break;
                         }
                     }
                     else
@@ -4603,6 +4605,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     return true;
                                 }
+                                break;
+                            default:
                                 break;
                         }
                     }
@@ -4646,6 +4650,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     return true;
                                 }
+                                break;
+                            default:
                                 break;
                         }
                     }

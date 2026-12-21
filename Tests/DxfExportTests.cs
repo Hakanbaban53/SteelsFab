@@ -15,6 +15,7 @@ using SteelsCAM.CadCam.CAM.Parts;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CadCam.ShapeHelpers;
 using Xunit;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.Tests
 {
@@ -784,7 +785,7 @@ namespace SteelsCAM.Tests
             }
 
             DXFLibrary.Document document = DXFLibrary.Reader.Read(input, token);
-            DXFLibrary.Line line = Assert.IsType<DXFLibrary.Line>(Assert.Single(document.entities.method_12()));
+            DXFLibrary.Line line = Assert.IsType<DXFLibrary.Line>(Assert.Single(document.Entities.GetChildren()));
             Assert.Equal((-3.125, 9.5, 10.25, 17.75), (line.StartX, line.StartY, line.EndX, line.EndY));
             Assert.True(input.CanRead);
 
@@ -809,7 +810,22 @@ namespace SteelsCAM.Tests
                 "10\n1\n20\n2\n11\n3\n21\n4\n0\nENDSEC\n0\nEOF\n";
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(input));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
-            DXFLibrary.Line line = Assert.IsType<DXFLibrary.Line>(Assert.Single(document.entities.method_12()));
+            DXFLibrary.Line line = Assert.IsType<DXFLibrary.Line>(Assert.Single(document.Entities.GetChildren()));
+            Assert.Equal((1d, 2d, 3d, 4d), (line.StartX, line.StartY, line.EndX, line.EndY));
+        }
+
+        [Fact]
+        public void LegacyWriterSkipsShapesWithoutADxfEntity()
+        {
+            DXFLibrary.Document document = DXFLibrary.Writer.CreateR12Document();
+            document.Add((DXFLibrary.Entity?)null);
+            document.Add(new DXFLibrary.Line("0", 1, 2, 3, 4, 7));
+            using MemoryStream written = new();
+            DXFLibrary.Writer.Write(document, written);
+            using MemoryStream input = new(written.ToArray());
+
+            DXFLibrary.Line line = Assert.IsType<DXFLibrary.Line>(
+                Assert.Single(DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken).Entities.GetChildren()));
             Assert.Equal((1d, 2d, 3d, 4d), (line.StartX, line.StartY, line.EndX, line.EndY));
         }
 
@@ -953,7 +969,7 @@ namespace SteelsCAM.Tests
         {
             using MemoryStream input = new(Encoding.ASCII.GetBytes(CreateSplineDxf("10\n100\n20\n0\n30\n0\n41\n1\n10\n100\n20\n100\n30\n0\n41\n0.7071067812\n10\n0\n20\n100\n30\n0\n41\n1")));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
-            DXFLibrary.SpLine entity = Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>());
+            DXFLibrary.SpLine entity = Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>());
             Assert.Equal(3, entity.Weights.Count);
             Assert.Equal(1f, entity.Weights[0], precision: 6);
             Assert.Equal(0.7071067812f, entity.Weights[1], precision: 6);
@@ -962,6 +978,8 @@ namespace SteelsCAM.Tests
             SplineTool splineTool = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(entity));
             DXFLibrary.SpLine writtenEntity = Assert.IsType<DXFLibrary.SpLine>(splineTool.GetDXFEntity());
             Assert.Equal(entity.Weights, writtenEntity.Weights);
+            Assert.Equal(entity.KnotPoints, writtenEntity.KnotPoints);
+            Assert.Equal(entity.ControlPoints, writtenEntity.ControlPoints);
             UnitPoint closestPoint = splineTool.SplineParam.SplinePoints
                 .OrderBy(point => Math.Abs(point.X - 70.7106781187) + Math.Abs(point.Y - 70.7106781187))
                 .First();
@@ -991,9 +1009,9 @@ namespace SteelsCAM.Tests
                 using (FileStream input = File.OpenRead(source))
                 {
                     DXFLibrary.Document parsed = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
-                    Assert.Contains(parsed.getBlocks().method_12().OfType<DXFLibrary.Block>(),
+                    Assert.Contains(parsed.Blocks.GetChildren().OfType<DXFLibrary.Block>(),
                         block => block.BlockName == "Curve");
-                    Assert.Equal("Carrier", Assert.IsType<DXFLibrary.Insert>(Assert.Single(parsed.getEntities().method_12())).Block);
+                    Assert.Equal("Carrier", Assert.IsType<DXFLibrary.Insert>(Assert.Single(parsed.Entities.GetChildren())).Block);
                 }
                 List<IDrawObject> drawing = StaticCanvas.OpenFile(source, TestContext.Current.CancellationToken);
                 AssertMirroredQuarterCircle(drawing);
@@ -1045,7 +1063,7 @@ namespace SteelsCAM.Tests
         {
             using MemoryStream input = new(Encoding.ASCII.GetBytes(CreateSplineDxf("10\n100\n20\n0\n30\n0\n10\n100\n20\n100\n30\n0\n10\n0\n20\n100\n30\n0")));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
-            DXFLibrary.SpLine entity = Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>());
+            DXFLibrary.SpLine entity = Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>());
             SplineTool splineTool = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(entity));
 
             UnitPoint closestPoint = splineTool.SplineParam.SplinePoints
@@ -1174,7 +1192,7 @@ namespace SteelsCAM.Tests
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(SplineDxf(
                 [0, 0, 0, 0, 1e-6, 1e-6, 1e-6, 1, 1, 1, 1], controls, weights, flags: 4, degree: 3)));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
-            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>()));
+            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
             source.AssignProductionRole(ProductionRole.Marking);
             JoinTool join = JoinTool.GetJoinTool(new JointToolParameter(source));
 
@@ -1214,7 +1232,7 @@ namespace SteelsCAM.Tests
             double[] weights = [scale, Math.Sqrt(0.5) * scale, scale];
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(SplineDxf(knots, controls, weights, flags: 4)));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
-            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>()));
+            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
 
             List<IDrawObject> converted = ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.eMeasurementUnit.MM);
 
@@ -1229,7 +1247,7 @@ namespace SteelsCAM.Tests
             using MemoryStream stream = new(Encoding.ASCII.GetBytes(SplineDxf(
                 [0, 0, 0, 1, 1, 1], [(radius, 0), (radius, radius), (0, radius)], [1, Math.Sqrt(0.5), 1], flags: 4)));
             DXFLibrary.Document document = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
-            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.entities.method_12().OfType<DXFLibrary.SpLine>()));
+            IDrawObject source = DXFImportExportExtended.DrawSPLineDXF(Assert.Single(document.Entities.GetChildren().OfType<DXFLibrary.SpLine>()));
 
             _ = Assert.Throws<InvalidDataException>(() => ShapeHelper.ConvertSplinesToPolylines([source], CommonEnums.eMeasurementUnit.MM));
             _ = Assert.IsType<SplineTool>(source);
@@ -1242,7 +1260,7 @@ namespace SteelsCAM.Tests
             using MemoryStream input = new(Encoding.ASCII.GetBytes(SplineDxf([0, 0, 0, 1e-6, 1e-6, 1, 1, 1],
                 [(5, 20), (5, 50), (15, 40), (25, 30), (40, 35)], [])));
             DXFLibrary.Document doc = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
-            SplineTool shape = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(Assert.Single(doc.entities.method_12().OfType<DXFLibrary.SpLine>())));
+            SplineTool shape = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(Assert.Single(doc.Entities.GetChildren().OfType<DXFLibrary.SpLine>())));
             UnitPoint[] points = shape.GetPolylinePoints(isAllPoints: true);
             Assert.Contains(points, point => point.XWhole == 15 && point.YWhole == 40);
             Assert.Contains(points, point => point.XWhole is > 7 and < 10 && point.YWhole > 36);
@@ -1297,7 +1315,7 @@ namespace SteelsCAM.Tests
             source = source.Insert(firstKnot, normal);
             using MemoryStream input = new(Encoding.ASCII.GetBytes(source));
             DXFLibrary.Document doc = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
-            SplineTool shape = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(Assert.Single(doc.entities.method_12().OfType<DXFLibrary.SpLine>())));
+            SplineTool shape = Assert.IsType<SplineTool>(DXFImportExportExtended.DrawSPLineDXF(Assert.Single(doc.Entities.GetChildren().OfType<DXFLibrary.SpLine>())));
             UnitPoint[] points = shape.GetPolylinePoints(isAllPoints: true);
             Assert.Equal((35.0, 25.0), (points[0].XWhole, points[0].YWhole));
             Assert.Equal(points[0], points[^1]);
@@ -1331,7 +1349,7 @@ namespace SteelsCAM.Tests
             block.AddEntity(new DXFLibrary.Line(0, 0, 10, 0, 0));
             block.SetName("ROTATED");
             DXFLibrary.Blocks blocks = new();
-            blocks.addBlock(block);
+            blocks.AddBlock(block);
 
             DXFLibrary.Insert insert = new("ROTATED", 0, 0, 0, 0, 0, 1, 1, 1, -90);
             InsertTool insertTool = Assert.IsType<InsertTool>(DXFImportExportExtended.DrawInsertDXF(insert, blocks, bool0: false));
@@ -1489,7 +1507,7 @@ namespace SteelsCAM.Tests
                 DXFLibrary.Document document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
                 Assert.True(input.CanRead);
                 Assert.Contains("Steel's CAM", document.CreatedBy);
-                DXFLibrary.Entity[] entities = [.. document.entities.method_12().Cast<DXFLibrary.Entity>()];
+                DXFLibrary.Entity[] entities = [.. document.Entities.GetChildren().Cast<DXFLibrary.Entity>()];
                 Assert.Collection(entities,
                     entity =>
                     {
@@ -1528,7 +1546,7 @@ namespace SteelsCAM.Tests
                     "0\nSECTION\n2\nENTITIES\n0\nINSERT\n2\nBody\n10\n0\n20\n0\n0\nENDSEC\n0\nEOF\n";
                 using MemoryStream input = new(Encoding.ASCII.GetBytes(content));
                 DXFLibrary.Document document = DXFLibrary.Reader.Read(input, TestContext.Current.CancellationToken);
-                DXFLibrary.Block block = Assert.Single(document.getBlocks().method_12().OfType<DXFLibrary.Block>(), item => item.BlockName == "Body");
+                DXFLibrary.Block block = Assert.Single(document.Blocks.GetChildren().OfType<DXFLibrary.Block>(), item => item.BlockName == "Body");
 
                 Assert.Equal((2.75, -1.25), (block.BasePoint.X, block.BasePoint.Y));
                 Assert.Equal(0.5, block.Elevation);
@@ -1590,7 +1608,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(line.EndPoint, savedLine.EndPoint);
                 using FileStream stream = File.OpenRead(path);
                 DXFLibrary.Document imported = DXFLibrary.Reader.Read(stream, TestContext.Current.CancellationToken);
-                DXFLibrary.Line legacyLine = Assert.Single(imported.entities.method_12().OfType<DXFLibrary.Line>());
+                DXFLibrary.Line legacyLine = Assert.Single(imported.Entities.GetChildren().OfType<DXFLibrary.Line>());
                 Assert.Equal((1.25, -7.5, 13.75, -7.5), (legacyLine.StartX, legacyLine.StartY, legacyLine.EndX, legacyLine.EndY));
                 Assert.Equal("cutting", legacyLine.Comment);
             }

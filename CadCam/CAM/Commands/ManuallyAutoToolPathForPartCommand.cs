@@ -37,16 +37,17 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (commandSenderType == CommandEnums.CommandSenderType.MouseUp)
                 {
-                    method_0(mousePoint, hitList);
+                    PlaceLeadOnHitPart(mousePoint, hitList);
                     CurrentOperationStatus = CommandEnums.CommandStatus.ManuallyAutotoolpathForPart;
                 }
                 CurrentCanvas.SetCurrentOperationStatus(CurrentOperationStatus);
             }
         }
 
-        private void method_0(UnitPoint unitPoint_1, IEnumerable<IDrawObject> ienumerable_0)
+        private void PlaceLeadOnHitPart(UnitPoint unitPoint_1, List<IDrawObject> hits)
         {
-            if (!ienumerable_0.OfType<CAMShapeTool>().Any())
+            List<CAMShapeTool> parts = [.. hits.OfType<CAMShapeTool>()];
+            if (parts.Count == 0)
             {
                 return;
             }
@@ -56,33 +57,36 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             _ = wPFCamCanvas.GetCurrentCamShapes();
-            CAMShapeTool? cAMShapeTool = ienumerable_0.First() as CAMShapeTool;
+            CAMShapeTool part = parts[0];
             if (LeadHelper.IsSlicingCommoncut(wPFCamCanvas.ConfigurationSettings))
             {
-                foreach (CAMShapeTool item in ienumerable_0.Cast<CAMShapeTool>())
+                foreach (CAMShapeTool item in parts)
                 {
                     UnitPoint unitPoint = Smethod0(item.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
                     if (!(unitPoint == UnitPoint.Empty))
                     {
                         unitPoint_1 = unitPoint;
-                        cAMShapeTool = item;
+                        part = item;
                         break;
                     }
                 }
             }
-            if (cAMShapeTool != null)
+            LeadHelper.SetLeadValidationParameters();
+            UnitPoint unitPoint2 = Smethod0(part.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
+            if (!(unitPoint2 == UnitPoint.Empty))
             {
-                LeadHelper.SetLeadValidationParameters();
-                UnitPoint unitPoint2 = Smethod0(cAMShapeTool.CAMShapeParam.ClosedShapeOuterLayer, unitPoint_1);
-                if (!(unitPoint2 == UnitPoint.Empty))
+                wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
+                try
                 {
-                    wPFCamCanvas.DataModel.UndoRedoBuffer.StartNewCommandBunch();
-                    _ = LeadHelper.SetLeadPointsForPartManually(cAMShapeTool, unitPoint2, wPFCamCanvas);
-                    wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
-                    CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
-                    LeadHelper.Smethod5();
-                    CurrentCanvas.DoInvalidate();
+                    _ = LeadHelper.SetLeadPointsForPartManually(part, unitPoint2, wPFCamCanvas);
                 }
+                finally
+                {
+                    wPFCamCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
+                }
+                CAxisHelper.ShowInvalidCAxisWarningMessage(CurrentCanvas);
+                LeadHelper.Smethod5();
+                CurrentCanvas.DoInvalidate();
             }
         }
 
@@ -94,10 +98,8 @@ namespace SteelsCAM.CadCam.Command
             UnitPoint p = HitUtil.LineEndpointFloating(unitPoint_1, num, double_, bool0: true);
             UnitPoint p2 = HitUtil.LineEndpointFloating(unitPoint_1, num + Math.PI, double_, bool0: true);
             LightLineParameter lightLineParameter_ = new(p, p2);
-            IEnumerable<UnitPoint> source = Smethod1(closeShapeTool_0, lightLineParameter_);
-            return !source.Any()
-                ? UnitPoint.Empty
-                : source.OrderBy(unitPoint => PointHelper.Distance(unitPoint, unitPoint_1)).First();
+            return Smethod1(closeShapeTool_0, lightLineParameter_)
+                .OrderBy(point => PointHelper.Distance(point, unitPoint_1)).FirstOrDefault(UnitPoint.Empty);
         }
 
         private static IEnumerable<UnitPoint> Smethod1(CloseShapeTool closeShapeTool_0, LightLineParameter lightLineParameter_0)
@@ -118,6 +120,8 @@ namespace SteelsCAM.CadCam.Command
                     case 1:
                         list.Add(iP);
                         break;
+                    default:
+                        break;
                 }
                 list.Add(iP);
                 list.Add(iP2);
@@ -135,6 +139,8 @@ namespace SteelsCAM.CadCam.Command
                         case 2:
                             list.Add(iP);
                             list.Add(iP2);
+                            break;
+                        default:
                             break;
                     }
                 }

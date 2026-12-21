@@ -9,7 +9,7 @@ using SteelsCAM.CommonResources;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 
 namespace SteelsCAM.CadCam
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam
 
         public List<Entity> GetAllDXFEntity()
         {
-            return [.. OvalParam.DrawingObjects.Select(idrawObject_0 => idrawObject_0.GetDXFEntity())];
+            return [.. OvalParam.DrawingObjects.Select(idrawObject_0 => idrawObject_0.GetDXFEntity()).OfType<Entity>()];
         }
 
         public override void GetGCodeEntity(StreamWriter sr, bool hasBevelLead = false, BevelCuttingType bevelCutting = BevelCuttingType.Side)

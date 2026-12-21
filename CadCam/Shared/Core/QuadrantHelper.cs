@@ -203,6 +203,8 @@ namespace SteelsCAM.CadCam
                         case 3:
                             list.Add(CommonEnums.Quadrant.Fourth);
                             break;
+                        default:
+                            break;
                     }
                 }
                 if (rectangleF_1.IsOverlapppingAtAnySide(rectangleF_0, num) && (RectangleHelper.IsPointOnOrInsideRectangle(rectangleF_1, unitPoint_0, num) || RectangleHelper.IsPointOnOrInsideRectangle(rectangleF_1, unitPoint_1, num)))
@@ -222,6 +224,8 @@ namespace SteelsCAM.CadCam
                         case 3:
                             list.Add(CommonEnums.Quadrant.Fourth);
                             break;
+                        default:
+                            break;
                     }
                 }
             }
@@ -234,8 +238,8 @@ namespace SteelsCAM.CadCam
             for (int i = 0; i < list_1.Count; i++)
             {
                 LineTool idrawObject_1 = list_1[i];
-                CollisionStatus collisionStatus = IntersectionHelper.QuickCheckIntersectionOnly(idrawObject_0, idrawObject_1, double_2);
-                if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection || Smethod8(idrawObject_0, idrawObject_1, list_0))
+                CollisionStatus? collisionStatus = IntersectionHelper.QuickCheckIntersectionOnly(idrawObject_0, idrawObject_1, double_2);
+                if (collisionStatus is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || Smethod8(idrawObject_0, idrawObject_1, list_0))
                 {
                     switch (i)
                     {
@@ -255,6 +259,8 @@ namespace SteelsCAM.CadCam
                             list.Add(CommonEnums.Quadrant.Third);
                             list.Add(CommonEnums.Quadrant.Fourth);
                             break;
+                        default:
+                            break;
                     }
                 }
             }
@@ -267,8 +273,8 @@ namespace SteelsCAM.CadCam
                 for (int k = 0; k < list_2[j].Count; k++)
                 {
                     LineTool idrawObject_2 = list_2[j][k];
-                    CollisionStatus collisionStatus2 = IntersectionHelper.QuickCheckIntersectionOnly(idrawObject_0, idrawObject_2, double_2);
-                    if (collisionStatus2.Intersection != CollisionStatus.IntersectionStatus.NoIntersection || Smethod8(idrawObject_0, idrawObject_2, list_0))
+                    CollisionStatus? collisionStatus2 = IntersectionHelper.QuickCheckIntersectionOnly(idrawObject_0, idrawObject_2, double_2);
+                    if (collisionStatus2 is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection } || Smethod8(idrawObject_0, idrawObject_2, list_0))
                     {
                         switch (j)
                         {
@@ -283,6 +289,8 @@ namespace SteelsCAM.CadCam
                                 break;
                             case 3:
                                 list.Add(CommonEnums.Quadrant.Fourth);
+                                break;
+                            default:
                                 break;
                         }
                         break;

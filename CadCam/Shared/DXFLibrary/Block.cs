@@ -2,31 +2,32 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Block : Element
     {
+        private static readonly int[] SupportedGroupCodes =
+        [
+            0, 5, 102, 330, 100, 8, 70, 10, 20, 30,
+            3, 1, 4, 2
+        ];
+
         [field: CompilerGenerated]
         public string BlockName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = string.Empty;
 
-        internal UnitPoint BasePoint => new(Convert.ToDouble(method_10(10).data, CultureInfo.InvariantCulture), Convert.ToDouble(method_10(20).data, CultureInfo.InvariantCulture));
-        internal double Elevation => Convert.ToDouble(method_10(30).data, CultureInfo.InvariantCulture);
+        internal UnitPoint BasePoint => new(Convert.ToDouble(FindGroup(10).data, CultureInfo.InvariantCulture), Convert.ToDouble(FindGroup(20).data, CultureInfo.InvariantCulture));
+        internal double Elevation => Convert.ToDouble(FindGroup(30).data, CultureInfo.InvariantCulture);
 
         public Block()
         {
-            dataAcceptanceList.AddRange(new int[14]
-            {
-                0, 5, 102, 330, 100, 8, 70, 10, 20, 30,
-                3, 1, 4, 2
-            });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             data_0 = new Data(0, CommonEnums.eDXFSections.BLOCK.ToString());
         }
 
@@ -37,28 +38,28 @@ namespace DXFLibrary
 
         public void AddEntity(Entity entity0)
         {
-            if (data.Count == 0)
+            if (GroupValues.Count == 0)
             {
-                _ = elements.Add(entity0);
+                _ = ChildElements.Add(entity0);
             }
             else
             {
-                elements.Insert(elements.Count - 1, entity0);
+                ChildElements.Insert(ChildElements.Count - 1, entity0);
             }
         }
 
         public void SetLayer(string string3)
         {
             LayerName = string3;
-            int num = method_9(8);
+            int num = IndexOfGroup(8);
             if (num > -1)
             {
-                data.RemoveAt(num);
-                data.Insert(num, new Data(8, string3));
+                GroupValues.RemoveAt(num);
+                GroupValues.Insert(num, new Data(8, string3));
             }
             else
             {
-                _ = data.Add(new Data(8, string3));
+                _ = GroupValues.Add(new Data(8, string3));
             }
         }
 
@@ -73,15 +74,15 @@ namespace DXFLibrary
             AddReplace(5, string3);
         }
 
-        public static Block ReadBlock(Block block, Reader reader)
+        public static Block ReadBlock(Reader reader)
         {
-            block = new Block();
             ArgumentNullException.ThrowIfNull(reader);
+            Block block = new();
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "2":
                     case "3":
@@ -96,8 +97,10 @@ namespace DXFLibrary
                     case "10":
                     case "20":
                     case "30":
-                        int code = int.Parse(reader.CurrentLineString, CultureInfo.InvariantCulture);
+                        int code = int.Parse(reader.ReadCurrentLine(), CultureInfo.InvariantCulture);
                         block.AddReplace(code, reader.ReadFiniteCoordinate("BLOCK", value));
+                        break;
+                    default:
                         break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();
@@ -108,7 +111,7 @@ namespace DXFLibrary
                 reader.ThrowExceptionIfEOFBeforeExpected();
                 if (reader.IsStartElement())
                 {
-                    string type = reader.NextLineString.Trim();
+                    string type = reader.ReadNextLine().Trim();
                     if (type == "ENDBLK")
                     {
                         return block;
@@ -119,10 +122,10 @@ namespace DXFLibrary
                         break;
                     }
 
-                    Entity entity = Entity.ReadEntity(reader);
+                    Entity? entity = Entity.ReadEntity(reader);
                     if (entity != null)
                     {
-                        _ = block.method_0(entity);
+                        _ = block.AddChild(entity);
                     }
                 }
                 else
@@ -136,7 +139,7 @@ namespace DXFLibrary
                 }
             }
             throw new InvalidDataException(string.Format(CultureInfo.CurrentCulture,
-                LocalizedText.Get("DxfImport.BlockDefinition"), block.BlockName));
+                LocalizedText.GetRequired("DxfImport.BlockDefinition"), block.BlockName));
         }
     }
 }

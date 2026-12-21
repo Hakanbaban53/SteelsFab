@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam
         }
 
         public PolygonParameter(PolygonParameter P)
-            : this([.. P.PolygonPoints], P.CenterPoint, P.Radius, P.Sides, P.InclinedAngle)
+            : this([.. (P ?? throw new ArgumentNullException(nameof(P))).PolygonPoints], P.CenterPoint, P.Radius, P.Sides, P.InclinedAngle)
         {
         }
 

@@ -79,7 +79,7 @@ namespace SteelsCAM.CadCam
                 worksheetPart.Worksheet.Append(Method20(class2230_0.List_0));
                 Method21(worksheetPart);
                 worksheetPart.Worksheet.Append(Method22());
-                Method35(nestingReport0);
+                nestingReport0.DeletePreviewFiles(includeSheetImage: false);
             }
             catch (IOException)
             {
@@ -153,23 +153,7 @@ namespace SteelsCAM.CadCam
                 {
                     _ = CreateSheetForPartSummaryOnly(string4, nestingReport0, pdfExportSettings0, pdfExportSettings1);
                 }
-                try
-                {
-                    for (int num = 0; num < nestingReport0.Content.Count; num++)
-                    {
-                        File.Delete(nestingReport0.Content[num].Nesting);
-                        nestingReport0.Content.ForEach(nestingReportSheet_0 =>
-                        {
-                            nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
-                        });
-                        Utils.DeleteFiles(nestingReport0.Content[num].BarcodeImgFilePaths);
-                        nestingReport0.Content[num].BarcodeImgFilePaths = null;
-                    }
-                }
-                catch (Exception exception_)
-                {
-                    ExceptionHelper.LogError(exception_);
-                }
+                nestingReport0.DeletePreviewFiles(includeSheetImage: true);
             }
             catch (IOException)
             {
@@ -182,7 +166,7 @@ namespace SteelsCAM.CadCam
             }
             finally
             {
-                Method35(nestingReport0);
+                nestingReport0.DeletePreviewFiles(includeSheetImage: false);
             }
             return true;
         }
@@ -1550,7 +1534,7 @@ namespace SteelsCAM.CadCam
             int num10 = 68;
             if (pdfExportSettings_0.ShowPartBarcodeCode)
             {
-                nestingReportSheet_0.BarcodeImgFilePaths = [];
+                nestingReportSheet_0.BarcodeImgFilePaths.Clear();
             }
             int num11 = Method7(pdfExportSettings_0);
             for (int i = 0; i < nestingReportSheet_0.Parts.Count; i++)
@@ -1909,7 +1893,7 @@ namespace SteelsCAM.CadCam
                     {
                         continue;
                     }
-                    List<PartInfo> bevelSummary = nestingReportSheet.BevelSummary;
+                    IReadOnlyList<PartInfo> bevelSummary = nestingReportSheet.BevelSummary;
                     for (int j = 0; j < nestingReportSheet.BevelSummary.Count; j++)
                     {
                         if (bevelSummary[j].BevelParts.IsNullOrEmpty())
@@ -1981,7 +1965,7 @@ namespace SteelsCAM.CadCam
                 int num = 68;
                 if (pdfExportSettings_0.ShowPartBarcodeCode)
                 {
-                    nestingReport_0.Content[0].BarcodeImgFilePaths = [];
+                    nestingReport_0.Content[0].BarcodeImgFilePaths.Clear();
                 }
                 if (pdfExportSettings_0.ShowTotalJobList)
                 {
@@ -2402,10 +2386,6 @@ namespace SteelsCAM.CadCam
                                 Int32_4 = 5,
                                 Int32_5 = 5
                             });
-                            if (nestingReport_0.Content[0].BarcodeImgFilePaths == null)
-                            {
-                                nestingReport_0.Content[0].BarcodeImgFilePaths = [];
-                            }
                             nestingReport_0.Content[0].BarcodeImgFilePaths.Add(item);
                             sheetData_0.Append(row26);
                         }
@@ -2720,23 +2700,5 @@ namespace SteelsCAM.CadCam
             return mResourceManager.GetString(string_4, Thread.CurrentThread.CurrentUICulture);
         }
 
-        private static void Method35(NestingReport nestingReport_0)
-        {
-            try
-            {
-                for (int i = 0; i < nestingReport_0.Content.Count; i++)
-                {
-                    nestingReport_0.Content.ForEach(nestingReportSheet_0 =>
-                    {
-                        nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
-                    });
-                    Utils.DeleteFiles(nestingReport_0.Content[i].BarcodeImgFilePaths);
-                }
-            }
-            catch (Exception exception_)
-            {
-                ExceptionHelper.LogError(exception_);
-            }
-        }
     }
 }

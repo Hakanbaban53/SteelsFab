@@ -49,12 +49,12 @@
     <Border DockPanel.Dock="Bottom" Background="{DynamicResource ThemeSurface}" BorderBrush="{DynamicResource ThemeBorder}" BorderThickness="0,1,0,0" Padding="8">
       <WrapPanel HorizontalAlignment="Right">
         <Button x:Name="btnRestoreDefaults" Classes="application-dialog sort-action"
-                Margin="4" Content="{DynamicResource RestoreDefaults}" Click="btnRestoreDefaults_Click" />
+                Margin="4" Content="{DynamicResource RestoreDefaults}" Click="OnRestoreDefaultsClick" />
         <StackPanel Orientation="Horizontal" Margin="4">
           <Button x:Name="btnCancel" Classes="application-dialog sort-action"
-                  Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+                  Content="{DynamicResource Cancel}" Click="OnCancelClick" />
           <Button x:Name="btnApply" Classes="application-dialog sort-action" Margin="8,0,0,0" IsDefault="True"
-                  BorderBrush="{DynamicResource ThemeAccent}" Content="{DynamicResource Apply}" Click="btnApply_Click" />
+                  BorderBrush="{DynamicResource ThemeAccent}" Content="{DynamicResource Apply}" Click="OnApplyClick" />
         </StackPanel>
       </WrapPanel>
     </Border>
@@ -83,7 +83,7 @@
           <WrapPanel Grid.Row="1" Grid.Column="1" Margin="0,8,0,0">
             <CheckBox x:Name="chkFillPartsWithColor"
                       Content="{DynamicResource FillPartsWithColor}" Margin="0,0,8,0" VerticalAlignment="Center"
-                      IsCheckedChanged="chkFillPartsWithColor_Checked" />
+                      IsCheckedChanged="OnFillPartsWithColorChecked" />
             <Grid>
               <Button x:Name="cpPartsColor" Classes="application-dialog sort-action" MinHeight="30" VerticalAlignment="Center"
                       Click="OpenPartsColor_Click" IsEnabled="{Binding #chkFillPartsWithColor.IsChecked}"
@@ -107,7 +107,7 @@
                   <ColorView x:Name="cpPartsColorGallery" SelectedIndex="2" IsColorPaletteVisible="True"
                              IsColorSpectrumVisible="False" IsColorComponentsVisible="False"
                              IsColorPreviewVisible="False" IsHexInputVisible="False"
-                             ColorChanged="cpPartsColorGallery_SelectedColorChanged">
+                             ColorChanged="OnCpPartsColorGallerySelectedColorChanged">
                     <ColorView.Palette>
                       <FluentColorPalette />
                     </ColorView.Palette>
@@ -123,7 +123,7 @@
               BorderThickness="1" CornerRadius="6" Padding="6">
         <ScrollViewer x:Name="PartsScroll"
                       HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" MaxHeight="418">
-          <Grid x:Name="gridPartsContainer" HorizontalAlignment="Left" ContextRequested="gridPartsContainer_ContextMenuOpening">
+          <Grid x:Name="gridPartsContainer" HorizontalAlignment="Left" ContextRequested="OnGridPartsContainerContextMenuOpening">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto" />
               <ColumnDefinition Width="Auto" />

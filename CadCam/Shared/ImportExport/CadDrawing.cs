@@ -7,6 +7,7 @@ using netDxf;
 using netDxf.Entities;
 using netDxf.Header;
 using SteelsCAM.CadCam.ShapeHelpers;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {
@@ -92,7 +93,7 @@ namespace SteelsCAM.CadCam
                 DXFLibrary.Document r12 = DXFLibrary.Writer.CreateR12Document();
                 foreach (EntityObject entity in document.Entities.All)
                 {
-                    r12.add(DxfGeometry.ToR12(entity));
+                    r12.Add(DxfGeometry.ToR12(entity));
                 }
 
                 DxfExportCompatibility.SaveR12(r12, path);
@@ -329,7 +330,7 @@ namespace SteelsCAM.CadCam
         {
             DXFLibrary.Document imported = DXFLibrary.Reader.Read(stream, token);
             DxfDocument document = new(DxfVersion.AutoCad2000);
-            foreach (DXFLibrary.Entity source in imported.entities.method_12())
+            foreach (DXFLibrary.Entity source in imported.Entities.GetChildren())
             {
                 token.ThrowIfCancellationRequested();
                 (EntityObject Entity, short Color) converted = source switch

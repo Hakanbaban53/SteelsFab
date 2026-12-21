@@ -24,12 +24,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = btnNo.Focus();
         }
 
-        private void btnNo_Click(object sender, RoutedEventArgs e)
+        private void OnNoClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void btnYes_Click(object sender, RoutedEventArgs e)
+        private void OnYesClick(object sender, RoutedEventArgs e)
         {
             Confirmed = true;
             Finished?.Invoke();

@@ -26,13 +26,13 @@
         </Border>
         <StackPanel Name="spFolderOperation" Grid.Row="1" Margin="8,0,8,8" Orientation="Horizontal"
                     IsVisible="False">
-          <Button Name="btnNewFolder" MinHeight="28" Click="btnNewFolder_Click">
+          <Button Name="btnNewFolder" MinHeight="28" Click="OnNewFolderClick">
             <StackPanel Orientation="Horizontal">
               <icons:AvaloniaCommandIcon IconName="new-folder" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" />
               <TextBlock Margin="6,0,0,0" Text="{DynamicResource NewFolder}" />
             </StackPanel>
           </Button>
-          <Button Name="btnDeleteFolder" Margin="6,0,0,0" MinHeight="28" Click="btnDeleteFolder_Click">
+          <Button Name="btnDeleteFolder" Margin="6,0,0,0" MinHeight="28" Click="OnDeleteFolderClick">
             <StackPanel Orientation="Horizontal">
               <icons:AvaloniaCommandIcon IconName="delete-folder" Width="16" Height="16" Foreground="{DynamicResource ThemeText}" />
               <TextBlock Margin="6,0,0,0" Text="{DynamicResource DeleteFolder}" />
@@ -68,7 +68,7 @@
               <Grid Margin="8,0,8,8" ClipToBounds="True">
                 <DockPanel Name="previewContent">
                   <Button Name="btnEnlarge" Classes="application-dialog" DockPanel.Dock="Bottom"
-                          AutomationProperties.Name="{Binding #previewDetailLabel.Text}" Click="btnEnlarge_Click">
+                          AutomationProperties.Name="{Binding #previewDetailLabel.Text}" Click="OnEnlargeClick">
                     <TextBlock Name="previewDetailLabel" Text="{DynamicResource ZoomIn}" TextWrapping="Wrap" />
                   </Button>
                   <Grid Name="previewViewport" Background="{DynamicResource ThemeCanvas}" SizeChanged="PreviewSizeChanged">

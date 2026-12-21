@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public MicroJointCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0)
-            : this(newLeadPointInput0.GetLeadSettings(), bool0)
+            : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
         {
             CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public MicroJointCloseShapeLeadPoint(NewLeadPointManuallyInput newLeadPointManuallyInput0, bool bool0, double double0)
-            : this(newLeadPointManuallyInput0.GetLeadSettings(), bool0)
+            : this((newLeadPointManuallyInput0 ?? throw new ArgumentNullException(nameof(newLeadPointManuallyInput0))).GetLeadSettings(), bool0)
         {
             CAMShapeTool targetCamShape = newLeadPointManuallyInput0.TargetCamShape;
             CloseShapeTool? closeShapeTool = newLeadPointManuallyInput0.TargetShape as CloseShapeTool;
@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public MicroJointCloseShapeLeadPoint(UpdateLeadPointInput updateLeadPointInput0, bool bool0)
-            : this(updateLeadPointInput0.Configuration.DefaultLeadSettings, bool0)
+            : this((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, bool0)
         {
             CloseShapeTool? closeShapeTool = updateLeadPointInput0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = updateLeadPointInput0.TargetCamShape;

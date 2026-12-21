@@ -40,7 +40,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = (rbtnApplyForThisSheetOnly.IsChecked == true ? rbtnApplyForThisSheetOnly : rbtnApplyForAllSheets).Focus();
         }
 
-        private void btnApply_Click(object sender, RoutedEventArgs e)
+        private void OnApplyClick(object sender, RoutedEventArgs e)
         {
             Selection = rbtnApplyForThisSheetOnly.IsChecked == true
                 ? CommonEnums.SheetOperationMode.Selected
@@ -48,7 +48,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }

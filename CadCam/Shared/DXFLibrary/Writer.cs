@@ -3,33 +3,33 @@ using System.Globalization;
 using System.IO;
 using SteelsCAM.Data;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public static class Writer
     {
         internal static Document CreateR12Document()
         {
             Header header = new();
-            header.addVariable(new Variable("$ACADVER", 1, "AC1009"));
+            header.AddVariable(new Variable("$ACADVER", 1, "AC1009"));
             Variable variable = new("$INSBASE", 10, 0f);
             variable.AddData(20, 0f);
             variable.AddData(30, 0f);
-            header.addVariable(variable);
+            header.AddVariable(variable);
             variable = new Variable("$EXTMIN", 10, "0.0");
             variable.AddData(20, 0f);
             variable.AddData(30, 0f);
-            header.addVariable(variable);
+            header.AddVariable(variable);
             variable = new Variable("$EXTMAX", 10, "500");
             variable.AddData(20, 500f);
             variable.AddData(30, 0f);
-            header.addVariable(variable);
+            header.AddVariable(variable);
             Variable variable2 = new("$LIMMIN", 10, "0.0");
             variable2.AddData(20, 0f);
-            header.addVariable(variable2);
+            header.AddVariable(variable2);
             Variable variable3 = new("$LIMMAX", 10, "500");
             variable3.AddData(20, 500f);
-            header.addVariable(variable3);
-            header.addVariable(new Variable("$MEASUREMENT", 70, "1"));
+            header.AddVariable(variable3);
+            header.AddVariable(new Variable("$MEASUREMENT", 70, "1"));
             Document document = new();
             document.SetHeader(header);
             return document;
@@ -41,9 +41,9 @@ namespace DXFLibrary
             Smethod5(new Data(999, $"Created By {ProductIdentity.Name} Version {ProductIdentity.Version}"), streamWriter);
             ArgumentNullException.ThrowIfNull(document0);
             Smethod0(document0.header_0, streamWriter);
-            Smethod3(document0.tables_0, streamWriter);
-            Smethod2(document0.blocks_0, streamWriter);
-            Smethod1(document0.entities, streamWriter);
+            Smethod3(document0.Tables, streamWriter);
+            Smethod2(document0.Blocks, streamWriter);
+            Smethod1(document0.Entities, streamWriter);
             Smethod5(new Data(0, "EOF"), streamWriter);
             streamWriter.Close();
         }
@@ -92,13 +92,13 @@ namespace DXFLibrary
                 return;
             }
             Smethod5(element_0.data_0, streamWriter_0);
-            for (int i = 0; i < element_0.method_11(); i++)
+            for (int i = 0; i < element_0.GetGroupCount(); i++)
             {
-                Smethod5(element_0.method_8(i), streamWriter_0);
+                Smethod5(element_0.GetGroupAt(i), streamWriter_0);
             }
-            for (int j = 0; j < element_0.method_4(); j++)
+            for (int j = 0; j < element_0.GetChildCount(); j++)
             {
-                Smethod4(element_0.method_3(j), streamWriter_0);
+                Smethod4(element_0.GetChildAt(j), streamWriter_0);
             }
             Smethod5(element_0.data_1, streamWriter_0);
         }

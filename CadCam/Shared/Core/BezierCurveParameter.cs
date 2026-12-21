@@ -64,7 +64,7 @@ namespace SteelsCAM.CadCam
         }
 
         public BezierCurveParameter(BezierCurveParameter bezierCurveParam)
-            : this(bezierCurveParam.StartPoint, bezierCurveParam.mCtrlPoint1, bezierCurveParam.mCtrlPoint2, bezierCurveParam.mEndPoint)
+            : this((bezierCurveParam ?? throw new System.ArgumentNullException(nameof(bezierCurveParam))).StartPoint, bezierCurveParam.mCtrlPoint1, bezierCurveParam.mCtrlPoint2, bezierCurveParam.mEndPoint)
         {
         }
 

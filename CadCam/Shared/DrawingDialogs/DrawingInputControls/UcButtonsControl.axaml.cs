@@ -25,13 +25,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             DialogHelper.ApplyLocalizedResources(this, "ucbuttonscontrol");
         }
 
-        private void btnOk_Click(object sender, RoutedEventArgs e)
+        private void OnOkClick(object sender, RoutedEventArgs e)
         {
             _ = btnOk.Focus();
             OnOkButtonClcik?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             OnCancelButtonClcik?.Invoke();
         }

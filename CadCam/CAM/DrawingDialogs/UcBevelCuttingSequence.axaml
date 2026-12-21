@@ -14,10 +14,10 @@
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
     <TextBlock Text="{DynamicResource FirstCut}" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0 5 0 0 " />
-    <ComboBox Name="cmbBevelSequence1" ScrollViewer.VerticalScrollBarVisibility="Disabled" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0 5 0 0 " DisplayMemberBinding="{ReflectionBinding Value}" AutomationProperties.Name="{DynamicResource FirstCut}" SelectionChanged="cmbBevelSequence1_SelectionChanged" />
+    <ComboBox Name="cmbBevelSequence1" ScrollViewer.VerticalScrollBarVisibility="Disabled" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0 5 0 0 " DisplayMemberBinding="{ReflectionBinding Value}" AutomationProperties.Name="{DynamicResource FirstCut}" SelectionChanged="OnBevelSequence1SelectionChanged" />
     <TextBlock Text="{DynamicResource SecondCut}" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0 5 0 0 " />
-    <ComboBox Name="cmbBevelSequence2" ScrollViewer.VerticalScrollBarVisibility="Disabled" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0 5 0 0 " DisplayMemberBinding="{ReflectionBinding Value}" AutomationProperties.Name="{DynamicResource SecondCut}" SelectionChanged="cmbBevelSequence2_SelectionChanged" />
+    <ComboBox Name="cmbBevelSequence2" ScrollViewer.VerticalScrollBarVisibility="Disabled" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0 5 0 0 " DisplayMemberBinding="{ReflectionBinding Value}" AutomationProperties.Name="{DynamicResource SecondCut}" SelectionChanged="OnBevelSequence2SelectionChanged" />
     <TextBlock Text="{DynamicResource ThirdCut}" Grid.Row="2" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0 5 0 0 " />
-    <ComboBox Name="cmbBevelSequence3" ScrollViewer.VerticalScrollBarVisibility="Disabled" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0 5 0 0 " DisplayMemberBinding="{ReflectionBinding Value}" AutomationProperties.Name="{DynamicResource ThirdCut}" SelectionChanged="cmbBevelSequence3_SelectionChanged" />
+    <ComboBox Name="cmbBevelSequence3" ScrollViewer.VerticalScrollBarVisibility="Disabled" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" Margin="0 5 0 0 " DisplayMemberBinding="{ReflectionBinding Value}" AutomationProperties.Name="{DynamicResource ThirdCut}" SelectionChanged="OnBevelSequence3SelectionChanged" />
   </Grid>
 </UserControl>

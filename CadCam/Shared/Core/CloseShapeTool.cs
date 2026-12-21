@@ -11,7 +11,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using NetTopologySuite.Geometries.Utilities;
 using ContourRegion = NetTopologySuite.Geometries.Geometry;
@@ -581,7 +581,7 @@ namespace SteelsCAM.CadCam
             return new UnitPoint(num / num3, num2 / num3);
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             UnitPoint[] points = GetExportPoints();
             if (points.Length < 2)
@@ -1064,15 +1064,19 @@ namespace SteelsCAM.CadCam
             List<IDrawObject> drawingObjects = CloseShapeParam.DrawingObjects;
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawingObjects);
             ShapeHelper.ConnectShapes(ref list_);
-            IEnumerable<UnitPoint> enumerable = ShapeHelper.GetShapePoints(list_);
-            IEnumerable<UnitPoint> ienumerable_ = enumerable.First().IsEqual(enumerable.Last()) ? enumerable.Take(enumerable.Count() - 1) : enumerable;
-            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
+            List<UnitPoint> list = [.. ShapeHelper.GetShapePoints(list_)];
+            if (list.Count == 0)
+            {
+                return 0.0;
+            }
+
+            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(
+                list[0].IsEqual(list[^1]) ? list.Take(list.Count - 1) : list);
             if (direction == CommonEnums.eArc3PDirection.kCCW)
             {
-                enumerable = enumerable.Reverse();
+                list.Reverse();
             }
-            List<UnitPoint> list = [.. enumerable];
-            list.Add(enumerable.First());
+            list.Add(list[0]);
             double num = 0.0;
             for (int i = 1; i < list.Count; i++)
             {
@@ -1671,9 +1675,9 @@ namespace SteelsCAM.CadCam
             {
                 closeShapeTool_0.CloseShapeParam.DrawingObjects.ForEach(idrawObject_0 =>
                 {
-                    if (idrawObject_0.IsCloseShape && idrawObject_0 is CircleTool)
+                    if (idrawObject_0.IsCloseShape && idrawObject_0 is CircleTool circle2)
                     {
-                        list_6.Add(idrawObject_0 as CircleTool);
+                        list_6.Add(circle2);
                     }
                 });
             });
@@ -2157,7 +2161,7 @@ namespace SteelsCAM.CadCam
             return list;
         }
 
-        private static IEnumerable<IShapeParameter> Smethod10(IEnumerable<IDrawObject> ienumerable_0)
+        private static List<IShapeParameter> Smethod10(IEnumerable<IDrawObject> ienumerable_0)
         {
             List<IShapeParameter> list = [];
             List<IDrawObject> list2 = [.. ienumerable_0.OrderByDescending(idrawObject_0 => idrawObject_0.Maximum().YWhole - idrawObject_0.Minimum().YWhole)];
@@ -2750,15 +2754,15 @@ namespace SteelsCAM.CadCam
                 {
                     return;
                 }
-                IEnumerable<IDrawObject> source = list.Where(drawObject2 => drawObject2.ShapeParam.IsGeneratedObject());
-                if (!source.Any())
+                List<IDrawObject> generated = list.FindAll(shape => shape.ShapeParam.IsGeneratedObject());
+                if (generated.Count == 0)
                 {
                     return;
                 }
                 List<string> list_0 = [];
-                if (list.Count == 2 && source.Count() == 1)
+                if (list.Count == 2 && generated.Count == 1)
                 {
-                    list_0.AddRange(source.Select(drawObject2 => drawObject2.Id));
+                    list_0.Add(generated[0].Id);
                 }
                 else
                 {

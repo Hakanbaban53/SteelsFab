@@ -1,11 +1,12 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Point : Entity
     {
+        private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 50, 210, 220, 230];
+
         [field: CompilerGenerated]
         public short Color
         {
@@ -65,15 +66,15 @@ namespace DXFLibrary
         public Point(string string3, double double6, double double7, double double8, short short1, double double9, double double10, double double11)
             : this(string3, double6, double7, double8, short1)
         {
-            _ = method_5(new Data(210, double9));
-            _ = method_5(new Data(220, double10));
-            _ = method_5(new Data(230, double11));
+            _ = AddGroup(new Data(210, double9));
+            _ = AddGroup(new Data(220, double10));
+            _ = AddGroup(new Data(230, double11));
         }
 
         public Point(string string3, double double6, double double7, double double8, short short1)
             : base(CommonEnums.eDXFSections.POINT.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[8] { 39, 10, 20, 30, 50, 210, 220, 230 });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double6);
             AddReplace(20, double7);
             AddReplace(39, double8);
@@ -82,10 +83,6 @@ namespace DXFLibrary
 
         public Point(double double6, double double7, double double8, short short1, double double9, double double10, double double11)
         {
-            data = null;
-            elements = null;
-            dataAcceptanceList = null;
-            elementAcceptanceList = null;
             X = double6;
             Y = double7;
             Thickness = double8;
@@ -106,8 +103,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "10": x = reader.ReadFiniteCoordinate(entity, value); break;
                     case "20": y = reader.ReadFiniteCoordinate(entity, value); break;
@@ -119,6 +116,8 @@ namespace DXFLibrary
                     case "210": nx = reader.ReadFiniteCoordinate(entity, value); break;
                     case "220": ny = reader.ReadFiniteCoordinate(entity, value); break;
                     case "230": nz = reader.ReadFiniteCoordinate(entity, value); break;
+                    default:
+                        break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }

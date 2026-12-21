@@ -222,12 +222,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             field.Editor.Text = field.DisplayedValue;
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void btnOk_Click(object sender, RoutedEventArgs e)
+        private void OnOkClick(object sender, RoutedEventArgs e)
         {
             _ = btnOk.Focus();
             foreach (Field field in fields)
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void method_8(object sender, RoutedEventArgs e)
+        private void OnMethod8(object sender, RoutedEventArgs e)
         {
             if (sender is not Button { Content: string key })
             {

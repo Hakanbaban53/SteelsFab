@@ -22,7 +22,7 @@
       <StackPanel Margin="0,0,10,0" IsVisible="{Binding !#cbVectorTextTool.IsChecked}">
         <Label Target="{Binding #cbFontFamily}" Content="{DynamicResource TextFont}" />
         <ComboBox x:Name="cbFontFamily" MinHeight="28" ItemsSource="{Binding ListFonts}" SelectedItem="{Binding TextToolInputData.FontFamilyValue, Mode=TwoWay}"
-                  GotFocus="cbFontFamily_GotFocus" LostFocus="cbFontFamily_LostFocus">
+                  GotFocus="OnCbFontFamilyGotFocus" LostFocus="OnCbFontFamilyLostFocus">
           <ComboBox.ItemTemplate>
             <DataTemplate>
               <StackPanel Orientation="Horizontal">
@@ -37,7 +37,7 @@
       <StackPanel Grid.Column="1" IsVisible="{Binding !#cbVectorTextTool.IsChecked}">
         <Label Target="{Binding #cbTextStyle2}" Content="{DynamicResource TextStyle}" />
         <ComboBox x:Name="cbTextStyle2" MinHeight="28" ItemsSource="{Binding ListFontStyle}" SelectedItem="{Binding TextToolInputData.FontStyleValue, Mode=TwoWay}"
-                  GotFocus="cbTextStyle2_GotFocus" LostFocus="cbTextStyle2_LostFocus">
+                  GotFocus="OnCbTextStyle2GotFocus" LostFocus="OnCbTextStyle2LostFocus">
           <ComboBox.ItemTemplate>
             <DataTemplate><TextBlock Text="{Binding Converter={StaticResource mixedValueConverter}}" /></DataTemplate>
           </ComboBox.ItemTemplate>

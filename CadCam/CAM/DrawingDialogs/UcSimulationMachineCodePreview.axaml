@@ -39,7 +39,7 @@
             Background="{DynamicResource ThemeSurface}" Foreground="{DynamicResource ThemeText}"
             HorizontalGridLinesBrush="{DynamicResource ThemeBorder}" VerticalScrollBarVisibility="Visible"
             AutomationProperties.AutomationId="dgvMain" AutomationProperties.Name="{DynamicResource MachineInstruction}"
-            SelectionChanged="dgvMain_SelectionChanged" LoadingRow="dgvMain_LoadingRow">
+            SelectionChanged="OnDgvMainSelectionChanged" LoadingRow="OnDgvMainLoadingRow">
     <DataGrid.Columns>
       <DataGridTextColumn Width="46" Binding="{ReflectionBinding LineNumber}">
         <DataGridTextColumn.Header><TextBlock Text="{DynamicResource No}" /></DataGridTextColumn.Header>

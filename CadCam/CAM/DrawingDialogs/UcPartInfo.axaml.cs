@@ -50,7 +50,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnPlace_Click(object sender, RoutedEventArgs e)
+        private void OnPlaceClick(object sender, RoutedEventArgs e)
         {
             PartSelected?.Invoke(GenericPartInfo);
         }
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             tbNoDataMessage.IsVisible = showNoData;
         }
 
-        private void btnEdit_Click(object sender, RoutedEventArgs e)
+        private void OnEditClick(object sender, RoutedEventArgs e)
         {
             if (GenericPartInfo is not { } part)
             {
@@ -169,7 +169,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnDelete_Click(object sender, RoutedEventArgs e)
+        private void OnDeleteClick(object sender, RoutedEventArgs e)
         {
             imgPreviewCanvas.Opacity = 0;
             PartDeleted?.Invoke(GenericPartInfo);

@@ -35,7 +35,7 @@ internal class Class1276
     internal static (PixelSize Pixels, Vector Dpi) ReadImageMetrics(string path)
     {
         using FileStream stream = File.OpenRead(path);
-        bool jpeg = stream.ReadByte() is 0xff and 0xd8;
+        bool jpeg = JpegDensity.ReadStartMarker(stream);
         stream.Position = 0;
         if (!jpeg && !string.Equals(Path.GetExtension(path), ".gif", StringComparison.OrdinalIgnoreCase))
         {

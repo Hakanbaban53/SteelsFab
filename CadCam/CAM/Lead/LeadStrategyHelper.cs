@@ -61,25 +61,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private class Class284
-        {
-            [field: CompilerGenerated]
-            public int Index
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
-            public IDrawObject IDrawObject_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-        }
-
         private static Class282? class282_0;
 
         [field: CompilerGenerated]
@@ -3042,20 +3023,29 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool GetOuterCloseShapeLeadPointForCuttingDirection(LeadPoint leadPoint1, UpdateLeadPointInput updateLeadPointInput0, ref bool bool0, CommonEnums.LeadLocationStrategy leadLocationStrategy0, bool bool1, bool bool2, double double2, bool bool3 = false)
         {
             ArgumentNullException.ThrowIfNull(leadPoint1);
-            CloseShapeTool? closeShapeTool = leadPoint1.OriginalDrawObject as CloseShapeTool;
+            ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
+            if (leadPoint1.OriginalDrawObject is not CloseShapeTool closeShapeTool
+                || closeShapeTool.CloseShapeParam.DrawingObjects.Count == 0 || leadPoint1.DrawObjects.Count == 0)
+            {
+                return false;
+            }
             CloseShapeTool closeShapeTool2 = CloseShapeTool.CreateCloseShapeFromShapes(leadPoint1.DrawObjects);
             bool flag = closeShapeTool.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Ellipse;
             bool flag2 = closeShapeTool2.CloseShapeParam.DrawingObjects[0].ObjectType == CommonEnums.eShape.Circle;
             string id = closeShapeTool2.Id;
-            ArgumentNullException.ThrowIfNull(updateLeadPointInput0);
             bool bool_4 = updateLeadPointInput0.IsAllowedToValidate;
             List<IDrawObject> collection = ShapeHelper.ConvertShapesToLinesAndCurves(leadPoint1.DrawObjects);
             List<IDrawObject> list_ = updateLeadPointInput0.OldLeadPoint.DrawObjects.CloneWithSameId();
+            if (list_.Count == 0)
+            {
+                return false;
+            }
             MOldLeadPoint = updateLeadPointInput0.OldLeadPoint;
             CloseShapeTool closeShapeTool3 = (CloseShapeTool)closeShapeTool2.Clone();
             IDrawObject idrawObject_ = list_.First();
             IDrawObject idrawObject_2 = list_.Last();
             bool2 = IsBisectPoint(idrawObject_, idrawObject_2, updateLeadPointInput0.OldLeadPoint.LiloPointOnShape);
+            List<IDrawObject> cuttingObjects = leadPoint1.CuttingDrawingObjects ??= [];
             bool flag3;
             if (bool2)
             {
@@ -3065,18 +3055,18 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 ShapeHelper.ReverseShapes(ref list_);
                 closeShapeTool3.Id = id;
                 closeShapeTool3.CloseShapeParam.DrawingObjects.Clear();
-                leadPoint1.CuttingDrawingObjects.Clear();
+                cuttingObjects.Clear();
                 closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
                 if (flag)
                 {
                     closeShapeTool3.CloseShapeParam.DrawingObjects.AddRange(list_);
-                    leadPoint1.CuttingDrawingObjects.AddRange(list_);
+                    cuttingObjects.AddRange(list_);
                     closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list_);
                 }
                 else
                 {
                     closeShapeTool3.CloseShapeParam.DrawingObjects.AddRange(collection);
-                    leadPoint1.CuttingDrawingObjects.AddRange(collection);
+                    cuttingObjects.AddRange(collection);
                     closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(collection);
                 }
                 Tuple<int, IDrawObject>? tuple = ShapeHelper.Smethod91(collection, updateLeadPointInput0.OldLeadPoint.LiloPointOnShape, double2);
@@ -3095,18 +3085,18 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 closeShapeTool3.Id = id;
                 closeShapeTool3.CloseShapeParam.DrawingObjects.Clear();
-                leadPoint1.CuttingDrawingObjects.Clear();
+                cuttingObjects.Clear();
                 closeShapeTool2.CloseShapeParam.DrawingObjects.Clear();
                 if (flag2)
                 {
                     closeShapeTool3.CloseShapeParam.DrawingObjects.AddRange(collection);
-                    leadPoint1.CuttingDrawingObjects.AddRange(collection);
+                    cuttingObjects.AddRange(collection);
                     closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(collection);
                 }
                 else
                 {
                     closeShapeTool3.CloseShapeParam.DrawingObjects.AddRange(list_);
-                    leadPoint1.CuttingDrawingObjects.AddRange(list_);
+                    cuttingObjects.AddRange(list_);
                     closeShapeTool2.CloseShapeParam.DrawingObjects.AddRange(list_);
                 }
                 if (flag)
@@ -3476,7 +3466,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                                 num19 += 180.0;
                                                 leadPoint1.LeadInPoint = CircleHelper.PointOnCircle(leadPoint1.LiloPointOnShape, double_6, num19, bool0: true);
                                             }
-                                            if (!leadPoint1.IsModified || MOldLeadPoint.LeadInObject.ObjectType != CommonEnums.eShape.Arc || flag9)
+                                            if (!leadPoint1.IsModified || MOldLeadPoint?.LeadInObject?.ObjectType != CommonEnums.eShape.Arc || flag9)
                                             {
                                                 break;
                                             }
@@ -3899,7 +3889,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                                 num13 += 180.0;
                                             }
                                             leadPoint1.LeadOutPoint = CircleHelper.PointOnCircle(leadPoint1.LiloPointOnShape, double_7, num13, bool0: true);
-                                            if (!leadPoint1.IsModified || MOldLeadPoint.LeadOutObject.ObjectType != CommonEnums.eShape.Arc || flag10)
+                                            if (!leadPoint1.IsModified || MOldLeadPoint?.LeadOutObject?.ObjectType != CommonEnums.eShape.Arc || flag10)
                                             {
                                                 break;
                                             }
@@ -5228,9 +5218,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     flag2 = Smethod82(curve, drawObject as LineTool, liloPointOnShape, closeShapeTool_0, nestedShapes, configuration, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2);
                                 }
-                                else if (drawObject2 is CurveTool && drawObject is LineTool)
+                                else if (drawObject2 is CurveTool && drawObject is LineTool line)
                                 {
-                                    flag2 = Smethod52(curve, drawObject as LineTool, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2);
+                                    flag2 = Smethod52(curve, line, null, liloPointOnShape, closeShapeTool_0, closeShapeTool_1, nestedShapes, configuration, list_0.Count, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2);
                                 }
                                 break;
                         }
@@ -5243,9 +5233,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 {
                                     flag2 = Smethod11(drawObject2 as LineTool, curve2, liloPointOnShape, closeShapeTool_0, nestedShapes, configuration, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2);
                                 }
-                                else if (drawObject2 is LineTool && drawObject is CurveTool)
+                                else if (drawObject2 is LineTool line2 && drawObject is CurveTool)
                                 {
-                                    flag2 = Smethod50(drawObject2 as LineTool, curve2, liloPointOnShape, closeShapeTool_0, nestedShapes, configuration, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2);
+                                    flag2 = Smethod50(line2, curve2, liloPointOnShape, closeShapeTool_0, nestedShapes, configuration, ref leadPoint_1, bool_0: false, ref bool_0, ref bool_1, bool_2);
                                 }
                                 break;
                             case { ObjectType: CommonEnums.eShape.Line }:
@@ -5344,9 +5334,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 flag2 = Smethod65(curve, curve2, unitPoint0, closeShapeTool0, list2, configuration, ref leadPoint1, ref bool0, ref bool1);
                                 break;
                             case { ObjectType: CommonEnums.eShape.Line }:
-                                if (drawObject2 is CurveTool && drawObject is LineTool)
+                                if (drawObject2 is CurveTool && drawObject is LineTool line3)
                                 {
-                                    flag2 = Smethod63(curve, drawObject as LineTool, unitPoint0, closeShapeTool0, list2, configuration, ref leadPoint1, bool_0: false, ref bool0, ref bool1);
+                                    flag2 = Smethod63(curve, line3, unitPoint0, closeShapeTool0, list2, configuration, ref leadPoint1, bool_0: false, ref bool0, ref bool1);
                                 }
                                 break;
                         }
@@ -5355,9 +5345,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         switch (drawObject)
                         {
                             case CurveTool curve3 when curve3.ObjectType == CommonEnums.eShape.Curve:
-                                if (drawObject2 is LineTool && drawObject is CurveTool)
+                                if (drawObject2 is LineTool line4 && drawObject is CurveTool)
                                 {
-                                    flag2 = Smethod61(drawObject2 as LineTool, curve3, null, unitPoint0, closeShapeTool0, closeShapeTool1, list2, configuration, list0.Count, ref leadPoint1, bool_0: false, ref bool0, ref bool1);
+                                    flag2 = Smethod61(line4, curve3, null, unitPoint0, closeShapeTool0, closeShapeTool1, list2, configuration, list0.Count, ref leadPoint1, bool_0: false, ref bool0, ref bool1);
                                 }
                                 break;
                             case { ObjectType: CommonEnums.eShape.Line }:
@@ -5583,8 +5573,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -5695,8 +5685,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -5820,15 +5810,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        double_3 = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                        double_4 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                        double_3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                        double_4 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
-                    else if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        double_ = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                        double_ = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
                 }
 
@@ -5985,19 +5975,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadInAsArcSelected)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadInAsArcSelected)
                     {
-                        leadOutRadius = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                        num2 = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
+                        leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
                     }
                     else
                     {
                         leadInLength = _ = (2.0 * num3) + MExtraOffsetDistance;
                     }
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadOutAsArcSelected)
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadOutAsArcSelected)
                     {
-                        num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
-                        leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
+                        leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
                     }
                     else
                     {
@@ -6157,16 +6147,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                        num2 = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
+                        num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
                     }
                     else
                     {
-                        leadInLength = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                        leadInLength = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    num = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -6595,23 +6585,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         }
                         else
                         {
-                            if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc)
+                            if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc)
                             {
-                                num = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
+                                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                             }
-                            else if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Line)
+                            else if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Line)
                             {
-                                leadInLength = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                                leadInLength = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                             }
-                            if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                            if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc)
                             {
-                                double_2 = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                                double_3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                                double_2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                                double_3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                             }
-                            else if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
+                            else if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Line)
                             {
-                                double_ = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                                double_ = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                             }
                         }
                         if (num2 != 0.0 && num != 0.0)
@@ -6922,10 +6912,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                num3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
             int num5 = -45;
             int num6 = 45;
@@ -7083,10 +7073,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                num3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
             double num5;
             num5 = LineHelper.LineAngle(circleTool_0.CircleParam.CenterPoint, leadPoint_1.LiloPointOnShape);
@@ -7190,10 +7180,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                num3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
 
             List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
@@ -9245,7 +9235,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                 }
                 double num2;
                 if (bool_0)
@@ -9326,7 +9316,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                 }
                 double num2;
                 double num3;
@@ -9422,7 +9412,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                 }
                 double num2;
                 double num3;
@@ -9706,8 +9696,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num3;
                 double num4;
@@ -9828,15 +9818,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        double_2 = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                        double_3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                        double_2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                        double_3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
-                    else if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        double_ = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                        double_ = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
                 }
 
@@ -9989,16 +9979,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                        num2 = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
+                        num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
                     }
                     else
                     {
-                        leadInLength = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                        leadInLength = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    num = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -10150,23 +10140,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                        num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
+                        num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    else if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        leadInLength = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                        leadInLength = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        double_2 = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                        double_3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                        double_2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                        double_3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
-                    else if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        double_ = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                        double_ = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
                 }
                 if (num2 != 0.0 && num != 0.0)
@@ -10309,10 +10299,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                num = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
             int num4 = -45;
             int num5 = 45;
@@ -10449,10 +10439,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                num = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
 
             List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
@@ -11263,8 +11253,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -11374,8 +11364,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -11485,8 +11475,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -11582,8 +11572,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
 
                 _ = (LineTool)lineTool_0.Clone();
@@ -11700,8 +11690,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
 
                 _ = (LineTool)lineTool_0.Clone();
@@ -11825,8 +11815,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num4;
                 double num5;
@@ -11941,8 +11931,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num4;
                 double num5;
@@ -12066,8 +12056,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                     else
                     {
-                        num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                        num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                        num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
                     if (num == 0.0)
                     {
@@ -12138,8 +12128,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num8 = curveTool_0.CurveParam.GetCurveBisectorAngle();
                 if (!ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_0, curveTool_0))
@@ -12227,8 +12217,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
             double num4 = curveTool_0.CurveParam.GetCurveBisectorAngle();
             if (!ArcHelper.IsCurveCenterPointInsideShape(closeShapeTool_0, curveTool_0))
@@ -12316,8 +12306,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
             int num4 = -45;
             int num5 = 45;
@@ -12445,8 +12435,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
             double num4;
             num4 = LineHelper.LineAngle(circleTool_0.CircleParam.CenterPoint, leadPoint_1.LiloPointOnShape);
@@ -12555,8 +12545,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
 
             List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
@@ -13370,8 +13360,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num3;
                 double num4;
@@ -13468,8 +13458,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num3;
                 double num4;
@@ -13583,15 +13573,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num2 = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                        num3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                        num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
-                    else if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        _ = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                        _ = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
                 }
 
@@ -13714,15 +13704,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    num = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        _ = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                        _ = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                        _ = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                        _ = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
-                    else if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        num2 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
                     num3 = num2;
                 }
@@ -13844,16 +13834,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                        num2 = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
+                        num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
                     }
                     else
                     {
-                        leadInLength = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                        leadInLength = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    num = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -13973,16 +13963,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num3 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                        num2 = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
+                        num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
                     }
                     else
                     {
-                        leadInLength = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                        leadInLength = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    num = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                    num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                 }
                 double num5;
                 double num6;
@@ -14071,23 +14061,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                        num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
+                        num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    else if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        num2 = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num3 = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                        num4 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                        num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                        num4 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
-                    else if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        num4 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                        num4 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
                 }
                 if (num2 != 0.0 && num != 0.0)
@@ -14168,23 +14158,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                        num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
+                        num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    else if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        num2 = (MOldLeadPoint.LeadInObject as LineTool).LineParam.Length;
+                        num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
                     }
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc)
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc)
                     {
-                        num3 = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                        num4 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                        num3 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                        num4 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
-                    else if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Line)
+                    else if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Line)
                     {
-                        num4 = (MOldLeadPoint.LeadOutObject as LineTool).LineParam.Length;
+                        num4 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
                     }
                 }
                 if (num2 != 0.0 && num != 0.0)
@@ -14300,10 +14290,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                num = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
             int num4 = -45;
             int num5 = 45;
@@ -14456,10 +14446,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                num = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
             double num4;
             num4 = LineHelper.LineAngle(circleTool_0.CircleParam.CenterPoint, leadPoint_1.LiloPointOnShape);
@@ -14571,10 +14561,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
-                num = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                leadOutRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
-                num2 = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
+                leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
+                num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                leadOutRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
+                num2 = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
             }
 
             List<IDrawObject> list = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool_0);
@@ -14907,20 +14897,20 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    if (MOldLeadPoint.LeadInObject.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadInAsArcSelected)
+                    if (MOldLeadPoint?.LeadInObject?.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadInAsArcSelected)
                     {
-                        num = ArcHelper.GetArcLenght((MOldLeadPoint.LeadInObject as ArcTool).ArcParam);
-                        leadInRadius = (MOldLeadPoint.LeadInObject as ArcTool).ArcParam.Radius;
+                        num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: false);
+                        leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: false);
                     }
                     else
                     {
                         num = (2.0 * num2) + MExtraOffsetDistance;
                         leadInRadius = curveTool_0.CurveParam.Radius;
                     }
-                    if (MOldLeadPoint.LeadOutObject.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadOutAsArcSelected)
+                    if (MOldLeadPoint?.LeadOutObject?.ObjectType == CommonEnums.eShape.Arc && leadPoint_1.IsLeadOutAsArcSelected)
                     {
-                        num = ArcHelper.GetArcLenght((MOldLeadPoint.LeadOutObject as ArcTool).ArcParam);
-                        leadInRadius = (MOldLeadPoint.LeadOutObject as ArcTool).ArcParam.Radius;
+                        num = (MOldLeadPoint ?? leadPoint_1).MeasureLeadLength(leadOut: true);
+                        leadInRadius = (MOldLeadPoint ?? leadPoint_1).MeasureLeadArcRadius(leadOut: true);
                     }
                     else
                     {

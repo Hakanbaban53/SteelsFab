@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        protected IDrawObject GetChildDrawingObject(UnitPoint unitPoint1, IDrawObject idrawObject0, CommonCanvas wpfcommonCanvas1)
+        protected static IDrawObject GetChildDrawingObject(UnitPoint unitPoint1, IDrawObject idrawObject0, CommonCanvas wpfcommonCanvas1)
         {
             if (idrawObject0 != null && wpfcommonCanvas1 != null)
             {

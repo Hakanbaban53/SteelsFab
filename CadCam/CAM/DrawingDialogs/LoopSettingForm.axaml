@@ -57,15 +57,15 @@
             <TextBlock Text="{DynamicResource Length}" TextWrapping="Wrap" />
           </Label>
           <TextBox x:Name="txtRadius" Grid.Column="1" Classes="application-dialog" TextInputOptions.ContentType="Number" FlowDirection="LeftToRight"
-                   LostFocus="txtRadius_LostKeyboardFocus" TextChanged="Radius_TextChanged" />
+                   LostFocus="OnRadiusLostKeyboardFocus" TextChanged="Radius_TextChanged" />
         </Grid>
       </StackPanel>
     </ScrollViewer>
     <WrapPanel Grid.Row="1" Classes="loop-actions" HorizontalAlignment="Right">
       <Button x:Name="btnOk" Classes="application-dialog" Content="{DynamicResource Ok}" Margin="4" MinWidth="84"
-              IsDefault="True" Click="btnOk_Click" />
+              IsDefault="True" Click="OnOkClick" />
       <Button x:Name="btnCancel" Classes="application-dialog" Content="{DynamicResource Cancel}" Margin="4" MinWidth="84"
-              IsCancel="True" Click="btnCancel_Click" />
+              IsCancel="True" Click="OnCancelClick" />
     </WrapPanel>
   </Grid>
 </UserControl>

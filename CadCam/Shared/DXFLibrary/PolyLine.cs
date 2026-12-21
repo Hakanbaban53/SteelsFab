@@ -1,12 +1,17 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class PolyLine : Entity
     {
+        private static readonly int[] SupportedGroupCodes =
+        [
+            66, 10, 20, 30, 39, 70, 40, 41, 71, 72,
+            73, 74, 75, 210, 220, 230, 66
+        ];
+
         [field: CompilerGenerated]
         public short Color
         {
@@ -45,27 +50,23 @@ namespace DXFLibrary
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = [];
 
         public int PolyLineFlag { get; set; }
 
         public PolyLine(string string3, short short1, double double3, double double4, double double5)
             : this(string3, short1)
         {
-            _ = method_5(new Data(210, double3));
-            _ = method_5(new Data(220, double4));
-            _ = method_5(new Data(230, double5));
+            _ = AddGroup(new Data(210, double3));
+            _ = AddGroup(new Data(220, double4));
+            _ = AddGroup(new Data(230, double5));
         }
 
         public PolyLine(string string3, short short1)
             : base(CommonEnums.eDXFSections.POLYLINE.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[17]
-            {
-                66, 10, 20, 30, 39, 70, 40, 41, 71, 72,
-                73, 74, 75, 210, 220, 230, 66
-            });
-            _ = method_0(new SeqEnd(string3));
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
+            _ = AddChild(new SeqEnd(string3));
             AddReplace(62, short1);
             AddReplace(66, (short)1);
         }
@@ -73,20 +74,16 @@ namespace DXFLibrary
         public PolyLine(short short1)
         {
             Color = short1;
-            data = null;
-            elements = null;
-            dataAcceptanceList = null;
-            elementAcceptanceList = null;
         }
 
         public void AddVertex(Vertex vertex0)
         {
-            method_1(method_4() - 1, vertex0);
+            InsertChild(GetChildCount() - 1, vertex0);
         }
 
         public void AddVertex(double double3, double double4)
         {
-            AddVertex(new Vertex(double3, double4, layer));
+            AddVertex(new Vertex(double3, double4, DrawingLayerName));
         }
 
         internal const int ClosedFlag = 1;
@@ -98,12 +95,12 @@ namespace DXFLibrary
             const string entity = "POLYLINE";
             System.ArgumentNullException.ThrowIfNull(reader);
             int line = reader.FileLineNumber;
-            PolyLine polyline = new(0) { ExtrusionZ = 1, Vertices = [] };
+            PolyLine polyline = new(0) { ExtrusionZ = 1 };
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "30":
                     case "39":
@@ -127,6 +124,8 @@ namespace DXFLibrary
                         break;
                     case "230": polyline.ExtrusionZ = reader.ReadFiniteCoordinate(entity, value); break;
                     case "999": polyline.Comment = value.Trim(); break;
+                    default:
+                        break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }

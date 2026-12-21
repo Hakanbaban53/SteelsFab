@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
@@ -82,7 +81,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_12()).Cast<CAMShapeTool>()];
                 }
-                if (!method_1(list_1))
+                if (!ValidateSelectedParts())
                 {
                     _ = CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("INSUFFICIENT_COPYASARRAY_PARTS"), CommonFunction.GetUIMessage("INVALID_COPYASARRAY_SHAPE"), MessageBoxButtons.Ok, MessageBoxIcon.Error);
                     return;
@@ -103,7 +102,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_12()).Cast<CAMShapeTool>()];
             }
-            if (!method_1(list_1))
+            if (!ValidateSelectedParts())
             {
                 return;
             }
@@ -140,7 +139,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 list_1 = [.. CurrentCanvas.DataModel.GetSelectedObjects(method_12()).Cast<CAMShapeTool>()];
             }
-            if (!method_1(list_1))
+            if (!ValidateSelectedParts())
             {
                 return;
             }
@@ -220,9 +219,18 @@ namespace SteelsCAM.CadCam.Command
             bool_3 = true;
         }
 
-        private bool method_1(IEnumerable<CAMShapeTool> ienumerable_0)
+        private bool ValidateSelectedParts()
         {
-            return method_8(ienumerable_0);
+            if (CurrentCanvas is CamCanvas canvas && HasAvailableParts(canvas, list_1))
+            {
+                return true;
+            }
+
+            if (bool_3)
+            {
+                ClearPreview();
+            }
+            return false;
         }
 
         private void Method2(IEnumerable<CAMShapeTool> ienumerable_0)
@@ -253,11 +261,15 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            _ = icanvasLayer_0.Objects.Where(idrawObject_0 => idrawObject_0.IsCopyAsArrayObject).ToList();
             List<CAMShapeTool> list = [.. list_1];
             RectangleLight boundingRectangleLightIncludingBevel = RectangleHelper.GetBoundingRectangleLightIncludingBevel(list);
-            Dictionary<string, int> dictionary = Method7(list, out Dictionary<IPartInfo, int> dictionary_);
-            Dictionary<string, int> dictionary2 = dictionary_.ToDictionary(keyValuePair_0 => keyValuePair_0.Key.Data, keyValuePair_0 => keyValuePair_0.Value);
+            Dictionary<string, int>? dictionary = GetArrayPartLimits(list, out Dictionary<IPartInfo, int> dictionary_);
+            if (dictionary is not { Count: > 0 })
+            {
+                ClearPreview();
+                return;
+            }
+            Dictionary<string, int> dictionary2 = dictionary_.ToDictionary(item => item.Key.Data, item => item.Value, StringComparer.OrdinalIgnoreCase);
             int num = dictionary.Min(keyValuePair_0 => keyValuePair_0.Value);
             for (int num2 = 0; num2 < dictionary.Count; num2++)
             {
@@ -334,14 +346,14 @@ namespace SteelsCAM.CadCam.Command
                     for (int num16 = 0; num16 < list.Count; num16++)
                     {
                         CAMShapeTool cAMShapeTool = list[num16];
-                        if (!dictionary.ContainsKey(cAMShapeTool.Data.ToString()) || dictionary[cAMShapeTool.Data.ToString()] <= 0)
+                        if (cAMShapeTool.Data is not string partKey || !dictionary.TryGetValue(partKey, out int remaining) || remaining <= 0)
                         {
                             break;
                         }
                         Vector2 key2 = new((float)item.XWhole, 0f - (float)item.YWhole);
                         _ = dictionary3.TryAdd(key2, num14);
                         list3.Add(new Tuple<string, UnitPoint>(cAMShapeTool.UniqueID, item));
-                        dictionary[cAMShapeTool.Data.ToString()]--;
+                        dictionary[partKey] = remaining - 1;
                     }
                     list2.Add(list3);
                 }
@@ -357,7 +369,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method4()
         {
-            List<List<Tuple<string, UnitPoint>>> shapeOffsetsByGroup = CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData.ShapeOffsetsByGroup;
+            List<List<Tuple<string, UnitPoint>>>? shapeOffsetsByGroup = CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData?.ShapeOffsetsByGroup;
             if (shapeOffsetsByGroup == null || shapeOffsetsByGroup.Count == 0)
             {
                 return;
@@ -525,9 +537,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 item4.IsCopyAsArrayObject = false;
                 item4.IsCopyAsArrayOriginal = false;
-                if (item4 is CAMShapeTool)
+                if (item4 is CAMShapeTool cAMShape)
                 {
-                    (item4 as CAMShapeTool).OffsettedPart = null;
+                    cAMShape.OffsettedPart = null;
                 }
                 item4.UpdateInRTree();
                 item4.UpdateInRTreeDirect();
@@ -639,13 +651,26 @@ namespace SteelsCAM.CadCam.Command
             return manualNestingCollisionResult;
         }
 
-        private Dictionary<string, int> Method7(IEnumerable<CAMShapeTool> ienumerable_0, out Dictionary<IPartInfo, int> dictionary_0)
+        private Dictionary<string, int>? GetArrayPartLimits(List<CAMShapeTool> shapes, out Dictionary<IPartInfo, int> dictionary_0)
         {
-            CamCanvas? camCanvas = CurrentCanvas as CamCanvas;
+            dictionary_0 = [];
+            if (CurrentCanvas is not CamCanvas { CurrentSheetReplicateCount: > 0 } camCanvas)
+            {
+                return null;
+            }
+
+            foreach (IGrouping<string?, CAMShapeTool> group in shapes.GroupBy(shape => shape.Data as string, StringComparer.OrdinalIgnoreCase))
+            {
+                if (group.Key is not { Length: > 0 } key || PartPanelHelper.GetPartInfoFromData(key, camCanvas) is not { } part)
+                {
+                    return null;
+                }
+                dictionary_0.Add(part, group.Count());
+            }
+
             int currentSheetReplicateCount = camCanvas.CurrentSheetReplicateCount;
-            Dictionary<string, int> dictionary_1 = [];
+            Dictionary<string, int> dictionary_1 = new(StringComparer.OrdinalIgnoreCase);
             Dictionary<IPartInfo, int> dictionary = [];
-            dictionary_0 = ienumerable_0.Select(camshapeTool_0 => camshapeTool_0.Data as string).Distinct().ToDictionary(string_0 => PartPanelHelper.GetPartInfoFromData(string_0, camCanvas), string_0 => ienumerable_0.Count(camshapeTool_0 => (string)camshapeTool_0.Data == string_0));
             foreach (KeyValuePair<IPartInfo, int> item in dictionary_0)
             {
                 if (item.Key is SinglePartInfo)
@@ -660,9 +685,8 @@ namespace SteelsCAM.CadCam.Command
                     }
                     continue;
                 }
-                Dictionary<SinglePartInfo, int> singleParts = PartPanelHelper.GetSingleParts(PartPanelHelper.GetPartInfoFromData(item.Key.Data, camCanvas), 1);
-                Dictionary<SinglePartInfo, int> dictionary2 = singleParts.ToDictionary(keyValuePair_0 => keyValuePair_0.Key, keyValuePair_0 => keyValuePair_0.Value);
-                foreach (KeyValuePair<SinglePartInfo, int> item2 in dictionary2)
+                Dictionary<SinglePartInfo, int> singleParts = PartPanelHelper.GetSingleParts(item.Key, 1);
+                foreach (KeyValuePair<SinglePartInfo, int> item2 in singleParts)
                 {
                     SinglePartInfo key = item2.Key;
                     if (key != null)
@@ -692,15 +716,14 @@ namespace SteelsCAM.CadCam.Command
             }
             foreach (KeyValuePair<IPartInfo, int> item4 in dictionary.Where(keyValuePair_0 => keyValuePair_0.Key is not SinglePartInfo))
             {
-                Dictionary<SinglePartInfo, int> singleParts2 = PartPanelHelper.GetSingleParts(PartPanelHelper.GetPartInfoFromData(item4.Key.Data, camCanvas), 1);
-                Dictionary<SinglePartInfo, int> source = singleParts2.ToDictionary(keyValuePair_0 => keyValuePair_0.Key, keyValuePair_0 => keyValuePair_0.Value);
-                int num = source.Where(keyValuePair_0 => dictionary_1.ContainsKey(keyValuePair_0.Key.Data)).Aggregate(int.MaxValue, (int_0, keyValuePair_0) => Math.Min(int_0, dictionary_1[keyValuePair_0.Key.Data]));
+                Dictionary<SinglePartInfo, int> singleParts2 = PartPanelHelper.GetSingleParts(item4.Key, 1);
+                int num = singleParts2.Where(keyValuePair_0 => dictionary_1.ContainsKey(keyValuePair_0.Key.Data)).Aggregate(int.MaxValue, (int_0, keyValuePair_0) => Math.Min(int_0, dictionary_1[keyValuePair_0.Key.Data]));
                 dictionary_1.Add(item4.Key.Data, (num != int.MaxValue) ? num : 0);
             }
             Dictionary<IPartInfo, int> dictionary_2 = dictionary_0;
             List<string> list = [.. from keyValuePair_0 in dictionary_1
                                  select keyValuePair_0.Key into string_0
-                                 where !Enumerable.Any(dictionary_2, keyValuePair_0 => keyValuePair_0.Key.Data == string_0)
+                                 where !dictionary_2.Any(pair => string.Equals(pair.Key.Data, string_0, StringComparison.OrdinalIgnoreCase))
                                  select string_0];
             list.ForEach(string_0 =>
             {
@@ -709,76 +732,34 @@ namespace SteelsCAM.CadCam.Command
             return dictionary_1;
         }
 
-        private bool method_8(IEnumerable<CAMShapeTool> ienumerable_0)
+        private void ClearPreview()
         {
-            CamCanvas? wPFCamCanvas = CurrentCanvas as CamCanvas;
-            bool result = true;
-            Dictionary<string, int> dictionary = Method11(ienumerable_0);
-            using (Dictionary<string, int>.Enumerator enumerator = dictionary.GetEnumerator())
+            CurrentCanvas.MCommandHelper.CopyArrayMouseMoveCommandData = new CopyArrayCommandData
             {
-                while (enumerator.MoveNext())
-                {
-                    Func<IPartInfo, bool>? func = null;
-                    KeyValuePair<string, int> part = enumerator.Current;
-                    ObservableCollection<IPartInfo> partsCollection = wPFCamCanvas.PartsCollection;
-                    func = ipartInfo_0 =>
-                    {
-                        string data = ipartInfo_0.Data;
-                        KeyValuePair<string, int> keyValuePair2 = part;
-                        return data.Equals(keyValuePair2.Key, StringComparison.Ordinal);
-                    };
-                    IPartInfo? partInfo = partsCollection.FirstOrDefault(func);
-                    if (partInfo != null)
-                    {
-                        int remainingParts = partInfo.RemainingParts;
-                        KeyValuePair<string, int> keyValuePair = part;
-                        if (remainingParts < keyValuePair.Value)
-                        {
-                            result = false;
-                            break;
-                        }
-                        continue;
-                    }
-                    result = false;
-                    break;
-                }
-            }
-            return result;
+                BitmapOffsets = [],
+                ShapeOffsetsByGroup = []
+            };
+            CurrentCanvas.DoInvalidate();
         }
 
-        private IEnumerable<string> Method9(IEnumerable<CAMShapeTool> ienumerable_0)
+        private static bool HasAvailableParts(CamCanvas canvas, List<CAMShapeTool> shapes)
         {
-            List<string> list = [];
-            foreach (CAMShapeTool item in ienumerable_0)
+            Dictionary<string, int> required = new(StringComparer.OrdinalIgnoreCase);
+            foreach (IGrouping<string?, CAMShapeTool> group in shapes.GroupBy(shape => shape.Data as string, StringComparer.OrdinalIgnoreCase))
             {
-                list.AddRange(Method10(item.Data.ToString()));
-            }
-            return list;
-        }
-
-        private IEnumerable<string> Method10(string string_0)
-        {
-            CamCanvas? wpfcamCanvas_ = CurrentCanvas as CamCanvas;
-            return from keyValuePair_0 in PartPanelHelper.GetSingleParts(PartPanelHelper.GetPartInfoFromData(string_0, wpfcamCanvas_), 1)
-                   select keyValuePair_0.Key.Data;
-        }
-
-        private Dictionary<string, int> Method11(IEnumerable<CAMShapeTool> ienumerable_0)
-        {
-            IEnumerable<string> enumerable = Method9(ienumerable_0);
-            Dictionary<string, int> dictionary = [];
-            foreach (string item in enumerable)
-            {
-                if (dictionary.TryGetValue(item, out int value))
+                if (group.Key is not { Length: > 0 } key || PartPanelHelper.GetPartInfoFromData(key, canvas) is not { } part)
                 {
-                    dictionary[item] = Convert.ToInt32(value) + 1;
+                    return false;
                 }
-                else
+
+                int selectedCount = group.Count();
+                foreach (SinglePartInfo singlePart in PartPanelHelper.GetSingleParts(part, 1).Keys)
                 {
-                    dictionary.Add(item, 1);
+                    required[singlePart.Data] = required.GetValueOrDefault(singlePart.Data) + selectedCount;
                 }
             }
-            return dictionary;
+
+            return required.All(entry => PartPanelHelper.GetPartInfoFromData(entry.Key, canvas) is { } part && part.RemainingParts >= entry.Value);
         }
 
         private static CommonEnums.eShape[] method_12()

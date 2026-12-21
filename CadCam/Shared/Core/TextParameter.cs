@@ -452,6 +452,8 @@ namespace SteelsCAM.CadCam
                 case 4:
                     SetPointInternal(ref mSecondPoint, ref mFourthPoint, ref mThirdPoint, ref mFirstPoint, ref PreviousPE, ref PreviousPS, point);
                     break;
+                default:
+                    break;
             }
             SetDirty(isDirty: true);
         }

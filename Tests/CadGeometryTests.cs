@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Headless;
 using ProtoBuf;
 using SkiaSharp;
 using SteelsCAM.CadCam;
@@ -20,6 +23,7 @@ using Xunit;
 using System.Runtime.Serialization.Formatters.Binary;
 using NetTopologySuite.Geometries.Prepared;
 using SteelsCAM.CadCam.CAM.Rendering;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.Tests
 {
@@ -57,8 +61,61 @@ namespace SteelsCAM.Tests
             Assert.NotNull(CanvasContour.CreateGeometry(line, retainFigures: true));
         }
 
+        [Theory]
+        [InlineData(false, CommonEnums.eArc3PDirection.kCCW)]
+        [InlineData(true, CommonEnums.eArc3PDirection.kCW)]
+        public void ContourDirectionSkipsEmptySegments(bool clockwise, CommonEnums.eArc3PDirection direction)
+        {
+            UnitPoint first = new(0, 0);
+            UnitPoint second = clockwise ? new UnitPoint(0, 10) : new UnitPoint(15, 0);
+            UnitPoint third = clockwise ? new UnitPoint(15, 0) : new UnitPoint(0, 10);
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+            List<IDrawObject> contour =
+            [
+                LineTool.GetLine(new LineParameter(first, second)),
+                guide,
+                LineTool.GetLine(new LineParameter(second, third)),
+                LineTool.GetLine(new LineParameter(third, first))
+            ];
+
+            Assert.Empty(guide.GetPolylinePoints(isAllPoints: true));
+            Assert.Equal(new[] { first, second, third, first }, ShapeHelper.GetShapePoints(contour));
+            Assert.Equal(direction, ShapeHelper.GetDirection(contour));
+            Assert.Equal(CommonEnums.eArc3PDirection.kCCW, ShapeHelper.GetDirection(new[] { guide }));
+            Assert.Equal(0.0, CloseShapeTool.GetClosedShape(new CloseShapeParameter()).GetNetArea());
+        }
+
         [Fact]
-        public void RebuildingCamGeometryClearsRemovedMicroJointArrows()
+        public void SafeDrawingNumbersTryUsFormatBeforeTheLocalizedFallback()
+        {
+            CultureInfo original = CultureInfo.CurrentUICulture;
+            try
+            {
+                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("fr-FR");
+                Assert.Equal(1234.5, "1,234.5".ConvertToDoubleSafe());
+                Assert.Equal(1234.5, "1\u202f234,5".ConvertToDoubleSafe());
+                Assert.Equal(0, "unavailable".ConvertToInt32Safe());
+                Assert.Equal(0, ((object)100_000).ConvertToInt16Safe());
+                Assert.Equal(0f, ((object)DateTime.UnixEpoch).ConvertToSingleSafe());
+            }
+            finally
+            {
+                CultureInfo.CurrentUICulture = original;
+            }
+        }
+
+        [Fact]
+        public async Task RebuildingCamGeometryClearsRemovedMicroJointArrows()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                VerifyMicroJointArrowsReset();
+                return true;
+            }, CancellationToken.None).ConfigureAwait(false);
+        }
+
+        private static void VerifyMicroJointArrowsReset()
         {
             UnitPoint lowerLeft = new(0, 0);
             UnitPoint upperLeft = new(0, 25);
@@ -70,7 +127,10 @@ namespace SteelsCAM.Tests
                 LineTool.GetLine(new LineParameter(upperRight, lowerRight)),
                 LineTool.GetLine(new LineParameter(lowerRight, lowerLeft))
             ]);
-            CAMShapeTool part = new([outline]);
+            CAMShapeTool part = new()
+            {
+                ShapeParam = new CAMShapeParameter { ClosedShapeOuterLayer = outline }
+            };
             IDrawObject edge = part.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects[1];
             CommonEnums.eOperationMode originalMode = edge.OperationMode.Mode;
             edge.OperationMode.Mode = CommonEnums.eOperationMode.MicroJoint;
@@ -724,6 +784,149 @@ namespace SteelsCAM.Tests
             RectangleF origin = new(0, 0, 10, 10);
             Assert.True(origin.IntersectsWith(new RectangleF(10, 2, 5, 1)));
             Assert.False(origin.IntersectsWith(new RectangleF(10.001, 2, 5, 1)));
+        }
+
+        [Theory]
+        [InlineData(0, CollisionStatus.IntersectionStatus.Intersection)]
+        [InlineData(6, CollisionStatus.IntersectionStatus.NoIntersection)]
+        public void IntersectionDispatchPreservesLineAndCircleResults(double height, CollisionStatus.IntersectionStatus expected)
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(-10, height), new UnitPoint(10, height)));
+            CircleTool circle = CircleTool.GetCircle(new CircleParameter(new UnitPoint(0, 0), 5));
+
+            Assert.Equal(expected, IntersectionHelper.CheckIntersection(line, circle)?.Intersection);
+            Assert.Equal(expected, IntersectionHelper.CheckIntersection(circle, line)?.Intersection);
+            Assert.Equal(expected, IntersectionHelper.QuickCheckIntersectionOnly(line, circle, 0.01)?.Intersection);
+            Assert.Equal(expected, IntersectionHelper.QuickCheckIntersectionOnly(circle, line, 0.01)?.Intersection);
+        }
+
+        [Fact]
+        public void FullIntersectionConvertsArcsAndPreservesUnsupportedPairs()
+        {
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 5, 0, 90));
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(3, -8), new UnitPoint(3, 8)));
+            RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(0, 0), new UnitPoint(4, 4)));
+
+            Assert.Equal(CollisionStatus.IntersectionStatus.Intersection, IntersectionHelper.CheckIntersection(arc, line)?.Intersection);
+            Assert.Null(IntersectionHelper.QuickCheckIntersectionOnly(arc, line, 0.01));
+            Assert.Null(IntersectionHelper.CheckIntersection(rectangle, rectangle));
+            Assert.Equal(CollisionStatus.IntersectionStatus.NoIntersection, IntersectionHelper.CheckIntersection([rectangle], [rectangle]).Intersection);
+        }
+
+        [Fact]
+        public void CircleParameterCopyRequiresASourceAndPreservesItsGeometry()
+        {
+            CircleParameter source = new(new UnitPoint(5, 7), 3);
+            CircleParameter clone = new(source);
+
+            Assert.Equal(source.CenterPoint, clone.CenterPoint);
+            Assert.Equal(source.Radius, clone.Radius);
+            Assert.Throws<ArgumentNullException>("P", () => new CircleParameter(null!));
+        }
+
+        [Theory]
+        [InlineData(CommonEnums.eRotationDirection.CW, CommonEnums.eRotationDirection.CW, CommonEnums.eArc3PDirection.kCCW)]
+        [InlineData(CommonEnums.eRotationDirection.CW, CommonEnums.eRotationDirection.CCW, CommonEnums.eArc3PDirection.kCW)]
+        [InlineData(CommonEnums.eRotationDirection.CCW, CommonEnums.eRotationDirection.CW, CommonEnums.eArc3PDirection.kCW)]
+        [InlineData(CommonEnums.eRotationDirection.CCW, CommonEnums.eRotationDirection.CCW, CommonEnums.eArc3PDirection.kCCW)]
+        public void LeadPreviewUsesStoredEndpointsUntilGeometryIsGenerated(CommonEnums.eRotationDirection cutting,
+            CommonEnums.eRotationDirection manual, CommonEnums.eArc3PDirection direction)
+        {
+            OuterCloseShapeLeadPoint lead = new()
+            {
+                CuttingDirection = cutting,
+                IsLiloPointOnShapeDifferent = true,
+                LiPointOnShape = new UnitPoint(0, 5),
+                LoPointOnShape = new UnitPoint(15, 0),
+                LeadInPoint = new UnitPoint(5, 0),
+                LeadOutPoint = new UnitPoint(10, 5),
+                LeadInArcCenterPoint = new UnitPoint(0, 0),
+                LeadOutArcCenterPoint = new UnitPoint(10, 0),
+                LeadInLength = 4,
+                LeadOutLength = 6,
+                LeadInRadius = 2,
+                LeadOutRadius = 3,
+                IsLeadInAsArcSelected = true,
+                IsLeadOutAsArcSelected = true
+            };
+            lead.LeadCuttingDirection.SetDirection(manual);
+
+            Assert.Equal(4, lead.MeasureLeadLength(leadOut: false));
+            Assert.Equal(3, lead.MeasureLeadArcRadius(leadOut: true));
+            var draft = lead.GetLeadPointIDrawObjs().ToArray();
+            Assert.Collection(draft,
+                edge => Assert.Equal(lead.LiPointOnShape, Assert.IsType<LineTool>(edge.Item1).LineParam.EndPoint),
+                edge => Assert.Equal(lead.LoPointOnShape, Assert.IsType<LineTool>(edge.Item1).LineParam.StartPoint));
+
+            lead.SetLeadObject();
+
+            var preview = lead.GetBevelLeadPointIDrawObjs().ToArray();
+            Assert.Collection(preview,
+                edge => Assert.Equal(direction, Assert.IsType<ArcTool>(edge.Item1).ArcParam.Direction),
+                edge => Assert.Equal(direction, Assert.IsType<ArcTool>(edge.Item1).ArcParam.Direction));
+            Assert.Equal(5, lead.MeasureLeadArcRadius(leadOut: true));
+            Assert.Equal(Math.PI * 5 * (direction == CommonEnums.eArc3PDirection.kCCW ? 0.5 : 1.5),
+                lead.MeasureLeadLength(leadOut: false), precision: 8);
+            lead.LeadOutLength = 0;
+            _ = Assert.Single(lead.GetLastCutEdgeLeadPointIDrawObjs());
+        }
+
+        [Fact]
+        public void LeadNeighbourSearchHandlesOrdinaryAndEmptyContours()
+        {
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(5, 0)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(5, 0), new UnitPoint(5, 5)));
+
+            LeadPoint.GetValidPrevAndNextObjectsIndex([first, second], 0, false, out int previous, out int next,
+                out IDrawObject? previousEdge, out IDrawObject? nextEdge);
+            Assert.Equal(-1, previous);
+            Assert.Null(previousEdge);
+            Assert.Equal(1, next);
+            Assert.Same(second, nextEdge);
+
+            LeadPoint.GetValidPrevAndNextObjectsIndex([], 0, true, out previous, out next, out previousEdge, out nextEdge);
+            Assert.Equal(-1, previous);
+            Assert.Equal(-1, next);
+            Assert.Null(previousEdge);
+            Assert.Null(nextEdge);
+
+            first.ShapeParam.IsGenerated = true;
+            second.ShapeParam.IsGenerated = true;
+            LeadPoint.GetValidPrevAndNextObjectsIndex([first, second], 0, true, out previous, out next, out previousEdge, out nextEdge);
+            Assert.Equal(-1, previous);
+            Assert.Equal(-1, next);
+            Assert.Null(previousEdge);
+            Assert.Null(nextEdge);
+        }
+
+        [Theory]
+        [InlineData(0, 2, 0, BevelCuttingType.Top)]
+        [InlineData(0, 0, 2, BevelCuttingType.Bottom)]
+        [InlineData(1, 2, 0, BevelCuttingType.Side)]
+        [InlineData(0, 2, 2, BevelCuttingType.Side)]
+        public void BevelTransitClassificationUsesTheActualEdgeHeights(double side, double top, double bottom, BevelCuttingType expected)
+        {
+            IBevel bevel = new BevelVGroove { SideHeight = side, TopHeight = top, BottomHeight = bottom };
+
+            Assert.Equal(expected, LeadPoint.GetTransitType(bevel));
+            Assert.Equal(BevelCuttingType.Side, LeadPoint.GetTransitType((IBevel?)null));
+        }
+
+        [Fact]
+        public void BevelLeadFilteringRemovesOnlyTheMatchingFamily()
+        {
+            LineTool edge = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(5, 0)));
+            LineTool bevelEdge = (LineTool)edge.Clone();
+            bevelEdge.FamilyId = "bevel";
+            LineTool other = (LineTool)edge.Clone();
+            other.FamilyId = "other";
+            edge.ShapeParam.Bevel = new BevelVGroove { TopHeight = 2 };
+            edge.BevelObjects.TopBevelObject = bevelEdge;
+            List<IDrawObject> candidates = [other, bevelEdge];
+
+            LeadPoint.FilterBevelEdgesForLeadGeneration([edge], candidates);
+
+            Assert.Same(other, Assert.Single(candidates));
         }
 
         [Theory]

@@ -92,6 +92,8 @@ namespace SteelsCAM.CadCam
 
                         _ = ESSIImportExport.TryReadNumber(programmedFeed, out feed);
                         break;
+                    default:
+                        break;
                 }
             }
             return job;

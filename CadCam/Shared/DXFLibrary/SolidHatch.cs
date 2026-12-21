@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using netDxf;
 using netDxf.Entities;
-using DXFLibrary;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
@@ -21,9 +20,9 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             {
                 bool solid = false;
                 double normalX = 0, normalY = 0, normalZ = 1, elevation = 0;
-                while (reader.CurrentLineString != "91")
+                while (reader.ReadCurrentLine() != "91")
                 {
-                    switch (reader.CurrentLineString)
+                    switch (reader.ReadCurrentLine())
                     {
                         case "70": solid = ReadInt(70) == 1; break;
                         case "30": elevation = ReadDouble(30); break;
@@ -45,7 +44,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                     int pathType = ReadInt(92);
                     List<HatchBoundaryPath.Edge> path = (pathType & 2) != 0 ? ReadPolyline() : ReadEdges();
                     paths.Add(path);
-                    if (reader.CurrentLineString == "97")
+                    if (reader.ReadCurrentLine() == "97")
                     {
                         int sources = ReadInt(97);
                         if (sources is < 0 or > maximumEdges)
@@ -62,7 +61,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
                 while (!reader.IsStartElement())
                 {
-                    switch (reader.CurrentLineString)
+                    switch (reader.ReadCurrentLine())
                     {
                         case "75":
                             if (ReadInt(75) != 0)
@@ -116,7 +115,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                 for (int vertex = 0; vertex < count; vertex++)
                 {
                     Vector2 point = ReadPoint(10, 20);
-                    double bulge = hasBulges && reader.CurrentLineString == "42" ? ReadDouble(42) : 0;
+                    double bulge = hasBulges && reader.ReadCurrentLine() == "42" ? ReadDouble(42) : 0;
                     vertices[vertex] = new Vector3(point.X, point.Y, bulge);
                 }
                 return [new HatchBoundaryPath.Polyline { Vertexes = vertices, IsClosed = true }];
@@ -196,12 +195,12 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
             string ReadValue(int group)
             {
-                if (reader.CurrentLineString != group.ToString(CultureInfo.InvariantCulture))
+                if (reader.ReadCurrentLine() != group.ToString(CultureInfo.InvariantCulture))
                 {
                     throw new FormatException();
                 }
 
-                string value = reader.NextLineString;
+                string value = reader.ReadNextLine();
                 Advance();
                 return value;
             }

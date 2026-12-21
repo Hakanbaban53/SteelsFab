@@ -6,13 +6,7 @@ namespace SteelsCAM.CadCam
 {
     public class NestingReportSheet
     {
-        [field: CompilerGenerated]
-        public string Nesting
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public required string Nesting { get; init; }
 
         [field: CompilerGenerated]
         public double LeftMargin
@@ -142,29 +136,11 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        [field: CompilerGenerated]
-        public List<PartInfo> Parts
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IReadOnlyList<PartInfo> Parts { get; init; } = [];
 
-        [field: CompilerGenerated]
-        public List<PartInfo> BevelSummary
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IReadOnlyList<PartInfo> BevelSummary { get; internal set; } = [];
 
-        [field: CompilerGenerated]
-        public string EssiFileName
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string EssiFileName { get; set; } = string.Empty;
 
         [field: CompilerGenerated]
         public double SheetHeight
@@ -198,13 +174,7 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        [field: CompilerGenerated]
-        public List<string> ShapesImgFilePaths
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IReadOnlyList<string> ShapesImgFilePaths { get; init; } = [];
 
         [field: CompilerGenerated]
         public int SheetRepeatCount
@@ -214,13 +184,7 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        [field: CompilerGenerated]
-        public string CurrencyCulture
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public string CurrencyCulture { get; set; } = "en-US";
 
         [field: CompilerGenerated]
         public double CuttingCost
@@ -278,21 +242,9 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        [field: CompilerGenerated]
-        public ExtraTime ExtraTime
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public ExtraTime ExtraTime { get; init; } = new();
 
-        [field: CompilerGenerated]
-        public List<string> BarcodeImgFilePaths
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        internal List<string> BarcodeImgFilePaths { get; } = [];
 
         [field: CompilerGenerated]
         public double MarkingCuttingLength

@@ -1880,7 +1880,7 @@ namespace SteelsCAM.CadCam
 
         private static UnitPoint Smethod0(IEnumerable<IShapeParameter> ienumerable_0)
         {
-            IEnumerable<UnitPoint> source = ienumerable_0.Select(CalculateLowestPointOfObjectExtended);
+            UnitPoint[] source = [.. ienumerable_0.Select(CalculateLowestPointOfObjectExtended)];
             double double_0 = source.Min(unitPoint_0 => unitPoint_0.YWhole);
             return source.First(unitPoint_0 => unitPoint_0.YWhole == double_0);
         }
@@ -1969,6 +1969,8 @@ namespace SteelsCAM.CadCam
                     {
                         return true;
                     }
+                    break;
+                default:
                     break;
             }
             return (PointHelper.Distance(curve.X1, curve.Y1, line.X1, line.Y1) <= tolerance || PointHelper.Distance(curve.X1, curve.Y1, line.X2, line.Y2) <= tolerance) && (PointHelper.Distance(curve.X2, curve.Y2, line.X1, line.Y1) <= tolerance || PointHelper.Distance(curve.X2, curve.Y2, line.X2, line.Y2) <= tolerance);
@@ -2995,6 +2997,8 @@ namespace SteelsCAM.CadCam
                     {
                         return true;
                     }
+                    break;
+                default:
                     break;
             }
             return (PointHelper.Distance(curve.StartPoint, line.StartPoint) <= tolerance || PointHelper.Distance(curve.StartPoint, line.EndPoint) <= tolerance) && (PointHelper.Distance(curve.EndPoint, line.StartPoint) <= tolerance || PointHelper.Distance(curve.EndPoint, line.EndPoint) <= tolerance);

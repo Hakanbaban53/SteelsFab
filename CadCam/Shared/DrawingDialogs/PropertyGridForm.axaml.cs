@@ -129,12 +129,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return true;
         }
 
-        private void btnApply_Click(object sender, RoutedEventArgs e)
+        private void OnApplyClick(object sender, RoutedEventArgs e)
         {
             _ = Accept();
         }
 
-        private void btnNo_Click(object sender, RoutedEventArgs e)
+        private void OnNoClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }

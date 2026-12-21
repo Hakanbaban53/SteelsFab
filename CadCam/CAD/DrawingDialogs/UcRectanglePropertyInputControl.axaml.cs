@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         public UcRectanglePropertyInputControl(IShapeParameter drawingObjectParameter)
-            : base(new RectangleInputParam(drawingObjectParameter.CloneParameter() as RectangleParameter))
+            : base(new RectangleInputParam((drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as RectangleParameter))
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucrectangleinputcontrol");

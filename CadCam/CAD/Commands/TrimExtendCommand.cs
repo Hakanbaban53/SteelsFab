@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private bool method_1(IList<LineTool> ilist_0, UnitPoint unitPoint_1)
+        private bool method_1(List<LineTool> ilist_0, UnitPoint unitPoint_1)
         {
             if (CurrentOperationStatus == CommandEnums.CommandStatus.TrimExtendStarted)
             {

@@ -53,9 +53,9 @@ namespace SteelsCAM.CadCam.Command
                 unitPoint_1 = UndoRedoHelper.GetPointToEdit(CurrentCanvas.NewDrawingObject.ShapeParam, pointToEdit);
             }
             CurrentCanvas.NewDrawingObject.OnMouseMove(CurrentCanvas, MousePoint);
-            if (CurrentCanvas.DataModel.ObjectToEdit != null)
+            if (CurrentCanvas.DataModel.ObjectToEdit is { } drawingObject)
             {
-                CurrentCanvas.SetStatusBarMessage(CurrentCanvas.DataModel.ObjectToEdit.GetInfoAsString());
+                CurrentCanvas.SetStatusBarMessage(drawingObject.GetInfoAsString());
             }
             CurrentCanvas.DoInvalidate();
         }

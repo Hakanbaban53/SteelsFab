@@ -9,11 +9,11 @@
   <DockPanel>
     <Grid DockPanel.Dock="Bottom" Width="150" Margin="5" ColumnDefinitions="75,75">
       <Button Name="btnOK" Classes="application-dialog" HorizontalAlignment="Center"
-              Width="70" IsDefault="True" Content="{DynamicResource Ok}" Click="btnApply_Click" />
+              Width="70" IsDefault="True" Content="{DynamicResource Ok}" Click="OnApplyClick" />
       <Button Name="btnApply" Classes="application-dialog" HorizontalAlignment="Center"
-              Width="70" IsVisible="False" Content="{DynamicResource Apply}" Click="btnApply_Click" />
+              Width="70" IsVisible="False" Content="{DynamicResource Apply}" Click="OnApplyClick" />
       <Button Name="btnCancel" Classes="application-dialog" Grid.Column="1" HorizontalAlignment="Center"
-              Width="70" Content="{DynamicResource Cancel}" Click="btnCancel_Click" />
+              Width="70" Content="{DynamicResource Cancel}" Click="OnCancelClick" />
     </Grid>
     <local:PropertyInputGrid Name="PropInputDialog" />
   </DockPanel>

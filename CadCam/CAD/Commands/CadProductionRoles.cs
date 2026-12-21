@@ -11,12 +11,12 @@ namespace SteelsCAM.CadCam.Command
             ProductionRole role, bool byLayer)
         {
             IReadOnlyCollection<IDrawObject> roots = byLayer ? model.ActiveDrawingObjects : selected;
-            HashSet<string> layers = selected.Select(shape => shape.DxfLayerName).Where(layer => !string.IsNullOrEmpty(layer))
+            HashSet<string> layers = selected.Select(shape => shape.DxfLayerName).OfType<string>().Where(layer => layer.Length != 0)
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
             bool isMachining = role is ProductionRole.Cut or ProductionRole.Marking;
 
             return [.. Enumerate(roots)
-                .Where(entry => entry.Shape.CanEditInCad && (!byLayer || layers.Contains(entry.Layer)))
+                .Where(entry => entry.Shape.CanEditInCad && (!byLayer || entry.Layer is { } layer && layers.Contains(layer)))
                 .Where(entry => !isMachining ||
                     ((CanMachine(entry.Shape) ||
                      (role == ProductionRole.Marking && !byLayer && selected.Contains(entry.Shape) && IsMarkableText(entry.Shape))) &&
@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.Command
             MTextTool { MTextParam: { ContainsDxfFormatting: false, lstShapePolyLines.Count: > 0 } };
         }
 
-        private static IEnumerable<(IDrawObject Shape, string Layer)> Enumerate(IEnumerable<IDrawObject> shapes,
+        private static IEnumerable<(IDrawObject Shape, string? Layer)> Enumerate(IEnumerable<IDrawObject> shapes,
             string? inheritedLayer = null)
         {
             foreach (IDrawObject shape in shapes)
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.Command
                     JoinTool join when !shape.IsDxfHatch => join.JointToolParameter.DrawingObjects,
                     _ => []
                 };
-                foreach ((IDrawObject Shape, string Layer) child in Enumerate(children, layer))
+                foreach ((IDrawObject Shape, string? Layer) child in Enumerate(children, layer))
                 {
                     yield return child;
                 }

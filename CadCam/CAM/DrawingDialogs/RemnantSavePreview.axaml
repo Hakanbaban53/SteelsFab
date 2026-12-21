@@ -19,7 +19,7 @@
           <Image x:Name="previewCamCanvas" Stretch="None" IsHitTestVisible="False" />
         </Grid>
         <Button Grid.Row="1" Name="btnClose" Classes="application-dialog" Content="{DynamicResource Close}"
-                HorizontalAlignment="Right" MinWidth="75" Margin="3" Click="btnClose_Click" />
+                HorizontalAlignment="Right" MinWidth="75" Margin="3" Click="OnCloseClick" />
       </Grid>
     </Grid>
     <Grid Name="pnlSaveDialog" IsVisible="False" />

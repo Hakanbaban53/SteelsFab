@@ -17,9 +17,9 @@
       <TextBlock TextWrapping="Wrap" Text="{DynamicResource ConfirmMessage}" />
       <WrapPanel HorizontalAlignment="Right">
         <Button Classes="application-dialog" Name="btnYes" MinWidth="70" Margin="0,0,8,0"
-                Content="{DynamicResource Yes}" IsDefault="True" Click="btnYes_Click" />
+                Content="{DynamicResource Yes}" IsDefault="True" Click="OnYesClick" />
         <Button Classes="application-dialog" Name="btnNo" MinWidth="70" Content="{DynamicResource No}"
-                IsCancel="True" Click="btnNo_Click" />
+                IsCancel="True" Click="OnNoClick" />
       </WrapPanel>
     </StackPanel>
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">

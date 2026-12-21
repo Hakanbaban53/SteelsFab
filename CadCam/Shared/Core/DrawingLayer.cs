@@ -101,20 +101,25 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public void DeleteObjects(IEnumerable<IDrawObject> drawobjects)
+        public void DeleteObjects(IEnumerable<IDrawObject>? drawobjects)
         {
-            if (!drawobjects.IsNullOrEmpty())
+            if (drawobjects == null)
             {
-                if (drawobjects.Count() == 1)
+                return;
+            }
+            List<IDrawObject> removed = [.. drawobjects];
+            if (removed.Count != 0)
+            {
+                if (removed.Count == 1)
                 {
-                    DeleteObject(drawobjects.FirstOrDefault());
+                    DeleteObject(removed[0]);
                     return;
                 }
-                method_8(drawobjects);
-                Method4([.. drawobjects]);
-                ClearDrawingObjectsLayerReference(drawobjects);
-                mlstIdrawObjects = [.. mlstIdrawObjects.Except(drawobjects)];
-                _SelectedObjects = [.. _SelectedObjects.Except(drawobjects)];
+                method_8(removed);
+                Method4([.. removed]);
+                ClearDrawingObjectsLayerReference(removed);
+                mlstIdrawObjects = [.. mlstIdrawObjects.Except(removed)];
+                _SelectedObjects = [.. _SelectedObjects.Except(removed)];
                 _IsDirty = true;
             }
         }

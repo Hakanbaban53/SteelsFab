@@ -21,8 +21,8 @@
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource CenterPoint}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtCenterPointX, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtCenterPointX" LostFocus="txtCenterPointX_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.X, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtCenterPointY" LostFocus="txtCenterPointY_LostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.Y, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtCenterPointX" LostFocus="TxtCenterPointXLostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.X, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtCenterPointY" LostFocus="TxtCenterPointYLostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.Y, Mode=OneWay}" />
     </Grid>
   </Border>
 </drawing:UcPointInputControlBase>

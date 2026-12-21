@@ -110,11 +110,11 @@
                  Foreground="{DynamicResource ThemeDanger}" />
       <WrapPanel HorizontalAlignment="Right" Margin="5,3">
       <Button Classes="application-dialog" Name="btnSave" IsDefault="True" MinWidth="75" Margin="4"
-              Content="{DynamicResource Ok}" Click="btnSave_Click" />
-      <Button Classes="application-dialog" IsCancel="True" Click="btnCancel_Click" MinWidth="75" Margin="4"
+              Content="{DynamicResource Ok}" Click="OnSaveClick" />
+      <Button Classes="application-dialog" IsCancel="True" Click="OnCancelClick" MinWidth="75" Margin="4"
               Content="{DynamicResource Cancel}" />
       <Button Classes="application-dialog" Name="btnReset" MinWidth="75" Margin="4"
-              Content="{DynamicResource Reset}" Click="btnReset_Click" />
+              Content="{DynamicResource Reset}" Click="OnResetClick" />
       </WrapPanel>
     </StackPanel>
   </Grid>

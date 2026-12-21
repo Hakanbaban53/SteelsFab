@@ -29,13 +29,13 @@
           <Grid>
             <DataGrid Name="dgSheetStock" Margin="5" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Extended"
                       HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
-                      SelectionChanged="dgSheetStock_SelectionChanged" KeyDown="Window_PreviewKeyDown">
+                      SelectionChanged="OnSheetStockSelectionChanged" KeyDown="Window_PreviewKeyDown">
               <DataGrid.Columns>
                 <DataGridTemplateColumn CanUserSort="False">
                   <DataGridTemplateColumn.CellTemplate>
                     <DataTemplate>
                       <Button Classes="application-dialog" ToolTip.Tip="{DynamicResource Delete}"
-                              Height="24" Width="24" Padding="3" HorizontalContentAlignment="Center" Click="method_1">
+                              Height="24" Width="24" Padding="3" HorizontalContentAlignment="Center" Click="OnMethod1">
                         <icons:AvaloniaCommandIcon IconName="deletered" Width="16" Height="16"
                                                    Foreground="{DynamicResource ThemeText}" />
                       </Button>
@@ -73,8 +73,8 @@
         </DockPanel>
       </Border>
       <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Stretch">
-        <Button Classes="application-dialog stock-archive-action" Name="btnImport" Content="{DynamicResource Import}" Click="btnImport_Click" />
-        <Button Classes="application-dialog stock-archive-action" Name="btnExport" Content="{DynamicResource Export}" Click="btnExport_Click" />
+        <Button Classes="application-dialog stock-archive-action" Name="btnImport" Content="{DynamicResource Import}" Click="OnImportClick" />
+        <Button Classes="application-dialog stock-archive-action" Name="btnExport" Content="{DynamicResource Export}" Click="OnExportClick" />
       </StackPanel>
     </Grid>
   </Border>

@@ -29,9 +29,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         private IDrawObject? _LeadOutObject;
 
         [ProtoMember(3, AsReference = true)]
-        private List<IDrawObject> _drawObjects;
+        private List<IDrawObject> _drawObjects = [];
 
-        private List<IDrawObject> _cuttingDrawingObjects;
+        private List<IDrawObject>? _cuttingDrawingObjects = [];
 
         [ProtoMember(4)]
         public bool IsGeneratedBasedOnNewStrategy;
@@ -115,16 +115,16 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public BevelCuttingType Type;
 
         [ProtoMember(41, AsReference = true)]
-        private LeadObjectCuttingDirection m_LeadObjectCuttingDirection;
+        private LeadObjectCuttingDirection? m_LeadObjectCuttingDirection;
 
         [ProtoMember(42, AsReference = true)]
-        private FlyCutData m_LeadObjectFlyCut;
+        private FlyCutData? m_LeadObjectFlyCut;
 
         [ProtoMember(30)]
         public CommonEnums.LeadPointType LeadPointType { get; set; }
 
         [ProtoMember(32, AsReference = true)]
-        public IDrawObject LastCutEdge { get; private set; }
+        public IDrawObject? LastCutEdge { get; private set; }
 
         [ProtoMember(33)]
         public bool IsBevelPiercing { get; private set; }
@@ -155,23 +155,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
             get => _LeadInObject;
             set
             {
-                _LeadInObject = value;
-                if (_LeadInObject != null)
+                switch (value)
                 {
-                    if (_LeadInObject is LineTool)
-                    {
-                        LineParameter lineParam = (_LeadInObject as LineTool).LineParam;
-                        LeadInPoint = lineParam.StartPoint;
-                        LiloPointOnShape = lineParam.EndPoint;
-                    }
-                    else
-                    {
-                        ArcParameter arcParam = (_LeadInObject as ArcTool).ArcParam;
-                        LeadInArcCenterPoint = arcParam.CenterPoint;
-                        LeadInPoint = arcParam.StartPoint;
-                        LiloPointOnShape = arcParam.EndPoint;
-                    }
+                    case LineTool line:
+                        LeadInPoint = line.LineParam.StartPoint;
+                        LiloPointOnShape = line.LineParam.EndPoint;
+                        break;
+                    case ArcTool arc:
+                        LeadInArcCenterPoint = arc.ArcParam.CenterPoint;
+                        LeadInPoint = arc.ArcParam.StartPoint;
+                        LiloPointOnShape = arc.ArcParam.EndPoint;
+                        break;
+                    case null:
+                        break;
+                    default:
+                        throw new ArgumentException(null, nameof(value));
                 }
+                _LeadInObject = value;
             }
         }
 
@@ -180,23 +180,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
             get => _LeadOutObject;
             set
             {
-                _LeadOutObject = value;
-                if (_LeadOutObject != null)
+                switch (value)
                 {
-                    if (_LeadOutObject is LineTool)
-                    {
-                        LineParameter lineParam = (_LeadOutObject as LineTool).LineParam;
-                        LiloPointOnShape = lineParam.StartPoint;
-                        LeadOutPoint = lineParam.EndPoint;
-                    }
-                    else
-                    {
-                        ArcParameter arcParam = (_LeadOutObject as ArcTool).ArcParam;
-                        LeadOutArcCenterPoint = arcParam.CenterPoint;
-                        LiloPointOnShape = arcParam.StartPoint;
-                        LeadOutPoint = arcParam.EndPoint;
-                    }
+                    case LineTool line:
+                        LiloPointOnShape = line.LineParam.StartPoint;
+                        LeadOutPoint = line.LineParam.EndPoint;
+                        break;
+                    case ArcTool arc:
+                        LeadOutArcCenterPoint = arc.ArcParam.CenterPoint;
+                        LiloPointOnShape = arc.ArcParam.StartPoint;
+                        LeadOutPoint = arc.ArcParam.EndPoint;
+                        break;
+                    case null:
+                        break;
+                    default:
+                        throw new ArgumentException(null, nameof(value));
                 }
+                _LeadOutObject = value;
             }
         }
 
@@ -205,7 +205,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             get => _drawObjects; set => _drawObjects = value;
         }
 
-        public List<IDrawObject> CuttingDrawingObjects
+        public List<IDrawObject>? CuttingDrawingObjects
         {
             get => _cuttingDrawingObjects; set => _cuttingDrawingObjects = value;
         }
@@ -215,36 +215,51 @@ namespace SteelsCAM.CadCam.CAM.Lead
             get => m_LeadObjectCuttingDirection ??= new LeadObjectCuttingDirection(CuttingDirection); set => m_LeadObjectCuttingDirection = value;
         }
 
-        public FlyCutData FlyCutData
+        public FlyCutData? FlyCutData
         {
             get => m_LeadObjectFlyCut; set => m_LeadObjectFlyCut = value;
         }
 
         public static void UpdateLeadObjectLength(LeadPoint leadPoint0, IDrawObject idrawObject0, bool bool0)
         {
-            if (idrawObject0 is LineTool)
+            ArgumentNullException.ThrowIfNull(leadPoint0);
+            double? length = GetLeadObjectLength(idrawObject0);
+            if (length is not double measuredLength)
             {
-                if (bool0)
-                {
-                    ArgumentNullException.ThrowIfNull(leadPoint0);
-                    leadPoint0.LeadOutLength = (idrawObject0 as LineTool).LineParam.Length;
-                }
-                else
-                {
-                    leadPoint0.LeadInLength = (idrawObject0 as LineTool).LineParam.Length;
-                }
+                return;
             }
-            if (idrawObject0 is ArcTool)
+            if (bool0)
             {
-                if (bool0)
-                {
-                    leadPoint0.LeadOutLength = ArcHelper.GetArcLenght((idrawObject0 as ArcTool).ArcParam);
-                }
-                else
-                {
-                    leadPoint0.LeadInLength = ArcHelper.GetArcLenght((idrawObject0 as ArcTool).ArcParam);
-                }
+                leadPoint0.LeadOutLength = measuredLength;
             }
+            else
+            {
+                leadPoint0.LeadInLength = measuredLength;
+            }
+        }
+
+        private static double? GetLeadObjectLength(IDrawObject? geometry)
+        {
+            return geometry switch
+            {
+                LineTool line => line.LineParam.Length,
+                ArcTool arc => ArcHelper.GetArcLenght(arc.ArcParam),
+                _ => null
+            };
+        }
+
+        internal double MeasureLeadLength(bool leadOut)
+        {
+            return leadOut
+                ? GetLeadObjectLength(_LeadOutObject) ?? LeadOutLength
+                : GetLeadObjectLength(_LeadInObject) ?? LeadInLength;
+        }
+
+        internal double MeasureLeadArcRadius(bool leadOut)
+        {
+            return leadOut
+                ? (_LeadOutObject as ArcTool)?.ArcParam.Radius ?? LeadOutRadius
+                : (_LeadInObject as ArcTool)?.ArcParam.Radius ?? LeadInRadius;
         }
 
         protected LeadPoint()
@@ -257,7 +272,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             LeadInPoint = UnitPoint.Empty;
             LeadOutPoint = UnitPoint.Empty;
             CamShape = null;
-            DrawObjects = [];
             OriginalDrawObject = null;
             ArgumentNullException.ThrowIfNull(leadSettings0);
             CuttingDirection = leadSettings0.DefaultDirectionEnum;
@@ -274,7 +288,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsLiloPointOnShapeDifferent = false;
             IsModified = false;
             IsOuterLead = !bool0;
-            CuttingDrawingObjects = [];
             if (bool0)
             {
                 LeadInAngle = smethod_2(leadSettings0.InnerLeadInAngle);
@@ -335,7 +348,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             OriginalDrawObject = leadPoint0.OriginalDrawObject;
             CuttingDirection = leadPoint0.CuttingDirection;
-            CuttingDrawingObjects = [];
             LeadCuttingDirection = new LeadObjectCuttingDirection(leadPoint0.LeadCuttingDirection.ManualCuttingDirection);
             LineStartPoint = leadPoint0.LineStartPoint;
             LineEndPoint = leadPoint0.LineEndPoint;
@@ -388,7 +400,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
             OriginalDrawObject = leadPoint0.OriginalDrawObject;
             CuttingDirection = leadPoint0.CuttingDirection;
             LeadCuttingDirection = new LeadObjectCuttingDirection(leadPoint0.LeadCuttingDirection.ManualCuttingDirection);
-            CuttingDrawingObjects = [];
             LineStartPoint = leadPoint0.LineStartPoint;
             LineEndPoint = leadPoint0.LineEndPoint;
             OperationMode = leadPoint0.OperationMode;
@@ -564,127 +575,76 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public virtual void SetLeadObject()
         {
-            bool isLeadInAsArcSelected = IsLeadInAsArcSelected;
-            bool isLeadOutAsArcSelected = IsLeadOutAsArcSelected;
-            bool isLeadInAsArcSelected2 = IsLeadInAsArcSelected;
-            bool isLeadOutAsArcSelected2 = IsLeadOutAsArcSelected;
-            UnitPoint unitPoint = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
-            UnitPoint unitPoint2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
-            CommonEnums.eRotationDirection manualCuttingDirection = LeadCuttingDirection.ManualCuttingDirection;
-            if (DrawObjects == null)
+            if (_drawObjects == null)
             {
                 return;
             }
-            if (CuttingDirection == CommonEnums.eRotationDirection.CW)
+            UnitPoint leadInConnection = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
+            UnitPoint leadOutConnection = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
+            bool cuttingClockwise = CuttingDirection == CommonEnums.eRotationDirection.CW;
+            bool manualClockwise = LeadCuttingDirection.ManualCuttingDirection == CommonEnums.eRotationDirection.CW;
+            CommonEnums.eArc3PDirection arcDirection = cuttingClockwise == manualClockwise
+                ? CommonEnums.eArc3PDirection.kCCW
+                : CommonEnums.eArc3PDirection.kCW;
+            if (IsLeadInAsArcSelected)
             {
-                if (isLeadInAsArcSelected)
-                {
-                    double r = PointHelper.Distance(LeadInArcCenterPoint, unitPoint);
-                    ArcParameter shapeParam = new(LeadInArcCenterPoint, r, LeadInPoint, unitPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    _LeadInObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, shapeParam);
-                }
-                else
-                {
-                    LineParameter shapeParam2 = new(LeadInPoint, unitPoint);
-                    _LeadInObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam2);
-                }
-                if (isLeadOutAsArcSelected)
-                {
-                    double r2 = PointHelper.Distance(LeadOutArcCenterPoint, unitPoint2);
-                    ArcParameter shapeParam3 = new(LeadOutArcCenterPoint, r2, unitPoint2, LeadOutPoint, (manualCuttingDirection == CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, shapeParam3);
-                }
-                else
-                {
-                    LineParameter shapeParam4 = new(unitPoint2, LeadOutPoint);
-                    _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam4);
-                }
+                double radius = PointHelper.Distance(LeadInArcCenterPoint, leadInConnection);
+                _LeadInObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc,
+                    new ArcParameter(LeadInArcCenterPoint, radius, LeadInPoint, leadInConnection, arcDirection));
             }
             else
             {
-                if (isLeadInAsArcSelected2)
-                {
-                    double r3 = PointHelper.Distance(LeadInArcCenterPoint, unitPoint);
-                    ArcParameter shapeParam5 = new(LeadInArcCenterPoint, r3, LeadInPoint, unitPoint, (manualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    _LeadInObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, shapeParam5);
-                }
-                else
-                {
-                    LineParameter shapeParam6 = new(LeadInPoint, unitPoint);
-                    _LeadInObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam6);
-                }
-                if (isLeadOutAsArcSelected2)
-                {
-                    double r4 = PointHelper.Distance(LeadOutArcCenterPoint, unitPoint2);
-                    ArcParameter shapeParam7 = new(LeadOutArcCenterPoint, r4, unitPoint2, LeadOutPoint, (manualCuttingDirection != CommonEnums.eRotationDirection.CW) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW);
-                    _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc, shapeParam7);
-                }
-                else
-                {
-                    LineParameter shapeParam8 = new(unitPoint2, LeadOutPoint);
-                    _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, shapeParam8);
-                }
+                _LeadInObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(LeadInPoint, leadInConnection));
+            }
+            if (IsLeadOutAsArcSelected)
+            {
+                double radius = PointHelper.Distance(LeadOutArcCenterPoint, leadOutConnection);
+                _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Arc,
+                    new ArcParameter(LeadOutArcCenterPoint, radius, leadOutConnection, LeadOutPoint, arcDirection));
+            }
+            else
+            {
+                _LeadOutObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(leadOutConnection, LeadOutPoint));
             }
             method_2();
         }
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadPointIDrawObjs()
         {
-            if (this is RemnantLeadPoint)
+            if (this is RemnantLeadPoint && _drawObjects?.FirstOrDefault() is RemnantTool remnant
+                && remnant.RemnantParam.Points is { Length: > 0 } points)
             {
-                LineTool line = LineTool.GetLine(new LineParameter(LeadInPoint, LiPointOnShape));
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(line, CommonEnums.eDrawingColorType.LeadInColor);
-                RemnantTool? remnantTool = DrawObjects.First() as RemnantTool;
-                LineTool line2 = LineTool.GetLine(new LineParameter(remnantTool.RemnantParam.Points.Last(), LeadOutPoint));
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(line2, CommonEnums.eDrawingColorType.LeadOutColor);
+                LineTool leadIn = LineTool.GetLine(new LineParameter(LeadInPoint, LiPointOnShape));
+                yield return Tuple.Create<IDrawObject, CommonEnums.eDrawingColorType>(leadIn, CommonEnums.eDrawingColorType.LeadInColor);
+                LineTool leadOut = LineTool.GetLine(new LineParameter(points[^1], LeadOutPoint));
+                yield return Tuple.Create<IDrawObject, CommonEnums.eDrawingColorType>(leadOut, CommonEnums.eDrawingColorType.LeadOutColor);
             }
-            UnitPoint p = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
-            UnitPoint p2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
-            if (CuttingDirection == CommonEnums.eRotationDirection.CW)
+            foreach (Tuple<IDrawObject, CommonEnums.eDrawingColorType> edge in GetLeadDrawingObjects())
             {
-                if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
-                {
-                    ArcParameter? arcPara = LeadInObject.ShapeParam as ArcParameter;
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara), CommonEnums.eDrawingColorType.LeadInColor);
-                }
-                else
-                {
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(LeadInPoint, p)), CommonEnums.eDrawingColorType.LeadInColor);
-                }
-                if (IsLeadOutAsArcSelected && LeadOutObject.ShapeParam is ArcParameter)
-                {
-                    if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
-                    {
-                        ArcParameter? arcPara2 = LeadOutObject.ShapeParam as ArcParameter;
-                        yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara2), CommonEnums.eDrawingColorType.LeadOutColor);
-                    }
-                }
-                else
-                {
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(p2, LeadOutPoint)), CommonEnums.eDrawingColorType.LeadOutColor);
-                }
-                yield break;
+                yield return edge;
             }
-            if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
-            {
-                ArcParameter? arcPara3 = LeadInObject.ShapeParam as ArcParameter;
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara3), CommonEnums.eDrawingColorType.LeadInColor);
-            }
-            else
-            {
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(LeadInPoint, p)), CommonEnums.eDrawingColorType.LeadInColor);
-            }
-            if (IsLeadOutAsArcSelected && LeadOutObject.ShapeParam is ArcParameter)
+        }
+
+        private IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLeadDrawingObjects()
+        {
+            UnitPoint leadInConnection = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
+            UnitPoint leadOutConnection = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
+            IDrawObject leadIn = IsLeadInAsArcSelected && _LeadInObject?.ShapeParam is ArcParameter leadInArc
+                ? ArcTool.GetArc(leadInArc)
+                : LineTool.GetLine(new LineParameter(LeadInPoint, leadInConnection));
+            yield return Tuple.Create(leadIn, CommonEnums.eDrawingColorType.LeadInColor);
+
+            if (IsLeadOutAsArcSelected && _LeadOutObject?.ShapeParam is ArcParameter leadOutArc)
             {
                 if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
                 {
-                    ArcParameter? arcPara4 = LeadOutObject.ShapeParam as ArcParameter;
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara4), CommonEnums.eDrawingColorType.LeadOutColor);
+                    yield return Tuple.Create<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(leadOutArc), CommonEnums.eDrawingColorType.LeadOutColor);
                 }
             }
             else
             {
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(p2, LeadOutPoint)), CommonEnums.eDrawingColorType.LeadOutColor);
+                LineTool leadOut = LineTool.GetLine(new LineParameter(leadOutConnection, LeadOutPoint));
+                yield return Tuple.Create<IDrawObject, CommonEnums.eDrawingColorType>(leadOut, CommonEnums.eDrawingColorType.LeadOutColor);
             }
         }
 
@@ -700,9 +660,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(CircleTool.GetCircle(circlePara), IsZeroLeadIn() ? CommonEnums.eDrawingColorType.ZeroPiercingHoleColor : CommonEnums.eDrawingColorType.PiercingHoleColor);
                 yield break;
             }
-            if (this is MicroJointCloseShapeLeadPoint)
+            if (this is MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint)
             {
-                MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint = this as MicroJointCloseShapeLeadPoint;
                 foreach (MicroJointLeadPoint microJointLeadPoint in microJointCloseShapeLeadPoint.MicroJointLeadPoints)
                 {
                     if (microJointLeadPoint.PiercingHoleCenterPoint != UnitPoint.Empty && microJointLeadPoint.PiercingHoleRadius != -1.0)
@@ -712,11 +671,10 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     }
                 }
             }
-            if (this is not AutoOrderedCommonCutCloseShapeLeadPoint)
+            if (this is not AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint)
             {
                 yield break;
             }
-            AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint = this as AutoOrderedCommonCutCloseShapeLeadPoint;
             foreach (AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint in autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints)
             {
                 if (autoOrderedCommonCutLeadPoint.PiercingHoleCenterPoint != UnitPoint.Empty && autoOrderedCommonCutLeadPoint.PiercingHoleRadius != -1.0)
@@ -729,54 +687,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetBevelLeadPointIDrawObjs()
         {
-            UnitPoint p = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
-            UnitPoint p2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
-            if (CuttingDirection == CommonEnums.eRotationDirection.CW)
-            {
-                if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
-                {
-                    ArcParameter? arcPara = LeadInObject.ShapeParam as ArcParameter;
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara), CommonEnums.eDrawingColorType.LeadInColor);
-                }
-                else
-                {
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(LeadInPoint, p)), CommonEnums.eDrawingColorType.LeadInColor);
-                }
-                if (IsLeadOutAsArcSelected && LeadOutObject.ShapeParam is ArcParameter)
-                {
-                    if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
-                    {
-                        ArcParameter? arcPara2 = LeadOutObject.ShapeParam as ArcParameter;
-                        yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara2), CommonEnums.eDrawingColorType.LeadOutColor);
-                    }
-                }
-                else
-                {
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(p2, LeadOutPoint)), CommonEnums.eDrawingColorType.LeadOutColor);
-                }
-                yield break;
-            }
-            if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
-            {
-                ArcParameter? arcPara3 = LeadInObject.ShapeParam as ArcParameter;
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara3), CommonEnums.eDrawingColorType.LeadInColor);
-            }
-            else
-            {
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(LeadInPoint, p)), CommonEnums.eDrawingColorType.LeadInColor);
-            }
-            if (IsLeadOutAsArcSelected && LeadOutObject.ShapeParam is ArcParameter)
-            {
-                if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
-                {
-                    ArcParameter? arcPara4 = LeadOutObject.ShapeParam as ArcParameter;
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara4), CommonEnums.eDrawingColorType.LeadOutColor);
-                }
-            }
-            else
-            {
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(p2, LeadOutPoint)), CommonEnums.eDrawingColorType.LeadOutColor);
-            }
+            return GetLeadDrawingObjects();
         }
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetBevelLeadPointPiercingIDrawObjs()
@@ -790,54 +701,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLastCutEdgeLeadPointIDrawObjs()
         {
-            UnitPoint p = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
-            UnitPoint p2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
-            if (CuttingDirection == CommonEnums.eRotationDirection.CW)
-            {
-                if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
-                {
-                    ArcParameter? arcPara = LeadInObject.ShapeParam as ArcParameter;
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara), CommonEnums.eDrawingColorType.LeadInColor);
-                }
-                else
-                {
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(LeadInPoint, p)), CommonEnums.eDrawingColorType.LeadInColor);
-                }
-                if (IsLeadOutAsArcSelected && LeadOutObject.ShapeParam is ArcParameter)
-                {
-                    if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
-                    {
-                        ArcParameter? arcPara2 = LeadOutObject.ShapeParam as ArcParameter;
-                        yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara2), CommonEnums.eDrawingColorType.LeadOutColor);
-                    }
-                }
-                else
-                {
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(p2, LeadOutPoint)), CommonEnums.eDrawingColorType.LeadOutColor);
-                }
-                yield break;
-            }
-            if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
-            {
-                ArcParameter? arcPara3 = LeadInObject.ShapeParam as ArcParameter;
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara3), CommonEnums.eDrawingColorType.LeadInColor);
-            }
-            else
-            {
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(LeadInPoint, p)), CommonEnums.eDrawingColorType.LeadInColor);
-            }
-            if (IsLeadOutAsArcSelected && LeadOutObject.ShapeParam is ArcParameter)
-            {
-                if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
-                {
-                    ArcParameter? arcPara4 = LeadOutObject.ShapeParam as ArcParameter;
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara4), CommonEnums.eDrawingColorType.LeadOutColor);
-                }
-            }
-            else
-            {
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(p2, LeadOutPoint)), CommonEnums.eDrawingColorType.LeadOutColor);
-            }
+            return GetLeadDrawingObjects();
         }
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetLastcutEdgeLeadPointPiercingIDrawObjs()
@@ -851,54 +715,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointIDrawObjs()
         {
-            UnitPoint p = IsLiloPointOnShapeDifferent ? LiPointOnShape : LiloPointOnShape;
-            UnitPoint p2 = IsLiloPointOnShapeDifferent ? LoPointOnShape : LiloPointOnShape;
-            if (CuttingDirection == CommonEnums.eRotationDirection.CW)
-            {
-                if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
-                {
-                    ArcParameter? arcPara = LeadInObject.ShapeParam as ArcParameter;
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara), CommonEnums.eDrawingColorType.LeadInColor);
-                }
-                else
-                {
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(LeadInPoint, p)), CommonEnums.eDrawingColorType.LeadInColor);
-                }
-                if (IsLeadOutAsArcSelected && LeadOutObject.ShapeParam is ArcParameter)
-                {
-                    if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
-                    {
-                        ArcParameter? arcPara2 = LeadOutObject.ShapeParam as ArcParameter;
-                        yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara2), CommonEnums.eDrawingColorType.LeadOutColor);
-                    }
-                }
-                else
-                {
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(p2, LeadOutPoint)), CommonEnums.eDrawingColorType.LeadOutColor);
-                }
-                yield break;
-            }
-            if (IsLeadInAsArcSelected && LeadInObject.ShapeParam is ArcParameter)
-            {
-                ArcParameter? arcPara3 = LeadInObject.ShapeParam as ArcParameter;
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara3), CommonEnums.eDrawingColorType.LeadInColor);
-            }
-            else
-            {
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(LeadInPoint, p)), CommonEnums.eDrawingColorType.LeadInColor);
-            }
-            if (IsLeadOutAsArcSelected && LeadOutObject.ShapeParam is ArcParameter)
-            {
-                if (LeadOutRadius > 0.0 && LeadOutLength > 0.0)
-                {
-                    ArcParameter? arcPara4 = LeadOutObject.ShapeParam as ArcParameter;
-                    yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(ArcTool.GetArc(arcPara4), CommonEnums.eDrawingColorType.LeadOutColor);
-                }
-            }
-            else
-            {
-                yield return new Tuple<IDrawObject, CommonEnums.eDrawingColorType>(LineTool.GetLine(new LineParameter(p2, LeadOutPoint)), CommonEnums.eDrawingColorType.LeadOutColor);
-            }
+            return GetLeadDrawingObjects();
         }
 
         public virtual IEnumerable<Tuple<IDrawObject, CommonEnums.eDrawingColorType>> GetCutEdgeNotCutEdgeLeadPointPiercingIDrawObjs()
@@ -1163,48 +980,34 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public static List<IDrawObject> GetApplicableBevelObjectsForLeadGeneration(List<IDrawObject> list0, List<IDrawObject> list1)
+        internal static void FilterBevelEdgesForLeadGeneration(IEnumerable<IDrawObject> sideEdges, IList<IDrawObject> bevelEdges)
         {
-            return GetApplicableBevelObjectsForLeadGenerationNew(list0, list1);
-        }
-
-        public static List<IDrawObject> GetApplicableBevelObjectsForLeadGenerationNew(List<IDrawObject> list0, List<IDrawObject> list1)
-        {
-            List<IDrawObject> list = [.. list0.Where(drawObject => drawObject.ShapeParam.Bevel != null && drawObject.ShapeParam.Bevel.SideHeight == 0.0 && (drawObject.ShapeParam.Bevel.TopHeight == 0.0 || drawObject.ShapeParam.Bevel.BottomHeight == 0.0))];
-            int num;
-            for (num = 0; num < list.Count; num++)
+            ArgumentNullException.ThrowIfNull(sideEdges);
+            ArgumentNullException.ThrowIfNull(bevelEdges);
+            IDrawObject[] candidates = [.. sideEdges.Where(drawObject =>
+                drawObject.ShapeParam.Bevel is { SideHeight: 0.0 } and ({ TopHeight: 0.0 } or { BottomHeight: 0.0 }))];
+            foreach (IDrawObject candidate in candidates)
             {
-                IDrawObject idrawObject_0 = list[num];
-                ArgumentNullException.ThrowIfNull(list0);
-                int num2 = list0.IndexOf(idrawObject_0);
-                int num3 = num2 - 1;
-                if (num3 == -1)
+                IDrawObject? edge = GetTransitType(candidate) switch
                 {
-                    num3 = list0.Count - 1;
-                }
-                int num4 = num2 + 1;
-                if (num4 == list0.Count)
+                    BevelCuttingType.Top => candidate.BevelObjects.TopBevelObject,
+                    BevelCuttingType.Bottom => candidate.BevelObjects.BottomBevelObject,
+                    BevelCuttingType.Side => null,
+                    _ => null
+                };
+                if (edge == null)
                 {
-                    num4 = 0;
+                    continue;
                 }
-                int num5 = -1;
-                if (idrawObject_0.ShapeParam.Bevel.TopHeight > 0.0 && idrawObject_0.BevelObjects.TopBevelObject != null)
+                for (int index = 0; index < bevelEdges.Count; index++)
                 {
-                    ArgumentNullException.ThrowIfNull(list1);
-                    num5 = list1.FindIndex(drawObject => drawObject.FamilyId == idrawObject_0.BevelObjects.TopBevelObject.FamilyId);
+                    if (bevelEdges[index].FamilyId == edge.FamilyId)
+                    {
+                        bevelEdges.RemoveAt(index);
+                        break;
+                    }
                 }
-                else if (idrawObject_0.ShapeParam.Bevel.BottomHeight > 0.0 && idrawObject_0.BevelObjects.BottomBevelObject != null)
-                {
-                    num5 = list1.FindIndex(drawObject => drawObject.FamilyId == idrawObject_0.BevelObjects.BottomBevelObject.FamilyId);
-                }
-                if (num5 > -1)
-                {
-                    list1.RemoveAt(num5);
-                }
-                list.RemoveAt(num);
-                num--;
             }
-            return list1;
         }
 
         protected List<IDrawObject> MergeBevelToSideWhileSideIsZero(CloseShapeTool closeShapeTool0)
@@ -1214,13 +1017,21 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return MergeBevelToSideWhileSideIsZero(list_1, closeShapeTool0);
         }
 
-        public static void GetValidPrevAndNextObjectsIndex(List<IDrawObject> list0, int int0, bool bool0, out int int1, out int int2, out IDrawObject idrawObject0, out IDrawObject idrawObject1)
+        public static void GetValidPrevAndNextObjectsIndex(IReadOnlyList<IDrawObject> list0, int int0, bool bool0, out int int1, out int int2, out IDrawObject? idrawObject0, out IDrawObject? idrawObject1)
         {
+            ArgumentNullException.ThrowIfNull(list0);
+            if (int0 < 0 || int0 >= list0.Count)
+            {
+                int1 = -1;
+                int2 = -1;
+                idrawObject0 = null;
+                idrawObject1 = null;
+                return;
+            }
             int1 = int0 - 1;
             idrawObject0 = null;
             if (int1 == -1 && bool0)
             {
-                ArgumentNullException.ThrowIfNull(list0);
                 int1 = list0.Count - 1;
             }
             if (int1 > -1)
@@ -1231,7 +1042,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     idrawObject0 = list0.Take(int0).LastOrDefault(drawObject => !drawObject.ShapeParam.IsGeneratedOrReplacementObject());
                     if (idrawObject0 == null && bool0)
                     {
-                        idrawObject0 = list0.Last(drawObject => !drawObject.ShapeParam.IsGeneratedOrReplacementObject());
+                        idrawObject0 = list0.LastOrDefault(drawObject => !drawObject.ShapeParam.IsGeneratedOrReplacementObject());
                     }
                 }
             }
@@ -1249,7 +1060,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     idrawObject1 = list0.Skip(int2).FirstOrDefault(drawObject => !drawObject.ShapeParam.IsGeneratedOrReplacementObject());
                     if (idrawObject1 == null && bool0)
                     {
-                        idrawObject1 = list0.First(drawObject => !drawObject.ShapeParam.IsGeneratedOrReplacementObject());
+                        idrawObject1 = list0.FirstOrDefault(drawObject => !drawObject.ShapeParam.IsGeneratedOrReplacementObject());
                     }
                 }
             }
@@ -1267,9 +1078,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        internal static bool smethod_3(CloseShapeTool closeShapeTool_0)
+        internal static bool smethod_3(CloseShapeTool? closeShapeTool_0)
         {
-            return smethod_5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
+            return closeShapeTool_0 != null && smethod_5(closeShapeTool_0.CloseShapeParam.DrawingObjects);
         }
 
         internal static bool smethod_4(LeadPoint leadPoint_0)
@@ -1284,14 +1095,19 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool IsSideAndBevelTransitionApplicable(IDrawObject idrawObject0)
         {
-            return !LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop && idrawObject0.ShapeParam.Bevel != null && !idrawObject0.ShapeParam.Bevel.IsTemp && idrawObject0.ShapeParam.Bevel.SideHeight == 0.0 && (idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 || idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0);
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            return !LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop
+                && idrawObject0.ShapeParam.Bevel is { IsTemp: false, SideHeight: 0.0 }
+                    and ({ TopHeight: 0.0 } or { BottomHeight: 0.0 });
         }
 
         public static bool IsSideAndBevelTransitionApplicable(IDrawObject idrawObject0, bool bool0)
         {
-            return !LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop && idrawObject0.ShapeParam.Bevel != null && !idrawObject0.ShapeParam.Bevel.IsTemp && idrawObject0.ShapeParam.Bevel.SideHeight == 0.0 && (bool0
-                    ? idrawObject0.ShapeParam.Bevel.TopHeight != 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0
-                    : idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight != 0.0);
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            return !LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop
+                && idrawObject0.ShapeParam.Bevel is { IsTemp: false, SideHeight: 0.0 } bevel
+                && (bool0 ? bevel.TopHeight != 0.0 && bevel.BottomHeight == 0.0
+                    : bevel.TopHeight == 0.0 && bevel.BottomHeight != 0.0);
         }
 
         public static void IsAnyNonTransitBevelFound(CloseShapeTool? closeShapeTool0, out bool bool0, out bool bool1)
@@ -1310,11 +1126,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool IsAnyNonTransitBevelFound(IDrawObject idrawObject0, ref bool bool0, ref bool bool1)
         {
-            if (!LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop && idrawObject0.ShapeParam.Bevel != null && !idrawObject0.ShapeParam.Bevel.IsTemp && idrawObject0.ShapeParam.Bevel.SideHeight == 0.0)
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            if (!LeadHelper.HasMicroJoint(idrawObject0) && idrawObject0.OperationMode.Mode != CommonEnums.eOperationMode.Loop
+                && idrawObject0.ShapeParam.Bevel is { IsTemp: false, SideHeight: 0.0 } bevel)
             {
-                if (idrawObject0.ShapeParam.Bevel.TopHeight == 0.0)
+                if (bevel.TopHeight == 0.0)
                 {
-                    if (idrawObject0.ShapeParam.Bevel.BottomHeight != 0.0)
+                    if (bevel.BottomHeight != 0.0)
                     {
                         bool1 = true;
                         return true;
@@ -1322,7 +1140,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     return false;
                 }
                 bool0 = true;
-                if (idrawObject0.ShapeParam.Bevel.BottomHeight != 0.0)
+                if (bevel.BottomHeight != 0.0)
                 {
                     bool1 = true;
                 }
@@ -1336,17 +1154,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
             switch (bevelCuttingType0)
             {
                 case BevelCuttingType.Top:
-                    if (idrawObject0.ShapeParam.Bevel != null && idrawObject0.ShapeParam.Bevel.SideHeight == 0.0)
-                    {
-                        return idrawObject0.ShapeParam.Bevel.TopHeight > 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0;
-                    }
-                    return false;
+                    ArgumentNullException.ThrowIfNull(idrawObject0);
+                    return idrawObject0.ShapeParam.Bevel is { SideHeight: 0.0, TopHeight: > 0.0, BottomHeight: 0.0 };
                 case BevelCuttingType.Bottom:
-                    if (idrawObject0.ShapeParam.Bevel != null && idrawObject0.ShapeParam.Bevel.SideHeight == 0.0)
-                    {
-                        return idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight > 0.0;
-                    }
-                    return false;
+                    ArgumentNullException.ThrowIfNull(idrawObject0);
+                    return idrawObject0.ShapeParam.Bevel is { SideHeight: 0.0, TopHeight: 0.0, BottomHeight: > 0.0 };
                 case BevelCuttingType.Side:
                 default:
                     return false;
@@ -1355,22 +1167,18 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static BevelCuttingType GetTransitType(IDrawObject idrawObject0)
         {
-            return idrawObject0.ShapeParam.Bevel != null && idrawObject0.ShapeParam.Bevel.SideHeight <= 0.0
-                ? idrawObject0.ShapeParam.Bevel.TopHeight > 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight == 0.0
-                    ? BevelCuttingType.Top
-                    : idrawObject0.ShapeParam.Bevel.TopHeight == 0.0 && idrawObject0.ShapeParam.Bevel.BottomHeight > 0.0
-                    ? BevelCuttingType.Bottom
-                    : BevelCuttingType.Side
-                : BevelCuttingType.Side;
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            return GetTransitType(idrawObject0.ShapeParam.Bevel);
         }
 
-        public static BevelCuttingType GetTransitType(IBevel ibevel0)
+        public static BevelCuttingType GetTransitType(IBevel? ibevel0)
         {
-            return ibevel0 != null && ibevel0.SideHeight <= 0.0
-                ? ibevel0.TopHeight > 0.0 && ibevel0.BottomHeight == 0.0
-                    ? BevelCuttingType.Top
-                    : ibevel0.TopHeight == 0.0 && ibevel0.BottomHeight > 0.0 ? BevelCuttingType.Bottom : BevelCuttingType.Side
-                : BevelCuttingType.Side;
+            return ibevel0 switch
+            {
+                { SideHeight: <= 0.0, TopHeight: > 0.0, BottomHeight: 0.0 } => BevelCuttingType.Top,
+                { SideHeight: <= 0.0, TopHeight: 0.0, BottomHeight: > 0.0 } => BevelCuttingType.Bottom,
+                _ => BevelCuttingType.Side
+            };
         }
 
         private static bool Smethod6(IDrawObject idrawObject_0, UnitPoint unitPoint_0)
@@ -1416,7 +1224,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             drawObject.ShapeParam.CutEdgeNotCutEdgeInfo.SetInfo(idrawObject_0.ShapeParam.CutEdgeNotCutEdgeInfo.Mode);
                             int int_ = -1;
                             int int_2 = -1;
-                            GetValidPrevAndNextObjectsIndex(list0, i, isOuterShape, out int_, out int_2, out IDrawObject idrawObject_1, out IDrawObject idrawObject_2);
+                            GetValidPrevAndNextObjectsIndex(list0, i, isOuterShape, out int_, out int_2, out IDrawObject? idrawObject_1, out IDrawObject? idrawObject_2);
                             if (idrawObject_1 == null && idrawObject_2 == null)
                             {
                                 list.Add(idrawObject_0);
@@ -1486,7 +1294,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             drawObject2.ShapeParam.IsLastCut = idrawObject_0.ShapeParam.IsLastCut;
                             int int_3 = -1;
                             int int_4 = -1;
-                            GetValidPrevAndNextObjectsIndex(list0, i, isOuterShape, out int_3, out int_4, out IDrawObject idrawObject_3, out IDrawObject idrawObject_4);
+                            GetValidPrevAndNextObjectsIndex(list0, i, isOuterShape, out int_3, out int_4, out IDrawObject? idrawObject_3, out IDrawObject? idrawObject_4);
                             if (idrawObject_3 == null && idrawObject_4 == null)
                             {
                                 list.Add(idrawObject_0);
@@ -2421,7 +2229,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        public void SetLastCutEdge(IDrawObject idrawObject0)
+        public void SetLastCutEdge(IDrawObject? idrawObject0)
         {
             LastCutEdge = idrawObject0;
         }

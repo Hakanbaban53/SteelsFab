@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public BevelLeadPoint(NewLeadPointInput newLeadPointInput0, IDrawObject idrawObject0)
-            : base(newLeadPointInput0.GetLeadSettings(), !(newLeadPointInput0.TargetShape as CloseShapeTool).IsOuterShape)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), !(newLeadPointInput0.TargetShape as CloseShapeTool).IsOuterShape)
         {
             bool flag;
             if (!(flag = BevelShapeHelper.IsBevelAppliedOnEdges(newLeadPointInput0.OriginalSideCloseShape)))
@@ -195,7 +195,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public BevelLeadPoint(UpdateLeadPointInput updateLeadPointInput0, IDrawObject idrawObject0, bool bool0, bool bool1, bool bool2)
-            : base(updateLeadPointInput0.Configuration.DefaultLeadSettings, bool2)
+            : base((updateLeadPointInput0 ?? throw new ArgumentNullException(nameof(updateLeadPointInput0))).Configuration.DefaultLeadSettings, bool2)
         {
             OriginalSideCloseShape = updateLeadPointInput0.OriginalSideCloseShape;
             IsLiloPointOnShapeDifferent = false;
@@ -264,14 +264,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool bool_ = true;
             List<IDrawObject> list_2 = ShapeHelper.ConvertShapesToLinesAndCurves(list_);
             ShapeHelper.ConnectShapes(ref list_2);
-            leadPoint_0.CuttingDrawingObjects = list_2;
             if (leadPoint_0.LeadCuttingDirection.ManualCuttingDirection != leadPoint_0.CuttingDirection)
             {
                 ShapeHelper.ReverseShapes(ref list_2);
             }
             Configuration configuration = Configuration.GetConfiguration();
-            IDrawObject idrawObject_ = leadPoint_0.CuttingDrawingObjects.First();
-            IDrawObject drawObject = leadPoint_0.CuttingDrawingObjects.Last();
+            leadPoint_0.CuttingDrawingObjects = list_2;
+            IDrawObject idrawObject_ = list_2.First();
+            IDrawObject drawObject = list_2.Last();
             UnitPoint startPoint = ShapeHelper.GetStartPoint(idrawObject_);
             UnitPoint endPoint = ShapeHelper.GetEndPoint(drawObject);
             leadPoint_0.LiPointOnShape = startPoint;
@@ -298,9 +298,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
             leadPoint_0.LiPointOnShape = unitPoint_0;
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line)
             {
-                Method13(idrawObject_0 as LineTool, leadPoint_0, configuration_0);
+                Method13(line, leadPoint_0, configuration_0);
             }
             else
             {
@@ -312,9 +312,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = unitPoint_1;
-            if (idrawObject_1 is LineTool)
+            if (idrawObject_1 is LineTool line2)
             {
-                Method17(idrawObject_1 as LineTool, leadPoint_0, configuration_0);
+                Method17(line2, leadPoint_0, configuration_0);
             }
             else
             {
@@ -349,9 +349,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
         {
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
             leadPoint_0.LiPointOnShape = unitPoint_0;
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line3)
             {
-                Method14(idrawObject_0 as LineTool, leadPoint_0, configuration_0);
+                Method14(line3, leadPoint_0, configuration_0);
             }
             else
             {
@@ -363,9 +363,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_1, bevelCuttingType_0);
             leadPoint_0.LoPointOnShape = unitPoint_1;
-            if (idrawObject_1 is LineTool)
+            if (idrawObject_1 is LineTool line4)
             {
-                Method18(idrawObject_1 as LineTool, leadPoint_0, configuration_0);
+                Method18(line4, leadPoint_0, configuration_0);
             }
             else
             {
@@ -1165,7 +1165,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     return [];
                 }
-                list = currentLeadPoint.CuttingDrawingObjects;
+                list = currentLeadPoint.CuttingDrawingObjects ?? throw new LeadPointFailedException();
                 currentLeadPoint.CuttingDrawingObjects = null;
             }
             return list;

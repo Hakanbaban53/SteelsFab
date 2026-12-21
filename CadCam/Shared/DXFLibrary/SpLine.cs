@@ -3,17 +3,23 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class SpLine : Entity
     {
-        internal List<UnitPoint> PreciseControls { get; private init; }
-        internal List<double> PreciseKnots { get; private init; }
-        internal List<double> PreciseWeights { get; private init; }
+        private static readonly int[] SupportedGroupCodes =
+        [
+            39, 10, 20, 30, 11, 21, 31, 210, 220, 230,
+            40, 41, 42, 43, 44, 70, 71, 72, 73, 74,
+            100
+        ];
+
+        internal List<UnitPoint>? PreciseControls { get; private init; }
+        internal List<double>? PreciseKnots { get; private init; }
+        internal List<double>? PreciseWeights { get; private init; }
         internal double KnotTolerance { get; private init; } = 1e-7;
         internal double ControlTolerance { get; private init; } = 1e-7;
         internal bool IsPeriodic { get; private init; }
@@ -115,23 +121,22 @@ namespace DXFLibrary
         public SpLine(double double5, int int1, int int2, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, double double6, double double7, double double8)
             : this(double5, list2, list3, string3)
         {
-            _ = method_5(new Data(210, double6));
-            _ = method_5(new Data(220, double7));
-            _ = method_5(new Data(230, double8));
+            _ = AddGroup(new Data(210, double6));
+            _ = AddGroup(new Data(220, double7));
+            _ = AddGroup(new Data(230, double8));
         }
 
-        public SpLine(double double5, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, List<float>? weights = null)
+        public SpLine(double double5, IReadOnlyList<float> list2, IReadOnlyList<PointF> list3, string string3, IReadOnlyList<float>? weights = null)
             : base(CommonEnums.eDXFSections.SPLINE.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[21]
-            {
-                39, 10, 20, 30, 11, 21, 31, 210, 220, 230,
-                40, 41, 42, 43, 44, 70, 71, 72, 73, 74,
-                100
-            });
-            _ = data.Add(new Data(100, "AcDbSpline"));
-            _ = data.Add(new Data(70, 4));
-            _ = data.Add(new Data(71, double5));
+            ArgumentNullException.ThrowIfNull(list2);
+            ArgumentNullException.ThrowIfNull(list3);
+            KnotPoints = [.. list2];
+            ControlPoints = [.. list3];
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
+            _ = GroupValues.Add(new Data(100, "AcDbSpline"));
+            _ = GroupValues.Add(new Data(70, 4));
+            _ = GroupValues.Add(new Data(71, double5));
             Weights = weights == null ? [] : [.. weights];
             if (Weights.Count != 0 && Weights.Count != list3.Count)
             {
@@ -180,8 +185,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "10": x.Add(reader.ReadFiniteCoordinate(entity, value)); break;
                     case "20": y.Add(reader.ReadFiniteCoordinate(entity, value)); break;
@@ -234,6 +239,8 @@ namespace DXFLibrary
                     case "210": nx = reader.ReadFiniteCoordinate(entity, value); break;
                     case "220": ny = reader.ReadFiniteCoordinate(entity, value); break;
                     case "230": nz = reader.ReadFiniteCoordinate(entity, value); break;
+                    default:
+                        break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }
@@ -342,7 +349,7 @@ namespace DXFLibrary
 
         internal static InvalidDataException InvalidDefinition(int line)
         {
-            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidSpline"), line));
+            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("DxfImport.InvalidSpline"), line));
         }
     }
 }

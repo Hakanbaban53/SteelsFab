@@ -268,12 +268,12 @@ namespace SteelsCAM.CadCam.Command
                 double double_6 = 0.0;
                 double double_7 = 0.0;
                 double double_8 = 0.0;
-                if (idrawObject_0 is CircleTool)
+                if (idrawObject_0 is CircleTool circle)
                 {
-                    CircleParameter circleParam = (idrawObject_0 as CircleTool).CircleParam;
-                    if (drawObject is CircleTool)
+                    CircleParameter circleParam = circle.CircleParam;
+                    if (drawObject is CircleTool circle2)
                     {
-                        CircleParameter circleParam2 = (drawObject as CircleTool).CircleParam;
+                        CircleParameter circleParam2 = circle2.CircleParam;
                         int num2 = CircleHelper.CircleCirlceIntersection(circleParam.CenterPoint.XWhole, circleParam.CenterPoint.YWhole, circleParam.Radius, circleParam2.CenterPoint.XWhole, circleParam2.CenterPoint.YWhole, circleParam2.Radius, ref double_5, ref double_6, ref double_7, ref double_8);
                         if (num2 == 0)
                         {
@@ -285,9 +285,9 @@ namespace SteelsCAM.CadCam.Command
                             Smethod5(list3, idrawObject_0, drawObject, new UnitPoint(double_7, double_8), double_4);
                         }
                     }
-                    else if (drawObject is LineTool)
+                    else if (drawObject is LineTool line)
                     {
-                        LineParameter lineParam = (drawObject as LineTool).LineParam;
+                        LineParameter lineParam = line.LineParam;
                         UnitPoint iP = UnitPoint.Empty;
                         UnitPoint iP2 = UnitPoint.Empty;
                         UnitPoint ciP = UnitPoint.Empty;
@@ -303,9 +303,9 @@ namespace SteelsCAM.CadCam.Command
                             Smethod5(list3, idrawObject_0, drawObject, new UnitPoint(iP2), double_4);
                         }
                     }
-                    else if (drawObject is CurveTool)
+                    else if (drawObject is CurveTool curve)
                     {
-                        CurveParameter curveParam = (drawObject as CurveTool).CurveParam;
+                        CurveParameter curveParam = curve.CurveParam;
                         UnitPoint iP3 = UnitPoint.Empty;
                         UnitPoint iP4 = UnitPoint.Empty;
                         int num4 = IntersectionHelper.CurveCircleIntersection(curveParam, circleParam, double_4, ref iP3, ref iP4);
@@ -320,12 +320,12 @@ namespace SteelsCAM.CadCam.Command
                         }
                     }
                 }
-                else if (idrawObject_0 is CurveTool)
+                else if (idrawObject_0 is CurveTool curve2)
                 {
-                    CurveParameter curveParam2 = (idrawObject_0 as CurveTool).CurveParam;
-                    if (drawObject is CircleTool)
+                    CurveParameter curveParam2 = curve2.CurveParam;
+                    if (drawObject is CircleTool circle3)
                     {
-                        CircleParameter circleParam3 = (drawObject as CircleTool).CircleParam;
+                        CircleParameter circleParam3 = circle3.CircleParam;
                         UnitPoint iP5 = UnitPoint.Empty;
                         UnitPoint iP6 = UnitPoint.Empty;
                         int num5 = IntersectionHelper.CurveCircleIntersection(curveParam2, circleParam3, double_4, ref iP5, ref iP6);
@@ -339,9 +339,9 @@ namespace SteelsCAM.CadCam.Command
                             Smethod5(list3, idrawObject_0, drawObject, iP6, double_4);
                         }
                     }
-                    else if (drawObject is LineTool)
+                    else if (drawObject is LineTool line2)
                     {
-                        LineParameter lineParam2 = (drawObject as LineTool).LineParam;
+                        LineParameter lineParam2 = line2.LineParam;
                         UnitPoint iP7 = UnitPoint.Empty;
                         UnitPoint iP8 = UnitPoint.Empty;
                         int num6 = IntersectionHelper.CurveLineIntersection(curveParam2, lineParam2, double_4, ref iP7, ref iP8);
@@ -355,9 +355,9 @@ namespace SteelsCAM.CadCam.Command
                             Smethod5(list3, idrawObject_0, drawObject, iP8, double_4);
                         }
                     }
-                    else if (drawObject is CurveTool)
+                    else if (drawObject is CurveTool curve3)
                     {
-                        CurveParameter curveParam3 = (drawObject as CurveTool).CurveParam;
+                        CurveParameter curveParam3 = curve3.CurveParam;
                         UnitPoint iP9 = UnitPoint.Empty;
                         UnitPoint iP10 = UnitPoint.Empty;
                         int num7 = IntersectionHelper.CurveCurveIntersection(curveParam2, curveParam3, double_4, ref iP9, ref iP10);
@@ -372,12 +372,12 @@ namespace SteelsCAM.CadCam.Command
                         }
                     }
                 }
-                else if (idrawObject_0 is LineTool)
+                else if (idrawObject_0 is LineTool line3)
                 {
-                    LineParameter lineParam3 = (idrawObject_0 as LineTool).LineParam;
-                    if (drawObject is CircleTool)
+                    LineParameter lineParam3 = line3.LineParam;
+                    if (drawObject is CircleTool circle4)
                     {
-                        CircleParameter circleParam4 = (drawObject as CircleTool).CircleParam;
+                        CircleParameter circleParam4 = circle4.CircleParam;
                         UnitPoint iP11 = UnitPoint.Empty;
                         UnitPoint iP12 = UnitPoint.Empty;
                         UnitPoint ciP3 = UnitPoint.Empty;
@@ -393,9 +393,9 @@ namespace SteelsCAM.CadCam.Command
                             Smethod5(list3, idrawObject_0, drawObject, iP12, double_4);
                         }
                     }
-                    else if (drawObject is LineTool)
+                    else if (drawObject is LineTool line4)
                     {
-                        LineParameter lineParam4 = (drawObject as LineTool).LineParam;
+                        LineParameter lineParam4 = line4.LineParam;
                         UnitPoint iP13 = UnitPoint.Empty;
                         if (IntersectionHelper.LineLineIntersection(lineParam3, lineParam4, double_4, ref iP13) == 0)
                         {
@@ -403,9 +403,9 @@ namespace SteelsCAM.CadCam.Command
                         }
                         Smethod5(list3, idrawObject_0, drawObject, iP13, double_4);
                     }
-                    else if (drawObject is CurveTool)
+                    else if (drawObject is CurveTool curve4)
                     {
-                        CurveParameter curveParam4 = (drawObject as CurveTool).CurveParam;
+                        CurveParameter curveParam4 = curve4.CurveParam;
                         UnitPoint iP14 = UnitPoint.Empty;
                         UnitPoint iP15 = UnitPoint.Empty;
                         int num9 = IntersectionHelper.CurveLineIntersection(curveParam4, lineParam3, double_4, ref iP14, ref iP15);
@@ -461,11 +461,11 @@ namespace SteelsCAM.CadCam.Command
             return !unitPoint_1.IsNaN && !idrawObject_0.ShapeParam.Points.First().IsConnected(unitPoint_1, double_4) && !idrawObject_0.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_4) && !idrawObject_1.ShapeParam.Points.First().IsConnected(unitPoint_1, double_4) && !idrawObject_1.ShapeParam.Points.Last().IsConnected(unitPoint_1, double_4);
         }
 
-        private List<ErrorTool> Method6(IEnumerable<IDrawObject> ienumerable_0, List<ErrorTool> list_0, double double_4)
+        private List<ErrorTool> Method6(List<IDrawObject> ienumerable_0, List<ErrorTool> list_0, double double_4)
         {
             List<ErrorTool> list = [];
             List<ErrorTool> source = [.. list_0.Where(errorTool_0 => errorTool_0.ErrorType == ErrorToolType.Intersection)];
-            int num = ienumerable_0.Count();
+            int num = ienumerable_0.Count;
             int num2 = 0;
             foreach (IDrawObject idrawObject_0 in ienumerable_0)
             {
@@ -925,12 +925,12 @@ namespace SteelsCAM.CadCam.Command
                 double double_6 = 0.0;
                 double double_7 = 0.0;
                 double double_8 = 0.0;
-                if (idrawObject_0 is CurveTool)
+                if (idrawObject_0 is CurveTool curve5)
                 {
-                    CurveParameter curveParam = (idrawObject_0 as CurveTool).CurveParam;
-                    if (idrawObject_1 is LineTool)
+                    CurveParameter curveParam = curve5.CurveParam;
+                    if (idrawObject_1 is LineTool line5)
                     {
-                        LineParameter lineParam = (idrawObject_1 as LineTool).LineParam;
+                        LineParameter lineParam = line5.LineParam;
                         UnitPoint empty = UnitPoint.Empty;
                         UnitPoint empty2 = UnitPoint.Empty;
                         if (CircleHelper.FindLineCircleIntersections(curveParam.CenterPoint.XWhole, curveParam.CenterPoint.YWhole, curveParam.Radius, lineParam.StartPoint.XWhole, lineParam.StartPoint.YWhole, lineParam.EndPoint.XWhole, lineParam.EndPoint.YWhole, ref double_5, ref double_6, ref double_7, ref double_8) == 0)
@@ -943,9 +943,9 @@ namespace SteelsCAM.CadCam.Command
                         empty2 = new UnitPoint(double_7, double_8);
                         return PointHelper.Distance(empty, unitPoint_1) < PointHelper.Distance(empty2, unitPoint_1) ? empty : empty2;
                     }
-                    if (idrawObject_1 is CurveTool)
+                    if (idrawObject_1 is CurveTool curve6)
                     {
-                        CurveParameter curveParam2 = (idrawObject_1 as CurveTool).CurveParam;
+                        CurveParameter curveParam2 = curve6.CurveParam;
                         UnitPoint iP = UnitPoint.Empty;
                         UnitPoint iP2 = UnitPoint.Empty;
                         if (IntersectionHelper.CurveCurveIntersection(curveParam, curveParam2, double_4, ref iP, ref iP2) == 0)
@@ -969,21 +969,21 @@ namespace SteelsCAM.CadCam.Command
                         }
                         return PointHelper.Distance(iP, unitPoint_1) < PointHelper.Distance(iP2, unitPoint_1) ? iP : iP2;
                     }
-                    if (idrawObject_1 is EllipseTool)
+                    if (idrawObject_1 is EllipseTool ellipse2)
                     {
-                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(idrawObject_1 as EllipseTool, idrawObject_1, bool0: false, bool1: false);
+                        List<UnitPoint> intersectionPoint = EllipseHelper.GetIntersectionPoint(ellipse2, idrawObject_1, bool0: false, bool1: false);
                         if (intersectionPoint.Count > 0)
                         {
                             return intersectionPoint.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
                         }
                     }
                 }
-                else if (idrawObject_0 is LineTool)
+                else if (idrawObject_0 is LineTool line6)
                 {
-                    LineParameter lineParam2 = (idrawObject_0 as LineTool).LineParam;
-                    if (idrawObject_1 is LineTool)
+                    LineParameter lineParam2 = line6.LineParam;
+                    if (idrawObject_1 is LineTool line7)
                     {
-                        LineParameter lineParam3 = (idrawObject_1 as LineTool).LineParam;
+                        LineParameter lineParam3 = line7.LineParam;
                         UnitPoint unitPoint_3 = UnitPoint.Empty;
                         return !LineHelper.LinesIntersect(lineParam2.StartPoint, lineParam2.EndPoint, lineParam3.StartPoint, lineParam3.EndPoint, ref unitPoint_3, bool0: true, bool1: true)
                             ? LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.StartPoint, double_4)
@@ -991,9 +991,9 @@ namespace SteelsCAM.CadCam.Command
                                 : LineHelper.IsFloatingPointInLine(lineParam2, lineParam3.EndPoint, double_4) ? lineParam2.EndPoint : UnitPoint.Empty
                             : unitPoint_3;
                     }
-                    if (idrawObject_1 is CurveTool)
+                    if (idrawObject_1 is CurveTool curve7)
                     {
-                        CurveParameter curveParam3 = (idrawObject_1 as CurveTool).CurveParam;
+                        CurveParameter curveParam3 = curve7.CurveParam;
                         UnitPoint empty3 = UnitPoint.Empty;
                         UnitPoint empty4 = UnitPoint.Empty;
                         if (CircleHelper.FindLineCircleIntersections(curveParam3.CenterPoint.XWhole, curveParam3.CenterPoint.YWhole, curveParam3.Radius, lineParam2.StartPoint.XWhole, lineParam2.StartPoint.YWhole, lineParam2.EndPoint.XWhole, lineParam2.EndPoint.YWhole, ref double_5, ref double_6, ref double_7, ref double_8) == 0)
@@ -1006,18 +1006,18 @@ namespace SteelsCAM.CadCam.Command
                         empty4 = new UnitPoint(double_7, double_8);
                         return PointHelper.Distance(empty3, unitPoint_1) < PointHelper.Distance(empty4, unitPoint_1) ? empty3 : empty4;
                     }
-                    if (idrawObject_1 is EllipseTool)
+                    if (idrawObject_1 is EllipseTool ellipse3)
                     {
-                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(idrawObject_1 as EllipseTool, idrawObject_1, bool0: false, bool1: false);
+                        List<UnitPoint> intersectionPoint2 = EllipseHelper.GetIntersectionPoint(ellipse3, idrawObject_1, bool0: false, bool1: false);
                         if (intersectionPoint2.Count > 0)
                         {
                             return intersectionPoint2.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
                         }
                     }
                 }
-                else if (idrawObject_0 is EllipseTool)
+                else if (idrawObject_0 is EllipseTool ellipse4)
                 {
-                    List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(idrawObject_0 as EllipseTool, idrawObject_1, bool0: false, bool1: false);
+                    List<UnitPoint> intersectionPoint3 = EllipseHelper.GetIntersectionPoint(ellipse4, idrawObject_1, bool0: false, bool1: false);
                     if (intersectionPoint3.Count > 0)
                     {
                         return intersectionPoint3.OrderBy(unitPoint5 => PointHelper.Distance(unitPoint5, unitPoint_1)).First();
@@ -1269,16 +1269,16 @@ namespace SteelsCAM.CadCam.Command
                     {
                         continue;
                     }
-                    if (drawObject is CircleTool)
+                    if (drawObject is CircleTool circle5)
                     {
-                        CircleParameter circleParam = (drawObject as CircleTool).CircleParam;
+                        CircleParameter circleParam = circle5.CircleParam;
                         if (drawObject2 is CircleTool)
                         {
                             continue;
                         }
-                        if (drawObject2 is LineTool)
+                        if (drawObject2 is LineTool line8)
                         {
-                            LineParameter lineParam = (drawObject2 as LineTool).LineParam;
+                            LineParameter lineParam = line8.LineParam;
                             UnitPoint iP = UnitPoint.Empty;
                             UnitPoint iP2 = UnitPoint.Empty;
                             UnitPoint ciP = UnitPoint.Empty;
@@ -1289,9 +1289,9 @@ namespace SteelsCAM.CadCam.Command
                                 UpdateDrawObjectParam(lineParam, iP, iP2, num);
                             }
                         }
-                        else if (drawObject2 is CurveTool)
+                        else if (drawObject2 is CurveTool curve8)
                         {
-                            CurveParameter curveParam = (drawObject2 as CurveTool).CurveParam;
+                            CurveParameter curveParam = curve8.CurveParam;
                             UnitPoint iP3 = UnitPoint.Empty;
                             UnitPoint iP4 = UnitPoint.Empty;
                             int num2 = IntersectionHelper.CurveCircleIntersection(curveParam, circleParam, double_4, ref iP3, ref iP4);
@@ -1301,12 +1301,12 @@ namespace SteelsCAM.CadCam.Command
                             }
                         }
                     }
-                    else if (drawObject is CurveTool)
+                    else if (drawObject is CurveTool curve9)
                     {
-                        CurveParameter curveParam2 = (drawObject as CurveTool).CurveParam;
-                        if (drawObject2 is CircleTool)
+                        CurveParameter curveParam2 = curve9.CurveParam;
+                        if (drawObject2 is CircleTool circle6)
                         {
-                            CircleParameter circleParam2 = (drawObject2 as CircleTool).CircleParam;
+                            CircleParameter circleParam2 = circle6.CircleParam;
                             UnitPoint iP5 = UnitPoint.Empty;
                             UnitPoint iP6 = UnitPoint.Empty;
                             int num3 = IntersectionHelper.CurveCircleIntersection(curveParam2, circleParam2, double_4, ref iP5, ref iP6);
@@ -1315,9 +1315,9 @@ namespace SteelsCAM.CadCam.Command
                                 UpdateDrawObjectParam(curveParam2, iP5, iP6, num3);
                             }
                         }
-                        else if (drawObject2 is LineTool)
+                        else if (drawObject2 is LineTool line9)
                         {
-                            LineParameter lineParam2 = (drawObject2 as LineTool).LineParam;
+                            LineParameter lineParam2 = line9.LineParam;
                             UnitPoint iP7 = UnitPoint.Empty;
                             UnitPoint iP8 = UnitPoint.Empty;
                             int num4 = IntersectionHelper.CurveLineIntersection(curveParam2, lineParam2, double_4, ref iP7, ref iP8);
@@ -1358,12 +1358,12 @@ namespace SteelsCAM.CadCam.Command
                             UpdateDrawObjectParam(curveParam3, iP9, iP10, num5);
                         }
                     }
-                    else if (drawObject is LineTool)
+                    else if (drawObject is LineTool line10)
                     {
-                        LineParameter lineParam3 = (drawObject as LineTool).LineParam;
-                        if (drawObject2 is CircleTool)
+                        LineParameter lineParam3 = line10.LineParam;
+                        if (drawObject2 is CircleTool circle7)
                         {
-                            CircleParameter circleParam3 = (drawObject2 as CircleTool).CircleParam;
+                            CircleParameter circleParam3 = circle7.CircleParam;
                             UnitPoint iP11 = UnitPoint.Empty;
                             UnitPoint iP12 = UnitPoint.Empty;
                             UnitPoint ciP3 = UnitPoint.Empty;
@@ -1374,9 +1374,9 @@ namespace SteelsCAM.CadCam.Command
                                 UpdateDrawObjectParam(lineParam3, iP11, iP12, num6);
                             }
                         }
-                        else if (drawObject2 is LineTool)
+                        else if (drawObject2 is LineTool line11)
                         {
-                            LineParameter lineParam4 = (drawObject2 as LineTool).LineParam;
+                            LineParameter lineParam4 = line11.LineParam;
                             UnitPoint iP13 = UnitPoint.Empty;
                             int num7 = IntersectionHelper.LineLineIntersection(lineParam3, lineParam4, double_4, ref iP13);
                             if (num7 != 0)
@@ -1390,9 +1390,9 @@ namespace SteelsCAM.CadCam.Command
                                 UpdateDrawObjectParam(lineParam4, iP13, UnitPoint.Empty, num7);
                             }
                         }
-                        else if (drawObject2 is CurveTool)
+                        else if (drawObject2 is CurveTool curve10)
                         {
-                            CurveParameter curveParam4 = (drawObject2 as CurveTool).CurveParam;
+                            CurveParameter curveParam4 = curve10.CurveParam;
                             UnitPoint iP14 = UnitPoint.Empty;
                             UnitPoint iP15 = UnitPoint.Empty;
                             int num8 = IntersectionHelper.CurveLineIntersection(curveParam4, lineParam3, double_4, ref iP14, ref iP15);
@@ -1490,16 +1490,16 @@ namespace SteelsCAM.CadCam.Command
                     {
                         continue;
                     }
-                    if (drawObject2 is CircleTool)
+                    if (drawObject2 is CircleTool circle8)
                     {
-                        CircleParameter circleParam = (drawObject2 as CircleTool).CircleParam;
+                        CircleParameter circleParam = circle8.CircleParam;
                         if (drawObject3 is CircleTool)
                         {
                             continue;
                         }
-                        if (drawObject3 is LineTool)
+                        if (drawObject3 is LineTool line12)
                         {
-                            LineParameter lineParam = (drawObject3 as LineTool).LineParam;
+                            LineParameter lineParam = line12.LineParam;
                             UnitPoint iP = UnitPoint.Empty;
                             UnitPoint iP2 = UnitPoint.Empty;
                             UnitPoint ciP = UnitPoint.Empty;
@@ -1510,9 +1510,9 @@ namespace SteelsCAM.CadCam.Command
                                 UpdateDrawObjectParam(lineParam, iP, iP2, num5);
                             }
                         }
-                        else if (drawObject3 is CurveTool)
+                        else if (drawObject3 is CurveTool curve11)
                         {
-                            CurveParameter curveParam = (drawObject3 as CurveTool).CurveParam;
+                            CurveParameter curveParam = curve11.CurveParam;
                             UnitPoint iP3 = UnitPoint.Empty;
                             UnitPoint iP4 = UnitPoint.Empty;
                             int num6 = IntersectionHelper.CurveCircleIntersection(curveParam, circleParam, double4, ref iP3, ref iP4);
@@ -1522,12 +1522,12 @@ namespace SteelsCAM.CadCam.Command
                             }
                         }
                     }
-                    else if (drawObject2 is CurveTool)
+                    else if (drawObject2 is CurveTool curve12)
                     {
-                        CurveParameter curveParam2 = (drawObject2 as CurveTool).CurveParam;
-                        if (drawObject3 is CircleTool)
+                        CurveParameter curveParam2 = curve12.CurveParam;
+                        if (drawObject3 is CircleTool circle9)
                         {
-                            CircleParameter circleParam2 = (drawObject3 as CircleTool).CircleParam;
+                            CircleParameter circleParam2 = circle9.CircleParam;
                             UnitPoint iP5 = UnitPoint.Empty;
                             UnitPoint iP6 = UnitPoint.Empty;
                             int num7 = IntersectionHelper.CurveCircleIntersection(curveParam2, circleParam2, double4, ref iP5, ref iP6);
@@ -1536,9 +1536,9 @@ namespace SteelsCAM.CadCam.Command
                                 UpdateDrawObjectParam(curveParam2, iP5, iP6, num7);
                             }
                         }
-                        else if (drawObject3 is LineTool)
+                        else if (drawObject3 is LineTool line13)
                         {
-                            LineParameter lineParam2 = (drawObject3 as LineTool).LineParam;
+                            LineParameter lineParam2 = line13.LineParam;
                             UnitPoint iP7 = UnitPoint.Empty;
                             UnitPoint iP8 = UnitPoint.Empty;
                             int num8 = IntersectionHelper.CurveLineIntersection(curveParam2, lineParam2, double4, ref iP7, ref iP8);
@@ -1586,9 +1586,9 @@ namespace SteelsCAM.CadCam.Command
                             continue;
                         }
                         LineParameter lineParam3 = (drawObject2 as LineTool).LineParam;
-                        if (drawObject3 is CircleTool)
+                        if (drawObject3 is CircleTool circle10)
                         {
-                            CircleParameter circleParam3 = (drawObject3 as CircleTool).CircleParam;
+                            CircleParameter circleParam3 = circle10.CircleParam;
                             UnitPoint iP11 = UnitPoint.Empty;
                             UnitPoint iP12 = UnitPoint.Empty;
                             UnitPoint ciP3 = UnitPoint.Empty;
@@ -1599,9 +1599,9 @@ namespace SteelsCAM.CadCam.Command
                                 UpdateDrawObjectParam(lineParam3, iP11, iP12, num10);
                             }
                         }
-                        else if (drawObject3 is LineTool)
+                        else if (drawObject3 is LineTool line14)
                         {
-                            LineParameter lineParam4 = (drawObject3 as LineTool).LineParam;
+                            LineParameter lineParam4 = line14.LineParam;
                             UnitPoint iP13 = UnitPoint.Empty;
                             int num11 = IntersectionHelper.LineLineIntersection(lineParam3, lineParam4, double4, ref iP13);
                             if (num11 != 0)
@@ -1615,9 +1615,9 @@ namespace SteelsCAM.CadCam.Command
                                 UpdateDrawObjectParam(lineParam4, iP13, UnitPoint.Empty, num11);
                             }
                         }
-                        else if (drawObject3 is CurveTool)
+                        else if (drawObject3 is CurveTool curve13)
                         {
-                            CurveParameter curveParam4 = (drawObject3 as CurveTool).CurveParam;
+                            CurveParameter curveParam4 = curve13.CurveParam;
                             UnitPoint iP14 = UnitPoint.Empty;
                             UnitPoint iP15 = UnitPoint.Empty;
                             int num12 = IntersectionHelper.CurveLineIntersection(curveParam4, lineParam3, double4, ref iP14, ref iP15);
@@ -1641,11 +1641,10 @@ namespace SteelsCAM.CadCam.Command
             return list_1;
         }
 
-        private static List<ErrorTool> Smethod15(IEnumerable<IDrawObject> ienumerable_0, List<ErrorTool> list_0, double double_4)
+        private static List<ErrorTool> Smethod15(List<IDrawObject> ienumerable_0, List<ErrorTool> list_0, double double_4)
         {
             List<ErrorTool> list = [];
             List<ErrorTool> source = [.. list_0.Where(errorTool_0 => errorTool_0.ErrorType == ErrorToolType.Intersection)];
-            _ = ienumerable_0.Count();
             foreach (IDrawObject idrawObject_0 in ienumerable_0)
             {
                 if (idrawObject_0.IsCloseShape)

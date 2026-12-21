@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnPickLocation_Click(object sender, RoutedEventArgs e)
+        private void OnPickLocationClick(object sender, RoutedEventArgs e)
         {
             input.IsPickLocationPoint = true;
             if (!AcceptDialog())

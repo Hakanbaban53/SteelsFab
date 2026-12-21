@@ -792,18 +792,20 @@ namespace SteelsCAM.CadCam.CAM.Lead
             UnitPoint unitPoint_0 = ShapeHelper.GetEndPoint(closeShapeTool.CloseShapeParam.DrawingObjects.Last());
             while (list_0.Count > 0)
             {
-                IEnumerable<double> source = list_0.Select(closeShapeTool_0 => PointHelper.Distance(ShapeHelper.GetStartPoint(closeShapeTool_0.CloseShapeParam.DrawingObjects.First()), unitPoint_0));
-                IEnumerable<double> source2 = list_0.Select(closeShapeTool_0 => PointHelper.Distance(ShapeHelper.GetEndPoint(closeShapeTool_0.CloseShapeParam.DrawingObjects.Last()), unitPoint_0));
-                int num = source.ToList().IndexOf(source.Min());
-                int num2 = source2.ToList().IndexOf(source2.Min());
-                CloseShapeTool closeShapeTool2 = list_0[num];
-                int index = num;
-                if (source2.ElementAt(num2) < source.ElementAt(num))
+                List<double> startDistances = list_0.ConvertAll(contour =>
+                    PointHelper.Distance(ShapeHelper.GetStartPoint(contour.CloseShapeParam.DrawingObjects[0]), unitPoint_0));
+                List<double> endDistances = list_0.ConvertAll(contour =>
+                    PointHelper.Distance(ShapeHelper.GetEndPoint(contour.CloseShapeParam.DrawingObjects[^1]), unitPoint_0));
+                int startIndex = startDistances.IndexOf(startDistances.Min());
+                int endIndex = endDistances.IndexOf(endDistances.Min());
+                int index = startIndex;
+                CloseShapeTool closeShapeTool2 = list_0[startIndex];
+                if (endDistances[endIndex] < startDistances[startIndex])
                 {
-                    closeShapeTool2 = list_0[num2];
+                    closeShapeTool2 = list_0[endIndex];
                     List<IDrawObject> list_1 = closeShapeTool2.CloseShapeParam.DrawingObjects;
                     ShapeHelper.ReverseShapes(ref list_1);
-                    index = num2;
+                    index = endIndex;
                 }
                 list.Add(closeShapeTool2);
                 list_0.RemoveAt(index);

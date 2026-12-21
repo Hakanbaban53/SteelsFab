@@ -264,7 +264,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             IDrawObject drawObject2 = list2[previousIndex].CloneDrawingObjectWithSameId();
                             IDrawObject drawObject3 = drawObject.CloneDrawingObjectWithSameId();
-                            if (drawObject2 is LineTool && drawObject3 is LineTool && LineHelper.FindApparentIntersectPoint(drawObject3 as LineTool, drawObject2 as LineTool, bool0: true, bool1: true).IsNaN)
+                            if (drawObject2 is LineTool line3 && drawObject3 is LineTool line4 && LineHelper.FindApparentIntersectPoint(line4, line3, bool0: true, bool1: true).IsNaN)
                             {
                                 connectingResult2.IsClickedOnSPorEP = false;
                                 return connectingResult2;
@@ -285,7 +285,7 @@ namespace SteelsCAM.CadCam.Command
                         {
                             IDrawObject drawObject4 = list2[nextIndex].CloneDrawingObjectWithSameId();
                             IDrawObject drawObject5 = drawObject.CloneDrawingObjectWithSameId();
-                            if (drawObject5 is LineTool && drawObject4 is LineTool && LineHelper.FindApparentIntersectPoint(drawObject4 as LineTool, drawObject5 as LineTool, bool0: true, bool1: true).IsNaN)
+                            if (drawObject5 is LineTool line5 && drawObject4 is LineTool line6 && LineHelper.FindApparentIntersectPoint(line6, line5, bool0: true, bool1: true).IsNaN)
                             {
                                 connectingResult2.IsClickedOnSPorEP = false;
                                 return connectingResult2;
@@ -908,25 +908,25 @@ namespace SteelsCAM.CadCam.Command
             IDrawObject drawObject = list0.First();
             IDrawObject drawObject2 = list0.Last();
             UnitPoint empty;
-            if (drawObject is LineTool && drawObject2 is LineTool)
+            if (drawObject is LineTool line7 && drawObject2 is LineTool line8)
             {
-                empty = ExtendObjectForLineLine(drawObject as LineTool, drawObject2 as LineTool, bool0: false);
+                empty = ExtendObjectForLineLine(line7, line8, bool0: false);
                 if (empty == UnitPoint.Null)
                 {
                     return false;
                 }
             }
-            else if (drawObject is CurveTool && drawObject2 is LineTool)
+            else if (drawObject is CurveTool curve2 && drawObject2 is LineTool line9)
             {
-                empty = ExtendObjectForCurveLine(drawObject as CurveTool, drawObject2 as LineTool, bool0: false);
+                empty = ExtendObjectForCurveLine(curve2, line9, bool0: false);
                 if (empty == UnitPoint.Null)
                 {
                     return false;
                 }
             }
-            else if (drawObject2 is CurveTool && drawObject is LineTool)
+            else if (drawObject2 is CurveTool curve3 && drawObject is LineTool line10)
             {
-                empty = ExtendObjectForLineCurve(drawObject as LineTool, drawObject2 as CurveTool, bool0: false);
+                empty = ExtendObjectForLineCurve(line10, curve3, bool0: false);
                 if (empty == UnitPoint.Null)
                 {
                     return false;

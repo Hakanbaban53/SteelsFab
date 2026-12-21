@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             set;
         }
 
-        public new event PropertyChangedEventHandler PropertyChanged
+        public new event PropertyChangedEventHandler? PropertyChanged
         {
             add
             {
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 do
                 {
                     propertyChangedEventHandler2 = propertyChangedEventHandler;
-                    PropertyChangedEventHandler value2 = (PropertyChangedEventHandler)Delegate.Combine(propertyChangedEventHandler2, value);
+                    PropertyChangedEventHandler? value2 = (PropertyChangedEventHandler?)Delegate.Combine(propertyChangedEventHandler2, value);
                     propertyChangedEventHandler = Interlocked.CompareExchange(ref propertyChangedEventHandler_0, value2, propertyChangedEventHandler2);
                 }
                 while ((object?)propertyChangedEventHandler != propertyChangedEventHandler2);
@@ -370,12 +370,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnNext_Click(object sender, RoutedEventArgs e)
+        private void OnNextClick(object sender, RoutedEventArgs e)
         {
             method_6(tabControl.SelectedIndex, bool_3: true);
         }
 
-        private void btnBack_Click(object sender, RoutedEventArgs e)
+        private void OnBackClick(object sender, RoutedEventArgs e)
         {
             method_6(tabControl.SelectedIndex, bool_3: false);
         }
@@ -428,12 +428,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Configuration.CommitJobSettings(CommonEnums.eApplicationMode.PipeCam, configuration);
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             CloseWindowHandler?.Invoke();
         }
 
-        private void cmbMachine_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnMachineSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (CurrentMachineId >= 0)
             {
@@ -443,7 +443,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = true;
         }
 
-        private void cmbMateril_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnMaterilSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (CurrentMaterialId >= 0)
             {
@@ -453,7 +453,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = true;
         }
 
-        private void cmbMaterilType_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnMaterilTypeSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (CurrentMaterialId >= 0 && CurrentMaterialTypeId >= 0)
             {
@@ -463,7 +463,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = true;
         }
 
-        private void cmbThickness_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnThicknessSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             _ = cmbThickness.SelectedValue;
         }

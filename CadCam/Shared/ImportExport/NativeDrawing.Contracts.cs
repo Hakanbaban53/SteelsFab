@@ -126,10 +126,10 @@ namespace SteelsCAM.CadCam
         internal string DxfEntityLinetype { get; set; }
 
         [ProtoMember(36)]
-        internal DxfLinePattern DxfLayerPattern { get; set; }
+        internal DxfLinePattern? DxfLayerPattern { get; set; }
 
         [ProtoMember(37)]
-        internal DxfLinePattern DxfDisplayPattern { get; set; }
+        internal DxfLinePattern? DxfDisplayPattern { get; set; }
 
         [ProtoMember(38)]
         internal double? DxfLinetypeScale { get; set; }

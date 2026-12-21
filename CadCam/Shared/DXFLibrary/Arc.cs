@@ -1,11 +1,12 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Arc : Entity
     {
+        private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 40, 50, 51, 210, 220, 230];
+
         [field: CompilerGenerated]
         public double X
         {
@@ -81,7 +82,7 @@ namespace DXFLibrary
         public Arc(double double8, double double9, double double10, double double11, double double12, string string3, short short1, string string4 = "")
             : base(CommonEnums.eDXFSections.ARC.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[10] { 39, 10, 20, 30, 40, 50, 51, 210, 220, 230 });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double8);
             AddReplace(20, double9);
             AddReplace(40, double10);
@@ -102,10 +103,6 @@ namespace DXFLibrary
             StartAngle = double11;
             EndAngle = double12;
             Color = short1;
-            data = null;
-            elements = null;
-            dataAcceptanceList = null;
-            elementAcceptanceList = null;
             Comment = string3;
         }
 
@@ -117,8 +114,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "10": arc.X = reader.ReadFiniteCoordinate(entity, value); break;
                     case "20": arc.Y = reader.ReadFiniteCoordinate(entity, value); break;
@@ -134,6 +131,8 @@ namespace DXFLibrary
                         break;
                     case "230": arc.ExtrusionZ = reader.ReadFiniteCoordinate(entity, value); break;
                     case "62": arc.Color = short.Parse(value, CultureInfo.InvariantCulture); break;
+                    default:
+                        break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }

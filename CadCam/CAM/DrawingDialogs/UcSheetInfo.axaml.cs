@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SheetSize = new SizeF(sizeF1.Width, sizeF1.Height);
         }
 
-        private void pnlCanvas_MouseLeftButtonDown(object sender, PointerPressedEventArgs e)
+        private void OnPnlCanvasMouseLeftButtonDown(object sender, PointerPressedEventArgs e)
         {
             if (e.GetCurrentPoint(pnlCanvas).Properties.IsLeftButtonPressed)
             {
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void pnlCanvas_KeyDown(object sender, KeyEventArgs e)
+        private void OnPnlCanvasKeyDown(object sender, KeyEventArgs e)
         {
             if (e.Key is Key.Enter or Key.Space)
             {
@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_0(object sender, DragEventArgs e)
+        private void OnMethod0(object sender, DragEventArgs e)
         {
             if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
             {
@@ -155,7 +155,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_1(object sender, DragEventArgs e)
+        private void OnMethod1(object sender, DragEventArgs e)
         {
             if (wpfcamCanvas_0?.CrossSheetDragInProgress == true && e.DataTransfer.Contains(CrossSheetCommands.DragFormat))
             {
@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     txtRepeatCount.Text = lastRepeatCount.ToString(System.Globalization.CultureInfo.CurrentCulture);
                     if (exceedsStock)
                     {
-                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.Get("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
+                        _ = Common.ShowMessage(string.Format(System.Globalization.CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Cam.AvailableStockQuantity"), stockSheetInfo_0.Quantity));
                     }
                 });
                 return;
@@ -244,12 +244,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void txtSheetWidth_LostFocus(object sender, RoutedEventArgs e)
+        private void OnSheetWidthLostFocus(object sender, RoutedEventArgs e)
         {
             Method3();
         }
 
-        private void txtSheetHeight_LostFocus(object sender, RoutedEventArgs e)
+        private void OnSheetHeightLostFocus(object sender, RoutedEventArgs e)
         {
             Method3();
         }

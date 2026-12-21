@@ -35,6 +35,7 @@ using SteelsCAM.CadCam.DrawingDialogs;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.UndoRedo;
+using SteelsCAM.Data.Model;
 using SteelsCAM.Data.Storage;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.Localization;
@@ -50,6 +51,7 @@ using Hatch = netDxf.Entities.Hatch;
 using HatchBoundaryPath = netDxf.Entities.HatchBoundaryPath;
 using HatchFillType = netDxf.Entities.HatchFillType;
 using HatchPattern = netDxf.Entities.HatchPattern;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.Tests
 {
@@ -74,6 +76,34 @@ namespace SteelsCAM.Tests
     [Collection(nameof(DialogInteractionTests))]
     public sealed class DialogInteractionTests
     {
+        [Fact]
+        public async Task LeadSpacingUsesOnlyTheSelectedModeAndToleratesEmptyFields()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                UcLeadSettings settings = new();
+                using MaterialDataSet catalog = new();
+                Dictionary<string, TextBox> standard = settings.GetLeadEditors(
+                    catalog.MaterialLeadSettings.NewMaterialLeadSettingsRow(), alternative: false);
+                Dictionary<string, TextBox> alternative = settings.GetLeadEditors(
+                    catalog.MaterialAlternativeLeadSettings.NewMaterialAlternativeLeadSettingsRow(), alternative: true);
+                Assert.Equal(16, standard.Count);
+                Assert.Equal(16, alternative.Count);
+                TextBox length = standard["OuterLeadInLineLength"];
+                RadioButton line = settings.GetControl<RadioButton>("rbtnDefaultOuterLeadInLine");
+                line.IsChecked = true;
+                length.Text = null;
+                Assert.False(settings.CheckLeadInLeadOutLength(5));
+                length.Text = "8";
+                Assert.False(settings.CheckLeadInLeadOutLength(8));
+                Assert.True(settings.CheckLeadInLeadOutLength(5));
+                line.IsChecked = false;
+                Assert.False(settings.CheckLeadInLeadOutLength(5));
+                return true;
+            }, CancellationToken.None).ConfigureAwait(false);
+        }
+
         static DialogInteractionTests()
         {
             ProtoBufInitializer.Init();
@@ -938,7 +968,7 @@ namespace SteelsCAM.Tests
                     canvas.DataModel.Save(path);
                     using FileStream file = File.OpenRead(path);
                     DXFLibrary.Document saved = DXFLibrary.Reader.Read(file, token);
-                    Assert.Equal(3, saved.getEntities().method_12().Count);
+                    Assert.Equal(3, saved.Entities.GetChildren().Count);
 
                     string nativePath = Path.Combine(directory.FullName, "checked.CCA");
                     canvas.DataModel.Save(nativePath);
@@ -3723,6 +3753,45 @@ namespace SteelsCAM.Tests
 
                     owner.Close();
                 }
+                return true;
+            }, CancellationToken.None);
+        }
+
+        [Fact]
+        public async Task CamArrayReportsASelectedPartMissingFromTheStockList()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                CAMShapeTool? shape = CAMShapeTool.CreateCAMShape([
+                    LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(30, 0))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(30, 0), new UnitPoint(30, 20))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(30, 20), new UnitPoint(0, 20))),
+                    LineTool.GetLine(new LineParameter(new UnitPoint(0, 20), new UnitPoint(0, 0)))]);
+                Assert.NotNull(shape);
+                shape.Data = "missing-part";
+                canvas.DataModel.AddObject(canvas.DataModel.ActiveLayer, shape);
+                canvas.DataModel.AddObjectToSelectedList(shape);
+                CopyAsArrayCommand command = new();
+                canvas.SetCommand(command);
+                int messages = 0;
+                canvas.PresentCommandDialog = (message, title, buttons, icon) =>
+                {
+                    Assert.Equal(CommonFunction.GetUIMessage("INSUFFICIENT_COPYASARRAY_PARTS"), message);
+                    Assert.Equal(CommonFunction.GetUIMessage("INVALID_COPYASARRAY_SHAPE"), title);
+                    Assert.Equal(CommonEnums.MessageBoxButtons.Ok, buttons);
+                    Assert.Equal(CommonEnums.MessageBoxIcon.Error, icon);
+                    messages++;
+                    return Task.FromResult(CommonEnums.MessageBoxResult.Ok);
+                };
+
+                command.Execute();
+
+                Assert.Equal(1, messages);
+                Assert.Empty(canvas.DataModel.TemporaryLayer.Objects);
+                Assert.Same(shape, Assert.Single(canvas.DataModel.DrawingObjects));
                 return true;
             }, CancellationToken.None);
         }

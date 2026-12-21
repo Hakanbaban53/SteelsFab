@@ -8,8 +8,9 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {
@@ -119,7 +120,7 @@ namespace SteelsCAM.CadCam
             block.SetLayer("Insert");
             foreach (IDrawObject insertObject in InsertParam.InsertObjects)
             {
-                _ = block.method_0(insertObject.GetDXFEntity());
+                _ = block.AddChild(insertObject.GetDXFEntity());
             }
             block.data_1 = new DXFLibrary.Data(0, CommonEnums.eDXFSections.ENDBLK);
             return block;

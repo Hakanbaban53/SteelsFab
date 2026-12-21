@@ -59,7 +59,7 @@ namespace SteelsCAM.CadCam
         }
 
         public RadiusSlotParameter(RadiusSlotParameter ovalParam)
-            : this(ovalParam.CenterPoint, ovalParam.OuterRadius, ovalParam.InnerRadius, ovalParam.StartAngle, ovalParam.EndAngle)
+            : this((ovalParam ?? throw new ArgumentNullException(nameof(ovalParam))).CenterPoint, ovalParam.OuterRadius, ovalParam.InnerRadius, ovalParam.StartAngle, ovalParam.EndAngle)
         {
         }
 

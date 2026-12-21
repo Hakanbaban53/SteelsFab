@@ -33,7 +33,7 @@ namespace SteelsCAM.CadCam
         }
 
         public PolyBezierCurveParameter(PolyBezierCurveParameter polyBezierCurveParam)
-            : this([.. polyBezierCurveParam.PolyBezierPoints])
+            : this([.. (polyBezierCurveParam ?? throw new System.ArgumentNullException(nameof(polyBezierCurveParam))).PolyBezierPoints])
         {
         }
 

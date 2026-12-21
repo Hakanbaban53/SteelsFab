@@ -401,7 +401,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return false;
         }
 
-        private void btnNewFolder_Click(object? sender, RoutedEventArgs e)
+        private void OnNewFolderClick(object? sender, RoutedEventArgs e)
         {
             if (!TryGetCurrentDirectory(out string directory))
             {
@@ -429,7 +429,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnDeleteFolder_Click(object? sender, RoutedEventArgs e)
+        private void OnDeleteFolderClick(object? sender, RoutedEventArgs e)
         {
             if (!AllowFolderDeletion || !TryGetCurrentDirectory(out string directory) || Directory.GetParent(directory) is not { } parent)
             {
@@ -483,12 +483,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             MainTreeView.SelectedItem = node;
             ContextMenu menu = new();
             MenuItem create = new() { Header = FolderText("NewFolder") };
-            create.Click += btnNewFolder_Click;
+            create.Click += OnNewFolderClick;
             _ = menu.Items.Add(create);
             if (AllowFolderDeletion)
             {
                 MenuItem delete = new() { Header = FolderText("DeleteFolder") };
-                delete.Click += btnDeleteFolder_Click;
+                delete.Click += OnDeleteFolderClick;
                 _ = menu.Items.Add(delete);
             }
             menu.Open(node);
@@ -634,7 +634,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             previous?.Dispose();
         }
 
-        private void btnEnlarge_Click(object sender, RoutedEventArgs e)
+        private void OnEnlargeClick(object sender, RoutedEventArgs e)
         {
             mIsZoomIn = !mIsZoomIn;
             PreviewCompletion = SetImagePreview(selectedDocument ?? wpfFileExplorer.SelectedFilePath, mIsZoomIn);

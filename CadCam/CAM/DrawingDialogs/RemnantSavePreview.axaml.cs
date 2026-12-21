@@ -99,7 +99,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = btnClose.Focus();
         }
 
-        private void btnClose_Click(object sender, RoutedEventArgs e)
+        private void OnCloseClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }

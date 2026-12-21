@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public InnerCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base(newLeadPointInput0.GetLeadSettings(), bool0: true)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0: true)
         {
             CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public InnerCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, int int0, UnitPoint unitPoint0)
-            : base(newLeadPointInput0.GetLeadSettings(), bool0: true)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0: true)
         {
             CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
             CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;

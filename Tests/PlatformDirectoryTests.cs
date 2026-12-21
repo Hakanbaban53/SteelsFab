@@ -22,6 +22,43 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, FileManager.GetFileNameWithoutExtension(path));
         }
 
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ReportCleanupRemovesGeneratedImagesAfterMissingFiles(bool includeSheetImage)
+        {
+            DirectoryInfo directory = Directory.CreateTempSubdirectory("steelscam-report-images-");
+            try
+            {
+                string missing = Path.Combine(directory.FullName, "missing.png");
+                string sheetImage = Path.Combine(directory.FullName, "sheet.png");
+                string partImage = Path.Combine(directory.FullName, "part.png");
+                string barcode = Path.Combine(directory.FullName, "barcode.bmp");
+                File.WriteAllText(sheetImage, string.Empty);
+                File.WriteAllText(partImage, string.Empty);
+                File.WriteAllText(barcode, string.Empty);
+                NestingReportSheet sheet = new()
+                {
+                    Nesting = sheetImage,
+                    ShapesImgFilePaths = [missing, partImage]
+                };
+                sheet.BarcodeImgFilePaths.AddRange([missing, barcode]);
+                NestingReport report = new() { Content = [sheet] };
+
+                report.DeletePreviewFiles(includeSheetImage);
+                report.DeletePreviewFiles(includeSheetImage);
+
+                Assert.Equal(!includeSheetImage, File.Exists(sheetImage));
+                Assert.False(File.Exists(partImage));
+                Assert.False(File.Exists(barcode));
+                Assert.Empty(sheet.BarcodeImgFilePaths);
+            }
+            finally
+            {
+                directory.Delete(recursive: true);
+            }
+        }
+
         /// <summary>Verifies that report export prefixes survive a settings round trip.</summary>
         [Theory]
         [InlineData("")]

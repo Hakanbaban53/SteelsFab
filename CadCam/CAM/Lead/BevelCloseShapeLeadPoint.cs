@@ -46,7 +46,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public BevelCloseShapeLeadPoint(NewLeadPointInput newLeadPointInput0, bool bool0, bool bool1 = true)
-            : this(newLeadPointInput0.GetLeadSettings(), bool0)
+            : this((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0)
         {
             OriginalSideCloseShape = newLeadPointInput0.OriginalSideCloseShape;
             CloseShapeTool? closeShapeTool = newLeadPointInput0.TargetShape as CloseShapeTool;
@@ -71,9 +71,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    DrawObjects = bool1 && newLeadPointInput0.OriginalSideCloseShape.IsOuterShape && LeadHelper.Smethod43(newLeadPointInput0.OriginalSideCloseShape)
-                        ? GetApplicableBevelObjectsForLeadGeneration(newLeadPointInput0.OriginalSideCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId(), closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId())
-                        : closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                    List<IDrawObject>? sideEdges = bool1 && newLeadPointInput0.OriginalSideCloseShape.IsOuterShape && LeadHelper.Smethod43(newLeadPointInput0.OriginalSideCloseShape)
+                        ? newLeadPointInput0.OriginalSideCloseShape.CloseShapeParam.DrawingObjects.CloneWithSameId()
+                        : null;
+                    List<IDrawObject> bevelEdges = closeShapeTool.CloseShapeParam.DrawingObjects.CloneWithSameId();
+                    if (sideEdges != null)
+                    {
+                        FilterBevelEdgesForLeadGeneration(sideEdges, bevelEdges);
+                    }
+                    DrawObjects = bevelEdges;
                 }
             }
             else

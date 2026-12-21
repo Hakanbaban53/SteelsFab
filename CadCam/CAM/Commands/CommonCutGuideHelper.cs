@@ -410,6 +410,8 @@ namespace SteelsCAM.CadCam.Command
                                             list.Add(item6);
                                             break;
                                         }
+                                    default:
+                                        break;
                                 }
                                 break;
                             }
@@ -474,6 +476,8 @@ namespace SteelsCAM.CadCam.Command
                                             list.Add(item3);
                                             break;
                                         }
+                                    default:
+                                        break;
                                 }
                                 break;
                             }
@@ -518,6 +522,8 @@ namespace SteelsCAM.CadCam.Command
                                             list.Add(item);
                                             break;
                                         }
+                                    default:
+                                        break;
                                 }
                                 break;
                             }

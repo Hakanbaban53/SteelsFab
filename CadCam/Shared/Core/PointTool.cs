@@ -7,9 +7,10 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CommonResources;
 using netDxf;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {

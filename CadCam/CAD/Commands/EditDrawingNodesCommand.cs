@@ -272,6 +272,8 @@ namespace SteelsCAM.CadCam.Command
                             case 3:
                                 CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step4;
                                 break;
+                            default:
+                                break;
                         }
                         ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
                         CreateGuideLine(centerPoint);
@@ -295,6 +297,8 @@ namespace SteelsCAM.CadCam.Command
                                 break;
                             case 4:
                                 mousePoint = rectangleParameter.SecondPoint;
+                                break;
+                            default:
                                 break;
                         }
                         CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
@@ -341,6 +345,8 @@ namespace SteelsCAM.CadCam.Command
                                     ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
                                     CreateGuideLine(centerPoint);
                                     break;
+                                default:
+                                    break;
                             }
                         }
                         else
@@ -358,6 +364,8 @@ namespace SteelsCAM.CadCam.Command
                                     CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step2;
                                     ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
                                     CreateGuideLine(class997_1.UnitPoint_0);
+                                    break;
+                                default:
                                     break;
                             }
                         }
@@ -405,6 +413,8 @@ namespace SteelsCAM.CadCam.Command
                                 ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
                                 CreateGuideLine(class997_1.UnitPoint_0);
                                 break;
+                            default:
+                                break;
                         }
                         break;
                     }
@@ -446,6 +456,8 @@ namespace SteelsCAM.CadCam.Command
                                     ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, centerPoint, class997_1.IDrawObject_0);
                                     CreateGuideLine(centerPoint);
                                     break;
+                                default:
+                                    break;
                             }
                         }
                         else
@@ -461,6 +473,8 @@ namespace SteelsCAM.CadCam.Command
                                 case 3:
                                     ucDrawingInputControlBase_0.OnMouseLeftButtonDown(CurrentCommandStatusExtended, class997_1.UnitPoint_0, class997_1.IDrawObject_0);
                                     CreateGuideLine(class997_1.UnitPoint_0);
+                                    break;
+                                default:
                                     break;
                             }
                         }

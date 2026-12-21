@@ -50,17 +50,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             LoadParameters();
         }
 
-        private void btnNo_Click(object sender, RoutedEventArgs e)
+        private void OnNoClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void btnYes_Click(object sender, RoutedEventArgs e)
+        private void OnYesClick(object sender, RoutedEventArgs e)
         {
             Apply(pickCenter: false);
         }
 
-        private void btnPickCenterPoint_Click(object sender, RoutedEventArgs e)
+        private void OnPickCenterPointClick(object sender, RoutedEventArgs e)
         {
             Apply(pickCenter: true);
         }
@@ -97,7 +97,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             UpdateFields();
         }
 
-        private void radioAsPolarArray_Click(object sender, RoutedEventArgs e)
+        private void OnRadioAsPolarArrayClick(object sender, RoutedEventArgs e)
         {
             validationMessage.IsVisible = false;
             UpdateFields();

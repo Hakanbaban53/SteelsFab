@@ -117,7 +117,7 @@ namespace SteelsCAM.CadCam
         }
 
         public OvalParameter(OvalParameter ovalParam)
-            : this(ovalParam.StartPoint, ovalParam.Width, ovalParam.Height, ovalParam.Angle)
+            : this((ovalParam ?? throw new ArgumentNullException(nameof(ovalParam))).StartPoint, ovalParam.Width, ovalParam.Height, ovalParam.Angle)
         {
         }
 

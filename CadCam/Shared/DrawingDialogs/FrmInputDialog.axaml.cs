@@ -33,12 +33,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return IsOkClicked;
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Close();
         }
 
-        private void btnApply_Click(object sender, RoutedEventArgs e)
+        private void OnApplyClick(object sender, RoutedEventArgs e)
         {
             if (!PropInputDialog.TryCommit())
             {

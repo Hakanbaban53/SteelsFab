@@ -10,9 +10,10 @@ using SteelsCAM.DrawingGeometry;
 using netDxf;
 using netDxf.Entities;
 using netDxf.Tables;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia.Media;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {

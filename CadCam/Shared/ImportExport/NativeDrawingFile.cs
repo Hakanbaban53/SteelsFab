@@ -20,7 +20,7 @@ namespace SteelsCAM.CadCam
 
         internal static SheetInfo ReadSheet(Stream stream, CancellationToken token)
         {
-            SheetInfo sheet = Read<SheetInfo>(stream, token);
+            SheetInfo? sheet = Read<SheetInfo>(stream, token);
             return sheet == null || !float.IsFinite(sheet.SheetSize.Width)
                 || !float.IsFinite(sheet.SheetSize.Height) || sheet.SheetSize.Width <= 0 || sheet.SheetSize.Height <= 0
                 || !double.IsFinite(sheet.OriginPoint.X) || !double.IsFinite(sheet.OriginPoint.Y)
@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam
                 : sheet;
         }
 
-        private static T Read<T>(Stream stream, CancellationToken token) where T : class
+        private static T? Read<T>(Stream stream, CancellationToken token) where T : class
         {
             token.ThrowIfCancellationRequested();
             if (!ProtobufDrawingFile.ReadHeader(stream))
@@ -41,7 +41,7 @@ namespace SteelsCAM.CadCam
             payload.Position = 0;
             try
             {
-                T drawing = (T)Model.Deserialize(payload, null, typeof(T));
+                T? drawing = (T?)Model.Deserialize(payload, null, typeof(T));
                 token.ThrowIfCancellationRequested();
                 if (!ContainsLegacyTypeNames(payload))
                 {

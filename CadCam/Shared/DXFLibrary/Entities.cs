@@ -1,6 +1,4 @@
-using SteelsCAM.CadCam;
-
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Entities : Section
     {
@@ -11,7 +9,7 @@ namespace DXFLibrary
 
         public void AddEntity(Entity entity0)
         {
-            _ = method_0(entity0);
+            _ = AddChild(entity0);
         }
 
         public static Entities ReadEntities(Reader reader0, Entities entities0)
@@ -21,7 +19,7 @@ namespace DXFLibrary
                 System.ArgumentNullException.ThrowIfNull(reader0);
                 if (reader0.IsStartElement())
                 {
-                    Entity entity = Entity.ReadEntity(reader0);
+                    Entity? entity = Entity.ReadEntity(reader0);
                     if (entity != null)
                     {
                         System.ArgumentNullException.ThrowIfNull(entities0);

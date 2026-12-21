@@ -437,7 +437,7 @@ namespace SteelsCAM.CadCam
         public static IPartInfo? GetPartInfoFromData(string? string0, CamCanvas wpfcamCanvas0)
         {
             ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            return wpfcamCanvas0.PartsCollection.SingleOrDefault(ipartInfo_0 => ipartInfo_0.Data.Equals(string0, StringComparison.OrdinalIgnoreCase));
+            return string0 == null ? null : wpfcamCanvas0.PartsCollection.SingleOrDefault(part => string.Equals(part.Data, string0, StringComparison.OrdinalIgnoreCase));
         }
 
         public static void UpdateDependentPartsQuantities(IPartInfo ipartInfo0)
@@ -467,9 +467,9 @@ namespace SteelsCAM.CadCam
         public static Dictionary<SinglePartInfo, int> GetSingleParts(IPartInfo ipartInfo0, int int0)
         {
             Dictionary<SinglePartInfo, int> dictionary = [];
-            if (ipartInfo0 is SinglePartInfo)
+            if (ipartInfo0 is SinglePartInfo part)
             {
-                dictionary.AddToDictionaryToIncrease(ipartInfo0 as SinglePartInfo, int0);
+                dictionary.AddToDictionaryToIncrease(part, int0);
             }
             else
             {
@@ -510,9 +510,9 @@ namespace SteelsCAM.CadCam
             Dictionary<SinglePartInfo, int> dictionary = [];
             foreach (KeyValuePair<IPartInfo, int> item in partInfosFromCamShapes)
             {
-                if (item.Key is SinglePartInfo)
+                if (item.Key is SinglePartInfo part)
                 {
-                    dictionary.AddToDictionaryToIncrease(item.Key as SinglePartInfo, item.Value);
+                    dictionary.AddToDictionaryToIncrease(part, item.Value);
                     continue;
                 }
                 Dictionary<SinglePartInfo, int> singleParts = GetSingleParts(item.Key, item.Value);

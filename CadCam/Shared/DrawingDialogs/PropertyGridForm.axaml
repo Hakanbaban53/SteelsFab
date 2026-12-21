@@ -83,11 +83,11 @@
             BorderThickness="0,1,0,0">
       <WrapPanel Name="actions" HorizontalAlignment="Right">
         <Button Name="btnOk" Classes="application-dialog property-action" MinWidth="76" Content="{DynamicResource Ok}"
-                IsDefault="True" Click="btnApply_Click" />
+                IsDefault="True" Click="OnApplyClick" />
         <Button Name="btnApply" Classes="application-dialog property-action" MinWidth="76" Content="{DynamicResource Apply}"
-                IsVisible="False" Click="btnApply_Click" />
+                IsVisible="False" Click="OnApplyClick" />
         <Button Name="btnNo" Classes="application-dialog property-action" MinWidth="76" Margin="8,0,0,0"
-                Content="{DynamicResource Cancel}" Click="btnNo_Click" />
+                Content="{DynamicResource Cancel}" Click="OnNoClick" />
       </WrapPanel>
     </Border>
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">

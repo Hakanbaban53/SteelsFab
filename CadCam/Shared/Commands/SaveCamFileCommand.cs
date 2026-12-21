@@ -225,6 +225,8 @@ namespace SteelsCAM.CadCam.Command
                             wpfcamCanvas_0.CurrentCommand.Execute();
                             break;
                         }
+                    default:
+                        break;
                 }
                 MostRecentlyUsedList.AddToRecentCategory(path);
                 Configuration.Save(wpfcamCanvas_0.ConfigurationSettings);
@@ -372,6 +374,10 @@ namespace SteelsCAM.CadCam.Command
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
             string extension = Path.GetExtension(string_1);
             string? directoryName = Path.GetDirectoryName(string_1);
+            if (string.IsNullOrEmpty(directoryName))
+            {
+                directoryName = Directory.GetCurrentDirectory();
+            }
             bool flag = false;
             PdfExportSettings pdfExportSettings = CurrentCanvas.ConfigurationSettings.PdfExportSettings;
             int fileCounterV = pdfExportSettings.FileCounterV7;
@@ -410,7 +416,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return false;
             }
-            int_0 = Method3(string_1, string_2);
+            int_0 = FindExistingFileCounter(string_1, string_2);
             return true;
         }
 
@@ -429,11 +435,15 @@ namespace SteelsCAM.CadCam.Command
                         == MessageBoxResult.Yes;
         }
 
-        private int Method3(string string_1, string string_2)
+        private static int FindExistingFileCounter(string string_1, string string_2)
         {
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
             string extension = Path.GetExtension(string_1);
             string? directoryName = Path.GetDirectoryName(string_1);
+            if (string.IsNullOrEmpty(directoryName))
+            {
+                directoryName = Directory.GetCurrentDirectory();
+            }
             bool flag = LeadingDigits().IsMatch(fileNameWithoutExtension);
             string text = flag ? $"{string_2}*" : $"{fileNameWithoutExtension}{string_2}*";
             DirectoryInfo directoryInfo = new(directoryName);
@@ -442,14 +452,13 @@ namespace SteelsCAM.CadCam.Command
             {
                 source = source.Where(fileInfo_0 => LeadingAsciiDigits().IsMatch(Path.GetFileName(fileInfo_0.Name)));
             }
-            IEnumerable<string> source2 = source.Select(fileInfo_0 => fileInfo_0.FullName);
-            IEnumerable<string> source3 = source2.Select(Path.GetFileNameWithoutExtension).Where(Method5);
-            if (!source3.Any())
+            string[] numberedNames = [.. source.Select(file => Path.GetFileNameWithoutExtension(file.Name)).Where(Method5)];
+            if (numberedNames.Length == 0)
             {
                 return -1;
             }
-            int int_0 = source3.ElementAt(0).Length;
-            IEnumerable<string> source4 = source3.Where(text2 => text2.Length == int_0);
+            int int_0 = numberedNames[0].Length;
+            IEnumerable<string> source4 = numberedNames.Where(text2 => text2.Length == int_0);
             string string_3 = source4.OrderBy(result => result).Last();
             return Method4(string_3, string_2);
         }

@@ -6,8 +6,9 @@ using System.Text;
 using SteelsCAM.CadCam.ShapeHelpers;
 using netDxf;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
+using DXFLibrary = SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {
@@ -141,8 +142,8 @@ namespace SteelsCAM.CadCam
             foreach (IDrawObject dimensionObject in DimensionParam.DimensionObjects)
             {
                 _ = dimensionObject is TextTool textTool
-                    ? block.method_0(textTool.GetDimensionDXFEntity())
-                    : block.method_0(dimensionObject.GetDXFEntity());
+                    ? block.AddChild(textTool.GetDimensionDXFEntity())
+                    : block.AddChild(dimensionObject.GetDXFEntity());
             }
             StringBuilder stringBuilder = new();
             _ = stringBuilder.Append("ENDBLK\n");
@@ -158,7 +159,7 @@ namespace SteelsCAM.CadCam
             return block;
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             blockID++;
             System.Drawing.PointF pointF_ = new((float)DimensionParam.DimensionReferencePoint1.XWhole, (float)DimensionParam.DimensionReferencePoint1.YWhole);

@@ -1,26 +1,27 @@
 using System;
 using System.Globalization;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Layer : TableEntry
     {
+        private static readonly int[] SupportedGroupCodes = [2, 70, 62, 6, 290, 370, 390];
+
         public const string DefaultLayer = "0";
 
-        internal bool IsOff => method_10(62).data is short color && color < 0;
-        internal bool IsFrozen => method_10(70).data is short flags && (flags & 1) != 0;
+        internal bool IsOff => FindGroup(62).data is short color && color < 0;
+        internal bool IsFrozen => FindGroup(70).data is short flags && (flags & 1) != 0;
 
-        internal string Linetype => method_10(6).data as string;
+        internal string? Linetype => FindGroup(6).data as string;
 
         internal DxfColor Color { get; private set; } = new(DxfColor.DefaultIndex);
 
-        internal bool IsLocked => method_10(70).data is short flags && (flags & 4) != 0;
+        internal bool IsLocked => FindGroup(70).data is short flags && (flags & 4) != 0;
 
         public Layer(string string2, short short0, string string3)
             : base(CommonEnums.eDXFSections.LAYER.ToString())
         {
-            dataAcceptanceList.AddRange(new int[7] { 2, 70, 62, 6, 290, 370, 390 });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(70, (short)0);
             AddReplace(2, string2);
             AddReplace(62, short0);
@@ -36,8 +37,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "2": name = value.Trim(); break;
                     case "6": lineType = value.Trim(); break;
@@ -49,6 +50,8 @@ namespace DXFLibrary
                             trueColor = rgb;
                         }
 
+                        break;
+                    default:
                         break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();

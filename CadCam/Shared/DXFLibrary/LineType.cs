@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using DXFLibrary;
 
 namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
-    internal sealed class LineType(string name, DxfLinePattern pattern) : TableEntry("LTYPE")
+    internal sealed class LineType(string name, DxfLinePattern? pattern) : TableEntry("LTYPE")
     {
         internal string PatternName { get; } = name;
-        internal DxfLinePattern Pattern { get; } = pattern;
+        internal DxfLinePattern? Pattern { get; } = pattern;
 
         internal static LineType ReadLineType(Reader reader)
         {
@@ -19,8 +18,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "2":
                         name = value.Trim();
@@ -49,6 +48,8 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
                         break;
                     case "74":
                         supported &= int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int flags) && flags == 0;
+                        break;
+                    default:
                         break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();

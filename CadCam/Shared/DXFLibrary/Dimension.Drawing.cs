@@ -1,13 +1,12 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public partial class Dimension
     {
         [field: CompilerGenerated]
-        public IDrawObject Object1
+        public IDrawObject? Object1
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -15,7 +14,7 @@ namespace DXFLibrary
         }
 
         [field: CompilerGenerated]
-        public IDrawObject Object2
+        public IDrawObject? Object2
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -41,13 +40,9 @@ namespace DXFLibrary
                 default:
                     break;
             }
-            dataAcceptanceList.AddRange(new int[17]
-            {
-                39, 10, 20, 30, 11, 21, 31, 13, 23, 33,
-                14, 24, 34, 50, 3, 1, 2
-            });
-            method_6(0, new Data(5, "0"));
-            method_6(1, new Data(100, "AcDbEntity"));
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
+            InsertGroup(0, new Data(5, "0"));
+            InsertGroup(1, new Data(100, "AcDbEntity"));
             AddReplace(8, "Dimensions");
             AddData(100, "AcDbDimension");
             AddReplace(10, pointF12.X);
@@ -68,8 +63,10 @@ namespace DXFLibrary
             {
                 case CommonEnums.DimensionType.Angular:
                     {
-                        LineTool? lineTool = Object1 as LineTool;
-                        LineTool? lineTool2 = Object2 as LineTool;
+                        if (Object1 is not LineTool lineTool || Object2 is not LineTool lineTool2)
+                        {
+                            throw new System.InvalidOperationException();
+                        }
                         AddReplace(10, lineTool2.LineParam.EndPoint.XWhole);
                         AddReplace(20, lineTool2.LineParam.EndPoint.YWhole);
                         AddReplace(13, lineTool.LineParam.StartPoint.XWhole);

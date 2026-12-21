@@ -21,19 +21,19 @@
         </Style>
       </StackPanel.Styles>
       <Button Name="btnMirrorSheetH" Classes="application-dialog" ToolTip.Tip="{DynamicResource HorizontalMirror}"
-              AutomationProperties.Name="{DynamicResource HorizontalMirror}" Click="btnMirrorSheetH_Click">
+              AutomationProperties.Name="{DynamicResource HorizontalMirror}" Click="OnMirrorSheetHClick">
         <icons:AvaloniaCommandIcon IconName="mirror-h" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
       </Button>
       <Button Name="btnMirrorSheetV" Classes="application-dialog" ToolTip.Tip="{DynamicResource VerticalMirror}"
-              AutomationProperties.Name="{DynamicResource VerticalMirror}" Click="btnMirrorSheetV_Click">
+              AutomationProperties.Name="{DynamicResource VerticalMirror}" Click="OnMirrorSheetVClick">
         <icons:AvaloniaCommandIcon IconName="mirror-v" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
       </Button>
       <Button Name="btnRotateSheetCW" Classes="application-dialog" ToolTip.Tip="{DynamicResource RotateClockWise}"
-              AutomationProperties.Name="{DynamicResource RotateClockWise}" Click="btnRotateSheetCW_Click">
+              AutomationProperties.Name="{DynamicResource RotateClockWise}" Click="OnRotateSheetCWClick">
         <icons:AvaloniaCommandIcon IconName="rotate-clockwise" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
       </Button>
       <Button Name="btnRotateSheetCCW" Classes="application-dialog" ToolTip.Tip="{DynamicResource RotateCounterClockWise}"
-              AutomationProperties.Name="{DynamicResource RotateCounterClockWise}" Click="btnRotateSheetCCW_Click">
+              AutomationProperties.Name="{DynamicResource RotateCounterClockWise}" Click="OnRotateSheetCCWClick">
         <icons:AvaloniaCommandIcon IconName="rotate-anticlockwise" Width="32" Height="32" Foreground="{DynamicResource ThemeText}" />
       </Button>
     </StackPanel>

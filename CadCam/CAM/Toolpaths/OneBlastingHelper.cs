@@ -245,12 +245,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     }
                     else
                     {
-                        unitPoint = IntersectionHelper.smethod_4(curveTool_0, curveTool_1, unitPoint_, unitPoint_2);
+                        unitPoint = IntersectionHelper.ChooseCurveCurveIntersection(curveTool_0, curveTool_1, unitPoint_, unitPoint_2);
                     }
                 }
                 else
                 {
-                    unitPoint = IntersectionHelper.smethod_4(curveTool_0, curveTool_1, unitPoint_, unitPoint_2);
+                    unitPoint = IntersectionHelper.ChooseCurveCurveIntersection(curveTool_0, curveTool_1, unitPoint_, unitPoint_2);
                 }
                 if (unitPoint == UnitPoint.Empty)
                 {
@@ -454,14 +454,14 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 }
                 UnitPoint endPoint = ShapeHelper.GetEndPoint(drawObject);
                 UnitPoint startPoint = ShapeHelper.GetStartPoint(drawObject2);
-                if (IntersectionHelper.smethod_10(drawObject2, endPoint))
+                if (IntersectionHelper.ContainsPointOnEdge(drawObject2, endPoint))
                 {
                     if (drawObject2.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
                     {
                         ShapeHelper.Smethod71(drawObject2, endPoint, bool_0: true);
                     }
                 }
-                else if (IntersectionHelper.smethod_10(drawObject, startPoint))
+                else if (IntersectionHelper.ContainsPointOnEdge(drawObject, startPoint))
                 {
                     if (drawObject.OperationMode.Mode == CommonEnums.eOperationMode.OpenShape)
                     {
@@ -622,7 +622,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 {
                     return false;
                 }
-                if (!IntersectionHelper.smethod_10(lineTool, unitPoint))
+                if (!IntersectionHelper.ContainsPointOnEdge(lineTool, unitPoint))
                 {
                     return false;
                 }

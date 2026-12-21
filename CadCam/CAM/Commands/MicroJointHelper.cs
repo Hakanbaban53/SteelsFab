@@ -466,7 +466,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private static IDrawObject? Smethod10(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
+        private static LineTool? Smethod10(IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
             if (ShapeHelper.IsObjectsConnected(idrawObject_0, idrawObject_1))
             {

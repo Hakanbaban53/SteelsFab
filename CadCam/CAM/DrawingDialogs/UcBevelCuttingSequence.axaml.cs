@@ -113,7 +113,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             target.SelectedIndex = 0;
         }
 
-        private void cmbBevelSequence1_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnBevelSequence1SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (updating || cmbBevelSequence1.SelectedItem == null)
             {
@@ -128,7 +128,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = true;
         }
 
-        private void cmbBevelSequence2_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnBevelSequence2SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (updating || cmbBevelSequence2.SelectedItem == null)
             {
@@ -142,7 +142,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = true;
         }
 
-        private void cmbBevelSequence3_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnBevelSequence3SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (!updating)
             {

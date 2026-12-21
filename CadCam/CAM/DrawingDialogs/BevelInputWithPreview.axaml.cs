@@ -206,7 +206,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RequestClose();
         }
 
-        private void btnPreview_Click(object sender, RoutedEventArgs e)
+        private void OnPreviewClick(object sender, RoutedEventArgs e)
         {
             if (bool_0)
             {
@@ -214,12 +214,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private async void btnApply_Click(object sender, RoutedEventArgs e)
+        private async void OnApplyClick(object sender, RoutedEventArgs e)
         {
             await Apply().ConfigureAwait(false);
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             RequestClose();
         }
@@ -232,32 +232,32 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void tbTopAngle_MouseDown(object sender, PointerPressedEventArgs e)
+        private void OnTopAngleMouseDown(object sender, PointerPressedEventArgs e)
         {
             method_7(tbTopAngle, txtTopAngle, "Top_Bevel_Angle");
         }
 
-        private void tbTopHeight_MouseDown(object sender, PointerPressedEventArgs e)
+        private void OnTopHeightMouseDown(object sender, PointerPressedEventArgs e)
         {
             method_7(tbTopHeight, txtTopHeight, "Top_Bevel_Height");
         }
 
-        private void tbSideHeight_MouseDown(object sender, PointerPressedEventArgs e)
+        private void OnSideHeightMouseDown(object sender, PointerPressedEventArgs e)
         {
             method_7(tbSideHeight, txtSideHeight, "Side_Height");
         }
 
-        private void tbBottomAngle_MouseDown(object sender, PointerPressedEventArgs e)
+        private void OnBottomAngleMouseDown(object sender, PointerPressedEventArgs e)
         {
             method_7(tbBottomAngle, txtBottomAngle, "Bottom_Bevel_Angle");
         }
 
-        private void tbBottomHeight_MouseDown(object sender, PointerPressedEventArgs e)
+        private void OnBottomHeightMouseDown(object sender, PointerPressedEventArgs e)
         {
             method_7(tbBottomHeight, txtBottomHeight, "Bottom_Bevel_Height");
         }
 
-        private void tbMode_MouseDown(object sender, PointerPressedEventArgs e)
+        private void OnModeMouseDown(object sender, PointerPressedEventArgs e)
         {
             method_7(tbMode, ddlMode, "Bevel_Mode");
         }
@@ -285,37 +285,37 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             txtBottomHeight.TextChanging -= txtBottomHeight_TextChanged;
         }
 
-        private void txtTopAngle_GotFocus(object sender, RoutedEventArgs e)
+        private void OnTopAngleGotFocus(object sender, RoutedEventArgs e)
         {
             method_8(tbTopAngle, "Top_Bevel_Angle");
         }
 
-        private void txtTopHeight_GotFocus(object sender, RoutedEventArgs e)
+        private void OnTopHeightGotFocus(object sender, RoutedEventArgs e)
         {
             method_8(tbTopHeight, "Top_Bevel_Height");
         }
 
-        private void txtSideHeight_GotFocus(object sender, RoutedEventArgs e)
+        private void OnSideHeightGotFocus(object sender, RoutedEventArgs e)
         {
             method_8(tbSideHeight, "Side_Height");
         }
 
-        private void txtBottomAngle_GotFocus(object sender, RoutedEventArgs e)
+        private void OnBottomAngleGotFocus(object sender, RoutedEventArgs e)
         {
             method_8(tbBottomAngle, "Bottom_Bevel_Angle");
         }
 
-        private void txtBottomHeight_GotFocus(object sender, RoutedEventArgs e)
+        private void OnBottomHeightGotFocus(object sender, RoutedEventArgs e)
         {
             method_8(tbBottomHeight, "Bottom_Bevel_Height");
         }
 
-        private void ddlMode_GotFocus(object sender, RoutedEventArgs e)
+        private void OnDdlModeGotFocus(object sender, RoutedEventArgs e)
         {
             method_8(tbMode, "Bevel_Mode");
         }
 
-        private void ddlMode_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnDdlModeSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (ddlMode != null && BevelOffsetInput != null && ddlMode.SelectedIndex >= 0)
             {

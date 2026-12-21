@@ -625,6 +625,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         }
                         break;
                     }
+                default:
+                    break;
             }
         }
 
@@ -706,6 +708,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                 case 2:
                     Smethod11(closeShapeTool4, BevelCuttingType.Top, eArc3PDirection_);
                     Smethod11(closeShapeTool5, BevelCuttingType.Bottom, eArc3PDirection_);
+                    break;
+                default:
                     break;
             }
             Smethod61(closeShapeTool4);
@@ -1235,8 +1239,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint));
                     drawObject.ShapeParam.Bevel = null;
                     drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    bool flag3 = IntersectionHelper.smethod_10(lineTool0, drawObject.ShapeParam.Points.First());
-                    bool flag4 = IntersectionHelper.smethod_10(lineTool0, drawObject.ShapeParam.Points.Last());
+                    bool flag3 = IntersectionHelper.ContainsPointOnEdge(lineTool0, drawObject.ShapeParam.Points.First());
+                    bool flag4 = IntersectionHelper.ContainsPointOnEdge(lineTool0, drawObject.ShapeParam.Points.Last());
                     if (flag3 && flag4)
                     {
                         lineTool0.LineParam.EndPoint = lineTool1.LineParam.StartPoint;
@@ -1255,8 +1259,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint));
                     drawObject2.ShapeParam.Bevel = null;
                     drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                    bool flag5 = IntersectionHelper.smethod_10(lineTool1, drawObject2.ShapeParam.Points.First());
-                    bool flag6 = IntersectionHelper.smethod_10(lineTool1, drawObject2.ShapeParam.Points.Last());
+                    bool flag5 = IntersectionHelper.ContainsPointOnEdge(lineTool1, drawObject2.ShapeParam.Points.First());
+                    bool flag6 = IntersectionHelper.ContainsPointOnEdge(lineTool1, drawObject2.ShapeParam.Points.Last());
                     if (flag5 && flag6)
                     {
                         lineTool1.LineParam.StartPoint = lineTool0.LineParam.EndPoint;
@@ -1285,9 +1289,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         LineTool line = LineTool.GetLine(new LineParameter(lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint));
                         List<IDrawObject> list2 = [lineTool0, line, lineTool1];
-                        IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list2);
-                        IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-                        CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
+                        CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list2);
                         CurveParameter curveParameter = new(unitPoint0, double2, lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint, direction)
                         {
                             IsGenerated = true
@@ -2050,8 +2052,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         IDrawObject drawObject = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint));
                         drawObject.ShapeParam.Bevel = null;
                         drawObject.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        bool flag3 = IntersectionHelper.smethod_10(lineTool0, drawObject.ShapeParam.Points.First());
-                        bool flag4 = IntersectionHelper.smethod_10(lineTool0, drawObject.ShapeParam.Points.Last());
+                        bool flag3 = IntersectionHelper.ContainsPointOnEdge(lineTool0, drawObject.ShapeParam.Points.First());
+                        bool flag4 = IntersectionHelper.ContainsPointOnEdge(lineTool0, drawObject.ShapeParam.Points.Last());
                         if (flag3 && flag4)
                         {
                             lineTool0.LineParam.EndPoint = lineTool1.LineParam.StartPoint;
@@ -2070,8 +2072,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         IDrawObject drawObject2 = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint));
                         drawObject2.ShapeParam.Bevel = null;
                         drawObject2.BevelOperationMode = CommonEnums.BevelOperationMode.NormalExtended;
-                        bool flag5 = IntersectionHelper.smethod_10(lineTool1, drawObject2.ShapeParam.Points.First());
-                        bool flag6 = IntersectionHelper.smethod_10(lineTool1, drawObject2.ShapeParam.Points.Last());
+                        bool flag5 = IntersectionHelper.ContainsPointOnEdge(lineTool1, drawObject2.ShapeParam.Points.First());
+                        bool flag6 = IntersectionHelper.ContainsPointOnEdge(lineTool1, drawObject2.ShapeParam.Points.Last());
                         if (flag5 && flag6)
                         {
                             lineTool1.LineParam.StartPoint = lineTool0.LineParam.EndPoint;
@@ -2100,9 +2102,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         {
                             LineTool line = LineTool.GetLine(new LineParameter(lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint));
                             List<IDrawObject> list2 = [lineTool0, line, lineTool1];
-                            IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list2);
-                            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-                            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
+                            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list2);
                             CurveParameter curveParameter = new(unitPoint0, double2, lineTool0.LineParam.EndPoint, lineTool1.LineParam.StartPoint, direction)
                             {
                                 IsGenerated = true
@@ -3505,8 +3505,8 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         if (idrawObject_1 != null)
                         {
                             bool flag = ShapeHelper.IsObjectsConnected(idrawObject_0, idrawObject_1);
-                            CollisionStatus collisionStatus = IntersectionHelper.CheckIntersection(idrawObject_0, idrawObject_1);
-                            if (flag || collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
+                            CollisionStatus? collisionStatus = IntersectionHelper.CheckIntersection(idrawObject_0, idrawObject_1);
+                            if (flag || collisionStatus is { Intersection: not CollisionStatus.IntersectionStatus.NoIntersection })
                             {
                                 IDrawObject? drawObject = drawingObjects2.FirstOrDefault(drawObject3 => drawObject3.Id == idrawObject_0.Id || drawObject3.FamilyId == idrawObject_0.FamilyId);
                                 IDrawObject? drawObject2 = drawingObjects2.FirstOrDefault(drawObject3 => drawObject3.Id == idrawObject_1.Id || drawObject3.FamilyId == idrawObject_1.FamilyId);

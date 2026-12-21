@@ -1,50 +1,52 @@
 using System.Globalization;
 using System.IO;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 using SteelsCAM.Localization;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public abstract class Entity : Element
     {
-        internal EntityDisplayAttributes DisplayAttributes { get; private set; }
+        private static readonly int[] SupportedGroupCodes =
+        [
+            0, 5, 102, 330, 360, 100, 67, 410, 8, 6,
+            62, 370, 48, 60, 92, 310, 999
+        ];
+
+        internal EntityDisplayAttributes? DisplayAttributes { get; private set; }
         internal int SourceLine { get; private set; }
 
         [field: CompilerGenerated]
-        public string Comment
+        public string? Comment
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        public string layer
+        public string DrawingLayerName
         {
-            get => (string)method_10(8).data; set => AddReplace(8, string_0);
+            get => FindGroup(8).data as string ?? Layer.DefaultLayer;
+            set => AddReplace(8, value);
         }
 
         protected Entity(string string3, string string4)
         {
-            dataAcceptanceList.AddRange(new int[17]
-            {
-                0, 5, 102, 330, 360, 100, 67, 410, 8, 6,
-                62, 370, 48, 60, 92, 310, 999
-            });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             data_0 = new Data(0, string3);
-            _ = method_5(new Data(8, string4));
+            _ = AddGroup(new Data(8, string4));
         }
 
         protected Entity()
         {
         }
 
-        public static Entity ReadEntity(Reader reader)
+        public static Entity? ReadEntity(Reader reader)
         {
             System.ArgumentNullException.ThrowIfNull(reader);
-            EntityDisplayAttributes display = reader.CurrentEntityAttributes;
+            EntityDisplayAttributes? display = reader.CurrentEntityAttributes;
             reader.IncreaseCurrentLineNumberBy1();
-            string type = reader.CurrentLineString;
+            string type = reader.ReadCurrentLine();
             int line = reader.FileLineNumber + 1;
             if (reader.IsEndSection())
             {
@@ -67,7 +69,7 @@ namespace DXFLibrary
                 "DIMENSION" => Dimension.DxfDimensionRead(reader),
                 "MTEXT" => MText.DxfTextRead(reader),
                 "POINT" => Point.DxfPointRead(reader),
-                "HATCH" => global::SteelsCAM.CadCam.Shared.DXFLibrary.SolidHatch.Read(reader, line),
+                "HATCH" => SolidHatch.Read(reader, line),
                 _ => ReadUnconvertedRecord(reader, type, line)
             };
             if (entity != null)
@@ -78,7 +80,7 @@ namespace DXFLibrary
             return entity;
         }
 
-        private static Entity? ReadUnconvertedRecord(Reader reader, string type, int line)
+        private static UnsupportedEntity? ReadUnconvertedRecord(Reader reader, string type, int line)
         {
             while (!reader.IsStartElement())
             {
@@ -93,12 +95,12 @@ namespace DXFLibrary
     {
         internal const string ProductionRoleApplication = "STEELSCAM_ROLE";
 
-        internal string Layer { get; set; }
+        internal string? Layer { get; set; }
         internal bool Invisible { get; set; }
         internal bool LayerOff { get; set; }
         internal short ColorIndex { get; set; } = DxfColor.ByLayer;
         internal int? TrueColor { get; set; }
-        internal string Linetype { get; set; }
+        internal string? Linetype { get; set; }
         internal double LinetypeScale { get; set; } = 1;
         internal bool PaperSpace { get; set; }
         internal ProductionRole ProductionRole { get; set; }
@@ -110,7 +112,7 @@ namespace DXFLibrary
 
         internal InvalidDataException ImportError()
         {
-            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.UnsupportedEntity"), entityType, line));
+            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("DxfImport.UnsupportedEntity"), entityType, line));
         }
     }
 }

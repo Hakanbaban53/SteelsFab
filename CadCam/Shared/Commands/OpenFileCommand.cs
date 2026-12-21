@@ -404,7 +404,7 @@ namespace SteelsCAM.CadCam.Command
         {
             double millimeters = UnitHelper.ConversionFactor(DrawingUnits.Millimeters, target);
             double inches = UnitHelper.ConversionFactor(DrawingUnits.Inches, target);
-            string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.MissingUnits"),
+            string text = string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("DxfImport.MissingUnits"),
                 bounds.Width * millimeters, bounds.Height * millimeters, bounds.Width * inches, bounds.Height * inches,
                 UnitSymbol(target));
             DialogMessage message = new(text, CommonEnums.MessageBoxButtons.YesNoCancel, CommonEnums.MessageBoxIcon.Question);
@@ -427,7 +427,7 @@ namespace SteelsCAM.CadCam.Command
 
         internal static string DescribeDxfSize(RectangleF bounds, DrawingUnits projectUnits)
         {
-            return string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.DrawingSize"),
+            return string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("DxfImport.DrawingSize"),
                 bounds.Width, bounds.Height, UnitSymbol(projectUnits));
         }
 
@@ -558,6 +558,8 @@ namespace SteelsCAM.CadCam.Command
                     case ".CCA":
                     case ".NEST":
                         Method10(openFileDialogWithPreview.SelectedSSHFilesStockInfo);
+                        break;
+                    default:
                         break;
                 }
             }

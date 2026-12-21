@@ -7,7 +7,7 @@ using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
 using SteelsCAM.CommonResources;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using ProtoBuf;
 using Avalonia;
 using Avalonia.Media;
@@ -134,7 +134,7 @@ namespace SteelsCAM.CadCam
             ImageParameter.Scale(unitPoint0, double0, double1);
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             return null;
         }
@@ -254,7 +254,7 @@ namespace SteelsCAM.CadCam
                 };
         }
 
-        private (Rect Bounds, Matrix Rotation, ImageBrush Fill)? GetRaster(bool rotate)
+        private (Rect Bounds, Matrix Rotation, ImageBrush? Fill)? GetRaster(bool rotate)
         {
             ImageParameter parameter = ImageParameter;
             if (parameter?.CanvasImage is not { } bitmap)

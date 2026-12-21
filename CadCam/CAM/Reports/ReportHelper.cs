@@ -152,6 +152,8 @@ namespace SteelsCAM.CadCam
                 case "FIB3000":
                     result = 0.1;
                     break;
+                default:
+                    break;
             }
             return result;
         }
@@ -171,6 +173,8 @@ namespace SteelsCAM.CadCam
                         }
                         break;
                     }
+                default:
+                    break;
             }
             return result;
         }

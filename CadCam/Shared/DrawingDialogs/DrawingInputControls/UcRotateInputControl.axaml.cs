@@ -30,17 +30,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
             FocusInput();
         }
 
-        private void txtReferencePointX_LostFocus(object sender, RoutedEventArgs e)
+        private void TxtReferencePointXLostFocus(object sender, RoutedEventArgs e)
         {
             OnReferencePointXLostFocus(txtReferencePointX);
         }
 
-        private void txtReferencePointY_LostFocus(object sender, RoutedEventArgs e)
+        private void TxtReferencePointYLostFocus(object sender, RoutedEventArgs e)
         {
             OnReferencePointYLostFocus(txtReferencePointY);
         }
 
-        private void txtAngle_LostFocus(object sender, RoutedEventArgs e)
+        private void TxtAngleLostFocus(object sender, RoutedEventArgs e)
         {
             OnAngleLostFocus(txtAngle);
         }

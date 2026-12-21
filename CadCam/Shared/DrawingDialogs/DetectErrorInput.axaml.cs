@@ -51,17 +51,17 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             txtTolerance.SelectAll();
         }
 
-        private void btnStartDetecting_Click(object sender, RoutedEventArgs e)
+        private void OnStartDetectingClick(object sender, RoutedEventArgs e)
         {
             Complete(CommandEnums.ErrorDisplayCommandType.Detect);
         }
 
-        private void btnFixError_Click(object sender, RoutedEventArgs e)
+        private void OnFixErrorClick(object sender, RoutedEventArgs e)
         {
             Complete(CommandEnums.ErrorDisplayCommandType.Fix);
         }
 
-        private void btnNo_Click(object sender, RoutedEventArgs e)
+        private void OnNoClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }

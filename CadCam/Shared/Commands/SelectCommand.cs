@@ -194,18 +194,18 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (CurrentCanvas is CadCanvas && CurrentCanvas.MCommandHelper.HandleMouseDown(MousePoint, ref flag) && CurrentCanvas.InputModifiers != KeyModifiers.Control)
                 {
-                    if (Method22(CurrentCanvas.DataModel.ObjectToEdit))
+                    if (CurrentCanvas.DataModel.ObjectToEdit is { ObjectType: not CommonEnums.eShape.Dimension } drawingObject)
                     {
                         if (CurrentCanvas.SetDrawingInputControl != null && CurrentCanvas.GetDrawingInputControl != null)
                         {
                             CurrentCanvas.SetCommand(new EditDrawingNodesCommand());
-                            CurrentCanvas.NewDrawingObject = CurrentCanvas.DataModel.ObjectToEdit;
+                            CurrentCanvas.NewDrawingObject = drawingObject;
                             CurrentCanvas.CurrentCommand.Execute();
                         }
                         else
                         {
                             CurrentCanvas.SetCommand(new EditNodeCommand());
-                            CurrentCanvas.NewDrawingObject = CurrentCanvas.DataModel.ObjectToEdit;
+                            CurrentCanvas.NewDrawingObject = drawingObject;
                         }
                     }
                 }
@@ -726,9 +726,5 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private static bool Method22(IDrawObject idrawObject_0)
-        {
-            return idrawObject_0 != null && idrawObject_0.ObjectType != CommonEnums.eShape.Dimension;
-        }
     }
 }

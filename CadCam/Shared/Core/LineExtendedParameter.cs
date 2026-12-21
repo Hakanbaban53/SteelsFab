@@ -42,7 +42,7 @@ namespace SteelsCAM.CadCam
         }
 
         public LineExtendedParameter(LineExtendedParameter P1)
-            : this(P1.StartPoint, P1.EndPoint)
+            : this((P1 ?? throw new System.ArgumentNullException(nameof(P1))).StartPoint, P1.EndPoint)
         {
         }
 

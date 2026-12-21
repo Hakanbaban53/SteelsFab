@@ -8,6 +8,22 @@ namespace SteelsCAM.Tests
     public sealed class JpegDensityTests
     {
         [Theory]
+        [InlineData("FFD8", true)]
+        [InlineData("FFFF", false)]
+        [InlineData("FF", false)]
+        [InlineData("D8FF", false)]
+        public void JpegStartMarkerRequiresTwoBytesInOrder(string header, bool expected)
+        {
+            using MemoryStream stream = new(Convert.FromHexString(header));
+
+            Assert.Equal(expected, JpegDensity.ReadStartMarker(stream));
+            if (expected)
+            {
+                Assert.Equal(2, stream.Position);
+            }
+        }
+
+        [Theory]
         [InlineData(1, 72, 96, 72.0, 96.0)]
         [InlineData(2, 100, 80, 254.0, 203.2)]
         public void ReadsExplicitJfifDensity(byte units, byte horizontal, byte vertical, double x, double y)

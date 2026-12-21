@@ -29,7 +29,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPrev.SheetInfo = _SelectedStockSheetInfo;
         }
 
-        private void frmMain_Loaded(object sender, RoutedEventArgs e)
+        private void OnFrmMainLoaded(object sender, RoutedEventArgs e)
         {
             _ = Classes.Contains("touch") ? btnCancel.Focus() : txtSheetCode.Focus();
         }
@@ -53,12 +53,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             editorScroll.VerticalScrollBarVisibility = needsScroll ? ScrollBarVisibility.Auto : ScrollBarVisibility.Disabled;
         }
 
-        private void txtSheetCode_TextChanged(object sender, TextChangedEventArgs e)
+        private void OnSheetCodeTextChanged(object sender, TextChangedEventArgs e)
         {
             btnOK.IsEnabled = !string.IsNullOrWhiteSpace(txtSheetCode.Text);
         }
 
-        private void btnOK_Click(object sender, RoutedEventArgs e)
+        private void OnOKClick(object sender, RoutedEventArgs e)
         {
             if (_SelectedStockSheetInfo == null || string.IsNullOrWhiteSpace(txtSheetCode.Text))
             {
@@ -69,12 +69,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             ExecuteOkMethod?.Invoke(this, EventArgs.Empty);
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             ExecuteCancelMethod?.Invoke(this, EventArgs.Empty);
         }
 
-        private void btnMirrorH_Click(object sender, RoutedEventArgs e)
+        private void OnMirrorHClick(object sender, RoutedEventArgs e)
         {
             RectangleF rectangleF_ = new(0.0, 0.0, _SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
             _ = _SelectedStockSheetInfo.UsedPortionInfo;
@@ -83,7 +83,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPrev.Invalidate();
         }
 
-        private void btnMirrorV_Click(object sender, RoutedEventArgs e)
+        private void OnMirrorVClick(object sender, RoutedEventArgs e)
         {
             RectangleF rectangleF_ = new(0.0, 0.0, _SelectedStockSheetInfo.Width, _SelectedStockSheetInfo.Height);
             Method2(_SelectedStockSheetInfo.UsedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPrev.Invalidate();
         }
 
-        private void btnRotateCW_Click(object sender, RoutedEventArgs e)
+        private void OnRotateCWClick(object sender, RoutedEventArgs e)
         {
             int num = -90;
             UnitPoint unitPoint_ = new(0.0, _SelectedStockSheetInfo.Width);
@@ -104,7 +104,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             imgPrev.Invalidate();
         }
 
-        private void btnRotateCCW_Click(object sender, RoutedEventArgs e)
+        private void OnRotateCCWClick(object sender, RoutedEventArgs e)
         {
             int num = 90;
             UnitPoint unitPoint_ = new(_SelectedStockSheetInfo.Height, 0.0);

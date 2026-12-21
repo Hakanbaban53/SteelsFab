@@ -182,7 +182,7 @@ namespace SteelsCAM.CadCam
         }
 
         public CurveParameter(CurveParameter curveParameter)
-            : this(curveParameter.CenterPoint, curveParameter.Radius, curveParameter.StartPoint, curveParameter.EndPoint, curveParameter.StartAngle, curveParameter.EndAngle, curveParameter.Direction, curveParameter.IsGenerated)
+            : this((curveParameter ?? throw new ArgumentNullException(nameof(curveParameter))).CenterPoint, curveParameter.Radius, curveParameter.StartPoint, curveParameter.EndPoint, curveParameter.StartAngle, curveParameter.EndAngle, curveParameter.Direction, curveParameter.IsGenerated)
         {
         }
 

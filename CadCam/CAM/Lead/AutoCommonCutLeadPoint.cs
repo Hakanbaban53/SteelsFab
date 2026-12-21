@@ -16,7 +16,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public AutoCommonCutLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base(newLeadPointInput0.GetLeadSettings())
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings())
         {
             CAMShapeTool targetCamShape = newLeadPointInput0.TargetCamShape;
             IDrawObject targetShape = newLeadPointInput0.TargetShape;
@@ -45,9 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IDrawObject drawObject = leadPoint_0.DrawObjects.First();
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
             ShapeHelper.ConnectShapes(ref list_);
-            IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list_);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_);
             if (direction == CommonEnums.eArc3PDirection.kCCW)
             {
                 ShapeHelper.ReverseShapes(ref list_);
@@ -236,9 +234,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IDrawObject drawObject = leadPoint_0.DrawObjects.First();
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(closeShapeTool_0.CloseShapeParam.DrawingObjects);
             ShapeHelper.ConnectShapes(ref list_);
-            IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list_);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().IsEqual(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_);
             if (direction == CommonEnums.eArc3PDirection.kCCW)
             {
                 ShapeHelper.ReverseShapes(ref list_);

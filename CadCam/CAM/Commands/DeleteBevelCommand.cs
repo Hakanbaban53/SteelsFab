@@ -176,6 +176,8 @@ namespace SteelsCAM.CadCam.Command
                             break;
                     }
                     break;
+                default:
+                    break;
             }
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
             CurrentCanvas.DataModel.RemoveSelectedObjects();
@@ -357,6 +359,8 @@ namespace SteelsCAM.CadCam.Command
                     idrawObject_0.BevelObjects.BottomBevelAttachedObjects = null;
                     idrawObject_0.BevelOperationMode = CommonEnums.BevelOperationMode.Normal;
                     break;
+                default:
+                    break;
             }
             if (int_0 == 0)
             {
@@ -473,6 +477,8 @@ namespace SteelsCAM.CadCam.Command
                             item.BevelObjects.BottomBevelAttachedObjects = null;
                         }
                         break;
+                    default:
+                        break;
                 }
             }
             Method6(closeShapeTool_0, list2, list3);
@@ -576,6 +582,8 @@ namespace SteelsCAM.CadCam.Command
                 case 3:
                     method_8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Top);
                     method_8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Bottom);
+                    break;
+                default:
                     break;
             }
             if (Method9(closeShapeTool_0))
@@ -699,6 +707,8 @@ namespace SteelsCAM.CadCam.Command
                         method_1(camshapeTool_0);
                         break;
                     case 1:
+                        break;
+                    default:
                         break;
                 }
             }
@@ -1337,6 +1347,8 @@ namespace SteelsCAM.CadCam.Command
                             unitPoint_2 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.SecondRotation - configuration.FourthRotation);
                             unitPoint_3 = PointHelper.GetRotatedPoint(value, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
                             unitPoint_4 = value;
+                            break;
+                        default:
                             break;
                     }
                 }

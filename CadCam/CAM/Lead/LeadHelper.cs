@@ -1027,6 +1027,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         unitPoint3 = PointHelper.GetRotatedPoint(unitPoint0, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
                         unitPoint4 = unitPoint0;
                         break;
+                    default:
+                        break;
                 }
             }
             for (int i = 1; i < toolPath.Count && leadPointValidityInput.IsAllowedToContinue; i++)
@@ -1085,6 +1087,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         case 4:
                             unitPoint_1 = centerOfGravityPoint2 + (unitPoint4 - centerOfGravityPoint);
                             break;
+                        default:
+                            break;
                     }
                 }
                 if (flag && leadPoint2 is CommonCutLeadPoint)
@@ -1096,9 +1100,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 {
                     _ = Smethod13(leadPoint2.CamShape.CAMShapeParam.ClosedShapeOuterLayer, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas0 as CamCanvas, bool_2: false, leadPointValidityInput);
                 }
-                else if (idrawObject0 is CloseShapeTool)
+                else if (idrawObject0 is CloseShapeTool closeShape)
                 {
-                    bool bool_3 = idrawObject0 is not CloseShapeTool || !(idrawObject0 as CloseShapeTool).IsOuterShape;
+                    bool bool_3 = idrawObject0 is not CloseShapeTool || !closeShape.IsOuterShape;
                     _ = Smethod13(leadPoint2.OriginalDrawObject, leadPoint2.CamShape, unitPoint_1, wpfcommonCanvas0 as CamCanvas, bool_3, leadPointValidityInput);
                 }
             }
@@ -2032,7 +2036,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static void Smethod26(bool bool_2, NewLeadPointInput newLeadPointInput_0, List<Class1335> list_0, Func<NewLeadPointInput, CloseShapeTool, LeadPoint> func_38, ref List<LeadPoint> list_1)
+        private static void Smethod26(bool bool_2, NewLeadPointInput newLeadPointInput_0, List<Class1335>? list_0, Func<NewLeadPointInput, CloseShapeTool, LeadPoint?> func_38, ref List<LeadPoint> list_1)
         {
             if (list_0 == null || list_0.Count == 0)
             {
@@ -2053,7 +2057,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 CloseShapeTool closeShapeTool = list2[i];
                 if (closeShapeTool != null)
                 {
-                    LeadPoint leadPoint = func_38(newLeadPointInput_0, closeShapeTool);
+                    LeadPoint? leadPoint = func_38(newLeadPointInput_0, closeShapeTool);
                     if (leadPoint != null)
                     {
                         list.Add(leadPoint);
@@ -4173,6 +4177,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         unitPoint_3 = PointHelper.GetRotatedPoint(unitPoint_0, centerOfGravityPoint, configuration.ThirdRotation - configuration.FourthRotation);
                         unitPoint_4 = unitPoint_0;
                         break;
+                    default:
+                        break;
                 }
             }
             UnitPoint unitPoint_5 = Smethod124(camShape, leadPoint_1.CamShape, centerOfGravityPoint, unitPoint_0, unitPoint_1, unitPoint_2, unitPoint_3, unitPoint_4, num);
@@ -5334,6 +5340,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         case 4:
                             result = centerOfGravityPoint + (unitPoint_5 - unitPoint_0);
                             break;
+                        default:
+                            break;
                     }
                 }
                 return result;
@@ -5372,6 +5380,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             break;
                         case 4:
                             result = centerOfGravityPoint + (unitPoint_5 - unitPoint_0);
+                            break;
+                        default:
                             break;
                     }
                 }

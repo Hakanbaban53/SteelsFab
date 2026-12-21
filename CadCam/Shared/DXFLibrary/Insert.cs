@@ -1,10 +1,15 @@
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Insert : Entity
     {
+        private static readonly int[] SupportedGroupCodes =
+        [
+            66, 2, 10, 20, 30, 41, 42, 43, 50, 70,
+            71, 44, 45, 210, 220, 230
+        ];
+
         internal double Elevation { get; private set; }
         internal bool IsArray { get; private set; }
 
@@ -91,34 +96,27 @@ namespace DXFLibrary
         public Insert(string string4, double double9, double double10, string string5, double double11, double double12, double double13, double double14, double double15, double double16, double double17)
             : this(string4, double9, double10, string5)
         {
-            _ = method_5(new Data(210, double11));
-            _ = method_5(new Data(220, double12));
-            _ = method_5(new Data(230, double13));
-            _ = method_5(new Data(41, double14));
-            _ = method_5(new Data(42, double15));
-            _ = method_5(new Data(43, double16));
-            _ = method_5(new Data(50, double17));
+            _ = AddGroup(new Data(210, double11));
+            _ = AddGroup(new Data(220, double12));
+            _ = AddGroup(new Data(230, double13));
+            _ = AddGroup(new Data(41, double14));
+            _ = AddGroup(new Data(42, double15));
+            _ = AddGroup(new Data(43, double16));
+            _ = AddGroup(new Data(50, double17));
         }
 
         public Insert(string string4, double double9, double double10, string string5)
             : base(CommonEnums.eDXFSections.INSERT.ToString(), string5)
         {
-            dataAcceptanceList.AddRange(new int[16]
-            {
-                66, 2, 10, 20, 30, 41, 42, 43, 50, 70,
-                71, 44, 45, 210, 220, 230
-            });
-            _ = method_5(new Data(2, string4));
-            _ = method_5(new Data(10, double9));
-            _ = method_5(new Data(20, double10));
+            Block = string4;
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
+            _ = AddGroup(new Data(2, string4));
+            _ = AddGroup(new Data(10, double9));
+            _ = AddGroup(new Data(20, double10));
         }
 
         public Insert(string string4, double double9, double double10, double double11, double double12, double double13, double double14, double double15, double double16, double double17)
         {
-            data = null;
-            elements = null;
-            dataAcceptanceList = null;
-            elementAcceptanceList = null;
             Block = string4;
             X = double9;
             Y = double10;
@@ -141,8 +139,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString.Trim();
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine().Trim();
+                switch (reader.ReadCurrentLine())
                 {
                     case "2": block = value; break;
                     case "10": x = ReadNumber(value); break;
@@ -157,6 +155,8 @@ namespace DXFLibrary
                     case "210": normalX = ReadNumber(value); break;
                     case "220": normalY = ReadNumber(value); break;
                     case "230": normalZ = ReadNumber(value); break;
+                    default:
+                        break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }

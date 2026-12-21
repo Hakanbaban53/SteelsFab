@@ -102,10 +102,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             button.IsVisible = true;
         }
 
-        private void ChooseResult_Click(object sender, RoutedEventArgs e)
+        private void ChooseResult_Click(object? sender, RoutedEventArgs e)
         {
-            Outcome = (Result)((Button)sender).Tag;
-            Finished?.Invoke();
+            if (sender is Button { Tag: Result result })
+            {
+                Outcome = result;
+                Finished?.Invoke();
+            }
         }
     }
 }

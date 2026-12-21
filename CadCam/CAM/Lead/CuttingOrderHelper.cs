@@ -209,13 +209,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return null;
         }
 
-        public static List<CAMShapeTool> GetShapesInCuttingOrder(IEnumerable<CAMShapeTool> ienumerable0)
+        public static List<CAMShapeTool> GetShapesInCuttingOrder(IEnumerable<CAMShapeTool>? ienumerable0)
         {
-            if (ienumerable0 != null && ienumerable0.Any())
+            IReadOnlyList<CAMShapeTool> shapes = ienumerable0 as IReadOnlyList<CAMShapeTool> ?? [.. ienumerable0 ?? []];
+            if (shapes.Count > 0)
             {
                 Configuration configuration = Configuration.GetConfiguration();
                 List<CAMShapeTool> list = [];
-                foreach (CAMShapeTool item in ienumerable0.Where(camshapeTool_0 => camshapeTool_0.HasHoles))
+                foreach (CAMShapeTool item in shapes.Where(shape => shape.HasHoles))
                 {
                     foreach (CloseShapeTool closedShapeInnerObject in item.CAMShapeParam.ClosedShapeInnerObjects)
                     {
@@ -224,7 +225,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     list.Add(item);
                 }
                 List<CAMShapeTool> list2 = [];
-                foreach (CAMShapeTool shape in ienumerable0)
+                foreach (CAMShapeTool shape in shapes)
                 {
                     CloseShapeTool? closeShapeTool_0 = null;
                     foreach (CloseShapeTool item2 in list.SelectMany(camshapeTool_0 => from closeShapeTool in camshapeTool_0.CAMShapeParam.ClosedShapeInnerObjects

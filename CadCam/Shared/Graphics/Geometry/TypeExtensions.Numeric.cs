@@ -108,23 +108,15 @@ namespace SteelsCAM.CadCam
         {
             return double.TryParse(string_0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
                 ? result
-                : Convert.ToDouble(string_0, CultureInfo.CurrentUICulture);
+                : Convert.ToDouble(string_0, CultureInfo.CurrentUICulture.NumberFormat);
         }
 
         public static double ConvertToDoubleSafe(this string? string0)
         {
-            if (double.TryParse(string0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result))
-            {
-                return result;
-            }
-            try
-            {
-                return Convert.ToDouble(string0, CultureInfo.CurrentUICulture);
-            }
-            catch (Exception)
-            {
-                return 0.0;
-            }
+            return double.TryParse(string0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out double result)
+                || double.TryParse(string0, NumberStyles.Float | NumberStyles.AllowThousands, CultureInfo.CurrentUICulture.NumberFormat, out result)
+                ? result
+                : 0.0;
         }
 
         public static double ConvertToDoubleSafe(this object? object0)
@@ -141,7 +133,7 @@ namespace SteelsCAM.CadCam
             {
                 return Convert.ToDouble(object0, CultureInfo.InvariantCulture);
             }
-            catch (Exception)
+            catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException)
             {
                 return 0.0;
             }
@@ -159,28 +151,20 @@ namespace SteelsCAM.CadCam
             }
             try
             {
-                return Convert.ToSingle(object0, CultureInfo.CurrentUICulture);
+                return Convert.ToSingle(object0, CultureInfo.CurrentUICulture.NumberFormat);
             }
-            catch (Exception)
+            catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException)
             {
                 return 0f;
             }
         }
 
-        public static int ConvertToInt32Safe(this string string0)
+        public static int ConvertToInt32Safe(this string? string0)
         {
-            if (int.TryParse(string0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out int result))
-            {
-                return result;
-            }
-            try
-            {
-                return Convert.ToInt32(string0, CultureInfo.CurrentUICulture);
-            }
-            catch (Exception)
-            {
-                return 0;
-            }
+            return int.TryParse(string0, NumberStyles.Any, CultureInfo.GetCultureInfo("en-US"), out int result)
+                || int.TryParse(string0, NumberStyles.Integer, CultureInfo.CurrentUICulture.NumberFormat, out result)
+                ? result
+                : 0;
         }
 
         public static int ConvertToInt32Safe(this object? object0)
@@ -195,9 +179,9 @@ namespace SteelsCAM.CadCam
             }
             try
             {
-                return Convert.ToInt32(object0, CultureInfo.CurrentUICulture);
+                return Convert.ToInt32(object0, CultureInfo.CurrentUICulture.NumberFormat);
             }
-            catch (Exception)
+            catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException)
             {
                 return 0;
             }
@@ -215,9 +199,9 @@ namespace SteelsCAM.CadCam
             }
             try
             {
-                return Convert.ToInt16(object0, CultureInfo.CurrentUICulture);
+                return Convert.ToInt16(object0, CultureInfo.CurrentUICulture.NumberFormat);
             }
-            catch (Exception)
+            catch (Exception exception) when (exception is FormatException or InvalidCastException or OverflowException)
             {
                 return 0;
             }

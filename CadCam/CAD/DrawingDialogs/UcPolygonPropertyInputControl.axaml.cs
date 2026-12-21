@@ -12,7 +12,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         public UcPolygonPropertyInputControl(IShapeParameter drawingObjectParameter)
-            : base(new PolygonInputParam(drawingObjectParameter.CloneParameter() as PolygonParameter))
+            : base(new PolygonInputParam((drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as PolygonParameter))
         {
             InitializeComponent();
             DialogHelper.ApplyLocalizedResources(this, "ucpolygoninputcontrol");

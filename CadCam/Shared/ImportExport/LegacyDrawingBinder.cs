@@ -59,9 +59,14 @@ namespace SteelsCAM.CadCam
 
         private LegacyDrawingFont(SerializationInfo info, StreamingContext context)
         {
-            Font = new CadFont(info.GetString("Name"), info.GetSingle("Size"),
-                (CadFontStyle)info.GetValue("Style", typeof(CadFontStyle)));
-            unit = (Unit)info.GetValue("Unit", typeof(Unit));
+            object? styleValue = info.GetValue("Style", typeof(CadFontStyle));
+            if (styleValue is not CadFontStyle style || info.GetValue("Unit", typeof(Unit)) is not Unit fontUnit)
+            {
+                throw new SerializationException();
+            }
+
+            Font = new CadFont(info.GetString("Name"), info.GetSingle("Size"), style);
+            unit = fontUnit;
         }
 
         public void GetObjectData(SerializationInfo info, StreamingContext context)

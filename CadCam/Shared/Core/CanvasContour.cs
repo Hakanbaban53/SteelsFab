@@ -109,8 +109,9 @@ namespace SteelsCAM.CadCam
             }
             if (Transform is Matrix transform)
             {
-                contour.Transform((Matrix.CreateTranslation(origin.X, origin.Y) * transform *
-                    Matrix.CreateTranslation(-origin.X, -origin.Y)).ToSKMatrix());
+                SKMatrix matrix = (Matrix.CreateTranslation(origin.X, origin.Y) * transform *
+                    Matrix.CreateTranslation(-origin.X, -origin.Y)).ToSKMatrix();
+                contour.Transform(in matrix);
             }
 
             path.AddPath(contour);
@@ -158,7 +159,7 @@ namespace SteelsCAM.CadCam
                 case CommonEnums.eShape.ErrorTool:
                     return [];
                 case CommonEnums.eShape.JoinTool when item.IsDxfHatch:
-                    return ((JointToolParameter)item.ShapeParam).DrawingObjects.OfType<JoinTool>().Select(DescribeHatchLoop).Where(loop => loop != null);
+                    return ((JointToolParameter)item.ShapeParam).DrawingObjects.OfType<JoinTool>().Select(DescribeHatchLoop).OfType<CanvasContour>();
                 case CommonEnums.eShape.JoinTool:
                     return ((JointToolParameter)item.ShapeParam).DrawingObjects.SelectMany(DescribeCadContours);
                 case CommonEnums.eShape.Insert:
@@ -235,7 +236,7 @@ namespace SteelsCAM.CadCam
             return contour == null ? [] : [contour];
         }
 
-        private static CanvasContour DescribeHatchLoop(JoinTool loop)
+        private static CanvasContour? DescribeHatchLoop(JoinTool loop)
         {
             List<IDrawObject> edges = loop.JointToolParameter.DrawingObjects;
             return edges is [EllipseTool ellipse] && ellipse.EllipseParam.IsFullEllipse

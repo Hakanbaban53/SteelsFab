@@ -1,11 +1,10 @@
 using System;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public partial class Reader
     {
-        partial void ReportReadError(Exception error)
+        static partial void ReportReadError(Exception error)
         {
             ExceptionHelper.LogError(error);
         }

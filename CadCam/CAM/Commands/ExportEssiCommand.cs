@@ -2583,7 +2583,7 @@ namespace SteelsCAM.CadCam.Command
                 string path = Path.GetFileNameWithoutExtension(string4) + "_Modified_" + DateTime.Now.ToString("yyyy-MM-dd-hh-mm-ss-tt-fffff", CultureInfo.CurrentCulture) + ".mpg";
                 string text = Path.Combine(directoryName, path);
                 Method26(text, stringBuilder_);
-                _ = Common.ShowMessage(string.Format(CultureInfo.CurrentCulture, Localization.LocalizedText.Get("Diagnostics.SavedFile"), text));
+                _ = Common.ShowMessage(string.Format(CultureInfo.CurrentCulture, Localization.LocalizedText.GetRequired("Diagnostics.SavedFile"), text));
             }
             catch (Exception exception_)
             {
@@ -2833,6 +2833,8 @@ namespace SteelsCAM.CadCam.Command
                                 cAngleData4.StartAngle = num;
                                 cAngleData4.EndAngle = num;
                                 cAngleData4.IsArc = false;
+                                break;
+                            default:
                                 break;
                         }
                         list3.Add(cAngleData4);

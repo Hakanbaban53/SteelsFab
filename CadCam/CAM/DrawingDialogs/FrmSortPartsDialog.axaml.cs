@@ -414,12 +414,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Method36();
         }
 
-        private void btnRestoreDefaults_Click(object sender, RoutedEventArgs e)
+        private void OnRestoreDefaultsClick(object sender, RoutedEventArgs e)
         {
             Method22();
         }
 
-        private void btnApply_Click(object sender, RoutedEventArgs e)
+        private void OnApplyClick(object sender, RoutedEventArgs e)
         {
             Method64();
             Configuration.Save(_Configuration);
@@ -428,7 +428,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finish();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Finish();
         }
@@ -449,7 +449,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void chkFillPartsWithColor_Checked(object sender, RoutedEventArgs e)
+        private void OnFillPartsWithColorChecked(object sender, RoutedEventArgs e)
         {
             if (_Configuration == null)
             {
@@ -503,7 +503,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             PartsColorPicker.IsOpen = true;
         }
 
-        private void cpPartsColorGallery_SelectedColorChanged(object? sender, ColorChangedEventArgs e)
+        private void OnCpPartsColorGallerySelectedColorChanged(object? sender, ColorChangedEventArgs e)
         {
             if (sender == cpPartsColorGallery && !PartsColorPicker.IsOpen)
             {
@@ -522,7 +522,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void gridPartsContainer_ContextMenuOpening(object sender, ContextRequestedEventArgs e)
+        private void OnGridPartsContainerContextMenuOpening(object sender, ContextRequestedEventArgs e)
         {
             if (_SelectedPartsCollection is { Count: > 0 })
             {
@@ -2084,7 +2084,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 IsHexInputVisible = false,
                 Color = Colors.Transparent
             };
-            colors.ColorChanged += cpPartsColorGallery_SelectedColorChanged;
+            colors.ColorChanged += OnCpPartsColorGallerySelectedColorChanged;
             MenuItem partColor = new() { Header = Resources["PartColor"], IsEnabled = chkFillPartsWithColor.IsChecked == true };
             _ = partColor.Items.Add(new MenuItem { Header = colors, StaysOpenOnClick = true });
             _ = menu.Items.Add(moveToTop);

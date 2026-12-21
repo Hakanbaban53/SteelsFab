@@ -1,7 +1,8 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public abstract class Element
     {
@@ -9,99 +10,89 @@ namespace DXFLibrary
 
         internal Data data_1 = new(-10, 0);
 
-        protected ArrayList data;
+        protected ArrayList GroupValues { get; } = [];
 
-        protected ArrayList elements;
+        protected ArrayList ChildElements { get; } = [];
 
-        protected ArrayList dataAcceptanceList;
+        protected HashSet<int> AcceptedGroupCodes { get; } = [];
 
-        protected ArrayList elementAcceptanceList;
-
-        internal string string_0;
+        internal string? string_0;
 
         public bool IsVariable { get; set; }
 
         [field: CompilerGenerated]
-        public string LayerName
+        public string? LayerName
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        public string Name => method_10(2).data.ToString();
+        public string Name => FindGroup(2).data.ToString() ?? string.Empty;
 
         protected Element()
         {
-            data = [];
-            elements = [];
-            dataAcceptanceList = [];
-            elementAcceptanceList = [];
         }
 
-        protected Element(string string2)
+        protected Element(string string2) : this()
         {
             string_0 = string2;
         }
 
-        internal int method_0(Element element_0)
+        internal int AddChild(Element? element)
         {
-            return !IsAccepted() ? throw new Exception0() : elements.Add(element_0);
+            return element is null ? -1 : ChildElements.Add(element);
         }
 
-        internal void method_1(int int_0, Element element_0)
+        internal void InsertChild(int int_0, Element element_0)
         {
-            if (!IsAccepted())
-            {
-                throw new Exception0();
-            }
-            elements.Insert(int_0, element_0);
+            ChildElements.Insert(int_0, element_0);
         }
 
-        internal Element method_3(int int_0)
+        internal Element? GetChildAt(int int_0)
         {
-            return (Element?)elements[int_0];
+            return (Element?)ChildElements[int_0];
         }
 
-        internal int method_4()
+        internal int GetChildCount()
         {
-            return elements.Count;
+            return ChildElements.Count;
         }
 
-        internal int method_5(Data data_2)
+        internal int AddGroup(Data data_2)
         {
-            return !IsAccepted(data_2) ? throw new Exception0() : data.Add(data_2);
+            return !IsAccepted(data_2) ? throw new Exception0() : GroupValues.Add(data_2);
         }
 
-        internal void method_6(int int_0, Data data_2)
+        internal void InsertGroup(int int_0, Data data_2)
         {
             if (!IsAccepted(data_2))
             {
                 throw new Exception0();
             }
-            data.Insert(int_0, data_2);
+            GroupValues.Insert(int_0, data_2);
         }
 
-        internal Data method_8(int int_0)
+        internal Data GetGroupAt(int int_0)
         {
-            return (Data)data[int_0];
+            return GroupValues[int_0] is Data value ? value : throw new Exception0();
         }
 
-        internal int method_9(int int_0)
+        internal int IndexOfGroup(int int_0)
         {
-            foreach (Data datum in data)
+            foreach (Data datum in GroupValues)
             {
                 if (datum.code == int_0)
                 {
-                    return data.IndexOf(datum);
+                    return GroupValues.IndexOf(datum);
                 }
             }
             return -1;
         }
 
-        internal Data method_10(int int_0)
+        internal Data FindGroup(int int_0)
         {
-            foreach (Data datum in data)
+            foreach (Data datum in GroupValues)
             {
                 if (datum.code == int_0)
                 {
@@ -111,22 +102,17 @@ namespace DXFLibrary
             return new Data(-10, 0);
         }
 
-        internal int method_11()
+        internal int GetGroupCount()
         {
-            return data == null ? 0 : data.Count;
+            return GroupValues.Count;
         }
 
         protected bool IsAccepted(Data data2)
         {
-            return dataAcceptanceList.Contains(data2.code) && isCorectData(data2);
+            return AcceptedGroupCodes.Contains(data2.code) && IsValidGroupValue(data2);
         }
 
-        protected static bool IsAccepted()
-        {
-            return true;
-        }
-
-        protected static bool isCorectData(Data data2)
+        protected static bool IsValidGroupValue(Data data2)
         {
             if (data2.code is >= 290 and <= 299)
             {
@@ -145,24 +131,24 @@ namespace DXFLibrary
 
         public void AddReplace(int int0, object object0)
         {
-            int num = method_9(int0);
+            int num = IndexOfGroup(int0);
             if (num == -1)
             {
-                _ = method_5(new Data(int0, object0));
+                _ = AddGroup(new Data(int0, object0));
                 return;
             }
-            data.RemoveAt(num);
-            method_6(num, new Data(int0, object0));
+            GroupValues.RemoveAt(num);
+            InsertGroup(num, new Data(int0, object0));
         }
 
         public void AddData(int int0, object object0)
         {
-            _ = method_5(new Data(int0, object0));
+            _ = AddGroup(new Data(int0, object0));
         }
 
-        internal ArrayList method_12()
+        internal ArrayList GetChildren()
         {
-            return elements ?? [];
+            return ChildElements;
         }
     }
 }

@@ -6,9 +6,14 @@ namespace SteelsCAM.CadCam
 {
     internal static class JpegDensity
     {
+        internal static bool ReadStartMarker(Stream stream)
+        {
+            return stream.ReadByte() == 0xff && stream.ReadByte() == 0xd8;
+        }
+
         internal static (double X, double Y)? Read(Stream stream)
         {
-            if (stream.ReadByte() is not 0xff or not 0xd8)
+            if (!ReadStartMarker(stream))
             {
                 return null;
             }

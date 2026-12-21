@@ -1,6 +1,4 @@
-using SteelsCAM.CadCam;
-
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Tables : Section
     {
@@ -9,21 +7,22 @@ namespace DXFLibrary
         {
         }
 
-        public void addTable(Table table0)
+        public void AddTable(Table table0)
         {
-            _ = method_0(table0);
+            _ = AddChild(table0);
         }
 
         public static Tables ReadTables(Reader reader0, Tables tables0)
         {
+            System.ArgumentNullException.ThrowIfNull(reader0);
+            System.ArgumentNullException.ThrowIfNull(tables0);
             while (true)
             {
                 if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.eDXFSections.TABLE))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
                     Table table = Table.ReadTable(reader0);
-                    System.ArgumentNullException.ThrowIfNull(tables0);
-                    tables0.addTable(table);
+                    tables0.AddTable(table);
                 }
                 if (reader0.IsEndSection())
                 {

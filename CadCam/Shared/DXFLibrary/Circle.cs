@@ -1,11 +1,12 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Circle : Entity
     {
+        private static readonly int[] SupportedGroupCodes = [39, 10, 20, 30, 40, 210, 220, 230, 5];
+
         [field: CompilerGenerated]
         public double X
         {
@@ -65,7 +66,7 @@ namespace DXFLibrary
         public Circle(double double6, double double7, double double8, string string3, short short1)
             : base(CommonEnums.eDXFSections.CIRCLE.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[9] { 39, 10, 20, 30, 40, 210, 220, 230, 5 });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
             AddReplace(10, double6);
             AddReplace(20, double7);
             AddReplace(40, double8);
@@ -78,10 +79,6 @@ namespace DXFLibrary
             Y = double7;
             Radius = double8;
             Color = short1;
-            data = null;
-            elements = null;
-            dataAcceptanceList = null;
-            elementAcceptanceList = null;
         }
 
         public static Circle DxfCircleRead(Reader reader)
@@ -92,8 +89,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                switch (reader.CurrentLineString)
+                string value = reader.ReadNextLine();
+                switch (reader.ReadCurrentLine())
                 {
                     case "10": circle.X = reader.ReadFiniteCoordinate(entity, value); break;
                     case "20": circle.Y = reader.ReadFiniteCoordinate(entity, value); break;
@@ -106,6 +103,8 @@ namespace DXFLibrary
                         break;
                     case "230": circle.ExtrusionZ = reader.ReadFiniteCoordinate(entity, value); break;
                     case "62": circle.Color = short.Parse(value, CultureInfo.InvariantCulture); break;
+                    default:
+                        break;
                 }
                 reader.IncreaseCurrentLineNumberBy2();
             }

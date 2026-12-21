@@ -1,17 +1,28 @@
 using System;
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public partial class Dimension : Entity
     {
+        private static readonly int[] ExtendedGroupCodes =
+        [
+            39, 10, 20, 30, 11, 21, 31, 13, 23, 33,
+            14, 24, 34, 15, 25, 16, 26, 50, 3, 1,
+            2, 70
+        ];
+        private static readonly int[] SupportedGroupCodes =
+        [
+            39, 10, 20, 30, 11, 21, 31, 13, 23, 33,
+            14, 24, 34, 50, 3, 1, 2
+        ];
+
         internal UnitPoint DefinitionPoint { get; private set; }
         internal UnitPoint FirstReferencePoint { get; private set; }
         internal UnitPoint SecondReferencePoint { get; private set; }
         internal bool CanScaleLinearDimension { get; private set; }
-        internal string UserText { get; private set; }
+        internal string UserText { get; private set; } = string.Empty;
         internal bool UsesAutomaticText => string.IsNullOrEmpty(UserText) || UserText.Trim() == "<>";
         internal double LabelHorizontalAlignment { get; set; }
 
@@ -58,7 +69,7 @@ namespace DXFLibrary
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = string.Empty;
 
         public System.Drawing.PointF DimensionReferencePoint1
         {
@@ -102,7 +113,7 @@ namespace DXFLibrary
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
-        }
+        } = string.Empty;
 
         [field: CompilerGenerated]
         public bool SuppressText
@@ -175,13 +186,8 @@ namespace DXFLibrary
         public Dimension(string string5, string string6, System.Drawing.PointF pointF10, System.Drawing.PointF pointF11, System.Drawing.PointF pointF12, System.Drawing.PointF pointF13, CommonEnums.DimensionType dimensionType1, short short1, string string7, bool bool1)
             : base(CommonEnums.eDXFSections.DIMENSION.ToString(), string5)
         {
-            dataAcceptanceList.AddRange(new int[22]
-            {
-                39, 10, 20, 30, 11, 21, 31, 13, 23, 33,
-                14, 24, 34, 15, 25, 16, 26, 50, 3, 1,
-                2, 70
-            });
-            method_6(0, new Data(5, "0"));
+            AcceptedGroupCodes.UnionWith(ExtendedGroupCodes);
+            InsertGroup(0, new Data(5, "0"));
             AddReplace(8, "Dimensions");
             AddReplace(2, string6);
             AddReplace(10, pointF12.X);
@@ -256,13 +262,9 @@ namespace DXFLibrary
                 default:
                     break;
             }
-            dataAcceptanceList.AddRange(new int[17]
-            {
-                39, 10, 20, 30, 11, 21, 31, 13, 23, 33,
-                14, 24, 34, 50, 3, 1, 2
-            });
-            method_6(0, new Data(5, "0"));
-            method_6(1, new Data(100, "AcDbEntity"));
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
+            InsertGroup(0, new Data(5, "0"));
+            InsertGroup(1, new Data(100, "AcDbEntity"));
             AddReplace(8, "Dimensions");
             AddData(100, "AcDbDimension");
             AddReplace(2, string6);
@@ -292,8 +294,8 @@ namespace DXFLibrary
             while (!reader.IsStartElement())
             {
                 reader.ThrowExceptionIfEOFBeforeExpected();
-                string value = reader.NextLineString;
-                if (int.TryParse(reader.CurrentLineString, NumberStyles.Integer, CultureInfo.InvariantCulture, out int group))
+                string value = reader.ReadNextLine();
+                if (int.TryParse(reader.ReadCurrentLine(), NumberStyles.Integer, CultureInfo.InvariantCulture, out int group))
                 {
                     switch (group)
                     {
@@ -313,11 +315,13 @@ namespace DXFLibrary
                             rotation = ReadCoordinate(value);
                             break;
                         case 999:
-                            reader.GetPointsFromComment(value, out step1, out step2, out step3);
+                            Reader.GetPointsFromComment(value, out step1, out step2, out step3);
                             break;
                         case 10 or 11 or 13 or 14 or 20 or 21 or 23 or 24 or 30 or 31 or 33 or 34:
                             int point = (group % 10) switch { 0 => 0, 1 => 1, 3 => 2, _ => 3 };
                             coordinates[point, (group / 10) - 1] = ReadCoordinate(value);
+                            break;
+                        default:
                             break;
                     }
                 }
@@ -387,7 +391,7 @@ namespace DXFLibrary
 
         private static string Smethod2(System.Drawing.PointF pointF_10, System.Drawing.PointF pointF_11, CommonEnums.DimensionType dimensionType_1)
         {
-            return Math.Abs((dimensionType_1 == CommonEnums.DimensionType.Horizontal) ? (pointF_10.X - pointF_11.X) : (pointF_10.Y - pointF_11.Y)).ToString();
+            return Math.Abs((dimensionType_1 == CommonEnums.DimensionType.Horizontal) ? (pointF_10.X - pointF_11.X) : (pointF_10.Y - pointF_11.Y)).ToString(CultureInfo.CurrentCulture);
         }
     }
 }

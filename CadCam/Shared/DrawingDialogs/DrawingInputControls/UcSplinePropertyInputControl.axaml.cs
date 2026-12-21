@@ -13,7 +13,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs.DrawingInputControls
         }
 
         public UcSplinePropertyInputControl(IShapeParameter drawingObjectParameter)
-            : base(new SplineInputParam(drawingObjectParameter.CloneParameter() as SplineParameter)
+            : base(new SplineInputParam((drawingObjectParameter ?? throw new System.ArgumentNullException(nameof(drawingObjectParameter))).CloneParameter() as SplineParameter)
             {
                 Select = 0
             })

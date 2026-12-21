@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnOK_Click(object sender, RoutedEventArgs e)
+        private void OnOKClick(object sender, RoutedEventArgs e)
         {
             foreach (PropertyInputBox input in new[] { txtWidth, txtHeight, txtQuantity, txtCost })
             {
@@ -137,19 +137,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void cmbMachine_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnMachineSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             cmbMaterial.ItemsSource = cmbMachine.SelectedItem is KeyValuePair<int, string> machine
                 ? MaterialMasterDataProvider.Instance.GetMaterialMasterByMachineId(machine.Key)
                 : null;
         }
 
-        private void cmbMaterial_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnMaterialSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             cmbThickness.ItemsSource = cmbMaterial.SelectedItem is KeyValuePair<int, string> material
                 ? MaterialThicknessDataProvider.Instance.GetMaterialThicknessValues(material.Key)
@@ -168,7 +168,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void textbox_GotFocus(object sender, FocusChangedEventArgs e)
+        private void OnTextboxGotFocus(object sender, FocusChangedEventArgs e)
         {
             ((TextBox)sender).SelectAll();
         }

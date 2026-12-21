@@ -197,7 +197,7 @@ namespace SteelsCAM.CadCam
         }
 
         public EllipseParameter(EllipseParameter P)
-            : this(P.CenterPoint, P.XRadius, P.YRadius, P.Angle, P.StartAngleR, P.EndAngleR)
+            : this((P ?? throw new ArgumentNullException(nameof(P))).CenterPoint, P.XRadius, P.YRadius, P.Angle, P.StartAngleR, P.EndAngleR)
         {
         }
 
@@ -215,6 +215,8 @@ namespace SteelsCAM.CadCam
                 case 2:
                 case 3:
                     XRadius = PointHelper.Distance(CenterPoint, point);
+                    break;
+                default:
                     break;
             }
         }

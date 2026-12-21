@@ -225,17 +225,14 @@ namespace SteelsCAM.CadCam.Command
                             {
                                 boundingRect2.Height = 0.1;
                             }
-                            if (IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints[0]).Intersection != CollisionStatus.IntersectionStatus.Intersection && IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints[1]).Intersection != CollisionStatus.IntersectionStatus.Intersection)
+                            if (IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints[0]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
+                                || IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints[1]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
+                                || IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints2[0]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection }
+                                || IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints2[1]) is null or { Intersection: CollisionStatus.IntersectionStatus.Intersection })
                             {
-                                if (IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints2[0]).Intersection == CollisionStatus.IntersectionStatus.Intersection || IntersectionHelper.CheckIntersection(drawObject2, connectingLinesFromPoints2[1]).Intersection == CollisionStatus.IntersectionStatus.Intersection)
-                                {
-                                    flag = true;
-                                    break;
-                                }
-                                continue;
+                                flag = true;
+                                break;
                             }
-                            flag = true;
-                            break;
                         }
                         if (flag)
                         {
@@ -262,7 +259,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private static bool Method7(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_2, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<CloseShapeTool> list_5, bool bool_3)
+        private static bool Method7(CAMShapeTool camshapeTool_0, List<CloseShapeTool> list_2, List<CloseShapeTool> list_3, List<CloseShapeTool> list_4, List<IDrawObject> list_5, bool bool_3)
         {
             List<CloseShapeTool> closeShapes = ConnectPartCommandHelper.GetCloseShapes(camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects);
             if (closeShapes != null && closeShapes.Count != 0)
@@ -335,7 +332,7 @@ namespace SteelsCAM.CadCam.Command
             List<CloseShapeTool> list5 = [];
             List<CloseShapeTool> list6 = [];
             List<CloseShapeTool> list7 = [];
-            List<CloseShapeTool> list8 = [];
+            List<IDrawObject> list8 = [];
             List<Dictionary<string, UndoRedoPartConnectionData>> list9 = [];
             Dictionary<string, UndoRedoPartConnectionData>? dictionary = null;
             HashSet<int> hashSet = [];
@@ -358,7 +355,7 @@ namespace SteelsCAM.CadCam.Command
                         list5.AddRange(cAMShapeTool2.CAMShapeParam.ClosedShapeInnerObjects.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
                         list6.AddRange(cAMShapeTool2.CAMShapeParam.OpenShapes.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
                         list7.AddRange(cAMShapeTool2.CAMShapeParam.MarkingShapes.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
-                        list8.AddRange(cAMShapeTool2.CAMShapeParam.CommonCutObjects.Select(idrawObject_0 => idrawObject_0.Clone() as CloseShapeTool));
+                        list8.AddRange(cAMShapeTool2.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
                     }
                     CloseShapeTool closedShapeOuterLayer = cAMShapeTool2.CAMShapeParam.ClosedShapeOuterLayer;
                     CloseShapeTool closedShapeOuterLayer2 = cAMShapeTool3.CAMShapeParam.ClosedShapeOuterLayer;
@@ -416,7 +413,7 @@ namespace SteelsCAM.CadCam.Command
                                 list5.AddRange(cAMShapeTool3.CAMShapeParam.ClosedShapeInnerObjects.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
                                 list6.AddRange(cAMShapeTool3.CAMShapeParam.OpenShapes.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
                                 list7.AddRange(cAMShapeTool3.CAMShapeParam.MarkingShapes.Select(closeShapeTool_0 => (CloseShapeTool)closeShapeTool_0.Clone()));
-                                list8.AddRange(cAMShapeTool3.CAMShapeParam.CommonCutObjects.Select(idrawObject_0 => idrawObject_0.Clone() as CloseShapeTool));
+                                list8.AddRange(cAMShapeTool3.CAMShapeParam.CommonCutObjects.Select(shape => shape.Clone()));
                                 break;
                             }
                         }

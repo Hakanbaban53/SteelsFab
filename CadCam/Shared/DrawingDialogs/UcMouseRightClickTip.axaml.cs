@@ -17,7 +17,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Closed += (_, _) => SavePreference(canvas);
         }
 
-        private void btnClose_Click(object sender, RoutedEventArgs e)
+        private void OnCloseClick(object sender, RoutedEventArgs e)
         {
             Close();
         }

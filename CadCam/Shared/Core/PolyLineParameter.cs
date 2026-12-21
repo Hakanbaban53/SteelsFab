@@ -58,7 +58,7 @@ namespace SteelsCAM.CadCam
         }
 
         public PolyLineParameter(PolyLineParameter P1)
-            : this([.. P1.PolylinePoints])
+            : this([.. (P1 ?? throw new ArgumentNullException(nameof(P1))).PolylinePoints])
         {
         }
 

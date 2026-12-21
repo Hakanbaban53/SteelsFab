@@ -52,22 +52,22 @@ namespace SteelsCAM.CadCam.Rendering
             gridSheetControlPanel.IsVisible = visible;
         }
 
-        private void btnMirrorSheetH_Click(object sender, RoutedEventArgs e)
+        private void OnMirrorSheetHClick(object sender, RoutedEventArgs e)
         {
             SheetMirrorRequested?.Invoke(CommonEnums.eFlipType.YFlip);
         }
 
-        private void btnMirrorSheetV_Click(object sender, RoutedEventArgs e)
+        private void OnMirrorSheetVClick(object sender, RoutedEventArgs e)
         {
             SheetMirrorRequested?.Invoke(CommonEnums.eFlipType.XFlip);
         }
 
-        private void btnRotateSheetCW_Click(object sender, RoutedEventArgs e)
+        private void OnRotateSheetCWClick(object sender, RoutedEventArgs e)
         {
             SheetRotationRequested?.Invoke(CommonEnums.eRotationDirection.CW);
         }
 
-        private void btnRotateSheetCCW_Click(object sender, RoutedEventArgs e)
+        private void OnRotateSheetCCWClick(object sender, RoutedEventArgs e)
         {
             SheetRotationRequested?.Invoke(CommonEnums.eRotationDirection.CCW);
         }

@@ -1,32 +1,25 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 
 namespace SteelsCAM.CadCam
 {
     public class NestingReport
     {
-        [field: CompilerGenerated]
-        public NestingReportHeader Header
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IReadOnlyList<NestingReportHeader> Headers { get; init; } = [];
 
-        [field: CompilerGenerated]
-        public List<NestingReportHeader> Headers
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public IReadOnlyList<NestingReportSheet> Content { get; init; } = [];
 
-        [field: CompilerGenerated]
-        public List<NestingReportSheet> Content
+        internal void DeletePreviewFiles(bool includeSheetImage)
         {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
+            foreach (NestingReportSheet sheet in Content)
+            {
+                if (includeSheetImage)
+                {
+                    Utils.DeleteFiles([sheet.Nesting]);
+                }
+                Utils.DeleteFiles(sheet.ShapesImgFilePaths);
+                Utils.DeleteFiles(sheet.BarcodeImgFilePaths);
+                sheet.BarcodeImgFilePaths.Clear();
+            }
         }
     }
 }

@@ -25,7 +25,7 @@ namespace SteelsCAM.CadCam
 
         public override int SelectedCount => dictionary_0.Count;
 
-        public bool IsDirty => _undoBuffer.Dirty;
+        public bool IsDirty => UndoRedoBuffer.Dirty;
 
         public DataModel()
         {
@@ -65,18 +65,18 @@ namespace SteelsCAM.CadCam
                 if (layer == DimensionLayer)
                 {
                     DimensionLayer.Insert(index, drawObject);
-                    if (!isSilent && _undoBuffer.CanCapture && drawObject != null)
+                    if (!isSilent && UndoRedoBuffer.CanCapture && drawObject != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoAddDimension(layer, [drawObject]));
+                        UndoRedoBuffer.AddCommand(new UndoRedoAddDimension(layer, [drawObject]));
                     }
                     return;
                 }
                 if (layer == ImageLayer)
                 {
                     ImageLayer.Insert(index, drawObject);
-                    if (!isSilent && _undoBuffer.CanCapture && drawObject != null)
+                    if (!isSilent && UndoRedoBuffer.CanCapture && drawObject != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoAddImage(layer, [drawObject]));
+                        UndoRedoBuffer.AddCommand(new UndoRedoAddImage(layer, [drawObject]));
                     }
                     return;
                 }
@@ -87,9 +87,9 @@ namespace SteelsCAM.CadCam
                     num = Method9(layer);
                 }
                 CanvasLayers[num].Insert(index, drawObject);
-                if (!isSilent && _undoBuffer.CanCapture && drawObject != null && layer != BackgroundLayer)
+                if (!isSilent && UndoRedoBuffer.CanCapture && drawObject != null && layer != BackgroundLayer)
                 {
-                    _undoBuffer.AddCommand(new UndoRedoAdd((num < 0) ? CanvasLayers.Last() : layer, drawObject));
+                    UndoRedoBuffer.AddCommand(new UndoRedoAdd((num < 0) ? CanvasLayers.Last() : layer, drawObject));
                 }
             }
         }
@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam
                 }
                 IDrawObject drawObject = layer.Objects.ElementAt(index);
                 layer.RemoveAt(index);
-                if (isSilent || !_undoBuffer.CanCapture)
+                if (isSilent || !UndoRedoBuffer.CanCapture)
                 {
                     return;
                 }
@@ -123,19 +123,19 @@ namespace SteelsCAM.CadCam
                 {
                     if (drawObject != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoRemoveDimension(layer, [drawObject]));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemoveDimension(layer, [drawObject]));
                     }
                 }
                 else if (layer == ImageLayer)
                 {
                     if (drawObject != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoRemoveImage(layer, [drawObject]));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemoveImage(layer, [drawObject]));
                     }
                 }
                 else
                 {
-                    _undoBuffer.AddCommand(new UndoRedoRemove(layer, drawObject));
+                    UndoRedoBuffer.AddCommand(new UndoRedoRemove(layer, drawObject));
                 }
             }
         }
@@ -162,9 +162,9 @@ namespace SteelsCAM.CadCam
                 {
                     case CommonEnums.CanvasLayers.BackgroundLayer:
                         BackgroundLayer.AddObject(drawobject);
-                        if (_undoBuffer.CanCapture && drawobject is ContourErrorTool)
+                        if (UndoRedoBuffer.CanCapture && drawobject is ContourErrorTool)
                         {
-                            _undoBuffer.AddCommand(new UndoRedoAddErrorTool(layer, [drawobject]));
+                            UndoRedoBuffer.AddCommand(new UndoRedoAddErrorTool(layer, [drawobject]));
                         }
                         return;
                     case CommonEnums.CanvasLayers.CrossHairLinesLayer:
@@ -172,16 +172,16 @@ namespace SteelsCAM.CadCam
                         return;
                     case CommonEnums.CanvasLayers.DimensionLayer:
                         DimensionLayer.AddObject(drawobject);
-                        if (_undoBuffer.CanCapture)
+                        if (UndoRedoBuffer.CanCapture)
                         {
-                            _undoBuffer.AddCommand(new UndoRedoAddDimension(layer, [drawobject]));
+                            UndoRedoBuffer.AddCommand(new UndoRedoAddDimension(layer, [drawobject]));
                         }
                         return;
                     case CommonEnums.CanvasLayers.ImageLayer:
                         ImageLayer.AddObject(drawobject);
-                        if (_undoBuffer.CanCapture)
+                        if (UndoRedoBuffer.CanCapture)
                         {
-                            _undoBuffer.AddCommand(new UndoRedoAddImage(layer, [drawobject]));
+                            UndoRedoBuffer.AddCommand(new UndoRedoAddImage(layer, [drawobject]));
                         }
                         return;
                     case CommonEnums.CanvasLayers.TemporaryLayer:
@@ -199,9 +199,9 @@ namespace SteelsCAM.CadCam
                     CanvasLayers.Add(layer);
                 }
                 layer.AddObject(drawobject);
-                if (_undoBuffer.CanCapture)
+                if (UndoRedoBuffer.CanCapture)
                 {
-                    _undoBuffer.AddCommand(new UndoRedoAdd(layer, drawobject));
+                    UndoRedoBuffer.AddCommand(new UndoRedoAdd(layer, drawobject));
                 }
             }
         }
@@ -231,12 +231,12 @@ namespace SteelsCAM.CadCam
                 {
                     case CommonEnums.CanvasLayers.BackgroundLayer:
                         BackgroundLayer.AddObject(drawobjects);
-                        if (_undoBuffer.CanCapture)
+                        if (UndoRedoBuffer.CanCapture)
                         {
                             IEnumerable<ContourErrorTool> ienumerable_ = drawobjects.OfType<ContourErrorTool>();
                             if (!ienumerable_.IsNullOrEmpty())
                             {
-                                _undoBuffer.AddCommand(new UndoRedoAddErrorTool(layer, ienumerable_));
+                                UndoRedoBuffer.AddCommand(new UndoRedoAddErrorTool(layer, ienumerable_));
                             }
                         }
                         break;
@@ -250,9 +250,9 @@ namespace SteelsCAM.CadCam
                             CanvasLayers.Add(layer);
                         }
                         layer.AddObject(drawobjects);
-                        if (_undoBuffer.CanCapture)
+                        if (UndoRedoBuffer.CanCapture)
                         {
-                            _undoBuffer.AddCommand(new UndoRedoAdd(layer, drawobjects));
+                            UndoRedoBuffer.AddCommand(new UndoRedoAdd(layer, drawobjects));
                         }
                         break;
                     case CommonEnums.CanvasLayers.CrossHairLinesLayer:
@@ -260,16 +260,16 @@ namespace SteelsCAM.CadCam
                         break;
                     case CommonEnums.CanvasLayers.DimensionLayer:
                         DimensionLayer.AddObject(drawobjects);
-                        if (_undoBuffer.CanCapture)
+                        if (UndoRedoBuffer.CanCapture)
                         {
-                            _undoBuffer.AddCommand(new UndoRedoAddDimension(layer, drawobjects));
+                            UndoRedoBuffer.AddCommand(new UndoRedoAddDimension(layer, drawobjects));
                         }
                         break;
                     case CommonEnums.CanvasLayers.ImageLayer:
                         ImageLayer.AddObject(drawobjects);
-                        if (_undoBuffer.CanCapture)
+                        if (UndoRedoBuffer.CanCapture)
                         {
-                            _undoBuffer.AddCommand(new UndoRedoAddImage(layer, drawobjects));
+                            UndoRedoBuffer.AddCommand(new UndoRedoAddImage(layer, drawobjects));
                         }
                         break;
                     case CommonEnums.CanvasLayers.TemporaryLayer:
@@ -321,17 +321,17 @@ namespace SteelsCAM.CadCam
                     return;
                 }
                 layer.DeleteObject(objShape);
-                if (_undoBuffer.CanCapture)
+                if (UndoRedoBuffer.CanCapture)
                 {
                     switch (layer.Type)
                     {
                         case CommonEnums.CanvasLayers.ImageLayer:
-                            _undoBuffer.AddCommand(new UndoRedoRemoveImage(layer, objShape));
+                            UndoRedoBuffer.AddCommand(new UndoRedoRemoveImage(layer, objShape));
                             break;
                         case CommonEnums.CanvasLayers.ActiveLayer:
                         case CommonEnums.CanvasLayers.InActiveLayer:
                         case CommonEnums.CanvasLayers.DimensionLayer:
-                            _undoBuffer.AddCommand(new UndoRedoRemove(layer, objShape));
+                            UndoRedoBuffer.AddCommand(new UndoRedoRemove(layer, objShape));
                             break;
                         case CommonEnums.CanvasLayers.BackgroundLayer:
                         case CommonEnums.CanvasLayers.InformerLayer:
@@ -355,7 +355,7 @@ namespace SteelsCAM.CadCam
                 }
                 ArgumentNullException.ThrowIfNull(layer);
                 layer.DeleteObject(drawobject);
-                if (!_undoBuffer.CanCapture)
+                if (!UndoRedoBuffer.CanCapture)
                 {
                     return;
                 }
@@ -364,18 +364,18 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.CanvasLayers.BackgroundLayer:
                         if (drawobject is ContourErrorTool)
                         {
-                            _undoBuffer.AddCommand(new UndoRedoRemoveErrorTool(layer, drawobject));
+                            UndoRedoBuffer.AddCommand(new UndoRedoRemoveErrorTool(layer, drawobject));
                         }
                         break;
                     case CommonEnums.CanvasLayers.ActiveLayer:
                     case CommonEnums.CanvasLayers.InActiveLayer:
-                        _undoBuffer.AddCommand(new UndoRedoRemove(layer, drawobject));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(layer, drawobject));
                         break;
                     case CommonEnums.CanvasLayers.DimensionLayer:
-                        _undoBuffer.AddCommand(new UndoRedoRemoveDimension(layer, drawobject));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemoveDimension(layer, drawobject));
                         break;
                     case CommonEnums.CanvasLayers.ImageLayer:
-                        _undoBuffer.AddCommand(new UndoRedoRemoveImage(layer, drawobject));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemoveImage(layer, drawobject));
                         break;
                     case CommonEnums.CanvasLayers.InformerLayer:
                     case CommonEnums.CanvasLayers.SnapPointLayer:
@@ -397,7 +397,7 @@ namespace SteelsCAM.CadCam
                     return;
                 }
                 layer.DeleteObjects(drawingObjects);
-                if (!_undoBuffer.CanCapture)
+                if (!UndoRedoBuffer.CanCapture)
                 {
                     return;
                 }
@@ -406,18 +406,18 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.CanvasLayers.BackgroundLayer:
                         {
                             List<IDrawObject> list = [.. drawingObjects.Where(idrawObject_1 => idrawObject_1 is ContourErrorTool)];
-                            _undoBuffer.AddCommand(new UndoRedoRemoveErrorTool(layer, list));
+                            UndoRedoBuffer.AddCommand(new UndoRedoRemoveErrorTool(layer, list));
                             break;
                         }
                     case CommonEnums.CanvasLayers.ActiveLayer:
                     case CommonEnums.CanvasLayers.InActiveLayer:
-                        _undoBuffer.AddCommand(new UndoRedoRemove(layer, [.. drawingObjects]));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(layer, [.. drawingObjects]));
                         break;
                     case CommonEnums.CanvasLayers.DimensionLayer:
-                        _undoBuffer.AddCommand(new UndoRedoRemoveDimension(layer, [.. drawingObjects]));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemoveDimension(layer, [.. drawingObjects]));
                         break;
                     case CommonEnums.CanvasLayers.ImageLayer:
-                        _undoBuffer.AddCommand(new UndoRedoRemoveImage(layer, [.. drawingObjects]));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemoveImage(layer, [.. drawingObjects]));
                         break;
                     case CommonEnums.CanvasLayers.InformerLayer:
                     case CommonEnums.CanvasLayers.SnapPointLayer:
@@ -495,27 +495,27 @@ namespace SteelsCAM.CadCam
                 ICanvasLayer? canvasLayer4 = method_0(list7);
                 ICanvasLayer? canvasLayer5 = method_0(list8);
                 _ = method_0(list9);
-                if (_undoBuffer.CanCapture)
+                if (UndoRedoBuffer.CanCapture)
                 {
                     if (canvasLayer != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoRemove(canvasLayer, list));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer, list));
                     }
                     if (canvasLayer3 != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoRemove(canvasLayer3, list4));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer3, list4));
                     }
                     if (canvasLayer2 != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoRemove(canvasLayer2, list2));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer2, list2));
                     }
                     if (canvasLayer4 != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoRemove(canvasLayer4, list7));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer4, list7));
                     }
                     if (canvasLayer5 != null)
                     {
-                        _undoBuffer.AddCommand(new UndoRedoRemove(canvasLayer5, list8));
+                        UndoRedoBuffer.AddCommand(new UndoRedoRemove(canvasLayer5, list8));
                     }
                 }
             }
@@ -543,7 +543,7 @@ namespace SteelsCAM.CadCam
                 }
                 foreach (ICanvasLayer allCanvasLayer in AllCanvasLayers)
                 {
-                    allCanvasLayer.DeleteSelectedObjects(_undoBuffer);
+                    allCanvasLayer.DeleteSelectedObjects(UndoRedoBuffer);
                 }
                 Method10();
                 Method11();
@@ -554,13 +554,14 @@ namespace SteelsCAM.CadCam
         {
             lock (drawingLock)
             {
-                if (!lstDrawObjs.Any())
+                List<IDrawObject> shapesToDelete = [.. lstDrawObjs];
+                if (shapesToDelete.Count == 0)
                 {
                     return;
                 }
                 bool flag = false;
                 Dictionary<ICanvasLayer, List<IDrawObject>> dictionary = [];
-                foreach (IDrawObject lstDrawObj in lstDrawObjs)
+                foreach (IDrawObject lstDrawObj in shapesToDelete)
                 {
                     foreach (ICanvasLayer canvasLayer in CanvasLayers)
                     {
@@ -584,10 +585,10 @@ namespace SteelsCAM.CadCam
                         BackgroundLayer.DeleteObject(lstDrawObj);
                     }
                 }
-                if (flag && _undoBuffer.CanCapture)
+                if (flag && UndoRedoBuffer.CanCapture)
                 {
                     UndoRedoRemove iundoRedoBase_ = lstLeads.Any() ? new UndoRedoRemove(dictionary, [.. lstLeads]) : new UndoRedoRemove(dictionary);
-                    _undoBuffer.AddCommand(iundoRedoBase_);
+                    UndoRedoBuffer.AddCommand(iundoRedoBase_);
                 }
                 Method10();
             }
@@ -607,9 +608,9 @@ namespace SteelsCAM.CadCam
                 }
                 BackgroundLayer.DeleteAll();
                 Method10();
-                if (_undoBuffer.CanCapture && ActiveLayer.Objects.Any())
+                if (UndoRedoBuffer.CanCapture && ActiveLayer.Objects.Any())
                 {
-                    _undoBuffer.AddCommand(new UndoRedoRemove(ActiveLayer, [.. ActiveLayer.Objects]));
+                    UndoRedoBuffer.AddCommand(new UndoRedoRemove(ActiveLayer, [.. ActiveLayer.Objects]));
                 }
             }
         }
@@ -757,7 +758,7 @@ namespace SteelsCAM.CadCam
             {
                 if (!SelectedObjects.IsNullOrEmpty())
                 {
-                    icanvasLayer_9.DeleteSelectedObjects(_undoBuffer);
+                    icanvasLayer_9.DeleteSelectedObjects(UndoRedoBuffer);
                     Method10();
                 }
             }
@@ -776,9 +777,9 @@ namespace SteelsCAM.CadCam
                     ((DrawingLayer)ActiveLayer).AddObject(item);
                     AddObjectToSelectedList(item);
                 }
-                if (_undoBuffer.CanCapture)
+                if (UndoRedoBuffer.CanCapture)
                 {
-                    _undoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
+                    UndoRedoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
                 }
             }
         }
@@ -799,9 +800,9 @@ namespace SteelsCAM.CadCam
                 {
                     DimensionUpdateHelper.UpdateCloneObjectsInMapping(list);
                 }
-                if (_undoBuffer.CanCapture)
+                if (UndoRedoBuffer.CanCapture)
                 {
-                    _undoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
+                    UndoRedoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
                 }
             }
         }
@@ -823,9 +824,9 @@ namespace SteelsCAM.CadCam
                     List<IDrawObject> iDrawObjectsFromCamShape = DimensionUpdateHelper.GetIDrawObjectsFromCamShape([.. list.Cast<IDrawObject>()]);
                     DimensionUpdateHelper.UpdateAssociatedDrawingObjectIds(this, iDrawObjectsFromCamShape);
                 }
-                if (_undoBuffer.CanCapture)
+                if (UndoRedoBuffer.CanCapture)
                 {
-                    _undoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
+                    UndoRedoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
                 }
             }
         }
@@ -834,9 +835,9 @@ namespace SteelsCAM.CadCam
         {
             lock (drawingLock)
             {
-                if (_undoBuffer.CanCapture && !offset.IsEmpty)
+                if (UndoRedoBuffer.CanCapture && !offset.IsEmpty)
                 {
-                    _undoBuffer.AddCommand(new UndoRedoMove(offset, objects));
+                    UndoRedoBuffer.AddCommand(new UndoRedoMove(offset, objects));
                 }
                 foreach (IDrawObject @object in objects)
                 {
@@ -849,9 +850,9 @@ namespace SteelsCAM.CadCam
         {
             lock (drawingLock)
             {
-                if (_undoBuffer.CanCapture && !offset.IsEmpty)
+                if (UndoRedoBuffer.CanCapture && !offset.IsEmpty)
                 {
-                    _undoBuffer.AddCommand(new UndoRedoCommonCut(offset, objects, commonObjectsConsider, commonObjectsIgnore, oldGroupId, newGroupId));
+                    UndoRedoBuffer.AddCommand(new UndoRedoCommonCut(offset, objects, commonObjectsConsider, commonObjectsIgnore, oldGroupId, newGroupId));
                 }
             }
         }
@@ -867,9 +868,9 @@ namespace SteelsCAM.CadCam
                     list.Add(@object);
                     ((DrawingLayer)ActiveLayer).AddObject(@object);
                 }
-                if (_undoBuffer.CanCapture)
+                if (UndoRedoBuffer.CanCapture)
                 {
-                    _undoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
+                    UndoRedoBuffer.AddCommand(new UndoRedoAdd(ActiveLayer, list));
                 }
             }
         }
@@ -1119,7 +1120,7 @@ namespace SteelsCAM.CadCam
             lock (drawingLock)
             {
                 WriteDrawing(filePath, GetDrawingForSave());
-                _undoBuffer.Dirty = false;
+                UndoRedoBuffer.Dirty = false;
             }
         }
 
@@ -1146,7 +1147,7 @@ namespace SteelsCAM.CadCam
             if (!Class2453.smethod_0(path).Save(objects, path))
             {
                 throw new IOException(string.Format(CultureInfo.CurrentCulture,
-                    LocalizedText.Get("Drawing.SaveFailed"), Path.GetFileName(path)));
+                    LocalizedText.GetRequired("Drawing.SaveFailed"), Path.GetFileName(path)));
             }
         }
 
@@ -1155,7 +1156,7 @@ namespace SteelsCAM.CadCam
             lock (drawingLock)
             {
                 WriteDrawing(filePath, lstShapes);
-                _undoBuffer.Dirty = false;
+                UndoRedoBuffer.Dirty = false;
             }
         }
 
@@ -1174,53 +1175,53 @@ namespace SteelsCAM.CadCam
 
         public override bool CanUndo()
         {
-            return _undoBuffer.CanUndo;
+            return UndoRedoBuffer.CanUndo;
         }
 
         public override bool DoUndo(ICanvas canvas)
         {
-            return _undoBuffer.DoUndo(canvas);
+            return UndoRedoBuffer.DoUndo(canvas);
         }
 
         public override bool CanRedo()
         {
-            return _undoBuffer.CanRedo;
+            return UndoRedoBuffer.CanRedo;
         }
 
         public override bool DoRedo(ICanvas canvas)
         {
-            return _undoBuffer.DoRedo(canvas);
+            return UndoRedoBuffer.DoRedo(canvas);
         }
 
         public override void SetUndoRedoEditedNode(string shapeId, int pointToEdit, UnitPoint originalPoint, UnitPoint movedPoint)
         {
-            if (_undoBuffer.CanCapture && !originalPoint.IsEqual(movedPoint))
+            if (UndoRedoBuffer.CanCapture && !originalPoint.IsEqual(movedPoint))
             {
-                _undoBuffer.AddCommand(new UndoRedoNodeMove(shapeId, pointToEdit, originalPoint, movedPoint));
+                UndoRedoBuffer.AddCommand(new UndoRedoNodeMove(shapeId, pointToEdit, originalPoint, movedPoint));
             }
         }
 
         public override void SetUndoRedoRotatedShapes(IEnumerable<string> lstShapeIds, double degree, UnitPoint referencePoint)
         {
-            if (_undoBuffer.CanCapture && degree != 0.0)
+            if (UndoRedoBuffer.CanCapture && degree != 0.0)
             {
-                _undoBuffer.AddCommand(new UndoRedoRotate(lstShapeIds, degree, referencePoint));
+                UndoRedoBuffer.AddCommand(new UndoRedoRotate(lstShapeIds, degree, referencePoint));
             }
         }
 
         public override void SetUndoRedoMirrorShapes(IEnumerable<string> lstShapeIds, CommonEnums.eFlipType flipType)
         {
-            if (_undoBuffer.CanCapture && lstShapeIds.Any())
+            if (UndoRedoBuffer.CanCapture && lstShapeIds.Any())
             {
-                _undoBuffer.AddCommand(new UndoRedoMirror(lstShapeIds, flipType));
+                UndoRedoBuffer.AddCommand(new UndoRedoMirror(lstShapeIds, flipType));
             }
         }
 
         public override void SetUndoRedoConnectPart(CAMShapeTool shape1, CAMShapeTool shape2, CAMShapeTool newConnectedShape, Dictionary<string, UndoRedoPartConnectionData> dicShapeWithCommonCutGroupId)
         {
-            if (_undoBuffer.CanCapture)
+            if (UndoRedoBuffer.CanCapture)
             {
-                _undoBuffer.AddCommand(new UndoRedoPartConnection(shape1, shape2, newConnectedShape, dicShapeWithCommonCutGroupId));
+                UndoRedoBuffer.AddCommand(new UndoRedoPartConnection(shape1, shape2, newConnectedShape, dicShapeWithCommonCutGroupId));
             }
         }
 

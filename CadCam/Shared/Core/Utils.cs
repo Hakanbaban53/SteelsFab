@@ -266,24 +266,25 @@ namespace SteelsCAM.CadCam
             perimeterDetail_0.OpenPerimeter = num4;
         }
 
-        public static double CalculateExtraPerimeter(IEnumerable<IDrawObject> ienumerable0)
+        public static double CalculateExtraPerimeter(IEnumerable<IDrawObject>? ienumerable0)
         {
-            if (ienumerable0.IsNullOrEmpty())
+            if (ienumerable0 == null)
             {
                 return 0.0;
             }
+            IReadOnlyList<IDrawObject> shapes = ienumerable0 as IReadOnlyList<IDrawObject> ?? [.. ienumerable0];
             double double_0 = 0.0;
-            for (int i = 0; i < ienumerable0.Count(); i++)
+            for (int i = 0; i < shapes.Count; i++)
             {
-                IDrawObject idrawObject_0 = ienumerable0.ElementAt(i);
+                IDrawObject idrawObject_0 = shapes[i];
                 switch (idrawObject_0.OperationMode.Mode)
                 {
                     case CommonEnums.eOperationMode.Loop:
                         {
                             List<IDrawObject> list = [];
-                            for (int j = i; j < ienumerable0.Count(); j++)
+                            for (int j = i; j < shapes.Count; j++)
                             {
-                                IDrawObject drawObject = ienumerable0.ElementAt(j);
+                                IDrawObject drawObject = shapes[j];
                                 if (drawObject.OperationMode.Mode != CommonEnums.eOperationMode.Loop)
                                 {
                                     break;
@@ -873,26 +874,24 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        public static void DeleteFiles(List<string> list0)
+        public static void DeleteFiles(IEnumerable<string> paths)
         {
-            try
+            ArgumentNullException.ThrowIfNull(paths);
+            foreach (string path in paths)
             {
-                if (list0.IsNullOrEmpty())
+                if (string.IsNullOrEmpty(path))
                 {
-                    return;
+                    continue;
                 }
-                foreach (string item in list0)
+                try
                 {
-                    if (!string.IsNullOrEmpty(item) && File.Exists(item))
-                    {
-                        File.Delete(item);
-                        continue;
-                    }
-                    break;
+                    File.Delete(path);
                 }
-            }
-            catch (Exception)
-            {
+                catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException
+                    or NotSupportedException or System.Security.SecurityException)
+                {
+                    ExceptionHelper.LogError(exception);
+                }
             }
         }
 

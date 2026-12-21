@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.DrawingGeometry;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
 
@@ -112,7 +112,7 @@ namespace SteelsCAM.CadCam
             return ErrorParameter?.OuterDrawingObject?.GetCenterPoint() ?? UnitPoint.Empty;
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             return null;
         }

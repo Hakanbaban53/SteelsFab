@@ -28,7 +28,7 @@
           <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
         <Grid Name="gridObjectDropDown" Row="0" VerticalAlignment="Center">
-          <ComboBox Name="cmbSelectedObjects" Margin="5" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" ItemsSource="{Binding UpdateDrawingItems}" SelectionChanged="cmbSelectedObjects_SelectionChanged">
+          <ComboBox Name="cmbSelectedObjects" Margin="5" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalAlignment="Top" ItemsSource="{Binding UpdateDrawingItems}" SelectionChanged="OnSelectedObjectsSelectionChanged">
             <ComboBox.ItemTemplate>
               <DataTemplate>
                 <TextBlock Text="{Binding Path=Value.ShapeTypeAsPerCulture}" TextWrapping="Wrap" />

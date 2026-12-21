@@ -172,9 +172,9 @@ namespace SteelsCAM.CadCam.Command
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
                     list.Add(item);
                 }
-                else if (item3 is ArcTool)
+                else if (item3 is ArcTool arc)
                 {
-                    ArcParameter arcParam = (item3 as ArcTool).ArcParam;
+                    ArcParameter arcParam = arc.ArcParam;
                     UnitPoint a = Smethod4(arcParam.StartPoint, double_0);
                     UnitPoint a2 = Smethod4(arcParam.EndPoint, double_0);
                     UnitPoint c = Smethod4(arcParam.CenterPoint, double_0);
@@ -199,9 +199,9 @@ namespace SteelsCAM.CadCam.Command
                     IDrawObject item = ShapeFactory.CreateShape(CommonEnums.eShape.Line, new LineParameter(p, p2));
                     list.Add(item);
                 }
-                else if (item4 is ArcTool)
+                else if (item4 is ArcTool arc2)
                 {
-                    ArcParameter arcParam = (item4 as ArcTool).ArcParam;
+                    ArcParameter arcParam = arc2.ArcParam;
                     UnitPoint a = Smethod4(arcParam.StartPoint, double_0);
                     UnitPoint a2 = Smethod4(arcParam.EndPoint, double_0);
                     UnitPoint c = Smethod4(arcParam.CenterPoint, double_0);
@@ -209,9 +209,9 @@ namespace SteelsCAM.CadCam.Command
                     ArcTool item2 = (ArcTool)ShapeFactory.CreateShape(CommonEnums.eShape.Arc, new ArcParameter(c, r, a, a2, arcParam.Direction));
                     list.Add(item2);
                 }
-                else if (item4 is CurveTool)
+                else if (item4 is CurveTool curve)
                 {
-                    CurveParameter curveParam = (item4 as CurveTool).CurveParam;
+                    CurveParameter curveParam = curve.CurveParam;
                     UnitPoint startPoint = Smethod4(curveParam.StartPoint, double_0);
                     UnitPoint endPoint = Smethod4(curveParam.EndPoint, double_0);
                     UnitPoint centerPoint = Smethod4(curveParam.CenterPoint, double_0);
@@ -825,6 +825,8 @@ namespace SteelsCAM.CadCam.Command
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.25));
                     });
+                    break;
+                default:
                     break;
             }
             return list;
@@ -1794,6 +1796,8 @@ namespace SteelsCAM.CadCam.Command
                     {
                         idrawObject_0.Move(new UnitPoint(0.0, 0.25));
                     });
+                    break;
+                default:
                     break;
             }
             return list;

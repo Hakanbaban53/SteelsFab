@@ -132,7 +132,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return text;
         }
 
-        private async void btnExportExcel_Click(object sender, RoutedEventArgs e)
+        private async void OnExportExcelClick(object sender, RoutedEventArgs e)
         {
             if (isExporting)
             {
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private async void btnCreate_Click(object sender, RoutedEventArgs e)
+        private async void OnCreateClick(object sender, RoutedEventArgs e)
         {
             StockSheetInfo sheet = new() { MeasurementUnit = Configuration.GetConfiguration().MeasurementUnit };
             if (await EditStockSheet(sheet, creating: true).ConfigureAwait(false))
@@ -191,7 +191,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             _ = grdSheets.Focus();
         }
 
-        private async void btnEdit_Click(object sender, RoutedEventArgs e)
+        private async void OnEditClick(object sender, RoutedEventArgs e)
         {
             if (SelectedStockSheetInfo is { } selected)
             {
@@ -225,7 +225,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnRemove_Click(object sender, RoutedEventArgs e)
+        private void OnRemoveClick(object sender, RoutedEventArgs e)
         {
             if (grdSheets.SelectedItem != null)
             {
@@ -348,7 +348,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return dictionary_0.Count != 0;
         }
 
-        private async void btnOK_Click(object sender, RoutedEventArgs e)
+        private async void OnOKClick(object sender, RoutedEventArgs e)
         {
             if (SelectedStockSheetInfo == null)
             {
@@ -394,12 +394,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
 
-        private void grdSheets_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnGrdSheetsSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             StockSheetInfo? selected = grdSheets.SelectedItem as StockSheetInfo;
             if (!ReferenceEquals(SelectedStockSheetInfo, selected))
@@ -442,7 +442,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             base.OnDetachedFromVisualTree(e);
         }
 
-        private async void btnSave_Click(object sender, RoutedEventArgs e)
+        private async void OnSaveClick(object sender, RoutedEventArgs e)
         {
             btnSave.IsEnabled = false;
             if (bool_0)
@@ -465,7 +465,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             return true;
         }
 
-        private void btnMirrorH_Click(object sender, RoutedEventArgs e)
+        private void OnMirrorHClick(object sender, RoutedEventArgs e)
         {
             if (Method11())
             {
@@ -483,7 +483,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnMirrorV_Click(object sender, RoutedEventArgs e)
+        private void OnMirrorVClick(object sender, RoutedEventArgs e)
         {
             if (Method11())
             {
@@ -501,7 +501,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnRotateCW_Click(object sender, RoutedEventArgs e)
+        private void OnRotateCWClick(object sender, RoutedEventArgs e)
         {
             if (!Method11())
             {
@@ -525,7 +525,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             btnSave.IsEnabled = true;
         }
 
-        private void btnRotateCCW_Click(object sender, RoutedEventArgs e)
+        private void OnRotateCCWClick(object sender, RoutedEventArgs e)
         {
             if (!Method11())
             {

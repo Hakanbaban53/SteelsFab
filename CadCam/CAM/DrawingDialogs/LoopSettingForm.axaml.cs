@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Classes.Set("short", isShort);
         }
 
-        private void btnOk_Click(object sender, RoutedEventArgs e)
+        private void OnOkClick(object sender, RoutedEventArgs e)
         {
             if (!double.TryParse(txtRadius.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out double radius)
                 || !double.IsFinite(radius) || radius < 0)
@@ -57,7 +57,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Finished?.Invoke();
         }
@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void txtRadius_LostKeyboardFocus(object sender, RoutedEventArgs e)
+        private void OnRadiusLostKeyboardFocus(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrEmpty(txtRadius.Text))
             {

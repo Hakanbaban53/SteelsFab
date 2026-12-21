@@ -1,13 +1,13 @@
-using SteelsCAM.CadCam;
-
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Objects : Entity
     {
+        private static readonly int[] SupportedGroupCodes = [5, 102];
+
         public Objects(string string3)
             : base(CommonEnums.eDXFSections.OBJECTS.ToString(), string3)
         {
-            dataAcceptanceList.AddRange(new int[2] { 5, 102 });
+            AcceptedGroupCodes.UnionWith(SupportedGroupCodes);
         }
 
         public static Objects ReadObjects(Reader reader0, Objects objects0)

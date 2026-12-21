@@ -787,8 +787,8 @@ namespace SteelsCAM.CadCam.Command
                 for (int num2 = 0; num2 < list2.Count; num2++)
                 {
                     IDrawObject idrawObject_2 = list2[num2];
-                    collisionStatus = IntersectionHelper.CheckIntersection(idrawObject_, idrawObject_2);
-                    if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.Intersection)
+                    CollisionStatus? edgeCollision = IntersectionHelper.CheckIntersection(idrawObject_, idrawObject_2);
+                    if (edgeCollision?.Intersection != CollisionStatus.IntersectionStatus.Intersection)
                     {
                         continue;
                     }

@@ -43,7 +43,7 @@ namespace SteelsCAM.CadCam
 
         void DeleteObject(IDrawObject drawobject);
 
-        void DeleteObjects(IEnumerable<IDrawObject> drawobjects);
+        void DeleteObjects(IEnumerable<IDrawObject>? drawobjects);
 
         void DeleteSelectedObjects(UndoRedoBuffer undoRedoBuffer);
 

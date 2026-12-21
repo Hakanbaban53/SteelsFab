@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia;
@@ -15,23 +17,36 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 {
     public partial class UcLeadSettings : UserControl
     {
-        private MaterialLeadSettingsDataProvider materialLeadSettingsDataProvider_0;
-
-        private MaterialAlternativeLeadSettingsDataProvider materialAlternativeLeadSettingsDataProvider_0;
         public static readonly StyledProperty<bool> IsLineArcSelectionVisibleProperty =
             AvaloniaProperty.Register<UcLeadSettings, bool>(nameof(IsLineArcSelectionVisible), true);
 
-        private MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingsRow_0;
+        private MaterialDataSet.MaterialLeadSettingsRow? standardRow;
 
-        private MaterialDataSet.MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow_0;
+        private MaterialDataSet.MaterialAlternativeLeadSettingsRow? alternativeRow;
 
-        internal DataRow GetLeadRow(bool alternative)
+        internal DataRow? GetLeadRow(bool alternative)
         {
-            return alternative ? materialAlternativeLeadSettingsRow_0 : materialLeadSettingsRow_0;
+            if (MaterialThicknessId < 0)
+            {
+                return null;
+            }
+            if (alternative)
+            {
+                if (alternativeRow?.MaterialThicknessId != MaterialThicknessId)
+                {
+                    alternativeRow = MaterialAlternativeLeadSettingsDataProvider.Instance.GetMaterialLeadSettingRow(MaterialThicknessId);
+                }
+                return alternativeRow;
+            }
+            if (standardRow?.MaterialThicknessId != MaterialThicknessId)
+            {
+                standardRow = MaterialLeadSettingsDataProvider.Instance.GetMaterialLeadSettingRow(MaterialThicknessId);
+            }
+            return standardRow;
         }
 
         [field: CompilerGenerated]
-        public LeadSettings DefaultLeadSettings
+        public LeadSettings? DefaultLeadSettings
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -39,7 +54,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         }
 
         [field: CompilerGenerated]
-        public LeadSettings AlternativeLeadSettings
+        public LeadSettings? AlternativeLeadSettings
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -101,7 +116,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Classes.Set("narrow", e.NewSize.Width < 600);
         }
 
-        private void btnRestoreFormulaValues_Click(object sender, RoutedEventArgs e)
+        private void OnRestoreFormulaValuesClick(object sender, RoutedEventArgs e)
         {
             if (RestoreWorkspaceFormulas != null)
             {
@@ -135,16 +150,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DefaultLeadSettings = leadSettings2;
             AlternativeLeadSettings = leadSettings3;
             MaterialThicknessId = int4;
-            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.Instance;
-            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.Instance;
-            method_1();
+            standardRow = null;
+            alternativeRow = null;
+            UseManualLeadSetting();
         }
 
         public void Load(int int4)
         {
             MaterialThicknessId = int4;
-            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.Instance;
-            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.Instance;
             UseLeadSettingFromDatabase();
         }
 
@@ -154,89 +167,78 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             SelectedMachineId = int4;
             SelectedMaterialId = int5;
             SelectedMaterialTypeId = int6;
-            materialLeadSettingsDataProvider_0 = MaterialLeadSettingsDataProvider.Instance;
-            materialAlternativeLeadSettingsDataProvider_0 = MaterialAlternativeLeadSettingsDataProvider.Instance;
             UseLeadSettingFromDatabase();
         }
 
         public void Save(bool bool2 = false)
         {
-            if (DefaultLeadSettings != null && AlternativeLeadSettings != null)
+            bool saveFormulas = bool2;
+            if (DefaultLeadSettings is { } standard && AlternativeLeadSettings is { } alternative)
             {
-                LeadSettings leadSettings_ = DefaultLeadSettings.Clone();
-                LeadSettings leadSettings_2 = AlternativeLeadSettings.Clone();
-                Method2();
-                bool flag;
-                if (!(flag = Method7(leadSettings_, DefaultLeadSettings)))
-                {
-                    flag = Method7(leadSettings_2, AlternativeLeadSettings);
-                }
-                if (bool2 || flag)
-                {
-                    materialLeadSettingsRow_0.IsCalculatedUsingFormulas = true;
-                    materialAlternativeLeadSettingsRow_0.IsCalculatedUsingFormulas = true;
-                    Method4();
-                }
+                LeadSettings oldStandard = standard.Clone();
+                LeadSettings oldAlternative = alternative.Clone();
+                UpdateLeadSettings(standard, alternative);
+                saveFormulas |= Method7(oldStandard, standard) || Method7(oldAlternative, alternative);
             }
             else
             {
-                materialLeadSettingsRow_0.IsCalculatedUsingFormulas = true;
-                materialAlternativeLeadSettingsRow_0.IsCalculatedUsingFormulas = true;
-                Method4();
+                saveFormulas = true;
             }
+            if (!saveFormulas || MaterialThicknessId < 0)
+            {
+                return;
+            }
+
+            if (GetLeadRow(alternative: false) is not MaterialDataSet.MaterialLeadSettingsRow standardDraft ||
+                GetLeadRow(alternative: true) is not MaterialDataSet.MaterialAlternativeLeadSettingsRow alternativeDraft)
+            {
+                return;
+            }
+            Dictionary<string, double> standardValues = GetLeadEditors(standardDraft, alternative: false)
+                .ToDictionary(field => field.Key, field => ParseRequiredNumber(field.Value));
+            Dictionary<string, double> alternativeValues = GetLeadEditors(alternativeDraft, alternative: true)
+                .ToDictionary(field => field.Key, field => ParseRequiredNumber(field.Value));
+            MaterialDataProvider.SaveCalculatedLeadValues(standardDraft, alternativeDraft, MaterialThicknessId, standardValues, alternativeValues);
+        }
+
+        internal Dictionary<string, TextBox> GetLeadEditors(DataRow row, bool alternative)
+        {
+            string prefix = alternative ? "txtAlter" : "txtDefault";
+            return row.Table.Columns.Cast<DataColumn>()
+                .Where(column => column.DataType == typeof(double))
+                .ToDictionary(column => column.ColumnName, column => this.GetControl<TextBox>(prefix + column.ColumnName));
         }
 
         public bool CheckLeadInLeadOutLength(double double0)
         {
-            bool? isChecked = rbtnDefaultOuterLeadInLine.IsChecked;
-            if (isChecked != true || !isChecked.HasValue || !(txtDefaultOuterLeadInLineLength.Text.Trim().ConvertToDoubleSafe() > double0))
+            return ExceedsSpacing(rbtnDefaultOuterLeadInLine, txtDefaultOuterLeadInLineLength)
+                || ExceedsSpacing(rbtnDefaultOuterLeadOutLine, txtDefaultOuterLeadOutLineLength)
+                || ExceedsSpacing(rbtnDefaultOuterLeadInArc, txtDefaultOuterLeadInArcLength)
+                || ExceedsSpacing(rbtnDefaultOuterLeadOutArc, txtDefaultOuterLeadOutArcLength)
+                || ExceedsSpacing(rbtnAlterOuterLeadInLine, txtAlterOuterLeadInLineLength)
+                || ExceedsSpacing(rbtnAlterOuterLeadOutLine, txtAlterOuterLeadOutLineLength)
+                || ExceedsSpacing(rbtnAlterOuterLeadInArc, txtAlterOuterLeadInArcLength)
+                || ExceedsSpacing(rbtnAlterOuterLeadOutArc, txtAlterOuterLeadOutArcLength);
+
+            bool ExceedsSpacing(RadioButton mode, TextBox length)
             {
-                bool? isChecked2 = rbtnDefaultOuterLeadOutLine.IsChecked;
-                if (isChecked2 != true || !isChecked2.HasValue || !(txtDefaultOuterLeadOutLineLength.Text.Trim().ConvertToDoubleSafe() > double0))
-                {
-                    bool? isChecked3 = rbtnDefaultOuterLeadInArc.IsChecked;
-                    if (isChecked3 != true || !isChecked3.HasValue || !(txtDefaultOuterLeadInArcLength.Text.Trim().ConvertToDoubleSafe() > double0))
-                    {
-                        bool? isChecked4 = rbtnDefaultOuterLeadOutArc.IsChecked;
-                        if (isChecked4 != true || !isChecked4.HasValue || !(txtDefaultOuterLeadOutArcLength.Text.Trim().ConvertToDoubleSafe() > double0))
-                        {
-                            bool? isChecked5 = rbtnAlterOuterLeadInLine.IsChecked;
-                            if (isChecked5 != true || !isChecked5.HasValue || !(txtAlterOuterLeadInLineLength.Text.Trim().ConvertToDoubleSafe() > double0))
-                            {
-                                bool? isChecked6 = rbtnAlterOuterLeadOutLine.IsChecked;
-                                if (isChecked6 != true || !isChecked6.HasValue || !(txtAlterOuterLeadOutLineLength.Text.Trim().ConvertToDoubleSafe() > double0))
-                                {
-                                    bool? isChecked7 = rbtnAlterOuterLeadInArc.IsChecked;
-                                    if (isChecked7 != true || !isChecked7.HasValue || !(txtAlterOuterLeadInArcLength.Text.Trim().ConvertToDoubleSafe() > double0))
-                                    {
-                                        bool? isChecked8 = rbtnAlterOuterLeadOutArc.IsChecked;
-                                        if (isChecked8 != true || !isChecked8.HasValue || !(txtAlterOuterLeadOutArcLength.Text.Trim().ConvertToDoubleSafe() > double0))
-                                        {
-                                            return false;
-                                        }
-                                    }
-                                    return true;
-                                }
-                            }
-                            return true;
-                        }
-                    }
-                    return true;
-                }
+                return mode.IsChecked == true && length.Text?.Trim().ConvertToDoubleSafe() > double0;
             }
-            return true;
         }
 
         public void UseManualLeadSetting()
         {
-            method_1();
+            if (DefaultLeadSettings is { } standard && AlternativeLeadSettings is { } alternative)
+            {
+                ShowLeadSettings(standard, alternative);
+            }
         }
 
         public void UseLeadSettingFromDatabase()
         {
-            materialLeadSettingsRow_0 = materialLeadSettingsDataProvider_0.GetMaterialLeadSettingRow(MaterialThicknessId);
-            materialAlternativeLeadSettingsRow_0 = materialAlternativeLeadSettingsDataProvider_0.GetMaterialLeadSettingRow(MaterialThicknessId);
-            MaterialDataSet.MaterialLeadSettingsRow materialLeadSettingsRow = materialLeadSettingsRow_0;
+            standardRow = MaterialLeadSettingsDataProvider.Instance.GetMaterialLeadSettingRow(MaterialThicknessId);
+            alternativeRow = MaterialAlternativeLeadSettingsDataProvider.Instance.GetMaterialLeadSettingRow(MaterialThicknessId);
+            MaterialDataSet.MaterialLeadSettingsRow? materialLeadSettingsRow = standardRow;
             if (materialLeadSettingsRow == null)
             {
                 return;
@@ -262,7 +264,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             txtDefaultInnerLeadOutLineLength.Text = materialLeadSettingsRow.InnerLeadOutLineLength.ToString(CultureInfo.CurrentCulture);
             txtDefaultInnerLeadOutArcRadius.Text = materialLeadSettingsRow.InnerLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
             txtDefaultInnerLeadOutArcLength.Text = materialLeadSettingsRow.InnerLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
-            MaterialDataSet.MaterialAlternativeLeadSettingsRow materialAlternativeLeadSettingsRow = materialAlternativeLeadSettingsRow_0;
+            MaterialDataSet.MaterialAlternativeLeadSettingsRow? materialAlternativeLeadSettingsRow = alternativeRow;
             if (materialAlternativeLeadSettingsRow != null && materialAlternativeLeadSettingsRow.IsCalculatedUsingFormulas)
             {
                 txtAlterOuterLeadInLineAngle.Text = materialAlternativeLeadSettingsRow.OuterLeadInLineAngle.ToString(CultureInfo.CurrentCulture);
@@ -289,158 +291,100 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Classes.Set("manual-lead-value", manual);
         }
 
-        private void method_1()
+        private void ShowLeadSettings(LeadSettings standard, LeadSettings alternative)
         {
-            txtDefaultOuterLeadInLineAngle.Text = DefaultLeadSettings.OuterLeadInAngle.ToString(CultureInfo.CurrentCulture);
-            txtDefaultOuterLeadInLineLength.Text = DefaultLeadSettings.OuterLeadInLength.ToString(CultureInfo.CurrentCulture);
-            txtDefaultOuterLeadInArcRadius.Text = DefaultLeadSettings.OuterLeadInArcRadius.ToString(CultureInfo.CurrentCulture);
-            txtDefaultOuterLeadInArcLength.Text = DefaultLeadSettings.OuterLeadInArcLength.ToString(CultureInfo.CurrentCulture);
-            txtDefaultOuterLeadOutLineAngle.Text = DefaultLeadSettings.OuterLeadOutAngle.ToString(CultureInfo.CurrentCulture);
-            txtDefaultOuterLeadOutLineLength.Text = DefaultLeadSettings.OuterLeadOutLength.ToString(CultureInfo.CurrentCulture);
-            txtDefaultOuterLeadOutArcRadius.Text = DefaultLeadSettings.OuterLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
-            txtDefaultOuterLeadOutArcLength.Text = DefaultLeadSettings.OuterLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
-            txtDefaultInnerLeadInLineAngle.Text = DefaultLeadSettings.InnerLeadInAngle.ToString(CultureInfo.CurrentCulture);
-            txtDefaultInnerLeadInLineLength.Text = DefaultLeadSettings.InnerLeadInLength.ToString(CultureInfo.CurrentCulture);
-            txtDefaultInnerLeadInArcRadius.Text = DefaultLeadSettings.InnerLeadInArcRadius.ToString(CultureInfo.CurrentCulture);
-            txtDefaultInnerLeadInArcLength.Text = DefaultLeadSettings.InnerLeadInArcLength.ToString(CultureInfo.CurrentCulture);
-            txtDefaultInnerLeadOutLineAngle.Text = DefaultLeadSettings.InnerLeadOutAngle.ToString(CultureInfo.CurrentCulture);
-            txtDefaultInnerLeadOutLineLength.Text = DefaultLeadSettings.InnerLeadOutLength.ToString(CultureInfo.CurrentCulture);
-            txtDefaultInnerLeadOutArcRadius.Text = DefaultLeadSettings.InnerLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
-            txtDefaultInnerLeadOutArcLength.Text = DefaultLeadSettings.InnerLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
-            txtAlterOuterLeadInLineAngle.Text = AlternativeLeadSettings.OuterLeadInAngle.ToString(CultureInfo.CurrentCulture);
-            txtAlterOuterLeadInLineLength.Text = AlternativeLeadSettings.OuterLeadInLength.ToString(CultureInfo.CurrentCulture);
-            txtAlterOuterLeadInArcRadius.Text = AlternativeLeadSettings.OuterLeadInArcRadius.ToString(CultureInfo.CurrentCulture);
-            txtAlterOuterLeadInArcLength.Text = AlternativeLeadSettings.OuterLeadInArcLength.ToString(CultureInfo.CurrentCulture);
-            txtAlterOuterLeadOutLineAngle.Text = AlternativeLeadSettings.OuterLeadOutAngle.ToString(CultureInfo.CurrentCulture);
-            txtAlterOuterLeadOutLineLength.Text = AlternativeLeadSettings.OuterLeadOutLength.ToString(CultureInfo.CurrentCulture);
-            txtAlterOuterLeadOutArcRadius.Text = AlternativeLeadSettings.OuterLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
-            txtAlterOuterLeadOutArcLength.Text = AlternativeLeadSettings.OuterLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
-            txtAlterInnerLeadInLineAngle.Text = AlternativeLeadSettings.InnerLeadInAngle.ToString(CultureInfo.CurrentCulture);
-            txtAlterInnerLeadInLineLength.Text = AlternativeLeadSettings.InnerLeadInLength.ToString(CultureInfo.CurrentCulture);
-            txtAlterInnerLeadInArcRadius.Text = AlternativeLeadSettings.InnerLeadInArcRadius.ToString(CultureInfo.CurrentCulture);
-            txtAlterInnerLeadInArcLength.Text = AlternativeLeadSettings.InnerLeadInArcLength.ToString(CultureInfo.CurrentCulture);
-            txtAlterInnerLeadOutLineAngle.Text = AlternativeLeadSettings.InnerLeadOutAngle.ToString(CultureInfo.CurrentCulture);
-            txtAlterInnerLeadOutLineLength.Text = AlternativeLeadSettings.InnerLeadOutLength.ToString(CultureInfo.CurrentCulture);
-            txtAlterInnerLeadOutArcRadius.Text = AlternativeLeadSettings.InnerLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
-            txtAlterInnerLeadOutArcLength.Text = AlternativeLeadSettings.InnerLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
-            rbtnDefaultOuterLeadInLine.IsChecked = !DefaultLeadSettings.IsOuterLeadInAsArcSelected;
-            rbtnDefaultOuterLeadInArc.IsChecked = DefaultLeadSettings.IsOuterLeadInAsArcSelected;
-            rbtnDefaultOuterLeadOutLine.IsChecked = !DefaultLeadSettings.IsOuterLeadOutAsArcSelected;
-            rbtnDefaultOuterLeadOutArc.IsChecked = DefaultLeadSettings.IsOuterLeadOutAsArcSelected;
-            rbtnDefaultInnerLeadInLine.IsChecked = !DefaultLeadSettings.IsInnerLeadInAsArcSelected;
-            rbtnDefaultInnerLeadInArc.IsChecked = DefaultLeadSettings.IsInnerLeadInAsArcSelected;
-            rbtnDefaultInnerLeadOutLine.IsChecked = !DefaultLeadSettings.IsInnerLeadOutAsArcSelected;
-            rbtnDefaultInnerLeadOutArc.IsChecked = DefaultLeadSettings.IsInnerLeadOutAsArcSelected;
-            rbtnAlterOuterLeadInLine.IsChecked = !AlternativeLeadSettings.IsOuterLeadInAsArcSelected;
-            rbtnAlterOuterLeadInArc.IsChecked = AlternativeLeadSettings.IsOuterLeadInAsArcSelected;
-            rbtnAlterOuterLeadOutLine.IsChecked = !AlternativeLeadSettings.IsOuterLeadOutAsArcSelected;
-            rbtnAlterOuterLeadOutArc.IsChecked = AlternativeLeadSettings.IsOuterLeadOutAsArcSelected;
-            rbtnAlterInnerLeadInLine.IsChecked = !AlternativeLeadSettings.IsInnerLeadInAsArcSelected;
-            rbtnAlterInnerLeadInArc.IsChecked = AlternativeLeadSettings.IsInnerLeadInAsArcSelected;
-            rbtnAlterInnerLeadOutLine.IsChecked = !AlternativeLeadSettings.IsInnerLeadOutAsArcSelected;
-            rbtnAlterInnerLeadOutArc.IsChecked = AlternativeLeadSettings.IsInnerLeadOutAsArcSelected;
+            txtDefaultOuterLeadInLineAngle.Text = standard.OuterLeadInAngle.ToString(CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInLineLength.Text = standard.OuterLeadInLength.ToString(CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInArcRadius.Text = standard.OuterLeadInArcRadius.ToString(CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadInArcLength.Text = standard.OuterLeadInArcLength.ToString(CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutLineAngle.Text = standard.OuterLeadOutAngle.ToString(CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutLineLength.Text = standard.OuterLeadOutLength.ToString(CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutArcRadius.Text = standard.OuterLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
+            txtDefaultOuterLeadOutArcLength.Text = standard.OuterLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInLineAngle.Text = standard.InnerLeadInAngle.ToString(CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInLineLength.Text = standard.InnerLeadInLength.ToString(CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInArcRadius.Text = standard.InnerLeadInArcRadius.ToString(CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadInArcLength.Text = standard.InnerLeadInArcLength.ToString(CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutLineAngle.Text = standard.InnerLeadOutAngle.ToString(CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutLineLength.Text = standard.InnerLeadOutLength.ToString(CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutArcRadius.Text = standard.InnerLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
+            txtDefaultInnerLeadOutArcLength.Text = standard.InnerLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
+            txtAlterOuterLeadInLineAngle.Text = alternative.OuterLeadInAngle.ToString(CultureInfo.CurrentCulture);
+            txtAlterOuterLeadInLineLength.Text = alternative.OuterLeadInLength.ToString(CultureInfo.CurrentCulture);
+            txtAlterOuterLeadInArcRadius.Text = alternative.OuterLeadInArcRadius.ToString(CultureInfo.CurrentCulture);
+            txtAlterOuterLeadInArcLength.Text = alternative.OuterLeadInArcLength.ToString(CultureInfo.CurrentCulture);
+            txtAlterOuterLeadOutLineAngle.Text = alternative.OuterLeadOutAngle.ToString(CultureInfo.CurrentCulture);
+            txtAlterOuterLeadOutLineLength.Text = alternative.OuterLeadOutLength.ToString(CultureInfo.CurrentCulture);
+            txtAlterOuterLeadOutArcRadius.Text = alternative.OuterLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
+            txtAlterOuterLeadOutArcLength.Text = alternative.OuterLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
+            txtAlterInnerLeadInLineAngle.Text = alternative.InnerLeadInAngle.ToString(CultureInfo.CurrentCulture);
+            txtAlterInnerLeadInLineLength.Text = alternative.InnerLeadInLength.ToString(CultureInfo.CurrentCulture);
+            txtAlterInnerLeadInArcRadius.Text = alternative.InnerLeadInArcRadius.ToString(CultureInfo.CurrentCulture);
+            txtAlterInnerLeadInArcLength.Text = alternative.InnerLeadInArcLength.ToString(CultureInfo.CurrentCulture);
+            txtAlterInnerLeadOutLineAngle.Text = alternative.InnerLeadOutAngle.ToString(CultureInfo.CurrentCulture);
+            txtAlterInnerLeadOutLineLength.Text = alternative.InnerLeadOutLength.ToString(CultureInfo.CurrentCulture);
+            txtAlterInnerLeadOutArcRadius.Text = alternative.InnerLeadOutArcRadius.ToString(CultureInfo.CurrentCulture);
+            txtAlterInnerLeadOutArcLength.Text = alternative.InnerLeadOutArcLength.ToString(CultureInfo.CurrentCulture);
+            rbtnDefaultOuterLeadInLine.IsChecked = !standard.IsOuterLeadInAsArcSelected;
+            rbtnDefaultOuterLeadInArc.IsChecked = standard.IsOuterLeadInAsArcSelected;
+            rbtnDefaultOuterLeadOutLine.IsChecked = !standard.IsOuterLeadOutAsArcSelected;
+            rbtnDefaultOuterLeadOutArc.IsChecked = standard.IsOuterLeadOutAsArcSelected;
+            rbtnDefaultInnerLeadInLine.IsChecked = !standard.IsInnerLeadInAsArcSelected;
+            rbtnDefaultInnerLeadInArc.IsChecked = standard.IsInnerLeadInAsArcSelected;
+            rbtnDefaultInnerLeadOutLine.IsChecked = !standard.IsInnerLeadOutAsArcSelected;
+            rbtnDefaultInnerLeadOutArc.IsChecked = standard.IsInnerLeadOutAsArcSelected;
+            rbtnAlterOuterLeadInLine.IsChecked = !alternative.IsOuterLeadInAsArcSelected;
+            rbtnAlterOuterLeadInArc.IsChecked = alternative.IsOuterLeadInAsArcSelected;
+            rbtnAlterOuterLeadOutLine.IsChecked = !alternative.IsOuterLeadOutAsArcSelected;
+            rbtnAlterOuterLeadOutArc.IsChecked = alternative.IsOuterLeadOutAsArcSelected;
+            rbtnAlterInnerLeadInLine.IsChecked = !alternative.IsInnerLeadInAsArcSelected;
+            rbtnAlterInnerLeadInArc.IsChecked = alternative.IsInnerLeadInAsArcSelected;
+            rbtnAlterInnerLeadOutLine.IsChecked = !alternative.IsInnerLeadOutAsArcSelected;
+            rbtnAlterInnerLeadOutArc.IsChecked = alternative.IsInnerLeadOutAsArcSelected;
         }
 
-        private void Method2()
+        private void UpdateLeadSettings(LeadSettings standard, LeadSettings alternative)
         {
-            DefaultLeadSettings.OuterLeadInAngle = Convert.ToDouble(txtDefaultOuterLeadInLineAngle.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.OuterLeadInLength = Convert.ToDouble(txtDefaultOuterLeadInLineLength.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.OuterLeadInArcRadius = Convert.ToDouble(txtDefaultOuterLeadInArcRadius.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.OuterLeadInArcLength = Convert.ToDouble(txtDefaultOuterLeadInArcLength.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.OuterLeadOutAngle = Convert.ToDouble(txtDefaultOuterLeadOutLineAngle.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.OuterLeadOutLength = Convert.ToDouble(txtDefaultOuterLeadOutLineLength.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.OuterLeadOutArcRadius = Convert.ToDouble(txtDefaultOuterLeadOutArcRadius.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.OuterLeadOutArcLength = Convert.ToDouble(txtDefaultOuterLeadOutArcLength.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.InnerLeadInAngle = Convert.ToDouble(txtDefaultInnerLeadInLineAngle.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.InnerLeadInLength = Convert.ToDouble(txtDefaultInnerLeadInLineLength.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.InnerLeadInArcRadius = Convert.ToDouble(txtDefaultInnerLeadInArcRadius.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.InnerLeadInArcLength = Convert.ToDouble(txtDefaultInnerLeadInArcLength.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.InnerLeadOutAngle = Convert.ToDouble(txtDefaultInnerLeadOutLineAngle.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.InnerLeadOutLength = Convert.ToDouble(txtDefaultInnerLeadOutLineLength.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.InnerLeadOutArcRadius = Convert.ToDouble(txtDefaultInnerLeadOutArcRadius.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.InnerLeadOutArcLength = Convert.ToDouble(txtDefaultInnerLeadOutArcLength.Text, CultureInfo.CurrentCulture);
-            DefaultLeadSettings.IsInnerLeadInAsArcSelected = rbtnDefaultInnerLeadInArc.IsChecked == true;
-            DefaultLeadSettings.IsInnerLeadOutAsArcSelected = rbtnDefaultInnerLeadOutArc.IsChecked == true;
-            DefaultLeadSettings.IsOuterLeadInAsArcSelected = rbtnDefaultOuterLeadInArc.IsChecked == true;
-            DefaultLeadSettings.IsOuterLeadOutAsArcSelected = rbtnDefaultOuterLeadOutArc.IsChecked == true;
-            AlternativeLeadSettings.OuterLeadInAngle = Convert.ToDouble(txtAlterOuterLeadInLineAngle.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.OuterLeadInLength = Convert.ToDouble(txtAlterOuterLeadInLineLength.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.OuterLeadInArcRadius = Convert.ToDouble(txtAlterOuterLeadInArcRadius.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.OuterLeadInArcLength = Convert.ToDouble(txtAlterOuterLeadInArcLength.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.OuterLeadOutAngle = Convert.ToDouble(txtAlterOuterLeadOutLineAngle.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.OuterLeadOutLength = Convert.ToDouble(txtAlterOuterLeadOutLineLength.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.OuterLeadOutArcRadius = Convert.ToDouble(txtAlterOuterLeadOutArcRadius.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.OuterLeadOutArcLength = Convert.ToDouble(txtAlterOuterLeadOutArcLength.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.InnerLeadInAngle = Convert.ToDouble(txtAlterInnerLeadInLineAngle.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.InnerLeadInLength = Convert.ToDouble(txtAlterInnerLeadInLineLength.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.InnerLeadInArcRadius = Convert.ToDouble(txtAlterInnerLeadInArcRadius.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.InnerLeadInArcLength = Convert.ToDouble(txtAlterInnerLeadInArcLength.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.InnerLeadOutAngle = Convert.ToDouble(txtAlterInnerLeadOutLineAngle.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.InnerLeadOutLength = Convert.ToDouble(txtAlterInnerLeadOutLineLength.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.InnerLeadOutArcRadius = Convert.ToDouble(txtAlterInnerLeadOutArcRadius.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.InnerLeadOutArcLength = Convert.ToDouble(txtAlterInnerLeadOutArcLength.Text, CultureInfo.CurrentCulture);
-            AlternativeLeadSettings.IsInnerLeadInAsArcSelected = rbtnAlterInnerLeadInArc.IsChecked == true;
-            AlternativeLeadSettings.IsInnerLeadOutAsArcSelected = rbtnAlterInnerLeadOutArc.IsChecked == true;
-            AlternativeLeadSettings.IsOuterLeadInAsArcSelected = rbtnAlterOuterLeadInArc.IsChecked == true;
-            AlternativeLeadSettings.IsOuterLeadOutAsArcSelected = rbtnAlterOuterLeadOutArc.IsChecked == true;
-        }
-
-        private void Method4()
-        {
-            materialLeadSettingsRow_0.OuterLeadInLineAngle = ParseRequiredNumber(txtDefaultOuterLeadInLineAngle);
-            materialLeadSettingsRow_0.OuterLeadInLineLength = ParseRequiredNumber(txtDefaultOuterLeadInLineLength);
-            materialLeadSettingsRow_0.OuterLeadInArcRadius = ParseRequiredNumber(txtDefaultOuterLeadInArcRadius);
-            materialLeadSettingsRow_0.OuterLeadInArcLength = ParseRequiredNumber(txtDefaultOuterLeadInArcLength);
-            materialLeadSettingsRow_0.OuterLeadOutLineAngle = ParseRequiredNumber(txtDefaultOuterLeadOutLineAngle);
-            materialLeadSettingsRow_0.OuterLeadOutLineLength = ParseRequiredNumber(txtDefaultOuterLeadOutLineLength);
-            materialLeadSettingsRow_0.OuterLeadOutArcRadius = ParseRequiredNumber(txtDefaultOuterLeadOutArcRadius);
-            materialLeadSettingsRow_0.OuterLeadOutArcLength = ParseRequiredNumber(txtDefaultOuterLeadOutArcLength);
-            materialLeadSettingsRow_0.InnerLeadInLineAngle = ParseRequiredNumber(txtDefaultInnerLeadInLineAngle);
-            materialLeadSettingsRow_0.InnerLeadInLineLength = ParseRequiredNumber(txtDefaultInnerLeadInLineLength);
-            materialLeadSettingsRow_0.InnerLeadInArcRadius = ParseRequiredNumber(txtDefaultInnerLeadInArcRadius);
-            materialLeadSettingsRow_0.InnerLeadInArcLength = ParseRequiredNumber(txtDefaultInnerLeadInArcLength);
-            materialLeadSettingsRow_0.InnerLeadOutLineAngle = ParseRequiredNumber(txtDefaultInnerLeadOutLineAngle);
-            materialLeadSettingsRow_0.InnerLeadOutLineLength = ParseRequiredNumber(txtDefaultInnerLeadOutLineLength);
-            materialLeadSettingsRow_0.InnerLeadOutArcRadius = ParseRequiredNumber(txtDefaultInnerLeadOutArcRadius);
-            materialLeadSettingsRow_0.InnerLeadOutArcLength = ParseRequiredNumber(txtDefaultInnerLeadOutArcLength);
-            if (materialLeadSettingsRow_0.MaterialThicknessId == -1L)
-            {
-                materialLeadSettingsRow_0.MaterialThicknessId = MaterialThicknessId;
-                if (materialLeadSettingsRow_0.MaterialThicknessId == -1L)
-                {
-                    return;
-                }
-                MaterialLeadSettingsDataProvider.InsertMaterialLeadSettingsRow(materialLeadSettingsRow_0);
-            }
-            else
-            {
-                MaterialLeadSettingsDataProvider.Update();
-            }
-            materialAlternativeLeadSettingsRow_0.OuterLeadInLineAngle = ParseRequiredNumber(txtAlterOuterLeadInLineAngle);
-            materialAlternativeLeadSettingsRow_0.OuterLeadInLineLength = ParseRequiredNumber(txtAlterOuterLeadInLineLength);
-            materialAlternativeLeadSettingsRow_0.OuterLeadInArcRadius = ParseRequiredNumber(txtAlterOuterLeadInArcRadius);
-            materialAlternativeLeadSettingsRow_0.OuterLeadInArcLength = ParseRequiredNumber(txtAlterOuterLeadInArcLength);
-            materialAlternativeLeadSettingsRow_0.OuterLeadOutLineAngle = ParseRequiredNumber(txtAlterOuterLeadOutLineAngle);
-            materialAlternativeLeadSettingsRow_0.OuterLeadOutLineLength = ParseRequiredNumber(txtAlterOuterLeadOutLineLength);
-            materialAlternativeLeadSettingsRow_0.OuterLeadOutArcRadius = ParseRequiredNumber(txtAlterOuterLeadOutArcRadius);
-            materialAlternativeLeadSettingsRow_0.OuterLeadOutArcLength = ParseRequiredNumber(txtAlterOuterLeadOutArcLength);
-            materialAlternativeLeadSettingsRow_0.InnerLeadInLineAngle = ParseRequiredNumber(txtAlterInnerLeadInLineAngle);
-            materialAlternativeLeadSettingsRow_0.InnerLeadInLineLength = ParseRequiredNumber(txtAlterInnerLeadInLineLength);
-            materialAlternativeLeadSettingsRow_0.InnerLeadInArcRadius = ParseRequiredNumber(txtAlterInnerLeadInArcRadius);
-            materialAlternativeLeadSettingsRow_0.InnerLeadInArcLength = ParseRequiredNumber(txtAlterInnerLeadInArcLength);
-            materialAlternativeLeadSettingsRow_0.InnerLeadOutLineAngle = ParseRequiredNumber(txtAlterInnerLeadOutLineAngle);
-            materialAlternativeLeadSettingsRow_0.InnerLeadOutLineLength = ParseRequiredNumber(txtAlterInnerLeadOutLineLength);
-            materialAlternativeLeadSettingsRow_0.InnerLeadOutArcRadius = ParseRequiredNumber(txtAlterInnerLeadOutArcRadius);
-            materialAlternativeLeadSettingsRow_0.InnerLeadOutArcLength = ParseRequiredNumber(txtAlterInnerLeadOutArcLength);
-            if (materialAlternativeLeadSettingsRow_0.MaterialThicknessId == -1L)
-            {
-                materialAlternativeLeadSettingsRow_0.MaterialThicknessId = MaterialThicknessId;
-                MaterialAlternativeLeadSettingsDataProvider.InsertMaterialAlternativeLeadSettingsRow(materialAlternativeLeadSettingsRow_0);
-            }
-            else
-            {
-                MaterialAlternativeLeadSettingsDataProvider.Update();
-            }
+            standard.OuterLeadInAngle = Convert.ToDouble(txtDefaultOuterLeadInLineAngle.Text, CultureInfo.CurrentCulture);
+            standard.OuterLeadInLength = Convert.ToDouble(txtDefaultOuterLeadInLineLength.Text, CultureInfo.CurrentCulture);
+            standard.OuterLeadInArcRadius = Convert.ToDouble(txtDefaultOuterLeadInArcRadius.Text, CultureInfo.CurrentCulture);
+            standard.OuterLeadInArcLength = Convert.ToDouble(txtDefaultOuterLeadInArcLength.Text, CultureInfo.CurrentCulture);
+            standard.OuterLeadOutAngle = Convert.ToDouble(txtDefaultOuterLeadOutLineAngle.Text, CultureInfo.CurrentCulture);
+            standard.OuterLeadOutLength = Convert.ToDouble(txtDefaultOuterLeadOutLineLength.Text, CultureInfo.CurrentCulture);
+            standard.OuterLeadOutArcRadius = Convert.ToDouble(txtDefaultOuterLeadOutArcRadius.Text, CultureInfo.CurrentCulture);
+            standard.OuterLeadOutArcLength = Convert.ToDouble(txtDefaultOuterLeadOutArcLength.Text, CultureInfo.CurrentCulture);
+            standard.InnerLeadInAngle = Convert.ToDouble(txtDefaultInnerLeadInLineAngle.Text, CultureInfo.CurrentCulture);
+            standard.InnerLeadInLength = Convert.ToDouble(txtDefaultInnerLeadInLineLength.Text, CultureInfo.CurrentCulture);
+            standard.InnerLeadInArcRadius = Convert.ToDouble(txtDefaultInnerLeadInArcRadius.Text, CultureInfo.CurrentCulture);
+            standard.InnerLeadInArcLength = Convert.ToDouble(txtDefaultInnerLeadInArcLength.Text, CultureInfo.CurrentCulture);
+            standard.InnerLeadOutAngle = Convert.ToDouble(txtDefaultInnerLeadOutLineAngle.Text, CultureInfo.CurrentCulture);
+            standard.InnerLeadOutLength = Convert.ToDouble(txtDefaultInnerLeadOutLineLength.Text, CultureInfo.CurrentCulture);
+            standard.InnerLeadOutArcRadius = Convert.ToDouble(txtDefaultInnerLeadOutArcRadius.Text, CultureInfo.CurrentCulture);
+            standard.InnerLeadOutArcLength = Convert.ToDouble(txtDefaultInnerLeadOutArcLength.Text, CultureInfo.CurrentCulture);
+            standard.IsInnerLeadInAsArcSelected = rbtnDefaultInnerLeadInArc.IsChecked == true;
+            standard.IsInnerLeadOutAsArcSelected = rbtnDefaultInnerLeadOutArc.IsChecked == true;
+            standard.IsOuterLeadInAsArcSelected = rbtnDefaultOuterLeadInArc.IsChecked == true;
+            standard.IsOuterLeadOutAsArcSelected = rbtnDefaultOuterLeadOutArc.IsChecked == true;
+            alternative.OuterLeadInAngle = Convert.ToDouble(txtAlterOuterLeadInLineAngle.Text, CultureInfo.CurrentCulture);
+            alternative.OuterLeadInLength = Convert.ToDouble(txtAlterOuterLeadInLineLength.Text, CultureInfo.CurrentCulture);
+            alternative.OuterLeadInArcRadius = Convert.ToDouble(txtAlterOuterLeadInArcRadius.Text, CultureInfo.CurrentCulture);
+            alternative.OuterLeadInArcLength = Convert.ToDouble(txtAlterOuterLeadInArcLength.Text, CultureInfo.CurrentCulture);
+            alternative.OuterLeadOutAngle = Convert.ToDouble(txtAlterOuterLeadOutLineAngle.Text, CultureInfo.CurrentCulture);
+            alternative.OuterLeadOutLength = Convert.ToDouble(txtAlterOuterLeadOutLineLength.Text, CultureInfo.CurrentCulture);
+            alternative.OuterLeadOutArcRadius = Convert.ToDouble(txtAlterOuterLeadOutArcRadius.Text, CultureInfo.CurrentCulture);
+            alternative.OuterLeadOutArcLength = Convert.ToDouble(txtAlterOuterLeadOutArcLength.Text, CultureInfo.CurrentCulture);
+            alternative.InnerLeadInAngle = Convert.ToDouble(txtAlterInnerLeadInLineAngle.Text, CultureInfo.CurrentCulture);
+            alternative.InnerLeadInLength = Convert.ToDouble(txtAlterInnerLeadInLineLength.Text, CultureInfo.CurrentCulture);
+            alternative.InnerLeadInArcRadius = Convert.ToDouble(txtAlterInnerLeadInArcRadius.Text, CultureInfo.CurrentCulture);
+            alternative.InnerLeadInArcLength = Convert.ToDouble(txtAlterInnerLeadInArcLength.Text, CultureInfo.CurrentCulture);
+            alternative.InnerLeadOutAngle = Convert.ToDouble(txtAlterInnerLeadOutLineAngle.Text, CultureInfo.CurrentCulture);
+            alternative.InnerLeadOutLength = Convert.ToDouble(txtAlterInnerLeadOutLineLength.Text, CultureInfo.CurrentCulture);
+            alternative.InnerLeadOutArcRadius = Convert.ToDouble(txtAlterInnerLeadOutArcRadius.Text, CultureInfo.CurrentCulture);
+            alternative.InnerLeadOutArcLength = Convert.ToDouble(txtAlterInnerLeadOutArcLength.Text, CultureInfo.CurrentCulture);
+            alternative.IsInnerLeadInAsArcSelected = rbtnAlterInnerLeadInArc.IsChecked == true;
+            alternative.IsInnerLeadOutAsArcSelected = rbtnAlterInnerLeadOutArc.IsChecked == true;
+            alternative.IsOuterLeadInAsArcSelected = rbtnAlterOuterLeadInArc.IsChecked == true;
+            alternative.IsOuterLeadOutAsArcSelected = rbtnAlterOuterLeadOutArc.IsChecked == true;
         }
 
         private static double ParseRequiredNumber(TextBox input)
@@ -457,7 +401,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             if (MaterialThicknessId >= 0)
             {
                 DataSet machineDetailsByMaterialThicknessId = MaterialThickness.GetMachineDetailsByMaterialThicknessId(MaterialThicknessId);
-                if (machineDetailsByMaterialThicknessId != null && machineDetailsByMaterialThicknessId != null && machineDetailsByMaterialThicknessId.Tables.Count > 0 && machineDetailsByMaterialThicknessId.Tables[0].Rows.Count > 0)
+                if (machineDetailsByMaterialThicknessId != null && machineDetailsByMaterialThicknessId.Tables.Count > 0 && machineDetailsByMaterialThicknessId.Tables[0].Rows.Count > 0)
                 {
                     DataRow dataRow = machineDetailsByMaterialThicknessId.Tables[0].Rows[0];
                     if (dataRow != null && dataRow.ItemArray.Length > 0)

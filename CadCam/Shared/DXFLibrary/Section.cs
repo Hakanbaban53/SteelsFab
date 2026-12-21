@@ -1,7 +1,6 @@
 using System.Diagnostics;
-using SteelsCAM.CadCam;
 
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Section : Element
     {
@@ -14,9 +13,7 @@ namespace DXFLibrary
         {
             data_0 = new Data(0, CommonEnums.eDXFSections.SECTION.ToString());
             data_1 = new Data(0, CommonEnums.eDXFSections.ENDSEC.ToString());
-            data = [];
-            elements = [];
-            _ = data.Add(new Data(2, string2));
+            _ = GroupValues.Add(new Data(2, string2));
         }
 
         public Section(string string2, bool bool0)
@@ -24,7 +21,7 @@ namespace DXFLibrary
         {
         }
 
-        public static Element ReadSection(Reader reader0)
+        public static Element? ReadSection(Reader reader0)
         {
             System.ArgumentNullException.ThrowIfNull(reader0);
             if (reader0.IsElementNumberOnCurrentLine(CommonEnums.eDXFSections.SECTION))
@@ -75,7 +72,7 @@ namespace DXFLibrary
             }
             if (Debugger.IsAttached)
             {
-                Debug.WriteLine(reader0.NextLineString + " section is not implemented");
+                Debug.WriteLine(reader0.ReadNextLine() + " section is not implemented");
             }
             return null;
         }

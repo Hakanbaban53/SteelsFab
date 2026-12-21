@@ -149,7 +149,7 @@ namespace SteelsCAM.CadCam
         }
 
         public Arc3Parameter(Arc3Parameter parameter)
-            : this(parameter.mType, parameter.P1, parameter.P2, parameter.P3)
+            : this((parameter ?? throw new ArgumentNullException(nameof(parameter))).mType, parameter.P1, parameter.P2, parameter.P3)
         {
         }
 
@@ -239,6 +239,8 @@ namespace SteelsCAM.CadCam
                     case 3:
                         mP2 = point;
                         break;
+                    default:
+                        break;
                 }
             }
             else
@@ -254,6 +256,8 @@ namespace SteelsCAM.CadCam
                     case 2:
                     case 3:
                         mP3 = point;
+                        break;
+                    default:
                         break;
                 }
             }

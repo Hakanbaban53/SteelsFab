@@ -31,12 +31,12 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             base.OnClosing(e);
         }
 
-        private void btnOk_Click(object sender, RoutedEventArgs e)
+        private void OnOkClick(object sender, RoutedEventArgs e)
         {
             Close();
         }
 
-        private void rbtnFewPiercing_Checked(object sender, RoutedEventArgs e)
+        private void OnFewPiercingChecked(object sender, RoutedEventArgs e)
         {
             if (sender is RadioButton { IsChecked: true })
             {
@@ -44,7 +44,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void rbtnOnePiercing_Checked(object sender, RoutedEventArgs e)
+        private void OnOnePiercingChecked(object sender, RoutedEventArgs e)
         {
             if (sender is RadioButton { IsChecked: true })
             {

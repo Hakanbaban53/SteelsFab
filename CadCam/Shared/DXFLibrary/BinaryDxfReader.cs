@@ -35,7 +35,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
             reader = new BinaryReader(input, encoding, leaveOpen);
         }
 
-        public override string ReadLine()
+        public override string? ReadLine()
         {
             if (finished)
             {
@@ -118,7 +118,7 @@ namespace SteelsCAM.CadCam.Shared.DXFLibrary
 
         private static InvalidDataException ReadError(long position, Exception? inner = null)
         {
-            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.Get("DxfImport.InvalidBinary"), position), inner);
+            return new(string.Format(CultureInfo.CurrentCulture, LocalizedText.GetRequired("DxfImport.InvalidBinary"), position), inner);
         }
 
         protected override void Dispose(bool disposing)

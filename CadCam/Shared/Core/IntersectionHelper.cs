@@ -14,13 +14,10 @@ namespace SteelsCAM.CadCam
             Parallel
         }
 
-        private enum Enum24
-        {
-
-        }
-
         public static CollisionStatus CheckIntersection(IReadOnlyList<IDrawObject> list0, IReadOnlyList<IDrawObject> list1)
         {
+            ArgumentNullException.ThrowIfNull(list0);
+            ArgumentNullException.ThrowIfNull(list1);
             List<IDrawObject> list = [.. list0];
             List<IDrawObject> list2 = [.. list1];
             List<IDrawObject> list3 = [];
@@ -64,14 +61,18 @@ namespace SteelsCAM.CadCam
                     break;
                 }
             }
-            CollisionStatus collisionStatus = new();
             for (int num = 0; num < list3.Count; num++)
             {
                 IDrawObject drawObject = list3[num];
                 for (int num2 = 0; num2 < list4.Count; num2++)
                 {
                     IDrawObject drawObject2 = list4[num2];
-                    collisionStatus = CheckIntersection(drawObject, drawObject2);
+                    CollisionStatus? collisionStatus = CheckIntersection(drawObject, drawObject2);
+                    if (collisionStatus is null)
+                    {
+                        continue;
+                    }
+
                     if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                     {
                         if (CheckObjectsIntersectingOrConnected(drawObject, drawObject2))
@@ -87,22 +88,27 @@ namespace SteelsCAM.CadCam
                         }
                         if ((drawObject.ObjectType != CommonEnums.eShape.Arc && drawObject.ObjectType != CommonEnums.eShape.Curve) || (drawObject2.ObjectType != CommonEnums.eShape.Arc && drawObject2.ObjectType != CommonEnums.eShape.Curve))
                         {
-                            if (drawObject.ObjectType == CommonEnums.eShape.Line && drawObject2.ObjectType == CommonEnums.eShape.Line && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
+                            if (drawObject is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter firstLine }
+                                && drawObject2 is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter secondLine }
+                                && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.CommonCutConsider && drawObject2.OperationMode.Mode != CommonEnums.eOperationMode.CommoncutIgnore)
                             {
-                                CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter);
+                                CommonEnums.LineOverLapType lineOverLapType = LineHelper.IsLinesOverlapping(firstLine, secondLine);
                                 if (lineOverLapType != CommonEnums.LineOverLapType.NoOverlap)
                                 {
-                                    return collisionStatus = new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection);
+                                    return new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection);
                                 }
                             }
                         }
                         else
                         {
-                            CurveTool? curveTool = (drawObject.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject as ArcTool) : (drawObject.Clone() as CurveTool);
-                            CurveTool? curveTool2 = (drawObject2.ObjectType == CommonEnums.eShape.Arc) ? ArcHelper.ConvertArcToCurve(drawObject2 as ArcTool) : (drawObject2.Clone() as CurveTool);
-                            if (ArcHelper.IsPointOnCurve(curveTool.CurveParam, curveTool2.CurveParam.ArcCenter) || ArcHelper.IsPointOnCurve(curveTool2.CurveParam, curveTool.CurveParam.ArcCenter))
+                            CurveParameter? firstCurve = drawObject is ArcTool firstArc
+                                ? ArcHelper.ConvertArcToCurve(firstArc).CurveParam : (drawObject.Clone() as CurveTool)?.CurveParam;
+                            CurveParameter? secondCurve = drawObject2 is ArcTool secondArc
+                                ? ArcHelper.ConvertArcToCurve(secondArc).CurveParam : (drawObject2.Clone() as CurveTool)?.CurveParam;
+                            if (firstCurve != null && secondCurve != null
+                                && (ArcHelper.IsPointOnCurve(firstCurve, secondCurve.ArcCenter) || ArcHelper.IsPointOnCurve(secondCurve, firstCurve.ArcCenter)))
                             {
-                                return collisionStatus = new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection);
+                                return new CollisionStatus(CollisionStatus.IntersectionStatus.Intersection);
                             }
                         }
                     }
@@ -111,176 +117,73 @@ namespace SteelsCAM.CadCam
             return new CollisionStatus();
         }
 
-        public static CollisionStatus CheckIntersection(IDrawObject idrawObject0, IDrawObject idrawObject1)
+        public static CollisionStatus? CheckIntersection(IDrawObject? idrawObject0, IDrawObject? idrawObject1)
         {
-            CollisionStatus? result = null;
-            IDrawObject drawObject = idrawObject0 is not ArcTool ? idrawObject0 : ArcHelper.ConvertArcToCurve(idrawObject0 as ArcTool);
-            IDrawObject drawObject2 = idrawObject1 is not ArcTool ? idrawObject1 : ArcHelper.ConvertArcToCurve(idrawObject1 as ArcTool);
-            if (drawObject is LineTool && drawObject2 is LineTool)
+            IDrawObject? first = idrawObject0 is ArcTool firstArc ? ArcHelper.ConvertArcToCurve(firstArc) : idrawObject0;
+            IDrawObject? second = idrawObject1 is ArcTool secondArc ? ArcHelper.ConvertArcToCurve(secondArc) : idrawObject1;
+            double tolerance = CommonConstants.IntersectionTestTolerance;
+            return (first, second) switch
             {
-                result = LineLineIntersection(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as LineParameter, CommonConstants.LineIntersectionTolerance);
-            }
-            else if (drawObject is LineTool && drawObject2 is CurveTool)
-            {
-                result = LineCurveIntersection(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as CurveParameter, CommonConstants.IntersectionTestTolerance);
-            }
-            else if (drawObject is LineTool && drawObject2 is CircleTool)
-            {
-                result = LineCircleIntersection(drawObject.ShapeParam as LineParameter, drawObject2.ShapeParam as CircleParameter, CommonConstants.IntersectionTestTolerance);
-            }
-            else if (drawObject is LineTool && drawObject2 is EllipseTool)
-            {
-                IntersectionResultData intersectionResultData = LineEllipseIntersection(drawObject as LineTool, drawObject2 as EllipseTool, bool0: true);
-                result = intersectionResultData.CollisionStatus;
-            }
-            else if (drawObject is CurveTool && drawObject2 is LineTool)
-            {
-                result = CurveLineIntersection(drawObject.ShapeParam as CurveParameter, drawObject2.ShapeParam as LineParameter, CommonConstants.IntersectionTestTolerance);
-            }
-            else if (drawObject is CurveTool && drawObject2 is CurveTool)
-            {
-                result = CurveCurveIntersection(drawObject.ShapeParam as CurveParameter, drawObject2.ShapeParam as CurveParameter, CommonConstants.IntersectionTestTolerance);
-            }
-            else if (drawObject is CurveTool && drawObject2 is CircleTool)
-            {
-                result = CurveCircleIntersection(drawObject.ShapeParam as CurveParameter, drawObject2.ShapeParam as CircleParameter, CommonConstants.IntersectionTestTolerance);
-            }
-            else if (drawObject is CircleTool && drawObject2 is LineTool)
-            {
-                result = CircleLineIntersection(drawObject.ShapeParam as CircleParameter, drawObject2.ShapeParam as LineParameter, CommonConstants.IntersectionTestTolerance);
-            }
-            else if (drawObject is CircleTool && drawObject2 is CurveTool)
-            {
-                result = CircleCurveIntersection(drawObject.ShapeParam as CircleParameter, drawObject2.ShapeParam as CurveParameter, CommonConstants.IntersectionTestTolerance);
-            }
-            else if (drawObject is CircleTool && drawObject2 is CircleTool)
-            {
-                result = CircleCircleIntersection(drawObject.ShapeParam as CircleParameter, drawObject2.ShapeParam as CircleParameter, CommonConstants.IntersectionTestTolerance);
-            }
-            else if (drawObject is EllipseTool && drawObject2 is LineTool)
-            {
-                IntersectionResultData intersectionResultData2 = LineEllipseIntersection(drawObject2 as LineTool, drawObject as EllipseTool, bool0: true);
-                result = intersectionResultData2.CollisionStatus;
-            }
-            return result;
+                (LineTool line, LineTool other) => LineLineIntersection(line.LineParam, other.LineParam, CommonConstants.LineIntersectionTolerance),
+                (LineTool line, CurveTool curve) => LineCurveIntersection(line.LineParam, curve.CurveParam, tolerance),
+                (LineTool line, CircleTool circle) => LineCircleIntersection(line.LineParam, circle.CircleParam, tolerance),
+                (LineTool line, EllipseTool ellipse) => LineEllipseIntersection(line, ellipse, bool0: true).CollisionStatus,
+                (CurveTool curve, LineTool line) => CurveLineIntersection(curve.CurveParam, line.LineParam, tolerance),
+                (CurveTool curve, CurveTool other) => CurveCurveIntersection(curve.CurveParam, other.CurveParam, tolerance),
+                (CurveTool curve, CircleTool circle) => CurveCircleIntersection(curve.CurveParam, circle.CircleParam, tolerance),
+                (CircleTool circle, LineTool line) => CircleLineIntersection(circle.CircleParam, line.LineParam, tolerance),
+                (CircleTool circle, CurveTool curve) => CircleCurveIntersection(circle.CircleParam, curve.CurveParam, tolerance),
+                (CircleTool circle, CircleTool other) => CircleCircleIntersection(circle.CircleParam, other.CircleParam, tolerance),
+                (EllipseTool ellipse, LineTool line) => LineEllipseIntersection(line, ellipse, bool0: true).CollisionStatus,
+                _ => null
+            };
         }
 
-        public static CollisionStatus QuickCheckIntersectionOnly(IDrawObject idrawObject0, IDrawObject idrawObject1, double double0)
+        public static CollisionStatus? QuickCheckIntersectionOnly(IDrawObject? idrawObject0, IDrawObject? idrawObject1, double double0)
         {
-            CollisionStatus? result = null;
-            if (idrawObject0 is LineTool && idrawObject1 is LineTool)
+            return (idrawObject0, idrawObject1) switch
             {
-                result = QuickLineLineIntersectionOnly(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as LineParameter, double0);
-            }
-            else if (idrawObject0 is LineTool && idrawObject1 is CurveTool)
-            {
-                result = QuickLineCurveIntersection(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as CurveParameter, double0);
-            }
-            else if (idrawObject0 is LineTool && idrawObject1 is CircleTool)
-            {
-                result = QuickLineCircleIntersectionOnly(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as CircleParameter);
-            }
-            else if (idrawObject0 is LineTool && idrawObject1 is EllipseTool)
-            {
-                result = QuickLineEllipseIntersectionOnly(idrawObject0 as LineTool, idrawObject1 as EllipseTool, bool0: true);
-            }
-            else if (idrawObject0 is LineTool && idrawObject1 is RectangleTool)
-            {
-                result = QuickLineRectangleIntersectionOnly(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as RectangleParameter, double0);
-            }
-            else if (idrawObject0 is RectangleTool && idrawObject1 is LineTool)
-            {
-                result = QuickLineRectangleIntersectionOnly(idrawObject1.ShapeParam as LineParameter, idrawObject0.ShapeParam as RectangleParameter, double0);
-            }
-            else if (idrawObject0 is CurveTool && idrawObject1 is LineTool)
-            {
-                result = QuickCurveLineIntersectionOnly(idrawObject0.ShapeParam as CurveParameter, idrawObject1.ShapeParam as LineParameter, double0);
-            }
-            else if (idrawObject0 is CurveTool && idrawObject1 is CurveTool)
-            {
-                result = QuickCurveCurveIntersectionOnly(idrawObject0.ShapeParam as CurveParameter, idrawObject1.ShapeParam as CurveParameter, double0);
-            }
-            else if (idrawObject0 is CurveTool && idrawObject1 is CircleTool)
-            {
-                result = QuickCurveCircleIntersectionOnly(idrawObject0.ShapeParam as CurveParameter, idrawObject1.ShapeParam as CircleParameter, double0);
-            }
-            else if (idrawObject0 is CircleTool && idrawObject1 is LineTool)
-            {
-                result = QuickCircleLineIntersectionOnly(idrawObject0.ShapeParam as CircleParameter, idrawObject1.ShapeParam as LineParameter);
-            }
-            else if (idrawObject0 is CircleTool && idrawObject1 is CurveTool)
-            {
-                result = QuickCircleCurveIntersectionOnly(idrawObject0.ShapeParam as CircleParameter, idrawObject1.ShapeParam as CurveParameter, double0);
-            }
-            else if (idrawObject0 is CircleTool && idrawObject1 is CircleTool)
-            {
-                result = QuickCircleCircleIntersectionOnly(idrawObject0.ShapeParam as CircleParameter, idrawObject1.ShapeParam as CircleParameter);
-            }
-            else if (idrawObject0 is EllipseTool && idrawObject1 is LineTool)
-            {
-                result = QuickLineEllipseIntersectionOnly(idrawObject1 as LineTool, idrawObject0 as EllipseTool, bool0: true);
-            }
-            return result;
+                (LineTool line, LineTool other) => QuickLineLineIntersectionOnly(line.LineParam, other.LineParam, double0),
+                (LineTool line, CurveTool curve) => QuickLineCurveIntersection(line.LineParam, curve.CurveParam, double0),
+                (LineTool line, CircleTool circle) => QuickLineCircleIntersectionOnly(line.LineParam, circle.CircleParam),
+                (LineTool line, EllipseTool ellipse) => QuickLineEllipseIntersectionOnly(line, ellipse, bool0: true),
+                (LineTool line, RectangleTool rectangle) => QuickLineRectangleIntersectionOnly(line.LineParam, rectangle.RectangleParam, double0),
+                (RectangleTool rectangle, LineTool line) => QuickLineRectangleIntersectionOnly(line.LineParam, rectangle.RectangleParam, double0),
+                (CurveTool curve, LineTool line) => QuickCurveLineIntersectionOnly(curve.CurveParam, line.LineParam, double0),
+                (CurveTool curve, CurveTool other) => QuickCurveCurveIntersectionOnly(curve.CurveParam, other.CurveParam, double0),
+                (CurveTool curve, CircleTool circle) => QuickCurveCircleIntersectionOnly(curve.CurveParam, circle.CircleParam, double0),
+                (CircleTool circle, LineTool line) => QuickCircleLineIntersectionOnly(circle.CircleParam, line.LineParam),
+                (CircleTool circle, CurveTool curve) => QuickCircleCurveIntersectionOnly(circle.CircleParam, curve.CurveParam, double0),
+                (CircleTool circle, CircleTool other) => QuickCircleCircleIntersectionOnly(circle.CircleParam, other.CircleParam),
+                (EllipseTool ellipse, LineTool line) => QuickLineEllipseIntersectionOnly(line, ellipse, bool0: true),
+                _ => null
+            };
         }
 
         public static bool CheckObjectsIntersectingOrConnected(IDrawObject idrawObject0, IDrawObject idrawObject1, double double0 = 0.01)
         {
-            ArgumentNullException.ThrowIfNull(idrawObject0);
-            switch (idrawObject0.ObjectType)
+            return (idrawObject0, idrawObject1) switch
             {
-                case CommonEnums.eShape.Curve:
-                    switch (idrawObject1.ObjectType)
-                    {
-                        case CommonEnums.eShape.Line:
-                            if (LineCurveIntersectionOrConnected(idrawObject1.ShapeParam as LineParameter, idrawObject0.ShapeParam as CurveParameter, double0))
-                            {
-                                return true;
-                            }
-                            break;
-                        case CommonEnums.eShape.Arc:
-                            if (CurveCurveIntersectionOrConnected(idrawObject0.ShapeParam as CurveParameter, (idrawObject1.ShapeParam as ArcParameter).GetCurveParameter(), double0))
-                            {
-                                return true;
-                            }
-                            break;
-                    }
-                    break;
-                case CommonEnums.eShape.Line:
-                    switch (idrawObject1.ObjectType)
-                    {
-                        case CommonEnums.eShape.Line:
-                            if (LineLineIntersectionOrConnected(idrawObject0.ShapeParam as LineParameter, idrawObject1.ShapeParam as LineParameter, double0))
-                            {
-                                return true;
-                            }
-                            break;
-                        case CommonEnums.eShape.Arc:
-                            if (LineCurveIntersectionOrConnected(idrawObject0.ShapeParam as LineParameter, (idrawObject1.ShapeParam as ArcParameter).GetCurveParameter(), double0))
-                            {
-                                return true;
-                            }
-                            break;
-                    }
-                    break;
-                case CommonEnums.eShape.Arc:
-                    switch (idrawObject1.ObjectType)
-                    {
-                        case CommonEnums.eShape.Line:
-                            if (LineCurveIntersectionOrConnected(idrawObject1.ShapeParam as LineParameter, (idrawObject0.ShapeParam as ArcParameter).GetCurveParameter(), double0))
-                            {
-                                return true;
-                            }
-                            break;
-                        case CommonEnums.eShape.Arc:
-                            if (CurveCurveIntersectionOrConnected((idrawObject0.ShapeParam as ArcParameter).GetCurveParameter(), (idrawObject1.ShapeParam as ArcParameter).GetCurveParameter(), double0))
-                            {
-                                return true;
-                            }
-                            break;
-                    }
-                    break;
-            }
-            return false;
+                ({ ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve },
+                    { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }) =>
+                    LineCurveIntersectionOrConnected(line, curve, double0),
+                ({ ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve },
+                    { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc }) =>
+                    CurveCurveIntersectionOrConnected(curve, arc.GetCurveParameter(), double0),
+                ({ ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line },
+                    { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter other }) =>
+                    LineLineIntersectionOrConnected(line, other, double0),
+                ({ ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line },
+                    { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc }) =>
+                    LineCurveIntersectionOrConnected(line, arc.GetCurveParameter(), double0),
+                ({ ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc },
+                    { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }) =>
+                    LineCurveIntersectionOrConnected(line, arc.GetCurveParameter(), double0),
+                ({ ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc },
+                    { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter other }) =>
+                    CurveCurveIntersectionOrConnected(arc.GetCurveParameter(), other.GetCurveParameter(), double0),
+                _ => false
+            };
         }
 
         public static bool LineLineIntersectionOrConnected(LineParameter firstLineParameter, LineParameter secondLineParameter, double connectionTolerance = 0.01)
@@ -1645,6 +1548,8 @@ namespace SteelsCAM.CadCam
 
         public static CollisionStatus LineLineIntersection(LineParameter fixedLine, LineParameter movingLine, double extraDistance)
         {
+            ArgumentNullException.ThrowIfNull(fixedLine);
+            ArgumentNullException.ThrowIfNull(movingLine);
             CollisionStatus collisionStatus = new()
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
@@ -1665,6 +1570,8 @@ namespace SteelsCAM.CadCam
                         collisionStatus2.CollisionRemovalDistanceY = collisionRemovalDistanceY;
                         return collisionStatus2;
                     }
+                    break;
+                default:
                     break;
             }
             collisionStatus2.Intersection = CollisionStatus.IntersectionStatus.Intersection;
@@ -2579,6 +2486,8 @@ namespace SteelsCAM.CadCam
 
         public static double CurveCurveVerticalDistance(CurveParameter fixedCurve, CurveParameter movingCurve)
         {
+            ArgumentNullException.ThrowIfNull(fixedCurve);
+            ArgumentNullException.ThrowIfNull(movingCurve);
             if (CurveParameter.FitInside && !(fixedCurve.Radius <= movingCurve.Radius) && movingCurve.CenterPoint.YWhole <= fixedCurve.CenterPoint.YWhole)
             {
                 double num = fixedCurve.CenterPoint.XWhole - fixedCurve.Radius;
@@ -2735,7 +2644,7 @@ namespace SteelsCAM.CadCam
                 : verticalLineUpperPoint.YWhole - unitPoint_2.YWhole;
         }
 
-        internal static UnitPoint smethod_3(LineTool lineTool_0, CurveTool curveTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
+        internal static UnitPoint ChooseLineCurveIntersection(LineTool lineTool_0, CurveTool curveTool_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0)
         {
             bool flag = LineHelper.IsPointInLine(lineTool_0.LineParam.StartPoint, lineTool_0.LineParam.EndPoint, unitPoint_0, 0.0);
             bool flag3;
@@ -2767,7 +2676,7 @@ namespace SteelsCAM.CadCam
             return result3;
         }
 
-        internal static UnitPoint smethod_4(CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
+        internal static UnitPoint ChooseCurveCurveIntersection(CurveTool curveTool_0, CurveTool curveTool_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1)
         {
             return Smethod5(curveTool_0, curveTool_1, unitPoint_0, unitPoint_1);
         }
@@ -2792,13 +2701,15 @@ namespace SteelsCAM.CadCam
             return num + num3 > num2 + num4 ? unitPoint_1 : unitPoint_0;
         }
 
-        internal static bool smethod_10(IDrawObject idrawObject_0, UnitPoint unitPoint_0, double double_0 = 0.0)
+        internal static bool ContainsPointOnEdge(IDrawObject idrawObject_0, UnitPoint unitPoint_0, double double_0 = 0.0)
         {
-            return idrawObject_0.ObjectType == CommonEnums.eShape.Line
-                ? LineHelper.IsPointInLine((idrawObject_0 as LineTool).LineParam, unitPoint_0, double_0)
-                : idrawObject_0.ObjectType == CommonEnums.eShape.Curve
-                ? ArcHelper.IsPointOnCurve((idrawObject_0 as CurveTool).CurveParam, unitPoint_0, double_0)
-                : idrawObject_0.ObjectType == CommonEnums.eShape.Arc && ArcHelper.IsPointOnArc((idrawObject_0 as ArcTool).ArcParam, unitPoint_0, double_0);
+            return idrawObject_0 switch
+            {
+                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => LineHelper.IsPointInLine(line, unitPoint_0, double_0),
+                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => ArcHelper.IsPointOnCurve(curve, unitPoint_0, double_0),
+                { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc } => ArcHelper.IsPointOnArc(arc, unitPoint_0, double_0),
+                _ => false
+            };
         }
 
         internal static List<UnitPoint>? Smethod11(LineTool lineTool_0, SplineTool splineTool_0)

@@ -312,6 +312,8 @@ namespace SteelsCAM.CadCam.Command
                                 Method2(cAMShapeTool, ibevel_);
                                 CloseShapeCuttingSequence.SetCloseShapeCuttingSequence(cAMShapeTool, CurrentCanvas.ConfigurationSettings.BevelSetting.BevelCuttingSequence);
                                 break;
+                            default:
+                                break;
                         }
                         BevelOffset.CurrentCanvas ??= CurrentCanvas;
                         _ = BevelOffset.ApplyBevelOffset(cAMShapeTool, bool3: true, bool4: true);
@@ -347,6 +349,8 @@ namespace SteelsCAM.CadCam.Command
                         wpfcamCanvas_0.DataModel.RemoveSelectedObjects();
                         break;
                     case 1:
+                        break;
+                    default:
                         break;
                 }
             }

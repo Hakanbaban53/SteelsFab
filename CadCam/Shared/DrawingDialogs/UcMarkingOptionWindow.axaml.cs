@@ -53,7 +53,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Complete(OperationType.Revert);
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Close();
         }

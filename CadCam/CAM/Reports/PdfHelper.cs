@@ -372,23 +372,7 @@ namespace SteelsCAM.CadCam
                     string path2 = Path.Combine(directoryName, $"{fileNameWithoutExtension}{pdfExportSettings0.SymbolBetweenFileNameAndNumber}BevelSummary.pdf");
                     pdfDocumentRenderer6.PdfDocument.Save(path2);
                 }
-                try
-                {
-                    for (int num3 = 0; num3 < nestingReport0.Content.Count; num3++)
-                    {
-                        File.Delete(nestingReport0.Content[num3].Nesting);
-                        nestingReport0.Content.ForEach(nestingReportSheet_0 =>
-                        {
-                            nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
-                        });
-                        Utils.DeleteFiles(nestingReport0.Content[num3].BarcodeImgFilePaths);
-                        nestingReport0.Content[num3].BarcodeImgFilePaths = null;
-                    }
-                }
-                catch (Exception exception_)
-                {
-                    ExceptionHelper.LogError(exception_);
-                }
+                nestingReport0.DeletePreviewFiles(includeSheetImage: true);
             }
             catch (IOException)
             {
@@ -449,23 +433,7 @@ namespace SteelsCAM.CadCam
                 PdfDocumentRenderer pdfDocumentRenderer2 = pdfDocumentRenderer;
                 pdfDocumentRenderer2.RenderDocument();
                 pdfDocumentRenderer2.PdfDocument.Save(string5);
-                try
-                {
-                    for (int j = 0; j < nestingReport0.Content.Count; j++)
-                    {
-                        File.Delete(nestingReport0.Content[j].Nesting);
-                        nestingReport0.Content.ForEach(nestingReportSheet_0 =>
-                        {
-                            nestingReportSheet_0.ShapesImgFilePaths.ForEach(File.Delete);
-                        });
-                        Utils.DeleteFiles(nestingReport0.Content[j].BarcodeImgFilePaths);
-                        nestingReport0.Content[j].BarcodeImgFilePaths = null;
-                    }
-                }
-                catch (Exception exception_)
-                {
-                    ExceptionHelper.LogError(exception_);
-                }
+                nestingReport0.DeletePreviewFiles(includeSheetImage: true);
             }
             catch (IOException)
             {
@@ -846,7 +814,7 @@ namespace SteelsCAM.CadCam
             Smethod21(Smethod14("PART_NOTE_1"), row18.Cells[9], Colors.Black, color_1, bool_0: true);
             if (pdfExportSettings_0.ShowPartBarcodeCode)
             {
-                nestingReportSheet_0.BarcodeImgFilePaths = [];
+                nestingReportSheet_0.BarcodeImgFilePaths.Clear();
             }
             for (int i = 0; i < nestingReportSheet_0.Parts.Count; i++)
             {
@@ -1042,7 +1010,7 @@ namespace SteelsCAM.CadCam
                 {
                     continue;
                 }
-                List<PartInfo> bevelSummary = nestingReportSheet.BevelSummary;
+                IReadOnlyList<PartInfo> bevelSummary = nestingReportSheet.BevelSummary;
                 for (int j = 0; j < bevelSummary.Count; j++)
                 {
                     if (bevelSummary[j].BevelParts.IsNullOrEmpty())
@@ -1448,10 +1416,6 @@ namespace SteelsCAM.CadCam
                         string text3 = Path.Combine(ApplicationPaths.TempPreviewImagesDirectory, Guid.NewGuid() + ".bmp");
                         BarcodeHelper.GenerateBarcode((partSummary2.PartName.Length > 15) ? partSummary2.PartName[..15] : partSummary2.PartName, text3);
                         Smethod26(text3, 18, row22.Cells[5]);
-                        if (nestingReport_0.Content[0].BarcodeImgFilePaths == null)
-                        {
-                            nestingReport_0.Content[0].BarcodeImgFilePaths = [];
-                        }
                         nestingReport_0.Content[0].BarcodeImgFilePaths.Add(text3);
                     }
                     Smethod17(partSummary2.Page, row21.Cells[0]);

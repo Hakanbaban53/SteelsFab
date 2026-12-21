@@ -63,9 +63,9 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 foreach (IDrawObject item2 in list)
                 {
-                    if (item2 is CAMShapeTool)
+                    if (item2 is CAMShapeTool cAMShape)
                     {
-                        wPFCamCanvas.ToolPath.MoveLeadPoint(item2 as CAMShapeTool, unitPoint_0);
+                        wPFCamCanvas.ToolPath.MoveLeadPoint(cAMShape, unitPoint_0);
                     }
                 }
             }

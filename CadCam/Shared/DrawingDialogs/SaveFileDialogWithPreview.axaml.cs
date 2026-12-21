@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 ? CommonEnums.FileExtension.CCA : CommonEnums.FileExtension.DXF;
         }
 
-        private void cmbFileTypes_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void OnFileTypesSelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (cmbFileTypes.SelectedItem is not KeyValuePair<CommonEnums.FileExtension, string> item)
             {
@@ -352,7 +352,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnSave_Click(object sender, RoutedEventArgs e)
+        private void OnSaveClick(object sender, RoutedEventArgs e)
         {
             string fileName = FileName.Trim();
             if (fileName.Length == 0)
@@ -460,7 +460,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        private void OnCancelClick(object sender, RoutedEventArgs e)
         {
             Close();
         }

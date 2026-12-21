@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using SteelsCAM.DrawingGeometry;
 using SteelsCAM.CadCam.ShapeHelpers;
 using netDxf.Entities;
-using DXFLibrary;
+using SteelsCAM.CadCam.Shared.DXFLibrary;
 
 namespace SteelsCAM.CadCam
 {
@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam
                 (Minimum().YWhole + Maximum().YWhole) / 2.0);
         }
 
-        public override Entity GetDXFEntity()
+        public override Entity? GetDXFEntity()
         {
             return null;
         }

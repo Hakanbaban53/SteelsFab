@@ -23,12 +23,12 @@
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <TextBlock Grid.Row="0" Grid.Column="0" Text="{DynamicResource CenterPoint}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtCenterPointX, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtCenterPointX" LostFocus="txtCenterPointX_LostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.X, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtCenterPointY" LostFocus="txtCenterPointY_LostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.Y, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtCenterPointX" LostFocus="TxtCenterPointXLostFocus" Grid.Row="0" Grid.Column="1" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.XStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.X, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtCenterPointY" LostFocus="TxtCenterPointYLostFocus" Grid.Row="0" Grid.Column="2" TextAlignment="Left" IsLocked="{Binding Path=CenterPoint.Status.YStatus, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=CenterPoint.Point.Y, Mode=OneWay}" />
       <TextBlock Grid.Row="1" Grid.Column="0" Text="{DynamicResource Diameter}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtDiameter, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtDiameter" LostFocus="txtDiameter_LostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Diameter.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Diameter.Value, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtDiameter" LostFocus="TxtDiameterLostFocus" Grid.Row="1" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Diameter.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Diameter.Value, Mode=OneWay}" />
       <TextBlock Grid.Row="2" Grid.Column="0" Text="{DynamicResource Radius}" Classes="drawing-input-label" IsVisible="{Binding ElementName=txtRadius, Path=IsVisible, Mode=OneWay}" />
-      <input:DrawingNumericTextBox x:Name="txtRadius" LostFocus="txtRadius_LostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Radius.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Radius.Value, Mode=OneWay}" />
+      <input:DrawingNumericTextBox x:Name="txtRadius" LostFocus="TxtRadiusLostFocus" Grid.Row="2" Grid.Column="1" TextAlignment="Left" IsInputNonZeroPositiveOnly="True" IsLocked="{Binding Path=Radius.Status, Mode=OneWay, Converter={StaticResource drawingInputLockConverter}}" Text="{Binding Path=Radius.Value, Mode=OneWay}" />
     </Grid>
   </Border>
 </drawing:UcCircleInputControlBase>

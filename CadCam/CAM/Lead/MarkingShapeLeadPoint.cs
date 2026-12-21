@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         public MarkingShapeLeadPoint(NewLeadPointInput newLeadPointInput0)
-            : base(newLeadPointInput0.GetLeadSettings(), bool0: false)
+            : base((newLeadPointInput0 ?? throw new ArgumentNullException(nameof(newLeadPointInput0))).GetLeadSettings(), bool0: false)
         {
             Method5(newLeadPointInput0);
         }
@@ -106,9 +106,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             List<IDrawObject> drawObjects = leadPoint_0.DrawObjects;
             List<IDrawObject> list_ = ShapeHelper.ConvertShapesToLinesAndCurves(drawObjects);
             ShapeHelper.ConnectShapes(ref list_);
-            IEnumerable<UnitPoint> shapePoints = ShapeHelper.GetShapePoints(list_);
-            IEnumerable<UnitPoint> ienumerable_ = shapePoints.First().EqualsInPrecision4(shapePoints.Last()) ? shapePoints.Take(shapePoints.Count() - 1) : shapePoints;
-            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(ienumerable_);
+            CommonEnums.eArc3PDirection direction = ShapeHelper.GetDirection(list_);
             if (direction == CommonEnums.eArc3PDirection.kCCW)
             {
                 ShapeHelper.ReverseShapes(ref list_);

@@ -1140,58 +1140,58 @@ namespace SteelsCAM.CadCam.Command
 
         private static IntersectionResultData Method29(double double_2, double double_3, double double_4, IDrawObject idrawObject_0, IDrawObject idrawObject_1)
         {
-            if (idrawObject_0 is LineTool)
+            if (idrawObject_0 is LineTool line)
             {
-                if (idrawObject_1 is LineTool)
+                if (idrawObject_1 is LineTool line2)
                 {
-                    return Method30(double_2, double_3, idrawObject_0 as LineTool, idrawObject_1 as LineTool);
+                    return Method30(double_2, double_3, line, line2);
                 }
-                if (idrawObject_1 is CurveTool)
+                if (idrawObject_1 is CurveTool curve)
                 {
-                    return Method31(double_3, idrawObject_0 as LineTool, idrawObject_1 as CurveTool);
+                    return Method31(double_3, line, curve);
                 }
-                if (idrawObject_1 is CircleTool)
+                if (idrawObject_1 is CircleTool circle2)
                 {
-                    return Method32(idrawObject_0 as LineTool, idrawObject_1 as CircleTool);
+                    return Method32(line, circle2);
                 }
-                if (idrawObject_1 is EllipseTool)
+                if (idrawObject_1 is EllipseTool ellipse)
                 {
-                    return Method33(idrawObject_0 as LineTool, idrawObject_1 as EllipseTool);
+                    return Method33(line, ellipse);
                 }
             }
-            else if (idrawObject_0 is CurveTool)
+            else if (idrawObject_0 is CurveTool curve2)
             {
-                if (idrawObject_1 is CurveTool)
+                if (idrawObject_1 is CurveTool curve3)
                 {
-                    return Method34(double_3, double_4, idrawObject_0 as CurveTool, idrawObject_1 as CurveTool);
+                    return Method34(double_3, double_4, curve2, curve3);
                 }
-                if (idrawObject_1 is LineTool)
+                if (idrawObject_1 is LineTool line3)
                 {
-                    return Method31(double_3, idrawObject_1 as LineTool, idrawObject_0 as CurveTool);
+                    return Method31(double_3, line3, curve2);
                 }
-                if (idrawObject_1 is CircleTool)
+                if (idrawObject_1 is CircleTool circle3)
                 {
-                    return Method35(double_3, idrawObject_0 as CurveTool, idrawObject_1 as CircleTool);
+                    return Method35(double_3, curve2, circle3);
                 }
             }
-            else if (idrawObject_0 is CircleTool)
+            else if (idrawObject_0 is CircleTool circle4)
             {
-                if (idrawObject_1 is CircleTool)
+                if (idrawObject_1 is CircleTool circle5)
                 {
-                    return Method36(idrawObject_0 as CircleTool, idrawObject_1 as CircleTool);
+                    return Method36(circle4, circle5);
                 }
-                if (idrawObject_1 is LineTool)
+                if (idrawObject_1 is LineTool line4)
                 {
-                    return Method32(idrawObject_1 as LineTool, idrawObject_0 as CircleTool);
+                    return Method32(line4, circle4);
                 }
-                if (idrawObject_1 is CurveTool)
+                if (idrawObject_1 is CurveTool curve4)
                 {
-                    return Method35(double_3, idrawObject_1 as CurveTool, idrawObject_0 as CircleTool);
+                    return Method35(double_3, curve4, circle4);
                 }
             }
-            else if (idrawObject_0 is EllipseTool && idrawObject_1 is LineTool)
+            else if (idrawObject_0 is EllipseTool ellipse2 && idrawObject_1 is LineTool line5)
             {
-                return Method33(idrawObject_1 as LineTool, idrawObject_0 as EllipseTool);
+                return Method33(line5, ellipse2);
             }
             return Method37();
         }

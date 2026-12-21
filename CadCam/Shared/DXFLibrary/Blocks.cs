@@ -1,6 +1,4 @@
-using SteelsCAM.CadCam;
-
-namespace DXFLibrary
+namespace SteelsCAM.CadCam.Shared.DXFLibrary
 {
     public class Blocks : Section
     {
@@ -14,22 +12,21 @@ namespace DXFLibrary
         {
         }
 
-        public void addBlock(Block block0)
+        public void AddBlock(Block block0)
         {
-            _ = elements.Add(block0);
+            _ = ChildElements.Add(block0);
         }
 
         public static Blocks ReadBlocks(Reader reader0, Blocks blocks0)
         {
-            Block? block_ = null;
+            System.ArgumentNullException.ThrowIfNull(reader0);
+            System.ArgumentNullException.ThrowIfNull(blocks0);
             while (true)
             {
                 if (reader0.IsStartElement() && reader0.IsSectionByNextLine(CommonEnums.eDXFSections.BLOCK))
                 {
                     reader0.IncreaseCurrentLineNumberBy2();
-                    block_ = Block.ReadBlock(block_, reader0);
-                    System.ArgumentNullException.ThrowIfNull(blocks0);
-                    blocks0.addBlock(block_);
+                    blocks0.AddBlock(Block.ReadBlock(reader0));
                 }
                 if (reader0.IsEndSection())
                 {

@@ -69,8 +69,8 @@
   </UserControl.Styles>
   <DockPanel Margin="16" KeyboardNavigation.TabNavigation="Cycle">
     <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" HorizontalAlignment="Right">
-      <Button Classes="application-dialog" Name="btnApply" MinWidth="90" Content="{DynamicResource Apply}" IsDefault="True" Click="btnApply_Click" />
-      <Button Classes="application-dialog" Name="btnCancel" MinWidth="90" Margin="8,0,0,0" Content="{DynamicResource Cancel}" IsCancel="True" Click="btnCancel_Click" />
+      <Button Classes="application-dialog" Name="btnApply" MinWidth="90" Content="{DynamicResource Apply}" IsDefault="True" Click="OnApplyClick" />
+      <Button Classes="application-dialog" Name="btnCancel" MinWidth="90" Margin="8,0,0,0" Content="{DynamicResource Cancel}" IsCancel="True" Click="OnCancelClick" />
     </WrapPanel>
     <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
       <StackPanel>

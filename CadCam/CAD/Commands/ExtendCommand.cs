@@ -85,15 +85,16 @@ namespace SteelsCAM.CadCam.Command
             CurrentCommandStatusExtended = CommandEnums.CommandStatusExtended.Step1;
         }
 
-        private void method_0(IEnumerable<IDrawObject> ienumerable_0, UnitPoint unitPoint_1)
+        private void method_0(List<IDrawObject> hits, UnitPoint unitPoint_1)
         {
+            if (hits.Count == 0)
+            {
+                return;
+            }
+
             if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1)
             {
-                if (!ienumerable_0.Any())
-                {
-                    return;
-                }
-                IDrawObject drawObject = ienumerable_0.First();
+                IDrawObject drawObject = hits[0];
                 if (!CuttingObjects.Contains(drawObject))
                 {
                     CuttingObjects.Add(drawObject);
@@ -101,10 +102,10 @@ namespace SteelsCAM.CadCam.Command
                     CurrentCanvas.DoInvalidate();
                 }
             }
-            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 && ienumerable_0.Any())
+            if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step2 && hits.Count > 0)
             {
                 MousePoint = unitPoint_1;
-                SelectedObjectToTrim = ienumerable_0.First();
+                SelectedObjectToTrim = hits[0];
                 if (!CuttingObjects.Contains(SelectedObjectToTrim))
                 {
                     method_1();

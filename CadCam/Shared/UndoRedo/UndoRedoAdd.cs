@@ -47,7 +47,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoUndo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            ICanvasLayer layer = canvas.DataModel.GetLayer(_CanvasLayerType);
+            ICanvasLayer? layer = canvas.DataModel.GetLayer(_CanvasLayerType);
             if (layer == null)
             {
                 return false;
@@ -71,7 +71,7 @@ namespace SteelsCAM.CadCam.UndoRedo
         public bool DoRedo(ICanvas canvas)
         {
             ArgumentNullException.ThrowIfNull(canvas);
-            ICanvasLayer layer = canvas.DataModel.GetLayer(_CanvasLayerType);
+            ICanvasLayer? layer = canvas.DataModel.GetLayer(_CanvasLayerType);
             if (layer == null)
             {
                 return false;
