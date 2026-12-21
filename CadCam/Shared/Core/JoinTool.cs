@@ -611,10 +611,10 @@ namespace SteelsCAM.CadCam
 
             ShapeHelper.ArrangeShapesInStartEndFormat(ref list_1);
             bool closed = ShapeHelper.GetStartPoint(list_1[0]).IsConnected(ShapeHelper.GetEndPoint(list_1[^1]), 1e-9);
-            List<Polyline2DVertex> list = [.. list_1.Select(idrawObject_0 => method_8(idrawObject_0, bool_0: true))];
+            List<Polyline2DVertex> list = [.. list_1.Select(idrawObject_0 => Method8(idrawObject_0, bool_0: true))];
             if (!closed)
             {
-                list.Add(method_8(list_1[^1], bool_0: false));
+                list.Add(Method8(list_1[^1], bool_0: false));
             }
 
             Polyline2D lwPolyline = new(list, closed)
@@ -630,7 +630,7 @@ namespace SteelsCAM.CadCam
             return ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(list_0);
         }
 
-        private static Polyline2DVertex method_8(IDrawObject idrawObject_0, bool bool_0)
+        private static Polyline2DVertex Method8(IDrawObject idrawObject_0, bool bool_0)
         {
             if (!bool_0)
             {

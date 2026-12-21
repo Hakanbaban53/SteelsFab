@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
 using SteelsCAM.DrawingGeometry;
 
@@ -10,7 +11,7 @@ namespace SteelsCAM.CadCam
         private RectangleF rectangleF_0;
 
         [field: CompilerGenerated]
-        public string Id
+        public required string Id
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -26,7 +27,7 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public IDrawObject DrawingObject
+        public required IDrawObject DrawingObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -56,13 +57,7 @@ namespace SteelsCAM.CadCam
             set;
         }
 
-        [field: CompilerGenerated]
-        public List<Quadrant> Quadrants
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        public Collection<Quadrant> Quadrants { get; } = [];
 
         [field: CompilerGenerated]
         public DetectErrorData DetectErrorData
@@ -74,14 +69,6 @@ namespace SteelsCAM.CadCam
 
         [field: CompilerGenerated]
         public CloseShapeData CloseShapeData
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
-
-        [field: CompilerGenerated]
-        public CamShapeData CamShapeData
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

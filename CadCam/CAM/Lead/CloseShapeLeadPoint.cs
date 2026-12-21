@@ -1366,7 +1366,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 List<IDrawObject> list2 = [];
                                 list2 = EllipseHelper.ConvertEllipseToPolyLines(ellipseTool);
                                 list2 = ShapeHelper.ArrangeShapesInContinuousOrder(list2, eArc3PDirection_);
-                                IDrawObject ellipsePolyLineAtAngle = EllipseHelper.GetEllipsePolyLineAtAngle(list2, num15, ellipseTool.EllipseParam.CenterPoint, num);
+                                LineTool? ellipsePolyLineAtAngle = EllipseHelper.GetEllipsePolyLineAtAngle(list2, num15, ellipseTool.EllipseParam.CenterPoint, num);
                                 if (ellipsePolyLineAtAngle != null)
                                 {
                                     IDrawObject drawObject6 = ellipsePolyLineAtAngle;
@@ -1376,7 +1376,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         num16 = (num16 == 0) ? (list2.Count - 1) : (num16 - 1);
                                         drawObject6 = list2[num16];
                                     }
-                                    leadPoint_0.LiloPointOnShape = (ellipsePolyLineAtAngle as LineTool).LineParam.StartPoint;
+                                    leadPoint_0.LiloPointOnShape = ellipsePolyLineAtAngle.LineParam.StartPoint;
                                     UnitPoint unitPoint_4 = drawObject6.ShapeParam.Points[0];
                                     UnitPoint unitPoint_5 = drawObject6.ShapeParam.Points[1];
                                     num = LineHelper.LineAngle(unitPoint_4, unitPoint_5);

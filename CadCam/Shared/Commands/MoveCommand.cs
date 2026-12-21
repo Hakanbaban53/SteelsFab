@@ -507,7 +507,7 @@ namespace SteelsCAM.CadCam.Command
             unitPoint_8 = Method15(unitPoint_8);
             if (CurrentCanvas is CamCanvas)
             {
-                method_8(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, unitPoint_8);
+                Method8(CurrentCanvas.ConfigurationSettings.DistanceBetweenShapes, unitPoint_8);
                 return;
             }
             if (ucDrawingInputControlBase_0 != null)
@@ -737,7 +737,7 @@ namespace SteelsCAM.CadCam.Command
             wPFCamCanvas.DoInvalidate();
         }
 
-        private void method_8(double double_3, UnitPoint unitPoint_8)
+        private void Method8(double double_3, UnitPoint unitPoint_8)
         {
             if (!bool_3)
             {

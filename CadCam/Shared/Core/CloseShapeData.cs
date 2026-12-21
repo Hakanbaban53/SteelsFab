@@ -30,13 +30,13 @@ namespace SteelsCAM.CadCam
         }
 
         [field: CompilerGenerated]
-        public StartPointEndPointPair StartPointEndPointPair
+        public StartPointEndPointPair? StartPointEndPointPair
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
             set;
         }
 
-        public List<IShapeParameter> LightWeightShapeParameters { get; set; }
+        public IReadOnlyList<IShapeParameter> LightWeightShapeParameters { get; init; } = [];
     }
 }

@@ -87,19 +87,19 @@ namespace SteelsCAM.CadCam
 
         private static void Smethod2(QuadrantDrawingObject quadrantDrawingObject_0, List<Quadrant> list_0)
         {
-            Quadrant[] quadrant_0 = new Quadrant[list_0.Count];
+            StartPointEndPointPair? endpoints = quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair;
+            Quadrant?[] quadrant_0 = new Quadrant?[list_0.Count];
             _ = Parallel.For(0, list_0.Count, int_0 =>
             {
                 Quadrant quadrant2 = list_0[int_0];
                 RectangleF boundingBox = quadrant2.GetBoundingBox();
-                if (Smethod3(boundingBox, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair.StartPoint) || Smethod3(boundingBox, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair.EndPoint))
+                if (endpoints != null && (Smethod3(boundingBox, endpoints.StartPoint) || Smethod3(boundingBox, endpoints.EndPoint)))
                 {
                     quadrant_0[int_0] = quadrant2;
                 }
             });
             bool flag = false;
-            Quadrant[] array = quadrant_0;
-            foreach (Quadrant quadrant in array)
+            foreach (Quadrant? quadrant in quadrant_0)
             {
                 if (quadrant != null)
                 {

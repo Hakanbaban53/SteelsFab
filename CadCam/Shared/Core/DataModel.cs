@@ -194,7 +194,7 @@ namespace SteelsCAM.CadCam
                     default:
                         break;
                 }
-                if (!method_8(layer))
+                if (!Method8(layer))
                 {
                     CanvasLayers.Add(layer);
                 }
@@ -245,7 +245,7 @@ namespace SteelsCAM.CadCam
                     case CommonEnums.CanvasLayers.InActiveLayer:
                     case CommonEnums.CanvasLayers.SnapPointLayer:
                     default:
-                        if (!method_8(layer))
+                        if (!Method8(layer))
                         {
                             CanvasLayers.Add(layer);
                         }
@@ -1225,7 +1225,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        private bool method_8(ICanvasLayer icanvasLayer_9)
+        private bool Method8(ICanvasLayer icanvasLayer_9)
         {
             return CanvasLayers.Exists(canvasLayer => canvasLayer.Id == icanvasLayer_9.Id);
         }

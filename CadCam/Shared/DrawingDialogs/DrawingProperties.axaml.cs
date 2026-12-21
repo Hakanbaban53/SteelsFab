@@ -431,7 +431,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     if (CurrentControl is UcDimensionInputControl)
                     {
                         CommonEnums.DimensionType dimensionType = (CurrentControl as UcDimensionInputControl).DimensionType;
-                        method_8(dimensionType, value);
+                        Method8(dimensionType, value);
                     }
                 }
             }
@@ -441,7 +441,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_8(CommonEnums.DimensionType dimensionType_0, DrawingItem drawingItem_0)
+        private void Method8(CommonEnums.DimensionType dimensionType_0, DrawingItem drawingItem_0)
         {
             switch (dimensionType_0)
             {

@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    method_8(unitPoint_4, drawingObjectToMeasure, childDrawingObject);
+                    Method8(unitPoint_4, drawingObjectToMeasure, childDrawingObject);
                 }
             }
         }
@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_8(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
+        private void Method8(UnitPoint unitPoint_4, IDrawObject idrawObject_2, IDrawObject idrawObject_3)
         {
             IDrawObject drawObject = idrawObject_3 ?? idrawObject_2;
             idrawObject_0 = idrawObject_2;

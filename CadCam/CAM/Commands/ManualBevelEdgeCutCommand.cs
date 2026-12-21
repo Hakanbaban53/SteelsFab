@@ -74,7 +74,7 @@ namespace SteelsCAM.CadCam.Command
                         List<CAMShapeTool> list_2 = [.. from camshapeTool_0 in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                      where camshapeTool_0.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID
                                                      select camshapeTool_0];
-                        method_8(list_2, ReferenceCamShapeDetail.CAMShapeTool_0, bool_4: true);
+                        Method8(list_2, ReferenceCamShapeDetail.CAMShapeTool_0, bool_4: true);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.Command
                         List<CAMShapeTool> list_ = [.. from camshapeTool_0 in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                     where camshapeTool_0.UniqueID != ReferenceCamShapeDetail.CAMShapeTool_0.UniqueID
                                                     select camshapeTool_0];
-                        method_8(list_, ReferenceCamShapeDetail.CAMShapeTool_0, bool_4: false);
+                        Method8(list_, ReferenceCamShapeDetail.CAMShapeTool_0, bool_4: false);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.Cancel:
@@ -415,7 +415,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private void method_8(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, bool bool_4)
+        private void Method8(List<CAMShapeTool> list_0, CAMShapeTool camshapeTool_0, bool bool_4)
         {
             for (int i = 0; i < list_0.Count; i++)
             {

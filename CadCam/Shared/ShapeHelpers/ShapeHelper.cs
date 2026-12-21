@@ -88,27 +88,12 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             {
                 foreach (IShapeParameter item in list_)
                 {
-                    UnitPoint[] array;
-                    if (item is LightCurveParameter)
+                    UnitPoint[] array = item switch
                     {
-                        List<UnitPoint> list2 = [];
-                        LightCurveParameter? lightCurveParameter = item as LightCurveParameter;
-                        list2.Add(new UnitPoint(lightCurveParameter.X1, lightCurveParameter.Y1));
-                        list2.Add(new UnitPoint(lightCurveParameter.X2, lightCurveParameter.Y2));
-                        array = [.. list2];
-                    }
-                    else if (item is LightLineParameter)
-                    {
-                        List<UnitPoint> list3 = [];
-                        LightLineParameter? lightLineParameter = item as LightLineParameter;
-                        list3.Add(new UnitPoint(lightLineParameter.X1, lightLineParameter.Y1));
-                        list3.Add(new UnitPoint(lightLineParameter.X2, lightLineParameter.Y2));
-                        array = [.. list3];
-                    }
-                    else
-                    {
-                        array = item.Points;
-                    }
+                        LightCurveParameter curve => [new UnitPoint(curve.X1, curve.Y1), new UnitPoint(curve.X2, curve.Y2)],
+                        LightLineParameter line => [new UnitPoint(line.X1, line.Y1), new UnitPoint(line.X2, line.Y2)],
+                        _ => item.Points
+                    };
                     foreach (IDrawObject item2 in list)
                     {
                         UnitPoint[] points = item2.ShapeParam.Points;
@@ -1718,7 +1703,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     if (num > 0)
                     {
                         UnitPoint[] array = list2[0].ShapeParam.Points;
-                        if (drawObject2.ObjectType == CommonEnums.eShape.Curve && (drawObject2.ShapeParam as CurveParameter).Direction == CommonEnums.eArc3PDirection.kCW)
+                        if (drawObject2 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.eArc3PDirection.kCW } })
                         {
                             array =
                             [
@@ -1750,7 +1735,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                     {
                         IDrawObject drawObject4 = list.First();
                         UnitPoint[] array2 = drawObject4.ShapeParam.Points;
-                        if (drawObject4.ObjectType == CommonEnums.eShape.Curve && (drawObject4.ShapeParam as CurveParameter).Direction == CommonEnums.eArc3PDirection.kCW)
+                        if (drawObject4 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.eArc3PDirection.kCW } })
                         {
                             array2 =
                             [
@@ -4091,7 +4076,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             }
             if (bool1)
             {
-                bool1 = !GeneratedCurveAddRemoveHelper.smethod_30(bevelCuttingType0, closeShapeTool0.IsOuterShape);
+                bool1 = !GeneratedCurveAddRemoveHelper.ShouldRemoveTransitionsForBevel(bevelCuttingType0, closeShapeTool0.IsOuterShape);
             }
             List<IDrawObject>? list = Smethod37(bevelCuttingType0, offsetShape0, closeShapeTool0, bool0, ref bool_2, ref bool_3, bool1);
             if (list == null)
@@ -4630,7 +4615,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             if (num5 > 0)
                             {
                                 UnitPoint[] array = list8[0].ShapeParam.Points;
-                                if (drawObject15.ObjectType == CommonEnums.eShape.Curve && (drawObject15.ShapeParam as CurveParameter).Direction == CommonEnums.eArc3PDirection.kCW)
+                                if (drawObject15 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.eArc3PDirection.kCW } })
                                 {
                                     array =
                                     [
@@ -4662,7 +4647,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                             {
                                 IDrawObject drawObject18 = list_3.First();
                                 UnitPoint[] array2 = drawObject18.ShapeParam.Points;
-                                if (drawObject18.ObjectType == CommonEnums.eShape.Curve && (drawObject18.ShapeParam as CurveParameter).Direction == CommonEnums.eArc3PDirection.kCW)
+                                if (drawObject18 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.eArc3PDirection.kCW } })
                                 {
                                     array2 =
                                     [
@@ -4790,7 +4775,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 if (num9 > 0 && drawObject19 != null)
                                 {
                                     UnitPoint[] array3 = list9[0].ShapeParam.Points;
-                                    if (drawObject20.ObjectType == CommonEnums.eShape.Curve && (drawObject20.ShapeParam as CurveParameter).Direction == CommonEnums.eArc3PDirection.kCW)
+                                    if (drawObject20 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.eArc3PDirection.kCW } })
                                     {
                                         array3 =
                                         [
@@ -4822,7 +4807,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                                 {
                                     IDrawObject drawObject23 = list_3.First();
                                     UnitPoint[] array4 = drawObject23.ShapeParam.Points;
-                                    if (drawObject23.ObjectType == CommonEnums.eShape.Curve && (drawObject23.ShapeParam as CurveParameter).Direction == CommonEnums.eArc3PDirection.kCW)
+                                    if (drawObject23 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter { Direction: CommonEnums.eArc3PDirection.kCW } })
                                     {
                                         array4 =
                                         [
@@ -6606,156 +6591,46 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static UnitPoint GetStartPoint(IDrawObject? idrawObject0)
         {
-            if (idrawObject0 == null)
-            {
-                return UnitPoint.Empty;
-            }
-            switch (idrawObject0.ObjectType)
-            {
-                case CommonEnums.eShape.Curve:
-                    return (idrawObject0.ShapeParam as CurveParameter).StartPoint;
-                case CommonEnums.eShape.Arc3:
-                    return (idrawObject0.ShapeParam as Arc3Parameter).P1;
-                case CommonEnums.eShape.Line:
-                    return (idrawObject0.ShapeParam as LineParameter).StartPoint;
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc2:
-                    return (idrawObject0.ShapeParam as ArcParameter).StartPoint;
-                default:
-                    if (idrawObject0.ShapeParam.Points.IsNullOrEmpty())
-                    {
-                        return UnitPoint.Empty;
-                    }
-                    return idrawObject0.ShapeParam.Points.First();
-                case CommonEnums.eShape.Ellipse:
-                    return (idrawObject0.ShapeParam as EllipseParameter).GetRotatedStartPoint();
-            }
+            return GetEndpointCoordinates(idrawObject0)?.Start ?? UnitPoint.Empty;
         }
 
         public static UnitPoint GetEndPoint(IDrawObject? idrawObject0)
         {
-            if (idrawObject0 == null)
-            {
-                return UnitPoint.Empty;
-            }
-            switch (idrawObject0.ObjectType)
-            {
-                case CommonEnums.eShape.Curve:
-                    return (idrawObject0.ShapeParam as CurveParameter).EndPoint;
-                case CommonEnums.eShape.Arc3:
-                    return (idrawObject0.ShapeParam as Arc3Parameter).P3;
-                case CommonEnums.eShape.Line:
-                    return (idrawObject0.ShapeParam as LineParameter).EndPoint;
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc2:
-                    return (idrawObject0.ShapeParam as ArcParameter).EndPoint;
-                default:
-                    if (idrawObject0.ShapeParam.Points.IsNullOrEmpty())
-                    {
-                        return UnitPoint.Empty;
-                    }
-                    return idrawObject0.ShapeParam.Points.Last();
-                case CommonEnums.eShape.Ellipse:
-                    return (idrawObject0.ShapeParam as EllipseParameter).GetRotatedEndPoint();
-            }
+            return GetEndpointCoordinates(idrawObject0)?.End ?? UnitPoint.Empty;
         }
 
-        public static StartPointEndPointPair GetStartPointEndPointPair(IDrawObject? idrawObject0)
+        public static StartPointEndPointPair? GetStartPointEndPointPair(IDrawObject? idrawObject0)
         {
-            if (idrawObject0 == null)
-            {
-                return null;
-            }
-            switch (idrawObject0.ObjectType)
-            {
-                case CommonEnums.eShape.Arc3:
-                    {
-                        Arc3Parameter? arc3Parameter = idrawObject0.ShapeParam as Arc3Parameter;
-                        StartPointEndPointPair startPointEndPointPair5 = new()
-                        {
-                            StartPoint = arc3Parameter.P1,
-                            EndPoint = arc3Parameter.P3
-                        };
-                        return startPointEndPointPair5;
-                    }
-                case CommonEnums.eShape.Line:
-                    {
-                        LineParameter? lineParameter = idrawObject0.ShapeParam as LineParameter;
-                        StartPointEndPointPair startPointEndPointPair4 = new()
-                        {
-                            StartPoint = lineParameter.StartPoint,
-                            EndPoint = lineParameter.EndPoint
-                        };
-                        return startPointEndPointPair4;
-                    }
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc2:
-                    {
-                        ArcParameter? arcParameter = idrawObject0.ShapeParam as ArcParameter;
-                        StartPointEndPointPair startPointEndPointPair7 = new()
-                        {
-                            StartPoint = arcParameter.StartPoint,
-                            EndPoint = arcParameter.EndPoint
-                        };
-                        return startPointEndPointPair7;
-                    }
-                case CommonEnums.eShape.Ellipse:
-                    {
-                        EllipseParameter? ellipseParameter = idrawObject0.ShapeParam as EllipseParameter;
-                        StartPointEndPointPair startPointEndPointPair6 = new()
-                        {
-                            StartPoint = ellipseParameter.GetRotatedStartPoint(),
-                            EndPoint = ellipseParameter.GetRotatedEndPoint()
-                        };
-                        return startPointEndPointPair6;
-                    }
-                default:
-                    {
-                        UnitPoint[] points = idrawObject0.ShapeParam.Points;
-                        if (points.IsNullOrEmpty())
-                        {
-                            return null;
-                        }
-                        StartPointEndPointPair startPointEndPointPair3 = new()
-                        {
-                            StartPoint = points.First(),
-                            EndPoint = points.Last()
-                        };
-                        return startPointEndPointPair3;
-                    }
-                case CommonEnums.eShape.Spline:
-                    {
-                        SplineParameter? splineParameter = idrawObject0.ShapeParam as SplineParameter;
-                        StartPointEndPointPair startPointEndPointPair2 = new()
-                        {
-                            StartPoint = splineParameter.SplinePoints.First(),
-                            EndPoint = splineParameter.SplinePoints.Last()
-                        };
-                        return startPointEndPointPair2;
-                    }
-                case CommonEnums.eShape.Curve:
-                    {
-                        CurveParameter? curveParameter = idrawObject0.ShapeParam as CurveParameter;
-                        StartPointEndPointPair startPointEndPointPair = new()
-                        {
-                            StartPoint = curveParameter.StartPoint,
-                            EndPoint = curveParameter.EndPoint
-                        };
-                        return startPointEndPointPair;
-                    }
-            }
+            return GetEndpointCoordinates(idrawObject0, useSplineSamples: true) is { } endpoints
+                ? new StartPointEndPointPair { StartPoint = endpoints.Start, EndPoint = endpoints.End }
+                : null;
         }
 
-        public static List<StartPointEndPointPair> GetStartPointEdnPointPairCollection(IReadOnlyList<IDrawObject> list0)
+        private static (UnitPoint Start, UnitPoint End)? GetEndpointCoordinates(IDrawObject? shape, bool useSplineSamples = false)
+        {
+            return shape switch
+            {
+                null => null,
+                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => (curve.StartPoint, curve.EndPoint),
+                { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc } => (arc.P1, arc.P3),
+                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => (line.StartPoint, line.EndPoint),
+                { ObjectType: CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2, ShapeParam: ArcParameter arc } => (arc.StartPoint, arc.EndPoint),
+                { ObjectType: CommonEnums.eShape.Ellipse, ShapeParam: EllipseParameter ellipse } => (ellipse.GetRotatedStartPoint(), ellipse.GetRotatedEndPoint()),
+                { ObjectType: CommonEnums.eShape.Spline, ShapeParam: SplineParameter spline } when useSplineSamples =>
+                    spline.SplinePoints is { Count: > 0 } samples ? (samples[0], samples[^1]) : null,
+                _ => shape.ShapeParam?.Points is { Length: > 0 } points ? (points[0], points[^1]) : null
+            };
+        }
+
+        public static List<StartPointEndPointPair?> GetStartPointEdnPointPairCollection(IReadOnlyList<IDrawObject> list0)
         {
             ArgumentNullException.ThrowIfNull(list0);
-            int count = list0.Count;
-            StartPointEndPointPair[] startPointEndPointPair_0 = new StartPointEndPointPair[count];
-            _ = Parallel.For(0, count, (int_0, parallelLoopState_0) =>
+            StartPointEndPointPair?[] endpoints = new StartPointEndPointPair?[list0.Count];
+            _ = Parallel.For(0, list0.Count, index =>
             {
-                startPointEndPointPair_0[int_0] = GetStartPointEndPointPair(list0[int_0]);
+                endpoints[index] = GetStartPointEndPointPair(list0[index]);
             });
-            return [.. startPointEndPointPair_0];
+            return [.. endpoints];
         }
 
         public static List<List<IDrawObject>> ArrangeShapesInContinuousOrder(List<IDrawObject> list0, double double1, bool bool0)
@@ -7763,52 +7638,58 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         public static void OrderShape(IDrawObject idrawObject0, IDrawObject idrawObject1)
         {
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Line && idrawObject1.ObjectType == CommonEnums.eShape.Line)
+            ArgumentNullException.ThrowIfNull(idrawObject0);
+            ArgumentNullException.ThrowIfNull(idrawObject1);
+
+            if (idrawObject0 is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter firstLine })
             {
-                double num = Smethod46((idrawObject0.ShapeParam as LineParameter).Angle) % 360.0;
-                double obj = Smethod46((idrawObject1.ShapeParam as LineParameter).Angle) % 360.0;
-                if (!num.Equals(obj) && Smethod47(idrawObject0, idrawObject1))
+                if (idrawObject1 is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter secondLine })
                 {
-                    idrawObject1.ShapeParam.ChangeParameterOrder();
-                }
-            }
-            else if (idrawObject0.ObjectType == CommonEnums.eShape.Line && idrawObject1.ObjectType == CommonEnums.eShape.Curve)
-            {
-                CurveParameter? curveParameter = idrawObject1.ShapeParam as CurveParameter;
-                LineTool line = LineTool.GetLine(new LineParameter(curveParameter.StartPoint, curveParameter.EndPoint));
-                double obj2 = Smethod46(line.LineParam.Angle) % 360.0;
-                if (!(Smethod46((idrawObject0.ShapeParam as LineParameter).Angle) % 360.0).Equals(obj2) && Smethod47(idrawObject0, line))
-                {
-                    idrawObject1.ShapeParam.ChangeParameterOrder();
-                }
-            }
-            else if (idrawObject0.ObjectType == CommonEnums.eShape.Curve && idrawObject1.ObjectType == CommonEnums.eShape.Curve)
-            {
-                CurveParameter? curveParameter2 = idrawObject0.ShapeParam as CurveParameter;
-                CurveParameter? curveParameter3 = idrawObject1.ShapeParam as CurveParameter;
-                if (curveParameter2.Direction != curveParameter3.Direction)
-                {
-                    double num2 = Smethod46(curveParameter2.StartAngle) % 360.0;
-                    double obj3 = Smethod46(curveParameter3.StartAngle) % 360.0;
-                    if (!num2.Equals(obj3))
+                    double firstAngle = Smethod46(firstLine.Angle) % 360.0;
+                    double secondAngle = Smethod46(secondLine.Angle) % 360.0;
+                    if (!firstAngle.Equals(secondAngle) && Smethod47(idrawObject0, idrawObject1))
                     {
-                        idrawObject1.ShapeParam.ChangeParameterOrder();
+                        secondLine.ChangeParameterOrder();
                     }
-                    else
+                }
+                else if (idrawObject1 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter secondCurve })
+                {
+                    LineTool chord = LineTool.GetLine(new LineParameter(secondCurve.StartPoint, secondCurve.EndPoint));
+                    double firstAngle = Smethod46(firstLine.Angle) % 360.0;
+                    double chordAngle = Smethod46(chord.LineParam.Angle) % 360.0;
+                    if (!firstAngle.Equals(chordAngle) && Smethod47(idrawObject0, chord))
                     {
-                        curveParameter3.Direction = curveParameter2.Direction;
+                        secondCurve.ChangeParameterOrder();
                     }
                 }
             }
-            else if (idrawObject0.ObjectType == CommonEnums.eShape.Curve && idrawObject1.ObjectType == CommonEnums.eShape.Line)
+            else if (idrawObject0 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter firstCurve })
             {
-                CurveParameter? curveParameter4 = idrawObject0.ShapeParam as CurveParameter;
-                LineTool line2 = LineTool.GetLine(new LineParameter(curveParameter4.StartPoint, curveParameter4.EndPoint));
-                double num3 = Smethod46(line2.LineParam.Angle) % 360.0;
-                double obj4 = Smethod46((idrawObject1.ShapeParam as LineParameter).Angle) % 360.0;
-                if (!num3.Equals(obj4) && Smethod47(line2, idrawObject1))
+                if (idrawObject1 is { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter secondCurve })
                 {
-                    idrawObject1.ShapeParam.ChangeParameterOrder();
+                    if (firstCurve.Direction != secondCurve.Direction)
+                    {
+                        double firstAngle = Smethod46(firstCurve.StartAngle) % 360.0;
+                        double secondAngle = Smethod46(secondCurve.StartAngle) % 360.0;
+                        if (!firstAngle.Equals(secondAngle))
+                        {
+                            secondCurve.ChangeParameterOrder();
+                        }
+                        else
+                        {
+                            secondCurve.Direction = firstCurve.Direction;
+                        }
+                    }
+                }
+                else if (idrawObject1 is { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter secondLine })
+                {
+                    LineTool chord = LineTool.GetLine(new LineParameter(firstCurve.StartPoint, firstCurve.EndPoint));
+                    double chordAngle = Smethod46(chord.LineParam.Angle) % 360.0;
+                    double secondAngle = Smethod46(secondLine.Angle) % 360.0;
+                    if (!chordAngle.Equals(secondAngle) && Smethod47(chord, idrawObject1))
+                    {
+                        secondLine.ChangeParameterOrder();
+                    }
                 }
             }
         }
@@ -8805,158 +8686,42 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return -1;
         }
 
-        internal static double Smethod86(IDrawObject idrawObject_0)
+        internal static double Smethod86(IDrawObject? shape)
         {
-            return idrawObject_0 == null
-                ? -1.0
-                : idrawObject_0.ObjectType switch
-                {
-                    CommonEnums.eShape.Curve => ArcHelper.GetCurveLenght(idrawObject_0.ShapeParam as CurveParameter),
-                    CommonEnums.eShape.Line => (idrawObject_0.ShapeParam as LineParameter).Length,
-                    CommonEnums.eShape.Arc => ArcHelper.GetArcLenght(idrawObject_0.ShapeParam as ArcParameter),
-                    CommonEnums.eShape.Circle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
-                    CommonEnums.eShape.Polygon => throw new NotImplementedException(),
-                    CommonEnums.eShape.Text => throw new NotImplementedException(),
-                    CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
-                    CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Arc2 => throw new NotImplementedException(),
-                    CommonEnums.eShape.Arc3 => throw new NotImplementedException(),
-                    CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
-                    CommonEnums.eShape.Remnant => throw new NotImplementedException(),
-                    CommonEnums.eShape.Dimension => throw new NotImplementedException(),
-                    CommonEnums.eShape.Insert => throw new NotImplementedException(),
-                    CommonEnums.eShape.Spline => throw new NotImplementedException(),
-                    CommonEnums.eShape.MText => throw new NotImplementedException(),
-                    CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
-                    CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
-                    CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Point => throw new NotImplementedException(),
-                    CommonEnums.eShape.Oval => throw new NotImplementedException(),
-                    CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Square => throw new NotImplementedException(),
-                    CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Triangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.Image => throw new NotImplementedException(),
-                    CommonEnums.eShape.TextMark => throw new NotImplementedException(),
-                    _ => -1.0,
-                };
+            return shape switch
+            {
+                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => ArcHelper.GetCurveLenght(curve),
+                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => line.Length,
+                { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc } => ArcHelper.GetArcLenght(arc),
+                not null when Enum.IsDefined(shape.ObjectType) => throw new NotImplementedException(),
+                _ => -1.0
+            };
         }
 
-        internal static double Smethod87(IDrawObject idrawObject_0)
+        internal static double Smethod87(IDrawObject? shape)
         {
-            return idrawObject_0 == null
-                ? -1.0
-                : idrawObject_0.ObjectType switch
-                {
-                    CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).Radius,
-                    CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).Radius,
-                    CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).Radius,
-                    CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).Radius,
-                    CommonEnums.eShape.Line => throw new NotImplementedException(),
-                    CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
-                    CommonEnums.eShape.Polygon => throw new NotImplementedException(),
-                    CommonEnums.eShape.Text => throw new NotImplementedException(),
-                    CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
-                    CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
-                    CommonEnums.eShape.Remnant => throw new NotImplementedException(),
-                    CommonEnums.eShape.Dimension => throw new NotImplementedException(),
-                    CommonEnums.eShape.Insert => throw new NotImplementedException(),
-                    CommonEnums.eShape.Spline => throw new NotImplementedException(),
-                    CommonEnums.eShape.MText => throw new NotImplementedException(),
-                    CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
-                    CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
-                    CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Point => throw new NotImplementedException(),
-                    CommonEnums.eShape.Oval => throw new NotImplementedException(),
-                    CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Square => throw new NotImplementedException(),
-                    CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Triangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.Image => throw new NotImplementedException(),
-                    CommonEnums.eShape.TextMark => throw new NotImplementedException(),
-                    _ => -1.0,
-                };
+            return shape switch
+            {
+                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => curve.Radius,
+                { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc } => arc.Radius,
+                { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } => circle.Radius,
+                { ObjectType: CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2, ShapeParam: ArcParameter arc } => arc.Radius,
+                not null when Enum.IsDefined(shape.ObjectType) => throw new NotImplementedException(),
+                _ => -1.0
+            };
         }
 
-        internal static UnitPoint Smethod88(IDrawObject idrawObject_0)
+        internal static UnitPoint Smethod88(IDrawObject? shape)
         {
-            return idrawObject_0 == null
-                ? UnitPoint.Empty
-                : idrawObject_0.ObjectType switch
-                {
-                    CommonEnums.eShape.Curve => (idrawObject_0.ShapeParam as CurveParameter).CenterPoint,
-                    CommonEnums.eShape.Arc3 => (idrawObject_0.ShapeParam as Arc3Parameter).CenterPoint,
-                    CommonEnums.eShape.Circle => (idrawObject_0.ShapeParam as CircleParameter).CenterPoint,
-                    CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2 => (idrawObject_0.ShapeParam as ArcParameter).CenterPoint,
-                    CommonEnums.eShape.Line => throw new NotImplementedException(),
-                    CommonEnums.eShape.Rectangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Ellipse => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolyLine => throw new NotImplementedException(),
-                    CommonEnums.eShape.Polygon => throw new NotImplementedException(),
-                    CommonEnums.eShape.Text => throw new NotImplementedException(),
-                    CommonEnums.eShape.ClosedShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.LeadInLeadOut => throw new NotImplementedException(),
-                    CommonEnums.eShape.CAMShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.CuttingTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.BezierCurve => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolyBezierCurve => throw new NotImplementedException(),
-                    CommonEnums.eShape.Remnant => throw new NotImplementedException(),
-                    CommonEnums.eShape.Dimension => throw new NotImplementedException(),
-                    CommonEnums.eShape.Insert => throw new NotImplementedException(),
-                    CommonEnums.eShape.Spline => throw new NotImplementedException(),
-                    CommonEnums.eShape.MText => throw new NotImplementedException(),
-                    CommonEnums.eShape.RectangleUsingHeightWidth => throw new NotImplementedException(),
-                    CommonEnums.eShape.RectangleUsingStartPointEndPoint => throw new NotImplementedException(),
-                    CommonEnums.eShape.LineUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.CircleUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.PolygonUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.EllipseUsingInputDialog => throw new NotImplementedException(),
-                    CommonEnums.eShape.ErrorTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Point => throw new NotImplementedException(),
-                    CommonEnums.eShape.Oval => throw new NotImplementedException(),
-                    CommonEnums.eShape.RadiusSlot => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutLeadGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.CommonCutLeadDirectionGuide => throw new NotImplementedException(),
-                    CommonEnums.eShape.JoinTool => throw new NotImplementedException(),
-                    CommonEnums.eShape.Square => throw new NotImplementedException(),
-                    CommonEnums.eShape.EquilateralTriangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.Triangle => throw new NotImplementedException(),
-                    CommonEnums.eShape.IrregularShape => throw new NotImplementedException(),
-                    CommonEnums.eShape.Image => throw new NotImplementedException(),
-                    CommonEnums.eShape.TextMark => throw new NotImplementedException(),
-                    _ => UnitPoint.Empty,
-                };
+            return shape switch
+            {
+                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => curve.CenterPoint,
+                { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc } => arc.CenterPoint,
+                { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } => circle.CenterPoint,
+                { ObjectType: CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2, ShapeParam: ArcParameter arc } => arc.CenterPoint,
+                not null when Enum.IsDefined(shape.ObjectType) => throw new NotImplementedException(),
+                _ => UnitPoint.Empty
+            };
         }
 
         internal static List<IDrawObject>? Smethod89(IDrawObject? idrawObject_0)
@@ -9068,61 +8833,33 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return drawObject == null ? null : new Tuple<int, IDrawObject>(item, drawObject);
         }
 
-        internal static UnitPoint Smethod92(IDrawObject idrawObject_0, UnitPoint unitPoint_0, double double_1)
+        internal static UnitPoint ProjectPointOntoShape(IDrawObject? shape, UnitPoint point)
         {
-            if (idrawObject_0 != null && !unitPoint_0.IsEmpty)
+            if (point.IsEmpty)
             {
-                if (double_1 > 3.0)
-                {
-                }
-
-                UnitPoint result = UnitPoint.Empty;
-                switch (idrawObject_0)
-                {
-                    case { ObjectType: CommonEnums.eShape.Curve }:
-                        {
-                            CurveParameter? curveParameter = idrawObject_0.ShapeParam as CurveParameter;
-                            result = ArcHelper.GetPointOnCurveAtAngle(curveParameter, LineHelper.LineAngle(curveParameter.CenterPoint, unitPoint_0));
-                            break;
-                        }
-                    case { ObjectType: CommonEnums.eShape.Arc3 }:
-                        {
-                            Arc3Parameter? arc3Parameter = idrawObject_0.ShapeParam as Arc3Parameter;
-                            result = ArcHelper.GetPointOnCurveAtAngle(arc3Parameter.GetCurveParameter(), LineHelper.LineAngle(arc3Parameter.CenterPoint, unitPoint_0));
-                            break;
-                        }
-                    case { ObjectType: CommonEnums.eShape.Line }:
-                        {
-                            LineParameter? lineParameter = idrawObject_0.ShapeParam as LineParameter;
-                            UnitPoint empty = lineParameter.StartPoint;
-                            UnitPoint empty2 = lineParameter.EndPoint;
-                            result = LineHelper.NearestPointOnLineShortExtended(ref empty, ref empty2, ref unitPoint_0, bool0: false);
-                            break;
-                        }
-                    case { ObjectType: CommonEnums.eShape.Circle }:
-                        {
-                            CircleParameter? circleParameter = idrawObject_0.ShapeParam as CircleParameter;
-                            result = CircleHelper.PointOnCircleAtAngle(circleParameter.CenterPoint, circleParameter.Radius, LineHelper.LineAngle(circleParameter.CenterPoint, unitPoint_0));
-                            break;
-                        }
-                    case { ObjectType: CommonEnums.eShape.Arc }:
-                    case { ObjectType: CommonEnums.eShape.Arc2 }:
-                        {
-                            ArcParameter? arcParameter = idrawObject_0.ShapeParam as ArcParameter;
-                            result = ArcHelper.GetPointOnCurveAtAngle(arcParameter.GetCurveParameter(), LineHelper.LineAngle(arcParameter.CenterPoint, unitPoint_0));
-                            break;
-                        }
-                    case EllipseTool ellipse when ellipse.ObjectType == CommonEnums.eShape.Ellipse:
-                        {
-                            EllipseTool ellipseTool = ellipse;
-                            double num = LineHelper.LineAngle(ellipseTool.EllipseParam.CenterPoint, unitPoint_0) - ellipseTool.EllipseParam.Angle;
-                            result = EllipseHelper.GetPointOnEllipse(ellipseTool, num);
-                            break;
-                        }
-                }
-                return result;
+                return UnitPoint.Empty;
             }
-            return UnitPoint.Empty;
+
+            switch (shape)
+            {
+                case { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve }:
+                    return ArcHelper.GetPointOnCurveAtAngle(curve, LineHelper.LineAngle(curve.CenterPoint, point));
+                case { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc }:
+                    return ArcHelper.GetPointOnCurveAtAngle(arc.GetCurveParameter(), LineHelper.LineAngle(arc.CenterPoint, point));
+                case { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line }:
+                    UnitPoint start = line.StartPoint;
+                    UnitPoint end = line.EndPoint;
+                    return LineHelper.NearestPointOnLineShortExtended(ref start, ref end, ref point, bool0: false);
+                case { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle }:
+                    return CircleHelper.PointOnCircleAtAngle(circle.CenterPoint, circle.Radius, LineHelper.LineAngle(circle.CenterPoint, point));
+                case { ObjectType: CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2, ShapeParam: ArcParameter arc }:
+                    return ArcHelper.GetPointOnCurveAtAngle(arc.GetCurveParameter(), LineHelper.LineAngle(arc.CenterPoint, point));
+                case EllipseTool { ObjectType: CommonEnums.eShape.Ellipse } ellipse:
+                    double angle = LineHelper.LineAngle(ellipse.EllipseParam.CenterPoint, point) - ellipse.EllipseParam.Angle;
+                    return EllipseHelper.GetPointOnEllipse(ellipse, angle);
+                default:
+                    return UnitPoint.Empty;
+            }
         }
 
         internal static bool Smethod93(CAMShapeTool camshapeTool_0, CAMShapeTool camshapeTool_1)
@@ -9138,34 +8875,20 @@ namespace SteelsCAM.CadCam.ShapeHelpers
 
         internal static bool Smethod95(CloseShapeTool? closeShapeTool_0, CloseShapeTool? closeShapeTool_1)
         {
-            if (closeShapeTool_0 != null && closeShapeTool_1 != null)
+            if (closeShapeTool_0 == null || closeShapeTool_1 == null)
             {
-                Dictionary<string, string> dictionary = [];
-                foreach (IDrawObject drawingObject in closeShapeTool_1.CloseShapeParam.DrawingObjects)
-                {
-                    if (drawingObject != null && !dictionary.ContainsKey(drawingObject.FamilyId))
-                    {
-                        dictionary.Add(drawingObject.FamilyId, null);
-                    }
-                }
-                int num = 0;
-                while (true)
-                {
-                    if (num < closeShapeTool_0.CloseShapeParam.DrawingObjects.Count)
-                    {
-                        IDrawObject drawObject = closeShapeTool_0.CloseShapeParam.DrawingObjects[num];
-                        if (drawObject != null && dictionary.ContainsKey(drawObject.FamilyId))
-                        {
-                            break;
-                        }
-                        num++;
-                        continue;
-                    }
-                    return false;
-                }
-                return true;
+                return false;
             }
-            return false;
+            HashSet<string> familyIds = [];
+            foreach (IDrawObject drawingObject in closeShapeTool_1.CloseShapeParam.DrawingObjects)
+            {
+                if (drawingObject != null)
+                {
+                    _ = familyIds.Add(drawingObject.FamilyId);
+                }
+            }
+            return closeShapeTool_0.CloseShapeParam.DrawingObjects.Exists(
+                drawingObject => drawingObject != null && familyIds.Contains(drawingObject.FamilyId));
         }
 
         internal static CommonEnums.eShape Smethod97(List<IDrawObject> list_0)
@@ -9321,81 +9044,47 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return false;
         }
 
-        internal static bool Smethod105(IDrawObject idrawObject_0, UnitPoint unitPoint_0, double double_1)
+        internal static bool Smethod105(IDrawObject? shape, UnitPoint point, double tolerance)
         {
-            bool result = false;
-            switch (idrawObject_0)
+            return shape switch
             {
-                case { ObjectType: CommonEnums.eShape.Curve }:
-                    result = ArcHelper.IsPointOnCurve(idrawObject_0.ShapeParam as CurveParameter, unitPoint_0, double_1);
-                    break;
-                case { ObjectType: CommonEnums.eShape.Line }:
-                    result = LineHelper.IsPointInLine(idrawObject_0.ShapeParam as LineParameter, unitPoint_0, double_1);
-                    break;
-                case { ObjectType: CommonEnums.eShape.Circle }:
-                    {
-                        CircleParameter? circleParameter = idrawObject_0.ShapeParam as CircleParameter;
-                        result = CircleHelper.IsPointInCircle(circleParameter.CenterPoint, circleParameter.Radius, unitPoint_0, double_1);
-                        break;
-                    }
-                case { ObjectType: CommonEnums.eShape.Arc }:
-                    result = ArcHelper.IsPointOnArc(idrawObject_0.ShapeParam as ArcParameter, unitPoint_0, double_1);
-                    break;
-                case { ObjectType: CommonEnums.eShape.Ellipse }:
-                    result = EllipseHelper.IsPointOnEllipse(idrawObject_0.ShapeParam as EllipseParameter, unitPoint_0, double_1);
-                    break;
-                case PolyLineTool polyLine when polyLine.ObjectType == CommonEnums.eShape.PolyLine:
-                    {
-                        List<UnitPoint> polylinePoints = polyLine.PolyLineParam.PolylinePoints;
-                        for (int j = 0; j < polylinePoints.Count - 1; j++)
-                        {
-                            if (result = LineHelper.IsPointInLine(polylinePoints[j], polylinePoints[j + 1], unitPoint_0, double_1))
-                            {
-                                break;
-                            }
-                        }
-                        break;
-                    }
-                case PolygonTool polygon when polygon.ObjectType == CommonEnums.eShape.Polygon:
-                    {
-                        List<UnitPoint> polygonPoints = polygon.PolygonParam.PolygonPoints;
-                        int num = polygonPoints.Count - 1;
-                        for (int i = 0; i < num; i++)
-                        {
-                            if (result = LineHelper.IsPointInLine(polygonPoints[i], (i == num) ? polygonPoints[0] : polygonPoints[i + 1], unitPoint_0, double_1))
-                            {
-                                break;
-                            }
-                        }
-                        break;
-                    }
+                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => ArcHelper.IsPointOnCurve(curve, point, tolerance),
+                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => LineHelper.IsPointInLine(line, point, tolerance),
+                { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } => CircleHelper.IsPointInCircle(circle.CenterPoint, circle.Radius, point, tolerance),
+                { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc } => ArcHelper.IsPointOnArc(arc, point, tolerance),
+                { ObjectType: CommonEnums.eShape.Ellipse, ShapeParam: EllipseParameter ellipse } => EllipseHelper.IsPointOnEllipse(ellipse, point, tolerance),
+                PolyLineTool { ObjectType: CommonEnums.eShape.PolyLine } polyline => IsPointOnSegmentChain(polyline.PolyLineParam.PolylinePoints, point, tolerance),
+                PolygonTool { ObjectType: CommonEnums.eShape.Polygon } polygon => IsPointOnSegmentChain(polygon.PolygonParam.PolygonPoints, point, tolerance),
+                _ => false
+            };
+        }
+
+        private static bool IsPointOnSegmentChain(List<UnitPoint> points, UnitPoint point, double tolerance)
+        {
+            for (int i = 1; i < points.Count; i++)
+            {
+                if (LineHelper.IsPointInLine(points[i - 1], points[i], point, tolerance))
+                {
+                    return true;
+                }
             }
-            return result;
+            return false;
         }
 
         public static bool CanArcOrCurveMakeCircle(double double1, IDrawObject idrawObject0)
         {
-            double double_2 = 0.5;
             ArgumentNullException.ThrowIfNull(idrawObject0);
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Arc)
+            const double sweepTolerance = 0.5;
+            return idrawObject0 switch
             {
-                ArcParameter? arcParameter = idrawObject0.ShapeParam as ArcParameter;
-                double double_3 = Math.Abs(arcParameter.SweepAngle) % 360.0;
-                return double_3.EqualsInPrecision(360.0, double_2) && arcParameter.StartPoint.IsConnected(arcParameter.EndPoint, double1);
-            }
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Arc3)
-            {
-                Arc3Parameter? arc3Parameter = idrawObject0.ShapeParam as Arc3Parameter;
-                double double_4 = Math.Abs(arc3Parameter.SweepAngle) % 360.0;
-                return double_4.EqualsInPrecision(360.0, double_2) && arc3Parameter.P1.IsConnected(arc3Parameter.P3, double1);
-            }
-            if (idrawObject0.ObjectType == CommonEnums.eShape.Curve)
-            {
-                CurveParameter? curveParameter = idrawObject0.ShapeParam as CurveParameter;
-                double double_5 = Math.Abs(curveParameter.SweepAngle) % 360.0;
-                return double_5.EqualsInPrecision(360.0, double_2) && curveParameter.StartPoint.IsConnected(curveParameter.EndPoint, double1);
-            }
-            return false;
+                { ObjectType: CommonEnums.eShape.Arc, ShapeParam: ArcParameter arc } =>
+                    (Math.Abs(arc.SweepAngle) % 360.0).EqualsInPrecision(360.0, sweepTolerance) && arc.StartPoint.IsConnected(arc.EndPoint, double1),
+                { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc } =>
+                    (Math.Abs(arc.SweepAngle) % 360.0).EqualsInPrecision(360.0, sweepTolerance) && arc.P1.IsConnected(arc.P3, double1),
+                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } =>
+                    (Math.Abs(curve.SweepAngle) % 360.0).EqualsInPrecision(360.0, sweepTolerance) && curve.StartPoint.IsConnected(curve.EndPoint, double1),
+                _ => false
+            };
         }
 
         public static bool IsPointInsidePolygon(UnitPoint unitPoint0, List<UnitPoint> list0)

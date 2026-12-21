@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 leadPoint_0.IsLeadInAsArcSelected = true;
                 leadPoint_0.IsLeadOutAsArcSelected = true;
             }
-            return method_8(idrawObject_, drawObject, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, updateLeadPointInput_0.BevelType, ref bool_, updateLeadPointInput_0.NestedShapes, updateLeadPointInput_0.WarnIntersectionAction);
+            return Method8(idrawObject_, drawObject, leadPoint_0, startPoint, endPoint, isInnerCloseShape, configuration, updateLeadPointInput_0.BevelType, ref bool_, updateLeadPointInput_0.NestedShapes, updateLeadPointInput_0.WarnIntersectionAction);
         }
 
         protected override LeadPoint CloneMember()
@@ -345,7 +345,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        private bool method_8(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_1, Func<bool> func_0)
+        private bool Method8(IDrawObject idrawObject_0, IDrawObject idrawObject_1, LeadPoint leadPoint_0, UnitPoint unitPoint_0, UnitPoint unitPoint_1, bool bool_0, Configuration configuration_0, BevelCuttingType bevelCuttingType_0, ref bool bool_1, List<CAMShapeTool> list_1, Func<bool> func_0)
         {
             MExtraOffsetDistance = LeadStrategyHelper.GetExtraOffsetDistance(idrawObject_0, bevelCuttingType_0);
             leadPoint_0.LiPointOnShape = unitPoint_0;

@@ -360,7 +360,7 @@ namespace SteelsCAM.CadCam.Command
 
                 updateSheetStock = true;
             }
-            if (method_8(camCanvas, stock))
+            if (Method8(camCanvas, stock))
             {
                 await camCanvas.ShowCommandMessage(CommonFunction.GetUIMessage("REMAINING_SHEET_SAVED_TO_STOCK"), null, MessageBoxIcon.None).ConfigureAwait(false);
                 return true;
@@ -394,7 +394,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private bool method_8(CamCanvas wpfcamCanvas_0, StockUsedSheetInfo stockUsedSheetInfo_0)
+        private bool Method8(CamCanvas wpfcamCanvas_0, StockUsedSheetInfo stockUsedSheetInfo_0)
         {
             _ = SheetHelper.LoadSheet(wpfcamCanvas_0.CurrentSheetName, out SheetInfo sheetInfo_);
             if (sheetInfo_ == null)

@@ -324,7 +324,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             return nestingShapeGroup;
         }
 
-        private List<CAMShapeTool> method_8(List<CAMShapeTool> list_10, int int_4, RectangleF rectangleF_2, CamCanvas wpfcamCanvas_1, out SizeF sizeF_0)
+        private List<CAMShapeTool> Method8(List<CAMShapeTool> list_10, int int_4, RectangleF rectangleF_2, CamCanvas wpfcamCanvas_1, out SizeF sizeF_0)
         {
             List<CAMShapeTool> list = Method9(list_10, int_4, rectangleF_2, wpfcamCanvas_1, out sizeF_0);
             if (list.Count > 0)
@@ -1572,7 +1572,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                                 {
                                     shapes = Method55(camCanvas, shapes[0], rectangleF_0, int_);
                                 }
-                                shapes = method_8(shapes, nestingShapeGroup_.PossibleQuantity, rectangleF_0, camCanvas, out sizeF_);
+                                shapes = Method8(shapes, nestingShapeGroup_.PossibleQuantity, rectangleF_0, camCanvas, out sizeF_);
                                 Method11(sizeF_.Height, sizeF_.Width, shapes, camCanvas, ref int_);
                                 flag2 = false;
                                 Method14(int_, nestingShapeGroup_, ref ienumerable_0);
@@ -1607,7 +1607,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                                 {
                                     shapes = Method55(camCanvas, shapes[0], rectangleF_, int_);
                                 }
-                                shapes = method_8(shapes, int_, rectangleF_, camCanvas, out sizeF_);
+                                shapes = Method8(shapes, int_, rectangleF_, camCanvas, out sizeF_);
                                 _ = camCanvas.DataModel.ActiveDrawingObjects.Count;
                                 if (!Method13(ref camCanvas, ref shapes, ref int_, rectangleF_, sizeF_))
                                 {
@@ -1956,7 +1956,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                             {
                                 shapes = Method55(camCanvas, shapes[0], rectangleF_0, int_5);
                             }
-                            shapes = method_8(shapes, nestingShapeGroup_.PossibleQuantity, rectangleF_0, camCanvas, out sizeF_);
+                            shapes = Method8(shapes, nestingShapeGroup_.PossibleQuantity, rectangleF_0, camCanvas, out sizeF_);
                             Method11(sizeF_.Height, sizeF_.Width, shapes, camCanvas, ref int_5);
                             flag2 = false;
                             Method14(int_5, nestingShapeGroup_, ref ienumerable_0);
@@ -1991,7 +1991,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                             {
                                 shapes = Method55(camCanvas, shapes[0], rectangleF_, int_5);
                             }
-                            shapes = method_8(shapes, int_5, rectangleF_, camCanvas, out sizeF_);
+                            shapes = Method8(shapes, int_5, rectangleF_, camCanvas, out sizeF_);
                             if (!Method13(ref camCanvas, ref shapes, ref int_5, rectangleF_, sizeF_))
                             {
                                 list_12 = Method23(ienumerable_0);
@@ -2559,7 +2559,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     });
                     if (bool_0)
                     {
-                        list_2 = method_8(list_2, int_4, rectangleF_0, wpfcamCanvas_1, out SizeF sizeF_);
+                        list_2 = Method8(list_2, int_4, rectangleF_0, wpfcamCanvas_1, out SizeF sizeF_);
                         int num11 = int_4;
                         if (Method13(ref wpfcamCanvas_1, ref list_2, ref int_4, rectangleF_0, sizeF_))
                         {
@@ -2787,7 +2787,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
                     });
                     if (bool_0)
                     {
-                        list_2 = method_8(list_2, int_4, rectangleF_3, wpfcamCanvas_1, out SizeF sizeF_);
+                        list_2 = Method8(list_2, int_4, rectangleF_3, wpfcamCanvas_1, out SizeF sizeF_);
                         int num11 = int_4;
                         if (Method13(ref wpfcamCanvas_1, ref list_2, ref int_4, rectangleF_3, sizeF_))
                         {
@@ -3360,7 +3360,7 @@ namespace SteelsCAM.CadCam.CAM.Nesting.Algorithms
             List<CAMShapeTool> list = [item, cAMShapeTool2];
             List<CAMShapeTool> list2 = list;
             NestingHelper.MoveShapesToZeroLocation(list2);
-            _ = method_8(list2, int_4, rectangleF_0, wpfcamCanvas_1, out SizeF sizeF_);
+            _ = Method8(list2, int_4, rectangleF_0, wpfcamCanvas_1, out SizeF sizeF_);
             double num7 = Math.Floor(rectangleF_2.Width / sizeF_.Width);
             double num8 = Math.Floor(rectangleF_2.Height / sizeF_.Height);
             double num9 = num7 * num8 * 2.0;

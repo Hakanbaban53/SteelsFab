@@ -92,7 +92,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private LastCutEdgeLeadPoint? method_8(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0 = false)
+        private LastCutEdgeLeadPoint? Method8(BevelCuttingType bevelCuttingType_0, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, NewLeadPointInput newLeadPointInput_0, bool bool_0 = false)
         {
             if (bevelCuttingType_0 != BevelCuttingType.Side)
             {
@@ -589,7 +589,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                         Method31(BevelCuttingType.Side, closeShapeTool14);
                                         continue;
                                     }
-                                    LastCutEdgeLeadPoint? lastCutEdgeLeadPoint6 = method_8(BevelCuttingType.Side, closeShapeTool, closeShapeTool14, newLeadPointInput_0);
+                                    LastCutEdgeLeadPoint? lastCutEdgeLeadPoint6 = Method8(BevelCuttingType.Side, closeShapeTool, closeShapeTool14, newLeadPointInput_0);
                                     if (lastCutEdgeLeadPoint6 == null)
                                     {
                                         return false;
@@ -612,7 +612,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 }
                                 else
                                 {
-                                    LastCutEdgeLeadPoint? lastCutEdgeLeadPoint7 = method_8(BevelCuttingType.Side, closeShapeTool, closeShapeTool14, newLeadPointInput_0);
+                                    LastCutEdgeLeadPoint? lastCutEdgeLeadPoint7 = Method8(BevelCuttingType.Side, closeShapeTool, closeShapeTool14, newLeadPointInput_0);
                                     if (lastCutEdgeLeadPoint7 == null)
                                     {
                                         return false;
@@ -680,7 +680,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     CloseShapeTool closeShapeTool9 = list[num6];
                                     if (LastCutEdgeHelper.IsLastCutApplied(closeShapeTool9))
                                     {
-                                        LastCutEdgeLeadPoint? lastCutEdgeLeadPoint3 = method_8(BevelCuttingType.Top, topBevelCloseShape, closeShapeTool9, newLeadPointInput_0, flag2);
+                                        LastCutEdgeLeadPoint? lastCutEdgeLeadPoint3 = Method8(BevelCuttingType.Top, topBevelCloseShape, closeShapeTool9, newLeadPointInput_0, flag2);
                                         if (lastCutEdgeLeadPoint3 != null)
                                         {
                                             lastCutEdgeLeadPoint3.SetLeadObject();
@@ -747,7 +747,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 CloseShapeTool closeShapeTool11 = list[num8];
                                 if (LastCutEdgeHelper.IsLastCutApplied(closeShapeTool11))
                                 {
-                                    LastCutEdgeLeadPoint? lastCutEdgeLeadPoint4 = method_8(BevelCuttingType.Top, topBevelCloseShape, closeShapeTool11, newLeadPointInput_0);
+                                    LastCutEdgeLeadPoint? lastCutEdgeLeadPoint4 = Method8(BevelCuttingType.Top, topBevelCloseShape, closeShapeTool11, newLeadPointInput_0);
                                     if (lastCutEdgeLeadPoint4 != null)
                                     {
                                         lastCutEdgeLeadPoint4.SetLeadObject();
@@ -827,7 +827,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     CloseShapeTool closeShapeTool5 = list[num2];
                                     if (LastCutEdgeHelper.IsLastCutApplied(closeShapeTool5))
                                     {
-                                        LastCutEdgeLeadPoint? lastCutEdgeLeadPoint = method_8(BevelCuttingType.Bottom, bottomBevelCloseShape, closeShapeTool5, newLeadPointInput_0, flag2);
+                                        LastCutEdgeLeadPoint? lastCutEdgeLeadPoint = Method8(BevelCuttingType.Bottom, bottomBevelCloseShape, closeShapeTool5, newLeadPointInput_0, flag2);
                                         if (lastCutEdgeLeadPoint != null)
                                         {
                                             lastCutEdgeLeadPoint.SetLeadObject();
@@ -894,7 +894,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                 CloseShapeTool closeShapeTool7 = list[num4];
                                 if (LastCutEdgeHelper.IsLastCutApplied(closeShapeTool7))
                                 {
-                                    LastCutEdgeLeadPoint? lastCutEdgeLeadPoint2 = method_8(BevelCuttingType.Bottom, bottomBevelCloseShape, closeShapeTool7, newLeadPointInput_0);
+                                    LastCutEdgeLeadPoint? lastCutEdgeLeadPoint2 = Method8(BevelCuttingType.Bottom, bottomBevelCloseShape, closeShapeTool7, newLeadPointInput_0);
                                     if (lastCutEdgeLeadPoint2 != null)
                                     {
                                         lastCutEdgeLeadPoint2.SetLeadObject();
@@ -1184,9 +1184,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             {
                 return;
             }
-            StartPointEndPointPair startPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(drawObject);
-            StartPointEndPointPair startPointEndPointPair2 = ShapeHelper.GetStartPointEndPointPair(idrawObject_0);
-            if (startPointEndPointPair.StartPoint.IsConnected(startPointEndPointPair2.StartPoint, connectionTolerance) || startPointEndPointPair.EndPoint.IsConnected(startPointEndPointPair2.StartPoint, connectionTolerance) || startPointEndPointPair.StartPoint.IsConnected(startPointEndPointPair2.EndPoint, connectionTolerance) || startPointEndPointPair.EndPoint.IsConnected(startPointEndPointPair2.EndPoint, connectionTolerance))
+            StartPointEndPointPair? endpoints = ShapeHelper.GetStartPointEndPointPair(drawObject);
+            if (endpoints?.IsConnectedAtAnyEnd(ShapeHelper.GetStartPointEndPointPair(idrawObject_0), connectionTolerance) == true)
             {
                 IDrawObject drawObject3 = drawObject2;
                 if (bool_0 ? ManualLeadStrategyHelper.ExtendObjects(idrawObject_0, drawObject3) : ManualLeadStrategyHelper.ExtendObjects(drawObject3, idrawObject_0))
@@ -1198,21 +1197,27 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static void Smethod25(List<CloseShapeTool> list_0, List<IDrawObject> list_1)
         {
+            if (list_1.Count == 0 ||
+                ShapeHelper.GetStartPointEndPointPair(list_1[0]) is not { } startPointEndPointPair ||
+                ShapeHelper.GetStartPointEndPointPair(list_1[^1]) is not { } startPointEndPointPair2)
+            {
+                return;
+            }
             double connectionTolerance = CommonConstants.ConnectionTolerance;
-            IDrawObject idrawObject_ = list_1.First();
-            IDrawObject idrawObject_2 = list_1.Last();
-            StartPointEndPointPair startPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(idrawObject_);
-            StartPointEndPointPair startPointEndPointPair2 = ShapeHelper.GetStartPointEndPointPair(idrawObject_2);
             IDrawObject? drawObject = null;
             IDrawObject? drawObject2 = null;
             for (int i = 0; i < list_0.Count; i++)
             {
                 CloseShapeTool closeShapeTool = list_0[i];
                 List<IDrawObject> drawingObjects = closeShapeTool.CloseShapeParam.DrawingObjects;
+                if (drawingObjects.Count == 0 ||
+                    ShapeHelper.GetStartPointEndPointPair(drawingObjects[0]) is not { } startPointEndPointPair3 ||
+                    ShapeHelper.GetStartPointEndPointPair(drawingObjects[^1]) is not { } startPointEndPointPair4)
+                {
+                    continue;
+                }
                 IDrawObject drawObject3 = drawingObjects.First();
                 IDrawObject drawObject4 = drawingObjects.Last();
-                StartPointEndPointPair startPointEndPointPair3 = ShapeHelper.GetStartPointEndPointPair(drawObject3);
-                StartPointEndPointPair startPointEndPointPair4 = ShapeHelper.GetStartPointEndPointPair(drawObject4);
                 if (startPointEndPointPair.StartPoint.IsConnected(startPointEndPointPair3.EndPoint, connectionTolerance))
                 {
                     drawObject = drawObject3;
@@ -1245,18 +1250,23 @@ namespace SteelsCAM.CadCam.CAM.Lead
             if (list_0.Count != 0 && !list_0.Any(drawObject2 => !drawObject2.ShapeParam.IsGeneratedObject()))
             {
                 double connectionTolerance = CommonConstants.ConnectionTolerance;
-                IDrawObject idrawObject_ = list_0.First();
-                StartPointEndPointPair startPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(idrawObject_);
-                IDrawObject idrawObject_2 = list_0.Last();
-                StartPointEndPointPair startPointEndPointPair2 = ShapeHelper.GetStartPointEndPointPair(idrawObject_2);
+                if (ShapeHelper.GetStartPointEndPointPair(list_0[0]) is not { } startPointEndPointPair ||
+                    ShapeHelper.GetStartPointEndPointPair(list_0[^1]) is not { } startPointEndPointPair2)
+                {
+                    return false;
+                }
                 bool flag = list_0.Count > 1;
                 List<IDrawObject> list = [];
                 IDrawObject? idrawObject_3 = null;
                 IDrawObject? idrawObject_4 = null;
                 foreach (List<IDrawObject> item in list_1)
                 {
+                    if (item.Count == 0)
+                    {
+                        continue;
+                    }
                     IDrawObject drawObject = item[0];
-                    StartPointEndPointPair startPointEndPointPair3 = ShapeHelper.GetStartPointEndPointPair(drawObject);
+                    StartPointEndPointPair? startPointEndPointPair3 = ShapeHelper.GetStartPointEndPointPair(drawObject);
                     if (startPointEndPointPair.IsConnectedAtAnyEnd(startPointEndPointPair3, connectionTolerance))
                     {
                         list.Add(drawObject);
@@ -1289,7 +1299,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                             continue;
                         }
                         drawObject = item.Last();
-                        StartPointEndPointPair startPointEndPointPair4 = ShapeHelper.GetStartPointEndPointPair(drawObject);
+                        StartPointEndPointPair? startPointEndPointPair4 = ShapeHelper.GetStartPointEndPointPair(drawObject);
                         if (startPointEndPointPair.IsConnectedAtAnyEnd(startPointEndPointPair4, connectionTolerance))
                         {
                             list.Add(drawObject);

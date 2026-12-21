@@ -347,7 +347,7 @@ namespace SteelsCAM.CadCam.Command
                 }
                 else
                 {
-                    method_8(ref list_, ref empty);
+                    Method8(ref list_, ref empty);
                 }
                 if (!list_.IsNullOrEmpty())
                 {
@@ -433,7 +433,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_8(ref List<IDrawObject> list_1, ref RectangleF rectangleF_0)
+        private void Method8(ref List<IDrawObject> list_1, ref RectangleF rectangleF_0)
         {
             if (CurrentCanvas.SelectionRectangle != null)
             {

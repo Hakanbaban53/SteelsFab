@@ -226,7 +226,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.LiPointOnShape = unitPoint_0;
             if (idrawObject_0 is LineTool line)
             {
-                method_8(line, leadPoint_0, configuration_0);
+                Method8(line, leadPoint_0, configuration_0);
             }
             else
             {
@@ -267,7 +267,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return true;
         }
 
-        private static void method_8(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
+        private static void Method8(IDrawObject idrawObject_0, LeadPoint leadPoint_0, Configuration configuration_0)
         {
             double shapeAngle = ShapeHelper.GetShapeAngle(idrawObject_0);
             bool isLeadInAsArcSelected = leadPoint_0.IsLeadInAsArcSelected;

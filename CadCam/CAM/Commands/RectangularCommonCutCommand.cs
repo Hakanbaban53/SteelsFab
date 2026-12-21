@@ -481,7 +481,7 @@ namespace SteelsCAM.CadCam.Command
         {
             try
             {
-                if (!method_8(shapesMatrix_0))
+                if (!Method8(shapesMatrix_0))
                 {
                     return;
                 }
@@ -634,7 +634,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private bool method_8(ShapesMatrix shapesMatrix_1)
+        private bool Method8(ShapesMatrix shapesMatrix_1)
         {
             switch (ManualCommonCutLevel)
             {

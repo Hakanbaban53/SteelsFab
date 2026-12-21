@@ -61,6 +61,143 @@ namespace SteelsCAM.Tests
             Assert.NotNull(CanvasContour.CreateGeometry(line, retainFigures: true));
         }
 
+        [Fact]
+        public void ContourEndpointsFollowClockwiseArcDirection()
+        {
+            UnitPoint start = new(5, 0);
+            UnitPoint end = new(0, 5);
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 5, start, end, CommonEnums.eArc3PDirection.kCW));
+
+            Assert.Equal(start, ShapeHelper.GetStartPoint(arc));
+            Assert.Equal(end, ShapeHelper.GetEndPoint(arc));
+            StartPointEndPointPair endpoints = Assert.IsType<StartPointEndPointPair>(ShapeHelper.GetStartPointEndPointPair(arc));
+            Assert.Equal(start, endpoints.StartPoint);
+            Assert.Equal(end, endpoints.EndPoint);
+        }
+
+        [Fact]
+        public void SplinePairsUseSampledEndpoints()
+        {
+            UnitPoint firstControlPoint = new(1, 2);
+            UnitPoint lastControlPoint = new(9, 8);
+            UnitPoint firstSample = new(2, 4);
+            UnitPoint lastSample = new(8, 6);
+            SplineParameter parameter = new([firstControlPoint, lastControlPoint], [], 1, 0, 0, [1f, 1f], [firstSample, lastSample]);
+            SplineTool spline = SplineTool.GetSpline(parameter);
+
+            Assert.Equal(firstControlPoint, ShapeHelper.GetStartPoint(spline));
+            Assert.Equal(lastControlPoint, ShapeHelper.GetEndPoint(spline));
+            StartPointEndPointPair endpoints = Assert.IsType<StartPointEndPointPair>(ShapeHelper.GetStartPointEndPointPair(spline));
+            Assert.Equal(firstSample, endpoints.StartPoint);
+            Assert.Equal(lastSample, endpoints.EndPoint);
+            spline.SplineParam.SplinePoints.Clear();
+            Assert.Null(ShapeHelper.GetStartPointEndPointPair(spline));
+        }
+
+        [Fact]
+        public void ShapesWithoutEndpointsDoNotBreakConnectionsBetweenLines()
+        {
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(5, 0)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(5, 0), new UnitPoint(10, 0)));
+
+            Assert.True(ShapeHelper.GetStartPoint(guide).IsEmpty);
+            Assert.True(ShapeHelper.GetEndPoint(guide).IsEmpty);
+            Assert.Null(ShapeHelper.GetStartPointEndPointPair(guide));
+            Assert.Null(ShapeHelper.GetStartPointEndPointPair(null));
+
+            List<List<IDrawObject>> groups = ConnectionHelper.GetConnectedObjectsCollection(0.001, [first, guide, second]);
+
+            Assert.Collection(groups,
+                chain => Assert.Equal(new IDrawObject[] { first, second }, chain),
+                chain => Assert.Same(guide, Assert.Single(chain)));
+        }
+
+        [Fact]
+        public void ShapeMeasurementsUseTheTypedGeometry()
+        {
+            UnitPoint center = new(2, 3);
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(center, 5, 0, 90));
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+
+            Assert.Equal(5, ShapeHelper.Smethod87(arc));
+            Assert.Equal(center, ShapeHelper.Smethod88(arc));
+            Assert.Equal(5 * Math.PI / 2, ShapeHelper.Smethod86(arc), 4);
+            Assert.Equal(10, ShapeHelper.Smethod86(line));
+            Assert.Equal(-1, ShapeHelper.Smethod86(null));
+            Assert.Throws<NotImplementedException>(() => ShapeHelper.Smethod87(line));
+        }
+
+        [Fact]
+        public void ShapeProjectionAndHitTestKeepTheirOwnTolerances()
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            UnitPoint nearby = new(5, 0.04);
+
+            Assert.Equal(new UnitPoint(5, 0), ShapeHelper.ProjectPointOntoShape(line, nearby));
+            Assert.True(ShapeHelper.Smethod105(line, nearby, 0.05));
+            Assert.False(ShapeHelper.Smethod105(line, nearby, 0.02));
+            Assert.True(ShapeHelper.ProjectPointOntoShape(null, nearby).IsEmpty);
+            Assert.False(ShapeHelper.Smethod105(null, nearby, 0.05));
+        }
+
+        [Fact]
+        public void OrderingOpposingLinesKeepsTheFirstLineAndReversesTheSecond()
+        {
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(10, 0)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(10, 3), new UnitPoint(0, 3)));
+
+            ShapeHelper.OrderShape(first, second);
+
+            Assert.Equal(new UnitPoint(0, 0), first.LineParam.StartPoint);
+            Assert.Equal(new UnitPoint(10, 0), first.LineParam.EndPoint);
+            Assert.Equal(new UnitPoint(0, 3), second.LineParam.StartPoint);
+            Assert.Equal(new UnitPoint(10, 3), second.LineParam.EndPoint);
+        }
+
+        [Fact]
+        public void LightweightContourGeometryKeepsTheOriginalDrawing()
+        {
+            UnitPoint first = new(0, 0);
+            UnitPoint second = new(5, 0);
+            UnitPoint third = new(5, 5);
+            PolyLineTool polyline = PolyLineTool.GetPolyLine(new[] { first, second, third });
+            CurveTool curve = CurveTool.GetCurve(new CurveParameter(new UnitPoint(0, 0), 5, 0, 90));
+            curve.CurveParam.OriginalDrawing = polyline;
+
+            List<QuadrantDrawingObject>? shapes = QuadrantDrawingObjectHelper.ConvertDrawingObjectsToQuadrantDrawingObjects(
+                CommonEnums.QuadrantWiseOperationType.CreateCloseShape, [curve, polyline]);
+
+            Assert.NotNull(shapes);
+            Assert.Collection(shapes,
+                item =>
+                {
+                    LightCurveParameter parameter = Assert.IsType<LightCurveParameter>(Assert.Single(item.CloseShapeData.LightWeightShapeParameters));
+                    Assert.Equal(5, parameter.Radius);
+                    Assert.Same(polyline, parameter.OriginalDrawing);
+                },
+                item =>
+                {
+                    IReadOnlyList<IShapeParameter> parameters = item.CloseShapeData.LightWeightShapeParameters;
+                    Assert.Equal(2, parameters.Count);
+                    Assert.All(parameters, parameter => Assert.Same(polyline, Assert.IsType<LightLineParameter>(parameter).OriginalDrawing));
+                });
+            Assert.Empty(new CloseShapeData().LightWeightShapeParameters);
+        }
+
+        [Fact]
+        public void EllipseLeadAngleFindsTheFirstIntersectingSegment()
+        {
+            UnitPoint center = new(0, 0);
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(7, -2), new UnitPoint(7, 2)));
+            LineTool second = LineTool.GetLine(new LineParameter(new UnitPoint(5, -2), new UnitPoint(5, 2)));
+            GuideTool guide = GuideTool.GetGuide(new GuideParameter());
+
+            Assert.Same(first, EllipseHelper.GetEllipsePolyLineAtAngle([guide, first, second], 10, center, 0));
+            Assert.Null(EllipseHelper.GetEllipsePolyLineAtAngle([first, second], 3, center, 0));
+            Assert.Null(EllipseHelper.GetEllipsePolyLineAtAngle([], 10, center, 0));
+        }
+
         [Theory]
         [InlineData(false, CommonEnums.eArc3PDirection.kCCW)]
         [InlineData(true, CommonEnums.eArc3PDirection.kCW)]
@@ -199,6 +336,169 @@ namespace SteelsCAM.Tests
             Assert.Contains(endpoints, point => point.IsEqual(new UnitPoint(1, 25)));
             Assert.Contains(objects.OfType<LineTool>(), line => line.LineParam.EndPoint.IsEqual(new UnitPoint(0, 24)));
             Assert.Contains(objects.OfType<LineTool>(), line => line.LineParam.StartPoint.IsEqual(new UnitPoint(1, 25)));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void RemovingGeneratedTransitionRestoresBothCornerEdges(bool useArc)
+        {
+            CloseShapeTool contour = RoundedTransitionContour(splitTransition: false, wrapTransition: false, disconnectNext: false, useArc);
+
+            GeneratedCurveAddRemoveHelper.RemoveGeneratedCurves(contour);
+
+            List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
+            Assert.Equal(4, edges.Count);
+            Assert.DoesNotContain(edges, edge => edge.ShapeParam.IsGeneratedObject());
+            LineParameter previous = Assert.IsType<LineTool>(edges[0]).LineParam;
+            LineParameter next = Assert.IsType<LineTool>(edges[1]).LineParam;
+            Assert.True(previous.EndPoint.IsEqual(new UnitPoint(0, 10)));
+            Assert.True(previous.EndPoint.IsEqual(next.StartPoint));
+            Assert.Equal(1, previous.EpExtendedDistance, 6);
+            Assert.Equal(1, next.SpExtendedDistance, 6);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void RemovingGeneratedTransitionPreservesTheAdjacentArc(bool reverse)
+        {
+            UnitPoint arcCenter = new(-4, 9);
+            UnitPoint arcStart = new(-4, 5);
+            UnitPoint join = new(0, 9);
+            UnitPoint transitionEnd = new(-1, 10);
+            List<IDrawObject> edges =
+            [
+                ArcTool.GetArc(new ArcParameter(arcCenter, 4, arcStart, join, CommonEnums.eArc3PDirection.kCCW)),
+                ArcTool.GetArc(new ArcParameter(new UnitPoint(-1, 9), 1, join, transitionEnd, CommonEnums.eArc3PDirection.kCCW, isGenerated: true)),
+                LineTool.GetLine(new LineParameter(transitionEnd, new UnitPoint(10, 10))),
+                LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(10, 0))),
+                LineTool.GetLine(new LineParameter(new UnitPoint(10, 0), arcStart))
+            ];
+            if (reverse)
+            {
+                edges.Reverse();
+                for (int i = 0; i < edges.Count; i++)
+                {
+                    if (edges[i] is ArcTool original)
+                    {
+                        ArcParameter parameter = original.ArcParam;
+                        edges[i] = ArcTool.GetArc(new ArcParameter(parameter.CenterPoint, parameter.Radius, parameter.EndPoint,
+                            parameter.StartPoint, CommonEnums.eArc3PDirection.kCW, parameter.IsGenerated));
+                    }
+                    else
+                    {
+                        edges[i].ShapeParam.ChangeParameterOrder();
+                    }
+                }
+            }
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes(edges);
+
+            GeneratedCurveAddRemoveHelper.RemoveGeneratedCurves(contour);
+
+            List<IDrawObject> restored = contour.CloseShapeParam.DrawingObjects;
+            Assert.Equal(4, restored.Count);
+            ArcParameter arc = Assert.Single(restored.OfType<ArcTool>()).ArcParam;
+            UnitPoint intersection = new(-4 + Math.Sqrt(15), 10);
+            Assert.Equal(4, arc.Radius, 6);
+            Assert.Equal(arcCenter, arc.CenterPoint);
+            Assert.True(intersection.EqualsInPrecision(reverse ? arc.StartPoint : arc.EndPoint, 0.0001));
+            LineParameter line = Assert.Single(restored.OfType<LineTool>()
+                .Where(item => (reverse ? item.LineParam.StartPoint : item.LineParam.EndPoint).IsEqual(new UnitPoint(10, 10)))).LineParam;
+            Assert.True(intersection.EqualsInPrecision(reverse ? line.EndPoint : line.StartPoint, 0.0001));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ReplacingConsecutiveTransitionsJoinsTangentsAcrossTheContour(bool wrapTransition)
+        {
+            CloseShapeTool contour = RoundedTransitionContour(splitTransition: true, wrapTransition, disconnectNext: false, useArc: false);
+            List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
+            string[] retainedIds = [.. edges.Where(edge => !edge.ShapeParam.IsGeneratedObject()).Select(edge => edge.Id)];
+
+            GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(contour, _ => false);
+
+            Assert.Equal(8, edges.Count);
+            Assert.Equal(4, edges.Count(edge => edge.ShapeParam.IsReplacementObject));
+            Assert.DoesNotContain(edges, edge => edge.ShapeParam.IsGeneratedObject());
+            Assert.Equal(retainedIds, edges.Where(edge => !edge.ShapeParam.IsReplacementObject).Select(edge => edge.Id));
+            for (int i = 0; i < edges.Count; i++)
+            {
+                IDrawObject next = edges[(i + 1) % edges.Count];
+                Assert.True(ShapeHelper.GetEndPoint(edges[i]).EqualsInPrecision(ShapeHelper.GetStartPoint(next), 0.001));
+            }
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void MissingTransitionConnectionLeavesBothOriginalEdgesUnchanged(bool replace)
+        {
+            CloseShapeTool contour = RoundedTransitionContour(splitTransition: replace, wrapTransition: false, disconnectNext: true, useArc: false);
+            List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
+            UnitPoint[] endpoints = [.. edges.SelectMany(edge => new[] { ShapeHelper.GetStartPoint(edge), ShapeHelper.GetEndPoint(edge) })];
+
+            if (replace)
+            {
+                GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(contour, _ => false);
+            }
+            else
+            {
+                GeneratedCurveAddRemoveHelper.RemoveGeneratedCurves(contour);
+            }
+
+            Assert.Equal(replace ? 6 : 5, edges.Count);
+            Assert.Equal(endpoints, edges.SelectMany(edge => new[] { ShapeHelper.GetStartPoint(edge), ShapeHelper.GetEndPoint(edge) }));
+            Assert.All(edges, edge =>
+            {
+                Assert.Equal(0, edge.ShapeParam.SpExtendedDistance);
+                Assert.Equal(0, edge.ShapeParam.EpExtendedDistance);
+            });
+        }
+
+        [Fact]
+        public void AllGeneratedContourHasNoReplacementNeighbors()
+        {
+            CloseShapeTool rounded = RoundedTransitionContour(splitTransition: true, wrapTransition: false, disconnectNext: false, useArc: false);
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes(
+                [.. rounded.CloseShapeParam.DrawingObjects.Where(edge => edge.ShapeParam.IsGeneratedObject())]);
+            List<IDrawObject> edges = contour.CloseShapeParam.DrawingObjects;
+            IDrawObject[] original = [.. edges];
+
+            GeneratedCurveAddRemoveHelper.RemoveReplaceGeneratedCurvesWithFunc(contour, _ => false);
+
+            Assert.Equal(original, edges);
+        }
+
+        private static CloseShapeTool RoundedTransitionContour(bool splitTransition, bool wrapTransition, bool disconnectNext, bool useArc)
+        {
+            UnitPoint start = new(0, 9);
+            UnitPoint end = new(1, 10);
+            UnitPoint center = new(1, 9);
+            UnitPoint middle = new(1 - Math.Sqrt(0.5), 9 + Math.Sqrt(0.5));
+            List<IDrawObject> edges = [LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), start))];
+            edges.Add(Transition(start, splitTransition ? middle : end));
+            if (splitTransition)
+            {
+                edges.Add(Transition(middle, end));
+            }
+            edges.Add(LineTool.GetLine(new LineParameter(disconnectNext ? new UnitPoint(3, 10) : end, new UnitPoint(10, 10))));
+            edges.Add(LineTool.GetLine(new LineParameter(new UnitPoint(10, 10), new UnitPoint(10, 0))));
+            edges.Add(LineTool.GetLine(new LineParameter(new UnitPoint(10, 0), new UnitPoint(0, 0))));
+
+            if (wrapTransition)
+            {
+                edges = [.. edges.Skip(2), .. edges.Take(2)];
+            }
+            return CloseShapeTool.CreateCloseShapeFromShapes(edges);
+
+            IDrawObject Transition(UnitPoint first, UnitPoint last)
+            {
+                return useArc
+                    ? ArcTool.GetArc(new ArcParameter(center, 1, first, last, CommonEnums.eArc3PDirection.kCW, isGenerated: true))
+                    : CurveTool.GetCurve(new CurveParameter(center, 1, first, last, CommonEnums.eArc3PDirection.kCW) { IsGenerated = true });
+            }
         }
 
         [Theory]

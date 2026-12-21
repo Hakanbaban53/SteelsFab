@@ -4714,16 +4714,15 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool IsValidForSharpCornerLeadGeneration(CloseShapeTool closeShapeTool0, int int0, int int1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             int num = (int0 - 1) % int1;
             int index = (int0 + 1) % int1;
             if (num < 0)
             {
                 num += int1;
             }
-            if (closeShapeTool0.CloseShapeParam.DrawingObjects[num] is LineTool && closeShapeTool0.CloseShapeParam.DrawingObjects[index] is LineTool)
+            if (closeShapeTool0.CloseShapeParam.DrawingObjects[num] is LineTool lineTool && closeShapeTool0.CloseShapeParam.DrawingObjects[index] is LineTool lineTool2)
             {
-                LineTool? lineTool = closeShapeTool0.CloseShapeParam.DrawingObjects[num] as LineTool;
-                LineTool? lineTool2 = closeShapeTool0.CloseShapeParam.DrawingObjects[index] as LineTool;
                 if (Math.Abs((lineTool.LineParam.Angle % 180.0) - (lineTool2.LineParam.Angle % 180.0)) < 1.0)
                 {
                     return false;

@@ -561,7 +561,7 @@ namespace SteelsCAM.CadCam.Command
                     Method7();
                     break;
                 case CommandEnums.CommandSenderType.MouseUp:
-                    method_8();
+                    Method8();
                     break;
                 case CommandEnums.CommandSenderType.None:
                 case CommandEnums.CommandSenderType.MouseDownRight:
@@ -670,7 +670,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.DoInvalidate();
         }
 
-        private void method_8()
+        private void Method8()
         {
             // MouseUp already resolved the pointer through CommonCanvas.GetMousePoint.
             // Re-acquiring here can use a stale render hover state and move the preview

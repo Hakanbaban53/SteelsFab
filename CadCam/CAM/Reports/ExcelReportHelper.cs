@@ -1635,11 +1635,11 @@ namespace SteelsCAM.CadCam
                 {
                     if (pdfExportSettings_0.ShowPartBarcodeCode)
                     {
-                        method_8(2);
+                        Method8(2);
                     }
                     if (num11 > 2)
                     {
-                        method_8(num11);
+                        Method8(num11);
                     }
                     Method13(sheetData_0);
                     bool_0 = false;
@@ -1689,11 +1689,11 @@ namespace SteelsCAM.CadCam
                     {
                         if (pdfExportSettings_0.ShowCuttingCost)
                         {
-                            method_8((nestingReportSheet_0.Parts.Count == 1) ? 4 : 3);
+                            Method8((nestingReportSheet_0.Parts.Count == 1) ? 4 : 3);
                         }
                         else
                         {
-                            method_8(3);
+                            Method8(3);
                         }
                     }
                     Method13(sheetData_0);
@@ -1813,7 +1813,7 @@ namespace SteelsCAM.CadCam
             return num < 3 ? 2 : num;
         }
 
-        private void method_8(int int_2)
+        private void Method8(int int_2)
         {
             for (int i = 1; i <= int_2; i++)
             {
@@ -2395,11 +2395,11 @@ namespace SteelsCAM.CadCam
                         {
                             if (pdfExportSettings_0.ShowPartBarcodeCode)
                             {
-                                method_8(2);
+                                Method8(2);
                             }
                             if (pdfExportSettings_0.ShowPartBarcodeCode && !pdfExportSettings_0.ShowTotalJobList)
                             {
-                                method_8(4);
+                                Method8(4);
                             }
                             Method13(sheetData_0);
                         }

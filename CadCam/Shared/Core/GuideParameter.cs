@@ -503,7 +503,7 @@ namespace SteelsCAM.CadCam
             {
                 return null;
             }
-            CAMShapeTool cAMShapeTool = method_8(num6, unitPoint, empty, arcTool_0.ArcParam.CenterPoint);
+            CAMShapeTool cAMShapeTool = Method8(num6, unitPoint, empty, arcTool_0.ArcParam.CenterPoint);
             if (cAMShapeTool != null)
             {
                 list.Add(cAMShapeTool);
@@ -648,7 +648,7 @@ namespace SteelsCAM.CadCam
             return cAMShapeTool;
         }
 
-        private CAMShapeTool method_8(double double_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, string string_0 = "")
+        private CAMShapeTool Method8(double double_1, UnitPoint unitPoint_0, UnitPoint unitPoint_1, UnitPoint unitPoint_2, string string_0 = "")
         {
             List<IDrawObject> list = [];
             double num = LineHelper.LineAngle(unitPoint_0, unitPoint_2);

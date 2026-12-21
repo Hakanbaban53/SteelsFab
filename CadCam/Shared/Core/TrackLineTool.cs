@@ -187,7 +187,7 @@ namespace SteelsCAM.CadCam
         private void DrawExtension(CadCanvas cadCanvas, Action<CommonEnums.eDrawingColorType> draw)
         {
             SetMouseHover(isTrue: false);
-            if (!method_8(cadCanvas))
+            if (!Method8(cadCanvas))
             {
                 return;
             }
@@ -281,7 +281,7 @@ namespace SteelsCAM.CadCam
             return wpfcadCanvas_0.ViewPort != RectangleF.Empty && RectangleHelper.IsPointInsideRectangle(wpfcadCanvas_0.ViewPort, wpfcadCanvas_0.MousePoint);
         }
 
-        private bool method_8(CadCanvas? wpfcadCanvas_0)
+        private bool Method8(CadCanvas? wpfcadCanvas_0)
         {
             if (wpfcadCanvas_0 == null)
             {

@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.Command
             bool bool_0 = false;
             ErrorDisplayTaskContext.StartNestingTask(() =>
             {
-                bool_0 = method_8(CurrentCanvas, double_3);
+                bool_0 = Method8(CurrentCanvas, double_3);
                 if (bool_0)
                 {
                     CadCanvas? cadCanvas = CurrentCanvas as CadCanvas;
@@ -1096,7 +1096,7 @@ namespace SteelsCAM.CadCam.Command
             return list;
         }
 
-        private bool method_8(ICanvas icanvas_0, double double_4)
+        private bool Method8(ICanvas icanvas_0, double double_4)
         {
             try
             {

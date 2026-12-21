@@ -200,7 +200,7 @@ namespace SteelsCAM.CadCam.Command
                         Method7(unitPoint_4);
                         break;
                     case CommandEnums.CommandStatusExtended.Step3:
-                        method_8(unitPoint_4);
+                        Method8(unitPoint_4);
                         break;
                     case CommandEnums.CommandStatusExtended.None:
                     case CommandEnums.CommandStatusExtended.Select:
@@ -316,7 +316,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_8(UnitPoint unitPoint_4)
+        private void Method8(UnitPoint unitPoint_4)
         {
             try
             {

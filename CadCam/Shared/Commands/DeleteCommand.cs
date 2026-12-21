@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.NewDrawingObject = null;
             CurrentCanvas.SetCommand(new NoneCommand());
             CurrentCanvas.DoInvalidate();
-            method_8();
+            Method8();
         }
 
         public void DeleteAllObjets()
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.Command
             CurrentCanvas.NewDrawingObject = null;
             CurrentCanvas.SetCommand(new NoneCommand());
             CurrentCanvas.DoInvalidate();
-            method_8();
+            Method8();
         }
 
         private bool method_1()
@@ -243,7 +243,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_8()
+        private void Method8()
         {
             CurrentCanvas.DataModel.AllCanvasLayers.ForEach(icanvasLayer_0 =>
             {

@@ -82,7 +82,7 @@ namespace SteelsCAM.CadCam.Command
                         Method3();
                         break;
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_8();
+                        Method8();
                         break;
                     case CommandEnums.CommandSenderType.MouseDownRight:
                         _ = EnterAngleAsync();
@@ -257,7 +257,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_8()
+        private void Method8()
         {
             if (!CurrentCanvas.DataModel.SelectedObjects.Any())
             {
@@ -307,7 +307,7 @@ namespace SteelsCAM.CadCam.Command
                 ucDrawingInputControlBase_0.OnKeyDown(CurrentCommandStatusExtended, MousePoint, null, Key.Enter);
                 if (ucDrawingInputControlBase_0.CanCompleteOnKeyDown())
                 {
-                    method_8();
+                    Method8();
                     Method3();
                 }
                 else if (CurrentCommandStatusExtended == CommandEnums.CommandStatusExtended.Step1 && ucDrawingInputControlBase_0.CanStartOnKeyDown())
@@ -315,7 +315,7 @@ namespace SteelsCAM.CadCam.Command
                     UnitPoint mousePoint = MousePoint;
                     Method3();
                     MousePoint = mousePoint;
-                    method_8();
+                    Method8();
                 }
             }
         }

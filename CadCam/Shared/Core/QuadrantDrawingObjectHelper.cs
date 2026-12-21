@@ -127,8 +127,7 @@ namespace SteelsCAM.CadCam
                 BoundingBox = idrawObject_0.GetBoundingRect(),
                 DrawingObject = idrawObject_0,
                 IsCloseShape = idrawObject_0.IsCloseShape,
-                CloseShapeData = Smethod11(idrawObject_0),
-                Quadrants = []
+                CloseShapeData = Smethod11(idrawObject_0)
             };
             return quadrantDrawingObject;
         }
@@ -156,8 +155,7 @@ namespace SteelsCAM.CadCam
                 BoundingBox = idrawObject_0.GetBoundingRect(),
                 DrawingObject = idrawObject_0,
                 IsCloseShape = idrawObject_0.IsCloseShape,
-                CloseShapeData = Smethod10(idrawObject_0),
-                Quadrants = []
+                CloseShapeData = Smethod10(idrawObject_0)
             };
             return quadrantDrawingObject;
         }
@@ -209,57 +207,30 @@ namespace SteelsCAM.CadCam
 
         private static List<IShapeParameter> GetLightWeightDrawingObjectsParameters(IDrawObject drawingObject)
         {
-            List<IShapeParameter> list = [];
-            switch (drawingObject.ObjectType)
+            IShapeParameter? lightweightParameter = drawingObject switch
             {
-                case CommonEnums.eShape.Curve:
-                    {
-                        LightCurveParameter lightCurveParameter = LightCurveParameter.NewCurve(drawingObject.ShapeParam as CurveParameter);
-                        lightCurveParameter.OriginalDrawing = drawingObject.ShapeParam.OriginalDrawing;
-                        list.Add(lightCurveParameter);
-                        break;
-                    }
-                case CommonEnums.eShape.Arc3:
-                    {
-                        LightCurveParameter lightCurveParameter2 = (drawingObject.ShapeParam as Arc3Parameter).GetLightCurveParameter();
-                        lightCurveParameter2.OriginalDrawing = drawingObject;
-                        list.Add(lightCurveParameter2);
-                        break;
-                    }
-                case CommonEnums.eShape.Line:
-                    {
-                        LightLineParameter lightLineParameter = LightLineParameter.NewLine(drawingObject.ShapeParam as LineParameter);
-                        lightLineParameter.OriginalDrawing = drawingObject;
-                        list.Add(lightLineParameter);
-                        break;
-                    }
-                case CommonEnums.eShape.Circle:
-                    {
-                        CircleParameter circleParameter = CircleParameter.NewCircle(drawingObject.ShapeParam as CircleParameter);
-                        circleParameter.OriginalDrawing = drawingObject;
-                        list.Add(circleParameter);
-                        break;
-                    }
-                case CommonEnums.eShape.Arc:
-                case CommonEnums.eShape.Arc2:
-                    {
-                        LightCurveParameter lightCurveParameter2 = (drawingObject.ShapeParam as ArcParameter).GetLightCurveParameter();
-                        lightCurveParameter2.OriginalDrawing = drawingObject;
-                        list.Add(lightCurveParameter2);
-                        break;
-                    }
-                default:
-                    {
-                        IEnumerable<LightLineParameter> lines = LightLineParameter.GetLines(drawingObject.GetPolylinePoints(isAllPoints: true));
-                        foreach (LightLineParameter item in lines)
-                        {
-                            item.OriginalDrawing = drawingObject;
-                        }
-                        list.AddRange(lines);
-                        break;
-                    }
+                { ObjectType: CommonEnums.eShape.Curve, ShapeParam: CurveParameter curve } => LightCurveParameter.NewCurve(curve),
+                { ObjectType: CommonEnums.eShape.Arc3, ShapeParam: Arc3Parameter arc } => arc.GetLightCurveParameter(),
+                { ObjectType: CommonEnums.eShape.Line, ShapeParam: LineParameter line } => LightLineParameter.NewLine(line),
+                { ObjectType: CommonEnums.eShape.Circle, ShapeParam: CircleParameter circle } => CircleParameter.NewCircle(circle),
+                { ObjectType: CommonEnums.eShape.Arc or CommonEnums.eShape.Arc2, ShapeParam: ArcParameter arc } => arc.GetLightCurveParameter(),
+                _ => null
+            };
+            if (lightweightParameter != null)
+            {
+                lightweightParameter.OriginalDrawing = drawingObject.ObjectType == CommonEnums.eShape.Curve
+                    ? drawingObject.ShapeParam.OriginalDrawing
+                    : drawingObject;
+                return [lightweightParameter];
             }
-            return list;
+
+            List<IShapeParameter> lines = [];
+            foreach (LightLineParameter line in LightLineParameter.GetLines(drawingObject.GetPolylinePoints(isAllPoints: true)))
+            {
+                line.OriginalDrawing = drawingObject;
+                lines.Add(line);
+            }
+            return lines;
         }
     }
 }

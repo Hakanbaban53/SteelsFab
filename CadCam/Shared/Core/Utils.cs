@@ -702,11 +702,8 @@ namespace SteelsCAM.CadCam
                     num = Math.PI * 2.0 * circle.CircleParam.Radius;
                     break;
                 case ArcTool arc when arc.ObjectType == CommonEnums.eShape.Arc:
-                    {
-                        ArcTool arcTool = arc;
-                        num = arcTool.ArcParam.SweepAngle / 360.0 * 2.0 * Math.PI * arcTool.ArcParam.Radius;
-                        break;
-                    }
+                    num = ArcHelper.GetArcLenght(arc.ArcParam);
+                    break;
             }
             if (double.IsNaN(num))
             {

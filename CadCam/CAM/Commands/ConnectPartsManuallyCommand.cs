@@ -594,7 +594,7 @@ namespace SteelsCAM.CadCam.Command
             CamShapeTool2 = null;
         }
 
-        private void method_8(UnitPoint unitPoint_5, double double_1)
+        private void Method8(UnitPoint unitPoint_5, double double_1)
         {
             double double_2 = double_1 / 2.0;
             unitPoint_1 = unitPoint_5;
@@ -1208,7 +1208,7 @@ namespace SteelsCAM.CadCam.Command
                             ConnectingResultA = connectingResult2;
                             if (!connectingResult2.IsClickedOnSPorEP)
                             {
-                                method_8(unitPoint_5, LineOffset);
+                                Method8(unitPoint_5, LineOffset);
                             }
                             else
                             {

@@ -377,7 +377,7 @@ namespace SteelsCAM.CadCam.Command
                     unitPoint = empty;
                 }
             }
-            UnitPoint unitPoint_2 = method_8(list_0[num8], num7, unitPoint);
+            UnitPoint unitPoint_2 = Method8(list_0[num8], num7, unitPoint);
             List<IDrawObject> list_2 = Method9(list_0[num8], ref unitPoint_2);
             num4 = (num8 == 0) ? (list_0.Count - 1) : (num8 - 1);
             method_12(list_0[num4], ref list_2);
@@ -460,7 +460,7 @@ namespace SteelsCAM.CadCam.Command
                     unitPoint = empty2;
                 }
             }
-            unitPoint_2 = method_8(list_0[num12], num11, unitPoint);
+            unitPoint_2 = Method8(list_0[num12], num11, unitPoint);
             list_2 = Method9(list_0[num12], ref unitPoint_2);
             num4 = (num12 == 0) ? (list_0.Count - 1) : (num12 - 1);
             method_12(list_0[num4], ref list_2);
@@ -492,7 +492,7 @@ namespace SteelsCAM.CadCam.Command
             return operationInfo;
         }
 
-        private UnitPoint method_8(IDrawObject idrawObject_0, double double_1, UnitPoint unitPoint_1)
+        private UnitPoint Method8(IDrawObject idrawObject_0, double double_1, UnitPoint unitPoint_1)
         {
             UnitPoint result = UnitPoint.Empty;
             double currentHitWidth = CurrentCanvas.CoOrdinateSys.CurrentHitWidth;

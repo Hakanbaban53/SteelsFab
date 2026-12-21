@@ -618,7 +618,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (Method31())
             {
-                method_8(string4);
+                Method8(string4);
             }
             else
             {
@@ -656,7 +656,7 @@ namespace SteelsCAM.CadCam.Command
             return -1.0;
         }
 
-        private void method_8(string string_4)
+        private void Method8(string string_4)
         {
             camCanvas ??= (CamCanvas)CurrentCanvas;
             if (camCanvas.ToolPath.Count <= 0 || camCanvas.CurrentSheetReplicateCount == 0)

@@ -196,7 +196,7 @@ namespace SteelsCAM.CadCam.Command
             if (CommandType == TextToolsCommandType.VectorTextTool)
             {
                 TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
-                VectorTextParam? vectorTextParam = method_8(textToolInputData_);
+                VectorTextParam? vectorTextParam = Method8(textToolInputData_);
                 if (vectorTextParam != null)
                 {
                     CurrentCanvas.SetCommand(new VectorTextCommand(vectorTextParam));
@@ -290,7 +290,7 @@ namespace SteelsCAM.CadCam.Command
             else if (CommandType == TextToolsCommandType.VectorTextTool)
             {
                 TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
-                VectorTextParam? vectorTextParam = method_8(textToolInputData_);
+                VectorTextParam? vectorTextParam = Method8(textToolInputData_);
                 if (vectorTextParam != null)
                 {
                     UnitPoint unitPoint_ = new(textTool.GetBoundingRect().Location);
@@ -314,7 +314,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static VectorTextParam? method_8(TextToolInputData? textToolInputData_0)
+        private static VectorTextParam? Method8(TextToolInputData? textToolInputData_0)
         {
             if (textToolInputData_0 == null)
             {

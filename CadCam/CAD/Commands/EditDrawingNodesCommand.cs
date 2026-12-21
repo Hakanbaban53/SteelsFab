@@ -487,7 +487,7 @@ namespace SteelsCAM.CadCam.Command
         {
             if (bool_3)
             {
-                method_8();
+                Method8();
             }
             else
             {
@@ -498,7 +498,7 @@ namespace SteelsCAM.CadCam.Command
             Method24();
         }
 
-        private void method_8()
+        private void Method8()
         {
             if (class997_0 != null)
             {

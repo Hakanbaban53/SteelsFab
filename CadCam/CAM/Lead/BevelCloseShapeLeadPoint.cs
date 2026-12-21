@@ -140,7 +140,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
                 DrawObjects = Method9(double0, ref unitPoint_, ref bool_);
                 updateLeadPointInput0.MousePoint = unitPoint_;
-                updateLeadPointInput0.IsValid = method_8(this, updateLeadPointInput0, nestedShapes, bool_);
+                updateLeadPointInput0.IsValid = Method8(this, updateLeadPointInput0, nestedShapes, bool_);
                 updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
                 if (!updateLeadPointInput0.IsValid.Value)
                 {
@@ -179,7 +179,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 DrawObjects = ShapeHelper.ArrangeShapesInContinuousOrder(DrawObjects, (!IsOuterLead) ? CommonEnums.eArc3PDirection.kCCW : CommonEnums.eArc3PDirection.kCW, bool0: true);
                 DrawObjects = Method9(0.0, ref unitPoint_, ref bool_);
                 updateLeadPointInput0.MousePoint = unitPoint_;
-                updateLeadPointInput0.IsValid = method_8(this, updateLeadPointInput0, nestedShapes, bool_);
+                updateLeadPointInput0.IsValid = Method8(this, updateLeadPointInput0, nestedShapes, bool_);
                 updateLeadPointInput0.IsAllowedToValidate = isAllowedToValidate;
                 if (!updateLeadPointInput0.IsValid.Value)
                 {
@@ -239,7 +239,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private bool method_8(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, List<CAMShapeTool> list_1, bool bool_0)
+        private bool Method8(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, List<CAMShapeTool> list_1, bool bool_0)
         {
             CloseShapeTool closeShapeTool = CloseShapeTool.CreateCloseShapeFromShapes([.. DrawObjects]);
             LeadPointsObjectsCollection.Add([.. closeShapeTool.CloseShapeParam.DrawingObjects]);
@@ -289,7 +289,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 item = ShapeHelper.GetNextIndex(item, list.Count);
                 return ShapeHelper.ReOrderShapes(item, list);
             }
-            UnitPoint unitPoint = ShapeHelper.Smethod92(item2, unitPoint_0, double_0);
+            UnitPoint unitPoint = ShapeHelper.ProjectPointOntoShape(item2, unitPoint_0);
             if (unitPoint.IsEmpty)
             {
                 return list;

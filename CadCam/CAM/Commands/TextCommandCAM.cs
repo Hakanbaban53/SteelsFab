@@ -221,7 +221,7 @@ namespace SteelsCAM.CadCam.Command
                         List<CAMShapeTool> list_3 = [.. from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                      where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                                      select cAMShapeTool];
-                        method_8(camshapeTool_0, list_3, ApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts, list_, unitPoint_);
+                        Method8(camshapeTool_0, list_3, ApplyOperationMode == CommonEnums.ApplyOperationMode.SamePositionParts, list_, unitPoint_);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.AllIdenticalParts:
@@ -231,7 +231,7 @@ namespace SteelsCAM.CadCam.Command
                         List<CAMShapeTool> list_2 = [.. from cAMShapeTool in CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>()
                                                      where cAMShapeTool.UniqueID != camshapeTool_0.UniqueID
                                                      select cAMShapeTool];
-                        method_8(camshapeTool_0, list_2, ApplyOperationMode != CommonEnums.ApplyOperationMode.AllIdenticalParts, list_, unitPoint_);
+                        Method8(camshapeTool_0, list_2, ApplyOperationMode != CommonEnums.ApplyOperationMode.AllIdenticalParts, list_, unitPoint_);
                     }
                     break;
                 case CommonEnums.ApplyOperationMode.Cancel:
@@ -496,7 +496,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private void method_8(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, bool bool_3, List<CloseShapeTool> list_1, UnitPoint unitPoint_1)
+        private void Method8(CAMShapeTool camshapeTool_0, List<CAMShapeTool> list_0, bool bool_3, List<CloseShapeTool> list_1, UnitPoint unitPoint_1)
         {
             if (list_1.IsNullOrEmpty() || list_0.IsNullOrEmpty())
             {

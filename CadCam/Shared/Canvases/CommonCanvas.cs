@@ -1123,7 +1123,7 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        private void method_8(object sender, EventArgs e)
+        private void Method8(object sender, EventArgs e)
         {
             foreach (IDrawObject selectedObject in DataModel.SelectedObjects)
             {

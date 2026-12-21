@@ -115,7 +115,7 @@ namespace SteelsCAM.CadCam
                     DeleteObject(removed[0]);
                     return;
                 }
-                method_8(removed);
+                Method8(removed);
                 Method4([.. removed]);
                 ClearDrawingObjectsLayerReference(removed);
                 mlstIdrawObjects = [.. mlstIdrawObjects.Except(removed)];
@@ -130,7 +130,7 @@ namespace SteelsCAM.CadCam
             {
                 return;
             }
-            method_8(_SelectedObjects);
+            Method8(_SelectedObjects);
             Method4([.. _SelectedObjects]);
             ClearDrawingObjectsLayerReference(_SelectedObjects);
             _ = mlstIdrawObjects.RemoveAll(idrawObject_0 => idrawObject_0.IsSelected);
@@ -288,7 +288,7 @@ namespace SteelsCAM.CadCam
             LayerGeometry?.DeleteDrawObject(idrawObject_0);
         }
 
-        private void method_8(IEnumerable<IDrawObject> ienumerable_0)
+        private void Method8(IEnumerable<IDrawObject> ienumerable_0)
         {
             if (LayerGeometry == null)
             {

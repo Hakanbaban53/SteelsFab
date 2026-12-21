@@ -172,7 +172,7 @@ namespace SteelsCAM.CadCam.Command
             nestingTaskContext_0.StartNestingTaskAsync(async () =>
             {
                 Method22(list_1);
-                int_1 = method_8(list_1);
+                int_1 = Method8(list_1);
                 int_0 = Method9(list_1);
                 await ConfirmConversion().ConfigureAwait(false);
             });
@@ -211,7 +211,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private int method_8(List<IDrawObject> list_1)
+        private int Method8(List<IDrawObject> list_1)
         {
             int num = 0;
             foreach (IDrawObject item in list_1)
@@ -354,7 +354,7 @@ namespace SteelsCAM.CadCam.Command
                         break;
                 }
             }
-            int_2 = method_8(list_0);
+            int_2 = Method8(list_0);
             list_0 = null;
             CurrentCanvas.DataModel.UndoRedoBuffer.CompleteCommandBunch();
         }
@@ -593,20 +593,20 @@ namespace SteelsCAM.CadCam.Command
 
         private List<IDrawObject> Method14(List<IDrawObject> list_1)
         {
-            if (list_1.Count == 1)
+            if (list_1.Count <= 1)
             {
                 return list_1;
             }
-            List<IDrawObject> list = [];
             IDrawObject drawObject = list_1[0];
-            list.Add(drawObject);
+            StartPointEndPointPair startPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(drawObject)
+                ?? throw new InvalidOperationException();
+            List<IDrawObject> list = [drawObject];
             list_1.RemoveAt(0);
-            StartPointEndPointPair startPointEndPointPair = ShapeHelper.GetStartPointEndPointPair(drawObject);
-            int num;
-            for (num = 0; num < list_1.Count; num++)
+            while (list_1.Count > 0)
             {
-                IDrawObject drawObject2 = list_1[num];
-                StartPointEndPointPair startPointEndPointPair2 = ShapeHelper.GetStartPointEndPointPair(drawObject2);
+                IDrawObject drawObject2 = list_1[0];
+                StartPointEndPointPair startPointEndPointPair2 = ShapeHelper.GetStartPointEndPointPair(drawObject2)
+                    ?? throw new InvalidOperationException();
                 if (startPointEndPointPair.EndPoint.IsConnected(startPointEndPointPair2.StartPoint, double_1))
                 {
                     list.Add(drawObject2);
@@ -630,7 +630,6 @@ namespace SteelsCAM.CadCam.Command
                     startPointEndPointPair.EndPoint = startPointEndPointPair2.StartPoint;
                 }
                 list_1.RemoveAt(0);
-                num--;
             }
             return list;
         }

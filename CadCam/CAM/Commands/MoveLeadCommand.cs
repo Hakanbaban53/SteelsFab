@@ -80,7 +80,7 @@ namespace SteelsCAM.CadCam.Command
                     idrawObject_ = @class.IDrawObject_1;
                 }
             }
-            if (!method_8(leadPoint))
+            if (!Method8(leadPoint))
             {
                 return;
             }
@@ -207,7 +207,7 @@ namespace SteelsCAM.CadCam.Command
                     {
                         break;
                     }
-                    if (!method_8(leadPoint))
+                    if (!Method8(leadPoint))
                     {
                         continue;
                     }
@@ -498,7 +498,7 @@ namespace SteelsCAM.CadCam.Command
                     break;
                 }
                 LeadPoint leadPoint = list2[num];
-                if (method_8(leadPoint) && (!(leadPoint.CamShape.UniqueID != camshapeTool_0.UniqueID) || !(leadPoint.CamShape.Id != camshapeTool_0.Id) || !(Convert.ToString(leadPoint.CamShape.Data) != Convert.ToString(camshapeTool_0.Data))) && (!bool_3 || ShapeHelper.Smethod93(camshapeTool_0, leadPoint.CamShape)) && !(leadPoint.OriginalDrawObject.FamilyId != idrawObject_0.FamilyId))
+                if (Method8(leadPoint) && (!(leadPoint.CamShape.UniqueID != camshapeTool_0.UniqueID) || !(leadPoint.CamShape.Id != camshapeTool_0.Id) || !(Convert.ToString(leadPoint.CamShape.Data) != Convert.ToString(camshapeTool_0.Data))) && (!bool_3 || ShapeHelper.Smethod93(camshapeTool_0, leadPoint.CamShape)) && !(leadPoint.OriginalDrawObject.FamilyId != idrawObject_0.FamilyId))
                 {
                     leadPoint.CamShape.UpdateMeasurementsAndLocation();
                     UnitPoint unitPoint_7 = LeadHelper.Smethod124(camshapeTool_0, leadPoint.CamShape, unitPoint_1, unitPoint_2, unitPoint_3, unitPoint_4, unitPoint_5, unitPoint_6, double_0);
@@ -558,7 +558,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static bool method_8(LeadPoint? leadPoint_0)
+        private static bool Method8(LeadPoint? leadPoint_0)
         {
             if (leadPoint_0 == null)
             {

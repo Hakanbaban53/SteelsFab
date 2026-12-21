@@ -574,14 +574,14 @@ namespace SteelsCAM.CadCam.Command
             switch (int_2)
             {
                 case 0:
-                    method_8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Top);
+                    Method8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Top);
                     break;
                 case 2:
-                    method_8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Bottom);
+                    Method8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Bottom);
                     break;
                 case 3:
-                    method_8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Top);
-                    method_8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Bottom);
+                    Method8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Top);
+                    Method8(wpfcamCanvas_0, closeShapeTool_0, BevelCuttingType.Bottom);
                     break;
                 default:
                     break;
@@ -596,7 +596,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static void method_8(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
+        private static void Method8(CamCanvas wpfcamCanvas_0, CloseShapeTool closeShapeTool_0, BevelCuttingType bevelCuttingType_0)
         {
             CloseShapeTool bevelCloseShape = BevelShapeHelper.GetBevelCloseShape(closeShapeTool_0, bevelCuttingType_0);
             if (bevelCloseShape == null)

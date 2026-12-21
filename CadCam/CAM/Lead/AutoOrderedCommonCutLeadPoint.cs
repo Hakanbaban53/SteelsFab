@@ -487,7 +487,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
         }
 
-        private static bool method_8(bool bool_0, IDrawObject idrawObject_0, List<IDrawObject> list_0)
+        private static bool Method8(bool bool_0, IDrawObject idrawObject_0, List<IDrawObject> list_0)
         {
             if (idrawObject_0 != null && list_0 != null && list_0.Count != 0)
             {
@@ -531,8 +531,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             Smethod25(idrawObject_, list_1);
             Smethod25(idrawObject_2, list_1);
             leadPoint_0.DrawObjects = list_1;
-            bool flag = method_8(bool_0: true, leadPoint_0.DrawObjects.FirstOrDefault(), list_0);
-            bool flag2 = method_8(bool_0: false, leadPoint_0.DrawObjects.LastOrDefault(), list_0);
+            bool flag = Method8(bool_0: true, leadPoint_0.DrawObjects.FirstOrDefault(), list_0);
+            bool flag2 = Method8(bool_0: false, leadPoint_0.DrawObjects.LastOrDefault(), list_0);
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(leadPoint_0.DrawObjects.FirstOrDefault());
             OriginalLoPointOnShape = ShapeHelper.GetEndPoint(leadPoint_0.DrawObjects.LastOrDefault());
             if (!flag && !CommonCutHelper.GetTrimmedShapes(bool0: true, double_0, leadPoint_0.DrawObjects))
@@ -560,8 +560,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IDrawObject drawObject2 = list_2.Last();
             Smethod25(drawObject, list_2);
             Smethod25(drawObject2, list_2);
-            bool flag = method_8(bool_0: true, drawObject, list_0);
-            bool flag2 = method_8(bool_0: false, drawObject2, list_0);
+            bool flag = Method8(bool_0: true, drawObject, list_0);
+            bool flag2 = Method8(bool_0: false, drawObject2, list_0);
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(drawObject);
             OriginalLoPointOnShape = ShapeHelper.GetEndPoint(drawObject2);
             if (!flag && !CommonCutHelper.GetTrimmedShapes(bool0: true, double_0, list_2))
@@ -595,8 +595,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag2 = false;
             if (bool_0)
             {
-                flag = method_8(bool_0: true, leadPoint_0.DrawObjects.FirstOrDefault(), list_0);
-                flag2 = method_8(bool_0: false, leadPoint_0.DrawObjects.LastOrDefault(), list_0);
+                flag = Method8(bool_0: true, leadPoint_0.DrawObjects.FirstOrDefault(), list_0);
+                flag2 = Method8(bool_0: false, leadPoint_0.DrawObjects.LastOrDefault(), list_0);
             }
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(leadPoint_0.DrawObjects.FirstOrDefault());
             OriginalLoPointOnShape = ShapeHelper.GetEndPoint(leadPoint_0.DrawObjects.LastOrDefault());
@@ -649,8 +649,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
             bool flag2 = false;
             if (bool_0)
             {
-                flag = method_8(bool_0: true, leadPoint_0.DrawObjects.FirstOrDefault(), list_0);
-                flag2 = method_8(bool_0: false, leadPoint_0.DrawObjects.LastOrDefault(), list_0);
+                flag = Method8(bool_0: true, leadPoint_0.DrawObjects.FirstOrDefault(), list_0);
+                flag2 = Method8(bool_0: false, leadPoint_0.DrawObjects.LastOrDefault(), list_0);
             }
             OriginalLiPointOnShape = ShapeHelper.GetStartPoint(leadPoint_0.DrawObjects.FirstOrDefault());
             OriginalLoPointOnShape = ShapeHelper.GetEndPoint(leadPoint_0.DrawObjects.LastOrDefault());

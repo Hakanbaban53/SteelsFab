@@ -553,16 +553,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             int num = 1;
             string extension = Path.GetExtension(string_1);
             string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(string_1);
-            string text = method_8(1, fileNameWithoutExtension, extension);
+            string text = Method8(1, fileNameWithoutExtension, extension);
             while (File.Exists(Path.Combine(string_2, text)))
             {
                 num++;
-                text = method_8(num, fileNameWithoutExtension, extension);
+                text = Method8(num, fileNameWithoutExtension, extension);
             }
             return text;
         }
 
-        private static string method_8(int int_0, string string_1, string string_2)
+        private static string Method8(int int_0, string string_1, string string_2)
         {
             return Path.ChangeExtension(string_1 + "-" + int_0, string_2);
         }

@@ -87,7 +87,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             closeShapeTool.CloseShapeParam.DrawingObjects.Clear();
             closeShapeTool.CloseShapeParam.DrawingObjects.AddRange(DrawObjects);
-            List<CloseShapeTool>? list2 = method_8(closeShapeTool, bool_1);
+            List<CloseShapeTool>? list2 = Method8(closeShapeTool, bool_1);
             if (list2 != null && list2.Count != 0)
             {
                 int num = 0;
@@ -167,7 +167,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list3;
         }
 
-        private static List<CloseShapeTool>? method_8(CloseShapeTool closeShapeTool_0, bool bool_0)
+        private static List<CloseShapeTool>? Method8(CloseShapeTool closeShapeTool_0, bool bool_0)
         {
             if (closeShapeTool_0 != null && closeShapeTool_0.CloseShapeParam.DrawingObjects != null)
             {

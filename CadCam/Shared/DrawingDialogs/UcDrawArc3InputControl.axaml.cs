@@ -68,7 +68,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void OnStartPointYLostFocus(object sender, RoutedEventArgs e)
         {
-            method_8();
+            Method8();
         }
 
         private void OnLengthLostFocus(object sender, RoutedEventArgs e)
@@ -335,7 +335,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void method_8()
+        private void Method8()
         {
             if (IsLostFocusEligible(txtStartPointY))
             {

@@ -657,7 +657,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     continue;
                 }
-                if (method_8(intersectionData.TargetQuadrantDrawingObject.ObjectType, intersectionData.IntersectingQuadrantDrawingObject.ObjectType))
+                if (Method8(intersectionData.TargetQuadrantDrawingObject.ObjectType, intersectionData.IntersectingQuadrantDrawingObject.ObjectType))
                 {
                     for (int num3 = 0; num3 < intersectionData.TargetQuadrantDrawingObject.DetectErrorData.PolyPointsToCheck.Count; num3++)
                     {
@@ -725,7 +725,7 @@ namespace SteelsCAM.CadCam.Command
             value.Add(new Class983(class984_0.QuadrantDrawingObject_0, class984_0.QuadrantDrawingObject_1, unitPoint_1));
         }
 
-        private static bool method_8(CommonEnums.eShape eShape_0, CommonEnums.eShape eShape_1)
+        private static bool Method8(CommonEnums.eShape eShape_0, CommonEnums.eShape eShape_1)
         {
             return eShape_0 == eShape_1 || (eShape_0 == CommonEnums.eShape.Circle && eShape_1 == CommonEnums.eShape.Curve) || (eShape_0 == CommonEnums.eShape.Curve && eShape_1 == CommonEnums.eShape.Circle);
         }

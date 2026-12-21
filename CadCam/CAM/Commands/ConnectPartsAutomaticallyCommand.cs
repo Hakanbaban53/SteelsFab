@@ -286,7 +286,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private static List<IDrawObject> method_8(CAMShapeTool camshapeTool_0, List<LineTool> list_2, UnitPoint unitPoint_1)
+        private static List<IDrawObject> Method8(CAMShapeTool camshapeTool_0, List<LineTool> list_2, UnitPoint unitPoint_1)
         {
             List<IDrawObject> list_3 = camshapeTool_0.CAMShapeParam.ClosedShapeOuterLayer.CloseShapeParam.DrawingObjects;
             List<IDrawObject> list = [.. list_3.Where(idrawObject_0 => list_2.Any(lineTool_0 => lineTool_0.FamilyId == idrawObject_0.FamilyId))];
@@ -497,7 +497,7 @@ namespace SteelsCAM.CadCam.Command
                         i--;
                         list3.Add(cAMShapeTool3);
                         unitPoint_ = cAMShapeTool3.CenterOfGravityPoint;
-                        list_4 = method_8(camshapeTool_2, list12, cAMShapeTool3.BoundingBoxCenter);
+                        list_4 = Method8(camshapeTool_2, list12, cAMShapeTool3.BoundingBoxCenter);
                     }
                     else if (!flag)
                     {

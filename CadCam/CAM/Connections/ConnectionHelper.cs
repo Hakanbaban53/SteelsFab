@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -13,7 +14,7 @@ namespace SteelsCAM.CadCam
 
         }
 
-        private class Class1249
+        private sealed class Class1249
         {
             [CompilerGenerated]
             private UnitPoint unitPoint_0;
@@ -60,11 +61,12 @@ namespace SteelsCAM.CadCam
 
         public static List<List<IDrawObject>> GetConnectedObjectsCollection(double double0, List<IDrawObject> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             IDrawObject? drawObject = null;
             StartPointEndPointPair? startPointEndPointPair = null;
             List<IDrawObject> list = [];
             List<List<IDrawObject>> list2 = [];
-            List<StartPointEndPointPair> startPointEdnPointPairCollection = ShapeHelper.GetStartPointEdnPointPairCollection(list0);
+            List<StartPointEndPointPair?> startPointEdnPointPairCollection = ShapeHelper.GetStartPointEdnPointPairCollection(list0);
             List<UnitPoint> list3 = [];
             while (list0.Count > 0)
             {
@@ -77,7 +79,7 @@ namespace SteelsCAM.CadCam
                     list.Add(drawObject);
                 }
                 Class1249? @class = Smethod0(double0, startPointEndPointPair, startPointEdnPointPairCollection, list0, list3);
-                if (@class == null)
+                if (@class == null || startPointEdnPointPairCollection[@class.Index] is not { } connectedEndpoints)
                 {
                     drawObject = null;
                     startPointEndPointPair = null;
@@ -86,7 +88,7 @@ namespace SteelsCAM.CadCam
                     continue;
                 }
                 drawObject = @class.IDrawObject_0;
-                startPointEndPointPair = startPointEdnPointPairCollection[@class.Index];
+                startPointEndPointPair = connectedEndpoints;
                 list0.RemoveAt(@class.Index);
                 startPointEdnPointPairCollection.RemoveAt(@class.Index);
                 switch (@class.Enum13_0)
@@ -119,24 +121,25 @@ namespace SteelsCAM.CadCam
             return list2;
         }
 
-        private static Class1249? Smethod0(double double_0, StartPointEndPointPair startPointEndPointPair_0, List<StartPointEndPointPair> list_0, List<IDrawObject> list_1, List<UnitPoint> list_2)
+        private static Class1249? Smethod0(double double_0, StartPointEndPointPair? startPointEndPointPair_0, List<StartPointEndPointPair?> list_0, List<IDrawObject> list_1, List<UnitPoint> list_2)
         {
-            if (list_1.IsNullOrEmpty())
+            if (startPointEndPointPair_0 == null || list_1.Count == 0)
             {
                 return null;
             }
             int count = list_1.Count;
-            Class1249[] class1249_0 = new Class1249[count];
-            _ = Parallel.For(0, count, (int_0, parallelLoopState_0) =>
+            Class1249?[] class1249_0 = new Class1249?[count];
+            _ = Parallel.For(0, count, int_0 =>
             {
-                IDrawObject idrawObject_ = list_1[int_0];
-                StartPointEndPointPair startPointEndPointPair_1 = list_0[int_0];
-                class1249_0[int_0] = Smethod3(int_0, double_0, startPointEndPointPair_0, startPointEndPointPair_1, idrawObject_);
+                if (list_0[int_0] is { } candidateEndpoints)
+                {
+                    class1249_0[int_0] = Smethod3(int_0, double_0, startPointEndPointPair_0, candidateEndpoints, list_1[int_0]);
+                }
             });
             return !Smethod2(class1249_0, list_2) ? null : Smethod4(class1249_0);
         }
 
-        private static bool Smethod2(Class1249[] class1249_0, List<UnitPoint> list_0)
+        private static bool Smethod2(Class1249?[] class1249_0, List<UnitPoint> list_0)
         {
             if (list_0.IsNullOrEmpty())
             {
@@ -147,7 +150,7 @@ namespace SteelsCAM.CadCam
             {
                 if (num < class1249_0.Length)
                 {
-                    Class1249 class1249_1 = class1249_0[num];
+                    Class1249? class1249_1 = class1249_0[num];
                     if (class1249_1 != null && list_0.Any(unitPoint_0 => unitPoint_0.EqualsInPrecision4(class1249_1.UnitPoint_0)))
                     {
                         break;
@@ -224,10 +227,10 @@ namespace SteelsCAM.CadCam
             return @class;
         }
 
-        private static Class1249 Smethod4(Class1249[] class1249_0)
+        private static Class1249? Smethod4(Class1249?[] class1249_0)
         {
             Class1249? @class = null;
-            foreach (Class1249 class2 in class1249_0)
+            foreach (Class1249? class2 in class1249_0)
             {
                 if (class2 != null)
                 {

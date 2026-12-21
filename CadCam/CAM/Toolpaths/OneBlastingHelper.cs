@@ -70,7 +70,7 @@ namespace SteelsCAM.CadCam.ShapeHelpers
                         i--;
                     }
                 }
-                if (GeneratedCurveAddRemoveHelper.smethod_30(bevelCuttingType_0, bool_0))
+                if (GeneratedCurveAddRemoveHelper.ShouldRemoveTransitionsForBevel(bevelCuttingType_0, bool_0))
                 {
                     GeneratedCurveAddRemoveHelper.RemoveGeneratedObjects(list_0);
                 }

@@ -146,7 +146,7 @@ namespace SteelsCAM.CadCam.Command
                     flag = Method9(SelectedObjectToTrim as EllipseTool);
                     break;
                 case CommonEnums.eShape.PolyLine:
-                    flag = method_8(SelectedObjectToTrim as PolyLineTool);
+                    flag = Method8(SelectedObjectToTrim as PolyLineTool);
                     break;
             }
             if (flag)
@@ -527,7 +527,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private bool method_8(PolyLineTool polyLineTool_0)
+        private bool Method8(PolyLineTool polyLineTool_0)
         {
             List<IDrawObject> list = [polyLineTool_0];
             List<IDrawObject> objectInLineCurveForm = TrimCommand.GetObjectInLineCurveForm(list);

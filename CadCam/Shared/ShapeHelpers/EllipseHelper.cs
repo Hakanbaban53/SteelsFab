@@ -27,6 +27,10 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             List<IDrawObject> list = [];
             ArgumentNullException.ThrowIfNull(ellipseTool0);
             UnitPoint[] polylinePoints = ellipseTool0.GetPolylinePoints(isAllPoints: true);
+            if (polylinePoints.Length < 2)
+            {
+                return list;
+            }
             if (polylinePoints[0] == polylinePoints[^1])
             {
                 List<UnitPoint> list2 = [.. polylinePoints.Take(polylinePoints.Length - 1).Distinct()];
@@ -50,27 +54,21 @@ namespace SteelsCAM.CadCam.ShapeHelpers
             return list;
         }
 
-        public static IDrawObject GetEllipsePolyLineAtAngle(IReadOnlyList<IDrawObject> list0, double double0, UnitPoint unitPoint0, double double1)
+        public static LineTool? GetEllipsePolyLineAtAngle(IReadOnlyList<IDrawObject> list0, double double0, UnitPoint unitPoint0, double double1)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             UnitPoint p = HitUtil.LineEndpointFloating(unitPoint0, ConversionHelper.DegressToRadians(double1), double0, bool0: false);
-            LineTool line = LineTool.GetLine(new LineParameter(unitPoint0, p));
-            int num = 0;
-            while (true)
+            LineParameter radialSegment = new(unitPoint0, p);
+            foreach (IDrawObject segment in list0)
             {
-                ArgumentNullException.ThrowIfNull(list0);
-                if (num < list0.Count)
+                if (segment is LineTool line &&
+                    IntersectionHelper.LineLineIntersection(radialSegment, line.LineParam, CommonConstants.IntersectionTestTolerance).Intersection
+                        != CollisionStatus.IntersectionStatus.NoIntersection)
                 {
-                    CollisionStatus collisionStatus = IntersectionHelper.LineLineIntersection(line.LineParam, (list0[num] as LineTool).LineParam, CommonConstants.IntersectionTestTolerance);
-                    if (collisionStatus.Intersection != CollisionStatus.IntersectionStatus.NoIntersection)
-                    {
-                        break;
-                    }
-                    num++;
-                    continue;
+                    return line;
                 }
-                return null;
             }
-            return list0[num];
+            return null;
         }
 
         public static UnitPoint GetPointOnEllipseUsingLinearEqn(EllipseParameter ellipseParam, double angleR)

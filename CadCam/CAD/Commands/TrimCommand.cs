@@ -100,7 +100,7 @@ namespace SteelsCAM.CadCam.Command
                     Method9();
                     break;
                 case CommonEnums.eShape.PolyLine:
-                    method_8();
+                    Method8();
                     break;
                 case CommonEnums.eShape.Polygon:
                     Method7();
@@ -432,7 +432,7 @@ namespace SteelsCAM.CadCam.Command
             Method10(objectInLineCurveForm, polyLineTool_);
         }
 
-        private void method_8()
+        private void Method8()
         {
             PolyLineTool? polyLineTool = SelectedObjectToTrim as PolyLineTool;
             List<IDrawObject> list = [polyLineTool];

@@ -591,15 +591,15 @@ namespace SteelsCAM.CadCam.Command
             enumerable = enumerable.Where(idrawObject_0 => list_0.Any(idrawObject_1 => ShapeHelper.IsObjectsConnected(idrawObject_1, idrawObject_0)));
             if (ibevel_0.TopHeight > 0.0)
             {
-                method_8(BevelCuttingType.Top, ibevel_0, enumerable, list_1);
+                Method8(BevelCuttingType.Top, ibevel_0, enumerable, list_1);
             }
             if (ibevel_0.BottomHeight > 0.0)
             {
-                method_8(BevelCuttingType.Bottom, ibevel_0, enumerable, list_1);
+                Method8(BevelCuttingType.Bottom, ibevel_0, enumerable, list_1);
             }
         }
 
-        private void method_8(BevelCuttingType bevelCuttingType_0, IBevel ibevel_0, IEnumerable<IDrawObject> ienumerable_0, IEnumerable<IDrawObject> ienumerable_1)
+        private void Method8(BevelCuttingType bevelCuttingType_0, IBevel ibevel_0, IEnumerable<IDrawObject> ienumerable_0, IEnumerable<IDrawObject> ienumerable_1)
         {
             List<IDrawObject> list = [];
             switch (bevelCuttingType_0)

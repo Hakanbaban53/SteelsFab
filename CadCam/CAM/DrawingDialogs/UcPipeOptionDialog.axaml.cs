@@ -382,7 +382,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void btnUpdate_Click(object sender, RoutedEventArgs e)
         {
-            if (!method_8())
+            if (!Method8())
             {
                 _ = tabPipeSheetSize.Focus();
                 return;
@@ -524,10 +524,10 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 return true;
             }
             object? obj = tabControl.Items[int_0];
-            return obj == null || obj != tabPipeSheetSize || method_8();
+            return obj == null || obj != tabPipeSheetSize || Method8();
         }
 
-        private bool method_8()
+        private bool Method8()
         {
             if (!tabPipeSheetSize.IsVisible)
             {

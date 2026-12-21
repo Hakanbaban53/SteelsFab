@@ -91,7 +91,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (commandSenderType_0)
                 {
                     case CommandEnums.CommandSenderType.MouseMove:
-                        method_8(unitPoint_4);
+                        Method8(unitPoint_4);
                         break;
                     case CommandEnums.CommandSenderType.MouseUp:
                         Method4(unitPoint_4);
@@ -236,7 +236,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_8(UnitPoint unitPoint_4)
+        private void Method8(UnitPoint unitPoint_4)
         {
             if (!IsEditMode)
             {

@@ -137,7 +137,7 @@ namespace SteelsCAM.CadCam.Command
             list.Add(item);
             IDrawObject item2 = CommandParam.SecondObject.CloneDrawingObjectWithSameId();
             list.Add(item2);
-            if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await method_8().ConfigureAwait(false) : await Method7().ConfigureAwait(false)) && CommandParam.RoundCornerArc != null)
+            if (((CommandParam.FirstObject.ObjectType != CommonEnums.eShape.Line || CommandParam.SecondObject.ObjectType != CommonEnums.eShape.Line) ? await Method8().ConfigureAwait(false) : await Method7().ConfigureAwait(false)) && CommandParam.RoundCornerArc != null)
             {
                 CurrentCanvas.DataModel.AddObject(CommandParam.RoundCornerArc);
                 List<IDrawObject> list2 = [CommandParam.FirstObject, CommandParam.SecondObject];
@@ -350,7 +350,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private async Task<bool> method_8()
+        private async Task<bool> Method8()
         {
             roundCornerLinesInputValues_0 ??= await ReadRadius().ConfigureAwait(false);
             if (roundCornerLinesInputValues_0 == null)

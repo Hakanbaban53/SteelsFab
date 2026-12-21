@@ -127,7 +127,7 @@ namespace SteelsCAM.CadCam.Command
                 ShapeFinder.Class2133? @class = ShapeFinder.smethod_9(wpfcamCanvas_, unitPoint_1);
                 if (@class != null && @class.BevelCuttingType_0 == BevelCuttingType.Side)
                 {
-                    method_8(wpfcamCanvas_, @class, unitPoint_1);
+                    Method8(wpfcamCanvas_, @class, unitPoint_1);
                 }
             }
         }
@@ -502,7 +502,7 @@ namespace SteelsCAM.CadCam.Command
             return flag5 && !LeadValidationHelper.CheckLeadPointCloseShapeIntersection(leadPoint_0, (CloseShapeTool)closeShapeTool_0.Clone());
         }
 
-        private void method_8(CamCanvas wpfcamCanvas_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_1)
+        private void Method8(CamCanvas wpfcamCanvas_0, ShapeFinder.Class2133 class2133_0, UnitPoint unitPoint_1)
         {
             IDrawObject iDrawObject_ = class2133_0.IDrawObject_0;
             CAMShapeTool cAMShapeTool_ = class2133_0.CAMShapeTool_0;

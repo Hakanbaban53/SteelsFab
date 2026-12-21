@@ -248,7 +248,7 @@ namespace SteelsCAM.CadCam.Command
                 else if (selectedLeadPoint_0.OriginalLeadPoint is BevelCloseShapeLeadPoint)
                 {
                     index = selectedLeadPoint_0.LeadPointIndex;
-                    leadPoint = method_8(selectedLeadPoint_0, updateLeadPointInput2, bool_3);
+                    leadPoint = Method8(selectedLeadPoint_0, updateLeadPointInput2, bool_3);
                 }
                 else if (selectedLeadPoint_0.OriginalLeadPoint is LastCutCloseShapeLeadPoint)
                 {
@@ -374,7 +374,7 @@ namespace SteelsCAM.CadCam.Command
                 selectedLeadPoint2.ChildLeadPoint = (leadPoint_0 as BevelCloseShapeLeadPoint).BevelLeadPoints[childLeadPointIndex4].Clone() as BevelLeadPoint;
                 IDrawObject targetShape5 = (!bool_3) ? leadPoint_0.CamShape.CAMShapeParam.ClosedShapeOuterLayer : leadPoint_0.OriginalDrawObject;
                 updateLeadPointInput_0.TargetShape = targetShape5;
-                result = method_8(selectedLeadPoint2, updateLeadPointInput_0, bool_3);
+                result = Method8(selectedLeadPoint2, updateLeadPointInput_0, bool_3);
             }
             else if (leadPoint_0 is LastCutCloseShapeLeadPoint)
             {
@@ -525,7 +525,7 @@ namespace SteelsCAM.CadCam.Command
             return null;
         }
 
-        private static LeadPoint? method_8(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
+        private static LeadPoint? Method8(SelectedLeadPoint? selectedLeadPoint_0, UpdateLeadPointInput updateLeadPointInput_0, bool bool_3)
         {
             if (selectedLeadPoint_0 == null)
             {

@@ -29,9 +29,13 @@ namespace SteelsCAM.CadCam
             (EndPoint, StartPoint) = (StartPoint, EndPoint);
         }
 
-        public bool IsConnectedAtAnyEnd(StartPointEndPointPair startPointEndPointPair0, double double0)
+        public bool IsConnectedAtAnyEnd(StartPointEndPointPair? other, double tolerance)
         {
-            return StartPoint.IsConnected(startPointEndPointPair0.StartPoint, double0) || EndPoint.IsConnected(startPointEndPointPair0.StartPoint, double0) || StartPoint.IsConnected(startPointEndPointPair0.EndPoint, double0) || EndPoint.IsConnected(startPointEndPointPair0.EndPoint, double0);
+            return other != null &&
+                (StartPoint.IsConnected(other.StartPoint, tolerance) ||
+                EndPoint.IsConnected(other.StartPoint, tolerance) ||
+                StartPoint.IsConnected(other.EndPoint, tolerance) ||
+                EndPoint.IsConnected(other.EndPoint, tolerance));
         }
     }
 }

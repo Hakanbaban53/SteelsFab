@@ -523,7 +523,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     if (Path.GetExtension(file).Equals(".DXF", StringComparison.OrdinalIgnoreCase))
                     {
-                        method_8();
+                        Method8();
                     }
                     else
                     {
@@ -550,7 +550,7 @@ namespace SteelsCAM.CadCam.Command
                 switch (Path.GetExtension(openFileDialogWithPreview.SelectedFiles[0]).ToUpperInvariant())
                 {
                     case ".DXF":
-                        method_8();
+                        Method8();
                         break;
                     case ".MPG":
                         _ = Method9();
@@ -565,7 +565,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private void method_8()
+        private void Method8()
         {
             DXFImportExportExtended dXFImportExportExtended = new();
             List<CAMShapeTool> list = dXFImportExportExtended.OpenCamShapes(ImportFiles.First());

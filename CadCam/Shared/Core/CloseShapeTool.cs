@@ -136,7 +136,7 @@ namespace SteelsCAM.CadCam
             }
         }
 
-        public CloseShapeTool? TopBevelCloseShape => method_8();
+        public CloseShapeTool? TopBevelCloseShape => Method8();
 
         public CloseShapeTool? BottomBevelCloseShape => Method9();
 
@@ -2582,7 +2582,7 @@ namespace SteelsCAM.CadCam
             return (CloseShapeTool)closeShapeTool.ReverseOffset(double0, isInsideOffset: true, closeShapeTool, handleLoops: true);
         }
 
-        private CloseShapeTool? method_8()
+        private CloseShapeTool? Method8()
         {
             if (IsTopBevelDirty)
             {

@@ -474,7 +474,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 {
                     StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
                     StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
-                    method_8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
+                    Method8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.YFlip, rectangleF_);
                     Method9(usedPortionInfo, CommonEnums.eFlipType.YFlip, rectangleF_);
                 }
                 RefreshPreview();
@@ -493,7 +493,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                     StockUsedSheetInfo? stockUsedSheetInfo = SelectedStockSheetInfo as StockUsedSheetInfo;
                     StockUsedPortionInfo usedPortionInfo = stockUsedSheetInfo.UsedPortionInfo;
                     Method9(usedPortionInfo, CommonEnums.eFlipType.XFlip, rectangleF_);
-                    method_8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
+                    Method8(stockUsedSheetInfo.RemnantMarkingTexts, CommonEnums.eFlipType.XFlip, rectangleF_);
                 }
                 RefreshPreview();
                 bool_0 = true;
@@ -571,7 +571,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             preview.RemnantTextTools = list;
         }
 
-        private void method_8(List<RemnantTextMarkInfo> list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
+        private void Method8(List<RemnantTextMarkInfo> list_0, CommonEnums.eFlipType eFlipType_0, RectangleF rectangleF_0)
         {
             if (list_0.IsNullOrEmpty())
             {

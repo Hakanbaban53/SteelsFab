@@ -219,7 +219,7 @@ namespace SteelsCAM.CadCam.Command
         {
             IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
             IDrawObject childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
-            UnitPoint point = ShapeHelper.Smethod92(childDrawingObject ?? drawingObjectToMeasure, unitPoint_4, 0.0);
+            UnitPoint point = ShapeHelper.ProjectPointOntoShape(childDrawingObject ?? drawingObjectToMeasure, unitPoint_4);
             if (point.IsNullOrEmpty())
             {
                 point = unitPoint_4;
@@ -272,11 +272,11 @@ namespace SteelsCAM.CadCam.Command
                     bool_4 = false;
                     dimensionType_ = CommonEnums.DimensionType.Horizontal;
                 }
-                method_8(dimensionType_, unitPoint_4);
+                Method8(dimensionType_, unitPoint_4);
             }
         }
 
-        private void method_8(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
+        private void Method8(CommonEnums.DimensionType dimensionType_0, UnitPoint unitPoint_4)
         {
             CompositeDimensionTool? dimensionToolV = null;
             switch (dimensionType_0)
@@ -339,7 +339,7 @@ namespace SteelsCAM.CadCam.Command
             }
             else
             {
-                method_8(dimensionType2, unitPoint_4);
+                Method8(dimensionType2, unitPoint_4);
             }
         }
 
@@ -513,7 +513,7 @@ namespace SteelsCAM.CadCam.Command
         {
             IDrawObject drawingObjectToMeasure = GetDrawingObjectToMeasure(unitPoint_4, CurrentCanvas);
             IDrawObject childDrawingObject = GetChildDrawingObject(unitPoint_4, drawingObjectToMeasure, CurrentCanvas);
-            UnitPoint point = ShapeHelper.Smethod92(childDrawingObject ?? drawingObjectToMeasure, unitPoint_4, 0.0);
+            UnitPoint point = ShapeHelper.ProjectPointOntoShape(childDrawingObject ?? drawingObjectToMeasure, unitPoint_4);
             if (point.IsNullOrEmpty())
             {
                 point = unitPoint_4;

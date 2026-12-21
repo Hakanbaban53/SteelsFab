@@ -428,7 +428,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (Method7(shapesMatrix_0) && shapesMatrix_0.ShapesMatrixEntries.Count > 0)
                 {
-                    method_8(shapesMatrix_0);
+                    Method8(shapesMatrix_0);
                     CurrentCanvas.DataModel.BackgroundLayer.DeleteAll();
                     shapesMatrix_0.AllCamShapes.ForEach(camshapeTool_1 =>
                     {
@@ -564,7 +564,7 @@ namespace SteelsCAM.CadCam.Command
             };
         }
 
-        private void method_8(ShapesMatrix shapesMatrix_1)
+        private void Method8(ShapesMatrix shapesMatrix_1)
         {
             foreach (Edge item in shapesMatrix_1.ShapesMatrixEntries.SelectMany(shapesMatrixEntry_0 => shapesMatrixEntry_0.AllEdges))
             {

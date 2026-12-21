@@ -87,10 +87,10 @@ namespace SteelsCAM.CadCam.Command
                 switch (ApplyOperationMode)
                 {
                     case CommonEnums.ApplyOperationMode.OnlyCurrentPart:
-                        _ = method_8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0);
+                        _ = Method8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0);
                         break;
                     case CommonEnums.ApplyOperationMode.SamePositionParts:
-                        if (method_8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0) && class1029_0 != null)
+                        if (Method8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0) && class1029_0 != null)
                         {
                             CAMShapeTool? camshapeTool_2 = CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().FirstOrDefault(cAMShapeTool => cAMShapeTool.UniqueID == class1029_0.String_0);
                             Method10(wPFCamCanvas, camshapeTool_2, class1029_0.CloseShapeTool_0, class1029_0.Int32_0);
@@ -101,7 +101,7 @@ namespace SteelsCAM.CadCam.Command
                         }
                         break;
                     case CommonEnums.ApplyOperationMode.AllIdenticalParts:
-                        if (method_8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0) && class1029_0 != null)
+                        if (Method8(wPFCamCanvas, bool_3: true, mousePoint, out class1029_0) && class1029_0 != null)
                         {
                             CAMShapeTool? camshapeTool_ = CurrentCanvas.DataModel.ActiveDrawingObjects.OfType<CAMShapeTool>().FirstOrDefault(cAMShapeTool => cAMShapeTool.UniqueID == class1029_0.String_0);
                             Method10(wPFCamCanvas, camshapeTool_, class1029_0.CloseShapeTool_0, class1029_0.Int32_0);
@@ -280,7 +280,7 @@ namespace SteelsCAM.CadCam.Command
             return true;
         }
 
-        private bool method_8(CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, out Class1029 class1029_0)
+        private bool Method8(CamCanvas wpfcamCanvas_0, bool bool_3, UnitPoint unitPoint_1, out Class1029 class1029_0)
         {
             class1029_0 = null;
             bool flag = false;
@@ -697,7 +697,7 @@ namespace SteelsCAM.CadCam.Command
                 CloseShapeTool closeShapeTool = list_3[i];
                 IDrawObject idrawObject_ = closeShapeTool.CloseShapeParam.DrawingObjects[int_0];
                 UnitPoint midPoint = ShapeHelper.GetMidPoint(idrawObject_);
-                _ = method_8(wpfcamCanvas_0, bool_3: false, midPoint, out _);
+                _ = Method8(wpfcamCanvas_0, bool_3: false, midPoint, out _);
             }
         }
 

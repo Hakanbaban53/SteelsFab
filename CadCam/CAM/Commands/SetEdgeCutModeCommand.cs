@@ -291,7 +291,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (method_8(closeShapeTool_))
+            if (Method8(closeShapeTool_))
             {
                 wPFCamCanvas.DoInvalidate();
                 return;
@@ -559,7 +559,7 @@ namespace SteelsCAM.CadCam.Command
             return LoopHelper.IsToolPathExist(list, toolPath_0);
         }
 
-        private bool method_8(CloseShapeTool closeShapeTool_0)
+        private bool Method8(CloseShapeTool closeShapeTool_0)
         {
             if (!LeadPoint.smethod_3(closeShapeTool_0))
             {

@@ -86,7 +86,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 return;
             }
-            if (!method_8(camshapeTool_0, camshapeTool_1, lineTool_1, lineTool_2))
+            if (!Method8(camshapeTool_0, camshapeTool_1, lineTool_1, lineTool_2))
             {
                 ShowCommonCutFailure("COMMONCUT_FAIL_HAS_MICROJOINT");
                 return;
@@ -393,7 +393,7 @@ namespace SteelsCAM.CadCam.Command
             return false;
         }
 
-        private static bool method_8(CAMShapeTool camshapeTool_3, CAMShapeTool camshapeTool_4, LineTool lineTool_3, LineTool lineTool_4)
+        private static bool Method8(CAMShapeTool camshapeTool_3, CAMShapeTool camshapeTool_4, LineTool lineTool_3, LineTool lineTool_4)
         {
             if (!LeadHelper.HasMicroJoint(camshapeTool_3.CAMShapeParam.ClosedShapeOuterLayer) && !LeadHelper.HasMicroJoint(camshapeTool_4.CAMShapeParam.ClosedShapeOuterLayer))
             {
