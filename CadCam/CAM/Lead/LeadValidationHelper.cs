@@ -12,6 +12,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
     {
         public static bool IsValidLeadInOutPoints(CloseShapeTool closeShapeTool0, ref LeadPoint leadPoint0, bool bool0)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             bool flag = leadPoint0.LeadOutLength > 0.0;
             bool flag2 = leadPoint0.LeadInLength > 0.0;
             bool flag3 = leadPoint0.LeadOutLength > 0.0;
@@ -67,6 +69,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool IsValidLeadInOutPointsForOuterCloseShape(CloseShapeTool closeShapeTool0, double double0, double double1, double double2, double double4, ref LeadPoint leadPoint0, double double6 = -1.0)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            ArgumentNullException.ThrowIfNull(leadPoint0);
             _ = leadPoint0.LeadOutLength > 0.0;
             _ = leadPoint0.LeadInLength > 0.0;
             bool flag2;
@@ -129,6 +133,8 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool CheckLeadPointInsideCanvas(LeadPoint leadPoint0, CamCanvas wpfcamCanvas0, CommonEnums.CheckLeadPointValidation checkLeadPointValidation0 = CommonEnums.CheckLeadPointValidation.Both)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
             bool result = true;
             switch (checkLeadPointValidation0)
             {
@@ -247,11 +253,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint0, CloseShapeTool closeShapeTool0)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             return CheckLeadPointCloseShapeIntersectionV2(leadPoint0, closeShapeTool0, bool0: true, bool1: true);
         }
 
         public static bool CheckLeadPointCloseShapeIntersection(LeadPoint leadPoint0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             ArgumentNullException.ThrowIfNull(leadPoint0);
             bool isLeadInAsArcSelected = leadPoint0.IsLeadInAsArcSelected;
             bool isLeadOutAsArcSelected = leadPoint0.IsLeadOutAsArcSelected;
@@ -269,7 +277,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter2);
                     List<IDrawObject> list = [item, item2];
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
-                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle))
                     {
                         return Smethod5(closeShapeTool0, curveParameter, curveParameter2, leadPoint0.LiloPointOnShape, bool0, bool1);
@@ -995,6 +1002,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static bool CheckLeadPointCloseShapeIntersectionV2(LeadPoint leadPoint0, CloseShapeTool closeShapeTool0, bool bool0, bool bool1)
         {
+            ArgumentNullException.ThrowIfNull(closeShapeTool0);
             ArgumentNullException.ThrowIfNull(leadPoint0);
             bool isLeadInAsArcSelected = leadPoint0.IsLeadInAsArcSelected;
             bool isLeadOutAsArcSelected = leadPoint0.IsLeadOutAsArcSelected;
@@ -1013,7 +1021,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     IDrawObject item2 = ShapeFactory.CreateShape(CommonEnums.eShape.Curve, curveParameter2);
                     List<IDrawObject> list = [item, item2];
                     RectangleF boundingRectangle = RectangleHelper.GetBoundingRectangle(list);
-                    ArgumentNullException.ThrowIfNull(closeShapeTool0);
                     if (closeShapeTool0.BoundingBox.IntersectsWith(boundingRectangle))
                     {
                         return Smethod5(closeShapeTool0, curveParameter, curveParameter2, leadPoint0.LiloPointOnShape, bool0, bool1);
@@ -1759,11 +1766,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_ = Smethod3(idrawObject_, idrawObject_2);
                     foreach (CAMShapeTool item in nestedShapes)
                     {
-                        if (!Smethod10(item.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_, curveParameter, curveParameter2))
+                        if (!IntersectsBottomBevel(item.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_, curveParameter, curveParameter2))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject in item.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod10(closedShapeInnerObject, rectangleF_, curveParameter, curveParameter2))
+                                if (IntersectsBottomBevel(closedShapeInnerObject, rectangleF_, curveParameter, curveParameter2))
                                 {
                                     return true;
                                 }
@@ -1798,11 +1805,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_2 = Smethod3(idrawObject_3, idrawObject_4);
                     foreach (CAMShapeTool item2 in nestedShapes)
                     {
-                        if (!Smethod11(item2.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_2, curveParameter3, lineParameter))
+                        if (!IntersectsBottomBevel(item2.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_2, curveParameter3, lineParameter))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject3 in item2.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod11(closedShapeInnerObject3, rectangleF_2, curveParameter3, lineParameter))
+                                if (IntersectsBottomBevel(closedShapeInnerObject3, rectangleF_2, curveParameter3, lineParameter))
                                 {
                                     return true;
                                 }
@@ -1837,11 +1844,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_3 = Smethod3(idrawObject_5, idrawObject_6);
                     foreach (CAMShapeTool item3 in nestedShapes)
                     {
-                        if (!Smethod12(item3.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_3, lineParameter2, curveParameter4))
+                        if (!IntersectsBottomBevel(item3.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_3, lineParameter2, curveParameter4))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject5 in item3.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod12(closedShapeInnerObject5, rectangleF_3, lineParameter2, curveParameter4))
+                                if (IntersectsBottomBevel(closedShapeInnerObject5, rectangleF_3, lineParameter2, curveParameter4))
                                 {
                                     return true;
                                 }
@@ -1875,11 +1882,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_4 = Smethod3(idrawObject_7, idrawObject_8);
                     foreach (CAMShapeTool item4 in nestedShapes)
                     {
-                        if (!Smethod13(item4.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_4, lineParameter3, lineParameter4))
+                        if (!IntersectsBottomBevel(item4.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_4, lineParameter3, lineParameter4))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject7 in item4.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod13(closedShapeInnerObject7, rectangleF_4, lineParameter3, lineParameter4))
+                                if (IntersectsBottomBevel(closedShapeInnerObject7, rectangleF_4, lineParameter3, lineParameter4))
                                 {
                                     return true;
                                 }
@@ -1978,11 +1985,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_5 = Smethod3(idrawObject_9, idrawObject_10);
                     foreach (CAMShapeTool item6 in nestedShapes)
                     {
-                        if (!Smethod10(item6.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_5, curveParameter5, curveParameter6))
+                        if (!IntersectsBottomBevel(item6.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_5, curveParameter5, curveParameter6))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject9 in item6.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod10(closedShapeInnerObject9, rectangleF_5, curveParameter5, curveParameter6))
+                                if (IntersectsBottomBevel(closedShapeInnerObject9, rectangleF_5, curveParameter5, curveParameter6))
                                 {
                                     return true;
                                 }
@@ -2017,11 +2024,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_6 = Smethod3(idrawObject_11, idrawObject_12);
                     foreach (CAMShapeTool item7 in nestedShapes)
                     {
-                        if (!Smethod11(item7.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_6, curveParameter7, lineParameter5))
+                        if (!IntersectsBottomBevel(item7.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_6, curveParameter7, lineParameter5))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject11 in item7.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod11(closedShapeInnerObject11, rectangleF_6, curveParameter7, lineParameter5))
+                                if (IntersectsBottomBevel(closedShapeInnerObject11, rectangleF_6, curveParameter7, lineParameter5))
                                 {
                                     return true;
                                 }
@@ -2056,11 +2063,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_7 = Smethod3(idrawObject_13, idrawObject_14);
                     foreach (CAMShapeTool item8 in nestedShapes)
                     {
-                        if (!Smethod12(item8.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_7, lineParameter6, curveParameter8))
+                        if (!IntersectsBottomBevel(item8.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_7, lineParameter6, curveParameter8))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject13 in item8.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod12(closedShapeInnerObject13, rectangleF_7, lineParameter6, curveParameter8))
+                                if (IntersectsBottomBevel(closedShapeInnerObject13, rectangleF_7, lineParameter6, curveParameter8))
                                 {
                                     return true;
                                 }
@@ -2094,11 +2101,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_8 = Smethod3(idrawObject_15, idrawObject_16);
                     foreach (CAMShapeTool item9 in nestedShapes)
                     {
-                        if (!Smethod13(item9.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_8, lineParameter7, lineParameter8))
+                        if (!IntersectsBottomBevel(item9.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_8, lineParameter7, lineParameter8))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject15 in item9.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod13(closedShapeInnerObject15, rectangleF_8, lineParameter7, lineParameter8))
+                                if (IntersectsBottomBevel(closedShapeInnerObject15, rectangleF_8, lineParameter7, lineParameter8))
                                 {
                                     return true;
                                 }
@@ -2197,11 +2204,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_9 = Smethod3(idrawObject_17, idrawObject_18);
                     foreach (CAMShapeTool item11 in nestedShapes)
                     {
-                        if (!Smethod10(item11.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_9, curveParameter9, curveParameter10))
+                        if (!IntersectsBottomBevel(item11.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_9, curveParameter9, curveParameter10))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject17 in item11.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod10(closedShapeInnerObject17, rectangleF_9, curveParameter9, curveParameter10))
+                                if (IntersectsBottomBevel(closedShapeInnerObject17, rectangleF_9, curveParameter9, curveParameter10))
                                 {
                                     return true;
                                 }
@@ -2236,11 +2243,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_10 = Smethod3(idrawObject_19, idrawObject_20);
                     foreach (CAMShapeTool item12 in nestedShapes)
                     {
-                        if (!Smethod11(item12.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_10, curveParameter11, lineParameter9))
+                        if (!IntersectsBottomBevel(item12.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_10, curveParameter11, lineParameter9))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject19 in item12.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod11(closedShapeInnerObject19, rectangleF_10, curveParameter11, lineParameter9))
+                                if (IntersectsBottomBevel(closedShapeInnerObject19, rectangleF_10, curveParameter11, lineParameter9))
                                 {
                                     return true;
                                 }
@@ -2275,11 +2282,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_11 = Smethod3(idrawObject_21, idrawObject_22);
                     foreach (CAMShapeTool item13 in nestedShapes)
                     {
-                        if (!Smethod12(item13.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_11, lineParameter10, curveParameter12))
+                        if (!IntersectsBottomBevel(item13.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_11, lineParameter10, curveParameter12))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject21 in item13.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod12(closedShapeInnerObject21, rectangleF_11, lineParameter10, curveParameter12))
+                                if (IntersectsBottomBevel(closedShapeInnerObject21, rectangleF_11, lineParameter10, curveParameter12))
                                 {
                                     return true;
                                 }
@@ -2313,11 +2320,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_12 = Smethod3(idrawObject_23, idrawObject_24);
                     foreach (CAMShapeTool item14 in nestedShapes)
                     {
-                        if (!Smethod13(item14.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_12, lineParameter11, lineParameter12))
+                        if (!IntersectsBottomBevel(item14.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_12, lineParameter11, lineParameter12))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject23 in item14.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod13(closedShapeInnerObject23, rectangleF_12, lineParameter11, lineParameter12))
+                                if (IntersectsBottomBevel(closedShapeInnerObject23, rectangleF_12, lineParameter11, lineParameter12))
                                 {
                                     return true;
                                 }
@@ -2417,11 +2424,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_13 = Smethod3(idrawObject_25, idrawObject_26);
                     foreach (CAMShapeTool item16 in nestedShapes)
                     {
-                        if (!Smethod10(item16.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_13, curveParameter13, curveParameter14))
+                        if (!IntersectsBottomBevel(item16.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_13, curveParameter13, curveParameter14))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject25 in item16.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod10(closedShapeInnerObject25, rectangleF_13, curveParameter13, curveParameter14))
+                                if (IntersectsBottomBevel(closedShapeInnerObject25, rectangleF_13, curveParameter13, curveParameter14))
                                 {
                                     return true;
                                 }
@@ -2456,11 +2463,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_14 = Smethod3(idrawObject_27, idrawObject_28);
                     foreach (CAMShapeTool item17 in nestedShapes)
                     {
-                        if (!Smethod11(item17.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_14, curveParameter15, lineParameter13))
+                        if (!IntersectsBottomBevel(item17.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_14, curveParameter15, lineParameter13))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject27 in item17.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod11(closedShapeInnerObject27, rectangleF_14, curveParameter15, lineParameter13))
+                                if (IntersectsBottomBevel(closedShapeInnerObject27, rectangleF_14, curveParameter15, lineParameter13))
                                 {
                                     return true;
                                 }
@@ -2495,11 +2502,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_15 = Smethod3(idrawObject_29, idrawObject_30);
                     foreach (CAMShapeTool item18 in nestedShapes)
                     {
-                        if (!Smethod12(item18.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_15, lineParameter14, curveParameter16))
+                        if (!IntersectsBottomBevel(item18.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_15, lineParameter14, curveParameter16))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject29 in item18.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod12(closedShapeInnerObject29, rectangleF_15, lineParameter14, curveParameter16))
+                                if (IntersectsBottomBevel(closedShapeInnerObject29, rectangleF_15, lineParameter14, curveParameter16))
                                 {
                                     return true;
                                 }
@@ -2533,11 +2540,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_16 = Smethod3(idrawObject_31, idrawObject_32);
                     foreach (CAMShapeTool item19 in nestedShapes)
                     {
-                        if (!Smethod13(item19.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_16, lineParameter15, lineParameter16))
+                        if (!IntersectsBottomBevel(item19.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_16, lineParameter15, lineParameter16))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject31 in item19.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod13(closedShapeInnerObject31, rectangleF_16, lineParameter15, lineParameter16))
+                                if (IntersectsBottomBevel(closedShapeInnerObject31, rectangleF_16, lineParameter15, lineParameter16))
                                 {
                                     return true;
                                 }
@@ -2639,11 +2646,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_17 = Smethod3(idrawObject_33, idrawObject_34);
                         foreach (CAMShapeTool item21 in nestedShapes)
                         {
-                            if (!Smethod10(item21.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_17, curveParameter17, curveParameter18))
+                            if (!IntersectsBottomBevel(item21.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_17, curveParameter17, curveParameter18))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject33 in item21.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod10(closedShapeInnerObject33, rectangleF_17, curveParameter17, curveParameter18))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject33, rectangleF_17, curveParameter17, curveParameter18))
                                     {
                                         return true;
                                     }
@@ -2678,11 +2685,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_18 = Smethod3(idrawObject_35, idrawObject_36);
                         foreach (CAMShapeTool item22 in nestedShapes)
                         {
-                            if (!Smethod11(item22.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_18, curveParameter19, lineParameter17))
+                            if (!IntersectsBottomBevel(item22.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_18, curveParameter19, lineParameter17))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject35 in item22.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod11(closedShapeInnerObject35, rectangleF_18, curveParameter19, lineParameter17))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject35, rectangleF_18, curveParameter19, lineParameter17))
                                     {
                                         return true;
                                     }
@@ -2717,11 +2724,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_19 = Smethod3(idrawObject_37, idrawObject_38);
                         foreach (CAMShapeTool item23 in nestedShapes)
                         {
-                            if (!Smethod12(item23.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_19, lineParameter18, curveParameter20))
+                            if (!IntersectsBottomBevel(item23.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_19, lineParameter18, curveParameter20))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject37 in item23.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod12(closedShapeInnerObject37, rectangleF_19, lineParameter18, curveParameter20))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject37, rectangleF_19, lineParameter18, curveParameter20))
                                     {
                                         return true;
                                     }
@@ -2755,11 +2762,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_20 = Smethod3(idrawObject_39, idrawObject_40);
                         foreach (CAMShapeTool item24 in nestedShapes)
                         {
-                            if (!Smethod13(item24.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_20, lineParameter19, lineParameter20))
+                            if (!IntersectsBottomBevel(item24.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_20, lineParameter19, lineParameter20))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject39 in item24.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod13(closedShapeInnerObject39, rectangleF_20, lineParameter19, lineParameter20))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject39, rectangleF_20, lineParameter19, lineParameter20))
                                     {
                                         return true;
                                     }
@@ -2862,11 +2869,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_21 = Smethod3(idrawObject_41, idrawObject_42);
                         foreach (CAMShapeTool item26 in nestedShapes)
                         {
-                            if (!Smethod10(item26.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_21, curveParameter21, curveParameter22))
+                            if (!IntersectsBottomBevel(item26.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_21, curveParameter21, curveParameter22))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject41 in item26.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod10(closedShapeInnerObject41, rectangleF_21, curveParameter21, curveParameter22))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject41, rectangleF_21, curveParameter21, curveParameter22))
                                     {
                                         return true;
                                     }
@@ -2901,11 +2908,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_22 = Smethod3(idrawObject_43, idrawObject_44);
                         foreach (CAMShapeTool item27 in nestedShapes)
                         {
-                            if (!Smethod11(item27.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_22, curveParameter23, lineParameter21))
+                            if (!IntersectsBottomBevel(item27.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_22, curveParameter23, lineParameter21))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject43 in item27.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod11(closedShapeInnerObject43, rectangleF_22, curveParameter23, lineParameter21))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject43, rectangleF_22, curveParameter23, lineParameter21))
                                     {
                                         return true;
                                     }
@@ -2940,11 +2947,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_23 = Smethod3(idrawObject_45, idrawObject_46);
                         foreach (CAMShapeTool item28 in nestedShapes)
                         {
-                            if (!Smethod12(item28.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_23, lineParameter22, curveParameter24))
+                            if (!IntersectsBottomBevel(item28.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_23, lineParameter22, curveParameter24))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject45 in item28.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod12(closedShapeInnerObject45, rectangleF_23, lineParameter22, curveParameter24))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject45, rectangleF_23, lineParameter22, curveParameter24))
                                     {
                                         return true;
                                     }
@@ -2978,11 +2985,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_24 = Smethod3(idrawObject_47, idrawObject_48);
                         foreach (CAMShapeTool item29 in nestedShapes)
                         {
-                            if (!Smethod13(item29.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_24, lineParameter23, lineParameter24))
+                            if (!IntersectsBottomBevel(item29.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_24, lineParameter23, lineParameter24))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject47 in item29.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod13(closedShapeInnerObject47, rectangleF_24, lineParameter23, lineParameter24))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject47, rectangleF_24, lineParameter23, lineParameter24))
                                     {
                                         return true;
                                     }
@@ -3154,11 +3161,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_ = Smethod3(idrawObject_, idrawObject_2);
                     foreach (CAMShapeTool item in nestedShapes)
                     {
-                        if (!Smethod10(item.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_, curveParameter, curveParameter2))
+                        if (!IntersectsBottomBevel(item.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_, curveParameter, curveParameter2))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject in item.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod10(closedShapeInnerObject, rectangleF_, curveParameter, curveParameter2))
+                                if (IntersectsBottomBevel(closedShapeInnerObject, rectangleF_, curveParameter, curveParameter2))
                                 {
                                     return true;
                                 }
@@ -3193,11 +3200,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_2 = Smethod3(idrawObject_3, idrawObject_4);
                     foreach (CAMShapeTool item2 in nestedShapes)
                     {
-                        if (!Smethod11(item2.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_2, curveParameter3, lineParameter))
+                        if (!IntersectsBottomBevel(item2.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_2, curveParameter3, lineParameter))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject3 in item2.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod11(closedShapeInnerObject3, rectangleF_2, curveParameter3, lineParameter))
+                                if (IntersectsBottomBevel(closedShapeInnerObject3, rectangleF_2, curveParameter3, lineParameter))
                                 {
                                     return true;
                                 }
@@ -3232,11 +3239,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_3 = Smethod3(idrawObject_5, idrawObject_6);
                     foreach (CAMShapeTool item3 in nestedShapes)
                     {
-                        if (!Smethod12(item3.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_3, lineParameter2, curveParameter4))
+                        if (!IntersectsBottomBevel(item3.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_3, lineParameter2, curveParameter4))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject5 in item3.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod12(closedShapeInnerObject5, rectangleF_3, lineParameter2, curveParameter4))
+                                if (IntersectsBottomBevel(closedShapeInnerObject5, rectangleF_3, lineParameter2, curveParameter4))
                                 {
                                     return true;
                                 }
@@ -3270,11 +3277,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_4 = Smethod3(idrawObject_7, idrawObject_8);
                     foreach (CAMShapeTool item4 in nestedShapes)
                     {
-                        if (!Smethod13(item4.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_4, lineParameter3, lineParameter4))
+                        if (!IntersectsBottomBevel(item4.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_4, lineParameter3, lineParameter4))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject7 in item4.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod13(closedShapeInnerObject7, rectangleF_4, lineParameter3, lineParameter4))
+                                if (IntersectsBottomBevel(closedShapeInnerObject7, rectangleF_4, lineParameter3, lineParameter4))
                                 {
                                     return true;
                                 }
@@ -3373,11 +3380,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_5 = Smethod3(idrawObject_9, idrawObject_10);
                     foreach (CAMShapeTool item6 in nestedShapes)
                     {
-                        if (!Smethod10(item6.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_5, curveParameter5, curveParameter6))
+                        if (!IntersectsBottomBevel(item6.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_5, curveParameter5, curveParameter6))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject9 in item6.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod10(closedShapeInnerObject9, rectangleF_5, curveParameter5, curveParameter6))
+                                if (IntersectsBottomBevel(closedShapeInnerObject9, rectangleF_5, curveParameter5, curveParameter6))
                                 {
                                     return true;
                                 }
@@ -3412,11 +3419,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_6 = Smethod3(idrawObject_11, idrawObject_12);
                     foreach (CAMShapeTool item7 in nestedShapes)
                     {
-                        if (!Smethod11(item7.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_6, curveParameter7, lineParameter5))
+                        if (!IntersectsBottomBevel(item7.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_6, curveParameter7, lineParameter5))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject11 in item7.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod11(closedShapeInnerObject11, rectangleF_6, curveParameter7, lineParameter5))
+                                if (IntersectsBottomBevel(closedShapeInnerObject11, rectangleF_6, curveParameter7, lineParameter5))
                                 {
                                     return true;
                                 }
@@ -3451,11 +3458,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_7 = Smethod3(idrawObject_13, idrawObject_14);
                     foreach (CAMShapeTool item8 in nestedShapes)
                     {
-                        if (!Smethod12(item8.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_7, lineParameter6, curveParameter8))
+                        if (!IntersectsBottomBevel(item8.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_7, lineParameter6, curveParameter8))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject13 in item8.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod12(closedShapeInnerObject13, rectangleF_7, lineParameter6, curveParameter8))
+                                if (IntersectsBottomBevel(closedShapeInnerObject13, rectangleF_7, lineParameter6, curveParameter8))
                                 {
                                     return true;
                                 }
@@ -3489,11 +3496,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_8 = Smethod3(idrawObject_15, idrawObject_16);
                     foreach (CAMShapeTool item9 in nestedShapes)
                     {
-                        if (!Smethod13(item9.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_8, lineParameter7, lineParameter8))
+                        if (!IntersectsBottomBevel(item9.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_8, lineParameter7, lineParameter8))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject15 in item9.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod13(closedShapeInnerObject15, rectangleF_8, lineParameter7, lineParameter8))
+                                if (IntersectsBottomBevel(closedShapeInnerObject15, rectangleF_8, lineParameter7, lineParameter8))
                                 {
                                     return true;
                                 }
@@ -3592,11 +3599,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_9 = Smethod3(idrawObject_17, idrawObject_18);
                     foreach (CAMShapeTool item11 in nestedShapes)
                     {
-                        if (!Smethod10(item11.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_9, curveParameter9, curveParameter10))
+                        if (!IntersectsBottomBevel(item11.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_9, curveParameter9, curveParameter10))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject17 in item11.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod10(closedShapeInnerObject17, rectangleF_9, curveParameter9, curveParameter10))
+                                if (IntersectsBottomBevel(closedShapeInnerObject17, rectangleF_9, curveParameter9, curveParameter10))
                                 {
                                     return true;
                                 }
@@ -3631,11 +3638,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_10 = Smethod3(idrawObject_19, idrawObject_20);
                     foreach (CAMShapeTool item12 in nestedShapes)
                     {
-                        if (!Smethod11(item12.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_10, curveParameter11, lineParameter9))
+                        if (!IntersectsBottomBevel(item12.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_10, curveParameter11, lineParameter9))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject19 in item12.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod11(closedShapeInnerObject19, rectangleF_10, curveParameter11, lineParameter9))
+                                if (IntersectsBottomBevel(closedShapeInnerObject19, rectangleF_10, curveParameter11, lineParameter9))
                                 {
                                     return true;
                                 }
@@ -3670,11 +3677,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_11 = Smethod3(idrawObject_21, idrawObject_22);
                     foreach (CAMShapeTool item13 in nestedShapes)
                     {
-                        if (!Smethod12(item13.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_11, lineParameter10, curveParameter12))
+                        if (!IntersectsBottomBevel(item13.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_11, lineParameter10, curveParameter12))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject21 in item13.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod12(closedShapeInnerObject21, rectangleF_11, lineParameter10, curveParameter12))
+                                if (IntersectsBottomBevel(closedShapeInnerObject21, rectangleF_11, lineParameter10, curveParameter12))
                                 {
                                     return true;
                                 }
@@ -3708,11 +3715,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_12 = Smethod3(idrawObject_23, idrawObject_24);
                     foreach (CAMShapeTool item14 in nestedShapes)
                     {
-                        if (!Smethod13(item14.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_12, lineParameter11, lineParameter12))
+                        if (!IntersectsBottomBevel(item14.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_12, lineParameter11, lineParameter12))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject23 in item14.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod13(closedShapeInnerObject23, rectangleF_12, lineParameter11, lineParameter12))
+                                if (IntersectsBottomBevel(closedShapeInnerObject23, rectangleF_12, lineParameter11, lineParameter12))
                                 {
                                     return true;
                                 }
@@ -3812,11 +3819,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_13 = Smethod3(idrawObject_25, idrawObject_26);
                     foreach (CAMShapeTool item16 in nestedShapes)
                     {
-                        if (!Smethod10(item16.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_13, curveParameter13, curveParameter14))
+                        if (!IntersectsBottomBevel(item16.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_13, curveParameter13, curveParameter14))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject25 in item16.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod10(closedShapeInnerObject25, rectangleF_13, curveParameter13, curveParameter14))
+                                if (IntersectsBottomBevel(closedShapeInnerObject25, rectangleF_13, curveParameter13, curveParameter14))
                                 {
                                     return true;
                                 }
@@ -3851,11 +3858,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_14 = Smethod3(idrawObject_27, idrawObject_28);
                     foreach (CAMShapeTool item17 in nestedShapes)
                     {
-                        if (!Smethod11(item17.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_14, curveParameter15, lineParameter13))
+                        if (!IntersectsBottomBevel(item17.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_14, curveParameter15, lineParameter13))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject27 in item17.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod11(closedShapeInnerObject27, rectangleF_14, curveParameter15, lineParameter13))
+                                if (IntersectsBottomBevel(closedShapeInnerObject27, rectangleF_14, curveParameter15, lineParameter13))
                                 {
                                     return true;
                                 }
@@ -3890,11 +3897,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_15 = Smethod3(idrawObject_29, idrawObject_30);
                     foreach (CAMShapeTool item18 in nestedShapes)
                     {
-                        if (!Smethod12(item18.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_15, lineParameter14, curveParameter16))
+                        if (!IntersectsBottomBevel(item18.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_15, lineParameter14, curveParameter16))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject29 in item18.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod12(closedShapeInnerObject29, rectangleF_15, lineParameter14, curveParameter16))
+                                if (IntersectsBottomBevel(closedShapeInnerObject29, rectangleF_15, lineParameter14, curveParameter16))
                                 {
                                     return true;
                                 }
@@ -3928,11 +3935,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     RectangleF rectangleF_16 = Smethod3(idrawObject_31, idrawObject_32);
                     foreach (CAMShapeTool item19 in nestedShapes)
                     {
-                        if (!Smethod13(item19.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_16, lineParameter15, lineParameter16))
+                        if (!IntersectsBottomBevel(item19.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_16, lineParameter15, lineParameter16))
                         {
                             foreach (CloseShapeTool closedShapeInnerObject31 in item19.CAMShapeParam.ClosedShapeInnerObjects)
                             {
-                                if (Smethod13(closedShapeInnerObject31, rectangleF_16, lineParameter15, lineParameter16))
+                                if (IntersectsBottomBevel(closedShapeInnerObject31, rectangleF_16, lineParameter15, lineParameter16))
                                 {
                                     return true;
                                 }
@@ -4034,11 +4041,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_17 = Smethod3(idrawObject_33, idrawObject_34);
                         foreach (CAMShapeTool item21 in nestedShapes)
                         {
-                            if (!Smethod10(item21.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_17, curveParameter17, curveParameter18))
+                            if (!IntersectsBottomBevel(item21.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_17, curveParameter17, curveParameter18))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject33 in item21.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod10(closedShapeInnerObject33, rectangleF_17, curveParameter17, curveParameter18))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject33, rectangleF_17, curveParameter17, curveParameter18))
                                     {
                                         return true;
                                     }
@@ -4073,11 +4080,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_18 = Smethod3(idrawObject_35, idrawObject_36);
                         foreach (CAMShapeTool item22 in nestedShapes)
                         {
-                            if (!Smethod11(item22.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_18, curveParameter19, lineParameter17))
+                            if (!IntersectsBottomBevel(item22.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_18, curveParameter19, lineParameter17))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject35 in item22.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod11(closedShapeInnerObject35, rectangleF_18, curveParameter19, lineParameter17))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject35, rectangleF_18, curveParameter19, lineParameter17))
                                     {
                                         return true;
                                     }
@@ -4112,11 +4119,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_19 = Smethod3(idrawObject_37, idrawObject_38);
                         foreach (CAMShapeTool item23 in nestedShapes)
                         {
-                            if (!Smethod12(item23.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_19, lineParameter18, curveParameter20))
+                            if (!IntersectsBottomBevel(item23.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_19, lineParameter18, curveParameter20))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject37 in item23.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod12(closedShapeInnerObject37, rectangleF_19, lineParameter18, curveParameter20))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject37, rectangleF_19, lineParameter18, curveParameter20))
                                     {
                                         return true;
                                     }
@@ -4150,11 +4157,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_20 = Smethod3(idrawObject_39, idrawObject_40);
                         foreach (CAMShapeTool item24 in nestedShapes)
                         {
-                            if (!Smethod13(item24.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_20, lineParameter19, lineParameter20))
+                            if (!IntersectsBottomBevel(item24.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_20, lineParameter19, lineParameter20))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject39 in item24.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod13(closedShapeInnerObject39, rectangleF_20, lineParameter19, lineParameter20))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject39, rectangleF_20, lineParameter19, lineParameter20))
                                     {
                                         return true;
                                     }
@@ -4257,11 +4264,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_21 = Smethod3(idrawObject_41, idrawObject_42);
                         foreach (CAMShapeTool item26 in nestedShapes)
                         {
-                            if (!Smethod10(item26.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_21, curveParameter21, curveParameter22))
+                            if (!IntersectsBottomBevel(item26.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_21, curveParameter21, curveParameter22))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject41 in item26.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod10(closedShapeInnerObject41, rectangleF_21, curveParameter21, curveParameter22))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject41, rectangleF_21, curveParameter21, curveParameter22))
                                     {
                                         return true;
                                     }
@@ -4296,11 +4303,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_22 = Smethod3(idrawObject_43, idrawObject_44);
                         foreach (CAMShapeTool item27 in nestedShapes)
                         {
-                            if (!Smethod11(item27.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_22, curveParameter23, lineParameter21))
+                            if (!IntersectsBottomBevel(item27.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_22, curveParameter23, lineParameter21))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject43 in item27.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod11(closedShapeInnerObject43, rectangleF_22, curveParameter23, lineParameter21))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject43, rectangleF_22, curveParameter23, lineParameter21))
                                     {
                                         return true;
                                     }
@@ -4335,11 +4342,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_23 = Smethod3(idrawObject_45, idrawObject_46);
                         foreach (CAMShapeTool item28 in nestedShapes)
                         {
-                            if (!Smethod12(item28.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_23, lineParameter22, curveParameter24))
+                            if (!IntersectsBottomBevel(item28.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_23, lineParameter22, curveParameter24))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject45 in item28.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod12(closedShapeInnerObject45, rectangleF_23, lineParameter22, curveParameter24))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject45, rectangleF_23, lineParameter22, curveParameter24))
                                     {
                                         return true;
                                     }
@@ -4373,11 +4380,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         RectangleF rectangleF_24 = Smethod3(idrawObject_47, idrawObject_48);
                         foreach (CAMShapeTool item29 in nestedShapes)
                         {
-                            if (!Smethod13(item29.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_24, lineParameter23, lineParameter24))
+                            if (!IntersectsBottomBevel(item29.CAMShapeParam.ClosedShapeOuterLayer, rectangleF_24, lineParameter23, lineParameter24))
                             {
                                 foreach (CloseShapeTool closedShapeInnerObject47 in item29.CAMShapeParam.ClosedShapeInnerObjects)
                                 {
-                                    if (Smethod13(closedShapeInnerObject47, rectangleF_24, lineParameter23, lineParameter24))
+                                    if (IntersectsBottomBevel(closedShapeInnerObject47, rectangleF_24, lineParameter23, lineParameter24))
                                     {
                                         return true;
                                     }
@@ -4715,6 +4722,11 @@ namespace SteelsCAM.CadCam.CAM.Lead
         public static bool IsValidForSharpCornerLeadGeneration(CloseShapeTool closeShapeTool0, int int0, int int1)
         {
             ArgumentNullException.ThrowIfNull(closeShapeTool0);
+            if (int1 < 3 || int1 > closeShapeTool0.CloseShapeParam.DrawingObjects.Count || int0 < 0 || int0 >= int1)
+            {
+                return false;
+            }
+
             int num = (int0 - 1) % int1;
             int index = (int0 + 1) % int1;
             if (num < 0)
@@ -4733,50 +4745,12 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return false;
         }
 
-        private static bool Smethod10(CloseShapeTool closeShapeTool_0, RectangleF rectangleF_0, CurveParameter curveParameter_0, CurveParameter curveParameter_1)
+        internal static bool IntersectsBottomBevel(CloseShapeTool contour, RectangleF bounds, IShapeParameter first, IShapeParameter second)
         {
-            if (!Smethod14(closeShapeTool_0))
-            {
-                return false;
-            }
-            CloseShapeTool? bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-            return bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0) && ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, curveParameter_0, curveParameter_1, rectangleF_0);
+            return contour.BottomBevelCloseShape is { } bottom &&
+                !ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(contour) &&
+                bottom.BoundingBox.IntersectsWith(bounds) &&
+                ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottom, first, second, bounds);
         }
-
-        private static bool Smethod11(CloseShapeTool closeShapeTool_0, RectangleF rectangleF_0, CurveParameter curveParameter_0, LineParameter lineParameter_0)
-        {
-            if (!Smethod14(closeShapeTool_0))
-            {
-                return false;
-            }
-            CloseShapeTool? bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-            return bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0) && ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, curveParameter_0, lineParameter_0, rectangleF_0);
-        }
-
-        private static bool Smethod12(CloseShapeTool closeShapeTool_0, RectangleF rectangleF_0, LineParameter lineParameter_0, CurveParameter curveParameter_0)
-        {
-            if (!Smethod14(closeShapeTool_0))
-            {
-                return false;
-            }
-            CloseShapeTool? bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-            return bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0) && ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, lineParameter_0, curveParameter_0, rectangleF_0);
-        }
-
-        private static bool Smethod13(CloseShapeTool closeShapeTool_0, RectangleF rectangleF_0, LineParameter lineParameter_0, LineParameter lineParameter_1)
-        {
-            if (!Smethod14(closeShapeTool_0))
-            {
-                return false;
-            }
-            CloseShapeTool? bottomBevelCloseShape = closeShapeTool_0.BottomBevelCloseShape;
-            return bottomBevelCloseShape.BoundingBox.IntersectsWith(rectangleF_0) && ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(bottomBevelCloseShape, lineParameter_0, lineParameter_1, rectangleF_0);
-        }
-
-        private static bool Smethod14(CloseShapeTool closeShapeTool_0)
-        {
-            return BevelShapeHelper.HasBevelCloseShape(closeShapeTool_0, BevelCuttingType.Bottom) && !ShapeIntersectionRemovalHelper.CheckIntersectionForBothCloseShapes(closeShapeTool_0);
-        }
-
     }
 }

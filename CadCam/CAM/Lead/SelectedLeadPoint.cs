@@ -5,7 +5,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
     public class SelectedLeadPoint
     {
         [field: CompilerGenerated]
-        public LeadPoint OriginalLeadPoint
+        public required LeadPoint OriginalLeadPoint
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -21,7 +21,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public LeadPoint LeadPoint
+        public required LeadPoint LeadPoint
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -37,7 +37,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
         }
 
         [field: CompilerGenerated]
-        public IDrawObject LeadObject
+        public IDrawObject? LeadObject
         {
             [CompilerGenerated]
             get; [CompilerGenerated]

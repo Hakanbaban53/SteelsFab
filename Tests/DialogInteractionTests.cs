@@ -954,7 +954,7 @@ namespace SteelsCAM.Tests
 
                 canvas.SetCommand(command);
                 command.Execute();
-                await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(false);
+                await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
 
                 Assert.Equal<IDrawObject>([rectangle, edge, mark], canvas.DataModel.ActiveDrawingObjects);
                 Assert.Equal(selection, canvas.DataModel.SelectedObjects);
@@ -1074,7 +1074,7 @@ namespace SteelsCAM.Tests
                         }
 
                         return target;
-                    }).ConfigureAwait(false);
+                    }).ConfigureAwait(true);
 
                     Assert.False(opened);
                     Assert.Equal("current.cca", canvas.FileName);
@@ -1084,7 +1084,7 @@ namespace SteelsCAM.Tests
                     Assert.False(canvas.DirectXCanvas.ProgressOverlay.IsBusy);
                     Assert.False(canvas.CancellationToken.CanBeCanceled);
 
-                    Assert.True(await canvas.ReadDXFAsync(path, (_, target) => target).ConfigureAwait(false));
+                    Assert.True(await canvas.ReadDXFAsync(path, (_, target) => target).ConfigureAwait(true));
                     Assert.Equal(path, canvas.FileName);
                     Assert.False(canvas.IsDirty);
                     Assert.False(model.CanUndo());
@@ -1548,7 +1548,7 @@ namespace SteelsCAM.Tests
                     model.UndoRedoBuffer.Clear();
                     model.UndoRedoBuffer.Dirty = false;
 
-                    await Inspect().ConfigureAwait(false);
+                    await Inspect().ConfigureAwait(true);
                     OverlapErrorTool duplicate = Assert.Single(model.BackgroundLayer.Objects.OfType<OverlapErrorTool>());
                     Assert.True(duplicate.OverlapErrorParameter.IsFullOverlap);
                     Assert.True(duplicate.HasCoincidentEdges);
@@ -1568,15 +1568,15 @@ namespace SteelsCAM.Tests
                         model.AddObjectToSelectedList(shape);
                     }
 
-                    await Repair(approve: false).ConfigureAwait(false);
+                    await Repair(approve: false).ConfigureAwait(true);
                     Assert.Equal(drawing, model.ActiveDrawingObjects);
                     Assert.Equal(drawing, model.SelectedObjects);
                     Assert.False(model.CanUndo());
 
-                    await Repair(approve: true).ConfigureAwait(false);
+                    await Repair(approve: true).ConfigureAwait(true);
                     Assert.Equal(5, model.ActiveDrawingObjects.Count);
                     Assert.Contains(mark, model.ActiveDrawingObjects);
-                    await Inspect().ConfigureAwait(false);
+                    await Inspect().ConfigureAwait(true);
                     Assert.Empty(model.BackgroundLayer.Objects.OfType<ContourErrorTool>());
                     Assert.True(model.DoUndo(canvas));
                     Assert.True(new HashSet<IDrawObject>(drawing).SetEquals(model.ActiveDrawingObjects));
@@ -1607,7 +1607,7 @@ namespace SteelsCAM.Tests
                         };
                         canvas.SetCommand(check);
                         check.Execute();
-                        await check.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(false);
+                        await check.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
                     }
 
                     async Task Repair(bool approve)
@@ -1627,7 +1627,7 @@ namespace SteelsCAM.Tests
                         };
                         canvas.SetCommand(repair);
                         repair.Execute();
-                        await repair.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(false);
+                        await repair.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
                         Assert.Equal(1, proposals);
                     }
                 }
@@ -1720,7 +1720,7 @@ namespace SteelsCAM.Tests
 
                 canvas.SetCommand(command);
                 command.Execute();
-                await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(false);
+                await command.ErrorDisplayTaskContext.NestingTask.WaitAsync(TimeSpan.FromSeconds(10), token).ConfigureAwait(true);
 
                 Assert.Equal(expectsProposal ? 1 : 0, proposals);
                 Assert.Empty(model.TemporaryLayer.Objects);
@@ -2144,7 +2144,7 @@ namespace SteelsCAM.Tests
                 window.Show();
                 try
                 {
-                    await ready.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(false);
+                    await ready.Task.WaitAsync(TimeSpan.FromSeconds(10)).ConfigureAwait(true);
                     Assert.NotEmpty(pages.Children);
 
                     Button close = preview.FindControl<Button>("ClosePreviewButton");
@@ -2194,7 +2194,7 @@ namespace SteelsCAM.Tests
                     editor.Text = "70";
                     Button apply = Assert.Single(dialog.GetVisualDescendants().OfType<Button>(), button => button.IsDefault);
                     apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.Equal(70, Assert.Single(content.Branches).B);
                     Assert.Equal(65, branch.B);
                 }
@@ -2237,7 +2237,7 @@ namespace SteelsCAM.Tests
                     Assert.Same(grid, dialog.FocusManager?.GetFocusedElement());
 
                     dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.Null(content.Branches);
                     Assert.True(owner.IsVisible);
                 }
@@ -2285,7 +2285,7 @@ namespace SteelsCAM.Tests
                         return Task.FromResult(CommonEnums.MessageBoxResult.Ok);
                     };
 
-                    Assert.False(await canvas.ReadCcaAsync(path).ConfigureAwait(false));
+                    Assert.False(await canvas.ReadCcaAsync(path).ConfigureAwait(true));
 
                     Assert.Equal(1, messages);
                     Assert.Equal(originalName, canvas.FileName);
@@ -2317,12 +2317,12 @@ namespace SteelsCAM.Tests
                 {
                     prompts++;
                     return Task.FromResult(false);
-                }).ConfigureAwait(false));
+                }).ConfigureAwait(true));
                 Assert.Same(existing, Assert.Single(canvas.DataModel.ActiveLayer.Objects));
                 Assert.True(canvas.IsDirty);
                 Assert.Equal(1, prompts);
 
-                Assert.True(await canvas.ReadCcaAsync(path, () => Task.FromResult(true)).ConfigureAwait(false));
+                Assert.True(await canvas.ReadCcaAsync(path, () => Task.FromResult(true)).ConfigureAwait(true));
                 Assert.Equal(path, canvas.FileName);
                 Assert.DoesNotContain(existing, canvas.DataModel.ActiveLayer.Objects);
                 Assert.NotEmpty(canvas.DataModel.ActiveLayer.Objects);
@@ -2363,14 +2363,14 @@ namespace SteelsCAM.Tests
                     TaskCompletionSource open = new(TaskCreationOptions.RunContinuationsAsynchronously);
                     canvas.PresentPropertyGrid = async form =>
                     {
-                        await PresentTextDraft(form, "CAD draft", accept: true).ConfigureAwait(false);
-                        await open.Task.ConfigureAwait(false);
+                        await PresentTextDraft(form, "CAD draft", accept: true).ConfigureAwait(true);
+                        await open.Task.ConfigureAwait(true);
                     };
-                    command.Execute();
+                    Task openText = command.OpenSettingsAsync();
                     command.Execute(placement, CommandEnums.CommandSenderType.MouseDown);
                     Assert.Empty(canvas.DataModel.DrawingObjects);
                     open.SetResult();
-                    await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                    await openText.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
                     Assert.Empty(canvas.DataModel.DrawingObjects);
                     command.Execute(placement, CommandEnums.CommandSenderType.MouseDown);
@@ -2381,10 +2381,165 @@ namespace SteelsCAM.Tests
                     TextCommand edit = new(TextCommand.TextToolsCommandType.TextTool);
                     canvas.SetCommand(edit);
                     canvas.PresentPropertyGrid = form => PresentTextDraft(form, "discard this", accept: false);
-                    edit.Execute();
-                    await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                    await edit.OpenSettingsAsync().WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.Equal("CAD draft", text.TextParam.Text);
                     _ = Assert.IsType<SelectCommand>(canvas.CurrentCommand);
+                }
+                finally
+                {
+                    owner.Close();
+                }
+                return true;
+            }, CancellationToken.None);
+        }
+
+        /// <summary>Preserves piercing-hole priority and returns an independent draft for the selected lead.</summary>
+        [Theory]
+        [InlineData(false, false)]
+        [InlineData(false, true)]
+        [InlineData(true, false)]
+        [InlineData(true, true)]
+        public async Task PickingALeadRecognizesThePiercingHoleBeforeTheLeadOut(bool compound, bool hitPiercing)
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                LineTool leadIn = LineTool.GetLine(new LineParameter(new UnitPoint(5, 10), new UnitPoint(20, 10)));
+                LineTool leadOut = LineTool.GetLine(new LineParameter(new UnitPoint(20, 10), new UnitPoint(35, 10)));
+                UnitPoint pointer = new(30, 10);
+                CloseShapeTool contour = MakeLeadSelectionContour();
+                LeadPoint original;
+                LeadPoint? child = null;
+                if (compound)
+                {
+                    BevelCloseShapeLeadPoint bevel = new()
+                    {
+                        OriginalDrawObject = contour,
+                        OriginalSideCloseShape = contour,
+                        LeadInObject = leadIn,
+                        LeadOutObject = leadOut
+                    };
+                    BevelLeadPoint edge = new() { OriginalDrawObject = contour, LeadInObject = leadIn, LeadOutObject = leadOut };
+                    bevel.BevelLeadPoints.Add(edge);
+                    child = edge;
+                    original = bevel;
+                }
+                else
+                {
+                    original = new OuterCloseShapeLeadPoint { OriginalDrawObject = contour, LeadInObject = leadIn, LeadOutObject = leadOut };
+                }
+                LeadPoint hit = child ?? original;
+                hit.PiercingHoleCenterPoint = pointer;
+                hit.PiercingHoleRadius = hitPiercing ? 1.0 : 0.0;
+                ToolPath path = [original];
+
+                SelectedLeadPoint selection = Assert.IsType<SelectedLeadPoint>(LeadSelectionHelper.GetLeadPoint(canvas, path, pointer));
+                Assert.Same(original, selection.OriginalLeadPoint);
+                Assert.Same(child, selection.OriginalChildLeadPoint);
+                Assert.Equal(path.IndexOf(original), selection.LeadPointIndex);
+                Assert.Equal(!hitPiercing, selection.IsLeadOutSelected);
+                Assert.NotSame(original, selection.LeadPoint);
+                LeadPoint drafted = selection.ChildLeadPoint ?? selection.LeadPoint;
+                Assert.NotSame(hit, drafted);
+                Assert.Same(hitPiercing ? drafted.LeadInObject : drafted.LeadOutObject, selection.LeadObject);
+                return true;
+            }, CancellationToken.None);
+        }
+
+        /// <summary>Preserves drawing-based selection for a contour whose lead is absent.</summary>
+        [Fact]
+        public async Task PickingTheDrawingFindsAContourWithoutLeadGeometry()
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(() =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                UnitPoint pointer = new(10, 10);
+                CloseShapeTool contour = MakeLeadSelectionContour();
+                IDrawObject segment = contour.CloseShapeParam.DrawingObjects[0];
+                LeadPoint lead = new OuterCloseShapeLeadPoint { OriginalDrawObject = contour, DrawObjects = [segment] };
+                ToolPath path = [lead];
+
+                Assert.Null(LeadSelectionHelper.GetLeadPoint(canvas, path, pointer));
+                SelectedLeadPoint selection = Assert.IsType<SelectedLeadPoint>(
+                    LeadSelectionHelper.GetLeadPointBasedOnLeadDrawingObjects(canvas, path, pointer));
+                Assert.Same(lead, selection.OriginalLeadPoint);
+                Assert.Null(selection.LeadObject);
+                Assert.NotSame(segment, Assert.Single(selection.LeadPoint.DrawObjects));
+                return true;
+            }, CancellationToken.None);
+        }
+
+        private static CloseShapeTool MakeLeadSelectionContour()
+        {
+            UnitPoint left = new(4, 10);
+            UnitPoint right = new(20, 10);
+            UnitPoint upperRight = new(20, 20);
+            UnitPoint upperLeft = new(4, 20);
+            return CloseShapeTool.CreateCloseShapeFromShapes(
+            [
+                LineTool.GetLine(new LineParameter(left, right)),
+                LineTool.GetLine(new LineParameter(right, upperRight)),
+                LineTool.GetLine(new LineParameter(upperRight, upperLeft)),
+                LineTool.GetLine(new LineParameter(upperLeft, left))
+            ]);
+        }
+
+        /// <summary>Checks that an accepted lead draft cannot open a scope chooser for a replaced command.</summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task LeadLengthDraftStopsWhenTheActiveCommandChanges(bool dark)
+        {
+            await using HeadlessUnitTestSession session = HeadlessUnitTestSession.StartNew(typeof(DialogTestApplication));
+            _ = await session.Dispatch(async () =>
+            {
+                CamCanvas canvas = new();
+                canvas.Initialize();
+                canvas.DirectXCanvas = new CamCanvasControl { CurrentCanvas = canvas };
+                ModifyLeadParentCommand command = new();
+                canvas.SetCommand(command);
+                ModifyLeadOnCanvasCommand editor = new() { CurrentCanvas = canvas };
+                LineTool geometry = LineTool.GetLine(new LineParameter(new UnitPoint(1, 2), new UnitPoint(6, 2)));
+                LeadPoint original = new OuterCloseShapeLeadPoint { LeadInObject = geometry };
+                SelectedLeadPoint draft = new()
+                {
+                    OriginalLeadPoint = original,
+                    OriginalChildLeadPoint = original,
+                    LeadPoint = new OuterCloseShapeLeadPoint { LeadInObject = geometry },
+                    LeadObject = geometry
+                };
+                Window owner = new() { Width = 500, Height = 300, RequestedThemeVariant = dark ? ThemeVariant.Dark : ThemeVariant.Light };
+                owner.Show();
+                try
+                {
+                    int scopeRequests = 0;
+                    canvas.PresentPartScope = _ =>
+                    {
+                        scopeRequests++;
+                        return Task.CompletedTask;
+                    };
+                    canvas.PresentPropertyGrid = async form =>
+                    {
+                        owner.Content = form;
+                        owner.Width = 400;
+                        await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                        TextBox input = Assert.Single(form.GetVisualDescendants().OfType<TextBox>(), control => control.Name == "txtLeadLength");
+                        Assert.True(input.Focus());
+                        input.Text = "8";
+                        Assert.True(form.Accept());
+                        canvas.SetCommand(new SelectCommand());
+                    };
+                    await editor.ModifyLeadViaInputDialog(draft).WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
+
+                    Assert.Equal(0, scopeRequests);
+                    _ = Assert.IsType<SelectCommand>(canvas.CurrentCommand);
+                    Assert.Same(geometry, original.LeadInObject);
                 }
                 finally
                 {
@@ -2421,7 +2576,7 @@ namespace SteelsCAM.Tests
                         owner.Content = form;
                         return Task.CompletedTask;
                     };
-                    Assert.False(await command.EnterAngleAsync().ConfigureAwait(false));
+                    Assert.False(await command.EnterAngleAsync().ConfigureAwait(true));
                     Assert.Same(command, canvas.CurrentCommand);
                     Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
                     Assert.Equal(60, line.LineParam.EndPoint.X, 3);
@@ -2439,7 +2594,7 @@ namespace SteelsCAM.Tests
                         angle.Text = "90";
                         Assert.True(form.Accept());
                     };
-                    Assert.True(await command.EnterAngleAsync().ConfigureAwait(false));
+                    Assert.True(await command.EnterAngleAsync().ConfigureAwait(true));
                     _ = Assert.IsType<NoneCommand>(canvas.CurrentCommand);
                     Assert.Equal(pivot, line.LineParam.StartPoint);
                     Assert.Equal(20, line.LineParam.EndPoint.X, 3);
@@ -2466,7 +2621,7 @@ namespace SteelsCAM.Tests
                 DrawCommand command = new();
                 canvas.SetCommand(command);
                 command.Execute();
-                RadiusSlotInput form = null;
+                RadiusSlotInput? form = null;
                 int warnings = 0;
                 canvas.PresentRadiusSlotInput = async view =>
                 {
@@ -2478,7 +2633,7 @@ namespace SteelsCAM.Tests
                         warnings++;
                         return Task.CompletedTask;
                     };
-                    await finished.Task.ConfigureAwait(false);
+                    await finished.Task.ConfigureAwait(true);
                 };
 
                 UnitPoint center = new(20, 30);
@@ -2494,16 +2649,18 @@ namespace SteelsCAM.Tests
                 Assert.Empty(canvas.DataModel.DrawingObjects);
 
                 form.FindControl<Button>("btnNo").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                await command.RadiusSlotCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.Empty(canvas.DataModel.DrawingObjects);
 
+                form = null;
                 command.Execute(center, CommandEnums.CommandSenderType.MouseDown);
+                Assert.NotNull(form);
                 form.FindControl<TextBox>("txtOuterRadius").Text = "30";
                 form.FindControl<TextBox>("txtInnerRadius").Text = "20";
                 form.FindControl<TextBox>("txtStartAngle").Text = "0";
                 form.FindControl<TextBox>("txtEndAngle").Text = "90";
                 form.FindControl<Button>("btnYes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                await command.RadiusSlotCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.True(form.Accepted);
                 Assert.Equal(4, canvas.DataModel.DrawingObjects.Count);
                 return true;
@@ -2521,9 +2678,9 @@ namespace SteelsCAM.Tests
                 string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "Cad", "legacy-r12.DXF");
                 OpenFileCommand command = new() { CurrentCanvas = canvas };
 
-                Assert.False(await command.PrepareCadImportAsync(null).ConfigureAwait(false));
+                Assert.False(await command.PrepareCadImportAsync(null).ConfigureAwait(true));
                 Assert.False(command.CaptureSnapPoint);
-                Assert.True(await command.PrepareCadImportAsync(path).ConfigureAwait(false));
+                Assert.True(await command.PrepareCadImportAsync(path).ConfigureAwait(true));
                 Assert.Equal(CommandEnums.CommandStatus.ImportDXFMove, command.CurrentOperationStatus);
                 Assert.True(command.CaptureSnapPoint);
                 Assert.Empty(canvas.DataModel.DrawingObjects);
@@ -2559,7 +2716,7 @@ namespace SteelsCAM.Tests
                     await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
                     Assert.Same(pickLocation, dialog.FocusManager?.GetFocusedElement());
                     dialog.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
-                    await Task.WhenAll(original, returned).WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await Task.WhenAll(original, returned).WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.False(dialog.IsVisible);
                     Assert.True(owner.IsVisible);
                 }
@@ -2591,7 +2748,7 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = dialog.ShowDialog(owner);
                     dialog.KeyPressQwerty(key, RawInputModifiers.None);
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.Equal(accepted, dialog.IsOkClicked);
                     Assert.True(owner.IsVisible);
                 }
@@ -2629,7 +2786,7 @@ namespace SteelsCAM.Tests
                 };
                 canvas.PresentRemnantSavePreview = _ => throw new InvalidOperationException("No remnant is available to preview.");
 
-                await command.ExecuteAsync().ConfigureAwait(false);
+                await command.ExecuteAsync().ConfigureAwait(true);
 
                 Assert.Equal(1, messages);
                 return true;
@@ -2661,16 +2818,16 @@ namespace SteelsCAM.Tests
                     return response.Task;
                 };
 
-                command.Execute(new UnitPoint(127, 95), CommandEnums.CommandSenderType.MouseDown);
+                await command.ExecuteAsync(new UnitPoint(127, 95), CommandEnums.CommandSenderType.MouseDown).ConfigureAwait(true);
                 Assert.Equal(CommandEnums.CommandStatusExtended.Step3, command.CurrentCommandStatusExtended);
-                command.Execute(new UnitPoint(282, 95), CommandEnums.CommandSenderType.MouseDown);
+                Task pendingConnection = command.ExecuteAsync(new UnitPoint(282, 95), CommandEnums.CommandSenderType.MouseDown);
                 Assert.Equal(1, shown);
                 Assert.Equal(3, canvas.DataModel.ActiveLayer.Objects.Count());
-                command.Execute(new UnitPoint(170, 90), CommandEnums.CommandSenderType.MouseDown);
+                await command.ExecuteAsync(new UnitPoint(170, 90), CommandEnums.CommandSenderType.MouseDown).ConfigureAwait(true);
                 Assert.Equal(1, shown);
 
                 response.SetResult(CommonEnums.MessageBoxResult.Cancel);
-                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                await pendingConnection.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.Equal(CommandEnums.CommandStatusExtended.Step1, command.CurrentCommandStatusExtended);
                 Assert.Empty(canvas.DataModel.BackgroundLayer.Objects);
                 Assert.Equal([left, middle, right], canvas.DataModel.ActiveLayer.Objects);
@@ -2797,7 +2954,7 @@ namespace SteelsCAM.Tests
                 Assert.Equal(3, part.CommoncutGroupId);
                 Assert.False(canvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted);
                 choice.SetResult(answer);
-                await operation.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                await operation.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
 
                 bool accepted = answer == CommonEnums.MessageBoxResult.Yes;
                 Assert.Equal(accepted ? CommonConstants.DefaultCommonCutGroupId : 3, part.CommoncutGroupId);
@@ -2841,7 +2998,7 @@ namespace SteelsCAM.Tests
                 try
                 {
                     Task completion = dialog.ShowDialog(owner);
-                    await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     RemnantSavePreview preview = Assert.IsType<RemnantSavePreview>(dialog.Content);
                     Grid viewport = preview.FindControl<Grid>("previewViewport");
                     Grid editorPanel = preview.FindControl<Grid>("pnlSaveDialog");
@@ -2870,7 +3027,7 @@ namespace SteelsCAM.Tests
                     Assert.False(editorPanel.IsVisible);
                     Assert.True(dialog.IsVisible);
                     dialog.Close();
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.True(owner.IsVisible);
 
                     void ClickPreview(Point position)
@@ -2923,7 +3080,7 @@ namespace SteelsCAM.Tests
 
                     length.Text = "2400";
                     ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.True(dialog.Accepted);
                     Assert.Equal(2400, sheet.Width);
                     Assert.Equal(1500, sheet.Height);
@@ -2977,7 +3134,7 @@ namespace SteelsCAM.Tests
                         return Task.CompletedTask;
                     };
 
-                    await new PropertyCommand(canvas).UpdateProperties(canvas, [rectangle]).ConfigureAwait(false);
+                    await new PropertyCommand(canvas).UpdateProperties(canvas, [rectangle]).ConfigureAwait(true);
                     Assert.Equal(expectedLength, rectangle.RectangleParam.Width);
                     Assert.Equal(50, rectangle.RectangleParam.Height);
                     Assert.True(window.IsVisible);
@@ -3095,7 +3252,7 @@ namespace SteelsCAM.Tests
                     return Task.FromResult(CommonEnums.ApplyOperationMode.Cancel);
                 };
 
-                await form.Confirm().ConfigureAwait(false);
+                await form.Confirm().ConfigureAwait(true);
                 Assert.Equal(CommonEnums.ApplyOperationMode.Cancel, form.Result);
                 Assert.Equal(removalType, form.RemovalType);
                 Assert.Equal(0, completions);
@@ -3105,8 +3262,8 @@ namespace SteelsCAM.Tests
                     Assert.Equal((BevelScopePreview.Operation)preview, operation);
                     return Task.FromResult(CommonEnums.ApplyOperationMode.OnlyCurrentPart);
                 };
-                await form.Confirm().ConfigureAwait(false);
-                await form.Confirm().ConfigureAwait(false);
+                await form.Confirm().ConfigureAwait(true);
+                await form.Confirm().ConfigureAwait(true);
                 Assert.Equal(CommonEnums.ApplyOperationMode.OnlyCurrentPart, form.Result);
                 Assert.Equal(1, completions);
                 return true;
@@ -3398,7 +3555,7 @@ namespace SteelsCAM.Tests
                     Assert.IsType<DialogMessage>(confirmation.Content).FindControl<Button>(action)
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
-                    Assert.Equal(expected, await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false));
+                    Assert.Equal(expected, await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
                     Assert.True(owner.IsVisible);
                     Assert.Empty(owner.OwnedWindows);
                 }
@@ -3431,7 +3588,7 @@ namespace SteelsCAM.Tests
                     if (closeOwner)
                     {
                         owner.Close();
-                        Assert.Equal(CommonEnums.MessageBoxResult.Cancel, await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false));
+                        Assert.Equal(CommonEnums.MessageBoxResult.Cancel, await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
                         Assert.Empty(owner.OwnedWindows);
                         return true;
                     }
@@ -3442,7 +3599,7 @@ namespace SteelsCAM.Tests
                     Assert.False(completion.IsCompleted);
                     Assert.IsType<DialogMessage>(warning.Content).FindControl<Button>("btnYes")
                         .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    Assert.Equal(CommonEnums.MessageBoxResult.Ok, await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false));
+                    Assert.Equal(CommonEnums.MessageBoxResult.Ok, await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
                     Assert.Empty(owner.OwnedWindows);
                     Assert.True(owner.IsVisible);
                 }
@@ -3544,7 +3701,7 @@ namespace SteelsCAM.Tests
                         confirmation.Close();
                     }
 
-                    await confirmationCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await confirmationCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
 
                     Assert.Equal(expected, confirmation.Outcome);
                     Assert.True(parent.IsVisible);
@@ -3552,7 +3709,7 @@ namespace SteelsCAM.Tests
                     Assert.Equal("2000", length.Text);
 
                     parent.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
-                    await parentCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await parentCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.False(parent.Accepted);
                     Assert.True(owner.IsVisible);
                 }
@@ -3597,7 +3754,7 @@ namespace SteelsCAM.Tests
 
                     Assert.True(closed);
                     Assert.True(owner.IsVisible);
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 }
                 finally
                 {
@@ -3626,7 +3783,7 @@ namespace SteelsCAM.Tests
                 {
                     Task completion = window.ShowDialog(owner);
                     window.KeyPressQwerty(PhysicalKey.Escape, RawInputModifiers.None);
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
 
                     Assert.False(content.Accepted);
                     Assert.True(owner.IsVisible);
@@ -3667,7 +3824,7 @@ namespace SteelsCAM.Tests
                 try
                 {
                     Task completion = dialog.ShowDialog(owner);
-                    await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await loaded.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     ComboBox currency = form.FindControl<ComboBox>("cbCurrency");
                     TextBox price = form.FindControl<TextBox>("txtTorchPrice");
                     object previousCurrency = currency.SelectedItem;
@@ -3688,7 +3845,7 @@ namespace SteelsCAM.Tests
                     Assert.Same(previousCurrency, currency.SelectedItem);
                     Assert.Equal(previousPrice, price.Text);
                     dialog.Close();
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 }
                 finally
                 {
@@ -3736,7 +3893,7 @@ namespace SteelsCAM.Tests
                     polar.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                     Assert.Equal("3", parts.Text);
                     form.FindControl<Button>("btnPickCenterPoint").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
 
                     Assert.True(dialog.IsOkClicked);
                     Assert.True(input.IsPcikCenterPoint);
@@ -3821,7 +3978,7 @@ namespace SteelsCAM.Tests
                     }
 
                     form.Finished += Finish;
-                    await closed.Task.ConfigureAwait(false);
+                    await closed.Task.ConfigureAwait(true);
                     form.Finished -= Finish;
                 };
 
@@ -3832,7 +3989,7 @@ namespace SteelsCAM.Tests
                 input.FindControl<RadioButton>("radioAsPolarArray").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 input.FindControl<TextBox>("txtPartQuantity").Text = "3";
                 input.FindControl<Button>("btnPickCenterPoint").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                await command.OptionsCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.Equal(CommandEnums.CommandStatusExtended.Step2, command.CurrentCommandStatusExtended);
                 Assert.True(command.CaptureSnapPoint);
                 _ = Assert.Single(canvas.DataModel.DrawingObjects);
@@ -3848,7 +4005,7 @@ namespace SteelsCAM.Tests
                 _ = Assert.Single(canvas.DataModel.DrawingObjects);
 
                 input.FindControl<Button>("btnYes").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                await command.OptionsCompletion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 Assert.Equal(3, canvas.DataModel.DrawingObjects.Count);
                 _ = Assert.IsType<NoneCommand>(canvas.CurrentCommand);
                 return true;
@@ -3883,17 +4040,17 @@ namespace SteelsCAM.Tests
                 canvas.SetCommand(command);
                 command.Execute();
                 UnitPoint start = new(60, 10);
-                command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
-                command.Execute(start, CommandEnums.CommandSenderType.MouseDown);
+                await command.ExecuteAsync(start, CommandEnums.CommandSenderType.MouseDown).ConfigureAwait(true);
+                await command.ExecuteAsync(start, CommandEnums.CommandSenderType.MouseDown).ConfigureAwait(true);
                 Assert.Equal(0, prompts);
-                command.Execute(new UnitPoint(60, 90), CommandEnums.CommandSenderType.MouseDown);
-                command.Execute(new UnitPoint(80, 20), CommandEnums.CommandSenderType.MouseDown);
+                Task mirror = command.ExecuteAsync(new UnitPoint(60, 90), CommandEnums.CommandSenderType.MouseDown);
+                await command.ExecuteAsync(new UnitPoint(80, 20), CommandEnums.CommandSenderType.MouseDown).ConfigureAwait(true);
                 Assert.Equal(1, prompts);
                 Assert.Same(source, Assert.Single(canvas.DataModel.ActiveLayer.Objects));
                 Assert.False(canvas.DataModel.UndoRedoBuffer.IsCommandBunchStarted);
 
                 completion.SetResult(answer);
-                await Dispatcher.UIThread.InvokeAsync(() => { }, DispatcherPriority.Background);
+                await mirror.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                 _ = Assert.IsType<NoneCommand>(canvas.CurrentCommand);
                 Assert.Empty(canvas.DataModel.TemporaryLayer.Objects);
                 IEnumerable<IDrawObject> shapes = canvas.DataModel.ActiveLayer.Objects;
@@ -4021,10 +4178,12 @@ namespace SteelsCAM.Tests
                     {
                         selection.PreviewDocument(path);
                         UcDesktopFolderBrowser browser = (UcDesktopFolderBrowser)selection.FindControl<Border>("fileExplorerHost").Child;
-                        await browser.PreviewCompletion.ConfigureAwait(false);
+                        await browser.PreviewCompletion.ConfigureAwait(true);
                         host.UpdateLayout();
                         Assert.True(browser.IsEffectivelyVisible);
                         Assert.True(browser.PreviewHasDrawing);
+                        using RenderTargetBitmap? thumbnail = CanvasObjectDrawing.RenderPreview([.. sheet.ActiveLayer.Objects], 240, 120);
+                        Assert.NotNull(thumbnail);
                         Assert.Empty(selection.SelectedFiles);
                         selection.FindControl<Button>("btnOpen").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                         Assert.Equal(path, Assert.Single(selection.SelectedFiles));
@@ -4081,14 +4240,14 @@ namespace SteelsCAM.Tests
                         FolderSelectionDialog cancelled = new("Choose directory", temporary.FullName, allowNewFolder: true);
                         Task<string> cancellation = cancelled.ShowDialog<string>(owner);
                         cancelled.FindControl<Button>("cancelButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                        Assert.Null(await cancellation.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false));
+                        Assert.Null(await cancellation.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
                         Assert.True(owner.IsVisible);
                         Assert.Equal("Existing setting", ownerDraft.Text);
 
                         FolderSelectionDialog selected = new("Choose directory", temporary.FullName, allowNewFolder: true);
                         Task<string> selection = selected.ShowDialog<string>(owner);
                         selected.FindControl<Button>("selectButton").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                        Assert.Equal(temporary.FullName, await selection.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false));
+                        Assert.Equal(temporary.FullName, await selection.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true));
                         Assert.True(owner.IsVisible);
                     }
                     finally
@@ -4130,7 +4289,7 @@ namespace SteelsCAM.Tests
 
                     length.Text = "8";
                     ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                    await completion.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
                     Assert.True(dialog.IsOkClicked);
                     Assert.False(setting.IsArc);
                     Assert.Equal(8, setting.Radius);
@@ -4170,7 +4329,7 @@ namespace SteelsCAM.Tests
                     }
                 };
 
-                Assert.False(await canvas.EditLoopSettings(settings).ConfigureAwait(false));
+                Assert.False(await canvas.EditLoopSettings(settings).ConfigureAwait(true));
                 Assert.True(settings.IsArc);
                 Assert.Equal(5, settings.Radius);
                 return true;

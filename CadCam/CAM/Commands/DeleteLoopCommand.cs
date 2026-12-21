@@ -173,7 +173,7 @@ namespace SteelsCAM.CadCam.Command
                 {
                     return;
                 }
-                ShapeFinder.Class2133? @class = LeadSelectionHelper.smethod_0(leadPointBasedOnLeadDrawingObjects, MousePoint);
+                ShapeFinder.Class2133? @class = LeadSelectionHelper.GetSelectedContour(leadPointBasedOnLeadDrawingObjects, MousePoint);
                 if (@class == null || @class.Boolean_0)
                 {
                     return;

@@ -219,7 +219,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             newLeadPointInput_0.CanUseAlternativeLeadSettings = false;
                             newLeadPointInput_0.TryLeadAt = CommonEnums.TryLeadAt.IntersectionPoint;
-                            OuterCloseShapeLeadPoint.TryAtBisectionalAngle = true;
                             OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput_1);
                             outerCloseShapeLeadPoint.SetLeadObject();
                             return outerCloseShapeLeadPoint;
@@ -240,7 +239,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                                     newLeadPointInput_0.CanUseAlternativeLeadSettings = true;
                                 }
                                 newLeadPointInput_0.TryLeadAt = CommonEnums.TryLeadAt.MidPoint;
-                                OuterCloseShapeLeadPoint.TryAtBisectionalAngle = true;
                                 OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput_1);
                                 outerCloseShapeLeadPoint.SetLeadObject();
                                 return outerCloseShapeLeadPoint;
@@ -285,7 +283,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                     LeadPoint? leadPoint = Smethod49(newLeadPointInput_1 =>
                     {
                         newLeadPointInput_0.CanUseAlternativeLeadSettings = false;
-                        OuterCloseShapeLeadPoint.TryAtBisectionalAngle = true;
                         OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput_1, int_0, unitPoint_0);
                         outerCloseShapeLeadPoint.SetLeadObject();
                         return outerCloseShapeLeadPoint;
@@ -296,7 +293,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
                         {
                             newLeadPointInput_0.CanUseAlternativeLeadSettings = true;
                         }
-                        OuterCloseShapeLeadPoint.TryAtBisectionalAngle = true;
                         OuterCloseShapeLeadPoint outerCloseShapeLeadPoint = new(newLeadPointInput_1, int_0, unitPoint_0);
                         outerCloseShapeLeadPoint.SetLeadObject();
                         return outerCloseShapeLeadPoint;

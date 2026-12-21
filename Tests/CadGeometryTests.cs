@@ -18,6 +18,10 @@ using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.RotatingCalipers;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.DrawingGeometry;
+using ConnectPartsAutomaticallyCommand = SteelsCAM.CadCam.Command.ConnectPartsAutomaticallyCommand;
+using ConnectPartsManuallyCommand = SteelsCAM.CadCam.Command.ConnectPartsManuallyCommand;
+using ConnectingResult = SteelsCAM.CadCam.Command.ConnectingResult;
+using ModifyLeadOnCanvasCommand = SteelsCAM.CadCam.Command.ModifyLeadOnCanvasCommand;
 using SplineEntity = netDxf.Entities.Spline;
 using Xunit;
 using System.Runtime.Serialization.Formatters.Binary;
@@ -1100,6 +1104,311 @@ namespace SteelsCAM.Tests
             Assert.Equal(expected, IntersectionHelper.QuickCheckIntersectionOnly(circle, line, 0.01)?.Intersection);
         }
 
+        [Theory]
+        [InlineData(6, CommonEnums.eIntersectionResult.IsInSide)]
+        [InlineData(28, CommonEnums.eIntersectionResult.IsIntersect)]
+        [InlineData(34, CommonEnums.eIntersectionResult.NotIntersect)]
+        public void QuickContourChecksDistinguishContainmentAndCrossing(double x, CommonEnums.eIntersectionResult expected)
+        {
+            CloseShapeTool fixedContour = CollisionRectangle(0, 0, 30, 20);
+            CloseShapeTool movingContour = CollisionRectangle(x, 5, 4, 4);
+            ShapeIntersectionResult clearance = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(fixedContour, movingContour);
+            ShapeIntersectionResult hole = ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(fixedContour, movingContour);
+
+            Assert.Equal(expected, clearance.IntersectionResult);
+            Assert.Equal(expected, hole.IntersectionResult);
+            Assert.True(double.IsFinite(clearance.VerticalDistance));
+        }
+
+        [Fact]
+        public void CircleNestingUsesThePlacedCenterWithoutChangingCircleGeometry()
+        {
+            CloseShapeTool fixedContour = CollisionRectangle(15, -5, 10, 10);
+            CloseShapeTool movingContour = CollisionCircle(0, 0, 3);
+            movingContour.MoveShape(new UnitPoint(20, 0));
+            CircleParameter source = Assert.IsType<CircleParameter>(movingContour.CloseShapeParam.DrawingObjects[0].ShapeParam);
+
+            for (int i = 0; i < 2; i++)
+            {
+                Assert.Equal(IntersectionDetectionHelper.IntersectionResult.IsInside,
+                    ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsForCopyAsArray(fixedContour, movingContour).IntersectionResult);
+                Assert.Equal(IntersectionDetectionHelper.IntersectionResult.IsInside,
+                    ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersects(fixedContour, movingContour).IntersectionResult);
+                Assert.Equal(IntersectionDetectionHelper.IntersectionResult.IsInside,
+                    ShapeIntersectionRemovalHelper.ManualNestingInsideCloseShapeIntersects(fixedContour, movingContour).IntersectionResult);
+                Assert.Equal(IntersectionDetectionHelper.IntersectionResult.IsInside,
+                    ShapeIntersectionRemovalHelper.ManualNestingCloseShapeIntersectsIncludingBevel(fixedContour, movingContour, false, false).IntersectionResult);
+            }
+            Assert.Equal(new UnitPoint(0, 0), source.CenterPoint);
+            Assert.Equal(new UnitPoint(20, 0), movingContour.CenterOfGravityPoint);
+        }
+
+        [Fact]
+        public void CircleClearanceAndHoleChecksUseTheirOwnOffsets()
+        {
+            CloseShapeTool fixedContour = CollisionCircle(0, 0, 10);
+            CloseShapeTool movingContour = CollisionCircle(20, 0, 2);
+            movingContour.MoveShape(new UnitPoint(-16, 0));
+            movingContour.DistanceOffset = new UnitPoint(10, 0);
+
+            Assert.Equal(CommonEnums.eIntersectionResult.NotIntersect,
+                ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(fixedContour, movingContour).IntersectionResult);
+            Assert.Equal(CommonEnums.eIntersectionResult.IsInSide,
+                ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionInHolesQuicklyExtended(fixedContour, movingContour).IntersectionResult);
+            Assert.Equal(new UnitPoint(20, 0), Assert.IsType<CircleParameter>(movingContour.CloseShapeParam.DrawingObjects[0].ShapeParam).CenterPoint);
+        }
+
+        [Theory]
+        [InlineData(10, true)]
+        [InlineData(15, false)]
+        public void LeadBoundaryIntersectionAcceptsArcParameters(double centerX, bool intersects)
+        {
+            CloseShapeTool contour = CollisionRectangle(0, 0, 10, 10);
+            ArcParameter leadArc = new(new UnitPoint(centerX, 4), 3, 180, 360);
+            LineParameter outsideLead = new(new UnitPoint(14, 6), new UnitPoint(14, 8));
+
+            Assert.Equal(intersects, ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(contour, leadArc, outsideLead));
+            Assert.Equal(intersects, ShapeIntersectionRemovalHelper.LeadPointCloseShapeIntersectsOnly(contour, outsideLead, leadArc));
+        }
+
+        [Fact]
+        public void BoundaryClippingSkipsElementsOutsideItsLineAndCurveDomain()
+        {
+            RectangleF clip = new(0, 0, 5, 5);
+            LightLineParameter crossing = new(-1, 2, 6, 2);
+            LightLineParameter outside = new(-1, 8, 6, 8);
+            CircleParameter circle = new(new UnitPoint(2, 2), 1);
+
+            IReadOnlyList<IShapeParameter> hits = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref clip, [crossing, circle, outside]);
+
+            Assert.Same(crossing, Assert.Single(hits));
+            Assert.Equal(0, ShapeIntersectionHelperExtended.LineCurveInsideRemovalVerticalDistanceExtended([], circle));
+            Assert.Equal(0, ShapeIntersectionHelperExtended.CircleInsideRemovalVerticalDistanceExtended(circle, []));
+            Assert.Equal(0, ShapeIntersectionHelperExtended.LineCurveLineCurveInsideRemovalVerticalDistanceExtended([crossing], [], 5, 0.03));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void CopyNestingChecksBothContoursWhenBevelAppliesToAnEdge(bool edgeBevel)
+        {
+            CloseShapeTool beveled = CollisionRectangle(0, 0, 10, 10);
+            if (edgeBevel)
+            {
+                beveled.CloseShapeParam.DrawingObjects[0].ShapeParam.Bevel = new BevelVGroove { AppliedOn = 0, BottomHeight = 2 };
+            }
+            beveled.SetBottomBevelCloseShape(CollisionRectangle(30, 0, 10, 10));
+            CloseShapeTool moving = CollisionRectangle(7, 2, 6, 3);
+
+            Assert.Equal(edgeBevel, ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray([moving], [beveled]));
+            Assert.Equal(edgeBevel, ShapeIntersectionRemovalHelper.IsShapeIntersectionForCopyAsArray([beveled], [moving]));
+        }
+
+        [Fact]
+        public void BevelContourContainmentChecksTheMovingContour()
+        {
+            CloseShapeTool outer = CollisionRectangle(0, 0, 10, 10);
+            CloseShapeTool inner = CollisionRectangle(4, 4, 2, 2);
+
+            Assert.Equal(IntersectionDetectionHelper.IntersectionResult.IsInside,
+                ShapeIntersectionRemovalHelper.CheckBevelContourContainment(outer, inner).IntersectionResult);
+            Assert.Equal(IntersectionDetectionHelper.IntersectionResult.NoIntersection,
+                ShapeIntersectionRemovalHelper.CheckBevelContourContainment(inner, outer).IntersectionResult);
+        }
+
+        [Fact]
+        public void QuickContourCollisionFindsLineArcCrossingsInEitherOrder()
+        {
+            CloseShapeTool cap = CloseShapeTool.CreateCloseShapeFromShapes([
+                ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 5, 0, 180)),
+                LineTool.GetLine(new LineParameter(new UnitPoint(-5, 0), new UnitPoint(5, 0)))]);
+            CloseShapeTool rectangle = CollisionRectangle(-1, 4, 2, 3);
+
+            Assert.Equal(CommonEnums.eIntersectionResult.IsIntersect,
+                ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(cap, rectangle).IntersectionResult);
+            Assert.Equal(CommonEnums.eIntersectionResult.IsIntersect,
+                ShapeIntersectionRemovalHelper.CheckAndRemoveCollisionQuicklyExtended(rectangle, cap).IntersectionResult);
+        }
+
+        [Fact]
+        public void CornerValidationFindsLineAndCurveContactsWithoutMovingEndpoints()
+        {
+            LineTool first = ConnectionTestLine(-2, 0, 0, 0);
+            LineTool second = ConnectionTestLine(0, 0, 0, 3);
+            LineTool parallel = ConnectionTestLine(-2, 1, 0, 1);
+            CurveTool curve = CurveTool.GetCurve(new CurveParameter(new UnitPoint(0, 0), 5, 0, 90));
+            LineTool crossing = ConnectionTestLine(3, 0, 3, 6);
+            LineTool separate = ConnectionTestLine(7, 0, 7, 6);
+            UnitPoint curveStart = curve.CurveParam.StartPoint;
+            UnitPoint curveEnd = curve.CurveParam.EndPoint;
+
+            Assert.True(ConnectPartsManuallyCommand.IsPossibleValidCornerConnectionBetween([first, second]));
+            Assert.False(ConnectPartsManuallyCommand.IsPossibleValidCornerConnectionBetween([first, parallel]));
+            Assert.True(ConnectPartsManuallyCommand.IsPossibleValidCornerConnectionBetween([curve, crossing]));
+            Assert.True(ConnectPartsManuallyCommand.IsPossibleValidCornerConnectionBetween([crossing, curve]));
+            Assert.False(ConnectPartsManuallyCommand.IsPossibleValidCornerConnectionBetween([curve, separate]));
+            Assert.False(ConnectPartsManuallyCommand.IsPossibleValidCornerConnectionBetween([]));
+            Assert.Equal(curveStart, curve.CurveParam.StartPoint);
+            Assert.Equal(curveEnd, curve.CurveParam.EndPoint);
+            Assert.Equal(new UnitPoint(3, 0), crossing.LineParam.StartPoint);
+            Assert.Equal(new UnitPoint(3, 6), crossing.LineParam.EndPoint);
+        }
+
+        [Theory]
+        [InlineData(0)]
+        [InlineData(1)]
+        public void ManualConnectionBuildsTheSameGuidesFromEitherEdgeOfACorner(int edgeAtCorner)
+        {
+            UnitPoint from = new(10, 10);
+            UnitPoint to = new(30, 10);
+            LineTool firstPrevious = ConnectionTestLine(10, 20, 10, 10);
+            LineTool firstNext = ConnectionTestLine(10, 10, 0, 10);
+            LineTool secondPrevious = ConnectionTestLine(40, 10, 30, 10);
+            LineTool secondNext = ConnectionTestLine(30, 10, 30, 20);
+            List<IDrawObject> firstCorner = [firstPrevious, firstNext];
+            List<IDrawObject> secondCorner = [secondPrevious, secondNext];
+            ConnectPartsManuallyCommand command = new();
+            command.InitializeProjectionLinesV2(from, 0.1, 2, new ConnectingResult
+            {
+                ObjectIndex = edgeAtCorner,
+                OuterCloseShapeDrawObjects = [firstPrevious, firstNext, ConnectionTestLine(0, 10, 0, 20), ConnectionTestLine(0, 20, 10, 20)]
+            });
+
+            IReadOnlyList<LineTool>? noContact = command.GetConnectingLinesFromPointsV3(from, to, 2,
+                firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
+                firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstPrevious], [], out _);
+            Assert.Null(noContact);
+            Assert.Same(firstPrevious, firstCorner[0]);
+            Assert.Same(secondNext, secondCorner[1]);
+
+            IReadOnlyList<LineTool>? lines = command.GetConnectingLinesFromPointsV3(from, to, 2,
+                firstNext.LineParam.StartPoint, firstNext.LineParam.EndPoint, firstPrevious.LineParam.EndPoint, firstPrevious.LineParam.StartPoint,
+                firstNext.LineParam.Angle, firstPrevious.LineParam.Angle, firstCorner, secondCorner, [firstPrevious], [secondNext], out bool keepFirstEdge);
+
+            Assert.NotNull(lines);
+            Assert.Equal(2, lines.Count);
+            Assert.False(keepFirstEdge);
+            Assert.Equal(from, lines[0].LineParam.StartPoint);
+            Assert.Equal(to, lines[0].LineParam.EndPoint);
+            Assert.Equal(new UnitPoint(30, 12), lines[1].LineParam.StartPoint);
+            Assert.Equal(new UnitPoint(10, 12), lines[1].LineParam.EndPoint);
+        }
+
+        [Fact]
+        public void AutomaticConnectionUsesBoundaryPointsForLinesAndRadialEdges()
+        {
+            LineTool first = ConnectionTestLine(0, 0, 0, 10);
+            LineTool second = ConnectionTestLine(10, 0, 10, 10);
+            CircleTool circle = CircleTool.GetCircle(new CircleParameter(new UnitPoint(20, 0), 4));
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 5, 0, 90));
+
+            Assert.Equal((new UnitPoint(0, 0), new UnitPoint(10, 0)),
+                ConnectPartsAutomaticallyCommand.FindConnectionPoints(first, second, 100));
+            Assert.Equal((new UnitPoint(5, 0), new UnitPoint(16, 0)),
+                ConnectPartsAutomaticallyCommand.FindConnectionPoints(arc, circle, 100));
+            Assert.Equal((new UnitPoint(16, 0), new UnitPoint(5, 0)),
+                ConnectPartsAutomaticallyCommand.FindConnectionPoints(circle, arc, 100));
+        }
+
+        [Fact]
+        public void AutomaticConnectionSkipsEmptyAndUnsupportedEdges()
+        {
+            LineTool line = ConnectionTestLine(0, 0, 0, 10);
+            PolyLineTool empty = PolyLineTool.GetPolyLine([]);
+            PolyLineTool polyline = PolyLineTool.GetPolyLine([new UnitPoint(4, 4), new UnitPoint(6, 8)]);
+            RectangleTool rectangle = RectangleTool.GetRectangle(new RectangleParameter(new UnitPoint(2, 2), new UnitPoint(6, 6)));
+
+            Assert.Null(ConnectPartsAutomaticallyCommand.FindConnectionPoints(line, empty, 100));
+            Assert.Null(ConnectPartsAutomaticallyCommand.FindConnectionPoints(empty, line, 100));
+            Assert.Null(ConnectPartsAutomaticallyCommand.FindConnectionPoints(line, rectangle, 100));
+            Assert.Equal((new UnitPoint(0, 5), new UnitPoint(4, 4)),
+                ConnectPartsAutomaticallyCommand.FindConnectionPoints(line, polyline, 100));
+        }
+
+        [Fact]
+        public void SharpBevelLeadChecksTheEdgesOnBothSidesOfTheClosingSeam()
+        {
+            CurveTool transition = CurveTool.GetCurve(new CurveParameter(new UnitPoint(1, 1), 1, 180, 270)
+            {
+                IsGenerated = true
+            });
+            LineTool following = ConnectionTestLine(1, 0, 10, 0);
+            LineTool closing = ConnectionTestLine(0, 10, 0, 1);
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes(
+                [transition, following, ConnectionTestLine(10, 0, 0, 10), closing]);
+
+            Assert.True(LeadValidationHelper.IsValidForSharpCornerLeadGeneration(contour, 0, 4));
+            Assert.False(LeadValidationHelper.IsValidForSharpCornerLeadGeneration(contour, -1, 4));
+            Assert.False(LeadValidationHelper.IsValidForSharpCornerLeadGeneration(contour, 4, 4));
+            Assert.False(LeadValidationHelper.IsValidForSharpCornerLeadGeneration(contour, 0, 0));
+            Assert.False(LeadValidationHelper.IsValidForSharpCornerLeadGeneration(contour, 0, 2));
+            Assert.False(LeadValidationHelper.IsValidForSharpCornerLeadGeneration(contour, 0, 5));
+            Assert.Equal(new UnitPoint(1, 0), following.LineParam.StartPoint);
+            Assert.Equal(new UnitPoint(0, 1), closing.LineParam.EndPoint);
+        }
+
+        [Fact]
+        public void BevelLeadFormulaLeavesTheContourAloneWhenSelectionIsStale()
+        {
+            CloseShapeTool original = CollisionRectangle(0, 0, 10, 10);
+            CloseShapeTool? working = original.CloneWithSameId();
+            Assert.NotNull(working);
+            List<IDrawObject> edges = working.CloseShapeParam.DrawingObjects;
+            IDrawObject[] originalOrder = [.. edges];
+            LeadPoint lead = new OuterCloseShapeLeadPoint { LiloPointOnShape = new UnitPoint(0, 5) };
+            bool checkIntersections = true;
+            bool failedIntersection = false;
+
+            Assert.False(LeadStrategyHelper.GetBevelInnerCloseShapeLeadPointUsingFormulas(BevelCuttingType.Side,
+                edges, edges.Count, original, working, [], Configuration.GetConfiguration(), ref lead,
+                ref checkIntersections, ref failedIntersection));
+
+            Assert.Equal<IDrawObject>(originalOrder, edges);
+            Assert.Equal(new UnitPoint(0, 5), lead.LiloPointOnShape);
+            Assert.True(checkIntersections);
+            Assert.False(failedIntersection);
+        }
+
+        [Fact]
+        public void BottomBevelLeadCheckRequiresASeparateBottomContour()
+        {
+            CloseShapeTool contour = CollisionRectangle(0, 0, 10, 10);
+            LineParameter crossing = new(new UnitPoint(28, 4), new UnitPoint(33, 4));
+            LineParameter clear = new(new UnitPoint(25, 7), new UnitPoint(27, 7));
+            RectangleF bounds = new(25, 3, 9, 5);
+
+            Assert.False(LeadValidationHelper.IntersectsBottomBevel(contour, bounds, crossing, clear));
+            contour.SetBottomBevelCloseShape(CollisionRectangle(30, 0, 10, 10));
+            Assert.True(LeadValidationHelper.IntersectsBottomBevel(contour, bounds, crossing, clear));
+            Assert.False(LeadValidationHelper.IntersectsBottomBevel(contour, bounds, clear, clear));
+
+            contour.CloseShapeParam.DrawingObjects[0].ShapeParam.Bevel = new BevelVGroove { AppliedOn = 0, BottomHeight = 2 };
+            Assert.False(LeadValidationHelper.IntersectsBottomBevel(contour, bounds, crossing, clear));
+        }
+
+        private static LineTool ConnectionTestLine(double x1, double y1, double x2, double y2)
+        {
+            return LineTool.GetLine(new LineParameter(new UnitPoint(x1, y1), new UnitPoint(x2, y2)));
+        }
+
+        private static CloseShapeTool CollisionCircle(double x, double y, double radius)
+        {
+            return CloseShapeTool.CreateCloseShapeFromShapes([CircleTool.GetCircle(new CircleParameter(new UnitPoint(x, y), radius))]);
+        }
+
+        private static CloseShapeTool CollisionRectangle(double x, double y, double width, double height)
+        {
+            UnitPoint first = new(x, y);
+            UnitPoint second = new(x + width, y);
+            UnitPoint third = new(x + width, y + height);
+            UnitPoint fourth = new(x, y + height);
+            return CloseShapeTool.CreateCloseShapeFromShapes([
+                LineTool.GetLine(new LineParameter(first, second)),
+                LineTool.GetLine(new LineParameter(second, third)),
+                LineTool.GetLine(new LineParameter(third, fourth)),
+                LineTool.GetLine(new LineParameter(fourth, first))]);
+        }
+
         [Fact]
         public void FullIntersectionConvertsArcsAndPreservesUnsupportedPairs()
         {
@@ -1169,6 +1478,144 @@ namespace SteelsCAM.Tests
                 lead.MeasureLeadLength(leadOut: false), precision: 8);
             lead.LeadOutLength = 0;
             _ = Assert.Single(lead.GetLastCutEdgeLeadPointIDrawObjs());
+        }
+
+        /// <summary>Checks loop geometry at a valid line corner and rejection of unsupported edges.</summary>
+        [Fact]
+        public void CornerLoopUsesTheExistingLineJunction()
+        {
+            UnitPoint junction = new(10, 10);
+            LineTool incoming = LineTool.GetLine(new LineParameter(new UnitPoint(1, 10), junction));
+            LineTool outgoing = LineTool.GetLine(new LineParameter(junction, new UnitPoint(10, 20)));
+            CircleTool unsupported = CircleTool.GetCircle(new CircleParameter(junction, 3));
+            LoopSetting settings = new() { Radius = 2 };
+
+            List<IDrawObject>? loop = LoopHelper.CreateCornerLoop(incoming, outgoing, settings);
+
+            Assert.NotNull(loop);
+            Assert.Equal(3, loop.Count);
+            Assert.All(loop, edge => Assert.Equal(CommonEnums.eOperationMode.Loop, edge.OperationMode.Mode));
+            Assert.Equal(junction, ShapeHelper.GetStartPoint(loop[0]));
+            Assert.Equal(junction, ShapeHelper.GetEndPoint(loop[^1]));
+            Assert.Equal(CommonEnums.eOperationMode.Cutting, incoming.OperationMode.Mode);
+            Assert.Null(LoopHelper.CreateCornerLoop(incoming, unsupported, settings));
+        }
+
+        /// <summary>Checks that removing a bottom bevel loop requires its corresponding side contour.</summary>
+        [Fact]
+        public void MissingBevelReferenceLeavesLoopGeometryInPlace()
+        {
+            UnitPoint first = new(5, 5);
+            UnitPoint second = new(20, 5);
+            UnitPoint third = new(20, 20);
+            LineTool segment = LineTool.GetLine(new LineParameter(first, second));
+            CloseShapeTool contour = CloseShapeTool.CreateCloseShapeFromShapes(
+            [
+                segment,
+                LineTool.GetLine(new LineParameter(second, third)),
+                LineTool.GetLine(new LineParameter(third, first))
+            ]);
+            IDrawObject[] before = [.. contour.CloseShapeParam.DrawingObjects];
+
+            Assert.False(LoopHelper.DeleteLoopsManually(BevelCuttingType.Bottom, contour, [segment]));
+            Assert.False(LoopHelper.DeleteLoopsManually(BevelCuttingType.Side, contour, []));
+            Assert.Equal(before, contour.CloseShapeParam.DrawingObjects);
+        }
+
+        /// <summary>Checks that modified lead dimensions use the first matching contour edge and the arc length.</summary>
+        [Fact]
+        public void CopyingLeadDimensionsKeepsTheContourTangentAtASharedEndpoint()
+        {
+            UnitPoint attachment = new(10, 10);
+            LineTool first = LineTool.GetLine(new LineParameter(new UnitPoint(1, 10), attachment));
+            LineTool second = LineTool.GetLine(new LineParameter(attachment, new UnitPoint(10, 20)));
+            LineTool leadIn = LineTool.GetLine(new LineParameter(new UnitPoint(10, 4), attachment));
+            ArcTool leadOut = ArcTool.GetArc(new ArcParameter(new UnitPoint(5, 10), 5, 0, 90));
+            LeadPoint source = new OuterCloseShapeLeadPoint
+            {
+                IsModified = true,
+                IsLeadOutAsArcSelected = true,
+                LeadInObject = leadIn,
+                LeadOutObject = leadOut
+            };
+            LeadPoint target = new OuterCloseShapeLeadPoint();
+
+            LeadHelper.CopyModifiedLeadDimensions(target, source, [first, second], 0.01);
+
+            Assert.Equal(6, target.LeadInLength);
+            Assert.Equal(first.LineParam.Angle - leadIn.LineParam.Angle, target.LeadInAngle, precision: 8);
+            Assert.True(target.IsLeadOutAsArcSelected);
+            Assert.Equal(5, target.LeadOutRadius);
+            Assert.Equal(ArcHelper.GetArcLenght(leadOut.ArcParam), target.LeadOutLength, precision: 8);
+        }
+
+        /// <summary>Checks that arc conversion measures the endpoint chord and accepts absent geometry.</summary>
+        [Fact]
+        public void LeadConversionMeasuresTheChordOfAnArc()
+        {
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 5, 0, 90));
+
+            Assert.Equal(Math.Sqrt(50), LeadConvertionHelper.MeasureLeadChord(arc), precision: 4);
+            Assert.Equal(0, LeadConvertionHelper.MeasureLeadChord(null));
+        }
+
+        /// <summary>Checks the fixed endpoint and edited length of a copied lead on a different contour.</summary>
+        [Theory]
+        [InlineData(true, CommonEnums.eShape.Line)]
+        [InlineData(false, CommonEnums.eShape.Line)]
+        [InlineData(true, CommonEnums.eShape.Arc)]
+        [InlineData(false, CommonEnums.eShape.Arc)]
+        public void CopyingALeadPreservesTheTargetConnectionAndShapeId(bool leadIn, CommonEnums.eShape shape)
+        {
+            UnitPoint originalLocation = new(3, 4);
+            UnitPoint targetLocation = new(20, 10);
+            IDrawObject originalGeometry;
+            IDrawObject editedGeometry;
+            IDrawObject targetGeometry;
+            if (shape == CommonEnums.eShape.Line)
+            {
+                originalGeometry = LineTool.GetLine(new LineParameter(new UnitPoint(0, 4), originalLocation));
+                editedGeometry = LineTool.GetLine(new LineParameter(new UnitPoint(3, 0), originalLocation));
+                targetGeometry = LineTool.GetLine(new LineParameter(targetLocation, new UnitPoint(25, 10)));
+            }
+            else
+            {
+                originalGeometry = ArcTool.GetArc(new ArcParameter(originalLocation, 2, 0, 90));
+                editedGeometry = ArcTool.GetArc(new ArcParameter(originalLocation, 4, 0, 60));
+                targetGeometry = ArcTool.GetArc(new ArcParameter(targetLocation, 5, 90, 180));
+            }
+
+            LeadPoint original = new OuterCloseShapeLeadPoint { LeadInObject = originalGeometry, LeadOutObject = originalGeometry };
+            LeadPoint edited = new OuterCloseShapeLeadPoint { LeadInObject = editedGeometry, LeadOutObject = editedGeometry };
+            LeadPoint target = new OuterCloseShapeLeadPoint { LeadInObject = targetGeometry, LeadOutObject = targetGeometry };
+            ModifyLeadOnCanvasCommand command = new() { CurrentCanvas = new CadCam.Canvases.CamCanvas() };
+            bool modified = command.TransferLeadGeometry(leadIn, original, edited, target);
+
+            Assert.True(modified);
+            Assert.True(target.IsModified);
+            IDrawObject result = leadIn ? target.LeadInObject : target.LeadOutObject;
+            Assert.NotSame(targetGeometry, result);
+            Assert.Same(targetGeometry, leadIn ? target.LeadOutObject : target.LeadInObject);
+            Assert.Equal(targetGeometry.Id, result.Id);
+            Assert.Equal(ShapeHelper.Smethod86(editedGeometry), ShapeHelper.Smethod86(result), precision: 6);
+            Assert.Equal(leadIn ? ShapeHelper.GetEndPoint(targetGeometry) : ShapeHelper.GetStartPoint(targetGeometry),
+                leadIn ? ShapeHelper.GetEndPoint(result) : ShapeHelper.GetStartPoint(result));
+        }
+
+        /// <summary>Checks that mismatched lead shapes leave existing geometry untouched.</summary>
+        [Fact]
+        public void CopyingALeadRejectsDifferentSourceAndTargetShapes()
+        {
+            LineTool line = LineTool.GetLine(new LineParameter(new UnitPoint(0, 0), new UnitPoint(5, 0)));
+            ArcTool arc = ArcTool.GetArc(new ArcParameter(new UnitPoint(0, 0), 4, 0, 90));
+            LeadPoint edited = new OuterCloseShapeLeadPoint { LeadOutObject = line };
+            LeadPoint target = new OuterCloseShapeLeadPoint { LeadOutObject = arc };
+            ModifyLeadOnCanvasCommand command = new();
+            bool modified = command.TransferLeadGeometry(leadIn: false, edited, edited, target);
+
+            Assert.False(modified);
+            Assert.False(target.IsModified);
+            Assert.Same(arc, target.LeadOutObject);
         }
 
         [Fact]

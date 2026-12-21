@@ -4095,35 +4095,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return list;
         }
 
-        internal static bool Smethod84(LeadPoint leadPoint_0, LeadPoint leadPoint_1)
+        internal static bool Smethod84(LeadPoint? first, LeadPoint? second)
         {
-            if (leadPoint_0.Type != leadPoint_1.Type)
-            {
-                return false;
-            }
-            IDrawObject? drawObject = leadPoint_0.DrawObjects.FirstOrDefault();
-            if (drawObject == null)
-            {
-                return false;
-            }
-            IDrawObject? drawObject2 = leadPoint_0.DrawObjects.LastOrDefault();
-            if (drawObject2 == null)
-            {
-                return false;
-            }
-            IDrawObject? drawObject3 = leadPoint_1.DrawObjects.FirstOrDefault();
-            if (drawObject3 == null)
-            {
-                return false;
-            }
-            IDrawObject? drawObject4 = leadPoint_1.DrawObjects.LastOrDefault();
-            if (drawObject4 == null)
-            {
-                return false;
-            }
-            bool flag = drawObject.FamilyId == drawObject3.FamilyId;
-            bool flag2 = drawObject2.FamilyId == drawObject4.FamilyId;
-            return flag && flag2;
+            return first != null && second != null && first.Type == second.Type
+                && first.DrawObjects is { Count: > 0 } firstEdges && second.DrawObjects is { Count: > 0 } secondEdges
+                && firstEdges[0] is { } firstStart && firstEdges[^1] is { } firstEnd
+                && secondEdges[0] is { } secondStart && secondEdges[^1] is { } secondEnd
+                && firstStart.FamilyId == secondStart.FamilyId && firstEnd.FamilyId == secondEnd.FamilyId;
         }
 
         internal static bool Smethod85(LeadPoint leadPoint_0, LeadPoint leadPoint_1, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
@@ -4190,7 +4168,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             return leadPoint != null && Smethod88(leadPoint.OriginalLeadPoint) && (leadPoint.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || !leadPoint.IsLeadOutSelected || !ShapeHelper.Smethod86(leadPoint.OriginalChildLeadPoint.LeadOutObject).EqualsInPrecision4(0.0)) && Smethod87(leadPoint, leadPoint_1);
         }
 
-        internal static bool Smethod86(LeadPoint leadPoint_1, CloseShapeTool closeShapeTool_0, CloseShapeTool closeShapeTool_1, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
+        internal static bool Smethod86(LeadPoint leadPoint_1, CloseShapeTool? closeShapeTool_0, CloseShapeTool? closeShapeTool_1, UnitPoint unitPoint_0, CamCanvas wpfcamCanvas_1)
         {
             if (closeShapeTool_1 != null && closeShapeTool_0 != null)
             {
@@ -4213,12 +4191,14 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         private static bool Smethod87(SelectedLeadPoint selectedLeadPoint_0, LeadPoint leadPoint_0)
         {
-            return selectedLeadPoint_0.OriginalChildLeadPoint.LeadInPoint.EqualsInPrecision4(leadPoint_0.LeadInPoint);
+            return selectedLeadPoint_0.OriginalChildLeadPoint is { } child && child.LeadInPoint.EqualsInPrecision4(leadPoint_0.LeadInPoint);
         }
 
         private static bool Smethod88(LeadPoint leadPoint_0)
         {
-            return leadPoint_0 is not MarkingShapeLeadPoint or OpenShapeLeadPoint && (leadPoint_0 is not CutEdgeNotCutEdgeCloseShapeLeadPoint || !CommonCutHelper.HasCommonCut(leadPoint_0.OriginalDrawObject as CloseShapeTool));
+            return leadPoint_0 is not MarkingShapeLeadPoint or OpenShapeLeadPoint
+                && (leadPoint_0 is not CutEdgeNotCutEdgeCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour }
+                    || !CommonCutHelper.HasCommonCut(contour));
         }
 
         internal static CommonEnums.LeadPointType Smethod89(LeadPoint leadPoint_0)
@@ -4839,109 +4819,67 @@ namespace SteelsCAM.CadCam.CAM.Lead
             leadPoint_0.SetLastCutEdge(leadPoint_1.LastCutEdge);
         }
 
-        internal static void Smethod106(ref LeadPoint leadPoint_0, LeadPoint leadPoint_1, List<IDrawObject> list_0, double double_1)
+        internal static void CopyModifiedLeadDimensions(LeadPoint target, LeadPoint? source, IReadOnlyList<IDrawObject> contour, double tolerance)
         {
-            if (leadPoint_0 == null || leadPoint_1 == null || !leadPoint_1.IsModified)
+            if (target == null || source is not { IsModified: true })
             {
                 return;
             }
-            leadPoint_0.IsLeadInAsArcSelected = leadPoint_1.IsLeadInAsArcSelected;
-            leadPoint_0.IsLeadOutAsArcSelected = leadPoint_1.IsLeadOutAsArcSelected;
-            if (leadPoint_1.LeadInObject != null)
+
+            target.IsLeadInAsArcSelected = source.IsLeadInAsArcSelected;
+            target.IsLeadOutAsArcSelected = source.IsLeadOutAsArcSelected;
+            LineParameter? tangent = null;
+            if (source.LeadInObject?.ShapeParam is LineParameter || source.LeadOutObject?.ShapeParam is LineParameter)
             {
-                switch (leadPoint_1.LeadInObject.ObjectType)
-                {
-                    case CommonEnums.eShape.Line:
-                        {
-                            LineParameter? lineParameter = leadPoint_1.LeadInObject.ShapeParam as LineParameter;
-                            leadPoint_0.LeadInLength = lineParameter.Length;
-                            IDrawObject? drawObject = null;
-                            for (int i = 0; i < list_0.Count; i++)
-                            {
-                                bool flag = false;
-                                IDrawObject drawObject2 = list_0[i];
-                                UnitPoint[] polylinePoints = drawObject2.GetPolylinePoints(isAllPoints: true);
-                                for (int j = 0; j < polylinePoints.Length - 1; j++)
-                                {
-                                    if (LineHelper.IsFloatingPointInLine(polylinePoints[j], polylinePoints[j + 1], leadPoint_1.LiloPointOnShape, double_1))
-                                    {
-                                        drawObject = drawObject2;
-                                        flag = true;
-                                        break;
-                                    }
-                                }
-                                if (flag)
-                                {
-                                    break;
-                                }
-                            }
-                            if (drawObject != null && drawObject.ObjectType == CommonEnums.eShape.Line)
-                            {
-                                double angle = (drawObject.ShapeParam as LineParameter).Angle;
-                                double leadInAngle = angle - lineParameter.Angle;
-                                leadPoint_0.LeadInAngle = leadInAngle;
-                            }
-                            break;
-                        }
-                    case CommonEnums.eShape.Arc:
-                        {
-                            ArcParameter? arcParameter = leadPoint_1.LeadInObject.ShapeParam as ArcParameter;
-                            double arcLenght = ArcHelper.GetArcLenght(arcParameter);
-                            leadPoint_0.LeadInRadius = arcParameter.Radius;
-                            leadPoint_0.LeadInLength = arcLenght;
-                            break;
-                        }
-                }
+                tangent = FindLeadTangent(contour, source.LiloPointOnShape, tolerance);
             }
-            if (leadPoint_1.LeadOutObject == null)
+
+            switch (source.LeadInObject?.ShapeParam)
             {
-                return;
-            }
-            switch (leadPoint_1.LeadOutObject.ObjectType)
-            {
-                case CommonEnums.eShape.Line:
+                case LineParameter line:
+                    target.LeadInLength = line.Length;
+                    if (tangent != null)
                     {
-                        LineParameter? lineParameter2 = leadPoint_1.LeadOutObject.ShapeParam as LineParameter;
-                        leadPoint_0.LeadOutLength = lineParameter2.Length;
-                        IDrawObject? drawObject3 = null;
-                        for (int k = 0; k < list_0.Count; k++)
-                        {
-                            bool flag2 = false;
-                            IDrawObject drawObject4 = list_0[k];
-                            UnitPoint[] polylinePoints2 = drawObject4.GetPolylinePoints(isAllPoints: true);
-                            for (int l = 0; l < polylinePoints2.Length - 1; l++)
-                            {
-                                if (LineHelper.IsFloatingPointInLine(polylinePoints2[l], polylinePoints2[l + 1], leadPoint_1.LiloPointOnShape, double_1))
-                                {
-                                    drawObject3 = drawObject4;
-                                    flag2 = true;
-                                    break;
-                                }
-                            }
-                            if (flag2)
-                            {
-                                break;
-                            }
-                        }
-                        if (drawObject3 != null && drawObject3.ObjectType == CommonEnums.eShape.Line)
-                        {
-                            double angle2 = (drawObject3.ShapeParam as LineParameter).Angle;
-                            double leadOutAngle = 0.0 - angle2 + lineParameter2.Angle;
-                            leadPoint_0.LeadOutAngle = leadOutAngle;
-                        }
-                        break;
+                        target.LeadInAngle = tangent.Angle - line.Angle;
                     }
-                case CommonEnums.eShape.Arc:
-                    {
-                        ArcParameter? arcParameter2 = leadPoint_1.LeadOutObject.ShapeParam as ArcParameter;
-                        double arcLenght2 = ArcHelper.GetArcLenght(arcParameter2);
-                        leadPoint_0.LeadOutRadius = arcParameter2.Radius;
-                        leadPoint_0.LeadOutLength = arcLenght2;
-                        break;
-                    }
-                case CommonEnums.eShape.Circle:
+                    break;
+                case ArcParameter arc:
+                    target.LeadInRadius = arc.Radius;
+                    target.LeadInLength = ArcHelper.GetArcLenght(arc);
                     break;
             }
+
+            switch (source.LeadOutObject?.ShapeParam)
+            {
+                case LineParameter line:
+                    target.LeadOutLength = line.Length;
+                    if (tangent != null)
+                    {
+                        target.LeadOutAngle = -tangent.Angle + line.Angle;
+                    }
+                    break;
+                case ArcParameter arc:
+                    target.LeadOutRadius = arc.Radius;
+                    target.LeadOutLength = ArcHelper.GetArcLenght(arc);
+                    break;
+            }
+        }
+
+        private static LineParameter? FindLeadTangent(IReadOnlyList<IDrawObject> contour, UnitPoint attachment, double tolerance)
+        {
+            foreach (IDrawObject edge in contour)
+            {
+                UnitPoint[] points = edge.GetPolylinePoints(isAllPoints: true);
+                for (int index = 1; index < points.Length; index++)
+                {
+                    if (LineHelper.IsFloatingPointInLine(points[index - 1], points[index], attachment, tolerance))
+                    {
+                        return edge.ShapeParam as LineParameter;
+                    }
+                }
+            }
+
+            return null;
         }
 
         internal static List<List<IDrawObject>> Smethod107(List<List<IDrawObject>> list_0)
@@ -5392,32 +5330,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         internal static void Smethod126(LeadPoint leadPoint_0, LeadPoint leadPoint_1)
         {
-            if (leadPoint_0 is not MicroJointCloseShapeLeadPoint || leadPoint_1 is not MicroJointCloseShapeLeadPoint)
+            if (leadPoint_0 is not MicroJointCloseShapeLeadPoint original || leadPoint_1 is not MicroJointCloseShapeLeadPoint edited)
             {
                 return;
             }
-            MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint = leadPoint_0 as MicroJointCloseShapeLeadPoint;
-            MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint_0 = leadPoint_1 as MicroJointCloseShapeLeadPoint;
-            List<MicroJointLeadPoint> list = [];
-            using (List<MicroJointLeadPoint>.Enumerator enumerator = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.GetEnumerator())
-            {
-                while (enumerator.MoveNext())
-                {
-                    Predicate<MicroJointLeadPoint>? predicate = null;
-                    MicroJointLeadPoint microJointLeadPoint_0 = enumerator.Current;
-                    List<MicroJointLeadPoint> microJointLeadPoints = microJointCloseShapeLeadPoint.MicroJointLeadPoints;
-                    predicate = microJointLeadPoint => microJointLeadPoint.DrawObjects.Any(idrawObject_0 => idrawObject_0.FamilyId == microJointLeadPoint_0.DrawObjects[0].FamilyId);
-                    int num = microJointLeadPoints.FindIndex(predicate);
-                    if (num == -1)
-                    {
-                        list.Add(microJointLeadPoint_0);
-                    }
-                }
-            }
-            list.ForEach(item =>
-            {
-                _ = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Remove(item);
-            });
+
+            HashSet<string> familyIds = [.. original.MicroJointLeadPoints.SelectMany(lead => lead.DrawObjects).Select(edge => edge.FamilyId)];
+            _ = edited.MicroJointLeadPoints.RemoveAll(lead => lead.DrawObjects.Count == 0 || !familyIds.Contains(lead.DrawObjects[0].FamilyId));
         }
 
         private static List<LeadPoint> Smethod127(List<LeadPoint> list_0)

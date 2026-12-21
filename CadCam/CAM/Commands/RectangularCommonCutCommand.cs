@@ -1767,8 +1767,8 @@ namespace SteelsCAM.CadCam.Command
             List<IShapeParameter> lineCurvesLight2 = closeShapeTool_1.LineCurvesLight;
             RectangleF rectangleF3 = RectangleF.Intersect(rectangleF, rectangleF2);
             rectangleF3.Inflate(1.0, 1.0);
-            List<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
-            List<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
+            IReadOnlyList<IShapeParameter> list = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight);
+            IReadOnlyList<IShapeParameter> list2 = ShapeIntersectionHelperExtended.RectangleLineCurveIntersectionExtended(ref rectangleF3, lineCurvesLight2);
             foreach (IShapeParameter item in list)
             {
                 if (item is LightLineParameter lightLineParameter_)
@@ -1800,9 +1800,8 @@ namespace SteelsCAM.CadCam.Command
                                     }
                             }
                         }
-                        else
+                        else if (item2 is LightCurveParameter lightCurveParameter_)
                         {
-                            LightCurveParameter? lightCurveParameter_ = item2 as LightCurveParameter;
                             CollisionStatus collisionStatus = CurveLineIntersectionOnly(lightCurveParameter_, lightLineParameter_, closeShapeTool_0);
                             if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                             {
@@ -1812,7 +1811,10 @@ namespace SteelsCAM.CadCam.Command
                     }
                     continue;
                 }
-                LightCurveParameter? lightCurveParameter_2 = item as LightCurveParameter;
+                if (item is not LightCurveParameter lightCurveParameter_2)
+                {
+                    continue;
+                }
                 foreach (IShapeParameter item3 in list2)
                 {
                     if (item3 is LightLineParameter lightLineParameter_3)
@@ -1823,9 +1825,8 @@ namespace SteelsCAM.CadCam.Command
                             return Smethod28(collisionStatus2);
                         }
                     }
-                    else
+                    else if (item3 is LightCurveParameter lightCurveParameter_3)
                     {
-                        LightCurveParameter? lightCurveParameter_3 = item3 as LightCurveParameter;
                         CollisionStatus collisionStatus3 = CurveCurveIntersectionOnly(lightCurveParameter_2, lightCurveParameter_3);
                         if (collisionStatus3.Intersection == CollisionStatus.IntersectionStatus.Intersection)
                         {

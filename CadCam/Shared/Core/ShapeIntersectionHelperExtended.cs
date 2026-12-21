@@ -15,19 +15,19 @@ namespace SteelsCAM.CadCam
             Parallel
         }
 
-        public static List<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangleF0, IReadOnlyList<IShapeParameter> list0)
+        public static IReadOnlyList<IShapeParameter> RectangleLineCurveIntersectionExtended(ref RectangleF rectangleF0, IReadOnlyList<IShapeParameter> list0)
         {
+            ArgumentNullException.ThrowIfNull(list0);
             List<IShapeParameter> list = [];
             foreach (IShapeParameter item in list0)
             {
-                if (item is LightLineParameter)
+                bool intersects = item switch
                 {
-                    if (RectangleLineIntersectionExtended(ref rectangleF0, item as LightLineParameter))
-                    {
-                        list.Add(item);
-                    }
-                }
-                else if (RectangleCurveIntersectionExtended(ref rectangleF0, item as LightCurveParameter))
+                    LightLineParameter line => RectangleLineIntersectionExtended(ref rectangleF0, line),
+                    LightCurveParameter curve => RectangleCurveIntersectionExtended(ref rectangleF0, curve),
+                    _ => false
+                };
+                if (intersects)
                 {
                     list.Add(item);
                 }
@@ -419,6 +419,8 @@ namespace SteelsCAM.CadCam
 
         public static CollisionStatus LineLineIntersectionExtended(LightLineParameter fixedLine, LightLineParameter movingLine, double extraDistance)
         {
+            ArgumentNullException.ThrowIfNull(fixedLine);
+            ArgumentNullException.ThrowIfNull(movingLine);
             CollisionStatus collisionStatus = new()
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
@@ -689,6 +691,8 @@ namespace SteelsCAM.CadCam
 
         public static double CurveCurveVerticalDistanceExtended(LightCurveParameter fixedCurve, LightCurveParameter movingCurve)
         {
+            ArgumentNullException.ThrowIfNull(fixedCurve);
+            ArgumentNullException.ThrowIfNull(movingCurve);
             if (LightCurveParameter.FitInside && !(fixedCurve.Radius <= movingCurve.Radius) && movingCurve.CY <= fixedCurve.CY)
             {
                 double num = fixedCurve.CX - fixedCurve.Radius;
@@ -1021,6 +1025,7 @@ namespace SteelsCAM.CadCam
 
         public static double CircleLineIntersectionVerticalDistanceDownwardExtended(ref double lineUpperX, ref double lineUpperY, ref double lineLowerX, ref double lineLowerY, ref CircleParameter circle, double tolerance)
         {
+            ArgumentNullException.ThrowIfNull(circle);
             double double_ = 0.0;
             double double_2 = 0.0;
             double double_3 = 0.0;
@@ -1801,135 +1806,107 @@ namespace SteelsCAM.CadCam
         public static double CircleInsideRemovalVerticalDistanceExtended(CircleParameter fixedShape, IReadOnlyList<IShapeParameter> lineCurveList)
         {
             ArgumentNullException.ThrowIfNull(fixedShape);
+            ArgumentNullException.ThrowIfNull(lineCurveList);
+            UnitPoint lowest = FindBoundaryExtreme(lineCurveList, lowest: true);
+            if (lowest.IsEmpty)
+            {
+                return 0.0;
+            }
             double y = fixedShape.CenterPoint.YWhole + fixedShape.Radius + 1.0;
-            IShapeParameter shapeParameter = lineCurveList[0];
-            UnitPoint unitPoint;
-            if (shapeParameter is LightLineParameter lightLineParameter)
-            {
-                unitPoint = lightLineParameter.GetLowerPoint();
-            }
-            else
-            {
-                LightCurveParameter? lightCurveParameter = shapeParameter as LightCurveParameter;
-                unitPoint = lightCurveParameter.GetLowerPoint();
-            }
-            for (int i = 1; i < lineCurveList.Count; i++)
-            {
-                shapeParameter = lineCurveList[i];
-                if (shapeParameter is LightLineParameter lightLineParameter2)
-                {
-                    UnitPoint lowerPoint = lightLineParameter2.GetLowerPoint();
-                    if (unitPoint.YWhole > lowerPoint.YWhole)
-                    {
-                        unitPoint = lowerPoint;
-                    }
-                }
-                else
-                {
-                    LightCurveParameter? lightCurveParameter2 = shapeParameter as LightCurveParameter;
-                    UnitPoint lowerPoint2 = lightCurveParameter2.GetLowerPoint();
-                    if (unitPoint.YWhole > lowerPoint2.YWhole)
-                    {
-                        unitPoint = lowerPoint2;
-                    }
-                }
-            }
-            CollisionStatus collisionStatus = CircleLineIntersectionExtended(fixedShape, new LightLineParameter(unitPoint.XWhole, unitPoint.YWhole, unitPoint.XWhole, y), 1.0);
-            return collisionStatus.CollisionRemovalDistanceY;
+            LightLineParameter separator = new(lowest.XWhole, lowest.YWhole, lowest.XWhole, y);
+            return CircleLineIntersectionExtended(fixedShape, separator, 1.0).CollisionRemovalDistanceY;
         }
 
         public static double LineCurveInsideRemovalVerticalDistanceExtended(IReadOnlyList<IShapeParameter> lineCurveList, CircleParameter movingShape)
         {
+            ArgumentNullException.ThrowIfNull(lineCurveList);
             ArgumentNullException.ThrowIfNull(movingShape);
+            UnitPoint highest = FindBoundaryExtreme(lineCurveList, lowest: false);
+            if (highest.IsEmpty)
+            {
+                return 0.0;
+            }
             double y = movingShape.CenterPoint.YWhole - movingShape.Radius - 1.0;
-            IShapeParameter shapeParameter = lineCurveList[0];
-            UnitPoint unitPoint;
-            if (shapeParameter is LightLineParameter lightLineParameter)
-            {
-                unitPoint = lightLineParameter.GetUpperPoint();
-            }
-            else
-            {
-                LightCurveParameter? lightCurveParameter = shapeParameter as LightCurveParameter;
-                unitPoint = lightCurveParameter.GetUpperPoint();
-            }
-            for (int i = 1; i < lineCurveList.Count; i++)
-            {
-                shapeParameter = lineCurveList[i];
-                if (shapeParameter is LightLineParameter lightLineParameter2)
-                {
-                    UnitPoint upperPoint = lightLineParameter2.GetUpperPoint();
-                    if (unitPoint.YWhole < upperPoint.YWhole)
-                    {
-                        unitPoint = upperPoint;
-                    }
-                }
-                else
-                {
-                    LightCurveParameter? lightCurveParameter2 = shapeParameter as LightCurveParameter;
-                    UnitPoint upperPoint2 = lightCurveParameter2.GetUpperPoint();
-                    if (unitPoint.YWhole < upperPoint2.YWhole)
-                    {
-                        unitPoint = upperPoint2;
-                    }
-                }
-            }
-            CollisionStatus collisionStatus = LineCircleIntersectionExtended(new LightLineParameter(unitPoint.XWhole, unitPoint.YWhole, unitPoint.XWhole, y), movingShape, 1.0);
-            return collisionStatus.CollisionRemovalDistanceY;
+            LightLineParameter separator = new(highest.XWhole, highest.YWhole, highest.XWhole, y);
+            return LineCircleIntersectionExtended(separator, movingShape, 1.0).CollisionRemovalDistanceY;
         }
 
-        private static UnitPoint Smethod0(IEnumerable<IShapeParameter> ienumerable_0)
+        private static UnitPoint FindBoundaryExtreme(IReadOnlyList<IShapeParameter> boundary, bool lowest)
         {
-            UnitPoint[] source = [.. ienumerable_0.Select(CalculateLowestPointOfObjectExtended)];
-            double double_0 = source.Min(unitPoint_0 => unitPoint_0.YWhole);
-            return source.First(unitPoint_0 => unitPoint_0.YWhole == double_0);
+            UnitPoint extreme = UnitPoint.Empty;
+            foreach (IShapeParameter shape in boundary)
+            {
+                UnitPoint point = shape switch
+                {
+                    LightLineParameter line => lowest ? line.GetLowerPoint() : line.GetUpperPoint(),
+                    LightCurveParameter curve => lowest ? curve.GetLowerPoint() : curve.GetUpperPoint(),
+                    _ => UnitPoint.Empty
+                };
+                if (!point.IsEmpty && (extreme.IsEmpty || (lowest ? point.YWhole < extreme.YWhole : point.YWhole > extreme.YWhole)))
+                {
+                    extreme = point;
+                }
+            }
+            return extreme;
         }
 
         public static UnitPoint CalculateLowestPointOfObjectExtended(IShapeParameter shape)
         {
-            if (shape is LightLineParameter)
-            {
-                return (shape as LightLineParameter).GetLowerPoint();
-            }
-            if (shape is LightCurveParameter)
-            {
-                return (shape as LightCurveParameter).GetLowerPoint();
-            }
-            if (shape is CircleParameter circleParameter)
-            {
-                return new UnitPoint(circleParameter.CenterPoint.XWhole, circleParameter.CenterPoint.YWhole - circleParameter.Radius);
-            }
             ArgumentNullException.ThrowIfNull(shape);
-            UnitPoint result = shape.Points[0];
-            UnitPoint result2 = shape.Points[^1];
-            return !(result.YWhole > result2.YWhole) ? result : result2;
+            return shape switch
+            {
+                LightLineParameter line => line.GetLowerPoint(),
+                LightCurveParameter curve => curve.GetLowerPoint(),
+                CircleParameter circle => new UnitPoint(circle.CenterPoint.XWhole, circle.CenterPoint.YWhole - circle.Radius),
+                _ => CalculateLowestEndpoint(shape.Points)
+            };
+        }
+
+        private static UnitPoint CalculateLowestEndpoint(UnitPoint[] points)
+        {
+            if (points.Length == 0)
+            {
+                return UnitPoint.Empty;
+            }
+            UnitPoint first = points[0];
+            UnitPoint last = points[^1];
+            return first.YWhole > last.YWhole ? last : first;
         }
 
         public static double LineCurveLineCurveInsideRemovalVerticalDistanceExtended(IEnumerable<IShapeParameter> ienumerable0, IEnumerable<IShapeParameter> ienumerable1, double double0, double double1)
         {
-            List<double> list = [];
-            UnitPoint unitPoint = Smethod0(ienumerable1);
-            LightLineParameter movingLine = new(unitPoint.XWhole, unitPoint.YWhole, unitPoint.XWhole, double0 + 1.0);
-            foreach (IShapeParameter item in ienumerable0)
+            ArgumentNullException.ThrowIfNull(ienumerable0);
+            ArgumentNullException.ThrowIfNull(ienumerable1);
+            UnitPoint lowest = UnitPoint.Empty;
+            foreach (IShapeParameter shape in ienumerable1)
             {
-                if (item is LightLineParameter)
+                UnitPoint point = CalculateLowestPointOfObjectExtended(shape);
+                if (!point.IsEmpty && (lowest.IsEmpty || point.YWhole < lowest.YWhole))
                 {
-                    CollisionStatus collisionStatus = LineLineIntersectionExtended(item as LightLineParameter, movingLine, double1);
-                    if (collisionStatus.Intersection == CollisionStatus.IntersectionStatus.Intersection && collisionStatus.CollisionRemovalDistanceY > 0.0)
-                    {
-                        list.Add(collisionStatus.CollisionRemovalDistanceY);
-                    }
-                }
-                else if (item is LightCurveParameter)
-                {
-                    CollisionStatus collisionStatus2 = CurveLineIntersectionExtended(item as LightCurveParameter, movingLine, double1);
-                    if (collisionStatus2.Intersection == CollisionStatus.IntersectionStatus.Intersection && collisionStatus2.CollisionRemovalDistanceY > 0.0)
-                    {
-                        list.Add(collisionStatus2.CollisionRemovalDistanceY);
-                    }
+                    lowest = point;
                 }
             }
-            return list.Count <= 0 ? 0.0 : list.Min();
+            if (lowest.IsEmpty)
+            {
+                return 0.0;
+            }
+
+            List<double> distances = [];
+            LightLineParameter movingLine = new(lowest.XWhole, lowest.YWhole, lowest.XWhole, double0 + 1.0);
+            foreach (IShapeParameter shape in ienumerable0)
+            {
+                CollisionStatus? collision = shape switch
+                {
+                    LightLineParameter line => LineLineIntersectionExtended(line, movingLine, double1),
+                    LightCurveParameter curve => CurveLineIntersectionExtended(curve, movingLine, double1),
+                    _ => null
+                };
+                if (collision is { Intersection: CollisionStatus.IntersectionStatus.Intersection, CollisionRemovalDistanceY: > 0.0 })
+                {
+                    distances.Add(collision.CollisionRemovalDistanceY);
+                }
+            }
+            return distances.Count == 0 ? 0.0 : distances.Min();
         }
 
         public static bool IsValidLineCurveIntersetionExtended(LightLineParameter line, LightCurveParameter curve, double tolerance)
@@ -2061,6 +2038,8 @@ namespace SteelsCAM.CadCam
 
         public static bool IsValidLineLineIntersectionExtended(LightLineParameter first, LightLineParameter second, double tolerance)
         {
+            ArgumentNullException.ThrowIfNull(first);
+            ArgumentNullException.ThrowIfNull(second);
             double num = CommonConstants.IntersectionTestTolerance;
             if (num > tolerance)
             {
@@ -2436,6 +2415,8 @@ namespace SteelsCAM.CadCam
 
         public static CollisionStatus LineLineIntersection(LineParameter fixedLine, LineParameter movingLine, double extraDistance)
         {
+            ArgumentNullException.ThrowIfNull(fixedLine);
+            ArgumentNullException.ThrowIfNull(movingLine);
             CollisionStatus collisionStatus = new()
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
@@ -2519,6 +2500,8 @@ namespace SteelsCAM.CadCam
 
         public static CollisionStatus CircleCircleIntersection(CircleParameter fixedCircle, CircleParameter movingCircle, double extraDistance)
         {
+            ArgumentNullException.ThrowIfNull(fixedCircle);
+            ArgumentNullException.ThrowIfNull(movingCircle);
             CollisionStatus collisionStatus = new()
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
@@ -2618,6 +2601,8 @@ namespace SteelsCAM.CadCam
 
         public static CollisionStatus CircleCircleInsideIntersection(CircleParameter fixedCircle, CircleParameter movingCircle, double extraDistance)
         {
+            ArgumentNullException.ThrowIfNull(fixedCircle);
+            ArgumentNullException.ThrowIfNull(movingCircle);
             CollisionStatus collisionStatus = new()
             {
                 Intersection = CollisionStatus.IntersectionStatus.NoIntersection
@@ -2957,6 +2942,8 @@ namespace SteelsCAM.CadCam
 
         public static double CircleCircleInsideRemovalVerticalDistance(CircleParameter fixedCircle, CircleParameter movingCircle, double extraDistance)
         {
+            ArgumentNullException.ThrowIfNull(fixedCircle);
+            ArgumentNullException.ThrowIfNull(movingCircle);
             double num = CircleCircleIntersectionRemovalVerticalDistance(fixedCircle, movingCircle);
             while (true)
             {
@@ -3064,6 +3051,8 @@ namespace SteelsCAM.CadCam
 
         public static bool IsValidLineLineIntersection(LineParameter first, LineParameter second, double tolerance)
         {
+            ArgumentNullException.ThrowIfNull(first);
+            ArgumentNullException.ThrowIfNull(second);
             UnitPoint iP = UnitPoint.Empty;
             switch (LineLineIntersection(first, second, tolerance, ref iP))
             {

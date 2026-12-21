@@ -105,7 +105,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             Finished?.Invoke();
         }
 
-        private void RefreshFileList()
+        private void RefreshFileList(object? sender = null, EventArgs? e = null)
         {
             if (cmbFileTypes.SelectedItem is FileTypeOption { IsStock: false } item)
             {

@@ -17,6 +17,7 @@ namespace SteelsCAM.CadCam.Command
 
         private bool bool_4;
         private bool radiusSlotInputOpen;
+        internal Task RadiusSlotCompletion { get; private set; } = Task.CompletedTask;
 
         private TextTool? textTool_0;
 
@@ -813,7 +814,7 @@ namespace SteelsCAM.CadCam.Command
                     }
                     goto IL_04e6;
                 case CommonEnums.eShape.RadiusSlot:
-                    _ = DrawRadiusSlot();
+                    RadiusSlotCompletion = DrawRadiusSlot();
                     break;
                 IL_04e6:
                     _ = CurrentCanvas.NewDrawingObject.OnMouseDown(CurrentCanvas, MousePoint);
@@ -1351,7 +1352,7 @@ namespace SteelsCAM.CadCam.Command
                 radiusSlotInputOpen = true;
                 try
                 {
-                    await present(form).ConfigureAwait(false);
+                    await present(form).ConfigureAwait(true);
                 }
                 finally
                 {

@@ -10,8 +10,6 @@ namespace SteelsCAM.CadCam.CAM.Lead
     [ProtoContract]
     public class OuterCloseShapeLeadPoint : CloseShapeLeadPoint
     {
-        public static bool TryAtBisectionalAngle { get; set; }
-
         public static bool IsClickedOnLoop { get; set; }
 
         public static double HitWidth { get; set; }
@@ -47,7 +45,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             }
             else
             {
-                flag2 = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, nestedShapes, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.LeadLocationStrategy, newLeadPointInput0.TryLeadAt, newLeadPointInput0.CanUseAlternativeLeadSettings, TryAtBisectionalAngle, flag);
+                flag2 = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, nestedShapes, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.LeadLocationStrategy, newLeadPointInput0.TryLeadAt, newLeadPointInput0.CanUseAlternativeLeadSettings, flag);
                 if (flag)
                 {
                     LeadPointType = CommonEnums.LeadPointType.TransitBevelLeadpoint;
@@ -72,7 +70,7 @@ namespace SteelsCAM.CadCam.CAM.Lead
             IsOuterLead = true;
             bool flag = smethod_3(closedShapeOuterLayer);
             bool useManualLeadInLeadOutSettings = newLeadPointInput0.Configuration.UseManualLeadInLeadOutSettings;
-            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || flag) ? LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, TryAtBisectionalAngle, newLeadPointInput0.TryLeadAt, flag) : ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt);
+            newLeadPointInput0.IsValid = (!useManualLeadInLeadOutSettings || flag) ? LeadStrategyHelper.GetOuterCloseShapeLeadPoint(newLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt, flag) : ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, newLeadPointInput0.WarnIntersectionAction, newLeadPointInput0.CanUseAlternativeLeadSettings, IsClickedOnLoop, newLeadPointInput0.TryLeadAt);
             newLeadPointInput0.IsAllowedToValidate = bool_;
             IsGeneratedBasedOnNewStrategy = true;
         }
@@ -109,13 +107,13 @@ namespace SteelsCAM.CadCam.CAM.Lead
                 }
                 else
                 {
-                    LeadHelper.Smethod106(ref leadPoint_, MOldLeadPoint, DrawObjects, double0);
+                    LeadHelper.CopyModifiedLeadDimensions(leadPoint_, MOldLeadPoint, DrawObjects, double0);
                 }
                 flag2 = ManualLeadStrategyHelper.GetOuterCloseShapeLeadPoint(this, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, flag3, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt);
             }
             else
             {
-                flag2 = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, flag3, IsClickedOnLoop, TryAtBisectionalAngle, updateLeadPointInput0.TryLeadAt, flag);
+                flag2 = LeadStrategyHelper.GetOuterCloseShapeLeadPoint(updateLeadPointInput0.BevelType, this, MOldLeadPoint, nestedShapes, HitWidth, int0, unitPoint0, ref bool_, updateLeadPointInput0.WarnIntersectionAction, flag3, IsClickedOnLoop, updateLeadPointInput0.TryLeadAt, flag);
             }
             MOldLeadPoint = null;
             updateLeadPointInput0.IsValid = flag2;

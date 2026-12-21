@@ -149,12 +149,12 @@ namespace SteelsCAM.CadCam.UndoRedo
             }
         }
 
-        public IUndoRedoBase GetLastUndoCommand()
+        public IUndoRedoBase? GetLastUndoCommand()
         {
             return _undoBuffer.LastOrDefault();
         }
 
-        public IUndoRedoBase GetLastRedoCommand()
+        public IUndoRedoBase? GetLastRedoCommand()
         {
             return _redoBuffer.LastOrDefault();
         }

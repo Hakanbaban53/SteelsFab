@@ -253,7 +253,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 num = 3.0;
             }
-            ShapeFinder.Class2133? @class = FoundLeadPoint != null ? LeadSelectionHelper.smethod_0(FoundLeadPoint, MousePoint) : ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint);
+            ShapeFinder.Class2133? @class = FoundLeadPoint != null ? LeadSelectionHelper.GetSelectedContour(FoundLeadPoint, MousePoint) : ShapeFinder.smethod_9(wpfcamCanvas_0, MousePoint);
             if (@class == null)
             {
                 return null;

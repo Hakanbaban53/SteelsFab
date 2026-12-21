@@ -53,7 +53,7 @@ namespace SteelsCAM.Simulator
             {
                 PlaybackState.Playing => "Pause",
                 PlaybackState.Paused => "Resume",
-                PlaybackState.Ready => throw new NotImplementedException(),
+                PlaybackState.Ready => "Play",
                 _ => "Play"
             }];
             SynchronizeAudio();

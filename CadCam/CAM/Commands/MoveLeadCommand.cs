@@ -85,7 +85,7 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-            CommonEnums.ApplyOperationMode mode = await wPFCamCanvas.SelectPartScope(applyOperationMode_0).ConfigureAwait(false);
+            CommonEnums.ApplyOperationMode mode = await wPFCamCanvas.SelectPartScope(applyOperationMode_0).ConfigureAwait(true);
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
             if (mode == CommonEnums.ApplyOperationMode.Cancel)
             {
@@ -95,7 +95,7 @@ namespace SteelsCAM.CadCam.Command
             applyOperationMode_0 = mode;
             if (CurrentCanvas.CurrentCommand is ModifyLeadParentCommand parent)
             {
-                parent.SetOperationMode(mode);
+                parent.OperationMode = mode;
             }
 
             LeadHelper.SetLeadValidationParameters();

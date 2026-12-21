@@ -478,7 +478,7 @@ namespace SteelsCAM.Desktop
             }
         }
 
-        private void method_4()
+        private void method_4(object? sender, EventArgs e)
         {
             if (!FormClosed)
             {
@@ -1333,7 +1333,7 @@ namespace SteelsCAM.Desktop
                 return;
             }
 
-            List<IDrawObject> preview = !multiple ? wPFExplorerTree1.GetDrawingObjects(path) : null;
+            IReadOnlyList<IDrawObject>? preview = !multiple ? wPFExplorerTree1.GetDrawingObjects(path) : null;
             (CAMShapeTool Shape, List<IDrawObject> Objects) Read()
             {
                 if (preview.IsNullOrEmpty())
@@ -1342,7 +1342,7 @@ namespace SteelsCAM.Desktop
                     return (shape, objects);
                 }
                 CAMShapeToolOptions options = new();
-                CAMShapeTool fromPreview = method_57(path, preview, out List<IDrawObject> processed, bool_9: true, options);
+                CAMShapeTool fromPreview = method_57(path, [.. preview], out List<IDrawObject> processed, bool_9: true, options);
                 return (options.IsSelfIntersectionFound ? null : fromPreview, processed);
             }
             (CAMShapeTool shape, List<IDrawObject> objects) = method_35(path) ? await Task.Run(Read).ConfigureAwait(false) : Read();

@@ -20,7 +20,7 @@
             <icons:AvaloniaCommandIcon Name="imgSelectedFile" IconName="folder" Margin="8,0,4,0" Width="16" Height="16" Foreground="{DynamicResource ThemeMuted}" />
             <AutoCompleteBox Name="txtPathInfo" FilterMode="None" IsTextCompletionEnabled="False"
                 AutomationProperties.Name="{DynamicResource FolderLocation}" MinHeight="30" BorderThickness="0" FlowDirection="LeftToRight"
-                Populating="FolderPath_Populating" KeyUp="txtPathInfo_KeyUp"
+                Populating="FolderPath_Populating" KeyUp="FolderPathKeyUp"
                 Background="{DynamicResource ThemeInput}" Foreground="{DynamicResource ThemeText}" />
           </DockPanel>
         </Border>

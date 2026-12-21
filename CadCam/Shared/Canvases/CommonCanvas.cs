@@ -2099,8 +2099,13 @@ namespace SteelsCAM.CadCam.Canvases
             }
         }
 
-        internal async Task<bool> ReadDXFAsync(string path, Func<RectangleF, DrawingUnits, DrawingUnits?> resolveMissingUnits)
+        internal async Task<bool> ReadDXFAsync(string path, Func<RectangleF, DrawingUnits, DrawingUnits?>? resolveMissingUnits)
         {
+            if (!AvaloniaDispatcher.UIThread.CheckAccess())
+            {
+                return await AvaloniaDispatcher.UIThread.InvokeAsync(() => ReadDXFAsync(path, resolveMissingUnits)).ConfigureAwait(false);
+            }
+
             BusyIndicatorManager? progress = DirectXCanvas?.ProgressOverlay;
             if (CancellationToken.CanBeCanceled || progress?.IsBusy == true)
             {
@@ -2115,8 +2120,8 @@ namespace SteelsCAM.CadCam.Canvases
             }
 
             IModel model = DataModel;
-            IUndoRedoBase undo = model.UndoRedoBuffer.GetLastUndoCommand();
-            IUndoRedoBase redo = model.UndoRedoBuffer.GetLastRedoCommand();
+            IUndoRedoBase? undo = model.UndoRedoBuffer.GetLastUndoCommand();
+            IUndoRedoBase? redo = model.UndoRedoBuffer.GetLastRedoCommand();
             string currentPath = FileName;
             try
             {
@@ -2142,7 +2147,7 @@ namespace SteelsCAM.CadCam.Canvases
                                 return null;
                             }
 
-                            global::netDxf.Units.DrawingUnits? choice = resolveMissingUnits(bounds, target);
+                            DrawingUnits? choice = resolveMissingUnits(bounds, target);
                             if (!choice.HasValue)
                             {
                                 cancellation.Cancel();
@@ -2150,7 +2155,7 @@ namespace SteelsCAM.CadCam.Canvases
 
                             return choice;
                         }).GetAwaiter().GetResult()),
-                    cancellation.Token).ConfigureAwait(false);
+                    cancellation.Token).ConfigureAwait(true);
                 cancellation.Token.ThrowIfCancellationRequested();
                 if (DataModel != model || FileName != currentPath || model.UndoRedoBuffer.GetLastUndoCommand() != undo ||
                     model.UndoRedoBuffer.GetLastRedoCommand() != redo)
@@ -2170,7 +2175,7 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 return false;
             }
-            catch (Exception error)
+            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException or NotSupportedException or InvalidOperationException or NotImplementedException)
             {
                 ExceptionHelper.LogError(error);
                 if (!cancellation.IsCancellationRequested)
@@ -2225,7 +2230,7 @@ namespace SteelsCAM.CadCam.Canvases
                     return chosen;
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException or NotSupportedException or InvalidOperationException or NotImplementedException)
             {
                 ExceptionHelper.LogError(ex);
                 _ = Common.ShowMessage(ex.Message, title, MessageBoxButtons.Ok, MessageBoxIcon.Error);
@@ -2247,10 +2252,15 @@ namespace SteelsCAM.CadCam.Canvases
 
         internal async Task<bool> ReadCcaAsync(string path, Func<Task<bool>>? confirmReplacement = null)
         {
+            if (!AvaloniaDispatcher.UIThread.CheckAccess())
+            {
+                return await AvaloniaDispatcher.UIThread.InvokeAsync(() => ReadCcaAsync(path, confirmReplacement)).ConfigureAwait(false);
+            }
+
             string title = GetUIMessage("CCA_FILE_IMPORT");
             if (!File.Exists(path))
             {
-                await ShowCommandMessage(GetUIMessage("FILE_NOT_FOUND"), title, MessageBoxIcon.Error).ConfigureAwait(false);
+                await ShowCommandMessage(GetUIMessage("FILE_NOT_FOUND"), title, MessageBoxIcon.Error).ConfigureAwait(true);
                 return false;
             }
             try
@@ -2258,10 +2268,10 @@ namespace SteelsCAM.CadCam.Canvases
                 List<IDrawObject> geometry = new CCAImportExport().OpenDrawing(path);
                 if (geometry.IsNullOrEmpty())
                 {
-                    await ShowCommandMessage(GetUIMessage("INVALID_OPERATION"), title, MessageBoxIcon.Error).ConfigureAwait(false);
+                    await ShowCommandMessage(GetUIMessage("INVALID_OPERATION"), title, MessageBoxIcon.Error).ConfigureAwait(true);
                     return false;
                 }
-                if (confirmReplacement != null && !await confirmReplacement().ConfigureAwait(false))
+                if (confirmReplacement != null && !await confirmReplacement().ConfigureAwait(true))
                 {
                     return false;
                 }
@@ -2273,10 +2283,10 @@ namespace SteelsCAM.CadCam.Canvases
                 DataModel.UndoRedoBuffer.Dirty = false;
                 IsDirty = false;
             }
-            catch (Exception ex)
+            catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException or NotSupportedException or InvalidOperationException or ProtoBuf.ProtoException)
             {
                 ExceptionHelper.LogError(ex);
-                await ShowCommandMessage(ex.Message, title, MessageBoxIcon.Error).ConfigureAwait(false);
+                await ShowCommandMessage(ex.Message, title, MessageBoxIcon.Error).ConfigureAwait(true);
                 SetCommand(CommonEnums.eCommandType.Select);
                 return false;
             }

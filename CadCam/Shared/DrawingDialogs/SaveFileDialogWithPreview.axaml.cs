@@ -331,7 +331,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             fileBrowser.OnFileExplorerSelectionChanged += wpfFileExplorerOnSelectionChanged;
         }
 
-        private void RefreshFileList()
+        private void RefreshFileList(object? sender = null, EventArgs? e = null)
         {
             if (SelectedFormat is CommonEnums.FileExtension format && !UsesStockLibrary(format))
             {

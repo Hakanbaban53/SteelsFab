@@ -29,39 +29,24 @@ namespace SteelsCAM.CadCam.Command
 
         public static string GetUIMessageByCurrentSettingLanguage(string string0)
         {
-            CultureInfo culture = new("en-US");
-            Configuration configuration = Configuration.GetConfiguration();
-            switch (configuration.CurrentLanguage)
+            return resourceManager_0.GetString(string0, GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage));
+        }
+
+        internal static CultureInfo GetInterfaceCulture(CommonEnums.eLanguare language)
+        {
+            return CultureInfo.GetCultureInfo(language switch
             {
-                case CommonEnums.eLanguare.Turkey:
-                    culture = new CultureInfo("tr-TR");
-                    break;
-                case CommonEnums.eLanguare.Russian:
-                    culture = new CultureInfo("ru-RU");
-                    break;
-                case CommonEnums.eLanguare.Hungarian:
-                    culture = new CultureInfo("hu-HU");
-                    break;
-                case CommonEnums.eLanguare.Polish:
-                    culture = new CultureInfo("pl-PL");
-                    break;
-                case CommonEnums.eLanguare.Arabic:
-                    culture = new CultureInfo("ar-AE");
-                    break;
-                case CommonEnums.eLanguare.Portugese:
-                    culture = new CultureInfo("pt-PT");
-                    break;
-                case CommonEnums.eLanguare.Spanish:
-                    culture = new CultureInfo("es-ES");
-                    break;
-                case CommonEnums.eLanguare.German:
-                    culture = new CultureInfo("de-DE");
-                    break;
-                case CommonEnums.eLanguare.English:
-                default:
-                    break;
-            }
-            return resourceManager_0.GetString(string0, culture);
+                CommonEnums.eLanguare.Turkey => "tr-TR",
+                CommonEnums.eLanguare.Russian => "ru-RU",
+                CommonEnums.eLanguare.Hungarian => "hu-HU",
+                CommonEnums.eLanguare.Polish => "pl-PL",
+                CommonEnums.eLanguare.Arabic => "ar-AE",
+                CommonEnums.eLanguare.Portugese => "pt-PT",
+                CommonEnums.eLanguare.Spanish => "es-ES",
+                CommonEnums.eLanguare.German => "de-DE",
+                CommonEnums.eLanguare.English => "en-US",
+                _ => "en-US"
+            });
         }
 
         public static void HandleSelection(ICollection<IDrawObject> icollection0, CommonCanvas wpfcommonCanvas0)

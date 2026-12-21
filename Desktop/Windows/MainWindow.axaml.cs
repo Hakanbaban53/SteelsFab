@@ -602,7 +602,7 @@ namespace SteelsCAM.Desktop
                     }
                     else
                     {
-                        await OpenCadDxf(path).ConfigureAwait(false);
+                        await OpenCadDxf(path).ConfigureAwait(true);
                     }
 
                     break;
@@ -621,7 +621,7 @@ namespace SteelsCAM.Desktop
                         {
                             if (extension == ".CCA")
                             {
-                                _ = await cadCanvas.ReadCcaAsync(path).ConfigureAwait(false);
+                                _ = await cadCanvas.ReadCcaAsync(path).ConfigureAwait(true);
                                 UpdateDocumentTitle();
                                 method_17();
                             }
@@ -639,7 +639,7 @@ namespace SteelsCAM.Desktop
                             !camCanvas.DataModel.UndoRedoBuffer.Dirty && camCanvas.PartsCollection.Count == 0 &&
                             camCanvas.DataModel.DrawingObjects.Count == 0 ? initialSelection : null;
                         method_316(CommonEnums.eApplicationMode.CAM);
-                        await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, [], unusedStartupSheet).ConfigureAwait(false);
+                        await OpenNestingSheets([sheet], camCanvas.ConfigurationSettings.MaterialThicknessId, [], unusedStartupSheet).ConfigureAwait(true);
                         if (SelectedPanel != initialSelection)
                         {
                             startupNestingPath = path;
@@ -649,6 +649,8 @@ namespace SteelsCAM.Desktop
                         method_17();
                         break;
                     }
+                default:
+                    break;
             }
         }
 
@@ -5233,27 +5235,15 @@ namespace SteelsCAM.Desktop
             eLanguare_0 = language;
         }
 
-        private static void SetInterfaceCulture(CommonEnums.eLanguare eLanguare_1)
+        private static void SetInterfaceCulture(CommonEnums.eLanguare language)
         {
-            Thread.CurrentThread.CurrentUICulture = eLanguare_1 switch
-            {
-                CommonEnums.eLanguare.Turkey => new CultureInfo("tr-TR"),
-                CommonEnums.eLanguare.Russian => new CultureInfo("ru-RU"),
-                CommonEnums.eLanguare.Hungarian => new CultureInfo("hu-HU"),
-                CommonEnums.eLanguare.Polish => new CultureInfo("pl-PL"),
-                CommonEnums.eLanguare.Arabic => new CultureInfo("ar-AE"),
-                CommonEnums.eLanguare.Portugese => new CultureInfo("pt-PT"),
-                CommonEnums.eLanguare.Spanish => new CultureInfo("es-ES"),
-                CommonEnums.eLanguare.German => new CultureInfo("de-DE"),
-                CommonEnums.eLanguare.English => throw new NotImplementedException(),
-                _ => new CultureInfo("en-US"),
-            };
+            CultureInfo.CurrentUICulture = CommonFunction.GetInterfaceCulture(language);
         }
 
         private async Task OpenCadDxf(string path)
         {
             if (await cadCanvas.ReadDXFAsync(path,
-                (bounds, target) => OpenFileCommand.ResolveMissingDxfUnits(OwnerWindow, bounds, target)).ConfigureAwait(false))
+                (bounds, target) => OpenFileCommand.ResolveMissingDxfUnits(OwnerWindow, bounds, target)).ConfigureAwait(true))
             {
                 UpdateDocumentTitle();
                 method_17();
@@ -5622,7 +5612,7 @@ namespace SteelsCAM.Desktop
                 string title = CommonFunction.GetUIMessage("OPEN_NESTING_CAPTION");
                 MessageBoxResult dialogResult = OwnerWindow is { } owner
                     ? DialogHelper.ShowMessage(owner, message, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question)
-                    : await ShowWorkspaceMessage(message, title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question).ConfigureAwait(false);
+                    : await ShowWorkspaceMessage(message, title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question).ConfigureAwait(true);
                 if (dialogResult == MessageBoxResult.Cancel)
                 {
                     return;
@@ -6668,7 +6658,7 @@ namespace SteelsCAM.Desktop
         {
             string path = StartupFilePath;
             StartupFilePath = null;
-            await OpenStartupFile(path).ConfigureAwait(false);
+            await OpenStartupFile(path).ConfigureAwait(true);
             ShowStartupDrawingTip();
             if (CurrentAppMode == CommonEnums.eApplicationMode.CAD)
             {

@@ -28,7 +28,7 @@ namespace SteelsCAM.CadCam.Command
         }
 
         [field: CompilerGenerated]
-        private object InputParam
+        private TextToolInputData? InputParam
         {
             [CompilerGenerated]
             get; [CompilerGenerated]
@@ -41,12 +41,12 @@ namespace SteelsCAM.CadCam.Command
             CaptureSnapPoint = true;
         }
 
-        public TextCommand(TextToolsCommandType textToolsCommandType1, TextTool textTool1)
-            : this(textToolsCommandType1)
+        public override async void Execute()
         {
+            await OpenSettingsAsync().ConfigureAwait(true);
         }
 
-        public override async void Execute()
+        internal async Task OpenSettingsAsync()
         {
             if (editingSettings)
             {
@@ -56,7 +56,7 @@ namespace SteelsCAM.CadCam.Command
             editingSettings = true;
             try
             {
-                await StartText().ConfigureAwait(false);
+                await StartText().ConfigureAwait(true);
             }
             finally
             {
@@ -116,7 +116,7 @@ namespace SteelsCAM.CadCam.Command
             switch (commandSenderType_0)
             {
                 case CommandEnums.CommandSenderType.MouseDown:
-                    if (CurrentCanvas.NewDrawingObject == null && InputParam is TextToolInputData textToolInputData)
+                    if (CurrentCanvas.NewDrawingObject == null && InputParam is { } textToolInputData)
                     {
                         textToolInputData.Font = new CadFont(textToolInputData.FontFamily, (float)textToolInputData.FontSize, textToolInputData.FontStyle);
                         unitPoint_1 = new UnitPoint(unitPoint_1.XWhole, unitPoint_1.YWhole + textToolInputData.FontSize);
@@ -157,7 +157,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method3()
         {
-            if (InputParam is TextToolInputData textToolInputData && !string.IsNullOrEmpty(textToolInputData.Text))
+            if (InputParam is { } textToolInputData && !string.IsNullOrEmpty(textToolInputData.Text))
             {
                 CurrentCanvas.Other1 = textToolInputData;
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
@@ -171,9 +171,9 @@ namespace SteelsCAM.CadCam.Command
 
         private async Task StartText()
         {
-            if (CurrentCanvas.DataModel.SelectedObjects.Count() == 1 && CurrentCanvas.DataModel.SelectedObjects.First() is TextTool)
+            if (CurrentCanvas.DataModel.SelectedObjects.Count() == 1 && CurrentCanvas.DataModel.SelectedObjects.First() is TextTool selected)
             {
-                await EditSelectedText().ConfigureAwait(false);
+                await EditSelectedText(selected).ConfigureAwait(true);
                 if (CurrentCanvas.CurrentCommand == this)
                 {
                     CurrentCanvas.SetCommand(new SelectCommand());
@@ -182,55 +182,31 @@ namespace SteelsCAM.CadCam.Command
                 return;
             }
             CurrentCanvas.DataModel.RemoveSelectedObjects();
-            _ = CommandType;
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            Method5();
-            if (!await EditTextSettings(InputParam).ConfigureAwait(false))
+            TextToolInputData input = InputParam ??= new TextToolInputData
+            {
+                IsVector = CommandType == TextToolsCommandType.VectorTextTool
+            };
+            if (!await EditTextSettings(input).ConfigureAwait(true))
             {
                 return;
             }
-            if (CommandType != TextToolsCommandType.VectorTextTool && (InputParam as TextToolInputData).IsVector)
+            if (input.IsVector)
             {
                 CommandType = TextToolsCommandType.VectorTextTool;
             }
             if (CommandType == TextToolsCommandType.VectorTextTool)
             {
-                TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
-                VectorTextParam? vectorTextParam = Method8(textToolInputData_);
-                if (vectorTextParam != null)
-                {
-                    CurrentCanvas.SetCommand(new VectorTextCommand(vectorTextParam));
-                    ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
-                    return;
-                }
+                CurrentCanvas.SetCommand(new VectorTextCommand(CreateVectorTextParam(input)));
+                ShowCommandStatus(CommandEnums.CommandStatusExtended.Step2);
+                return;
             }
             Method3();
         }
 
-        private void Method5()
+        private async Task<bool> EditTextSettings(TextToolInputData input)
         {
-            switch (CommandType)
-            {
-                case TextToolsCommandType.TextToVectorTool:
-                    InputParam ??= new TextToolInputData();
-                    break;
-                case TextToolsCommandType.TextTool:
-                    InputParam ??= new TextToolInputData();
-                    break;
-                case TextToolsCommandType.VectorTextTool:
-                    InputParam ??= new TextToolInputData
-                    {
-                        IsVector = true
-                    };
-                    break;
-                default:
-                    break;
-            }
-        }
-
-        private async Task<bool> EditTextSettings(object input)
-        {
-            bool accepted = await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input).ConfigureAwait(false);
+            bool accepted = await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.TextSettings, input).ConfigureAwait(true);
             if (CurrentCanvas.CurrentCommand != this)
             {
                 return false;
@@ -243,15 +219,17 @@ namespace SteelsCAM.CadCam.Command
                 return false;
             }
             InputParam = input;
-            Method9(InputParam);
+            if (TextHelper.IsStyleAvailable(input.FontFamily, CadFontStyle.Regular))
+            {
+                input.Font = new CadFont(input.FontFamily, 10f);
+            }
             return true;
         }
 
-        private async Task EditSelectedText()
+        private async Task EditSelectedText(TextTool textTool)
         {
-            TextTool? textTool = CurrentCanvas.DataModel.SelectedObjects.First() as TextTool;
             IShapeParameter oldShapeParam = textTool.TextParam.CloneParameter();
-            TextToolInputData? textToolInputData = new()
+            TextToolInputData textToolInputData = new()
             {
                 Font = textTool.TextParam.TextFont,
                 FontFamily = textTool.TextParam.TextFont.FamilyName,
@@ -262,17 +240,16 @@ namespace SteelsCAM.CadCam.Command
                 SkewAngle = textTool.TextParam.ObliqueAngle
             };
             ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
-            if (!await EditTextSettings(textToolInputData).ConfigureAwait(false))
+            if (!await EditTextSettings(textToolInputData).ConfigureAwait(true))
             {
                 return;
             }
-            if (CommandType != TextToolsCommandType.VectorTextTool && (InputParam as TextToolInputData).IsVector)
+            if (textToolInputData.IsVector)
             {
                 CommandType = TextToolsCommandType.VectorTextTool;
             }
             if (CommandType == TextToolsCommandType.TextTool)
             {
-                textToolInputData = InputParam as TextToolInputData;
                 textTool.TextParam.ObliqueAngle = textToolInputData.SkewAngle;
                 textTool.TextParam.TextFont = textToolInputData.Font;
                 textTool.TextParam.FontSize = textToolInputData.FontSize;
@@ -289,21 +266,15 @@ namespace SteelsCAM.CadCam.Command
             }
             else if (CommandType == TextToolsCommandType.VectorTextTool)
             {
-                TextToolInputData? textToolInputData_ = InputParam as TextToolInputData;
-                VectorTextParam? vectorTextParam = Method8(textToolInputData_);
-                if (vectorTextParam != null)
-                {
-                    UnitPoint unitPoint_ = new(textTool.GetBoundingRect().Location);
-                    CurrentCanvas.DataModel.DeleteObject(textTool);
-                    CurrentCanvas.DataModel.RemoveSelectedObjects();
-                    VectorTextCommand vectorTextCommand = new(vectorTextParam, unitPoint_);
-                    CurrentCanvas.SetCommand(vectorTextCommand);
-                    vectorTextCommand.Execute();
-                }
+                UnitPoint location = new(textTool.GetBoundingRect().Location);
+                CurrentCanvas.DataModel.DeleteObject(textTool);
+                CurrentCanvas.DataModel.RemoveSelectedObjects();
+                VectorTextCommand vectorTextCommand = new(CreateVectorTextParam(textToolInputData), location);
+                CurrentCanvas.SetCommand(vectorTextCommand);
+                vectorTextCommand.Execute();
             }
             else if (CommandType == TextToolsCommandType.TextToVectorTool)
             {
-                textToolInputData = InputParam as TextToolInputData;
                 textTool.TextParam.TextFont = textToolInputData.Font;
                 textTool.TextParam.FontSize = textToolInputData.FontSize;
                 textTool.TextParam.FontStyle = textToolInputData.FontStyle;
@@ -314,32 +285,18 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private static VectorTextParam? Method8(TextToolInputData? textToolInputData_0)
+        private static VectorTextParam CreateVectorTextParam(TextToolInputData input)
         {
-            if (textToolInputData_0 == null)
+            return new VectorTextParam
             {
-                return null;
-            }
-            VectorTextParam vectorTextParam = new()
-            {
-                FontAngle = textToolInputData_0.FontAngle,
-                FontHeight = textToolInputData_0.FontSize,
-                SkewAngle = textToolInputData_0.SkewAngle,
-                Text = textToolInputData_0.Text,
-                TextWidth = textToolInputData_0.TextWidth,
-                Units = textToolInputData_0.Units,
-                VectorTextType = textToolInputData_0.VectorTextType
+                FontAngle = input.FontAngle,
+                FontHeight = input.FontSize,
+                SkewAngle = input.SkewAngle,
+                Text = input.Text,
+                TextWidth = input.TextWidth,
+                Units = input.Units,
+                VectorTextType = input.VectorTextType
             };
-            return vectorTextParam;
-        }
-
-        private static void Method9(object object_1)
-        {
-            if (object_1 != null && object_1 is TextToolInputData textToolInputData && TextHelper.IsStyleAvailable(textToolInputData.FontFamily, CadFontStyle.Regular))
-            {
-                CadFont font = new(textToolInputData.FontFamily, 10f);
-                textToolInputData.Font = font;
-            }
         }
     }
 }

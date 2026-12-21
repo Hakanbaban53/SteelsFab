@@ -235,7 +235,7 @@ namespace SteelsCAM.CadCam.Command
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step3);
                 Rotation rotation = new() { Degree = Math.Round(double_0, 0) };
                 bool accepted = CurrentCanvas.PresentPropertyGrid != null
-                    ? await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RotateWithAngle, rotation).ConfigureAwait(false)
+                    ? await CurrentCanvas.EditProperties(CommonEnums.PropertyGridUserControlType.RotateWithAngle, rotation).ConfigureAwait(true)
                     : new FrmInputDialog { SelectedObject = rotation }.ShowModal();
                 if (CurrentCanvas.CurrentCommand != this)
                 {

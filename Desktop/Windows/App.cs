@@ -13,6 +13,7 @@ using Avalonia.Markup.Xaml.Styling;
 using Avalonia.Themes.Fluent;
 using Avalonia.Threading;
 using SteelsCAM.CadCam;
+using SteelsCAM.CadCam.Command;
 using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.Data;
 using SteelsCAM.Data.Storage;
@@ -192,24 +193,8 @@ namespace SteelsCAM.Desktop
         private static void SetStartupCulture()
         {
             CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
-            string language = Configuration.GetConfiguration().CurrentLanguage switch
-            {
-                CommonEnums.eLanguare.English => "en-US",
-                CommonEnums.eLanguare.Turkey => "tr-TR",
-                CommonEnums.eLanguare.Russian => "ru-RU",
-                CommonEnums.eLanguare.Hungarian => "hu-HU",
-                CommonEnums.eLanguare.Polish => "pl-PL",
-                CommonEnums.eLanguare.Arabic => "ar-AE",
-                CommonEnums.eLanguare.Portugese => throw new NotImplementedException(),
-                CommonEnums.eLanguare.Spanish => throw new NotImplementedException(),
-                CommonEnums.eLanguare.German => throw new NotImplementedException(),
-                _ => null
-            };
-            if (language != null)
-            {
-                CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(language);
-                WindowsInputLanguage.Apply(CultureInfo.CurrentUICulture);
-            }
+            CultureInfo.CurrentUICulture = CommonFunction.GetInterfaceCulture(Configuration.GetConfiguration().CurrentLanguage);
+            WindowsInputLanguage.Apply(CultureInfo.CurrentUICulture);
         }
 
         private static Assembly ResolveEmbeddedAssembly(object sender, ResolveEventArgs args)

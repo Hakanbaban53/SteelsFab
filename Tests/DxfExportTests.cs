@@ -1300,7 +1300,11 @@ namespace SteelsCAM.Tests
                 Assert.Equal((15.0, 30.0), (points[0].XWhole, points[0].YWhole));
                 Assert.Equal((points[0].XWhole, points[0].YWhole), (points[^1].XWhole, points[^1].YWhole));
                 List<IDrawObject> paths = ShapeHelper.ConvertShapesToLineCurveCirclEllipseOnly(ShapeHelper.ConvertSplinesToPolylines(drawing));
-                Assert.NotNull(PartTransferGeometry.Check(paths));
+                // Both ends can match adjacent fragments while the contour is being assembled.
+                for (int attempt = 0; attempt < 8; attempt++)
+                {
+                    Assert.NotNull(PartTransferGeometry.Check(paths));
+                }
                 CAMShapeTool part = new(paths.CloneWithSameId());
                 _ = Assert.Single(part.CAMShapeParam.ClosedShapeInnerObjects);
             }

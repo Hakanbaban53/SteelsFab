@@ -16,6 +16,7 @@ namespace SteelsCAM.CadCam.Command
 
         private CopyArrayInput options;
         private bool optionsOpen;
+        internal Task OptionsCompletion { get; private set; } = Task.CompletedTask;
 
 
         public override void Execute()
@@ -25,7 +26,7 @@ namespace SteelsCAM.CadCam.Command
                 ShowCommandStatus(CommandEnums.CommandStatusExtended.Step1);
                 copyAsArrayByOptionCadInputParam_0 = new CopyAsArrayByOptionCadInputParam();
                 options = new CopyArrayInput(copyAsArrayByOptionCadInputParam_0);
-                _ = ShowOptions();
+                OptionsCompletion = ShowOptions();
             }
         }
 
@@ -109,7 +110,7 @@ namespace SteelsCAM.CadCam.Command
             {
                 if (canvas.PresentCopyArrayInput is { } present)
                 {
-                    await present(options).ConfigureAwait(false);
+                    await present(options).ConfigureAwait(true);
                 }
                 else
                 {
@@ -154,7 +155,7 @@ namespace SteelsCAM.CadCam.Command
             copyAsArrayByOptionCadInputParam_0.CenterPointX = point.X;
             copyAsArrayByOptionCadInputParam_0.CenterPointY = point.Y;
             options.UpdatePickedCenter();
-            _ = ShowOptions();
+            OptionsCompletion = ShowOptions();
         }
 
         private void Method2()

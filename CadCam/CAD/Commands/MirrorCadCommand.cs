@@ -41,25 +41,32 @@ namespace SteelsCAM.CadCam.Command
 
         public override void Execute(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
         {
-            if (!confirming && CanExecute())
+            _ = ExecuteAsync(mousePoint, commandSenderType);
+        }
+
+        internal Task ExecuteAsync(UnitPoint mousePoint, CommandEnums.CommandSenderType commandSenderType)
+        {
+            if (confirming || !CanExecute())
             {
-                MousePoint = mousePoint;
-                switch (commandSenderType)
-                {
-                    case CommandEnums.CommandSenderType.MouseDown:
-                        _ = SelectAxisPointAsync();
-                        break;
-                    case CommandEnums.CommandSenderType.MouseMove:
-                        Method2();
-                        break;
-                    case CommandEnums.CommandSenderType.MouseUp:
-                    case CommandEnums.CommandSenderType.MouseDownRight:
-                        break;
-                    case CommandEnums.CommandSenderType.None:
-                    default:
-                        break;
-                }
+                return Task.CompletedTask;
             }
+
+            MousePoint = mousePoint;
+            switch (commandSenderType)
+            {
+                case CommandEnums.CommandSenderType.MouseDown:
+                    return SelectAxisPointAsync();
+                case CommandEnums.CommandSenderType.MouseMove:
+                    Method2();
+                    break;
+                case CommandEnums.CommandSenderType.MouseUp:
+                case CommandEnums.CommandSenderType.MouseDownRight:
+                case CommandEnums.CommandSenderType.None:
+                default:
+                    break;
+            }
+
+            return Task.CompletedTask;
         }
 
         public override void Cancel()
@@ -255,7 +262,7 @@ namespace SteelsCAM.CadCam.Command
             try
             {
                 answer = await CurrentCanvas.ShowCommandDialog(CommonFunction.GetUIMessage("DO_YOU_WANT_TO_KEEP_ORIGINAL_SHAPES"),
-                    CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question).ConfigureAwait(false);
+                    CommonFunction.GetUIMessage("MIRROR"), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question).ConfigureAwait(true);
             }
             finally
             {

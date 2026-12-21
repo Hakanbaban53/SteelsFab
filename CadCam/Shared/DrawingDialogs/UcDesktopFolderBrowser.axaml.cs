@@ -15,38 +15,37 @@ using SteelsCAM.Appearance;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Command;
 using SteelsCAM.Localization;
+using SteelsCAM.Data;
 using MessageBoxButtons = SteelsCAM.CadCam.CommonEnums.MessageBoxButtons;
 using MessageBoxIcon = SteelsCAM.CadCam.CommonEnums.MessageBoxIcon;
 using MessageBoxResult = SteelsCAM.CadCam.CommonEnums.MessageBoxResult;
-using SteelsCAM.Data;
 
 namespace SteelsCAM.CadCam.DrawingDialogs
 {
-    public partial class UcDesktopFolderBrowser : UserControl, IDisposable
+    public sealed partial class UcDesktopFolderBrowser : UserControl, IDisposable
     {
         private static readonly object FolderPlaceholderTag = new();
         private static readonly StringComparison PathComparison = OperatingSystem.IsWindows()
             ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
 
-        public delegate void delSelectedItemChanged();
         public delegate void DelegateOnFileExplorerSelectionChanged();
 
-        private TreeViewItem drives;
-        private CancellationTokenSource? previewCancellation;
+        private TreeViewItem? drives;
+        private Action? cancelPreview;
         private List<IDrawObject>? drawingObjects;
         private List<IDrawObject>? previewShapes;
         private SheetInfo? previewSheet;
         private string? previewFile;
-        private string selectedDocument;
+        private string? selectedDocument;
         private bool mIsZoomIn;
         private bool selectingFolder;
 
-        public delSelectedItemChanged? SelectedItemChanged;
+        public event EventHandler? SelectedItemChanged;
         public event DelegateOnFileExplorerSelectionChanged? OnFileExplorerSelectionChanged;
         internal event Action? CancelRequested;
         internal Func<string, bool>? OpenPath { get; set; }
 
-        public string SelectedImagePath { get; private set; }
+        public string SelectedImagePath { get; private set; } = string.Empty;
         public UcFileExplorer FileExplorer => wpfFileExplorer;
         public bool ShowFileExplorer { get; set; } = true;
         public bool ShowPreview { get; set; } = true;
@@ -62,9 +61,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             DialogHelper.ApplyLocalizedResources(this, "ucdesktopfolderbrowser");
             RefreshTheme(this, EventArgs.Empty);
             SetDefaultDirectory();
-            MainTreeView.SelectionChanged += foldersItem_SelectedItemChanged;
+            MainTreeView.SelectionChanged += FolderSelectionChanged;
             MainTreeView.TextInput += MainTreeView_TextInput;
-            wpfFileExplorer.OnSelectionChanged += wpfFileExplorer_OnSelectionChanged;
+            wpfFileExplorer.OnSelectionChanged += FileSelectionChanged;
             AddHandler(KeyDownEvent, HandleDialogKeys, RoutingStrategies.Tunnel);
             Unloaded += (_, _) => AppTheme.Changed -= RefreshTheme;
         }
@@ -147,7 +146,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private static string FolderText(string key)
         {
-            return LocalizedText.Get("Wpf.ucdesktopfolderbrowser." + key);
+            return LocalizedText.Get("Wpf.ucdesktopfolderbrowser." + key) ?? string.Empty;
         }
 
         private void SetDefaultDirectory()
@@ -166,13 +165,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             desktop.IsExpanded = true;
-            if (SelectedImagePath == null)
+            if (SelectedImagePath.Length == 0)
             {
                 SetSelectedDirectory(desktopPath);
             }
         }
 
-        private TreeViewItem CreateFolderNode(string label, string path, string icon = "folder")
+        private TreeViewItem CreateFolderNode(string? label, string? path, string icon = "folder")
         {
             StackPanel header = new() { Orientation = Orientation.Horizontal, Spacing = 5 };
             AvaloniaCommandIcon image = new() { IconName = icon, Width = 16, Height = 16 };
@@ -193,9 +192,9 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         private void FolderExpanded(object? sender, RoutedEventArgs e)
         {
-            if (ReferenceEquals(e.Source, sender))
+            if (sender is TreeViewItem node && ReferenceEquals(e.Source, node))
             {
-                ExpandFolder((TreeViewItem?)sender);
+                ExpandFolder(node);
             }
         }
 
@@ -235,7 +234,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        private void foldersItem_SelectedItemChanged(object? sender, SelectionChangedEventArgs e)
+        private void FolderSelectionChanged(object? sender, SelectionChangedEventArgs e)
         {
             if (!selectingFolder && MainTreeView.SelectedItem is TreeViewItem { Tag: string path } && Directory.Exists(path))
             {
@@ -246,6 +245,11 @@ namespace SteelsCAM.CadCam.DrawingDialogs
         private void ExpandFolderOnTextChanged(string path)
         {
             string? root = Path.GetPathRoot(path);
+            if (drives == null || string.IsNullOrEmpty(root))
+            {
+                return;
+            }
+
             TreeViewItem? node = FindChildByPath(drives, root);
             if (node == null)
             {
@@ -299,7 +303,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
 
             List<TreeViewItem> visibleNodes = [.. GetExpandedNodes(MainTreeView.Items.OfType<TreeViewItem>())];
-            int start = visibleNodes.IndexOf(MainTreeView.SelectedItem as TreeViewItem) + 1;
+            int start = MainTreeView.SelectedItem is TreeViewItem selected ? visibleNodes.IndexOf(selected) + 1 : 0;
             TreeViewItem? match = visibleNodes.Skip(start).Concat(visibleNodes.Take(start)).FirstOrDefault(node =>
                 Avalonia.Automation.AutomationProperties.GetName(node)?.StartsWith(e.Text, StringComparison.CurrentCultureIgnoreCase) == true);
             if (match != null)
@@ -334,14 +338,14 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             }
         }
 
-        public void txtPathInfo_KeyUp(object sender, KeyEventArgs e)
+        private void FolderPathKeyUp(object sender, KeyEventArgs e)
         {
             if (e.Key != Key.Enter || !txtPathInfo.IsKeyboardFocusWithin)
             {
                 return;
             }
 
-            if (OpenPath?.Invoke(txtPathInfo.Text?.Trim()) == true)
+            if (txtPathInfo.Text is { } entry && OpenPath?.Invoke(entry.Trim()) == true)
             {
                 e.Handled = true;
                 return;
@@ -362,7 +366,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
         public void SetFilePath()
         {
-            string? path = txtPathInfo.Text?.Trim();
+            string? path = txtPathInfo.Text?.Trim() ?? string.Empty;
             if (Directory.Exists(path))
             {
                 path = Path.GetFullPath(path);
@@ -383,13 +387,13 @@ namespace SteelsCAM.CadCam.DrawingDialogs
 
             if (changed)
             {
-                SelectedItemChanged?.Invoke();
+                SelectedItemChanged?.Invoke(this, EventArgs.Empty);
             }
         }
 
         internal bool TryGetCurrentDirectory(out string path)
         {
-            path = txtPathInfo.Text?.Trim();
+            path = txtPathInfo.Text?.Trim() ?? string.Empty;
             if (Directory.Exists(path))
             {
                 path = Path.GetFullPath(path);
@@ -495,7 +499,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             e.Handled = true;
         }
 
-        private void wpfFileExplorer_OnSelectionChanged()
+        private void FileSelectionChanged()
         {
             if (ShowPreview)
             {
@@ -523,14 +527,15 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             bool isNesting = CamSheetDocument.IsSheetPath(filePath) ||
                 (ShowLegacySheetPreview && extension.Equals(".cca", StringComparison.OrdinalIgnoreCase));
             btnEnlarge.IsVisible = !isNesting;
-            if (!isImage && !isNesting && extension.ToLowerInvariant() is not (".dxf" or ".mpg" or ".nc" or ".cca")
+            if (!isImage && !isNesting && extension.ToUpperInvariant() is not (".DXF" or ".MPG" or ".NC" or ".CCA")
                 && !string.Equals(extension, CommonResources.Properties.LegacyDrawingText.PipeFileExtension, StringComparison.OrdinalIgnoreCase))
             {
                 return;
             }
 
-            CancellationTokenSource source = new();
-            previewCancellation = source;
+            using CancellationTokenSource source = new();
+            Action cancel = source.Cancel;
+            cancelPreview = cancel;
             CancellationToken token = source.Token;
             busyIndicator.IsVisible = true;
             previewContent.IsVisible = false;
@@ -543,7 +548,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                 }
                 else if (isNesting)
                 {
-                    SheetInfo sheet = await Task.Run(() => SheetHelper.LoadSheet(filePath), token).ConfigureAwait(false);
+                    SheetInfo sheet = await Task.Run(() => SheetHelper.LoadSheet(filePath), token).ConfigureAwait(true);
                     if (token.IsCancellationRequested)
                     {
                         return;
@@ -569,7 +574,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
                             };
                         }
                         finally { culture.ResetCulture(); }
-                    }, token).ConfigureAwait(false);
+                    }, token).ConfigureAwait(true);
                     if (token.IsCancellationRequested)
                     {
                         return;
@@ -585,20 +590,19 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             catch (OperationCanceledException) when (token.IsCancellationRequested)
             {
             }
-            catch (Exception error)
+            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or FormatException or ArgumentException or NotSupportedException or InvalidOperationException or NotImplementedException or ProtoBuf.ProtoException)
             {
                 ExceptionHelper.LogError(error);
             }
             finally
             {
-                if (ReferenceEquals(source, previewCancellation))
+                if (ReferenceEquals(cancel, cancelPreview))
                 {
-                    previewCancellation = null;
+                    cancelPreview = null;
                     busyIndicator.IsVisible = false;
                     previewContent.IsVisible = true;
                     RenderDrawingPreview();
                 }
-                source.Dispose();
             }
         }
 
@@ -626,7 +630,7 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             RenderDrawingPreview();
         }
 
-        private void UpdateBitmap(Bitmap bitmap)
+        private void UpdateBitmap(Bitmap? bitmap)
         {
             Bitmap? previous = imgPreview.Source as Bitmap;
             imgPreview.Source = bitmap;
@@ -640,16 +644,16 @@ namespace SteelsCAM.CadCam.DrawingDialogs
             PreviewCompletion = SetImagePreview(selectedDocument ?? wpfFileExplorer.SelectedFilePath, mIsZoomIn);
         }
 
-        public List<IDrawObject> GetDrawingObjects(string selectedFile)
+        public IReadOnlyList<IDrawObject>? GetDrawingObjects(string selectedFile)
         {
             return string.Equals(selectedFile, previewFile, PathComparison) ? previewShapes : null;
         }
 
         public void CancelTask()
         {
-            CancellationTokenSource? source = previewCancellation;
-            previewCancellation = null;
-            source?.Cancel();
+            Action? cancel = cancelPreview;
+            cancelPreview = null;
+            cancel?.Invoke();
             busyIndicator.IsVisible = false;
             previewContent.IsVisible = true;
         }

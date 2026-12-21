@@ -22,7 +22,7 @@ namespace SteelsCAM.CadCam.Command
 {
     public class OpenFileCommand : BaseCommand
     {
-        private string importedDxfSize;
+        private string? importedDxfSize;
 
         public enum eFileType
         {
@@ -84,7 +84,7 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        private readonly CommonEnums.FileExtension[] fileExtension_0;
+        private readonly CommonEnums.FileExtension[]? fileExtension_0;
 
         private EventHandler<EssiImportEventArgs>? eventHandler_0;
 
@@ -94,13 +94,7 @@ namespace SteelsCAM.CadCam.Command
         [CompilerGenerated]
         private RectangleF rectangleF_0;
 
-        [field: CompilerGenerated]
-        public List<string> ImportFiles
-        {
-            [CompilerGenerated]
-            get; [CompilerGenerated]
-            set;
-        }
+        private List<string> ImportFiles { get; set; } = [];
 
         public RectangleF BoundingRectangle
         {
@@ -246,7 +240,7 @@ namespace SteelsCAM.CadCam.Command
         {
             try
             {
-                if (await PrepareCadImportAsync(FileManager.SelectFile(fileExtension_0 ?? CadFileTypes())).ConfigureAwait(false))
+                if (await PrepareCadImportAsync(FileManager.SelectFile(fileExtension_0 ?? CadFileTypes())).ConfigureAwait(true))
                 {
                     return;
                 }
@@ -256,7 +250,7 @@ namespace SteelsCAM.CadCam.Command
                 if (CurrentCanvas.CurrentCommand == this)
                 {
                     await CurrentCanvas.ShowCommandMessage(error.Message, CommonFunction.GetUIMessage("DXF_FILE_IMPORT"),
-                        CommonEnums.MessageBoxIcon.Error).ConfigureAwait(false);
+                        CommonEnums.MessageBoxIcon.Error).ConfigureAwait(true);
                 }
             }
             if (CurrentCanvas.CurrentCommand == this)
@@ -265,16 +259,21 @@ namespace SteelsCAM.CadCam.Command
             }
         }
 
-        internal async Task<bool> PrepareCadImportAsync(string file)
+        internal async Task<bool> PrepareCadImportAsync(string? file)
         {
+            if (!Dispatcher.UIThread.CheckAccess())
+            {
+                return await Dispatcher.UIThread.InvokeAsync(() => PrepareCadImportAsync(file)).ConfigureAwait(false);
+            }
+
             if (file == null || CurrentCanvas.CancellationToken.CanBeCanceled || CurrentCanvas.DirectXCanvas?.ProgressOverlay.IsBusy == true)
             {
                 return false;
             }
 
             IModel model = CurrentCanvas.DataModel;
-            IUndoRedoBase undo = model.UndoRedoBuffer.GetLastUndoCommand();
-            IUndoRedoBase redo = model.UndoRedoBuffer.GetLastRedoCommand();
+            IUndoRedoBase? undo = model.UndoRedoBuffer.GetLastUndoCommand();
+            IUndoRedoBase? redo = model.UndoRedoBuffer.GetLastRedoCommand();
             string originalPath = CurrentCanvas.FileName;
             ICommand command = CurrentCanvas.CurrentCommand;
             List<IDrawObject>? drawing = null;
@@ -292,8 +291,8 @@ namespace SteelsCAM.CadCam.Command
                 try
                 {
                     drawing = dxf != null
-                        ? await OpenDxfForPlacementAsync(file, dxf).ConfigureAwait(false)
-                        : await Task.Run(() => importer.Open(file)).ConfigureAwait(false);
+                        ? await OpenDxfForPlacementAsync(file, dxf).ConfigureAwait(true)
+                        : await Task.Run(() => importer.Open(file)).ConfigureAwait(true);
                 }
                 catch (OperationCanceledException)
                 {
@@ -365,7 +364,7 @@ namespace SteelsCAM.CadCam.Command
                         }
 
                         return choice;
-                    }).GetAwaiter().GetResult()), cancellation.Token).ConfigureAwait(false);
+                    }).GetAwaiter().GetResult()), cancellation.Token).ConfigureAwait(true);
                 cancellation.Token.ThrowIfCancellationRequested();
                 return drawing;
             }
@@ -418,9 +417,9 @@ namespace SteelsCAM.CadCam.Command
             {
                 CommonEnums.MessageBoxResult.Yes => DrawingUnits.Millimeters,
                 CommonEnums.MessageBoxResult.No => DrawingUnits.Inches,
-                CommonEnums.MessageBoxResult.None => throw new NotImplementedException(),
-                CommonEnums.MessageBoxResult.Ok => throw new NotImplementedException(),
-                CommonEnums.MessageBoxResult.Cancel => throw new NotImplementedException(),
+                CommonEnums.MessageBoxResult.None => null,
+                CommonEnums.MessageBoxResult.Ok => null,
+                CommonEnums.MessageBoxResult.Cancel => null,
                 _ => null
             };
         }
@@ -451,7 +450,7 @@ namespace SteelsCAM.CadCam.Command
 
         private void Method5()
         {
-            if (CurrentCanvas is CamCanvas)
+            if (CurrentCanvas is not CadCanvas canvas)
             {
                 return;
             }
@@ -462,7 +461,7 @@ namespace SteelsCAM.CadCam.Command
             }
             if (Class1276.Smethod1(text))
             {
-                (CurrentCanvas as CadCanvas).AddCadImage(text,
+                canvas.AddCadImage(text,
                     new RectangleF(MousePoint.X, MousePoint.Y, BoundingRectangle.Width, BoundingRectangle.Height));
             }
             else

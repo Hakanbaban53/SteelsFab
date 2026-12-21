@@ -22,14 +22,6 @@ namespace SteelsCAM.CadCam
         private class Class1239
         {
             [field: CompilerGenerated]
-            public bool Boolean_0
-            {
-                [CompilerGenerated]
-                get; [CompilerGenerated]
-                set;
-            }
-
-            [field: CompilerGenerated]
             public Enum12 Enum12_0
             {
                 [CompilerGenerated]
@@ -54,7 +46,7 @@ namespace SteelsCAM.CadCam
             }
 
             [field: CompilerGenerated]
-            public QuadrantDrawingObject QuadrantDrawingObject_0
+            public required QuadrantDrawingObject QuadrantDrawingObject_0
             {
                 [CompilerGenerated]
                 get; [CompilerGenerated]
@@ -94,12 +86,7 @@ namespace SteelsCAM.CadCam
                 [CompilerGenerated]
                 get; [CompilerGenerated]
                 set;
-            }
-
-            public Class1240()
-            {
-                Enum11_0 = 0;
-            }
+            } = [];
         }
 
         private Dictionary<string, IDrawObject>? dictionary_0;
@@ -266,8 +253,8 @@ namespace SteelsCAM.CadCam
                         list2.Add(quadrantDrawingObject);
                     }
                     List<QuadrantDrawingObject> sharedQuadrantDrawingObjects = QuadrantMatrixHelper.GetSharedQuadrantDrawingObjects(quadrant_0, quadrantDrawingObject, dictionary);
-                    Class1239 @class = Method7(double_1, quadrantDrawingObject, list, sharedQuadrantDrawingObjects);
-                    if (@class.Boolean_0)
+                    Class1239? @class = Method7(double_1, quadrantDrawingObject, list, sharedQuadrantDrawingObjects);
+                    if (@class != null)
                     {
                         @class.QuadrantDrawingObject_0.CloseShapeData.IsLeftOverObject = true;
                         list2.Add(@class.QuadrantDrawingObject_0);
@@ -438,114 +425,83 @@ namespace SteelsCAM.CadCam
             return false;
         }
 
-        private static Class1240 Method6(double double_1, List<QuadrantDrawingObject> list_1, List<List<QuadrantDrawingObject>> list_2)
+        private static Class1240 Method6(double tolerance, List<QuadrantDrawingObject> chain, List<List<QuadrantDrawingObject>> candidates)
         {
-            Class1240 class1240_0 = new();
-            QuadrantDrawingObject quadrantDrawingObject_0 = list_1.First();
-            QuadrantDrawingObject quadrantDrawingObject_1 = list_1.Last();
-            Class1240[] class1240_1 = new Class1240[list_2.Count];
-            _ = Parallel.For(0, list_2.Count, (int_0, parallelLoopState_0) =>
+            QuadrantDrawingObject first = chain[0];
+            QuadrantDrawingObject last = chain[^1];
+            Class1240?[] matches = new Class1240?[candidates.Count];
+            ParallelLoopResult search = Parallel.For(0, candidates.Count, (index, loop) =>
             {
-                List<QuadrantDrawingObject> list = list_2[int_0];
-                QuadrantDrawingObject quadrantDrawingObject = list.First();
-                QuadrantDrawingObject quadrantDrawingObject2 = list.Last();
-                bool flag;
-                Enum11 @enum = (flag = ReferenceEquals(quadrantDrawingObject, quadrantDrawingObject2)) ? Method17(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject) : Method18(quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2);
-                if (@enum != 0)
+                List<QuadrantDrawingObject> candidate = candidates[index];
+                QuadrantDrawingObject candidateFirst = candidate[0];
+                QuadrantDrawingObject candidateLast = candidate[^1];
+                bool single = ReferenceEquals(candidateFirst, candidateLast);
+                Enum11 exact = single
+                    ? Method17(first, last, candidateFirst)
+                    : Method18(first, last, candidateFirst, candidateLast);
+                if (exact != 0)
                 {
-                    class1240_0.Index = int_0;
-                    class1240_0.Enum11_0 = @enum;
-                    class1240_0.List_0 = list;
-                    parallelLoopState_0.Stop();
+                    matches[index] = new Class1240 { Index = index, Enum11_0 = exact, List_0 = candidate };
+                    loop.Break();
+                    return;
                 }
-                class1240_1[int_0] = flag ? Method19(int_0, double_1, quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, list) : Method20(int_0, double_1, quadrantDrawingObject_0, quadrantDrawingObject_1, quadrantDrawingObject, quadrantDrawingObject2, list);
+
+                matches[index] = single
+                    ? Method19(index, tolerance, first, last, candidateFirst, candidate)
+                    : Method20(index, tolerance, first, last, candidateFirst, candidateLast, candidate);
             });
-            if (class1240_0.Enum11_0 == 0)
-            {
-                Class1240 @class = Method11(class1240_1);
-                if (@class != null)
-                {
-                    class1240_0 = @class;
-                }
-            }
-            return class1240_0;
+            return search.LowestBreakIteration is long exactIndex && matches[exactIndex] is { } exactMatch
+                ? exactMatch : Method11(matches) ?? new Class1240();
         }
 
-        private static Class1239 Method7(double double_1, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1, List<QuadrantDrawingObject> list_2)
+        private static Class1239? Method7(double tolerance, QuadrantDrawingObject edge, List<QuadrantDrawingObject> withinQuadrant, List<QuadrantDrawingObject> adjacentQuadrants)
         {
-            Class1239 result = new();
-            if (list_1.IsNullOrEmpty() && list_2.IsNullOrEmpty())
+            Class1239? exact = Method8(0, edge, withinQuadrant)
+                ?? Method8((Enum12)2, edge, adjacentQuadrants);
+            if (exact != null)
             {
-                return result;
+                return exact;
             }
-            Class1239[] class1239_ = new Class1239[list_1.Count];
-            Class1239[] class1239_2 = new Class1239[list_2.Count];
-            result = Method8(0, quadrantDrawingObject_0, list_1);
-            if (!result.Boolean_0)
-            {
-                result = Method8((Enum12)2, quadrantDrawingObject_0, list_2);
-                if (!result.Boolean_0)
-                {
-                    Method9(double_1, quadrantDrawingObject_0, list_1, class1239_);
-                    Method9(double_1, quadrantDrawingObject_0, list_2, class1239_2);
-                    Class1239 @class = Method10(0, class1239_);
-                    Class1239 class2 = Method10((Enum12)2, class1239_2);
-                    if (@class == null)
-                    {
-                        if (class2 == null)
-                        {
-                            return result;
-                        }
-                        result = class2;
-                    }
-                    else
-                    {
-                        result = @class;
-                        if (class2 != null && result.Double_0 > class2.Double_0)
-                        {
-                            result = class2;
-                        }
-                    }
-                    result.Boolean_0 = true;
-                }
-            }
-            return result;
+
+            Class1239? local = Method10(0, Method9(tolerance, edge, withinQuadrant));
+            Class1239? adjacent = Method10((Enum12)2, Method9(tolerance, edge, adjacentQuadrants));
+            return local == null || (adjacent != null && adjacent.Double_0 < local.Double_0)
+                ? adjacent : local;
         }
 
-        private static Class1239 Method8(Enum12 enum12_0, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1)
+        private static Class1239? Method8(Enum12 source, QuadrantDrawingObject edge, List<QuadrantDrawingObject> candidates)
         {
-            Class1239 class1239_0 = new();
-            _ = Parallel.For(0, list_1.Count, (int_0, parallelLoopState_0) =>
+            ParallelLoopResult search = Parallel.For(0, candidates.Count, (index, loop) =>
             {
-                QuadrantDrawingObject quadrantDrawingObject = list_1[int_0];
-                if (method_12(quadrantDrawingObject) && Method15(quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject.CloseShapeData.StartPointEndPointPair))
+                QuadrantDrawingObject candidate = candidates[index];
+                if (CanJoinChain(candidate) && Method15(edge.CloseShapeData.StartPointEndPointPair, candidate.CloseShapeData.StartPointEndPointPair))
                 {
-                    class1239_0.Index = int_0;
-                    class1239_0.Boolean_0 = true;
-                    class1239_0.Enum12_0 = enum12_0;
-                    class1239_0.QuadrantDrawingObject_0 = quadrantDrawingObject;
-                    parallelLoopState_0.Stop();
+                    loop.Break();
                 }
             });
-            return class1239_0;
+            return search.LowestBreakIteration is long firstMatch
+                ? new Class1239 { Index = (int)firstMatch, Enum12_0 = source, QuadrantDrawingObject_0 = candidates[(int)firstMatch] }
+                : null;
         }
 
-        private static void Method9(double double_1, QuadrantDrawingObject quadrantDrawingObject_0, List<QuadrantDrawingObject> list_1, Class1239[] class1239_0)
+        private static Class1239?[] Method9(double tolerance, QuadrantDrawingObject edge, List<QuadrantDrawingObject> candidates)
         {
-            _ = Parallel.For(0, list_1.Count, (int_0, parallelLoopState_0) =>
+            Class1239?[] matches = new Class1239?[candidates.Count];
+            _ = Parallel.For(0, candidates.Count, index =>
             {
-                QuadrantDrawingObject quadrantDrawingObject_1 = list_1[int_0];
-                if (method_12(quadrantDrawingObject_1))
+                QuadrantDrawingObject candidate = candidates[index];
+                if (CanJoinChain(candidate))
                 {
-                    class1239_0[int_0] = Method16(int_0, double_1, quadrantDrawingObject_0.CloseShapeData.StartPointEndPointPair, quadrantDrawingObject_1);
+                    matches[index] = Method16(index, tolerance, edge.CloseShapeData.StartPointEndPointPair, candidate);
                 }
             });
+            return matches;
         }
 
-        private static Class1239 Method10(Enum12 enum12_0, Class1239[] class1239_0)
+        private static Class1239? Method10(Enum12 enum12_0, Class1239?[] class1239_0)
         {
             Class1239? @class = null;
-            foreach (Class1239 class2 in class1239_0)
+            foreach (Class1239? class2 in class1239_0)
             {
                 if (class2 != null)
                 {
@@ -566,10 +522,10 @@ namespace SteelsCAM.CadCam
             return @class;
         }
 
-        private static Class1240 Method11(Class1240[] class1240_0)
+        private static Class1240? Method11(Class1240?[] class1240_0)
         {
             Class1240? @class = null;
-            foreach (Class1240 class2 in class1240_0)
+            foreach (Class1240? class2 in class1240_0)
             {
                 if (class2 != null && class2.Enum11_0 != 0)
                 {
@@ -586,7 +542,7 @@ namespace SteelsCAM.CadCam
             return @class;
         }
 
-        private static bool method_12(QuadrantDrawingObject quadrantDrawingObject_0)
+        private static bool CanJoinChain(QuadrantDrawingObject quadrantDrawingObject_0)
         {
             return !quadrantDrawingObject_0.CloseShapeData.IsLeftOverObject && !quadrantDrawingObject_0.CloseShapeData.IsAlreadyCloseShape;
         }

@@ -1,7 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using SteelsCAM.CadCam.ShapeHelpers;
 using SteelsCAM.CadCam.Canvases;
+using SteelsCAM.CadCam.ShapeHelpers;
 
 namespace SteelsCAM.CadCam.CAM.Lead
 {
@@ -14,7 +15,43 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static SelectedLeadPoint? GetLeadPoint(CamCanvas? wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint0)
         {
-            return wpfcamCanvas0 is not null && Smethod1(toolPath0) ? Smethod2(wpfcamCanvas0, toolPath0, unitPoint0) : null;
+            ArgumentNullException.ThrowIfNull(toolPath0);
+            if (wpfcamCanvas0 == null || toolPath0.Count < 2)
+            {
+                return null;
+            }
+
+            foreach (LeadPoint lead in toolPath0)
+            {
+                if (lead is not { LeadInObject: not null, LeadOutObject: not null })
+                {
+                    continue;
+                }
+
+                SelectedLeadPoint? selection;
+                if (GetChildren(lead) is { } children)
+                {
+                    selection = FindChildLeadGeometry(wpfcamCanvas0, toolPath0, lead, children, unitPoint0);
+                }
+                else if (lead is MarkingShapeLeadPoint)
+                {
+                    selection = HitsDrawing(lead, wpfcamCanvas0, unitPoint0)
+                        ? CreateSelection(toolPath0, lead, leadOut: false) : null;
+                }
+                else
+                {
+                    bool hitLeadIn = HitsPiercingHole(lead, unitPoint0) || lead.LeadInObject.PointInObject(wpfcamCanvas0, unitPoint0);
+                    selection = hitLeadIn || lead.LeadOutObject.PointInObject(wpfcamCanvas0, unitPoint0)
+                        ? CreateSelection(toolPath0, lead, leadOut: !hitLeadIn) : null;
+                }
+
+                if (selection != null)
+                {
+                    return selection;
+                }
+            }
+
+            return null;
         }
 
         public static SelectedLeadPoint? GetLeadPointBasedOnLeadDrawingObjects(CamCanvas? wpfcamCanvas0, UnitPoint unitPoint0)
@@ -24,7 +61,9 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static SelectedLeadPoint? GetLeadPointBasedOnLeadDrawingObjects(CamCanvas? wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint0)
         {
-            return wpfcamCanvas0 is not null && Smethod1(toolPath0) ? Smethod3(wpfcamCanvas0, toolPath0, unitPoint0) : null;
+            ArgumentNullException.ThrowIfNull(toolPath0);
+            return wpfcamCanvas0 != null && toolPath0.Count >= 2
+                ? FindDrawingGeometry(wpfcamCanvas0, toolPath0, unitPoint0, skipOrigin: true) : null;
         }
 
         public static SelectedLeadPoint? GetLeadPointBasedOnPiercingHole(CamCanvas? wpfcamCanvas0, UnitPoint unitPoint0)
@@ -34,1054 +73,302 @@ namespace SteelsCAM.CadCam.CAM.Lead
 
         public static SelectedLeadPoint? GetLeadPointBasedOnPiercingHole(CamCanvas? wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint0)
         {
-            return wpfcamCanvas0 is not null && Smethod1(toolPath0) ? Smethod4(wpfcamCanvas0, toolPath0, unitPoint0) : null;
-        }
-
-        internal static ShapeFinder.Class2133? smethod_0(SelectedLeadPoint? selectedLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            if (selectedLeadPoint_0 == null)
+            ArgumentNullException.ThrowIfNull(toolPath0);
+            if (wpfcamCanvas0 == null || toolPath0.Count < 2)
             {
                 return null;
             }
-            double double_ = 0.0;
-            IDrawObject? idrawObject_ = null;
-            CAMShapeTool camShape = selectedLeadPoint_0.LeadPoint.CamShape;
-            BevelCuttingType bevelCuttingType_ = BevelCuttingType.Side;
-            IDrawObject? drawObject;
-            if (selectedLeadPoint_0.LeadPoint is BevelCloseShapeLeadPoint)
+
+            foreach (LeadPoint lead in toolPath0)
             {
-                bevelCuttingType_ = selectedLeadPoint_0.Type;
-                drawObject = selectedLeadPoint_0.LeadPoint.OriginalDrawObject;
-                idrawObject_ = (selectedLeadPoint_0.LeadPoint as BevelCloseShapeLeadPoint).OriginalSideCloseShape;
+                if (lead is null or OriginLeadPoint)
+                {
+                    continue;
+                }
+
+                if (GetChildren(lead) is { } children)
+                {
+                    for (int index = 0; index < children.Count; index++)
+                    {
+                        if (HitsPiercingHole(children[index], unitPoint0)
+                            && CreateSelection(toolPath0, lead, leadOut: false, index) is { } selection)
+                        {
+                            return selection;
+                        }
+                    }
+                }
+                else if (HitsPiercingHole(lead, unitPoint0))
+                {
+                    return CreateSelection(toolPath0, lead, leadOut: false);
+                }
             }
-            else if (selectedLeadPoint_0.LeadPoint is LastCutCloseShapeLeadPoint)
+
+            return null;
+        }
+
+        internal static ShapeFinder.Class2133? GetSelectedContour(SelectedLeadPoint? selection, UnitPoint point)
+        {
+            if (selection?.LeadPoint is not { OriginalDrawObject: CloseShapeTool contour, CamShape: { } part } lead)
             {
-                bevelCuttingType_ = selectedLeadPoint_0.ChildLeadPoint.Type;
-                CloseShapeTool? closeShapeTool = selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool;
-                if (selectedLeadPoint_0.ChildLeadPoint.Type == BevelCuttingType.Top)
-                {
-                    drawObject = closeShapeTool.TopBevelCloseShape;
-                    drawObject ??= closeShapeTool;
-                }
-                else if (selectedLeadPoint_0.ChildLeadPoint.Type == BevelCuttingType.Bottom)
-                {
-                    drawObject = closeShapeTool.BottomBevelCloseShape;
-                    drawObject ??= closeShapeTool;
-                }
-                else
-                {
-                    drawObject = closeShapeTool;
-                }
-                idrawObject_ = (selectedLeadPoint_0.LeadPoint as LastCutCloseShapeLeadPoint).OriginalSideCloseShape;
+                return null;
             }
-            else
+
+            IDrawObject geometry = contour;
+            IDrawObject? sideContour = null;
+            BevelCuttingType type = BevelCuttingType.Side;
+            if (lead is BevelCloseShapeLeadPoint bevel)
             {
-                drawObject = selectedLeadPoint_0.LeadPoint.OriginalDrawObject;
+                type = selection.Type;
+                sideContour = bevel.OriginalSideCloseShape;
             }
-            bool bool_ = !(selectedLeadPoint_0.LeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape;
-            return new ShapeFinder.Class2133(drawObject, unitPoint_0, camShape, double_, bool_, bevelCuttingType_, idrawObject_);
+            else if (lead is LastCutCloseShapeLeadPoint lastCut && selection.ChildLeadPoint is { } child)
+            {
+                type = child.Type;
+                geometry = type switch
+                {
+                    BevelCuttingType.Top => contour.TopBevelCloseShape ?? contour,
+                    BevelCuttingType.Bottom => contour.BottomBevelCloseShape ?? contour,
+                    BevelCuttingType.Side => contour,
+                    _ => contour
+                };
+                sideContour = lastCut.OriginalSideCloseShape;
+            }
+
+            return new ShapeFinder.Class2133(geometry, point, part, 0, !contour.IsOuterShape, type, sideContour);
         }
 
         public static SelectedLeadPoint? ConvertLeadPointToSelectedLeadPoint(SelectedLeadPoint? selectedLeadPoint0, LeadPoint leadPoint0, ToolPath toolPath0, CamCanvas wpfcamCanvas0)
         {
+            ArgumentNullException.ThrowIfNull(leadPoint0);
+            ArgumentNullException.ThrowIfNull(toolPath0);
             if (selectedLeadPoint0 == null)
             {
                 return null;
             }
-            if (selectedLeadPoint0.OriginalLeadPoint is BevelCloseShapeLeadPoint && leadPoint0 is BevelCloseShapeLeadPoint)
+
+            if (GetChildren(leadPoint0) is not { } children
+                || !MatchesParentType(selectedLeadPoint0.OriginalLeadPoint, leadPoint0))
             {
-                BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = leadPoint0 as BevelCloseShapeLeadPoint;
-                bool flag = Smethod30(bevelCloseShapeLeadPoint);
-                bool flag2 = Smethod30(selectedLeadPoint0.LeadPoint as BevelCloseShapeLeadPoint);
-                if (flag && !flag2)
+                return CreateSelection(toolPath0, leadPoint0, selectedLeadPoint0.IsLeadOutSelected);
+            }
+
+            if (selectedLeadPoint0.ChildLeadPoint is not { } edited)
+            {
+                return null;
+            }
+
+            bool matchBevelEdge = leadPoint0 is BevelCloseShapeLeadPoint bevel && HasSeparateBevelEdges(bevel);
+            if (leadPoint0 is BevelCloseShapeLeadPoint
+                && (selectedLeadPoint0.LeadPoint is not BevelCloseShapeLeadPoint sourceBevel
+                    || matchBevelEdge != HasSeparateBevelEdges(sourceBevel)))
+            {
+                return null;
+            }
+
+            for (int index = 0; index < children.Count; index++)
+            {
+                if (children[index] is not { } candidate)
                 {
-                    return null;
+                    continue;
                 }
-                if (!flag && flag2)
+
+                bool matches = leadPoint0 switch
                 {
-                    return null;
-                }
-                if (flag && flag2)
+                    BevelCloseShapeLeadPoint => !matchBevelEdge || LeadHelper.Smethod84(edited, candidate),
+                    LastCutCloseShapeLeadPoint => edited is LastCutEdgeLeadPoint oldEdge && candidate is LastCutEdgeLeadPoint newEdge
+                        && oldEdge.Type == newEdge.Type && oldEdge.HasLastCut == newEdge.HasLastCut,
+                    AutoOrderedCommonCutCloseShapeLeadPoint { IsSliceCut: true } => ShapeHelper.Smethod95(
+                        edited.OriginalDrawObject as CloseShapeTool, candidate.OriginalDrawObject as CloseShapeTool),
+                    AutoOrderedCommonCutCloseShapeLeadPoint => LeadHelper.Smethod84(edited, candidate),
+                    _ => MatchesSegment(selectedLeadPoint0, leadPoint0, edited, candidate, wpfcamCanvas0)
+                };
+                if (matches)
                 {
-                    flag = true;
-                }
-                for (int i = 0; i < bevelCloseShapeLeadPoint.BevelLeadPoints.Count; i++)
-                {
-                    BevelLeadPoint bevelLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[i];
-                    if (!flag || LeadHelper.Smethod84(selectedLeadPoint0.ChildLeadPoint, bevelLeadPoint))
-                    {
-                        return !selectedLeadPoint0.IsLeadOutSelected
-                            ? Smethod12(toolPath0, bevelCloseShapeLeadPoint, bevelLeadPoint, i)
-                            : Smethod13(toolPath0, bevelCloseShapeLeadPoint, bevelLeadPoint, i);
-                    }
+                    return CreateSelection(toolPath0, leadPoint0, selectedLeadPoint0.IsLeadOutSelected, index);
                 }
             }
-            else if (selectedLeadPoint0.OriginalLeadPoint is LastCutCloseShapeLeadPoint && leadPoint0 is LastCutCloseShapeLeadPoint)
-            {
-                LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint = leadPoint0 as LastCutCloseShapeLeadPoint;
-                for (int j = 0; j < lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints.Count; j++)
-                {
-                    LastCutEdgeLeadPoint lastCutEdgeLeadPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[j];
-                    if (selectedLeadPoint0.ChildLeadPoint.Type == lastCutEdgeLeadPoint.Type && (selectedLeadPoint0.ChildLeadPoint as LastCutEdgeLeadPoint).HasLastCut == lastCutEdgeLeadPoint.HasLastCut)
-                    {
-                        return !selectedLeadPoint0.IsLeadOutSelected
-                            ? Smethod16(toolPath0, lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint, j)
-                            : Smethod17(toolPath0, lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint, j);
-                    }
-                }
-            }
-            else if (selectedLeadPoint0.OriginalLeadPoint is MicroJointCloseShapeLeadPoint && leadPoint0 is MicroJointCloseShapeLeadPoint)
-            {
-                MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint = leadPoint0 as MicroJointCloseShapeLeadPoint;
-                for (int k = 0; k < microJointCloseShapeLeadPoint.MicroJointLeadPoints.Count; k++)
-                {
-                    MicroJointLeadPoint microJointLeadPoint = microJointCloseShapeLeadPoint.MicroJointLeadPoints[k];
-                    if ((selectedLeadPoint0.ChildLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape)
-                    {
-                        if (!LeadHelper.Smethod85(selectedLeadPoint0.ChildLeadPoint, microJointLeadPoint, selectedLeadPoint0.OriginalChildLeadPoint.LeadInPoint, wpfcamCanvas0))
-                        {
-                            continue;
-                        }
-                    }
-                    else
-                    {
-                        CloseShapeTool? closeShapeTool_ = selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool;
-                        CloseShapeTool? closeShapeTool_2 = microJointCloseShapeLeadPoint.OriginalDrawObject as CloseShapeTool;
-                        if (!LeadHelper.Smethod86(microJointLeadPoint, closeShapeTool_, closeShapeTool_2, selectedLeadPoint0.OriginalChildLeadPoint.LeadInPoint, wpfcamCanvas0))
-                        {
-                            continue;
-                        }
-                    }
-                    return !selectedLeadPoint0.IsLeadOutSelected
-                        ? Smethod20(toolPath0, microJointCloseShapeLeadPoint, microJointLeadPoint, k)
-                        : Smethod21(toolPath0, microJointCloseShapeLeadPoint, microJointLeadPoint, k);
-                }
-            }
-            else if (selectedLeadPoint0.OriginalLeadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint && leadPoint0 is CutEdgeNotCutEdgeCloseShapeLeadPoint)
-            {
-                CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint = leadPoint0 as CutEdgeNotCutEdgeCloseShapeLeadPoint;
-                for (int l = 0; l < cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints.Count; l++)
-                {
-                    CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[l];
-                    if ((selectedLeadPoint0.ChildLeadPoint.OriginalDrawObject as CloseShapeTool).IsOuterShape)
-                    {
-                        if (!LeadHelper.Smethod85(selectedLeadPoint0.ChildLeadPoint, cutEdgeNotCutEdgeLeadPoint, selectedLeadPoint0.OriginalChildLeadPoint.LeadInPoint, wpfcamCanvas0))
-                        {
-                            continue;
-                        }
-                    }
-                    else
-                    {
-                        CloseShapeTool? closeShapeTool_3 = selectedLeadPoint0.OriginalLeadPoint.OriginalDrawObject as CloseShapeTool;
-                        CloseShapeTool? closeShapeTool_4 = cutEdgeNotCutEdgeCloseShapeLeadPoint.OriginalDrawObject as CloseShapeTool;
-                        if (!LeadHelper.Smethod86(cutEdgeNotCutEdgeLeadPoint, closeShapeTool_3, closeShapeTool_4, selectedLeadPoint0.OriginalChildLeadPoint.LeadInPoint, wpfcamCanvas0))
-                        {
-                            continue;
-                        }
-                    }
-                    return !selectedLeadPoint0.IsLeadOutSelected
-                        ? Smethod28(toolPath0, cutEdgeNotCutEdgeCloseShapeLeadPoint, cutEdgeNotCutEdgeLeadPoint, l)
-                        : Smethod29(toolPath0, cutEdgeNotCutEdgeCloseShapeLeadPoint, cutEdgeNotCutEdgeLeadPoint, l);
-                }
-            }
-            else
-            {
-                if (selectedLeadPoint0.OriginalLeadPoint is not AutoOrderedCommonCutCloseShapeLeadPoint || leadPoint0 is not AutoOrderedCommonCutCloseShapeLeadPoint)
-                {
-                    return !selectedLeadPoint0.IsLeadOutSelected ? Smethod8(toolPath0, leadPoint0) : Smethod9(toolPath0, leadPoint0);
-                }
-                AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint = leadPoint0 as AutoOrderedCommonCutCloseShapeLeadPoint;
-                for (int m = 0; m < autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints.Count; m++)
-                {
-                    AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[m];
-                    if (!autoOrderedCommonCutCloseShapeLeadPoint.IsSliceCut)
-                    {
-                        if (!LeadHelper.Smethod84(selectedLeadPoint0.ChildLeadPoint, autoOrderedCommonCutLeadPoint))
-                        {
-                            continue;
-                        }
-                    }
-                    else if (!ShapeHelper.Smethod95(selectedLeadPoint0.ChildLeadPoint.OriginalDrawObject as CloseShapeTool, autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool))
-                    {
-                        continue;
-                    }
-                    return !selectedLeadPoint0.IsLeadOutSelected
-                        ? Smethod24(toolPath0, autoOrderedCommonCutCloseShapeLeadPoint, autoOrderedCommonCutLeadPoint, m)
-                        : Smethod25(toolPath0, autoOrderedCommonCutCloseShapeLeadPoint, autoOrderedCommonCutLeadPoint, m);
-                }
-            }
+
             return null;
         }
 
-        private static bool Smethod1(ToolPath toolPath_0)
+        private static bool MatchesParentType(LeadPoint source, LeadPoint target)
         {
-            return toolPath_0.Count >= 2;
+            return (source, target) is (BevelCloseShapeLeadPoint, BevelCloseShapeLeadPoint)
+                or (LastCutCloseShapeLeadPoint, LastCutCloseShapeLeadPoint)
+                or (MicroJointCloseShapeLeadPoint, MicroJointCloseShapeLeadPoint)
+                or (CutEdgeNotCutEdgeCloseShapeLeadPoint, CutEdgeNotCutEdgeCloseShapeLeadPoint)
+                or (AutoOrderedCommonCutCloseShapeLeadPoint, AutoOrderedCommonCutCloseShapeLeadPoint);
         }
 
-        private static SelectedLeadPoint? Smethod2(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+        private static bool MatchesSegment(SelectedLeadPoint selection, LeadPoint target, LeadPoint editedChild, LeadPoint candidate, CamCanvas canvas)
         {
-            int num = 0;
-            SelectedLeadPoint? selectedLeadPoint7;
-            while (true)
-            {
-                if (num < toolPath_0.Count)
-                {
-                    LeadPoint leadPoint = toolPath_0[num];
-                    if (leadPoint.LeadInObject != null && leadPoint.LeadOutObject != null)
-                    {
-                        if (leadPoint is BevelCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint = Smethod10(wpfcamCanvas_0, toolPath_0, leadPoint as BevelCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint != null)
-                            {
-                                return selectedLeadPoint;
-                            }
-                        }
-                        else if (leadPoint is LastCutCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint2 = Smethod14(wpfcamCanvas_0, toolPath_0, leadPoint as LastCutCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint2 != null)
-                            {
-                                return selectedLeadPoint2;
-                            }
-                        }
-                        else if (leadPoint is MicroJointCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint3 = Smethod18(wpfcamCanvas_0, toolPath_0, leadPoint as MicroJointCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint3 != null)
-                            {
-                                return selectedLeadPoint3;
-                            }
-                        }
-                        else if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint4 = Smethod26(wpfcamCanvas_0, toolPath_0, leadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint4 != null)
-                            {
-                                return selectedLeadPoint4;
-                            }
-                        }
-                        else if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint5 = Smethod22(wpfcamCanvas_0, toolPath_0, leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint5 != null)
-                            {
-                                return selectedLeadPoint5;
-                            }
-                        }
-                        else if (leadPoint is not OpenShapeLeadPoint and MarkingShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint6 = Smethod7(wpfcamCanvas_0, toolPath_0, leadPoint, unitPoint_0);
-                            if (selectedLeadPoint6 != null)
-                            {
-                                return selectedLeadPoint6;
-                            }
-                        }
-                        else
-                        {
-                            selectedLeadPoint7 = Smethod6(wpfcamCanvas_0, toolPath_0, leadPoint, unitPoint_0);
-                            if (selectedLeadPoint7 != null)
-                            {
-                                break;
-                            }
-                        }
-                    }
-                    num++;
-                    continue;
-                }
-                return null;
-            }
-            return selectedLeadPoint7;
-        }
-
-        private static SelectedLeadPoint? Smethod3(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
-        {
-            int num = 0;
-            SelectedLeadPoint? selectedLeadPoint6;
-            while (true)
-            {
-                if (num < toolPath_0.Count)
-                {
-                    LeadPoint leadPoint = toolPath_0[num];
-                    if (leadPoint is not OriginLeadPoint)
-                    {
-                        if (leadPoint is BevelCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint = Smethod11(wpfcamCanvas_0, toolPath_0, leadPoint as BevelCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint != null)
-                            {
-                                return selectedLeadPoint;
-                            }
-                        }
-                        else if (leadPoint is LastCutCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint2 = Smethod15(wpfcamCanvas_0, toolPath_0, leadPoint as LastCutCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint2 != null)
-                            {
-                                return selectedLeadPoint2;
-                            }
-                        }
-                        else if (leadPoint is MicroJointCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint3 = Smethod19(wpfcamCanvas_0, toolPath_0, leadPoint as MicroJointCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint3 != null)
-                            {
-                                return selectedLeadPoint3;
-                            }
-                        }
-                        else if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint4 = Smethod27(wpfcamCanvas_0, toolPath_0, leadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint4 != null)
-                            {
-                                return selectedLeadPoint4;
-                            }
-                        }
-                        else if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
-                        {
-                            SelectedLeadPoint? selectedLeadPoint5 = Smethod23(wpfcamCanvas_0, toolPath_0, leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint, unitPoint_0);
-                            if (selectedLeadPoint5 != null)
-                            {
-                                return selectedLeadPoint5;
-                            }
-                        }
-                        else if (leadPoint.DrawObjects != null && leadPoint.DrawObjects.Count != 0)
-                        {
-                            selectedLeadPoint6 = Smethod7(wpfcamCanvas_0, toolPath_0, leadPoint, unitPoint_0);
-                            if (selectedLeadPoint6 != null)
-                            {
-                                break;
-                            }
-                        }
-                    }
-                    num++;
-                    continue;
-                }
-                return null;
-            }
-            return selectedLeadPoint6;
+            return editedChild.OriginalDrawObject is CloseShapeTool contour && selection.OriginalChildLeadPoint is { } originalChild
+                && (contour.IsOuterShape
+                    ? LeadHelper.Smethod85(editedChild, candidate, originalChild.LeadInPoint, canvas)
+                    : selection.OriginalLeadPoint.OriginalDrawObject is CloseShapeTool sourceContour
+                        && target.OriginalDrawObject is CloseShapeTool targetContour
+                        && LeadHelper.Smethod86(candidate, sourceContour, targetContour, originalChild.LeadInPoint, canvas));
         }
 
         public static SelectedLeadPoint? FindLeadPointBasedOnLeadPointOnly(CamCanvas wpfcamCanvas0, ToolPath toolPath0, UnitPoint unitPoint0)
         {
-            int num = 0;
-            SelectedLeadPoint? selectedLeadPoint6;
-            while (true)
-            {
-                System.ArgumentNullException.ThrowIfNull(toolPath0);
-                if (num < toolPath0.Count)
-                {
-                    LeadPoint leadPoint = toolPath0[num];
-                    if (leadPoint is BevelCloseShapeLeadPoint)
-                    {
-                        SelectedLeadPoint? selectedLeadPoint = Smethod11(wpfcamCanvas0, toolPath0, leadPoint as BevelCloseShapeLeadPoint, unitPoint0);
-                        if (selectedLeadPoint != null)
-                        {
-                            return selectedLeadPoint;
-                        }
-                    }
-                    else if (leadPoint is LastCutCloseShapeLeadPoint)
-                    {
-                        SelectedLeadPoint? selectedLeadPoint2 = Smethod15(wpfcamCanvas0, toolPath0, leadPoint as LastCutCloseShapeLeadPoint, unitPoint0);
-                        if (selectedLeadPoint2 != null)
-                        {
-                            return selectedLeadPoint2;
-                        }
-                    }
-                    else if (leadPoint is MicroJointCloseShapeLeadPoint)
-                    {
-                        SelectedLeadPoint? selectedLeadPoint3 = Smethod19(wpfcamCanvas0, toolPath0, leadPoint as MicroJointCloseShapeLeadPoint, unitPoint0);
-                        if (selectedLeadPoint3 != null)
-                        {
-                            return selectedLeadPoint3;
-                        }
-                    }
-                    else if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
-                    {
-                        SelectedLeadPoint? selectedLeadPoint4 = Smethod27(wpfcamCanvas0, toolPath0, leadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint, unitPoint0);
-                        if (selectedLeadPoint4 != null)
-                        {
-                            return selectedLeadPoint4;
-                        }
-                    }
-                    else if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
-                    {
-                        SelectedLeadPoint? selectedLeadPoint5 = Smethod23(wpfcamCanvas0, toolPath0, leadPoint as AutoOrderedCommonCutCloseShapeLeadPoint, unitPoint0);
-                        if (selectedLeadPoint5 != null)
-                        {
-                            return selectedLeadPoint5;
-                        }
-                    }
-                    else
-                    {
-                        selectedLeadPoint6 = Smethod7(wpfcamCanvas0, toolPath0, leadPoint, unitPoint0);
-                        if (selectedLeadPoint6 != null)
-                        {
-                            break;
-                        }
-                    }
-                    num++;
-                    continue;
-                }
-                return null;
-            }
-            return selectedLeadPoint6;
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            ArgumentNullException.ThrowIfNull(toolPath0);
+            return FindDrawingGeometry(wpfcamCanvas0, toolPath0, unitPoint0, skipOrigin: false);
         }
 
         public static LeadPoint? FindBevelCloseShapeLeadpointBasedOnMousepoint(CamCanvas wpfcamCanvas0, BevelCuttingType bevelCuttingType0, UnitPoint unitPoint0)
         {
-            System.ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
-            ToolPath toolPath = wpfcamCanvas0.ToolPath;
-            for (int i = 0; i < toolPath.Count; i++)
+            ArgumentNullException.ThrowIfNull(wpfcamCanvas0);
+            foreach (LeadPoint lead in wpfcamCanvas0.ToolPath)
             {
-                if (toolPath[i] is not BevelCloseShapeLeadPoint leadPoint)
+                if (lead is BevelCloseShapeLeadPoint { OriginalDrawObject: CloseShapeTool contour } && lead.Type == bevelCuttingType0
+                    && contour.CloseShapeParam.DrawingObjects.Any(edge => edge.PointInObject(wpfcamCanvas0, unitPoint0)))
                 {
-                    continue;
-                }
-                if (bevelCuttingType0 != leadPoint.Type || leadPoint.OriginalDrawObject is not CloseShapeTool closeShapeTool)
-                {
-                    continue;
-                }
-                foreach (IDrawObject drawingObject in closeShapeTool.CloseShapeParam.DrawingObjects)
-                {
-                    if (drawingObject.PointInObject(wpfcamCanvas0, unitPoint0))
-                    {
-                        return leadPoint;
-                    }
+                    return lead;
                 }
             }
+
             return null;
         }
 
-        private static SelectedLeadPoint? Smethod4(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, UnitPoint unitPoint_0)
+        private static SelectedLeadPoint? FindDrawingGeometry(CamCanvas canvas, ToolPath toolPath, UnitPoint point, bool skipOrigin)
         {
-            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            int num = 0;
-            SelectedLeadPoint selectedLeadPoint6;
-            while (true)
+            foreach (LeadPoint lead in toolPath)
             {
-                if (num < toolPath_0.Count)
-                {
-                    LeadPoint leadPoint = toolPath_0[num];
-                    if (leadPoint is not null and not OriginLeadPoint)
-                    {
-                        if (leadPoint is BevelCloseShapeLeadPoint)
-                        {
-                            if (leadPoint is BevelCloseShapeLeadPoint { BevelLeadPoints: { Count: not 0 } bevelLeadPoints } bevelCloseShapeLeadPoint)
-                            {
-                                for (int i = 0; i < bevelLeadPoints.Count; i++)
-                                {
-                                    BevelLeadPoint bevelLeadPoint = bevelLeadPoints[i];
-                                    if (Smethod5(bevelLeadPoint, unitPoint_0))
-                                    {
-                                        SelectedLeadPoint selectedLeadPoint = Smethod12(toolPath_0, bevelCloseShapeLeadPoint, bevelLeadPoint, i);
-                                        if (selectedLeadPoint != null)
-                                        {
-                                            return selectedLeadPoint;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        else if (leadPoint is LastCutCloseShapeLeadPoint)
-                        {
-                            if (leadPoint is LastCutCloseShapeLeadPoint { LastCutEdgeLeadPoints: { Count: not 0 } lastCutEdgeLeadPoints } lastCutCloseShapeLeadPoint)
-                            {
-                                for (int j = 0; j < lastCutEdgeLeadPoints.Count; j++)
-                                {
-                                    LastCutEdgeLeadPoint lastCutEdgeLeadPoint = lastCutEdgeLeadPoints[j];
-                                    if (Smethod5(lastCutEdgeLeadPoint, unitPoint_0))
-                                    {
-                                        SelectedLeadPoint selectedLeadPoint2 = Smethod16(toolPath_0, lastCutCloseShapeLeadPoint, lastCutEdgeLeadPoint, j);
-                                        if (selectedLeadPoint2 != null)
-                                        {
-                                            return selectedLeadPoint2;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        else if (leadPoint is MicroJointCloseShapeLeadPoint)
-                        {
-                            if (leadPoint is MicroJointCloseShapeLeadPoint { MicroJointLeadPoints: { Count: not 0 } microJointLeadPoints } microJointCloseShapeLeadPoint)
-                            {
-                                for (int k = 0; k < microJointLeadPoints.Count; k++)
-                                {
-                                    MicroJointLeadPoint microJointLeadPoint = microJointLeadPoints[k];
-                                    if (Smethod5(microJointLeadPoint, unitPoint_0))
-                                    {
-                                        SelectedLeadPoint selectedLeadPoint3 = Smethod20(toolPath_0, microJointCloseShapeLeadPoint, microJointLeadPoint, k);
-                                        if (selectedLeadPoint3 != null)
-                                        {
-                                            return selectedLeadPoint3;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        else if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint)
-                        {
-                            if (leadPoint is CutEdgeNotCutEdgeCloseShapeLeadPoint { CutEdgeNotCutEdgeLeadPoints: { Count: not 0 } cutEdgeNotCutEdgeLeadPoints } cutEdgeNotCutEdgeCloseShapeLeadPoint)
-                            {
-                                for (int l = 0; l < cutEdgeNotCutEdgeLeadPoints.Count; l++)
-                                {
-                                    CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint = cutEdgeNotCutEdgeLeadPoints[l];
-                                    if (Smethod5(cutEdgeNotCutEdgeLeadPoint, unitPoint_0))
-                                    {
-                                        SelectedLeadPoint selectedLeadPoint4 = Smethod28(toolPath_0, cutEdgeNotCutEdgeCloseShapeLeadPoint, cutEdgeNotCutEdgeLeadPoint, l);
-                                        if (selectedLeadPoint4 != null)
-                                        {
-                                            return selectedLeadPoint4;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        else if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint)
-                        {
-                            if (leadPoint is AutoOrderedCommonCutCloseShapeLeadPoint { AutoOrderedCommonCutLeadPoints: { Count: not 0 } autoOrderedCommonCutLeadPoints } autoOrderedCommonCutCloseShapeLeadPoint)
-                            {
-                                for (int m = 0; m < autoOrderedCommonCutLeadPoints.Count; m++)
-                                {
-                                    AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint = autoOrderedCommonCutLeadPoints[m];
-                                    if (Smethod5(autoOrderedCommonCutLeadPoint, unitPoint_0))
-                                    {
-                                        SelectedLeadPoint selectedLeadPoint5 = Smethod24(toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint, autoOrderedCommonCutLeadPoint, m);
-                                        if (selectedLeadPoint5 != null)
-                                        {
-                                            return selectedLeadPoint5;
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        else if (Smethod5(leadPoint, unitPoint_0))
-                        {
-                            selectedLeadPoint6 = Smethod8(toolPath_0, leadPoint);
-                            if (selectedLeadPoint6 != null)
-                            {
-                                break;
-                            }
-                        }
-                    }
-                    num++;
-                    continue;
-                }
-                return null;
-            }
-            return selectedLeadPoint6;
-        }
-
-        private static bool Smethod5(LeadPoint leadPoint_0, UnitPoint unitPoint_0)
-        {
-            return leadPoint_0 != null && CircleHelper.IsPointInsideCircle(leadPoint_0.PiercingHoleCenterPoint, leadPoint_0.PiercingHoleRadius, unitPoint_0);
-        }
-
-        private static SelectedLeadPoint? Smethod6(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0)
-        {
-            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            return !Smethod5(leadPoint_0, unitPoint_0) && !leadPoint_0.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0)
-                ? leadPoint_0.LeadOutObject.PointInObject(wpfcamCanvas_0, unitPoint_0) ? Smethod9(toolPath_0, leadPoint_0) : null
-                : Smethod8(toolPath_0, leadPoint_0);
-        }
-
-        private static SelectedLeadPoint? Smethod7(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LeadPoint leadPoint_0, UnitPoint unitPoint_0)
-        {
-            if (leadPoint_0.DrawObjects != null && leadPoint_0.DrawObjects.Count != 0)
-            {
-                foreach (IDrawObject drawObject in leadPoint_0.DrawObjects)
-                {
-                    if (drawObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        return Smethod8(toolPath_0, leadPoint_0);
-                    }
-                }
-                return null;
-            }
-            return null;
-        }
-
-        private static SelectedLeadPoint Smethod8(ToolPath toolPath_0, LeadPoint leadPoint_0)
-        {
-            LeadPoint? leadPoint = leadPoint_0.Clone() as LeadPoint;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = leadPoint_0,
-                LeadPoint = leadPoint,
-                LeadObject = leadPoint.LeadInObject,
-                IsLeadOutSelected = false,
-                LeadPointIndex = toolPath_0.IndexOf(leadPoint_0),
-                Type = leadPoint.Type,
-                IsOuterCloseShapeLead = leadPoint_0.OriginalDrawObject != null && leadPoint_0.OriginalDrawObject is CloseShapeTool && (leadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static SelectedLeadPoint Smethod9(ToolPath toolPath_0, LeadPoint leadPoint_0)
-        {
-            _ = leadPoint_0.OriginalDrawObject;
-            LeadPoint? leadPoint = leadPoint_0.Clone() as LeadPoint;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = leadPoint_0,
-                LeadPoint = leadPoint,
-                LeadObject = leadPoint.LeadOutObject,
-                IsLeadOutSelected = true,
-                LeadPointIndex = toolPath_0.IndexOf(leadPoint_0),
-                Type = leadPoint.Type,
-                IsOuterCloseShapeLead = leadPoint_0.OriginalDrawObject != null && (leadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static SelectedLeadPoint? Smethod10(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            int num = 0;
-            BevelLeadPoint bevelLeadPoint;
-            while (true)
-            {
-                if (num < bevelCloseShapeLeadPoint_0.BevelLeadPoints.Count)
-                {
-                    bevelLeadPoint = bevelCloseShapeLeadPoint_0.BevelLeadPoints[num];
-                    if (Smethod5(bevelLeadPoint, unitPoint_0) || bevelLeadPoint.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        break;
-                    }
-                    if (!bevelLeadPoint.LeadOutObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        num++;
-                        continue;
-                    }
-                    return Smethod13(toolPath_0, bevelCloseShapeLeadPoint_0, bevelLeadPoint, num);
-                }
-                return null;
-            }
-            return Smethod12(toolPath_0, bevelCloseShapeLeadPoint_0, bevelLeadPoint, num);
-        }
-
-        private static SelectedLeadPoint? Smethod11(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            for (int i = 0; i < bevelCloseShapeLeadPoint_0.BevelLeadPoints.Count; i++)
-            {
-                BevelLeadPoint bevelLeadPoint = bevelCloseShapeLeadPoint_0.BevelLeadPoints[i];
-                if (bevelLeadPoint.DrawObjects == null || bevelLeadPoint.DrawObjects.Count == 0)
+                if (lead == null || (skipOrigin && lead is OriginLeadPoint))
                 {
                     continue;
                 }
-                foreach (IDrawObject drawObject in bevelLeadPoint.DrawObjects)
+
+                if (GetChildren(lead) is { } children)
                 {
-                    if (drawObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
+                    for (int index = 0; index < children.Count; index++)
                     {
-                        return Smethod12(toolPath_0, bevelCloseShapeLeadPoint_0, bevelLeadPoint, i);
+                        if (children[index] is { } child && HitsDrawing(child, canvas, point)
+                            && CreateSelection(toolPath, lead, leadOut: false, index) is { } selection)
+                        {
+                            return selection;
+                        }
                     }
                 }
+                else if (HitsDrawing(lead, canvas, point))
+                {
+                    return CreateSelection(toolPath, lead, leadOut: false);
+                }
             }
+
             return null;
         }
 
-        private static SelectedLeadPoint Smethod12(ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, BevelLeadPoint bevelLeadPoint_0, int int_0)
+        private static SelectedLeadPoint? FindChildLeadGeometry(CamCanvas canvas, ToolPath path, LeadPoint parent,
+            IReadOnlyList<LeadPoint> children, UnitPoint point)
         {
-            BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = bevelCloseShapeLeadPoint_0.Clone() as LeadPoint as BevelCloseShapeLeadPoint;
-            SelectedLeadPoint selectedLeadPoint = new()
+            if (parent is AutoOrderedCommonCutCloseShapeLeadPoint
+                && parent.DrawObjects.Any(edge => edge.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint))
             {
-                OriginalLeadPoint = bevelCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = bevelLeadPoint_0,
-                LeadPoint = bevelCloseShapeLeadPoint,
-                ChildLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[int_0],
-                LeadObject = bevelCloseShapeLeadPoint.BevelLeadPoints[int_0].LeadInObject,
-                IsLeadOutSelected = false,
-                LeadPointIndex = toolPath_0.IndexOf(bevelCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = bevelCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = bevelCloseShapeLeadPoint_0.OriginalDrawObject != null && (bevelCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static SelectedLeadPoint Smethod13(ToolPath toolPath_0, BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0, BevelLeadPoint bevelLeadPoint_0, int int_0)
-        {
-            BevelCloseShapeLeadPoint? bevelCloseShapeLeadPoint = bevelCloseShapeLeadPoint_0.Clone() as LeadPoint as BevelCloseShapeLeadPoint;
-            _ = bevelLeadPoint_0.OriginalDrawObject;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = bevelCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = bevelLeadPoint_0,
-                LeadPoint = bevelCloseShapeLeadPoint,
-                ChildLeadPoint = bevelCloseShapeLeadPoint.BevelLeadPoints[int_0],
-                LeadObject = bevelCloseShapeLeadPoint.BevelLeadPoints[int_0].LeadOutObject,
-                IsLeadOutSelected = true,
-                LeadPointIndex = toolPath_0.IndexOf(bevelCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = bevelCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = bevelCloseShapeLeadPoint_0.OriginalDrawObject != null && (bevelCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static SelectedLeadPoint? Smethod14(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            int num = 0;
-            LastCutEdgeLeadPoint lastCutEdgeLeadPoint;
-            while (true)
-            {
-                if (num < lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Count)
-                {
-                    lastCutEdgeLeadPoint = lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints[num];
-                    if (Smethod5(lastCutEdgeLeadPoint, unitPoint_0) || lastCutEdgeLeadPoint.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        break;
-                    }
-                    if (!lastCutEdgeLeadPoint.LeadOutObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        num++;
-                        continue;
-                    }
-                    return Smethod17(toolPath_0, lastCutCloseShapeLeadPoint_0, lastCutEdgeLeadPoint, num);
-                }
                 return null;
             }
-            return Smethod16(toolPath_0, lastCutCloseShapeLeadPoint_0, lastCutEdgeLeadPoint, num);
-        }
 
-        private static SelectedLeadPoint? Smethod15(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            for (int i = 0; i < lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints.Count; i++)
+            for (int index = 0; index < children.Count; index++)
             {
-                LastCutEdgeLeadPoint lastCutEdgeLeadPoint = lastCutCloseShapeLeadPoint_0.LastCutEdgeLeadPoints[i];
-                if (lastCutEdgeLeadPoint.DrawObjects == null || lastCutEdgeLeadPoint.DrawObjects.Count == 0)
+                if (children[index] is not { } child)
                 {
                     continue;
                 }
-                foreach (IDrawObject drawObject in lastCutEdgeLeadPoint.DrawObjects)
+
+                if (HitsPiercingHole(child, point) || child.LeadInObject?.PointInObject(canvas, point) == true)
                 {
-                    if (drawObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        return Smethod16(toolPath_0, lastCutCloseShapeLeadPoint_0, lastCutEdgeLeadPoint, i);
-                    }
+                    return CreateSelection(path, parent, leadOut: false, index);
                 }
-            }
-            return null;
-        }
 
-        private static SelectedLeadPoint Smethod16(ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0, int int_0)
-        {
-            LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint = lastCutCloseShapeLeadPoint_0.Clone() as LeadPoint as LastCutCloseShapeLeadPoint;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = lastCutCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = lastCutEdgeLeadPoint_0,
-                LeadPoint = lastCutCloseShapeLeadPoint,
-                ChildLeadPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[int_0],
-                LeadObject = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[int_0].LeadInObject,
-                IsLeadOutSelected = false,
-                LeadPointIndex = toolPath_0.IndexOf(lastCutCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = lastCutCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = lastCutCloseShapeLeadPoint_0.OriginalDrawObject != null && (lastCutCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static SelectedLeadPoint Smethod17(ToolPath toolPath_0, LastCutCloseShapeLeadPoint lastCutCloseShapeLeadPoint_0, LastCutEdgeLeadPoint lastCutEdgeLeadPoint_0, int int_0)
-        {
-            LastCutCloseShapeLeadPoint? lastCutCloseShapeLeadPoint = lastCutCloseShapeLeadPoint_0.Clone() as LeadPoint as LastCutCloseShapeLeadPoint;
-            _ = lastCutEdgeLeadPoint_0.OriginalDrawObject;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = lastCutCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = lastCutEdgeLeadPoint_0,
-                LeadPoint = lastCutCloseShapeLeadPoint,
-                ChildLeadPoint = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[int_0],
-                LeadObject = lastCutCloseShapeLeadPoint.LastCutEdgeLeadPoints[int_0].LeadOutObject,
-                IsLeadOutSelected = true,
-                LeadPointIndex = toolPath_0.IndexOf(lastCutCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = lastCutCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = lastCutCloseShapeLeadPoint_0.OriginalDrawObject != null && (lastCutCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static SelectedLeadPoint? Smethod18(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            int num = 0;
-            MicroJointLeadPoint microJointLeadPoint;
-            while (true)
-            {
-                if (num < microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Count)
-                {
-                    microJointLeadPoint = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints[num];
-                    if (Smethod5(microJointLeadPoint, unitPoint_0) || microJointLeadPoint.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        break;
-                    }
-                    if (!microJointLeadPoint.LeadOutObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        num++;
-                        continue;
-                    }
-                    return !wpfcamCanvas_0.ConfigurationSettings.UseManualLeadInLeadOutSettings
-                        ? null
-                        : Smethod21(toolPath_0, microJointCloseShapeLeadPoint_0, microJointLeadPoint, num);
-                }
-                return null;
-            }
-            return Smethod20(toolPath_0, microJointCloseShapeLeadPoint_0, microJointLeadPoint, num);
-        }
-
-        private static SelectedLeadPoint? Smethod19(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            for (int i = 0; i < microJointCloseShapeLeadPoint_0.MicroJointLeadPoints.Count; i++)
-            {
-                MicroJointLeadPoint microJointLeadPoint = microJointCloseShapeLeadPoint_0.MicroJointLeadPoints[i];
-                if (microJointLeadPoint.DrawObjects == null || microJointLeadPoint.DrawObjects.Count == 0)
+                if (child.LeadOutObject?.PointInObject(canvas, point) != true)
                 {
                     continue;
                 }
-                foreach (IDrawObject drawObject in microJointLeadPoint.DrawObjects)
+
+                if (parent is MicroJointCloseShapeLeadPoint && !canvas.ConfigurationSettings.UseManualLeadInLeadOutSettings)
                 {
-                    if (drawObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        return Smethod20(toolPath_0, microJointCloseShapeLeadPoint_0, microJointLeadPoint, i);
-                    }
-                }
-            }
-            return null;
-        }
-
-        private static SelectedLeadPoint Smethod20(ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, MicroJointLeadPoint microJointLeadPoint_0, int int_0)
-        {
-            MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint = microJointCloseShapeLeadPoint_0.Clone() as LeadPoint as MicroJointCloseShapeLeadPoint;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = microJointCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = microJointLeadPoint_0,
-                LeadPoint = microJointCloseShapeLeadPoint,
-                ChildLeadPoint = microJointCloseShapeLeadPoint.MicroJointLeadPoints[int_0],
-                LeadObject = microJointCloseShapeLeadPoint.MicroJointLeadPoints[int_0].LeadInObject,
-                IsLeadOutSelected = false,
-                LeadPointIndex = toolPath_0.IndexOf(microJointCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = microJointCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = microJointCloseShapeLeadPoint_0.OriginalDrawObject != null && (microJointCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static SelectedLeadPoint Smethod21(ToolPath toolPath_0, MicroJointCloseShapeLeadPoint microJointCloseShapeLeadPoint_0, MicroJointLeadPoint microJointLeadPoint_0, int int_0)
-        {
-            MicroJointCloseShapeLeadPoint? microJointCloseShapeLeadPoint = microJointCloseShapeLeadPoint_0.Clone() as LeadPoint as MicroJointCloseShapeLeadPoint;
-            _ = microJointLeadPoint_0.OriginalDrawObject;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = microJointCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = microJointLeadPoint_0,
-                LeadPoint = microJointCloseShapeLeadPoint,
-                ChildLeadPoint = microJointCloseShapeLeadPoint.MicroJointLeadPoints[int_0],
-                LeadObject = microJointCloseShapeLeadPoint.MicroJointLeadPoints[int_0].LeadOutObject,
-                IsLeadOutSelected = true,
-                LeadPointIndex = toolPath_0.IndexOf(microJointCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = microJointCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = microJointCloseShapeLeadPoint_0.OriginalDrawObject != null && (microJointCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static SelectedLeadPoint? Smethod22(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            double hitWidth = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            int num = 0;
-            AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint;
-            while (true)
-            {
-                if (num < autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Count)
-                {
-                    autoOrderedCommonCutLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints[num];
-                    List<CloseShapeTool> list = [autoOrderedCommonCutLeadPoint.OriginalDrawObject as CloseShapeTool];
-                    if (!autoOrderedCommonCutCloseShapeLeadPoint_0.DrawObjects.Any(idrawObject_0 => idrawObject_0.OperationMode.Mode == CommonEnums.eOperationMode.MicroJoint))
-                    {
-                        if (Smethod5(autoOrderedCommonCutLeadPoint, unitPoint_0) || autoOrderedCommonCutLeadPoint.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                        {
-                            break;
-                        }
-                        if (!autoOrderedCommonCutLeadPoint.LeadOutObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                        {
-                            num++;
-                            continue;
-                        }
-                        return Smethod25(toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint_0, autoOrderedCommonCutLeadPoint, num);
-                    }
                     return null;
                 }
-                return null;
-            }
-            return Smethod24(toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint_0, autoOrderedCommonCutLeadPoint, num);
-        }
-
-        private static SelectedLeadPoint? Smethod23(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            for (int i = 0; i < autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints.Count; i++)
-            {
-                AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0.AutoOrderedCommonCutLeadPoints[i];
-                if (autoOrderedCommonCutLeadPoint.DrawObjects == null || autoOrderedCommonCutLeadPoint.DrawObjects.Count == 0)
+                if (parent is CutEdgeNotCutEdgeCloseShapeLeadPoint)
                 {
-                    continue;
-                }
-                foreach (IDrawObject drawObject in autoOrderedCommonCutLeadPoint.DrawObjects)
-                {
-                    if (drawObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
+                    double length = ShapeHelper.Smethod86(child.LeadOutObject);
+                    if (length == -1.0 || length.EqualsInPrecision4(0.0))
                     {
-                        return Smethod24(toolPath_0, autoOrderedCommonCutCloseShapeLeadPoint_0, autoOrderedCommonCutLeadPoint, i);
+                        return null;
                     }
                 }
+
+                return CreateSelection(path, parent, leadOut: true, index);
             }
+
             return null;
         }
 
-        private static SelectedLeadPoint Smethod24(ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, int int_0)
+        private static bool HitsDrawing(LeadPoint lead, CamCanvas canvas, UnitPoint point)
         {
-            AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0.Clone() as LeadPoint as AutoOrderedCommonCutCloseShapeLeadPoint;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = autoOrderedCommonCutLeadPoint_0,
-                LeadPoint = autoOrderedCommonCutCloseShapeLeadPoint,
-                ChildLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[int_0],
-                LeadObject = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[int_0].LeadInObject,
-                IsLeadOutSelected = false,
-                LeadPointIndex = toolPath_0.IndexOf(autoOrderedCommonCutCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = autoOrderedCommonCutCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = true
-            };
-            return selectedLeadPoint;
+            return lead.DrawObjects?.Any(edge => edge?.PointInObject(canvas, point) == true) == true;
         }
 
-        private static SelectedLeadPoint Smethod25(ToolPath toolPath_0, AutoOrderedCommonCutCloseShapeLeadPoint autoOrderedCommonCutCloseShapeLeadPoint_0, AutoOrderedCommonCutLeadPoint autoOrderedCommonCutLeadPoint_0, int int_0)
+        private static bool HitsPiercingHole(LeadPoint? lead, UnitPoint point)
         {
-            AutoOrderedCommonCutCloseShapeLeadPoint? autoOrderedCommonCutCloseShapeLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0.Clone() as LeadPoint as AutoOrderedCommonCutCloseShapeLeadPoint;
-            _ = autoOrderedCommonCutLeadPoint_0.OriginalDrawObject;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = autoOrderedCommonCutLeadPoint_0,
-                LeadPoint = autoOrderedCommonCutCloseShapeLeadPoint,
-                ChildLeadPoint = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[int_0],
-                LeadObject = autoOrderedCommonCutCloseShapeLeadPoint.AutoOrderedCommonCutLeadPoints[int_0].LeadOutObject,
-                IsLeadOutSelected = true,
-                LeadPointIndex = toolPath_0.IndexOf(autoOrderedCommonCutCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = autoOrderedCommonCutCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = true
-            };
-            return selectedLeadPoint;
+            return lead != null && CircleHelper.IsPointInsideCircle(lead.PiercingHoleCenterPoint, lead.PiercingHoleRadius, point);
         }
 
-        private static SelectedLeadPoint? Smethod26(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
+        private static IReadOnlyList<LeadPoint>? GetChildren(LeadPoint lead)
         {
-            _ = wpfcamCanvas_0.CoOrdinateSys.GetHitWidth();
-            int num = 0;
-            CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint;
-            while (true)
+            return lead switch
             {
-                if (num < cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Count)
+                BevelCloseShapeLeadPoint bevel => bevel.BevelLeadPoints ?? [],
+                LastCutCloseShapeLeadPoint lastCut => lastCut.LastCutEdgeLeadPoints ?? [],
+                MicroJointCloseShapeLeadPoint microJoint => microJoint.MicroJointLeadPoints ?? [],
+                CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdge => cutEdge.CutEdgeNotCutEdgeLeadPoints ?? [],
+                AutoOrderedCommonCutCloseShapeLeadPoint commonCut => commonCut.AutoOrderedCommonCutLeadPoints ?? [],
+                _ => null
+            };
+        }
+
+        internal static SelectedLeadPoint? CreateSelection(ToolPath path, LeadPoint original, bool leadOut, int? childIndex = null)
+        {
+            LeadPoint edited = (LeadPoint)original.Clone();
+            SelectedLeadPoint selection = new()
+            {
+                OriginalLeadPoint = original,
+                LeadPoint = edited,
+                LeadPointIndex = path.IndexOf(original),
+                IsLeadOutSelected = leadOut,
+                Type = edited.Type,
+                IsOuterCloseShapeLead = original.OriginalDrawObject is CloseShapeTool { IsOuterShape: true }
+            };
+            if (childIndex is int index)
+            {
+                if (index < 0 || GetChildren(original) is not { } originalChildren || index >= originalChildren.Count
+                    || GetChildren(edited) is not { } editedChildren || editedChildren.Count != originalChildren.Count
+                    || originalChildren[index] is not { } child || editedChildren[index] is not { } childDraft)
                 {
-                    cutEdgeNotCutEdgeLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints[num];
-                    if (Smethod5(cutEdgeNotCutEdgeLeadPoint, unitPoint_0) || cutEdgeNotCutEdgeLeadPoint.LeadInObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        break;
-                    }
-                    if (!cutEdgeNotCutEdgeLeadPoint.LeadOutObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        num++;
-                        continue;
-                    }
-                    double num2 = ShapeHelper.Smethod86(cutEdgeNotCutEdgeLeadPoint.LeadOutObject);
-                    return num2 != -1.0 && !num2.EqualsInPrecision4(0.0)
-                        ? Smethod29(toolPath_0, cutEdgeNotCutEdgeCloseShapeLeadPoint_0, cutEdgeNotCutEdgeLeadPoint, num)
-                        : null;
+                    return null;
                 }
-                return null;
+
+                selection.OriginalChildLeadPoint = child;
+                selection.ChildLeadPoint = childDraft;
+                selection.ChildLeadPointIndex = index;
+                selection.IsOuterCloseShapeLead |= original is AutoOrderedCommonCutCloseShapeLeadPoint;
+                selection.LeadObject = leadOut ? childDraft.LeadOutObject : childDraft.LeadInObject;
             }
-            return Smethod28(toolPath_0, cutEdgeNotCutEdgeCloseShapeLeadPoint_0, cutEdgeNotCutEdgeLeadPoint, num);
-        }
-
-        private static SelectedLeadPoint? Smethod27(CamCanvas wpfcamCanvas_0, ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, UnitPoint unitPoint_0)
-        {
-            for (int i = 0; i < cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints.Count; i++)
+            else
             {
-                CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.CutEdgeNotCutEdgeLeadPoints[i];
-                if (cutEdgeNotCutEdgeLeadPoint.DrawObjects == null || cutEdgeNotCutEdgeLeadPoint.DrawObjects.Count == 0)
-                {
-                    continue;
-                }
-                foreach (IDrawObject drawObject in cutEdgeNotCutEdgeLeadPoint.DrawObjects)
-                {
-                    if (drawObject.PointInObject(wpfcamCanvas_0, unitPoint_0))
-                    {
-                        return Smethod28(toolPath_0, cutEdgeNotCutEdgeCloseShapeLeadPoint_0, cutEdgeNotCutEdgeLeadPoint, i);
-                    }
-                }
+                selection.LeadObject = leadOut ? edited.LeadOutObject : edited.LeadInObject;
             }
-            return null;
+
+            return selection;
         }
 
-        private static SelectedLeadPoint Smethod28(ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, int int_0)
+        private static bool HasSeparateBevelEdges(BevelCloseShapeLeadPoint lead)
         {
-            CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.Clone() as LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = cutEdgeNotCutEdgeLeadPoint_0,
-                LeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint,
-                ChildLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[int_0],
-                LeadObject = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[int_0].LeadInObject,
-                IsLeadOutSelected = false,
-                LeadPointIndex = toolPath_0.IndexOf(cutEdgeNotCutEdgeCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = cutEdgeNotCutEdgeCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.OriginalDrawObject != null && (cutEdgeNotCutEdgeCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
+            return BevelShapeHelper.IsBevelAppliedOnEdges(lead.OriginalSideCloseShape)
+                || BevelShapeHelper.IsBevelExistOnEdgesOnly(lead.OriginalSideCloseShape, lead.Type)
+                || lead.BevelLeadPoints.Count > 1;
         }
-
-        private static SelectedLeadPoint Smethod29(ToolPath toolPath_0, CutEdgeNotCutEdgeCloseShapeLeadPoint cutEdgeNotCutEdgeCloseShapeLeadPoint_0, CutEdgeNotCutEdgeLeadPoint cutEdgeNotCutEdgeLeadPoint_0, int int_0)
-        {
-            CutEdgeNotCutEdgeCloseShapeLeadPoint? cutEdgeNotCutEdgeCloseShapeLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.Clone() as LeadPoint as CutEdgeNotCutEdgeCloseShapeLeadPoint;
-            _ = cutEdgeNotCutEdgeLeadPoint_0.OriginalDrawObject;
-            SelectedLeadPoint selectedLeadPoint = new()
-            {
-                OriginalLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint_0,
-                OriginalChildLeadPoint = cutEdgeNotCutEdgeLeadPoint_0,
-                LeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint,
-                ChildLeadPoint = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[int_0],
-                LeadObject = cutEdgeNotCutEdgeCloseShapeLeadPoint.CutEdgeNotCutEdgeLeadPoints[int_0].LeadOutObject,
-                IsLeadOutSelected = true,
-                LeadPointIndex = toolPath_0.IndexOf(cutEdgeNotCutEdgeCloseShapeLeadPoint_0),
-                ChildLeadPointIndex = int_0,
-                Type = cutEdgeNotCutEdgeCloseShapeLeadPoint.Type,
-                IsOuterCloseShapeLead = cutEdgeNotCutEdgeCloseShapeLeadPoint_0.OriginalDrawObject != null && (cutEdgeNotCutEdgeCloseShapeLeadPoint_0.OriginalDrawObject as CloseShapeTool).IsOuterShape
-            };
-            return selectedLeadPoint;
-        }
-
-        private static bool Smethod30(BevelCloseShapeLeadPoint bevelCloseShapeLeadPoint_0)
-        {
-            bool flag;
-            if (!(flag = BevelShapeHelper.IsBevelAppliedOnEdges(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape)))
-            {
-                flag = BevelShapeHelper.IsBevelExistOnEdgesOnly(bevelCloseShapeLeadPoint_0.OriginalSideCloseShape, bevelCloseShapeLeadPoint_0.Type);
-            }
-            if (!flag)
-            {
-                flag = bevelCloseShapeLeadPoint_0.BevelLeadPoints.Count > 1;
-            }
-            return flag;
-        }
-
     }
 }

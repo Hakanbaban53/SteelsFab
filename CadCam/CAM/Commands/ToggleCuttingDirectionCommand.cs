@@ -309,6 +309,7 @@ namespace SteelsCAM.CadCam.Command
             LeadPoint? result = null;
             SelectedLeadPoint selectedLeadPoint = new()
             {
+                OriginalLeadPoint = leadPoint_0,
                 LeadPoint = leadPoint_0,
                 LeadPointIndex = int_0,
                 ChildLeadPointIndex = (selectedLeadPoint_0.OriginalChildLeadPoint != null) ? selectedLeadPoint_0.ChildLeadPointIndex : (-1)

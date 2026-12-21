@@ -431,9 +431,9 @@ namespace SteelsCAM.CadCam.Canvases
             {
                 MMouseDownPoint = position;
                 UnitPoint point = CoOrdinateHelper.ToUnit(position);
-                if (await command.ModifyLeadViaInputDialog(point).ConfigureAwait(false) && CurrentCommand == command)
+                if (await command.ModifyLeadViaInputDialog(point).ConfigureAwait(true) && CurrentCommand == command)
                 {
-                    SetCommand(new ModifyLeadParentCommand(command.GetOperationMode()));
+                    SetCommand(new ModifyLeadParentCommand(command.OperationMode));
                 }
             }
             else

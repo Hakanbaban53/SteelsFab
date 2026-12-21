@@ -9,6 +9,7 @@ using SteelsCAM.CadCam.CAM.Lead;
 using SteelsCAM.CadCam.CAM.Sheets;
 using SteelsCAM.CadCam.Rendering;
 using SteelsCAM.CadCam.ShapeHelpers;
+using SteelsCAM.CadCam.Shared.Core;
 using SteelsCAM.DrawingGeometry;
 using Shape = SteelsCAM.CadCam.CommonEnums.eShape;
 using Operation = SteelsCAM.CadCam.CommonEnums.eOperationMode;
@@ -333,11 +334,8 @@ namespace SteelsCAM.CadCam
                         {
                             Operation.Marking => colors.MarkingColor,
                             Operation.OpenShape => colors.OpenShapeColor,
-                            Operation.Cutting => throw new NotImplementedException(),
-                            Operation.Loop => throw new NotImplementedException(),
-                            Operation.MicroJoint => throw new NotImplementedException(),
-                            Operation.CommonCutConsider => throw new NotImplementedException(),
-                            Operation.CommoncutIgnore => throw new NotImplementedException(),
+                            Operation.Cutting or Operation.Loop or Operation.MicroJoint
+                                or Operation.CommonCutConsider or Operation.CommoncutIgnore => colors.DrawingColor,
                             _ => colors.DrawingColor,
                         };
                         Draw(context, item, new Pen(colors.GetBrush(ink), strokeWidth));
@@ -355,7 +353,7 @@ namespace SteelsCAM.CadCam
                     Point position = CanvasContour.ToContourPoint(sheet.OriginPoint).Transform(transform);
                     using DrawingContext.PushedState offset = context.PushTransform(Matrix.CreateTranslation(position.X, position.Y));
                     IBrush brush = colors.GetBrush(colors.OriginPointColor);
-                    context.DrawGeometry(brush, new Pen(brush), global::SteelsCAM.CadCam.Shared.Core.CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
+                    context.DrawGeometry(brush, new Pen(brush), CanvasMarkerGeometry.GetSnapPoint(CommonEnums.SnapPointType.OriginSnapPoint));
                 }
                 return bitmap;
             }
@@ -412,11 +410,8 @@ namespace SteelsCAM.CadCam
                             Operation.OpenShape => operationColors ? Colors.Red : colors.OpenShapeColor,
                             _ when operationColors => Colors.Blue,
                             _ when item is CompositeDimensionTool => colors.DimensionColor,
-                            Operation.Cutting => throw new NotImplementedException(),
-                            Operation.Loop => throw new NotImplementedException(),
-                            Operation.MicroJoint => throw new NotImplementedException(),
-                            Operation.CommonCutConsider => throw new NotImplementedException(),
-                            Operation.CommoncutIgnore => throw new NotImplementedException(),
+                            Operation.Cutting or Operation.Loop or Operation.MicroJoint
+                                or Operation.CommonCutConsider or Operation.CommoncutIgnore => colors.DrawingColor,
                             _ => colors.DrawingColor,
                         };
                         Draw(context, item, new Pen(colors.GetBrush(ink), 1 / scale), fillCamParts);
